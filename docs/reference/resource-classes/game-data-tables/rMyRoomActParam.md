@@ -1,0 +1,69 @@
+---
+status: reconstructed
+---
+
+# rMyRoomActParam
+
+What the NPCs (pawns) do in the player's room: each record is one action at a position and angle, with a waypoint, an NPC motion, a start index, up to five room objects it needs, a message, a condition, a linked action and level, an equipment change, and three flags (griffin, no avoiding, alone) *(inferred from the member and file names, `MyRoom/etc/npc/myRoomAct.mra`)*.
+
+## At a glance
+
+| | |
+| --- | --- |
+| Extension | `.mra` |
+| Version | `u32` at 0x0 = 14 (`getDataVersion()`, `cMyRoomActParam::DATA_VERSION`) |
+| DTI id | `0x3fbb86cc` |
+| Base chain | `rMyRoomActParam : rTbl2<cMyRoomActParam> : rTbl2Base : cResource : MtObject` |
+| Category | [Game data tables](index.md) |
+| Header | `recompilation/src/DD_ONLINE/prog/rMyRoomActParam.h` |
+
+## Status
+
+| | |
+| --- | --- |
+| In scope | yes: no whole-root line in the format census |
+| Files | 1 loose file; 1 archive entry, with a loose twin |
+| Load and save code | load: out-of-line; save: absent |
+| Load | 1 of 1 file (all-roots run t649) |
+| Save | own 0; derived 1 of 1 round trip |
+| Status | whole; every load method proven |
+
+## Inner workings
+
+The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cMyRoomActParam>::load` (0x1a9d730), the default `loadCore` (0x1a9d840), then `rMyRoomActParam::loadData` (0x6a7f60) per record, 55 bytes on disk (the one file: 20 records, 1,108 bytes). The four `mNeedOM2` to `mNeedOM5` come straight after `mNeedOM`, ahead of the member order:
+
+| Order | Field | Type | Offset in `cMyRoomActParam` |
+| --- | --- | --- | --- |
+| 1 | `mPos.x`, `.y`, `.z` | `f32` x 3 | 0x10 (`MtVector3`) |
+| 2 | `mAngleY` | `f32` | 0x20 |
+| 3 | `mWaypoint`, `mNpcMotNo`, `mStartIdx` | `u16` x 3 | 0x24, 0x26, 0x28 |
+| 4 | `mNeedOM` | `u32` | 0x2c |
+| 5 | `mNeedOM2` to `mNeedOM5` | `u32` x 4 | 0x40 to 0x4c |
+| 6 | `mMessage` | `s16` | 0x30 |
+| 7 | `mCondition` | `u16` | 0x32 |
+| 8 | `mLinkActNo` | `s16` | 0x34 |
+| 9 | `mLinkActLv` | `u16` | 0x36 |
+| 10 | `mChangeEquip` | `s16` | 0x38 |
+| 11 | `mIsGriffin` | `bool`, one byte | 0x3a |
+| 12 | `mIsNotAvoid`, `mIsSingle` | `bool`, from `readU8() != 0` | 0x3b, 0x3c |
+
+All but the last two go through `nDDOIO::readData`. No `save` of its own; the reconstruction's derived save inverts `loadData`.
+
+## References
+
+| Direction | Class | Kind |
+| --- | --- | --- |
+| loaded or held by | [rArchive](../archive-and-container/index.md) | contains: 1 entry in an ARCC table |
+
+The room's furniture tables, by folder only: [rFurnitureData](rFurnitureData.md), [rFurnitureLayout](rFurnitureLayout.md).
+
+## Algorithms
+
+The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+
+## Sample files
+
+| File | Bytes | Folder |
+| --- | --- | --- |
+| `nativePC/rom/MyRoom/etc/npc/myRoomAct.mra` | 1,108 | `MyRoom/etc/npc` |
+| `MyRoom.arc:etc\npc\myRoomAct` | 472 packed, 1,108 unpacked | `.` |

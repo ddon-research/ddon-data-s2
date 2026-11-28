@@ -79,3 +79,10 @@ The game's parameter tables, most of them `rTbl2` tables of one record type ([rT
 | [rHumanEnemyParam](rHumanEnemyParam.md) | `.hmeparam` | reconstructed | Human-enemy stats per level |
 | [rHumanEnemyPreset](rHumanEnemyPreset.md) | `.hmpre` | reconstructed | Human-enemy presets: skill list, equipment, flags |
 | [rJobBaseParam](rJobBaseParam.md) | `.jobbase` | reconstructed | Base stats of the player's jobs |
+| [rJobLevelUpTbl2](rJobLevelUpTbl2.md) | `.jlt2` | reconstructed | A job's attack and defence gains per level |
+| [rJobMasterCtrl](rJobMasterCtrl.md) | `.jmc` | reconstructed | Job masters: talks, tutorial quests, area |
+| [rJumpParamTbl](rJumpParamTbl.md) | `.jmp` | reconstructed | The player's jump speeds and gravity |
+| [rKeyCustomParam](rKeyCustomParam.md) | `.kcp` | reconstructed | Key and pad binding presets |
+| [rMagicChantParam](rMagicChantParam.md) | `.chant` | reconstructed | How each spell of a magic job is chanted and cast |
+| [rMagicCommandWord](rMagicCommandWord.md) | `.mcw` | reconstructed | Command-word sequences of chanted magic |
+| [rMyRoomActParam](rMyRoomActParam.md) | `.mra` | reconstructed | NPC actions in the player's room |

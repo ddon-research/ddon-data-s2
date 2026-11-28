@@ -65,6 +65,8 @@ The first 12 of 42 members. † ddon-extractor's value: the dump does not print 
 
 ## Data model
 
+An `rAdjLimitParam` (`game_common/etc/dmAdjLimitParam.alp`) holds one `cAdjLimitParam` record: for each kind of combat adjustment (guard, stamina damage, HP damage, stagger, knock-back, shake, knock-down, status condition, HP and stamina healing; attacker's side and defender's side), a maximum and a minimum per slot. The slots are the `nObjCollision::*_ADJ_TYPE` enums: ability, item, quest, status and their sum, and for HP damage also physical and magic. The record ends with the holy-absorption bounds and the damage cap of one hit (9999). The whole family is described in [Combat tables](../../../explanation/resources/combat-tables.md).
+
 <!-- data-model:generated begin -->
 The classes `rAdjLimitParam` holds its data in, from the DWARF layout records: 2 types with 42 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -78,8 +80,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cAdjLimitParam`](../../data-classes/game-data-tables/cAdjLimitParam.md) |  | `MtObject` | 42 |
-| `rAdjLimitParam::MyDTI` |  | `MtDTI` | 0 |
+| [`cAdjLimitParam`](../../data-classes/game-data-tables/cAdjLimitParam.md) | The clamps of every combat adjustment: a minimum and a maximum per adjustment slot, and the damage cap. | `MtObject` | 42 |
+| `rAdjLimitParam::MyDTI` | The class's run-time type record (`MtDTI`); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rAdjLimitParam`
 

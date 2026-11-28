@@ -55,6 +55,8 @@ ddon-extractor's JSON agrees on all 776 values compared. `mEnemyID` 65792 is 0x0
 
 ## Data model
 
+An `rEmBaseInfoSv` (`em_common/obj/em/emParams/emBaseInfo.ebi_sv`) lists the 388 enemy ids with their category bits (`1 << nEnemy::EM_CATEGORY`): 65792 "Goblin" is demi-human, beasts, dragons, the undead kinds, the erosion and so on. The names resolve through `enemy_group.emg` ([rEnemyGroup](rEnemyGroup.md)).
+
 <!-- data-model:generated begin -->
 The classes `rEmBaseInfoSv` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -68,8 +70,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cEmBaseInfoSv`](../../data-classes/game-data-tables/cEmBaseInfoSv.md) |  | `MtObject` | 2 |
-| `rEmBaseInfoSv::MyDTI` |  | `MtDTI` | 0 |
+| [`cEmBaseInfoSv`](../../data-classes/game-data-tables/cEmBaseInfoSv.md) | One enemy id and its categories. | `MtObject` | 2 |
+| `rEmBaseInfoSv::MyDTI` | The class's run-time type record (`MtDTI`); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rEmBaseInfoSv`
 

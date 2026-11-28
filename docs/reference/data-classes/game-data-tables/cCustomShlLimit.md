@@ -14,10 +14,10 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mLimitId` | `s32` |  |  |
-| 0xc | `mShlMaxNum` | `u32` |  |  |
-| 0x10 | `mLimitType` | `u32` |  |  |
-| 0x14 | `mKillType` | `u32` |  |  |
+| 0x8 | `mLimitId` | `s32` |  | The limit's id; 0 in both rows. Read by `sShlManager::progCustomLimit` (a stub). |
+| 0xc | `mShlMaxNum` | `u32` |  | The most shells (projectiles) of the kind alive at once; 4 and 12 *(inferred: "shl" is the game's word for shell, `uShlBase`)*. |
+| 0x10 | `mLimitType` | `u32` |  | What the limit counts, 0 or 1 *(inferred from the name)*. |
+| 0x14 | `mKillType` | `u32` |  | What happens to the oldest shell past the limit; 1 in both rows *(inferred: the stub's local `pTmpKillShl`)*. |
 
 ## Where the code reads it
 

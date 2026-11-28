@@ -55,6 +55,8 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`. The 
 
 ## Data model
 
+An `rDmJobPawnAdjParam` (`dmJobPawnAdj.dja_pawn`) holds, per job, a pawn's multipliers on base physical and magic attack (2 or 3) and its stagger and knock-back bonus (1.75 for the Seeker to 7 for the Warrior). `getDmJobPawnAdjParam(jobID)` finds the row.
+
 <!-- data-model:generated begin -->
 The classes `rDmJobPawnAdjParam` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -68,8 +70,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cDmJobPawnAdjParam`](../../data-classes/game-data-tables/cDmJobPawnAdjParam.md) |  | `MtObject` | 4 |
-| `rDmJobPawnAdjParam::MyDTI` |  | `MtDTI` | 0 |
+| [`cDmJobPawnAdjParam`](../../data-classes/game-data-tables/cDmJobPawnAdjParam.md) | One job's adjustments for pawns. | `MtObject` | 4 |
+| `rDmJobPawnAdjParam::MyDTI` | The class's run-time type record (`MtDTI`); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rDmJobPawnAdjParam`
 

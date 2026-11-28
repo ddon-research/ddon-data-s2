@@ -65,6 +65,8 @@ The first 8 of 13 members. ddon-extractor's JSON agrees on all 55 values compare
 
 ## Data model
 
+An `rEnemyStatusChange` (`.est`, 295 files) is an enemy's status script: grouped steps, each with a trigger condition (`CHECK_STATUS_TYPE`: set-up, HP zero, an HP percentage, a frame, an action), how it repeats, the status it changes (`mChangeStatus`, `mSelectNo`) and how (`BIT_COMMAND_TYPE`), and the step that follows. `cpStatusChange::repeat_ExecFunc` runs a step: it sets the status bit, the context and the next group.
+
 <!-- data-model:generated begin -->
 The classes `rEnemyStatusChange` holds its data in, from the DWARF layout records: 2 types with 13 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -78,8 +80,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cEnemyStatusChange`](../../data-classes/game-data-tables/cEnemyStatusChange.md) |  | `MtObject` | 13 |
-| `rEnemyStatusChange::MyDTI` |  | `MtDTI` | 0 |
+| [`cEnemyStatusChange`](../../data-classes/game-data-tables/cEnemyStatusChange.md) | One step of an enemy's status script: its condition, the status it changes and the step that follows. | `MtObject` | 13 |
+| `rEnemyStatusChange::MyDTI` | The class's run-time type record (`MtDTI`); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rEnemyStatusChange`
 

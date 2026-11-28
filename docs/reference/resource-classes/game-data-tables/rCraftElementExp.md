@@ -55,6 +55,8 @@ ddon-extractor's JSON agrees on all 150 values compared.
 
 ## Data model
 
+An `rCraftElementExp` (`.cee`) is a rank curve: row `rank` holds the experience for the next rank and a price. Three files use the class: `craft_exp` (the pawns' craft rank, 50 rows up to 186,457), `craft_element_exp` (crests, 80 rows) and `craft_color_exp` (colours, 75 rows); `sCraftManager` holds them as `mpCraftExp`, `mpCraftElementExp` and `mpCraftColorExp`.
+
 <!-- data-model:generated begin -->
 The classes `rCraftElementExp` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -68,8 +70,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cCraftElementExpData`](../../data-classes/game-data-tables/cCraftElementExpData.md) |  | `MtObject` | 2 |
-| `rCraftElementExp::MyDTI` |  | `MtDTI` | 0 |
+| [`cCraftElementExpData`](../../data-classes/game-data-tables/cCraftElementExpData.md) | The experience of one rank, and its price. | `MtObject` | 2 |
+| `rCraftElementExp::MyDTI` | The class's run-time type record (`MtDTI`); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rCraftElementExp`
 

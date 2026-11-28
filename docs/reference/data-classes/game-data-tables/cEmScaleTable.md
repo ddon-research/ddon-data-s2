@@ -14,9 +14,9 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mBoneNo` | `u32` |  |  |
-| 0xc | `mFrame` | `f32` |  |  |
-| 0x10 | `mScale` | `MtVector3` | 16 |  |
+| 0x8 | `mBoneNo` | `u32` |  | The joint to scale *(inferred from the name)*. |
+| 0xc | `mFrame` | `f32` |  | How long the scale change takes, in frames: 0, 15, 30, 60 *(inferred from the name)*. |
+| 0x10 | `mScale` | `MtVector3` | 16 | The joint's target scale, x, y, z *(inferred from the name)*. |
 
 ## Where the code reads it
 

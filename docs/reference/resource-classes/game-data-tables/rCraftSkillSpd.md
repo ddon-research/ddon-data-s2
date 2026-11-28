@@ -55,6 +55,8 @@ ddon-extractor's JSON agrees on all 242 values compared.
 
 ## Data model
 
+An `rCraftSkillSpd` (`craftskill_spd.cks`) holds the production-speed rates per craft level (121 rows), two kinds per row in per mille: `cCraftSkill::getSpdRate(type, Lv)` reads row `Lv`, kind 0 or 1.
+
 <!-- data-model:generated begin -->
 The classes `rCraftSkillSpd` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -68,8 +70,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cCraftSkillSpdData`](../../data-classes/game-data-tables/cCraftSkillSpdData.md) |  | `MtObject` | 2 |
-| `rCraftSkillSpd::MyDTI` |  | `MtDTI` | 0 |
+| [`cCraftSkillSpdData`](../../data-classes/game-data-tables/cCraftSkillSpdData.md) | The craft time rates at one craft level. | `MtObject` | 2 |
+| `rCraftSkillSpd::MyDTI` | The class's run-time type record (`MtDTI`); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rCraftSkillSpd`
 

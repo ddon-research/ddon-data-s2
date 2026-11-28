@@ -14,7 +14,7 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mDamageRate` | `f32` |  |  |
+| 0x8 | `mDamageRate` | `f32` |  | A damage multiplier per `nObjCollision::DAMAGE_SPECIAL_ADJ`: row 0 `NONE` = 1, row 1 `VER2` = 0.5 (`sObjCollision::getDamageSpecialAdj(adjType)` indexes the rows by it). |
 
 ## Enums
 
@@ -22,7 +22,7 @@
 
 | Enumerator | Value | Meaning |
 | --- | --- | --- |
-| `DATA_VERSION` | 2 |  |
+| `DATA_VERSION` | 2 | The file version: `load` fails unless the `u32` at offset 0 equals it (`getDataVersion()`, [rTbl2](../../formats/rtbl2.md)). |
 
 ## Where the code reads it
 

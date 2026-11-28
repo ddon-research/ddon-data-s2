@@ -14,9 +14,9 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x10 | `mFatP` | `MtVector3` | 16 |  |
-| 0x20 | `mFatM` | `MtVector3` | 16 |  |
-| 0x30 | `mMuscle` | `MtVector3` | 16 |  |
+| 0x10 | `mFatP` | `MtVector3` | 16 | The body-shape scale per joint as the fat slider rises *(inferred: the names, P plus and M minus)*. |
+| 0x20 | `mFatM` | `MtVector3` | 16 | The scale as the fat slider falls *(inferred as `mFatP`)*. |
+| 0x30 | `mMuscle` | `MtVector3` | 16 | The scale as the muscle slider rises *(inferred from the name)*. |
 
 ## Where the code reads it
 

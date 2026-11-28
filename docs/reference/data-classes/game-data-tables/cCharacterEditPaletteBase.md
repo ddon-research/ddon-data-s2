@@ -14,9 +14,9 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mIconNo` | `u32` |  |  |
-| 0xc | `mReleaseVersion` | `u32` |  |  |
-| 0x10 | `mFlag` | `u32` |  |  |
+| 0x8 | `mIconNo` | `u32` |  | The entry's icon in the edit screen *(inferred from the name)*. |
+| 0xc | `mReleaseVersion` | `u32` |  | The game version in which the entry becomes available *(inferred from the name)*. |
+| 0x10 | `mFlag` | `u32` |  | Entry flags *(inferred from the name)*. |
 
 ## Where the code reads it
 

@@ -55,6 +55,8 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Data model
 
+An `rAnimalData` lists positions and rotations of animals placed in a stage. The one file, `st0211.aml`, holds 14 records for stage 211, "Arisen's Room" (`stage_list.slt`); which animal stands there the file does not say *(inferred from the members' names)*.
+
 <!-- data-model:generated begin -->
 The classes `rAnimalData` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -68,8 +70,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cAnimalData`](../../data-classes/game-data-tables/cAnimalData.md) |  | `MtObject` | 2 |
-| `rAnimalData::MyDTI` |  | `MtDTI` | 0 |
+| [`cAnimalData`](../../data-classes/game-data-tables/cAnimalData.md) | Where an ambient animal stands and which way it faces. | `MtObject` | 2 |
+| `rAnimalData::MyDTI` | The class's run-time type record (`MtDTI`); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rAnimalData`
 

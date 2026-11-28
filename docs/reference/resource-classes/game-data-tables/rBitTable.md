@@ -55,6 +55,8 @@ ddon-extractor's JSON agrees on all 10 values compared.
 
 ## Data model
 
+An `rBitTable` is a list of bit commands, each a mask (`mBitData`, up to 64 bits) and the way to apply it (`mCommandType`, 0 to 4). 1,237 files, mostly per enemy, named for the bit set they drive: `collisionBit`, `montageBit`, `syncBit`, `workrateBit`, `localBit`, `scaleBit` and `partsBit` *(the targets: inferred from the file names; the commands' numbering matches `cEnemyStatusChange::BIT_COMMAND_TYPE`)*. The enemy status scripts ([rEnemyStatusChange](rEnemyStatusChange.md)) switch an enemy's parts, collisions and models through such bits; [Enemy behaviour tables](../../../explanation/resources/enemy-tables.md).
+
 <!-- data-model:generated begin -->
 The classes `rBitTable` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -68,8 +70,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cBitTable`](../../data-classes/game-data-tables/cBitTable.md) |  | `MtObject` | 2 |
-| `rBitTable::MyDTI` |  | `MtDTI` | 0 |
+| [`cBitTable`](../../data-classes/game-data-tables/cBitTable.md) | One bit command: a mask and how to apply it. | `MtObject` | 2 |
+| `rBitTable::MyDTI` | The class's run-time type record (`MtDTI`); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rBitTable`
 

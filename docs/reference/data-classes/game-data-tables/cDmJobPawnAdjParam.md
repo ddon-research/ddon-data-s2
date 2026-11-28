@@ -14,10 +14,10 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mJobType` | `u32` |  |  |
-| 0xc | `mBaseAttackAdj` | `f32` |  |  |
-| 0x10 | `mBaseMagicAttackAdj` | `f32` |  |  |
-| 0x14 | `mBaseBlowShrinkAdj` | `f32` |  |  |
+| 0x8 | `mJobType` | `u32` |  | The pawn's job, `nHuman::JOB_ENUM` 1 to 10 (Fighter to Spirit Lancer); `getDmJobPawnAdjParam(jobID)` finds the row by it. |
+| 0xc | `mBaseAttackAdj` | `f32` |  | A pawn's multiplier on base physical attack, 2 or 3 *(inferred from the name)*. |
+| 0x10 | `mBaseMagicAttackAdj` | `f32` |  | A pawn's multiplier on base magic attack, 2 or 3. |
+| 0x14 | `mBaseBlowShrinkAdj` | `f32` |  | A pawn's bonus to stagger and knock-back (the `mPawnAdjShrinkBlowAt` the base shrink and blow attacks add) *(inferred: the name)*; 1.75 (Seeker) to 7 (Warrior). |
 
 ## Enums
 
@@ -25,7 +25,7 @@
 
 | Enumerator | Value | Meaning |
 | --- | --- | --- |
-| `DATA_VERSION` | 2 |  |
+| `DATA_VERSION` | 2 | The file version: `load` fails unless the `u32` at offset 0 equals it (`getDataVersion()`, [rTbl2](../../formats/rtbl2.md)). |
 
 ## Where the code reads it
 

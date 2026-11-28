@@ -55,6 +55,8 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Data model
 
+An `rEmScrAdjust` (`em.em_scr_adj`) holds seven rows of a radius, a height, a fall limit and a slope check range *(inferred from the names; the rows are not keyed, and no reader beyond the load)*.
+
 <!-- data-model:generated begin -->
 The classes `rEmScrAdjust` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -68,8 +70,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cEmScrAdjust`](../../data-classes/game-data-tables/cEmScrAdjust.md) |  | `MtObject` | 4 |
-| `rEmScrAdjust::MyDTI` |  | `MtDTI` | 0 |
+| [`cEmScrAdjust`](../../data-classes/game-data-tables/cEmScrAdjust.md) | One size class's movement limits. | `MtObject` | 4 |
+| `rEmScrAdjust::MyDTI` | The class's run-time type record (`MtDTI`); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rEmScrAdjust`
 

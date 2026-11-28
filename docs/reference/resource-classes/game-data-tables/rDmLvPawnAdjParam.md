@@ -54,6 +54,8 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`. Its 
 
 ## Data model
 
+An `rDmLvPawnAdjParam` (`dmLvPawnAdj.cdl_pawn`) holds, for each pawn level 1 to 80, two multipliers, on base and on weapon stats. `getDmLvPawnAdjParam(lv)` finds the row.
+
 <!-- data-model:generated begin -->
 The classes `rDmLvPawnAdjParam` holds its data in, from the DWARF layout records: 2 types with 3 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -67,8 +69,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cDmLvPawnAdjParam`](../../data-classes/game-data-tables/cDmLvPawnAdjParam.md) |  | `MtObject` | 3 |
-| `rDmLvPawnAdjParam::MyDTI` |  | `MtDTI` | 0 |
+| [`cDmLvPawnAdjParam`](../../data-classes/game-data-tables/cDmLvPawnAdjParam.md) | A pawn's level multipliers at one level. | `MtObject` | 3 |
+| `rDmLvPawnAdjParam::MyDTI` | The class's run-time type record (`MtDTI`); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rDmLvPawnAdjParam`
 

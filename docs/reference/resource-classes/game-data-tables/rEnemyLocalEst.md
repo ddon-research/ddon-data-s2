@@ -65,6 +65,8 @@ The first 8 of 9 members. ddon-extractor's JSON agrees on all 36 values compared
 
 ## Data model
 
+An `rEnemyLocalEst` (`.ele`, 224 files) lists the local effects an enemy plays when a status or a visible part changes: an entry number, when it plays (`mStatus`; 10 is the parts check of `cpEnemyLocalEst::checkStatusPartsNo`), the parts bit tested, what it controls and how it changes a bit.
+
 <!-- data-model:generated begin -->
 The classes `rEnemyLocalEst` holds its data in, from the DWARF layout records: 2 types with 9 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -78,8 +80,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cEnemyLocalEstTable`](../../data-classes/game-data-tables/cEnemyLocalEstTable.md) |  | `MtObject` | 9 |
-| `rEnemyLocalEst::MyDTI` |  | `MtDTI` | 0 |
+| [`cEnemyLocalEstTable`](../../data-classes/game-data-tables/cEnemyLocalEstTable.md) | One effect an enemy plays on a status or a part. | `MtObject` | 9 |
+| `rEnemyLocalEst::MyDTI` | The class's run-time type record (`MtDTI`); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rEnemyLocalEst`
 

@@ -70,6 +70,8 @@ The first 12 of 95 members.
 
 ## Data model
 
+An `rAttackParam` (`.atk`) is the attack table of one unit or one skill set: 1,305 files, mostly a character's or an enemy's attacks (`cs04_01.atk`, the custom skills), 19,892 records. Each `cAttackParam` is one attack, and a hit node of the collision names it by number (`cHitNode::getAttackParamFromAttackNo`). The record is flat: physical and magic power rates and the element (`nDDOGame::ELEMENT_TYPE`); the stagger, knock-back, knock-down and shake powers with the motion each reaction gives a standing or an airborne target (speed, acceleration and gravity in z and y); the climbing bonus; up to five status conditions (`OCD_BAD_*`) with their power; the guard rules; the hit stop and slow; the hit effect and sound; the catch it starts (`nCatch::CATCH_TYPE`). The game code reads it in the damage path: `cBlowShrinkDmInfo::calcBaseShrinkAttack` and `calcBaseBlowAttack` multiply `mShrinkRate` and `mBlowRate` by the attacker's power, and `cpHpDamageCtrl::makeDamageAdj` adds the climbing bonus and the caught-damage rate. [Combat tables](../../../explanation/resources/combat-tables.md) puts it beside the other damage tables.
+
 <!-- data-model:generated begin -->
 The classes `rAttackParam` holds its data in, from the DWARF layout records: 2 types with 95 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -83,8 +85,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cAttackParam`](../../data-classes/game-data-tables/cAttackParam.md) |  | `MtObject` | 95 |
-| `rAttackParam::MyDTI` |  | `MtDTI` | 0 |
+| [`cAttackParam`](../../data-classes/game-data-tables/cAttackParam.md) | One attack: its power, element, the stagger, knock-back and down it causes, the conditions it carries, its guard, effect and sound. | `MtObject` | 95 |
+| `rAttackParam::MyDTI` | The class's run-time type record (`MtDTI`); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rAttackParam`
 

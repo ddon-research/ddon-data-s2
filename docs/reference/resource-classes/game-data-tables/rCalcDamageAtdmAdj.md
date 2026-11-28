@@ -55,6 +55,8 @@ ddon-extractor's JSON agrees on all 802 values compared.
 
 ## Data model
 
+An `rCalcDamageAtdmAdj` is a curve: the damage multiplier for each attack-to-defence balance from -200 to 200, 401 rows, rising from 0.16 to 6.19. Two files, `calcDamageAdjAtDm.cda` and `calcDamageAdjAtDmEm.cda` (the enemies' curve), hold identical values in this build.
+
 <!-- data-model:generated begin -->
 The classes `rCalcDamageAtdmAdj` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -68,8 +70,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cCalcDamageAtdmAdj`](../../data-classes/game-data-tables/cCalcDamageAtdmAdj.md) |  | `MtObject` | 2 |
-| `rCalcDamageAtdmAdj::MyDTI` |  | `MtDTI` | 0 |
+| [`cCalcDamageAtdmAdj`](../../data-classes/game-data-tables/cCalcDamageAtdmAdj.md) | A point of the attack-to-defence curve: the balance and the damage multiplier there. | `MtObject` | 2 |
+| `rCalcDamageAtdmAdj::MyDTI` | The class's run-time type record (`MtDTI`); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rCalcDamageAtdmAdj`
 

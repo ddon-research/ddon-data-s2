@@ -54,6 +54,8 @@ ddon-extractor's JSON agrees on all 6 values compared.
 
 ## Data model
 
+An `rCraftUpGradeExp` (`craft_upgrade_exp.cuex`) holds the experience an equipment upgrade needs per rank, six rows: `sCraftManager::getCraftUpGradeExpMax(rank)`.
+
 <!-- data-model:generated begin -->
 The classes `rCraftUpGradeExp` holds its data in, from the DWARF layout records: 2 types with 1 field, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -67,8 +69,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cCraftUpGradeExpData`](../../data-classes/game-data-tables/cCraftUpGradeExpData.md) |  | `MtObject` | 1 |
-| `rCraftUpGradeExp::MyDTI` |  | `MtDTI` | 0 |
+| [`cCraftUpGradeExpData`](../../data-classes/game-data-tables/cCraftUpGradeExpData.md) | The experience one upgrade rank needs. | `MtObject` | 1 |
+| `rCraftUpGradeExp::MyDTI` | The class's run-time type record (`MtDTI`); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rCraftUpGradeExp`
 

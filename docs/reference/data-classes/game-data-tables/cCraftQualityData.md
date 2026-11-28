@@ -14,10 +14,10 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mItemNo` | `u32` |  |  |
-| 0xc | `mBonus` | `u32` |  |  |
-| 0x10 | `mRankLimit` | `u16` |  |  |
-| 0x12 | `mLv` | `u8` |  |  |
+| 0x8 | `mItemNo` | `u32` |  | The upgrade item, an id of `itemlist.ipa`: 8035 "Attack Upgrade Rock", 8036 "Quality Attack Upgrade Rock", 8052 "White Dragon Attack Upgrade Rock", 8067, 8068 and 8084 the defence ones. `cCraftPlusItem::getQualityResource(itemID)` finds the row by it. |
+| 0xc | `mBonus` | `u32` |  | The bonus the item adds; 0 in every row *(inferred from the name)*. |
+| 0x10 | `mRankLimit` | `u16` |  | The highest rank it applies to; 255 (no limit) in every row *(inferred from the name)*. |
+| 0x12 | `mLv` | `u8` |  | The item's quality level, 1 or 2 (the "Quality" and White Dragon rocks are 2) *(inferred: the names beside the values)*. |
 
 ## Enums
 
@@ -25,7 +25,7 @@
 
 | Enumerator | Value | Meaning |
 | --- | --- | --- |
-| `DATA_VERSION` | 1 |  |
+| `DATA_VERSION` | 1 | The file version: `load` fails unless the `u32` at offset 0 equals it (`getDataVersion()`, [rTbl2](../../formats/rtbl2.md)). |
 
 ## Where the code reads it
 

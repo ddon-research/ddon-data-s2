@@ -14,8 +14,8 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x10 | `mPos` | `MtVector3` | 16 |  |
-| 0x20 | `mAngle` | `MtVector3` | 16 |  |
+| 0x10 | `mPos` | `MtVector3` | 16 | Where an ambient animal stands in the stage, world units *(inferred from the name; the one file, `st0211.aml`, is stage 211, "Arisen's Room" in `stage_list.slt`)*. |
+| 0x20 | `mAngle` | `MtVector3` | 16 | The animal's rotation, Euler angles in radians *(inferred: the type and `cSetInfoCoord`'s `mAngle`)*. |
 
 ## Where the code reads it
 

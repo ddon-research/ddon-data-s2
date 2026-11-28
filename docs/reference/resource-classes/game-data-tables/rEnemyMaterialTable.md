@@ -57,6 +57,8 @@ ddon-extractor's JSON agrees on all 18 values compared.
 
 ## Data model
 
+An `rEnemyMaterialTable` (`.ema`, 203 files) lists material changes of an enemy's model: which material, how and with which animation *(inferred from the names)*.
+
 <!-- data-model:generated begin -->
 The classes `rEnemyMaterialTable` holds its data in, from the DWARF layout records: 2 types with 6 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -70,8 +72,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cEnemyMaterialTable`](../../data-classes/game-data-tables/cEnemyMaterialTable.md) |  | `MtObject` | 6 |
-| `rEnemyMaterialTable::MyDTI` |  | `MtDTI` | 0 |
+| [`cEnemyMaterialTable`](../../data-classes/game-data-tables/cEnemyMaterialTable.md) | One material change of an enemy. | `MtObject` | 6 |
+| `rEnemyMaterialTable::MyDTI` | The class's run-time type record (`MtDTI`); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rEnemyMaterialTable`
 

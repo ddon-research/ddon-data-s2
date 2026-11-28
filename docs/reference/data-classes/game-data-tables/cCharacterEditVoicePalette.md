@@ -14,9 +14,9 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x14 | `mUID` | `u32` |  |  |
-| 0x18 | `mVoiceFlag` | `u32` |  |  |
-| 0x1c | `mNameIndex` | `u16` |  |  |
+| 0x14 | `mUID` | `u32` |  | The voice's number, 1 to 12 *(inferred from the name)*. |
+| 0x18 | `mVoiceFlag` | `u32` |  | Voice flags, 0 or 3 *(inferred from the name)*. |
+| 0x1c | `mNameIndex` | `u16` |  | The voice's name, an index into the edit screen's messages; 0 for none *(inferred from the name)*. |
 
 ## Where the code reads it
 

@@ -14,10 +14,10 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mRadius` | `f32` |  |  |
-| 0xc | `mHeight` | `f32` |  |  |
-| 0x10 | `mFallLimit` | `f32` |  |  |
-| 0x14 | `mNormalCheckRange` | `f32` |  |  |
+| 0x8 | `mRadius` | `f32` |  | A movement radius per enemy size class, world units (0 to 400) *(inferred from the name)*. |
+| 0xc | `mHeight` | `f32` |  | A height, 0 to 500 *(inferred from the name)*. |
+| 0x10 | `mFallLimit` | `f32` |  | The highest drop the enemy will walk off, 0 to 200 *(inferred from the name)*. |
+| 0x14 | `mNormalCheckRange` | `f32` |  | The range over which the ground's slope is checked; -1 for none *(inferred from the name)*. |
 
 ## Where the code reads it
 

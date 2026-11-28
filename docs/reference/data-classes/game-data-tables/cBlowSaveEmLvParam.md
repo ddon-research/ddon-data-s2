@@ -14,8 +14,8 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mKeyLv` | `u32` |  |  |
-| 0xc | `mSaveRate` | `f32` |  |  |
+| 0x8 | `mKeyLv` | `u32` |  | The enemy level from which the row applies: `sObjCollision::getBlowSaveEmLvParam(lv)` returns the first row whose `mKeyLv` ≤ lv; 61 in the one row. |
+| 0xc | `mSaveRate` | `f32` |  | The knock-back resistance an enemy gains per level above `mKeyLv`: `calcSaveShrinkBlowAttack` returns job adjustment × `BLOW_SAVE_BASE_ADJ` × `mSaveRate` × (level − `mKeyLv` + 1), for enemies only; 1 in the one row. |
 
 ## Enums
 
@@ -23,7 +23,7 @@
 
 | Enumerator | Value | Meaning |
 | --- | --- | --- |
-| `DATA_VERSION` | 2 |  |
+| `DATA_VERSION` | 2 | The file version: `load` fails unless the `u32` at offset 0 equals it (`getDataVersion()`, [rTbl2](../../formats/rtbl2.md)). |
 
 ## Where the code reads it
 

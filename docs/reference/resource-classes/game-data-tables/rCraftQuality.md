@@ -57,6 +57,8 @@ ddon-extractor's JSON agrees on all 24 values compared.
 
 ## Data model
 
+An `rCraftQuality` (`craft_quality.cqr`) lists the six upgrade rocks by item id (`itemlist.ipa`): "Attack Upgrade Rock", "Quality Attack Upgrade Rock" and "White Dragon Attack Upgrade Rock", and the three defence ones, each with a bonus, a rank limit and its quality level (1 or 2). `cCraftPlusItem::getQualityResource(itemID)` finds the row.
+
 <!-- data-model:generated begin -->
 The classes `rCraftQuality` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -70,8 +72,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cCraftQualityData`](../../data-classes/game-data-tables/cCraftQualityData.md) |  | `MtObject` | 4 |
-| `rCraftQuality::MyDTI` |  | `MtDTI` | 0 |
+| [`cCraftQualityData`](../../data-classes/game-data-tables/cCraftQualityData.md) | One upgrade item and the quality level it gives. | `MtObject` | 4 |
+| `rCraftQuality::MyDTI` | The class's run-time type record (`MtDTI`); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rCraftQuality`
 

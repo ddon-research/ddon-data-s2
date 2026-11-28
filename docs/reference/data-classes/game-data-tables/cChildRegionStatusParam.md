@@ -14,38 +14,38 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mNo` | `u32` |  |  |
-| 0xc | `mParentNo` | `u32[2]` |  |  |
-| 0x14 | `mAttackTolerance` | `f32[4]` |  |  |
-| 0x24 | `mMagicTolerance` | `f32[7]` |  |  |
-| 0x40 | `mShrinkAdj` | `f32` |  |  |
-| 0x44 | `mBlowAdj` | `f32` |  |  |
-| 0x48 | `mDownAdj` | `f32` |  |  |
-| 0x4c | `mShrinkDamageRatePhys` | `f32[4]` |  |  |
-| 0x5c | `mShrinkDamageRateMagic` | `f32[7]` |  |  |
-| 0x78 | `mBlowDamageRatePhys` | `f32[4]` |  |  |
-| 0x88 | `mBlowDamageRateMagic` | `f32[7]` |  |  |
-| 0xa4 | `mDownDamageRatePhys` | `f32[4]` |  |  |
-| 0xb4 | `mDownDamageRateMagic` | `f32[7]` |  |  |
-| 0xd0 | `mRageShrinkAdj` | `f32` |  |  |
-| 0xd4 | `mOcdAdj` | `f32` |  |  |
-| 0xd8 | `mShakeAdjPhys` | `f32[4]` |  |  |
-| 0xe8 | `mShakeAdjMagic` | `f32[7]` |  |  |
-| 0x104 | `mShakeAdjShake` | `f32` |  |  |
-| 0x108 | `mHitStopAdj` | `f32` |  |  |
-| 0x10c | `mHitSlowAdj` | `f32` |  |  |
-| 0x110 | `mHitStopDefenceAttr` | `u32` |  |  |
-| 0x114 | `mCorePointType` | `u32` |  |  |
-| 0x118 | `mCorePointID` | `s32` |  |  |
-| 0x11c | `mCoreJointNo` | `s32` |  |  |
-| 0x120 | `mCoreJointOffset` | `MtVector3` | 16 |  |
-| 0x130 | `mCoreEpvIndex` | `s32` |  |  |
-| 0x134 | `mCoreEpvElementNo` | `s32` |  |  |
-| 0x138 | `mSurface` | `u32` |  |  |
-| 0x13c | `mIsClimbBonus` | `bool` |  |  |
-| 0x13d | `mIsDownWeakRegion` | `bool` |  |  |
-| 0x140 | `mAttackReactionType` | `u32[4]` |  |  |
-| 0x150 | `mIsElementWeakRegion` | `bool[7]` |  |  |
+| 0x8 | `mNo` | `u32` |  | The region's number on the body; 0 in 57 of the 64 records. |
+| 0xc | `mParentNo` | `u32[2]` |  | The two parent regions this region passes damage to (`cParentRegionStatusParam`) *(inferred from the name)*. |
+| 0x14 | `mAttackTolerance` | `f32[4]` |  | The region's resistance to each of the four physical attack types *(inferred: indexed by `cAttackParam::mAttackType2`)*. |
+| 0x24 | `mMagicTolerance` | `f32[7]` |  | The region's resistance to each element, `nDDOGame::ELEMENT_TYPE` (`ELEMENT_TYPE_NUM` = 7). |
+| 0x40 | `mShrinkAdj` | `f32` |  | The multiplier on stagger taken here; 1 in every record. |
+| 0x44 | `mBlowAdj` | `f32` |  | The multiplier on knock-back taken here; 1 in every record. |
+| 0x48 | `mDownAdj` | `f32` |  | The multiplier on knock-down taken here; 0 or 1. |
+| 0x4c | `mShrinkDamageRatePhys` | `f32[4]` |  | Stagger damage rates per physical attack type *(inferred from the name)*. |
+| 0x5c | `mShrinkDamageRateMagic` | `f32[7]` |  | Stagger damage rates per element *(inferred from the name)*. |
+| 0x78 | `mBlowDamageRatePhys` | `f32[4]` |  | Knock-back damage rates per physical attack type *(inferred from the name)*. |
+| 0x88 | `mBlowDamageRateMagic` | `f32[7]` |  | Knock-back damage rates per element *(inferred from the name)*. |
+| 0xa4 | `mDownDamageRatePhys` | `f32[4]` |  | Knock-down damage rates per physical attack type *(inferred from the name)*. |
+| 0xb4 | `mDownDamageRateMagic` | `f32[7]` |  | Knock-down damage rates per element *(inferred from the name)*. |
+| 0xd0 | `mRageShrinkAdj` | `f32` |  | The stagger multiplier while the enemy rages *(inferred from the name)*; 1 in every record. |
+| 0xd4 | `mOcdAdj` | `f32` |  | The multiplier on condition power taken here; 1 in every record. |
+| 0xd8 | `mShakeAdjPhys` | `f32[4]` |  | Shake-off rates per physical attack type *(inferred from the name)*. |
+| 0xe8 | `mShakeAdjMagic` | `f32[7]` |  | Shake-off rates per element *(inferred from the name)*. |
+| 0x104 | `mShakeAdjShake` | `f32` |  | The multiplier on shake attacks; 0 or 1. |
+| 0x108 | `mHitStopAdj` | `f32` |  | The multiplier on hit stop; 1 in every record. |
+| 0x10c | `mHitSlowAdj` | `f32` |  | The multiplier on hit slow; 1 in every record. |
+| 0x110 | `mHitStopDefenceAttr` | `u32` |  | `nRegionStatus::HIT_STOP_DEFFENCE_ATTR`: 0 normal, 1 no hit stop, 2 no hit slow, 3 neither *(the enum: `setParamFromRes` copies it to `cChildRegionStatus`)*; 0 in every record. |
+| 0x114 | `mCorePointType` | `u32` |  | `nRegionStatus::CORE_POINT_TYPE` (0 none, 1 core point, 2 to 9 erosion masks and tentacles): `setParamFromRes` casts it to that enum. 0 in every record. |
+| 0x118 | `mCorePointID` | `s32` |  | The core point's id; -1 for none (every record). |
+| 0x11c | `mCoreJointNo` | `s32` |  | The joint the core point sits on; -1 for none. |
+| 0x120 | `mCoreJointOffset` | `MtVector3` | 16 | The core point's offset from that joint *(inferred from the name)*. |
+| 0x130 | `mCoreEpvIndex` | `s32` |  | The core point's effect (`rEffectProvider` entry); -1 for none *(inferred from the name)*. |
+| 0x134 | `mCoreEpvElementNo` | `s32` |  | The element within that effect entry; -1 for none *(inferred from the name)*. |
+| 0x138 | `mSurface` | `u32` |  | The region's material for hit effects and sounds, `nRegionStatus::RESION_SURFACE_TYPE` (0 liquid, 1 meat, 2 bone, 3 wood, 4 stone, 5 iron, ...); 1 meat in every record *(the enum: the name and range)*. |
+| 0x13c | `mIsClimbBonus` | `bool` |  | A climbing hit here earns the climbing bonus (`cpHpDamageCtrl::makeDamageAdj` reads it with `cAttackParam::mClimbAttackFlag2`); false in every record. |
+| 0x13d | `mIsDownWeakRegion` | `bool` |  | The region is a weak point while the enemy is down *(inferred from the name)*; false in every record. |
+| 0x140 | `mAttackReactionType` | `u32[4]` |  | The reaction to each of the four physical attack types *(inferred from the name)*. |
+| 0x150 | `mIsElementWeakRegion` | `bool[7]` |  | Whether the region is weak to each element, per `nDDOGame::ELEMENT_TYPE` *(inferred from the name)*. |
 
 ## Where the code reads it
 

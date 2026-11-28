@@ -52,6 +52,8 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Data model
 
+An `rDmVecWeightParam` (`dmWeightParam.dvw`) holds three weight classes (from 0, 40 and 90) with multipliers on the speed and acceleration a knocked unit flies with, horizontal and vertical: a heavier unit flies a little differently. `getDmVecWeightParam(weight)` picks the class.
+
 <!-- data-model:generated begin -->
 The classes `rDmVecWeightParam` holds its data in, from the DWARF layout records: 2 types with 5 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -65,8 +67,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cDmVecWeightParam`](../../data-classes/game-data-tables/cDmVecWeightParam.md) |  | `MtObject` | 5 |
-| `rDmVecWeightParam::MyDTI` |  | `MtDTI` | 0 |
+| [`cDmVecWeightParam`](../../data-classes/game-data-tables/cDmVecWeightParam.md) | A weight class and how it scales a knocked unit's motion. | `MtObject` | 5 |
+| `rDmVecWeightParam::MyDTI` | The class's run-time type record (`MtDTI`); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rDmVecWeightParam`
 

@@ -14,9 +14,9 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mWarpDist` | `f32[3]` |  |  |
-| 0x14 | `mGroundCheckDist` | `f32` |  |  |
-| 0x18 | `mIsGroundCheckExtend` | `bool` |  |  |
+| 0x8 | `mWarpDist` | `f32[3]` |  | Three warp distances *(inferred from the name; the two enemies are em020700 and em020403)*. |
+| 0x14 | `mGroundCheckDist` | `f32` |  | How far down the warp looks for ground; 800 (or 0) *(inferred from the name)*. |
+| 0x18 | `mIsGroundCheckExtend` | `bool` |  | The ground check extends past that distance *(inferred from the name)*. |
 
 ## Where the code reads it
 

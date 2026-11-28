@@ -14,101 +14,101 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mIndex` | `u16` |  |  |
-| 0xa | `mPhysAttack2` | `u16` |  |  |
-| 0xc | `mPhysAttackRate` | `f32` |  |  |
-| 0x10 | `mAttackType2` | `u8` |  |  |
-| 0x11 | `mElementType2` | `u8` |  |  |
-| 0x12 | `mMgcAttack2` | `u16` |  |  |
-| 0x14 | `mWeaponBadStatusRate` | `f32` |  |  |
-| 0x18 | `mMgcAttackRate` | `f32` |  |  |
-| 0x1c | `mElement` | `f32` |  |  |
-| 0x20 | `mShrinkRate` | `f32` |  |  |
-| 0x24 | `mShrinkType2` | `u8` |  |  |
-| 0x25 | `mBlowType2` | `u8` |  |  |
-| 0x26 | `mClimbAttackFlag2` | `u8` |  |  |
-| 0x27 | `mSPReactionType2` | `u8` |  |  |
-| 0x28 | `mBlowRate` | `f32` |  |  |
-| 0x2c | `mDownRate` | `f32` |  |  |
-| 0x30 | `mShakesRate` | `f32` |  |  |
-| 0x34 | `mClimbBonusRate` | `f32` |  |  |
-| 0x38 | `mClimbBonusRateShrink` | `f32` |  |  |
-| 0x3c | `mClimbBonusRateBlow` | `f32` |  |  |
-| 0x40 | `mClimbBonusRateShake` | `f32` |  |  |
-| 0x44 | `mClimbBonusRateDown` | `f32` |  |  |
-| 0x48 | `mHpUp` | `f32` |  |  |
-| 0x4c | `mHpUpRate` | `f32` |  |  |
-| 0x50 | `mStaminaUp` | `f32` |  |  |
-| 0x54 | `mStaminaUpRate` | `f32` |  |  |
-| 0x58 | `mWindReactionLv2` | `u8` |  |  |
-| 0x59 | `mRangeType2` | `u8` |  |  |
-| 0x5a | `mGroundShrinkLv2` | `u8` |  |  |
-| 0x5b | `mHitStopFlag2` | `u8` |  |  |
-| 0x5c | `mWindReactionSpeedZ` | `f32` |  |  |
-| 0x60 | `mWindReactionAccelerateZ` | `f32` |  |  |
-| 0x64 | `mWindReactionSpeedY` | `f32` |  |  |
-| 0x68 | `mWindReactionGravityY` | `f32` |  |  |
-| 0x6c | `mWork2` | `u16` |  |  |
-| 0x6e | `mAttackID` | `u16` |  |  |
-| 0x70 | `mHitStopTime` | `f32` |  |  |
-| 0x74 | `mHitSlowRate` | `f32` |  |  |
-| 0x78 | `mDamageAngle` | `f32` |  |  |
-| 0x7c | `mDamageFlag` | `u32` |  |  |
-| 0x80 | `mGroundShrinkSpeedZ` | `f32` |  |  |
-| 0x84 | `mGroundShrinkAccelerateZ` | `f32` |  |  |
-| 0x88 | `mGroundShrinkSpeedY` | `f32` |  |  |
-| 0x8c | `mGroundShrinkGravityY` | `f32` |  |  |
-| 0x90 | `mAirShrinkLv2` | `u8` |  |  |
-| 0x91 | `mGroundBlowLv2` | `u8` |  |  |
-| 0x92 | `mAirBlowLv2` | `u8` |  |  |
-| 0x93 | `mCatchFlag2` | `u8` |  |  |
-| 0x94 | `mAirShrinkSpeedZ` | `f32` |  |  |
-| 0x98 | `mAirShrinkAccelerateZ` | `f32` |  |  |
-| 0x9c | `mAirShrinkSpeedY` | `f32` |  |  |
-| 0xa0 | `mAirShrinkGravityY` | `f32` |  |  |
-| 0xa4 | `mGroundBlowSpeedZ` | `f32` |  |  |
-| 0xa8 | `mGroundBlowAccelerateZ` | `f32` |  |  |
-| 0xac | `mGroundBlowSpeedY` | `f32` |  |  |
-| 0xb0 | `mGroundBlowGravityY` | `f32` |  |  |
-| 0xb4 | `mAirBlowSpeedZ` | `f32` |  |  |
-| 0xb8 | `mAirBlowAccelerateZ` | `f32` |  |  |
-| 0xbc | `mAirBlowSpeedY` | `f32` |  |  |
-| 0xc0 | `mAirBlowGravityY` | `f32` |  |  |
-| 0xc4 | `mBadOcdUID_1` | `u32` |  |  |
-| 0xc8 | `mBadOcdUID_2` | `u32` |  |  |
-| 0xcc | `mBadOcdUID_3` | `u32` |  |  |
-| 0xd0 | `mBadOcdUID_4` | `u32` |  |  |
-| 0xd4 | `mBadOcdUID_5` | `u32` |  |  |
-| 0xd8 | `mGoodStatusFlag` | `u32` |  |  |
-| 0xdc | `mOcdEndurance_2` | `u16` |  |  |
-| 0xde | `mOcdEndurance_1` | `u16` |  |  |
-| 0xe0 | `mOcdEndurance_3` | `u16` |  |  |
-| 0xe2 | `mOcdEndurance_4` | `u16` |  |  |
-| 0xe4 | `mOcdEndurance_5` | `u16` |  |  |
-| 0xe6 | `mGuardDefence2` | `u16` |  |  |
-| 0xe8 | `mGuardFlag2` | `u8` |  |  |
-| 0xe9 | `mGuardAttackerReaction2` | `u8` |  |  |
-| 0xea | `mMultiHitResetTime2` | `u16` |  |  |
-| 0xec | `mGuardAngle` | `u32` |  |  |
-| 0xf0 | `mGuardActionRate` | `f32` |  |  |
-| 0xf4 | `mHitCollisionFlag2` | `u16` |  |  |
-| 0xf6 | `mEffectFlag2` | `u16` |  |  |
-| 0xf8 | `mEffectType2` | `u8` |  |  |
-| 0xf9 | `mEffectAngle2` | `u8` |  |  |
-| 0xfa | `mSeType2` | `u8` |  |  |
-| 0xfb | `mSeSize2` | `u8` |  |  |
-| 0xfc | `mWepCategory2` | `u8` |  |  |
-| 0xfd | `mCatchType` | `u8` |  |  |
-| 0xfe | `mSeFlag2` | `u16` |  |  |
-| 0x100 | `mFlag3` | `u64` |  |  |
-| 0x108 | `mCorePointDispTime2` | `u16` |  |  |
-| 0x10a | `mDamageMin2` | `u16` |  |  |
-| 0x10c | `mAbilityAttackFlag` | `u32` |  |  |
-| 0x110 | `mBadStatusFlag2` | `u64` |  |  |
-| 0x118 | `mFreeBit` | `u8` |  |  |
-| 0x119 | `mIsPhysAttackOnly` | `bool` |  |  |
-| 0x11a | `mMultiHit` | `bool` |  |  |
-| 0x11c | `mFlag2` | `u32` |  |  |
+| 0x8 | `mIndex` | `u16` |  | The attack's number within its file, which a hit node names (`cHitNode::getAttackParamFromAttackNo`) *(inferred: the reader's name)*; 0 to 184, and 0 in 15,956 of the 19,892 records. |
+| 0xa | `mPhysAttack2` | `u16` |  | A fixed physical attack power; non-zero in 11 records (100 to 190) *(inferred from the name)*. |
+| 0xc | `mPhysAttackRate` | `f32` |  | The physical attack's multiplier on the attacker's strength; 0 to 129, most 0, 1, 0.8 or 1.5 *(inferred from the name and its partner `mMgcAttackRate`)*. |
+| 0x10 | `mAttackType2` | `u8` |  | The attack's type, 0 to 3; it indexes the four-slot physical arrays of the struck region (`cChildRegionStatusParam::mAttackTolerance[4]`) *(inferred: the range matches the arrays)*. |
+| 0x11 | `mElementType2` | `u8` |  | The attack's element, `nDDOGame::ELEMENT_TYPE`: 1 none (18,177 records), 2 fire, 3 ice, 4 thunder, 5 holy, 6 dark, 0 invalid. |
+| 0x12 | `mMgcAttack2` | `u16` |  | A fixed magic attack power; non-zero in 22 records *(inferred from the name)*. |
+| 0x14 | `mWeaponBadStatusRate` | `f32` |  | The multiplier on the weapon's status-condition power *(inferred from the name)*; 0 to 22.4. |
+| 0x18 | `mMgcAttackRate` | `f32` |  | The magic attack's multiplier on the attacker's magick; 0 to 100 *(inferred from the name)*. |
+| 0x1c | `mElement` | `f32` |  | The element's own power; 0 to 1000, non-zero in 1,347 records *(inferred from the name)*. |
+| 0x20 | `mShrinkRate` | `f32` |  | The stagger (shrink) power's multiplier: `cBlowShrinkDmInfo::calcBaseShrinkAttack` returns `mShrinkRate × (power + shrink weapon value)`, plus the pawn bonus when positive. |
+| 0x24 | `mShrinkType2` | `u8` |  | The stagger kind, 0 to 2 *(inferred: the name; 0 none, then `SHRINK_BLOW_TYPE_SHRINK_S` and `_L`?)*. |
+| 0x25 | `mBlowType2` | `u8` |  | The knock-back kind, 0 to 4 *(inferred: the name, beside `SHRINK_BLOW_TYPE`'s blow, launch, slam and collapse)*. |
+| 0x26 | `mClimbAttackFlag2` | `u8` |  | Bit 0: the attack earns the climbing bonus. `cpHpDamageCtrl::makeDamageAdj` tests it, and on a region with `mIsClimbBonus` adds the five `mClimbBonusRate*` values. |
+| 0x27 | `mSPReactionType2` | `u8` |  | A special reaction the hit causes, 0 to 2 *(inferred from the name)*. |
+| 0x28 | `mBlowRate` | `f32` |  | The knock-back power's multiplier: `calcBaseBlowAttack` returns `mBlowRate × (power + blow weapon value)`, plus the pawn bonus when positive. |
+| 0x2c | `mDownRate` | `f32` |  | The knock-down power's multiplier *(inferred: the name, as `mShrinkRate` and `mBlowRate`)*. |
+| 0x30 | `mShakesRate` | `f32` |  | The power to shake off a clinging unit *(inferred from the name)*. |
+| 0x34 | `mClimbBonusRate` | `f32` |  | The HP damage adjustment added on a climbing hit (`HP_DAMAGE_ATTACK_ADJ_STATUS`, `makeDamageAdj`); 0, 0.3, 1 or 2. |
+| 0x38 | `mClimbBonusRateShrink` | `f32` |  | Added to the status shrink attack adjustment on a climbing hit (`makeDamageAdj`). |
+| 0x3c | `mClimbBonusRateBlow` | `f32` |  | Added to the status blow attack adjustment on a climbing hit (`makeDamageAdj`). |
+| 0x40 | `mClimbBonusRateShake` | `f32` |  | Added to the status shake attack adjustment on a climbing hit (`makeDamageAdj`). |
+| 0x44 | `mClimbBonusRateDown` | `f32` |  | Added to the status down attack adjustment on a climbing hit (`makeDamageAdj`). |
+| 0x48 | `mHpUp` | `f32` |  | HP the hit restores, a fixed amount; non-zero in 110 records (up to 525) *(inferred from the name)*. |
+| 0x4c | `mHpUpRate` | `f32` |  | HP the hit restores, a fraction of the maximum (0 to 1) *(inferred from the name)*. |
+| 0x50 | `mStaminaUp` | `f32` |  | Stamina the hit restores, a fixed amount *(inferred from the name)*. |
+| 0x54 | `mStaminaUpRate` | `f32` |  | Stamina the hit restores, a fraction (0.05 in 20 records) *(inferred from the name)*. |
+| 0x58 | `mWindReactionLv2` | `u8` |  | The strength of the wind reaction, 0 to 3 *(inferred from the name)*. |
+| 0x59 | `mRangeType2` | `u8` |  | Whether the attack is near or far, 0 to 2 *(inferred from the name)*. |
+| 0x5a | `mGroundShrinkLv2` | `u8` |  | The stagger level on a standing target, 0 to 5 *(inferred from the name)*. |
+| 0x5b | `mHitStopFlag2` | `u8` |  | Which hit stop applies, 0 to 3 *(inferred from the name)*. |
+| 0x5c | `mWindReactionSpeedZ` | `f32` |  | The wind reaction's forward speed; 0 in every record *(inferred from the name)*. |
+| 0x60 | `mWindReactionAccelerateZ` | `f32` |  | The wind reaction's forward acceleration; 0 in every record. |
+| 0x64 | `mWindReactionSpeedY` | `f32` |  | The wind reaction's upward speed; 0 in every record. |
+| 0x68 | `mWindReactionGravityY` | `f32` |  | The wind reaction's gravity; 0 in every record. |
+| 0x6c | `mWork2` | `u16` |  | A free work value, 0 to 146 *(inferred from the name)*. |
+| 0x6e | `mAttackID` | `u16` |  | An attack id, 0 to 71, that other code tests for a particular attack *(inferred from the name)*. |
+| 0x70 | `mHitStopTime` | `f32` |  | How long the hit stop freezes both units, in frames *(inferred: the name; 0 to 23)*. |
+| 0x74 | `mHitSlowRate` | `f32` |  | The speed during hit slow, a fraction (0 to 1) *(inferred from the name)*. |
+| 0x78 | `mDamageAngle` | `f32` |  | The direction the hit pushes, in degrees (-180 to 180) *(inferred from the name and range)*. |
+| 0x7c | `mDamageFlag` | `u32` |  | Damage bit flags, 0 to 8 *(inferred from the name)*. |
+| 0x80 | `mGroundShrinkSpeedZ` | `f32` |  | A standing target's stagger: its forward speed *(inferred from the name)*. |
+| 0x84 | `mGroundShrinkAccelerateZ` | `f32` |  | A standing target's stagger: its forward acceleration (≤ 0, a deceleration). |
+| 0x88 | `mGroundShrinkSpeedY` | `f32` |  | A standing target's stagger: its upward speed. |
+| 0x8c | `mGroundShrinkGravityY` | `f32` |  | A standing target's stagger: its gravity (≤ 0). |
+| 0x90 | `mAirShrinkLv2` | `u8` |  | The stagger level on an airborne target, 0 to 5 *(inferred from the name)*. |
+| 0x91 | `mGroundBlowLv2` | `u8` |  | The knock-back level on a standing target, 0 to 5 *(inferred from the name)*. |
+| 0x92 | `mAirBlowLv2` | `u8` |  | The knock-back level on an airborne target, 0 to 5 *(inferred from the name)*. |
+| 0x93 | `mCatchFlag2` | `u8` |  | Bit 0: the hit lands on a caught unit with the caught-damage rate; `makeDamageAdj` then adds `sObjCollision::getCaughtDamageRate(catch type)` ([rCaughtDamageRateTbl](../../resource-classes/game-data-tables/rCaughtDamageRateTbl.md)). |
+| 0x94 | `mAirShrinkSpeedZ` | `f32` |  | An airborne target's stagger: its forward speed *(inferred from the name)*. |
+| 0x98 | `mAirShrinkAccelerateZ` | `f32` |  | An airborne target's stagger: its forward acceleration. |
+| 0x9c | `mAirShrinkSpeedY` | `f32` |  | An airborne target's stagger: its upward speed. |
+| 0xa0 | `mAirShrinkGravityY` | `f32` |  | An airborne target's stagger: its gravity (≤ 0). |
+| 0xa4 | `mGroundBlowSpeedZ` | `f32` |  | A standing target's knock-back: its forward speed *(inferred from the name)*. |
+| 0xa8 | `mGroundBlowAccelerateZ` | `f32` |  | A standing target's knock-back: its forward acceleration. |
+| 0xac | `mGroundBlowSpeedY` | `f32` |  | A standing target's knock-back: its upward speed. |
+| 0xb0 | `mGroundBlowGravityY` | `f32` |  | A standing target's knock-back: its gravity (≤ 0). |
+| 0xb4 | `mAirBlowSpeedZ` | `f32` |  | An airborne target's knock-back: its forward speed *(inferred from the name)*. |
+| 0xb8 | `mAirBlowAccelerateZ` | `f32` |  | An airborne target's knock-back: its forward acceleration. |
+| 0xbc | `mAirBlowSpeedY` | `f32` |  | An airborne target's knock-back: its upward speed. |
+| 0xc0 | `mAirBlowGravityY` | `f32` |  | An airborne target's knock-back: its gravity (≤ 0). |
+| 0xc4 | `mBadOcdUID_1` | `u32` |  | The first status condition the hit carries, `nOcdMsg` `OCD_BAD_*` (4097 poison to 4127 item seal; 0 none): over all files 4100 `OCD_BAD_FAINT` (633), 4098 `_SLOW`, 4123 `_EROSION_LV1`, 4099 `_SLEEP` *(the enum: the values fall in its range)*. |
+| 0xc8 | `mBadOcdUID_2` | `u32` |  | The second condition, as `mBadOcdUID_1`: 4119 to 4123 (the stat-down conditions and erosion). |
+| 0xcc | `mBadOcdUID_3` | `u32` |  | The third condition: 4120 `OCD_BAD_MGC_ATK` in 20 records. |
+| 0xd0 | `mBadOcdUID_4` | `u32` |  | The fourth condition: 4121 `OCD_BAD_MGC_DEF` in 20 records. |
+| 0xd4 | `mBadOcdUID_5` | `u32` |  | The fifth condition; 0 in every record. |
+| 0xd8 | `mGoodStatusFlag` | `u32` |  | Beneficial conditions the hit grants, bit flags; 0 in every record *(inferred from the name)*. |
+| 0xdc | `mOcdEndurance_2` | `u16` |  | The power the second condition adds toward its endurance *(inferred: [combat](../../../explanation/features/combat.md#how-a-hit-resolves) step 4)*. |
+| 0xde | `mOcdEndurance_1` | `u16` |  | The power the first condition adds toward its endurance, 0 to 7000 *(inferred as `mOcdEndurance_2`)*. |
+| 0xe0 | `mOcdEndurance_3` | `u16` |  | The power of the third condition (600 in 20 records). |
+| 0xe2 | `mOcdEndurance_4` | `u16` |  | The power of the fourth condition (600 in 20 records). |
+| 0xe4 | `mOcdEndurance_5` | `u16` |  | The power of the fifth condition; 0 in every record. |
+| 0xe6 | `mGuardDefence2` | `u16` |  | The defence a guard against this attack gets; 0 in every record *(inferred from the name)*. |
+| 0xe8 | `mGuardFlag2` | `u8` |  | How a guard can take the attack, 0 or 2 *(inferred from the name)*. |
+| 0xe9 | `mGuardAttackerReaction2` | `u8` |  | The attacker's reaction when guarded, 0 or 2 *(inferred from the name)*. |
+| 0xea | `mMultiHitResetTime2` | `u16` |  | How long before a multi-hit attack can hit the same target again, in frames *(inferred: the name, beside `mMultiHit`)*. |
+| 0xec | `mGuardAngle` | `u32` |  | `nObjCollision::GUARD_ANGLE_TYPE`: 0 normal (guardable from the front), 1 all range, 2 cannot be guarded *(the enum: its three values match the range)*. |
+| 0xf0 | `mGuardActionRate` | `f32` |  | The multiplier on the guard's action when it blocks; 0 to 2 *(inferred from the name)*. |
+| 0xf4 | `mHitCollisionFlag2` | `u16` |  | Collision flags of the hit, 0, 2, 16 or 32 *(inferred from the name)*. |
+| 0xf6 | `mEffectFlag2` | `u16` |  | Hit-effect flags, 0 to 7 *(inferred from the name)*. |
+| 0xf8 | `mEffectType2` | `u8` |  | The hit effect's kind, 0 to 3 *(inferred from the name)*. |
+| 0xf9 | `mEffectAngle2` | `u8` |  | The hit effect's direction, 0 to 9 *(inferred from the name)*. |
+| 0xfa | `mSeType2` | `u8` |  | The hit sound's kind, 0 to 2 *(inferred from the name)*. |
+| 0xfb | `mSeSize2` | `u8` |  | The hit sound's size, 0 to 4 *(inferred from the name)*. |
+| 0xfc | `mWepCategory2` | `u8` |  | The weapon category of the attack, 0 to 2 *(inferred from the name)*. |
+| 0xfd | `mCatchType` | `u8` |  | The catch the attack starts, `nCatch::CATCH_TYPE`: 0 none (19,822), 10 `BIND_ANCHOR`, 17 `JOB03_CS14`, 18 `02_00_BOSS`, 8 `ORC`, 7 `HARPY` *(the enum: the field's name and range)*. |
+| 0xfe | `mSeFlag2` | `u16` |  | Hit-sound flags, 0 to 3 *(inferred from the name)*. |
+| 0x100 | `mFlag3` | `u64` |  | 64 bit flags of the attack (values up to 2^28) *(inferred from the name)*. |
+| 0x108 | `mCorePointDispTime2` | `u16` |  | How long the struck core point shows, in frames; 450 in 8,786 records *(inferred from the name)*. |
+| 0x10a | `mDamageMin2` | `u16` |  | The attack's damage floor: the final damage is at least this ([combat](../../../explanation/features/combat.md#how-a-hit-resolves) step 2); 0 in every record. |
+| 0x10c | `mAbilityAttackFlag` | `u32` |  | The ability category the attack counts as, one bit set (2 to 8192) *(inferred from the name and values)*. |
+| 0x110 | `mBadStatusFlag2` | `u64` |  | 64 bit flags of conditions; 1024 in 10 records *(inferred from the name)*. |
+| 0x118 | `mFreeBit` | `u8` |  | Spare bits, 0 to 12 *(inferred from the name)*. |
+| 0x119 | `mIsPhysAttackOnly` | `bool` |  | The hit deals only physical damage (true in 3,440 records) *(inferred from the name)*. |
+| 0x11a | `mMultiHit` | `bool` |  | The attack can hit a target more than once (true in 1,451 records) *(inferred from the name)*. |
+| 0x11c | `mFlag2` | `u32` |  | More flags; 0 in every record *(inferred from the name)*. |
 
 ## Where the code reads it
 

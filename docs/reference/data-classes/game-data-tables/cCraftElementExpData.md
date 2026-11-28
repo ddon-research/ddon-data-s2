@@ -14,8 +14,8 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mExp` | `u64` |  |  |
-| 0x10 | `mPrice` | `u32` |  |  |
+| 0x8 | `mExp` | `u64` |  | The experience of the next rank; row `rank` of the file (`sCraftManager::getPawnCraftNextExp(res, rank)` reads it at offset 8). `craft_exp` is the pawns' craft rank (to 186,457), `craft_element_exp` and `craft_color_exp` the crest and colour ranks *(the files: their names and readers `getCraftElementExpData`, `getCraftColorExpData`)*. |
+| 0x10 | `mPrice` | `u32` |  | The price at that rank, in gold *(inferred from the name)*: 100 to 30,000 in the crest and colour files, 0 or 1 in `craft_exp`. |
 
 ## Enums
 
@@ -23,7 +23,7 @@
 
 | Enumerator | Value | Meaning |
 | --- | --- | --- |
-| `DATA_VERSION` | 1 |  |
+| `DATA_VERSION` | 1 | The file version: `load` fails unless the `u32` at offset 0 equals it (`getDataVersion()`, [rTbl2](../../formats/rtbl2.md)). |
 
 ## Where the code reads it
 

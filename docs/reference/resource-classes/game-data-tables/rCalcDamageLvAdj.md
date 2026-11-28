@@ -55,6 +55,8 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`. Its 
 
 ## Data model
 
+An `rCalcDamageLvAdj` (`calcDamageAdjLv.cdl`) holds six bands of level difference between attacker and defender (up to -999, -20, -6, 6, 20, 999), each with six multipliers, one per `nObjCollision::LV_ADJ_TYPE`: damage, stagger, knock-back, condition, knock-down and stamina damage. `sObjCollision::getLvAdjData(attacker, defender)` picks the band.
+
 <!-- data-model:generated begin -->
 The classes `rCalcDamageLvAdj` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -68,8 +70,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cCalcDamageLvAdj`](../../data-classes/game-data-tables/cCalcDamageLvAdj.md) |  | `MtObject` | 2 |
-| `rCalcDamageLvAdj::MyDTI` |  | `MtDTI` | 0 |
+| [`cCalcDamageLvAdj`](../../data-classes/game-data-tables/cCalcDamageLvAdj.md) | A band of level difference and the six multipliers it applies. | `MtObject` | 2 |
+| `rCalcDamageLvAdj::MyDTI` | The class's run-time type record (`MtDTI`); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rCalcDamageLvAdj`
 

@@ -52,6 +52,8 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`. The 
 
 ## Data model
 
+An `rCustimShlLimit` (`shl_limit.csl`) limits the shells (the game's projectiles and spell objects, `uShlBase`) a custom skill may keep alive: two rows, limits 4 and 12, read by `sShlManager::progCustomLimit` (a stub) *(inferred from the names)*.
+
 <!-- data-model:generated begin -->
 The classes `rCustimShlLimit` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -65,8 +67,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cCustomShlLimit`](../../data-classes/game-data-tables/cCustomShlLimit.md) |  | `MtObject` | 4 |
-| `rCustimShlLimit::MyDTI` |  | `MtDTI` | 0 |
+| [`cCustomShlLimit`](../../data-classes/game-data-tables/cCustomShlLimit.md) | How many shells of a kind may live at once, and what happens past the limit. | `MtObject` | 4 |
+| `rCustimShlLimit::MyDTI` | The class's run-time type record (`MtDTI`); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rCustimShlLimit`
 

@@ -50,6 +50,8 @@ ddon-extractor's JSON agrees on all 10 values compared.
 
 ## Data model
 
+An `rEquipPreset` (`.equip_preset`, 21 files: `job01` to `job09`, `coordinate01` to `04`) is an outfit for the character editor's preview: ten item ids, one per slot (`job01` the Fighter's "Benefit Sword", "Benefit Shield", "Benefit Helm" ...). [Character edit palettes](../../../explanation/resources/character-edit-palettes.md).
+
 <!-- data-model:generated begin -->
 The classes `rEquipPreset` holds its data in, from the DWARF layout records: 2 types with 1 field, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -63,8 +65,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cEquipPreset`](../../data-classes/game-data-tables/cEquipPreset.md) |  | `MtObject` | 1 |
-| `rEquipPreset::MyDTI` |  | `MtDTI` | 0 |
+| [`cEquipPreset`](../../data-classes/game-data-tables/cEquipPreset.md) | One equipment slot of a preset outfit. | `MtObject` | 1 |
+| `rEquipPreset::MyDTI` | The class's run-time type record (`MtDTI`); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rEquipPreset`
 

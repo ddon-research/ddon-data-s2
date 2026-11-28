@@ -54,6 +54,8 @@ ddon-extractor's JSON agrees on all 11 values compared.
 
 ## Data model
 
+An `rCaughtDamageRateTbl` (`caughtdamageratetbl.cdrt`) holds 11 damage multipliers that a hit with `cAttackParam::mCatchFlag2` adds on a caught unit (`cpHpDamageCtrl::makeDamageAdj`); the reference table chooses the row per catch type.
+
 <!-- data-model:generated begin -->
 The classes `rCaughtDamageRateTbl` holds its data in, from the DWARF layout records: 2 types with 1 field, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -67,8 +69,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cCaughtDamageRate`](../../data-classes/game-data-tables/cCaughtDamageRate.md) |  | `MtObject` | 1 |
-| `rCaughtDamageRateTbl::MyDTI` |  | `MtDTI` | 0 |
+| [`cCaughtDamageRate`](../../data-classes/game-data-tables/cCaughtDamageRate.md) | One damage multiplier for caught units. | `MtObject` | 1 |
+| `rCaughtDamageRateTbl::MyDTI` | The class's run-time type record (`MtDTI`); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rCaughtDamageRateTbl`
 

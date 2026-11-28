@@ -14,10 +14,10 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mParentJntNo` | `s32` |  |  |
-| 0xc | `mKeepSphereRad` | `f32` |  |  |
-| 0x10 | `mSafeJntNo` | `s32` |  |  |
-| 0x20 | `mOffset` | `MtVector3` | 16 |  |
+| 0x8 | `mParentJntNo` | `s32` |  | The joint the safe sphere follows *(inferred from the name)*. |
+| 0xc | `mKeepSphereRad` | `f32` |  | The sphere's radius, 50 to 400 *(inferred from the name)*. |
+| 0x10 | `mSafeJntNo` | `s32` |  | A second joint; 0 in every record *(inferred from the name)*. |
+| 0x20 | `mOffset` | `MtVector3` | 16 | The sphere's offset from the joint *(inferred from the name)*. |
 
 ## Where the code reads it
 

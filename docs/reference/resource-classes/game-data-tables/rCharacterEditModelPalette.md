@@ -57,6 +57,8 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Data model
 
+An `rCharacterEditModelPalette` lists the hair and beard models the editor offers: `pl_hair`, `pl_beard` for players and `npc_hair`, `npc_beard`, `npc_one_*` for NPCs, 268 entries (76 player hair styles, 25 player beards). Each is a number, a model path and whether the random button may pick it.
+
 <!-- data-model:generated begin -->
 The classes `rCharacterEditModelPalette` holds its data in, from the DWARF layout records: 3 types with 6 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -70,8 +72,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cCharacterEditModelPalette`](../../data-classes/game-data-tables/cCharacterEditModelPalette.md) |  | `cCharacterEditPaletteBase` | 3 |
-| `rCharacterEditModelPalette::MyDTI` |  | `MtDTI` | 0 |
+| [`cCharacterEditModelPalette`](../../data-classes/game-data-tables/cCharacterEditModelPalette.md) | One hair or beard model the editor offers. | `cCharacterEditPaletteBase` | 3 |
+| `rCharacterEditModelPalette::MyDTI` | The class's run-time type record (`MtDTI`); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rCharacterEditModelPalette`
 

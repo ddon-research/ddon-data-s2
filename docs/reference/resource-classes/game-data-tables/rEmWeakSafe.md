@@ -55,6 +55,8 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Data model
 
+An `rEmWeakSafe` (`.wallmaria`, 127 files) places a sphere on an enemy's joint (a radius of 50 to 400 and an offset) *(inferred from the names; no reader beyond the load)*.
+
 <!-- data-model:generated begin -->
 The classes `rEmWeakSafe` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -68,8 +70,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cEmWeakSafe`](../../data-classes/game-data-tables/cEmWeakSafe.md) |  | `MtObject` | 4 |
-| `rEmWeakSafe::MyDTI` |  | `MtDTI` | 0 |
+| [`cEmWeakSafe`](../../data-classes/game-data-tables/cEmWeakSafe.md) | A safe sphere on an enemy's joint. | `MtObject` | 4 |
+| `rEmWeakSafe::MyDTI` | The class's run-time type record (`MtDTI`); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rEmWeakSafe`
 

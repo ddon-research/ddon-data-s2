@@ -58,6 +58,8 @@ ddon-extractor's JSON agrees on all 1,224 values compared.
 
 ## Data model
 
+An `rEmDamageDirInfo` (`emDamageDirInfo.edv`, two copies) holds, per enemy body class (`nEnemy::EM_CLASS_TYPE`: two-legged, four-legged, flying, floating, human, ...) and per reaction (`SHRINK_BLOW_TYPE`, ground and air), how the reaction's direction is judged and whether its speed and acceleration scale with the unit's weight ([rDmVecWeightParam](rDmVecWeightParam.md)). `sObjCollision::getEmDamageDirBlowInfo`, `getEmDamageDirShrinkInfo` and `getEmDamageDirStormInfo` read it.
+
 <!-- data-model:generated begin -->
 The classes `rEmDamageDirInfo` holds its data in, from the DWARF layout records: 2 types with 8 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -71,8 +73,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cEmDamageDirInfo`](../../data-classes/game-data-tables/cEmDamageDirInfo.md) |  | `MtObject` | 8 |
-| `rEmDamageDirInfo::MyDTI` |  | `MtDTI` | 0 |
+| [`cEmDamageDirInfo`](../../data-classes/game-data-tables/cEmDamageDirInfo.md) | For one body class and reaction, how the direction is judged and which motion terms scale with weight. | `MtObject` | 8 |
+| `rEmDamageDirInfo::MyDTI` | The class's run-time type record (`MtDTI`); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rEmDamageDirInfo`
 

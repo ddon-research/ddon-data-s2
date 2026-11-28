@@ -14,9 +14,9 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x14 | `mPresetTagID` | `u32` |  |  |
-| 0x18 | `mPresetOption` | `u32` |  |  |
-| 0x1c | `mIconID` | `u32` |  |  |
+| 0x14 | `mPresetTagID` | `u32` |  | The preset's tag, a 32-bit hash *(inferred: the values are spread over 0 to 4.28e9)*. |
+| 0x18 | `mPresetOption` | `u32` |  | The preset's option, 0 to 2 *(inferred from the name)*. |
+| 0x1c | `mIconID` | `u32` |  | The preset's icon, 1 to 5 *(inferred from the name)*. |
 
 ## Where the code reads it
 

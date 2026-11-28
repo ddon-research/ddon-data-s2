@@ -14,10 +14,10 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mIdx` | `u32` |  |  |
-| 0xc | `mShellNo` | `u32` |  |  |
-| 0x10 | `mSyncFlagMax32` | `u32` |  |  |
-| 0x14 | `mDieIsNoCall` | `bool` |  |  |
+| 0x8 | `mIdx` | `u32` |  | The entry's number: `cpEnemyLocalShel::playResTableIdx(idx)` plays every row with it. |
+| 0xc | `mShellNo` | `u32` |  | The shell (projectile) to fire; 22 in the one record *(inferred from the name)*. |
+| 0x10 | `mSyncFlagMax32` | `u32` |  | Network sync flags *(inferred from the name)*; 0. |
+| 0x14 | `mDieIsNoCall` | `bool` |  | The shell is not fired once the enemy is dead *(inferred from the name)*. |
 
 ## Where the code reads it
 

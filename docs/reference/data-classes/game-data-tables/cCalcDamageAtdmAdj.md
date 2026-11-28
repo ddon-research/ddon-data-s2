@@ -14,8 +14,8 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mAtdmRate` | `f32` |  |  |
-| 0xc | `mDamageAdj` | `f32` |  |  |
+| 0x8 | `mAtdmRate` | `f32` |  | The key: the attack-to-defence balance, -200 to 200 in steps of 1 (401 rows per file) *(inferred: "atdm" = attack/defence, from the names)*. |
+| 0xc | `mDamageAdj` | `f32` |  | The damage multiplier at that balance, 0.16 at -200 to 6.19 at 200 *(the curve: the file's values)*. The `Em` file holds the curve for enemies *(inferred from the file name)*. |
 
 ## Enums
 
@@ -23,7 +23,7 @@
 
 | Enumerator | Value | Meaning |
 | --- | --- | --- |
-| `DATA_VERSION` | 1 |  |
+| `DATA_VERSION` | 1 | The file version: `load` fails unless the `u32` at offset 0 equals it (`getDataVersion()`, [rTbl2](../../formats/rtbl2.md)). |
 
 ## Where the code reads it
 

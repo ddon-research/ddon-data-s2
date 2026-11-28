@@ -53,6 +53,8 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Data model
 
+An `rEmScaleTable` (`.esl`, 95 files) lists joint scale changes of an enemy: which joint, over how many frames, to which scale *(inferred from the names)*.
+
 <!-- data-model:generated begin -->
 The classes `rEmScaleTable` holds its data in, from the DWARF layout records: 2 types with 3 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -66,8 +68,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cEmScaleTable`](../../data-classes/game-data-tables/cEmScaleTable.md) |  | `MtObject` | 3 |
-| `rEmScaleTable::MyDTI` |  | `MtDTI` | 0 |
+| [`cEmScaleTable`](../../data-classes/game-data-tables/cEmScaleTable.md) | One joint scale change of an enemy. | `MtObject` | 3 |
+| `rEmScaleTable::MyDTI` | The class's run-time type record (`MtDTI`); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rEmScaleTable`
 

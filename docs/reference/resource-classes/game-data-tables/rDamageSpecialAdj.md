@@ -49,6 +49,8 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Data model
 
+An `rDamageSpecialAdj` (`damageSpAdj.damage_spAdj`) holds one damage multiplier per `nObjCollision::DAMAGE_SPECIAL_ADJ`: 1 for `NONE` and 0.5 for `VER2` (`sObjCollision::getDamageSpecialAdj`).
+
 <!-- data-model:generated begin -->
 The classes `rDamageSpecialAdj` holds its data in, from the DWARF layout records: 2 types with 1 field, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -62,8 +64,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cDamageSpecialAdj`](../../data-classes/game-data-tables/cDamageSpecialAdj.md) |  | `MtObject` | 1 |
-| `rDamageSpecialAdj::MyDTI` |  | `MtDTI` | 0 |
+| [`cDamageSpecialAdj`](../../data-classes/game-data-tables/cDamageSpecialAdj.md) | A damage multiplier for one special adjustment kind. | `MtObject` | 1 |
+| `rDamageSpecialAdj::MyDTI` | The class's run-time type record (`MtDTI`); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rDamageSpecialAdj`
 

@@ -14,9 +14,9 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x14 | `mUID` | `u32` |  |  |
-| 0x18 | `mPath` | `cResPath<rModel>` | 8 |  |
-| 0x20 | `mRandom` | `u32` |  |  |
+| 0x14 | `mUID` | `u32` |  | The entry's id within its palette, 0 to 2023 (the hair or beard number) *(inferred from the name)*. |
+| 0x18 | `mPath` | `cResPath<rModel>` | 8 | The model of the hair or beard, a [rModel](../../resource-classes/model-and-mesh/rModel.md) path. |
+| 0x20 | `mRandom` | `u32` |  | Whether the random button may pick it, 0 to 3 *(inferred from the name)*. |
 
 ## Where the code reads it
 

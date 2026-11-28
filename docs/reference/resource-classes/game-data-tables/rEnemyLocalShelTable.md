@@ -54,6 +54,8 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Data model
 
+An `rEnemyLocalShelTable` (`em011150.esh`, one file) lists shells an enemy fires by entry number (`cpEnemyLocalShel::playResTableIdx`): shell 22, not when dead.
+
 <!-- data-model:generated begin -->
 The classes `rEnemyLocalShelTable` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -67,8 +69,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cEnemyLocalShelTable`](../../data-classes/game-data-tables/cEnemyLocalShelTable.md) |  | `MtObject` | 4 |
-| `rEnemyLocalShelTable::MyDTI` |  | `MtDTI` | 0 |
+| [`cEnemyLocalShelTable`](../../data-classes/game-data-tables/cEnemyLocalShelTable.md) | One shell an enemy fires on its own. | `MtObject` | 4 |
+| `rEnemyLocalShelTable::MyDTI` | The class's run-time type record (`MtDTI`); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rEnemyLocalShelTable`
 

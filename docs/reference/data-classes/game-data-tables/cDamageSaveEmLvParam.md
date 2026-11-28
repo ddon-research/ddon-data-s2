@@ -14,10 +14,10 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mKeyLv` | `u32` |  |  |
-| 0xc | `mSaveParamA` | `f32` |  |  |
-| 0x10 | `mSaveParamB` | `f32` |  |  |
-| 0x14 | `mSaveParamC` | `f32` |  |  |
+| 0x8 | `mKeyLv` | `u32` |  | The enemy level from which the row applies: `sObjCollision::getDamageSaveEmLvParam(lv)` returns the first row whose `mKeyLv` ≤ lv; 61. |
+| 0xc | `mSaveParamA` | `f32` |  | The first term of the damage reduction high-level enemies get ([combat](../../../explanation/features/combat.md#how-a-hit-resolves): `damageEmLvAdj`); 210 *(inferred: the formula is in `calcFinalAttack`, not read here)*. |
+| 0x10 | `mSaveParamB` | `f32` |  | The second term; 3. |
+| 0x14 | `mSaveParamC` | `f32` |  | The third term; 30. |
 
 ## Enums
 
@@ -25,7 +25,7 @@
 
 | Enumerator | Value | Meaning |
 | --- | --- | --- |
-| `DATA_VERSION` | 2 |  |
+| `DATA_VERSION` | 2 | The file version: `load` fails unless the `u32` at offset 0 equals it (`getDataVersion()`, [rTbl2](../../formats/rtbl2.md)). |
 
 ## Where the code reads it
 

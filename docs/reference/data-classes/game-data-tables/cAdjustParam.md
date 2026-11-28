@@ -14,7 +14,7 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mParam` | `f32` |  |  |
+| 0x8 | `mParam` | `f32` |  | One tuning value; the file is a list of them and the code reads entry `i` by an enum: `sEnemyManager::getEmAdjustParam(nEnemy::EM_ADJUST_PARAM)`, `sGame::getBaseParam(index)`, `sPlayerManager::getWeightMax` (entry 23 of the human adjust file). Units differ per entry; -200 to 90,000 over the 98 files. |
 
 ## Where the code reads it
 

@@ -14,7 +14,7 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mDamageRate` | `f32` |  |  |
+| 0x8 | `mDamageRate` | `f32` |  | The damage multiplier on a caught unit, chosen through the reference table: `sObjCollision::getCaughtDamageRate(CATCH_TYPE)` holds a `cCaughtDamageRateReference* pRefData` and a `cCaughtDamageRate* pDmRate` (a stub: its DWARF locals). Row 2 is 1.1 (used by `CATCH_TYPE_HUMAN_BEARDOWN`), row 3 is 1.5 (`CATCH_TYPE_BIND_ANCHOR`), the other 9 rows 1. |
 
 ## Where the code reads it
 

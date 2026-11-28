@@ -3,7 +3,7 @@
 The ideas every subsystem shares: the object model, the run-time type registry, properties, allocators and the system singleton. They come from MT and XFramework and appear in almost every class of the game. For readers who know the [layers](index.md#5-building-blocks-level-1).
 
 !!! warning "Partial"
-    The classes and their members are DWARF declarations. The registry's core is partly reconstructed: `MtDTI::from(name, root)` has a body in the reconstruction bundle of 2026-11-28, while `MtDTI`'s constructor, which registers a type and gives it its id, is a stub. How the 32-bit id is computed is therefore *inferred*.
+    The classes and their members are DWARF declarations. The registry's core is partly reconstructed: `MtDTI::from(name, root)` has a body in the reconstruction bundle of 2026-11-28, while `MtDTI`'s constructor, which registers a type and gives it its id, is a stub. The id's formula below is the hash function's body checked against every resource class's id, not the constructor's call.
 
 ## MtObject
 
@@ -13,7 +13,20 @@ The ideas every subsystem shares: the object model, the run-time type registry, 
 
 Every `MtObject` class has a static `DTI` of a nested `MyDTI : MtDTI` class and returns it from `getDTI()`. An `MtDTI` (`MT/MtDTI.h`) records the class's name, its parent, child and sibling types (`mpParent`, `mpChild`, `mpNext`), its size (23 bits), an allocator index (6 bits), attributes (3 bits) and a 32-bit id (`mID`). `MyDTI::newInstance()` creates an object of the class; the definitions show the arguments, for example `sDDOMain::DTI("sDDOMain", &sMain::DTI, 0x57FB0, 0, 0)`.
 
-`MtDTI::from(u32 id)` and `from(name, root)` find a type. This is how files name classes: an archive entry, an XFS object and a serialized property all carry a DTI id, and the loader turns it into an object with `newInstance` ([Resource lifecycle](../resources/lifecycle.md)). The id is a hash of the class name *(inferred: `MtDTI.cpp` includes `MtCRC.h`, the definitions pass 0 for the id, and the resource census matches unknown archive type ids against hashes of class names)*.
+`MtDTI::from(u32 id)` and `from(name, root)` find a type. This is how files name classes: an archive entry, an XFS object and a serialized property all carry a DTI id, and the loader turns it into an object with `newInstance` ([Resource lifecycle](../resources/lifecycle.md)). The id is a hash of the class name.
+
+### The id: JAMCRC of the name
+
+`id = ~CRC32(name) & 0x7fffffff`: the CRC-32 of the class's name, without the final inversion, kept to 31 bits.
+
+| | |
+| --- | --- |
+| Algorithm | CRC-32 with the reflected polynomial 0xEDB88320, the one of zlib's `crc32`, table-driven; `MtCRC::getCRC` steps `crc = T[(crc ^ b) & 0xff] ^ (crc >> 8)` from the initial value it is passed and applies no final xor. That variant is known as JAMCRC, the bitwise inverse of zlib's result. |
+| Standard | the CRC-32 of ISO/IEC 3309 and ITU-T V.42 §8.1.1.6.2 |
+| What the client changes | the mask to 31 bits; a nested class hashes its qualified name (`rAcquirement::rAbilityData` → 0x67c828fe) |
+| Evidence | `MtCRC::getCRC` (0xd7e390, `MtCRC.cpp:9`); the formula gives the id of all 291 resource classes, with no exception |
+
+Files carry these ids, so a type id with no class in the ELF can still be named: the PC archives' 0x724df879 is `rSoundSourceMSADPCM` ([Sound](sound.md#files)) and 0x53dec7d3 is `rLinkageEnemy`.
 
 ## Properties
 

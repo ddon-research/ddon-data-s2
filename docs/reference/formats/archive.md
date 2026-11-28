@@ -3,7 +3,7 @@
 The layout `rArchive::load` reads (`XFramework/rArchive.h`, `rArchive.cpp`). All values are little-endian. What archives are for: [Wrapper formats](../../explanation/resources/wrappers.md#archives).
 
 !!! warning "Partial"
-    The struct layouts are DWARF facts. The reading order is from `rArchive::load` in the reconstruction bundle of 2026-11-28, a harness-verified body (it loads 18,918 of 18,918 PC archives) without a proof against the ELF's code. The cipher's internals are not described here: `MtCipher`'s members have the shape of Blowfish *(inferred)*, and the key comes from the host through `mpGetCipherKey`.
+    The struct layouts are DWARF facts. The reading order is from `rArchive::load` in the reconstruction bundle of 2026-11-28, a harness-verified body (it loads 18,918 of 18,918 PC archives) without a proof against the ELF's code. The cipher and the compression are named from the functions that run them (`MtCipher::decryptBF`, `rArchive::CipherStream::read`, `rArchive::DecompressStream::read`) and checked on the PC client's files with standard implementations; the key comes from the host through `mpGetCipherKey`.
 
 ## Header
 
@@ -40,11 +40,18 @@ An entry whose type id has no class fails an in-line load and is skipped by a de
 
 ## Data
 
-Each entry's stored bytes are a zlib stream (`DecompressStream`, zlib 1.2.8) that inflates to `orgsize` bytes: a complete resource file of the entry's type.
+Each entry's stored bytes are a zlib stream that inflates to `orgsize` bytes: a complete resource file of the entry's type.
 
-## Encryption (ARCC)
+## The algorithms
 
-In an ARCC archive, the records and the data are read through `rArchive::CipherStream`, an `MtCipher` keyed with a 56-byte `rArchive::CIPHER_KEY`. The archive asks for the key through the static callback `mpGetCipherKey`; with no callback, or one that returns false, the load is cancelled. The PC client's key is public; the reconstruction's host supplies it, and this page does not repeat it.
+An ARCC archive is read through two stream wrappers, the cipher first: `rArchive::load` wraps the file in a `CipherStream` for the entry records, and wraps each entry's bytes in a `CipherStream` and then a `DecompressStream`. A reader therefore decrypts, then inflates.
+
+| Step | Algorithm | Standard | What the client does differently | Evidence |
+| --- | --- | --- | --- | --- |
+| Encryption (ARCC only) | Blowfish, ECB mode: each 8-byte block on its own, no chaining and no IV | B. Schneier, *Description of a New Variable-Length Key, 64-Bit Block Cipher (Blowfish)*, Fast Software Encryption 1993; ECB as in NIST SP 800-38A §6.1 | Each block's two 32-bit halves are read as **little-endian** words, where the standard's block is big-endian: a standard library needs the bytes of each word swapped before and after. It covers the entry records **and** every entry's data. A tail under 8 bytes is decrypted from a whole block and cut. | `MtCipher::decryptBF` (0xd7c100, `MtCipher.cpp:842`), `rArchive::CipherStream::read` (0x11c0bc0, `rArchive.cpp:752`); a standard ECB Blowfish with the word swap decrypts all 16,923 entry tables of the PC client |
+| Compression | zlib: a 2-byte zlib header, deflate blocks, an Adler-32 trailer | RFC 1950 §2.2 (the zlib format), RFC 1951 §3.2 (deflate) | Nothing known. `inflate(&z, Z_NO_FLUSH)` runs over 128 KiB input buffers (`MAX_INBUF = 131072`) until `orgsize` bytes are out; zlib is version 1.2.8 (`ZLIB/1.2.8/`). | `rArchive::DecompressStream::read` (0x11c07a0, `rArchive.cpp:630`), its `z_stream` at 0x58; entries of every type id inflate with zlib's default window |
+
+`CIPHER_KEY` is a `u8 key[56]`, Blowfish's longest key (448 bits). The archive asks for it through the static callback `mpGetCipherKey`; with no callback, or one that returns false, the load is cancelled. The ELF holds no key. The PC client's key is public; the reconstruction's host supplies it from the reconstructor's harness (`crates/reconstructor-harness/cpp/fixtures.cpp`), and this page does not repeat it.
 
 ## ARCS
 

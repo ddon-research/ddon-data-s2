@@ -58,6 +58,15 @@ After the database come the objects, read by `readClass`. Each starts with a `u3
 
 For an instance, the reader creates the object from the type's DTI (or uses the object the caller passed, when it is of that kind), reads a size of pointer width (8 bytes on the PS4), then one value per property record in order. The first object is the root.
 
+## The algorithm
+
+XFS follows no outside standard: it is MT's reflection format, the binary form of the `MtProperty` lists each class declares ([Properties](../../explanation/architecture/concepts.md#properties)). No compression or cipher applies inside it; an XFS file that travels in an archive is compressed and encrypted as an archive entry ([Archive](archive.md#the-algorithms)). Its references are object numbers (`CLASSDATA.id`), so a graph with shared or cyclic pointers writes each object once.
+
+| | |
+| --- | --- |
+| Evidence | `MtSerializer::HEADER`, `OBJECTDATA`, `PROPERTYDATA`, `CLASSDATA` (DWARF, `MT/MtSerializer.h`); `MtSerializer::deserializeBinary` (0xdcb1f0) |
+| On disk | the magic `XFS\0` in all 7,822 PC files the reconstructor's harness reads, and 64,972 pointer-sized properties, every one 4 bytes on the PC (`xfs.rs` in the reconstructor's harness) |
+
 ## PS4 and PC
 
 The PC client's XFS files are 32-bit: the offset slots are 4 bytes and the property records smaller, since the PC's pointers and member-function pointers are smaller. The PS4 reader cannot read them as they are, so the reconstruction's host converts them (`xfs::to_ps4`) for the 22 classes the resource census counts as 32-bit XFS ([PS4 and PC layouts](../../explanation/resources/ps4-and-pc.md)). Every PC XFS file the census read has major version 15.

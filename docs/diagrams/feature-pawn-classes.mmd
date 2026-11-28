@@ -1,0 +1,68 @@
+classDiagram
+    direction LR
+    class sAIPawnSys:::application {
+        mpAIPawnOrderRes : rAIPawnOrder
+        mpAIPawnSkillParamTbl : rAIPawnSkillParamTbl
+        mpAIPawnParam : rFreeF32Tbl
+        mReqPawnOrder, mpPawnOrderTarget
+        mNetMsgPawnPartyIndex, mNetMsgPawnOrder
+    }
+    class sAIPawnTalkMgr:::application {
+        mTalkInfoStack : cAIPawnTalkInfo[16]
+        mpAIPawnTalkWordTbl : rAIPawnAutoWordTbl
+        mpAIPawnTalkMotionTbl : rAIPawnAutoMotionTbl
+        mReqMsgNoStack, mReqPartyIndexStack
+        mActiveNode : cAIPawnTalkWaitNode
+    }
+    class cAIPawnTalkInfo:::application {
+        mPawnMemberIndex, mPawnStageNo
+        mPawnPersonality, mPawnVoiceType, mPawnSex
+        mPawnMaster, mPawnLeave
+        mVoiceArc, mpVoiceRes
+        mTalkMsgData : cTalkMsgData
+    }
+    class sAIPawnNotice:::application {
+        mRefNodeStack : 256 hit nodes
+    }
+    class cContextInstHm:::application {
+        mPawnType : PAWN_TYPE_NONE, MAIN, SUPPORT
+        mPawnId, mCharId, mMemberIndex
+        mPawnAutoMotion, mPawnTalkCharId
+        mPawnTalkSituationFlag : 46 bits
+    }
+    class cpPawnThink:::application {
+        mPartyList, mEnemyList, mOmList
+        mActInterTable : rPawnAIAction[]
+        mActInter : cPawnActInterface
+        mAIPawnActNoSwitchArray : rAIPawnActNoSwitch[]
+        mAIPawnOrderArray, mpAIPawnOrderTarget
+        mpMsgGmd, mpMsgMss, mpVoiceRes
+        the talk situation timers
+    }
+    class cpAIPawnEmChecker:::application {
+        mpEmParam : rAIPawnEmParam
+    }
+    class cNetGameServer:::application {
+        mMyPawnList, mRegisterdPawnList
+        mRentedPawnList, mLostPawnList
+        mpMyPawnData, mRecvPawnData : stPawnData
+    }
+    class stPawnData:::data {
+        mLv, mStatus, mCurrentJob, mJobInfo[10]
+        mEquipData, skills, abilities
+        mCraftRank, mAdventureCount, mCraftCount
+        mCharacterEdit, mAutoMotion
+        mLikability, mShareRange, mRentalCost
+    }
+    class rAIPawnEmParam:::data
+    class rAIPawnAutoWordTbl:::data
+    class rAIPawnOrder:::data
+    sAIPawnSys --> rAIPawnOrder
+    sAIPawnTalkMgr "1" *-- "16" cAIPawnTalkInfo : one per pawn in the party
+    sAIPawnTalkMgr --> rAIPawnAutoWordTbl
+    cAIPawnTalkInfo ..> cContextInstHm : by party member index
+    cpPawnThink ..> sAIPawnSys : orders
+    cpPawnThink ..> sAIPawnTalkMgr : talk requests
+    cpAIPawnEmChecker --> rAIPawnEmParam : the enemy's .pep
+    cNetGameServer "1" *-- "*" stPawnData : my pawn, received pawn
+    stPawnData ..> cContextInstHm : applied when a pawn joins

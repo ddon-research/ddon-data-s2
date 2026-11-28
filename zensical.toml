@@ -40,6 +40,8 @@ nav = [
     { "Features" = [
       { "Features" = "explanation/features/index.md" },
       { "Quests" = "explanation/features/quests.md" },
+      { "Pawns" = "explanation/features/pawns.md" },
+      { "NPCs and dialogue" = "explanation/features/npcs.md" },
     ] },
   ] },
   { "Reference" = [
@@ -47,6 +49,14 @@ nav = [
     { "Quests" = [
       { "Quest numbers and their files" = "reference/quests/numbers.md" },
       { "Quest enums" = "reference/quests/enums.md" },
+    ] },
+    { "Pawns" = [
+      { "Pawn files and packets" = "reference/pawns/files.md" },
+      { "Pawn enums" = "reference/pawns/enums.md" },
+    ] },
+    { "NPCs" = [
+      { "NPC numbers and their files" = "reference/npcs/numbers.md" },
+      { "NPC and dialogue enums" = "reference/npcs/enums.md" },
     ] },
     { "Archive (ARC, ARCC, ARCS)" = "reference/formats/archive.md" },
     { "XFS" = "reference/formats/xfs.md" },

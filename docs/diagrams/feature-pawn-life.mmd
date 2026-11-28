@@ -1,0 +1,14 @@
+flowchart TD
+    list["Server: S2C_GET_MYPAWN_LIST_RES<br/>CDataPawnList per pawn, CPartnerPawnData"]:::external --> cache["cNetGameServer<br/>mMyPawnList, mRegisterdPawnList,<br/>mRentedPawnList, mLostPawnList"]:::application
+    hire["Server: S2C_GET_REGISTERED_PAWN_LIST_RES,<br/>..._OFFICIAL_..., ..._NORA_..., ..._LEGEND_...<br/>CDataRegisterdPawnList"]:::external --> rent["C2S_RENT_REGISTERED_PAWN_REQ<br/>S2C_RENT_REGISTERED_PAWN_RES (m_unTotalRim)"]:::external
+    rent --> cache
+    cache --> join["C2S_JOIN_PARTY_MYPAWN_REQ (slot)<br/>or ..._RENTED_PAWN_REQ"]:::external
+    join --> notice["S2C_JOIN_PARTY_PAWN_NOTICE (CPartyMember)<br/>S2C_GET_PARTY_PAWN_DATA_RES (CPawnInfo)"]:::external
+    notice --> ctx["cContextInstHm per party pawn<br/>mPawnType MAIN or SUPPORT, mPawnId,<br/>equipment, jobs, edit, talk situation"]:::application
+    ctx --> think["cpPawnThink each frame:<br/>targets, act interfaces, rPawnAIAction,<br/>the enemy's rAIPawnEmParam"]:::application
+    think --> talk["sAIPawnTalkMgr::lotAIPawnTalkWord<br/>rAIPawnAutoWordTbl row by situation"]:::application
+    talk -->|own pawn: sChat::sendPawnMessage| peers["party members:<br/>receivePawnTalk(memberIndex, msgNo)"]:::external
+    order["player's order<br/>sAIPawnSys::reqPawnOrder"]:::application -->|sGame::sendPawnOrder| peers
+    order --> think
+    think -->|down, dead| lost["C2S_PAWN_DEAD_NOTICE, C2S_PAWN_LOST_REQ<br/>S2C_PAWN_LOST_NOTICE, ..._REVIVE_..."]:::external
+    ctx -->|quest end, return| back["S2C_RETURN_RENTED_PAWN_RES,<br/>S2C_UPDATE_RENTAL_PAWN_ADVENTURE_COUNT_NOTICE,<br/>CDataPawnHistory, CPawnFeedback"]:::external

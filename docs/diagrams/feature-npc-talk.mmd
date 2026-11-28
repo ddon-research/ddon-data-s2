@@ -1,0 +1,14 @@
+flowchart TD
+    place["rQuestList set, stage layout or event<br/>places NPC number n"]:::data --> unit["sNpcManager::createUnit<br/>applyNpcInfo(NpcId, pNpc, pCtrl):<br/>the ledger entry (inferred)"]:::application
+    unit --> load["the NPC's archive npc/n%04d:<br/>ui/00_message/npc/base/n%04d<br/>(.gmd, .mss, .smc)"]:::application
+    load --> touch["the player touches the NPC<br/>cpTalk::setTouch (initTalk inlined)"]:::application
+    touch --> start["TALK_STATE_START_FLOW"]:::application
+    start --> greet["TALK_STATE_GREETING<br/>the menu: functions, quests"]:::application
+    start --> quest["TALK_STATE_QUEST<br/>a quest talk (checkTalkNpc)"]:::application
+    start --> pawn["TALK_STATE_PAWN, PAWN_REVIVE,<br/>PARTNER_PAWN"]:::application
+    greet -->|"ledger institution, open flag on<br/>funcId2TalkState"| func["TALK_STATE_SHOP_*, INN,<br/>JOB_MASTER, CRAFT, ..."]:::application
+    greet --> qsel["TALK_STATE_QUEST_SELECT"]:::application --> quest
+    greet --> csel["TALK_STATE_CYCLE_SELECT"]:::application --> cyc["TALK_STATE_CYCLE"]:::application
+    sit["rSituationMsgCtrl window:<br/>main quest cleared or ordered"]:::data -.->|cpTalk::getSituationTalkIdx| base["TALK_STATE_BASE<br/>the base talk's group"]:::application
+    greet --> base
+    func -->|shop, inn, revive requests| server["server packets<br/>of each function"]:::external

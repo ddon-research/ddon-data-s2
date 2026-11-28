@@ -1,0 +1,46 @@
+---
+status: reconstructed
+---
+
+# rTutorialQuestGroup
+
+Groups of tutorial quests: per group its id and the quest ids it holds *(inferred from the members and the file name `tutorialQuestGroup`)*.
+
+## At a glance
+
+| | |
+| --- | --- |
+| Extension | `.tqg` |
+| Version | 1: `u16` at 0x4 after the magic `TQG\0` (0x475154) |
+| DTI id | `0x03576e7e` |
+| Base chain | `rTutorialQuestGroup : cResource : MtObject` |
+| Category | [Game data (other)](index.md) |
+| Header | `recompilation/src/DD_ONLINE/prog/rTutorialQuestGroup.h` |
+
+## Status
+
+| | |
+| --- | --- |
+| In scope | yes: no whole-root line in `format-census.txt` |
+| Files | 1 loose; 1 archive entry, with a loose twin |
+| Load and save code | load: out-of-line; save: out-of-line |
+| Load | 1 of 1 |
+| Save | own 1 of 1 |
+| Status | whole |
+
+## Inner workings
+
+`rTutorialQuestGroup::load` (0x70f350, a rendered body) reads the magic as a `u32` and the version as a `u16` (either wrong returns false), then `mGroups` (0x70, `MtTypedArray<cGroup>`) with `nDDOIO::readMtArray`. Each `cGroup` has its own `load` and `save` (vtable slots 7 and 6) and holds `mQuestIds` (0x8, `MtTypedArray<cQuestId>`) and `mGroupId` (0x28, `u32`); each `cQuestId` holds `mId` (0x8, `u32`). `rTutorialQuestGroup::save` (0x70f270, a recorded body) writes the magic, the `u16` 1, the group count and each group's `save`.
+
+## References
+
+| Direction | Class | Kind |
+| --- | --- | --- |
+| loaded or held by | `rArchive` ([Archive and container](../archive-and-container/index.md)) | inner: archive entry, loaded by the harness |
+
+## Sample files
+
+| File | Bytes | Folder |
+| --- | --- | --- |
+| `nativePC/rom/game_common/quest/tutorialQuestGroup.tqg` | 70 | `game_common/quest` |
+| `game_common.arc:quest\tutorialQuestGroup` | 56 packed, 70 unpacked | `.` |

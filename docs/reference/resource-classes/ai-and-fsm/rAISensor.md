@@ -1,0 +1,55 @@
+---
+status: reconstructed
+---
+
+# rAISensor
+
+A character's senses: a list of sensor volumes, each a sphere with a direction and effective angle, attached to a joint and filtered by category, group and status flags; one file per enemy and one for pawns *(inferred from the members and the folders)*.
+
+## At a glance
+
+| | |
+| --- | --- |
+| Extension | `.sn2` |
+| Version | 1 (`DATA_VERSION`): `u32` at 0x4 after the magic `SNR2` (`MAGIC_NUM` 0x32524e53); 1 in 64 of 64 sampled files |
+| DTI id | `0x79ef41fe` |
+| Base chain | `rAISensor : cResource : MtObject` |
+| Category | [AI and FSM](index.md) |
+| Header | `recompilation/src/DD_ONLINE/prog/rAISensor.h` |
+
+## Status
+
+| | |
+| --- | --- |
+| In scope | yes: no whole-root line in `format-census.txt` |
+| Files | 373 loose; 373 archive entries, each with a loose twin |
+| Load and save code | load: out-of-line; save: absent |
+| Load | 373 of 373 |
+| Save | own 0; derived 373 of 373 |
+| Status | whole |
+
+## Inner workings
+
+`rAISensor::load` (0x641060) reads, through a 4,096-byte `MtDataReader`:
+
+1. `mMagic` (0x70, `u32`), which must be `SNR2`;
+2. `mVersion` (0x74, `u32`), which must be 1;
+3. `mNodes` (0x78) with `nDDOIO::readMtArray`: a count, then each `cAISensorNodeRes` by its own `load` (inlined): `mSphere` (0x10, `MtSphere`), `mDir` (0x20, `MtVector3`), `mEffectiveAngle` (0x30), `mJntNo` (0x34), `mCategoryFlag` (0x38, `cBitSet<32>`), `mGroupFlag`, `mUserFlag`, `mStatusFlag` (0x3c to 0x44).
+
+A wrong magic or version returns false. The class has no `save`; the round trip uses the reconstruction's derived save.
+
+## References
+
+| Direction | Class | Kind |
+| --- | --- | --- |
+| loaded or held by | `rArchive` ([Archive and container](../archive-and-container/index.md)) | inner: archive entries, 373 loaded by the harness |
+| loaded or held by | `rArchiveListArray` ([Archive and container](../archive-and-container/index.md)) | DTI in files: 37 in 12 of 24 sampled `.ala` |
+| loaded or held by | `rLanguageResIDConverter` ([Archive and container](../archive-and-container/index.md)) | DTI in files: 37 in `lng_jpn.lrc` |
+
+## Sample files
+
+| File | Bytes | Folder |
+| --- | --- | --- |
+| `nativePC/rom/EM/EM010100/obj/em/em010100/params/em0101.sn2` | 236 | `EM/EM010100/obj/em/em010100/params` |
+| `nativePC/rom/EM/EM011013/pw/sensor.sn2` | 124 | `EM/EM011013/pw` |
+| `pawn.arc:pw\sensor` | 56 packed, 124 unpacked | `.` |

@@ -1,0 +1,105 @@
+# Character creation
+
+How the client builds the editor for a new character, a new pawn and the beauty parlour: the classes, the steps, the palettes and presets it offers, the files of the NPCs' and enemies' looks that share its format, and what the client offers against what the server unlocks and stores. For readers who know the [game logic](../architecture/game-logic.md).
+
+!!! warning "Partial"
+    The classes, members, enums and parameter names are DWARF's. The editor's units in the reconstruction bundle of 2026-11-28 (`output_2026-11-28_031_merge664`: `aCharacterEdit`, `uCharacterEdit`, `cpCharacterEdit`, `nCharacterEdit`, `uGUICharacterEdit`, `uGUICharacterEditPopCard`, `uGUICharaEditPartsWrap`, `cCharacterEditPaletteBase`, the eleven resource classes and `Protocol/PacketData/CharacterEdit`) hold 763 methods with code, of which 485 have rendered bodies and 278 are stubs. The step driver `aCharacterEditGame::moveMain` is a stub, as are 60 of `cpCharacterEdit`'s 77 methods; where this page tells what they do, it reads the enums and the members, and says so.
+
+## At a glance
+
+| | Client side (files) | Server side (packets) |
+| --- | --- | --- |
+| What can be chosen: hair, beards, makeup, scars, eyebrows, colours, voices | the palettes `character_edit_common/obj/pl/pl000000/edit/palette/` (23 files) | which parts a character has unlocked: `S2C_GET_UNLOCKED_EDIT_PARTS_LIST_RES`, `S2C_RELEASED_EDIT_PARTS_LIST_GET_RES` |
+| The face shapes | the face presets (`.fedt_jntpreset`, 625 files) and their palettes (`.edt_pset_pal`) | |
+| The body: presets and muscle | `human_m_preset.edt`, `human_f_preset.edt`, `body_<4>_<2>.edt`, `.edt_muscle` | |
+| The editor's stage and cameras | `character_edit_select/scr/ce/edit_stage.esp`, `ui/05_edit/camera_param.cecp` | |
+| A character's or pawn's look | | `CDataEditInfo` (71 values), sent and answered by `S2C_UPDATE_CHARACTER_EDIT_PARAM_RES`, `S2C_UPDATE_PAWN_EDIT_PARAM_RES`; others see `S2C_UPDATE_EDIT_PARAM_NOTICE` |
+| What an edit costs | the charge flags in the palettes (`mFlag`, `CHARGE_TYPE`) | the GP: `m_unGP`, `S2C_GP_EDIT_GET_GP_PRICE_RES`, `GP_EDIT_GET_VOICE_LIST_RES` |
+| The NPCs' and human enemies' looks | `npc/n<4>/obj/np/np400000/edit/n<4>_00.edt` (392), in events (163), `human_enemy_edit_<2>` (23) | |
+
+So the client holds every choice the editor can show; the server says which of them a character may use and stores the result.
+
+## The construction
+
+- **`aCharacterEditGame : aStage`** (`DD_ONLINE/prog/aCharacterEdit.h`), the editor as a game state: the data edited (`mEditData : cCharacterData::stPawnData`), the editor unit (`mpCharacterEdit : uCharacterEdit*`), what is edited (`mEditType`, `mCharEditPawnSlotNo`), its music (`mprBgm : rSoundStreamRequest*`) and archive loader (`mArcLoader : cArcLoader04`). Its steps are an unnamed enum of 25, `MOVE_R1_INIT` 0 to `MOVE_R1_END` 24 (below).
+- **`uCharacterEdit : uCharacterEditBase`**, the editor unit: its main steps (`MOVE_MAIN`, 30 values), loading (`EDIT_LOAD_RNO`), registering a character (`CHARA_REGIST_ROUTINE`, `CHARA_REGIST_RESULT`), paying with gold stones (`GOLD_STONE_ROUTINE`, `GOLD_STONE_RESULT`, `GOLD_DIALOG_POS`), saving and loading a look (`EDIT_SAVE_LOAD_ROUTINE`), the redo and undo of each edit (`registerRedoUndo(EDIT_TYPE)`, a rendered caller in `uGUICharacterEdit`), and its camera (`uCharacterEditCameraBase`, with `CAMERA_MOVE` and `MODE`). It loads the stage parameters `RES_ID_STG_PARAM` from `character_edit_select` ([rEditStageParam](../../reference/resource-classes/stage-and-map/rEditStageParam.md)) and `RES_ID_VOICE_PITCH` (rendered bodies).
+- **`cpCharacterEdit`**, the component on the model that applies a look: it loads the body presets `RES_ID_HUMAN_M_PRESET_EDT` and `RES_ID_HUMAN_F_PRESET_EDT` and three fat adjustments (`RES_ID_JOB_FAT_ADJUST`, `RES_ID_EVENT_FAT_ADJUST`, `RES_ID_CUSTOM_FAT_ADJUST`) from `character_edit_common` (string literals of its rendered bodies).
+- **`nCharacterEdit`**, the shared names: `CATE` (the editor's 17 menus: `NAME`, `SEX`, `PRISET`, `FACE`, `HAIR`, `FACE_RINKAKU` (the outline), `EYE`, `EYEBROW`, `NOSE`, `MOUSE`, `EAR`, `MAKE`, `COLOR`, `BODY`, `VOICE`, `PERSONAL`, `VOICE_FREQUENTLY`), `EDIT_TYPE` (each value an edit changes, 73 enumerators), `PALETTE` (`HAIR`, `BEARD`, `EYEBROW`, `MAKE`, `SCAR`, `EYE`, `NOSE`, `MOUSE`), `CHARGE_TYPE` (`EDIT_CHARGE_NONE`, `_YET`, `_BUY`), `EDIT_UPDATE_FLAG` (`PAY`, `FREE`, `ERROR`), the name check (`EDIT_NAME_CHECK`), the name parts (`EDIT_NAME_FIRST`, `_LAST`), `BODY_TYPE` (`MALE`, `FEMALE`) and `cPaletteParams` (`mUID`, `mRandom`, `mFlag`).
+- **The GUI:** `uGUICharacterEdit` (the editor's screens: `RES_ID_CHAREDIT_GUI`, `RES_ID_CHARACTER_EDIT_GMD`, `_HELP_GMD`, `_DIALOG_GMD`, `_VOICECAST_GMD`), `uGUICharaEditPartsWrap` (the parts: sliders, images, the name entry, the voice pitch) and `uGUICharacterEditPopCard`.
+- **The palettes**, all `rTbl2` of a `cCharacterEditPaletteBase` (`mIconNo`, `mReleaseVersion`, `mFlag`) with their own members: [rCharacterEditModelPalette](../../reference/resource-classes/game-data-tables/rCharacterEditModelPalette.md) (`mUID`, `mPath : cResPath<rModel>`, `mRandom`: hair and beards), [rCharacterEditTexturePalette](../../reference/resource-classes/game-data-tables/rCharacterEditTexturePalette.md) (`mUID`, `mPath : cResPath<rTexture>`, `mRandom`: makeup, scars, eyebrows), [rCharacterEditPresetPalette](../../reference/resource-classes/game-data-tables/rCharacterEditPresetPalette.md) (`mUID`, `mPath : cResPath<rFacialEditJointPreset>`: eyes, noses, mouths), [rCharacterEditColorDef](../../reference/resource-classes/game-data-tables/rCharacterEditColorDef.md) (`mUse`, `mColor`, `mUIColor`: skin, hair, makeup), [rCharacterEditVoicePalette](../../reference/resource-classes/game-data-tables/rCharacterEditVoicePalette.md) (`mUID`, `mVoiceFlag`: `VOICE_FLAG_DISABLE_PITCH_CHANGE`, `VOICE_FLAG_CHARGE_VOICE`; `mNameIndex`).
+- **The presets:** [rFacialEditJointPreset](../../reference/resource-classes/animation-and-motion/rFacialEditJointPreset.md) (per joint `mJntNo`, `mTrans`, `mRot`, `mScale`), [rCharacterEditMuscle](../../reference/resource-classes/game-data-tables/rCharacterEditMuscle.md) (`mFatP`, `mFatM`, `mMuscle`) and [rCharacterEdit](../../reference/resource-classes/game-data-other/rCharacterEdit.md) (one `cEditParam`, a whole look).
+
+## How a character is made
+
+```mermaid
+--8<-- "diagrams/feature-character-creation-flow.mmd"
+```
+
+The steps are `aCharacterEditGame`'s enum; their order is *inferred from the names and values*, since `moveMain` is a stub:
+
+1. **What is edited.** `MOVE_R1_INIT` for a new character, `MOVE_R1_CREATE_PAWN_INIT` for a new pawn, `MOVE_R1_BEAUTY_PARLOR_PLAYER_INIT` or `_PAWN_INIT` for the beauty parlour (with `MOVE_R1_GET_PAWN_WAIT`, the pawn's data from the server).
+2. **Loading** (`MOVE_R1_LOAD_INIT`, `LOAD_WAIT`, `GUI_INIT`): the editor's archives and its stage.
+3. **Editing** (`MOVE_R1_EDIT`, `EDIT_INPUT_NAME`, `EDIT_END`, then `CHARA_EDIT_INIT`, `CHARA_EDIT`, `CHARA_EDIT_END`, `PERSONALITY_INIT`, `PERSONALITY`, `PERSONALITY_END`): the menus of `CATE`, each choice an `EDIT_TYPE`, a palette entry by its `mUID`; the name's check (`EDIT_NAME_CHECK`: `OK`, `NONE_BOTH`, `NONE_EACH`, `FORBIT_LENGTH`, `FORBIT_NAME_FORBIT_CHAR`, `OTHER`).
+4. **Registering a pawn** (`MOVE_R1_PAWN_REGISTER`, `_WAIT`, `GET_PAWN_DATA_WAIT`, `JOIN_PARTY_MY_PAWN`, `_WAIT`): the server stores the pawn, and it joins the party.
+5. **The end** (`MOVE_R1_MOVE`, `MOVE_R1_END`).
+
+A palette entry carries when it is offered: `mFlag` has `FLAG_IS_AVAILABLE_PLAYER_FIRST_EDIT` 1, `_PLAYER_HAIR_SALOON` 2, `_PAWN_FIRST_EDIT` 4, `_PAWN_HAIR_SALOON` 8 and `_REWARD` 16. In the files, read through their DWARF layout, only 4 entries set a flag, all `FLAG_IS_AVAILABLE_REWARD`, all in `pl/pl_hair.edt_mod_pal`; every other entry is 0 (`feature_files.py`). `mReleaseVersion` is 256, 257, 258 or 512 *(inferred: releases 1.0, 1.1, 1.2 and 2.0, from the values against the seasons)*, and every `mIconNo` is 0.
+
+## The resources
+
+| Class | Files | Path | Who loads it |
+| --- | --- | --- | --- |
+| [rCharacterEditModelPalette](../../reference/resource-classes/game-data-tables/rCharacterEditModelPalette.md) | 6 | `.../edit/palette/{pl,np,np_one}/*_hair`, `*_beard.edt_mod_pal` | the editor *(the loader is a stub)* |
+| [rCharacterEditTexturePalette](../../reference/resource-classes/game-data-tables/rCharacterEditTexturePalette.md) | 7 | `{pl,np,np_one}/*_makeup`, `*_scar`, `common/eyebrow.edt_tex_pal` | the editor |
+| [rCharacterEditPresetPalette](../../reference/resource-classes/game-data-tables/rCharacterEditPresetPalette.md) | 3 | `common/preset_eye`, `_mouth`, `_nose.edt_pset_pal` | the editor |
+| [rCharacterEditColorDef](../../reference/resource-classes/game-data-tables/rCharacterEditColorDef.md) | 3 | `common/color_skin`, `_hair`, `_makeup.edt_color_def` | the editor |
+| [rCharacterEditVoicePalette](../../reference/resource-classes/game-data-tables/rCharacterEditVoicePalette.md) | 4 | `common/hm_m`, `hm_f`, `pw_m`, `pw_f.edt_voice_pal` | the editor |
+| [rFacialEditJointPreset](../../reference/resource-classes/animation-and-motion/rFacialEditJointPreset.md) | 625 | `.../edit/preset/face/eye<n>`, `nose<n>`, `mouth<n>.fedt_jntpreset` in `character_edit`, `character_edit_facial`, `edit/<part><n>_fedt_jntpreset` and 372 in event archives | the preset palettes' `mPath`; the ELF formats `eye%d_fedt_jntpreset` |
+| [rCharacterEditMuscle](../../reference/resource-classes/game-data-tables/rCharacterEditMuscle.md) | 2 | `character_edit_common/.../preset/body/human_m_muscle`, `human_f_muscle` | `cpCharacterEdit` *(inferred)* |
+| [rCharacterEdit](../../reference/resource-classes/game-data-other/rCharacterEdit.md) | 610 | below | `cpCharacterEdit` (`RES_ID_HUMAN_M_PRESET_EDT`, `_F_`), the NPCs |
+| [rEditStageParam](../../reference/resource-classes/stage-and-map/rEditStageParam.md) | 1 | `character_edit_select/scr/ce/edit_stage.esp` | `uCharacterEdit` (`RES_ID_STG_PARAM`) |
+| [rCharacterEditCameraParam](../../reference/resource-classes/gui-and-text/rCharacterEditCameraParam.md) | 1 | `character_edit_select/ui/05_edit/camera_param.cecp` | the editor's camera |
+| [rTexDetailEdit](../../reference/resource-classes/texture-and-material/rTexDetailEdit.md) | 1 | `base/etc/ddo_texture_detail.tde` | the texture detail levels (`DETAIL_TYPE`, `TEX_LIMIT`), not the editor's own |
+
+The palette folders: `common/` holds what every editor shares, `pl/` the player's, `np/` and `np_one/` two NPC sets *(inferred from the names; the reader of each folder is a stub)*. The voices are `hm_` (12 each, the player's, *inferred*) and `pw_` (9 each, the pawn's). [All paths and counts](../../reference/character-creation/files.md).
+
+## Naming
+
+| Pattern | What | Files |
+| --- | --- | --- |
+| `npc/n<4>/obj/np/np400000/edit/n<4>_00.edt` | an NPC's look, one per NPC, named by the NPC's number (ELF: `obj\np\np400000\edit\n%04d_%02d`) | 392 NPCs, each with one file, all `_00` |
+| `event/st<4>/st<4>ev<3>/obj/np/np400000/edit/n<4>_00.edt` | an NPC's look inside an event's archive | 163, for 61 NPCs, all of them also under `npc/` |
+| `character_edit/obj/pl/pl000000/edit/preset/body/body_<4>_<2>.edt` | the body presets | 30 |
+| `human_enemy_edit_<2>/param/hmem/edit/<2>/hmem_m_<2>.edt`, `hmem_f_<2>.edt` | the human enemies' looks | 18, 5 |
+| `.../edit/preset/face/eye<n>`, `nose<n>`, `mouth<n>` | the face presets, numbered as the preset palettes list them | 36 eyes, 24 noses, 24 mouths per set |
+
+So an NPC is built with the same look record as the player: `rCharacterEdit` holds one `cEditParam`, and the NPC's number names the file.
+
+## Types and categories
+
+The enums are DWARF's ([all 53 named ones and the classes' unnamed ones](../../reference/character-creation/enums.md)). The editor's menus are `CATE`; each edit is an `EDIT_TYPE`, from `EDIT_TYPE_SEX`, `COLOR_SKIN`, `HAIR`, `HAIR_COLOR`, `BEARD` through the eyebrow's texture, colour, position and rotation, to the face's and the body's shape values and the redo and undo markers (`EDIT_TYPE_REDOUNDO_INIT`, `_RANDOM`; the rendered `uCharacterEdit` bodies test them). Money is `CHARGE_TYPE` and `EDIT_UPDATE_FLAG`; the warnings before a reset are `EDIT_WARN_TYPE` (`INIT_WARN_RANDOM`, `_SEX`, `_PRISET`, `_DEFAULT`, `CHRGE_VOICE_GP_SHOP`).
+
+## Client side and server side
+
+- **The client decides** what can be chosen, how each value changes the model, the cameras, the stage, the presets, and the name's characters before it asks the server.
+- **The server decides** which parts are unlocked (`S2C_GET_UNLOCKED_EDIT_PARTS_LIST_RES`: per sex a list of `CDataEditParts`, `m_unParamType` and `m_PartsIdList`; `S2C_RELEASED_EDIT_PARTS_LIST_GET_RES`: `CDataUnlockEditParam`, a palette entry by `m_unParamTypeId` and `m_unUID` with `m_ucUnlockType`), what an edit costs and whether it is paid (`S2C_UPDATE_CHARACTER_EDIT_PARAM_RES`: `m_unGP`; the GP voice lists and prices), and it stores the look and tells the others (`S2C_UPDATE_EDIT_PARAM_NOTICE`: `m_unCharacterId`, `m_unPawnId`, `m_EditInfo`). The palette's `mUID` is the id the unlock names *(inferred from the shared member name)*. The ELF holds no server code.
+- **The look on the wire** is `CDataEditInfo`: sex, voice and pitch, personality and speech frequency, body type, the palette choices (`m_ucHair`, `m_ucBeard`, `m_ucMakeup`, `m_ucScar`, the eye, nose and mouth presets, the eyebrow texture), seven colours, and 50 `u16` values for the face's shape, named in romanised Japanese (`m_usSokutobu` the side of the head, `m_usHitai` the forehead, `m_usMimiJyouge` the ear's height, ...), and the body's (`m_usHeight`, `m_usHeadSize`, `m_usFat`, `m_usMuscle`, `m_usMotionFilter`) *(the glosses inferred from the romanisation)*.
+- **Where the evidence stops:** the step driver and most of the component are stubs, so which palette folder serves which editor and how an unlock filters the palette are not read.
+
+## Two looks, file by file
+
+### The player's hair
+
+`character_edit_common/obj/pl/pl000000/edit/palette/pl/pl_hair.edt_mod_pal`: version 34, 76 records of 28 bytes, each `mIconNo` 0, `mReleaseVersion` (48 at 256, 8 at 257, 6 at 258, 14 at 512), `mFlag` (72 at 0, 4 at `FLAG_IS_AVAILABLE_REWARD`), `mUID`, the model (`mPath`, 8 bytes on disk: a path and rModel's DTI id) and `mRandom`. The 4 reward hairs are offered only once the server lists them as unlocked *(inferred from the flag's name and the unlock packets)*.
+
+### An NPC: n0001
+
+`npc/n0001/obj/np/np400000/edit/n0001_00.edt`: one [rCharacterEdit](../../reference/resource-classes/game-data-other/rCharacterEdit.md), the NPC's whole look as one `cEditParam`, in the folder the ELF's `obj\np\np400000\edit\n%04d_%02d` names; `np400000` is the NPCs' shared model folder *(inferred from the path)*.
+
+## Sources and method
+
+- The classes, members, enums and parameter names: the exported headers (`aCharacterEdit.h`, `uCharacterEdit.h`, `cpCharacterEdit.h`, `nCharacterEdit.h`, `uGUICharacterEdit.h`, `uGUICharaEditPartsWrap.h`, `cCharacterEditPaletteBase.h`, the `rCharacterEdit*.h` and `rFacialEditJointPreset.h` headers, `Protocol/PacketData/CharacterEdit.h`, `Character.h`, `Protocol/UserSession/S2C.h`).
+- The bodies: the bundle `output_2026-11-28_031_merge664`; counts and string literals by `feature_census.py` and `rg`.
+- The files: the raw tree `nativePC/rom/` (paths; the palettes' common head read through its DWARF layout), by `feature_files.py`. The extractor writes no JSON for the model and preset palettes and prints a texture palette's path as one number, so this page reads the raw files.
+- Corroboration only: the ELF's strings (the path formats). No IDA read was needed for this page.
+- The scripts are in the reconstructor's `specs/031-hybrid-reconstruction/research/scripts/feature-events-1/`.

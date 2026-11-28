@@ -1,0 +1,20 @@
+flowchart TD
+    q["a quest result: resultEventExec(stageNo, eventNo,<br/>jumpStageNo, jumpStartPosNo)"]:::application --> req
+    fsm["an FSM order: stateCallFsmEv, stateCallSchdlEv"]:::application --> req
+    demo["cycle and end contents' demos,<br/>aStage::move_init"]:::application --> req
+    req["sEventManager::requestEvent<br/>finds the cEventParam of (stage, evNo):<br/>its index is the event id"]:::application --> jump{"a stage jump pending?"}:::application
+    jump -->|yes| res["reserveEvent, played after the jump<br/>(reserveEventExec)"]:::application
+    jump -->|no| type{"mType"}:::application
+    type -->|"TYPE_MOVIE"| movie["R0_JUMP, or played at once on stage 150"]:::application
+    type -->|"TYPE_CUTIN, TYPE_FSM"| play["aStage::requestEventPlay(mReqEventParam);<br/>sTalkManager::forceInterrupt"]:::application
+    play --> reqplay["reqPlay(id): CUTIN to R0_INIT, FSM to R0_INIT_FSM"]:::application
+    movie --> reqplay
+    list["base/event/event_list.evp<br/>(rEventParam, 235 entries)"]:::data --> req
+    reqplay --> load["loadResource: the scheduler mFname,<br/>its light scheduler %s_light1..4 by the hour"]:::application
+    reqplay --> loadf["loadResourceFSM: _day or _night,<br/>the NPCs' FSMs n%04d"]:::application
+    arc["event/st&lt;4&gt;/st&lt;4&gt;ev&lt;3&gt;.arc<br/>.sdl, .fsm, .stqr, .gmd, .mss, models"]:::data --> load
+    arc --> loadf
+    load --> sync["R0_SYNC: the party's ready bits<br/>(setNotifySync), unless FLAG_NO_PARTY"]:::application
+    loadf --> sync
+    sync --> playing["R0_PLAY or R0_PLAY_FSM; skip by uGUIEventSkip"]:::application
+    playing --> fin["R0_FINAL: finish bits; checkEventEnd passes"]:::application

@@ -42,6 +42,10 @@ nav = [
       { "Quests" = "explanation/features/quests.md" },
       { "Stages, travel and the area master" = "explanation/features/world.md" },
       { "Weather and time" = "explanation/features/weather.md" },
+      { "Events, cutscenes and the scenario" = "explanation/features/events.md" },
+      { "Tutorials and guides" = "explanation/features/tutorials.md" },
+      { "My Room" = "explanation/features/my-room.md" },
+      { "Character creation" = "explanation/features/character-creation.md" },
     ] },
   ] },
   { "Reference" = [
@@ -53,6 +57,21 @@ nav = [
     { "World" = [
       { "Stages, areas and warp points" = "reference/world/stages.md" },
       { "World and weather enums" = "reference/world/enums.md" },
+    ] },
+    { "Events" = [
+      { "Event files" = "reference/events/files.md" },
+      { "Event and scenario enums" = "reference/events/enums.md" },
+    ] },
+    { "Tutorials" = [
+      { "Tutorial guide files" = "reference/tutorials/files.md" },
+    ] },
+    { "My Room" = [
+      { "My Room files" = "reference/my-room/files.md" },
+      { "My Room enums" = "reference/my-room/enums.md" },
+    ] },
+    { "Character creation" = [
+      { "Character creation files" = "reference/character-creation/files.md" },
+      { "Character creation enums" = "reference/character-creation/enums.md" },
     ] },
     { "Archive (ARC, ARCC, ARCS)" = "reference/formats/archive.md" },
     { "XFS" = "reference/formats/xfs.md" },

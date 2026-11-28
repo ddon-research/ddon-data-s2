@@ -43,6 +43,20 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cCraftCapPassData>::load` (0x
 
 No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/craft_common/craft/craf_cap.ccp` (104 bytes): 8 records of `cCraftCapPassData` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mRecipeId` | `mStartLv` | `mLvCap` | `mVer` | `mRound` | `mType` |
+| --- | --- | --- | --- | --- | --- |
+| 1406 | 8 | 16 | 100 | 1 | 1 |
+| 1488 | 16 | 21 | 110 | 2 | 1 |
+| 1490 | 21 | 26 | 120 | 3 | 1 |
+| 1523 | 26 | 31 | 130 | 4 | 1 |
+| 1841 | 31 | 36 | 200 | 5 | 1 |
+
+ddon-extractor's JSON agrees on all 48 values compared.
+
 ## References
 
 | Direction | Class | Kind |

@@ -38,6 +38,20 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cAdjustParam>::load` (0x1a70f
 
 The class has no `save`; the reconstruction writes the same layout back by inverting `loadData` (the derived save).
 
+## Sample values
+
+`nativePC/rom/Human/obj/pl/pl000000/param/adjustparam/hm_com.ajp` (696 bytes): 172 records of `cAdjustParam` (16 bytes each), the first 5 shown. Decoded by the reconstruction's own load (the harness's field dump, golden t663), at DWARF's offsets and widths.
+
+| `mParam` |
+| --- |
+| -2.205 |
+| 22.5 |
+| 0.11 |
+| 90 |
+| 500 |
+
+ddon-extractor's JSON for the file agrees on all 172 scalar values compared.
+
 ## References
 
 | Direction | Class | Kind |

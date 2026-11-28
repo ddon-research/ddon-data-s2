@@ -38,6 +38,20 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cCaughtDamageRateReference>::
 
 No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/game_common/param/caughtdamageratereftbl.cdrr` (96 bytes): 22 records of `cCaughtDamageRateReference` (16 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mReferenceIndex` |
+| --- |
+| 1 |
+| 2 |
+| 1 |
+| 1 |
+| 1 |
+
+ddon-extractor's JSON agrees on all 22 values compared.
+
 ## References
 
 | Direction | Class | Kind |

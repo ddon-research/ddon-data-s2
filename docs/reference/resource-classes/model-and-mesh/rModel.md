@@ -47,7 +47,7 @@ A 3D model: joints with their local and inverse matrices, parts, primitives, bou
 
 ## References
 
-rModel has 12 resource neighbours, too many for one diagram; the category graph on *About how the resources connect* shows the links between [the categories](../index.md#the-categories) instead.
+rModel has 12 resource neighbours, too many for one diagram; the category graph on [About how the resources connect](../../../explanation/resources/connectedness.md) shows the links between [the categories](../index.md#the-categories) instead.
 
 | Direction | Class | Kind |
 | --- | --- | --- |

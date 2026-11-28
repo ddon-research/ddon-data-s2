@@ -39,6 +39,20 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cCalcDamageLvAdj>::load` (0x1
 
 No `save` of its own; the reconstruction's derived save inverts `loadData`. Its pawn counterpart, by the extension `.cdl_pawn`, is [rDmLvPawnAdjParam](rDmLvPawnAdjParam.md) *(inferred from the name)*.
 
+## Sample values
+
+`nativePC/rom/game_common/etc/calcDamageAdjLv.cdl` (164 bytes): 6 records of `cCalcDamageLvAdj` (40 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mLvDiff` | `mLvAdj` † |
+| --- | --- |
+| -999 | [1, 1, 1, 1, …] (6) |
+| -20 | [1, 1, 1, 1, …] (6) |
+| -6 | [1, 1, 1, 1, …] (6) |
+| 6 | [1, 1, 1, 1, …] (6) |
+| 20 | [1, 1, 1, 1, …] (6) |
+
+† ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 6 values compared.
+
 ## References
 
 | Direction | Class | Kind |

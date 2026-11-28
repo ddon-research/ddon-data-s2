@@ -45,7 +45,7 @@ There is no own save; the round trip goes through a derived save that writes the
 
 ## References
 
-rScheduler has 29 resource neighbours, too many for one diagram; the category graph on *About how the resources connect* shows the links between [the categories](../index.md#the-categories) instead.
+rScheduler has 29 resource neighbours, too many for one diagram; the category graph on [About how the resources connect](../../../explanation/resources/connectedness.md) shows the links between [the categories](../index.md#the-categories) instead.
 
 The resources a scheduler creates are whatever its resource tracks name; these are the ones the harness loaded and the files' paths name.
 

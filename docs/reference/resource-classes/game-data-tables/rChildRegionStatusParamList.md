@@ -37,6 +37,18 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cChildRegionStatusParamList>:
 
 So on disk each record is a whole child-region table followed by 12 bytes. No `save` of its own; the reconstruction's derived save writes the nested table and the three fields back.
 
+## Sample values
+
+`nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100.rsl` (676 bytes): 1 record of `cChildRegionStatusParamList` (32 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| Field | Record 0 |
+| --- | --- |
+| `mStatusNo` | 1 |
+| `mStatusType` | 2 |
+| `mStatusPrio` | 0 |
+
+1 member the dump does not print and the extractor does not name is left out. ddon-extractor's JSON agrees on the 1 value compared.
+
 ## References
 
 | Direction | Class | Kind |

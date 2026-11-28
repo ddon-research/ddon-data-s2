@@ -39,6 +39,20 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cBitTable>::load` (0x1a76e70)
 
 An empty table is 8 bytes (version and a zero count: `scaleBit.btb`). No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/EM/EM010100/obj/em/em010100/params/collisionBit.btb` (68 bytes): 5 records of `cBitTable` (24 bytes each). Decoded by the reconstruction's own load (the harness's field dump, golden t663), at DWARF's offsets and widths.
+
+| `mBitData` | `mCommandType` |
+| --- | --- |
+| 1 | 0 |
+| 3 | 0 |
+| 7 | 0 |
+| 9 | 0 |
+| 8 | 2 |
+
+ddon-extractor's JSON for the file agrees on all 10 scalar values compared.
+
 ## References
 
 | Direction | Class | Kind |

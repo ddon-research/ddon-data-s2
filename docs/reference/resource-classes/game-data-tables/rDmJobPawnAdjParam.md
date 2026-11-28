@@ -41,6 +41,18 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cDmJobPawnAdjParam>::load` (0
 
 No `save` of its own; the reconstruction's derived save inverts `loadData`. The player counterpart is [rDmJobAdjParam](rDmJobAdjParam.md).
 
+## Sample values
+
+`nativePC/rom/game_common/obj/pl/pl000000/param/etc/dmJobPawnAdj.dja_pawn` (168 bytes): 10 records of `cDmJobPawnAdjParam` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mJobType` | `mBaseAttackAdj` | `mBaseMagicAttackAdj` | `mBaseBlowShrinkAdj` |
+| --- | --- | --- | --- |
+| 1 | 3 | 2 | 3.5 |
+| 2 | 3 | 2 | 1.75 |
+| 3 | 3 | 2 | 3.5 |
+| 4 | 2 | 3 | 2.625 |
+| 5 | 3 | 3 | 5.25 |
+
 ## References
 
 | Direction | Class | Kind |

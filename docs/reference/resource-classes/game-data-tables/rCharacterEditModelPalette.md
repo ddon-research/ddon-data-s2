@@ -41,6 +41,20 @@ The [rTbl2 layout](../../formats/rtbl2.md), with the class's own `loadCore` (0x6
 
 No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/character_edit_common/obj/pl/pl000000/edit/palette/np/npc_beard.edt_mod_pal` (708 bytes): 25 records of `cCharacterEditModelPalette` (40 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mUID` | `mRandom` |
+| --- | --- |
+| 0 | 0 |
+| 1 | 0 |
+| 2 | 0 |
+| 3 | 0 |
+| 4 | 0 |
+
+1 member the dump does not print and the extractor does not name is left out.
+
 ## References
 
 | Direction | Class | Kind |

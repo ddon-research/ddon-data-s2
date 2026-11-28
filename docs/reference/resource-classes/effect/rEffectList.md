@@ -41,7 +41,7 @@ One visual effect: a parameter block of units with their generators, movers and 
 
 ## References
 
-rEffectList has 12 resource neighbours, too many for one diagram; the category graph on *About how the resources connect* shows the links between [the categories](../index.md#the-categories) instead.
+rEffectList has 12 resource neighbours, too many for one diagram; the category graph on [About how the resources connect](../../../explanation/resources/connectedness.md) shows the links between [the categories](../index.md#the-categories) instead.
 
 | Direction | Class | Kind |
 | --- | --- | --- |

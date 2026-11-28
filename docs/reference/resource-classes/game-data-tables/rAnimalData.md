@@ -39,6 +39,20 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cAnimalData>::load` (0x1a7395
 
 No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/MyRoom/scr/st0211/etc/st0211.aml` (344 bytes): 14 records of `cAnimalData` (48 bytes each), the first 5 shown. Decoded by the reconstruction's own load (the harness's field dump, golden t663), at DWARF's offsets and widths.
+
+| `mPos` † | `mAngle` † |
+| --- | --- |
+| {X: 3292.94, Y: -112.087, Z: -736.425} | {X: -0, Y: -0.628993, Z: 0} |
+| {X: 4964.29, Y: -191.205, Z: -970.687} | {X: -0, Y: -1.42133, Z: 0} |
+| {X: 3895.91, Y: -85.7779, Z: -433.066} | {X: -0, Y: -0.913587, Z: 0} |
+| {X: 3907.75, Y: -114.231, Z: -1084.55} | {X: -0, Y: -0.787052, Z: 0} |
+| {X: 3425.17, Y: -81.1031, Z: 244.211} | {X: -0, Y: -2.47517, Z: 0} |
+
+† from ddon-extractor's JSON: the field dump does not print this member's type (an array or a nested record). ddon-extractor's JSON for the file names none of the printed members, so the two decoders are not compared.
+
 ## References
 
 | Direction | Class | Kind |

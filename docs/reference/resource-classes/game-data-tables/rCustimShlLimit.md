@@ -41,6 +41,15 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cCustomShlLimit>::load` (0x1a
 
 No `save` of its own; the reconstruction's derived save inverts `loadData`. The header also declares rShlLimit (`.slm`).
 
+## Sample values
+
+`nativePC/rom/game_common/param/shl_limit.csl` (40 bytes): 2 records of `cCustomShlLimit` (24 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mLimitId` | `mShlMaxNum` | `mLimitType` | `mKillType` |
+| --- | --- | --- | --- |
+| 0 | 4 | 1 | 1 |
+| 0 | 12 | 0 | 1 |
+
 ## References
 
 | Direction | Class | Kind |

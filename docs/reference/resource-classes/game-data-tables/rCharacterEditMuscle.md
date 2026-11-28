@@ -40,6 +40,12 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cCharacterEditMuscle>::load` 
 
 No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/character_edit_common/obj/pl/pl000000/edit/preset/body/human_f_muscle.edt_muscle` (800 bytes): 22 records of `cCharacterEditMuscle` (64 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+
+Every member (3) is a type the dump does not print, and no extractor JSON names them: no value to show.
+
 ## References
 
 | Direction | Class | Kind |

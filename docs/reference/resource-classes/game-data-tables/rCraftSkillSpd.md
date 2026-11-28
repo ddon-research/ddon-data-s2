@@ -39,6 +39,20 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cCraftSkillSpdData>::load` (0
 
 No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/craft_common/craft/craftskill_spd.cks` (976 bytes): 121 records of `cCraftSkillSpdData` (16 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mSpdRate1` | `mSpdRate2` |
+| --- | --- |
+| 1000 | 995 |
+| 992 | 990 |
+| 989 | 985 |
+| 979 | 980 |
+| 969 | 975 |
+
+ddon-extractor's JSON agrees on all 242 values compared.
+
 ## References
 
 | Direction | Class | Kind |

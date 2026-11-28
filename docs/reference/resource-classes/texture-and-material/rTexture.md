@@ -50,7 +50,7 @@ A sample of 4,000 of the PC `.tex` files: magic `TEX\0` and version 0x209d in al
 
 ## References
 
-rTexture has 13 resource neighbours, too many for one diagram; the category graph on *About how the resources connect* shows the links between [the categories](../index.md#the-categories) instead.
+rTexture has 13 resource neighbours, too many for one diagram; the category graph on [About how the resources connect](../../../explanation/resources/connectedness.md) shows the links between [the categories](../index.md#the-categories) instead.
 
 | Direction | Class | Kind |
 | --- | --- | --- |

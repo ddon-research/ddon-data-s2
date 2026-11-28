@@ -41,6 +41,20 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cCharacterEditColorDef>::load
 
 No `save` of its own; the reconstruction's derived save writes the same fields back (the written route).
 
+## Sample values
+
+`nativePC/rom/character_edit_common/obj/pl/pl000000/edit/palette/common/color_hair.edt_color_def` (5,858 bytes): 130 records of `cCharacterEditColorDef` (64 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mUse` | `mUIColor` † |
+| --- | --- |
+| true | {A: 255, B: 192, G: 199, R: 255} |
+| true | {A: 255, B: 187, G: 205, R: 255} |
+| true | {A: 255, B: 179, G: 210, R: 255} |
+| true | {A: 255, B: 192, G: 229, R: 255} |
+| true | {A: 255, B: 189, G: 238, R: 255} |
+
+† ddon-extractor's value: the dump does not print this member's type. 1 member the dump does not print and the extractor does not name is left out. ddon-extractor's JSON agrees on all 130 values compared.
+
 ## References
 
 | Direction | Class | Kind |

@@ -42,6 +42,27 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cAdjLimitParam>::load` (0x1a7
 
 No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/game_common/etc/dmAdjLimitParam.alp` (812 bytes): 1 record of `cAdjLimitParam` (816 bytes each). Decoded by the reconstruction's own load (the harness's field dump, golden t663), at DWARF's offsets and widths.
+
+| Field | Record 0 |
+| --- | --- |
+| `mGuardAtkAdjMax` † | [10, 0, 10, -10, …] (5) |
+| `mGuardAtkAdjMin` † | [-10, 10, -10, 10, …] (5) |
+| `mGuardDefAdjMax` † | [10, -10, 10, -10, …] (5) |
+| `mGuardDefAdjMin` † | [-10, 10, -10, 10, …] (5) |
+| `mStaminaDamageAdjMax` † | [10, -10, 10, -10, …] (5) |
+| `mStaminaDamageAdjMin` † | [-10, 10, -10, 10, …] (5) |
+| `mHpDamageAtkAdjMax` † | [10, -10, 10, -10, …] (7) |
+| `mHpDamageAtkAdjMin` † | [-10, 10, -10, 10, …] (7) |
+| `mHpDamageDefAdjMax` † | [10, -10, 10, -10, …] (7) |
+| `mHpDamageDefAdjMin` † | [-10, 10, -10, 10, …] (7) |
+| `mShrinkAtkAdjMax` † | [10, -10, 10, -10, …] (5) |
+| `mShrinkAtkAdjMin` † | [-10, 10, -10, 10, …] (5) |
+
+The first 12 of 42 members. † from ddon-extractor's JSON: the field dump does not print this member's type (an array or a nested record). ddon-extractor's JSON for the file agrees on all 4 scalar values compared.
+
 ## References
 
 | Direction | Class | Kind |

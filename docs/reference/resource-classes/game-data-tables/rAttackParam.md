@@ -47,6 +47,27 @@ The [rTbl2 layout](../../formats/rtbl2.md), with the class's own `loadCore` (0x6
 
 `cAttackParam` is 0x120 bytes in memory; `mFlag2` (0x11c) is not read from the file. No `save` of its own; the reconstruction's derived save writes the fields back in the same order.
 
+## Sample values
+
+`nativePC/rom/EM/EM010160/obj/em/em010160/collision/em010160_level0.atk` (833 bytes): 3 records of `cAttackParam` (288 bytes each). Decoded by the reconstruction's own load (the harness's field dump, golden t663), at DWARF's offsets and widths.
+
+| Field | Record 0 | Record 1 | Record 2 |
+| --- | --- | --- | --- |
+| `mIndex` | 0 | 1 | 2 |
+| `mPhysAttack2` | 0 | 0 | 0 |
+| `mPhysAttackRate` | 0 | 1 | 1 |
+| `mAttackType2` | 0 | 1 | 1 |
+| `mElementType2` | 1 | 1 | 1 |
+| `mMgcAttack2` | 0 | 0 | 0 |
+| `mWeaponBadStatusRate` | 1 | 1 | 1 |
+| `mMgcAttackRate` | 0 | 0 | 0 |
+| `mElement` | 0 | 0 | 0 |
+| `mShrinkRate` | 1 | 1 | 1.5 |
+| `mShrinkType2` | 1 | 1 | 2 |
+| `mBlowType2` | 1 | 0 | 0 |
+
+The first 12 of 95 members.
+
 ## References
 
 | Direction | Class | Kind |

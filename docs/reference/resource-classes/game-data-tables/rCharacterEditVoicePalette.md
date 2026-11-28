@@ -41,6 +41,20 @@ The [rTbl2 layout](../../formats/rtbl2.md), with the class's own `loadCore` (0x6
 
 No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/character_edit_common/obj/pl/pl000000/edit/palette/common/hm_f.edt_voice_pal` (272 bytes): 12 records of `cCharacterEditVoicePalette` (32 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mUID` | `mVoiceFlag` | `mNameIndex` |
+| --- | --- | --- |
+| 1 | 0 | 0 |
+| 2 | 0 | 0 |
+| 3 | 0 | 0 |
+| 4 | 0 | 0 |
+| 5 | 0 | 0 |
+
+ddon-extractor's JSON agrees on all 36 values compared.
+
 ## References
 
 | Direction | Class | Kind |

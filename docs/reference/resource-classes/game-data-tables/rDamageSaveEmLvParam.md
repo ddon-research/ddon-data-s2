@@ -39,6 +39,17 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cDamageSaveEmLvParam>::load` 
 
 No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/em_common/obj/em/emParams/DamageSaveEm.damage_save` (24 bytes): 1 record of `cDamageSaveEmLvParam` (24 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| Field | Record 0 |
+| --- | --- |
+| `mKeyLv` | 61 |
+| `mSaveParamA` | 210 |
+| `mSaveParamB` | 3 |
+| `mSaveParamC` | 30 |
+
 ## References
 
 | Direction | Class | Kind |

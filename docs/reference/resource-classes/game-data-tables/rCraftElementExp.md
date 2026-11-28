@@ -39,6 +39,20 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cCraftElementExpData>::load` 
 
 No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/craft_common/craft/craft_color_exp.cee` (908 bytes): 75 records of `cCraftElementExpData` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mExp` | `mPrice` |
+| --- | --- |
+| 30 | 100 |
+| 50 | 200 |
+| 70 | 350 |
+| 90 | 800 |
+| 110 | 1500 |
+
+ddon-extractor's JSON agrees on all 150 values compared.
+
 ## References
 
 | Direction | Class | Kind |

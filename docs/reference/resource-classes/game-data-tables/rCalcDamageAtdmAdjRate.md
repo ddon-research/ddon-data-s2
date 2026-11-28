@@ -39,6 +39,19 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cCalcDamageAtdmAdjRate>::load
 
 No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/game_common/etc/calcDamageAtdmAdjRate.cdarate` (40 bytes): 4 records of `cCalcDamageAtdmAdjRate` (16 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mKeyValue` | `mAtdmAdjRate` |
+| --- | --- |
+| 100 | 1 |
+| 200 | 1 |
+| 300 | 1 |
+| 400 | 1 |
+
+ddon-extractor's JSON agrees on all 8 values compared.
+
 ## References
 
 | Direction | Class | Kind |

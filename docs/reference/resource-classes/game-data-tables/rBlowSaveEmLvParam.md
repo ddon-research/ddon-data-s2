@@ -39,6 +39,17 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cBlowSaveEmLvParam>::load` (0
 
 No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/em_common/obj/em/emParams/BlowDamageSave.blow_save` (16 bytes): 1 record of `cBlowSaveEmLvParam` (16 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| Field | Record 0 |
+| --- | --- |
+| `mKeyLv` | 61 |
+| `mSaveRate` | 1 |
+
+ddon-extractor's JSON agrees on all 2 values compared.
+
 ## References
 
 | Direction | Class | Kind |

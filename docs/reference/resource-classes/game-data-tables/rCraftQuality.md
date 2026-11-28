@@ -41,6 +41,20 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cCraftQualityData>::load` (0x
 
 No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/game_common/craft/craft_quality.cqr` (74 bytes): 6 records of `cCraftQualityData` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mItemNo` | `mBonus` | `mRankLimit` | `mLv` |
+| --- | --- | --- | --- |
+| 8035 | 0 | 255 | 1 |
+| 8036 | 0 | 255 | 2 |
+| 8052 | 0 | 255 | 2 |
+| 8067 | 0 | 255 | 1 |
+| 8068 | 0 | 255 | 2 |
+
+ddon-extractor's JSON agrees on all 24 values compared.
+
 ## References
 
 | Direction | Class | Kind |

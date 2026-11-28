@@ -40,6 +40,18 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cDmLvPawnAdjParam>::load` (0x
 
 No `save` of its own; the reconstruction's derived save inverts `loadData`. Its record differs from [rCalcDamageLvAdj](rCalcDamageLvAdj.md)'s, whose extension it extends.
 
+## Sample values
+
+`nativePC/rom/game_common/obj/pl/pl000000/param/etc/dmLvPawnAdj.cdl_pawn` (968 bytes): 80 records of `cDmLvPawnAdjParam` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mKeyLv` | `mLvAdjRateBase` | `mLvAdjRateWep` |
+| --- | --- | --- |
+| 1 | 10 | 10 |
+| 2 | 9 | 9 |
+| 3 | 8 | 8 |
+| 4 | 7 | 7 |
+| 5 | 6 | 6 |
+
 ## References
 
 | Direction | Class | Kind |

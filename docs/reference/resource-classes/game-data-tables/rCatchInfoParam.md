@@ -47,6 +47,23 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cCatchInfoParam>::load` (0x1a
 
 No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/EM/EM010310/obj/catchparam/em010310.cip` (36 bytes): 1 record of `cCatchInfoParam` (40 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| Field | Record 0 |
+| --- | --- |
+| `mCatchType` | 9 |
+| `mCatchActionTblNo` | 2 |
+| `mIsConst` | true |
+| `mRevAdjust` | false |
+| `mConstScaleOff` | true |
+| `mIsCheckSlaveDist` | false |
+| `mCheckSlaveDist` | 200 |
+| `mConstJointNo` | 255 |
+
+The first 8 of 10 members. ddon-extractor's JSON agrees on all 9 values compared.
+
 ## References
 
 | Direction | Class | Kind |

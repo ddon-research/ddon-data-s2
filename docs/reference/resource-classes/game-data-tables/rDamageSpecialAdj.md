@@ -38,6 +38,15 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cDamageSpecialAdj>::load` (0x
 
 No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/em_common/obj/em/emParams/damageSpAdj.damage_spAdj` (16 bytes): 2 records of `cDamageSpecialAdj` (16 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mDamageRate` |
+| --- |
+| 1 |
+| 0.5 |
+
 ## References
 
 | Direction | Class | Kind |

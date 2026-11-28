@@ -38,6 +38,20 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cCraftUpGradeExpData>::load` 
 
 No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/craft_common/craft/craft_upgrade_exp.cuex` (56 bytes): 6 records of `cCraftUpGradeExpData` (16 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mExpMax` |
+| --- |
+| 0 |
+| 350 |
+| 700 |
+| 1000 |
+| 1500 |
+
+ddon-extractor's JSON agrees on all 6 values compared.
+
 ## References
 
 | Direction | Class | Kind |

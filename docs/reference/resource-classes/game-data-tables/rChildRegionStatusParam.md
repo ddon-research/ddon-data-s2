@@ -42,6 +42,23 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cChildRegionStatusParam>::loa
 
 `cChildRegionStatusParam` holds them in member order (0x8 to 0x157). No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/EM/EM011000/obj/hmem/region/hmem_child_region.crs` (332 bytes): 1 record of `cChildRegionStatusParam` (352 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| Field | Record 0 |
+| --- | --- |
+| `mNo` | 0 |
+| `mShrinkAdj` | 1 |
+| `mBlowAdj` | 1 |
+| `mDownAdj` | 0 |
+| `mRageShrinkAdj` | 1 |
+| `mOcdAdj` | 1 |
+| `mShakeAdjShake` | 0 |
+| `mHitStopAdj` | 1 |
+
+The first 8 of 18 printed members; 14 members the dump does not print are left out. ddon-extractor's JSON disagrees on 3 of 17 scalar values compared, and the reconstruction's load decides: `mBlowAdj` reads 1 here and 0 in the extractor, `mDownAdj` 0 and 1, `mShakeAdjShake` 0 and 1. The extractor's values for the members the dump does not print are left out for that reason.
+
 ## References
 
 | Direction | Class | Kind |

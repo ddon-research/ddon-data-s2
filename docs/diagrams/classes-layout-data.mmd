@@ -1,0 +1,42 @@
+classDiagram
+    direction BT
+    class MtObject:::framework
+    class rLayout:::application
+    class SetInfo["rLayout::SetInfo"]:::application
+    class cSetInfo:::application
+    class cSetInfoCoord:::application
+    class cSetInfoCharacter:::application
+    class cSetInfoEnemy:::application
+    class cSetInfoNpc:::application
+    class cSetInfoGeneralPoint:::application
+    class cSetInfoOm:::application
+    class cLinkParam["cSetInfoOmCtrl::cLinkParam"]:::application
+    class cFSMRelate:::application
+    class OmKinds["16 more cSetInfoOm kinds"]:::application
+    class cSetInfoOmGather:::application
+    class cSetInfoOmTreasureBox:::application
+    class cSetInfoOmWarp:::application
+    class cSetInfoOmDoor:::application
+    class cSetInfoOmCtrl:::application
+    class cSetInfoOmEx:::application
+    class cSetInfoOmOneWay:::application
+    rLayout "1" *-- "mArrayNum" SetInfo : mpArray
+    SetInfo --> cSetInfo : mpInfo
+    cSetInfo --|> MtObject
+    SetInfo --|> MtObject
+    cSetInfoCoord --|> cSetInfo
+    cSetInfoCharacter --|> cSetInfoCoord
+    cSetInfoEnemy --|> cSetInfoCharacter
+    cSetInfoNpc --|> cSetInfoCharacter
+    cSetInfoNpc *-- cFSMRelate : mFsmResource
+    cSetInfoGeneralPoint --|> cSetInfoCoord
+    cSetInfoOm --|> cSetInfoCoord
+    cSetInfoOmGather --|> cSetInfoOm
+    cSetInfoOmTreasureBox --|> cSetInfoOmGather
+    cSetInfoOmWarp --|> cSetInfoOm
+    cSetInfoOmDoor --|> cSetInfoOm
+    cSetInfoOmCtrl --|> cSetInfoOm
+    cSetInfoOmCtrl *-- "4" cLinkParam : mLinkParam
+    cSetInfoOmEx --|> cSetInfoOm
+    cSetInfoOmOneWay --|> cSetInfoOmEx
+    OmKinds --|> cSetInfoOm

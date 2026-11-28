@@ -3,7 +3,7 @@
 How the client decides which music plays: the stage's own music by day and by night, the battle music that takes over when enemies engage and the boss music for the strongest of them, the music of quests, scripted scenes and events, and the music of places such as a bar. All of it is one game system, `sSoundManager`, which plays streams through the sound system ([Playback](playback.md#streams)). It belongs to the [Sound](index.md) section.
 
 !!! warning "Partial"
-    The states, ranks and members are DWARF's. `sSoundManager::move_222`, `getStgState`, `getStageBgmReqNo`, `startQuestReq`, `resumeStg` and the other `start…` and `resume…` functions have [rendered bodies](../../../reference/glossary.md#rendered-body); the battle's judgement, `getEmState` and `updateBtl`, is a [stub](../../../reference/glossary.md#stub), read here in IDA's decompilation (corroboration only).
+    The states, ranks and members are [DWARF](../../../reference/glossary.md#dwarf)'s. `sSoundManager::move_222`, `getStgState`, `getStageBgmReqNo`, `startQuestReq`, `resumeStg` and the other `start…` and `resume…` functions have [rendered bodies](../../../reference/glossary.md#rendered-body); the battle's judgement, `getEmState` and `updateBtl`, is a [stub](../../../reference/glossary.md#stub), read here in IDA's decompilation (corroboration only).
 
 ## Layers of music
 
@@ -15,7 +15,7 @@ Every frame `move_222` (a rendered body) asks for the battle state, then steps e
 --8<-- "diagrams/architecture-music-layers.mmd"
 ```
 
-When a quest's music starts (`startQuestReq`, a rendered body), it fades the stage's music out over 2,000 ms and releases it, and stops the battle's. An event says when it starts whether the stage's and the battle's music go on under it (`startEventReq(on_stg, on_btl)`); the dashed arrows are that choice. That a battle pauses the stage's music and keeps its place is *inferred* from the members that keep it (`mBtlStgPausePos`, `mprStgPause`) and from `resumeStg`.
+When a quest's music starts (`startQuestReq`, a rendered body), it fades the stage's music out over 2,000 ms and releases it, and stops the battle's. An event says when it starts whether the stage's and the battle's music go on under it (`startEventReq(on_stg, on_btl)`); the dashed arrows are that choice. That a battle pauses the stage's music and keeps its place is *[inferred](../../../reference/glossary.md#inferred)* from the members that keep it (`mBtlStgPausePos`, `mprStgPause`) and from `resumeStg`.
 
 ## The stage's music
 

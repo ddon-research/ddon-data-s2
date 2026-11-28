@@ -11,9 +11,9 @@ Per-joint information of a character, enemy or object: a joint number, attribute
 | | |
 | --- | --- |
 | Extension | `.jnt_info` |
-| Version | 259 (`u32` at 0x0, the rTbl2 version) |
+| Version | 259 (`u32` at 0x0, the [rTbl2](../../glossary.md#rtbl2) version) |
 | [DTI](../../glossary.md#dti) id | `0x46c399c4` |
-| Base chain | `rJointInfo : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rJointInfo : rTbl2Base : cResource : MtObject` |
 | Category | [Animation and motion](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rJointInfo.h` |
 
@@ -34,14 +34,14 @@ An [rTbl2](../../formats/rtbl2.md) table of `cJointInfo` records, read by `rTbl2
 
 ## Sample values
 
-`nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100_jnt.jnt_info` (52 bytes): 2 records of `cJointInfo` (48 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100_jnt.jnt_info` (52 bytes): 2 records of `cJointInfo` (48 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mJntNo` | `mAttr` | `mRadius` | `mOfsPos` † | `mJointInfoID` |
 | --- | --- | --- | --- | --- |
 | 2 | 1 | 40 | {X: 0, Y: 0, Z: 0} | 0 |
 | 4 | 3 | 30 | {X: 0, Y: 0, Z: 0} | 1 |
 
-† ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 8 values compared.
+† [ddon-extractor](../../glossary.md#ddon-extractor)'s value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 8 values compared.
 
 ## Data model
 

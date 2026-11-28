@@ -30,7 +30,7 @@ Occlusion quads for a room or field part: four corners each, with active and ena
 
 ## Inner workings
 
-`rOccluder::load` (0x11dd430, a [recorded body](../../glossary.md#body)) reads the stream directly:
+`rOccluder::load` (0x11dd430, a [recorded body](../../glossary.md#recorded-body)) reads the stream directly:
 
 1. `HEADER`, 8 bytes: `u32` `magic` (`HEADER_MAGIC`), `u16` `version` (3411), `u16` `dummy`.
 2. `mOccluderCount`, a `u32`; the load allocates that many `cQuad`.

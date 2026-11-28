@@ -30,7 +30,7 @@ The large body parts ("parent regions") of an enemy or human: per region, its ca
 
 ## Inner workings
 
-The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cParentRegionStatusParam>::load` (0x1aafad0), the default `loadCore` (0x1aafbe0, a proven instance), then `rParentRegionStatusParam::loadData` (0x6e3530, a [recorded body](../../glossary.md#body)) per record, which reads each field with `nDDOIO::readData` at its [DWARF](../../glossary.md#dwarf) width. Of 64 sampled files, 40 hold one record and 8 hold two.
+The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cParentRegionStatusParam>::load` (0x1aafad0), the default `loadCore` (0x1aafbe0, a proven instance), then `rParentRegionStatusParam::loadData` (0x6e3530, a [recorded body](../../glossary.md#recorded-body)) per record, which reads each field with `nDDOIO::readData` at its [DWARF](../../glossary.md#dwarf) width. Of 64 sampled files, 40 hold one record and 8 hold two.
 
 | Order | Field | Type | Offset in `cParentRegionStatusParam` |
 | --- | --- | --- | --- |

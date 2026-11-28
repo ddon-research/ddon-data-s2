@@ -30,7 +30,7 @@ What each ability does: per ability a list of parameters, each a parameter type,
 
 ## Inner workings
 
-`rAbilityList::load` (0x63c9a0, a [recorded body](../../glossary.md#body)) reads the magic and the version (either wrong returns false) and empties `mDataList` (0x70). It then reads the size of the buffer all the records need; 0 means an empty list. Otherwise it allocates that buffer (8-byte aligned), reads the ability count, carves that many `cAbilityData` out of the buffer and loads each with `cAbilityData::load(r, buffer)`, which carves its own arrays from the same buffer: `mParamArray` of `cAbilityParam` (`mParamType`, `mCorrectType`, and `mParamDataArray` of `cParamData`: `mLv`, `mParam`).
+`rAbilityList::load` (0x63c9a0, a [recorded body](../../glossary.md#recorded-body)) reads the magic and the version (either wrong returns false) and empties `mDataList` (0x70). It then reads the size of the buffer all the records need; 0 means an empty list. Otherwise it allocates that buffer (8-byte aligned), reads the ability count, carves that many `cAbilityData` out of the buffer and loads each with `cAbilityData::load(r, buffer)`, which carves its own arrays from the same buffer: `mParamArray` of `cAbilityParam` (`mParamType`, `mCorrectType`, and `mParamDataArray` of `cParamData`: `mLv`, `mParam`).
 
 `rAbilityList::save` (0x63cd00) writes the magic and version, the buffer size summed from each record's `getAllocateSize()`, the count and each record's `save`.
 

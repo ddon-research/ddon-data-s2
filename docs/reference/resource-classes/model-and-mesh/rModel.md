@@ -30,7 +30,7 @@ A 3D model: joints with their local and inverse matrices, parts, primitives, bou
 
 ## Inner workings
 
-`rModel::load` (0x11d7a80, a [recorded body](../../glossary.md#body)) sizes its reader from `sResource::getRModelDataReaderBufferSizeByte` and reads:
+`rModel::load` (0x11d7a80, a [recorded body](../../glossary.md#recorded-body)) sizes its reader from `sResource::getRModelDataReaderBufferSizeByte` and reads:
 
 1. The `MODEL_HDR` in one block: magic, version, the joint, primitive, material, polygon, vertex, index and parts counts, the vertex buffer size, the bounding sphere and box, the model info, and the offsets of the sections.
 2. A `u32` boundary count. One allocation then holds the two matrix arrays (`mLmat`, `mImat`), `mBoundaryInfo`, `mPartsInfo`, `mPrimitiveInfo`, `mJointInfo` and `mMaterialName`.

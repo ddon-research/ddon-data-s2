@@ -13,7 +13,7 @@ The NPCs' motion sets in the world, in 8 groups: per set its talk motion, head c
 | Extension | `.nms` |
 | Version | `DATA_VERSION` 14 (`u32` at 0x4, after the magic `nms\0`) |
 | [DTI](../../glossary.md#dti) id | `0x0e0b53b4` |
-| Base chain | `rNPCMotionSet : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rNPCMotionSet : cResource : MtObject` |
 | Category | [Animation and motion](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rNPCMotionSet.h` |
 
@@ -30,7 +30,7 @@ The NPCs' motion sets in the world, in 8 groups: per set its talk motion, head c
 
 ## Inner workings
 
-A block layout like [rEmoteGroup](rEmoteGroup.md)'s, repeated for 8 types. `rNPCMotionSet::load` (0x6aed10, a harness-verified approximate body) reads `u32` magic 0x736d6e (`nms\0`) and `u32` version, then for each `type` from 0 to 7:
+A block layout like [rEmoteGroup](rEmoteGroup.md)'s, repeated for 8 types. `rNPCMotionSet::load` (0x6aed10, a [harness-verified](../../glossary.md#harness-verified) [approximate body](../../glossary.md#approximate-body)) reads `u32` magic 0x736d6e (`nms\0`) and `u32` version, then for each `type` from 0 to 7:
 
 1. `u32` set count and `u32` block size; it allocates the block.
 2. Per set: `mTransOff` and `mRandomOn` (`u8`, true when 1), `mTalkMot` and `mHeadCtrl` (`s16`), `mTurnType` (`u8`), a `u32` motion count.

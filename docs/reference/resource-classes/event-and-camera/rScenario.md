@@ -4,7 +4,7 @@ status: reconstructed
 
 # rScenario
 
-A stage's scripted scenario objects, such as its doors and its state machines, stored as an XFS object database *([inferred](../../glossary.md#inferred) from the file names `st0100_door_00.sce`, `st0210_fsm.sce` and their folder `scr/<stage>/etc`)*.
+A [stage](../../glossary.md#stage)'s scripted scenario objects, such as its doors and its state machines, stored as an [XFS](../../glossary.md#xfs) object database *([inferred](../../glossary.md#inferred) from the file names `st0100_door_00.sce`, `st0210_fsm.sce` and their folder `scr/<stage>/etc`)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ A stage's scripted scenario objects, such as its doors and its state machines, s
 | Extension | `.sce` |
 | Version | 6, the XFS minor version (`u16` at 0x6); the load passes 6 as a literal |
 | [DTI](../../glossary.md#dti) id | `0x65b275e5` |
-| Base chain | `rScenario : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rScenario : cResource : MtObject` |
 | Category | [Event and camera](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rScenario.h` |
 
@@ -34,7 +34,7 @@ A stage's scripted scenario objects, such as its doors and its state machines, s
 
 ## Sample values
 
-`nativePC/rom/stage/st0100/st0100_00/scr/st0100/etc/st0100_door_00.sce` (1,560 bytes): 1 record in the extractor's `Array` list. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+`nativePC/rom/stage/st0100/st0100_00/scr/st0100/etc/st0100_door_00.sce` (1,560 bytes): 1 record in the extractor's `Array` list. Decoded by [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON export: the [harness](../../glossary.md#harness)'s field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
 
 | Field | Record 0 |
 | --- | --- |

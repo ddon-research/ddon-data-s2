@@ -30,7 +30,7 @@ The parameters of a physically based sky: sun colour and scattering, atmosphere 
 
 ## Inner workings
 
-`rSky::load` (0x11e0780, a [recorded body](../../glossary.md#body)) releases a previous sun texture, then reads through an `MtDataReader`:
+`rSky::load` (0x11e0780, a [recorded body](../../glossary.md#recorded-body)) releases a previous sun texture, then reads through an `MtDataReader`:
 
 1. `s32` magic, 0x20594b53 (`SKY `), and `u32` version, 6.
 2. The sun and atmosphere: `mSunColor`, `mRayleighScatteringBase`, `mRamda`, `mStarryAmbientColor`, `mObliquity`, `mSpinDirection`, `mEclipticLongitude`, `mLatitude`, `mSunMultiplier`, `mEarthRadius`, `mAtmosphereHeight`, `mAtmosphereAverageDensityHeight`, `mAerosolHeight`, `mAerosolAverageDensityHeight`, `mSecondaryScattering`, `mSunBodySize`, `mSunRadius`, `mSunDistance`.

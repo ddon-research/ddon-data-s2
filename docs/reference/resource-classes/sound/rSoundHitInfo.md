@@ -13,7 +13,7 @@ The hit sounds of a weapon or attack class, per surface it strikes: body, bone, 
 | Extension | `.shi` |
 | Version | `NativeVersion` 5 (`u32` at 0x4, after the magic `SHI\0`) |
 | [DTI](../../glossary.md#dti) id | `0x6c3842ed` |
-| Base chain | `rSoundHitInfo : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rSoundHitInfo : cResource : MtObject` |
 | Category | [Sound](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rSoundHitInfo.h` |
 
@@ -30,7 +30,7 @@ The hit sounds of a weapon or attack class, per surface it strikes: body, bone, 
 
 ## Inner workings
 
-`rSoundHitInfo::load` (0x6ee350, a harness-verified approximate body) reads through an `MtDataReader`: `u32` magic `NativeFileMagic` and `u32` `mVersion`, which must be `NativeVersion`; a `u32` count; and that many `cSoundHitInfo` records into one allocation (`mpArrayData`, `mArrayDataNum`). `cSoundHitInfo::load` (0x6edf00) reads per record `mBody`, `mBone`, `mIron`, `mStone`, `mWood`, `mWater`, `mSmoke`, `mAalche`, `mIce`, `mWeek1`, `mWeek2` and `mEtc00` to `mEtc06`.
+`rSoundHitInfo::load` (0x6ee350, a [harness-verified](../../glossary.md#harness-verified) [approximate body](../../glossary.md#approximate-body)) reads through an `MtDataReader`: `u32` magic `NativeFileMagic` and `u32` `mVersion`, which must be `NativeVersion`; a `u32` count; and that many `cSoundHitInfo` records into one allocation (`mpArrayData`, `mArrayDataNum`). `cSoundHitInfo::load` (0x6edf00) reads per record `mBody`, `mBone`, `mIron`, `mStone`, `mWood`, `mWater`, `mSmoke`, `mAalche`, `mIce`, `mWeek1`, `mWeek2` and `mEtc00` to `mEtc06`.
 
 `rSoundHitInfo::save` (0x6ee4f0) writes the magic 0x494853 (`SHI\0`), version 5 and the count, then each record by `cSoundHitInfo::save` (0x6ee000) in the same field order.
 

@@ -3,7 +3,7 @@
 How one sound effect or one stream starts playing: what the game hands the sound system, how the system finds the waves to play, which voice plays them, and what happens when every voice is busy. It belongs to the [Sound](index.md) section; the files named here are described on [Sound](../../resources/sound.md).
 
 !!! warning "Partial"
-    The classes and members are DWARF's. The steps below are read from IDA's decompilation of the ELF (corroboration only), because the functions that carry them are [stubs](../../../reference/glossary.md#stub) in the reconstruction: `sSound::extractRequestSe`, `extractPlaySe`, `executeExtractPlaySe` and `getLowPrioritySeVoice`, and `rSoundBank::enumAdaptedElement`. One step has a [rendered body](../../../reference/glossary.md#rendered-body): `sSound::getAvailableSeVoice`.
+    The classes and members are [DWARF](../../../reference/glossary.md#dwarf)'s. The steps below are read from IDA's decompilation of the [ELF](../../../reference/glossary.md#elf) (corroboration only), because the functions that carry them are [stubs](../../../reference/glossary.md#stub) in the reconstruction: `sSound::extractRequestSe`, `extractPlaySe`, `executeExtractPlaySe` and `getLowPrioritySeVoice`, and `rSoundBank::enumAdaptedElement`. One step has a [rendered body](../../../reference/glossary.md#rendered-body): `sSound::getAvailableSeVoice`.
 
 ## What the game asks for
 

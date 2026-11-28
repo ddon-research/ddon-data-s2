@@ -11,9 +11,9 @@ The per-motion settings that go with a motion list: for each motion its blend fr
 | | |
 | --- | --- |
 | Extension | `.motparam` |
-| Version | 21 (`u32` at 0x0, the rTbl2 version) |
+| Version | 21 (`u32` at 0x0, the [rTbl2](../../glossary.md#rtbl2) version) |
 | [DTI](../../glossary.md#dti) id | `0x7f99f211` |
-| Base chain | `rMotionParam : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rMotionParam : rTbl2Base : cResource : MtObject` |
 | Category | [Animation and motion](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rMotionParam.h` |
 
@@ -34,7 +34,7 @@ An [rTbl2](../../formats/rtbl2.md) table of `cMotionParam` records, read by `rTb
 
 ## Sample values
 
-`nativePC/rom/EM/EM010100/obj/em/em010100/motion/em010100_at/em010100_at.motparam` (3,336 bytes): 256 records of `cMotionParam` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/EM/EM010100/obj/em/em010100/motion/em010100_at/em010100_at.motparam` (3,336 bytes): 256 records of `cMotionParam` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mInterFrame` | `mIsContinue` | `mIKFlag` | `mIKFlagFSM` |
 | --- | --- | --- | --- |

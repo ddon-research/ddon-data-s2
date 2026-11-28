@@ -3,7 +3,7 @@
 How a screen of the game is built from its files, and how every table that shows text finds its words. For readers who know the [resource lifecycle](lifecycle.md); how the game opens and closes its screens is [About the GUI](../architecture/gui.md), and the fields are on the [GUI and text data class pages](../../reference/data-classes/gui-and-text/nGUI.OBJECT.md) and the resource pages they link.
 
 !!! note "Evidence"
-    The classes, fields and the load order are DWARF's and the reconstructed bodies of `rGUI::load`, `rGUI::setData`, `rGUI::loadEnd` and `rGUIMessage`'s lookups. The counts are the 484 `.gui` files of the PC client, build 02030004, read through their headers. The message packages a table pairs with come from ddon-extractor's lookups, checked against the keys of the messages they lead to.
+    The classes, fields and the load order are [DWARF](../../reference/glossary.md#dwarf)'s and the reconstructed bodies of `rGUI::load`, `rGUI::setData`, `rGUI::loadEnd` and `rGUIMessage`'s lookups. The counts are the 484 `.gui` files of the [PC client](../../reference/glossary.md#pc-client), build 02030004, read through their headers. The message packages a table pairs with come from [ddon-extractor](../../reference/glossary.md#ddon-extractor)'s lookups, checked against the keys of the messages they lead to.
 
 ## A screen is one file of tables
 
@@ -26,7 +26,7 @@ Because the objects are counted per animation, `rGUI::loadEnd` can add up ahead 
 
 ## How much there is
 
-Over the 484 files the median screen has 21 objects, 2 animations, 4 instances and 3 flow nodes; the largest, the Arisen card (`arisen_card.gui`), has 599 objects and 16,887 initial parameters, and the crafting screen has the most animated keys (3,942). Every file has one instance execution parameter per instance (7,682 of each). Some parts of the format are not used at all in this client: no file has a flow input, a flow function, an input condition or a camera setting, and only 28 files name a message package directly. Most text comes into a screen at run time, through the code that fills its message objects *(inferred: the few packages named in the files)*.
+Over the 484 files the median screen has 21 objects, 2 animations, 4 instances and 3 flow nodes; the largest, the Arisen card (`arisen_card.gui`), has 599 objects and 16,887 initial parameters, and the crafting screen has the most animated keys (3,942). Every file has one instance execution parameter per instance (7,682 of each). Some parts of the format are not used at all in this client: no file has a flow input, a flow function, an input condition or a camera setting, and only 28 files name a message package directly. Most text comes into a screen at run time, through the code that fills its message objects *([inferred](../../reference/glossary.md#inferred): the few packages named in the files)*.
 
 ## Text: a package and an index
 
@@ -38,11 +38,11 @@ The tables that show text hold only the position. Which package it indexes is fi
 | --- | --- | --- | --- |
 | [rAbilityData](../../reference/resource-classes/gui-and-text/rAcquirement-rAbilityData.md) | `mMsgNameIndex` | `ui/gui_cmn/ui/00_message/skill/ability_name.gmd` | 0: `ABILITY_NAME_27`, "Precision" |
 | [rAchievement](../../reference/resource-classes/gui-and-text/rAchievement.md) | `mMessageIndex` | `achievement_name.gmd` and `achievement_info.gmd` | 0: "The Slumbering God" |
-| [rQuestTextData](../../reference/resource-classes/gui-and-text/rQuestTextData.md) | `mMsgGmdIdx` | the quest's own `quest_info/q<id>_00.gmd` | quest 1: "Resolutions and Omens" |
+| [rQuestTextData](../../reference/resource-classes/gui-and-text/rQuestTextData.md) | `mMsgGmdIdx` | the [quest](../../reference/glossary.md#quest)'s own `quest_info/q<id>_00.gmd` | quest 1: "Resolutions and Omens" |
 | [rMsgSet](../../reference/resource-classes/gui-and-text/rMsgSet.md) | `mGmdIndex` | the `.gmd` beside the `.mss` | an NPC's line |
 | [rAreaMasterSpotData](../../reference/resource-classes/gui-and-text/rAreaMasterSpotData.md) | `mMessageId` | `area<n>_spot_info.gmd` of the file's area | spot descriptions |
 
-Some ids are names in other tables rather than message positions: a spot id becomes the key `SPOT_NAME_<id>` of `spot_name.gmd`, an achievement category the key `ACHIEVEMENT_CATEGORY_<n>`, and a stage's name is a message of `stage_list.gmd`, whose first message, `STAGE_NAME_1`, is "Lestania". The keys often repeat the record's own id, as `ABILITY_NAME_27` does for ability 27, and that is the check that a pairing is right. ddon-extractor resolves its exports the same way, from a list of the packages each table uses.
+Some ids are names in other tables rather than message positions: a spot id becomes the key `SPOT_NAME_<id>` of `spot_name.gmd`, an achievement category the key `ACHIEVEMENT_CATEGORY_<n>`, and a [stage](../../reference/glossary.md#stage)'s name is a message of `stage_list.gmd`, whose first message, `STAGE_NAME_1`, is "Lestania". The keys often repeat the record's own id, as `ABILITY_NAME_27` does for ability 27, and that is the check that a pairing is right. ddon-extractor resolves its exports the same way, from a list of the packages each table uses.
 
 ## Talks: groups, lines and when they are said
 

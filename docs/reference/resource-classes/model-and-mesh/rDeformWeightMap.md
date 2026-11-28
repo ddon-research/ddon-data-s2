@@ -30,7 +30,7 @@ The soft-body simulation of a model's cloth or hair: wind, collision and gravity
 
 ## Inner workings
 
-`rDeformWeightMap::load` (0x11c5a30, an [approximate body](../../glossary.md#body) that the [harness](../../glossary.md#harness) verifies) reads through an `MtDataReader`:
+`rDeformWeightMap::load` (0x11c5a30, an [approximate body](../../glossary.md#approximate-body) that the [harness](../../glossary.md#harness) verifies) reads through an `MtDataReader`:
 
 1. `u32` magic and `u32` version into `mHeader`.
 2. The settings, each a `u32` or `f32`: the wind flags and scales, the collision switches and filters (`mNCollision`, `mScrCollision`, `mSbcType`, `mColliderType` and more), `mVtxColSize`, `mResetRestart`, `mSimCulling`, `mAlpha`, `mMaxIterate`, `mGravity` (three floats), `mWeightOffset`, `mAvoidZFight`, the world coefficients, `mBaseJointNo`, `mWindGroupMask`, `mSoundThreashold`, `mLocalOnly`.

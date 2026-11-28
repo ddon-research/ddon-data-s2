@@ -1,9 +1,9 @@
 # Crafting tables
 
-What the client knows about crafting in numbers: the level caps and when they rose, the rank curves of the pawns' craft skill, crests and colours, the speed and cost of a craft, the upgrade experience and the upgrade rocks. For readers who know the [crafting feature](../features/items.md), which explains `sCraftManager`, the recipes and the packets; this page is about the six tables under `craft_common/craft/` and what their rows hold.
+What the client knows about crafting in numbers: the level caps and when they rose, the rank curves of the [pawns](../../reference/glossary.md#pawn)' craft skill, crests and colours, the speed and cost of a craft, the upgrade experience and the upgrade rocks. For readers who know the [crafting feature](../features/items.md), which explains `sCraftManager`, the recipes and the [packets](../../reference/glossary.md#packet); this page is about the six tables under `craft_common/craft/` and what their rows hold.
 
 !!! note "Evidence"
-    The classes and fields are DWARF's; the readers are the reconstructed bodies in `recompilation/` (`sCraftManager::getCraftCapDataFromStartLv`, `getCraftCapDataFromCapLv`, `getPawnCraftNextExp`, `getCraftUpGradeExpMax`, `cCraftSkill::getSpdRate`, `cCraftSkillSpdData::getRate`). The values are the PC client 02030004's files, decoded the way each class's load reads them; item names are `itemlist.ipa`'s, decoded as ddon-extractor does. Each class page marks what rests on a name only as *inferred*.
+    The classes and fields are [DWARF](../../reference/glossary.md#dwarf)'s; the readers are the reconstructed bodies in `recompilation/` (`sCraftManager::getCraftCapDataFromStartLv`, `getCraftCapDataFromCapLv`, `getPawnCraftNextExp`, `getCraftUpGradeExpMax`, `cCraftSkill::getSpdRate`, `cCraftSkillSpdData::getRate`). The values are the [PC client](../../reference/glossary.md#pc-client) 02030004's files, decoded the way each class's load reads them; item names are `itemlist.ipa`'s, decoded as [ddon-extractor](../../reference/glossary.md#ddon-extractor) does. Each class page marks what rests on a name only as *[inferred](../../reference/glossary.md#inferred)*.
 
 ## Six tables, one manager
 

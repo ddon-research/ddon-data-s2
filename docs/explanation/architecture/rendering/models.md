@@ -3,7 +3,7 @@
 How the client stores and draws a 3D model: a mesh cut into draw calls, a skeleton that bends it, levels of detail that thin it at a distance, and vertex formats that the shaders read through input layouts. This page follows a model from its `.mod` file to the draws its unit records. It belongs to the [Rendering](index.md) section; the file's fields are on the [rModel](../../../reference/resource-classes/model-and-mesh/rModel.md) class page, and [Models, materials and textures](../../resources/models-and-materials.md) shows the files a model comes with.
 
 !!! warning "Partial"
-    The records are DWARF's. `rModel::load` is a [recorded body](../../../reference/glossary.md#body); what a field does beyond its name is marked *inferred*. The vertex layouts' names are read from the PC client's effect file ([Shaders](shaders.md#on-the-pc-clients-files)).
+    The records are [DWARF](../../../reference/glossary.md#dwarf)'s. `rModel::load` is a [recorded body](../../../reference/glossary.md#recorded-body); what a field does beyond its name is marked *[inferred](../../../reference/glossary.md#inferred)*. The vertex layouts' names are read from the [PC client](../../../reference/glossary.md#pc-client)'s [effect file](../../../reference/glossary.md#effect-file) ([Shaders](shaders.md#on-the-pc-clients-files)).
 
 ## The file
 
@@ -16,7 +16,7 @@ The bounding box does a second job: it sets the scale and offset with which the 
 The mesh is a list of primitives, and each primitive is one draw call over a range of the vertex and index buffers. A primitive (`rModel::PRIMITIVE_INFO`) packs into a few words everything the draw needs:
 
 - **What it draws**: the vertex count, the index range (`index_ofs`, `index_num`, `index_base`, with the lowest and highest index used), the vertex range (`vertex_ofs`, `vertex_base`), the stride of one vertex, and the topology, such as a triangle list or strip.
-- **How its vertices are laid out**: `inputlayout`, a handle to an input layout of the effect file. The load maps it to the current shader table (`sShader2::remapObjectHandle`, in IDA's decompilation of `rModel::load`), so the file names its format the same way a shader does.
+- **How its vertices are laid out**: `inputlayout`, a handle to an input layout of the effect file. The load maps it to the current shader table (`sShader2::remapObjectHandle`, in [IDA](../../../reference/glossary.md#ida)'s decompilation of `rModel::load`), so the file names its format the same way a shader does.
 - **What it belongs to**: a part number (`parts_no`, 12 bits), the group that equipment shows or hides ([Equipment parts](../../resources/equipment-parts.md)), and a material number (`material_no`), which picks one of the model's material names ([Materials and textures](materials-and-textures.md#from-a-mesh-to-a-material)).
 - **When it draws**: a level-of-detail mask (`lod`) and a display flag (`disp`).
 - **How it is skinned**: the number of joint weights per vertex (`weight_num`, 5 bits), an envelope number, and the bounding volumes that follow its joints (`boundary_num`, `boundary`).

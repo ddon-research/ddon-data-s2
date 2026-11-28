@@ -33,7 +33,7 @@ A set of shapes laid out in space, grouped and indexed for fast lookup, that the
 
 ## Inner workings
 
-`rZone::load` (0x1220020, an [approximate body](../../glossary.md#body) that the [harness](../../glossary.md#harness) verifies) reads through an `MtDataReader`:
+`rZone::load` (0x1220020, an [approximate body](../../glossary.md#approximate-body) that the [harness](../../glossary.md#harness) verifies) reads through an `MtDataReader`:
 
 1. `u32` magic and `u32` version, compared with `DATA_MAGIC` and `DATA_VERSION`.
 2. `mBroadPhaseMode` (`u32`), then the category: a `u32` length and that many characters into `mCategoryName`, `mCategoryDtiID` and `mCategoryAttribute`.

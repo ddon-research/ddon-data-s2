@@ -3,7 +3,7 @@
 How the client draws its visual effects: the sparks of a hit, the flames of a spell, the dust of a footstep. An effect is a unit that reads an effect list, a file describing a tree of particle generators, and each generator spawns, moves and draws its particles in the effect pass. This page explains how the effect units draw; the files' contents are on the effect resource pages, which this page links rather than repeats. It belongs to the [Rendering](index.md) section.
 
 !!! warning "Partial"
-    The classes and members are DWARF's; the generators' draw methods are not examined here, so how a kind of generator draws is told from its name and members and marked *inferred* where that is all there is.
+    The classes and members are [DWARF](../../../reference/glossary.md#dwarf)'s; the generators' draw methods are not examined here, so how a kind of generator draws is told from its name and members and marked *[inferred](../../../reference/glossary.md#inferred)* where that is all there is.
 
 ## Units, managers and generators
 
@@ -24,7 +24,7 @@ The light kind lets a flame light its surroundings for as long as it burns *(inf
 
 ## Drawing
 
-The effects draw in their own pass, `PASS_EFFECT`, after the transparent surfaces and before the screen filters ([Rendering](index.md#the-passes-of-a-frame)). A unit records its generators' particles into the frame's command buffer like any other draw (`mDrawBuffSize` sizes its share) *(inferred from the members)*. The effect file holds the shaders by name: particle layouts for sprites, polylines and polygons (`IAPrimitiveSprite`, `IAPrimitivePolyline`, `IAPrimitivePolygon`), and techniques for primitives, light shafts and the GPU's particles (`TPrimitive`, `TLightShaft`, `TGPUParticle`).
+The effects draw in their own pass, `PASS_EFFECT`, after the transparent surfaces and before the screen filters ([Rendering](index.md#the-passes-of-a-frame)). A unit records its generators' particles into the frame's command buffer like any other draw (`mDrawBuffSize` sizes its share) *(inferred from the members)*. The [effect file](../../../reference/glossary.md#effect-file) holds the shaders by name: particle layouts for sprites, polylines and polygons (`IAPrimitiveSprite`, `IAPrimitivePolyline`, `IAPrimitivePolygon`), and techniques for primitives, light shafts and the GPU's particles (`TPrimitive`, `TLightShaft`, `TGPUParticle`).
 
 Particles that need no game logic per particle can run on the GPU. `sGpuParticle` keeps contexts of GPU particles, the vertex and index buffers they draw from, a blend state, and a near and a far fade with an alpha clip and a distance at which it reduces their number (`mNearStart`, `mFarEnd`, `mReductionDist`); a particle manager can point to such a context (`mpContext`). In the frame, the GPU particles begin at the frame's start, move after the units (phase `360_MOVE_GPUPARTICLE`) and end with rendering (`560_END_GPUPARTICLE`) ([The order of a frame](../main-loop/frame.md#the-steps)).
 
@@ -35,7 +35,7 @@ The effects read several files, each with its class page:
 - [rEffectList](../../../reference/resource-classes/effect/rEffectList.md) (`.efl`): the tree of generators, their parameters and the textures, models and materials they use.
 - [rEffectAnim](../../../reference/resource-classes/effect/rEffectAnim.md), [rEffectStrip](../../../reference/resource-classes/effect/rEffectStrip.md) and [rEffect2D](../../../reference/resource-classes/effect/rEffect2D.md): the texture animations particles play, the geometry of ribbon strips, and screen-space effects drawn into render targets.
 - [rEffectProvider](../../../reference/resource-classes/effect/rEffectProvider.md) and [rEmEffectTable](../../../reference/resource-classes/effect/rEmEffectTable.md): which effects a character or an enemy plays for which action.
-- [rWeatherEffectParam](../../../reference/resource-classes/effect/rWeatherEffectParam.md) and [rVfxLightInfluence](../../../reference/resource-classes/effect/rVfxLightInfluence.md): how a stage's weather corrects the effects, and how much the scene's light influences them.
+- [rWeatherEffectParam](../../../reference/resource-classes/effect/rWeatherEffectParam.md) and [rVfxLightInfluence](../../../reference/resource-classes/effect/rVfxLightInfluence.md): how a [stage](../../../reference/glossary.md#stage)'s weather corrects the effects, and how much the scene's light influences them.
 
 ## What is still unknown
 

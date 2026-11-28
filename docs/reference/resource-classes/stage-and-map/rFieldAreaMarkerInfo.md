@@ -37,7 +37,7 @@ Marker positions in a field area: each a position with its [stage](../../glossar
 3. `mFieldAreaId`, a `u32`.
 4. `mMarkerInfoList` through `nDDOIO::readMtArray`: a count, then `cMarkerInfo` entries, each read by its own `load` ([vtable slot](../../glossary.md#vtable-slot) 6, the entry, counted from 0, of the class's virtual function table that a call through a base-class pointer reaches) into `mPos`, `mStageNo`, `mGroupNo` and `mUniqueId`.
 
-`rFieldAreaMarkerInfo::save` (0x677cf0, a [recorded body](../../glossary.md#body)) writes the magic, the version, the id and the count, then calls each marker's `save`.
+`rFieldAreaMarkerInfo::save` (0x677cf0, a [recorded body](../../glossary.md#recorded-body)) writes the magic, the version, the id and the count, then calls each marker's `save`.
 
 ## Sample values
 

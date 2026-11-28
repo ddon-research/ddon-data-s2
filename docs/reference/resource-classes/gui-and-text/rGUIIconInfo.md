@@ -30,7 +30,7 @@ The button icons text can embed: a list of icon names, each with the character c
 
 ## Inner workings
 
-`rGUIIconInfo::load` (0x1377a30, a [recorded body](../../glossary.md#body)) reads the magic, `mVersion` and the icon count. With no icons it allocates one empty `nGUI::ICON_INFO` as the terminator. Otherwise it allocates count + 1 `ICON_INFO` entries in `mpIconInfo`, reads count `u32` codes, then the size of the name buffer and the buffer (`mpNameBuffer`, the names one after the other, each zero-terminated), and points each entry's `iconName` into it; the last entry stays empty.
+`rGUIIconInfo::load` (0x1377a30, a [recorded body](../../glossary.md#recorded-body)) reads the magic, `mVersion` and the icon count. With no icons it allocates one empty `nGUI::ICON_INFO` as the terminator. Otherwise it allocates count + 1 `ICON_INFO` entries in `mpIconInfo`, reads count `u32` codes, then the size of the name buffer and the buffer (`mpNameBuffer`, the names one after the other, each zero-terminated), and points each entry's `iconName` into it; the last entry stays empty.
 
 `rGUIIconInfo::save` (0x1377d20) writes the magic, the version, the count, each code, the name buffer's size and the buffer.
 

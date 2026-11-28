@@ -3,7 +3,7 @@
 The threads that work beside the main one, and the three ways the main thread hands them work: jobs that every job thread shares and the main thread waits for, delayed jobs that run in the background and are collected by handle, and the asynchronous thread that runs one step of the frame while the main thread runs another. It belongs to the [Main loop and threads](index.md) section; where in the frame each is used is on [The order of a frame](frame.md).
 
 !!! warning "Partial"
-    The thread structures, job records and their limits are DWARF declarations. The functions that run them, `sMain::executeJob`, `jobProc`, `jobLoop`, `addDelayJob`, `delayJobLoop`, `createThread` and `sDDOMain::AsyncThread::execute`, are [stubs](../../../reference/glossary.md#stub) in the reconstruction; what they do is read from IDA's decompilation of the ELF (corroboration only).
+    The thread structures, job records and their limits are [DWARF](../../../reference/glossary.md#dwarf) declarations. The functions that run them, `sMain::executeJob`, `jobProc`, `jobLoop`, `addDelayJob`, `delayJobLoop`, `createThread` and `sDDOMain::AsyncThread::execute`, are [stubs](../../../reference/glossary.md#stub) in the reconstruction; what they do is read from IDA's decompilation of the [ELF](../../../reference/glossary.md#elf) (corroboration only).
 
 ## The threads
 

@@ -3,7 +3,7 @@
 How the client runs, as a whole: one application object that owns every system, a frame that steps those systems in a fixed order on the main thread, and the threads that take part of the frame's work. This is the arc42 runtime view and the overview of its section, for readers who know the [layers](../index.md#5-building-blocks-level-1) and the [system pattern](../frameworks.md#how-the-game-extends-the-framework).
 
 !!! warning "Partial"
-    The application object, its systems, the frame's phases and the thread structures are DWARF declarations. The bodies that run the frame and the threads are [stubs](../../../reference/glossary.md#stub) in the reconstruction; the child pages read them in IDA's decompilation of the ELF (corroboration only). The units' passes, `sUnit::move`, `sUnit::sync` and `sUnit::moveAfter`, have [rendered bodies](../../../reference/glossary.md#rendered-body).
+    The application object, its systems, the frame's phases and the thread structures are [DWARF](../../../reference/glossary.md#dwarf) declarations. The bodies that run the frame and the threads are [stubs](../../../reference/glossary.md#stub) in the reconstruction; the child pages read them in IDA's decompilation of the [ELF](../../../reference/glossary.md#elf) (corroboration only). The units' passes, `sUnit::move`, `sUnit::sync` and `sUnit::moveAfter`, have [rendered bodies](../../../reference/glossary.md#rendered-body).
 
 ## The section
 

@@ -30,7 +30,7 @@ The settings of the character editor's [stage](../../glossary.md#stage): weather
 
 ## Inner workings
 
-`rEditStageParam::load` (0x6618e0, a [harness-verified body](../../glossary.md#body)) reads through an `MtDataReader`:
+`rEditStageParam::load` (0x6618e0, a [harness-verified body](../../glossary.md#harness-verified)) reads through an `MtDataReader`:
 
 1. `u32` magic, 0x707365 (`esp\0`).
 2. `u32` version, equal to `DATA_VERSION`, 12.

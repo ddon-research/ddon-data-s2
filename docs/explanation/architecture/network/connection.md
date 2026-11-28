@@ -1,9 +1,9 @@
 # The connection
 
-How one server connection works: the states it passes through, how a packet is framed on the socket, how it is encrypted and with which keys, how the handshake brings the session key, and how the receive and send loops read and write packets. It belongs to the [Network](index.md) section.
+How one server connection works: the states it passes through, how a [packet](../../../reference/glossary.md#packet) is framed on the socket, how it is encrypted and with which keys, how the handshake brings the session key, and how the receive and send loops read and write packets. It belongs to the [Network](index.md) section.
 
 !!! warning "Partial"
-    The connection's class, states and members are DWARF's. Its working functions are [stubs](../../../reference/glossary.md#stub) in the reconstruction: `analyzePacket`, `Send`, `sendBuffer`, `moveConnected`, `moveHandShaking` and `cryptCamellia`. What they do is read from IDA's decompilation of the ELF (corroboration only). The virtual functions in which the two servers' connections differ have [rendered bodies](../../../reference/glossary.md#rendered-body).
+    The connection's class, states and members are [DWARF](../../../reference/glossary.md#dwarf)'s. Its working functions are [stubs](../../../reference/glossary.md#stub) in the reconstruction: `analyzePacket`, `Send`, `sendBuffer`, `moveConnected`, `moveHandShaking` and `cryptCamellia`. What they do is read from IDA's decompilation of the [ELF](../../../reference/glossary.md#elf) (corroboration only). The virtual functions in which the two servers' connections differ have [rendered bodies](../../../reference/glossary.md#rendered-body).
 
 ## States
 

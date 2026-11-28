@@ -30,7 +30,7 @@ Resources shared by a weapon category: each record gives a category, an archive 
 
 ## Inner workings
 
-The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cWepCateResTbl>::load` (0x1abc220), the default `loadCore` (0x1abc330), then `rWepCateResTbl::loadData` (0x718920, a [recorded body](../../glossary.md#body)) per record, which reads each field with `nDDOIO::readData` at its [DWARF](../../glossary.md#dwarf) width in member order (`wepCateResTbl.wcrt`: 14 records, 386 bytes). A record is 20 bytes plus its archive tag:
+The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cWepCateResTbl>::load` (0x1abc220), the default `loadCore` (0x1abc330), then `rWepCateResTbl::loadData` (0x718920, a [recorded body](../../glossary.md#recorded-body)) per record, which reads each field with `nDDOIO::readData` at its [DWARF](../../glossary.md#dwarf) width in member order (`wepCateResTbl.wcrt`: 14 records, 386 bytes). A record is 20 bytes plus its archive tag:
 
 | Field | On disk | Offset in `cWepCateResTbl` |
 | --- | --- | --- |

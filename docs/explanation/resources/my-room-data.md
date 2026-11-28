@@ -1,9 +1,9 @@
 # My room data
 
-The player's room is a small stage of its own, `st0211`, where the player places furniture, changes into loungewear and watches the pawns go about their day. Seven tables describe it: what furniture exists and where it can go, what stands in the room, what the pawns do there and what everyone wears. The feature itself is described in [My room](../features/my-room.md); this page explains the data behind it.
+The player's room is a small [stage](../../reference/glossary.md#stage) of its own, `st0211`, where the player places furniture, changes into loungewear and watches the [pawns](../../reference/glossary.md#pawn) go about their day. Seven tables describe it: what furniture exists and where it can go, what stands in the room, what the pawns do there and what everyone wears. The feature itself is described in [My room](../features/my-room.md); this page explains the data behind it.
 
 !!! note "Evidence"
-    The classes and fields are DWARF's; the item, group and slot names come from the client's item list and GMD text, as ddon-extractor resolves them; the counts are the PC client's files. What a field is *for* rests mostly on its DWARF name and its values, and the class pages mark each such meaning *inferred*.
+    The classes and fields are [DWARF](../../reference/glossary.md#dwarf)'s; the item, group and slot names come from the client's item list and GMD text, as [ddon-extractor](../../reference/glossary.md#ddon-extractor) resolves them; the counts are the [PC client](../../reference/glossary.md#pc-client)'s files. What a field is *for* rests mostly on its DWARF name and its values, and the class pages mark each such meaning *[inferred](../../reference/glossary.md#inferred)*.
 
 ## Furniture: groups, slots and items
 

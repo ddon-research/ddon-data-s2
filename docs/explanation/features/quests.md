@@ -1,15 +1,15 @@
 # Quests
 
-A quest in Dragon's Dogma Online is split between two machines. The server owns the quest itself: which quests a character may see, the steps each one takes, the conditions that end a step and the rewards. The client owns what the player sees of it: the people and objects a quest puts on a stage, what they say, the markers on the map and the quest's texts. This page follows a quest through the client, from the classes that hold it in memory, through the way it advances step by step, to the files it reads and the way its number names them. It assumes the [game logic](../architecture/game-logic.md) and the [network layers](../architecture/network/index.md).
+A [quest](../../reference/glossary.md#quest) in Dragon's Dogma Online is split between two machines. The server owns the quest itself: which quests a character may see, the steps each one takes, the conditions that end a step and the rewards. The client owns what the player sees of it: the people and objects a quest puts on a [stage](../../reference/glossary.md#stage), what they say, the markers on the map and the quest's texts. This page follows a quest through the client, from the classes that hold it in memory, through the way it advances step by step, to the files it reads and the way its number names them. It assumes the [game logic](../architecture/game-logic.md) and the [network layers](../architecture/network/index.md).
 
 !!! warning "Partial"
-    The classes, members, enums and parameter names come from the ELF's debug information (DWARF), so they are facts. The bodies are only partly recovered. The quest system's units, that is every class whose source file names a quest, `nQuest`, the quest resources and the quest GUI, hold 3,367 methods with code: 2,344 have a [*rendered*](../../reference/glossary.md#rendered-body) body (code the reconstruction recovered) and 1,023 are [*stubs*](../../reference/glossary.md#stub) (a body not recovered). The drivers that step a quest are among the stubs: `sQuestManagerExt::move`, `cQuestTask::move`, `cQuestTask::cQuestProcess::move` and `executeProcess`, `sSetManager::addQuestList` and `cQuestUnitManager::init`. Where this page tells what a driver does, it rests on the driver's local variables as DWARF records them, or on IDA's decompilation of the ELF, which corroborates and is never a fact on its own; the text says which.
+    The classes, members, enums and parameter names come from the [ELF](../../reference/glossary.md#elf)'s debug information ([DWARF](../../reference/glossary.md#dwarf)), so they are facts. The bodies are only partly recovered. The quest system's units, that is every class whose source file names a quest, `nQuest`, the quest resources and the quest GUI, hold 3,367 methods with code: 2,344 have a [*rendered*](../../reference/glossary.md#rendered-body) body (code the reconstruction recovered) and 1,023 are [*stubs*](../../reference/glossary.md#stub) (a body not recovered). The drivers that step a quest are among the stubs: `sQuestManagerExt::move`, `cQuestTask::move`, `cQuestTask::cQuestProcess::move` and `executeProcess`, `sSetManager::addQuestList` and `cQuestUnitManager::init`. Where this page tells what a driver does, it rests on the driver's local variables as DWARF records them, or on [IDA](../../reference/glossary.md#ida)'s decompilation of the ELF, which corroborates and is never a fact on its own; the text says which.
 
 ## At a glance
 
 The table sorts a quest's parts by the side that supplies them. Most rows have an entry in only one column, which is the point of the split: the client holds the stage dressing and the words, the server holds the quest.
 
-| | Client side (files) | Server side (packets) |
+| | Client side (files) | Server side ([packets](../../reference/glossary.md#packet)) |
 | --- | --- | --- |
 | Which quests exist, their type, order state, schedule | | the quest lists: `S2C_GET_MAIN_QUEST_LIST_RES`, `..._SET_QUEST_LIST_RES`, `..._LIGHT_QUEST_LIST_RES`, `..._TUTORIAL_QUEST_LIST_RES` and the others, a `CDataQuestList` per quest |
 | The quest's steps and their conditions | | the process states, `CDataQuestProcessState`: each with its check and result commands (`CDataQuestCommand`) |
@@ -81,7 +81,7 @@ A process moves through five statuses, an enum DWARF gives, and each status has 
 | `STATUS_PROCESS_END` | 3 | `moveProcessEnd` |
 | `STATUS_ERROR` | 4 | `moveError` |
 
-The step functions are stubs or inlined copies (copies the compiler folded into their callers), so the order below is *inferred* from their names, their local variables and the packets:
+The step functions are stubs or inlined copies (copies the compiler folded into their callers), so the order below is *[inferred](../../reference/glossary.md#inferred)* from their names, their local variables and the packets:
 
 1. **The list.** The server sends the quests a character can see, one list per type. Each `CDataQuestList` names the quest (`m_unQuestId`), its key and schedule ids, its base level and rewards, its flags and layout flags, and its process states (`m_QuestProcessStateList`). The manager of that type keeps a `cQuestTask` for it.
 2. **The order.** When the player takes the quest, the client sends `cQuestSvReqQuestOrder`, and `S2C_QUEST_ORDER_RES` answers with the process states. `setupProcessState(const CQuestProcessState*)` copies each into a `cQuestProcess`: its process, sequence and block numbers (`m_usProcessNo`, `m_usSequenceNo`, `m_usBlockNo`), its work values, its check command groups and its result commands.
@@ -107,7 +107,7 @@ A quest reads many kinds of file, and almost all of them sit together. A quest's
 | [rQuestTextData](../../reference/resource-classes/gui-and-text/rQuestTextData.md) | 1,355 | `ui\00_param\quest_text\q<8>_00` | `cQuestResource::loadResource`, as `RES_ID_INFO_DETAIL_00` |
 | [rGUIMessage](../../reference/resource-classes/gui-and-text/rGUIMessage.md) | 2,739 | `ui\00_message\quest_info\q<8>_00`, `ui\00_message\quest\q<8>`, `...\examine_message\quest\quest_examine_q<8>` | `loadResource` (`RES_ID_INFO_TEXT_00`), `loadMessageData`, `loadExmineData` |
 | [rMsgSet](../../reference/resource-classes/gui-and-text/rMsgSet.md) | 1,375 | `ui\00_message\quest\q<8>`, `...\quest_examine_q<8>` | `cTalkMsgData` (`mpQuestMessageData`, `mpQuestExmineData`) |
-| [rPawnQuestTalk](../../reference/resource-classes/game-data-other/rPawnQuestTalk.md) | 57 | the pawn quests' talk | `loadResource`, as `RES_ID_PAWN_QUEST_TALK` |
+| [rPawnQuestTalk](../../reference/resource-classes/game-data-other/rPawnQuestTalk.md) | 57 | the [pawn](../../reference/glossary.md#pawn) quests' talk | `loadResource`, as `RES_ID_PAWN_QUEST_TALK` |
 | [rSoundStreamRequest](../../reference/resource-classes/sound/rSoundStreamRequest.md) | 46 | `sound\stream\quest\di\jp\q<8>\q<8>_n<npc>` | the voiced lines *(inferred from the path)* |
 | [rQuestSequenceList](../../reference/resource-classes/game-data-tables/rQuestSequenceList.md) | 1 | `game_common\quest\QuestSequence` | `cQuestResourceManager::mpQuestSequence` |
 | [rJobTutorialQuestList](../../reference/resource-classes/game-data-other/rJobTutorialQuestList.md) | 1 | `game_common\quest\jobTutorialQuestList` | `mpJobTutoQuestList` |
@@ -130,7 +130,7 @@ Every file of a quest is found through one number, `nQuest::QUEST_ID::mQuestId :
 | `2999` | 11 | test quests |
 | `3020`, `4000`, `4020` | 40, 300, 198 | quest-board (light) quests |
 | `5000`, `5010`, `5020` | 4, 11, 16 | end contents |
-| `6000`, `6001`-`6012`, `6020`, `6021` | 31, 25, 94, 32 | tutorials: vocation trials, region trials `60rr`, season 2's |
+| `6000`, `6001`-`6012`, `6020`, `6021` | 31, 25, 94, 32 | tutorials: [vocation](../../reference/glossary.md#job) trials, region trials `60rr`, season 2's |
 | `7000`, `7002` | 5, 4 | world-setting quests: placements, no text |
 | `8020` | 57 | pawn quests |
 | `9000`, `9002` | 48, 18 | cycle contents (fort defence, raids) |
@@ -199,6 +199,6 @@ Its voice is one stream request per speaking NPC, `sound\stream\quest\di\jp\q000
 
 The classes, members, enums and parameter names come from DWARF, through the exported headers under `recompilation/src/DD_ONLINE/prog/`: the managers (`sQuestManagerExt.h`, `cQuestManagerBase.h`, `cQuestResourceManager.h`), the task and its placements (`cQuestTask.h`, `cQuestUnitManager.h`, `rQuestList.h`), the enums (`nQuest.h`) and the packets (`Protocol/PacketData/Quest.h`, `Protocol/UserSession/S2C.h` and `C2S.h`). The bodies and their counts come from the reconstruction the [Home](../../index.md) page names.
 
-The files are every file under the client's `quest/` folder and the lists of `game_common/quest/`, `ui/history/` and `tutorial_guide/`, read through ddon-extractor's JSON. The extractor names some fields its own way (`SetQuestInfo`, `QuestSetInfoNpc`); this page gives DWARF's names where both exist.
+The files are every file under the client's `quest/` folder and the lists of `game_common/quest/`, `ui/history/` and `tutorial_guide/`, read through [ddon-extractor](../../reference/glossary.md#ddon-extractor)'s JSON. The extractor names some fields its own way (`SetQuestInfo`, `QuestSetInfoNpc`); this page gives DWARF's names where both exist.
 
 IDA's decompilation of the PS4 ELF (the managers' registration, `addQuestList`, `updateOm`, `loadResource`) and the ELF's strings (the path formats) corroborate only.

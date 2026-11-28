@@ -3,7 +3,7 @@
 Four subsystems that turn the player's hands into movement on the screen: input reads the pads, the keyboard and the mouse; the camera follows the player and frames the action; physics and collision keep bodies on the ground and out of walls, and let loose objects fall; animation plays the motions of every body and bends them to the world. This page is the overview of their section, with one child page for each. For readers who know [units](../game-logic.md#units-and-move-lines) and the [frame order](../main-loop/frame.md).
 
 !!! warning "Partial"
-    The classes are DWARF declarations; the bodies are partly reconstructed. Of the methods with code: input 140 of 231 have a [rendered body](../../../reference/glossary.md#rendered-body), real code in place of an empty one, cameras 340 of 498, physics and collision 1,026 of 1,820, animation 686 of 932. Where a child page says what a [stub](../../../reference/glossary.md#stub) does, it cites IDA's decompilation of the ELF, which only corroborates.
+    The classes are [DWARF](../../../reference/glossary.md#dwarf) declarations; the bodies are partly reconstructed. Of the methods with code: input 140 of 231 have a [rendered body](../../../reference/glossary.md#rendered-body), real code in place of an empty one, cameras 340 of 498, physics and collision 1,026 of 1,820, animation 686 of 932. Where a child page says what a [stub](../../../reference/glossary.md#stub) does, it cites IDA's decompilation of the [ELF](../../../reference/glossary.md#elf), which only corroborates.
 
 ## The section
 
@@ -31,7 +31,7 @@ So a button pressed in this frame moves the character in this frame, and the cam
 
 ## The files
 
-Each child page names its files; their headers, read on the PC client's files, are:
+Each child page names its files; their headers, read on the [PC client](../../../reference/glossary.md#pc-client)'s files, are:
 
 | File | Class | Header on the files |
 | --- | --- | --- |

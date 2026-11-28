@@ -3,7 +3,7 @@
 How the client runs one frame: how the framework paces it and measures its delta time, the order in which the game's application steps its systems, the three passes over the units, and the places where the main thread hands work to another thread and waits for it. It belongs to the [Main loop and threads](index.md) section; the threads themselves are on [Threads and jobs](threads-and-jobs.md).
 
 !!! warning "Partial"
-    The application object, its systems and the frame's profiling phases are DWARF declarations. The two functions that run the frame, `sMain::move` and `sDDOMain::move`, are [stubs](../../../reference/glossary.md#stub) in the reconstruction; what they do is read from IDA's decompilation of the ELF (corroboration only). `sUnit::move`, `sUnit::sync` and `sUnit::moveAfter` have [rendered bodies](../../../reference/glossary.md#rendered-body).
+    The application object, its systems and the frame's profiling phases are [DWARF](../../../reference/glossary.md#dwarf) declarations. The two functions that run the frame, `sMain::move` and `sDDOMain::move`, are [stubs](../../../reference/glossary.md#stub) in the reconstruction; what they do is read from IDA's decompilation of the [ELF](../../../reference/glossary.md#elf) (corroboration only). `sUnit::move`, `sUnit::sync` and `sUnit::moveAfter` have [rendered bodies](../../../reference/glossary.md#rendered-body).
 
 ## Pacing the frame
 

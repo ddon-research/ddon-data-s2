@@ -3,7 +3,7 @@
 How the client plays sound, as a whole: the game asks for a sound by a number in a table, a framework system turns the ask into a voice on the platform's audio library, and a game manager above it decides which music should be playing. This page is the overview of the Sound section; its child pages follow a sound from the ask to the speakers. For readers who know the [resource system](../../resources/lifecycle.md). What each sound file holds is told on [Sound](../../resources/sound.md) and the [sound classes](../../../reference/resource-classes/sound/index.md); this section tells how the engine uses them.
 
 !!! warning "Partial"
-    The classes, members and enumerations are DWARF declarations. Of the sound code's methods with code (the `sSound`, `rSound`, `cSound`, `nSound` and `uSound` files), 1,172 of 1,733 have a [rendered body](../../../reference/glossary.md#rendered-body), real code in place of an empty one, but playback's core is among the rest: the request, the extraction of a voice, the stream loader and the platform's routing are [stubs](../../../reference/glossary.md#stub), bodies not recovered. Where these pages say what such a method does, they cite IDA's decompilation of the ELF, which only corroborates.
+    The classes, members and enumerations are [DWARF](../../../reference/glossary.md#dwarf) declarations. Of the sound code's methods with code (the `sSound`, `rSound`, `cSound`, `nSound` and `uSound` files), 1,172 of 1,733 have a [rendered body](../../../reference/glossary.md#rendered-body), real code in place of an empty one, but playback's core is among the rest: the request, the extraction of a voice, the stream loader and the platform's routing are [stubs](../../../reference/glossary.md#stub), bodies not recovered. Where these pages say what such a method does, they cite IDA's decompilation of the [ELF](../../../reference/glossary.md#elf), which only corroborates.
 
 ## The section
 
@@ -55,7 +55,7 @@ The application steps the sound system (profiling phase `420_MOVE_SOUND`) on its
 
 ## The files
 
-The sound files and what each holds are on [Sound](../../resources/sound.md). Their headers, read on the PC client's files, are:
+The sound files and what each holds are on [Sound](../../resources/sound.md). Their headers, read on the [PC client](../../../reference/glossary.md#pc-client)'s files, are:
 
 | File | Class | Header on the files |
 | --- | --- | --- |

@@ -30,7 +30,7 @@ Static collision geometry: triangles and vertices in parts, each part with its b
 
 ## Inner workings
 
-`rCollision::load` (0x1207410, rendered) sizes an `MtDataReader` from `sResource`'s `mRCollisionDataReaderBufferSizeKB` and calls `loadCore` (0x1b95980, a [recorded body](../../glossary.md#body)):
+`rCollision::load` (0x1207410, rendered) sizes an `MtDataReader` from `sResource`'s `mRCollisionDataReaderBufferSizeKB` and calls `loadCore` (0x1b95980, a [recorded body](../../glossary.md#recorded-body)):
 
 1. The `Header` in one block: `Id` (`SBC`), `Version`, `SpaceDivisionTypeParts`, `SpaceDivisionTypeTriangle`, `PartsInfoNum`, `MaterialInfoNum`, the total leaf, triangle, vertex and modify counts, and `TotalAABB`. The version less its last two digits must be 2011120600.
 2. A `u32` buffer size for the broad phase, then `bulkAllocateMemoryAll` takes one buffer for everything that follows.

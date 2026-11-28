@@ -1,15 +1,15 @@
 # About the game logic
 
-Where the game's logic lives and what drives it: units on move lines, the character hierarchy, components such as the jobs, AI and state machines, quests, parties and pawns. For readers who know the [frame order](main-loop/frame.md).
+Where the game's logic lives and what drives it: units on move lines, the character hierarchy, components such as the jobs, AI and state machines, [quests](../../reference/glossary.md#quest), parties and [pawns](../../reference/glossary.md#pawn). For readers who know the [frame order](main-loop/frame.md).
 
 !!! warning "Partial"
-    The class hierarchy is DWARF's. Of the methods with code the reconstruction holds for the game's own classes (everything in `DD_ONLINE/prog/` not counted under another subsystem), 14,529 of 20,232 have a [rendered body](../../reference/glossary.md#rendered-body), real code in place of an empty one; for AI and state machines, 1,205 of 1,586. The drivers (`sUnit::move(MOVE_LINE)`, `cAIFSM::Core::move`, `cAIFSM::createCore`) are [stubs](../../reference/glossary.md#stub), bodies not recovered, so how a unit's or a state machine's step chooses its work rests on declarations.
+    The class hierarchy is [DWARF](../../reference/glossary.md#dwarf)'s. Of the methods with code the reconstruction holds for the game's own classes (everything in `DD_ONLINE/prog/` not counted under another subsystem), 14,529 of 20,232 have a [rendered body](../../reference/glossary.md#rendered-body), real code in place of an empty one; for AI and state machines, 1,205 of 1,586. The drivers (`sUnit::move(MOVE_LINE)`, `cAIFSM::Core::move`, `cAIFSM::createCore`) are [stubs](../../reference/glossary.md#stub), bodies not recovered, so how a unit's or a state machine's step chooses its work rests on declarations.
 
 ## Areas: the application's scenes
 
-The client runs one scene at a time, an area. `cArea : MtObject` (`XFramework/cArea.h`) has `load`, `init`, `move` and `final`, a shader segment (`getShaderSegment`, `mpShaderArchive`) and a step number (`mRno`, split into four bytes). `sArea` keeps 512 `AreaInfo` records, each a name, a DTI and parent, child and sibling links, up to 8 live areas (`mpArea[8]`) and the area to jump to next (`mpJumpArea`).
+The client runs one scene at a time, an area. `cArea : MtObject` (`XFramework/cArea.h`) has `load`, `init`, `move` and `final`, a shader segment (`getShaderSegment`, `mpShaderArchive`) and a step number (`mRno`, split into four bytes). `sArea` keeps 512 `AreaInfo` records, each a name, a [DTI](../../reference/glossary.md#dti) and parent, child and sibling links, up to 8 live areas (`mpArea[8]`) and the area to jump to next (`mpJumpArea`).
 
-The game's areas are in `DD_ONLINE/prog/`: `aInit` and `aTitle` (both `cAreaExt`), `aStage` with `aLobby` and `aCharacterEditGame` below it, `aGame` and `aBase` (both `cArea`), and `aMenu`. The compile units add development areas (`aAutoCheck`, `aDDOBenchmark`, `aDevelopArea`, `aEquipCapture`, `aGUIShaderMake`, 20 `a*` units in all). The DTI pointer in `AreaInfo` suggests a jump names its target by type *(inferred: the `sArea` bodies that jump are not examined here)*.
+The game's areas are in `DD_ONLINE/prog/`: `aInit` and `aTitle` (both `cAreaExt`), `aStage` with `aLobby` and `aCharacterEditGame` below it, `aGame` and `aBase` (both `cArea`), and `aMenu`. The compile units add development areas (`aAutoCheck`, `aDDOBenchmark`, `aDevelopArea`, `aEquipCapture`, `aGUIShaderMake`, 20 `a*` units in all). The DTI pointer in `AreaInfo` suggests a jump names its target by type *([inferred](../../reference/glossary.md#inferred): the `sArea` bodies that jump are not examined here)*.
 
 ## Units and move lines
 
@@ -38,13 +38,13 @@ The game's world objects all derive from the framework's unit, and the next diag
 
 Legend: blue, XFramework (`capdev200/XFramework`); green, the game (`DD_ONLINE/prog`).
 
-Each level down the tree adds one thing a world object needs. `uCoord` gives it a position in the world, and `uModel` a model to draw ([Rendering](rendering/index.md)). The game's own model unit, `uDDOModel`, is where the game takes over: below it are the characters, weapons and armour (`uWeapon`, `uArmor`), animals (`uAnimal`), shells and the objects in the world (`uOmModel`, `uOmSimple`). A shell is what a unit fires or casts, such as an arrow, a homing shot or a spell's effect; `uShlBase` is the base of most of the 68 `uShl*` classes.
+Each level down the tree adds one thing a world object needs. `uCoord` gives it a position in the world, and `uModel` a model to draw ([Rendering](rendering/index.md)). The game's own model unit, `uDDOModel`, is where the game takes over: below it are the characters, weapons and armour (`uWeapon`, `uArmor`), animals (`uAnimal`), [shells](../../reference/glossary.md#shell) and the objects in the world (`uOmModel`, `uOmSimple`). A shell is what a unit fires or casts, such as an arrow, a homing shot or a spell's effect; `uShlBase` is the base of most of the 68 `uShl*` classes.
 
 Among the characters, `uHuman` splits into the player (`uPlayer`) and the non-player humans (`uNpc`). Pawns are humans too *(inferred: no `uPawn` class exists; the pawn systems below work on `uHuman`)*. Enemies are not divided by class in the same way: their behaviour is written per enemy kind, in 105 `nEnemy*` compile units, most named by a six-digit enemy number (`nEnemy010150`, `nEnemy015201`) or by an action (`nEnemyAction015506`).
 
 ## Components and jobs
 
-Behaviour that a unit owns is often a component. `cpComponent : MtObject` is the base of 100 classes in the reconstructed headers, from the 140 `cp*` compile units. The ten vocations are components: `cpJob01` to `cpJob10` derive from `cpJobBase : cpComponent`. Shells (`cpShlBase`, `cpShlCondition`, `cpShlSelector`), enemy parts (`cpContentsEnemy`, `cpEnemyBloodStain`) and controllers such as `cpCatchCtrl` and `cpReturnTerritory` follow the same pattern. That `cp` stands for a component part is *inferred* from the base class's name.
+Behaviour that a unit owns is often a component. `cpComponent : MtObject` is the base of 100 classes in the reconstructed headers, from the 140 `cp*` compile units. The ten [vocations](../../reference/glossary.md#job) are components: `cpJob01` to `cpJob10` derive from `cpJobBase : cpComponent`. Shells (`cpShlBase`, `cpShlCondition`, `cpShlSelector`), enemy parts (`cpContentsEnemy`, `cpEnemyBloodStain`) and controllers such as `cpCatchCtrl` and `cpReturnTerritory` follow the same pattern. That `cp` stands for a component part is *inferred* from the base class's name.
 
 ## AI and state machines
 
@@ -57,9 +57,9 @@ Behaviour that a unit owns is often a component. `cpComponent : MtObject` is the
 
 ## Quests, parties and the server
 
-The game's state of record is on the server: quests, parties, items and pawns arrive as packets ([Network](network/index.md)). On the client:
+The game's state of record is on the server: quests, parties, items and pawns arrive as [packets](../../reference/glossary.md#packet) ([Network](network/index.md)). On the client:
 
-- **Quests:** `sQuestManagerExt` (a `cSystem`) and 56 `cQuest*` classes (`cQuestTask`, `cQuestSet`, `cQuestGroup`, `cQuestStage`), stepped at `120_MOVE_QUESTMANAGER`; quest lists come from resources (`rQuestList`, an XFS file). In depth: [Quests](../features/quests.md).
+- **Quests:** `sQuestManagerExt` (a `cSystem`) and 56 `cQuest*` classes (`cQuestTask`, `cQuestSet`, `cQuestGroup`, `cQuestStage`), stepped at `120_MOVE_QUESTMANAGER`; quest lists come from resources (`rQuestList`, an [XFS](../../reference/glossary.md#xfs) file). In depth: [Quests](../features/quests.md).
 - **Parties and sessions:** `cNetGameServer` carries the flows (`joinPartyFlow`) and the member records (`m_bIsLeader`, `m_bIsPawn`, `m_ucJoinState`).
 - **Managers of units:** `sPlayerManager`, `sEnemyManager`, `sNpcManager`, `sOmManager` and `sShlManager`, all `sUnitManager`.
 - **Other game systems:** `sItemManager`, `sCraftManager`, `sBazaarManager`, `sReward`, `sMyRoom`, `sClanKyoten`, `sTalkManager`, `sEventManager`, `sScenario`, `sWeatherManager`, `sFlag`.

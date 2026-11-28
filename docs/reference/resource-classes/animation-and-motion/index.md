@@ -9,7 +9,7 @@ Motion lists and their parameters and filters, joints ([rJointInfo](../animation
 | Class | Extension | Status | Purpose |
 | --- | --- | --- | --- |
 | [rBakeJoint](rBakeJoint.md) | `.bjt` | reconstructed | The player model's joint baking sets for cut scenes and in-game |
-| [rCnsIK](rCnsIK.md) | `.ik` | reconstructed | An IK constraint for one arm or leg (XFS) |
+| [rCnsIK](rCnsIK.md) | `.ik` | reconstructed | An IK constraint for one arm or leg ([XFS](../../glossary.md#xfs)) |
 | [rCnsTinyChain](rCnsTinyChain.md) | `.ctc` | reconstructed | A model's chain constraint: groups of chained nodes |
 | [rEmoteGroup](rEmoteGroup.md) | `.peg` | reconstructed | Groups of emotes for the player's-room NPCs |
 | [rFacialEditJointPreset](rFacialEditJointPreset.md) | `.fedt_jntpreset` | reconstructed | A character-editor face preset: per joint a translation, rotation and scale |

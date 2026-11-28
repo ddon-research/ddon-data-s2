@@ -30,7 +30,7 @@ The chant commands of one magic job: per spell, three lists of stick directions 
 
 ## Inner workings
 
-`rMagicCommandList::load` (0x6a17e0, a [recorded body](../../glossary.md#body)) reads a `u32` count, empties and reserves `mMagicCommandList` (0x70), and for each entry creates a `cMagicCommandList` and calls its `importBinary`, which fills `mMagicCommandListEasy`, `mMagicCommandListNormal` and `mMagicCommandListHard` (0x8, 0x28, 0x48), each a list of `cMagicCommand` (`mDegree`, `f32`). `rMagicCommandList::save` (0x6a1b20) writes the count and each entry's `exportBinary`.
+`rMagicCommandList::load` (0x6a17e0, a [recorded body](../../glossary.md#recorded-body)) reads a `u32` count, empties and reserves `mMagicCommandList` (0x70), and for each entry creates a `cMagicCommandList` and calls its `importBinary`, which fills `mMagicCommandListEasy`, `mMagicCommandListNormal` and `mMagicCommandListHard` (0x8, 0x28, 0x48), each a list of `cMagicCommand` (`mDegree`, `f32`). `rMagicCommandList::save` (0x6a1b20) writes the count and each entry's `exportBinary`.
 
 ## Sample values
 

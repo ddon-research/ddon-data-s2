@@ -4,7 +4,7 @@ status: reconstructed
 
 # rMotionList
 
-A set of animations (motions) for a character, enemy, object or cut scene: per motion its curve parameters, sequence pages and key frames *(from the load's `nMotion::MOTION_INFO`, `MOTION_PARAM`, `SEQUENCE_INFO` and `KEYFRAME_INFO` records; the uses are inferred from the files' folders `motion` and `event/.../list/motion`)*.
+A set of animations (motions) for a character, enemy, object or cut scene: per motion its curve parameters, sequence pages and key frames *(from the load's `nMotion::MOTION_INFO`, `MOTION_PARAM`, `SEQUENCE_INFO` and `KEYFRAME_INFO` records; the uses are [inferred](../../glossary.md#inferred) from the files' folders `motion` and `event/.../list/motion`)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ A set of animations (motions) for a character, enemy, object or cut scene: per m
 | Extension | `.lmt` |
 | Version | `DATA_VERSION` 67 (`u16` at 0x4, after the magic `LMT\0`) |
 | [DTI](../../glossary.md#dti) id | `0x76820d81` |
-| Base chain | `rMotionList : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rMotionList : cResource : MtObject` |
 | Category | [Animation and motion](index.md) |
 | Header | `recompilation/src/XFramework/rMotionList.h` |
 
@@ -30,7 +30,7 @@ A set of animations (motions) for a character, enemy, object or cut scene: per m
 
 ## Inner workings
 
-`rMotionList::load` (0x11d8af0, a [recorded body](../../glossary.md#body)) clears the object, reads the whole stream into one block and relocates it:
+`rMotionList::load` (0x11d8af0, a [recorded body](../../glossary.md#recorded-body)) clears the object, reads the whole stream into one block and relocates it:
 
 1. An empty stream fails. The block becomes `mpHdr`, a `MOTION_LIST_HDR`; `magic` must be 0x544d4c (`LMT\0`) and `version` `DATA_VERSION`.
 2. For each of `motion_num` slots, a non-null `pmotion[i]` offset becomes a pointer to an `nMotion::MOTION_INFO`, and its `param` offset a pointer to its `MOTION_PARAM` array.
@@ -38,7 +38,7 @@ A set of animations (motions) for a character, enemy, object or cut scene: per m
 4. `seq_info` is relocated, and unless `D_SEQUENCE` each of the `MAX_SEQPAGE` pages' `seq` arrays.
 5. With `kf_num` key frames, `kf_info` is relocated, and unless `D_KEYFRAME` each key frame's `key`.
 
-`rMotionList::save` (0x11d8ce0) returns false; the round trip goes through a derived save that writes the block back with every pointer turned into its offset.
+`rMotionList::save` (0x11d8ce0) returns false; the [round trip](../../glossary.md#round-trip) goes through a derived save that writes the block back with every pointer turned into its offset.
 
 ## Data model
 

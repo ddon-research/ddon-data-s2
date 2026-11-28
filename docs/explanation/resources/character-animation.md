@@ -1,9 +1,9 @@
 # Character animation
 
-How a character, a pawn or an enemy moves: the motion files that hold its animations, and the smaller files around them that bend its limbs to the ground, turn its head, swing its hair and make it shudder when hit. For readers who know the [models, materials and textures](models-and-materials.md), where a model's skeleton is described.
+How a character, a [pawn](../../reference/glossary.md#pawn) or an enemy moves: the motion files that hold its animations, and the smaller files around them that bend its limbs to the ground, turn its head, swing its hair and make it shudder when hit. For readers who know the [models, materials and textures](models-and-materials.md), where a model's skeleton is described.
 
 !!! note "Evidence"
-    The classes and members are DWARF's, and the layout of each file comes from its load (`rMotionList::load`, `rMotionParam::loadData`, `rJointEx2::loadData`, `rHeadCtrl::loadCore`, `rIKCtrl::loadCore`, `rLegCtrl::loadCore`, `rShakeCtrl::loadCore`, `rCnsTinyChain::load`, the XFS loads of `rCnsIK` and `rFullbodyIKHuman2`). The counts are the PC client's files, decoded the way the loads read them. What a setting does rests mostly on its name, and the class pages mark each such meaning *inferred*.
+    The classes and members are [DWARF](../../reference/glossary.md#dwarf)'s, and the layout of each file comes from its load (`rMotionList::load`, `rMotionParam::loadData`, `rJointEx2::loadData`, `rHeadCtrl::loadCore`, `rIKCtrl::loadCore`, `rLegCtrl::loadCore`, `rShakeCtrl::loadCore`, `rCnsTinyChain::load`, the [XFS](../../reference/glossary.md#xfs) loads of `rCnsIK` and `rFullbodyIKHuman2`). The counts are the [PC client](../../reference/glossary.md#pc-client)'s files, decoded the way the loads read them. What a setting does rests mostly on its name, and the class pages mark each such meaning *[inferred](../../reference/glossary.md#inferred)*.
 
 ## The motions
 

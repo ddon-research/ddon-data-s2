@@ -30,7 +30,7 @@ A shop's goods: each record gives a category, an item id, a price and its curren
 
 ## Inner workings
 
-An `rTable`, not an `rTbl2`: `rShopGoods::load` (0x1ab0f30) wraps the stream in a 4,096-byte `MtDataReader` and calls `loadData(MtDataReader&)` (0x1ab10c0, a [recorded body](../../glossary.md#body)):
+An `rTable`, not an `rTbl2`: `rShopGoods::load` (0x1ab0f30) wraps the stream in a 4,096-byte `MtDataReader` and calls `loadData(MtDataReader&)` (0x1ab10c0, a [recorded body](../../glossary.md#recorded-body)):
 
 | Offset | Type | Field |
 | --- | --- | --- |

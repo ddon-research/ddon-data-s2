@@ -18,4 +18,4 @@ Visual effects and what triggers them: effect lists and their providers, 2D effe
 | [rVfxLightInfluence](rVfxLightInfluence.md) | `.eli` | reconstructed | How much the scene's light influences effects |
 | [rVibration](rVibration.md) | `.vib` | reconstructed | Controller vibration patterns |
 | [rWeatherEffectParam](rWeatherEffectParam.md) | `.wep` | reconstructed | Effect corrections for one weather state |
-| [rWeatherParamEfcInfo](rWeatherParamEfcInfo.md) | `.wte` | reconstructed | A stage's weather effects per weather id |
+| [rWeatherParamEfcInfo](rWeatherParamEfcInfo.md) | `.wte` | reconstructed | A [stage](../../glossary.md#stage)'s weather effects per weather id |

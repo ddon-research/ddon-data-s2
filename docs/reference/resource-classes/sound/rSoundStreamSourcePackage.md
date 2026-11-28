@@ -12,14 +12,14 @@ A package holding the stream sources of one stream request, opened under the req
 | --- | --- |
 | Extension | none recorded |
 | Version | none; client build 02020005 |
-| Base chain | `rSoundStreamSourcePackage : rSoundSource : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rSoundStreamSourcePackage : rSoundSource : cResource : MtObject` |
 | Category | [Sound](index.md) |
 | Header | `recompilation/src/XFramework/rSoundStreamSourcePackage.h` |
 
 ## Status
 
 !!! warning "Partial"
-    Not one of the 291 resource roots, and the PC corpus has no file for it: the harness places a placeholder each time a class asks for one (1,322 from stream requests). Its load is a stub in the reconstruction.
+    Not one of the 291 resource roots, and the PC corpus has no file for it: the [harness](../../glossary.md#harness) places a [placeholder](../../glossary.md#placeholder) each time a class asks for one (1,322 from stream requests). Its load is a stub in the reconstruction.
 
 | | |
 | --- | --- |
@@ -38,7 +38,7 @@ A package holding the stream sources of one stream request, opened under the req
 --8<-- "diagrams/classes-soundstreamsourcepackage.mmd"
 ```
 
-Blue: framework classes (`XFramework` headers); green: game classes (`DD_ONLINE` headers). No file node: the class has no extension recorded. An arrow points from a holder to what it holds or reads, labelled with its edge kinds (member, inner, load-call, file path, DTI in files). The archive and index classes are left out.
+Blue: framework classes (`XFramework` headers); green: game classes (`DD_ONLINE` headers). No file node: the class has no [extension](../../glossary.md#extension) recorded. An arrow points from a holder to what it holds or reads, labelled with its edge kinds (member, inner, load-call, file path, [DTI](../../glossary.md#dti) in files). The archive and index classes are left out.
 
 | Direction | Class | Kind |
 | --- | --- | --- |

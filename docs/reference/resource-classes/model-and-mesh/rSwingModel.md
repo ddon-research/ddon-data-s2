@@ -30,7 +30,7 @@ The wind sway of an object's model: per primitive the quantization scale and off
 
 ## Inner workings
 
-`rSwingModel::load` (0x11e1920, a [recorded body](../../glossary.md#body)) reads straight from the stream:
+`rSwingModel::load` (0x11e1920, a [recorded body](../../glossary.md#recorded-body)) reads straight from the stream:
 
 1. The `HEADER`: `magic` (`u32`), `version` and a `u16` that is not used.
 2. A `u32` primitive count, then that many `PRIMITIVE_QUANT_INFO` records in one block into `mpPrimQuantInfo`: `quant_scale`, `vertex_base`, `quant_offset`, and a word of bit fields (`vertex_num`, `vertex_stride`, `no_wind`, the three billboard flags).

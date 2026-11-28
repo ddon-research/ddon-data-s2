@@ -11,9 +11,9 @@ The player model's one motion filter table: per entry a minimum, middle and maxi
 | | |
 | --- | --- |
 | Extension | `.mot_filter` |
-| Version | 2 (`u32` at 0x0, the rTbl2 version) |
+| Version | 2 (`u32` at 0x0, the [rTbl2](../../glossary.md#rtbl2) version) |
 | [DTI](../../glossary.md#dti) id | `0x5349c868` |
-| Base chain | `rMotionFilter : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rMotionFilter : rTbl2Base : cResource : MtObject` |
 | Category | [Animation and motion](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rMotionFilter.h` |
 
@@ -34,7 +34,7 @@ An [rTbl2](../../formats/rtbl2.md) table of `cMotionFilter` records, read by `rT
 
 ## Sample values
 
-`nativePC/rom/Human/obj/pl/pl000000/param/etc/motion_filter.mot_filter` (44 bytes): 3 records of `cMotionFilter` (24 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/Human/obj/pl/pl000000/param/etc/motion_filter.mot_filter` (44 bytes): 3 records of `cMotionFilter` (24 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mMin` | `mMiddle` | `mMax` |
 | --- | --- | --- |

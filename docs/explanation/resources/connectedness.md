@@ -1,9 +1,9 @@
 # About how the resources connect
 
-Which kinds of resource load which others, and what a map is drawn from. This page groups the 291 resource classes into 13 categories and shows the links between the categories, then follows one stage file down to its textures. For readers who know the [resource lifecycle](lifecycle.md); the categories are the ones the [resource classes](../../reference/resource-classes/index.md) are filed under.
+Which kinds of resource load which others, and what a map is drawn from. This page groups the 291 resource classes into 13 categories and shows the links between the categories, then follows one [stage](../../reference/glossary.md#stage) file down to its textures. For readers who know the [resource lifecycle](lifecycle.md); the categories are the ones the [resource classes](../../reference/resource-classes/index.md) are filed under.
 
 !!! warning "Partial"
-    A link is counted only where something shows it: a DWARF member whose type names a resource class, a `create` call in a reconstructed body, a load the reconstruction's [harness](../../reference/glossary.md#harness) ran over the PC files, or a path or type id found in the files' bytes. A class whose load is a [stub](../../reference/glossary.md#stub) (its body not recovered) contributes only through its members, its files and the harness, so a link that runs through unreconstructed code can be missing. The counts are the reconstruction's graph of the resource classes: its links from DWARF and its links found in the files.
+    A link is counted only where something shows it: a [DWARF](../../reference/glossary.md#dwarf) member whose type names a resource class, a `create` call in a reconstructed body, a load the reconstruction's [harness](../../reference/glossary.md#harness) ran over the PC files, or a path or type id found in the files' bytes. A class whose load is a [stub](../../reference/glossary.md#stub) (its body not recovered) contributes only through its members, its files and the harness, so a link that runs through unreconstructed code can be missing. The counts are the reconstruction's graph of the resource classes: its links from DWARF and its links found in the files.
 
 ## What a link is
 
@@ -25,9 +25,9 @@ What the graph shows:
 
 - **Stage and map is the hub.** A stage's files reach six other categories, and 26 of its own classes link to each other (`rWeatherStageInfo` → `rStarCatalog`, `rStageInfo` → `rZone`). Its link to sound is the heaviest (20), mostly through loads the harness ran: `rWeatherParamInfoTbl::loadData` and `rStageInfo`'s sound members request `rSoundRequest` and its banks.
 - **Media sits below.** Effect, texture and material, model and mesh, and sound are reached from above and reach little themselves, except within: sound links 19 of its classes to each other (requests, banks, sources, streams), effect 12.
-- **Tables point at media by file bytes alone.** None of the 110 table classes shows a code or harness link to another category, but some of their files name model, sound, motion and collision classes by type id (`rCharacterEditModelPalette` files carry `rModel`'s id). The tables are data for game code that loads those resources itself *(inferred: that code is outside the resource classes)*.
+- **Tables point at media by file bytes alone.** None of the 110 table classes shows a code or harness link to another category, but some of their files name model, sound, motion and collision classes by type id (`rCharacterEditModelPalette` files carry `rModel`'s id). The tables are data for game code that loads those resources itself *([inferred](../../reference/glossary.md#inferred): that code is outside the resource classes)*.
 - **Archive and container is drawn apart.** `rArchive` holds entries of 292 type ids, every category included, and the two index classes `rArchiveListArray` (`.ala`) and `rLanguageResIDConverter` (`.lrc`) list the type ids of classes in the other 12 categories, 201 class links in all. Drawn as arrows, those lists would hide every other link.
-- **No category is about the network.** None of the 291 classes is a network or packet class; packets are outside this graph ([Network](../architecture/network/index.md)).
+- **No category is about the network.** None of the 291 classes is a network or [packet](../../reference/glossary.md#packet) class; packets are outside this graph ([Network](../architecture/network/index.md)).
 
 The links under 3 are in `out-category-graph.tsv`. Among them: stage and map → AI and FSM (2, `rLayout`'s `cSetInfoOmLever::mFSMCamEv : cResPath<rAIFSM>`), model and mesh → texture and material (1, `rModel::initMaterial`, the map chain below), and AI and FSM within itself (1, `rAIFSM::mpConditionTree : rAIConditionTree*`).
 

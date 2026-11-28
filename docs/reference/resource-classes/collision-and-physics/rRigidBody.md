@@ -30,7 +30,7 @@ The rigid bodies of a breakable object: per body a joint, collision and part mas
 
 ## Inner workings
 
-`rRigidBody::load` (0x1206d40, rendered) clears the object and, when the stream is not empty, calls `loadCore` (0x1206dd0, an [approximate body](../../glossary.md#body) that the [harness](../../glossary.md#harness) verifies) with a 4,096-byte reader:
+`rRigidBody::load` (0x1206d40, rendered) clears the object and, when the stream is not empty, calls `loadCore` (0x1206dd0, an [approximate body](../../glossary.md#approximate-body) that the [harness](../../glossary.md#harness) verifies) with a 4,096-byte reader:
 
 1. The `HEADER` in one block: `Magic`, `Version`, `NumLevel` (8 bits) and `NumRigidBody` (24 bits), `NumGeometry`, `ModelScale`, `NumParameter`, `StartShowBit[4]`.
 2. One buffer of `NumRigidBody` `RIGID_BODY` records, `NumGeometry` `GEOMETRY` records and `NumParameter` floats, read in one block.

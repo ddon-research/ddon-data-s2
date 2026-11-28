@@ -3,7 +3,7 @@
 How the client reads the player's hands: the pad's state as the rest of the game sees it each frame, the auto-repeat of held buttons, the sticks read as directions, the player's own key configuration, and vibration, which shakes the pad and the camera together. It belongs to the [input, camera, physics and animation](index.md) section.
 
 !!! warning "Partial"
-    The classes and members are DWARF's. The pad's read and conversion, `sPad::Pad::readPad` and `sPad::cnvPS4Pad`, are [stubs](../../../reference/glossary.md#stub) in the reconstruction, read here in IDA's decompilation (corroboration only). Of the input code's methods, 140 of 231 have a [rendered body](../../../reference/glossary.md#rendered-body).
+    The classes and members are [DWARF](../../../reference/glossary.md#dwarf)'s. The pad's read and conversion, `sPad::Pad::readPad` and `sPad::cnvPS4Pad`, are [stubs](../../../reference/glossary.md#stub) in the reconstruction, read here in IDA's decompilation (corroboration only). Of the input code's methods, 140 of 231 have a [rendered body](../../../reference/glossary.md#rendered-body).
 
 ## The devices
 

@@ -11,9 +11,9 @@ The sounds attached to an enemy: per entry which sound resource and number to pl
 | | |
 | --- | --- |
 | Extension | `.esn` |
-| Version | 261 (`u32` at 0x0, the rTbl2 version) |
+| Version | 261 (`u32` at 0x0, the [rTbl2](../../glossary.md#rtbl2) version) |
 | [DTI](../../glossary.md#dti) id | `0x15ccaa0c` |
-| Base chain | `rEmSoundTable : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rEmSoundTable : rTbl2Base : cResource : MtObject` |
 | Category | [Sound](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rEmSoundTable.h` |
 
@@ -34,14 +34,14 @@ An [rTbl2](../../formats/rtbl2.md) table of `cEmSoundTable` records, read by `rT
 
 ## Sample values
 
-`nativePC/rom/EM/EM010211/obj/em/em010211/params/em010211.esn` (76 bytes): 2 records of `cEmSoundTable` (64 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/EM/EM010211/obj/em/em010211/params/em010211.esn` (76 bytes): 2 records of `cEmSoundTable` (64 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mIdx` | `mDieIsNoCall` | `mSoundResNo` | `mSoundNo` | `mAttachFlag` | `mRequestType` | `mBoneNo` | `mOffsetPos` † |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | true | 0 | 360 | true | 0 | 2 | {X: 0, Y: 0, Z: 0} |
 | 2 | false | 0 | 370 | true | 0 | 2 | {X: 0, Y: 0, Z: 0} |
 
-† ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 14 values compared.
+† [ddon-extractor](../../glossary.md#ddon-extractor)'s value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 14 values compared.
 
 ## Data model
 

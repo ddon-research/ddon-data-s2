@@ -30,7 +30,7 @@ The hit collision of a character or object: three tables in one file, the collis
 
 ## Inner workings
 
-`rObjCollision::load` (0x6b0f20, a [recorded body](../../glossary.md#body)) releases any old tables, creates a new [rCollIndex](../collision-and-physics/rCollIndex.md), [rCollNode](../collision-and-physics/rCollNode.md) and [rAttackParam](../game-data-tables/rAttackParam.md), and reads:
+`rObjCollision::load` (0x6b0f20, a [recorded body](../../glossary.md#recorded-body)) releases any old tables, creates a new [rCollIndex](../collision-and-physics/rCollIndex.md), [rCollNode](../collision-and-physics/rCollNode.md) and [rAttackParam](../game-data-tables/rAttackParam.md), and reads:
 
 1. `u32` magic, `u16` version and a `u16` that is not used.
 2. When magic and version match: `mpCollIndex->loadRoot`, `mpCollNode->loadRoot`, then `mpAttackParam->loadRoot`, one [rTbl2](../game-data-tables/index.md) table after another in the same stream.

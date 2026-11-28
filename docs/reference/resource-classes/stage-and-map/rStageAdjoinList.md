@@ -38,7 +38,7 @@ A [stage](../../glossary.md#stage)'s exits: for each exit, the stage it leads to
 4. `mAdjoinInfo` through `nDDOIO::readMtArray`: per `cAdjoinInfo`, an index list (`mIndex`, `u16` each), `mDestinationStageNo`, `mNextStageNo` (`u16`) and `mPriority` (`u8`).
 5. `mJumpPosition`: a count, then per `cJumpPosition` a position (three floats) and `mQuestId` (`u32`).
 
-`rStageAdjoinList::save` (0x6f1620, a [recorded body](../../glossary.md#body)) writes the same, with version 4.
+`rStageAdjoinList::save` (0x6f1620, a [recorded body](../../glossary.md#recorded-body)) writes the same, with version 4.
 
 ## Sample values
 

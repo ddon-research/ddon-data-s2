@@ -11,9 +11,9 @@ The inverse-kinematics setup of a character or enemy: which IK constraint drives
 | | |
 | --- | --- |
 | Extension | `.ikctrl` |
-| Version | 2 (`u32` at 0x0, the rTbl2 version) |
+| Version | 2 (`u32` at 0x0, the [rTbl2](../../glossary.md#rtbl2) version) |
 | [DTI](../../glossary.md#dti) id | `0x1d44d227` |
-| Base chain | `rIKCtrl : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rIKCtrl : rTbl2Base : cResource : MtObject` |
 | Category | [Animation and motion](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rIKCtrl.h` |
 
@@ -30,7 +30,7 @@ The inverse-kinematics setup of a character or enemy: which IK constraint drives
 
 ## Inner workings
 
-An [rTbl2](../../formats/rtbl2.md) table with a header of its own. After the version, `rIKCtrl::loadCore` (0x67f7d0, a [recorded body](../../glossary.md#body)) reads:
+An [rTbl2](../../formats/rtbl2.md) table with a header of its own. After the version, `rIKCtrl::loadCore` (0x67f7d0, a [recorded body](../../glossary.md#recorded-body)) reads:
 
 1. Four `cResPath<rCnsIK>`, `mCnsIKResPath_RArm`, `_LArm`, `_RLeg`, `_LLeg`: each a DTI id and a path.
 2. `mFullbodyIKResPath`, a `cResPath<rFullbodyIKHuman2>`.
@@ -39,7 +39,7 @@ An [rTbl2](../../formats/rtbl2.md) table with a header of its own. After the ver
 
 ## Sample values
 
-`nativePC/rom/EM/EM010100/obj/em/em010100/ik/em010100.ikctrl` (64 bytes): 0 records of `cIKCtrl` (16 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/EM/EM010100/obj/em/em010100/ik/em010100.ikctrl` (64 bytes): 0 records of `cIKCtrl` (16 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 The file holds no record.
 

@@ -13,7 +13,7 @@ Which battle music plays against which enemy: per entry an enemy id, a music num
 | Extension | `.sbb` |
 | Version | `NativeVersion` 1 (`u32` at 0x4, after the magic `SBB\0`) |
 | [DTI](../../glossary.md#dti) id | `0x75e5d582` |
-| Base chain | `rSoundBossBgm : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rSoundBossBgm : cResource : MtObject` |
 | Category | [Sound](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rSoundBossBgm.h` |
 
@@ -30,13 +30,13 @@ Which battle music plays against which enemy: per entry an enemy id, a music num
 
 ## Inner workings
 
-`rSoundBossBgm::load` (0x6ecb30, a harness-verified approximate body) reads through an `MtDataReader`: `u32` magic `NativeFileMagic` and `u32` version `NativeVersion` (either mismatch fails), a `u32` count, and that many `cSoundBossBgm` records into one allocation, each read by `cSoundBossBgm::load`. `mpArrayData` and `mArrayDataNum` take the array and the count.
+`rSoundBossBgm::load` (0x6ecb30, a [harness-verified](../../glossary.md#harness-verified) approximate body) reads through an `MtDataReader`: `u32` magic `NativeFileMagic` and `u32` version `NativeVersion` (either mismatch fails), a `u32` count, and that many `cSoundBossBgm` records into one allocation, each read by `cSoundBossBgm::load`. `mpArrayData` and `mArrayDataNum` take the array and the count.
 
-`rSoundBossBgm::save` (0x6eccd0, an [approximate body](../../glossary.md#body)) writes the magic 0x424253 (`SBB\0`), version 1 and the count, then per record `mEnemyId` and `mBgmNo` (`u32`) and `mSrqrId` (`u64`).
+`rSoundBossBgm::save` (0x6eccd0, an [approximate body](../../glossary.md#approximate-body)) writes the magic 0x424253 (`SBB\0`), version 1 and the count, then per record `mEnemyId` and `mBgmNo` (`u32`) and `mSrqrId` (`u64`).
 
 ## Sample values
 
-`nativePC/rom/sound/sound_game_common/sound/stream/bgm/bgm_battle/sound_boss_bgm.sbb` (2,764 bytes): 172 records in the extractor's `SoundBossBgmList` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+`nativePC/rom/sound/sound_game_common/sound/stream/bgm/bgm_battle/sound_boss_bgm.sbb` (2,764 bytes): 172 records in the extractor's `SoundBossBgmList` list, the first 5 shown. Decoded by [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON export: the [harness](../../glossary.md#harness)'s field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
 
 | `BgmNo` | `EnemyId` | `EnemyName` | `SrqrId` |
 | --- | --- | --- | --- |

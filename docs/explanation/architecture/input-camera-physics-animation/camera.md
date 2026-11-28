@@ -3,7 +3,7 @@
 How the client frames the game: one game camera that follows the player, a library of camera settings that the game asks for when something needs framing, such as a large enemy, a conversation or a lock-on, the blends that carry the view from one setting to the next, and the shakes and cut-scene cameras on top. It belongs to the [input, camera, physics and animation](index.md) section.
 
 !!! warning "Partial"
-    The classes, members and enumerations are DWARF's. The camera's properties have [rendered bodies](../../../reference/glossary.md#rendered-body), but its behaviour is mostly in [stubs](../../../reference/glossary.md#stub): `uCameraGame::update`, `canChangeExCamera`, `cCamImpBase::adjust`, the interpolation and the quakes. Where this page says what they do, it cites IDA's decompilation of the ELF (corroboration only).
+    The classes, members and enumerations are [DWARF](../../../reference/glossary.md#dwarf)'s. The camera's properties have [rendered bodies](../../../reference/glossary.md#rendered-body), but its behaviour is mostly in [stubs](../../../reference/glossary.md#stub): `uCameraGame::update`, `canChangeExCamera`, `cCamImpBase::adjust`, the interpolation and the quakes. Where this page says what they do, it cites IDA's decompilation of the [ELF](../../../reference/glossary.md#elf) (corroboration only).
 
 ## A camera is a unit
 

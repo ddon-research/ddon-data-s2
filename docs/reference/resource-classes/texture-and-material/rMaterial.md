@@ -33,7 +33,7 @@ The material list of a model: per material its render states, shading flags (fog
 
 ## Inner workings
 
-`rMaterial::load` (0x11d39b0, a [recorded body](../../glossary.md#body)) reads the whole file into one buffer, `mpHeader`:
+`rMaterial::load` (0x11d39b0, a [recorded body](../../glossary.md#recorded-body)) reads the whole file into one buffer, `mpHeader`:
 
 1. The `HEADER`: `magic`, `version` (34), `material_num`, `texture_num`, `shader_version` (which must equal `sShader2`'s), and the offsets of the texture and material tables, which the load turns into pointers.
 2. Per `TEXTURE_INFO`: when its `dti` is not zero, the texture is created at once by that DTI and the 64-character `rpath` (`sResource::create`) into `ptex`; otherwise `createLUT` computes a 512-entry lookup table from its `LUT_INFO` (type, format, size, range, Hermite curve) into a new `nDraw::Texture`.

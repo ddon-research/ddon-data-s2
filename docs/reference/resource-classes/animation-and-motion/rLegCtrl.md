@@ -11,9 +11,9 @@ The foot and hand placement on uneven ground for a character or enemy: how far t
 | | |
 | --- | --- |
 | Extension | `.leg_ctrl` |
-| Version | 12 (`u32` at 0x0, the rTbl2 version) |
+| Version | 12 (`u32` at 0x0, the [rTbl2](../../glossary.md#rtbl2) version) |
 | [DTI](../../glossary.md#dti) id | `0x077c9d9a` |
-| Base chain | `rLegCtrl : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rLegCtrl : rTbl2Base : cResource : MtObject` |
 | Category | [Animation and motion](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rLegCtrl.h` |
 
@@ -30,11 +30,11 @@ The foot and hand placement on uneven ground for a character or enemy: how far t
 
 ## Inner workings
 
-An [rTbl2](../../formats/rtbl2.md) table with a header of its own. After the version, `rLegCtrl::loadCore` (0x69d070, a [recorded body](../../glossary.md#body)) reads, in order: `mDisablePS3`, `mDiffMax`, `mDiffMin`, `mCOGMin`, `mDiffSpeed`, `mPitchSpeed`, `mFootDiffSpeed`, `mResetDiffSpeed`, `mResetFootDiffSpeed`, `mHandBlend`, `mHandHeight`, `mHandToe`, `mHandHeel`, `mFootBlend`, `mFootHeight`, `mFootToe`, `mFootHeel`, `mCheckHeight`, `mCheckHeightHand`, `mLegType` and `mFlag`; then the record count, and that many `cLegCtrl` records, each read by `rLegCtrl::loadData` (0x69d050) as its one field `mValue`.
+An [rTbl2](../../formats/rtbl2.md) table with a header of its own. After the version, `rLegCtrl::loadCore` (0x69d070, a [recorded body](../../glossary.md#recorded-body)) reads, in order: `mDisablePS3`, `mDiffMax`, `mDiffMin`, `mCOGMin`, `mDiffSpeed`, `mPitchSpeed`, `mFootDiffSpeed`, `mResetDiffSpeed`, `mResetFootDiffSpeed`, `mHandBlend`, `mHandHeight`, `mHandToe`, `mHandHeel`, `mFootBlend`, `mFootHeight`, `mFootToe`, `mFootHeel`, `mCheckHeight`, `mCheckHeightHand`, `mLegType` and `mFlag`; then the record count, and that many `cLegCtrl` records, each read by `rLegCtrl::loadData` (0x69d050) as its one field `mValue`.
 
 ## Sample values
 
-`nativePC/rom/EM/EM010100/obj/em/em010100/ik/em010100.leg_ctrl` (89 bytes): 0 records of `cLegCtrl` (16 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/EM/EM010100/obj/em/em010100/ik/em010100.leg_ctrl` (89 bytes): 0 records of `cLegCtrl` (16 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 The file holds no record.
 

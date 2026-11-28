@@ -4,7 +4,7 @@ status: partial
 
 # rSoundSource
 
-The base class of the sound sources: a wave held in a buffer or read from its file, which banks and stream requests point at. It is not a resource root of its own; the files on disk belong to its platform subclasses *(from DWARF: `rSoundSource : cResource`, its members `mpBuffer`, `mpFile`, `mBufferLength`, and the PS4 subclasses `rSoundSourceAT9`, whose `getExt` returns `at9`, `rSoundSourceSeAT9` and `rSoundSourceStreamAT9`)*.
+The base class of the sound sources: a wave held in a buffer or read from its file, which banks and stream requests point at. It is not a resource root of its own; the files on disk belong to its platform subclasses *(from [DWARF](../../glossary.md#dwarf): `rSoundSource : cResource`, its members `mpBuffer`, `mpFile`, `mBufferLength`, and the PS4 subclasses `rSoundSourceAT9`, whose `getExt` returns `at9`, `rSoundSourceSeAT9` and `rSoundSourceStreamAT9`)*.
 
 ## At a glance
 
@@ -12,14 +12,14 @@ The base class of the sound sources: a wave held in a buffer or read from its fi
 | --- | --- |
 | Extension | none of its own (the PS4 subclass `rSoundSourceAT9` has `.at9`) |
 | Version | none; client build 02020005 |
-| Base chain | `rSoundSource : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rSoundSource : cResource : MtObject` |
 | Category | [Sound](index.md) |
 | Header | `recompilation/src/XFramework/rSoundSource.h` |
 
 ## Status
 
 !!! warning "Partial"
-    Not one of the 291 resource roots, so the census has no row for it, and its load is not reconstructed: `rSoundSource::load` (0x1373130) is still a stub in the reconstruction. The PC client's sources are [rSoundSourceMSADPCM](../sound/rSoundSourceMSADPCM.md) files, which the PS4 build has no class for.
+    Not one of the 291 resource roots, so the census has no row for it, and its load is not reconstructed: `rSoundSource::load` (0x1373130) is still a stub in the reconstruction. The [PC client](../../glossary.md#pc-client)'s sources are [rSoundSourceMSADPCM](../sound/rSoundSourceMSADPCM.md) files, which the PS4 build has no class for.
 
 | | |
 | --- | --- |
@@ -29,13 +29,13 @@ The base class of the sound sources: a wave held in a buffer or read from its fi
 
 ## Inner workings
 
-`rSoundSource::read` (0x1373710, an [approximate body](../../glossary.md#body)) serves reads while the source is open (`mOpenCtr`): from `mpBuffer` when the wave is buffered, clamped to `mBufferLength`, otherwise from `mpFile`, seeking first when the requested position differs from `mFilePosition`. The position kept per caller (`pid`) or in `mGlobalID` advances by the bytes read. `rSoundSource::loadBuffer` (0x1bbc4b0) returns false in the base class.
+`rSoundSource::read` (0x1373710, an [approximate body](../../glossary.md#approximate-body)) serves reads while the source is open (`mOpenCtr`): from `mpBuffer` when the wave is buffered, clamped to `mBufferLength`, otherwise from `mpFile`, seeking first when the requested position differs from `mFilePosition`. The position kept per caller (`pid`) or in `mGlobalID` advances by the bytes read. `rSoundSource::loadBuffer` (0x1bbc4b0) returns false in the base class.
 
 ## References
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| held by | [rSoundBank](rSoundBank.md) | member `Element::mpSource` at 0x0; created in its load by the DTI in the file |
+| held by | [rSoundBank](rSoundBank.md) | member `Element::mpSource` at 0x0; created in its load by the [DTI](../../glossary.md#dti) in the file |
 | held by | [rSoundStreamRequest](rSoundStreamRequest.md) | member `mSourceResourceList` at 0x88; created in its load (0x1203730) |
 | derived | [rSoundStreamSourcePackage](rSoundStreamSourcePackage.md) | a subclass |
 

@@ -1,9 +1,9 @@
 # Packets and requests
 
-How the game's protocol is built from packets: the packet classes and how they are named, the numbers that identify them on the wire, how a received packet reaches its handler, how the game sends a request and waits for its answer, and which packets serve which feature. It belongs to the [Network](index.md) section, after [The connection](connection.md), which tells how the bytes travel.
+How the game's protocol is built from packets: the [packet](../../../reference/glossary.md#packet) classes and how they are named, the numbers that identify them on the wire, how a received packet reaches its handler, how the game sends a request and waits for its answer, and which packets serve which feature. It belongs to the [Network](index.md) section, after [The connection](connection.md), which tells how the bytes travel.
 
 !!! warning "Partial"
-    The packet classes, their members and the request slots are DWARF's; the request wrappers of `cNetGameServer` are partly [rendered bodies](../../../reference/glossary.md#rendered-body). The handler tables are read from the ELF's data through IDA (corroboration only), and the receiving readers, `cSeedGameSvConnection::OnPacket_<name>`, are mostly [stubs](../../../reference/glossary.md#stub).
+    The packet classes, their members and the request slots are [DWARF](../../../reference/glossary.md#dwarf)'s; the request wrappers of `cNetGameServer` are partly [rendered bodies](../../../reference/glossary.md#rendered-body). The handler tables are read from the [ELF](../../../reference/glossary.md#elf)'s data through IDA (corroboration only), and the receiving readers, `cSeedGameSvConnection::OnPacket_<name>`, are mostly [stubs](../../../reference/glossary.md#stub).
 
 ## Packet classes
 
@@ -28,7 +28,7 @@ A received packet is handled in two steps, each a function named for the packet.
 
 ## Requests and their slots
 
-The game asks the game server through `cNetGameServer`'s wrappers, such as `reqPartyMemberSetValue(index, flag)` (a rendered body). Each kind of request has a slot, one of 563, made of three arrays (`mStatus[563]`, `mErrorCode[563]`, `mComTimer[563]`). The wrapper:
+The game asks the game server through `cNetGameServer`'s wrappers, such as `reqPartyMemberSetValue(index, flag)` (a rendered body). Each kind of request has a [slot](../../../reference/glossary.md#request-slot), one of 563, made of three arrays (`mStatus[563]`, `mErrorCode[563]`, `mComTimer[563]`). The wrapper:
 
 1. sets its slot's status to error, with the error code for a request that could not be sent (`ERROR_CODE_CLIENT_REQ_ERROR`), and reserves the network error dialog for the slot (`sNetworkExt::reserveNetworkErrorDialog`);
 2. if the connection is connected and logged in, sends the packet (`mpConnection->Send_C2S_PARTY_MEMBER_SET_VALUE_REQ(…)`);
@@ -57,7 +57,7 @@ The other features' packets are named on their feature pages. The split follows 
 
 ## Logging in
 
-The login session's packet names give its order. The diagram follows a client from its start to the game server. Each arrow is a packet from the list; the order is *inferred* from the names, since the flows' bodies are stubs.
+The login session's packet names give its order. The diagram follows a client from its start to the game server. Each arrow is a packet from the list; the order is *[inferred](../../../reference/glossary.md#inferred)* from the names, since the flows' bodies are stubs.
 
 ```mermaid
 --8<-- "diagrams/architecture-login-sequence.mmd"

@@ -3,14 +3,14 @@
 How the client turns a frame's scene into pictures on the screen. The units of the game record what they want drawn, the render system sorts those records and replays them on threads of its own, and the PS4's graphics library sends the result to the GPU. On the way, a deferred lighting renderer draws every opaque surface twice, once to learn its shape and once to colour it with the light it receives, and a chain of filters finishes the picture. This page is the overview of the Rendering section; the pages under it explain each part in depth. For readers who know [units](../game-logic.md#units-and-move-lines) and the [frame order](../main-loop/frame.md).
 
 !!! warning "Partial"
-    The classes, members, enums and constants on these pages come from the ELF's debug information (DWARF), so they are facts. Of the rendering code's methods with code (the render, draw, shader, scene, model, texture, material, light, shadow, sky, grass, effect and particle files), 2,010 of 3,447 have a [rendered body](../../../reference/glossary.md#rendered-body), code the reconstruction recovered; the rest are [stubs](../../../reference/glossary.md#stub). Where a page says what a stub does, it cites IDA's decompilation of the ELF, which only corroborates, and says so. A statement drawn from names alone is marked *inferred*.
+    The classes, members, enums and constants on these pages come from the [ELF](../../../reference/glossary.md#elf)'s debug information ([DWARF](../../../reference/glossary.md#dwarf)), so they are facts. Of the rendering code's methods with code (the render, draw, shader, scene, model, texture, material, light, shadow, sky, grass, effect and particle files), 2,010 of 3,447 have a [rendered body](../../../reference/glossary.md#rendered-body), code the reconstruction recovered; the rest are [stubs](../../../reference/glossary.md#stub). Where a page says what a stub does, it cites [IDA](../../../reference/glossary.md#ida)'s decompilation of the ELF, which only corroborates, and says so. A statement drawn from names alone is marked *[inferred](../../../reference/glossary.md#inferred)*.
 
 ## The section
 
 The pages follow a frame's data from the files to the screen:
 
 - **This page**: the layers, the threads, the draw commands and the passes of a frame, and how the PS4 and PC clients differ.
-- **[Shaders](shaders.md)**: the effect file and the shader packages, and how the game picks a compiled shader for a draw.
+- **[Shaders](shaders.md)**: the [effect file](../../../reference/glossary.md#effect-file) and the shader packages, and how the game picks a compiled shader for a draw.
 - **[Materials and textures](materials-and-textures.md)**: what a material sets for its shader, the shading models, and the texture container.
 - **[Models](models.md)**: meshes, skeletons, levels of detail and vertex formats.
 - **[Lighting and shadows](lighting-and-shadows.md)**: the light types, deferred lighting, the shadow maps and their cascades, and the time of day.
@@ -100,7 +100,7 @@ The device layer exposes what the renderer can do, and the settings that the gam
 
 ## PS4 and PC
 
-The same engine runs both clients, and the differences show in the PS4's DWARF and in the PC client's files.
+The same engine runs both clients, and the differences show in the PS4's DWARF and in the [PC client](../../../reference/glossary.md#pc-client)'s files.
 
 - **The graphics library.** On the PS4 the device is the GNM library: the draw contexts are `sce::Gnmx::LightweightGfxContext`, a frame ends with `sceGnmSubmitDone`, and `sRender` keeps the ring buffers a geometry shader needs on that GPU (`mpEsGsRingBuffer`, `mpGsVsRingBuffer`). The PC client's shaders are Direct3D 9 shader model 3 bytecode, in a folder named `DX9` ([Shaders](shaders.md)).
 - **One engine for many machines.** The feature levels the shader system knows include Direct3D 9 to 11, Xbox 360, PS3, PS Vita, Wii U (`CAFE`), PS4 and Xbox One (`nDraw::FEATURE_LV`); on the PS4 `sShader2::getFeatureLevel` answers the render system's level, or `FEATURE_LV_PS4` without one (a rendered body). Some types keep their Direct3D names on the PS4: an input layout's elements are `D3D11_INPUT_ELEMENT_DESC` records there too.

@@ -3,7 +3,7 @@
 How the client keeps bodies in the world: the static collision meshes of stages and objects and the questions the game asks of them, how a walking character is kept on the ground and out of the walls, the hit shapes that decide what an attack touches, and the rigid-body solver that lets loose objects fall, roll and break. It belongs to the [input, camera, physics and animation](index.md) section; the meshes' place in a stage is told on [Zones and navigation](../../resources/stage-zones-and-navigation.md#collision-meshes-are-what-everyone-stands-on).
 
 !!! warning "Partial"
-    The classes, members and enumerations are DWARF's, and IDA's header export adds the `nPhysics` records, which are outside the reconstructed set. Of the physics and collision methods with code, 1,026 of 1,820 have a [rendered body](../../../reference/glossary.md#rendered-body); the collision queries and the solver's step are [stubs](../../../reference/glossary.md#stub), so the algorithms below are told from their records and names and marked *inferred* where that is all there is.
+    The classes, members and enumerations are [DWARF](../../../reference/glossary.md#dwarf)'s, and IDA's header export adds the `nPhysics` records, which are outside the reconstructed set. Of the physics and collision methods with code, 1,026 of 1,820 have a [rendered body](../../../reference/glossary.md#rendered-body); the collision queries and the solver's step are [stubs](../../../reference/glossary.md#stub), so the algorithms below are told from their records and names and marked *[inferred](../../../reference/glossary.md#inferred)* where that is all there is.
 
 ## Two systems
 

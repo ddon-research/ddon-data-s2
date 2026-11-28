@@ -36,7 +36,7 @@ A table that pairs a joint-area id with an area id: which area each joint area b
 2. `u32` version, 2.
 3. `mAreaInfoJointArea`, an `MtTypedArray<cAreaInfoJointArea>`, through `nDDOIO::readMtArray`: a `u32` count, then two `u32` per entry.
 
-`rAreaInfoJointArea::save` (0x644670, an [approximate body](../../glossary.md#body)) writes each entry's `mAreaId` (offset 0xc) before its `mMAJAId` (offset 0x8), so that is the order of the two fields in a file.
+`rAreaInfoJointArea::save` (0x644670, an [approximate body](../../glossary.md#approximate-body)) writes each entry's `mAreaId` (offset 0xc) before its `mMAJAId` (offset 0x8), so that is the order of the two fields in a file.
 
 ## Sample values
 

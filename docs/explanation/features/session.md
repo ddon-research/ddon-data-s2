@@ -22,6 +22,8 @@ The client talks to two servers in turn: the login server (`nLoginSession`, `cNe
 
 ## The construction
 
+The way into the game is a chain of scenes, each a state machine that steps through its part, and two server clients that carry it. This section describes them in the order a player meets them.
+
 - **`aTitle : cAreaExt`**, the title scene, a state machine in `cArea::mRno`: its `MOVE_R0_` enumerators are the steps (`INIT` 0, `WEATHER_START` 1, `FIRST_OPTION` 2, `TITLE` 3, ..., `GET_SERVER_ENV_LIST` 8, `SELECT_SERVER_ENV` 9, `DEV_ACCOUNT` 10, `LOGIN_BACK_DOOR` 11, `VER_CHECK` 12, `CONNECT_LOGIN_SERVER` 13, `GET_ERROR_MESSAGE_LIST` 14, `GET_GAME_SETTING` 15, `GET_CHARGE_INFO` 16, `TO_MENU` 17), each with its own sub-steps (`VER_CHECK_R1_TU_REQ`, `EXE_REQ`, `DATA_REQ`; `CONNECT_LOGIN_R1_CONNECT_REQ`, `OPEN_KEY_WAIT`, `HAND_SHAKE_REQ`, `LOGIN_REQ`). Its weather and movie are rendered (`loadResTitleWeather`, `updateTitleWeatherReturnMovie`); `uGUITitle` is its menu.
 - **`aMenu : cAreaExt`**, the menu scene, from the character list to the lobby: `MOVE_R0_GET_CHAR_LIST_REQ` 1, `GET_CHAR_INFO_REQ` 3, `DATA_LOAD` 5, `CHAR_SELECT` 6, `OP_MOVIE` 7, `CHAR_EDIT` 8, `PREPARE_DECIDE_CHAR_REQ` 11, `LOGIN_WAIT_REQ` 13, `DECIDE_GAME_SERVER` 16, `GET_SESSION_KEY` 17, `CONNECT_GAME_SERVER` 18, `DISCONNECT_LOGIN_SERVER` 19, `GET_GAME_SETTING_REQ` 20, `DECIDE_CHAR_REQ` 22, `GET_STAGE_LIST_REQ` 24, `GET_LOADING_INFO_REQ` 26, `SERVER_LIST_INIT` 28, `TO_LOBBY` 32, `TO_TITLE` 35; its sub-machines are the movie (`MOVE_R1_MOVIE_*`), the tutorial stage (`MOVE_R1_TO_TUTORIAL_STAGE_*`) and the game server's connection (`CONNECT_GAME_R1_CONNECT_REQ`, `OPEN_KEY_WAIT`, `HAND_SHAKE_REQ`, `LOGIN_REQ`).
 - **`cNetLoginServer`**, the login server's client: the address and one-time token (`mSvAddr[32]`, `mSvPort`, `mReqLogin_OneTimeToken[32]`), a flow per request (`mRno0`, `mRno1`, `mCommand`, `mError`), and the requests `login(oneTimeToken)`, `clientChallenge`, `getErrorMessageList`, `getGameSetting`, `getGPCourseInfo`, `getCharacterList`, `createCharacter(cCharacterData*)`, `deleteCharacter(id)`, `decideCharacterId(characterId)`, `cancelDecideCharacterId`, `getGameServerList`, `getGameSessionKey`, `logout`. `getCharacterList`, `getGameSessionKey`, `getGameSetting`, `getGPCourseInfo` and `deleteCharacter` are rendered; `login`'s flow (`connectServerFlow`), `decideCharacterId` and `createCharacter` are stubs.
@@ -33,6 +35,8 @@ The client talks to two servers in turn: the login server (`nLoginSession`, `cNe
 Grouped by class name, the feature has 22 classes, 14 of them menus and GUI. Of its packets this page keeps 50 packets (28 S2C, 5 C2S, 16 L2C, 1 C2L) of 99 the name tokens matched; the 49 dropped are other features' (`CHARACTER` names the jobs', equipment's, revival's and mail's packets) ([session packets](../../reference/session/packets.md)).
 
 ## From the title to a stage
+
+This section follows a player from the title screen to a character standing in a stage, through the login server, the character list and the hand-over to a game server.
 
 ```mermaid
 --8<-- "diagrams/feature-session-flow.mmd"
@@ -63,7 +67,7 @@ The session reads almost nothing from files: it has one resource class, `rLoadin
 
 ## Types and categories
 
-The enums are DWARF's:
+The session's enums are mostly the scenes' steps and the servers' kinds. They are DWARF's:
 
 - **The scenes' steps**, `aTitle`'s and `aMenu`'s anonymous `MOVE_R0_` and `_R1_` enums (above): the only place the order of the login is named. `aLobby` has `MOVE_SEARCH_GAME_*`, `SAVE_NEXT_TITLE` 0, `SAVE_NEXT_MENU` 1 (where a logout returns to) and `MOVE_DIALOG_*`.
 - **`sHttpPatch::ServerType`**, the largest enum grouped with the session by name (9 values), is despite its name a list of local version-up steps (`Local_VersionUp_010001` 0 to `Local_VersionUp_010006` 5, `MaxCursor` 6, `Local_Begin`, `Local_End`), which belong to the version check (step 2) *(inferred from the names)*; `cNetGameServer::PAWN_STATE` (8) and `SEARCH_TYPE` (7), the next largest, are the pawns' and the search's.
@@ -71,11 +75,15 @@ The enums are DWARF's:
 
 ## Client side and server side
 
+Putting the pieces together, each side decides its own part of the session, as far as the evidence reaches.
+
 - **The client decides** the order of the steps (its scenes' state machines), the version it reports (`m_unClientVersion`, `m_ucPlatform`), which character and which server the player picks from the lists, and what the select screen shows of a character from the list's data.
 - **The login server decides** the account's characters and what they look like, whether a new one may be made, the queue and its length, the servers and their traffic, and which server the client goes to; **the game server** decides the character's whole state on arrival, the stage list, the tips and the lobby's members. The ELF holds no server code: all of it is *inferred* from the packets.
 - **Where the evidence stops:** the scenes' `move` functions are stubs, so the order is the enumerators'; `m_ucType` of the decide request and `m_ucNextFlowType`'s values other than 2 have no DWARF names.
 
 ## Two logins, step by step
+
+Two logins make the rest concrete: a player who has a character, and one who makes a new one.
 
 ### A returning character
 

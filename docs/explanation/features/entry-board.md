@@ -20,6 +20,8 @@ So the client holds the menus and its own draft and filter; the server holds the
 
 ## The construction
 
+The board is a set of menus over the party's request mechanism; its own classes are the menus and the terms they send. This section describes them from the menu that opens a board.
+
 - **`cMenuContentsExecutor : cMenuBase`** (`cMenuEntryBoard.h`) opens a board for a content: `initContentsExecutor(contentsType, openType, contentsScheduleId)`, opened from an NPC, the menu, the newspaper or an invitation (`CONTENTS_OPEN_TYPE`). In IDA (0x14d710, a stub here) a cycle content becomes `nNetSv::CONTENT_TYPE_CYCLE` and asks `sQuestManagerExt::setCycleContentEntryNpcId` for the board's NPC (`mNpcId`); from the menu it takes `sQuestManagerExt::mNowCallEntryBoardContentsType`; from an invitation it reads a 64-bit value whose high half is the content type (3 cycle, 4 end) and whose low half the schedule *(inferred: IDA's reads of an `sNetworkExt` field; that this value is the board id `m_ullBoardID` is inferred from the shape)*. Its DWARF locals name what it builds: `boardId : u64`, `scheduleId`, `contentType : nNetSv::E_CONTENT_TYPE`.
 - **The board's menus** (`cMenuEntryBoard.h`, 16 classes, most of them rendered): `cMenuEntryBoardItemList(boardId, solo)` lists the recruitments, `cMenuEntryBoardItem(boardId, type, info, solo)` shows one (`TYPE`: `CREATE`, `INFO`, `JOIN`), `cMenuCreateEntryBoardItem`, `cMenuRecreateEntryBoardItem`, `cMenuEditCommentEntryBoardItem`, `cMenuReleasePassEntryBoardItem`, `cMenuJoinEntryBoardItem`, `cMenuLeaveEntryBoardItem`, `cMenuInviteEntryBoardItem` and `cMenuEntryBoardInvite`, `cMenuEntryBoardMember(MemberList, RecruitList, num)`, `cMenuEntryBoardRecruit`, `cMenuExtendEntryBoardItem`, `cMenuReadyEntryBoardItem`, `cMenuStartEntryBoardItem`, `cMenuGetEntryBoardItem`. Each is one request and its wait.
 - **The recruitment** (`Protocol/PacketData/EntryBoard.h`, 6 `CData` classes): `CDataEntryItemParam` is what the leader sets: a password (`m_bPasswordOn`), pawns allowed (`m_bPawnOn`), a job-level range (`m_nBottomEntryJobLevel`, `m_nTopEntryJobLevel`), an item rank (`m_usRequiredItemRank`, `m_ucItemRankType`, `m_unItemRankCheckRoleType`), a member range (`m_usMinEntryNum`, `m_usMaxEntryNum`), a comment and the wanted jobs per slot (`m_EntryRecruitList`: `CDataEntryRecruitData` `m_usID` with `m_EnableJobList`, a `CDataEntryRecruitJob` `m_ucjob` each). `CDataEntryBoardItemSearchParameter` is the search: groups, the leader's name, a rank range, a job, no password, an item-rank range.
@@ -27,6 +29,8 @@ So the client holds the menus and its own draft and filter; the server holds the
 - **The raid boss** (`RaidBoss.h`): `CDataRaidBossUnitInfo` (`m_unRaidBossID`, `m_RegionInfoList`) and `CDataRaidBossRegionInfo` (`m_unRagionNo`, `m_unVital`, the regions' remaining vitality *(inferred from the names)*); `CDataRaidBossNoticeData` and `CDataRaidBossPlayStartData` are in `Quest.h` (a cycle content's notice and start, with `m_unRaidBossType`, `m_unPlayTimeSec`, the clear-time bonuses and the region-break rewards). `C2S_SET_RAID_BOSS_INFO_REQ(in_UploadInfo)` sends a `CDataRaidBossUploadInfo`, which DWARF declares and never defines: its fields are unknown.
 
 ## How a recruitment advances
+
+This section follows a recruitment from its post to the party it becomes, then the two other routes into a content: the ready check and the quick party.
 
 ```mermaid
 --8<-- "diagrams/feature-entry-board-flow.mmd"
@@ -70,11 +74,15 @@ The enums are DWARF's ([all of them, with the code that names each](../../refere
 
 ## Client side and server side
 
+Putting the pieces together, each side decides its own part of the matching, as far as the evidence reaches.
+
 - **The client decides** which content it opens a board for, what it shows, and what it asks: the terms of a recruitment, the filter of a search, ready or not.
 - **The server decides** which boards and recruitments exist, who may join (the password, the level and item-rank terms are sent to it, `in_strPassword`, `in_Param`), how long a recruitment and a ready check last (`m_usTimeOut`, `m_usTimeoutSec`), when a board is full, which strangers a quick party matches and how many pawns fill it (`m_unPawnNum`), and a raid boss's vitality per region. The ELF holds no server code: the matching's rules are outside it *(inferred from the request and answer members)*.
 - **Where the evidence stops:** all 35 readers are stubs, so the wire order of every answer is unread; the raid boss's upload payload has no definition in DWARF; the board's NPC and the cycle contents' schedules are the quest manager's ([Quests](quests.md)).
 
 ## Two recruitments, packet by packet
+
+Two recruitments make the rest concrete, one from each side of the board.
 
 ### A leader posts and starts
 

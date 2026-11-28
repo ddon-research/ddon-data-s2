@@ -19,7 +19,7 @@ So the client holds a copy of the member list and the state of its own pending r
 
 ## The construction
 
-The question the diagram answers: where does the client keep the party, and who talks to the server? A filled diamond is ownership, the plain arrow a pointer or a call; the members named are DWARF's.
+The client keeps the party in the object that talks to the game server, so the party's state and the requests that change it sit side by side. The diagram shows where the members are kept and which object sends and receives. A filled diamond is ownership, the plain arrow a pointer or a call; the members named are DWARF's.
 
 ```mermaid
 --8<-- "diagrams/feature-parties-classes.mmd"
@@ -34,7 +34,7 @@ The question the diagram answers: where does the client keep the party, and who 
 
 ## How a request advances
 
-The question: what happens between "create a party" on a menu and the party existing? Boxes are the client's steps, the external ones the server and its packets.
+Every party action, and every action of the social features, travels the same way: a wrapper records the request, sends it, and waits for the answer that a reader stores and a handler acts on. This section follows the simplest, creating a party, from the menu to the party existing. In the diagram, boxes are the client's steps, the external ones the server and its packets.
 
 ```mermaid
 --8<-- "diagrams/feature-parties-request.mmd"
@@ -49,7 +49,7 @@ The question: what happens between "create a party" on a menu and the party exis
 
 ## An invitation
 
-The packets name the steps; their order here follows the members and the request slots *(inferred: the readers are stubs)*:
+An invitation involves three players' clients at once, the inviter's, the invited player's and the party's, so it shows how the server relays a request. The packets name the steps; their order here follows the members and the request slots *(inferred: the readers are stubs)*:
 
 1. The leader invites a character: `C2S_PARTY_INVITE_CHARACTER_REQ(in_CharacterId)` (slot 32, `cNetGameServer::inviteParty`, a stub); the server answers `S2C_PARTY_INVITE_CHARACTER_RES` (`m_nResult`, `m_usTimeoutSec`, `m_PartyInfo`).
 2. The invited player receives `S2C_PARTY_INVITE_NTC` (`m_PartyInfo : CDataPartyListInfo`, `m_usTimeoutSec`); the client keeps it (`mInvitePartyListInfo`, `mInvitedTimeOutFrame`).
@@ -82,11 +82,15 @@ The enums are DWARF's ([all of them, with the code that names each](../../refere
 
 ## Client side and server side
 
+Putting the pieces together, each side decides its own part of a party, as far as the evidence reaches.
+
 - **The client decides** when to ask (the menus), what it shows while it waits, and whether to drop a notice that comes at the wrong time (the join notice's guard above). It refuses to send while the connection is down or not logged in, and shows an error for any answer whose error or result is not 0.
 - **The server decides** everything about the party itself: whether a party may be created or joined, its id and content number, the member indices, who leads and who hosts, who is kicked and when a member is lost, how long an invitation lasts (`m_usTimeoutSec`), what a search finds. The ELF holds no server code: the rules behind a refusal (`m_nResult`) and the meaning of each result value are outside it *(inferred from the request and answer members)*.
 - **Where the evidence stops:** the 34 readers and most handlers are stubs; the steps above that cite IDA are read only as far as written, and `m_ucAnyValueList[8]` (set by `C2S_PARTY_MEMBER_SET_VALUE_REQ(in_Index, in_Value)`, slot 30) has no meaning in the client's names.
 
 ## Two requests, packet by packet
+
+Two requests make the mechanism concrete, each followed packet by packet.
 
 ### Creating a party
 

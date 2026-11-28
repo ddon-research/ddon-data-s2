@@ -21,6 +21,8 @@ So the client names and sorts achievements and draws the progress, and the serve
 
 ## The construction
 
+The achievements rest on one table the client loads at start, the counts the Arisen card shows, and the platform's own achievement layers beside them. This section describes each.
+
 - **`rAchievement : rTbl2<cAchievementData>`** (`rAchievement.h`), the table, held by the GUI system: `sGUIExt::mpAchievement`. `sGUIExt::loadResidentResource` (a stub) loads it at start: IDA's cross-references put its search id `RES_ID_ACHIEVEMENT_ACV` and the name package's `RES_ID_ACHIEVEMENT_NAME_GMD` in that function. A record, **`cAchievementData : cUIResource`**, has `mID : u32`, `mTargetNum : u32` (the count to reach), `mMessageIndex : u32`, `mCategory : u8` and `mTrophy : u8`; `DATA_VERSION = 2`.
 - **`sGUIExt::getAchievementData(achievement_id)`** (an approximate body) walks the table from the start and returns the record whose `mID` equals the id, or null: an achievement id is a key, not an index. **`getAchievementName(achievement_id)`** (proven) is `GetMsgFromIndexName(mpMsgAchievementName, "ACHIEVEMENT_NAME_%d", achievement_id)`: the name is the message named after the id.
 - **`rAchievementHeader : rTbl2<cAchievementHeaderData>`**, one `mNum : u32` per category (`DATA_VERSION = 3`). `uGUIArisenCardPop::loadResource` (rendered) loads it as `RES_ID_ACHIEVEMENTTOTALINFO_ACH` into `mpAchieveRes`, beside `RES_ID_ACHIEVEMENT_CATEGORY_GMD`, the categories' names; `uGUIArisenCard` (`mpAchieveRes`) loads its own copy the same way.
@@ -32,6 +34,8 @@ So the client names and sorts achievements and draws the progress, and the serve
 Grouped by class name, the feature has 9 classes and 3 resource classes (`rAchievement`, `rAchievementHeader`, `rEvaluationTable`); `rEvaluationTable` is the enemies' evaluation table (`cEvaluation`, the hate of `uDDOModel`s), not an achievement, and this page leaves it out. Of its packets this page keeps 23 packets (19 S2C, 4 C2S) ([the table](../../reference/achievements/tables.md)).
 
 ## How an achievement advances
+
+This section follows an achievement from the player's first step towards it to its reward, and then the stamps and rankings that work the same way.
 
 ```mermaid
 --8<-- "diagrams/feature-achievements-life.mmd"
@@ -60,7 +64,7 @@ Counted over the client dump (build 02030004); who loads what is a rendered body
 
 ## Ids, categories and trophies
 
-Over the 1,318 records of `achievement.acv` ([the full table](../../reference/achievements/tables.md#the-achievement-table)):
+The achievement table's records say what the game measures and how it groups the achievements. Over the 1,318 records of `achievement.acv` ([the full table](../../reference/achievements/tables.md#the-achievement-table)):
 
 - the ids run from 450 to 2,548, each used once, and every record's `mMessageIndex` equals its index in the file, so the name and info packages are in table order;
 - the records fall in five values of `mCategory`, which the extractor names from the category package: 1 Adventure (45), 2 Combat (280), 3 Growth (98), 4 Collecting (70), 5 Other (825);
@@ -71,11 +75,15 @@ So a record with `mTrophy` 0 exists in the table but does not count on the card 
 
 ## Client side and server side
 
+Putting the pieces together, each side decides its own part of an achievement, as far as the evidence reaches.
+
 - **The client decides** which achievements exist, their names, categories, targets and trophies, which count on the card (the header), and how the card, the stamp card and the boards look.
 - **The server decides** every count and completion, every reward and when it may be taken, the stamps and their bonuses, and the boards and their ranks; no C2S packet reports an achievement's progress, so the server counts from what it already sees (kills, quests, logins) *(inferred)*. The ELF holds no server code.
 - **Where the evidence stops:** the loader is a stub, and no DWARF enum names an achievement's category, trophy or reward type (`m_ucType`); the dump is build 02030004, newer than the ELF's 02020005.
 
 ## Two achievements, file by file
+
+Two achievements make the rest concrete: one for a quest cleared and one for a count reached.
 
 ### A quest: 450, "The Slumbering God"
 

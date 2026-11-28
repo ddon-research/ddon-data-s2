@@ -20,7 +20,7 @@ So the client draws the menus and checks what it can (the wallet, the bag's room
 
 ## The construction
 
-The question the diagram answers: which objects hold a shop in memory, and where does each line of its list come from? A filled diamond is ownership, the plain arrow a pointer, the dotted arrow a use; the members named are DWARF's.
+A shop in memory is a list of goods the server sent, each line pointing at an item of the catalogue. The diagram shows which objects hold that list and where each line comes from. A filled diamond is ownership, the plain arrow a pointer, the dotted arrow a use; the members named are DWARF's.
 
 ```mermaid
 --8<-- "diagrams/feature-shops-classes.mmd"
@@ -40,7 +40,7 @@ Grouped by class name, the feature has 18 classes, 15 of them menus and GUI, and
 
 ## How a purchase goes
 
-The question: what happens between talking to a shopkeeper and the item landing in the bag? Boxes are the client's steps, the external ones the packets.
+This section follows a purchase from talking to a shopkeeper to the item landing in the bag; the server takes part at every step. In the diagram, boxes are the client's steps, the external ones the packets.
 
 ```mermaid
 --8<-- "diagrams/feature-shops-life.mmd"
@@ -86,7 +86,7 @@ In build 02020005 the shop takes its lines from the server's packet (step 2), an
 
 ## Types and categories
 
-The enums are DWARF's:
+The enums sort the shops and their currencies. They are DWARF's:
 
 - **`sItemManager::cShop::ShopType`**, the seven NPC shops (above), and **`cShopGoods::CATEGORY_TYPE`** (`ITEM` 0, `WEAPON` 1, `ARMOR` 2, `ELEMENT` 3, `JOB` 4), the menu's tabs *(inferred from the names)*.
 - **`cShopGoods::SALE_TYPE`** (`NORMAL` 0, `LIMITED` 1, `FAVORITE` 2) and **`REPLENISH_TYPE`** (`GAME_DAYS` 0, `REAL_DATE` 1): a line on sale always, for a time, or for an NPC's favour (`mRequiedFavorite`, and the packet's `m_unRequireFavorite`), and stock that comes back after in-game days or on a real date. Only the files use them.
@@ -96,11 +96,15 @@ The enums are DWARF's:
 
 ## Client side and server side
 
+Putting the pieces together, each side decides its own part of a purchase, as far as the evidence reaches.
+
 - **The client decides** how a shop and the bazaar look, which tab a line goes in (from the catalogue's kind), which currency a shop is shown in (gold, or orbs for the dogma shops), the most of a line one buys at once (999), and, before it asks, whether the bag has room and the wallet enough *(inferred: `canBuy` has no code in the ELF and `checkEnableUse` is a stub)*.
 - **The server decides** which lines a shop has, their prices, stock and favour; what a sale fetches; everything in the bazaar (the offers, the limits, the expiry, the proceeds); every gacha's contents, odds and prices; the GP balance and which courses a character holds. The ELF holds no server code: all of it is *inferred* from the packets.
 - **Where the evidence stops:** the steps that apply an answer (`setGoodsList`, `buyGoodsFunc`, the bazaar's `set...ToServer`, `cNetGameServer::buyShopGoods`) are stubs, so this page reads them through their DWARF locals and IDA's decompilation; which NPC opens which shop number is not in the client's code.
 
 ## Two purchases, file by file
+
+Two purchases make the rest concrete: one at an ordinary shop and one at a dogma shop, which takes orbs.
 
 ### A potion at the item shop
 

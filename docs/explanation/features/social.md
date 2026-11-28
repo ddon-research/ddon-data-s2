@@ -1,6 +1,6 @@
 # Friends, mail, chat and the Caplink
 
-How the client keeps a player's ties to others: the friend and black lists, the two kinds of mail, the chat and its channels, the profiles others see, and the Caplink, a companion service with its own friends, chats and profile. The first four go through the game server and use the [party](parties.md) page's request mechanism (a `cNetGameServer` wrapper, a request slot, a reader, a handler); the Caplink is a web service of its own. For readers who know the [game logic](../architecture/game-logic.md) and the [network layers](../architecture/network.md).
+How the client keeps a player's ties to others: the friend and black lists, the two kinds of mail, the chat and its channels, the profiles others see, and the Caplink, a companion service with its own friends, chats and profile. The first four go through the game server and use the [party](parties.md) page's request mechanism (a `cNetGameServer` wrapper, a request slot that tracks the request, a reader, a handler); the Caplink is a web service of its own. For readers who know the [game logic](../architecture/game-logic.md) and the [network layers](../architecture/network.md).
 
 !!! warning "Partial"
     The classes, members, enums and parameter names come from the ELF's debug information (DWARF), so they are facts. The feature's 52 classes (`sChat`, `sCaplinkManager`, `cCaplinkObject`, the friend, black-list, group-chat, mail and profile menus of `cMenuBase.h`, `uGUIChat`, `uGUICommunityList`, `uGUIMail`, `uGUIMailDetail`, `uGUIFreeGroupChat`, `uGUIPopProfile` and the 15 `uGUICaplink*` screens, `cTbl2ChatMacro`) hold 1,257 methods with code: 731 have a *rendered* body (code the reconstruction recovered) and 526 are *stubs* (a body not recovered) ([glossary](../../reference/glossary.md)); `sCaplinkManager` alone holds 208, 122 rendered. Of its 38 requests, 30 have a rendered wrapper; its 49 answers have 4 rendered `ReadPacket` bodies (`S2C_GET_FRIEND_LIST_RES`, `S2C_LOBBY_CHAT_MSG_NOTICE`, `S2C_GET_MY_CHARACTER_PROFILE_RES`, `S2C_SYSTEM_MAIL_GET_ALL_ITEM_RES`) and 3 rendered handlers (the friend list, the mail lists), and all 49 readers are stubs. `sChat::sendMessage` and the chat's senders are stubs, read here in IDA (corroboration only).
@@ -21,6 +21,8 @@ So the client holds the screens, the chat log and its filters; the game server h
 
 ## The construction
 
+The social features share one chat system and the game server's client, and the Caplink stands apart with a manager of its own. The diagram shows which object holds what.
+
 ```mermaid
 --8<-- "diagrams/feature-social-classes.mmd"
 ```
@@ -33,6 +35,8 @@ So the client holds the screens, the chat log and its filters; the game server h
 
 ## How a chat line travels
 
+A chat line goes out as a request like every other social action, but the line itself comes back as a notice to the players of its channel. This section follows a line from the keyboard to the other players' screens.
+
 1. **Typing.** The text goes to `sChat::mOutputText_utf8`. `sChat::sendMessage(message)` (a stub; IDA at 0x747d00) first runs it through the chat macros (`sGUIExt::cChatMacro::exec`), refuses a send less than a second after the last (`mNoSendSecond`), and refuses the same text again within ten seconds, writing a system line instead.
 2. **The channel.** By `mChatArea` it calls the session manager: area 0 `sendChatLobby(str, CHAT_MSG_TYPE_SHOUT)`, 2 and 3 `sendChatParty` (only with more than one player in the session; otherwise a system line), 4 `sendChatClan`, 5 `sendChatGroup`, 6 `sendChatTell`, 7 `sendChatEntryBoard`, and any other `sendChatLobby(str, CHAT_MSG_TYPE_SAY)` (IDA).
 3. **The packet.** Every one of these reaches the game server: `sendChatLobby` (IDA at 0x391910) passes a type up to `SHOUT` to `cNetGameServer::sendChatMessage(type, str, characterId)`, the others likewise, and the whisper `sendTellChatMessage(str, charInfo)`. `sendChatMessage` (a stub; IDA at 0x3435a0) is a wrapper on request slot 25 (its index in the game server's table of pending requests, [Parties](parties.md) explains it) that writes `C2S_LOBBY_CHAT_MSG_REQ` (`in_Type`, `in_TargetID`, `in_strMessage`). So one request carries every channel, and the type is the channel *(the other senders' types inferred from their names)*.
@@ -41,6 +45,8 @@ So the client holds the screens, the chat log and its filters; the game server h
 The server sends lines no player wrote too: `CHAT_MSG_TYPE_SYSTEM`, the management's guides and alerts (`MANAGEMENT_GUIDE_C`, `_N`, `MANAGEMENT_ALERT_C`, `_N`), the clan notice (`CLAN_NOTICE`).
 
 ## Friends, the black list and mail
+
+Friends, the black list and mail are lists the server keeps and the client fetches through requests, mail in pages.
 
 - **Friends.** `getFriendList()` (slot 311) brings `S2C_GET_FRIEND_LIST_RES`, whose `ReadPacket` and handler are rendered: the friends, the characters the player has applied to (`m_ApplyingCharacterList`) and those who applied to the player (`m_ApprovingCharacterList`). Applying is `C2S_APPLY_FRIEND_REQ(in_CharacterID)` (slot 312; the other side gets `S2C_APPLY_FRIEND_NOTICE`), answering `C2S_APPROVE_FRIEND_REQ(in_CharacterID, in_IsApproved)` (slot 314; `S2C_APPROVE_FRIEND_NOTICE`: `m_bIsApproved`, `m_FriendInfo`), withdrawing `C2S_CANCEL_FRIEND_APPLICATION_REQ` (slot 313, from `cMenuCancelFriend`), removing `C2S_REMOVE_FRIEND_REQ(in_FriendNo)` (slot 315; a friend is removed by the server's number `m_unFriendNo`, not by character), a favourite `C2S_REGISTER_FAVORITE_FRIEND_REQ(in_FriendNo, in_IsFavorite)` (slot 316).
 - **The black list.** `C2S_GET_BLACK_LIST_REQ` (slot 446), `C2S_ADD_BLACK_LIST_REQ(in_CharacterInfo)` (slot 447, the whole `CCommunityCharacterBaseInfo`), `C2S_REMOVE_BLACK_LIST_REQ(in_CharacterId)` (slot 448). Whether a black-listed player's lines are dropped by the server or the client is not read here.
@@ -74,11 +80,15 @@ The enums are DWARF's ([all of them, with the code that names each](../../refere
 
 ## Client side and server side
 
+Putting the pieces together, each side decides its own part of a player's ties, as far as the evidence reaches.
+
 - **The client decides** what is typed and in which channel, the macros, the flood limits (a second between lines, no repeat within ten seconds, the shout's interval `mShoutIntervalTime`), which filter groups the chat shows, and which profile items the player edits.
 - **The server decides** who receives a line (the channel's members: the party, the clan, the group, the whisper's target, the lobby), every list's content and order, whether an application or a mail goes through, a mail's attachments and whether they were taken (`m_bIsReceived`), the banned words (`CDataNGWordInfo`), and who may see a profile. The ELF holds no server code *(inferred from the request and answer members)*.
 - **Where the evidence stops:** the readers are stubs; the chat's other senders (`sendChatClan`, `sendChatGroup`, `sendChatEntryBoard`) were not decompiled here; the Caplink service's protocol is outside the ELF.
 
 ## Two exchanges, packet by packet
+
+Two exchanges make the rest concrete, each followed packet by packet.
 
 ### A whisper
 

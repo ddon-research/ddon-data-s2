@@ -11,9 +11,9 @@ Per-texture detail settings: a list of texture paths, each with a form, a type a
 | | |
 | --- | --- |
 | Extension | `.tde` |
-| Version | `DATA_VERSION` 6, as the [XFS](../../formats/xfs.md) minor version (`u16` at 0x6); the PC file is XFS 15.6 |
+| Version | `DATA_VERSION` 6, as the [XFS](../../formats/xfs.md) minor version (`u16` at 0x6); the PC file is [XFS](../../glossary.md#xfs) 15.6 |
 | [DTI](../../glossary.md#dti) id | `0x6f62d575` |
-| Base chain | `rTexDetailEdit : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rTexDetailEdit : cResource : MtObject` |
 | Category | [Texture and material](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rTexDetailEdit.h` |
 
@@ -25,7 +25,7 @@ Per-texture detail settings: a list of texture paths, each with a form, a type a
 | Files | 1 loose file; 1 archive entry |
 | [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 1 of 1 file, after translation |
-| Save | 1 of 1 round-trips through its own save |
+| Save | 1 of 1 [round-trips](../../glossary.md#round-trip) through its own save |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -34,7 +34,7 @@ Per-texture detail settings: a list of texture paths, each with a form, a type a
 
 ## Sample values
 
-`nativePC/rom/base/etc/ddo_texture_detail.tde` (1,475 bytes): 20 records in the extractor's `EditList` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+`nativePC/rom/base/etc/ddo_texture_detail.tde` (1,475 bytes): 20 records in the extractor's `EditList` list, the first 5 shown. Decoded by [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON export: the [harness](../../glossary.md#harness)'s field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
 
 | `Form` | `Path` | `Type` | `TypeName` |
 | --- | --- | --- | --- |

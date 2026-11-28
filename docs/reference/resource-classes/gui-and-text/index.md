@@ -20,17 +20,17 @@ The screens and what they show: GUI layouts ([rGUI](../gui-and-text/rGUI.md)), f
 | [rAreaMasterSpotDetailData](rAreaMasterSpotDetailData.md) | `.amsd` | reconstructed | the items and enemies at each spot |
 | [rBrowserFont](rBrowserFont.md) | `.bft` | reconstructed | the launcher browser's font |
 | [rCharacterEditCameraParam](rCharacterEditCameraParam.md) | `.cecp` | reconstructed | the character editor's camera presets |
-| [rEmblemColorTable](rEmblemColorTable.md) | `.ect` | reconstructed | clan emblem colours |
+| [rEmblemColorTable](rEmblemColorTable.md) | `.ect` | reconstructed | [clan](../../glossary.md#clan) emblem colours |
 | [rGUI](rGUI.md) | `.gui` | reconstructed | a GUI layout and its resources |
 | [rGUIDogmaOrb](rGUIDogmaOrb.md) | `.dgm` | reconstructed | a Dogma Orb board page |
 | [rGUIFont](rGUIFont.md) | `.gfd` | reconstructed | a GUI bitmap font |
 | [rGUIIconInfo](rGUIIconInfo.md) | `.gii` | reconstructed | button icons text can embed |
 | [rGUIMessage](rGUIMessage.md) | `.gmd` | reconstructed | a message package |
-| [rGUIPhotoFrame](rGUIPhotoFrame.md) | unknown | partial | a photo frame (name and DTI only) |
+| [rGUIPhotoFrame](rGUIPhotoFrame.md) | unknown | partial | a photo frame (name and [DTI](../../glossary.md#dti) only) |
 | [rKeyConfigTextTable](rKeyConfigTextTable.md) | `.kctt` | reconstructed | the key configuration rows |
 | [rLoadingParam](rLoadingParam.md) | `.ldp` | reconstructed | loading screen settings |
 | [rMsgSet](rMsgSet.md) | `.mss` | reconstructed | a conversation script |
-| [rQuestHistoryData](rQuestHistoryData.md) | `.qhd` | reconstructed | the quest history list |
+| [rQuestHistoryData](rQuestHistoryData.md) | `.qhd` | reconstructed | the [quest](../../glossary.md#quest) history list |
 | [rQuestTextData](rQuestTextData.md) | `.qtd` | reconstructed | a quest's texts |
 | [rReplaceWardGmdList](rReplaceWardGmdList.md) | `.repgmdlist` | reconstructed | a list of message packages |
 | [rSituationMsgCtrl](rSituationMsgCtrl.md) | `.smc` | reconstructed | when message groups apply |

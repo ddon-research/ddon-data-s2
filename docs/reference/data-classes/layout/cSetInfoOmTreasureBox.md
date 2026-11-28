@@ -1,13 +1,13 @@
 # cSetInfoOmTreasureBox
 
-A treasure chest: a gathering point with the chest's gathering types (old, tree, iron, silver, gold chests and keyed ones). *(inferred: the base class and ddon-extractor's season 2 classes names of the `mGatheringType` values)*
+A treasure chest: a gathering point with the chest's gathering types (old, tree, iron, silver, gold chests and keyed ones). *([inferred](../../glossary.md#inferred): the base class and [ddon-extractor](../../glossary.md#ddon-extractor)'s [season](../../glossary.md#season) 2 classes names of the `mGatheringType` values)*
 
 ## At a glance
 
 | | |
 | --- | --- |
-| Base chain | `cSetInfoOmTreasureBox : cSetInfoOmGather : cSetInfoOm : cSetInfoCoord : cSetInfo : MtObject` |
-| Size | 128 bytes (0x80), the size its DTI records |
+| [Base chain](../../glossary.md#base-chain) | `cSetInfoOmTreasureBox : cSetInfoOmGather : cSetInfoOm : cSetInfoCoord : cSetInfo : MtObject` |
+| Size | 128 bytes (0x80), the size its [DTI](../../glossary.md#dti) records |
 | Kind id | 7: its index in `nLayout::SetInfoDtiTable`, the `s32` after each record's `mID` |
 | Buffer | slot 11 of `rLayout::SET_INFO_ALLOC`: `rLayout::load` allocates `mSetInfoNeedNums[11]` of them in one buffer |
 | Records | 1,257 in 756 of the 13,648 `.lot` files; by file type `_p` (1,257) |
@@ -31,5 +31,5 @@ A record is `rLayout::SetInfo`'s `s32 mID` and `s32` kind id 7, then [cSetInfoOm
 
 - Base: [cSetInfoOmGather](cSetInfoOmGather.md)
 - The resource: [rLayout](../../resource-classes/stage-and-map/rLayout.md), and its [data model](../../resource-classes/stage-and-map/rLayout.md#data-model)
-- How a stage uses it: [Stage layouts](../../../explanation/resources/stage-layouts.md)
+- How a [stage](../../glossary.md#stage) uses it: [Stage layouts](../../../explanation/resources/stage-layouts.md)
 - All layout classes: [index](index.md)

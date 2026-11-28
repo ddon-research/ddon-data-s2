@@ -13,14 +13,14 @@ The material list of a model: per material its render states, shading flags (fog
 | Extension | `.mrl` |
 | Version | `DATA_VERSION` 34, 0x22 (`u32` at 0x4, after the magic 0x4C524D, `MRL\0`) |
 | [DTI](../../glossary.md#dti) id | `0x2749c8a8` |
-| Base chain | `rMaterial : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rMaterial : cResource : MtObject` |
 | Category | [Texture and material](index.md) |
 | Header | `recompilation/src/XFramework/rMaterial.h` |
 
 ## Status
 
 !!! note "Harness"
-    On the harness the host's `loadEnd` finds no render state or material class, so the loaded materials are placeholders.
+    On the [harness](../../glossary.md#harness) the host's `loadEnd` finds no render state or material class, so the loaded materials are placeholders.
 
 | | |
 | --- | --- |
@@ -28,7 +28,7 @@ The material list of a model: per material its render states, shading flags (fog
 | Files | 14,122 loose files; 14,122 archive entries |
 | [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent |
 | Load | 14,122 of 14,122 files, after translation |
-| Save | 14,122 of 14,122 round-trip through a derived save |
+| Save | 14,122 of 14,122 [round-trip](../../glossary.md#round-trip) through a derived save |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -45,7 +45,7 @@ The material list of a model: per material its render states, shading flags (fog
 
 | Algorithm | Kind | Where |
 | --- | --- | --- |
-| The `.mrl` material list: magic `MRL\0`, version 0x22, then material records naming texture paths with a DTI per path | MT's own | `rMaterial::load` (`rMaterial.cpp:145`) |
+| The `.mrl` material list: magic `MRL\0`, version 0x22, then material records naming texture paths with a DTI per path | [MT](../../glossary.md#mt)'s own | `rMaterial::load` (`rMaterial.cpp:145`) |
 
 ## Data model
 

@@ -4,16 +4,16 @@ status: reconstructed
 
 # rTblMenuComm
 
-The entries of a communication menu (emotes, pawn commands, simple chat texts): lists by category, each entry two ids and a voice id; three files, one per menu *([inferred](../../glossary.md#inferred) from the members and the file names `emotion_text`, `pawn_command_text`, `simple_text`)*.
+The entries of a communication menu (emotes, [pawn](../../glossary.md#pawn) commands, simple chat texts): lists by category, each entry two ids and a voice id; three files, one per menu *([inferred](../../glossary.md#inferred) from the members and the file names `emotion_text`, `pawn_command_text`, `simple_text`)*.
 
 ## At a glance
 
 | | |
 | --- | --- |
 | Extension | `.tmc` |
-| Version | XFS 15, minor version 3 (`DATA_VERSION = 3`); `u16` at 0x6 is 3 in 3 of 3 files |
+| Version | [XFS](../../glossary.md#xfs) 15, minor version 3 (`DATA_VERSION = 3`); `u16` at 0x6 is 3 in 3 of 3 files |
 | [DTI](../../glossary.md#dti) id | `0x2ad9e88a` |
-| Base chain | `rTblMenuComm : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rTblMenuComm : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rTblMenuComm.h` |
 
@@ -116,7 +116,7 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | inner: archive entries, 3 loaded by the harness |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | inner: archive entries, 3 loaded by the [harness](../../glossary.md#harness) |
 | loaded or held by | [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | DTI in files: 3 in `lng_jpn.lrc` |
 
 ## Algorithms

@@ -13,7 +13,7 @@ How strongly one moving or fixed body pushes another: a table of rate rows, six 
 | Extension | `.push_rate` |
 | Version | 256 (`u32` at 0x0, compared by `rTbl2<T>::loadRoot` with `getDataVersion()`) |
 | [DTI](../../glossary.md#dti) id | `0x56bb00b0` |
-| Base chain | `rPushRate : rTbl2<cPushRate> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rPushRate : rTbl2<cPushRate> : rTbl2Base : cResource : MtObject` |
 | Category | [Collision and physics](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rPushRate.h` |
 
@@ -25,7 +25,7 @@ How strongly one moving or fixed body pushes another: a table of rate rows, six 
 | Files | 3 loose files; 3 archive entries |
 | [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent |
 | Load | 3 of 3 files |
-| Save | 3 of 3 round-trip through a derived save |
+| Save | 3 of 3 [round-trip](../../glossary.md#round-trip) through a derived save |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -34,7 +34,7 @@ The [rTbl2](../../formats/rtbl2.md) table loads through `rTbl2<cPushRate>::load`
 
 ## Sample values
 
-`nativePC/rom/collision_common/etc/collision/fix.push_rate` (152 bytes): 6 records of `cPushRate` (32 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/collision_common/etc/collision/fix.push_rate` (152 bytes): 6 records of `cPushRate` (32 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mRate` † |
 | --- |
@@ -44,11 +44,11 @@ The [rTbl2](../../formats/rtbl2.md) table loads through `rTbl2<cPushRate>::load`
 | [-1, -1, -1, 1, …] (6) |
 | [1, 1, 1, 1, …] (6) |
 
-† ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON names none of the printed members: not compared.
+† [ddon-extractor](../../glossary.md#ddon-extractor)'s value: the dump does not print this member's type. ddon-extractor's JSON names none of the printed members: not compared.
 
 ## Data model
 
-The push rate tables hold records of six rates *(inferred: how strongly characters push each other, from the name)*; what each of the six slots is is not in DWARF.
+The push rate tables hold records of six rates *(inferred: how strongly characters push each other, from the name)*; what each of the six slots is is not in [DWARF](../../glossary.md#dwarf).
 
 <!-- data-model:generated begin -->
 The classes `rPushRate` holds its data in, from the DWARF layout records: 2 types with 1 field, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.

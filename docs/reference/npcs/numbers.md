@@ -3,13 +3,13 @@
 The NPC number, where the client's files carry it, the NPC ledger by number range, the functions an NPC can run, and the conversation files. The explanation is on [NPCs and dialogue](../../explanation/features/npcs.md).
 
 !!! note "What is measured and what is inferred"
-    The counts are measured over every file of the PC client's dump (build 02030004) through ddon-extractor's JSON. The member names are DWARF's. The names of the ledger's values (`UNIT_TYPE_*`, `FUNC_ID_*`, `INST_TYPE_*`, `VOICE_TYPE_*`) and of the conversation group types (`MSG_GROUP_TYPE_*`) are ddon-extractor's: DWARF has no enum for them, so they are *inferred* names for the numbers. The function ids' talk states are an ELF table read through IDA (corroboration), with DWARF's `nTalk::TALK_STATE` enumerators.
+    The counts are measured over every file of the [PC client](../glossary.md#pc-client)'s dump (build 02030004) through [ddon-extractor](../glossary.md#ddon-extractor)'s JSON. The member names are [DWARF](../glossary.md#dwarf)'s. The names of the ledger's values (`UNIT_TYPE_*`, `FUNC_ID_*`, `INST_TYPE_*`, `VOICE_TYPE_*`) and of the conversation group types (`MSG_GROUP_TYPE_*`) are ddon-extractor's: DWARF has no enum for them, so they are *[inferred](../glossary.md#inferred)* names for the numbers. The function ids' talk states are an [ELF](../glossary.md#elf) table read through IDA (corroboration), with DWARF's `nTalk::TALK_STATE` enumerators.
 
 Generated from the client's files; do not edit by hand.
 
 ## The number
 
-An NPC is one number. DWARF types it `u32` in the ledger (`rNpcLedgerList::cItem::mNpcId`), the meeting places (`cNpcMeetingPlace::mNpcId`), a conversation group (`rMsgSet::cMsgGroup::mNpcId`) and a voice request (`cVoiceReqTbl::mNpcId`), and `s32` in the talk component (`cpTalk::mNpcId`); every `sNpcManager` query takes it (`getNpcName(u32 NpcId)`, `getNpcVoiceType`, `isHaveFunction(NpcId, FunctionId)`, `getMeetingPlace(NpcId)`). Its file formats in the ELF are `n%04d` (the archive `npc\n%04d`), `ui\00_message\npc\base\n%04d` (the base conversation), `obj\np\np400000\edit\n%04d_%02d` (a look), `event\st%04d\ev%03d\fsm\n%04d` (an event script) and `%s_n%04d` (a quest's voice).
+An NPC is one number. DWARF types it `u32` in the ledger (`rNpcLedgerList::cItem::mNpcId`), the meeting places (`cNpcMeetingPlace::mNpcId`), a conversation group (`rMsgSet::cMsgGroup::mNpcId`) and a voice request (`cVoiceReqTbl::mNpcId`), and `s32` in the talk component (`cpTalk::mNpcId`); every `sNpcManager` query takes it (`getNpcName(u32 NpcId)`, `getNpcVoiceType`, `isHaveFunction(NpcId, FunctionId)`, `getMeetingPlace(NpcId)`). Its file formats in the ELF are `n%04d` (the archive `npc\n%04d`), `ui\00_message\npc\base\n%04d` (the base conversation), `obj\np\np400000\edit\n%04d_%02d` (a look), `event\st%04d\ev%03d\fsm\n%04d` (an event script) and `%s_n%04d` (a [quest](../glossary.md#quest)'s voice).
 
 The ledger (`npc/npc_common/etc/npc/npc.nll`) lists 704 NPCs, numbers 0 to 9012, no number twice.
 
@@ -29,12 +29,12 @@ The ledger (`npc/npc_common/etc/npc/npc.nll`) lists 704 NPCs, numbers 0 to 9012,
 
 No ledger number starts with 3. What the ranges hold *(inferred from the unit types and the names, the code's few range tests aside)*:
 
-- **`0000`-`0999`** the story's people: Leo (5), Iris (6), Joseph (4), the White Dragon (1); **`1000`-`2999`** the towns' services, numbered by place in hundreds (1000 Emilia, the adventure organizer; 1200 Walter, a material shop; 1300 Laura, an item shop; 1500 Gray, an inn; 1800 Oswald and 1900 Cyrus, equipment); **`4000`-`4999`** season 2's (4500 Rudolfo, a job master; 4702 Ophelia and 4757 Diadora, revival power); **`5000`-`5999`** speakers for conversations: 5100 is "ポーン会話用ノーマル" ("for pawn conversation, normal"), the speaker of the stray pawns' talk `pNNNN`, and 5000 to 5003 have no name.
+- **`0000`-`0999`** the story's people: Leo (5), Iris (6), Joseph (4), the White Dragon (1); **`1000`-`2999`** the towns' services, numbered by place in hundreds (1000 Emilia, the adventure organizer; 1200 Walter, a material shop; 1300 Laura, an item shop; 1500 Gray, an inn; 1800 Oswald and 1900 Cyrus, equipment); **`4000`-`4999`** [season](../glossary.md#season) 2's (4500 Rudolfo, a job master; 4702 Ophelia and 4757 Diadora, revival power); **`5000`-`5999`** speakers for conversations: 5100 is "ポーン会話用ノーマル" ("for pawn conversation, normal"), the speaker of the stray [pawns](../glossary.md#pawn)' talk `pNNNN`, and 5000 to 5003 have no name.
 - **`6000`-`6999`** event stand-ins for the player (`UNIT_TYPE_EVENT_PL_*`, "自分中心 デモ枠", "self, demo slot").
-- **`7000`-`7999`** craft stations and pawns at them (7000 "クラフトリーダー", craft leader), the partner pawn (7100), the clan base's pawn slots (7200, "クラン拠点用ポーン枠").
+- **`7000`-`7999`** craft stations and pawns at them (7000 "クラフトリーダー", craft leader), the partner pawn (7100), the [clan](../glossary.md#clan) base's pawn slots (7200, "クラン拠点用ポーン枠").
 - **`8000`-`8099`** the stray pawns (野良ポーン, "nora pawns"): 100 of `UNIT_TYPE_PAWN`; `8100`, `8101` the generic man and woman.
-- **`9000`-`9009`** the rescue pawns (救出ポーン): `sNpcManager::isHaveFunction(NpcId)` returns true for `NpcId - 9000 <= 9` and for 4702, and `isHaveFunction(NpcId, 37)` gives those ten function 37, the pawn revive (rendered bodies, the body oracle reports them).
-- **7100** is the partner pawn: `sNpcManager::getNpcName(7100)` returns the name of the player's partner pawn from the network data (`sGame::mPartnerPawnId`) before it falls back to the ledger (IDA's decompilation; the bundle's body is a stub).
+- **`9000`-`9009`** the rescue pawns (救出ポーン): `sNpcManager::isHaveFunction(NpcId)` returns true for `NpcId - 9000 <= 9` and for 4702, and `isHaveFunction(NpcId, 37)` gives those ten function 37, the pawn revive ([rendered bodies](../glossary.md#rendered-body), the body oracle reports them).
+- **7100** is the partner pawn: `sNpcManager::getNpcName(7100)` returns the name of the player's partner pawn from the network data (`sGame::mPartnerPawnId`) before it falls back to the ledger (IDA's decompilation; the bundle's body is a [stub](../glossary.md#stub)).
 
 ## Where the number recurs
 
@@ -58,7 +58,7 @@ Every NPC archive is a ledger NPC; 553 of the 563 hold the base conversation tri
 
 ## The functions
 
-A ledger entry lists its institutions (`cItem::mInstitutionList`): a function id (`cInstitution::mInstitutionId`), a parameter (`mInstitutionParam`) and the conditions that open it (`mInstitutionOpenList`, each a type and a flag number). 150 of the 704 NPCs run 209 institutions; 47 institutions have an open condition (46 of type 1, which the extractor calls `INST_TYPE_OPEN`, and 1 of another type). `sNpcManager::isEnableFunction` reads it: a type-1 condition opens the function while the player's quest flag `mFlagNo` is on, another type while it is off (`isMyQuestFlag(flagNo) ^ (type != 1)`); function 12 also needs the NPC's cycle contents in their holding period, 43 in their receiving period, 21 the area master enabled, 22 the job master's state, 55 and 56 the clan's pawn expedition state, and 50 a released content (`nNpc::FuncReleaseTable`) (IDA's decompilation; the bundle's body is a stub, DWARF gives its locals `pData`, `jobId`, `pMgr : cCycleQuestSubCategoryManager*`).
+A ledger entry lists its institutions (`cItem::mInstitutionList`): a function id (`cInstitution::mInstitutionId`), a parameter (`mInstitutionParam`) and the conditions that open it (`mInstitutionOpenList`, each a type and a flag number). 150 of the 704 NPCs run 209 institutions; 47 institutions have an open condition (46 of type 1, which the extractor calls `INST_TYPE_OPEN`, and 1 of another type). `sNpcManager::isEnableFunction` reads it: a type-1 condition opens the function while the player's quest flag `mFlagNo` is on, another type while it is off (`isMyQuestFlag(flagNo) ^ (type != 1)`); function 12 also needs the NPC's cycle contents in their holding period, 43 in their receiving period, 21 the [area master](../glossary.md#area-master) enabled, 22 the job master's state, 55 and 56 the clan's pawn expedition state, and 50 a released content (`nNpc::FuncReleaseTable`) (IDA's decompilation; the bundle's body is a stub, DWARF gives its locals `pData`, `jobId`, `pMgr : cCycleQuestSubCategoryManager*`).
 
 A function id becomes a talk state through `nTalk::funcId2TalkState`, which walks a 54-pair table in the ELF (`TALK_STATE_CONVERT_FUNC_ID_TABLE`); the talk state names are DWARF's `nTalk::TALK_STATE`:
 
@@ -123,7 +123,7 @@ The function ids the ledger never uses (8, 9, 25 to 35, 37, 41, 49, 54) are reac
 
 ## The meeting places
 
-`NpcMeetingPlace.nmp` places 13 NPCs, all in the ledger, each at a stage and a start position: 8 in the White Dragon Temple (stage 200: 1027 Alan, 1017 Logan, 1020 Hancock, 1025 Cornelia, 1013 Seneka, 1016 Duke, 550 Isaac, 1042 Seabell), 2 in Cave Harbor (203: 1035 Zerkin, 503 Travers), 1 in the Clan Hall (210: 1045) and 2 in Dana Centrum (930: 2513 Deleen, 2512 Riagan). `sNpcManager::getMeetingPlace(NpcId)` returns the record (a rendered body); where the game sends the player to it is *inferred* from the members (`mStageNo`, `mStartPosNo`).
+`NpcMeetingPlace.nmp` places 13 NPCs, all in the ledger, each at a [stage](../glossary.md#stage) and a start position: 8 in the White Dragon Temple (stage 200: 1027 Alan, 1017 Logan, 1020 Hancock, 1025 Cornelia, 1013 Seneka, 1016 Duke, 550 Isaac, 1042 Seabell), 2 in Cave Harbor (203: 1035 Zerkin, 503 Travers), 1 in the Clan Hall (210: 1045) and 2 in Dana Centrum (930: 2513 Deleen, 2512 Riagan). `sNpcManager::getMeetingPlace(NpcId)` returns the record (a rendered body); where the game sends the player to it is *inferred* from the members (`mStageNo`, `mStartPosNo`).
 
 ## The conversations
 

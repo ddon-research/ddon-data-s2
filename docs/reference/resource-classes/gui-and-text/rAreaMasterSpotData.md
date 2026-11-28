@@ -4,7 +4,7 @@ status: reconstructed
 
 # rAreaMasterSpotData
 
-The spots an area's Area Master menu shows on the map: per spot its id, category, message, map stage and position, image, recommended level, key and mask type, and whether its position is hidden; one file per area *([inferred](../../glossary.md#inferred) from the members and the file names `am_spot_NN`)*.
+The spots an area's Area Master menu shows on the map: per spot its id, category, message, map [stage](../../glossary.md#stage) and position, image, recommended level, key and mask type, and whether its position is hidden; one file per area *([inferred](../../glossary.md#inferred) from the members and the file names `am_spot_NN`)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ The spots an area's Area Master menu shows on the map: per spot its id, category
 | Extension | `.ams` |
 | Version | 7: `u32` at 0x0, compared with `getDataVersion()` by `rTbl2<T>::loadRoot`; 7 in 17 of 17 files |
 | [DTI](../../glossary.md#dti) id | `0x4b214954` |
-| Base chain | `rAreaMasterSpotData : rTbl2<cAreaMasterSpotData> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rAreaMasterSpotData : rTbl2<cAreaMasterSpotData> : rTbl2Base : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rAreaMasterSpotData.h` |
 
@@ -30,11 +30,11 @@ The spots an area's Area Master menu shows on the map: per spot its id, category
 
 ## Inner workings
 
-A default [rTbl2](../../formats/rtbl2.md) table. `loadData` (0x645b10, a [recorded body](../../glossary.md#body)) reads each `cAreaMasterSpotData` member by member with `nDDOIO::readData`: `mSpotId`, `mCategoryNo`, `mMessageId` (`u32`), `mStageNoMap` (`s32`), `mPosX`, `mPosY`, `mPosZ` (`f32`), `mImageId` (`u16`), `mRecommendLevel`, `mKeyType`, `mMaskType` (`u8`) and `mPosHide` (`bool`). The class has no `save`; the round trip uses the reconstruction's derived save.
+A default [rTbl2](../../formats/rtbl2.md) table. `loadData` (0x645b10, a [recorded body](../../glossary.md#body)) reads each `cAreaMasterSpotData` member by member with `nDDOIO::readData`: `mSpotId`, `mCategoryNo`, `mMessageId` (`u32`), `mStageNoMap` (`s32`), `mPosX`, `mPosY`, `mPosZ` (`f32`), `mImageId` (`u16`), `mRecommendLevel`, `mKeyType`, `mMaskType` (`u8`) and `mPosHide` (`bool`). The class has no `save`; the [round trip](../../glossary.md#round-trip) uses the reconstruction's derived save.
 
 ## Sample values
 
-`nativePC/rom/ui/uGUIAreaMaster/ui/00_param/master/am_spot_01.ams` (722 bytes): 21 records of `cAreaMasterSpotData` (48 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/ui/uGUIAreaMaster/ui/00_param/master/am_spot_01.ams` (722 bytes): 21 records of `cAreaMasterSpotData` (48 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
 | --- | --- | --- | --- | --- | --- |
@@ -47,11 +47,11 @@ A default [rTbl2](../../formats/rtbl2.md) table. `loadData` (0x645b10, a [record
 | `mPosZ` | -88550 | -112188 | -62080 | -38742 | -63457 |
 | `mImageId` | 0 | 0 | 0 | 0 | 0 |
 
-The first 8 of 12 members. ddon-extractor's JSON agrees on all 252 values compared.
+The first 8 of 12 members. [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON agrees on all 252 values compared.
 
 ## Data model
 
-The spots an area master's map shows: each spot's id and name, category, stage and position, picture, recommended level and description. One file per area. *(inferred: the names and ddon-extractor's lookups)*
+The spots an [area master](../../glossary.md#area-master)'s map shows: each spot's id and name, category, stage and position, picture, recommended level and description. One file per area. *(inferred: the names and ddon-extractor's lookups)*
 
 <!-- data-model:generated begin -->
 The classes `rAreaMasterSpotData` holds its data in, from the DWARF layout records: 3 types with 12 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
@@ -120,7 +120,7 @@ What each spot holds is in [rAreaMasterSpotDetailData](rAreaMasterSpotDetailData
 
 ## Algorithms
 
-The rTbl2 family ([rTbl2](../../formats/rtbl2.md)).
+The [rTbl2](../../glossary.md#rtbl2) family ([rTbl2](../../formats/rtbl2.md)).
 
 ## Sample files
 

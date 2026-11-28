@@ -1,13 +1,13 @@
 # cSetInfoOmBreakTarget
 
-An object that breaks after a number of hits (`mBreakHitNum`, 50 in every record). *(inferred: the field names and values)*
+An object that breaks after a number of hits (`mBreakHitNum`, 50 in every record). *([inferred](../../glossary.md#inferred): the field names and values)*
 
 ## At a glance
 
 | | |
 | --- | --- |
-| Base chain | `cSetInfoOmBreakTarget : cSetInfoOm : cSetInfoCoord : cSetInfo : MtObject` |
-| Size | 120 bytes (0x78), the size its DTI records |
+| [Base chain](../../glossary.md#base-chain) | `cSetInfoOmBreakTarget : cSetInfoOm : cSetInfoCoord : cSetInfo : MtObject` |
+| Size | 120 bytes (0x78), the size its [DTI](../../glossary.md#dti) records |
 | Kind id | 26: its index in `nLayout::SetInfoDtiTable`, the `s32` after each record's `mID` |
 | Buffer | none: `rLayout::SetInfo::load` creates each one with `newInstance` and keeps it in `mSetInfoSingleNewArray` |
 | Records | 14 in 14 of the 13,648 `.lot` files; by file type `_p` (14) |
@@ -16,7 +16,7 @@ An object that breaks after a number of hits (`mBreakHitNum`, 50 in every record
 
 ## Fields
 
-Offset, type and size are DWARF's. *Read* is the field's place among this class's own reads in its `load` and the bytes it takes in the file; *Values* count every record over the 13,648 files.
+Offset, type and size are [DWARF](../../glossary.md#dwarf)'s. *Read* is the field's place among this class's own reads in its `load` and the bytes it takes in the file; *Values* count every record over the 13,648 files.
 
 | Offset | Field | Type | Size | Read | Meaning | Values |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -36,5 +36,5 @@ A record is `rLayout::SetInfo`'s `s32 mID` and `s32` kind id 26, then its own re
 
 - Base: [cSetInfoOm](cSetInfoOm.md)
 - The resource: [rLayout](../../resource-classes/stage-and-map/rLayout.md), and its [data model](../../resource-classes/stage-and-map/rLayout.md#data-model)
-- How a stage uses it: [Stage layouts](../../../explanation/resources/stage-layouts.md)
+- How a [stage](../../glossary.md#stage) uses it: [Stage layouts](../../../explanation/resources/stage-layouts.md)
 - All layout classes: [index](index.md)

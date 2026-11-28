@@ -4,7 +4,7 @@ status: reconstructed
 
 # rErosionSmallInfoRes
 
-The erosion settings of a small enemy: one record of cancel and cancel-wait timers and the scale rates while the erosion is active and inactive *([inferred](../../glossary.md#inferred) from the member names)*.
+The [erosion](../../glossary.md#erosion) settings of a small enemy: one record of cancel and cancel-wait timers and the scale rates while the erosion is active and inactive *([inferred](../../glossary.md#inferred) from the member names)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ The erosion settings of a small enemy: one record of cancel and cancel-wait time
 | Extension | `.eroSmall_info` |
 | Version | `u32` at 0x0 = 4 (`getDataVersion()`, `cErosionSmallInfoRes::DATA_VERSION`) |
 | [DTI](../../glossary.md#dti) id | `0x68b68e59` |
-| Base chain | `rErosionSmallInfoRes : rTbl2<cErosionSmallInfoRes> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rErosionSmallInfoRes : rTbl2<cErosionSmallInfoRes> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rErosionRegion.h` (shared with the other erosion tables) |
 
@@ -21,11 +21,11 @@ The erosion settings of a small enemy: one record of cancel and cancel-wait time
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in the format census |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 14 loose files; 14 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 14 of 14 files (all-roots run t649) |
-| Save | own 0; derived 14 of 14 round trips |
+| Save | own 0; derived 14 of 14 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -44,7 +44,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/EM/EM010160/obj/em/em010160/params/em010160.eroSmall_info` (28 bytes): 1 record of `cErosionSmallInfoRes` (32 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/EM/EM010160/obj/em/em010160/params/em010160.eroSmall_info` (28 bytes): 1 record of `cErosionSmallInfoRes` (32 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | Field | Record 0 |
 | --- | --- |
@@ -116,11 +116,11 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 14 entries in ARCC tables |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 14 entries in [ARCC](../../glossary.md#arcc) tables |
 
 ## Algorithms
 
-The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
 
 ## Sample files
 

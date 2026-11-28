@@ -4,7 +4,7 @@ status: reconstructed
 
 # rFieldAreaAdjoinList
 
-A field area's connections: for each exit, the stage it leads to, the next stage on the way, the positions of the exit and a priority *([inferred](../../glossary.md#inferred) from the member names `mDestinationStageNo`, `mNextStageNo`, `mPositions`, `mPriority`)*. One file per field area.
+A field area's connections: for each exit, the [stage](../../glossary.md#stage) it leads to, the next stage on the way, the positions of the exit and a priority *([inferred](../../glossary.md#inferred) from the member names `mDestinationStageNo`, `mNextStageNo`, `mPositions`, `mPriority`)*. One file per field area.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ A field area's connections: for each exit, the stage it leads to, the next stage
 | Extension | `.faa` |
 | Version | 2 (`u32` at 0x4, after the magic `FAA\0`) |
 | [DTI](../../glossary.md#dti) id | `0x4c801568` |
-| Base chain | `rFieldAreaAdjoinList : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rFieldAreaAdjoinList : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rFieldAreaAdjoinList.h` |
 
@@ -25,7 +25,7 @@ A field area's connections: for each exit, the stage it leads to, the next stage
 | Files | 5 loose files; 5 archive entries |
 | [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 5 of 5 files |
-| Save | 5 of 5 round-trip through its own save |
+| Save | 5 of 5 [round-trip](../../glossary.md#round-trip) through its own save |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -37,11 +37,11 @@ A field area's connections: for each exit, the stage it leads to, the next stage
 3. `mFieldAreaId`, an `s16`.
 4. A `u32` count, then per `cAdjoinInfo`: `mDestinationStageNo` and `mNextStageNo` (`s16` each), `mPositions` through `nDDOIO::readMtArray` (a count, then `cVector3` entries holding `mPos`, `mQuestId` and `mFlagId`), and `mPriority` (`u8`).
 
-`rFieldAreaAdjoinList::save` (0x6758a0, a harness-verified body) writes the same fields in the same order.
+`rFieldAreaAdjoinList::save` (0x6758a0, a [harness-verified](../../glossary.md#harness-verified) body) writes the same fields in the same order.
 
 ## Sample values
 
-`nativePC/rom/FieldArea/FieldArea001_marker/etc/FieldArea/FieldArea001_adjoin.faa` (9,227 bytes): 277 records in the extractor's `Array` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+`nativePC/rom/FieldArea/FieldArea001_marker/etc/FieldArea/FieldArea001_adjoin.faa` (9,227 bytes): 277 records in the extractor's `Array` list, the first 5 shown. Decoded by [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON export: the [harness](../../glossary.md#harness)'s field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
 
 | `DestinationStageName` | `DestinationStageNo` | `NextStageName` | `NextStageNo` | `Positions` | `Priority` |
 | --- | --- | --- | --- | --- | --- |
@@ -53,7 +53,7 @@ A field area's connections: for each exit, the stage it leads to, the next stage
 
 ## Data model
 
-A field area's adjoin list is the route table of one field area: for each stage that can be reached from it, the next stage on the way and the exits that lead there, some opened only by a quest flag. 1,153 routes over the five field areas *(inferred: what the guide uses to point the way, from `Destination` and `Next`)*. [rStageAdjoinList](rStageAdjoinList.md) is the same idea per stage.
+A field area's adjoin list is the route table of one field area: for each stage that can be reached from it, the next stage on the way and the exits that lead there, some opened only by a [quest](../../glossary.md#quest) flag. 1,153 routes over the five field areas *(inferred: what the guide uses to point the way, from `Destination` and `Next`)*. [rStageAdjoinList](rStageAdjoinList.md) is the same idea per stage.
 
 <!-- data-model:generated begin -->
 The classes `rFieldAreaAdjoinList` holds its data in, from the DWARF layout records: 5 types with 7 fields, 5 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.

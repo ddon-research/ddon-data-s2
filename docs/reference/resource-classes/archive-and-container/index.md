@@ -8,7 +8,7 @@ The classes that hold or list other resources: the archive itself ([rArchive](..
 
 | Class | Extension | Status | Purpose |
 | --- | --- | --- | --- |
-| [rArchive](rArchive.md) | `.arc` | Reconstructed | MT's archive: an entry table and zlib data, Blowfish-ciphered on PC |
+| [rArchive](rArchive.md) | `.arc` | Reconstructed | [MT](../../glossary.md#mt)'s archive: an entry table and zlib data, Blowfish-ciphered on PC |
 | [rArchiveListArray](rArchiveListArray.md) | `.ala` | Reconstructed | An index of archives and the resources in them |
 | [rLanguageResIDConverter](rLanguageResIDConverter.md) | `.lrc` | Reconstructed | A hash table from resources to their language versions |
 

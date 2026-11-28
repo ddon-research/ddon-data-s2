@@ -13,7 +13,7 @@ The ranks of one area's Area Master: per rank the message group, the points it n
 | Extension | `.amr` |
 | Version | 4: `u32` at 0x0, compared with `getDataVersion()` by `rTbl2<T>::loadRoot`; 4 in 17 of 17 files |
 | [DTI](../../glossary.md#dti) id | `0x6fce0d46` |
-| Base chain | `rAreaMasterRankData : rTbl2<cAreaMasterRankData> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rAreaMasterRankData : rTbl2<cAreaMasterRankData> : rTbl2Base : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rAreaMasterSpotData.h` |
 
@@ -30,11 +30,11 @@ The ranks of one area's Area Master: per rank the message group, the points it n
 
 ## Inner workings
 
-A default [rTbl2](../../formats/rtbl2.md) table: version, record count (15 in every file), then the records. `loadData` (0x645c50) reads each `cAreaMasterRankData`: `mMsgGroupSerial` and `mPoint` (`u32`), `mBonusType` (`u8`). The class has no `save`; the round trip uses the reconstruction's derived save.
+A default [rTbl2](../../formats/rtbl2.md) table: version, record count (15 in every file), then the records. `loadData` (0x645c50) reads each `cAreaMasterRankData`: `mMsgGroupSerial` and `mPoint` (`u32`), `mBonusType` (`u8`). The class has no `save`; the [round trip](../../glossary.md#round-trip) uses the reconstruction's derived save.
 
 ## Sample values
 
-`nativePC/rom/ui/uGUIAreaMaster/ui/00_param/master/am_rank_01.amr` (143 bytes): 15 records of `cAreaMasterRankData` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/ui/uGUIAreaMaster/ui/00_param/master/am_rank_01.amr` (143 bytes): 15 records of `cAreaMasterRankData` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mMsgGroupSerial` | `mPoint` | `mBonusType` |
 | --- | --- | --- |
@@ -44,11 +44,11 @@ A default [rTbl2](../../formats/rtbl2.md) table: version, record count (15 in ev
 | 13823 | 0 | 1 |
 | 13819 | 500 | 1 |
 
-ddon-extractor's JSON agrees on all 45 values compared.
+[ddon-extractor](../../glossary.md#ddon-extractor)'s JSON agrees on all 45 values compared.
 
 ## Data model
 
-An area master's ranks: for each rank, the area points needed, the bonus it unlocks (new strong enemies, support goods) and the talk the master gives. One file per area, 17 in all. *(inferred: the names and ddon-extractor's bonus names)*
+An [area master](../../glossary.md#area-master)'s ranks: for each rank, the area points needed, the bonus it unlocks (new strong enemies, support goods) and the talk the master gives. One file per area, 17 in all. *(inferred: the names and ddon-extractor's bonus names)*
 
 <!-- data-model:generated begin -->
 The classes `rAreaMasterRankData` holds its data in, from the DWARF layout records: 3 types with 3 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
@@ -117,7 +117,7 @@ Its siblings in the same header: [rAreaMasterSpotData](rAreaMasterSpotData.md) a
 
 ## Algorithms
 
-The rTbl2 family ([rTbl2](../../formats/rtbl2.md)).
+The [rTbl2](../../glossary.md#rtbl2) family ([rTbl2](../../formats/rtbl2.md)).
 
 ## Sample files
 

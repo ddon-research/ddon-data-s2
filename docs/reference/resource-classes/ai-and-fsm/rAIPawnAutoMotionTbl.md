@@ -4,16 +4,16 @@ status: reconstructed
 
 # rAIPawnAutoMotionTbl
 
-The motions a pawn plays on its own while talking or idle: each row a motion type and group, a selection and wait rule, a start-frame window and the situations it is allowed in *([inferred](../../glossary.md#inferred) from the members and the file name `talk_m`)*.
+The motions a [pawn](../../glossary.md#pawn) plays on its own while talking or idle: each row a motion type and group, a selection and wait rule, a start-frame window and the situations it is allowed in *([inferred](../../glossary.md#inferred) from the members and the file name `talk_m`)*.
 
 ## At a glance
 
 | | |
 | --- | --- |
 | Extension | `.pam` |
-| Version | none checked by the load; client build 02020005 (the load reads two `u32` words, named `magic` and `version` in DWARF, without comparing them) |
+| Version | none checked by the load; client build 02020005 (the load reads two `u32` words, named `magic` and `version` in [DWARF](../../glossary.md#dwarf), without comparing them) |
 | [DTI](../../glossary.md#dti) id | `0x31a95c86` |
-| Base chain | `rAIPawnAutoMotionTbl : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rAIPawnAutoMotionTbl : cResource : MtObject` |
 | Category | [AI and FSM](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rAIPawnAutoWordTbl.h` |
 
@@ -30,11 +30,11 @@ The motions a pawn plays on its own while talking or idle: each row a motion typ
 
 ## Inner workings
 
-`rAIPawnAutoMotionTbl::load` (0x63f460) wraps the stream in a 4,096-byte `MtDataReader`, reads two `u32` words and then `nDDOIO::readMtArray(r, mArray)`: a count and that many `cAIPawnAutoMotionNode` records into `mArray` (0x70). Each record holds `mMotType`, `mGroupNo`, `mGroupSelectType`, `mWaitMoveType` (`u32`), `mBeginMinFrame` and `mBeginMaxFrame` (`f32`), `mEnableSituation` (`cAIPawnTalkMotSituationFlag`) and `mEMotActionNo`. The class has no `save`; the round trip uses the reconstruction's derived save.
+`rAIPawnAutoMotionTbl::load` (0x63f460) wraps the stream in a 4,096-byte `MtDataReader`, reads two `u32` words and then `nDDOIO::readMtArray(r, mArray)`: a count and that many `cAIPawnAutoMotionNode` records into `mArray` (0x70). Each record holds `mMotType`, `mGroupNo`, `mGroupSelectType`, `mWaitMoveType` (`u32`), `mBeginMinFrame` and `mBeginMaxFrame` (`f32`), `mEnableSituation` (`cAIPawnTalkMotSituationFlag`) and `mEMotActionNo`. The class has no `save`; the [round trip](../../glossary.md#round-trip) uses the reconstruction's derived save.
 
 ## Sample values
 
-`nativePC/rom/game_common/pw/talk_m.pam` (1,668 bytes): 46 records in the extractor's `AipawnAutoMotionNodeList` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+`nativePC/rom/game_common/pw/talk_m.pam` (1,668 bytes): 46 records in the extractor's `AipawnAutoMotionNodeList` list, the first 5 shown. Decoded by [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON export: the [harness](../../glossary.md#harness)'s field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
 
 | Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
 | --- | --- | --- | --- | --- | --- |
@@ -51,7 +51,7 @@ The first 8 of 12 members.
 
 ## Data model
 
-Pawns gesture on their own: they greet, bow, cheer or sulk when a quest succeeds, a job levels up or the party waits in the lobby. Each entry of this table is one such gesture, the group it belongs to, whether it is for male or female pawns, and the window of frames in which it may start. The situation and gesture names come from ddon-extractor; DWARF gives the field names only. *(inferred)*
+Pawns gesture on their own: they greet, bow, cheer or sulk when a [quest](../../glossary.md#quest) succeeds, a job levels up or the party waits in the [lobby](../../glossary.md#lobby). Each entry of this table is one such gesture, the group it belongs to, whether it is for male or female pawns, and the window of frames in which it may start. The situation and gesture names come from ddon-extractor; DWARF gives the field names only. *(inferred)*
 
 <!-- data-model:generated begin -->
 The classes `rAIPawnAutoMotionTbl` holds its data in, from the DWARF layout records: 4 types with 9 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.

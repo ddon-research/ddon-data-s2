@@ -1,8 +1,8 @@
 # Quest enums
 
-Every named enum of namespace `nQuest` (`recompilation/src/DD_ONLINE/prog/nQuest.h`), with its enumerators and values as DWARF gives them, and the code that names each value. The meanings are in the enumerators' names; where a page draws more from them it says so ([Quests](../../explanation/features/quests.md#types-and-categories)).
+Every named enum of namespace `nQuest` (`recompilation/src/DD_ONLINE/prog/nQuest.h`), with its enumerators and values as [DWARF](../glossary.md#dwarf) gives them, and the code that names each value. The meanings are in the enumerators' names; where a page draws more from them it says so ([Quests](../../explanation/features/quests.md#types-and-categories)).
 
-The column *Rendered bodies naming it* counts the functions of the reconstruction whose [rendered body](../glossary.md#rendered-body) names `nQuest::<enumerator>`. A stub names nothing, and a value the code compares by number is not counted, so the count is a floor of the code that branches on the value. Two enumerators share a value where DWARF says so (`QUEST_TYPE_NUM` and `QUEST_TYPE_WORLD_SETTING` are both 5).
+The column *Rendered bodies naming it* counts the functions of the reconstruction whose [rendered body](../glossary.md#rendered-body) names `nQuest::<enumerator>`. A [stub](../glossary.md#stub) names nothing, and a value the code compares by number is not counted, so the count is a floor of the code that branches on the value. Two enumerators share a value where DWARF says so (`QUEST_TYPE_NUM` and `QUEST_TYPE_WORLD_SETTING` are both 5).
 
 Which files carry a value:
 
@@ -11,7 +11,7 @@ Which files carry a value:
 | `QUEST_TEXT_TYPE` | the `Type` of every [rQuestTextData](../resource-classes/gui-and-text/rQuestTextData.md) entry: 6,816 entries in 1,355 files ([counts](numbers.md#text-types)) |
 | `QUEST_TYPE` | the `mQuestType` of an FSM's `cFSMOrderParamQuestInfo` order (`SetQuestInfo`): 5 entries in the whole dump, all `QUEST_TYPE_MAIN` ([counts](numbers.md#the-type-in-the-files)) |
 | `CYCLE_CONTENTS_CATEGORY`, `CYCLE_CONTENTS_SUB_CATEGORY` | the names of the nine `qci_<category>_<sub-category>` archives (`qci_%02d_%04d`, `cQuestResourceManager::cQuestContentResource::initContentCategory`) |
-| `SV_QUEST_TYPE`, the others | no file; they travel in packets or stay in memory (`CPacket_S2C_GET_QUEST_COMPLETE_LIST_RES::m_ucQuestType`, `cQuestSvRequest::mQuestType`) |
+| `SV_QUEST_TYPE`, the others | no file; they travel in [packets](../glossary.md#packet) or stay in memory (`CPacket_S2C_GET_QUEST_COMPLETE_LIST_RES::m_ucQuestType`, `cQuestSvRequest::mQuestType`) |
 
 Generated from the client's files; do not edit by hand.
 

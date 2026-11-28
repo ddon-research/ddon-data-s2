@@ -4,7 +4,7 @@ status: reconstructed
 
 # rOcdStatusParamRes
 
-How each "Ocd" state behaves on a character: each record gives an Ocd id, whether it takes effect, its endurance, whether it recovers over time, its active time, its cure wait and cure value, and two free parameters. Enemies carry one file each, and the player and enemy commons one each *(the purpose is inferred from the member names; what "Ocd" stands for is not in DWARF)*.
+How each "Ocd" state behaves on a character: each record gives an Ocd id, whether it takes effect, its endurance, whether it recovers over time, its active time, its cure wait and cure value, and two free parameters. Enemies carry one file each, and the player and enemy commons one each *(the purpose is [inferred](../../glossary.md#inferred) from the member names; what "Ocd" stands for is not in [DWARF](../../glossary.md#dwarf))*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ How each "Ocd" state behaves on a character: each record gives an Ocd id, whethe
 | Extension | `.osp` |
 | Version | `u32` at 0x0 = 23 (`getDataVersion()`) |
 | [DTI](../../glossary.md#dti) id | `0x7f9fe4e7` |
-| Base chain | `rOcdStatusParamRes : rTbl2<cOcdStatusParamRes> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rOcdStatusParamRes : rTbl2<cOcdStatusParamRes> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rOcdParam.h` |
 
@@ -21,11 +21,11 @@ How each "Ocd" state behaves on a character: each record gives an Ocd id, whethe
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in the format census |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 376 loose files; 376 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 376 of 376 files (all-roots run t649) |
-| Save | own 0; derived 376 of 376 round trips |
+| Save | own 0; derived 376 of 376 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -50,7 +50,7 @@ The class shares `rOcdParam.h` with [rOcdImmuneParamRes](rOcdImmuneParamRes.md).
 
 ## Sample values
 
-`nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100_status.osp` (2,228 bytes): 74 records of `cOcdStatusParamRes` (64 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100_status.osp` (2,228 bytes): 74 records of `cOcdStatusParamRes` (64 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
 | --- | --- | --- | --- | --- | --- |
@@ -63,7 +63,7 @@ The class shares `rOcdParam.h` with [rOcdImmuneParamRes](rOcdImmuneParamRes.md).
 | `mCureValue` | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
 | `mFreeParam0` | 0.3 | -0.3 | 0.3 | -0.3 | 1 |
 
-The first 8 of 14 members. ddon-extractor's JSON agrees on all 666 values compared.
+The first 8 of 14 members. [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON agrees on all 666 values compared.
 
 ## Data model
 
@@ -136,13 +136,13 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 376 entries in ARCC tables |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 376 entries in [ARCC](../../glossary.md#arcc) tables |
 | loaded or held by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md) | DTI in files: 37 hits in 12 of 24 sampled `.ala` |
 | loaded or held by | [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | DTI in files: 109 hits in `lng_jpn.lrc` |
 
 ## Algorithms
 
-The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
 
 ## Sample files
 

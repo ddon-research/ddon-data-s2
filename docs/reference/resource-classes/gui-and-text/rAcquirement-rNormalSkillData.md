@@ -13,7 +13,7 @@ One job's core skills: per skill the job points and level it needs, its skill nu
 | Extension | `.nsd` |
 | Version | 5: `u32` at 0x0, compared with `getDataVersion()` by `rTbl2<T>::loadRoot`; 5 in 10 of 10 files |
 | [DTI](../../glossary.md#dti) id | `0x77ff6b7e` |
-| Base chain | `rAcquirement::rNormalSkillData : rTbl2<rAcquirement::cNormalSkillData> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rAcquirement::rNormalSkillData : rTbl2<rAcquirement::cNormalSkillData> : rTbl2Base : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rAcquirement.h` |
 
@@ -30,11 +30,11 @@ One job's core skills: per skill the job points and level it needs, its skill nu
 
 ## Inner workings
 
-A default [rTbl2](../../formats/rtbl2.md) table: version, record count, then the records. `loadData` (0x63df00, a [recorded body](../../glossary.md#body)) reads each `cNormalSkillData` member by member: `mNeedJp` (0x8, `u32`), `mNeedLv`, `mSkillNo`, `mIconId` (`u16`), then `mIndex`, `mMsgIndex`, `mCategory`, `mPreSkillIndex`, `mSlotNo` (`u8`, 0x12 to 0x16). The class has no `save`; the round trip uses the reconstruction's derived save.
+A default [rTbl2](../../formats/rtbl2.md) table: version, record count, then the records. `loadData` (0x63df00, a [recorded body](../../glossary.md#body)) reads each `cNormalSkillData` member by member: `mNeedJp` (0x8, `u32`), `mNeedLv`, `mSkillNo`, `mIconId` (`u16`), then `mIndex`, `mMsgIndex`, `mCategory`, `mPreSkillIndex`, `mSlotNo` (`u8`, 0x12 to 0x16). The class has no `save`; the [round trip](../../glossary.md#round-trip) uses the reconstruction's derived save.
 
 ## Sample values
 
-`nativePC/rom/skill/normal_skill_data_01/ui/00_param/skill_ability/normal_skill_data_01.nsd` (173 bytes): 11 records of `rAcquirement::cNormalSkillData` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/skill/normal_skill_data_01/ui/00_param/skill_ability/normal_skill_data_01.nsd` (173 bytes): 11 records of `rAcquirement::cNormalSkillData` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
 | --- | --- | --- | --- | --- | --- |
@@ -47,11 +47,11 @@ A default [rTbl2](../../formats/rtbl2.md) table: version, record count, then the
 | `mCategory` | 1 | 1 | 1 | 1 | 2 |
 | `mPreSkillIndex` | 0 | 0 | 0 | 3 | 0 |
 
-The first 8 of 9 members. ddon-extractor's JSON agrees on all 99 values compared.
+The first 8 of 9 members. [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON agrees on all 99 values compared.
 
 ## Data model
 
-Each file lists one job's core skills. A record names the skill by `mMsgIndex` into `ui/gui_cmn/ui/00_message/skill/normal_skill_name_<job>.gmd`: for job 1 the first are "Onslaught", "Dire Onslaught" and "Guard Break". Upgrades cost job points and a job level, and name the skill they follow: the fourth record, "Strong Guard Break", costs 1,200 points at level 13 and has `mPreSkillIndex` 3, the `mIndex` of "Guard Break". DWARF has no layout record of `rAcquirement::rNormalSkillData`, so this section is written by hand from the member reads of `loadData`.
+Each file lists one job's core skills. A record names the skill by `mMsgIndex` into `ui/gui_cmn/ui/00_message/skill/normal_skill_name_<job>.gmd`: for job 1 the first are "Onslaught", "Dire Onslaught" and "Guard Break". Upgrades cost job points and a job level, and name the skill they follow: the fourth record, "Strong Guard Break", costs 1,200 points at level 13 and has `mPreSkillIndex` 3, the `mIndex` of "Guard Break". [DWARF](../../glossary.md#dwarf) has no layout record of `rAcquirement::rNormalSkillData`, so this section is written by hand from the member reads of `loadData`.
 
 | Field | Type | Meaning |
 | --- | --- | --- |
@@ -76,7 +76,7 @@ Part of the [rAcquirement](rAcquirement.md) namespace.
 
 ## Algorithms
 
-The rTbl2 family ([rTbl2](../../formats/rtbl2.md)).
+The [rTbl2](../../glossary.md#rtbl2) family ([rTbl2](../../formats/rtbl2.md)).
 
 ## Sample files
 

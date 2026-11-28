@@ -4,7 +4,7 @@ status: reconstructed
 
 # rStageConnect
 
-How the parts of a stage connect: connector points (type, position, part number, map group) and the connections between them, each a start, a goal and a list of indices *([inferred](../../glossary.md#inferred) from the members of `rStageConnect::Data` and `Connect`)*.
+How the parts of a [stage](../../glossary.md#stage) connect: connector points (type, position, part number, map group) and the connections between them, each a start, a goal and a list of indices *([inferred](../../glossary.md#inferred) from the members of `rStageConnect::Data` and `Connect`)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ How the parts of a stage connect: connector points (type, position, part number,
 | Extension | `.scc` |
 | Version | `DATA_VERSION` 1 (`u32` at 0x4, after the magic `scc\0`) |
 | [DTI](../../glossary.md#dti) id | `0x170feb3e` |
-| Base chain | `rStageConnect : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rStageConnect : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rStageConnect.h` |
 
@@ -25,7 +25,7 @@ How the parts of a stage connect: connector points (type, position, part number,
 | Files | 46 loose files; 46 archive entries |
 | [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent |
 | Load | 46 of 46 files |
-| Save | 46 of 46 round-trip through a derived save |
+| Save | 46 of 46 [round-trip](../../glossary.md#round-trip) through a derived save |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -40,7 +40,7 @@ The game cannot write these files: the class inherits `cResource::save`.
 
 ## Sample values
 
-`nativePC/rom/stage/st0565/st0565/scr/st0565/etc/st0565.scc` (2,160 bytes): 100 records in the extractor's `ConnectionArray` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+`nativePC/rom/stage/st0565/st0565/scr/st0565/etc/st0565.scc` (2,160 bytes): 100 records in the extractor's `ConnectionArray` list, the first 5 shown. Decoded by [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON export: the [harness](../../glossary.md#harness)'s field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
 
 | `Goal` | `Index` | `IndexNum` | `Start` |
 | --- | --- | --- | --- |

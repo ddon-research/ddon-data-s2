@@ -13,7 +13,7 @@ One page of the Dogma Orb board: per element its parameter type, id and value, t
 | Extension | `.dgm` |
 | Version | 1: `u32` at 0x0, compared with `getDataVersion()` by `rTbl2<T>::loadRoot`; 1 in 40 of 40 files |
 | [DTI](../../glossary.md#dti) id | `0x7cb7ef59` |
-| Base chain | `rGUIDogmaOrb : rTbl2<cGUIDogmaOrbRes> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rGUIDogmaOrb : rTbl2<cGUIDogmaOrbRes> : rTbl2Base : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rGUIDogmaOrb.h` |
 
@@ -30,11 +30,11 @@ One page of the Dogma Orb board: per element its parameter type, id and value, t
 
 ## Inner workings
 
-A default [rTbl2](../../formats/rtbl2.md) table: version, record count (8 in 32 of 40 files), then the records. `loadData` (0x67be60) reads each `cGUIDogmaOrbRes` with `nDDOIO::readData`: `mElementId`, `mParamType`, `mParamId`, `mParamValue`, `mRequireOrb`, `mIconNo`. The class has no `save`; the round trip uses the reconstruction's derived save.
+A default [rTbl2](../../formats/rtbl2.md) table: version, record count (8 in 32 of 40 files), then the records. `loadData` (0x67be60) reads each `cGUIDogmaOrbRes` with `nDDOIO::readData`: `mElementId`, `mParamType`, `mParamId`, `mParamValue`, `mRequireOrb`, `mIconNo`. The class has no `save`; the [round trip](../../glossary.md#round-trip) uses the reconstruction's derived save.
 
 ## Sample values
 
-`nativePC/rom/ui/uGUIDogmaOrb/ui/00_param/orb_devote/dgmorbres_pawn_1_br1.dgm` (200 bytes): 8 records of `cGUIDogmaOrbRes` (32 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/ui/uGUIDogmaOrb/ui/00_param/orb_devote/dgmorbres_pawn_1_br1.dgm` (200 bytes): 8 records of `cGUIDogmaOrbRes` (32 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mElementId` | `mParamType` | `mParamId` | `mParamValue` | `mRequireOrb` | `mIconNo` |
 | --- | --- | --- | --- | --- | --- |
@@ -44,11 +44,11 @@ A default [rTbl2](../../formats/rtbl2.md) table: version, record count (8 in 32 
 | 172 | 1 | 0 | 50 | 25 | 3 |
 | 173 | 1 | 0 | 60 | 40 | 4 |
 
-ddon-extractor's JSON agrees on all 48 values compared.
+[ddon-extractor](../../glossary.md#ddon-extractor)'s JSON agrees on all 48 values compared.
 
 ## Data model
 
-The dogma orb board, one file per board and page (40 files, for players and pawns): each element costs orbs and gives a reward, a stat raise or an ability. *(inferred: the names and the file names)*
+The dogma orb board, one file per board and page (40 files, for players and [pawns](../../glossary.md#pawn)): each element costs orbs and gives a reward, a stat raise or an ability. *(inferred: the names and the file names)*
 
 <!-- data-model:generated begin -->
 The classes `rGUIDogmaOrb` holds its data in, from the DWARF layout records: 2 types with 6 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.

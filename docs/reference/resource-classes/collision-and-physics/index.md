@@ -8,7 +8,7 @@ The world's collision geometry ([rCollision](../collision-and-physics/rCollision
 
 | Class | Extension | Status | Purpose |
 | --- | --- | --- | --- |
-| [rCollIndex](rCollIndex.md) | `coll_idx` | Partial: not a root, no files measured | Collision entries to nodes and attack data, inside `.col` files |
+| [rCollIndex](rCollIndex.md) | `coll_idx` | Partial: not a [root](../../glossary.md#root), no files measured | Collision entries to nodes and attack data, inside `.col` files |
 | [rCollision](rCollision.md) | `.sbc` | Reconstructed | Static collision geometry in parts, with BVH or grid lookup |
 | [rCollNode](rCollNode.md) | `coll_node` | Partial: not a root, no files measured | Collision nodes with their geometry, inside `.col` files |
 | [rObjCollision](rObjCollision.md) | `.col` | Reconstructed | A character's or object's hit collision: index, nodes, attacks |

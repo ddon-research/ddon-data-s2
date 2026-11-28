@@ -4,7 +4,7 @@ status: reconstructed
 
 # rHumanEnemyPreset
 
-The presets of human enemies: each preset has an id, names a custom-skill list ([rHumanEnemyCustomSkill](rHumanEnemyCustomSkill.md)) and an equipment list ([rHumanEnemyEquip](rHumanEnemyEquip.md)), an edit type, and three flags: no random montage, no battle-start voice, and its own custom-skill archive *([inferred](../../glossary.md#inferred) from the member and file names; `Randam` is DWARF's spelling)*. One file, `game_common/param/hmem/preset.hmpre`.
+The presets of human enemies: each preset has an id, names a custom-skill list ([rHumanEnemyCustomSkill](rHumanEnemyCustomSkill.md)) and an equipment list ([rHumanEnemyEquip](rHumanEnemyEquip.md)), an edit type, and three flags: no random montage, no battle-start voice, and its own custom-skill archive *([inferred](../../glossary.md#inferred) from the member and file names; `Randam` is [DWARF](../../glossary.md#dwarf)'s spelling)*. One file, `game_common/param/hmem/preset.hmpre`.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ The presets of human enemies: each preset has an id, names a custom-skill list (
 | Extension | `.hmpre` |
 | Version | `u32` at 0x0 = 7 (`getDataVersion()`, `cHumanEnemyPreset::DATA_VERSION`) |
 | [DTI](../../glossary.md#dti) id | `0x11e53b6b` |
-| Base chain | `rHumanEnemyPreset : rTbl2<cHumanEnemyPreset> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rHumanEnemyPreset : rTbl2<cHumanEnemyPreset> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rHumanEnemyPreset.h` |
 
@@ -21,11 +21,11 @@ The presets of human enemies: each preset has an id, names a custom-skill list (
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in the format census |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1 of 1 file (all-roots run t649) |
-| Save | own 0; derived 1 of 1 round trip |
+| Save | own 0; derived 1 of 1 [round trip](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -46,7 +46,7 @@ The first five go through `nDDOIO::readData`. No `save` of its own; the reconstr
 
 ## Sample values
 
-`nativePC/rom/game_common/param/hmem/preset.hmpre` (1,091 bytes): 57 records of `cHumanEnemyPreset` (32 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/game_common/param/hmem/preset.hmpre` (1,091 bytes): 57 records of `cHumanEnemyPreset` (32 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mId` | `mCustomSkillListId` | `mEquipListId` | `mEditType` | `mIsDisableMontageRandam` | `mIsDisableBeginBattleVoice` | `mIsOriginalCustomSkillArc` |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -121,13 +121,13 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1 entry in an ARCC table |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1 entry in an [ARCC](../../glossary.md#arcc) table |
 
 The two list ids are names only; no edge in the graph links the three `hmem` tables.
 
 ## Algorithms
 
-The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
 
 ## Sample files
 

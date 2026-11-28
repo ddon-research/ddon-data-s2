@@ -1,9 +1,9 @@
 # Pawn files and packets
 
-Every pawn file of the PC client's dump (build 02030004), with its path pattern and the archives that hold it, the measured contents of the pawn tables, and every pawn packet the exported headers name with its data members. The explanation is on [Pawns](../../explanation/features/pawns.md).
+Every [pawn](../glossary.md#pawn) file of the [PC client](../glossary.md#pc-client)'s dump (build 02030004), with its path pattern and the archives that hold it, the measured contents of the pawn tables, and every pawn [packet](../glossary.md#packet) the exported headers name with its data members. The explanation is on [Pawns](../../explanation/features/pawns.md).
 
 !!! note "What is measured and what is inferred"
-    The counts are measured over every archive listing of the dump (16,923 archives, 319,556 entries), through ddon-extractor's JSON. The member and packet names are DWARF's (the exported headers, `recompilation/src/DD_ONLINE/prog/`). The names of table values (`AIPAWN_AUTOWORD_SITUATION_*`, `PAWN_ORDER_TYPE_*`, `AIPAWN_ACT_GROUP_*`) are ddon-extractor's: DWARF has no enum for them, so they are *inferred* names for the numbers the files hold.
+    The counts are measured over every archive listing of the dump (16,923 archives, 319,556 entries), through [ddon-extractor](../glossary.md#ddon-extractor)'s JSON. The member and packet names are [DWARF](../glossary.md#dwarf)'s (the exported headers, `recompilation/src/DD_ONLINE/prog/`). The names of table values (`AIPAWN_AUTOWORD_SITUATION_*`, `PAWN_ORDER_TYPE_*`, `AIPAWN_ACT_GROUP_*`) are ddon-extractor's: DWARF has no enum for them, so they are *[inferred](../glossary.md#inferred)* names for the numbers the files hold.
 
 Generated from the client's files; do not edit by hand.
 
@@ -25,7 +25,7 @@ One path pattern per row: every digit run is replaced by `N`, one `N` per digit.
 | [rDmLvPawnAdjParam](../resource-classes/game-data-tables/rDmLvPawnAdjParam.md) | 1 | 1 | `game_common.arc` | `obj/pl/pl000000/param/etc/dmLvPawnAdj.cdl_pawn` |
 | [rPartnerPawnTalk](../resource-classes/game-data-other/rPartnerPawnTalk.md) | 1 | 1 | `MyRoom.arc` | `etc/npc/PartnerPawnTalk.ppt` |
 | [rPartnerReactParam](../resource-classes/game-data-tables/rPartnerReactParam.md) | 1 | 1 | `MyRoom.arc` | `etc/npc/partnerReact.ppr` |
-| [rPawnQuestTalk](../resource-classes/game-data-other/rPawnQuestTalk.md) | 57 | 57 | `quest/qNNNNNNNN.arc` | `quest/NNNNNNNN/qNNNNNNNN.pqt`, the pawn quests' (see [Quests](../../explanation/features/quests.md)) |
+| [rPawnQuestTalk](../resource-classes/game-data-other/rPawnQuestTalk.md) | 57 | 57 | `quest/qNNNNNNNN.arc` | `quest/NNNNNNNN/qNNNNNNNN.pqt`, the pawn [quests](../glossary.md#quest)' (see [Quests](../../explanation/features/quests.md)) |
 | | 1 | 1 | `MyRoom.arc` | `etc/npc/PawnQuestTalk.pqt` |
 
 ### The pawns' conversations
@@ -34,25 +34,25 @@ The pawns speak through [rMsgSet](../resource-classes/gui-and-text/rMsgSet.md) c
 
 | Archive pattern | Entries | Path pattern | Measured split | Who loads it |
 | --- | --- | --- | --- | --- |
-| `pw_talk/pawn_talk_stNNNN_NN.arc` | 1,617 | `ui/00_message/pawn/talk/stage/stNNNN/pawn_talk_stNNNN_NN.mss` | 203 stages, suffixes `01` to `08` (202 or 203 each) | no format string in the PS4 ELF names it |
+| `pw_talk/pawn_talk_stNNNN_NN.arc` | 1,617 | `ui/00_message/pawn/talk/stage/stNNNN/pawn_talk_stNNNN_NN.mss` | 203 [stages](../glossary.md#stage), suffixes `01` to `08` (202 or 203 each) | no format string in the PS4 [ELF](../glossary.md#elf) names it |
 | `pw_talk/pt_featureNNNN_personaNN.arc` | 528 | `ui/00_message/pawn/talk/stage/featureNNNN/personaNN.mss` | 66 features (`0001`-`0017`, `0101`, `1001`-`1005`, `2001`-`2008`, `3001`-`3034`, `9001`) by 8 personas | `sTalkManager::createPawnTalkArcTag(type, personality)`: `pt_feature%04d_persona%02d` |
 | `pw_talk/pawn_talk_area_NNN_NN.arc` | 97 | `ui/00_message/pawn/talk/area/areaNNN/pawn_talk_area_NNN_NN.mss` | areas `001` to `013`, 8 each but area 012 (1) | no format string in the PS4 ELF names it |
 | `pw_talk/pawn_talk_cmn_NN.arc` | 8 | `ui/00_message/pawn/talk/cmn/pawn_talk_cmn_NN.mss` | `01` to `08` | no format string in the PS4 ELF names it |
 | `pw_talk/pt_common_personaNN.arc` | 8 | `ui/00_message/pawn/talk/common/personaNN.mss` | personas `01` to `08` | `createPawnTalkArcTag`: `pt_common_persona%02d` |
 | `game_common.arc` | 8 | `ui/00_message/pw/pwtlkNN.mss` | `01` to `08`, 103 groups each in `pwtlk01` | `cAIPawnTalkInfo::loadPawnTalkMsgData`: `RES_ID_TALK01_MSS` to `RES_ID_TALK08_MSS` in the tag `pawn_sys`, by `mPawnPersonality` 1 to 8 *(the tag-to-archive match is inferred)* |
 | `npc/npc_common.arc` | 8 | `ui/00_message/pawn/pNNNN.mss` | `p0001` to `p0008` | `sNpcManager::initPawnTalkMsgDataCore(pTalkData, Personality)`: `RES_ID_NORA_PAWN_TALK_MSS_%02d` in `npc_common` |
-| `clankyoten.arc` | 8 + 8 | `ui/00_message/pawn/clan/ppmNNN.mss`, `ppoNNN.mss` | `001` to `008` each | the clan base's pawns *(inferred from the archive)* |
+| `clankyoten.arc` | 8 + 8 | `ui/00_message/pawn/clan/ppmNNN.mss`, `ppoNNN.mss` | `001` to `008` each | the [clan](../glossary.md#clan) base's pawns *(inferred from the archive)* |
 
 Three of those sets also have an [rSituationMsgCtrl](../resource-classes/gui-and-text/rSituationMsgCtrl.md) beside each conversation: `npc_common`'s `pNNNN.smc` (8) and the clan base's `ppmNNN.smc` and `ppoNNN.smc` (8 each).
 
-The eight personas match the eight personalities: `cAIPawnTalkInfo::mPawnPersonality` switches over 1 to 8 in `loadPawnTalkMsgData` (a rendered body), and `rAIPawnAutoWordTbl` gives each row nine message numbers, the first (index 0) unused *(inferred: it is 0 in every row)*. The three `pawn_talk_*` sets (1,722 entries) have no loader the PS4 build names: the ELF holds no string `pawn_talk`, so they are likely the PC build's additions *(inferred; the dump is build 02030004, the ELF 02020005)*.
+The eight personas match the eight personalities: `cAIPawnTalkInfo::mPawnPersonality` switches over 1 to 8 in `loadPawnTalkMsgData` (a [rendered body](../glossary.md#rendered-body)), and `rAIPawnAutoWordTbl` gives each row nine message numbers, the first (index 0) unused *(inferred: it is 0 in every row)*. The three `pawn_talk_*` sets (1,722 entries) have no loader the PS4 build names: the ELF holds no string `pawn_talk`, so they are likely the PC build's additions *(inferred; the dump is build 02030004, the ELF 02020005)*.
 
 ## Inside the tables
 
 - **rAIPawnEmParam** (`.pep`): 357 files; 212 enemy archives carry their own number's file and 144 another's (`EM/EM010102.arc` carries `em010101.pep`). Nodes per file: 1 in 63 files, up to 59; 4,430 nodes in all, 4,292 with no special status and 138 `SP_STATE_YUSA_CHANGE_ALL`. The weak groups named most: slash 1,675, blow 1,649, fire 1,546, thunder 1,482, shot 1,442, ice 1,399, holy 1,375, dark 1,266. `pw_emprm_def.pep` in `game_common` is one node with no weakness, distance 300 and range 50: the default *(inferred from the name `def`)*.
 - **rAIPawnAutoWordTbl** (`talk_w.paw`): 106 rows, one per word situation (`AutoWordSituationID` 1 to 106), each with a common situation, an automatic motion type and nine message and sound numbers, one per personality slot. 105 of the 106 rows give all eight personalities the same number: the personality chooses the file, not the number *(inferred from `loadPawnTalkMsgData`, which picks the personality's message set)*. The extractor names 43 situation families: greeting (6), quest success (3), level up (3), finding an enemy (3), battle end (3), attack (3), visiting the base (3), pinch, rescue, order consent and refusal, ...
 - **rAIPawnAutoMotionTbl** (`talk_m.pam`): 46 rows.
-- **rAIPawnOrder** (`pw_odr.pao`): 43 orders: 36 `PAWN_ORDER_TYPE_NORMAL`, 5 `TARGET`, 1 `RELEASE`, 1 `NONE`; in five categories (12, 17, 8, 4 and 2); enabled for 600 to 27,000 frames (27,000 for 18 of them). `sAIPawnSys::sendPawnOrder(order)` finds the order by its id in this table before it sends it (IDA's decompilation; the bundle's body is a stub).
+- **rAIPawnOrder** (`pw_odr.pao`): 43 orders: 36 `PAWN_ORDER_TYPE_NORMAL`, 5 `TARGET`, 1 `RELEASE`, 1 `NONE`; in five categories (12, 17, 8, 4 and 2); enabled for 600 to 27,000 frames (27,000 for 18 of them). `sAIPawnSys::sendPawnOrder(order)` finds the order by its id in this table before it sends it (IDA's decompilation; the bundle's body is a [stub](../glossary.md#stub)).
 
 ## The packets
 

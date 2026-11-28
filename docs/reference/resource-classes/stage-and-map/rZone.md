@@ -13,18 +13,18 @@ A set of shapes laid out in space, grouped and indexed for fast lookup, that the
 | Extension | `.zon` |
 | Version | `DATA_VERSION` 2016020100 (`u32` at 0x4, after the magic `DATA_MAGIC`, 0x6e6f7a, `zon\0`) |
 | [DTI](../../glossary.md#dti) id | `0x1b520b68` |
-| Base chain | `rZone : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rZone : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/XFramework/rZone.h` |
 
 ## Status
 
 !!! warning "Partial"
-    2,742 of 3,141 files load; the other 399 read past their end. Every file round-trips through the derived save.
+    2,742 of 3,141 files load; the other 399 read past their end. Every file [round-trips](../../glossary.md#round-trip) through the derived save.
 
 | | |
 | --- | --- |
-| In scope | yes: the host translates the PC layout at staging (32-bit XFS, `xfs::to_ps4`) |
+| In scope | yes: the host translates the PC layout at staging (32-bit [XFS](../../glossary.md#xfs), `xfs::to_ps4`) |
 | Files | 3,141 loose files; 3,141 archive entries |
 | [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 2,742 of 3,141 files, after translation; 399 end in an empty read |
@@ -33,7 +33,7 @@ A set of shapes laid out in space, grouped and indexed for fast lookup, that the
 
 ## Inner workings
 
-`rZone::load` (0x1220020, an [approximate body](../../glossary.md#body) that the harness verifies) reads through an `MtDataReader`:
+`rZone::load` (0x1220020, an [approximate body](../../glossary.md#body) that the [harness](../../glossary.md#harness) verifies) reads through an `MtDataReader`:
 
 1. `u32` magic and `u32` version, compared with `DATA_MAGIC` and `DATA_VERSION`.
 2. `mBroadPhaseMode` (`u32`), then the category: a `u32` length and that many characters into `mCategoryName`, `mCategoryDtiID` and `mCategoryAttribute`.
@@ -46,7 +46,7 @@ A set of shapes laid out in space, grouped and indexed for fast lookup, that the
 
 ## Data model
 
-A zone file divides space into shapes that switch something by place: sound (the `occ_`, `seg_` and `tri_` files of a stage's sounds), light and fog, effects, indoor and outdoor, units. Each layout element is one shape (a box over four ground points, a sphere, a box and so on) with a priority and an id into the contents pool, which holds what the element carries; group managers let a set of elements be switched as one, and a grid makes finding them fast. The category name at the head of the file says what kind of contents it holds. [Zones and navigation](../../../explanation/resources/stage-zones-and-navigation.md) explains the shapes and their users.
+A zone file divides space into shapes that switch something by place: sound (the `occ_`, `seg_` and `tri_` files of a [stage](../../glossary.md#stage)'s sounds), light and fog, effects, indoor and outdoor, units. Each layout element is one shape (a box over four ground points, a sphere, a box and so on) with a priority and an id into the contents pool, which holds what the element carries; group managers let a set of elements be switched as one, and a grid makes finding them fast. The category name at the head of the file says what kind of contents it holds. [Zones and navigation](../../../explanation/resources/stage-zones-and-navigation.md) explains the shapes and their users.
 
 <!-- data-model:generated begin -->
 The classes `rZone` holds its data in, from the DWARF layout records: 22 types with 116 fields, 8 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
@@ -248,7 +248,7 @@ rZone has 12 resource neighbours, too many for one diagram; the category graph o
 
 ## Layout differences
 
-The census records the PC files as 32-bit XFS, which the host converts with `xfs::to_ps4` before the PS4 load reads them ([PS4 and PC layouts](../../../explanation/resources/ps4-and-pc.md)). The 399 files that still fail read beyond their end after the last group; the census records no cause yet.
+The [census](../../glossary.md#census) records the PC files as 32-bit XFS, which the host converts with `xfs::to_ps4` before the PS4 load reads them ([PS4 and PC layouts](../../../explanation/resources/ps4-and-pc.md)). The 399 files that still fail read beyond their end after the last group; the census records no cause yet.
 
 ## Sample files
 

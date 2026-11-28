@@ -4,7 +4,7 @@ status: reconstructed
 
 # rLocationData
 
-A stage's named locations: each a position with a radius, angle and range, a message number, a type, a warp point and whether it is a safe zone *([inferred](../../glossary.md#inferred) from the members of `rLocationData::Data`)*. One file per stage, held by its [rStageInfo](../stage-and-map/rStageInfo.md).
+A [stage](../../glossary.md#stage)'s named locations: each a position with a radius, angle and range, a message number, a type, a warp point and whether it is a safe zone *([inferred](../../glossary.md#inferred) from the members of `rLocationData::Data`)*. One file per stage, held by its [rStageInfo](../stage-and-map/rStageInfo.md).
 
 ## At a glance
 
@@ -13,7 +13,7 @@ A stage's named locations: each a position with a radius, angle and range, a mes
 | Extension | `.lcd` |
 | Version | `DATA_VERSION` 16 (`u32` at 0x4, after the magic `lcd\0`) |
 | [DTI](../../glossary.md#dti) id | `0x68bfa317` |
-| Base chain | `rLocationData : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rLocationData : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rLocationData.h` |
 
@@ -25,7 +25,7 @@ A stage's named locations: each a position with a radius, angle and range, a mes
 | Files | 33 loose files; 33 archive entries |
 | [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent |
 | Load | 33 of 33 files |
-| Save | 33 of 33 round-trip through a derived save (the load inverted) |
+| Save | 33 of 33 [round-trip](../../glossary.md#round-trip) through a derived save (the load inverted) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -40,7 +40,7 @@ The game cannot write these files: the class inherits `cResource::save`.
 
 ## Sample values
 
-`nativePC/rom/stage/st0100/st0100/scr/st0100/etc/st0100.lcd` (2,949 bytes): 89 records of `rLocationData::Data` (64 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/stage/st0100/st0100/scr/st0100/etc/st0100.lcd` (2,949 bytes): 89 records of `rLocationData::Data` (64 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
 | --- | --- | --- | --- | --- | --- |
@@ -53,7 +53,7 @@ The game cannot write these files: the class inherits `cResource::save`.
 | `mWarpPointId` | 0 | 2 | 0 | 0 | 3 |
 | `mSafeZone` | false | true | false | false | true |
 
-The first 8 of 9 members. † ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 623 values compared.
+The first 8 of 9 members. † [ddon-extractor](../../glossary.md#ddon-extractor)'s value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 623 values compared.
 
 ## Data model
 

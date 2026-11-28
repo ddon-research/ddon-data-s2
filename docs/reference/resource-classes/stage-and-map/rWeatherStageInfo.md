@@ -4,7 +4,7 @@ status: reconstructed
 
 # rWeatherStageInfo
 
-A stage's sky: the sky resources, the model scheduler, the star model, texture and catalog, the star size, intensity and twinkle, and the environment map's colours *([inferred](../../glossary.md#inferred) from the members `mpSkyRes`, `mpStarModel`, `mpStarCatalog`, `mStarSize` and the others it reads)*.
+A [stage](../../glossary.md#stage)'s sky: the sky resources, the model scheduler, the star model, texture and catalog, the star size, intensity and twinkle, and the environment map's colours *([inferred](../../glossary.md#inferred) from the members `mpSkyRes`, `mpStarModel`, `mpStarCatalog`, `mStarSize` and the others it reads)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ A stage's sky: the sky resources, the model scheduler, the star model, texture a
 | Extension | `.wsi` |
 | Version | `DATA_VERSION` 7 (`u32` at 0x4, after `MAGIC_NUM = 0x5f495357`, `WSI_`) |
 | [DTI](../../glossary.md#dti) id | `0x14a7b5c9` |
-| Base chain | `rWeatherStageInfo : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rWeatherStageInfo : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rWeatherInfo.h` |
 
@@ -25,7 +25,7 @@ A stage's sky: the sky resources, the model scheduler, the star model, texture a
 | Files | 299 loose files; 299 archive entries |
 | [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 299 of 299 files |
-| Save | 299 of 299 round-trip through its own save |
+| Save | 299 of 299 [round-trip](../../glossary.md#round-trip) through its own save |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -41,7 +41,7 @@ A stage's sky: the sky resources, the model scheduler, the star model, texture a
 
 ## Sample values
 
-`nativePC/rom/stage/edit/character_edit_000/scr/sky/w_st_def.wsi` (215 bytes): one record. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+`nativePC/rom/stage/edit/character_edit_000/scr/sky/w_st_def.wsi` (215 bytes): one record. Decoded by [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON export: the [harness](../../glossary.md#harness)'s field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
 
 | Field | Record 0 |
 | --- | --- |

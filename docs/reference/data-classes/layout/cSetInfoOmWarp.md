@@ -1,13 +1,13 @@
 # cSetInfoOmWarp
 
-A warp point: up to three destinations, each a stage, a start position, a quest, a flag and a spot. *(inferred: the field names and values)*
+A warp point: up to three destinations, each a [stage](../../glossary.md#stage), a start position, a [quest](../../glossary.md#quest), a flag and a spot. *([inferred](../../glossary.md#inferred): the field names and values)*
 
 ## At a glance
 
 | | |
 | --- | --- |
-| Base chain | `cSetInfoOmWarp : cSetInfoOm : cSetInfoCoord : cSetInfo : MtObject` |
-| Size | 184 bytes (0xb8), the size its DTI records |
+| [Base chain](../../glossary.md#base-chain) | `cSetInfoOmWarp : cSetInfoOm : cSetInfoCoord : cSetInfo : MtObject` |
+| Size | 184 bytes (0xb8), the size its [DTI](../../glossary.md#dti) records |
 | Kind id | 6: its index in `nLayout::SetInfoDtiTable`, the `s32` after each record's `mID` |
 | Buffer | slot 20 of `rLayout::SET_INFO_ALLOC`: `rLayout::load` allocates `mSetInfoNeedNums[20]` of them in one buffer |
 | Records | 1,281 in 569 of the 13,648 `.lot` files; by file type `_p` (1,277), `_s` (4) |
@@ -16,7 +16,7 @@ A warp point: up to three destinations, each a stage, a start position, a quest,
 
 ## Fields
 
-Offset, type and size are DWARF's. *Read* is the field's place among this class's own reads in its `load` and the bytes it takes in the file; *Values* count every record over the 13,648 files.
+Offset, type and size are [DWARF](../../glossary.md#dwarf)'s. *Read* is the field's place among this class's own reads in its `load` and the bytes it takes in the file; *Values* count every record over the 13,648 files.
 
 | Offset | Field | Type | Size | Read | Meaning | Values |
 | --- | --- | --- | --- | --- | --- | --- |

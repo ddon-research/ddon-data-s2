@@ -4,16 +4,16 @@ status: reconstructed
 
 # rAIFSM
 
-A finite-state machine: clusters of nodes, the links between them and the processes each node runs, with an optional condition tree; events, quests and set objects (levers) use it to script behaviour *([inferred](../../glossary.md#inferred) from the members and the folders the files sit in)*.
+A finite-state machine: clusters of nodes, the links between them and the processes each node runs, with an optional condition tree; events, [quests](../../glossary.md#quest) and set objects (levers) use it to script behaviour *([inferred](../../glossary.md#inferred) from the members and the folders the files sit in)*.
 
 ## At a glance
 
 | | |
 | --- | --- |
 | Extension | `.fsm` |
-| Version | XFS 15, minor version 2 (`DATA_VERSION = 2`, passed to `deserializeBinary`); `u16` at 0x6 is 2 in 64 of 64 sampled files |
+| Version | [XFS](../../glossary.md#xfs) 15, minor version 2 (`DATA_VERSION = 2`, passed to `deserializeBinary`); `u16` at 0x6 is 2 in 64 of 64 sampled files |
 | [DTI](../../glossary.md#dti) id | `0x66b45610` |
-| Base chain | `rAIFSM : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rAIFSM : cResource : MtObject` |
 | Category | [AI and FSM](index.md) |
 | Header | `recompilation/src/XFramework/rAIFSM.h` |
 
@@ -38,11 +38,11 @@ A finite-state machine: clusters of nodes, the links between them and the proces
 - `mpConditionTree` (0x80, [`rAIConditionTree*`](rAIConditionTree.md)), embedded in the file;
 - `mFSMAttribute` (0x88).
 
-The class has no `save` of its own; the round trip uses the reconstruction's derived save.
+The class has no `save` of its own; the [round trip](../../glossary.md#round-trip) uses the reconstruction's derived save.
 
 ## Sample values
 
-`nativePC/rom/event/st0100/st0100ev010/event/st0100/ev010/fsm/n0008.fsm` (8,566 bytes): one record. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+`nativePC/rom/event/st0100/st0100ev010/event/st0100/ev010/fsm/n0008.fsm` (8,566 bytes): one record. Decoded by [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON export: the [harness](../../glossary.md#harness)'s field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
 
 | Field | Record 0 |
 | --- | --- |
@@ -54,9 +54,9 @@ The class has no `save` of its own; the round trip uses the reconstruction's der
 
 ## Data model
 
-An `rAIFSM` is a small state machine that scripts how something behaves over time: an NPC who walks to a spot, turns to the player and speaks; an event that fades out, moves the camera and starts a quest; a lever that plays a camera cut. Most of the 1,826 files belong to events (1,520), the rest to quests (249) and stages (57), and the class whose variables the machine reads (`mOwnerObjectName`) is nearly always `cFSMUnit`, a unit in the world, or `cFSMEvent`.
+An `rAIFSM` is a small state machine that scripts how something behaves over time: an NPC who walks to a spot, turns to the player and speaks; an event that fades out, moves the camera and starts a quest; a lever that plays a camera cut. Most of the 1,826 files belong to events (1,520), the rest to quests (249) and [stages](../../glossary.md#stage) (57), and the class whose variables the machine reads (`mOwnerObjectName`) is nearly always `cFSMUnit`, a unit in the world, or `cFSMEvent`.
 
-The data nests in three levels. A *cluster* holds the states (nodes) and names the one it starts in. A *node* lists what it does while it is the current state, its processes, and where it may go next, its links. A *process* names a process container such as `SetMotion`, `SetNeck` or `CallMessage` and carries that container's parameters, an object of one of the `cFSMOrderParam` kinds (27 of them have a DWARF layout, such as `cFSMOrderParamSetEnemy` or `cFSMOrderParamCallEvent`). A link waits on a condition from the embedded [rAIConditionTree](rAIConditionTree.md), for example "the motion has ended" (`cFSMUnit::IsEndSetMotion`) or "the message has been read" (`cFSMEvent::IsEndMessage`). A node can hold a whole sub-cluster, so a machine can run a smaller machine inside one of its states. [AI state machines](../../../explanation/resources/ai-state-machines.md) walks through a file.
+The data nests in three levels. A *cluster* holds the states (nodes) and names the one it starts in. A *node* lists what it does while it is the current state, its processes, and where it may go next, its links. A *process* names a process container such as `SetMotion`, `SetNeck` or `CallMessage` and carries that container's parameters, an object of one of the `cFSMOrderParam` kinds (27 of them have a [DWARF](../../glossary.md#dwarf) layout, such as `cFSMOrderParamSetEnemy` or `cFSMOrderParamCallEvent`). A link waits on a condition from the embedded [rAIConditionTree](rAIConditionTree.md), for example "the motion has ended" (`cFSMUnit::IsEndSetMotion`) or "the message has been read" (`cFSMEvent::IsEndMessage`). A node can hold a whole sub-cluster, so a machine can run a smaller machine inside one of its states. [AI state machines](../../../explanation/resources/ai-state-machines.md) walks through a file.
 
 <!-- data-model:generated begin -->
 The classes `rAIFSM` holds its data in, from the DWARF layout records: 10 types with 41 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.

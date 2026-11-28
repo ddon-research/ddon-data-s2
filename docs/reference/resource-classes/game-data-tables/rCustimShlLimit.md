@@ -13,7 +13,7 @@ Custom limits on shells (`shl`: projectiles and spawned attack objects): per lim
 | Extension | `.csl` |
 | Version | `u32` at 0x0 = 1 (`getDataVersion()`, `cCustomShlLimit::DATA_VERSION`) |
 | [DTI](../../glossary.md#dti) id | `0x65b7b85b` |
-| Base chain | `rCustimShlLimit : rTbl2<cCustomShlLimit> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rCustimShlLimit : rTbl2<cCustomShlLimit> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rShlLimit.h` |
 
@@ -21,11 +21,11 @@ Custom limits on shells (`shl`: projectiles and spawned attack objects): per lim
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in the format census |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 1 archive entry with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1 of 1 file (all-roots run t649) |
-| Save | own 0; derived 1 of 1 round trip |
+| Save | own 0; derived 1 of 1 [round trip](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -43,7 +43,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`. The 
 
 ## Sample values
 
-`nativePC/rom/game_common/param/shl_limit.csl` (40 bytes): 2 records of `cCustomShlLimit` (24 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/game_common/param/shl_limit.csl` (40 bytes): 2 records of `cCustomShlLimit` (24 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mLimitId` | `mShlMaxNum` | `mLimitType` | `mKillType` |
 | --- | --- | --- | --- |
@@ -52,7 +52,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`. The 
 
 ## Data model
 
-An `rCustimShlLimit` (`shl_limit.csl`) limits the shells (the game's projectiles and spell objects, `uShlBase`) a custom skill may keep alive: two rows, limits 4 and 12, read by `sShlManager::progCustomLimit` (a stub) *(inferred from the names)*.
+An `rCustimShlLimit` (`shl_limit.csl`) limits the shells (the game's projectiles and spell objects, `uShlBase`) a custom skill may keep alive: two rows, limits 4 and 12, read by `sShlManager::progCustomLimit` (a [stub](../../glossary.md#stub)) *(inferred from the names)*.
 
 <!-- data-model:generated begin -->
 The classes `rCustimShlLimit` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
@@ -113,11 +113,11 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1 entry in ARCC tables |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1 entry in [ARCC](../../glossary.md#arcc) tables |
 
 ## Algorithms
 
-The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
 
 ## Sample files
 

@@ -4,7 +4,7 @@ status: reconstructed
 
 # rPawnQuestTalk
 
-What pawns say about a quest: per message group, its message type, response type and the personality it belongs to; one file per quest and one for the player's room *([inferred](../../glossary.md#inferred) from the members and the folders)*.
+What [pawns](../../glossary.md#pawn) say about a [quest](../../glossary.md#quest): per message group, its message type, response type and the personality it belongs to; one file per quest and one for the player's room *([inferred](../../glossary.md#inferred) from the members and the folders)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ What pawns say about a quest: per message group, its message type, response type
 | Extension | `.pqt` |
 | Version | 1: `u32` at 0x4 after the magic `PQT\0` (0x545150); 1 in 58 of 58 files |
 | [DTI](../../glossary.md#dti) id | `0x40aea00f` |
-| Base chain | `rPawnQuestTalk : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rPawnQuestTalk : cResource : MtObject` |
 | Category | [Game data (other)](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rPawnQuestTalk.h` |
 
@@ -34,7 +34,7 @@ What pawns say about a quest: per message group, its message type, response type
 
 ## Sample values
 
-`nativePC/rom/MyRoom/etc/npc/PawnQuestTalk.pqt` (628 bytes): 88 records in the extractor's `PawnQuestTalk` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+`nativePC/rom/MyRoom/etc/npc/PawnQuestTalk.pqt` (628 bytes): 88 records in the extractor's `PawnQuestTalk` list, the first 5 shown. Decoded by [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON export: the [harness](../../glossary.md#harness)'s field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
 
 | `GroupSerial` | `MsgType` | `MsgTypeName` | `Personality` | `PersonalityType` | `ResType` | `ResTypeName` |
 | --- | --- | --- | --- | --- | --- | --- |

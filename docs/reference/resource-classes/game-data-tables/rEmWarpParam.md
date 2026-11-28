@@ -13,7 +13,7 @@ Warp distances for an enemy that teleports: three warp distances, the distance o
 | Extension | `.ewp` |
 | Version | `u32` at 0x0 = 3 (`getDataVersion()`, `cEmWarpParam::DATA_VERSION`) |
 | [DTI](../../glossary.md#dti) id | `0x16e3f85f` |
-| Base chain | `rEmWarpParam : rTbl2<cEmWarpParam> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rEmWarpParam : rTbl2<cEmWarpParam> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rEmWarpParam.h` |
 
@@ -21,11 +21,11 @@ Warp distances for an enemy that teleports: three warp distances, the distance o
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in the format census |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 5 loose files; 5 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 5 of 5 files (all-roots run t649) |
-| Save | own 0; derived 5 of 5 round trips |
+| Save | own 0; derived 5 of 5 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -42,7 +42,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/EM/EM020403/obj/em/em020403/params/em020403.ewp` (25 bytes): 1 record of `cEmWarpParam` (32 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/EM/EM020403/obj/em/em020403/params/em020403.ewp` (25 bytes): 1 record of `cEmWarpParam` (32 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | Field | Record 0 |
 | --- | --- |
@@ -50,7 +50,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 | `mGroundCheckDist` | 0 |
 | `mIsGroundCheckExtend` | false |
 
-† ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 2 values compared.
+† [ddon-extractor](../../glossary.md#ddon-extractor)'s value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 2 values compared.
 
 ## Data model
 
@@ -113,11 +113,11 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 5 entries in ARCC tables |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 5 entries in [ARCC](../../glossary.md#arcc) tables |
 
 ## Algorithms
 
-The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
 
 ## Sample files
 

@@ -3,7 +3,7 @@
 The layout `rTbl2<T>::load` reads (`DD_ONLINE/prog/rTbl2.h`, `rTbl2.cpp`): the base of 160 of the game's 291 resource classes. All values are little-endian. What the family is for: [Wrapper formats](../../explanation/resources/wrappers.md#rtbl2-tables).
 
 !!! warning "Partial"
-    The layout below is the default `loadCore`. A class that overrides `loadCore` ([vtable slot](../glossary.md#vtable-slot) 21, the 22nd entry of its virtual function table, counted from 0) reads something else after the version, and each record's layout is its class's `loadData`; both belong on the per-class pages, which come later. The version check is from the template bodies in `rTbl2.h`; the disk check is the resource census and a six-file sample.
+    The layout below is the default `loadCore`. A class that overrides `loadCore` ([vtable slot](../glossary.md#vtable-slot) 21, the 22nd entry of its virtual function table, counted from 0) reads something else after the version, and each record's layout is its class's `loadData`; both belong on the per-class pages, which come later. The version check is from the template bodies in `rTbl2.h`; the disk check is the resource [census](../glossary.md#census) and a six-file sample.
 
 ## Layout
 
@@ -23,7 +23,7 @@ Values are read through `MtDataReader` (a 4,096-byte buffer over the stream); `r
 
 ## On disk
 
-In all 160 rTbl2 classes, `u32` at 0 equals the class's `getDataVersion()` in every sampled file (up to 64 per extension; resource census). For the default `loadCore`, `u32` at 4 is the record count:
+In all 160 [rTbl2](../glossary.md#rtbl2) classes, `u32` at 0 equals the class's `getDataVersion()` in every sampled file (up to 64 per [extension](../glossary.md#extension); resource census). For the default `loadCore`, `u32` at 4 is the record count:
 
 | Class | Extension | Version at 0x0 | `u32` at 0x4 | File size |
 | --- | --- | --- | --- | --- |
@@ -34,7 +34,7 @@ In all 160 rTbl2 classes, `u32` at 0 equals the class's `getDataVersion()` in ev
 | `rAIPawnActNoSwitch` | `.pas` | 5 | not a count | 252 |
 | `rAIPawnEmParam` | `.pep` | 15 | not a count | 364 |
 
-In the last three, the word at 4 is not a plausible count: those classes read their own body after the version *(inferred from the values; their `loadCore` and `loadData` are not examined here)*.
+In the last three, the word at 4 is not a plausible count: those classes read their own body after the version *([inferred](../glossary.md#inferred) from the values; their `loadCore` and `loadData` are not examined here)*.
 
 ## Saving
 

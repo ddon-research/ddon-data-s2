@@ -4,7 +4,7 @@ status: reconstructed
 
 # rMyRoomActParam
 
-What the NPCs (pawns) do in the player's room: each record is one action at a position and angle, with a waypoint, an NPC motion, a start index, up to five room objects it needs, a message, a condition, a linked action and level, an equipment change, and three flags (griffin, no avoiding, alone) *([inferred](../../glossary.md#inferred) from the member and file names, `MyRoom/etc/npc/myRoomAct.mra`)*.
+What the NPCs ([pawns](../../glossary.md#pawn)) do in the player's room: each record is one action at a position and angle, with a waypoint, an NPC motion, a start index, up to five room objects it needs, a message, a condition, a linked action and level, an equipment change, and three flags (griffin, no avoiding, alone) *([inferred](../../glossary.md#inferred) from the member and file names, `MyRoom/etc/npc/myRoomAct.mra`)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ What the NPCs (pawns) do in the player's room: each record is one action at a po
 | Extension | `.mra` |
 | Version | `u32` at 0x0 = 14 (`getDataVersion()`, `cMyRoomActParam::DATA_VERSION`) |
 | [DTI](../../glossary.md#dti) id | `0x3fbb86cc` |
-| Base chain | `rMyRoomActParam : rTbl2<cMyRoomActParam> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rMyRoomActParam : rTbl2<cMyRoomActParam> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rMyRoomActParam.h` |
 
@@ -21,11 +21,11 @@ What the NPCs (pawns) do in the player's room: each record is one action at a po
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in the format census |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1 of 1 file (all-roots run t649) |
-| Save | own 0; derived 1 of 1 round trip |
+| Save | own 0; derived 1 of 1 [round trip](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole; every load method proven |
 
 ## Inner workings
@@ -51,7 +51,7 @@ All but the last two go through `nDDOIO::readData`. No `save` of its own; the re
 
 ## Sample values
 
-`nativePC/rom/MyRoom/etc/npc/myRoomAct.mra` (1,108 bytes): 20 records of `cMyRoomActParam` (80 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/MyRoom/etc/npc/myRoomAct.mra` (1,108 bytes): 20 records of `cMyRoomActParam` (80 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
 | --- | --- | --- | --- | --- | --- |
@@ -64,7 +64,7 @@ All but the last two go through `nDDOIO::readData`. No `save` of its own; the re
 | `mMessage` | -1 | -1 | -1 | -1 | -1 |
 | `mCondition` | 0 | 0 | 0 | 0 | 0 |
 
-The first 8 of 18 members. † ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 340 values compared.
+The first 8 of 18 members. † [ddon-extractor](../../glossary.md#ddon-extractor)'s value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 340 values compared.
 
 ## Data model
 
@@ -128,13 +128,13 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1 entry in an ARCC table |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1 entry in an [ARCC](../../glossary.md#arcc) table |
 
 The room's furniture tables, by folder only: [rFurnitureData](rFurnitureData.md), [rFurnitureLayout](rFurnitureLayout.md).
 
 ## Algorithms
 
-The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
 
 ## Sample files
 

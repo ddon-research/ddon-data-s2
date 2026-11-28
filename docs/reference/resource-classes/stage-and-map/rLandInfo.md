@@ -13,7 +13,7 @@ The list of lands, each with the areas it holds: the level above areas in the wo
 | Extension | `.lai` |
 | Version | 2 (`u32` at 0x4, after the magic `LAI\0`) |
 | [DTI](../../glossary.md#dti) id | `0x00e36e23` |
-| Base chain | `rLandInfo : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rLandInfo : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rLandInfo.h` |
 
@@ -25,7 +25,7 @@ The list of lands, each with the areas it holds: the level above areas in the wo
 | Files | 1 loose file; 1 archive entry |
 | [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 1 of 1 files |
-| Save | 1 of 1 round-trip through its own save |
+| Save | 1 of 1 [round-trip](../../glossary.md#round-trip) through its own save |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -40,7 +40,7 @@ The list of lands, each with the areas it holds: the level above areas in the wo
 
 ## Sample values
 
-`nativePC/rom/game_common/scr/land_list.lai` (104 bytes): 3 records in the extractor's `LandInfo` list. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+`nativePC/rom/game_common/scr/land_list.lai` (104 bytes): 3 records in the extractor's `LandInfo` list. Decoded by [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON export: the [harness](../../glossary.md#harness)'s field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
 
 | `AreaArray` | `LandId` | `LandName` |
 | --- | --- | --- |
@@ -50,7 +50,7 @@ The list of lands, each with the areas it holds: the level above areas in the wo
 
 ## Data model
 
-Land info is the top of the world's geography: three lands, Lestania, Bloodbane Isle and Phindym, and the 17 areas that make them up, from Hidell Plains (1) to the later ones. The other tables name areas by these ids.
+Land info is the top of the world's geography: three lands, [Lestania](../../glossary.md#lestania), Bloodbane Isle and Phindym, and the 17 areas that make them up, from Hidell Plains (1) to the later ones. The other tables name areas by these ids.
 
 <!-- data-model:generated begin -->
 The classes `rLandInfo` holds its data in, from the DWARF layout records: 5 types with 3 fields, 5 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.

@@ -4,7 +4,7 @@ status: partial
 
 # rCollIndex
 
-A table that maps an object's collision entries to their collision nodes and attack data, with a link id *([inferred](../../glossary.md#inferred) from the members `mNode`, `mAttack`, `mLinkID` and `mLinkTop` of `cCollIndex`)*. It is not one of the 291 roots: the game reaches it only through [rObjCollision](rObjCollision.md).
+A table that maps an object's collision entries to their collision nodes and attack data, with a link id *([inferred](../../glossary.md#inferred) from the members `mNode`, `mAttack`, `mLinkID` and `mLinkTop` of `cCollIndex`)*. It is not one of the 291 [roots](../../glossary.md#root): the game reaches it only through [rObjCollision](rObjCollision.md).
 
 ## At a glance
 
@@ -12,14 +12,14 @@ A table that maps an object's collision entries to their collision nodes and att
 | --- | --- |
 | Extension | `coll_idx` (`getExt`) |
 | Version | 110 (`getDataVersion`, compared by `rTbl2<T>::loadRoot`) |
-| Base chain | `rCollIndex : rTbl2<cCollIndex> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rCollIndex : rTbl2<cCollIndex> : rTbl2Base : cResource : MtObject` |
 | Category | [Collision and physics](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rCollIndex.h` |
 
 ## Status
 
 !!! warning "Partial"
-    Not a root: the census measured no files for it. It is documented here from DWARF and its rendered body only.
+    Not a root: the [census](../../glossary.md#census) measured no files for it. It is documented here from [DWARF](../../glossary.md#dwarf) and its [rendered body](../../glossary.md#rendered-body) only.
 
 ## Inner workings
 

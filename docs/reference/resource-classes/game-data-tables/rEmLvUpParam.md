@@ -13,7 +13,7 @@ How an enemy's stats grow with its level: per level, corrections to HP, shrink a
 | Extension | `.lup` |
 | Version | `u32` at 0x0 = 7 (`getDataVersion()`, `cEmLvUpParam::DATA_VERSION`) |
 | [DTI](../../glossary.md#dti) id | `0x44121bd3` |
-| Base chain | `rEmLvUpParam : rTbl2<cEmLvUpParam> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rEmLvUpParam : rTbl2<cEmLvUpParam> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rEmLvUpParam.h` |
 
@@ -21,11 +21,11 @@ How an enemy's stats grow with its level: per level, corrections to HP, shrink a
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in the format census |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 316 loose files; 316 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 316 of 316 files (all-roots run t649) |
-| Save | own 0; derived 316 of 316 round trips |
+| Save | own 0; derived 316 of 316 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -40,7 +40,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/EM/EM010100/obj/em/EmLvUp/s_phy_b_ma_c.lup` (3,788 bytes): 21 records of `cEmLvUpParam` (192 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/EM/EM010100/obj/em/EmLvUp/s_phy_b_ma_c.lup` (3,788 bytes): 21 records of `cEmLvUpParam` (192 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
 | --- | --- | --- | --- | --- | --- |
@@ -53,7 +53,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 | `mAttackWepMagic_Cor` | 1 | 1.4 | 1.92 | 3.1 | 4.44 |
 | `mDefenceWepPhys_Cor` | 1 | 1 | 1 | 1 | 1 |
 
-The first 8 of 18 members. † ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 315 values compared.
+The first 8 of 18 members. † [ddon-extractor](../../glossary.md#ddon-extractor)'s value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 315 values compared.
 
 ## Data model
 
@@ -118,13 +118,13 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 316 entries in ARCC tables |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 316 entries in [ARCC](../../glossary.md#arcc) tables |
 | loaded or held by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md) | DTI in files: 33 hits in 12 of 24 sampled `.ala` |
 | loaded or held by | [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | DTI in files: 15 hits in `lng_jpn.lrc` |
 
 ## Algorithms
 
-The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
 
 ## Sample files
 

@@ -4,7 +4,7 @@ status: reconstructed
 
 # rGrass
 
-A stage's grass: a vertex buffer of grass blades split into clusters with bounding boxes, and the settings that give each kind its textures and wind response *(the framework's class; inferred from the members `mClusters`, `mWindDirection` and `cSetting::mpAlbedoMap`)*.
+A [stage](../../glossary.md#stage)'s grass: a vertex buffer of grass blades split into clusters with bounding boxes, and the settings that give each kind its textures and wind response *(the framework's class; [inferred](../../glossary.md#inferred) from the members `mClusters`, `mWindDirection` and `cSetting::mpAlbedoMap`)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ A stage's grass: a vertex buffer of grass blades split into clusters with boundi
 | Extension | `.grs` |
 | Version | `DATA_VERSION` 4048 (`u16` at 0x4, after a `u32` magic) |
 | [DTI](../../glossary.md#dti) id | `0x2739b57c` |
-| Base chain | `rGrass : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rGrass : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/XFramework/rGrass.h` |
 
@@ -25,7 +25,7 @@ A stage's grass: a vertex buffer of grass blades split into clusters with boundi
 | Files | 429 loose files; 429 archive entries |
 | [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 429 of 429 files |
-| Save | 429 of 429 round-trip through its own save |
+| Save | 429 of 429 [round-trip](../../glossary.md#round-trip) through its own save |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -256,7 +256,7 @@ Blue: framework classes (`XFramework` headers); green: game classes (`DD_ONLINE`
 | Direction | Class | Kind |
 | --- | --- | --- |
 | loads | [rTexture](../texture-and-material/rTexture.md) | `cSetting::load` creates it (0x11c87d0); member `cSetting::mpAlbedoMap`; 63 paths and 8 DTI ids in 24 of 24 sampled files |
-| held by | [rStageInfo](rStageInfo.md) | inner resource (69 loaded on the harness) |
+| held by | [rStageInfo](rStageInfo.md) | inner resource (69 loaded on the [harness](../../glossary.md#harness)) |
 | held by | [rScheduler](../event-and-camera/rScheduler.md) | inner resource (429 loaded on the harness) |
 | held by | [rArchive](../archive-and-container/rArchive.md) | entries of the `stage/*.arc` archives |
 

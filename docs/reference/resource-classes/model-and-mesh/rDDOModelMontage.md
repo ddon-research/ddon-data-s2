@@ -13,7 +13,7 @@ How a piece of equipment is assembled on a character model: its parts, the monta
 | Extension | `.dmt` |
 | Version | `DATA_VERSION` 10 (at 0x4, after the magic 0x544d44, `DMT\0`) |
 | [DTI](../../glossary.md#dti) id | `0x2de19f3e` |
-| Base chain | `rDDOModelMontage : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rDDOModelMontage : cResource : MtObject` |
 | Category | [Model and mesh](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rDDOModelMontage.h` |
 
@@ -25,7 +25,7 @@ How a piece of equipment is assembled on a character model: its parts, the monta
 | Files | 2,038 loose files; 2,038 archive entries |
 | [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent |
 | Load | 2,038 of 2,038 files, after translation |
-| Save | 2,038 of 2,038 round-trip through a derived save |
+| Save | 2,038 of 2,038 [round-trip](../../glossary.md#round-trip) through a derived save |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings

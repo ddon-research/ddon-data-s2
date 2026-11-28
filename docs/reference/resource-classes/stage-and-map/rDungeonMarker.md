@@ -4,7 +4,7 @@ status: reconstructed
 
 # rDungeonMarker
 
-A dungeon stage's warp points: for each group of positions, the stage and group it leads to *([inferred](../../glossary.md#inferred) from the member names `mWarpStageNo`, `mTargetStageNo`, `mTargetGroupNo`)*.
+A dungeon [stage](../../glossary.md#stage)'s warp points: for each group of positions, the stage and group it leads to *([inferred](../../glossary.md#inferred) from the member names `mWarpStageNo`, `mTargetStageNo`, `mTargetGroupNo`)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ A dungeon stage's warp points: for each group of positions, the stage and group 
 | Extension | `.dmi` |
 | Version | 1 (`u32` at 0x4, after the magic `DMI\0`) |
 | [DTI](../../glossary.md#dti) id | `0x25169b11` |
-| Base chain | `rDungeonMarker : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rDungeonMarker : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rDungeonMarker.h` |
 
@@ -25,7 +25,7 @@ A dungeon stage's warp points: for each group of positions, the stage and group 
 | Files | 2 loose files; 2 archive entries |
 | [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 2 of 2 files |
-| Save | 2 of 2 round-trip through its own save |
+| Save | 2 of 2 [round-trip](../../glossary.md#round-trip) through its own save |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -42,7 +42,7 @@ A dungeon stage's warp points: for each group of positions, the stage and group 
 
 ## Sample values
 
-`nativePC/rom/marker/st0830_marker/scr/st0830/etc/st0830_dungeon.dmi` (64 bytes): 2 records in the extractor's `PositionList` list. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+`nativePC/rom/marker/st0830_marker/scr/st0830/etc/st0830_dungeon.dmi` (64 bytes): 2 records in the extractor's `PositionList` list. Decoded by [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON export: the [harness](../../glossary.md#harness)'s field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
 
 | `Pos` |
 | --- |

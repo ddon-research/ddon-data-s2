@@ -1,8 +1,8 @@
 # Character creation enums
 
-Every enum the editor's headers declare (`aCharacterEdit.h`, `uCharacterEdit.h`, `cpCharacterEdit.h`, `nCharacterEdit.h`, `uGUICharacterEdit.h`, `uGUICharacterEditPopCard.h`, `uGUICharaEditPartsWrap.h`, `cCharacterEditPaletteBase.h`, the palettes', `rTexDetailEdit.h`, `rEditStageParam.h`), with its enumerators and values as DWARF gives them, and the code that names each value; the GUI's unnamed enums are left out. An unnamed enum is shown under its class as `(unnamed)` ([Character creation](../../explanation/features/character-creation.md#types-and-categories)).
+Every enum the editor's headers declare (`aCharacterEdit.h`, `uCharacterEdit.h`, `cpCharacterEdit.h`, `nCharacterEdit.h`, `uGUICharacterEdit.h`, `uGUICharacterEditPopCard.h`, `uGUICharaEditPartsWrap.h`, `cCharacterEditPaletteBase.h`, the palettes', `rTexDetailEdit.h`, `rEditStageParam.h`), with its enumerators and values as [DWARF](../glossary.md#dwarf) gives them, and the code that names each value; the GUI's unnamed enums are left out. An unnamed enum is shown under its class as `(unnamed)` ([Character creation](../../explanation/features/character-creation.md#types-and-categories)).
 
-The column *Rendered bodies naming it* counts the functions of the reconstruction whose [rendered body](../glossary.md#rendered-body) names the enumerator, qualified anywhere or bare in its own class's unit; a stub names nothing, so the count is a floor.
+The column *Rendered bodies naming it* counts the functions of the reconstruction whose [rendered body](../glossary.md#rendered-body) names the enumerator, qualified anywhere or bare in its own class's unit; a [stub](../glossary.md#stub) names nothing, so the count is a floor.
 
 Generated from the client's files; do not edit by hand.
 

@@ -4,7 +4,7 @@ status: reconstructed
 
 # rAnimalData
 
-The positions and orientations at which animals are placed in the player's room (`MyRoom`, stage `st0211`) *([inferred](../../glossary.md#inferred) from the members and the one file's folder)*.
+The positions and orientations at which animals are placed in the player's room (`MyRoom`, [stage](../../glossary.md#stage) `st0211`) *([inferred](../../glossary.md#inferred) from the members and the one file's folder)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ The positions and orientations at which animals are placed in the player's room 
 | Extension | `.aml` |
 | Version | `u32` at 0x0 = 0 (`getDataVersion()`, `cAnimalData::DATA_VERSION`) |
 | [DTI](../../glossary.md#dti) id | `0x41c5c0ce` |
-| Base chain | `rAnimalData : rTbl2<cAnimalData> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rAnimalData : rTbl2<cAnimalData> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rAnimalData.h` |
 
@@ -21,11 +21,11 @@ The positions and orientations at which animals are placed in the player's room 
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in the format census |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 1 archive entry with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1 of 1 file (all-roots run t649) |
-| Save | own 0; derived 1 of 1 round trip |
+| Save | own 0; derived 1 of 1 [round trip](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole; every load method proven |
 
 ## Inner workings
@@ -41,7 +41,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/MyRoom/scr/st0211/etc/st0211.aml` (344 bytes): 14 records of `cAnimalData` (48 bytes each), the first 5 shown. Decoded by the reconstruction's own load (the harness's field dump, golden t663), at DWARF's offsets and widths.
+`nativePC/rom/MyRoom/scr/st0211/etc/st0211.aml` (344 bytes): 14 records of `cAnimalData` (48 bytes each), the first 5 shown. Decoded by the reconstruction's own load (the [harness](../../glossary.md#harness)'s field dump, golden t663), at [DWARF](../../glossary.md#dwarf)'s offsets and widths.
 
 | `mPos` † | `mAngle` † |
 | --- | --- |
@@ -51,7 +51,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 | {X: 3907.75, Y: -114.231, Z: -1084.55} | {X: -0, Y: -0.787052, Z: 0} |
 | {X: 3425.17, Y: -81.1031, Z: 244.211} | {X: -0, Y: -2.47517, Z: 0} |
 
-† ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON names none of the printed members: not compared.
+† [ddon-extractor](../../glossary.md#ddon-extractor)'s value: the dump does not print this member's type. ddon-extractor's JSON names none of the printed members: not compared.
 
 ## Data model
 
@@ -116,11 +116,11 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1 entry in ARCC tables |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1 entry in [ARCC](../../glossary.md#arcc) tables |
 
 ## Algorithms
 
-The rTbl2 family row: `u32` version, `u32` record count (14 in the sample), then the records ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+The [rTbl2](../../glossary.md#rtbl2) family row: `u32` version, `u32` record count (14 in the sample), then the records ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
 
 ## Sample files
 

@@ -4,7 +4,7 @@ status: reconstructed
 
 # rNpcIsUseJobParamEx
 
-A list of NPC placements, each a stage, a set group, a unit and a quest, whose NPC uses the extended job parameters *(the purpose is inferred from the class, member and file names, `NPCUseJobParam`)*.
+A list of NPC placements, each a [stage](../../glossary.md#stage), a set group, a unit and a [quest](../../glossary.md#quest), whose NPC uses the extended job parameters *(the purpose is [inferred](../../glossary.md#inferred) from the class, member and file names, `NPCUseJobParam`)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ A list of NPC placements, each a stage, a set group, a unit and a quest, whose N
 | Extension | `.ujp` |
 | Version | `u32` at 0x0 = 1 (`getDataVersion()`, `cNpcIsUseJobParamEx::DATA_VERSION`) |
 | [DTI](../../glossary.md#dti) id | `0x59c3614e` |
-| Base chain | `rNpcIsUseJobParamEx : rTbl2<cNpcIsUseJobParamEx> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rNpcIsUseJobParamEx : rTbl2<cNpcIsUseJobParamEx> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rNpcIsUseJobParamEx.h` |
 
@@ -21,11 +21,11 @@ A list of NPC placements, each a stage, a set group, a unit and a quest, whose N
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in the format census |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1 of 1 files (all-roots run t649) |
-| Save | own 0; derived 1 of 1 round trips |
+| Save | own 0; derived 1 of 1 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -43,7 +43,7 @@ The record has the same fields as [rNpcIsNoSetPS3](rNpcIsNoSetPS3.md)'s. No `sav
 
 ## Sample values
 
-`nativePC/rom/npc/npc_common/etc/npc/NPCUseJobParam.ujp` (404 bytes): 44 records of `cNpcIsUseJobParamEx` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/npc/npc_common/etc/npc/NPCUseJobParam.ujp` (404 bytes): 44 records of `cNpcIsUseJobParamEx` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mStageNo` | `mGroupNo` | `mUnitNo` | `mQuestId` |
 | --- | --- | --- | --- |
@@ -53,7 +53,7 @@ The record has the same fields as [rNpcIsNoSetPS3](rNpcIsNoSetPS3.md)'s. No `sav
 | 821 | 1 | 1 | 60200103 |
 | 503 | 1 | 1 | 60200104 |
 
-ddon-extractor's JSON agrees on all 176 values compared.
+[ddon-extractor](../../glossary.md#ddon-extractor)'s JSON agrees on all 176 values compared.
 
 ## Data model
 
@@ -116,11 +116,11 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1 entry in ARCC tables |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1 entry in [ARCC](../../glossary.md#arcc) tables |
 
 ## Algorithms
 
-The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
 
 ## Sample files
 

@@ -4,7 +4,7 @@ status: reconstructed
 
 # rShopGoods
 
-A shop's goods: each record gives a category, an item id, a price and its currency, a sale type, the favour needed, a sale window as start and end dates, the stock and how it is replenished, and an in-game and a real date *(the purpose is inferred from the member names and the file names, `goods_general`, `goods_dogma01`)*.
+A shop's goods: each record gives a category, an item id, a price and its currency, a sale type, the favour needed, a sale window as start and end dates, the stock and how it is replenished, and an in-game and a real date *(the purpose is [inferred](../../glossary.md#inferred) from the member names and the file names, `goods_general`, `goods_dogma01`)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ A shop's goods: each record gives a category, an item id, a price and its curren
 | Extension | `.spg_tbl` |
 | Version | `u16` at 0x4 = 259 (`cShopGoods::DATA_VERSION`), after the `rTable` magic `TBL\0` |
 | [DTI](../../glossary.md#dti) id | `0x52445468` |
-| Base chain | `rShopGoods : rTable : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rShopGoods : rTable : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rShopGoods.h` |
 
@@ -21,11 +21,11 @@ A shop's goods: each record gives a category, an item id, a price and its curren
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in the format census |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 7 loose files; 7 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 7 of 7 files (all-roots run t649; golden t661 the same) |
-| Save | own 7 of 7 round trips; derived 0 |
+| Save | own 7 of 7 [round trips](../../glossary.md#round-trip); derived 0 |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -40,7 +40,7 @@ An `rTable`, not an `rTbl2`: `rShopGoods::load` (0x1ab0f30) wraps the stream in 
 | 0x8 | `u32` | record count |
 | 0xc | records | each `new (16u) cShopGoods`, filled by `loadData(in, pObj)` and added to `rTable::mArray` |
 
-`rShopGoods::loadData(MtDataReader&, cShopGoods*)` (0x6e6b80, a recorded body) reads a record with `nDDOIO::readData` at each field's DWARF width, 35 bytes on disk with no padding (`goods_general.spg_tbl`: 21 records, 747 bytes; `goods_dogma03.spg_tbl`: 1 record, 47 bytes):
+`rShopGoods::loadData(MtDataReader&, cShopGoods*)` (0x6e6b80, a recorded body) reads a record with `nDDOIO::readData` at each field's [DWARF](../../glossary.md#dwarf) width, 35 bytes on disk with no padding (`goods_general.spg_tbl`: 21 records, 747 bytes; `goods_dogma03.spg_tbl`: 1 record, 47 bytes):
 
 | Field | Type | Offset in `cShopGoods` |
 | --- | --- | --- |
@@ -62,7 +62,7 @@ The dates are `rDate` members, read field by field. `mGoodsIndex` (`u32`, 0x1c) 
 
 ## Sample values
 
-`nativePC/rom/sg300000/etc/goods_general.spg_tbl` (747 bytes): 21 records in the extractor's `ShopGoodsList` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+`nativePC/rom/sg300000/etc/goods_general.spg_tbl` (747 bytes): 21 records in the extractor's `ShopGoodsList` list, the first 5 shown. Decoded by [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON export: the [harness](../../glossary.md#harness)'s field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
 
 | Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
 | --- | --- | --- | --- | --- | --- |
@@ -133,7 +133,7 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 7 entries in ARCC tables |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 7 entries in [ARCC](../../glossary.md#arcc) tables |
 | loaded or held by | [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | DTI in files: 7 hits in `lng_jpn.lrc` |
 
 ## Sample files

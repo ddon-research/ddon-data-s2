@@ -4,7 +4,7 @@ status: reconstructed
 
 # rGUIMessage
 
-A message package: the game's text for one screen, quest, talk or list, as named messages in one language, found by name through a hash table; 6,840 files, the largest class in this category ([GUI](../../../explanation/architecture/gui.md)).
+A message package: the game's text for one screen, [quest](../../glossary.md#quest), talk or list, as named messages in one language, found by name through a hash table; 6,840 files, the largest class in this category ([GUI](../../../explanation/architecture/gui.md)).
 
 ## At a glance
 
@@ -13,7 +13,7 @@ A message package: the game's text for one screen, quest, talk or list, as named
 | Extension | `.gmd` |
 | Version | 0x10302 (66,306): `u32` at 0x4 after the magic `GMD\0` (0x444d47), checked by the load; the same in 64 of 64 sampled files |
 | [DTI](../../glossary.md#dti) id | `0x242bb29a` |
-| Base chain | `rGUIMessage : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rGUIMessage : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
 | Header | `recompilation/src/XFramework/rGUIMessage.h` |
 
@@ -36,7 +36,7 @@ A message package: the game's text for one screen, quest, talk or list, as named
 
 ## Sample values
 
-`nativePC/rom/MyRoom/ui/00_message/common/furniture_group_name.gmd` (1,548 bytes): 9 records in the extractor's `Indices` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+`nativePC/rom/MyRoom/ui/00_message/common/furniture_group_name.gmd` (1,548 bytes): 9 records in the extractor's `Indices` list, the first 5 shown. Decoded by [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON export: the [harness](../../glossary.md#harness)'s field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
 
 | `Index` | `Key` | `KeyCrcHashDouble` | `KeyCrcHashTriple` | `KeyOffset` | `LinkOffset` | `Message` | `MessageIndex` |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -50,7 +50,7 @@ A message package: the game's text for one screen, quest, talk or list, as named
 
 A `.gmd` package holds the game's text, and almost every other table that shows text holds only a *message index* into one. The index is the position of a message in the package: `rGUIMessage::getMessage(index)` returns `mpMessage[index]`. Each message also has a key, and `getIndexFromName(name)` finds a message by key through the hash table, so code can ask for `STAGE_NAME_1` instead of index 0.
 
-To read an id from a table, find the package that table pairs with, then the message. The package is fixed by the system that reads the table, not stored in the record: ability names are in `ui/gui_cmn/ui/00_message/skill/ability_name.gmd`, stage names in `ui/gui_cmn/ui/00_message/common/stage_list.gmd`, a quest's texts in its own `quest/q<id>/ui/00_message/quest_info/q<id>_00.gmd`, and an NPC talk file (`.mss`) beside the `.gmd` of the same name. For example, the first record of `ability_data.abd` has `mId` 27 and `mMsgNameIndex` 0; message 0 of `ability_name.gmd` has the key `ABILITY_NAME_27` and the text "Precision", and message 0 of `ability_info.gmd`, `ABILITY_INFO_27`, describes it. The keys often carry the record's own id, which confirms the pairing. Message 0 of `stage_list.gmd` is `STAGE_NAME_1`, "Lestania". ddon-extractor resolves ids in the same way: its lookup table lists the packages, and the pages of the tables in this category name the package each field uses. *(The package paths are ddon-extractor's; the game's code names them where it opens them.)* [GUI layouts and game text](../../../explanation/resources/gui-layouts.md#text-a-package-and-an-index) lists the pairings of this category's tables.
+To read an id from a table, find the package that table pairs with, then the message. The package is fixed by the system that reads the table, not stored in the record: ability names are in `ui/gui_cmn/ui/00_message/skill/ability_name.gmd`, [stage](../../glossary.md#stage) names in `ui/gui_cmn/ui/00_message/common/stage_list.gmd`, a quest's texts in its own `quest/q<id>/ui/00_message/quest_info/q<id>_00.gmd`, and an NPC talk file (`.mss`) beside the `.gmd` of the same name. For example, the first record of `ability_data.abd` has `mId` 27 and `mMsgNameIndex` 0; message 0 of `ability_name.gmd` has the key `ABILITY_NAME_27` and the text "Precision", and message 0 of `ability_info.gmd`, `ABILITY_INFO_27`, describes it. The keys often carry the record's own id, which confirms the pairing. Message 0 of `stage_list.gmd` is `STAGE_NAME_1`, "Lestania". ddon-extractor resolves ids in the same way: its lookup table lists the packages, and the pages of the tables in this category name the package each field uses. *(The package paths are ddon-extractor's; the game's code names them where it opens them.)* [GUI layouts and game text](../../../explanation/resources/gui-layouts.md#text-a-package-and-an-index) lists the pairings of this category's tables.
 
 <!-- data-model:generated begin -->
 The classes `rGUIMessage` holds its data in, from the DWARF layout records: 3 types with 13 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
@@ -188,7 +188,7 @@ Blue: framework classes (`XFramework` headers); green: game classes (`DD_ONLINE`
 
 ## Layout differences
 
-Some PC files carry 32-bit message indices (`u32` at 0x14 not 0). The host translates those files at staging with `pc32`; the census leaves them out of the class's count ([PS4 and PC layouts](../../../explanation/resources/ps4-and-pc.md)).
+Some PC files carry 32-bit message indices (`u32` at 0x14 not 0). The host translates those files at staging with `pc32`; the [census](../../glossary.md#census) leaves them out of the class's count ([PS4 and PC layouts](../../../explanation/resources/ps4-and-pc.md)).
 
 ## Sample files
 

@@ -1,6 +1,6 @@
 # Shop goods tables
 
-The seven `rShopGoods` tables of the client dump (build 02030004), every record, from ddon-extractor's JSON, joined to the item catalogue (`itemlist.ipa`) by item id. The columns are the extractor's names: `Category` is `cShopGoods::mCategory` (a `CATEGORY_TYPE`), `GoldType` `mGoldType`, `Id` `mID`. Why the client of build 02020005 builds its shops from the server's list instead: [the shops page](../../explanation/features/shops.md#the-goods-files).
+The seven `rShopGoods` tables of the client dump (build 02030004), every record, from [ddon-extractor](../glossary.md#ddon-extractor)'s JSON, joined to the item catalogue (`itemlist.ipa`) by item id. The columns are the extractor's names: `Category` is `cShopGoods::mCategory` (a `CATEGORY_TYPE`), `GoldType` `mGoldType`, `Id` `mID`. Why the client of build 02020005 builds its shops from the server's list instead: [the shops page](../../explanation/features/shops.md#the-goods-files).
 
 
 | File | Records | Category (CATEGORY_TYPE) | GoldType | SaleType | ReplenishType | Item ids | Item categories (ITEM_CATEGORY) | Price range |

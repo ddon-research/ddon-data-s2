@@ -13,7 +13,7 @@ A bitmap font for the GUI: its metrics, the glyph table (character code, texture
 | Extension | `.gfd` |
 | Version | 0x10c06 (68,614, `VERSION`): `u32` at 0x4 after the magic `GFD\0` (0x444647); the same in 64 of 64 sampled files |
 | [DTI](../../glossary.md#dti) id | `0x2d462600` |
-| Base chain | `rGUIFont : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rGUIFont : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
 | Header | `recompilation/src/XFramework/rGUIFont.h` |
 
@@ -36,7 +36,7 @@ A bitmap font for the GUI: its metrics, the glyph table (character code, texture
 
 ## Data model
 
-A bitmap font: its characters, each a code with a place on one of the font's texture pages, and its metrics. Fonts with many characters (Japanese) also lay characters out on textures at run time, which the dynamic fields manage. *(inferred: the names)*
+A bitmap font: its characters, each a code with a place on one of the font's texture pages, and its metrics. Fonts with many characters (Japanese) also lay characters out on textures at run time, which the dynamic fields manage. *([inferred](../../glossary.md#inferred): the names)*
 
 <!-- data-model:generated begin -->
 The classes `rGUIFont` holds its data in, from the DWARF layout records: 3 types with 20 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
@@ -220,7 +220,7 @@ A struct of 12 bytes (0xc); no base.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loads or holds | [rTexture](../texture-and-material/rTexture.md) | member `mpLayoutTexture` @0xb0 and `mpTexture`; load-call in `load` (`rGUIFont.cpp:160`); 271 loaded by the harness |
+| loads or holds | [rTexture](../texture-and-material/rTexture.md) | member `mpLayoutTexture` @0xb0 and `mpTexture`; load-call in `load` (`rGUIFont.cpp:160`); 271 loaded by the [harness](../../glossary.md#harness) |
 | loads or holds | [rGUIFont](rGUIFont.md) | path: the font's own path in 24 of 24 sampled files |
 | loaded or held by | [rGUI](rGUI.md) | member `FONT::pFont`; load-call in `rGUI::setData`; paths in 17 of 24 sampled `.gui` |
 | loaded or held by | [rArchive](../archive-and-container/rArchive.md) | inner: archive entries, 88 loaded by the harness |

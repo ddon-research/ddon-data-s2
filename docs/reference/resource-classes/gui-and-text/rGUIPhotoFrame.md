@@ -4,7 +4,7 @@ status: partial
 
 # rGUIPhotoFrame
 
-A photo frame for the GUI, by its name *([inferred](../../glossary.md#inferred): the name is all the evidence holds)*. It is not one of the census's 291 roots: no file of it was found, and the reconstruction's sources hold no header for it.
+A photo frame for the GUI, by its name *([inferred](../../glossary.md#inferred): the name is all the evidence holds)*. It is not one of the [census](../../glossary.md#census)'s 291 [roots](../../glossary.md#root): no file of it was found, and the reconstruction's sources hold no header for it.
 
 ## At a glance
 

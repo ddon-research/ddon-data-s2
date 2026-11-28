@@ -4,7 +4,7 @@ status: reconstructed
 
 # rNamedParam
 
-Stat sheets keyed by id: each record gives an HP rate, experience, physical and magic attack and defence (base and weapon), guard, the endurances against shrink, blow, down and shake, and an ailment damage *(the purpose is inferred from the member and file names, `named_param`)*.
+Stat sheets keyed by id: each record gives an HP rate, experience, physical and magic attack and defence (base and weapon), guard, the endurances against shrink, blow, down and shake, and an ailment damage *(the purpose is [inferred](../../glossary.md#inferred) from the member and file names, `named_param`)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ Stat sheets keyed by id: each record gives an HP rate, experience, physical and 
 | Extension | `.ndp` |
 | Version | `u32` at 0x0 = 5 (`getDataVersion()`, `cNamedParam::DATA_VERSION`) |
 | [DTI](../../glossary.md#dti) id | `0x5b413821` |
-| Base chain | `rNamedParam : rTbl2<cNamedParam> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rNamedParam : rTbl2<cNamedParam> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rNamedParam.h` |
 
@@ -21,11 +21,11 @@ Stat sheets keyed by id: each record gives an HP rate, experience, physical and 
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in the format census |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1 of 1 files (all-roots run t649) |
-| Save | own 0; derived 1 of 1 round trips |
+| Save | own 0; derived 1 of 1 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -56,7 +56,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/game_common/param/named_param.ndp` (63,404 bytes): 1174 records of `cNamedParam` (64 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/game_common/param/named_param.ndp` (63,404 bytes): 1174 records of `cNamedParam` (64 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
 | --- | --- | --- | --- | --- | --- |
@@ -69,7 +69,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 | `mDefenceBasePhys` | 100 | 50 | 100 | 100 | 100 |
 | `mDefenceWepPhys` | 100 | 100 | 100 | 100 | 100 |
 
-The first 8 of 24 members. ddon-extractor's JSON agrees on all 28,176 values compared.
+The first 8 of 24 members. [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON agrees on all 28,176 values compared.
 
 ## Data model
 
@@ -137,11 +137,11 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1 entry in ARCC tables |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1 entry in [ARCC](../../glossary.md#arcc) tables |
 
 ## Algorithms
 
-The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
 
 ## Sample files
 

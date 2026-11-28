@@ -13,7 +13,7 @@ One tutorial guide's dialog: the message indexes of its title and category, and 
 | Extension | `.tdm` |
 | Version | 2: `u32` at 0x4 after the magic `TDM\0` (0x4d4454); 2 in 64 of 64 sampled files |
 | [DTI](../../glossary.md#dti) id | `0x7d8f00bd` |
-| Base chain | `rTutorialDialogMessage : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rTutorialDialogMessage : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rTutorialDialogMessage.h` |
 
@@ -34,7 +34,7 @@ One tutorial guide's dialog: the message indexes of its title and category, and 
 
 ## Sample values
 
-`nativePC/rom/tguide/tutorial_guide_100/ui/00_param/tutorial_guide/tutorial_guide_100.tdm` (60 bytes): 5 records in the extractor's `PageInfo` list. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+`nativePC/rom/tguide/tutorial_guide_100/ui/00_param/tutorial_guide/tutorial_guide_100.tdm` (60 bytes): 5 records in the extractor's `PageInfo` list. Decoded by [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON export: the [harness](../../glossary.md#harness)'s field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
 
 | `ImageId` | `Message` | `TextGmdIdx` |
 | --- | --- | --- |

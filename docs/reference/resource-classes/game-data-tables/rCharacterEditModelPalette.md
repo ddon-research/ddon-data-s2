@@ -13,7 +13,7 @@ The character editor's model palettes: for each choice (beards, hair, and so on,
 | Extension | `.edt_mod_pal` |
 | Version | `u32` at 0x0 = 34 (`getDataVersion()`, `cCharacterEditModelPalette::DATA_VERSION`) |
 | [DTI](../../glossary.md#dti) id | `0x52637ee3` |
-| Base chain | `rCharacterEditModelPalette : rTbl2<cCharacterEditModelPalette> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rCharacterEditModelPalette : rTbl2<cCharacterEditModelPalette> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rCharacterEditModelPalette.h` |
 
@@ -21,11 +21,11 @@ The character editor's model palettes: for each choice (beards, hair, and so on,
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in the format census |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 6 loose files; 6 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 6 of 6 files (all-roots run t649) |
-| Save | own 0; derived 6 of 6 round trips |
+| Save | own 0; derived 6 of 6 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -43,7 +43,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/character_edit_common/obj/pl/pl000000/edit/palette/np/npc_beard.edt_mod_pal` (708 bytes): 25 records of `cCharacterEditModelPalette` (40 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/character_edit_common/obj/pl/pl000000/edit/palette/np/npc_beard.edt_mod_pal` (708 bytes): 25 records of `cCharacterEditModelPalette` (40 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mUID` | `mRandom` |
 | --- | --- |
@@ -127,12 +127,12 @@ No data members.
 | Direction | Class | Kind |
 | --- | --- | --- |
 | loads or holds | [rModel](../model-and-mesh/rModel.md) | DTI in files: 268 hits in 6 of 6 files (`mPath`) |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 6 entries in ARCC tables |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 6 entries in [ARCC](../../glossary.md#arcc) tables |
 | loaded or held by | [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | DTI in files: 6 hits in `lng_jpn.lrc` |
 
 ## Algorithms
 
-The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); resource paths in files are rom-relative game paths beside the DTI id that picks the class.
+The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)); resource paths in files are rom-relative game paths beside the DTI id that picks the class.
 
 ## Sample files
 

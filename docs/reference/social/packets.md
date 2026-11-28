@@ -1,10 +1,10 @@
 # Friends, mail, chat and the Caplink: packets
 
-Every packet of the feature as DWARF declares it (the export's `Protocol/UserSession/S2C.h` and `cNetGameServer.h`), with the state of its code in the reconstruction. The explanation is [Friends, mail, chat and the Caplink](../../explanation/features/social.md).
+Every [packet](../glossary.md#packet) of the feature as [DWARF](../glossary.md#dwarf) declares it (the export's `Protocol/UserSession/S2C.h` and `cNetGameServer.h`), with the state of its code in the reconstruction. The explanation is [Friends, mail, chat and the Caplink](../../explanation/features/social.md).
 
-- **Members** are the packet class's data members in declaration order, without the two every packet has (`m_usError`, the answer's error code, and `m_bIsReceived`). Where *ReadPacket* is `rendered`, its body reads them in this order (the wire order); `inlined in its reader` means the ELF has no out-of-line `ReadPacket` and the reads sit inside `cSeedGameSvConnection::OnPacket_<name>`, whose body is a stub here, so the order is the declaration's, not a read.
+- **Members** are the packet class's data members in declaration order, without the two every packet has (`m_usError`, the answer's error code, and `m_bIsReceived`). Where *ReadPacket* is `rendered`, its body reads them in this order (the wire order); `inlined in its reader` means the [ELF](../glossary.md#elf) has no out-of-line `ReadPacket` and the reads sit inside `cSeedGameSvConnection::OnPacket_<name>`, whose body is a [stub](../glossary.md#stub) here, so the order is the declaration's, not a read.
 - **Reader** is `cSeedGameSvConnection::OnPacket_<name>(CPacket*)`, which reads the packet, sets the request's status and calls the **handler**, `cNetGameServer::OnPacket_<name>(packet&)`; `none` means the ELF has no out-of-line copy of that function.
-- A request is `cSeedGameSvConnection::Send_<name>`, whose parameters (DWARF's names) are the packet's fields; the *wrapper* is the `cNetGameServer` function that calls it, and the *request slot* the index it sets in `mStatus[]`, `mErrorCode[]` and `mComTimer[]`. The last column names rendered bodies that call a function of the wrapper's name (a lead: a name match, not a resolved call). An empty cell is a stub or no caller found, never a proof that none exists.
+- A request is `cSeedGameSvConnection::Send_<name>`, whose parameters (DWARF's names) are the packet's fields; the *wrapper* is the `cNetGameServer` function that calls it, and the *request slot* the index it sets in `mStatus[]`, `mErrorCode[]` and `mComTimer[]`. The last column names [rendered bodies](../glossary.md#rendered-body) that call a function of the wrapper's name (a lead: a name match, not a resolved call). An empty cell is a stub or no caller found, never a proof that none exists.
 
 A packet belongs to the feature whose data its payload carries; the packets named for this feature that carry another's are listed at the end.
 
@@ -133,7 +133,7 @@ A packet belongs to the feature whose data its payload carries; the packets name
 
 ### Packets a name token claimed and the payload gives elsewhere
 
-- `C2S_SET_PAWN_PROFILE_COMMENT_REQ`: a pawn's profile, `in_PawnId` (pawns)
+- `C2S_SET_PAWN_PROFILE_COMMENT_REQ`: a [pawn](../glossary.md#pawn)'s profile, `in_PawnId` (pawns)
 - `C2S_SET_PAWN_PROFILE_REQ`: a pawn's profile, `in_PawnId` (pawns)
 - `S2C_GET_PAWN_PROFILE_NOTICE`: a pawn's profile, `CPawnProfile` (pawns)
 - `S2C_SET_PAWN_PROFILE_COMMENT_RES`: a pawn's profile (pawns)

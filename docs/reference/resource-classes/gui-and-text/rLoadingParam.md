@@ -4,16 +4,16 @@ status: reconstructed
 
 # rLoadingParam
 
-What the loading screens show per area: for each area number a list of screens, each a message index and an image id, as a serialized object *(the purpose is inferred from the class name, the members and the file name `LdParam`)*.
+What the loading screens show per area: for each area number a list of screens, each a message index and an image id, as a serialized object *(the purpose is [inferred](../../glossary.md#inferred) from the class name, the members and the file name `LdParam`)*.
 
 ## At a glance
 
 | | |
 | --- | --- |
 | Extension | `.ldp` |
-| Version | XFS 15, minor version 4 (`DATA_VERSION = 4`); `u16` at 0x6 is 4 in the one file |
+| Version | [XFS](../../glossary.md#xfs) 15, minor version 4 (`DATA_VERSION = 4`); `u16` at 0x6 is 4 in the one file |
 | [DTI](../../glossary.md#dti) id | `0x41094081` |
-| Base chain | `rLoadingParam : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rLoadingParam : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rLoadingParam.h` |
 
@@ -36,7 +36,7 @@ The one property, from `rLoadingParam::createProperty`, is `mArray`: the `cDataL
 
 ## Data model
 
-The loading screens, by area: for each area number, a list of tips and pictures to show while a stage loads. *(inferred: the names)*
+The loading screens, by area: for each area number, a list of tips and pictures to show while a [stage](../../glossary.md#stage) loads. *(inferred: the names)*
 
 <!-- data-model:generated begin -->
 The classes `rLoadingParam` holds its data in, from the DWARF layout records: 5 types with 4 fields, 5 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
@@ -117,7 +117,7 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | inner: archive entry, loaded by the harness |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | inner: archive entry, loaded by the [harness](../../glossary.md#harness) |
 
 ## Algorithms
 

@@ -13,7 +13,7 @@ A lookup from a resource to its language-specific version: a 256-bucket hash tab
 | Extension | `.lrc` |
 | Version | `DATA_VERSION` 1 (`u32` at 0x0) |
 | [DTI](../../glossary.md#dti) id | `0x7fd7959f` |
-| Base chain | `rLanguageResIDConverter : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rLanguageResIDConverter : cResource : MtObject` |
 | Category | [Archive and container](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rLanguageResIDConverter.h` |
 
@@ -25,7 +25,7 @@ A lookup from a resource to its language-specific version: a 256-bucket hash tab
 | Files | 1 loose file; 1 archive entry |
 | [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent |
 | Load | 1 of 1 file |
-| Save | 1 of 1 round-trips through a derived save |
+| Save | 1 of 1 [round-trips](../../glossary.md#round-trip) through a derived save |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings

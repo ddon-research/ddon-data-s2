@@ -1,9 +1,9 @@
 # Item ids and the catalogue's contents
 
-Every item of the PC client's catalogue (build 02030004, `client/02030004/base/etc/itemlist.ipa`, read through ddon-extractor's JSON), grouped by kind, with the id ranges, the equipment's slots, weapons and jobs, the weapon archives, and the craft and preset tables. How the catalogue is built and used: [Items, equipment and crafting](../../explanation/features/items.md).
+Every item of the [PC client](../glossary.md#pc-client)'s catalogue (build 02030004, `client/02030004/base/etc/itemlist.ipa`, read through [ddon-extractor](../glossary.md#ddon-extractor)'s JSON), grouped by kind, with the id ranges, the equipment's slots, weapons and jobs, the weapon archives, and the craft and preset tables. How the catalogue is built and used: [Items, equipment and crafting](../../explanation/features/items.md).
 
 !!! note "What is measured and what is inferred"
-    The counts are measured over every record. The client reads no meaning into an id's digits: `rItemList::getItemList(no)` looks the id up in an index (`mpIndexTbl`, filled by `createIndexTable`), and the kind is the record's `mCategory`. The names in the tables are DWARF's (`rItemList::ITEM_CATEGORY`, `nCharacterData::EQUIP_CATEGORY`, `nWeapon::WEAPON_CATEGORY`, `rItemList::KIND_TYPE`); a column headed *extractor* gives ddon-extractor's own name. The dump is a newer build than the ELF (02030004 against 02020005), so it holds values the ELF's enums lack.
+    The counts are measured over every record. The client reads no meaning into an id's digits: `rItemList::getItemList(no)` looks the id up in an index (`mpIndexTbl`, filled by `createIndexTable`), and the kind is the record's `mCategory`. The names in the tables are [DWARF](../glossary.md#dwarf)'s (`rItemList::ITEM_CATEGORY`, `nCharacterData::EQUIP_CATEGORY`, `nWeapon::WEAPON_CATEGORY`, `rItemList::KIND_TYPE`); a column headed *extractor* gives ddon-extractor's own name. The dump is a newer build than the [ELF](../glossary.md#elf) (02030004 against 02020005), so it holds values the ELF's enums lack.
 
 Generated from the client's files (do not edit by hand), over 13,459 records: ids 34 to 17,154, each used once; for every record `mNameId` equals the record's index, so `item_name.gmd` is in catalogue order.
 
@@ -25,7 +25,7 @@ Generated from the client's files (do not edit by hand), over 13,459 records: id
 
 ## The id blocks
 
-Which kinds fill each block of 1,000 ids. No block is one kind's: equipment fills most, and materials, consumables and the rest sit among it, so a range does not tell the kind *(that ids were handed out in batches of new content is inferred from this mix)*. No id lies in 6,000 to 6,999.
+Which kinds fill each block of 1,000 ids. No block is one kind's: equipment fills most, and materials, consumables and the rest sit among it, so a range does not tell the kind *(that ids were handed out in batches of new content is [inferred](../glossary.md#inferred) from this mix)*. No id lies in 6,000 to 6,999.
 
 | Block | Items by kind |
 | --- | --- |

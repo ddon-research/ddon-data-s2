@@ -13,7 +13,7 @@ The stats of a human enemy (an enemy built like a player character, under `obj/h
 | Extension | `.hmeparam` |
 | Version | `u32` at 0x0 = 10 (`getDataVersion()`, `cHumanEnemyParam::DATA_VERSION`) |
 | [DTI](../../glossary.md#dti) id | `0x49da82ca` |
-| Base chain | `rHumanEnemyParam : rTbl2<cHumanEnemyParam> : rTbl2Base : cResource : MtObject`; the record `cHumanEnemyParam : nJobParam::cJobInfo` |
+| [Base chain](../../glossary.md#base-chain) | `rHumanEnemyParam : rTbl2<cHumanEnemyParam> : rTbl2Base : cResource : MtObject`; the record `cHumanEnemyParam : nJobParam::cJobInfo` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rHumanEnemyParam.h` |
 
@@ -21,11 +21,11 @@ The stats of a human enemy (an enemy built like a player character, under `obj/h
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in the format census |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 76 loose files; 76 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 76 of 76 files (all-roots run t649) |
-| Save | own 0; derived 76 of 76 round trips |
+| Save | own 0; derived 76 of 76 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -43,7 +43,7 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cHumanEnemyParam>::load` (0x1
 
 ## Sample values
 
-`nativePC/rom/EM/EM011000/obj/hmem/em011000/params/em011000.hmeparam` (1,296 bytes): 14 records of `cHumanEnemyParam` (144 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/EM/EM011000/obj/hmem/em011000/params/em011000.hmeparam` (1,296 bytes): 14 records of `cHumanEnemyParam` (144 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mMaxHp` | `mGuardDef` | `mWepAtk` | `mWepMAtk` | `mGuardCounterCnt` | `mReturnTerritoryContTime` | `mBeardownEffective` |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -130,13 +130,13 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 76 entries in ARCC tables |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 76 entries in [ARCC](../../glossary.md#arcc) tables |
 | loaded or held by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md) | DTI in files: 4 hits in 4 of 24 sampled `.ala` |
 | loaded or held by | [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | DTI in files: 50 hits in `lng_jpn.lrc` |
 
 ## Algorithms
 
-The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
 
 ## Sample files
 

@@ -4,7 +4,7 @@ status: partial
 
 # rPawnAIAction
 
-The pawns' action catalogue: per action, its group, life and stand-off frames, the action interfaces it runs, the jobs that may use it, the use rate and range, and the stamina window it needs *([inferred](../../glossary.md#inferred) from the members and the file name `pwact_tbl`)*.
+The [pawns](../../glossary.md#pawn)' action catalogue: per action, its group, life and stand-off frames, the action interfaces it runs, the jobs that may use it, the use rate and range, and the stamina window it needs *([inferred](../../glossary.md#inferred) from the members and the file name `pwact_tbl`)*.
 
 ## At a glance
 
@@ -13,14 +13,14 @@ The pawns' action catalogue: per action, its group, life and stand-off frames, t
 | Extension | `.paa` |
 | Version | 68 (`DATA_VERSION`): `u32` at 0x0, compared with `getDataVersion()` by `rTbl2<T>::loadRoot`; 68 in the one file |
 | [DTI](../../glossary.md#dti) id | `0x42307d4f` |
-| Base chain | `rPawnAIAction : rTbl2<cPawnAIAction> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rPawnAIAction : rTbl2<cPawnAIAction> : rTbl2Base : cResource : MtObject` |
 | Category | [AI and FSM](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rPawnAI.h` |
 
 ## Status
 
 !!! warning "Partial"
-    Its one file does not load on the reconstruction's host: the load reaches the record constructor `cPawnAIAction::cPawnAIAction()`, which the reconstruction has no body for yet (a trap). With no load, there is no round trip either.
+    Its one file does not load on the reconstruction's host: the load reaches the record constructor `cPawnAIAction::cPawnAIAction()`, which the reconstruction has no body for yet (a trap). With no load, there is no [round trip](../../glossary.md#round-trip) either.
 
 | | |
 | --- | --- |
@@ -33,7 +33,7 @@ The pawns' action catalogue: per action, its group, life and stand-off frames, t
 
 ## Inner workings
 
-An [rTbl2](../../formats/rtbl2.md) table with its own `loadCore` (0x6caec0): after the version it reads two `u32` words (DWARF names them `magic_act` and `magic_other`), the record count with `readDataValue`, allocates the records with `allocData` (which constructs each `cPawnAIAction`), and reads each by `loadData` (0x6caeb0), which calls the record's own `cPawnAIAction::load`. A record holds, among 30 members, `mPawnActID` (0x8), `mGroup` (0xc), `mLifeFrame` and `mStandOffFrame` (0x1c, 0x20), `mpActInters` (0x28, `MtTypedArray<cPawnAIActInter>`: a name id and an owned command interface each), the command control, cancel and check flags, `mEnableJobFlag` (0x54), `mUseRate` and `mUseRangeMin`/`Max` (0x60 to 0x68), and the stamina limits (0x74 onwards).
+An [rTbl2](../../formats/rtbl2.md) table with its own `loadCore` (0x6caec0): after the version it reads two `u32` words ([DWARF](../../glossary.md#dwarf) names them `magic_act` and `magic_other`), the record count with `readDataValue`, allocates the records with `allocData` (which constructs each `cPawnAIAction`), and reads each by `loadData` (0x6caeb0), which calls the record's own `cPawnAIAction::load`. A record holds, among 30 members, `mPawnActID` (0x8), `mGroup` (0xc), `mLifeFrame` and `mStandOffFrame` (0x1c, 0x20), `mpActInters` (0x28, `MtTypedArray<cPawnAIActInter>`: a name id and an owned command interface each), the command control, cancel and check flags, `mEnableJobFlag` (0x54), `mUseRate` and `mUseRangeMin`/`Max` (0x60 to 0x68), and the stamina limits (0x74 onwards).
 
 ## Data model
 
@@ -122,13 +122,13 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | inner: archive entry (the harness stops at the constructor placeholder) |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | inner: archive entry (the [harness](../../glossary.md#harness) stops at the constructor placeholder) |
 
 [rPriorityThink](rPriorityThink.md)'s commands point to these actions (`cPrioThkCmd::mpPawnAct`, `cPawnAIAction*`).
 
 ## Algorithms
 
-The rTbl2 family ([rTbl2](../../formats/rtbl2.md)).
+The [rTbl2](../../glossary.md#rtbl2) family ([rTbl2](../../formats/rtbl2.md)).
 
 ## Sample files
 

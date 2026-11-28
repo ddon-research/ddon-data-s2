@@ -13,7 +13,7 @@ Where the lock-on cursor sits on each enemy: per id, the joint it follows and an
 | Extension | `.tco` |
 | Version | 272: `u32` at 0x0, compared with `getDataVersion()` by `rTbl2<T>::loadRoot`; 272 in the one file |
 | [DTI](../../glossary.md#dti) id | `0x5fc0f1e5` |
-| Base chain | `rTargetCursorOffset : rTbl2<cTargetCursorOffset> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rTargetCursorOffset : rTbl2<cTargetCursorOffset> : rTbl2Base : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rTargetCursorOffset.h` |
 
@@ -30,11 +30,11 @@ Where the lock-on cursor sits on each enemy: per id, the joint it follows and an
 
 ## Inner workings
 
-A default [rTbl2](../../formats/rtbl2.md) table: version, record count (379), then the records. `loadData` (0x712d60) reads each `cTargetCursorOffset`: `mId` (`u32`), `mJointNo` (`s32`) and `mOffsetFromJoint` (`readV3`, an `MtVector3`). The class has no `save`; the round trip uses the reconstruction's derived save.
+A default [rTbl2](../../formats/rtbl2.md) table: version, record count (379), then the records. `loadData` (0x712d60) reads each `cTargetCursorOffset`: `mId` (`u32`), `mJointNo` (`s32`) and `mOffsetFromJoint` (`readV3`, an `MtVector3`). The class has no `save`; the [round trip](../../glossary.md#round-trip) uses the reconstruction's derived save.
 
 ## Sample values
 
-`nativePC/rom/ui/gui_cmn/ui/01_hud/emTargetCursorOfs.tco` (7,588 bytes): 379 records of `cTargetCursorOffset` (32 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/ui/gui_cmn/ui/01_hud/emTargetCursorOfs.tco` (7,588 bytes): 379 records of `cTargetCursorOffset` (32 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mId` | `mJointNo` | `mOffsetFromJoint` † |
 | --- | --- | --- |
@@ -44,7 +44,7 @@ A default [rTbl2](../../formats/rtbl2.md) table: version, record count (379), th
 | 10103 | 4 | {X: 0, Y: 60, Z: 0} |
 | 10104 | 4 | {X: 0, Y: 60, Z: 0} |
 
-† ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 379 values compared.
+† [ddon-extractor](../../glossary.md#ddon-extractor)'s value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 379 values compared.
 
 ## Data model
 

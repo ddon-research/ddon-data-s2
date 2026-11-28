@@ -13,7 +13,7 @@ The item catalogue: every item with its kind and parameters, and the weapon, arm
 | Extension | `.ipa` |
 | Version | 58 (`DATA_VERSION`): `u32` at 0x4 after the magic `ipa\0` (0x617069); 58 in the one file |
 | [DTI](../../glossary.md#dti) id | `0x157388d3` |
-| Base chain | `rItemList : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rItemList : cResource : MtObject` |
 | Category | [Game data (other)](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rItemList.h` |
 
@@ -38,7 +38,7 @@ An `rParam` holds a kind type and a 6-byte union whose form the kind picks *(inf
 
 ## Sample values
 
-`nativePC/rom/base/etc/itemlist.ipa` (1,257,310 bytes): 13,459 records in the extractor's `ItemParamList` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+`nativePC/rom/base/etc/itemlist.ipa` (1,257,310 bytes): 13,459 records in the extractor's `ItemParamList` list, the first 5 shown. Decoded by [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON export: the [harness](../../glossary.md#harness)'s field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
 
 | Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
 | --- | --- | --- | --- | --- | --- |
@@ -55,7 +55,7 @@ The first 8 of 31 members.
 
 ## Data model
 
-`rItemList` is the item catalogue: every item the game knows, what kind it is and what it does. One record, `rItemList::rItemParam`, stands for each of the 13,459 items, keyed by an item id the rest of the game names it by (a quest reward, a shop's goods, a gathering list). The record carries what every item has (its name's message number, category, price, stack size, rank, level and job limits, icon) and points into five shared pools for what only some items have: the effects of usable items (`rParam`: 200 HP for a Healing Potion), bonuses against enemy families (`rVsEnemyParam`), and for the 11,683 pieces of equipment a weapon or an armour record (`rWeaponParam`, `rProtectorParam`) whose small bonuses (`rEquipParamS8`: a resistance, an inflicted status) sit in a fifth pool. A weapon's or armour's `mModelTagId` names the archive its model comes from, which is how an item becomes something a character wears ([Equipment parts](../../../explanation/resources/equipment-parts.md)). How the game uses the catalogue, from the bags to crafting, is on [Items, equipment and crafting](../../../explanation/features/items.md).
+`rItemList` is the item catalogue: every item the game knows, what kind it is and what it does. One record, `rItemList::rItemParam`, stands for each of the 13,459 items, keyed by an item id the rest of the game names it by (a [quest](../../glossary.md#quest) reward, a shop's goods, a gathering list). The record carries what every item has (its name's message number, category, price, stack size, rank, level and job limits, icon) and points into five shared pools for what only some items have: the effects of usable items (`rParam`: 200 HP for a Healing Potion), bonuses against enemy families (`rVsEnemyParam`), and for the 11,683 pieces of equipment a weapon or an armour record (`rWeaponParam`, `rProtectorParam`) whose small bonuses (`rEquipParamS8`: a resistance, an inflicted status) sit in a fifth pool. A weapon's or armour's `mModelTagId` names the archive its model comes from, which is how an item becomes something a character wears ([Equipment parts](../../../explanation/resources/equipment-parts.md)). How the game uses the catalogue, from the bags to crafting, is on [Items, equipment and crafting](../../../explanation/features/items.md).
 
 <!-- data-model:generated begin -->
 The classes `rItemList` holds its data in, from the DWARF layout records: 26 types with 247 fields, 17 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.

@@ -4,7 +4,7 @@ status: partial
 
 # rAcquirement
 
-Not a resource class: in DWARF, `rAcquirement` is a namespace that holds the four tables of skills and abilities a character can acquire, which the skill and character menus list. It is one of the census's 291 roots only because the root list names it.
+Not a resource class: in [DWARF](../../glossary.md#dwarf), `rAcquirement` is a namespace that holds the four tables of skills and abilities a character can acquire, which the skill and character menus list. It is one of the [census](../../glossary.md#census)'s 291 [roots](../../glossary.md#root) only because the root list names it.
 
 ## At a glance
 
@@ -19,7 +19,7 @@ Not a resource class: in DWARF, `rAcquirement` is a namespace that holds the fou
 ## Status
 
 !!! warning "Partial"
-    Out of scope by rule: a namespace has no class, no DTI and no extension, so there is nothing to load or save. Its four classes are each in scope and whole.
+    Out of scope by rule: a namespace has no class, no DTI and no [extension](../../glossary.md#extension), so there is nothing to load or save. Its four classes are each in scope and whole.
 
 | | |
 | --- | --- |

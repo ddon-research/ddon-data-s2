@@ -4,7 +4,7 @@ status: reconstructed
 
 # rLayout
 
-What a stage places, and where: enemies, NPCs, general points and 18 kinds of objects (doors, levers, ladders, treasure boxes, warps and more), one set-info record each. A stage has many layout files, split by part and time of day *([inferred](../../glossary.md#inferred) from the file names, such as `st0123_16m19n_p13`, and from `filePath2LayoutID` and `filePath2SplitID`)*. The largest class on disk after [rTexture](../texture-and-material/rTexture.md): 13,648 files.
+What a [stage](../../glossary.md#stage) places, and where: enemies, NPCs, general points and 18 kinds of objects (doors, levers, ladders, treasure boxes, warps and more), one set-info record each. A stage has many layout files, split by part and time of day *([inferred](../../glossary.md#inferred) from the file names, such as `st0123_16m19n_p13`, and from `filePath2LayoutID` and `filePath2SplitID`)*. The largest class on disk after [rTexture](../texture-and-material/rTexture.md): 13,648 files.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ What a stage places, and where: enemies, NPCs, general points and 18 kinds of ob
 | Extension | `.lot` |
 | Version | 0x75, 117 (`u32` at 0x4, after the magic `lot\0`) |
 | [DTI](../../glossary.md#dti) id | `0x15302ef4` |
-| Base chain | `rLayout : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rLayout : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rLayout.h` |
 
@@ -25,7 +25,7 @@ What a stage places, and where: enemies, NPCs, general points and 18 kinds of ob
 | Files | 13,648 loose files; 13,648 archive entries |
 | [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent |
 | Load | 13,648 of 13,648 files |
-| Save | 13,648 of 13,648 round-trip through a derived save; the class has no save of its own |
+| Save | 13,648 of 13,648 [round-trip](../../glossary.md#round-trip) through a derived save; the class has no save of its own |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -42,7 +42,7 @@ The game cannot write these files: `rLayout` inherits `cResource::save`, which r
 
 ## Sample values
 
-`nativePC/rom/stage/pd000/pd000_00/scr/pd/pd000/etc/pd000_00m00n_s04.lot` (600 bytes): 5 records in the extractor's `Array` list. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+`nativePC/rom/stage/pd000/pd000_00/scr/pd/pd000/etc/pd000_00m00n_s04.lot` (600 bytes): 5 records in the extractor's `Array` list. Decoded by [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON export: the [harness](../../glossary.md#harness)'s field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
 
 | `Id` | `Info` | `Type` | `TypeName` |
 | --- | --- | --- | --- |
@@ -60,11 +60,11 @@ An `rLayout` is a list of `rLayout::SetInfo` records, and each record points at 
 --8<-- "diagrams/classes-layout-data.mmd"
 ```
 
-Green: game classes (`DD_ONLINE` headers); blue: the MT framework. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value or owns (`mpArray`, `mLinkParam`, `mFsmResource`); the plain arrow is the pointer `mpInfo`. The box of 16 more kinds stands for the `cSetInfoOm` kinds the diagram leaves out, each listed below.
+Green: game classes (`DD_ONLINE` headers); blue: the [MT](../../glossary.md#mt) framework. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value or owns (`mpArray`, `mLinkParam`, `mFsmResource`); the plain arrow is the pointer `mpInfo`. The box of 16 more kinds stands for the `cSetInfoOm` kinds the diagram leaves out, each listed below.
 
 ### The kinds of data
 
-Counted over the 13,648 `.lot` files of the PC client, build 02030004, decoded the way `rLayout::load` reads them (every file to its last byte): 94,161 records, 0 to 128 per file. A file holds one family only, and the family is the file name's type key: `_e` files hold only enemies, `_n` only NPCs, `_t` only general points, `_s` (scenery) plain objects and ladders, `_p` (plan) every other object kind.
+Counted over the 13,648 `.lot` files of the [PC client](../../glossary.md#pc-client), build 02030004, decoded the way `rLayout::load` reads them (every file to its last byte): 94,161 records, 0 to 128 per file. A file holds one family only, and the family is the file name's type key: `_e` files hold only enemies, `_n` only NPCs, `_t` only general points, `_s` (scenery) plain objects and ladders, `_p` (plan) every other object kind.
 
 | Kind | Places | Records | Files | File types |
 | --- | --- | --- | --- | --- |
@@ -75,7 +75,7 @@ Counted over the 13,648 `.lot` files of the PC client, build 02030004, decoded t
 | [cSetInfoNpc](../../data-classes/layout/cSetInfoNpc.md) | A non-player character: its NPC id, the FSM script it runs, its clothes, default motion and talk flags. *(inferred)* | 1,494 | 378 | `_n` |
 | [cSetInfoOmWarp](../../data-classes/layout/cSetInfoOmWarp.md) | A warp point with up to three destinations. *(inferred)* | 1,281 | 569 | `_p`, `_s` |
 | [cSetInfoOmTreasureBox](../../data-classes/layout/cSetInfoOmTreasureBox.md) | A treasure chest, a kind of gathering point. *(inferred)* | 1,257 | 756 | `_p` |
-| [cSetInfoOmDoor](../../data-classes/layout/cSetInfoOmDoor.md) | A door, optionally tied to a quest and a text. *(inferred)* | 391 | 166 | `_p` |
+| [cSetInfoOmDoor](../../data-classes/layout/cSetInfoOmDoor.md) | A door, optionally tied to a [quest](../../glossary.md#quest) and a text. *(inferred)* | 391 | 166 | `_p` |
 | [cSetInfoOmCtrl](../../data-classes/layout/cSetInfoOmCtrl.md) | A controller linking up to four other units. *(inferred)* | 317 | 190 | `_p` |
 | [cSetInfoOmText](../../data-classes/layout/cSetInfoOmText.md) | A message point. *(inferred)* | 133 | 89 | `_p` |
 | [cSetInfoOmBadStatus](../../data-classes/layout/cSetInfoOmBadStatus.md) | An area that inflicts a bad status. *(inferred)* | 84 | 30 | `_p` |

@@ -4,7 +4,7 @@ status: reconstructed
 
 # rOmParam
 
-The catalogue of stage objects ("Om"): each record gives an object id and its unit class, the resources it is built from (model, collision, motion list, sounds, effects, swing model, soft and rigid bodies, their broken variants, zones, joint info) and its physics, night colour, navigation box and attack settings *(the purpose is inferred from the member names and the resources it names)*.
+The catalogue of [stage](../../glossary.md#stage) objects ("Om"): each record gives an object id and its unit class, the resources it is built from (model, collision, motion list, sounds, effects, swing model, soft and rigid bodies, their broken variants, zones, joint info) and its physics, night colour, navigation box and attack settings *(the purpose is [inferred](../../glossary.md#inferred) from the member names and the resources it names)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ The catalogue of stage objects ("Om"): each record gives an object id and its un
 | Extension | `.omp` |
 | Version | `u16` at 0x4 = 56 (`cOmParam::DATA_VERSION`), after the `rTable` magic `TBL\0` |
 | [DTI](../../glossary.md#dti) id | `0x51980bff` |
-| Base chain | `rOmParam : rTable : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rOmParam : rTable : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rOmParam.h` |
 
@@ -21,11 +21,11 @@ The catalogue of stage objects ("Om"): each record gives an object id and its un
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in the format census |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 2 loose files; 2 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 2 of 2 files (all-roots run t649; golden t661 the same) |
-| Save | own 2 of 2 round trips; derived 0 |
+| Save | own 2 of 2 [round trips](../../glossary.md#round-trip); derived 0 |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -40,7 +40,7 @@ An `rTable`, not an `rTbl2`: `rOmParam::load` (0x1aaa8b0) wraps the stream in a 
 | 0x8 | `u32` | record count |
 | 0xc | records | each `new (16u) cOmParam`, filled by `loadData(in, pObj)` and added to `rTable::mArray` |
 
-`rOmParam::loadData(MtDataReader&, cOmParam*)` (0x6c6660) reads a record with `nDDOIO::readData` at each field's DWARF width, 351 bytes on disk (`pmparam.omp`: 1,943 records, 682,005 bytes). A `cResPath<…>` field is one `u64` (`cResPathBase::mId`), where the files carry the target class's DTI id. The order is not the member order:
+`rOmParam::loadData(MtDataReader&, cOmParam*)` (0x6c6660) reads a record with `nDDOIO::readData` at each field's [DWARF](../../glossary.md#dwarf) width, 351 bytes on disk (`pmparam.omp`: 1,943 records, 682,005 bytes). A `cResPath<…>` field is one `u64` (`cResPathBase::mId`), where the files carry the target class's DTI id. The order is not the member order:
 
 | Order | Fields | On disk |
 | --- | --- | --- |
@@ -70,7 +70,7 @@ Two members are not in the file: `mOmComment` (`MtString`, 0x20) and `mJointNum`
 
 ## Sample values
 
-`nativePC/rom/base/obj/om/pmparam.omp` (682,005 bytes): 1943 records in the extractor's `OmParamTable` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+`nativePC/rom/base/obj/om/pmparam.omp` (682,005 bytes): 1943 records in the extractor's `OmParamTable` list, the first 5 shown. Decoded by [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON export: the [harness](../../glossary.md#harness)'s field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
 
 | Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
 | --- | --- | --- | --- | --- | --- |
@@ -180,7 +180,7 @@ The resource paths are DTI ids inside every sampled file (2 of 2):
 | loads or holds | [rCaughtInfoParam](../game-data-other/rCaughtInfoParam.md) | DTI in files: 14 hits |
 | loads or holds | [rJointInfo](../animation-and-motion/rJointInfo.md) | DTI in files: 4 hits |
 | loads or holds | [rZone](../stage-and-map/rZone.md) | DTI in files: 4 hits |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 2 entries in ARCC tables |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 2 entries in [ARCC](../../glossary.md#arcc) tables |
 
 ## Sample files
 

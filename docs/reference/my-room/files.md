@@ -2,7 +2,7 @@
 
 Every loose file of the room's classes in the client's raw tree (`nativePC/rom/`, build 02030004), and the counts over their contents ([My Room](../../explanation/features/my-room.md)).
 
-Generated from the client's files; do not edit by hand. `st0211.fnd` is read through its DWARF layout (`u32` version, `u32` count, then per record `u32 mOmId`, `MtVector3 mPos`, `MtVector3 mAngle`, 28 bytes); the other tables through ddon-extractor's JSON.
+Generated from the client's files; do not edit by hand. `st0211.fnd` is read through its [DWARF](../glossary.md#dwarf) layout (`u32` version, `u32` count, then per record `u32 mOmId`, `MtVector3 mPos`, `MtVector3 mAngle`, 28 bytes); the other tables through [ddon-extractor](../glossary.md#ddon-extractor)'s JSON.
 
 ## By class and path
 

@@ -4,7 +4,7 @@ status: reconstructed
 
 # rActorLight
 
-The point lights that light characters per stage: each record names a stage, a colour, a position and a fall-off range, and `sLightExt` holds the table (`mprActorLight`) *(the purpose is inferred from the member names and the owner)*.
+The point lights that light characters per [stage](../../glossary.md#stage): each record names a stage, a colour, a position and a fall-off range, and `sLightExt` holds the table (`mprActorLight`) *(the purpose is [inferred](../../glossary.md#inferred) from the member names and the owner)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ The point lights that light characters per stage: each record names a stage, a c
 | Extension | `.ali` |
 | Version | `u16` at 0x4 = 1 (`cActorLight::DATA_VERSION`), after the `rTable` magic `TBL\0` |
 | [DTI](../../glossary.md#dti) id | `0x5957ff9c` |
-| Base chain | `rActorLight : rTable : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rActorLight : rTable : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/sLightExt.h` |
 
@@ -21,11 +21,11 @@ The point lights that light characters per stage: each record names a stage, a c
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in the format census |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 2 loose files; 2 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 2 of 2 files (all-roots run t649; golden t661 2 of 2) |
-| Save | own 2 of 2 round trips; derived 0 |
+| Save | own 2 of 2 [round trips](../../glossary.md#round-trip); derived 0 |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -40,7 +40,7 @@ An `rTable`, not an `rTbl2`: `rActorLight::load` (0x1ac6690) wraps the stream in
 | 0x8 | `u32` | record count |
 | 0xc | records | each `new (16u) cActorLight`, filled by `loadData(in, pObj)` (inlined) and added to `rTable::mArray` |
 
-A record, `cActorLight`, as DWARF lays it out in memory: `mStageNo` (`s32`, 0x8), `mName` (`MtString`, 0x10), `mColor` (`MtVector3`, 0x20), `mBalance` (`f32`, 0x30), `mShadowAtten` (`MtFloat2`, 0x34), `mPos` (`MtVector3`, 0x40), `mStart` and `mEnd` (`f32`, 0x50 and 0x54). The per-record read is inlined into `loadData`, so its field order on disk is the inlined copy's.
+A record, `cActorLight`, as [DWARF](../../glossary.md#dwarf) lays it out in memory: `mStageNo` (`s32`, 0x8), `mName` (`MtString`, 0x10), `mColor` (`MtVector3`, 0x20), `mBalance` (`f32`, 0x30), `mShadowAtten` (`MtFloat2`, 0x34), `mPos` (`MtVector3`, 0x40), `mStart` and `mEnd` (`f32`, 0x50 and 0x54). The per-record read is inlined into `loadData`, so its field order on disk is the inlined copy's.
 
 `rActorLight::save` (0x1ac6700, recorded) writes the same layout through an `MtDataWriter` and the inlined `saveData`, starting with `cActorLight::DATA_VERSION` as a `u16`.
 
@@ -97,7 +97,7 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 2 entries in ARCC tables |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 2 entries in [ARCC](../../glossary.md#arcc) tables |
 
 ## Sample files
 

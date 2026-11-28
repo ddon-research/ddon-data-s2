@@ -4,7 +4,7 @@ status: reconstructed
 
 # rSituationMsgCtrl
 
-When an NPC's or pawn's message groups apply: per group serial, the quest that starts the window and the quest that ends it, each with a flag for whether its start or its end counts; one file per NPC and per pawn talk set *([inferred](../../glossary.md#inferred) from the members and the folders)*.
+When an NPC's or [pawn](../../glossary.md#pawn)'s message groups apply: per group serial, the [quest](../../glossary.md#quest) that starts the window and the quest that ends it, each with a flag for whether its start or its end counts; one file per NPC and per pawn talk set *([inferred](../../glossary.md#inferred) from the members and the folders)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ When an NPC's or pawn's message groups apply: per group serial, the quest that s
 | Extension | `.smc` |
 | Version | 2: `u32` at 0x4 after the magic `SMC\0` (0x434d53); 2 in 64 of 64 sampled files |
 | [DTI](../../glossary.md#dti) id | `0x11349ea6` |
-| Base chain | `rSituationMsgCtrl : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rSituationMsgCtrl : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rSituationMsgCtrl.h` |
 
@@ -34,7 +34,7 @@ When an NPC's or pawn's message groups apply: per group serial, the quest that s
 
 ## Sample values
 
-`nativePC/rom/clankyoten/ui/00_message/pawn/clan/ppm001.smc` (264 bytes): 18 records in the extractor's `SituationMsgCtrl` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+`nativePC/rom/clankyoten/ui/00_message/pawn/clan/ppm001.smc` (264 bytes): 18 records in the extractor's `SituationMsgCtrl` list, the first 5 shown. Decoded by [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON export: the [harness](../../glossary.md#harness)'s field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
 
 | `EndQuestId` | `GroupSerial` | `IsEndQuestIdStart` | `IsStartQuestIdStart` | `StartQuestId` |
 | --- | --- | --- | --- | --- |

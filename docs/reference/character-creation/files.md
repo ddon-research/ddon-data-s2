@@ -1,6 +1,6 @@
 # Character creation files
 
-Every loose file of the editor's resource classes in the client's raw tree (`nativePC/rom/`, build 02030004), by path pattern (digits folded to `N`), and the palettes' common head read through its DWARF layout ([Character creation](../../explanation/features/character-creation.md)).
+Every loose file of the editor's resource classes in the client's raw tree (`nativePC/rom/`, build 02030004), by path pattern (digits folded to `N`), and the palettes' common head read through its [DWARF](../glossary.md#dwarf) layout ([Character creation](../../explanation/features/character-creation.md)).
 
 Generated from the client's files; do not edit by hand.
 

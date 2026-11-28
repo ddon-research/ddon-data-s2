@@ -2,7 +2,7 @@
 
 Every loose file of the event and scenario classes in the client's raw tree (`nativePC/rom/`, build 02030004), by path pattern: digits are folded to `N`, one `N` per digit. Each archive entry has such a loose twin, so the counts are the files the archives hold ([Events, cutscenes and the scenario](../../explanation/features/events.md)).
 
-The stages' own schedulers (every `stage/` pattern of rScheduler) are the world's, described in [Weather and time](../../explanation/features/weather.md); the event schedulers are the `event/` patterns (538 files) and the two under `menu/event/`.
+The [stages](../glossary.md#stage)' own schedulers (every `stage/` pattern of rScheduler) are the world's, described in [Weather and time](../../explanation/features/weather.md); the event schedulers are the `event/` patterns (538 files) and the two under `menu/event/`.
 
 Generated from the client's files; do not edit by hand.
 
@@ -79,7 +79,7 @@ Generated from the client's files; do not edit by hand.
 
 ## The event list
 
-`base/event/event_list.evp` (rEventParam), through ddon-extractor's JSON:
+`base/event/event_list.evp` (rEventParam), through [ddon-extractor](../glossary.md#ddon-extractor)'s JSON:
 
 | Measure | Count |
 | --- | --- |

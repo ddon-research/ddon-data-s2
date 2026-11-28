@@ -13,7 +13,7 @@ Weight classes for the knock-back vectors of damage reactions: per class, a weig
 | Extension | `.dvw` |
 | Version | `u32` at 0x0 = 1 (`getDataVersion()`, `cDmVecWeightParam::DATA_VERSION`) |
 | [DTI](../../glossary.md#dti) id | `0x1668faf1` |
-| Base chain | `rDmVecWeightParam : rTbl2<cDmVecWeightParam> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rDmVecWeightParam : rTbl2<cDmVecWeightParam> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rDmVecWeightParam.h` |
 
@@ -21,11 +21,11 @@ Weight classes for the knock-back vectors of damage reactions: per class, a weig
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in the format census |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 1 archive entry with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1 of 1 file (all-roots run t649) |
-| Save | own 0; derived 1 of 1 round trip |
+| Save | own 0; derived 1 of 1 [round trip](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -42,7 +42,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/game_common/etc/dmWeightParam.dvw` (68 bytes): 3 records of `cDmVecWeightParam` (32 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/game_common/etc/dmWeightParam.dvw` (68 bytes): 3 records of `cDmVecWeightParam` (32 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mWeight` | `mWeightAdjSpeedXZ` | `mWeightAdjSpeedY` | `mWeightAdjAccXZ` | `mWeightAdjAccY` |
 | --- | --- | --- | --- | --- |
@@ -113,11 +113,11 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1 entry in ARCC tables |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1 entry in [ARCC](../../glossary.md#arcc) tables |
 
 ## Algorithms
 
-The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
 
 ## Sample files
 

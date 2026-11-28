@@ -4,7 +4,7 @@ status: reconstructed
 
 # rStageJoint
 
-How a large field stage is split into a grid of areas and which parts each area joins: a grid parameter (start, cell size, cell counts and an area index per cell), a list of part records and a record kept for the whole stage *([inferred](../../glossary.md#inferred) from the members of `rStageJoint::Param`, `Info` and `mPersistentInfo`)*. Only 8 field stages have one.
+How a large field [stage](../../glossary.md#stage) is split into a grid of areas and which parts each area joins: a grid parameter (start, cell size, cell counts and an area index per cell), a list of part records and a record kept for the whole stage *([inferred](../../glossary.md#inferred) from the members of `rStageJoint::Param`, `Info` and `mPersistentInfo`)*. Only 8 field stages have one.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ How a large field stage is split into a grid of areas and which parts each area 
 | Extension | `.sja` |
 | Version | `DATA_VERSION` 19 (at 0x4, after the magic `sja\0`) |
 | [DTI](../../glossary.md#dti) id | `0x5d25e20a` |
-| Base chain | `rStageJoint : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rStageJoint : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rStageJoint.h` |
 
@@ -25,7 +25,7 @@ How a large field stage is split into a grid of areas and which parts each area 
 | Files | 8 loose files; 8 archive entries |
 | [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent |
 | Load | 8 of 8 files |
-| Save | 8 of 8 round-trip through a derived save |
+| Save | 8 of 8 [round-trip](../../glossary.md#round-trip) through a derived save |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -41,7 +41,7 @@ The game cannot write these files: the class inherits `cResource::save`.
 
 ## Sample values
 
-`nativePC/rom/stage/st0100/st0100/scr/st0100/etc/st0100.sja` (11,960 bytes): 24 records in the extractor's `ArrayInfo` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+`nativePC/rom/stage/st0100/st0100/scr/st0100/etc/st0100.sja` (11,960 bytes): 24 records in the extractor's `ArrayInfo` list, the first 5 shown. Decoded by [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON export: the [harness](../../glossary.md#harness)'s field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
 
 | Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
 | --- | --- | --- | --- | --- | --- |

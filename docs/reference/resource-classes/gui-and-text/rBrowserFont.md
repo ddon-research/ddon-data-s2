@@ -13,7 +13,7 @@ A font for the launcher's built-in browser: a fixed header and one block of font
 | Extension | `.bft` |
 | Version | 0x20140000 (`DATA_VERSION`, 538,181,632): `u32` at 0x0; the same in 2 of 2 files |
 | [DTI](../../glossary.md#dti) id | `0x42c59a8c` |
-| Base chain | `rBrowserFont : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rBrowserFont : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rBrowserFont.h` |
 
@@ -30,7 +30,7 @@ A font for the launcher's built-in browser: a fixed header and one block of font
 
 ## Inner workings
 
-`rBrowserFont::load` (0x648d90) clears the resource, reads the version word (anything but 0x20140000 returns false), then `mFontSize` (`u32`, 2,097,152 in both files), allocates that many bytes (16-byte aligned) as `mpFontData` and reads the block into it. `rBrowserFont::save` (0x648e60) only returns true, so the round trip uses the reconstruction's derived save.
+`rBrowserFont::load` (0x648d90) clears the resource, reads the version word (anything but 0x20140000 returns false), then `mFontSize` (`u32`, 2,097,152 in both files), allocates that many bytes (16-byte aligned) as `mpFontData` and reads the block into it. `rBrowserFont::save` (0x648e60) only returns true, so the [round trip](../../glossary.md#round-trip) uses the reconstruction's derived save.
 
 ## Data model
 
@@ -81,7 +81,7 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | inner: archive entries, 2 loaded by the harness |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | inner: archive entries, 2 loaded by the [harness](../../glossary.md#harness) |
 
 ## Sample files
 

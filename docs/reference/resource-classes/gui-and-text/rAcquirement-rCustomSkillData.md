@@ -13,7 +13,7 @@ One job's custom skills: per skill its id, name message index, icon and a list o
 | Extension | `.csd` |
 | Version | 1: `u32` at 0x0, compared with `getDataVersion()` by `rTbl2<T>::loadRoot`; 1 in 10 of 10 files |
 | [DTI](../../glossary.md#dti) id | `0x4ee7b155` |
-| Base chain | `rAcquirement::rCustomSkillData : rTbl2<rAcquirement::cCustomSkillData> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rAcquirement::rCustomSkillData : rTbl2<rAcquirement::cCustomSkillData> : rTbl2Base : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rAcquirement.h` |
 
@@ -30,11 +30,11 @@ One job's custom skills: per skill its id, name message index, icon and a list o
 
 ## Inner workings
 
-A default [rTbl2](../../formats/rtbl2.md) table: version, record count (14 in 8 of 10 files), then the records. `loadData` (0x63deb0) reads each `cCustomSkillData`: `mId`, `mMsgNameIndex`, `mIconId` (`u16`, 0x8 to 0xc), then `mLvArray` (0x10) with `readMtArray`, a count and that many `cSkillLevelData` (`mMsgExpIndex` and `mNeedLv`, `u16`; `mNeedJp`, `u32`). The class has no `save`; the round trip uses the reconstruction's derived save.
+A default [rTbl2](../../formats/rtbl2.md) table: version, record count (14 in 8 of 10 files), then the records. `loadData` (0x63deb0) reads each `cCustomSkillData`: `mId`, `mMsgNameIndex`, `mIconId` (`u16`, 0x8 to 0xc), then `mLvArray` (0x10) with `readMtArray`, a count and that many `cSkillLevelData` (`mMsgExpIndex` and `mNeedLv`, `u16`; `mNeedJp`, `u32`). The class has no `save`; the [round trip](../../glossary.md#round-trip) uses the reconstruction's derived save.
 
 ## Sample values
 
-`nativePC/rom/skill/custom_skill_data_01/ui/00_param/skill_ability/costom_skill_data_01.csd` (1,268 bytes): 14 records of `rAcquirement::cCustomSkillData` (48 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/skill/custom_skill_data_01/ui/00_param/skill_ability/costom_skill_data_01.csd` (1,268 bytes): 14 records of `rAcquirement::cCustomSkillData` (48 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mId` | `mMsgNameIndex` | `mIconId` | `mLvArray` † |
 | --- | --- | --- | --- |
@@ -44,11 +44,11 @@ A default [rTbl2](../../formats/rtbl2.md) table: version, record count (14 in 8 
 | 3 | 3 | 20 | [10 entries] |
 | 7 | 4 | 20 | [10 entries] |
 
-† ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 42 values compared.
+† [ddon-extractor](../../glossary.md#ddon-extractor)'s value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 42 values compared.
 
 ## Data model
 
-Each file lists one job's custom skills (the job number is in the file name, `costom_skill_data_01.csd` for job 1, the Fighter in `job_name.gmd`). Each record names its skill by a message index into `ui/gui_cmn/ui/00_message/skill/custom_skill_name_<job>.gmd`, and its levels in `mLvArray`, each with its own description. For job 1, message 0 is "Blink Strike". DWARF has no layout record of `rAcquirement::rCustomSkillData`, so this section is written by hand from the member reads of `loadData`.
+Each file lists one job's custom skills (the job number is in the file name, `costom_skill_data_01.csd` for job 1, the Fighter in `job_name.gmd`). Each record names its skill by a message index into `ui/gui_cmn/ui/00_message/skill/custom_skill_name_<job>.gmd`, and its levels in `mLvArray`, each with its own description. For job 1, message 0 is "Blink Strike". [DWARF](../../glossary.md#dwarf) has no layout record of `rAcquirement::rCustomSkillData`, so this section is written by hand from the member reads of `loadData`.
 
 | Field | Type | Meaning |
 | --- | --- | --- |
@@ -71,7 +71,7 @@ Part of the [rAcquirement](rAcquirement.md) namespace.
 
 ## Algorithms
 
-The rTbl2 family ([rTbl2](../../formats/rtbl2.md)).
+The [rTbl2](../../glossary.md#rtbl2) family ([rTbl2](../../formats/rtbl2.md)).
 
 ## Sample files
 

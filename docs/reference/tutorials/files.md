@@ -26,7 +26,7 @@ Generated from the client's files; do not edit by hand.
 | Page files `.tdm` that match a node | 174 of 174 |
 | Pages | 380: 43 files of 1 page, 82 of 2, 32 of 3, 11 of 4, 4 of 5, 1 of 6, 1 of 7 |
 | Different images | 243 |
-| Different opening quests | 74 |
+| Different opening [quests](../glossary.md#quest) | 74 |
 
 By category (`mCategory`; the names are the extractor's, from the category message package):
 
@@ -38,7 +38,7 @@ By category (`mCategory`; the names are the extractor's, from the category messa
 | 3 | About Quests | 13 |
 | 4 | Establishments and Locations | 30 |
 | 5 | Menu Functions | 12 |
-| 6 | Pawns | 9 |
+| 6 | [Pawns](../glossary.md#pawn) | 9 |
 | 7 | Crafting Basics | 5 |
 | 8 | Dungeons | 23 |
 | 9 | Scenarios | 7 |

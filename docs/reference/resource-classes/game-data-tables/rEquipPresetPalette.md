@@ -4,7 +4,7 @@ status: reconstructed
 
 # rEquipPresetPalette
 
-The character editor's palette of equipment presets: each entry is a palette item with a preset tag, an option and an icon, one palette each for the player, the pawn and the salon (`pl_`, `pw_`, `salon_equipPresetPalette.epp`) *([inferred](../../glossary.md#inferred) from the member and file names)*.
+The character editor's palette of equipment presets: each entry is a palette item with a preset tag, an option and an icon, one palette each for the player, the [pawn](../../glossary.md#pawn) and the salon (`pl_`, `pw_`, `salon_equipPresetPalette.epp`) *([inferred](../../glossary.md#inferred) from the member and file names)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ The character editor's palette of equipment presets: each entry is a palette ite
 | Extension | `.epp` |
 | Version | `u32` at 0x0 = 34 (`getDataVersion()`, `cEquipPresetPalette::DATA_VERSION`) |
 | [DTI](../../glossary.md#dti) id | `0x39283cc0` |
-| Base chain | `rEquipPresetPalette : rTbl2<cEquipPresetPalette> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rEquipPresetPalette : rTbl2<cEquipPresetPalette> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rEquipPresetPalette.h` |
 
@@ -21,11 +21,11 @@ The character editor's palette of equipment presets: each entry is a palette ite
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in the format census |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 3 loose files; 3 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 3 of 3 files (all-roots run t649; golden t661 the same) |
-| Save | own 0; derived 3 of 3 round trips |
+| Save | own 0; derived 3 of 3 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -43,7 +43,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/character_edit/obj/pl/pl000000/edit/palette/common/pl_equipPresetPalette.epp` (80 bytes): 3 records of `cEquipPresetPalette` (32 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/character_edit/obj/pl/pl000000/edit/palette/common/pl_equipPresetPalette.epp` (80 bytes): 3 records of `cEquipPresetPalette` (32 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mPresetTagID` | `mPresetOption` | `mIconID` |
 | --- | --- | --- |
@@ -117,11 +117,11 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 3 entries in ARCC tables |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 3 entries in [ARCC](../../glossary.md#arcc) tables |
 
 ## Algorithms
 
-The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
 
 ## Sample files
 

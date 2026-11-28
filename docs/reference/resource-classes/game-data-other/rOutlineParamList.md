@@ -11,9 +11,9 @@ The outline effects drawn around characters: per entry its priority, length and 
 | | |
 | --- | --- |
 | Extension | `.olp` |
-| Version | XFS 15, minor version 1 (`DATA_VERSION = 1`); `u16` at 0x6 is 1 in the one file |
+| Version | [XFS](../../glossary.md#xfs) 15, minor version 1 (`DATA_VERSION = 1`); `u16` at 0x6 is 1 in the one file |
 | [DTI](../../glossary.md#dti) id | `0x069a1911` |
-| Base chain | `rOutlineParamList : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rOutlineParamList : cResource : MtObject` |
 | Category | [Game data (other)](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rOutlineParamList.h` |
 
@@ -90,7 +90,7 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | inner: archive entry, loaded by the harness |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | inner: archive entry, loaded by the [harness](../../glossary.md#harness) |
 
 ## Algorithms
 

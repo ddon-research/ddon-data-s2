@@ -1,13 +1,13 @@
 # cSetInfoOmBoard
 
-A quest board: `om522140` in 28 of its 31 records. *(inferred: the unit names; ddon-extractor's season 2 classes name 522140 `OM_ID_QUEST_BOARD`)*
+A [quest](../../glossary.md#quest) board: `om522140` in 28 of its 31 records. *([inferred](../../glossary.md#inferred): the unit names; [ddon-extractor](../../glossary.md#ddon-extractor)'s [season](../../glossary.md#season) 2 classes name 522140 `OM_ID_QUEST_BOARD`)*
 
 ## At a glance
 
 | | |
 | --- | --- |
-| Base chain | `cSetInfoOmBoard : cSetInfoOm : cSetInfoCoord : cSetInfo : MtObject` |
-| Size | 120 bytes (0x78), the size its DTI records |
+| [Base chain](../../glossary.md#base-chain) | `cSetInfoOmBoard : cSetInfoOm : cSetInfoCoord : cSetInfo : MtObject` |
+| Size | 120 bytes (0x78), the size its [DTI](../../glossary.md#dti) records |
 | Kind id | 8: its index in `nLayout::SetInfoDtiTable`, the `s32` after each record's `mID` |
 | Buffer | slot 4 of `rLayout::SET_INFO_ALLOC`: `rLayout::load` allocates `mSetInfoNeedNums[4]` of them in one buffer |
 | Records | 31 in 26 of the 13,648 `.lot` files; by file type `_p` (31) |
@@ -16,7 +16,7 @@ A quest board: `om522140` in 28 of its 31 records. *(inferred: the unit names; d
 
 ## Fields
 
-Offset, type and size are DWARF's. *Read* is the field's place among this class's own reads in its `load` and the bytes it takes in the file; *Values* count every record over the 13,648 files.
+Offset, type and size are [DWARF](../../glossary.md#dwarf)'s. *Read* is the field's place among this class's own reads in its `load` and the bytes it takes in the file; *Values* count every record over the 13,648 files.
 
 | Offset | Field | Type | Size | Read | Meaning | Values |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -36,5 +36,5 @@ A record is `rLayout::SetInfo`'s `s32 mID` and `s32` kind id 8, then its own rea
 
 - Base: [cSetInfoOm](cSetInfoOm.md)
 - The resource: [rLayout](../../resource-classes/stage-and-map/rLayout.md), and its [data model](../../resource-classes/stage-and-map/rLayout.md#data-model)
-- How a stage uses it: [Stage layouts](../../../explanation/resources/stage-layouts.md)
+- How a [stage](../../glossary.md#stage) uses it: [Stage layouts](../../../explanation/resources/stage-layouts.md)
 - All layout classes: [index](index.md)

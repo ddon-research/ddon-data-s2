@@ -4,7 +4,7 @@ status: reconstructed
 
 # rQuestHistoryData
 
-The quest history list: per quest its id, the image shown and its sort order *([inferred](../../glossary.md#inferred) from the members and the file name `quest_history_001`)*.
+The [quest](../../glossary.md#quest) history list: per quest its id, the image shown and its sort order *([inferred](../../glossary.md#inferred) from the members and the file name `quest_history_001`)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ The quest history list: per quest its id, the image shown and its sort order *([
 | Extension | `.qhd` |
 | Version | 1: `u32` at 0x0, compared with `getDataVersion()` by `rTbl2<T>::loadRoot`; 1 in the one file |
 | [DTI](../../glossary.md#dti) id | `0x3e6000f2` |
-| Base chain | `rQuestHistoryData : rTbl2<cQuestHistoryData> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rQuestHistoryData : rTbl2<cQuestHistoryData> : rTbl2Base : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rQuestHistoryData.h` |
 
@@ -30,11 +30,11 @@ The quest history list: per quest its id, the image shown and its sort order *([
 
 ## Inner workings
 
-A default [rTbl2](../../formats/rtbl2.md) table: version, record count (54), then the records. `loadData` (0x6b66d0) reads each `cQuestHistoryData` with `nDDOIO::readData`: `mQuestId`, `mImageId`, `mSortId`. The class has no `save`; the round trip uses the reconstruction's derived save.
+A default [rTbl2](../../formats/rtbl2.md) table: version, record count (54), then the records. `loadData` (0x6b66d0) reads each `cQuestHistoryData` with `nDDOIO::readData`: `mQuestId`, `mImageId`, `mSortId`. The class has no `save`; the [round trip](../../glossary.md#round-trip) uses the reconstruction's derived save.
 
 ## Sample values
 
-`nativePC/rom/ui/history/history_data_001/ui/00_param/history/quest_history_001.qhd` (440 bytes): 54 records of `cQuestHistoryData` (16 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/ui/history/history_data_001/ui/00_param/history/quest_history_001.qhd` (440 bytes): 54 records of `cQuestHistoryData` (16 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mQuestId` | `mImageId` | `mSortId` |
 | --- | --- | --- |
@@ -44,7 +44,7 @@ A default [rTbl2](../../formats/rtbl2.md) table: version, record count (54), the
 | 3 | 4 | 3 |
 | 4 | 5 | 4 |
 
-ddon-extractor's JSON agrees on all 162 values compared.
+[ddon-extractor](../../glossary.md#ddon-extractor)'s JSON agrees on all 162 values compared.
 
 ## Data model
 

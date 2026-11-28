@@ -1,9 +1,9 @@
 # NPC names
 
 !!! note "Where the text comes from"
-    *Name (JP)* is the game's own Japanese text, read from the message files of an unpatched client (build 02030010 for the common lists, build 01010004 for the NPC and quest names). *Name (EN)* is the text the documented client, build 02030004, carries in the same message file under the same key: a translation patch wrote it there (the community's riftcrystal DDON-Translation data, which has no licence file), so it is that client's text as it stands, not the game's. How the names resolve: [Names](index.md).
+    *Name (JP)* is the game's own Japanese text, read from the message files of an unpatched client (build 02030010 for the common lists, build 01010004 for the NPC and [quest](../glossary.md#quest) names). *Name (EN)* is the text the documented client, build 02030004, carries in the same message file under the same key: a translation patch wrote it there (the community's riftcrystal DDON-Translation data, which has no licence file), so it is that client's text as it stands, not the game's. How the names resolve: [Names](index.md).
 
-Every NPC of the ledger (`npc/npc_common/etc/npc/npc.nll`, rNpcLedgerList): `mNameId` is the index of the name in `npc/npc_common/ui/00_message/npc/npc_name.gmd`, `mClassNameId` of the title in `npc_class_name.gmd`, `mJobId` the vocation (`job_name.gmd`) ([NPC numbers](../npcs/numbers.md)). The Japanese names come from build 01010004 (season 1), so the NPCs season 2 added have none here. 704 ids; 700 with a name, 519 with the Japanese.
+Every NPC of the ledger (`npc/npc_common/etc/npc/npc.nll`, rNpcLedgerList): `mNameId` is the index of the name in `npc/npc_common/ui/00_message/npc/npc_name.gmd`, `mClassNameId` of the title in `npc_class_name.gmd`, `mJobId` the vocation (`job_name.gmd`) ([NPC numbers](../npcs/numbers.md)). The Japanese names come from build 01010004 ([season](../glossary.md#season) 1), so the NPCs season 2 added have none here. 704 ids; 700 with a name, 519 with the Japanese.
 
 | NPC number | Key | Name (EN) | Name (JP) | Title (EN) | Title (JP) | Job |
 | --- | --- | --- | --- | --- | --- | --- |

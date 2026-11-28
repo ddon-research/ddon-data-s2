@@ -4,7 +4,7 @@ status: reconstructed
 
 # rFurnitureGroup
 
-The groups of furniture in the player's room: each group has an id, the camera used to show it, the index of its name in a GMD message file, and a sort number *([inferred](../../glossary.md#inferred) from the member and file names)*. One file, `MyRoom/param/furniture_group.fng`.
+The groups of furniture in the player's room: each group has an id, the camera used to show it, the index of its name in a [GMD](../../glossary.md#gmd) message file, and a sort number *([inferred](../../glossary.md#inferred) from the member and file names)*. One file, `MyRoom/param/furniture_group.fng`.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ The groups of furniture in the player's room: each group has an id, the camera u
 | Extension | `.fng` |
 | Version | `u32` at 0x0 = 1 (`getDataVersion()`, `cFurnitureGroup::DATA_VERSION`) |
 | [DTI](../../glossary.md#dti) id | `0x7f65a700` |
-| Base chain | `rFurnitureGroup : rTbl2<cFurnitureGroup> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rFurnitureGroup : rTbl2<cFurnitureGroup> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rFurnitureItem.h` (shared with [rFurnitureItem](rFurnitureItem.md)) |
 
@@ -21,11 +21,11 @@ The groups of furniture in the player's room: each group has an id, the camera u
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in the format census |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1 of 1 file (all-roots run t649) |
-| Save | own 0; derived 1 of 1 round trip |
+| Save | own 0; derived 1 of 1 [round trip](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -43,7 +43,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/MyRoom/param/furniture_group.fng` (125 bytes): 9 records of `cFurnitureGroup` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/MyRoom/param/furniture_group.fng` (125 bytes): 9 records of `cFurnitureGroup` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mID` | `mCameraNo` | `mGmdIdx` | `mSortNo` |
 | --- | --- | --- | --- |
@@ -53,7 +53,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 | 4 | 123 | 3 | 40 |
 | 7 | 124 | 4 | 50 |
 
-ddon-extractor's JSON agrees on all 36 values compared.
+[ddon-extractor](../../glossary.md#ddon-extractor)'s JSON agrees on all 36 values compared.
 
 ## Data model
 
@@ -120,11 +120,11 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1 entry in an ARCC table |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1 entry in an [ARCC](../../glossary.md#arcc) table |
 
 ## Algorithms
 
-The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
 
 ## Sample files
 

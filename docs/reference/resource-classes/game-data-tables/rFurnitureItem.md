@@ -13,7 +13,7 @@ Which item is which piece of furniture: each record maps an item id to a layout 
 | Extension | `.fni` |
 | Version | `u32` at 0x0 = 1 (`getDataVersion()`, `cFurnitureItem::DATA_VERSION`) |
 | [DTI](../../glossary.md#dti) id | `0x027bc061` |
-| Base chain | `rFurnitureItem : rTbl2<cFurnitureItem> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rFurnitureItem : rTbl2<cFurnitureItem> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rFurnitureItem.h` (shared with [rFurnitureGroup](rFurnitureGroup.md) and [rFurnitureLayout](rFurnitureLayout.md)) |
 
@@ -21,11 +21,11 @@ Which item is which piece of furniture: each record maps an item id to a layout 
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in the format census |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1 of 1 file (all-roots run t649) |
-| Save | own 0; derived 1 of 1 round trip |
+| Save | own 0; derived 1 of 1 [round trip](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -42,7 +42,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/MyRoom/param/furniture_item.fni` (1,088 bytes): 90 records of `cFurnitureItem` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/MyRoom/param/furniture_item.fni` (1,088 bytes): 90 records of `cFurnitureItem` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mItemId` | `mLayoutId` | `mOmId` |
 | --- | --- | --- |
@@ -52,7 +52,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 | 13227 | 4 | 502933 |
 | 13228 | 5 | 502934 |
 
-ddon-extractor's JSON agrees on all 270 values compared. `mOmId` holds the same ids as [rFurnitureData](rFurnitureData.md)'s `mOmId` in `st0211.fnd` *(inferred from the equal values)*.
+[ddon-extractor](../../glossary.md#ddon-extractor)'s JSON agrees on all 270 values compared. `mOmId` holds the same ids as [rFurnitureData](rFurnitureData.md)'s `mOmId` in `st0211.fnd` *(inferred from the equal values)*.
 
 ## Data model
 
@@ -117,13 +117,13 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1 entry in an ARCC table |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1 entry in an [ARCC](../../glossary.md#arcc) table |
 
 `mLayoutId` and `mOmId` name the ids of [rFurnitureLayout](rFurnitureLayout.md) and [rFurnitureData](rFurnitureData.md) by their names only; no edge in the graph links them.
 
 ## Algorithms
 
-The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
 
 ## Sample files
 

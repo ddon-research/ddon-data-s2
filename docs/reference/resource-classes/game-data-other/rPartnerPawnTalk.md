@@ -4,7 +4,7 @@ status: reconstructed
 
 # rPartnerPawnTalk
 
-What a partner pawn says in the player's room: lists of talks, each entry a talk number and a type *([inferred](../../glossary.md#inferred) from the members and the file `MyRoom/etc/npc/PartnerPawnTalk.ppt`)*.
+What a partner [pawn](../../glossary.md#pawn) says in the player's room: lists of talks, each entry a talk number and a type *([inferred](../../glossary.md#inferred) from the members and the file `MyRoom/etc/npc/PartnerPawnTalk.ppt`)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ What a partner pawn says in the player's room: lists of talks, each entry a talk
 | Extension | `.ppt` |
 | Version | 1 (`DATA_VERSION`): `u32` at 0x4 after the magic `ppt\0` (0x747070); 1 in the one file |
 | [DTI](../../glossary.md#dti) id | `0x1484a7fb` |
-| Base chain | `rPartnerPawnTalk : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rPartnerPawnTalk : cResource : MtObject` |
 | Category | [Game data (other)](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rPartnerPawnTalk.h` |
 
@@ -36,7 +36,7 @@ What a partner pawn says in the player's room: lists of talks, each entry a talk
 
 ## Sample values
 
-`nativePC/rom/MyRoom/etc/npc/PartnerPawnTalk.ppt` (676 bytes): 6 records in the extractor's `PartnerPawnTalk` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+`nativePC/rom/MyRoom/etc/npc/PartnerPawnTalk.ppt` (676 bytes): 6 records in the extractor's `PartnerPawnTalk` list, the first 5 shown. Decoded by [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON export: the [harness](../../glossary.md#harness)'s field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
 
 | `TalkList` |
 | --- |
@@ -133,7 +133,7 @@ No function outside these classes' own methods names them.
 
 ## Layout differences
 
-The declared block size counts the PC's `InfoBinary`, which holds a 32-bit pointer; the PS4's is wider. The host rewrites the size at staging with `pc32` ([PS4 and PC layouts](../../../explanation/resources/ps4-and-pc.md)) *(inferred from the census's verdict, 32-bit declared sizes)*.
+The declared block size counts the PC's `InfoBinary`, which holds a 32-bit pointer; the PS4's is wider. The host rewrites the size at staging with `pc32` ([PS4 and PC layouts](../../../explanation/resources/ps4-and-pc.md)) *(inferred from the [census](../../glossary.md#census)'s verdict, 32-bit declared sizes)*.
 
 ## Sample files
 

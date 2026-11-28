@@ -13,7 +13,7 @@ A 3D model: joints with their local and inverse matrices, parts, primitives, bou
 | Extension | `.mod` |
 | Version | `DATA_VERSION` 210, 0xd2 (`u16` at 0x4, after the magic 0x444f4d, `MOD\0`) |
 | [DTI](../../glossary.md#dti) id | `0x58a15856` |
-| Base chain | `rModel : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rModel : cResource : MtObject` |
 | Category | [Model and mesh](index.md) |
 | Header | `recompilation/src/XFramework/rModel.h` |
 
@@ -25,7 +25,7 @@ A 3D model: joints with their local and inverse matrices, parts, primitives, bou
 | Files | 14,048 loose files; 14,048 archive entries |
 | [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 14,048 of 14,048 files, after translation |
-| Save | 14,048 of 14,048 round-trip through a derived save |
+| Save | 14,048 of 14,048 [round-trip](../../glossary.md#round-trip) through a derived save |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -37,13 +37,13 @@ A 3D model: joints with their local and inverse matrices, parts, primitives, bou
 3. The bounding box sets the quantization scale and offset of the vertex positions.
 4. When there are joints: a skip to the joint section, then `mJointInfo`, `mLmat`, `mImat` and `mJointTable`; then the parts, primitives, material names and the vertex and index buffers.
 
-`rModel::loadEnd` calls `initMaterial` (0x11d8470), which creates the [rMaterial](../texture-and-material/rMaterial.md) of the same path. A `PRIMITIVE_INFO` packs its draw mode, vertex count, parts, material and LOD numbers, flags, stride and topology into bit fields, with the vertex and index offsets beside them. `rModel::save` (0x11d8590) returns false without writing, so the census round-trips the files through a derived save.
+`rModel::loadEnd` calls `initMaterial` (0x11d8470), which creates the [rMaterial](../texture-and-material/rMaterial.md) of the same path. A `PRIMITIVE_INFO` packs its draw mode, vertex count, parts, material and LOD numbers, flags, stride and topology into bit fields, with the vertex and index offsets beside them. `rModel::save` (0x11d8590) returns false without writing, so the [census](../../glossary.md#census) round-trips the files through a derived save.
 
 ## Algorithms
 
 | Algorithm | Kind | Where |
 | --- | --- | --- |
-| The `.mod` layout: magic `MOD\0`, version 0xd2, then joints, primitives, vertex and index buffers | MT's own | `rModel::load` |
+| The `.mod` layout: magic `MOD\0`, version 0xd2, then joints, primitives, vertex and index buffers | [MT](../../glossary.md#mt)'s own | `rModel::load` |
 
 ## Data model
 

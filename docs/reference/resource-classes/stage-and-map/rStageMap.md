@@ -4,7 +4,7 @@ status: reconstructed
 
 # rStageMap
 
-The map screen's description of each stage: its number, how many map parts it has, a vertical offset, flags and a list of per-part parameters *([inferred](../../glossary.md#inferred) from the members of `cStageMap` it reads)*. One table, `ui/gui_cmn/param/stage_map.smp`.
+The map screen's description of each [stage](../../glossary.md#stage): its number, how many map parts it has, a vertical offset, flags and a list of per-part parameters *([inferred](../../glossary.md#inferred) from the members of `cStageMap` it reads)*. One table, `ui/gui_cmn/param/stage_map.smp`.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ The map screen's description of each stage: its number, how many map parts it ha
 | Extension | `.smp` |
 | Version | 1 (`u32` at 0x0, compared by `rTbl2<T>::loadRoot` with `getDataVersion()`) |
 | [DTI](../../glossary.md#dti) id | `0x34ce45c5` |
-| Base chain | `rStageMap : rTbl2<cStageMap> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rStageMap : rTbl2<cStageMap> : rTbl2Base : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rStageMap.h` |
 
@@ -25,7 +25,7 @@ The map screen's description of each stage: its number, how many map parts it ha
 | Files | 1 loose file; 1 archive entry |
 | [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent |
 | Load | 1 of 1 file |
-| Save | 1 of 1 round-trips through a derived save |
+| Save | 1 of 1 [round-trips](../../glossary.md#round-trip) through a derived save |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -41,7 +41,7 @@ The game cannot write the table; the derived save inverts the load.
 
 ## Sample values
 
-`nativePC/rom/ui/gui_cmn/param/stage_map.smp` (17,313 bytes): 181 records of `cStageMap` (56 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/ui/gui_cmn/param/stage_map.smp` (17,313 bytes): 181 records of `cStageMap` (56 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mStageNo` | `mPartsNum` | `mOffsetY` | `mStageFlag` | `mParamList` † |
 | --- | --- | --- | --- | --- |
@@ -51,11 +51,11 @@ The game cannot write the table; the derived save inverts the load.
 | 202 | 1 | 0 | 1408 | [1 entries] |
 | 203 | 1 | 0 | 0 | [1 entries] |
 
-† ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 543 values compared.
+† [ddon-extractor](../../glossary.md#ddon-extractor)'s value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 543 values compared.
 
 ## Data model
 
-The stage map tells the map screen how each stage is drawn: 181 stages, each with its parts and how they stack. A stage made of several parts (Lestania has 24) lists each part's area number, map model and the position where it joins the others, so the screen can lay the part maps out as one. The stage flags are the same bits as [rStageInfo](rStageInfo.md)'s, and `rStageMap::isField` and `isPartsStage` test them.
+The stage map tells the map screen how each stage is drawn: 181 stages, each with its parts and how they stack. A stage made of several parts ([Lestania](../../glossary.md#lestania) has 24) lists each part's area number, map model and the position where it joins the others, so the screen can lay the part maps out as one. The stage flags are the same bits as [rStageInfo](rStageInfo.md)'s, and `rStageMap::isField` and `isPartsStage` test them.
 
 <!-- data-model:generated begin -->
 The classes `rStageMap` holds its data in, from the DWARF layout records: 3 types with 9 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.

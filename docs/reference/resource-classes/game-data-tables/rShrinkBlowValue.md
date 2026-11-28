@@ -4,7 +4,7 @@ status: reconstructed
 
 # rShrinkBlowValue
 
-The motion of a character knocked back: per damage type and level, a horizontal speed and acceleration and a vertical speed and gravity *(the purpose is inferred from the member and class names; the class sits in the damage calculation's header, `rCalcDamage.h`)*.
+The motion of a character knocked back: per damage type and level, a horizontal speed and acceleration and a vertical speed and gravity *(the purpose is [inferred](../../glossary.md#inferred) from the member and class names; the class sits in the damage calculation's header, `rCalcDamage.h`)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ The motion of a character knocked back: per damage type and level, a horizontal 
 | Extension | `.sbv` |
 | Version | `u32` at 0x0 = 2 (`getDataVersion()`, `cShrinkBlowValue::DATA_VERSION`) |
 | [DTI](../../glossary.md#dti) id | `0x2979ff46` |
-| Base chain | `rShrinkBlowValue : rTbl2<cShrinkBlowValue> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rShrinkBlowValue : rTbl2<cShrinkBlowValue> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rCalcDamage.h` |
 
@@ -21,16 +21,16 @@ The motion of a character knocked back: per damage type and level, a horizontal 
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in the format census |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1 of 1 files (all-roots run t649) |
-| Save | own 0; derived 1 of 1 round trips |
+| Save | own 0; derived 1 of 1 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cShrinkBlowValue>::load` (0x1a78530), the default `loadCore` (0x1a78640), then `rShrinkBlowValue::loadData` (0x64b3e0) per record, which reads each field with `nDDOIO::readData` at its DWARF width, 24 bytes on disk (`shrinkBlowValue.sbv`: 48 records, 1,160 bytes):
+The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cShrinkBlowValue>::load` (0x1a78530), the default `loadCore` (0x1a78640), then `rShrinkBlowValue::loadData` (0x64b3e0) per record, which reads each field with `nDDOIO::readData` at its [DWARF](../../glossary.md#dwarf) width, 24 bytes on disk (`shrinkBlowValue.sbv`: 48 records, 1,160 bytes):
 
 | Field | Type | Offset in `cShrinkBlowValue` |
 | --- | --- | --- |
@@ -45,7 +45,7 @@ The header holds the other damage tables, among them [rCalcDamageLvAdj](rCalcDam
 
 ## Sample values
 
-`nativePC/rom/game_common/etc/shrinkBlowValue.sbv` (1,160 bytes): 48 records of `cShrinkBlowValue` (32 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/game_common/etc/shrinkBlowValue.sbv` (1,160 bytes): 48 records of `cShrinkBlowValue` (32 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mDamageType` | `mLv` | `mSpeedXZ` | `mAccelerateXZ` | `mSpeedY` | `mGravityY` |
 | --- | --- | --- | --- | --- | --- |
@@ -55,7 +55,7 @@ The header holds the other damage tables, among them [rCalcDamageLvAdj](rCalcDam
 | 1 | 1 | 14.5 | -3.25 | 0 | -3.25 |
 | 1 | 2 | 35.75 | -3.25 | 0 | -3.25 |
 
-ddon-extractor's JSON agrees on all 288 values compared.
+[ddon-extractor](../../glossary.md#ddon-extractor)'s JSON agrees on all 288 values compared.
 
 ## Data model
 
@@ -121,11 +121,11 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1 entry in ARCC tables |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1 entry in [ARCC](../../glossary.md#arcc) tables |
 
 ## Algorithms
 
-The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
 
 ## Sample files
 

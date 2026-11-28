@@ -13,7 +13,7 @@ An index of archives and the resources in them: a list of tags, each with an arc
 | Extension | `.ala` |
 | Version | `DATA_VERSION` 11 (`u32` at 0x0, before `MagicNo`) |
 | [DTI](../../glossary.md#dti) id | `0x04640630` |
-| Base chain | `rArchiveListArray : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rArchiveListArray : cResource : MtObject` |
 | Category | [Archive and container](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rArchiveListArray.h` |
 
@@ -25,7 +25,7 @@ An index of archives and the resources in them: a list of tags, each with an arc
 | Files | 256 loose files; 256 archive entries |
 | [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent |
 | Load | 256 of 256 files, after translation |
-| Save | 256 of 256 round-trip through a derived save |
+| Save | 256 of 256 [round-trip](../../glossary.md#round-trip) through a derived save |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -39,7 +39,7 @@ The game cannot write these files; the derived save is written by hand.
 
 ## Sample values
 
-`nativePC/rom/ala/ala/00.ala` (17,422 bytes): 123 records in the extractor's `Tag` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+`nativePC/rom/ala/ala/00.ala` (17,422 bytes): 123 records in the extractor's `Tag` list, the first 5 shown. Decoded by [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON export: the [harness](../../glossary.md#harness)'s field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
 
 | `ArcPath` | `ArcPathPointer` | `Group` | `NodeArray` | `NodeArrayPointer` | `NodeNum` | `TagId` | `Type` |
 | --- | --- | --- | --- | --- | --- | --- | --- |

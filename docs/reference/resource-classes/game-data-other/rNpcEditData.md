@@ -13,7 +13,7 @@ What an NPC wears and holds: sixteen equipment ids and one item id, one file per
 | Extension | `.ned` |
 | Version | 3: `u32` at 0x4 after the magic `NED\0` (0x44454e); 3 in 64 of 64 sampled files |
 | [DTI](../../glossary.md#dti) id | `0x4a6a1348` |
-| Base chain | `rNpcEditData : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rNpcEditData : cResource : MtObject` |
 | Category | [Game data (other)](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rNpcEditData.h` |
 
@@ -100,7 +100,7 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rScheduler](../event-and-camera/rScheduler.md) | inner: 100 loaded by the harness |
+| loaded or held by | [rScheduler](../event-and-camera/rScheduler.md) | inner: 100 loaded by the [harness](../../glossary.md#harness) |
 | loaded or held by | [rArchive](../archive-and-container/rArchive.md) | inner: archive entries, 585 loaded by the harness |
 | loaded or held by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md) | DTI in files: 53 in 12 of 24 sampled `.ala` |
 | loaded or held by | [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | DTI in files: 291 in `lng_jpn.lrc` |

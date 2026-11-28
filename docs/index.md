@@ -3,7 +3,7 @@
 These pages describe the Dragon's Dogma Online client itself: how the PS4 build 02020005 is put together, which framework owns which concern, how a frame runs, and how the client loads its resource files. They are for reverse engineers and C++ programmers who want to read or reuse the reconstructed client. Start with [About these docs](about.md) for the conventions, then the [architecture overview](explanation/architecture/index.md).
 
 !!! warning "Partial"
-    The reconstruction is not complete. The reconstruction these pages describe, of 2026-11-28, covers the type closure of the 291 resource classes, not the whole executable, and gives a body to 54,974 of its 72,468 method definitions (76%); 16,941 methods with code are stubs. Each page says what its subsystem has and lacks.
+    The reconstruction is not complete. The reconstruction these pages describe, of 2026-11-28, covers the type closure of the 291 resource classes, not the whole executable, and gives a body to 54,974 of its 72,468 method definitions (76%); 16,941 methods with code are [stubs](reference/glossary.md#stub). Each page says what its subsystem has and lacks.
 
 ## Three homes
 
@@ -12,7 +12,7 @@ The project keeps three sets of documents apart:
 | Home | Holds |
 | --- | --- |
 | This repository, `docs/` | the client: its architecture, subsystems, resource formats and classes |
-| The reconstructor's repository, its `docs/` | the tool that reconstructs the client from the ELF's DWARF: its pipeline, oracles, gates and commands |
+| The reconstructor's repository, its `docs/` | the tool that reconstructs the client from the [ELF](reference/glossary.md#elf)'s [DWARF](reference/glossary.md#dwarf): its pipeline, oracles, gates and commands |
 | `recompilation/README.md` in this repository | the exported recompilation project: how to build and run the reconstructed sources |
 
 A page here never documents the reconstructor's internals; it names the evidence a statement rests on (a DWARF source path, a class, a body, a file) and leaves the tool to its own documentation.

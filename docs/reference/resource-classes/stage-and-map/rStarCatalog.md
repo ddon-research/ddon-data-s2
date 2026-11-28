@@ -13,7 +13,7 @@ The star field of the sky: a list of stars, each with a right ascension, a decli
 | Extension | `.stc` |
 | Version | 0 (`u32` at 0x4, after the magic `STAR`) |
 | [DTI](../../glossary.md#dti) id | `0x3e356f93` |
-| Base chain | `rStarCatalog : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rStarCatalog : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/XFramework/rSky.h` |
 
@@ -25,7 +25,7 @@ The star field of the sky: a list of stars, each with a right ascension, a decli
 | Files | 64 loose files; 64 archive entries |
 | [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 64 of 64 files |
-| Save | 64 of 64 round-trip through its own save |
+| Save | 64 of 64 [round-trip](../../glossary.md#round-trip) through its own save |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -99,7 +99,7 @@ A struct of 16 bytes (0x10); no base.
 | Direction | Class | Kind |
 | --- | --- | --- |
 | loaded by | [rWeatherStageInfo](rWeatherStageInfo.md) | member `rWeatherStageInfo::mpStarCatalog` @0x98, loaded in `rWeatherStageInfo::load`; 3 paths in 3 of 24 sampled files |
-| held by | [rArchive](../archive-and-container/rArchive.md) | `title.arc`, `stage/edit/*.arc` and the stage archives |
+| held by | [rArchive](../archive-and-container/rArchive.md) | `title.arc`, `stage/edit/*.arc` and the [stage](../../glossary.md#stage) archives |
 
 ## Sample files
 

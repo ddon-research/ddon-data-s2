@@ -4,7 +4,7 @@ status: reconstructed
 
 # rOccluder
 
-Occlusion quads for a room or field part: four corners each, with active and enable flags, which the renderer uses to skip what they hide *(the framework's class; inferred from the name and the members of `rOccluder::cQuad`)*.
+Occlusion quads for a room or field part: four corners each, with active and enable flags, which the renderer uses to skip what they hide *(the framework's class; [inferred](../../glossary.md#inferred) from the name and the members of `rOccluder::cQuad`)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ Occlusion quads for a room or field part: four corners each, with active and ena
 | Extension | `.occ` |
 | Version | `DATA_VERSION` 3411 (`u16` at 0x4, after a `u32` `HEADER_MAGIC`) |
 | [DTI](../../glossary.md#dti) id | `0x6a5cdd23` |
-| Base chain | `rOccluder : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rOccluder : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/XFramework/rOccluder.h` |
 
@@ -25,7 +25,7 @@ Occlusion quads for a room or field part: four corners each, with active and ena
 | Files | 46 loose files; 46 archive entries |
 | [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 46 of 46 files |
-| Save | 46 of 46 round-trip through its own save |
+| Save | 46 of 46 [round-trip](../../glossary.md#round-trip) through its own save |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -107,7 +107,7 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| held by | [rOccluderEx](rOccluderEx.md) | 46 paths in 17 of 17 sampled files; inner resource (46 on the harness) |
+| held by | [rOccluderEx](rOccluderEx.md) | 46 paths in 17 of 17 sampled files; inner resource (46 on the [harness](../../glossary.md#harness)) |
 | held by | [rStageInfo](rStageInfo.md) | inner resource (46 on the harness) |
 | held by | [rArchive](../archive-and-container/rArchive.md) | entries of the `stage/*.arc` archives |
 

@@ -4,7 +4,7 @@ status: reconstructed
 
 # rNpcMeetingPlace
 
-Where an NPC is met: each record gives an NPC id, a stage and a start-position number *(the purpose is inferred from the member and class names)*.
+Where an NPC is met: each record gives an NPC id, a [stage](../../glossary.md#stage) and a start-position number *(the purpose is [inferred](../../glossary.md#inferred) from the member and class names)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ Where an NPC is met: each record gives an NPC id, a stage and a start-position n
 | Extension | `.nmp` |
 | Version | `u32` at 0x0 = 0 (`getDataVersion()`, `cNpcMeetingPlace::DATA_VERSION`) |
 | [DTI](../../glossary.md#dti) id | `0x52b0ad9a` |
-| Base chain | `rNpcMeetingPlace : rTbl2<cNpcMeetingPlace> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rNpcMeetingPlace : rTbl2<cNpcMeetingPlace> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rNpcMeetingPlace.h` |
 
@@ -21,11 +21,11 @@ Where an NPC is met: each record gives an NPC id, a stage and a start-position n
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in the format census |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1 of 1 files (all-roots run t649) |
-| Save | own 0; derived 1 of 1 round trips |
+| Save | own 0; derived 1 of 1 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -42,7 +42,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/npc/npc_common/etc/npc/NpcMeetingPlace.nmp` (164 bytes): 13 records of `cNpcMeetingPlace` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/npc/npc_common/etc/npc/NpcMeetingPlace.nmp` (164 bytes): 13 records of `cNpcMeetingPlace` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mNpcId` | `mStageNo` | `mStartPosNo` |
 | --- | --- | --- |
@@ -52,7 +52,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 | 1020 | 200 | 54 |
 | 1025 | 200 | 53 |
 
-ddon-extractor's JSON agrees on all 39 values compared.
+[ddon-extractor](../../glossary.md#ddon-extractor)'s JSON agrees on all 39 values compared.
 
 ## Data model
 
@@ -118,11 +118,11 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1 entry in ARCC tables |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1 entry in [ARCC](../../glossary.md#arcc) tables |
 
 ## Algorithms
 
-The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
 
 ## Sample files
 

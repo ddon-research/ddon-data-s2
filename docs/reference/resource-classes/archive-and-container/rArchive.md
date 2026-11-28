@@ -4,7 +4,7 @@ status: reconstructed
 
 # rArchive
 
-MT Framework's archive: a table of entries, each a path, a class (DTI id), a packed and an unpacked size and an offset, followed by the entries' data, each compressed with zlib. The PC client's archives are ciphered with Blowfish. Nearly every other resource reaches the game through an archive: its files hold 292 classes, archives among them. The full byte layout is in [Archive](../../formats/archive.md).
+[MT](../../glossary.md#mt) Framework's archive: a table of entries, each a path, a class (DTI id), a packed and an unpacked size and an offset, followed by the entries' data, each compressed with zlib. The [PC client](../../glossary.md#pc-client)'s archives are ciphered with Blowfish. Nearly every other resource reaches the game through an archive: its files hold 292 classes, archives among them. The full byte layout is in [Archive](../../formats/archive.md).
 
 ## At a glance
 
@@ -13,7 +13,7 @@ MT Framework's archive: a table of entries, each a path, a class (DTI id), a pac
 | Extension | `.arc` |
 | Version | `DATA_VERSION` 7 (`u16` at 0x4, after the magic `ARCC`, `ARC\0` or `ARCS`) |
 | [DTI](../../glossary.md#dti) id | `0x73850d05` |
-| Base chain | `rArchive : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rArchive : cResource : MtObject` |
 | Category | [Archive and container](index.md) |
 | Header | `recompilation/src/XFramework/rArchive.h` |
 
@@ -25,12 +25,12 @@ MT Framework's archive: a table of entries, each a path, a class (DTI id), a pac
 | Files | 18,918 loose files (16,923 `ARCC`, 1,995 `ARCS`); 1,995 archive entries |
 | [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent |
 | Load | 18,918 of 18,918 files |
-| Save | 18,918 of 18,918 round-trip through a derived save |
+| Save | 18,918 of 18,918 [round-trip](../../glossary.md#round-trip) through a derived save |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-`rArchive::load` (0x11c1370, an [approximate body](../../glossary.md#body) that the harness verifies; `shared/rArchive.cpp:67-286`):
+`rArchive::load` (0x11c1370, an [approximate body](../../glossary.md#body) that the [harness](../../glossary.md#harness) verifies; `shared/rArchive.cpp:67-286`):
 
 1. The 8-byte `ARCHIVE_HDR`: `u32` magic, `u16` version (7), `u16` `resource_num`. The load accepts three magics: 0x00435241 (`ARC\0`, plain), 0x43435241 (`ARCC`, ciphered) and 0x53435241 (`ARCS`, a list of resource ids).
 2. `resource_num` `RESOURCE_INFO` records of 0x50 bytes: `char path[64]`, `u32 type` (the DTI id), `u32 datasize` (packed), a `u32` of `orgsize` (29 bits, unpacked) and `quality` (3 bits), and `u32 offset`. An `ARCS` file holds `u64` resource ids instead.
@@ -51,7 +51,7 @@ The key is not in the PS4 executable: the game asks for it through the static ca
 
 ## Sample values
 
-`nativePC/rom/Human.arc` (14,276,208 bytes): 365 records in the extractor's `Resource` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+`nativePC/rom/Human.arc` (14,276,208 bytes): 365 records in the extractor's `Resource` list, the first 5 shown. Decoded by [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
 
 | Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
 | --- | --- | --- | --- | --- | --- |
@@ -68,7 +68,7 @@ The first 8 of 11 members.
 
 ## Data model
 
-An archive is how the game packs resources: a header, a table of entries (path, class, packed and unpacked size, quality, offset), and the entries' data, each a zlib stream. 16,923 of the 18,918 archives are `ARCC`, the table and data Blowfish-ciphered, read through `CipherStream`; the other 1,995 are `ARCS`, lists of resource ids. Loading an archive creates each entry's resource by its class and path and feeds it the inflated bytes, so one archive brings a whole set (a stage, an enemy, a piece of equipment) at once. [Archives](../../../explanation/resources/archives.md) explains how the archive lists find them.
+An archive is how the game packs resources: a header, a table of entries (path, class, packed and unpacked size, quality, offset), and the entries' data, each a zlib stream. 16,923 of the 18,918 archives are `ARCC`, the table and data Blowfish-ciphered, read through `CipherStream`; the other 1,995 are `ARCS`, lists of resource ids. Loading an archive creates each entry's resource by its class and path and feeds it the inflated bytes, so one archive brings a whole set (a [stage](../../glossary.md#stage), an enemy, a piece of equipment) at once. [Archives](../../../explanation/resources/archives.md) explains how the archive lists find them.
 
 <!-- data-model:generated begin -->
 The classes `rArchive` holds its data in, from the DWARF layout records: 6 types with 32 fields, 4 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
@@ -198,7 +198,7 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| holds | every class of the census | the entries of its files: 292 classes, such as [rTexture](../texture-and-material/rTexture.md), [rMaterial](../texture-and-material/rMaterial.md), [rModel](../model-and-mesh/rModel.md), [rLayout](../stage-and-map/rLayout.md), [rCollision](../collision-and-physics/rCollision.md) |
+| holds | every class of the [census](../../glossary.md#census) | the entries of its files: 292 classes, such as [rTexture](../texture-and-material/rTexture.md), [rMaterial](../texture-and-material/rMaterial.md), [rModel](../model-and-mesh/rModel.md), [rLayout](../stage-and-map/rLayout.md), [rCollision](../collision-and-physics/rCollision.md) |
 | holds | [rArchive](rArchive.md) | 1,995 entries are archives themselves |
 | holds | [rArchiveListArray](rArchiveListArray.md) | 256 entries |
 | named by | [rArchiveListArray](rArchiveListArray.md) | 1,527 paths and 159 DTI ids in 12 of 24 sampled files |

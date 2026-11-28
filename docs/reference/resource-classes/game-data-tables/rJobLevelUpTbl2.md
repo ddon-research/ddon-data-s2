@@ -13,7 +13,7 @@ What a job gains per level: each record gives a level and the attack, defence, m
 | Extension | `.jlt2` |
 | Version | `u32` at 0x0 = 1 (`getDataVersion()`, `cIncreaseParam2::DATA_VERSION`) |
 | [DTI](../../glossary.md#dti) id | `0x6f98baa5` |
-| Base chain | `rJobLevelUpTbl2 : rTbl2<cIncreaseParam2> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rJobLevelUpTbl2 : rTbl2<cIncreaseParam2> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rJobLevelUpTbl.h` |
 
@@ -21,11 +21,11 @@ What a job gains per level: each record gives a level and the attack, defence, m
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in the format census |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 9 loose files; 9 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 9 of 9 files (all-roots run t649) |
-| Save | own 0; derived 9 of 9 round trips |
+| Save | own 0; derived 9 of 9 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -44,7 +44,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`. The 
 
 ## Sample values
 
-`nativePC/rom/base/obj/pl/pl000000/param/jobleveluptbl/job01.jlt2` (448 bytes): 22 records of `cIncreaseParam2` (32 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/base/obj/pl/pl000000/param/jobleveluptbl/job01.jlt2` (448 bytes): 22 records of `cIncreaseParam2` (32 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mLv` | `mAtk` | `mDef` | `mMAtk` | `mMDef` |
 | --- | --- | --- | --- | --- |
@@ -54,7 +54,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`. The 
 | 29 | 120 | 110 | 60 | 40 |
 | 39 | 160 | 150 | 80 | 50 |
 
-ddon-extractor's JSON agrees on all 110 values compared.
+[ddon-extractor](../../glossary.md#ddon-extractor)'s JSON agrees on all 110 values compared.
 
 ## Data model
 
@@ -118,12 +118,12 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 9 entries in ARCC tables |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 9 entries in [ARCC](../../glossary.md#arcc) tables |
 | loaded or held by | [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | DTI in files: 9 hits in `lng_jpn.lrc` |
 
 ## Algorithms
 
-The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
 
 ## Sample files
 

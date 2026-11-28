@@ -4,7 +4,7 @@ status: reconstructed
 
 # rRoomWearParam
 
-The clothes worn in the player's room: each record gives an item and a type, then seven equipment-slot values for the male (`_M`) and seven for the female (`_W`) body *(the purpose is inferred from the member and file names, `MyRoom/etc/npc/roomwear`; what the slot codes `AH`, `AB`, `WB`, `AA`, `AL`, `WL` and `AC` stand for is not in DWARF)*.
+The clothes worn in the player's room: each record gives an item and a type, then seven equipment-slot values for the male (`_M`) and seven for the female (`_W`) body *(the purpose is [inferred](../../glossary.md#inferred) from the member and file names, `MyRoom/etc/npc/roomwear`; what the slot codes `AH`, `AB`, `WB`, `AA`, `AL`, `WL` and `AC` stand for is not in [DWARF](../../glossary.md#dwarf))*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ The clothes worn in the player's room: each record gives an item and a type, the
 | Extension | `.rwr` |
 | Version | `u32` at 0x0 = 1 (`getDataVersion()`, `cRoomWearParam::DATA_VERSION`) |
 | [DTI](../../glossary.md#dti) id | `0x376aa0c6` |
-| Base chain | `rRoomWearParam : rTbl2<cRoomWearParam> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rRoomWearParam : rTbl2<cRoomWearParam> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rRoomWearParam.h` |
 
@@ -21,11 +21,11 @@ The clothes worn in the player's room: each record gives an item and a type, the
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in the format census |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1 of 1 files (all-roots run t649; golden t661 the same) |
-| Save | own 0; derived 1 of 1 round trips |
+| Save | own 0; derived 1 of 1 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -43,7 +43,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/MyRoom/etc/npc/roomwear.rwr` (512 bytes): 14 records of `cRoomWearParam` (48 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/MyRoom/etc/npc/roomwear.rwr` (512 bytes): 14 records of `cRoomWearParam` (48 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
 | --- | --- | --- | --- | --- | --- |
@@ -56,11 +56,11 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 | `mAL_M` | 0 | 963 | 446 | 479 | 785 |
 | `mWL_M` | 0 | 0 | 13128 | 1006 | 15524 |
 
-The first 8 of 16 members. ddon-extractor's JSON agrees on all 210 values compared.
+The first 8 of 16 members. [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON agrees on all 210 values compared.
 
 ## Data model
 
-What the player and pawns wear in the room, the bath and bed: 14 [`cRoomWearParam`](../../data-classes/game-data-tables/cRoomWearParam.md) outfits, each a room-wear item ("Arisen's Loungewear (Type 1)", "Servant's Sleepwear (Type 1)") and the equipment it shows on a male and a female body, slot by slot, as item ids. The slot codes are the item list's equipment categories (`AB` body armour, `WB` clothing top, `AL` leg armour, ...). See [My room data](../../../explanation/resources/my-room-data.md).
+What the player and [pawns](../../glossary.md#pawn) wear in the room, the bath and bed: 14 [`cRoomWearParam`](../../data-classes/game-data-tables/cRoomWearParam.md) outfits, each a room-wear item ("Arisen's Loungewear (Type 1)", "Servant's Sleepwear (Type 1)") and the equipment it shows on a male and a female body, slot by slot, as item ids. The slot codes are the item list's equipment categories (`AB` body armour, `WB` clothing top, `AL` leg armour, ...). See [My room data](../../../explanation/resources/my-room-data.md).
 
 <!-- data-model:generated begin -->
 The classes `rRoomWearParam` holds its data in, from the DWARF layout records: 2 types with 16 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
@@ -120,11 +120,11 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1 entry in ARCC tables |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1 entry in [ARCC](../../glossary.md#arcc) tables |
 
 ## Algorithms
 
-The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
 
 ## Sample files
 

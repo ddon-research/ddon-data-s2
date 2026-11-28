@@ -13,7 +13,7 @@ The player's jump parameters: each record gives the vertical and forward speed, 
 | Extension | `.jmp` |
 | Version | `u32` at 0x0 = 3 (`getDataVersion()`, `cJumpParam::DATA_VERSION`) |
 | [DTI](../../glossary.md#dti) id | `0x00d156c3` |
-| Base chain | `rJumpParamTbl : rTbl2<cJumpParam> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rJumpParamTbl : rTbl2<cJumpParam> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rJumpParamTbl.h` |
 
@@ -21,11 +21,11 @@ The player's jump parameters: each record gives the vertical and forward speed, 
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in the format census |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 14 loose files; 14 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 14 of 14 files (all-roots run t649; golden t661 the same) |
-| Save | own 0; derived 14 of 14 round trips |
+| Save | own 0; derived 14 of 14 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -45,7 +45,7 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cJumpParam>::load` (0x1a97b70
 
 ## Sample values
 
-`nativePC/rom/Human/obj/pl/pl000000/param/jump/commonjmpparam.jmp` (1,008 bytes): 40 records of `cJumpParam` (48 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/Human/obj/pl/pl000000/param/jump/commonjmpparam.jmp` (1,008 bytes): 40 records of `cJumpParam` (48 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mSpeedY` | `mSpeedZ` | `mGravity` | `mDampingZ` | `mAddMoveSpeedXZ` | `mIsAwakening` | `mAwakeJumpAdd` |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -55,7 +55,7 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cJumpParam>::load` (0x1a97b70
 | 7 | -5 | -2.205 | 0.3 | 0 | false | 3.95 |
 | 7 | 5 | -2.205 | 0.3 | 0 | false | 3.95 |
 
-1 member the dump does not print and the extractor does not name is left out. ddon-extractor's JSON agrees on all 280 values compared.
+1 member the dump does not print and the extractor does not name is left out. [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON agrees on all 280 values compared.
 
 ## Data model
 
@@ -121,12 +121,12 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 14 entries in ARCC tables |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 14 entries in [ARCC](../../glossary.md#arcc) tables |
 | loaded or held by | [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | DTI in files: 10 hits in `lng_jpn.lrc` |
 
 ## Algorithms
 
-The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
 
 ## Sample files
 

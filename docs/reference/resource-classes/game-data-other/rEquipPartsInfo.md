@@ -13,7 +13,7 @@ A list of equipment part numbers for the character editor, kept as one block *([
 | Extension | `.epi` |
 | Version | 1 (`DATA_VERSION`): `HEADER::version`, `u32` at 0x4 after the magic `EPI\0` (0x495045); 1 in the one file |
 | [DTI](../../glossary.md#dti) id | `0x346dc495` |
-| Base chain | `rEquipPartsInfo : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rEquipPartsInfo : cResource : MtObject` |
 | Category | [Game data (other)](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rEquipPartsInfo.h` |
 
@@ -30,7 +30,7 @@ A list of equipment part numbers for the character editor, kept as one block *([
 
 ## Inner workings
 
-`rEquipPartsInfo::load` (0x670cd0) allocates one block of the stream's length (16-byte aligned) as `mpHeader` (0x70) and reads the whole file into it. The block starts with a `HEADER`: `magic` (0x0), `version` (0x4), `parts_num` (0x8) and `parts` (0x10), an offset in the file that the load turns into an `s16*` by adding the block's address. Anything but the right magic and version 1 returns false. The class has no `save`; the round trip uses the reconstruction's derived save.
+`rEquipPartsInfo::load` (0x670cd0) allocates one block of the stream's length (16-byte aligned) as `mpHeader` (0x70) and reads the whole file into it. The block starts with a `HEADER`: `magic` (0x0), `version` (0x4), `parts_num` (0x8) and `parts` (0x10), an offset in the file that the load turns into an `s16*` by adding the block's address. Anything but the right magic and version 1 returns false. The class has no `save`; the [round trip](../../glossary.md#round-trip) uses the reconstruction's derived save.
 
 ## Data model
 
@@ -224,11 +224,11 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | inner: archive entry, loaded by the harness |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | inner: archive entry, loaded by the [harness](../../glossary.md#harness) |
 
 ## Layout differences
 
-On the PS4 `parts` is an 8-byte field at 0x10; the PC file stores it as a 32-bit offset. The host rewrites the header at staging with `pc32` ([PS4 and PC layouts](../../../explanation/resources/ps4-and-pc.md)) *(inferred from the census's verdict, 32-bit record tables)*.
+On the PS4 `parts` is an 8-byte field at 0x10; the PC file stores it as a 32-bit offset. The host rewrites the header at staging with `pc32` ([PS4 and PC layouts](../../../explanation/resources/ps4-and-pc.md)) *(inferred from the [census](../../glossary.md#census)'s verdict, 32-bit record tables)*.
 
 ## Sample files
 

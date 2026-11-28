@@ -4,7 +4,7 @@ status: reconstructed
 
 # rStageCustomPartsEx
 
-The extended form of [rStageCustomParts](rStageCustomParts.md), used by most customizable stages: the same parameter, part and filter lists, with extended part and filter records (`InfoEx`, `FilterEx`) *(the `_ver2` file names suggest a second version of the format; inferred)*.
+The extended form of [rStageCustomParts](rStageCustomParts.md), used by most customizable [stages](../../glossary.md#stage): the same parameter, part and filter lists, with extended part and filter records (`InfoEx`, `FilterEx`) *(the `_ver2` file names suggest a second version of the format; [inferred](../../glossary.md#inferred))*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ The extended form of [rStageCustomParts](rStageCustomParts.md), used by most cus
 | Extension | `.scpx` |
 | Version | `DATA_VERSION` 5 (`u32` at 0x4, after the magic `scpx`) |
 | [DTI](../../glossary.md#dti) id | `0x685cfabf` |
-| Base chain | `rStageCustomPartsEx : rStageCustomParts : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rStageCustomPartsEx : rStageCustomParts : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rStageCustomPartsEx.h` |
 
@@ -25,7 +25,7 @@ The extended form of [rStageCustomParts](rStageCustomParts.md), used by most cus
 | Files | 154 loose files; 154 archive entries |
 | [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 154 of 154 files |
-| Save | 154 of 154 round-trip through its own save |
+| Save | 154 of 154 [round-trip](../../glossary.md#round-trip) through its own save |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -41,7 +41,7 @@ The extended form of [rStageCustomParts](rStageCustomParts.md), used by most cus
 
 ## Sample values
 
-`nativePC/rom/stage/st0500/st0500/scr/pd/pd000/etc/pd000_ver2.scpx` (7,429 bytes): 24 records in the extractor's `ArrayInfo` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+`nativePC/rom/stage/st0500/st0500/scr/pd/pd000/etc/pd000_ver2.scpx` (7,429 bytes): 24 records in the extractor's `ArrayInfo` list, the first 5 shown. Decoded by [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON export: the [harness](../../glossary.md#harness)'s field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
 
 | Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
 | --- | --- | --- | --- | --- | --- |

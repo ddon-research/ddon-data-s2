@@ -4,7 +4,7 @@ status: reconstructed
 
 # rAISensor
 
-A character's senses: a list of sensor volumes, each a sphere with a direction and effective angle, attached to a joint and filtered by category, group and status flags; one file per enemy and one for pawns *([inferred](../../glossary.md#inferred) from the members and the folders)*.
+A character's senses: a list of sensor volumes, each a sphere with a direction and effective angle, attached to a joint and filtered by category, group and status flags; one file per enemy and one for [pawns](../../glossary.md#pawn) *([inferred](../../glossary.md#inferred) from the members and the folders)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ A character's senses: a list of sensor volumes, each a sphere with a direction a
 | Extension | `.sn2` |
 | Version | 1 (`DATA_VERSION`): `u32` at 0x4 after the magic `SNR2` (`MAGIC_NUM` 0x32524e53); 1 in 64 of 64 sampled files |
 | [DTI](../../glossary.md#dti) id | `0x79ef41fe` |
-| Base chain | `rAISensor : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rAISensor : cResource : MtObject` |
 | Category | [AI and FSM](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rAISensor.h` |
 
@@ -36,11 +36,11 @@ A character's senses: a list of sensor volumes, each a sphere with a direction a
 2. `mVersion` (0x74, `u32`), which must be 1;
 3. `mNodes` (0x78) with `nDDOIO::readMtArray`: a count, then each `cAISensorNodeRes` by its own `load` (inlined): `mSphere` (0x10, `MtSphere`), `mDir` (0x20, `MtVector3`), `mEffectiveAngle` (0x30), `mJntNo` (0x34), `mCategoryFlag` (0x38, `cBitSet<32>`), `mGroupFlag`, `mUserFlag`, `mStatusFlag` (0x3c to 0x44).
 
-A wrong magic or version returns false. The class has no `save`; the round trip uses the reconstruction's derived save.
+A wrong magic or version returns false. The class has no `save`; the [round trip](../../glossary.md#round-trip) uses the reconstruction's derived save.
 
 ## Sample values
 
-`nativePC/rom/EM/EM010100/obj/em/em010100/params/em0101.sn2` (236 bytes): 4 records in the extractor's `AisensorNodeResList` list. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+`nativePC/rom/EM/EM010100/obj/em/em010100/params/em0101.sn2` (236 bytes): 4 records in the extractor's `AisensorNodeResList` list. Decoded by [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON export: the [harness](../../glossary.md#harness)'s field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
 
 | Field | Record 0 | Record 1 | Record 2 | Record 3 |
 | --- | --- | --- | --- | --- |

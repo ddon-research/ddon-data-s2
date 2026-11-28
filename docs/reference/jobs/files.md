@@ -1,15 +1,15 @@
 # Job files
 
-Every file of the PC client's dump (build 02030004, `client/02030004/`) that a job, skill, ability or dogma orb reads, per job, with what each holds. How the jobs are built: [Jobs, skills and abilities](../../explanation/features/jobs.md).
+Every file of the [PC client](../glossary.md#pc-client)'s dump (build 02030004, `client/02030004/`) that a job, skill, ability or dogma orb reads, per job, with what each holds. How the jobs are built: [Jobs, skills and abilities](../../explanation/features/jobs.md).
 
 !!! note "What is measured and what is inferred"
-    The counts are measured over every file, through ddon-extractor's JSON (the field names in the tables are the extractor's). The job number is `nHuman::JOB_ENUM` (`JOB_ID_01` 1 to `JOB_ID_10` 10); the names are the messages of `job_name.gmd` (`JOB_NAME_1` "Fighter" to `JOB_NAME_10` "Spirit Lancer"), paired to the numbers by the keys' digits *(inferred)*, which `jobMasterCtrl.jmc`'s `JobId` and `JobName` confirm for all ten.
+    The counts are measured over every file, through [ddon-extractor](../glossary.md#ddon-extractor)'s JSON (the field names in the tables are the extractor's). The job number is `nHuman::JOB_ENUM` (`JOB_ID_01` 1 to `JOB_ID_10` 10); the names are the messages of `job_name.gmd` (`JOB_NAME_1` "Fighter" to `JOB_NAME_10` "Spirit Lancer"), paired to the numbers by the keys' digits *([inferred](../glossary.md#inferred))*, which `jobMasterCtrl.jmc`'s `JobId` and `JobName` confirm for all ten.
 
 Generated from the client's files (do not edit by hand): 102 files of 13 classes, and the ten archives `job01` to `job10`.
 
 ## Per job
 
-| Job | Name | Name (JP) | `job%02d` entries | `job%02d.jlt2` | Custom skills (`.csd`) | Core skills (`.nsd`) | Chant files | Master quest, area (rank) |
+| Job | Name | Name (JP) | `job%02d` entries | `job%02d.jlt2` | Custom skills (`.csd`) | Core skills (`.nsd`) | Chant files | Master [quest](../glossary.md#quest), area (rank) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | Fighter | ファイター | 104 | 22 rows | 14 | 11 |  | 60000050, Hidell Plains (0) |
 | 2 | Seeker | シーカー | 92 | 22 rows | 14 | 14 |  | 60000054, Dowe Valley (5) |
@@ -59,4 +59,4 @@ The `.jlt2`'s top rows, level 999 (attack, defence, magic attack, magic defence)
 | `pawn_3` | 5 (420) | 8 (3,610) | 8 (3,710) | 8 (3,070) | 8 (3,070) |
 | `pawn_4` | 5 (580) | 8 (13,500) | 8 (16,250) | 8 (11,400) | 8 (11,400) |
 
-`mParamType` over the 296 elements: 1 (39), 2 (61), 3 (24), 4 (24), 5 (24), 6 (24), 7 (10), 8 (7), 9 (32), 10 (8), 13 (12), 14 (1), 15 (2), 16 (2), 17 (4), 18 (2), 19 (20). The ELF names each board's resource (`RES_ID_DGMORBRES_PL_1_TR_DGM` to `RES_ID_DGMORBRES_PAWN_4_BR4_DGM`, 40 names).
+`mParamType` over the 296 elements: 1 (39), 2 (61), 3 (24), 4 (24), 5 (24), 6 (24), 7 (10), 8 (7), 9 (32), 10 (8), 13 (12), 14 (1), 15 (2), 16 (2), 17 (4), 18 (2), 19 (20). The [ELF](../glossary.md#elf) names each board's resource (`RES_ID_DGMORBRES_PL_1_TR_DGM` to `RES_ID_DGMORBRES_PAWN_4_BR4_DGM`, 40 names).

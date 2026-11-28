@@ -13,7 +13,7 @@ The damage formula's per-job adjustments for players: for each job, action-rate,
 | Extension | `.dja` |
 | Version | `u32` at 0x0 = 9 (`getDataVersion()`, `cDmJobAdjParam::DATA_VERSION`) |
 | [DTI](../../glossary.md#dti) id | `0x18aaf296` |
-| Base chain | `rDmJobAdjParam : rTbl2<cDmJobAdjParam> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rDmJobAdjParam : rTbl2<cDmJobAdjParam> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rCalcDamage.h` |
 
@@ -21,11 +21,11 @@ The damage formula's per-job adjustments for players: for each job, action-rate,
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in the format census |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 1 archive entry with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1 of 1 file (all-roots run t649) |
-| Save | own 0; derived 1 of 1 round trip |
+| Save | own 0; derived 1 of 1 [round trip](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole; every load method proven |
 
 ## Inner workings
@@ -40,11 +40,11 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cDmJobAdjParam>::load` (0x1a7
 | `mHealBaseMagicAdjAdd`, `mHealBaseMagicAdjMulti`, `mHealWepMagicAdjAdd`, `mHealWepMagicAdjMulti` | `f32` | 0x34 to 0x40 |
 | `mShrinkBlowSaveAdj` | `f32` | 0x44 |
 
-No `save` of its own; the reconstruction's derived save inverts `loadData`. The pawn counterpart is [rDmJobPawnAdjParam](rDmJobPawnAdjParam.md).
+No `save` of its own; the reconstruction's derived save inverts `loadData`. The [pawn](../../glossary.md#pawn) counterpart is [rDmJobPawnAdjParam](rDmJobPawnAdjParam.md).
 
 ## Sample values
 
-`nativePC/rom/game_common/obj/pl/pl000000/param/etc/dmJobAdj.dja` (648 bytes): 10 records of `cDmJobAdjParam` (72 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/game_common/obj/pl/pl000000/param/etc/dmJobAdj.dja` (648 bytes): 10 records of `cDmJobAdjParam` (72 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
 | --- | --- | --- | --- | --- | --- |
@@ -124,11 +124,11 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1 entry in ARCC tables |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1 entry in [ARCC](../../glossary.md#arcc) tables |
 
 ## Algorithms
 
-The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
 
 ## Sample files
 

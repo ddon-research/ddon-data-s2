@@ -1,12 +1,12 @@
 # Stages, areas and warp points
 
-Every stage of the client's stage list, the lands, areas and field areas above them, and the warp points, measured over the files of the PC client, build 02030004, through ddon-extractor's JSON. The explanation is [Stages, travel and the area master](../../explanation/features/world.md). The tables are generated from the client's files; do not edit them by hand.
+Every [stage](../glossary.md#stage) of the client's stage list, the lands, areas and field areas above them, and the warp points, measured over the files of the [PC client](../glossary.md#pc-client), build 02030004, through [ddon-extractor](../glossary.md#ddon-extractor)'s JSON. The explanation is [Stages, travel and the area master](../../explanation/features/world.md). The tables are generated from the client's files; do not edit them by hand.
 
-The columns, from [rStageList](../resource-classes/stage-and-map/rStageList.md) (`base/scr/stage_list.slt`): the **stage number** (`Info::mStageNo`, the number in every path, `st%04d`), the **stage id** (not a member of `rStageList::Info`, which holds `mStageNo`, `mType`, `mRecommendLevel`, `mMessageId` and `mVersion`: ddon-extractor reads it from the key of the stage's name message, `STAGE_NAME_<id>`; that it is the id packets carry, `CDataStageInfo::m_ulID`, which `cNetGameServer::convertStageNoToId` looks up in the server's stage list, is *inferred*), the name (the list's message, English where the build has one), the **type** (`Info::mType`; its names are ddon-extractor's, since DWARF names no enum for it: 1 and 2 are the values `rStageList::isLobby` and `isField` test, 3 and 4 *inferred* from the extractor and `aStage::isSafeArea` and `isDungeon`), the recommended level, the [field area](../resource-classes/stage-and-map/rFieldAreaList.md) that lists the stage (*belongs* where it is in the area's `BelongStageNoList` rather than its `StageNoList`), whether the stage has its root file `scr\st%04d\etc\st%04d.sti`, and its [layout](../resource-classes/stage-and-map/rLayout.md) files under `stage/st%04d/lot/`.
+The columns, from [rStageList](../resource-classes/stage-and-map/rStageList.md) (`base/scr/stage_list.slt`): the **stage number** (`Info::mStageNo`, the number in every path, `st%04d`), the **stage id** (not a member of `rStageList::Info`, which holds `mStageNo`, `mType`, `mRecommendLevel`, `mMessageId` and `mVersion`: ddon-extractor reads it from the key of the stage's name message, `STAGE_NAME_<id>`; that it is the id [packets](../glossary.md#packet) carry, `CDataStageInfo::m_ulID`, which `cNetGameServer::convertStageNoToId` looks up in the server's stage list, is *[inferred](../glossary.md#inferred)*), the name (the list's message, English where the build has one), the **type** (`Info::mType`; its names are ddon-extractor's, since [DWARF](../glossary.md#dwarf) names no enum for it: 1 and 2 are the values `rStageList::isLobby` and `isField` test, 3 and 4 *inferred* from the extractor and `aStage::isSafeArea` and `isDungeon`), the recommended level, the [field area](../resource-classes/stage-and-map/rFieldAreaList.md) that lists the stage (*belongs* where it is in the area's `BelongStageNoList` rather than its `StageNoList`), whether the stage has its root file `scr\st%04d\etc\st%04d.sti`, and its [layout](../resource-classes/stage-and-map/rLayout.md) files under `stage/st%04d/lot/`.
 
 ## The stage numbers
 
-- The list has 371 stages: 292 dungeons, 55 safe areas, 11 fields, 10 lobbies and 3 of type 0 (the movie room 150, the ending room 151 and the character editor's room 160).
+- The list has 371 stages: 292 dungeons, 55 safe areas, 11 fields, 10 [lobbies](../glossary.md#lobby) and 3 of type 0 (the movie room 150, the ending room 151 and the character editor's room 160).
 - The dump has 293 stage folders `stage/st%04d/`, each with its `.sti`: 292 of the listed stages and stage 102, which the list does not name; 79 listed stages have no folder, most of them rooms of the `00` group whose names mark them as test rooms (`テストステージ`, `検証部屋`).
 - 289 stages have layout files under their folder, 13,074 in all; the other 574 of the 13,648 `.lot` files sit in the parts dungeons' folders (`stage/pd%03d/`).
 - 22 stages are named by a field area.
@@ -31,7 +31,7 @@ By the first two of the four digits and the type (`00` is stages 0 to 99, `01` s
 
 | Stage number | Stage id | Name | Name (JP) | Type | Recommended level | Field area | `.sti` | Layout files |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 100 | 1 | Lestania | レスタニア | `FIELD` | 0 | 1 Lestania | yes | 2153 |
+| 100 | 1 | [Lestania](../glossary.md#lestania) | レスタニア | `FIELD` | 0 | 1 Lestania | yes | 2153 |
 | 200 | 2 | The White Dragon Temple | 白竜神殿レーゼ | `LOBBY` | 0 |  | yes | 39 |
 | 201 | 3 | Audience Chamber | 謁見の間 | `LOBBY` | 0 |  | yes | 52 |
 | 202 | 4 | Craft Room | クラフトルーム | `LOBBY` | 0 |  | yes | 52 |

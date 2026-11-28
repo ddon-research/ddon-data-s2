@@ -4,7 +4,7 @@ status: reconstructed
 
 # rFieldMapData
 
-The points the map screen shows for a field or a stage: each with a type, message ids, a stage, a point on the map and a position in the world, and whether the wide map shows it *([inferred](../../glossary.md#inferred) from the members of `rFieldMapData::Data` and from the files' folders, `ui/02_map` and `scr/lm`, landmarks)*.
+The points the map screen shows for a field or a [stage](../../glossary.md#stage): each with a type, message ids, a stage, a point on the map and a position in the world, and whether the wide map shows it *([inferred](../../glossary.md#inferred) from the members of `rFieldMapData::Data` and from the files' folders, `ui/02_map` and `scr/lm`, landmarks)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ The points the map screen shows for a field or a stage: each with a type, messag
 | Extension | `.fmd` |
 | Version | `DATA_VERSION` 18 (`u32` at 0x4, after the magic `fmd\0`) |
 | [DTI](../../glossary.md#dti) id | `0x34ff7212` |
-| Base chain | `rFieldMapData : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rFieldMapData : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rFieldMapData.h` |
 
@@ -25,7 +25,7 @@ The points the map screen shows for a field or a stage: each with a type, messag
 | Files | 77 loose files; 77 archive entries |
 | [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent |
 | Load | 77 of 77 files |
-| Save | 77 of 77 round-trip through a derived save (the load inverted); the class has no save of its own |
+| Save | 77 of 77 [round-trip](../../glossary.md#round-trip) through a derived save (the load inverted); the class has no save of its own |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -40,7 +40,7 @@ The game cannot write these files: `rFieldMapData` inherits `cResource::save`, w
 
 ## Sample values
 
-`nativePC/rom/scr/lm/landMarkField01/scr/lm/landMarkField01.fmd` (8,499 bytes): 207 records of `rFieldMapData::Data` (80 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/scr/lm/landMarkField01/scr/lm/landMarkField01.fmd` (8,499 bytes): 207 records of `rFieldMapData::Data` (80 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
 | --- | --- | --- | --- | --- | --- |
@@ -53,11 +53,11 @@ The game cannot write these files: `rFieldMapData` inherits `cResource::save`, w
 | `mWorldPos` † | {X: -115383, Y: 3853.83, Z: -89885.7} | {X: -224590, Y: 0.007813, Z: -85082.9} | {X: -79477.8, Y: 5835.24, Z: -165630} | {X: -31683.2, Y: 14600.8, Z: -235300} | {X: -11350.2, Y: 11805.4, Z: -39994.7} |
 | `mDispWideMap` | true | true | true | false | true |
 
-The first 8 of 10 members. † ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 1,242 values compared.
+The first 8 of 10 members. † [ddon-extractor](../../glossary.md#ddon-extractor)'s value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 1,242 values compared.
 
 ## Data model
 
-Field map data is what the field map draws on top of the terrain: text labels, caves, doors, area warps, water lines and other markers, 797 over 77 files. Each marker has a kind, a message, a position on the map and in the world, and a quest that makes it appear; a door or cave can name the stage it leads to. Quest 1, which ddon-extractor names Resolutions and Omens through the quest GMD, shows most of them.
+Field map data is what the field map draws on top of the terrain: text labels, caves, doors, area warps, water lines and other markers, 797 over 77 files. Each marker has a kind, a message, a position on the map and in the world, and a [quest](../../glossary.md#quest) that makes it appear; a door or cave can name the stage it leads to. Quest 1, which ddon-extractor names Resolutions and Omens through the quest [GMD](../../glossary.md#gmd), shows most of them.
 
 <!-- data-model:generated begin -->
 The classes `rFieldMapData` holds its data in, from the DWARF layout records: 3 types with 10 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.

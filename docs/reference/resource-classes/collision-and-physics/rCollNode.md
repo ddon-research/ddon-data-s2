@@ -4,7 +4,7 @@ status: partial
 
 # rCollNode
 
-A table of an object's collision nodes: per node its collision geometry, a node id, an index, flags and an attribute *([inferred](../../glossary.md#inferred) from the members of `cCollNode`)*. It is not one of the 291 roots: the game reaches it only through [rObjCollision](rObjCollision.md).
+A table of an object's collision nodes: per node its collision geometry, a node id, an index, flags and an attribute *([inferred](../../glossary.md#inferred) from the members of `cCollNode`)*. It is not one of the 291 [roots](../../glossary.md#root): the game reaches it only through [rObjCollision](rObjCollision.md).
 
 ## At a glance
 
@@ -12,14 +12,14 @@ A table of an object's collision nodes: per node its collision geometry, a node 
 | --- | --- |
 | Extension | `coll_node` (`getExt`) |
 | Version | 110 (`getDataVersion`, compared by `rTbl2<T>::loadRoot`) |
-| Base chain | `rCollNode : rTbl2<cCollNode> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rCollNode : rTbl2<cCollNode> : rTbl2Base : cResource : MtObject` |
 | Category | [Collision and physics](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rCollNode.h` |
 
 ## Status
 
 !!! warning "Partial"
-    Not a root: the census measured no files for it. It is documented here from DWARF and its rendered bodies only.
+    Not a root: the [census](../../glossary.md#census) measured no files for it. It is documented here from [DWARF](../../glossary.md#dwarf) and its [rendered bodies](../../glossary.md#rendered-body) only.
 
 ## Inner workings
 

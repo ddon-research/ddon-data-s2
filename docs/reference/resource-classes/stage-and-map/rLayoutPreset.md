@@ -13,7 +13,7 @@ A table of layout presets: a keyword, a control type and an id per entry *([infe
 | Extension | `.lop` |
 | Version | 5 (`u32` at 0x0, `getDataVersion()`) |
 | [DTI](../../glossary.md#dti) id | `0x61300877` |
-| Base chain | `rLayoutPreset : rTbl2<cLayoutPreset> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rLayoutPreset : rTbl2<cLayoutPreset> : rTbl2Base : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rLayoutPreset.h` |
 
@@ -23,9 +23,9 @@ A table of layout presets: a keyword, a control type and an id per entry *([infe
 | --- | --- |
 | In scope | yes: no layout difference recorded |
 | Files | 1 loose file; 1 archive entry |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line (`loadData`; the rTbl2 template's `load` and `loadCore`); save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line (`loadData`; the [rTbl2](../../glossary.md#rtbl2) template's `load` and `loadCore`); save: absent |
 | Load | 1 of 1 files |
-| Save | 1 of 1 round-trips through a derived save (the load inverted) |
+| Save | 1 of 1 [round-trips](../../glossary.md#round-trip) through a derived save (the load inverted) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -34,7 +34,7 @@ An [rTbl2](../../formats/rtbl2.md) table with the default `loadCore`: the versio
 
 ## Sample values
 
-`nativePC/rom/base/param/preset.lop` (6,570 bytes): 386 records of `cLayoutPreset` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/base/param/preset.lop` (6,570 bytes): 386 records of `cLayoutPreset` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mKeyword` † | `mCtrlType` | `mID` |
 | --- | --- | --- |
@@ -44,7 +44,7 @@ An [rTbl2](../../formats/rtbl2.md) table with the default `loadCore`: the versio
 | "em010103" | 32 | 65795 |
 | "em010104" | 32 | 65796 |
 
-† ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 386 values compared.
+† [ddon-extractor](../../glossary.md#ddon-extractor)'s value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 386 values compared.
 
 ## Data model
 

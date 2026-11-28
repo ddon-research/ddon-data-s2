@@ -13,14 +13,14 @@ A GUI layout: one screen or widget, with its objects, animations and the resourc
 | Extension | `.gui` |
 | Version | 0x21f13 (139,027): `HEADER::version`, `u32` at 0x4 after the magic `GUI\0` (0x495547); the same in 64 of 64 sampled files |
 | [DTI](../../glossary.md#dti) id | `0x22948394` |
-| Base chain | `rGUI : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rGUI : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
 | Header | `recompilation/src/XFramework/rGUI.h` |
 
 ## Status
 
 !!! note "Harness"
-    The harness runs it with a stub for `rGUI::loadEnd`.
+    The [harness](../../glossary.md#harness) runs it with a [stub](../../glossary.md#stub) for `rGUI::loadEnd`.
 
 | | |
 | --- | --- |
@@ -33,7 +33,7 @@ A GUI layout: one screen or widget, with its objects, animations and the resourc
 
 ## Inner workings
 
-`rGUI::load` (0x1211920) allocates one block of the stream's length, reads the whole file into it as `mpHeader` (`HEADER*`), checks the magic and the version, copies `mpHeader->attr` into `mAttr` and calls `setData()`. Anything else frees the block and returns false. `rGUI::setData` (0x1213e10) walks the records in the block and creates the resources they name: textures ([rTexture](../texture-and-material/rTexture.md), `TEXTURE::pTexture`), render-target textures, fonts ([rGUIFont](rGUIFont.md), `FONT::pFont`), messages ([rGUIMessage](rGUIMessage.md)), other layouts (`rGUI`) by their static DTI, and any other class by a DTI read from the file. `rGUI::save` (0x1212960) returns false, so the round trip uses the reconstruction's derived save.
+`rGUI::load` (0x1211920) allocates one block of the stream's length, reads the whole file into it as `mpHeader` (`HEADER*`), checks the magic and the version, copies `mpHeader->attr` into `mAttr` and calls `setData()`. Anything else frees the block and returns false. `rGUI::setData` (0x1213e10) walks the records in the block and creates the resources they name: textures ([rTexture](../texture-and-material/rTexture.md), `TEXTURE::pTexture`), render-target textures, fonts ([rGUIFont](rGUIFont.md), `FONT::pFont`), messages ([rGUIMessage](rGUIMessage.md)), other layouts (`rGUI`) by their static DTI, and any other class by a DTI read from the file. `rGUI::save` (0x1212960) returns false, so the [round trip](../../glossary.md#round-trip) uses the reconstruction's derived save.
 
 ## Data model
 
@@ -368,7 +368,7 @@ A struct of 24 bytes (0x18); no base.
 --8<-- "diagrams/classes-gui.mmd"
 ```
 
-Blue: framework classes (`XFramework` headers); grey: rSoundSourceMSADPCM, which has no DWARF; amber: the file. An arrow points from a holder to what it holds or reads, labelled with its edge kinds (member, inner, load-call, file path, DTI in files). The archive and index classes are left out.
+Blue: framework classes (`XFramework` headers); grey: rSoundSourceMSADPCM, which has no [DWARF](../../glossary.md#dwarf); amber: the file. An arrow points from a holder to what it holds or reads, labelled with its edge kinds (member, inner, load-call, file path, DTI in files). The archive and index classes are left out.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
@@ -386,7 +386,7 @@ Blue: framework classes (`XFramework` headers); grey: rSoundSourceMSADPCM, which
 
 ## Algorithms
 
-Paths inside the file are game paths without extension, backslash-separated, relative to the rom root, stored beside a DTI id that picks the class (for example `ui\00_font\ddo_font_jpn_win` for an rGUIFont).
+Paths inside the file are game paths without [extension](../../glossary.md#extension), backslash-separated, relative to the rom root, stored beside a DTI id that picks the class (for example `ui\00_font\ddo_font_jpn_win` for an rGUIFont).
 
 ## Layout differences
 

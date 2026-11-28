@@ -1,8 +1,8 @@
 # Event and scenario enums
 
-Every enum the event and scenario headers declare (`sEventManager.h`, `cScenario.h`, `cScenarioElement.h`, `rEventParam.h`, `uGUIEventSkip.h`, `rPrologueHmStatus.h`, `XFramework/rScheduler.h`), with its enumerators and values as DWARF gives them, and the code that names each value. An unnamed enum is shown under its class as `(unnamed)`. The meanings are in the names; [Events, cutscenes and the scenario](../../explanation/features/events.md#types-and-categories) says where the files carry each.
+Every enum the event and scenario headers declare (`sEventManager.h`, `cScenario.h`, `cScenarioElement.h`, `rEventParam.h`, `uGUIEventSkip.h`, `rPrologueHmStatus.h`, `XFramework/rScheduler.h`), with its enumerators and values as [DWARF](../glossary.md#dwarf) gives them, and the code that names each value. An unnamed enum is shown under its class as `(unnamed)`. The meanings are in the names; [Events, cutscenes and the scenario](../../explanation/features/events.md#types-and-categories) says where the files carry each.
 
-The column *Rendered bodies naming it* counts the functions of the reconstruction whose [rendered body](../glossary.md#rendered-body) names the enumerator, qualified anywhere or bare in its own class's unit. A stub names nothing, and a value the code compares by number is not counted, so the count is a floor.
+The column *Rendered bodies naming it* counts the functions of the reconstruction whose [rendered body](../glossary.md#rendered-body) names the enumerator, qualified anywhere or bare in its own class's unit. A [stub](../glossary.md#stub) names nothing, and a value the code compares by number is not counted, so the count is a floor.
 
 Generated from the client's files; do not edit by hand.
 

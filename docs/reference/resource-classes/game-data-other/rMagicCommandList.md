@@ -13,7 +13,7 @@ The chant commands of one magic job: per spell, three lists of stick directions 
 | Extension | `.mgcc` |
 | Version | none; client build 02020005 (the file starts with the list's count) |
 | [DTI](../../glossary.md#dti) id | `0x5a64b2bf` |
-| Base chain | `rMagicCommandList : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rMagicCommandList : cResource : MtObject` |
 | Category | [Game data (other)](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rMagicCommand.h` |
 
@@ -34,7 +34,7 @@ The chant commands of one magic job: per spell, three lists of stick directions 
 
 ## Sample values
 
-`nativePC/rom/job06/obj/pl/pl000000/param/chantcommand/chantcommand.mgcc` (1,900 bytes): 27 records in the extractor's `MagicCommandListTbl` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+`nativePC/rom/job06/obj/pl/pl000000/param/chantcommand/chantcommand.mgcc` (1,900 bytes): 27 records in the extractor's `MagicCommandListTbl` list, the first 5 shown. Decoded by [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON export: the [harness](../../glossary.md#harness)'s field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
 
 | `Easy` | `Hard` | `Normal` |
 | --- | --- | --- |

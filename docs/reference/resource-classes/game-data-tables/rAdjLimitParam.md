@@ -13,7 +13,7 @@ The upper and lower bounds of the damage formula's adjustments (guard, stamina, 
 | Extension | `.alp` |
 | Version | `u32` at 0x0 = 5 (`getDataVersion()`, `cAdjLimitParam::DATA_VERSION`) |
 | [DTI](../../glossary.md#dti) id | `0x4e5da7ff` |
-| Base chain | `rAdjLimitParam : rTbl2<cAdjLimitParam> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rAdjLimitParam : rTbl2<cAdjLimitParam> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rCalcDamage.h` |
 
@@ -21,11 +21,11 @@ The upper and lower bounds of the damage formula's adjustments (guard, stamina, 
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in the format census |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 1 archive entry with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1 of 1 file (all-roots run t649) |
-| Save | own 0; derived 1 of 1 round trip |
+| Save | own 0; derived 1 of 1 [round trip](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -44,7 +44,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/game_common/etc/dmAdjLimitParam.alp` (812 bytes): 1 record of `cAdjLimitParam` (816 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/game_common/etc/dmAdjLimitParam.alp` (812 bytes): 1 record of `cAdjLimitParam` (816 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | Field | Record 0 |
 | --- | --- |
@@ -61,11 +61,11 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 | `mShrinkAtkAdjMax` † | [10, -10, 10, -10, …] (5) |
 | `mShrinkAtkAdjMin` † | [-10, 10, -10, 10, …] (5) |
 
-The first 12 of 42 members. † ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 4 values compared.
+The first 12 of 42 members. † [ddon-extractor](../../glossary.md#ddon-extractor)'s value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 4 values compared.
 
 ## Data model
 
-An `rAdjLimitParam` (`game_common/etc/dmAdjLimitParam.alp`) holds one `cAdjLimitParam` record: for each kind of combat adjustment (guard, stamina damage, HP damage, stagger, knock-back, shake, knock-down, status condition, HP and stamina healing; attacker's side and defender's side), a maximum and a minimum per slot. The slots are the `nObjCollision::*_ADJ_TYPE` enums: ability, item, quest, status and their sum, and for HP damage also physical and magic. The record ends with the holy-absorption bounds and the damage cap of one hit (9999). The whole family is described in [Combat tables](../../../explanation/resources/combat-tables.md).
+An `rAdjLimitParam` (`game_common/etc/dmAdjLimitParam.alp`) holds one `cAdjLimitParam` record: for each kind of combat adjustment (guard, stamina damage, HP damage, stagger, knock-back, shake, knock-down, status condition, HP and stamina healing; attacker's side and defender's side), a maximum and a minimum per slot. The slots are the `nObjCollision::*_ADJ_TYPE` enums: ability, item, [quest](../../glossary.md#quest), status and their sum, and for HP damage also physical and magic. The record ends with the holy-absorption bounds and the damage cap of one hit (9999). The whole family is described in [Combat tables](../../../explanation/resources/combat-tables.md).
 
 <!-- data-model:generated begin -->
 The classes `rAdjLimitParam` holds its data in, from the DWARF layout records: 2 types with 42 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
@@ -125,11 +125,11 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1 entry in ARCC tables |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1 entry in [ARCC](../../glossary.md#arcc) tables |
 
 ## Algorithms
 
-The rTbl2 family row: `u32` version, `u32` record count, then the records ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+The [rTbl2](../../glossary.md#rtbl2) family row: `u32` version, `u32` record count, then the records ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
 
 ## Sample files
 

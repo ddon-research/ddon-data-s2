@@ -1,13 +1,13 @@
 # cSetInfoNpc
 
-A non-player character standing in the world: its NPC id, the FSM script it runs, its clothes, default motion and talk flags. *(inferred: the field names; the FSM path from `cSetInfoNpc::save`, which writes `mFsmResource`'s name in the string's place)*
+A non-player character standing in the world: its NPC id, the FSM script it runs, its clothes, default motion and talk flags. *([inferred](../../glossary.md#inferred): the field names; the FSM path from `cSetInfoNpc::save`, which writes `mFsmResource`'s name in the string's place)*
 
 ## At a glance
 
 | | |
 | --- | --- |
-| Base chain | `cSetInfoNpc : cSetInfoCharacter : cSetInfoCoord : cSetInfo : MtObject` |
-| Size | 120 bytes (0x78), the size its DTI records |
+| [Base chain](../../glossary.md#base-chain) | `cSetInfoNpc : cSetInfoCharacter : cSetInfoCoord : cSetInfo : MtObject` |
+| Size | 120 bytes (0x78), the size its [DTI](../../glossary.md#dti) records |
 | Kind id | 2: its index in `nLayout::SetInfoDtiTable`, the `s32` after each record's `mID` |
 | Buffer | slot 1 of `rLayout::SET_INFO_ALLOC`: `rLayout::load` allocates `mSetInfoNeedNums[1]` of them in one buffer |
 | Records | 1,494 in 378 of the 13,648 `.lot` files; by file type `_n` (1,494) |
@@ -16,7 +16,7 @@ A non-player character standing in the world: its NPC id, the FSM script it runs
 
 ## Fields
 
-Offset, type and size are DWARF's. *Read* is the field's place among this class's own reads in its `load` and the bytes it takes in the file; *Values* count every record over the 13,648 files.
+Offset, type and size are [DWARF](../../glossary.md#dwarf)'s. *Read* is the field's place among this class's own reads in its `load` and the bytes it takes in the file; *Values* count every record over the 13,648 files.
 
 | Offset | Field | Type | Size | Read | Meaning | Values |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -35,7 +35,7 @@ Offset, type and size are DWARF's. *Read* is the field's place among this class'
 | 0x74 | `mIsForceListTalk` | `bool` | 1 | 12: byte, 0 or 1 | Forces the list form of talk; false in every record. *(inferred: the field name)* | true in 0 of 1,494 |
 | 0x75 | `mIsAttand` | `bool` | 1 | 13: byte, 0 or 1 | Marks an attendant NPC. *(inferred: the field name)* | true in 15 of 1,494 |
 | 0x76 | `mDisableTouchAction` | `bool` | 1 | 14: byte, 0 or 1 | Turns off the touch reaction. *(inferred: the field name)* | true in 15 of 1,494 |
-| 0x77 | `mDispElseQuestTalk` | `bool` | 1 | 15: byte, 0 or 1 | Shows the talk of other quests; true in 99.5%. *(inferred: the field name)* | true in 1,487 of 1,494 |
+| 0x77 | `mDispElseQuestTalk` | `bool` | 1 | 15: byte, 0 or 1 | Shows the talk of other [quests](../../glossary.md#quest); true in 99.5%. *(inferred: the field name)* | true in 1,487 of 1,494 |
 
 ## In the file
 
@@ -45,5 +45,5 @@ A record is `rLayout::SetInfo`'s `s32 mID` and `s32` kind id 2, then its own rea
 
 - Base: [cSetInfoCharacter](cSetInfoCharacter.md)
 - The resource: [rLayout](../../resource-classes/stage-and-map/rLayout.md), and its [data model](../../resource-classes/stage-and-map/rLayout.md#data-model)
-- How a stage uses it: [Stage layouts](../../../explanation/resources/stage-layouts.md)
+- How a [stage](../../glossary.md#stage) uses it: [Stage layouts](../../../explanation/resources/stage-layouts.md)
 - All layout classes: [index](index.md)

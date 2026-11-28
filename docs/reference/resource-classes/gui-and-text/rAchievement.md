@@ -13,7 +13,7 @@ The achievement list: per achievement its id, the count to reach, its message, i
 | Extension | `.acv` |
 | Version | 2: `u32` at 0x0, compared with `getDataVersion()` by `rTbl2<T>::loadRoot`; 2 in the one file |
 | [DTI](../../glossary.md#dti) id | `0x37336731` |
-| Base chain | `rAchievement : rTbl2<cAchievementData> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rAchievement : rTbl2<cAchievementData> : rTbl2Base : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rAchievement.h` |
 
@@ -30,11 +30,11 @@ The achievement list: per achievement its id, the count to reach, its message, i
 
 ## Inner workings
 
-A default [rTbl2](../../formats/rtbl2.md) table: version, record count (1,318), then the records. `loadData` (0x63d440) reads each `cAchievementData`: `mID`, `mTargetNum`, `mMessageIndex` (`u32`, 0x8 to 0x10), `mCategory` and `mTrophy` (`u8`, 0x14 and 0x15). The class has no `save`; the round trip uses the reconstruction's derived save. The totals per category are in [rAchievementHeader](rAchievementHeader.md).
+A default [rTbl2](../../formats/rtbl2.md) table: version, record count (1,318), then the records. `loadData` (0x63d440) reads each `cAchievementData`: `mID`, `mTargetNum`, `mMessageIndex` (`u32`, 0x8 to 0x10), `mCategory` and `mTrophy` (`u8`, 0x14 and 0x15). The class has no `save`; the [round trip](../../glossary.md#round-trip) uses the reconstruction's derived save. The totals per category are in [rAchievementHeader](rAchievementHeader.md).
 
 ## Sample values
 
-`nativePC/rom/ui/gui_cmn/ui/00_param/achievement.acv` (18,460 bytes): 1318 records of `cAchievementData` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/ui/gui_cmn/ui/00_param/achievement.acv` (18,460 bytes): 1318 records of `cAchievementData` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mID` | `mTargetNum` | `mMessageIndex` | `mCategory` | `mTrophy` |
 | --- | --- | --- | --- | --- |
@@ -44,7 +44,7 @@ A default [rTbl2](../../formats/rtbl2.md) table: version, record count (1,318), 
 | 521 | 1 | 3 | 1 | 4 |
 | 522 | 1 | 4 | 1 | 4 |
 
-ddon-extractor's JSON agrees on all 6,590 values compared.
+[ddon-extractor](../../glossary.md#ddon-extractor)'s JSON agrees on all 6,590 values compared.
 
 ## Data model
 
@@ -114,7 +114,7 @@ No data members.
 
 ## Algorithms
 
-The rTbl2 family ([rTbl2](../../formats/rtbl2.md)).
+The [rTbl2](../../glossary.md#rtbl2) family ([rTbl2](../../formats/rtbl2.md)).
 
 ## Sample files
 

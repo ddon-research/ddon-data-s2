@@ -4,7 +4,7 @@ icon: lucide/map
 
 # Stage and map
 
-The files that describe the world's places: stages and areas, how they connect ([rStageAdjoinList](../stage-and-map/rStageAdjoinList.md), [rStageConnect](../stage-and-map/rStageConnect.md), [rStageJoint](../stage-and-map/rStageJoint.md)), what each holds ([rStageInfo](../stage-and-map/rStageInfo.md), [rLayout](../stage-and-map/rLayout.md), [rZone](../stage-and-map/rZone.md)), the field and map screens' data ([rFieldMapData](../stage-and-map/rFieldMapData.md), [rMapSpotData](../stage-and-map/rMapSpotData.md)), navigation ([rNavigationMesh](../stage-and-map/rNavigationMesh.md)), start and warp points, occluders, and the sky, grass and weather of a stage. 42 classes ([resource graph](../../glossary.md#resource-graph)); stage classes reference each other more than any other category does, and reach sound, effects, textures and collision.
+The files that describe the world's places: [stages](../../glossary.md#stage) and areas, how they connect ([rStageAdjoinList](../stage-and-map/rStageAdjoinList.md), [rStageConnect](../stage-and-map/rStageConnect.md), [rStageJoint](../stage-and-map/rStageJoint.md)), what each holds ([rStageInfo](../stage-and-map/rStageInfo.md), [rLayout](../stage-and-map/rLayout.md), [rZone](../stage-and-map/rZone.md)), the field and map screens' data ([rFieldMapData](../stage-and-map/rFieldMapData.md), [rMapSpotData](../stage-and-map/rMapSpotData.md)), navigation ([rNavigationMesh](../stage-and-map/rNavigationMesh.md)), start and warp points, occluders, and the sky, grass and weather of a stage. 42 classes ([resource graph](../../glossary.md#resource-graph)); stage classes reference each other more than any other category does, and reach sound, effects, textures and collision.
 
 | Class | Extension | Status | Purpose |
 | --- | --- | --- | --- |
@@ -15,7 +15,7 @@ The files that describe the world's places: stages and areas, how they connect (
 | [rEditStageParam](rEditStageParam.md) | `.esp` | Reconstructed | The character editor stage's weather, time and resources |
 | [rFieldAreaAdjoinList](rFieldAreaAdjoinList.md) | `.faa` | Reconstructed | A field area's exits to other stages |
 | [rFieldAreaList](rFieldAreaList.md) | `.fal` | Reconstructed | The field areas, their land, area and stages |
-| [rFieldAreaMarkerInfo](rFieldAreaMarkerInfo.md) | `.fmi` | Reconstructed | Marker positions in a field area, for objects, NPCs and quests |
+| [rFieldAreaMarkerInfo](rFieldAreaMarkerInfo.md) | `.fmi` | Reconstructed | Marker positions in a field area, for objects, NPCs and [quests](../../glossary.md#quest) |
 | [rFieldMapData](rFieldMapData.md) | `.fmd` | Reconstructed | The points the map screen shows for a field or stage |
 | [rGrass](rGrass.md) | `.grs` | Reconstructed | A stage's grass blades, clusters and wind settings |
 | [rGUIMapSetting](rGUIMapSetting.md) | `.gmp` | Reconstructed | How the map screen lays out one map |

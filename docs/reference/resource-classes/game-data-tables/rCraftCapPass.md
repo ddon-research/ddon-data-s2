@@ -13,7 +13,7 @@ The crafting level caps: per recipe, the level it starts at, its cap, the game v
 | Extension | `.ccp` |
 | Version | `u32` at 0x0 = 2 (`getDataVersion()`, `cCraftCapPassData::DATA_VERSION`) |
 | [DTI](../../glossary.md#dti) id | `0x72490158` |
-| Base chain | `rCraftCapPass : rTbl2<cCraftCapPassData> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rCraftCapPass : rTbl2<cCraftCapPassData> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rCraftCapPass.h` |
 
@@ -21,11 +21,11 @@ The crafting level caps: per recipe, the level it starts at, its cap, the game v
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in the format census |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 3 loose files; 3 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 3 of 3 files (all-roots run t649) |
-| Save | own 0; derived 3 of 3 round trips |
+| Save | own 0; derived 3 of 3 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -45,7 +45,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/craft_common/craft/craf_cap.ccp` (104 bytes): 8 records of `cCraftCapPassData` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/craft_common/craft/craf_cap.ccp` (104 bytes): 8 records of `cCraftCapPassData` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mRecipeId` | `mStartLv` | `mLvCap` | `mVer` | `mRound` | `mType` |
 | --- | --- | --- | --- | --- | --- |
@@ -55,7 +55,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 | 1523 | 26 | 31 | 130 | 4 | 1 |
 | 1841 | 31 | 36 | 200 | 5 | 1 |
 
-ddon-extractor's JSON agrees on all 48 values compared.
+[ddon-extractor](../../glossary.md#ddon-extractor)'s JSON agrees on all 48 values compared.
 
 ## Data model
 
@@ -123,11 +123,11 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 3 entries in ARCC tables |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 3 entries in [ARCC](../../glossary.md#arcc) tables |
 
 ## Algorithms
 
-The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
 
 ## Sample files
 

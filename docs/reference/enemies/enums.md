@@ -1,8 +1,8 @@
 # Enemy enums
 
-The named enums of the enemy classes and namespaces (`nEnemy`, `nErosionEnemy`, `nErosionEnemyBase`, `nErosionEnemySmall`, `nStatusEnemy` and the enemy resources and components), with their enumerators and values as DWARF gives them, and the code that names each value. `nEnemy::ENEMY_ID` is the [ids reference](ids.md). The meanings are in the names; where a page draws more from them it says so ([Enemies](../../explanation/features/enemies.md#types-and-categories)).
+The named enums of the enemy classes and namespaces (`nEnemy`, `nErosionEnemy`, `nErosionEnemyBase`, `nErosionEnemySmall`, `nStatusEnemy` and the enemy resources and components), with their enumerators and values as [DWARF](../glossary.md#dwarf) gives them, and the code that names each value. `nEnemy::ENEMY_ID` is the [ids reference](ids.md). The meanings are in the names; where a page draws more from them it says so ([Enemies](../../explanation/features/enemies.md#types-and-categories)).
 
-The column *Rendered bodies naming it* counts the functions of the reconstruction whose [rendered body](../glossary.md#rendered-body) names the enumerator after `::`. A stub names nothing, and a value the code compares by number is not counted, so the count is a floor of the code that branches on the value. Two enumerators share a value where DWARF says so.
+The column *Rendered bodies naming it* counts the functions of the reconstruction whose [rendered body](../glossary.md#rendered-body) names the enumerator after `::`. A [stub](../glossary.md#stub) names nothing, and a value the code compares by number is not counted, so the count is a floor of the code that branches on the value. Two enumerators share a value where DWARF says so.
 ### `cEmDamageDirInfo::ResStatus`
 
 | Enumerator | Value | Rendered bodies naming it | For example |

@@ -4,7 +4,7 @@ status: reconstructed
 
 # rEmblemColorTable
 
-The colours a clan emblem may use: one RGBA colour per row *([inferred](../../glossary.md#inferred) from the member and the file name `emblemColorTable` in `ui/02_clan`)*.
+The colours a [clan](../../glossary.md#clan) emblem may use: one RGBA colour per row *([inferred](../../glossary.md#inferred) from the member and the file name `emblemColorTable` in `ui/02_clan`)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ The colours a clan emblem may use: one RGBA colour per row *([inferred](../../gl
 | Extension | `.ect` |
 | Version | 3: `u32` at 0x0, compared with `getDataVersion()` by `rTbl2<T>::loadRoot`; 3 in the one file |
 | [DTI](../../glossary.md#dti) id | `0x05092448` |
-| Base chain | `rEmblemColorTable : rTbl2<cEmblemColorTable> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rEmblemColorTable : rTbl2<cEmblemColorTable> : rTbl2Base : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rEmblemColorTable.h` |
 
@@ -30,11 +30,11 @@ The colours a clan emblem may use: one RGBA colour per row *([inferred](../../gl
 
 ## Inner workings
 
-A default [rTbl2](../../formats/rtbl2.md) table: version, record count (32), then the records. `loadData` (0x65cc30) reads four `s32` values, red, green, blue and alpha, and packs them into one word, `mColor.rgba`: red in the low byte, then green, blue, and alpha in the high byte. So each record is 16 bytes on disk and 4 in memory. The class has no `save`; the round trip uses the reconstruction's derived save.
+A default [rTbl2](../../formats/rtbl2.md) table: version, record count (32), then the records. `loadData` (0x65cc30) reads four `s32` values, red, green, blue and alpha, and packs them into one word, `mColor.rgba`: red in the low byte, then green, blue, and alpha in the high byte. So each record is 16 bytes on disk and 4 in memory. The class has no `save`; the [round trip](../../glossary.md#round-trip) uses the reconstruction's derived save.
 
 ## Sample values
 
-`nativePC/rom/ui/menu_cmn/ui/02_clan/emblemColorTable.ect` (520 bytes): 32 records of `cEmblemColorTable` (16 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/ui/menu_cmn/ui/02_clan/emblemColorTable.ect` (520 bytes): 32 records of `cEmblemColorTable` (16 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mColorNo` |
 | --- |

@@ -13,7 +13,7 @@ An enemy's work rates: each record pairs a rate with the status it applies in *(
 | Extension | `.ewk` |
 | Version | `u32` at 0x0 = 258 (`getDataVersion()`, `cEmWorkRateTable::DATA_VERSION`) |
 | [DTI](../../glossary.md#dti) id | `0x599e3aea` |
-| Base chain | `rEmWorkRateTable : rTbl2<cEmWorkRateTable> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rEmWorkRateTable : rTbl2<cEmWorkRateTable> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rEmWorkRateTable.h` |
 
@@ -21,11 +21,11 @@ An enemy's work rates: each record pairs a rate with the status it applies in *(
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in the format census |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 165 loose files; 165 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 165 of 165 files (all-roots run t649) |
-| Save | own 0; derived 165 of 165 round trips |
+| Save | own 0; derived 165 of 165 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -41,14 +41,14 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/EM/EM010211/obj/em/em010211/params/em010211.ewk` (24 bytes): 2 records of `cEmWorkRateTable` (16 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/EM/EM010211/obj/em/em010211/params/em010211.ewk` (24 bytes): 2 records of `cEmWorkRateTable` (16 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mWorkRate` | `mWorkRateStatus` |
 | --- | --- |
 | 0.97 | 2 |
 | 1.05 | 2 |
 
-ddon-extractor's JSON agrees on all 4 values compared.
+[ddon-extractor](../../glossary.md#ddon-extractor)'s JSON agrees on all 4 values compared.
 
 ## Data model
 
@@ -114,13 +114,13 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 165 entries in ARCC tables |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 165 entries in [ARCC](../../glossary.md#arcc) tables |
 | loaded or held by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md) | DTI in files: 20 hits in 11 of 24 sampled `.ala` |
 | loaded or held by | [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | DTI in files: 141 hits in `lng_jpn.lrc` |
 
 ## Algorithms
 
-The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
 
 ## Sample files
 

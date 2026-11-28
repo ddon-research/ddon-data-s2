@@ -13,7 +13,7 @@ How actions use up stamina for one job or for every job: a table of lists, each 
 | Extension | `.sdt` |
 | Version | 5: `u32` at 0x4 after the magic `sdt\0` (0x746473); 5 in 11 of 11 files |
 | [DTI](../../glossary.md#dti) id | `0x0f985e6b` |
-| Base chain | `rStaminaDecTbl : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rStaminaDecTbl : cResource : MtObject` |
 | Category | [Game data (other)](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rStaminaDecTbl.h` |
 
@@ -30,11 +30,11 @@ How actions use up stamina for one job or for every job: a table of lists, each 
 
 ## Inner workings
 
-`rStaminaDecTbl::load` (0x707210) reads the magic and the version, then a count and that many `cStaminaDecList` by their `importBinary` into `mDecTbl` (0x70). Each `cStaminaDecList` holds `mStaminaDecList` (0x8, `cStaminaDecParam` entries, each with `mStamina` as an `f32` at 0x8), `mStaminaType` (0x28), `mValueType` (0x2c, `nStamina::VALUE_TYPE`), `mCType` (0x30, `nStamina::CONTINUATION_TYPE`) and `mExecuteType` (0x34, `nStamina::UPDATE_TYPE`). `rStaminaDecTbl::save` (0x707560) is the mirror, through each list's `exportBinary`. Both reconstructed bodies are approximate (the body oracle finds a different loop prefix), and the harness shows them exact: all 11 files load and round-trip.
+`rStaminaDecTbl::load` (0x707210) reads the magic and the version, then a count and that many `cStaminaDecList` by their `importBinary` into `mDecTbl` (0x70). Each `cStaminaDecList` holds `mStaminaDecList` (0x8, `cStaminaDecParam` entries, each with `mStamina` as an `f32` at 0x8), `mStaminaType` (0x28), `mValueType` (0x2c, `nStamina::VALUE_TYPE`), `mCType` (0x30, `nStamina::CONTINUATION_TYPE`) and `mExecuteType` (0x34, `nStamina::UPDATE_TYPE`). `rStaminaDecTbl::save` (0x707560) is the mirror, through each list's `exportBinary`. Both reconstructed bodies are approximate (the body oracle finds a different loop prefix), and the [harness](../../glossary.md#harness) shows them exact: all 11 files load and [round-trip](../../glossary.md#round-trip).
 
 ## Sample values
 
-`nativePC/rom/Human/obj/pl/pl000000/param/stamina/common.sdt` (988 bytes): 29 records in the extractor's `StaminaDecTbl` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+`nativePC/rom/Human/obj/pl/pl000000/param/stamina/common.sdt` (988 bytes): 29 records in the extractor's `StaminaDecTbl` list, the first 5 shown. Decoded by [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
 
 | `ContinuationType` | `ContinuationTypeName` | `StaminaDecList` | `StaminaType` | `UpdateType` | `UpdateTypeName` | `ValueType` | `ValueTypeName` |
 | --- | --- | --- | --- | --- | --- | --- | --- |

@@ -11,7 +11,7 @@ The table a game object plays its sound effects through: request elements that p
 | | |
 | --- | --- |
 | Extension | `.srqr` |
-| Version | `NativeFileVersion` (`u32` at 0x4, after the magic `SRQR`); 3 in 64 of 64 sampled files |
+| Version | `NativeFileVersion = 3` (`u32` at 0x4, after the magic `SRQR`); 3 in 64 of 64 sampled files |
 | DTI id | `0x1bcc4966` |
 | Base chain | `rSoundRequest : cResource : MtObject` |
 | Category | [Sound](index.md) |

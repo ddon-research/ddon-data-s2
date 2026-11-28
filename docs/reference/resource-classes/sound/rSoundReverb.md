@@ -11,7 +11,7 @@ A list of reverb settings: per entry an id, an output level and an `sSound::Reve
 | | |
 | --- | --- |
 | Extension | `.revr` |
-| Version | `NativeFileVersion`, in the header after the magic `REVR` (the `u32` at 0x4 reads 0x4b0001 in 64 of 64 sampled files) |
+| Version | `NativeFileVersion = 1`: `HEADER::Version`, a `u8` at 0x4 after the magic `REVR` (`NativeFileMagic`); `HEADER::ArrayNum` (`u16` at 0x6) follows, so the `u32` at 0x4 reads 0x4b0001 (version 1, 75 entries) in 64 of 64 sampled files |
 | DTI id | `0x232e228c` |
 | Base chain | `rSoundReverb : cResource : MtObject` |
 | Category | [Sound](index.md) |

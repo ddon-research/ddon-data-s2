@@ -4,7 +4,7 @@ status: reconstructed
 
 # rBowActParamList
 
-The bow actions' parameters for one job, as a serialized list; one file per bow job (`job03_bow_param`, `job08_bow_param`) *(inferred from the class and file names; the properties are not examined here)*.
+The bow actions' parameters for one job, as a serialized list: per action its camera, shot, charge, stamina and lock-on settings, which movements it allows, its motions and its effects; one file per bow job (`job03_bow_param`, `job08_bow_param`) *(the grouping is inferred from the property names)*.
 
 ## At a glance
 
@@ -31,6 +31,8 @@ The bow actions' parameters for one job, as a serialized list; one file per bow 
 ## Inner workings
 
 `rBowActParamList::load` (0x648a00) is an [XFS](../../formats/xfs.md) object load, `deserializeBinary(in, 20, this, MODE_STATE)`, which fills `mParamList` (0x70, `MtArray`) with the parameter objects the file holds; `rBowActParamList::save` (0x648a90) is its mirror, `serializeBinary(out, 20, this, MODE_STATE, &DTI)`.
+
+The parameter objects are `nHumanBow::cBowActParam`. Its `createProperty` registers 130 properties through four helpers: `createPropertyCmn` (camera numbers and shots, `shootType`, critical distances, charge frames and levels, arrow counts, stamina ids, lock-on type and count, accuracy while walking, running, jumping and falling, the magic charge rates), `createPropertyAct` (flags for what the action allows: `isWalk`, `isRun`, `isMovingShot`, `isAirShot` and more), `createPropertyMotion` (`motBgn_Up` through `motChange_Low`) and `createPropertyEffect` (`epvIndex`, `epvNoCharge` and the other effect numbers). `shootCtrlList` (0xe0, an `MtArray`) holds the shot-control objects; the sample's class table names `nHumanBow::cShootCtrlParam`'s properties for them (`waitFrame`, `chargeLv`, `shlGroup`, `shlNo`, the shot angles and their random spread, `recoilPowX` and more). The first sample's class table names the same properties.
 
 ## References
 

@@ -11,7 +11,7 @@ The game's set of sound curves: lists that refer to curves, each curve a series 
 | | |
 | --- | --- |
 | Extension | `.scsr` |
-| Version | `NativeFileVersion` (`u32` at 0x4, after the magic `SCSR`); 2 in its one file |
+| Version | `NativeFileVersion = 2` (`u32` at 0x4, after the magic `SCSR`); 2 in its one file |
 | DTI id | `0x0ecd7df4` |
 | Base chain | `rSoundCurveSet : cResource : MtObject` |
 | Category | [Sound](index.md) |

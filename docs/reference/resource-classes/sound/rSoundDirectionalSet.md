@@ -11,7 +11,7 @@ The game's set of directional sound curves: per id a curve that gives a value fr
 | | |
 | --- | --- |
 | Extension | `.sdsr` |
-| Version | `NativeFileVersion` (`u32` at 0x4, after the magic `SDSR`); 2 in its one file |
+| Version | `NativeFileVersion = 2` (`u32` at 0x4, after the magic `SDSR`); 2 in its one file |
 | DTI id | `0x0315e81f` |
 | Base chain | `rSoundDirectionalSet : cResource : MtObject` |
 | Category | [Sound](index.md) |

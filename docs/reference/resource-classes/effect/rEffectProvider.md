@@ -11,7 +11,7 @@ The effects an enemy, object, stage or player model can show, and when: indexed 
 | | |
 | --- | --- |
 | Extension | `.epv` |
-| Version | `EP_VERSION` (`u32` at 0x4, after the magic `epv\0`); 20 in 64 of 64 sampled files |
+| Version | `EP_VERSION = 20` (`u32` at 0x4, after the magic `epv\0`); 20 in 64 of 64 sampled files |
 | DTI id | `0x12191ba1` |
 | Base chain | `rEffectProvider : cResource : MtObject` |
 | Category | [Effect](index.md) |

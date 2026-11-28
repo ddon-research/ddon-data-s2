@@ -4,7 +4,7 @@ status: reconstructed
 
 # rLoadingParam
 
-The settings of the loading screens, kept as a serialized object *(inferred from the class name and the file name `LdParam`; the properties are not examined here)*.
+What the loading screens show per area: for each area number a list of screens, each a message index and an image id, as a serialized object *(the purpose is inferred from the class name, the members and the file name `LdParam`)*.
 
 ## At a glance
 
@@ -31,6 +31,8 @@ The settings of the loading screens, kept as a serialized object *(inferred from
 ## Inner workings
 
 `rLoadingParam::load` (0x69e590) builds an `MtSerializer` with a 64 KiB buffer and calls `deserializeBinary(in, 4, this, MODE_STATE)`, which fills the object's properties in place ([XFS](../../formats/xfs.md)). `rLoadingParam::save` (0x69e620) is the mirror: `serializeBinary(out, 4, this, MODE_STATE, &rLoadingParam::DTI)`.
+
+The one property, from `rLoadingParam::createProperty`, is `mArray`: the `cDataList` objects, each with `mAreaNo` (0x8, `u32`) and `mList` (0x10, `MtTypedArray<cData>`); each `cData` holds `mMsgIdx` (0x8) and `mImgId` (0xc), both `u32`. The sample file's class table names exactly these properties (`mArray`, `mAreaNo`, `mList`, `mMsgIdx`, `mImgId`, with the array's `mAutoDelete` and `mpArray`).
 
 ## References
 

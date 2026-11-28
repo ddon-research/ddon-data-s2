@@ -11,7 +11,7 @@ One sub-mixer state: whether it is active, its priority, equalizer and reverb pr
 | | |
 | --- | --- |
 | Extension | `.smxr` |
-| Version | `NativeFileVersion` (`u32` at 0x4, after the magic `SMXR`); 1 in 28 of 28 files |
+| Version | `NativeFileVersion = 1` (`u32` at 0x4, after the magic `SMXR`); 1 in 28 of 28 files |
 | DTI id | `0x30fc745f` |
 | Base chain | `rSoundSubMixer : cResource : MtObject` |
 | Category | [Sound](index.md) |

@@ -11,7 +11,7 @@ A stage's sky: the sky resources, the model scheduler, the star model, texture a
 | | |
 | --- | --- |
 | Extension | `.wsi` |
-| Version | `DATA_VERSION` 7 (`u32` at 0x4, after `MAGIC_NUM`) |
+| Version | `DATA_VERSION` 7 (`u32` at 0x4, after `MAGIC_NUM = 0x5f495357`, `WSI_`) |
 | DTI id | `0x14a7b5c9` |
 | Base chain | `rWeatherStageInfo : cResource : MtObject` |
 | Category | [Stage and map](index.md) |

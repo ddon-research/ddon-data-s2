@@ -11,7 +11,7 @@ The game's list of sound equalizer settings: per entry an id, a category and an 
 | | |
 | --- | --- |
 | Extension | `.equr` |
-| Version | `NativeFileVersion`, in the header after the magic `EQUR` (the `u32` at 0x4 reads 0x90001 in its one file) |
+| Version | `NativeFileVersion = 1`: `HEADER::Version`, a `u8` at 0x4 after the magic `EQUR` (`NativeFileMagic`); `HEADER::ArrayNum` (`u16` at 0x6) follows, so the `u32` at 0x4 reads 0x90001 (version 1, 9 entries) in its one file |
 | DTI id | `0x2b40ae8f` |
 | Base chain | `rSoundEQ : cResource : MtObject` |
 | Category | [Sound](index.md) |

@@ -11,7 +11,7 @@ The wind sway of an object's model: per primitive the quantization scale and off
 | | |
 | --- | --- |
 | Extension | `.swm` |
-| Version | `DATA_VERSION` 3805 (`u16` at 0x4, after `HEADER_MAGIC`) |
+| Version | `DATA_VERSION` 3805 (`u16` at 0x4, after `HEADER_MAGIC = 0x4d5753`, `SWM\0`) |
 | DTI id | `0x257d2f7c` |
 | Base chain | `rSwingModel : cResource : MtObject` |
 | Category | [Model and mesh](index.md) |

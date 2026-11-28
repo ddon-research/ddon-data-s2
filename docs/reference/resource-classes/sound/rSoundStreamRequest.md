@@ -11,7 +11,7 @@ The table for streamed sound, music and spoken lines: stream sources with their 
 | | |
 | --- | --- |
 | Extension | `.stqr` |
-| Version | `NativeFileVersion` (`u32` at 0x4, after the magic `STQR`); 2 in 64 of 64 sampled files |
+| Version | `NativeFileVersion = 2` (`u32` at 0x4, after the magic `STQR`); 2 in 64 of 64 sampled files |
 | DTI id | `0x167dbbff` |
 | Base chain | `rSoundStreamRequest : cResource : MtObject` |
 | Category | [Sound](index.md) |

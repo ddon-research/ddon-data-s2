@@ -41,9 +41,17 @@ nav = [
   { "Explanation" = [
     { "Architecture overview" = "explanation/architecture/index.md" },
     { "Frameworks and their boundary" = "explanation/architecture/frameworks.md" },
-    { "Main loop and threads" = "explanation/architecture/main-loop.md" },
+    { "Main loop and threads" = [
+      { "About the main loop and threads" = "explanation/architecture/main-loop/index.md" },
+      { "The order of a frame" = "explanation/architecture/main-loop/frame.md" },
+      { "Threads and jobs" = "explanation/architecture/main-loop/threads-and-jobs.md" },
+    ] },
     { "Game logic" = "explanation/architecture/game-logic.md" },
-    { "Network" = "explanation/architecture/network.md" },
+    { "Network" = [
+      { "About the network" = "explanation/architecture/network/index.md" },
+      { "The connection" = "explanation/architecture/network/connection.md" },
+      { "Packets and requests" = "explanation/architecture/network/packets.md" },
+    ] },
     { "GUI" = "explanation/architecture/gui.md" },
     { "Rendering" = [
       { "About rendering and 3D graphics" = "explanation/architecture/rendering/index.md" },
@@ -54,8 +62,19 @@ nav = [
       { "Post-processing and filters" = "explanation/architecture/rendering/post-processing.md" },
       { "Effects" = "explanation/architecture/rendering/effects.md" },
     ] },
-    { "Sound" = "explanation/architecture/sound.md" },
-    { "Input, camera, physics, animation" = "explanation/architecture/input-camera-physics-animation.md" },
+    { "Sound" = [
+      { "About sound" = "explanation/architecture/sound/index.md" },
+      { "Playback: from a request to a voice" = "explanation/architecture/sound/playback.md" },
+      { "Placement and the mix" = "explanation/architecture/sound/placement-and-mixing.md" },
+      { "Music" = "explanation/architecture/sound/music.md" },
+    ] },
+    { "Input, camera, physics, animation" = [
+      { "About input, the camera, physics and animation" = "explanation/architecture/input-camera-physics-animation/index.md" },
+      { "Input" = "explanation/architecture/input-camera-physics-animation/input.md" },
+      { "The camera" = "explanation/architecture/input-camera-physics-animation/camera.md" },
+      { "Physics and collision" = "explanation/architecture/input-camera-physics-animation/physics-and-collision.md" },
+      { "Animation" = "explanation/architecture/input-camera-physics-animation/animation.md" },
+    ] },
     { "Resources" = "explanation/architecture/resources.md" },
     { "Cross-cutting concepts" = "explanation/architecture/concepts.md" },
     { "Resource lifecycle" = "explanation/resources/lifecycle.md" },

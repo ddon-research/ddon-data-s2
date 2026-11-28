@@ -30,7 +30,7 @@ The picture shows how an object reaches its type and how the types form a tree. 
 | What the client changes | the mask to 31 bits; a nested class hashes its qualified name (`rAcquirement::rAbilityData` → 0x67c828fe) |
 | Evidence | `MtCRC::getCRC` (0xd7e390, `MtCRC.cpp:9`); the formula gives the id of all 291 resource classes, with no exception |
 
-Files carry these ids, so a type id with no class in the [ELF](../../reference/glossary.md#elf) can still be named: the PC archives' 0x724df879 is `rSoundSourceMSADPCM` ([Sound](sound.md#files)) and 0x53dec7d3 is `rLinkageEnemy`.
+Files carry these ids, so a type id with no class in the [ELF](../../reference/glossary.md#elf) can still be named: the PC archives' 0x724df879 is `rSoundSourceMSADPCM` ([Sound](sound/index.md#the-files)) and 0x53dec7d3 is `rLinkageEnemy`.
 
 ## Properties
 

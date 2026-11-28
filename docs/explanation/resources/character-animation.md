@@ -46,4 +46,4 @@ NPCs play motions from motion sets rather than from scripts alone. The world's [
 - [Animation and motion classes](../../reference/resource-classes/animation-and-motion/index.md): each file's fields and data model.
 - [Models, materials and textures](models-and-materials.md): the skeleton the motions move.
 - [NPCs](../features/npcs.md): the NPCs that play the motion sets.
-- [Input, camera, physics, animation](../architecture/input-camera-physics-animation.md): the engine's animation system in the client's architecture.
+- [Input, camera, physics, animation](../architecture/input-camera-physics-animation/index.md): the engine's animation system in the client's architecture.

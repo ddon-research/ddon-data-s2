@@ -31,7 +31,7 @@ The diagram shows how the GUI's parts refer to each other. An arrow points from 
 
 Legend: blue, objects in memory (XFramework classes); amber, resources loaded from files.
 
-The system, `sGUI`, owns what screens share: up to eight fonts (`mpFontArray[8]`), a layout, icon and ruby font, the icon table (`nGUI::ICON_INFO`), message-tag buffers (`nGUI::MTAG`), the class information for objects and instances (`nGUI::CLASS_INFO`), and the language ids (`nGUI::LANGUAGE`). The frame steps the GUI at `MOVE_PROFILE_290_MOVE_GUI`, finishes it at `550_END_GUI`, and updates the dynamic font at `570_UPDATEDYNAMICFONT_GUI` ([Main loop and threads](main-loop.md#the-order-of-a-frame)).
+The system, `sGUI`, owns what screens share: up to eight fonts (`mpFontArray[8]`), a layout, icon and ruby font, the icon table (`nGUI::ICON_INFO`), message-tag buffers (`nGUI::MTAG`), the class information for objects and instances (`nGUI::CLASS_INFO`), and the language ids (`nGUI::LANGUAGE`). The frame steps the GUI at `MOVE_PROFILE_290_MOVE_GUI`, finishes it at `550_END_GUI`, and updates the dynamic font at `570_UPDATEDYNAMICFONT_GUI` ([Main loop and threads](main-loop/frame.md)).
 
 ## The game's screens
 

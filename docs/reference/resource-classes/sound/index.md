@@ -4,7 +4,7 @@ icon: lucide/volume-2
 
 # Sound
 
-Sound banks and sources, the requests that play them, the game's sound-effect tables per motion, attribute and sequence, streamed music, and the shaping data: curves, directional sets, equalizers, reverbs and sub-mixers ([Sound](../../../explanation/architecture/sound.md)). 23 classes ([resource graph](../../glossary.md#resource-graph)), including the PC-only [rSoundSourceMSADPCM](../sound/rSoundSourceMSADPCM.md), which has no class in the PS4 [ELF](../../glossary.md#elf).
+Sound banks and sources, the requests that play them, the game's sound-effect tables per motion, attribute and sequence, streamed music, and the shaping data: curves, directional sets, equalizers, reverbs and sub-mixers ([Sound](../../../explanation/architecture/sound/index.md)). 23 classes ([resource graph](../../glossary.md#resource-graph)), including the PC-only [rSoundSourceMSADPCM](../sound/rSoundSourceMSADPCM.md), which has no class in the PS4 [ELF](../../glossary.md#elf).
 
 | Class | Extension | Status | Purpose |
 | --- | --- | --- | --- |

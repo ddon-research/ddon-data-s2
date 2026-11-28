@@ -1,6 +1,6 @@
 # About the game logic
 
-Where the game's logic lives and what drives it: units on move lines, the character hierarchy, components such as the jobs, AI and state machines, [quests](../../reference/glossary.md#quest), parties and [pawns](../../reference/glossary.md#pawn). For readers who know the [frame order](main-loop.md#the-order-of-a-frame).
+Where the game's logic lives and what drives it: units on move lines, the character hierarchy, components such as the jobs, AI and state machines, [quests](../../reference/glossary.md#quest), parties and [pawns](../../reference/glossary.md#pawn). For readers who know the [frame order](main-loop/frame.md).
 
 !!! warning "Partial"
     The class hierarchy is [DWARF](../../reference/glossary.md#dwarf)'s. Of the methods with code the reconstruction holds for the game's own classes (everything in `DD_ONLINE/prog/` not counted under another subsystem), 14,529 of 20,232 have a [rendered body](../../reference/glossary.md#rendered-body), real code in place of an empty one; for AI and state machines, 1,205 of 1,586. The drivers (`sUnit::move(MOVE_LINE)`, `cAIFSM::Core::move`, `cAIFSM::createCore`) are [stubs](../../reference/glossary.md#stub), bodies not recovered, so how a unit's or a state machine's step chooses its work rests on declarations.
@@ -57,7 +57,7 @@ Behaviour that a unit owns is often a component. `cpComponent : MtObject` is the
 
 ## Quests, parties and the server
 
-The game's state of record is on the server: quests, parties, items and pawns arrive as [packets](../../reference/glossary.md#packet) ([Network](network.md)). On the client:
+The game's state of record is on the server: quests, parties, items and pawns arrive as [packets](../../reference/glossary.md#packet) ([Network](network/index.md)). On the client:
 
 - **Quests:** `sQuestManagerExt` (a `cSystem`) and 56 `cQuest*` classes (`cQuestTask`, `cQuestSet`, `cQuestGroup`, `cQuestStage`), stepped at `120_MOVE_QUESTMANAGER`; quest lists come from resources (`rQuestList`, an [XFS](../../reference/glossary.md#xfs) file). In depth: [Quests](../features/quests.md).
 - **Parties and sessions:** `cNetGameServer` carries the flows (`joinPartyFlow`) and the member records (`m_bIsLeader`, `m_bIsPawn`, `m_ucJoinState`).

@@ -1,0 +1,10 @@
+flowchart LR
+    E["Event<br/>startEventReq"]
+    Q["Quest<br/>startQuestReq"]
+    B["Battle<br/>getEmState, updateBtl"]
+    S["Stage<br/>getStgState: bar, cycle, base,<br/>jukebox, NPC, normal"]
+    Q -->|"fades out over 2,000 ms"| S
+    Q -->|stops| B
+    B -->|"pauses, keeps its place"| S
+    E -.->|"stops unless kept"| S
+    E -.->|"stops unless kept"| B

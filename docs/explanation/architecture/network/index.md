@@ -1,0 +1,40 @@
+# About the network
+
+How the client talks to its servers, as a whole: three layers of networking, two server connections that carry the game's own protocol, the packets that protocol is made of, and the web services and the patcher beside it. This page is the overview of the Network section; its child pages follow a packet from the socket to the game. For readers who know the [context view](../index.md#3-context-and-scope). The packet names are in `packets/all_packets_v02030004.txt`.
+
+!!! warning "Partial"
+    The connection classes, packet header, packet classes and connection states are [DWARF](../../../reference/glossary.md#dwarf) declarations. Of the network code's methods with code, 5,288 of 7,659 have a [rendered body](../../../reference/glossary.md#rendered-body), real code in place of an empty one, but the transport's core is not among them: `cSeedServerConnection::connect`, `moveConnected`, `analyzePacket`, `sendBuffer`, `Send` and `cryptCamellia` are [stubs](../../../reference/glossary.md#stub), bodies not recovered, as are 1,086 of `cNetGameServer`'s 2,063. Where the child pages say what the transport does, they cite IDA's decompilation of the [ELF](../../../reference/glossary.md#elf), which only corroborates.
+
+## The section
+
+- [The connection](connection.md): a connection's states, the framing of what goes over the socket, the Camellia encryption and its keys, the handshake, and the receive and send loops.
+- [Packets and requests](packets.md): the packet classes and their numbers, how a received packet reaches its handler, how the game sends a request and waits for its answer, and which packets serve which feature.
+
+## Three layers of networking
+
+| Layer | Classes | Role |
+| --- | --- | --- |
+| MT | `MtNetCore`, `MtNetSocket`, `MtNetSession`, `MtNetP2p`, `MtNetResolver`, `MtNetPS4PsnContext`, `MtNetPS4PsnSocket` | sockets, name resolution, the platform's network services |
+| XFramework | `sNetwork`, the `nNetwork` namespace (`Session`, `Transport`, `Packet`, `Coder`, `RemoteCalls`, `Route`, `Queue`, `Match`, `VoiceChat`, `Ranking`, `Storage`, `SharedMemory2`, `Achievement`), `sRemoteProcedure`; the web clients `cHttpClient`, `cWebsocketClient` and 71 `cCaplink*` requests | sessions between peers, remote calls, platform features, Capcom's web services |
+| Game | `sNetworkExt : sNetwork`, `cNetLoginServer`, `cNetGameServer`, `cSeedServerConnection` with `cSeedLoginSvConnection` and `cSeedGameSvConnection`, the packets in `Protocol/` | the game's own protocol with the login and game servers |
+
+`sNetwork` holds the framework layer: an `MtNetCore`, four `nNetwork::Context`s and four `nNetwork::Session`s, ranking, voice chat, shared memory, achievements and storage. `sNetworkExt` adds the game layer: `mpLoginServer` (`cNetLoginServer`), `mpGameServer` (`cNetGameServer`), a session manager and two `cNetStorage`s for world and character information. The frame steps the network late, after the units, the camera and the physics have moved, so the packets it handles change what the units do in the next frame ([The order of a frame](../main-loop/frame.md#the-steps)); the profiling phase's number, `010_MOVE_NETWORKS`, is not its place.
+
+The picture shows which object holds which, down to the two server connections, and what a packet starts with. A band is a tree; an arrow is a pointer member, named on it; the dashed parts are *[inferred](../../../reference/glossary.md#inferred)* from names ([The connection](connection.md) gives what IDA's decompilation adds).
+
+![Three bands. Game: sNetworkExt, holding cNetLoginServer by mpLoginServer and cNetGameServer by mpGameServer, each holding its connection by mpConnection, cSeedLoginSvConnection and cSeedGameSvConnection, both cSeedServerConnection, exchanging packets, dashed, with the login server and the game server outside the client. XFramework: sNetwork, the base of sNetworkExt, with four nNetwork contexts and sessions; the nNetwork classes and sRemoteProcedure; cHttpClient, cWebsocketClient and 71 cCaplink requests, exchanging requests, dashed, with Capcom's web services. MT: MtNetCore, which sNetwork holds by mpCore; the sockets, sessions, P2P and resolver; the PS4 PSN context and socket. Below, one packet: stPacketHeader's size, type and error, a u16 each at 0x0, 0x2 and 0x4, then, dashed, the body: one Protocol packet class's fields, Camellia-encrypted unless isNoCipher exempts the command.](../../../diagrams/architecture-network-layers.svg)
+
+## Two servers, one protocol
+
+The client talks to two servers in turn. The login server checks the account, lists the characters and the game servers, and hands out a session key; the game server then carries everything the game does online, from moving between stages to parties, quests, items and chat ([Logging in](packets.md#logging-in)). Each server has its game object (`cNetLoginServer`, `cNetGameServer`), which the game calls, and its connection (`cSeedLoginSvConnection`, `cSeedGameSvConnection`), which owns the socket. The two connections share one class, `cSeedServerConnection : MtObject` (`DD_ONLINE/prog/cSeedServerConnection.h`), and differ only in a handful of virtual functions: which commands begin the handshake, which are exempt from the cipher, and the table of handlers for the server's packets ([The connection](connection.md#what-each-server-changes)).
+
+The protocol is the game's own. A message is a [packet](../../../reference/glossary.md#packet): a header of size, command and error, and the fields of one packet class. The client sends requests (`_REQ`) and the server answers each (`_RES`), and the server also sends notices unasked (`_NTC`). In the PC build's list there are 14 login requests and 21 login answers and notices, and 528 game requests and 781 game answers and notices ([Packets and requests](packets.md)).
+
+## Web services and patching
+
+Beside the game protocol the client calls Capcom's web services through `sCaplinkManager`: one class per request (`cCaplinkLogin`, `cCaplinkFriendListGet`, `cCaplinkChatSend`, `cCaplinkNotifyAppListGet`), over `cHttpClient` and `cWebsocketClient` ([The Caplink](../../features/social.md#the-caplink)). The patcher in `prog\HttpPatchDL\` (`httpPatchManager`, `networkHttpDownloadManager`, `diffPatcher`, its own `sha256` and `hash`) fetches patches over HTTP. The embedded browser (`sBrowser`, `cBrowser*` and the `snj_browser_ps3` SDK) has its own network layer (`netif_impl_lan.c`, `wv_peer_net.c`).
+
+## What is still unknown
+
+- How the game server's address and the session key from the login server are handed to the game server's connection: the login flow's bodies are mostly stubs.
+- What the framework's peer sessions (`nNetwork::Session`, `MtNetP2p`) carry in this game, if anything: voice chat is a likely use *(inferred from `nNetwork::VoiceChat`)*.

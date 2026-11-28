@@ -1,0 +1,28 @@
+flowchart TB
+    T["sMain::move<br/>pace the frame, delta time"]
+    B["begin<br/>resources, effects, zones, collision,<br/>physics, render, GUI, particles"]
+    I["input<br/>vibration, pads, keyboard, mouse"]
+    G["game systems<br/>area, game, menus, AI, chat,<br/>object collision, crafting"]
+    U1["units: move"]
+    subgraph P1 [" "]
+        C1["world collision moves"]
+        A1["async: quest manager"]
+    end
+    subgraph P0 [" "]
+        U2["units: sync"]
+        A0["async: render's beforeMove"]
+    end
+    U3["units: moveAfter"]
+    K["camera, then physics"]
+    J1["jobs: area hits, weather"]
+    subgraph P2 [" "]
+        N["remote calls, network,<br/>Caplink, HTTP, items"]
+        A2["async: sound"]
+    end
+    J2["jobs: scene, shadows"]
+    subgraph P3 [" "]
+        R["render moves"]
+        A3["async: unit pointers"]
+    end
+    E["end<br/>GUI, particles, render,<br/>physics, archives"]
+    T --> B --> I --> G --> U1 --> P1 --> P0 --> U3 --> K --> J1 --> P2 --> J2 --> P3 --> E

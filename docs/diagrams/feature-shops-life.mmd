@@ -1,0 +1,16 @@
+flowchart TD
+    open["sItemManager: the shop opens<br/>getGoodsListReq(ShopNo)<br/>cShop::mShopNo = ShopType"]:::application
+    seven{"ShopNo == 7<br/>(SHOP_TYPE_NUM)?"}:::application
+    cat["every rItemParam with mGrade 0<br/>becomes a cShopGoods"]:::application
+    req["C2S_GET_SHOP_GOODS_LIST_REQ(shopId)<br/>cNetGameServer::getShopGoodsList"]:::external
+    res["S2C_GET_SHOP_GOODS_LIST_RES<br/>CDataGoodsParam[]: index, price, stock,<br/>max stock, favour, item id"]:::external
+    set["cShop::setGoodsList<br/>per entry: mID = item id, mPrice,<br/>mGoodsIndex = m_unIndex, mCategory from the item,<br/>mGoldType ORB 3 (shops 4-6) or GOLD 1"]:::application
+    ui["uGUIShopBuy: the list, the number,<br/>the wallet (updateMoney)"]:::application
+    buy["buyGoodsReq(targetNo, goodsIndex, dealNum)<br/>C2S_BUY_SHOP_GOODS_REQ"]:::external
+    bought["S2C_BUY_SHOP_GOODS_RES<br/>then the item and wallet updates"]:::external
+    sell["sellItemReq(UID list)<br/>S2C_SELL_ITEM_RES"]:::external
+    open --> seven
+    seven -- yes --> cat --> ui
+    seven -- no --> req --> res --> set --> ui
+    ui --> buy --> bought --> ui
+    ui --> sell --> ui

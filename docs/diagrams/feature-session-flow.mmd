@@ -1,0 +1,17 @@
+flowchart TD
+    title["aTitle: MOVE_R0_TITLE<br/>uGUITitle, the title weather"]:::application
+    ver["MOVE_R0_VER_CHECK<br/>VER_CHECK_R1_TU_REQ, EXE_REQ, DATA_REQ"]:::application
+    conn["MOVE_R0_CONNECT_LOGIN_SERVER<br/>connect, open key, hand shake, login"]:::application
+    l2c["L2C_CLIENT_CHALLENGE_RES<br/>L2C_LOGIN_RES: m_wstrOnetimeToken"]:::external
+    set["MOVE_R0_GET_ERROR_MESSAGE_LIST,<br/>GET_GAME_SETTING, GET_CHARGE_INFO<br/>L2C_GET_LOGIN_SETTING_RES, GP_COURSE_GET_INFO_RES"]:::external
+    menu["aMenu: MOVE_R0_GET_CHAR_LIST_REQ<br/>L2C_GET_CHARACTER_LIST_RES"]:::external
+    sel["MOVE_R0_CHAR_SELECT<br/>uCharacterSelect, uGUICharacterSelect<br/>or MOVE_R0_CHAR_EDIT (a new one)"]:::application
+    decide["MOVE_R0_PREPARE_DECIDE_CHAR_REQ<br/>C2L_DECIDE_CHARACTER_ID_REQ<br/>L2C_DECIDE_CHARACTER_ID_RES, LOGIN_WAIT_NUM_NTC"]:::external
+    server["MOVE_R0_DECIDE_GAME_SERVER<br/>L2C_GET_GAME_SERVER_LIST_RES<br/>uGUIServerSelect"]:::external
+    key["MOVE_R0_GET_SESSION_KEY<br/>L2C_GET_GAME_SESSION_KEY_RES"]:::external
+    game["MOVE_R0_CONNECT_GAME_SERVER<br/>C2S_LOGIN_REQ(session key)<br/>S2C_LOGIN_RES"]:::external
+    out["MOVE_R0_DISCONNECT_LOGIN_SERVER"]:::application
+    data["MOVE_R0_DECIDE_CHAR_REQ, GET_STAGE_LIST,<br/>GET_LOADING_INFO<br/>S2C_GET_CHARACTER_STATUS_NTC, LOADING_GET_INFO_RES"]:::external
+    lobby["MOVE_R0_TO_LOBBY<br/>aLobby, S2C_LOBBY_JOIN_RES"]:::application
+    stage["a stage: sGame::isReqJumpStageFromLobby<br/>(see Stages)"]:::application
+    title --> ver --> conn --> l2c --> set --> menu --> sel --> decide --> server --> key --> game --> out --> data --> lobby --> stage

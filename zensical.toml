@@ -72,6 +72,9 @@ nav = [
       { "Entry board, quick party and raids" = "explanation/features/entry-board.md" },
       { "Clans" = "explanation/features/clans.md" },
       { "Friends, mail, chat and the Caplink" = "explanation/features/social.md" },
+      { "Shops, the bazaar, the gacha and GP" = "explanation/features/shops.md" },
+      { "Achievements, stamps and rankings" = "explanation/features/achievements.md" },
+      { "Login, characters, servers and the lobby" = "explanation/features/session.md" },
     ] },
   ] },
   { "Reference" = [
@@ -141,6 +144,16 @@ nav = [
     { "Social" = [
       { "Social packets" = "reference/social/packets.md" },
       { "Social enums" = "reference/social/enums.md" },
+    ] },
+    { "Shops" = [
+      { "Shop packets" = "reference/shops/packets.md" },
+      { "Shop goods tables" = "reference/shops/goods.md" },
+    ] },
+    { "Achievements" = [
+      { "Achievement packets and tables" = "reference/achievements/tables.md" },
+    ] },
+    { "Session" = [
+      { "Session packets" = "reference/session/packets.md" },
     ] },
     { "Archive (ARC, ARCC, ARCS)" = "reference/formats/archive.md" },
     { "XFS" = "reference/formats/xfs.md" },

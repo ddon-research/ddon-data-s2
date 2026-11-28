@@ -3,7 +3,7 @@
 Most resource files are built on one of three shared formats: the archive, which holds other resources; XFS, MT's binary form of an object graph; and the game's `rTbl2` tables. A class that uses none of them reads its own layout in its own `load`. This page explains what each family is for and how a class joins it; the byte layouts are on the reference pages ([Archive](../../reference/formats/archive.md), [XFS](../../reference/formats/xfs.md), [rTbl2](../../reference/formats/rtbl2.md)). For readers who know the [resource lifecycle](lifecycle.md).
 
 !!! warning "Partial"
-    The three families' load paths are reconstructed in the bundle of 2026-11-28, but not all at the same tier. `rArchive::load` and `MtSerializer::deserializeBinary` are harness-verified (run over the PC client's files on the reconstruction's host; the archive one loads 18,918 of 18,918 archives) without a proof against the ELF's code; `MtSerializer::serializeBinary` is a recorded body. `rTbl2<T>::load`, `loadRoot` and `loadCore` are template bodies in `DD_ONLINE/prog/rTbl2.h`. How many classes use each family is counted from the class declarations, not from a run of the game.
+    The three families' load paths are reconstructed, but not all at the same tier. `rArchive::load` and `MtSerializer::deserializeBinary` are harness-verified (run over the PC client's files on the reconstruction's host; the archive one loads 18,918 of 18,918 archives) without a proof against the ELF's code; `MtSerializer::serializeBinary` is a recorded body. `rTbl2<T>::load`, `loadRoot` and `loadCore` are template bodies in `DD_ONLINE/prog/rTbl2.h`. How many classes use each family is counted from the class declarations, not from a run of the game.
 
 ## Which family a class uses
 
@@ -14,7 +14,7 @@ Most resource files are built on one of three shared formats: the archive, which
 | rTbl2 | `rTbl2<T> : rTbl2Base : cResource` (`DD_ONLINE/prog/rTbl2.h`) | a version, then a count and an array of records of one type | 160 of the 291 resource classes: the game's parameter tables |
 | Own layout | a direct `cResource` subclass with its own `load` | anything: textures, models, motions, collision, sound banks | the framework's media classes and a few game files |
 
-The question the diagram answers: how does a class join a family? A solid arrow with a hollow head points from a class to its base (DWARF inheritance); the dashed arrow is a call in a rendered body. Archives and tables join by deriving, XFS by a call from the class's own `load`, and an own-layout class derives straight from `cResource`. `rAdjustParam`, `rAIFSM`, `rTexture` and `rModel` are examples of their families.
+The diagram shows how a class joins a family. A solid arrow with a hollow head points from a class to its base (DWARF inheritance); the dashed arrow is a call in a rendered body. Archives and tables join by deriving, XFS by a call from the class's own `load`, and an own-layout class derives straight from `cResource`. `rAdjustParam`, `rAIFSM`, `rTexture` and `rModel` are examples of their families.
 
 ```mermaid
 --8<-- "diagrams/resources-wrapper-families.mmd"
@@ -34,7 +34,7 @@ A class joins by calling the serializer from its `load` with its own root object
 
 ## rTbl2: tables
 
-`rTbl2<T>` is the game's table resource: a class names its record type `T`, its extension (`getExt`), its version (`getDataVersion`) and how one record is read (`loadData`), and inherits the rest. `load` wraps the stream in an `MtDataReader` of 4,096 bytes and calls `loadRoot`, which reads a `u32` and fails unless it equals `getDataVersion()`; then `loadCore` reads a `u32` count, allocates the records and calls `loadData` for each. A class with a different body overrides `loadCore` (slot 21). The records stay in `mpData` with their count in `mDataNum`, and `getData(i)` and `getDataNum()` serve them. `rTbl2` declares no `save`, so a table class writes nothing back unless it declares its own.
+`rTbl2<T>` is the game's table resource: a class names its record type `T`, its extension (`getExt`), its version (`getDataVersion`) and how one record is read (`loadData`), and inherits the rest. `load` wraps the stream in an `MtDataReader` of 4,096 bytes and calls `loadRoot`, which reads a `u32` and fails unless it equals `getDataVersion()`; then `loadCore` reads a `u32` count, allocates the records and calls `loadData` for each. A class with a different body overrides `loadCore` (vtable slot 21: the 22nd entry, counting from 0, of the class's table of virtual functions; [glossary](../../reference/glossary.md)). The records stay in `mpData` with their count in `mDataNum`, and `getData(i)` and `getDataNum()` serve them. `rTbl2` declares no `save`, so a table class writes nothing back unless it declares its own.
 
 ## Own layouts
 

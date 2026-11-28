@@ -1,9 +1,9 @@
 # Events, cutscenes and the scenario
 
-How the client plays a story event (a cutscene, a movie, a scripted scene with NPCs) and how a stage's trigger areas start doors and scripts: the classes that hold them, how an event is requested and played, the files they read, how an event is named, its types, and what the client decides against what the server sends. For readers who know the [game logic](../architecture/game-logic.md) and [Quests](quests.md).
+The story of Dragon's Dogma Online is told in events: cutscenes, movies and scripted scenes with NPCs, usually started by a quest. Beside them, each stage has trigger areas that open doors and start scripts when a player walks in. The client plays both from its own files. This page explains the classes that hold an event while it plays and a stage's trigger areas, how an event is requested and played, the files they read, how an event is named, and which side decides what. It assumes the [game logic](../architecture/game-logic.md) and [Quests](quests.md).
 
 !!! warning "Partial"
-    The classes, members, enums and parameter names are DWARF's. The event and scenario units in the reconstruction bundle of 2026-11-28 (`output_2026-11-28_031_merge664`: `sEventManager`, `sScenario`, `cScenario`, `cScenarioElement`, `rScenario`, `rEventParam`, `uGUIEventSkip`, `rPrologueHmStatus`, `rScheduler`, `rCameraList`) hold 222 methods with code, of which 168 have rendered bodies and 54 are stubs. The drivers are stubs: `sEventManager::move` and its steps `move_r0_sync`, `move_r0_play`, `move_r0_cancel`, `move_r0_final`, `move_r0_init_fsm`, `move_r0_jump`, and `requestEvent`, `reserveEvent`, `loadResource`, `loadResourceFSM`; `sScenario::addResource` and `cScenario::move`. Where this page tells what a driver does, it cites its DWARF locals or IDA's decompilation of the ELF (corroboration only), and says so.
+    The classes, members, enums and parameter names come from the ELF's debug information (DWARF), so they are facts. The event and scenario units (`sEventManager`, `sScenario`, `cScenario`, `cScenarioElement`, `rScenario`, `rEventParam`, `uGUIEventSkip`, `rPrologueHmStatus`, `rScheduler`, `rCameraList`) hold 222 methods with code: 168 have a *rendered* body (code the reconstruction recovered) and 54 are *stubs* (a body not recovered) ([glossary](../../reference/glossary.md)). The drivers are stubs: `sEventManager::move` and its steps `move_r0_sync`, `move_r0_play`, `move_r0_cancel`, `move_r0_final`, `move_r0_init_fsm`, `move_r0_jump`, and `requestEvent`, `reserveEvent`, `loadResource`, `loadResourceFSM`; `sScenario::addResource` and `cScenario::move`. Where this page tells what a driver does, it cites its DWARF locals or IDA's decompilation of the ELF (corroboration only), and says so.
 
 ## At a glance
 
@@ -20,14 +20,14 @@ So events are the client's: the list, the files and the playing are all in the d
 
 ## The construction
 
-The question the diagram answers: which objects hold an event while it plays, and which hold a stage's trigger areas? A filled diamond is ownership, the plain arrow a pointer, the empty triangle inheritance; the members named are DWARF's.
+An event and a stage's trigger areas are held by separate objects, though both are started by what the player does. The diagram shows both. A filled diamond is ownership, the plain arrow a pointer, the empty triangle inheritance; the members named are DWARF's.
 
 ```mermaid
 --8<-- "diagrams/feature-events-classes.mmd"
 ```
 
 - **`sEventManager : cSystem`** (`DD_ONLINE/prog/sEventManager.h`), the singleton. Its state is `mRno0`, one byte of `mRno`, with the steps of an unnamed enum: `R0_IDLE` 0, `R0_INIT` 1, `R0_SYNC` 2, `R0_PLAY` 3, `R0_CANCEL` 4, `R0_FINAL` 5, `R0_INIT_FSM` 6, `R0_PLAY_FSM` 7, `R0_JUMP` 8, `R0_WAIT_JUMP_STAGE` 9, one `move_r0_*` function each. It holds the list (`mprEventParam : rEventParam*`), the event playing (`mEventNo`, `mpParam : cEventParam*`) and the one requested (`mReqEventNo`, `mReqEventParam : nStage::stEventParam`, `mReserveEventParam`), three schedulers (`mpScheduler`, the light's `mpSchdlLight`, the FSM event's `mpSchdlFSM` and three sub-schedulers), a movie (`mpuMovie`, `mMovieTime`, `mMovieSyncTimer`), the party's bits (`mReadyBit`, `mCancelBit`, `mFinishBit`, `mIsSendBit`), the effects and objects the event names (`mEvtEPV[32]`, `mEvtEPVOM[16]`), the cast (`mCastTbl[16]`, `mpContext[8]`, `mFsmNpcList`), and the skip button (`mpGUIEventSkip : uGUIEventSkip*`).
-- **`rEventParam : rTbl2<cEventParam>`**, the list. **`cEventParam`** is one event: `mType : EVENT_TYPE` (`TYPE_CUTIN` 0, `TYPE_MOVIE` 1, `TYPE_FSM` 2), `mStage` and `mEvNo` (its name), `mFlag : EVENT_FLAG` bits, `mFname` (its scheduler's path), `mQuestId`, `mLightCtrl : LIGHT_CTRL_TYPE`, the fades (`mStartFadeType`, `mEndFadeType`), the sound mixer before and after (`mSubMixerBefore`, `mSubMixerAfter`), the stage objects it hides or updates (`mOmList : cOmList[]`, each `mOmId`, `mCtrlType : OM_CTRL_TYPE`, `mGroupNo`, `mSetId`) and `mOmAQCScale`. `sEventManager::loadCmnResource` loads it once as `event\event_list` (a rendered body the oracle proves), with the event vibrations `RES_ID_EVENT_VIB` from `game_common`.
+- **`rEventParam : rTbl2<cEventParam>`**, the list. **`cEventParam`** is one event: `mType : EVENT_TYPE` (`TYPE_CUTIN` 0, `TYPE_MOVIE` 1, `TYPE_FSM` 2), `mStage` and `mEvNo` (its name), `mFlag : EVENT_FLAG` bits, `mFname` (its scheduler's path), `mQuestId`, `mLightCtrl : LIGHT_CTRL_TYPE`, the fades (`mStartFadeType`, `mEndFadeType`), the sound mixer before and after (`mSubMixerBefore`, `mSubMixerAfter`), the stage objects it hides or updates (`mOmList : cOmList[]`, each `mOmId`, `mCtrlType : OM_CTRL_TYPE`, `mGroupNo`, `mSetId`) and `mOmAQCScale`. `sEventManager::loadCmnResource` loads it once as `event\event_list` (a rendered body proven equivalent to the ELF's code), with the event vibrations `RES_ID_EVENT_VIB` from `game_common`.
 - **The event id is the entry's index.** `getEventID(stage, no)` walks the list and returns the index of the entry whose `mStage` and `mEvNo` match, or -1; `getEventStage(eventID, stage&, no&)` and `getEventParam(event_id)` go back (rendered bodies).
 - **`uScheduler`** plays an [rScheduler](../../reference/resource-classes/event-and-camera/rScheduler.md) timeline: `loadResource` loads `mFname` as the main one and, for every type but the movie, a light scheduler (below). The stages' own schedulers are the world's ([Weather and time](weather.md)); the 538 under `event/` are the events'.
 - **`sScenario : cSystem`**, the trigger areas: `mArray[9]`, one list per `SCENARIO_PRIO_ENUM` (`SCENARIO_PRIO_00_MAX` 0 to `SCENARIO_PRIO_08_MIN` 8, `SCENARIO_PRIO_NUM` 9), and `mAccessList[4] : SCE_AH_LIST*`, one per `SCENARIO_TASK_ENUM` (`SCE` 0, `DOOR` 1, `FSM` 2, `CUSTOM` 3), each with the file it came from (`mFileName`).
@@ -36,14 +36,14 @@ The question the diagram answers: which objects hold an event while it plays, an
 
 ## How an event plays
 
-The question: what happens between a quest command and the end of a cutscene? Boxes are the client's states; the data boxes the files.
+This section follows an event from the quest command that asks for it to the end of the cutscene. In the diagram, boxes are the client's states; the data boxes the files.
 
 ```mermaid
 --8<-- "diagrams/feature-events-play.mmd"
 ```
 
 1. **A request.** Seven callers ask `sEventManager::requestEvent(stageNo, evNo, startStage, startPosNo)` (IDA's cross references): the quest result `cQuestTask::cQuestProcess::resultEventExec(stageNo, eventNo, jumpStageNo, jumpStartPosNo)`, three FSM orders (`cFSMOrder::stateCallFsmEv`, `stateCallSchdlEv`, `stateUpdateCallSchdlEv`), the cycle contents' and end contents' demos (`cCycleQuestManagerBase::routineDemo`, `cEndContentsManager::moveEndContentsDemo`), `aStage::move_init` and `reserveEventExec`. `resultEventExec` asks only when the event is a movie or the player stands on its stage, and then marks the quest task as playing an event (`cQuestTask::setPlaysEvent(true)`); `resultEventExecCont` also sets `mIsContinuation` (IDA's decompilation).
-2. **The entry.** `requestEvent` finds the entry by stage and number, as `getEventID` does, and fills `mReqEventParam`: the id, the type, the start stage and position, the fades. While a stage jump is pending (`aStage::isRequestJump`) it reserves the event for after the jump (`reserveEvent`). A movie goes to `R0_JUMP` unless the player is on stage 150; another type goes to `aStage::requestEventPlay` and interrupts any conversation (`sTalkManager::forceInterrupt`) (IDA's decompilation; the bundle's body is a stub).
+2. **The entry.** `requestEvent` finds the entry by stage and number, as `getEventID` does, and fills `mReqEventParam`: the id, the type, the start stage and position, the fades. While a stage jump is pending (`aStage::isRequestJump`) it reserves the event for after the jump (`reserveEvent`). A movie goes to `R0_JUMP` unless the player is on stage 150; another type goes to `aStage::requestEventPlay` and interrupts any conversation (`sTalkManager::forceInterrupt`) (IDA's decompilation; the reconstruction's body is a stub).
 3. **The start.** `reqPlay(no)` sets the step from the type: a movie to `R0_INIT` at any time, a cut-in to `R0_INIT` and an FSM event to `R0_INIT_FSM` only from `R0_IDLE` (a rendered body).
 4. **The files.** `loadResource` loads the scheduler `mFname` and, unless the event is a movie, `mFname` + `_light%d`: light 1 for the hours 4 to 6 (and off a stage, or with `FLAG_LIGHT1`), 2 for 7 to 16, 3 for 17 to 19, 4 for the night, from `sWeatherManager::getWeatherTimeHour` (IDA's decompilation; DWARF's locals: `filepath[1024]`, `light_no`, `mode`, `pScheduler`, `hour`). 121 event schedulers are such light files. An FSM event loads through `loadResourceFSM` (locals `filepath`, `pStqr : rSoundStreamRequest*`, two `pScheduler`s), and the ELF formats its paths: `event\st%04d\ev%03d\sdl\st%04dev%03d_day`, `_night`, `_fsm%02d`, and the NPCs' scripts `event\st%04d\ev%03d\fsm\n%04d`.
 5. **The party waits.** `setSyncReadyEvent` sends the member's ready bit (`sNetworkExt::setNotifySync(mReadyBit, getSelfMemberIndex())`) and sets `mIsSendBit` unless the event has `FLAG_NO_PARTY` (a rendered body); `isSyncEventAll(SYNC_FLAG_READY)` waits for every member (`SYNC_FLAG_READY`, `CANCEL`, `FINISH`). That `R0_SYNC` is this wait is *inferred from the names*.
@@ -51,7 +51,7 @@ The question: what happens between a quest command and the end of a cutscene? Bo
 
 ## The resources
 
-Every class an event or a trigger area reads ([all paths, with their counts](../../reference/events/files.md)):
+Each event has an archive of its own, and the trigger areas sit in the stage's files. The table gives every class an event or a trigger area reads ([all paths, with their counts](../../reference/events/files.md)):
 
 | Class | Files | Path | Who loads it |
 | --- | --- | --- | --- |
@@ -62,11 +62,11 @@ Every class an event or a trigger area reads ([all paths, with their counts](../
 | [rPrologueHmStatus](../../reference/resource-classes/game-data-tables/rPrologueHmStatus.md) | 1 | `game_common/param/prologue_status.phs` | the prologue (4 entries: job, level, attack and defence, four custom and three normal skills) |
 | [rAIFSM](../../reference/resource-classes/ai-and-fsm/rAIFSM.md), [rGUIMessage](../../reference/resource-classes/gui-and-text/rGUIMessage.md), [rMsgSet](../../reference/resource-classes/gui-and-text/rMsgSet.md), [rSoundStreamRequest](../../reference/resource-classes/sound/rSoundStreamRequest.md) | in the archives | `event\st<4>\ev<3>\fsm\n<4>.fsm`, `ui\00_message\event\st<4>\ev<3>.gmd`, `.mss`, `sound\stream\ev\...` | the FSM event's NPCs, its words, its voice |
 
-What an archive holds depends on the type, over the 234 listed events that have one: the 35 cut-ins hold the scene itself (3,655 textures, 769 materials, 767 models, 386 motion lists, 315 face presets, 121 edit files: the cast built for the scene); the 12 movies a full-screen texture (`movie\fullscreen.rtex`), their streams and words; the 188 FSM events 1,506 NPC scripts (`.fsm`), 368 schedulers and their words (`feature_files.py`).
+What an archive holds depends on the type, over the 234 listed events that have one: the 35 cut-ins hold the scene itself (3,655 textures, 769 materials, 767 models, 386 motion lists, 315 face presets, 121 edit files: the cast built for the scene); the 12 movies a full-screen texture (`movie\fullscreen.rtex`), their streams and words; the 188 FSM events 1,506 NPC scripts (`.fsm`), 368 schedulers and their words.
 
 ## Naming
 
-An event is named by its stage and its number: `st<4>ev<3>`, the archive `event/st<4>/st<4>ev<3>.arc`, from the entry's `mStage` and `mEvNo`; the ELF's formats are `%s\st%04d\ev%03d\st%04d_ev%03d` and the paths above.
+An event's files are found from two numbers, which is why a quest can name an event with a stage and an event number alone. An event is named by its stage and its number: `st<4>ev<3>`, the archive `event/st<4>/st<4>ev<3>.arc`, from the entry's `mStage` and `mEvNo`; the ELF's formats are `%s\st%04d\ev%03d\st%04d_ev%03d` and the paths above.
 
 | Name | What | Count |
 | --- | --- | --- |
@@ -91,12 +91,16 @@ No entry names a quest: `mQuestId` is 0 in all 235. An event belongs to a quest 
 
 ## Client side and server side
 
+Putting the pieces together, each side decides its own part of an event, as far as the evidence reaches.
+
 - **The client decides** which event a number is, what it plays and for how long, its lighting by the hour, which stage objects it hides, and which doors and trigger areas a stage has.
 - **The server decides** when a quest plays an event (the `resultEventExec` commands in the process states it sends; [Quests](quests.md)), and relays the party's sync: the ready, cancel and finish bits go through `sNetworkExt::setNotifySync` and `clrNotifySync` on the game server connection *(the packet that carries them is not named in the bodies read; inferred from the calls)*. The ELF holds no server code.
 - **Packets with an event's name** are not this feature's: `S2C_EVENT_CODE_INPUT_RES` (`m_wstrName`) answers a code entered in a menu, and `S2C_EVENT_ACHIEVEMENT_*` are achievements.
 - **Where the evidence stops:** the step functions (`move_r0_*`) are stubs, so the order of sync, play and finish is read from the names; the cast's casting (`updateCasting`) and the movie's sync are not read.
 
 ## Two events, file by file
+
+Three examples make the rest concrete: an event scripted with NPCs, a movie and one of a stage's doors, each through its files.
 
 ### An FSM event: st0100ev010
 
@@ -123,7 +127,6 @@ Entry: `mStage` 101, `mEvNo` 0, `TYPE_MOVIE`, `mFname` `event\st0101\ev000\st010
 ## Sources and method
 
 - The classes, members, enums and parameter names: the exported headers `recompilation/src/DD_ONLINE/prog/` (`sEventManager.h`, `rEventParam.h`, `sScenario.h`, `cScenario.h`, `cScenarioElement.h`, `rScenario.h`, `uGUIEventSkip.h`, `rPrologueHmStatus.h`, `cQuestTask.h`) and `XFramework/rScheduler.h`, `rCameraList.h`.
-- The bodies: the bundle `output_2026-11-28_031_merge664`; the counts by `feature_census.py`.
-- The files: every file under the raw tree `nativePC/rom/` (counts by path) and ddon-extractor's JSON (`event_list.evp`, every `.sce`), by `feature_files.py`.
+- The bodies and their counts: the reconstruction the [Home](../../index.md) page names.
+- The files: every file under the raw tree `nativePC/rom/` (counts by path) and ddon-extractor's JSON (`event_list.evp`, every `.sce`).
 - Corroboration only: IDA's decompilation of the PS4 ELF (`loadResource`, `requestEvent`, `resultEventExec`, `aStage::loadScenarioResource`, the callers of `requestEvent`) and the ELF's strings (the path formats).
-- The scripts are in the reconstructor's `specs/031-hybrid-reconstruction/research/scripts/feature-events-1/`.

@@ -3,7 +3,7 @@
 How the client finds strangers to play a content with: the entry board, where a player posts a recruitment for a scheduled content and others join it; the quick party, where the server matches players for a main quest or an area; and the raid boss's notices. All three end in a [party](parties.md) and use its request mechanism (a wrapper, a request slot, a reader, a handler); this page names their own classes, packets and steps. For readers who know the [game logic](../architecture/game-logic.md), the [network layers](../architecture/network.md) and [Quests](quests.md), whose cycle and end contents the board recruits for.
 
 !!! warning "Partial"
-    The classes, members, enums and parameter names are DWARF's. The matching's 22 classes in the reconstruction bundle of 2026-11-28 (`output_2026-11-28_031_merge664`: the 16 entry-board menus in `cMenuEntryBoard.h`, `uGUIEntryBoard`, `uGUIEntryBoardInfo`, `uGUIEntryBoardRecruit`, `uGUIEntryBoardPopRecruit`, `uGUIQuickParty`, `uGUIQuickPartyCancel`) hold 199 methods with code, of which 134 have rendered bodies and 65 are stubs (`social_census.py`). Its 18 requests have 9 rendered wrappers; its 35 answers have no out-of-line `ReadPacket` (each is inlined in its reader) and all 35 readers are stubs, so every member order on this page is DWARF's declaration order, not a read. The content chooser `cMenuContentsExecutor::initContentsExecutor` and `moveContentsExecutor` are stubs, read here in IDA (corroboration only).
+    The classes, members, enums and parameter names come from the ELF's debug information (DWARF), so they are facts. The matching's 22 classes (the 16 entry-board menus in `cMenuEntryBoard.h`, `uGUIEntryBoard`, `uGUIEntryBoardInfo`, `uGUIEntryBoardRecruit`, `uGUIEntryBoardPopRecruit`, `uGUIQuickParty`, `uGUIQuickPartyCancel`) hold 199 methods with code: 134 have a *rendered* body (code the reconstruction recovered) and 65 are *stubs* (a body not recovered) ([glossary](../../reference/glossary.md)). Its 18 requests have 9 rendered wrappers; its 35 answers have no out-of-line `ReadPacket` (each is inlined in its reader) and all 35 readers are stubs, so every member order on this page is DWARF's declaration order, not a read. The content chooser `cMenuContentsExecutor::initContentsExecutor` and `moveContentsExecutor` are stubs, read here in IDA (corroboration only).
 
 ## At a glance
 
@@ -20,6 +20,8 @@ So the client holds the menus and its own draft and filter; the server holds the
 
 ## The construction
 
+The board is a set of menus over the party's request mechanism; its own classes are the menus and the terms they send. This section describes them from the menu that opens a board.
+
 - **`cMenuContentsExecutor : cMenuBase`** (`cMenuEntryBoard.h`) opens a board for a content: `initContentsExecutor(contentsType, openType, contentsScheduleId)`, opened from an NPC, the menu, the newspaper or an invitation (`CONTENTS_OPEN_TYPE`). In IDA (0x14d710, a stub here) a cycle content becomes `nNetSv::CONTENT_TYPE_CYCLE` and asks `sQuestManagerExt::setCycleContentEntryNpcId` for the board's NPC (`mNpcId`); from the menu it takes `sQuestManagerExt::mNowCallEntryBoardContentsType`; from an invitation it reads a 64-bit value whose high half is the content type (3 cycle, 4 end) and whose low half the schedule *(inferred: IDA's reads of an `sNetworkExt` field; that this value is the board id `m_ullBoardID` is inferred from the shape)*. Its DWARF locals name what it builds: `boardId : u64`, `scheduleId`, `contentType : nNetSv::E_CONTENT_TYPE`.
 - **The board's menus** (`cMenuEntryBoard.h`, 16 classes, most of them rendered): `cMenuEntryBoardItemList(boardId, solo)` lists the recruitments, `cMenuEntryBoardItem(boardId, type, info, solo)` shows one (`TYPE`: `CREATE`, `INFO`, `JOIN`), `cMenuCreateEntryBoardItem`, `cMenuRecreateEntryBoardItem`, `cMenuEditCommentEntryBoardItem`, `cMenuReleasePassEntryBoardItem`, `cMenuJoinEntryBoardItem`, `cMenuLeaveEntryBoardItem`, `cMenuInviteEntryBoardItem` and `cMenuEntryBoardInvite`, `cMenuEntryBoardMember(MemberList, RecruitList, num)`, `cMenuEntryBoardRecruit`, `cMenuExtendEntryBoardItem`, `cMenuReadyEntryBoardItem`, `cMenuStartEntryBoardItem`, `cMenuGetEntryBoardItem`. Each is one request and its wait.
 - **The recruitment** (`Protocol/PacketData/EntryBoard.h`, 6 `CData` classes): `CDataEntryItemParam` is what the leader sets: a password (`m_bPasswordOn`), pawns allowed (`m_bPawnOn`), a job-level range (`m_nBottomEntryJobLevel`, `m_nTopEntryJobLevel`), an item rank (`m_usRequiredItemRank`, `m_ucItemRankType`, `m_unItemRankCheckRoleType`), a member range (`m_usMinEntryNum`, `m_usMaxEntryNum`), a comment and the wanted jobs per slot (`m_EntryRecruitList`: `CDataEntryRecruitData` `m_usID` with `m_EnableJobList`, a `CDataEntryRecruitJob` `m_ucjob` each). `CDataEntryBoardItemSearchParameter` is the search: groups, the leader's name, a rank range, a job, no password, an item-rank range.
@@ -28,12 +30,14 @@ So the client holds the menus and its own draft and filter; the server holds the
 
 ## How a recruitment advances
 
+This section follows a recruitment from its post to the party it becomes, then the two other routes into a content: the ready check and the quick party.
+
 ```mermaid
 --8<-- "diagrams/feature-entry-board-flow.mmd"
 ```
 
 1. **The content.** `cMenuContentsExecutor` fixes the content type and schedule (above).
-2. **The list.** `cNetGameServer::getEntryBoardItemList(BoardID, Offset, Num)` (slot 396; the packet adds the filter, `C2S_ENTRY_BOARD_ITEM_LIST_REQ(in_ID, in_Offset, in_Num, in_SearchParam)`) brings `S2C_ENTRY_BOARD_ITEM_LIST_RES`, kept whole as `mpEntryBoardItemListPacket`.
+2. **The list.** `cNetGameServer::getEntryBoardItemList(BoardID, Offset, Num)` (request slot 396, its index in the game server's table of pending requests, [Parties](parties.md) explains it; the packet adds the filter, `C2S_ENTRY_BOARD_ITEM_LIST_REQ(in_ID, in_Offset, in_Num, in_SearchParam)`) brings `S2C_ENTRY_BOARD_ITEM_LIST_RES`, kept whole as `mpEntryBoardItemListPacket`.
 3. **Create or join.** The leader posts `C2S_ENTRY_BOARD_ITEM_CREATE_REQ(in_BoardID, in_strPassword, in_Param)` (`createEntryBoardItem(BoardID, Password, Param)`, slot 394) and gets the item back (`S2C_ENTRY_BOARD_ITEM_CREATE_RES`: `m_ullBoardID`, `m_EntryItem`); a player joins with `C2S_ENTRY_BOARD_ITEM_ENTRY_REQ(in_BoardID, in_EntryID, in_strPassword)`. A leader may change the terms (`..._INFO_CHANGE_REQ`), lock them (`..._INFO_LOCK_REQ`), extend the time (`..._EXTEND_TIMEOUT_REQ`, slot 402, from `cMenuExtendEntryBoardItem`), invite characters (`..._INVITE_REQ(in_CharacterIds)`), start early (`..._FORCE_START_REQ`, slot 401, from `cMenuStartEntryBoardItem`) or post again (`..._RECREATE_REQ`).
 4. **The notices.** Members joining and leaving (`..._CHANGE_MEMBER_NOTICE`, `..._LEAVE_NOTICE`), the remaining time (`..._TIMEOUT_TIMER_NOTICE`), the count of members (`..._RESERVE_NOTICE`: `m_unNowMember`, `m_unMaxMember`, a full board *(inferred from the names)*) and the terms changing (`..._INFO_CHANGE_NTC`) come from the server.
 5. **The ready check.** `S2C_ENTRY_BOARD_ITEM_READY_NOTICE` (`m_unMaxMember`, `m_usTimeOut`) asks every member; `cMenuReadyEntryBoardItem::moveReadyEntryBoardItem` (rendered) calls `readyEntryBoardItem()` once and then reads `mStatus[400]` each frame, returning success and setting `sNetworkExt::mEntryBoardReady` on `NET_STAT_SUCCESS` and cancelling on `NET_STAT_ERROR` once the error dialog closes. `..._UNREADY_NOTICE` cancels the check.
@@ -49,14 +53,14 @@ The player registers for a main quest or an area (`nNet::QUICK_MATCH_TYPE`: `MAI
 
 ## The resources
 
-The matching reads no data file of its own: its screens are GUI archives ([rGUI](../../reference/resource-classes/gui-and-text/rGUI.md) layouts, [rGUIMessage](../../reference/resource-classes/gui-and-text/rGUIMessage.md) words), and the contents it recruits for are the quests' (`rCycleQuestInfo` and the quest lists: [Quests](quests.md)). Measured in the raw client (`social_files.py`):
+The matching reads no data file of its own: its screens are GUI archives ([rGUI](../../reference/resource-classes/gui-and-text/rGUI.md) layouts, [rGUIMessage](../../reference/resource-classes/gui-and-text/rGUIMessage.md) words), and the contents it recruits for are the quests' (`rCycleQuestInfo` and the quest lists: [Quests](quests.md)). Measured in the raw client:
 
 | Screen class | Archive | Files |
 | --- | --- | --- |
 | `uGUIEntryBoard`, `uGUIEntryBoardInfo`, `uGUIEntryBoardRecruit`, `uGUIEntryBoardPopRecruit`, `uGUIEntryBoardSearch` | `ui/<class>.arc` | one `.gui` each |
 | `uGUIQuickParty` | `ui/uGUIQuickParty.arc` | a `.gui` and a `.gmd` |
 
-FEATURES-0 counted [rDungeonMarker](../../reference/resource-classes/stage-and-map/rDungeonMarker.md) (2 files) here by its name; its members are a dungeon stage's warp groups (`mWarpStageNo`, `mTargetStageNo`, `mTargetGroupNo`), a stage's file, which [Stages, travel and the area master](world.md) lists.
+A grouping by name would put [rDungeonMarker](../../reference/resource-classes/stage-and-map/rDungeonMarker.md) (2 files) here, but its members are a dungeon stage's warp groups (`mWarpStageNo`, `mTargetStageNo`, `mTargetGroupNo`), a stage's file, which [Stages, travel and the area master](world.md) lists.
 
 ## Types and categories
 
@@ -70,11 +74,15 @@ The enums are DWARF's ([all of them, with the code that names each](../../refere
 
 ## Client side and server side
 
+Putting the pieces together, each side decides its own part of the matching, as far as the evidence reaches.
+
 - **The client decides** which content it opens a board for, what it shows, and what it asks: the terms of a recruitment, the filter of a search, ready or not.
 - **The server decides** which boards and recruitments exist, who may join (the password, the level and item-rank terms are sent to it, `in_strPassword`, `in_Param`), how long a recruitment and a ready check last (`m_usTimeOut`, `m_usTimeoutSec`), when a board is full, which strangers a quick party matches and how many pawns fill it (`m_unPawnNum`), and a raid boss's vitality per region. The ELF holds no server code: the matching's rules are outside it *(inferred from the request and answer members)*.
 - **Where the evidence stops:** all 35 readers are stubs, so the wire order of every answer is unread; the raid boss's upload payload has no definition in DWARF; the board's NPC and the cycle contents' schedules are the quest manager's ([Quests](quests.md)).
 
 ## Two recruitments, packet by packet
+
+Two recruitments make the rest concrete, one from each side of the board.
 
 ### A leader posts and starts
 
@@ -92,5 +100,5 @@ The enums are DWARF's ([all of them, with the code that names each](../../refere
 ## Sources and method
 
 - The classes, members, enums and parameter names: the exported headers under `recompilation/src/DD_ONLINE/prog/` (`cMenuEntryBoard.h`, `cNetGameServer.h`, `nNet.h`, `sNetworkExt.h`, `uGUIEntryBoard*.h`, `uGUIQuickParty.h`, `uGUIPopPartyList.h`, `Protocol/PacketData/EntryBoard.h`, `QuickParty.h`, `RaidBoss.h`, `Quest.h`, `Protocol/UserSession/S2C.h`); [the packets](../../reference/entry-board/packets.md) and [the enums](../../reference/entry-board/enums.md).
-- The bodies: the reconstruction bundle `output_2026-11-28_031_merge664`; the counts and the request slots by `social_census.py`. IDA 9.5's decompilation of the ELF on a private copy, read-only, for `initContentsExecutor`.
-- The GUI files: the raw client's file names (`social_files.py`).
+- The bodies and their counts: the reconstruction the [Home](../../index.md) page names. IDA 9.5's decompilation of the ELF on a private copy, read-only, for `initContentsExecutor`.
+- The GUI files: the raw client's file names.

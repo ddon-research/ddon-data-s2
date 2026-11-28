@@ -3,7 +3,7 @@
 How the client forms and keeps a party: who holds the members, how an invitation, a join, a leave and a kick travel to the server and back, which packets carry the party, and what the client cannot know. A party has no file of its own: the client holds menus and a list of members, and the server holds the party. The request and answer mechanism described here is the same for every feature on the [entry board](entry-board.md), [clans](clans.md) and [social](social.md) pages. For readers who know the [game logic](../architecture/game-logic.md) and the [network layers](../architecture/network.md).
 
 !!! warning "Partial"
-    The classes, members, enums and parameter names are DWARF's. The party's 13 classes in the reconstruction bundle of 2026-11-28 (`output_2026-11-28_031_merge664`: the party menus in `cMenuBase.h`, `uGUIPartyList`, `uGUIPopPartyList`, `uGUIPopPartyMember`, `cPartyMemberInfo`, `CDataClientPartyListInfo`) hold 157 methods with code, of which 94 have rendered bodies and 63 are stubs (`social_census.py`). The flows live in `cNetGameServer`: its 20 party requests have 12 rendered wrappers, but all 34 of its party answers are read by stubs (`cSeedGameSvConnection::OnPacket_S2C_PARTY_*`), and only 3 of them (`S2C_PARTY_INVITE_RES`, `S2C_PARTY_INVITE_ACCEPT_NTC`, `S2C_PARTY_JOIN_RES`) have a rendered `ReadPacket`. Where this page tells what a stub does, it cites IDA's decompilation of the ELF (corroboration only, never a fact on its own) and says so.
+    The classes, members, enums and parameter names come from the ELF's debug information (DWARF), so they are facts. The party's 13 classes (the party menus in `cMenuBase.h`, `uGUIPartyList`, `uGUIPopPartyList`, `uGUIPopPartyMember`, `cPartyMemberInfo`, `CDataClientPartyListInfo`) hold 157 methods with code: 94 have a *rendered* body (code the reconstruction recovered) and 63 are *stubs* (a body not recovered) ([glossary](../../reference/glossary.md)). The flows live in `cNetGameServer`: its 20 party requests have 12 rendered wrappers, but all 34 of its party answers are read by stubs (`cSeedGameSvConnection::OnPacket_S2C_PARTY_*`), and only 3 of them (`S2C_PARTY_INVITE_RES`, `S2C_PARTY_INVITE_ACCEPT_NTC`, `S2C_PARTY_JOIN_RES`) have a rendered `ReadPacket`. Where this page tells what a stub does, it cites IDA's decompilation of the ELF (corroboration only, never a fact on its own) and says so.
 
 ## At a glance
 
@@ -19,13 +19,13 @@ So the client holds a copy of the member list and the state of its own pending r
 
 ## The construction
 
-The question the diagram answers: where does the client keep the party, and who talks to the server? A filled diamond is ownership, the plain arrow a pointer or a call; the members named are DWARF's.
+The client keeps the party in the object that talks to the game server, so the party's state and the requests that change it sit side by side. The diagram shows where the members are kept and which object sends and receives. A filled diamond is ownership, the plain arrow a pointer or a call; the members named are DWARF's.
 
 ```mermaid
 --8<-- "diagrams/feature-parties-classes.mmd"
 ```
 
-- **`cNetGameServer`** (`cNetGameServer.h`), the game server's client, holds the party: the members (`mPartyMemberInfoVec : cPartyMemberInfoVec`), the search results (`mPartyListInfoVec`), the party id and content number (`mJoinPartyId`, `mRecvPartyId`, `mPartyContentNumber`), the leader (`mLeaderCharacterId`, `mLeaderChangeCharacterId`, `mOldLeaderCharacterId`), the player's own index (`mSelfMemberIndex`), a kick in progress (`mKickMemberIndex`), the invitation (`mInvite*`, `mIsInviteAccept`, `mIsInviteAcceptNotice`, `mInviteTargetLeaderName`) and `mIsJoinParty`. Every request it sends has a slot in three arrays of 563: `mStatus[563] : sNetworkExt::NET_STAT`, `mErrorCode[563] : nError::ERROR_CODE`, `mComTimer[563]`; `getStatus(comId)` answers a slot's state.
+- **`cNetGameServer`** (`cNetGameServer.h`), the game server's client, holds the party: the members (`mPartyMemberInfoVec : cPartyMemberInfoVec`), the search results (`mPartyListInfoVec`), the party id and content number (`mJoinPartyId`, `mRecvPartyId`, `mPartyContentNumber`), the leader (`mLeaderCharacterId`, `mLeaderChangeCharacterId`, `mOldLeaderCharacterId`), the player's own index (`mSelfMemberIndex`), a kick in progress (`mKickMemberIndex`), the invitation (`mInvite*`, `mIsInviteAccept`, `mIsInviteAcceptNotice`, `mInviteTargetLeaderName`) and `mIsJoinParty`. Every kind of request it sends has a *request slot*, its own index into three arrays of 563: `mStatus[563] : sNetworkExt::NET_STAT`, `mErrorCode[563] : nError::ERROR_CODE`, `mComTimer[563]`; `getStatus(comId)` answers a slot's state.
 - **`cSeedGameSvConnection`** (`mpConnection`) is the connection: one `Send_C2S_<name>` per request, whose DWARF parameters are the packet's fields (`Send_C2S_PARTY_INVITE_REQ(in_ServerId, in_PartyId, in_Sequence, in_PartyJoinNum)`, `Send_C2S_PARTY_MEMBER_KICK_REQ(in_MemberIndex)`), and one `OnPacket_S2C_<name>(CPacket*)` per answer, which reads it and calls `cNetGameServer::OnPacket_S2C_<name>(packet&)`. It keeps some answers whole for later reads: `mpPartyInviteJoinMemberPacket` (`S2C_PARTY_INVITE_JOIN_MEMBER_NTC`), `mpPartyQuestProgressInfoPacket`.
 - **`cPartyMemberInfo : MtObject`** (`cNetGameServer.h`), one member: `m_CharacterListElement` (the character's id, name, clan name, server, online status and jobs), `m_unPawnId`, `m_nMemberIndex`, `m_ucMemberType`, `m_ucSessionStatus`, `m_ucJoinState` (`nParty::E_JOIN_STATE`), `m_bIsLeader`, `m_bIsPawn`, `m_bIsPlayEntry`, `m_bIsInviteEntry`, `mIsConnect` and `mIsSync[8]`, one flag per `nNetSv::PARTY_SYNC_FLAG` (`isSync`, `setIsSync`). A pawn is a member too (`m_bIsPawn`, `m_unPawnId`).
 - **The payloads** (`Protocol/PacketData/Party.h`, 4 `CData` classes): `CDataPartyMember` (the member as the server sends it, the same fields as `cPartyMemberInfo` without the client's flags, plus `m_ucAnyValueList[8]`), `CDataPartyListInfo` (a party in a search result: `m_unServerId`, `m_unPartyId`, `m_MemberList`, `m_unSequence`, `m_ullContentNumber`), `CDataPartyMemberMinimum` (a member's name and index, for the invitation list), `CDataPartyMemberMaxNum` (`m_unContentType`, `m_unNum`: a size per content type; no packet class in `S2C.h` carries it).
@@ -34,7 +34,7 @@ The question the diagram answers: where does the client keep the party, and who 
 
 ## How a request advances
 
-The question: what happens between "create a party" on a menu and the party existing? Boxes are the client's steps, the external ones the server and its packets.
+Every party action, and every action of the social features, travels the same way: a wrapper records the request, sends it, and waits for the answer that a reader stores and a handler acts on. This section follows the simplest, creating a party, from the menu to the party existing. In the diagram, boxes are the client's steps, the external ones the server and its packets.
 
 ```mermaid
 --8<-- "diagrams/feature-parties-request.mmd"
@@ -49,7 +49,7 @@ The question: what happens between "create a party" on a menu and the party exis
 
 ## An invitation
 
-The packets name the steps; their order here follows the members and the request slots *(inferred: the readers are stubs)*:
+An invitation involves three players' clients at once, the inviter's, the invited player's and the party's, so it shows how the server relays a request. The packets name the steps; their order here follows the members and the request slots *(inferred: the readers are stubs)*:
 
 1. The leader invites a character: `C2S_PARTY_INVITE_CHARACTER_REQ(in_CharacterId)` (slot 32, `cNetGameServer::inviteParty`, a stub); the server answers `S2C_PARTY_INVITE_CHARACTER_RES` (`m_nResult`, `m_usTimeoutSec`, `m_PartyInfo`).
 2. The invited player receives `S2C_PARTY_INVITE_NTC` (`m_PartyInfo : CDataPartyListInfo`, `m_usTimeoutSec`); the client keeps it (`mInvitePartyListInfo`, `mInvitedTimeOutFrame`).
@@ -61,7 +61,7 @@ The ready check before a content (`C2S_PARTY_INVITE_ENTRY_REQ`, slot 48, from `c
 
 ## The resources
 
-The party reads no data file of its own. Its screens are GUI archives, one per screen class, each a layout ([rGUI](../../reference/resource-classes/gui-and-text/rGUI.md), `.gui`) and its words ([rGUIMessage](../../reference/resource-classes/gui-and-text/rGUIMessage.md), `.gmd`), measured in the raw client (`social_files.py`):
+The party reads no data file of its own. Its screens are GUI archives, one per screen class, each a layout ([rGUI](../../reference/resource-classes/gui-and-text/rGUI.md), `.gui`) and its words ([rGUIMessage](../../reference/resource-classes/gui-and-text/rGUIMessage.md), `.gmd`), measured in the raw client:
 
 | Screen class | Archive | Files |
 | --- | --- | --- |
@@ -82,11 +82,15 @@ The enums are DWARF's ([all of them, with the code that names each](../../refere
 
 ## Client side and server side
 
+Putting the pieces together, each side decides its own part of a party, as far as the evidence reaches.
+
 - **The client decides** when to ask (the menus), what it shows while it waits, and whether to drop a notice that comes at the wrong time (the join notice's guard above). It refuses to send while the connection is down or not logged in, and shows an error for any answer whose error or result is not 0.
 - **The server decides** everything about the party itself: whether a party may be created or joined, its id and content number, the member indices, who leads and who hosts, who is kicked and when a member is lost, how long an invitation lasts (`m_usTimeoutSec`), what a search finds. The ELF holds no server code: the rules behind a refusal (`m_nResult`) and the meaning of each result value are outside it *(inferred from the request and answer members)*.
 - **Where the evidence stops:** the 34 readers and most handlers are stubs; the steps above that cite IDA are read only as far as written, and `m_ucAnyValueList[8]` (set by `C2S_PARTY_MEMBER_SET_VALUE_REQ(in_Index, in_Value)`, slot 30) has no meaning in the client's names.
 
 ## Two requests, packet by packet
+
+Two requests make the mechanism concrete, each followed packet by packet.
 
 ### Creating a party
 
@@ -99,6 +103,6 @@ The enums are DWARF's ([all of them, with the code that names each](../../refere
 ## Sources and method
 
 - The classes, members, enums and parameter names: the exported headers under `recompilation/src/DD_ONLINE/prog/` (`cNetGameServer.h`, `cMenuBase.h`, `nNet.h`, `sNetworkExt.h`, `uGUIPartyList.h`, `uGUIPopPartyList.h`, `uGUIPopPartyMember.h`, `Protocol/PacketData/Party.h`, `Protocol/UserSession/S2C.h`).
-- The bodies: the reconstruction bundle `output_2026-11-28_031_merge664`; the counts, the request slots and the packet tables by `social_census.py`, which assigns packets by FEATURES-0's name tokens and then by payload: it gives 9 of the token's packets to the pawns (a pawn joining, `GET_PARTY_PAWN_DATA`) and the GP course ([the list](../../reference/parties/packets.md#packets-a-name-token-claimed-and-the-payload-gives-elsewhere)).
+- The bodies and their counts: the reconstruction the [Home](../../index.md) page names.
 - IDA 9.5's decompilation of the ELF on a private copy of the database, read-only, for the stubs named above.
-- The GUI files: the raw client's file names (`social_files.py`).
+- The GUI files: the raw client's file names.

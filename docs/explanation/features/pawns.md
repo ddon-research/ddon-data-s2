@@ -1,9 +1,9 @@
 # Pawns
 
-How pawns work in the client: the classes that hold a pawn and its thinking, how a pawn comes into the party and acts there, the files the pawn system reads, how those files are named, the types, and what the client keeps against what the server sends. For readers who know the [game logic](../architecture/game-logic.md) and the [network layers](../architecture/network.md).
+A pawn is a companion the player recruits into the party: another player's creation, or the player's own, that fights, thinks and talks on its own. The server knows which pawns exist and whose they are; the client gives a pawn its thinking and its voice. This page explains how: the classes that hold a pawn and its thinking, how a pawn comes into the party and acts there, the files the pawn system reads and how they are named, and which side decides what. It assumes the [game logic](../architecture/game-logic.md) and the [network layers](../architecture/network.md).
 
 !!! warning "Partial"
-    The classes, members, enums and parameter names are DWARF's. The pawn units in the reconstruction bundle of 2026-11-28 (`output_2026-11-28_031_merge664`: every class whose unit names `Pawn` or `Partner`, the quest units aside) hold 999 methods with code in 108 classes, of which 557 have rendered bodies and 442 are stubs. The thinking component `cpPawnThink` has 107 methods with code and 24 rendered; `sAIPawnTalkMgr` 41 and 14; `sAIPawnSys` 32 and 17. The drivers are stubs: `sAIPawnSys::move`, `updatePawnOrder`, `receivePawnOrder`, `sendPawnOrder` and `reqPawnOrder`; `sAIPawnTalkMgr::move`, `updateSendPawnTalk`, `lotAIPawnTalkWord` and `reqPawnTalkCore`; `sAIPawnNotice::move`. Where this page tells what a driver does, it cites IDA's decompilation of the ELF (corroboration only, never a fact on its own), and says so. The ELF holds the client only: no line of server code is in it, so what the server decides is read from the packets it sends.
+    The classes, members, enums and parameter names come from the ELF's debug information (DWARF), so they are facts. The pawn units (every class whose unit names `Pawn` or `Partner`, the quest units aside) hold 999 methods with code in 108 classes: 557 have a *rendered* body (code the reconstruction recovered) and 442 are *stubs* (a body not recovered) ([glossary](../../reference/glossary.md)). The thinking component `cpPawnThink` has 107 methods with code and 24 rendered; `sAIPawnTalkMgr` 41 and 14; `sAIPawnSys` 32 and 17. The drivers are stubs: `sAIPawnSys::move`, `updatePawnOrder`, `receivePawnOrder`, `sendPawnOrder` and `reqPawnOrder`; `sAIPawnTalkMgr::move`, `updateSendPawnTalk`, `lotAIPawnTalkWord` and `reqPawnTalkCore`; `sAIPawnNotice::move`. Where this page tells what a driver does, it cites IDA's decompilation of the ELF (corroboration only, never a fact on its own), and says so. The ELF holds the client only: no line of server code is in it, so what the server decides is read from the packets it sends.
 
 ## At a glance
 
@@ -23,7 +23,7 @@ So the client holds how a pawn behaves and what it says, and the server holds wh
 
 ## The construction
 
-The question the diagram answers: which objects hold a pawn's data, its thinking and its talk, and which files do they read? A filled diamond is ownership (an array member or an embedded member), the plain arrow a pointer, the dotted arrow a lookup; the members named are DWARF's.
+A pawn in memory is three things at once: its data, which the server sent; its thinking, which decides what it does next; and its talk, which chooses what it says. The diagram shows which objects hold each and which files they read. A filled diamond is ownership (an array member or an embedded member), the plain arrow a pointer, the dotted arrow a lookup; the members named are DWARF's.
 
 ```mermaid
 --8<-- "diagrams/feature-pawn-classes.mmd"
@@ -43,7 +43,7 @@ There is no member for a pawn's *inclination*: the nearest DWARF has is the pers
 
 ## How a pawn joins and acts
 
-The question: what happens between the server listing a pawn and the pawn speaking in a fight? Boxes are the client's states, the external ones the packets and the party.
+This section follows a pawn from the server listing it to the pawn speaking in a fight. In the diagram, boxes are the client's states, the external ones the packets and the party.
 
 ```mermaid
 --8<-- "diagrams/feature-pawn-life.mmd"
@@ -55,13 +55,13 @@ The order of the steps is *inferred* from the packets, the members and the rende
 2. **Hiring.** `C2S_RENT_REGISTERED_PAWN_REQ` hires one; `S2C_RENT_REGISTERED_PAWN_RES` answers with the rim left (`m_unTotalRim`), and the pawn joins `mRentedPawnList`.
 3. **Joining.** `C2S_JOIN_PARTY_MYPAWN_REQ` or `..._RENTED_PAWN_REQ` puts the pawn in the party; every member then gets `S2C_JOIN_PARTY_PAWN_NOTICE` (`m_PartyMember : CPartyMember`) and the pawn's data (`S2C_GET_PARTY_PAWN_DATA_RES`, a `CPawnInfo`), which becomes a `cContextInstHm` with `mPawnType` `MAIN` (the player's own) or `SUPPORT` (a hired one).
 4. **Thinking.** Each frame `cpPawnThink` picks targets, chooses an action interface from `pwact_tbl.paa` under the switches of `pw_act_sw_NN.pas`, and reads the enemy's `.pep` for where to strike and with what (`cpAIPawnEmChecker::mpEmParam`).
-5. **Orders.** The player's order (`sAIPawnSys::reqPawnOrder`) is looked up by its id in `pw_odr.pao` and sent with `sGame::sendPawnOrder`, carrying the player's character id in `mNetMsgPawnPartyIndex`; the next order waits 60 (`mNetMsgNgTimer`) (IDA's decompilation of `sendPawnOrder`; the bundle's body is a stub).
+5. **Orders.** The player's order (`sAIPawnSys::reqPawnOrder`) is looked up by its id in `pw_odr.pao` and sent with `sGame::sendPawnOrder`, carrying the player's character id in `mNetMsgPawnPartyIndex`; the next order waits 60 (`mNetMsgNgTimer`) (IDA's decompilation of `sendPawnOrder`; the reconstruction's body is a stub).
 6. **Talk.** `sAIPawnTalkMgr::lotAIPawnTalkWord` picks one of the nodes `searchAIPawnTalkWordNode` finds for the situation (`talk_w.paw`), and `updateSendPawnTalk` sends the player's own pawns' lines to the party through `sChat::sendPawnMessage(pawnIndex, msgNo)` (IDA's decompilation). A member receiving it runs `receivePawnTalk`, which finds the speaking pawn (`findPawnTalkInfo(idx, msgNo != 25)`) and says the line (`reqPawnTalkCore`) (a rendered body): a pawn's words are chosen once, by its owner's client, and shown on every client.
 7. **Lost, returned.** A pawn down too long is reported (`C2S_PAWN_LOST_REQ`, `sendPawnDeadNotice` is rendered); `S2C_PAWN_LOST_NOTICE` marks it (`m_bIsLost`) and the revive answers bring it back. A hired pawn goes home with `S2C_RETURN_RENTED_PAWN_RES`, and its owner learns of its adventures (`S2C_UPDATE_RENTAL_PAWN_ADVENTURE_COUNT_NOTICE`, `m_ucAdventureCount`).
 
 ## The resources
 
-Every pawn file, with its path ([the full table, with archives and counts](../../reference/pawns/files.md)):
+The pawn system reads mostly tables of thinking and talk, and a few files per enemy that tell a pawn how to fight it. The table gives every pawn file with its path ([the full table, with archives and counts](../../reference/pawns/files.md)):
 
 | Class | Files | Path in the archive | Who loads it |
 | --- | --- | --- | --- |
@@ -96,13 +96,15 @@ The values the pawn files hold have no DWARF enum: the word situations of `talk_
 
 ## Client side and server side
 
-What each side decides, as far as the evidence reaches:
+Putting the pieces together, each side decides its own part of a pawn, as far as the evidence reaches:
 
 - **The client decides** how a pawn moves and fights (its action table and switches, the enemy's weak points from its `.pep`), which order it obeys (the order table), and what it says and when (the situation table and its personality's messages). The owner's client chooses its pawn's lines and sends them to the party; the others only show them.
 - **The server decides** which pawns a player owns and can hire, everything a pawn is (its `CDataPawnInfo`: level, jobs, equipment, skills, abilities, looks, owner, share range, likability), the hire and its price, whether a pawn is lost and how it is revived, which pawn talk is unlocked (`CDataUnlockPawnTalk`), the expeditions' rewards and the partner pawn's likability and presents. Its code is not in the ELF; the client only answers its packets.
 - **Where the evidence stops:** of the 123 S2C names, 26 are only mentioned in the exported headers (a handler, a forward declaration) and not defined, since the export reaches 86 of DWARF's 528 C2S classes and part of the S2C ones ([Network](../architecture/network.md)); and the order's transport to the party (`sGame::sendPawnOrder`) is not read here.
 
 ## Two pawn files, file by file
+
+Two files make the rest concrete, each showing what a pawn knows from its tables.
 
 ### An enemy as a pawn reads it: `em010100.pep`
 
@@ -119,7 +121,7 @@ None has a special status (`SP_STATE_NONE`). A pawn fighting this enemy reads it
 
 ### What a personality-01 pawn says
 
-- **The situation:** `talk_w.paw` row 1, `AIPAWN_AUTOWORD_SITUATION_GREET_00`, common situation 1, motion `AIPAWN_AUTOMOT_TYPE_GREET`, gives message and sound number 1 to all eight personalities (slot 0 unused); 105 of the 106 rows give one number to every personality.
+- **The situation:** `talk_w.paw` row 1, `AIPAWN_AUTOWORD_SITUATION_GREET_00`, common situation 1, motion `AIPAWN_AUTOMOT_TYPE_GREET`, gives message and sound number 1 to all eight personalities (element 0 unused); 105 of the 106 rows give one number to every personality.
 - **The words:** the personality picks the file. `pwtlk01.mss` (103 groups, 103 messages) opens with "Nice to meet you!" and "Let's go together!"; `pwtlk02.mss`, the same 103 groups, with "お役に立てるかどうか――" ("whether I can be of use"). Which group a message number selects is not read here.
 - **The common and stage talk:** `pw_talk\pt_common_persona01.arc` holds `persona01.mss`, 10 groups (11 messages), the words of a personality-01 pawn anywhere; `pt_feature1001_persona01.arc` holds 5 groups for feature `1001` ("やはり、人の暮らす場所は落ち着きます", "a place where people live calms me after all").
 - **In memory:** the pawn's `cAIPawnTalkInfo` holds `mPawnPersonality` 1 and the loaded `cTalkMsgData`; its owner's client picks the line and sends it with `sChat::sendPawnMessage`.
@@ -127,7 +129,6 @@ None has a special status (`SP_STATE_NONE`). A pawn fighting this enemy reads it
 ## Sources and method
 
 - The classes, members, enums and parameter names: the exported headers, `recompilation/src/DD_ONLINE/prog/` (`sAIPawnSys.h`, `sAIPawnTalkMgr.h`, `sAIPawnNotice.h`, `cpPawnThink.h`, `cContextInstance.h`, `cNetGameServer.h`, `cCharacterData.h`, `Protocol/PacketData/Pawn.h`, `Protocol/UserSession/S2C.h` and `C2S.h`).
-- The bodies: the reconstruction bundle `output_2026-11-28_031_merge664`; the counts by `feature_bodies.py`, the enums by `feature_enums.py`.
-- The files: every archive listing of the PC client's dump (build 02030004) and ddon-extractor's JSON; the counts by `feature_files.py` and `pawn_tables.py`, the packets by `pawn_packets.py`. The extractor names the table values its own way; this page gives DWARF's names where both exist.
+- The bodies and their counts: the reconstruction the [Home](../../index.md) page names.
+- The files: every archive listing of the PC client's dump (build 02030004) and ddon-extractor's JSON, the packets. The extractor names the table values its own way; this page gives DWARF's names where both exist.
 - Corroboration only: IDA's decompilation of the PS4 ELF (`sendPawnOrder`, `updateSendPawnTalk`, `lotAIPawnTalkWord`, `createPawnTalkArcTag`, `initPawnTalkMsgDataCore`) and the ELF's strings (`RES_ID_AIPAWNEM_PARAM`; no `pawn_talk`).
-- The scripts are in the reconstructor's `specs/031-hybrid-reconstruction/research/scripts/feature-pawns-1/`.

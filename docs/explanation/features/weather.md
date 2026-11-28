@@ -1,9 +1,9 @@
 # Weather and time
 
-How the client keeps the time of day, the weather and the moon: the server's clock and schedules, the weather manager that turns them into a sky, and the files each stage gives it. For readers who know [Stages, travel and the area master](world.md) and the [network layers](../architecture/network.md).
+Every player on a server sees the same hour, the same weather and the same moon. The server keeps that clock and sends its schedules ahead; the client turns them into a sky, a light and a fog for the stage the player stands in. This page explains how: the small objects that hold the clock, the weather manager that reads them every frame, the files each stage gives it, and where the server's part ends and the client's begins. It assumes [Stages, travel and the area master](world.md) and the [network layers](../architecture/network.md).
 
 !!! warning "Partial"
-    The classes, members, enums and parameter names are DWARF's. The weather's units in the reconstruction bundle of 2026-11-28 (`output_2026-11-28_031_merge664`: `sWeatherManager`, `cWeather*`, the weather and sky resources, the sky units, `cGameTime` and the clock GUI) hold 454 methods with code in 44 classes, of which 317 have rendered bodies and 137 are stubs (`world_bodies.py`). `sWeatherManager` has 125, 64 rendered; its drivers `updateWeatherTime`, `updateSkyParam`, `updateWeatherScript`, `updateLightParam` and `loadWeatherInfoTbl` are stubs, and so are the packet handlers. Where this page tells what one does, it cites IDA's decompilation of the ELF (corroboration only) and says so.
+    The classes, members, enums and parameter names come from the ELF's debug information (DWARF), so they are facts. The weather's units (`sWeatherManager`, `cWeather*`, the weather and sky resources, the sky units, `cGameTime` and the clock GUI) hold 454 methods with code in 44 classes: 317 have a *rendered* body (code the reconstruction recovered) and 137 are *stubs* (a body not recovered) ([glossary](../../reference/glossary.md)). `sWeatherManager` has 125, 64 rendered; its drivers `updateWeatherTime`, `updateSkyParam`, `updateWeatherScript`, `updateLightParam` and `loadWeatherInfoTbl` are stubs, and so are the packet handlers. Where this page tells what one does, it cites IDA's decompilation of the ELF (corroboration only) and says so.
 
 ## At a glance
 
@@ -20,6 +20,8 @@ So the server owns the clock, the weather and the moon, and sends them; the clie
 
 ## The construction
 
+Three layers share the work. The game object keeps the clock itself, the weather manager reads it and blends the stage's weathers, and the stage's sky units draw the result. This section describes each in turn, from the clock up.
+
 - **`sGame`** keeps the game's clock in three small objects, each a value and a pending request taken at its next update (`updateGameTime`, `updateGameWeather`, both rendered and proven): `cGameTime` (`mMSec`, the milliseconds of the day; `reqGameTime(msec)`, `setGameTimePause`), `cGameWeather` (`mWeatherID`; `reqWeatherID(id)`) and `cGameMoonAge` (`mGameMoonAge`; `reqMoonAge(age)`). `sGame::getGameTime()` answers `mGameTime`'s milliseconds (IDA at 0x785930).
 - **`cSeedGameSvConnection::mpGameTimeWeatherMoonInfo : cGameTimeWeatherMoonInfo*`** keeps the server's schedules: the clock's base (`mBaseInfo : CDataGameTimeBaseInfo`), the weather loop and schedule (`mWeatherLoops`, `mWeatherSchedules`), the moon's loop length and schedule (`mMoonAgeLoopSec`, `mMoonSchedules`) (IDA's decompilation of `OnPacket_S2C_GAME_TIME_GET_BASEINFO_RES`, which copies the packet's members there).
 - **`sWeatherManager : cSystem`** (`sWeatherManager.h`), the sky. It holds the weather table and the stage's weather files (`mpWeatherInfoTbl : res_ptr<rWeatherInfoTbl>`, `mpWeatherParamInfoTbl`, `mpWeatherStageInfo`, `mpWeatherParamEfcInfo`, `mpWeatherEffectParam`), the time it shows (`mWeatherTime`, `mReqWeatherTime`, `mbSyncGameTime`, `mTimeScale`, `mbPause`), the weather now and before with the blend between them (`mWeatherID`, `mWeatherIDOld`, `mReqWeatherID`, `mWeatherBlend`, `mpWeatherInfoNow`, `mpWeatherParamNow`, `mpWeatherParamOld`), the moon (`mWeatherMoonAge`, `mReqWeatherMoonAge`), the day and night blend (`mDayNightBlendRate`, `WEATHER_PHASE_DAY` and `NIGHT`), the sky's units (`mpWeatherSky : uSkyExt*`, `mSkyClouds`, `mpSkyInfiniteLightMain`, `mpSkyStableShadow`, `mpSkySchdl : uScheduler*`), four weather scripts (`mWeatherScript[4]`, effect and sound, now and before), the indoor zones that dim the sky (`mZoneIndoorListenerScr`, `Efc`, `Snd`), and three overrides, each a `cCustomWeatherParam` (`mBlendWeather`, `mEventWeather`, `mQuestWeather`).
@@ -28,17 +30,21 @@ So the server owns the clock, the weather and the moon, and sends them; the clie
 
 ## How the time and the weather advance
 
+This section follows the clock from the server's first message to the sky the player sees: the schedules arrive at login, the server pushes changes as they happen, and every frame the weather manager turns the current time and weather into the stage's light.
+
 ```mermaid
 --8<-- "diagrams/feature-weather-time.mmd"
 ```
 
 1. **The server's clock.** The client asks for the base (`cNetGameServer::getGameTimeBaseInfo`, rendered, sends `C2S_GAME_TIME_GET_BASEINFO_REQ`; `aStage` declares `initGetGameTimeBaseInfo` and `moveGetGameTimeBaseInfo` for the wait, *inferred from the names*); the answer's base, weather loop and schedule and moon schedule are kept in `cGameTimeWeatherMoonInfo`. `CDataGameTimeBaseInfo` gives the length of a game day in real minutes (`m_unGameTimeOneDayMin`), the calendar's lengths (`m_unGameTimeYearMonth`, `MonthDay`, `DayHour`, `WeekDay`, `MoonAge`) and a real time and a game time that match (`m_llOriginalRealTimeSec`, `m_llOriginalGameTimeSec`) *(the meanings inferred from the names; the code that reads the schedules is not read here)*.
-2. **The pushes.** `S2C_TIME_UPDATE_NOTICE` sets the clock: its handler requests `3,600,000 × hour + 60,000 × minute + 1,000 × second` milliseconds and the moon age (`sGame::reqGameTime`, `reqMoonAge`); `S2C_WEATHER_UPDATE_NOTICE` requests its weather id (`sGame::reqWeatherID`) (IDA's decompilation of both handlers; the bundle's are stubs).
+2. **The pushes.** `S2C_TIME_UPDATE_NOTICE` sets the clock: its handler requests `3,600,000 × hour + 60,000 × minute + 1,000 × second` milliseconds and the moon age (`sGame::reqGameTime`, `reqMoonAge`); `S2C_WEATHER_UPDATE_NOTICE` requests its weather id (`sGame::reqWeatherID`) (IDA's decompilation of both handlers; the reconstruction's are stubs).
 3. **Each frame.** `sWeatherManager::move` (rendered) runs `updateCustomWeather`, `updateWeatherTime`, the sun's direction, `updateSkyParam`, `updateWeatherScript`, `updateLightParam` and `updateWeatherParamBlend`, then sets the effects' time filter by the day and night blend (`sEffectExt::mTimeFilter` 1 below a blend of 0.5, else 2), then the indoor zones and the options.
 4. **The time it shows.** `updateWeatherTime` (IDA at 0x86dbf0) takes a requested time, then either copies the game's clock (`mbSyncGameTime`: `mWeatherTime = sGame::getGameTime()`) or runs its own, adding `mDeltaTime / mFps × 16,000 × mTimeScale` milliseconds a frame and wrapping at 86,400,000; an event or a quest weather with a custom time replaces it. The time is the milliseconds of a 24-hour day: `getWeatherTimeHour` (rendered) is `(mWeatherTime / 1000 mod 86,400) / 3,600`. Run on its own, the clock makes 16 game seconds of each real second, a day in 90 minutes *(inferred: reading `mDeltaTime / mFps` as seconds)*; synced, it is the server's.
 5. **The weather.** A requested id reaches `reqWeatherIDFix(id)` (rendered: id 1 when the stage has no weather table), and `setWeatherID(weatherID, blend)` (rendered) starts the blend from the old weather's parameters to the new one's; `isEnableWeatherIDOnStage(weatherID)` asks whether the stage describes it.
 
 ## The resources
+
+Each stage brings its own sky and weathers; a few tables are shared by every stage. The table gives every class the weather reads, with its path and the code that reads it.
 
 | Class | Files | Path | Who reads it |
 | --- | --- | --- | --- |
@@ -52,11 +58,13 @@ So the server owns the clock, the weather and the moon, and sends them; the clie
 | [rScheduler](../../reference/resource-classes/event-and-camera/rScheduler.md) | 1,916 of 2,476 under `stage/` | `.../effect/sdl/la/s_la_cm.sdl` (290), `.../effect/sdl/li/s_li_cm.sdl` (289), `.../scr/pd/pd<3>/sdl/pd<3>_{f,l,m}<2>.sdl` (about 280 each), `rm<3>_{f,l,m}<2>.sdl`, `.../scr/sky/st_model_sdl.sdl` (62) | `aStage`'s schedulers (`mpLanternSchdl`, `mpLightSchdl`, `mpEffSchdl`), `sWeatherManager::createLightScheduler`, `mpSkySchdl` |
 | [rZone](../../reference/resource-classes/stage-and-map/rZone.md) | of 3,141, the `_light<2>.zon` (180) and the indoor zones | `stage/pd<3>/.../pd<3>_light<2>.zon`, ... | `addLightZoneRes`, `addZoneIndoorRes` |
 
-`.sky`, `.stc`, `.wta`, `.wep` and `.wte` have no JSON from ddon-extractor; their counts are the raw client's loose files (`D:/DDON_02030004/nativePC/rom`, `world_files.py`'s raw step).
+`.sky`, `.stc`, `.wta`, `.wep` and `.wte` have no JSON from ddon-extractor; their counts are the raw client's loose files.
 
-**rScheduler belongs here, by its stage half.** FEATURES-0 placed rScheduler under events. Of its 2,476 files, 538 sit under `event/` (each event's `st<4>ev<3>_day.sdl`, `_night.sdl`, `_light<1>.sdl`) and stay with the events; the 1,916 under `stage/` are each stage's own: one light (`li`) and one lantern (`la`) scheduler per stage, the parts' and rooms' `f`, `l` and `m` schedulers, and the sky's model scheduler. `aStage` keeps them as `mpLightSchdl`, `mpLanternSchdl` and `mpEffSchdl`, and `sWeatherManager` creates the light scheduler (`createLightScheduler(rScheduler*)`) and drives the sky's (`mpSkySchdl`; `updateOptionSubSkySchdlUnitOff` turns its units off). A scheduler is a timeline, and the stage's are keyed to the time of day *(inferred: the members' names, `la` and `li` against `mpLanternSchdl` and `mpLightSchdl`, and the events' `_day` and `_night` pairs)*. So the stage's schedulers are the world's: they light the stage by the clock this page describes. That the timeline's frame is the weather time is not read in a body.
+**rScheduler belongs here, by its stage half.** By its name rScheduler could be the events'. Of its 2,476 files, 538 sit under `event/` (each event's `st<4>ev<3>_day.sdl`, `_night.sdl`, `_light<1>.sdl`) and stay with the events; the 1,916 under `stage/` are each stage's own: one light (`li`) and one lantern (`la`) scheduler per stage, the parts' and rooms' `f`, `l` and `m` schedulers, and the sky's model scheduler. `aStage` keeps them as `mpLightSchdl`, `mpLanternSchdl` and `mpEffSchdl`, and `sWeatherManager` creates the light scheduler (`createLightScheduler(rScheduler*)`) and drives the sky's (`mpSkySchdl`; `updateOptionSubSkySchdlUnitOff` turns its units off). A scheduler is a timeline, and the stage's are keyed to the time of day *(inferred: the members' names, `la` and `li` against `mpLanternSchdl` and `mpLightSchdl`, and the events' `_day` and `_night` pairs)*. So the stage's schedulers are the world's: they light the stage by the clock this page describes. That the timeline's frame is the weather time is not read in a body.
 
 ## Naming
+
+The weather's files are found by the stage's number and the weather's: a reader who knows one stage's set can find any other's. The table gives each path and what names it.
 
 | Path | Files | What names it |
 | --- | --- | --- |
@@ -69,6 +77,8 @@ The weather ids are 1, 2 and 3: every `.wtl` entry's `WeatherID`, matched to its
 
 ## Types and categories
 
+The weather's enums say how the client divides the day and the sky. They come from DWARF:
+
 - **`sWeatherManager::WEATHER_PHASE`**: `DAY` 0, `NIGHT` 1; `getWeatherPhase()` answers it, and `sSoundManager::getStageBgmReqNo` and `sSoundManager::init` name `WEATHER_PHASE_DAY` in rendered bodies (the stage music by the phase, *inferred from the names*).
 - **`CUSTOM_WEATHER_FLAG`**: the 14 things an override may set, from `ENABLE`, `ID` and `TIME` to `FOG`, `SUN_OFF`, `GRASS_FADE` and `DISABLE_SCRL_ZONE`.
 - **`sEnvMapManager::MANAGE_ENVMAP`**: `ENVMAP_DEFAULT`, `ENVMAP_EFFECT`, the two environment maps the sky renders into (`setEnvMapRenderTarget`, `setEnvMapTexture`).
@@ -77,6 +87,8 @@ The weather ids are 1, 2 and 3: every `.wtl` entry's `WeatherID`, matched to its
 The tables with their values: [World and weather enums](../../reference/world/enums.md).
 
 ## Client side and server side
+
+Putting the pieces together, each side decides its own part of the sky, as far as the evidence reaches.
 
 - **The server decides** the time, the weather and the moon, for every player at once *(inferred: one clock per server, `CDataGameTimeBaseInfo`'s original real and game times)*, and sends their schedules ahead. The ELF holds no server code; how it chooses a weather is outside it.
 - **The client decides** how each weather looks on each stage (its files), how long a change takes (the blend), which stages have a sky at all, and when an event or a quest overrides the sky (`mEventWeather`, `mQuestWeather`: a quest's result commands and an event's parameters reach them, *inferred from the names*).
@@ -97,7 +109,6 @@ The lobby, stage 200, has the same set: `w_st_def.wsi`, a `w_param_def.wtl` and 
 ## Sources and method
 
 - The classes, members and enums: the exported headers, `recompilation/src/DD_ONLINE/prog/` (`sWeatherManager.h`, `cGameTime.h`, `sEnvMapManager.h`, `nWeather.h`, `aStage.h`, `Protocol/PacketData/Weather.h`, `Protocol/UserSession/S2C.h`).
-- The bodies: the reconstruction bundle `output_2026-11-28_031_merge664`; the counts by `world_bodies.py`.
-- The files: ddon-extractor's JSON in the dump and the raw client's loose files; the counts by `world_files.py`.
+- The bodies and their counts: the reconstruction the [Home](../../index.md) page names.
+- The files: ddon-extractor's JSON in the dump and the raw client's loose files.
 - Corroboration only: IDA's decompilation of the PS4 ELF (`sWeatherManager::updateWeatherTime`, `sGame::getGameTime`, the handlers of `S2C_TIME_UPDATE_NOTICE`, `S2C_WEATHER_UPDATE_NOTICE` and `S2C_GAME_TIME_GET_BASEINFO_RES`) and the ELF's strings.
-- The scripts are in the reconstructor's `specs/031-hybrid-reconstruction/research/scripts/feature-world-1/`.

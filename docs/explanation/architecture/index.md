@@ -3,7 +3,7 @@
 An overview of the Dragon's Dogma Online PS4 client, build 02020005, in the shape of an arc42 document: what the client is, the constraints it was built under, what it talks to, the strategy its code shows, and its layers. It is for readers who want the whole before a subsystem; each subsystem has its own page, linked from [section 5](#5-building-blocks-level-1). [About these docs](../../about.md) says which arc42 sections are kept and why.
 
 !!! warning "Partial"
-    The layers and their classes rest on DWARF: the compile units, source paths, classes and inheritance. The behaviour described rests on bodies only where a subsystem page says so. The reconstruction bundle of 2026-11-28 gives a body to 54,974 of 72,468 method definitions (76%) in the type closure of the resource classes; the rest of the executable is known by its declarations and symbols only.
+    The layers and their classes rest on DWARF: the compile units, source paths, classes and inheritance. The behaviour described rests on bodies only where a subsystem page says so. The reconstruction gives a body to 54,974 of 72,468 method definitions (76%) in the type closure of the resource classes; the rest of the executable is known by its declarations and symbols only.
 
 ## 1 Introduction and goals
 
@@ -57,7 +57,7 @@ What the code shows, each point with the page that covers it:
 
 ## 5 Building blocks, level 1
 
-The question: which layers is the client built from, and which way do they depend? An arrow points from a layer to one it builds on; the evidence is inheritance across trees (a `DD_ONLINE` class deriving from an `XFramework` class, an `XFramework` class from an `MT` one). Units per tree are DWARF compile units.
+The client is built from layers, and the diagram shows which way they depend on each other. An arrow points from a layer to one it builds on; the evidence is inheritance across trees (a `DD_ONLINE` class deriving from an `XFramework` class, an `XFramework` class from an `MT` one). Units per tree are DWARF compile units.
 
 ```mermaid
 --8<-- "diagrams/architecture-layers.mmd"

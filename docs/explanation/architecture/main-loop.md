@@ -3,7 +3,7 @@
 How the client runs a frame: the application object, the order in which it steps its systems, and the threads that work beside the main one. This is the arc42 runtime view of one frame, for readers who know the [layers](index.md#5-building-blocks-level-1) and the [system pattern](frameworks.md#how-the-game-extends-the-framework).
 
 !!! warning "Partial"
-    The application object, its systems, the frame's phases and the thread structures are DWARF declarations. The bodies that run the frame are mostly not reconstructed: `sMain::move`, `sDDOMain::move`, `sMain::executeJob`, `sMain::jobProc` and the thread handlers are stubs in the reconstruction bundle of 2026-11-28, while `sUnit::move`, `sUnit::moveAfter` and `sUnit::sync` have bodies. The frame order below is read from an enumeration's names and values, so it is *inferred* as the call order until `sDDOMain::move` is reconstructed.
+    The application object, its systems, the frame's phases and the thread structures are DWARF declarations. The bodies that run the frame are mostly not reconstructed: `sMain::move`, `sDDOMain::move`, `sMain::executeJob`, `sMain::jobProc` and the thread handlers are stubs, while `sUnit::move`, `sUnit::moveAfter` and `sUnit::sync` have bodies. The frame order below is read from an enumeration's names and values, so it is *inferred* as the call order until `sDDOMain::move` is reconstructed.
 
 ## The application object
 
@@ -13,7 +13,7 @@ The game's application is `sDDOMain : sMain` (`DD_ONLINE/prog/sDDOMain.h`). It a
 
 ## The order of a frame
 
-`sDDOMain::MOVE_PROFILE` names 68 profiling phases, numbered in steps of ten. `beginProfile(MOVE_PROFILE)` and `endProfile()` bracket each, so the enumeration reads as the frame's step list. The question the diagram answers: in what order does a frame step the systems, and which systems keep work open across phases? The top row is the 68 phases in eight groups, left to right in enumeration order; each bar below runs from a system's begin phase to its end phase. Everything is dashed because the order is *inferred* (see the admonition).
+`sDDOMain::MOVE_PROFILE` names 68 profiling phases, numbered in steps of ten. `beginProfile(MOVE_PROFILE)` and `endProfile()` bracket each, so the enumeration reads as the frame's step list. The diagram shows in what order a frame steps the systems, and which systems keep work open across phases. The top row is the 68 phases in eight groups, left to right in enumeration order; each bar below runs from a system's begin phase to its end phase. Everything is dashed because the order is *inferred* (see the admonition).
 
 ![A frame as a timeline: eight dashed groups of MOVE_PROFILE phases from 000-020 (sMain, setup, networks) to 610-660 (archive manager, memory check); below them six bars from begin to end phase: GUI 290 to 550, GPU particles 360 to 560, physics 380 to 590, primitives 490 to 580, coprocessor 500 to 600, and the render thread 530 to 540, all ending in the 540-600 group.](../../diagrams/architecture-frame-timeline.svg)
 

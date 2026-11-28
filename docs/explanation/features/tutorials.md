@@ -1,9 +1,9 @@
 # Tutorials and guides
 
-How the client opens its tutorial guides (the illustrated help pages a player collects in the menu), what opens each, the files they read, how they are named, and what the client keeps against what the server holds. The tutorial *quests* are quests and have their own section in [Quests](quests.md#types-and-categories); this page links them rather than repeating them. For readers who know the [game logic](../architecture/game-logic.md).
+As a player meets new parts of the game, the client opens tutorial guides: illustrated help pages that the player collects and can read again in the menu. This page explains what opens each guide, the files the guides read, how they are named, and what the client keeps against what the server holds. The tutorial *quests* are quests and have their own section in [Quests](quests.md#types-and-categories); this page links them rather than repeating them. It assumes the [game logic](../architecture/game-logic.md).
 
 !!! warning "Partial"
-    The classes, members, enums and parameter names are DWARF's. The guide units in the reconstruction bundle of 2026-11-28 (`output_2026-11-28_031_merge664`: `sTutorialGuide`, `sGuideExt`, `rTutorialList`, `rTutorialDialogMessage`, `rSituationMsgCtrl`, `uGUIMenuTutorial`, `uGUITutorialAnnounce`, `uGUITutorialPop`) hold 134 methods with code, of which 103 have rendered bodies and 31 are stubs. The drivers `sTutorialGuide::move`, `openGuide`, `addOpenGuideNo`, `loadGuideArc` and `registerGuideFromSavedata` are stubs; where this page tells what they do, it cites IDA's decompilation of the ELF (corroboration only), and says so.
+    The classes, members, enums and parameter names come from the ELF's debug information (DWARF), so they are facts. The guide units (`sTutorialGuide`, `sGuideExt`, `rTutorialList`, `rTutorialDialogMessage`, `rSituationMsgCtrl`, `uGUIMenuTutorial`, `uGUITutorialAnnounce`, `uGUITutorialPop`) hold 134 methods with code: 103 have a *rendered* body (code the reconstruction recovered) and 31 are *stubs* (a body not recovered) ([glossary](../../reference/glossary.md)). The drivers `sTutorialGuide::move`, `openGuide`, `addOpenGuideNo`, `loadGuideArc` and `registerGuideFromSavedata` are stubs; where this page tells what they do, it cites IDA's decompilation of the ELF (corroboration only), and says so.
 
 ## At a glance
 
@@ -17,14 +17,18 @@ How the client opens its tutorial guides (the illustrated help pages a player co
 
 ## The construction
 
-- **`sTutorialGuide : cSystem`** (`DD_ONLINE/prog/sTutorialGuide.h`), the singleton. It holds the list (`mpTutorialList : rTutorialList*`), the guides' names (`mpTutorialName : rGUIMessage*`) and the one shown (`mpTutorialDetail`, `mDispGuideNo`), the open guides (`mOpenGuideList : MtTypedArray<cOpenGuideNo>`), the system message box (`mpGUISystemMsg`) and the archive ticket of the list (`mArcTicketTGuide`). `createResouce` loads `RES_ID_TUTO_GUIDE_LIST` and `RES_ID_TUTO_GUIDE_NAME` from the archive `tutorial_guide` (a rendered body the oracle proves).
+One system holds the guides, and a few GUI units show them. A class whose name sounds similar belongs elsewhere, as the last item explains.
+
+- **`sTutorialGuide : cSystem`** (`DD_ONLINE/prog/sTutorialGuide.h`), the singleton. It holds the list (`mpTutorialList : rTutorialList*`), the guides' names (`mpTutorialName : rGUIMessage*`) and the one shown (`mpTutorialDetail`, `mDispGuideNo`), the open guides (`mOpenGuideList : MtTypedArray<cOpenGuideNo>`), the system message box (`mpGUISystemMsg`) and the archive ticket of the list (`mArcTicketTGuide`). `createResouce` loads `RES_ID_TUTO_GUIDE_LIST` and `RES_ID_TUTO_GUIDE_NAME` from the archive `tutorial_guide` (a rendered body proven equivalent to the ELF's code).
 - **`sTutorialGuide::cOpenGuideNo : MtObject`**, one opened guide: `mGuideNo`, `mSortNo`, its pages (`mpDialogMsg : rTutorialDialogMessage*`) and texts (`mpMessage : rGUIMessage*`), the ticket of its own archive (`mArcTicket`) and a state (`mRno`: `RNO_ARC_LOAD_WAIT`, `RNO_WAIT`). It loads its archive on demand (`requestArchive`, `isArcLoadFinish`, `getMessage(PageIdx)`, `getImageId(PageIdx)`).
 - **[rTutorialList](../../reference/resource-classes/game-data-other/rTutorialList.md)** → **`cTutorialNode`**: `mId`, `mSortNo`, `mTitleGmdIdx` (the name in `RES_ID_TUTO_GUIDE_NAME`), `mCategory`, `mOpenQuestId`.
-- **[rTutorialDialogMessage](../../reference/resource-classes/gui-and-text/rTutorialDialogMessage.md)** (`.tdm`), one guide's pages: `mTitleGmdIdx`, `mCategoryGmdIdx`, and `mPageInfo : cDialogPage[]`, each page a text (`mTextGmdIdx`) and an image (`mImageId`). `createGuideData(GuideNo)` loads the guide's text package from the archive `tutorial_guide_%d` as `RES_ID_TGUIDE_GMD` (a rendered body the oracle proves).
+- **[rTutorialDialogMessage](../../reference/resource-classes/gui-and-text/rTutorialDialogMessage.md)** (`.tdm`), one guide's pages: `mTitleGmdIdx`, `mCategoryGmdIdx`, and `mPageInfo : cDialogPage[]`, each page a text (`mTextGmdIdx`) and an image (`mImageId`). `createGuideData(GuideNo)` loads the guide's text package from the archive `tutorial_guide_%d` as `RES_ID_TGUIDE_GMD` (a rendered body proven equivalent to the ELF's code).
 - **The GUI:** `uGUIMenuTutorial` lists the open guides by category (`RES_ID_TUTORIAL_LIST_GUI`, `RES_ID_TUTORIAL_GMD`, `RES_ID_TUTORIAL_GUIDE_CATEGORY_GMD`), `uGUITutorialPop` shows a guide's pages (`mGuideNo`, `mPageNo`, `mImgNo`, a pager and the image's archive ticket `mImgArcTicket`), `uGUITutorialAnnounce` announces a new one.
-- **`sGuideExt : sGuideBase` is not a tutorial.** It holds the platform's navigation and rich presence (`mpNav : MtNetCom::INative*`, `mpRichPresence : MtNetCom::IRichPresence*`, `setRichPresence(user_index)`): the "guide" of the platform's own menus *(inferred from the members' types)*. FEATURES-0 grouped it here by its name.
+- **`sGuideExt : sGuideBase` is not a tutorial.** It holds the platform's navigation and rich presence (`mpNav : MtNetCom::INative*`, `mpRichPresence : MtNetCom::IRichPresence*`, `setRichPresence(user_index)`): the "guide" of the platform's own menus *(inferred from the members' types)*. Only its name groups it here.
 
 ## How a guide opens
+
+This section follows a guide from the event that opens it to the page on the screen.
 
 ```mermaid
 --8<-- "diagrams/feature-tutorials-open.mmd"
@@ -32,7 +36,7 @@ How the client opens its tutorial guides (the illustrated help pages a player co
 
 1. **The list.** At start `createResouce` loads the 174 nodes and their names.
 2. **By a quest's clear.** Each frame `sTutorialGuide::move` walks the nodes; a node not yet open whose `mOpenQuestId` the quest manager reports cleared (`sQuestManagerExt::isClearedMainQuest`, `isClearedEndContents` or `isClearedTutorialQuest`) is opened (IDA's decompilation of `move`; DWARF's locals: two `u32 i`).
-3. **By a quest's command.** The result command `resultTutorialDialog(guideNo, ...)` opens the guide it names (a rendered body the oracle proves: `sTutorialGuide::getInstance()->openGuide(guideNo)`).
+3. **By a quest's command.** The result command `resultTutorialDialog(guideNo, ...)` opens the guide it names (a rendered body proven equivalent to the ELF's code: `sTutorialGuide::getInstance()->openGuide(guideNo)`).
 4. **Opening.** `openGuide(guideNo)` acts once per character: when the guide's bit in `mFinishTutorial[guideNo >> 5]` is off, it adds a `cOpenGuideNo` (`addOpenGuideNo`, with the node's `mSortNo`), sorts the list (`guideSort`: by `mSortNo`), sets the bit, puts the guide first in `mLatestTutorial[5]`, and asks the GUI for an information line with the guide's name (`sGUIExt::requestInfomation(INFO_FLAG_TUTORIAL, ...)`) and the tutorial announcement (`setReqTutorialAnnounce(ANNOUNCE_TYPE_TUTORIAL, true)`) (IDA's decompilation).
 5. **Reading.** In the menu, a guide's archive `tguide/tutorial_guide_<n>.arc` loads on demand (`loadGuideArc`, `isFinishLoadGuideData`), and its pages show text and image by page.
 
@@ -49,9 +53,11 @@ The [file reference](../../reference/tutorials/files.md) has every count.
 
 ## Naming
 
-A guide is one number, `cTutorialNode::mId`, from 8 to 337 (174 numbers, not consecutive). It names its archive `tguide/tutorial_guide_<n>.arc`, its pages `tutorial_guide_<n>.tdm` and its texts `tutorial_guide_step<n>.gmd`; the ELF formats the archive as `tutorial_guide_%d`. All 174 page files match a node's number, and the list's 174 nodes have an archive each.
+A guide's files are found from its number. A guide is one number, `cTutorialNode::mId`, from 8 to 337 (174 numbers, not consecutive). It names its archive `tguide/tutorial_guide_<n>.arc`, its pages `tutorial_guide_<n>.tdm` and its texts `tutorial_guide_step<n>.gmd`; the ELF formats the archive as `tutorial_guide_%d`. All 174 page files match a node's number, and the list's 174 nodes have an archive each.
 
 ## Types and categories
+
+The guides are sorted in the menu by category, and the files say which guide falls in which.
 
 - **The category** is `mCategory`, a number from 0 to 9; its names are in the category message package (`RES_ID_TUTORIAL_GUIDE_CATEGORY_GMD`). The extractor prints them: 0 "The Arisen" (19 guides), 1 "Adventuring Basics" (23), 2 "Job Roles" (33), 3 "About Quests" (13), 4 "Establishments and Locations" (30), 5 "Menu Functions" (12), 6 "Pawns" (9), 7 "Crafting Basics" (5), 8 "Dungeons" (23), 9 "Scenarios" (7). No DWARF enum names them.
 - **The opening quest** groups the guides by the [quest number's leading places](quests.md#quest-numbers): main quests `0000` (52 guides) and `0002` (19), the vocation trials `6000` (61), the region trials `6001` to `6005` (11), season 2's tutorials `6020` (14) and `6021` (1), end contents `5020` (4), and cycle contents `9000` (8) and `9002` (4): 74 different quests. The code's three checks name the main, end-contents and tutorial lists; how a `9000` quest's clear reaches one of them is not read.
@@ -60,15 +66,19 @@ A guide is one number, `cTutorialNode::mId`, from 8 to 337 (174 numbers, not con
 
 ## The situation talk
 
-`rSituationMsgCtrl` (`.smc`) belongs to an NPC's conversation more than to the guides: each file holds `cSituationData` records, a message group (`mGroupSerial`) bounded by a start quest (`mStartQuestId`, `mIsStartQuestIdStart`) and an end quest (`mEndQuestId`, `mIsEndQuestIdStart`). Of 3,987 records in the 577 files, 461 name a start and an end quest, all main quests (`0000` 234, `0002` 227); 42 mark the start as the quest's start rather than its clear, 53 the end *(inferred from the members' names)*. `cpTalk::getSituationTalkIdx` chooses the record (its locals: `isStart`, `isEnd`, `pTask : cQuestTask*`; a stub), and `isTalkedSituationTalk` remembers that it was said. So an NPC's line follows the story's progress. FEATURES-0 placed the class here; the NPC pages may describe it further.
+`rSituationMsgCtrl` (`.smc`) belongs to an NPC's conversation more than to the guides: each file holds `cSituationData` records, a message group (`mGroupSerial`) bounded by a start quest (`mStartQuestId`, `mIsStartQuestIdStart`) and an end quest (`mEndQuestId`, `mIsEndQuestIdStart`). Of 3,987 records in the 577 files, 461 name a start and an end quest, all main quests (`0000` 234, `0002` 227); 42 mark the start as the quest's start rather than its clear, 53 the end *(inferred from the members' names)*. `cpTalk::getSituationTalkIdx` chooses the record (its locals: `isStart`, `isEnd`, `pTask : cQuestTask*`; a stub), and `isTalkedSituationTalk` remembers that it was said. So an NPC's line follows the story's progress. Its name groups the class here; [NPCs and dialogue](npcs.md) describes it with the NPCs' talk.
 
 ## Client side and server side
+
+Putting the pieces together, each side decides its own part of a guide, as far as the evidence reaches.
 
 - **The client decides** which guides exist, what opens each (the quest named in its node, or a quest command), the pages, and the announcement.
 - **The server decides** the clears that open guides (the quest lists and completions it sends; [Quests](quests.md#client-side-and-server-side)) and sends the commands that name a guide. No packet of the exported headers names a guide.
 - **Where the evidence stops:** the open guides are a bit set in the character's data (`cCharacterData::stTutorialGuide`, reached as `sGame`'s `mCharData.mCharData.mTutorialGuide` in IDA's decompilation), which `registerGuideFromSavedata` reads back (a stub). Whether the client saves it locally or the server keeps it is not read here *(the character data the server sends at login would be the place to look)*. The ELF holds no server code.
 
 ## Two guides, file by file
+
+Two guides make the rest concrete, each through its node and its pages.
 
 ### Guide 100, "Important Points of Party Play"
 
@@ -81,7 +91,6 @@ Node: `mId` 8, `mCategory` 3 (About Quests), `mSortNo` 210, `mOpenQuestId` 2 (ma
 ## Sources and method
 
 - The classes, members, enums and parameter names: the exported headers (`sTutorialGuide.h`, `sGuideExt.h`, `rTutorialList.h`, `rTutorialDialogMessage.h`, `rSituationMsgCtrl.h`, `uGUIMenuTutorial.h`, `uGUITutorialPop.h`, `uGUITutorialAnnounce.h`, `cCharacterData.h`, `cpTalk.h`, `cQuestTask.h`).
-- The bodies: the bundle `output_2026-11-28_031_merge664`; counts by `feature_census.py`.
-- The files: the raw tree `nativePC/rom/` and ddon-extractor's JSON (`tutorial_guide_list.tlt`, every `.tdm` and `.smc`), by `feature_files.py`. The category and quest names are the extractor's.
+- The bodies and their counts: the reconstruction the [Home](../../index.md) page names.
+- The files: the raw tree `nativePC/rom/` and ddon-extractor's JSON (`tutorial_guide_list.tlt`, every `.tdm` and `.smc`). The category and quest names are the extractor's.
 - Corroboration only: IDA's decompilation of `sTutorialGuide::move`, `openGuide`, `addOpenGuideNo` and the callers of `openGuide`.
-- The scripts are in the reconstructor's `specs/031-hybrid-reconstruction/research/scripts/feature-events-1/`.

@@ -1,9 +1,9 @@
 # NPCs and dialogue
 
-How the client's NPCs are built and how they talk: the classes that hold an NPC and a conversation, how a talk advances, the files it reads, what the NPC number means and where it recurs, the types, and why no packet names an NPC. For readers who know the [game logic](../architecture/game-logic.md) and the [network layers](../architecture/network.md).
+The game's people, from the shopkeepers to the quest givers, are built and voiced by the client alone: no packet names an NPC. Each NPC is a number that recurs across the files, in a ledger, in its conversations and in its voice. This page explains how an NPC and a conversation are held in memory, how a talk advances from the player's touch to the NPC's line or menu, the files it reads, what the NPC number means and where it recurs, and why the server never needs to know. It assumes the [game logic](../architecture/game-logic.md) and the [network layers](../architecture/network.md).
 
 !!! warning "Partial"
-    The classes, members, enums and parameter names are DWARF's. The NPC and talk units in the reconstruction bundle of 2026-11-28 (`output_2026-11-28_031_merge664`: every class whose unit names `Npc`, `NPC` or `Talk`, the pawn, room and quest units aside) hold 586 methods with code in 31 classes, of which 424 have rendered bodies and 162 are stubs. The drivers are stubs: `sNpcManager::move`, `createUnit`, `applyNpcInfo`, `getNpcName` and `isEnableFunction`; `sTalkManager::moveNormalMsg` and `callFSMEventMsg`; `nTalk::getNextState`, `funcId2TalkState` and `talkState2FuncId`; `cpTalk::move`, `finishTalk` and `getSituationTalkIdx`; `cTalkMsgData::setDispGrpNoFromGrpType`. Rendered are `sTalkManager::move` and `setNpcWindowText`, `sNpcManager::createNpcLedgerList`, `getMeetingPlace` and `isHaveFunction`, `cTalkMsgData::isExistGrpType` and `getTalkNpcId`. Where this page tells what a driver does, it cites IDA's decompilation of the ELF (corroboration only, never a fact on its own), and says so. The ELF holds the client only: no line of server code is in it.
+    The classes, members, enums and parameter names come from the ELF's debug information (DWARF), so they are facts. The NPC and talk units (every class whose unit names `Npc`, `NPC` or `Talk`, the pawn, room and quest units aside) hold 586 methods with code in 31 classes: 424 have a *rendered* body (code the reconstruction recovered) and 162 are *stubs* (a body not recovered) ([glossary](../../reference/glossary.md)). The drivers are stubs: `sNpcManager::move`, `createUnit`, `applyNpcInfo`, `getNpcName` and `isEnableFunction`; `sTalkManager::moveNormalMsg` and `callFSMEventMsg`; `nTalk::getNextState`, `funcId2TalkState` and `talkState2FuncId`; `cpTalk::move`, `finishTalk` and `getSituationTalkIdx`; `cTalkMsgData::setDispGrpNoFromGrpType`. Rendered are `sTalkManager::move` and `setNpcWindowText`, `sNpcManager::createNpcLedgerList`, `getMeetingPlace` and `isHaveFunction`, `cTalkMsgData::isExistGrpType` and `getTalkNpcId`. Where this page tells what a driver does, it cites IDA's decompilation of the ELF (corroboration only, never a fact on its own), and says so. The ELF holds the client only: no line of server code is in it.
 
 ## At a glance
 
@@ -21,7 +21,7 @@ So everything about an NPC is the client's: its identity, its services, its word
 
 ## The construction
 
-The question the diagram answers: which objects hold an NPC and its talk, and which files do they read? A filled diamond is ownership (an array member or an embedded member), the plain arrow a pointer, the dotted arrow a lookup by number; the members named are DWARF's.
+An NPC and its talk are held apart: one set of objects places and moves the NPC, another runs its conversation. The diagram shows both and the files they read. A filled diamond is ownership (an array member or an embedded member), the plain arrow a pointer, the dotted arrow a lookup by number; the members named are DWARF's.
 
 ```mermaid
 --8<-- "diagrams/feature-npc-classes.mmd"
@@ -36,7 +36,7 @@ The question the diagram answers: which objects hold an NPC and its talk, and wh
 
 ## How a talk advances
 
-The question: what happens between the player touching an NPC and the NPC's line or menu? Boxes are the client's states; the dotted edge is the situation control's choice.
+This section follows a conversation from the player touching an NPC to the NPC's line or menu. In the diagram, boxes are the client's states; the dotted edge is the situation control's choice.
 
 ```mermaid
 --8<-- "diagrams/feature-npc-talk.mmd"
@@ -52,7 +52,7 @@ The order of the steps is *inferred* from the states' names and IDA's decompilat
 
 ## The resources
 
-Every NPC and dialogue file, with its path ([the conversations' 15 patterns and the counts](../../reference/npcs/numbers.md#the-conversations)):
+An NPC's words come from message packages named after its number, and a few tables join the numbers together. The table gives every NPC and dialogue file with its path ([the conversations' 15 patterns and the counts](../../reference/npcs/numbers.md#the-conversations)):
 
 | Class | Files | Path in the archive | Who loads it |
 | --- | --- | --- | --- |
@@ -68,11 +68,11 @@ Every NPC and dialogue file, with its path ([the conversations' 15 patterns and 
 
 The other 9 of rMsgSet's 15 path patterns (2,290 files) are the pawns' ([Pawns](pawns.md#the-resources)). `rNpcConstItem` is held by `sNpcManager` too (`mpNpcConstItem`); its file belongs to the items' feature.
 
-**Where rSituationMsgCtrl belongs.** FEATURES-0 placed it under the tutorials; it belongs here. 553 of its 577 files sit in an NPC's archive beside its base `.mss` and `.gmd`, with the same name `n%04d`; the classes that hold it are the NPC's talk (`cpTalk::mpSituation`, `cTalkMsgData::mpSituation`); its entries name the groups of the same NPC's conversation (3,690 of 3,691 entries); and its windows are main-quest progress, not tutorial steps (all 922 window quest ids are `0000` or `0002` main quests). The tutorial link was the windows' quest ids; the file's owner and reader is the NPC.
+**Where rSituationMsgCtrl belongs.** By its name it could be the tutorials'; it belongs here. 553 of its 577 files sit in an NPC's archive beside its base `.mss` and `.gmd`, with the same name `n%04d`; the classes that hold it are the NPC's talk (`cpTalk::mpSituation`, `cTalkMsgData::mpSituation`); its entries name the groups of the same NPC's conversation (3,690 of 3,691 entries); and its windows are main-quest progress, not tutorial steps (all 922 window quest ids are `0000` or `0002` main quests). The tutorial link was the windows' quest ids; the file's owner and reader is the NPC.
 
 ## The NPC number
 
-An NPC is one number, `u32` in the ledger (`rNpcLedgerList::cItem::mNpcId`), a conversation group (`cMsgGroup::mNpcId`) and a voice request, `s32` in the talk component. The ledger lists 704 NPCs, numbers 0 to 9012. The number names its files in five formats from the ELF ([NPC numbers](../../reference/npcs/numbers.md)):
+The NPC number is what ties an NPC's files together, so knowing where it recurs lets a reader gather everything about one NPC. An NPC is one number, `u32` in the ledger (`rNpcLedgerList::cItem::mNpcId`), a conversation group (`cMsgGroup::mNpcId`) and a voice request, `s32` in the talk component. The ledger lists 704 NPCs, numbers 0 to 9012. The number names its files in five formats from the ELF ([NPC numbers](../../reference/npcs/numbers.md)):
 
 | Pattern | Holds | Distinct numbers |
 | --- | --- | --- |
@@ -95,13 +95,15 @@ The ledger's values (unit type, function id, institution open type, voice type) 
 
 ## Client side and server side
 
-What each side decides, as far as the evidence reaches:
+Putting the pieces together, each side decides its own part of an NPC, as far as the evidence reaches:
 
 - **The client decides** who every NPC is, what it offers, where it waits (the meeting places), what it says and which line fits the story: the ledger, the conversations and the situation windows are all files, and the talk's states run on the client.
 - **The server decides** none of that directly. No packet the exported headers name is about an NPC, so an NPC has no server-side state of its own. The server reaches an NPC only through what other features send: the quest flags and layout flags (which open a function and place an NPC), the cleared main quests (which move the situation windows), the cycle contents' periods, the clan's state, and the packets of each function once it opens (a shop's goods, an inn's price). *Inferred from the absence:* a server only has to keep those features' state for every NPC to behave as in the client; an NPC number in a request (a quest's talk check) is the client's report, not a server fact.
 - **Where the evidence stops:** the exported headers reach 86 of DWARF's 528 C2S classes, so a C2S request naming an NPC could exist outside them; what `createUnit` and `applyNpcInfo` take from the ledger is in stubs.
 
 ## Two NPCs, file by file
+
+Two NPCs make the rest concrete, each through the files its number names.
 
 ### Leo, number 5
 
@@ -128,8 +130,7 @@ The ledger: Seneka, female, a Priest (`JobId` 4), titled "Lestania News", `UNIT_
 ## Sources and method
 
 - The classes, members, enums and parameter names: the exported headers, `recompilation/src/DD_ONLINE/prog/` (`sNpcManager.h`, `rNpcLedgerList.h`, `sTalkManager.h`, `nTalk.h`, `cpTalk.h`, `cTalkMsgData.h`, `rMsgSet.h`, `rSituationMsgCtrl.h`).
-- The bodies: the reconstruction bundle `output_2026-11-28_031_merge664`; the counts by `feature_bodies.py`, the enums by `feature_enums.py`.
-- The files: every file of the PC client's dump (build 02030004) through ddon-extractor's JSON; the counts by `feature_files.py` and `npc_numbers.py`. The extractor names the ledger's values its own way; this page gives DWARF's names where both exist.
+- The bodies and their counts: the reconstruction the [Home](../../index.md) page names.
+- The files: every file of the PC client's dump (build 02030004) through ddon-extractor's JSON. The extractor names the ledger's values its own way; this page gives DWARF's names where both exist.
 - Corroboration only: IDA's decompilation of the PS4 ELF (`getNextState`, `funcId2TalkState` and its table, `isEnableFunction`, `getSituationTalkIdx`, `setDispGrpNoFromGrpType`, `getNpcName`) and the ELF's strings (the path formats, the resource names).
-- The packets: a search of the exported headers for `S2C_` and `C2S_` names with `NPC` (none); the C2S coverage is the reconstructor's packet census (`specs/031-hybrid-reconstruction/research/packet-census-0/report.md`).
-- The scripts are in the reconstructor's `specs/031-hybrid-reconstruction/research/scripts/feature-pawns-1/`.
+- The packets: a search of the exported headers for `S2C_` and `C2S_` names with `NPC` (none).

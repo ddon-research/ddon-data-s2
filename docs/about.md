@@ -43,8 +43,8 @@ The reconstruction is not complete, so a page or section whose subsystem is only
     What is reconstructed, with its count; what is not; and whether the section rests on bodies or only on names and structure.
 ```
 
-- **The counts** come from the reconstruction bundle of 2026-11-28 (`output_2026-11-28_031_merge661`): `metrics.json` for the totals, and per subsystem the bundle's sources, counted by `research/docs-client-arch-1/subsystem_counts.py` (a method with code carries an `// Address:` line; a stub carries `DDON_STUB`). The subsystem grouping is the docs' own, by file name.
-- **The bundle's scope.** It holds the type closure of the 291 resource classes: every class their headers need, which reaches most frameworks, but not every class of the executable. A subsystem outside that closure appears only through the compile units and symbols.
+- **One reconstruction.** Every count on these pages comes from the same reconstruction of the client, made on 2026-11-28 and exported to `recompilation/src/`. This page and the [Home](index.md) page name that date once; no other page repeats it. The totals are the reconstruction's own; a subsystem's count is taken over its reconstructed sources, where a method with code carries an `// Address:` line and a stub carries `DDON_STUB`. The grouping into subsystems is the docs' own, by file name.
+- **The reconstruction's scope.** It starts from the 291 resource classes, its *roots*, and holds their type closure: every class their headers need, which reaches most frameworks, but not every class of the executable. A subsystem outside that closure appears only through the compile units and symbols.
 - **Names and structure.** A section whose bodies are mostly stubs says that it rests on declarations (classes, members, enumerators, vtable slots) and not on code.
 
 ## The evidence rule
@@ -56,6 +56,8 @@ The reconstruction is not complete, so a page or section whose subsystem is only
 - Source paths are written as text: `XFramework/sResource.h` names the reconstructed header of that DWARF path.
 
 ## Writing
+
+[Writing these pages](about/writing.md) is the style guide: an explanation page tells a story in connected sentences, names no project internals, gives no date of its own and explains each reconstruction term where it first uses it. In short:
 
 - Plain words for reverse engineers and C++ programmers; a term used on two pages goes in the [glossary](reference/glossary.md).
 - No history of the reconstruction and no status chatter beyond the disclaimers.

@@ -1,9 +1,9 @@
 # My Room
 
-How the client builds the player's room: the stage unit that holds it, the furniture and how a layout is chosen and saved, the room and bath wear of the player and the partner pawn, the files it reads, and what the client keeps against what the server sends. For readers who know the [game logic](../architecture/game-logic.md).
+My Room is the player's own room, which they furnish and share with their partner pawn. The client knows every piece of furniture and where it may stand; the server keeps which pieces the player owns and where they put them. This page explains the stage unit that holds the room, how a furniture layout is chosen and saved, what the player and the pawn wear in the room and the bath, the files the room reads, and which side decides what. It assumes the [game logic](../architecture/game-logic.md).
 
 !!! warning "Partial"
-    The classes, members, enums and parameter names are DWARF's. The room's units in the reconstruction bundle of 2026-11-28 (`output_2026-11-28_031_merge664`: `sMyRoom`, `uStageMyRoom`, `cFurniture`, `cFurnitureMenuFlow`, `nFurnitureMenuFlow`, `uGUIMyRoom` and the room's tables) hold 317 methods with code, of which 236 have rendered bodies and 81 are stubs. The drivers `uStageMyRoom::move` and `moveMain`, `cFurniture::move`, `setFurnitureLayout`, `changeFurniture` and `sendFurniture` are stubs; where this page tells what they do, it cites IDA's decompilation of the ELF (corroboration only), and says so.
+    The classes, members, enums and parameter names come from the ELF's debug information (DWARF), so they are facts. The room's units (`sMyRoom`, `uStageMyRoom`, `cFurniture`, `cFurnitureMenuFlow`, `nFurnitureMenuFlow`, `uGUIMyRoom` and the room's tables) hold 317 methods with code: 236 have a *rendered* body (code the reconstruction recovered) and 81 are *stubs* (a body not recovered) ([glossary](../../reference/glossary.md)). The drivers `uStageMyRoom::move` and `moveMain`, `cFurniture::move`, `setFurnitureLayout`, `changeFurniture` and `sendFurniture` are stubs; where this page tells what they do, it cites IDA's decompilation of the ELF (corroboration only), and says so.
 
 ## At a glance
 
@@ -22,18 +22,22 @@ So the client holds the room's whole catalogue and the places; the server holds 
 
 ## The construction
 
+The room is a stage with a unit of its own, which holds the furniture and its places. The diagram shows the objects involved.
+
 ```mermaid
 --8<-- "diagrams/feature-my-room-furniture.mmd"
 ```
 
 - **`uStageMyRoom : cUnit`** (`DD_ONLINE/prog/uStageMyRoom.h`), the room. Two states: `R0_MOVE_INIT`, `MAIN`, `EXIT`, and inside them `R1_MOVE_INIT`, `GET_LIST`, `GET_REWARD`, `GET_HISTORY`, `GET_HISTORY2`, `WAIT`, `MAIN`, `WATCH`, `GET_AVAILABLE_LIST`, `GET_RELEASE_LIST`, `EXIT` (an unnamed enum: the lists it asks the server for on entry, *inferred from the names*). It holds the partner pawn (`mPartnerPawnId`, `mPartnerPawnSlot`, `mPawnEva`, `mIsPawnInParty`; its NPC id `NPCID_PARTNER` 7100), the pawn's state (`mIsRewardEditOK`, `mIsLikabilityMax`, `mIsAlreadyPass`, `mIsLayoutFurniture`, `mIsCraftFurniture`), the equipment it shows (`mItemParam[2][7]`, `mItemParamHead[2]`), the four tables and two name packages (`mpFurnitureData`, `mpFurnitureGroup`, `mpFurnitureLayout`, `mpFurnitureItem`, `mpFurnitureGroupName`, `mpFurnitureLayoutName`), the furniture (`mpFurniture : cFurniture*`) and its menu (`mFurnitureMenuFlow`), the music (`mBgmAcquirementNoList`, `mPlayBgmAcquirementNo`) and the animals in the garden (`mpAnimalData : rAnimalData*`, `mAnimalList`, `mPatternId`, from `mAnimalPatternTbl[6]`: `PATTERN_FOREST`, `COW`, `PIG`, `RABIT`, `GRIFFIN`, `NONE`).
-- **`uStageMyRoom::initFurniture`** loads the tables (a rendered body the oracle proves): the places `scr\st%04d\etc\st%04d` for the current stage, `param\furniture_group`, `param\furniture_layout`, `param\furniture_item`, and the names `ui\00_message\common\furniture_group_name` and `furniture_layout_name`, then makes a `cFurniture`.
+- **`uStageMyRoom::initFurniture`** loads the tables (a rendered body proven equivalent to the ELF's code): the places `scr\st%04d\etc\st%04d` for the current stage, `param\furniture_group`, `param\furniture_layout`, `param\furniture_item`, and the names `ui\00_message\common\furniture_group_name` and `furniture_layout_name`, then makes a `cFurniture`.
 - **`cFurniture : MtObject`**, the furniture set: `mRno` (`R0_INIT`, `SETUP`, `MAIN`, `LAYOUT`), `mResult` (`RESULT_NONE`, `LIST_GET`, `LIST_OK`, `LIST_NG`, `LAYOUT`, `LAYOUT_OK`, `LAYOUT_NG`), the tables, and two lists of `Info` (`mInfoMaster`, the layout the server holds, and `mInfoDisp`, the one shown), each `Info` an item (`mItemId`), its layout (`mLayoutId`), whether it is set (`mOnOff`), its object (`mOmId`, `mpOmCtrl : cOmControl*`) and its place (`mPos`, `mAngle`).
 - **The tables** (`rFurnitureItem.h`): **`cFurnitureGroup`** (`mID`, `mCameraNo`, `mGmdIdx`, `mSortNo`), a corner of the room with its camera; **`cFurnitureLayout`** (`mID`, `mGroupId`, `mIsRemovable`, `mSortNo`, `mGmdIdx`), a slot in a corner; **`cFurnitureItem`** (`mItemId`, `mLayoutId`, `mOmId`), an item that fills a slot with an object; and **`cFurnitureData`** (`mOmId`, `mPos`, `mAngle`) where each object stands.
 - **`cFurnitureMenuFlow`**, the menu: `STATE_ID` (`MYROOM_LOAD`, `MYROOM_INPUT`, `MYROOM_POPUP_LOAD`, `_INPUT`, `_CANCEL`, `_DECIDE`, `_WAIT`), the group list (`nFurnitureMenuFlow::cFurnitureGroupListItems`), the layout list with its items (`cFurnitureListItems`, each `FurnitureParam`: `mName`, `mItemId`, `mSortNo`, `mLayoutId`, `mIsSet`), the camera of the group shown (`mCameraNo`) and the pawn's name, job and levels for the panel.
 - **`sMyRoom : cSystem`**, the wear: `mprRoomWear : rRoomWearParam*` (loaded from the archive `MyRoom` as `RES_ID_ROOMWEAR`, a rendered body), the player's (`mPlayerRoomWear`, `mReqPlayerRoomWear`) and the pawn's (`mPawnWear`, `mPawnWearType`, `mPawnRoomWear`, `mPawnSleepWear`, `mPawnBathWear`), with `WEAR_NOTHING` -1, `WEAR_BATH` 0, `WEAR_SLEEP` 1 and `CAMERA_ROOM_WEAR` 128.
 
 ## How a layout is chosen and saved
+
+This section follows the furniture from the server's list on entry, through the player's choice in the menu, to the layout saved back on the server.
 
 1. **The list.** On entry the server sends the character's furniture: `S2C_FURNITURE_LIST_GET_RES`, a `CDataFurnitureLayout` per piece (`m_unItemID`, `m_unOmID`, `m_ucLayoutID`) and the room option (`m_MyRoomOption`: the music owned and playing). `cFurniture::setFurnitureLayout(list)` makes the `Info` lists (a stub; the order is *inferred from the names and the result enum*).
 2. **The room.** Each set item's object (`mOmId`) stands where `st0211.fnd` places that object; `Info::createUnit` creates it.
@@ -55,7 +59,7 @@ So the client holds the room's whole catalogue and the places; the server holds 
 
 ## Naming and the tables joined
 
-The room is stage 211: `initFurniture` names the places file after the current stage, and the one file is `st0211.fnd`. The tables join by id ([every count](../../reference/my-room/files.md)):
+The room's tables are small and join each other by id, so one piece of furniture can be followed from its item to its object and its place. The room is stage 211: `initFurniture` names the places file after the current stage, and the one file is `st0211.fnd`. The tables join by id ([every count](../../reference/my-room/files.md)):
 
 | Group (`mID`) | Name *(the extractor's)* | Camera | Layout slots | Items |
 | --- | --- | --- | --- | --- |
@@ -69,7 +73,7 @@ The room is stage 211: `initFurniture` names the places file after the current s
 | 10 | Loungewear | 128 | 4 | 12 |
 | 11 | Garden Furniture | 127 | 3 | 3 |
 
-Each group's camera is its own (120 to 128). 26 of the 35 slots are removable (`mIsRemovable`); 34 slots have items, 16 of them one item and two of them eight. The 90 items are item ids 11760 to 17105 with 79 objects; the 12 loungewear items (slots 29 to 32) name object 999999, no object: they are clothes, worn through the wear table, not placed *(inferred from the shared id and the names)*. Of the 114 places in `st0211.fnd` (objects 502930 to 525120), 78 hold an item's object, and 78 of the 79 item objects have a place (`feature_files.py`, reading the file through its DWARF layout: the extractor's JSON reads each record one `u32` early, as [its class page](../../reference/resource-classes/game-data-tables/rFurnitureData.md) shows).
+Each group's camera is its own (120 to 128). 26 of the 35 slots are removable (`mIsRemovable`); 34 slots have items, 16 of them one item and two of them eight. The 90 items are item ids 11760 to 17105 with 79 objects; the 12 loungewear items (slots 29 to 32) name object 999999, no object: they are clothes, worn through the wear table, not placed *(inferred from the shared id and the names)*. Of the 114 places in `st0211.fnd` (objects 502930 to 525120), 78 hold an item's object, and 78 of the 79 item objects have a place (, reading the file through its DWARF layout: the extractor's JSON reads each record one `u32` early, as [its class page](../../reference/resource-classes/game-data-tables/rFurnitureData.md) shows).
 
 ## Types and categories
 
@@ -77,11 +81,15 @@ The enums are DWARF's ([all of them](../../reference/my-room/enums.md)): `cFurni
 
 ## Client side and server side
 
+Putting the pieces together, each side decides its own part of the room, as far as the evidence reaches.
+
 - **The client decides** what furniture exists, which slot an item fills, where each object stands, what the cameras show, what the pawn wears in the room, the bath and bed, and how it moves.
 - **The server decides** what the character owns and has set (the furniture list), whether a layout is accepted (`S2C_FURNITURE_LAYOUT_RES`), the music, and whether the room is open: a quest result `resultReleaseMyRoom` asks the server (`reqMyRoomRelease`, a rendered body), and the check `checkIsReleaseMyRoom` reads `sQuestManagerExt::isEnableMyRoom` (a rendered body). The furniture rewards of achievements come with `S2C_ACHIEVEMENT_GET_FURNITURE_REWARD_LIST_RES`. The ELF holds no server code.
 - **Where the evidence stops:** `setFurnitureLayout` and `changeFurniture` are stubs, so how the held list becomes the shown one is read from the names; the request packet's name is not in the exported headers (the C2S side has 86 of DWARF's 528 classes there).
 
 ## Two pieces, file by file
+
+Two pieces make the rest concrete: a desk, which is an object with a place, and a set of sleepwear, which is no object at all.
 
 ### The Arisen's Desk
 
@@ -94,7 +102,6 @@ Items 16131 to 16133, "Servant's Sleepwear (Type 1)" to "(Type 3)": slot 32, obj
 ## Sources and method
 
 - The classes, members, enums and parameter names: the exported headers (`uStageMyRoom.h`, `sMyRoom.h`, `cFurniture.h`, `cFurnitureMenuFlow.h`, `nFurnitureMenuFlow.h`, `rFurnitureData.h`, `rFurnitureItem.h`, `rRoomWearParam.h`, `rMyRoomActParam.h`, `Protocol/PacketData/Item.h`, `Character.h`, `Protocol/UserSession/S2C.h`).
-- The bodies: the bundle `output_2026-11-28_031_merge664`; counts by `feature_census.py`.
-- The files: the raw tree `nativePC/rom/MyRoom/` (`st0211.fnd` decoded by its DWARF layout) and ddon-extractor's JSON for the other tables, by `feature_files.py`. Item and group names are the extractor's.
+- The bodies and their counts: the reconstruction the [Home](../../index.md) page names.
+- The files: the raw tree `nativePC/rom/MyRoom/` (`st0211.fnd` decoded by its DWARF layout) and ddon-extractor's JSON for the other tables. Item and group names are the extractor's.
 - Corroboration only: IDA's decompilation of `cFurniture::sendFurniture` and its caller `cFurnitureMenuFlow::move`.
-- The scripts are in the reconstructor's `specs/031-hybrid-reconstruction/research/scripts/feature-events-1/`.

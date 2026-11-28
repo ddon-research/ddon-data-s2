@@ -3,13 +3,13 @@
 Why files from the PC client do not all load in the PS4 code as they are, and why the reconstruction's host translates them instead of leaving the classes out. For readers who know the [wrapper formats](wrappers.md).
 
 !!! warning "Partial"
-    The PS4 side is the ELF's DWARF and the reconstructed load code. The PC side is the PC client's data (build 02030004) as the resource census of 2026-11-28 reads it; no PC executable is part of this evidence. The census samples up to 64 files per extension for header fields, and runs every file through the reconstruction's host.
+    The PS4 side is the ELF's DWARF and the reconstructed load code. The PC side is the PC client's data (build 02030004) as the reconstruction's census of the client's files reads it; no PC executable is part of this evidence. The census samples up to 64 files per extension for header fields, and runs every file through the reconstruction's host.
 
 ## Two builds, one data set
 
 The reconstruction is built from the PS4 client, build 02020005: its ELF has DWARF, so every class and field is known. The data available on disk is the PC client's, build 02030004. Both are the same game on the same engine, so most files are the same bytes; the differences come from the platforms:
 
-- **Word size.** The PS4 code is 64-bit, the PC client 32-bit. A file that is a memory image of a struct with pointers or `size_t` fields has 4-byte slots on the PC and needs 8-byte slots on the PS4.
+- **Word size.** The PS4 code is 64-bit, the PC client 32-bit. A file that is a memory image of a struct with pointers or `size_t` fields has 4-byte fields on the PC and needs 8-byte fields on the PS4.
 - **Record sizes.** An XFS property record is 0x50 bytes on the PS4 (two 16-byte member-function pointers each for getter and setter) and smaller on the PC ([XFS](../../reference/formats/xfs.md#ps4-and-pc)).
 - **Platform formats.** Some types exist only on one side: the PC archives hold 90,483 entries of type id 0x724df879, the name hash of `rSoundSourceMSADPCM`, a PC sound format with no class in the PS4 ELF, and 3 entries of 0x53dec7d3 (`rLinkageEnemy`).
 - **Versions.** Almost every version matches. The one difference the census finds is `rStageAdjoinList`: its PS4 load accepts version 4, and 8 of its 297 PC files hold 3.

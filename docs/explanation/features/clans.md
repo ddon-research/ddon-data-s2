@@ -1,9 +1,9 @@
 # Clans
 
-How the client shows and runs a clan: the clan's two halves (what its members set and what the server keeps), joining by request, by invitation and by the scout board, the ranks and permissions, the emblem, and the clan base with its shop, concierge and partner pawns. Like a [party](parties.md), a clan lives on the server; every clan action is one request of the party page's mechanism (a `cNetGameServer` wrapper, a request slot, a reader, a handler). For readers who know the [game logic](../architecture/game-logic.md) and the [network layers](../architecture/network.md).
+How the client shows and runs a clan: the clan's two halves (what its members set and what the server keeps), joining by request, by invitation and by the scout board, the ranks and permissions, the emblem, and the clan base with its shop, concierge and partner pawns. Like a [party](parties.md), a clan lives on the server; every clan action is one request of the party page's mechanism (a `cNetGameServer` wrapper, a request slot that tracks the request, a reader, a handler). For readers who know the [game logic](../architecture/game-logic.md) and the [network layers](../architecture/network.md).
 
 !!! warning "Partial"
-    The classes, members, enums and parameter names are DWARF's. The clan's 57 classes in the reconstruction bundle of 2026-11-28 (`output_2026-11-28_031_merge664`: the 43 clan menus of `cMenuBaseClan.h`, `cGUIClanExecutor`, the clan screens `uGUIClan*`, `sClanKyoten`, `cEmblemColorTable`) hold 488 methods with code, of which 352 have rendered bodies and 136 are stubs (`social_census.py`). Of its 39 requests, 32 have a rendered wrapper; its 56 answers have 5 rendered `ReadPacket` bodies (`S2C_CLAN_BASE_GET_INFO_RES`, `S2C_CLAN_SET_MEMBER_RANK_NTC`, `S2C_CLAN_SHOP_BUY_ITEM_NTC` and the two shop lists) and all 56 readers are stubs. `sClanKyoten::initKyoten` is a stub, read here in IDA (corroboration only).
+    The classes, members, enums and parameter names come from the ELF's debug information (DWARF), so they are facts. The clan's 57 classes (the 43 clan menus of `cMenuBaseClan.h`, `cGUIClanExecutor`, the clan screens `uGUIClan*`, `sClanKyoten`, `cEmblemColorTable`) hold 488 methods with code: 352 have a *rendered* body (code the reconstruction recovered) and 136 are *stubs* (a body not recovered) ([glossary](../../reference/glossary.md)). Of its 39 requests, 32 have a rendered wrapper; its 56 answers have 5 rendered `ReadPacket` bodies (`S2C_CLAN_BASE_GET_INFO_RES`, `S2C_CLAN_SET_MEMBER_RANK_NTC`, `S2C_CLAN_SHOP_BUY_ITEM_NTC` and the two shop lists) and all 56 readers are stubs. `sClanKyoten::initKyoten` is a stub, read here in IDA (corroboration only).
 
 ## At a glance
 
@@ -21,6 +21,8 @@ So the client holds the clan's screens, its colour table and its copy of the cla
 
 ## The construction
 
+A clan has two halves in the client: what its members set, such as its name and emblem, and what the server keeps, such as its members and points. The diagram shows the objects that hold each.
+
 ```mermaid
 --8<-- "diagrams/feature-clans-classes.mmd"
 ```
@@ -33,9 +35,9 @@ So the client holds the clan's screens, its colour table and its copy of the cla
 
 ## How a member joins
 
-There are three ways in, each a short chain of requests (the request slots are the wrappers' rendered bodies):
+A player joins a clan in one of three ways, and each is a short chain of requests through the party page's mechanism (the request slots are those the wrappers' rendered bodies use):
 
-1. **By request.** The player searches (`C2S_CLAN_SEARCH_REQ(in_SearchParam)`, slot 282; `S2C_CLAN_SEARCH_RES`: per clan its id, name, level, members, motto, emblem, master and creation time), applies (`C2S_CLAN_REGISTER_JOIN_REQ(in_ClanID)`, slot 283; the clan's officers get `S2C_CLAN_REGISTER_JOIN_NTC`) and can withdraw (`C2S_CLAN_CANCEL_JOIN_REQ`, slot 285). An officer lists the requests (`C2S_CLAN_GET_JOIN_REQUESTED_LIST_REQ`) and approves or denies (`C2S_CLAN_APPROVE_JOIN_REQ(in_RequestID, in_IsApprove)`, slot 287, from `allowClan` and `denyClan`); a denial reaches the player as `S2C_CLAN_JOIN_DISAPPROVE_NTC`.
+1. **By request.** The player searches (`C2S_CLAN_SEARCH_REQ(in_SearchParam)`, request slot 282 (its index in the game server's table of pending requests, [Parties](parties.md) explains it); `S2C_CLAN_SEARCH_RES`: per clan its id, name, level, members, motto, emblem, master and creation time), applies (`C2S_CLAN_REGISTER_JOIN_REQ(in_ClanID)`, slot 283; the clan's officers get `S2C_CLAN_REGISTER_JOIN_NTC`) and can withdraw (`C2S_CLAN_CANCEL_JOIN_REQ`, slot 285). An officer lists the requests (`C2S_CLAN_GET_JOIN_REQUESTED_LIST_REQ`) and approves or denies (`C2S_CLAN_APPROVE_JOIN_REQ(in_RequestID, in_IsApprove)`, slot 287, from `allowClan` and `denyClan`); a denial reaches the player as `S2C_CLAN_JOIN_DISAPPROVE_NTC`.
 2. **By direct invitation.** An officer invites a character (`C2S_CLAN_INVITE_REQ(in_CharacterId)`, slot 306); the character gets `S2C_CLAN_INVITE_NTC` (`m_unClanId`, `m_wstrClanName`, the inviter) and accepts (`C2S_CLAN_INVITE_ACCEPT_REQ(in_ClanId)`, slot 307).
 3. **By the scout board.** A clanless player posts a scout entry (`C2S_CLAN_SCOUT_ENTRY_REGISTER_REQ(in_Param)`, slot 296: `CDataClanScoutEntryParam` with the wished level, members, motto, days, hours, characteristic and a comment); clans search the entries (`..._SEARCH_REQ`, slot 298) and invite (`..._INVITE_REQ(in_ScoutEntryID)`, slot 300); the player sees the invitations (`..._GET_INVITED_LIST_REQ`, slot 303) and approves one (`..._APPROVE_INVITED_REQ(in_InviteID, in_IsApprove)`, slot 304).
 
@@ -45,7 +47,7 @@ Leaving is `C2S_CLAN_LEAVE_MEMBER_REQ` (slot 290, `quitClan`); expelling `C2S_CL
 
 ## The clan base
 
-The clan's leader releases the base (`C2S_CLAN_BASE_RELEASE_REQ`, slot 545, once `isEnableReleaseTalk`), and the server says when it changes (`S2C_CLAN_BASE_RELEASE_STATE_UPDATE_NTC`: `m_ucState`). `C2S_CLAN_BASE_GET_INFO_REQ` (slot 308) brings what the base holds, in `S2C_CLAN_BASE_GET_INFO_RES` (rendered): `m_FunctionInfo` and `m_DungeonInfo` (the released function and dungeon ids), `m_PawnExpeditionInfo` (`m_ucSallyStatus`, `m_ucGoldenSallyPrice`, `m_ucChargeSallyPrice`: the pawn expedition), `m_PartnerPawnInfo` (the player's and the members' partner pawns), `m_ConciergeInfo` (the concierge NPC and the NPCs to choose from, each with a price), `m_ShopLineupNameList` and `m_ClanValueInfoList` (`m_ucType`, `m_unValue`).
+A clan that has grown can open a base of its own, a place with a shop, a concierge and partner pawns. The clan's leader releases the base (`C2S_CLAN_BASE_RELEASE_REQ`, slot 545, once `isEnableReleaseTalk`), and the server says when it changes (`S2C_CLAN_BASE_RELEASE_STATE_UPDATE_NTC`: `m_ucState`). `C2S_CLAN_BASE_GET_INFO_REQ` (slot 308) brings what the base holds, in `S2C_CLAN_BASE_GET_INFO_RES` (rendered): `m_FunctionInfo` and `m_DungeonInfo` (the released function and dungeon ids), `m_PawnExpeditionInfo` (`m_ucSallyStatus`, `m_ucGoldenSallyPrice`, `m_ucChargeSallyPrice`: the pawn expedition), `m_PartnerPawnInfo` (the player's and the members' partner pawns), `m_ConciergeInfo` (the concierge NPC and the NPCs to choose from, each with a price), `m_ShopLineupNameList` and `m_ClanValueInfoList` (`m_ucType`, `m_unValue`).
 
 - **The shop** sells functions and buffs for clan points: the lists (`C2S_CLAN_SHOP_GET_FUNCTION_ITEM_LIST_REQ`, slot 546, and `..._BUFF_ITEM_LIST_REQ`, slot 547) give per item a lineup id, the points it costs, the clan level it needs, the items it needs first (`m_RequireLineupId`) and what it does (`CDataClanShopFunctionInfo`, `CDataClanShopBuffInfo`: `m_unBuffID`, `m_ucBuffType`); buying is `C2S_CLAN_SHOP_BUY_FUNCTION_ITEM_REQ(in_LineupId)` (slot 548) or `..._BUY_BUFF_ITEM_REQ` (slot 549), and every member hears `S2C_CLAN_SHOP_BUY_ITEM_NTC` (what is bought now, the buyer's name, the points left; rendered). A bought function's id is what `initKyoten` reads to open a part of the base *(inferred: the function ids and the base's open parts are the same `m_ReleaseIdList`)*.
 - **The concierge**: `C2S_CLAN_CONCIERGE_GET_LIST_REQ` (slot 541) and `C2S_CLAN_CONCIERGE_UPDATE_REQ(in_NpcId, in_Price)` (slot 540) choose the base's NPC.
@@ -60,7 +62,7 @@ The clan's leader releases the base (`C2S_CLAN_BASE_RELEASE_REQ`, slot 545, once
 | the clan screens | `ui/uGUIClanStatus.arc`, `uGUIClanSearch.arc`, `uGUIClanEdit.arc`, `uGUIClanEmblem.arc`, `uGUIEmblemEdit.arc`, `uGUIClanScout.arc`, `uGUIClanList.arc`, `uGUIClanShop.arc`: [rGUI](../../reference/resource-classes/gui-and-text/rGUI.md) layouts and [rGUIMessage](../../reference/resource-classes/gui-and-text/rGUIMessage.md) tables | `ui/<class>/...` | the `uGUIClan*` classes |
 | the clan base | `clankyoten.arc` (a top-level archive) | `clankyoten/...` | the base stage: `kyoten` is 拠点, "base", and stage 210 is クラン拠点, "Clan Hall", in the stage list ([stage names](../../reference/names/stages.md)) |
 
-Counts from the raw client's file names (`social_files.py`: 136 files whose path names a clan or an emblem). FEATURES-0 found no extractor JSON for rEmblemColorTable; its class page decodes the one file.
+The counts come from the raw client's file names: 136 files whose path names a clan or an emblem. ddon-extractor writes no JSON for rEmblemColorTable; its class page decodes the one file.
 
 ## Naming
 
@@ -77,11 +79,15 @@ The enums are DWARF's ([all of them, with the code that names each](../../refere
 
 ## Client side and server side
 
+Putting the pieces together, each side decides its own part of a clan, as far as the evidence reaches.
+
 - **The client decides** what its members type and choose (the user half of the clan), which screens show what, and, in the base, which parts to show open from the released ids.
 - **The server decides** whether a clan may be created (`C2S_CLAN_CAN_CREATE_REQ`), its id, its level and points, who is in it and at what rank, what each rank may do, the history (`S2C_CLAN_GET_HISTORY_RES`: per entry a date, a type, a name and three values), what the shop offers and costs, what the base has bought, and the pawn expedition. The ELF holds no server code: how points are earned, the level thresholds and the shop's catalogue are outside it *(inferred from the members)*.
 - **Where the evidence stops:** the readers are stubs; `CDataClanHistoryElement::m_ucType` and `CDataClanValueInfo::m_ucType` have no enum in DWARF; the partner pawns' requests (`C2S_CLAN_PARTNER_PAWN_LIST_GET_REQ`, `..._DATA_GET_REQ(in_PawnID)`) have no rendered wrapper.
 
 ## Two clans, packet by packet
+
+Two exchanges make the rest concrete, each followed packet by packet.
 
 ### Founding a clan
 
@@ -94,5 +100,5 @@ The enums are DWARF's ([all of them, with the code that names each](../../refere
 ## Sources and method
 
 - The classes, members, enums and parameter names: the exported headers under `recompilation/src/DD_ONLINE/prog/` (`cNetGameServer.h`, `cMenuBaseClan.h`, `cGUIClanExecutor.h`, `sClanKyoten.h`, `uGUIClan*.h`, `uGUIBase.h`, `nNet.h`, `rEmblemColorTable.h`, `Protocol/PacketData/Clan.h`, `Protocol/UserSession/S2C.h`); [the packets](../../reference/clans/packets.md) and [the enums](../../reference/clans/enums.md).
-- The bodies: the reconstruction bundle `output_2026-11-28_031_merge664`; the counts and the request slots by `social_census.py`. IDA 9.5's decompilation of the ELF on a private copy, read-only, for `initKyoten` and the join notice's reader.
-- The files: the raw client's file names (`social_files.py`).
+- The bodies and their counts: the reconstruction the [Home](../../index.md) page names. IDA 9.5's decompilation of the ELF on a private copy, read-only, for `initKyoten` and the join notice's reader.
+- The files: the raw client's file names.

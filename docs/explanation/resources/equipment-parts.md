@@ -3,7 +3,7 @@
 How an item becomes something a character wears: the catalogue record, the archive of its model, the montage that assembles the piece and says what it covers, the part numbers that switch the body's own meshes off beneath it, and the material controller that colours the result. For readers who know the [resource lifecycle](lifecycle.md); what the game does with items around this (bags, storages, crafting) is on [Items, equipment and crafting](../features/items.md).
 
 !!! note "Evidence"
-    The classes and members are DWARF's; the reads are the export's bodies (`rItemList`'s accessors, `rPlPartsInfo::load`) and, where those are stubs, the game's code read directly (`rPlPartsInfo::setParts`, `rEquipPartsInfo::setEquipPartsDispFlag`, `rDDOModelMontage::getHideInfo`). The counts are the files of the PC client, build 02030004. Each class page marks what rests on a name alone as *inferred*.
+    The classes and members are DWARF's; the reads are the export's bodies (`rItemList`'s accessors, `rPlPartsInfo::load`) and, where those are [stubs](../../reference/glossary.md#stub) (bodies not recovered), the game's code read directly (`rPlPartsInfo::setParts`, `rEquipPartsInfo::setEquipPartsDispFlag`, `rDDOModelMontage::getHideInfo`). The counts are the files of the PC client, build 02030004. Each class page marks what rests on a name alone as *inferred*.
 
 ## From an item to a model
 

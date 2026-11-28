@@ -3,7 +3,7 @@
 Where the game's logic lives and what drives it: units on move lines, the character hierarchy, components such as the jobs, AI and state machines, quests, parties and pawns. For readers who know the [frame order](main-loop.md#the-order-of-a-frame).
 
 !!! warning "Partial"
-    The class hierarchy is DWARF's. Of the methods with code the reconstruction holds for the game's own classes (everything in `DD_ONLINE/prog/` not counted under another subsystem), 14,529 of 20,232 have bodies; for AI and state machines, 1,205 of 1,586. The drivers (`sUnit::move(MOVE_LINE)`, `cAIFSM::Core::move`, `cAIFSM::createCore`) are stubs, so how a unit's or a state machine's step chooses its work rests on declarations.
+    The class hierarchy is DWARF's. Of the methods with code the reconstruction holds for the game's own classes (everything in `DD_ONLINE/prog/` not counted under another subsystem), 14,529 of 20,232 have a [rendered body](../../reference/glossary.md#rendered-body), real code in place of an empty one; for AI and state machines, 1,205 of 1,586. The drivers (`sUnit::move(MOVE_LINE)`, `cAIFSM::Core::move`, `cAIFSM::createCore`) are [stubs](../../reference/glossary.md#stub), bodies not recovered, so how a unit's or a state machine's step chooses its work rests on declarations.
 
 ## Areas: the application's scenes
 
@@ -15,7 +15,7 @@ The game's areas are in `DD_ONLINE/prog/`: `aInit` and `aTitle` (both `cAreaExt`
 
 Everything that exists in the world, and much that only takes part in the frame, is a unit. `cUnit : MtObject` (`XFramework/cUnit.h`) declares the four steps as virtual functions:
 
-| Virtual | Slot | Phase of `sUnit::MoveLine::ePhase` |
+| Virtual | Vtable slot | Phase of `sUnit::MoveLine::ePhase` |
 | --- | --- | --- |
 | `move()` | 9 | `PHASE_MOVE` |
 | `sync()` | 11 | `PHASE_SYNC` |
@@ -38,10 +38,9 @@ The game's world objects all derive from the framework's unit, and the next diag
 
 Legend: blue, XFramework (`capdev200/XFramework`); green, the game (`DD_ONLINE/prog`).
 
-- `uCoord` adds a position in the world; `uModel` a model to draw ([Rendering](rendering.md)).
-- `uDDOModel` is the game's model unit. Below it are characters, weapons and armour (`uWeapon`, `uArmor`), animals (`uAnimal`), shells (`uShlBase`, the base of most of the 68 `uShl*` classes: arrows, homing shots, spell effects) and objects in the world (`uOmModel`, `uOmSimple`).
-- `uHuman` splits into the player (`uPlayer`) and the non-player humans (`uNpc`). Pawns are humans too *(inferred: no `uPawn` class exists; the pawn systems below work on `uHuman`)*.
-- Enemy behaviour is per enemy kind: 105 `nEnemy*` compile units, most named by a six-digit enemy number (`nEnemy010150`, `nEnemy015201`) or an action (`nEnemyAction015506`).
+Each level down the tree adds one thing a world object needs. `uCoord` gives it a position in the world, and `uModel` a model to draw ([Rendering](rendering.md)). The game's own model unit, `uDDOModel`, is where the game takes over: below it are the characters, weapons and armour (`uWeapon`, `uArmor`), animals (`uAnimal`), shells and the objects in the world (`uOmModel`, `uOmSimple`). A shell is what a unit fires or casts, such as an arrow, a homing shot or a spell's effect; `uShlBase` is the base of most of the 68 `uShl*` classes.
+
+Among the characters, `uHuman` splits into the player (`uPlayer`) and the non-player humans (`uNpc`). Pawns are humans too *(inferred: no `uPawn` class exists; the pawn systems below work on `uHuman`)*. Enemies are not divided by class in the same way: their behaviour is written per enemy kind, in 105 `nEnemy*` compile units, most named by a six-digit enemy number (`nEnemy010150`, `nEnemy015201`) or by an action (`nEnemyAction015506`).
 
 ## Components and jobs
 

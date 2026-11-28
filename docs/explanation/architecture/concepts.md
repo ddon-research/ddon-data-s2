@@ -3,11 +3,11 @@
 The ideas every subsystem shares: the object model, the run-time type registry, properties, allocators and the system singleton. They come from MT and XFramework and appear in almost every class of the game. For readers who know the [layers](index.md#5-building-blocks-level-1).
 
 !!! warning "Partial"
-    The classes and their members are DWARF declarations. The registry's core is partly reconstructed: `MtDTI::from(name, root)` has a body, while `MtDTI`'s constructor, which registers a type and gives it its id, is a stub. The id's formula below is the hash function's body checked against every resource class's id, not the constructor's call.
+    The classes and their members are DWARF declarations. The registry's core is partly reconstructed: `MtDTI::from(name, root)` has a body, while `MtDTI`'s constructor, which registers a type and gives it its id, is a [stub](../../reference/glossary.md#stub), a body not recovered. The id's formula below is the hash function's body checked against every resource class's id, not the constructor's call.
 
 ## MtObject
 
-`MtObject` (`MT/MtObject.h`) is the root of nearly every class. Its virtuals are the same in every subclass, in vtable-slot order ([glossary](../../reference/glossary.md)): a *vtable slot* is the entry, counting from 0, in the class's table of virtual functions, the entry a call through a base-class pointer uses. A destructor comes first, then `createUI(MtProperty&)` at vtable slot 2, `isEnableInstance()` at 3, `createProperty(MtPropertyList&)` at 4 and `getDTI()` at 5. A class's own virtuals start after them; `cUnit::move` at slot 9 or `cResource::load` at slot 11 are numbered on that base.
+`MtObject` (`MT/MtObject.h`) is the root of nearly every class. Its virtuals are the same in every subclass, in vtable-slot order ([glossary](../../reference/glossary.md#vtable-slot)): a *vtable slot* is the entry, counting from 0, in the class's table of virtual functions, the entry a call through a base-class pointer uses. A destructor comes first, then `createUI(MtProperty&)` at vtable slot 2, `isEnableInstance()` at 3, `createProperty(MtPropertyList&)` at 4 and `getDTI()` at 5. A class's own virtuals start after them; `cUnit::move` at slot 9 or `cResource::load` at slot 11 are numbered on that base.
 
 ## The type registry: MtDTI
 

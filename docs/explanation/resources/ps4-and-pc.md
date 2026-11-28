@@ -1,9 +1,9 @@
 # About the PS4 and PC layouts
 
-Why files from the PC client do not all load in the PS4 code as they are, and why the reconstruction's host translates them instead of leaving the classes out. For readers who know the [wrapper formats](wrappers.md).
+Why files from the PC client do not all load in the PS4 code as they are, and why the reconstruction's [host](../../reference/glossary.md#host), the program that stands in for the rest of the client when it runs a load, translates them instead of leaving the classes out. For readers who know the [wrapper formats](wrappers.md).
 
 !!! warning "Partial"
-    The PS4 side is the ELF's DWARF and the reconstructed load code. The PC side is the PC client's data (build 02030004) as the reconstruction's census of the client's files reads it; no PC executable is part of this evidence. The census samples up to 64 files per extension for header fields, and runs every file through the reconstruction's host.
+    The PS4 side is the ELF's DWARF and the reconstructed load code. The PC side is the PC client's data (build 02030004) as the reconstruction's [census](../../reference/glossary.md#census) of the client's files reads it; no PC executable is part of this evidence. The census samples up to 64 files per extension for header fields, and runs every file through the reconstruction's host.
 
 ## Two builds, one data set
 
@@ -18,7 +18,7 @@ The reconstruction is built from the PS4 client, build 02020005: its ELF has DWA
 
 | | Classes | Files |
 | --- | --- | --- |
-| Resource classes (roots) | 291 | 245,909 loose files of 290 classes |
+| Resource classes ([roots](../../reference/glossary.md#root)) | 291 | 245,909 loose files of 290 classes |
 | Translated by the host | 51: 22 through `xfs::to_ps4` (32-bit XFS), 29 through `pc32`; for 2 of them (`rGUIMessage`, `rStageAdjoinList`) only some files | |
 | Load in the PS4 layout, translated per file at most | 240 | 102,376, of which 102,375 load |
 | Translated as a whole class | 49 | 143,533 together with `rPriorityThink`'s file below; 143,129 load |
@@ -31,13 +31,13 @@ Among the translated classes are the media types (`rTexture`, `rModel`, `rMateri
 
 The PS4 code is the evidence: its `load` methods are what the reconstruction reproduces, and they only read PS4 layouts. A class whose PC files differ is still a PS4 class with a PS4 layout known from DWARF. So the host converts each PC file to the PS4 layout when it stages the data, and then runs the unchanged PS4 load over it. A layout difference is therefore never a reason to leave a class out of the reconstruction; only a file the PS4 build itself cannot read is (the census counts 4 `rShlParamList` files that name a class missing from the ELF, refused by the game's own load).
 
+The diagram follows a PC file from the disk to the PS4 code that reads it; an arrow is the next step.
+
 ```mermaid
 --8<-- "diagrams/resources-pc-to-ps4.mmd"
 ```
 
 Legend: amber, file bytes; pink, the reconstruction's host, which is not the game's code; blue, the game's code as reconstructed and the object it builds.
-
-The diagram answers: which path does a PC file take before the PS4 code reads it? An arrow is the next step.
 
 ## Where this connects
 

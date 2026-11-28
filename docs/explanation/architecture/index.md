@@ -3,7 +3,7 @@
 An overview of the Dragon's Dogma Online PS4 client, build 02020005, in the shape of an arc42 document: what the client is, the constraints it was built under, what it talks to, the strategy its code shows, and its layers. It is for readers who want the whole before a subsystem; each subsystem has its own page, linked from [section 5](#5-building-blocks-level-1). [About these docs](../../about.md) says which arc42 sections are kept and why.
 
 !!! warning "Partial"
-    The layers and their classes rest on DWARF: the compile units, source paths, classes and inheritance. The behaviour described rests on bodies only where a subsystem page says so. The reconstruction gives a body to 54,974 of 72,468 method definitions (76%) in the type closure of the resource classes; the rest of the executable is known by its declarations and symbols only.
+    The layers and their classes rest on DWARF: the compile units, source paths, classes and inheritance. The behaviour described rests on bodies only where a subsystem page says so. The reconstruction gives a [rendered body](../../reference/glossary.md#rendered-body) (real code in place of an empty stub) to 54,974 of 72,468 method definitions (76%) in the [type closure](../../reference/glossary.md#closure) of the resource classes (those classes and every class their declarations need); the rest of the executable is known by its declarations and symbols only.
 
 ## 1 Introduction and goals
 
@@ -25,7 +25,7 @@ The resource files the reconstruction reads come from the PC client, build 02030
 
 ## 3 Context and scope
 
-The client is one process on the console. It talks to two game servers through its own protocol, to Capcom web services over HTTP and WebSocket, to a patch server, and to the platform's network services. The diagram answers: which partners does the client exchange data with? A line joins the client to a partner it has a connection class for.
+The client is one process on the console. It talks to two game servers through its own protocol, to Capcom web services over HTTP and WebSocket, to a patch server, and to the platform's network services. The diagram shows which partners the client exchanges data with: a line joins the client to a partner it has a connection class for.
 
 ```mermaid
 --8<-- "diagrams/architecture-context.mmd"

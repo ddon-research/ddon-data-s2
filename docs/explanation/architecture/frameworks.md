@@ -3,7 +3,7 @@
 The client's code comes from three source trees: MT, XFramework and the game, `DD_ONLINE`. This page explains which tree owns which concern and how the game extends the frameworks below it. It is the arc42 building-block view one level down from the [overview](index.md#5-building-blocks-level-1); read that first.
 
 !!! warning "Partial"
-    The trees, their compile units and the inheritance across them are DWARF facts. The reconstruction gives bodies to 1,800 of the 2,735 methods with code it holds for the core framework classes (`Mt*`, `cSystem`, `sMain`, `cUnit`, `sUnit` and their peers); the rest are stubs. What each tree *does* beyond its declarations is described only where a body shows it.
+    The trees, their compile units and the inheritance across them are DWARF facts. The reconstruction gives [rendered bodies](../../reference/glossary.md#rendered-body), real code, to 1,800 of the 2,735 methods with code it holds for the core framework classes (`Mt*`, `cSystem`, `sMain`, `cUnit`, `sUnit` and their peers); the rest are [stubs](../../reference/glossary.md#stub), bodies not recovered. What each tree *does* beyond its declarations is described only where a body shows it.
 
 ## Three trees
 
@@ -70,9 +70,9 @@ The game seldom replaces a framework system. It subclasses it and adds the game'
 
 Legend: violet, MT (`capdev200/MT`); blue, XFramework (`capdev200/XFramework`); green, the game (`DD_ONLINE/prog`).
 
-The same pattern covers `sAreaExt`, `sAIExt`, `sCameraExt`, `sCollisionExt`, `sEffectExt`, `sKeyboardExt`, `sMouseExt`, `sPadExt`, `sRenderExt`, `sSceneExt`, `sSoundExt`, `sToolExt`, `sUnitExt`, `sVibrationExt` and `sSavedataExt`, each in `DD_ONLINE/prog/` above its base in `XFramework/`. Units and areas follow it too (`cAreaExt : cArea`, `uEffectExt : uEffect`, `uGUIBaseExt : uGUIBase`). Two game systems take another base: `sPhysicsExt` derives from `nPhysics::System`, and `sLightExt` and `sQuestManagerExt` derive from `cSystem` directly.
+The diagram shows three such pairs, for the GUI, the network and the resources. Fifteen more systems follow the same pattern, each in `DD_ONLINE/prog/` above its base in `XFramework/`: the scenes, AI, camera and collision (`sAreaExt`, `sAIExt`, `sCameraExt`, `sCollisionExt`), the effects, rendering, scene and sound (`sEffectExt`, `sRenderExt`, `sSceneExt`, `sSoundExt`), the devices (`sKeyboardExt`, `sMouseExt`, `sPadExt`, `sVibrationExt`), and the tools, units and saved data (`sToolExt`, `sUnitExt`, `sSavedataExt`). Units and areas follow it too (`cAreaExt : cArea`, `uEffectExt : uEffect`, `uGUIBaseExt : uGUIBase`). Two game systems take another base: `sPhysicsExt` derives from `nPhysics::System`, and `sLightExt` and `sQuestManagerExt` derive from `cSystem` directly.
 
-Systems with no framework counterpart are the game's own: `sPlayerManager`, `sEnemyManager`, `sNpcManager`, `sOmManager` and `sShlManager` (all `sUnitManager`), `sQuestManagerExt`, `sItemManager`, `sCraftManager`, `sBazaarManager`, `sChat`, `sMyRoom`, `sReward`, `sWeatherManager` and others among the 95 systems `sDDOMain` holds ([Main loop and threads](main-loop.md#the-application-object)).
+Other systems have no framework counterpart and are the game's own, most of them the managers of what a player meets in the world: `sPlayerManager`, `sEnemyManager`, `sNpcManager`, `sOmManager` and `sShlManager` (all `sUnitManager`), `sQuestManagerExt`, `sItemManager`, `sCraftManager`, `sBazaarManager`, `sChat`, `sMyRoom`, `sReward`, `sWeatherManager` and others among the 95 systems `sDDOMain` holds ([Main loop and threads](main-loop.md#the-application-object)).
 
 ## Name prefixes
 

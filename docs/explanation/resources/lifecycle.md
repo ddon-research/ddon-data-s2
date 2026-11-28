@@ -3,7 +3,7 @@
 How a path becomes a live resource and how it goes away: `sResource`'s tables and threads, `cResource`'s state and virtuals, streams, the type registry's part, and the resources that live inside archives. For readers who know the [cross-cutting concepts](../architecture/concepts.md), above all `MtDTI`. The formats are on the reference pages: [Archive](../../reference/formats/archive.md), [XFS](../../reference/formats/xfs.md), [rTbl2](../../reference/formats/rtbl2.md).
 
 !!! warning "Partial"
-    Of the resource machinery's methods with code (`cResource`, `sResource`, `rArchive`, `MtSerializer`, the streams and readers, `rTbl2`, the archive manager), 387 of 491 have bodies. The path from a request to a loaded object goes through stubs: `sResource::create`, `loadBlocking`, `loadAsync`, `loaderHandler`, `precreate` and `decodeProc`. Those steps are drawn from their declarations and marked *inferred*. `rArchive::load` and `MtSerializer`'s readers are bodies of the harness-verified tier: run over the game's files on the reconstruction's host, not proven equivalent to the ELF's code. The census of the client's files counts the outcome: the harness loads 18,918 of 18,918 archives and round-trips all of them, and of the 245,909 loose files of 290 resource classes it loads 245,504.
+    Of the resource machinery's methods with code (`cResource`, `sResource`, `rArchive`, `MtSerializer`, the streams and readers, `rTbl2`, the archive manager), 387 of 491 have a [rendered body](../../reference/glossary.md#rendered-body), real code in place of an empty one. The path from a request to a loaded object goes through stubs: `sResource::create`, `loadBlocking`, `loadAsync`, `loaderHandler`, `precreate` and `decodeProc`. Those steps are drawn from their declarations and marked *inferred*. `rArchive::load` and `MtSerializer`'s readers are bodies of the [harness](../../reference/glossary.md#harness)-verified tier: run over the game's files on the reconstruction's [host](../../reference/glossary.md#host), not proven equivalent to the ELF's code. The [census](../../reference/glossary.md#census) of the client's files counts the outcome: the harness loads 18,918 of 18,918 archives and [round-trips](../../reference/glossary.md#round-trip) all of them, and of the 245,909 loose files of 290 resource classes it loads 245,504.
 
 ## The two halves
 
@@ -11,7 +11,7 @@ How a path becomes a live resource and how it goes away: `sResource`'s tables an
 | --- | --- | --- |
 | Is | the one loader and registry | one loaded file |
 | Holds | a type table (`TypeInfo mTypeInfo[1024]`: DTI, extension, attributes), a resource table (`cResource* mpTable[16384]`), a load list (`mpLoadList[1024]`), the loader thread, up to four decode threads with a ring of `RESOURCEWORK` records, the root, resource and native paths | its path (`mPath[64]`, without extension), reference count, attributes, state, quality, tag, size and a 64-bit id |
-| Main calls | `create(path, dti, mode)` and its overloads, `makeID(dti, path)`, `getFullPath`, `getResourceDTI(ext, isNative, base)`, `addRef`, `release` | the virtuals, by vtable slot ([the entry, counting from 0, in the class's table of virtual functions, the entry a call through a base-class pointer uses](../../reference/glossary.md)): `getExt` (slot 7), `create` (9), `loadEnd` (10), `load(MtStream&)` (11), `save(MtStream&)` (12), `convert` (13), `convertEx` (14), `clear` (15) |
+| Main calls | `create(path, dti, mode)` and its overloads, `makeID(dti, path)`, `getFullPath`, `getResourceDTI(ext, isNative, base)`, `addRef`, `release` | the virtuals, by vtable slot ([the entry, counting from 0, in the class's table of virtual functions, the entry a call through a base-class pointer uses](../../reference/glossary.md#vtable-slot)): `getExt` (slot 7), `create` (9), `loadEnd` (10), `load(MtStream&)` (11), `save(MtStream&)` (12), `convert` (13), `convertEx` (14), `clear` (15) |
 
 A resource is found by id: `makeID` combines the type and the path, and `findTable`, `registTable` and `releaseTable` keep the table. `create(u64 id)` returns a resource already registered under an id; an [ARCS archive](../../reference/formats/archive.md#arcs) is a list of such ids.
 
@@ -26,7 +26,7 @@ A resource is found by id: `makeID` combines the type and the path, and `findTab
 What the reconstructed bodies show:
 
 - **The full path** (`getFullPath`): the native path when the type has `ATTR_NATIVE`, the resource path otherwise, then `\<path>.<ext>`, the extension from `getExt` or from the type table; a path filter set by `setPathFilter` may rewrite it.
-- **The type from an extension** (`getResourceDTI`, approximate): the type table maps an extension to a DTI under a base type.
+- **The type from an extension** (`getResourceDTI`, an [approximate](../../reference/glossary.md#body) body, rendered but not proven equal to the ELF's code): the type table maps an extension to a DTI under a base type.
 - **The base virtuals.** `cResource::load`'s overrides do the reading; the base `save` and `convertEx` return a constant, `loadEnd` and `create` too, so a class without its own `save` cannot be written back by the game.
 
 ### State

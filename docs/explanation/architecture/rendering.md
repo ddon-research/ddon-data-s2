@@ -25,7 +25,7 @@ The question the picture answers: how do the layers reach each other? An arrow i
 
 ## Draw commands
 
-A unit draws by recording, not by calling the device: `cUnit::draw(cDraw*)` is its draw step ([Game logic](game-logic.md#units-and-move-lines)). A `cDraw::TAG` is a sort key, a 27-bit priority and a 5-bit pass packed into `cmdpri`, with a pointer to its command (`pcmd`). The state records beside it carry up to four vertex buffers with their strides and offsets and an index buffer, up to four scissor rectangles, and a blend factor with the stencil reference. `cUnit` exposes how many command-cache slots it uses (`getUseCommandCacheNum`, `getUseMaxCommandCacheNum`) and whether it can draw from a cached buffer (`isPossibleDrawFromDrawBuffer`).
+A unit draws by recording, not by calling the device: `cUnit::draw(cDraw*)` is its draw step ([Game logic](game-logic.md#units-and-move-lines)). A `cDraw::TAG` is a sort key, a 27-bit priority and a 5-bit pass packed into `cmdpri`, with a pointer to its command (`pcmd`). The state records beside it carry up to four vertex buffers with their strides and offsets and an index buffer, up to four scissor rectangles, and a blend factor with the stencil reference. `cUnit` exposes how many command-cache entries it uses (`getUseCommandCacheNum`, `getUseMaxCommandCacheNum`) and whether it can draw from a cached buffer (`isPossibleDrawFromDrawBuffer`).
 
 ## The render thread
 

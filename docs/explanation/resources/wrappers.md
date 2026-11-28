@@ -34,7 +34,7 @@ A class joins by calling the serializer from its `load` with its own root object
 
 ## rTbl2: tables
 
-`rTbl2<T>` is the game's table resource: a class names its record type `T`, its extension (`getExt`), its version (`getDataVersion`) and how one record is read (`loadData`), and inherits the rest. `load` wraps the stream in an `MtDataReader` of 4,096 bytes and calls `loadRoot`, which reads a `u32` and fails unless it equals `getDataVersion()`; then `loadCore` reads a `u32` count, allocates the records and calls `loadData` for each. A class with a different body overrides `loadCore` (slot 21). The records stay in `mpData` with their count in `mDataNum`, and `getData(i)` and `getDataNum()` serve them. `rTbl2` declares no `save`, so a table class writes nothing back unless it declares its own.
+`rTbl2<T>` is the game's table resource: a class names its record type `T`, its extension (`getExt`), its version (`getDataVersion`) and how one record is read (`loadData`), and inherits the rest. `load` wraps the stream in an `MtDataReader` of 4,096 bytes and calls `loadRoot`, which reads a `u32` and fails unless it equals `getDataVersion()`; then `loadCore` reads a `u32` count, allocates the records and calls `loadData` for each. A class with a different body overrides `loadCore` (vtable slot 21: the 22nd entry, counting from 0, of the class's table of virtual functions; [glossary](../../reference/glossary.md)). The records stay in `mpData` with their count in `mDataNum`, and `getData(i)` and `getDataNum()` serve them. `rTbl2` declares no `save`, so a table class writes nothing back unless it declares its own.
 
 ## Own layouts
 

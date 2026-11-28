@@ -7,7 +7,7 @@ The ideas every subsystem shares: the object model, the run-time type registry, 
 
 ## MtObject
 
-`MtObject` (`MT/MtObject.h`) is the root of nearly every class. Its virtuals are the same in every subclass, in slot order: a destructor, `createUI(MtProperty&)` at slot 2, `isEnableInstance()` at 3, `createProperty(MtPropertyList&)` at 4 and `getDTI()` at 5. A class's own virtuals start after them; `cUnit::move` at slot 9 or `cResource::load` at slot 11 are numbered on that base.
+`MtObject` (`MT/MtObject.h`) is the root of nearly every class. Its virtuals are the same in every subclass, in vtable-slot order ([glossary](../../reference/glossary.md)): a *vtable slot* is the entry, counting from 0, in the class's table of virtual functions, the entry a call through a base-class pointer uses. A destructor comes first, then `createUI(MtProperty&)` at vtable slot 2, `isEnableInstance()` at 3, `createProperty(MtPropertyList&)` at 4 and `getDTI()` at 5. A class's own virtuals start after them; `cUnit::move` at slot 9 or `cResource::load` at slot 11 are numbered on that base.
 
 ## The type registry: MtDTI
 

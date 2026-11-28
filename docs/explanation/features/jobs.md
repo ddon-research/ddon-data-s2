@@ -1,6 +1,6 @@
 # Jobs, skills and abilities
 
-How the vocations are built in the client: where a character's jobs live, what a job number names, the files per job, the skills, abilities and dogma orbs, the types, and what the client stores against what the server sends. For readers who know the [game logic](../architecture/game-logic.md) and the [network layers](../architecture/network.md).
+A character in Dragon's Dogma Online plays one of ten vocations, and each has its own moves, skills, abilities and dogma orb boards. The client knows what every job is and how it plays; the server knows which jobs a character has, at which level, and what has been learned. This page explains how the two fit together: where a character's job state lives in memory, what a job number names, how a job advances from the server's data to a skill being used, the files each job reads, and two jobs file by file. It assumes the [game logic](../architecture/game-logic.md) and the [network layers](../architecture/network.md).
 
 !!! warning "Partial"
     The classes, members, enums and parameter names come from the ELF's debug information (DWARF), so they are facts. The job units of the reconstruction (every class whose unit names a job, a skill, an ability, an orb, magic, a chant or an acquirement, and `cNetGameServer`'s methods that do) hold 1,226 methods with code in 85 classes: 834 have a *rendered* body (code the reconstruction recovered) and 392 are *stubs* (a body not recovered) ([glossary](../../reference/glossary.md)). The action components are the bulk: `cpJob09` 99 (49 rendered), `cpJob04` 73 (43), `cpJob02` 57 (39), `cpJob06` 54 (37), `cpJob05` 50 (21), `cpJob03` 42 (20); the skill menu `uGUISkill` 127 (49); `cNetGameServer`'s job and skill methods 83 (61). The job change itself is a stub (`sItemManager::changeJob`, `changeJobFunc`); where this page tells what it does, it cites its parameters and the packets.
@@ -21,7 +21,7 @@ So the client holds what each job, skill and ability is and how it plays; the se
 
 ## The construction
 
-The question the diagram answers: where does a character's job state live, and which objects play a job? A filled diamond is ownership, the plain arrow a pointer, the empty triangle inheritance, the dotted arrow a use; the members named are DWARF's.
+A job lives in two places. The character's data keeps its state, the levels, points and learned skills the server sent, while a component on the character's unit plays it, with the moves and stamina of that vocation. The diagram shows both and how they meet. A filled diamond is ownership, the plain arrow a pointer, the empty triangle inheritance, the dotted arrow a use; the members named are DWARF's.
 
 ```mermaid
 --8<-- "diagrams/feature-jobs-classes.mmd"
@@ -57,7 +57,7 @@ The `pl000000` in the job paths is the player's model number: every job and equi
 
 ## How a job advances
 
-The question: what happens between the server's job data and a skill being used? Boxes are the client's state, the external ones the packets.
+This section follows a job from the data the server sends at login to a skill the player uses. In the diagram, boxes are the client's state, the external ones the packets.
 
 ```mermaid
 --8<-- "diagrams/feature-jobs-life.mmd"
@@ -72,7 +72,7 @@ The question: what happens between the server's job data and a skill being used?
 
 ## The resources
 
-Every class the jobs read, with its path, counted over the client dump (build 02030004).
+Each job has an archive of its own, and the skills, abilities and orb boards come from shared tables. The table gives every class the jobs read, with its path; the counts are files of the PC client, build 02030004.
 
 | Class | Files | Path in the archive | Who loads it |
 | --- | --- | --- | --- |
@@ -95,7 +95,7 @@ Who loads what is the ELF's strings (the `RES_ID_` names) and DWARF's members; t
 
 ## Dogma orbs
 
-The 40 boards are `dgmorbres_<who>_<n>_<part>`: `who` is `pl` (the player) or `pawn`, `n` 1 to 4, and `part` `tr` or `br1` to `br4`. Every `tr` board has 5 elements and every `br` board 8, and the orbs a board asks for grow steeply with `n` (the player's `br1`: 300, 1,360, 5,170 and 17,600 orbs for `n` 1 to 4), so `n` is a tier and `tr` and `br` are a trunk and four branches *(inferred from the counts and the names)*. A pawn's branches ask for fewer orbs than the player's; the trunks cost the same. An element (`cGUIDogmaOrbRes`) has `mElementId`, `mParamType`, `mParamId`, `mParamValue`, `mRequireOrb` and `mIconNo`; `mParamType` takes 17 values over the 296 elements. The [job files reference](../../reference/jobs/files.md#dogma-orb-boards) has every board's counts.
+Dogma orbs are how a character buys the elements of a job's boards, and the board files show how steeply the price grows. The 40 boards are `dgmorbres_<who>_<n>_<part>`: `who` is `pl` (the player) or `pawn`, `n` 1 to 4, and `part` `tr` or `br1` to `br4`. Every `tr` board has 5 elements and every `br` board 8, and the orbs a board asks for grow steeply with `n` (the player's `br1`: 300, 1,360, 5,170 and 17,600 orbs for `n` 1 to 4), so `n` is a tier and `tr` and `br` are a trunk and four branches *(inferred from the counts and the names)*. A pawn's branches ask for fewer orbs than the player's; the trunks cost the same. An element (`cGUIDogmaOrbRes`) has `mElementId`, `mParamType`, `mParamId`, `mParamValue`, `mRequireOrb` and `mIconNo`; `mParamType` takes 17 values over the 296 elements. The [job files reference](../../reference/jobs/files.md#dogma-orb-boards) has every board's counts.
 
 ## Types and categories
 
@@ -109,11 +109,15 @@ The enums are DWARF's ([the 28 of the feature, with their values and the code th
 
 ## Client side and server side
 
+Putting the pieces together, each side decides its own part of a job, as far as the evidence reaches.
+
 - **The client decides** what a job is and how it plays: its moves, shells, jumps and stamina (the archive `job%02d`, the component `cpJobNN`), what each skill and ability is and what it costs in levels and job points, the boards' elements and their prices, and the curves of experience and stats.
 - **The server decides** a character's jobs: their levels, experience and points, the current job and the equipment that goes with a change, which skills and abilities are learned and set, the ability cost, the orbs and the released elements, and which job an ability belongs to. The feature has 62 server-to-client and 8 client-to-server packet classes, and 17 `CData` classes in `JobMaster.h`, `JobOrbTree.h` and `Skill.h`. The ELF holds no server code: everything said of the server is *inferred* from the packets' fields.
 - **Where the evidence stops:** the job change and the skill requests are stubs or in the server handlers (`cNetGameServer`, 61 of 83 job methods rendered), and the season 2 job orb tree's board is not in the files.
 
 ## Two jobs, file by file
+
+Two jobs make the rest concrete, each through the files that define it.
 
 ### Job 1, the Fighter
 

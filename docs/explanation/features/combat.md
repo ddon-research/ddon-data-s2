@@ -1,6 +1,6 @@
 # Combat: damage, conditions, catches and death
 
-How a hit becomes damage in the client, how status conditions build up and wear off, how an enemy catches or is caught, and what happens when a player dies: the classes, the tables they read, their types, and what the client computes against what the server sends. Which enemy stands where is on the [enemies](enemies.md) page. For readers who know the [game logic](../architecture/game-logic.md) and the [network layers](../architecture/network.md).
+Combat is the part of the game the client decides almost alone. When an attack lands, the client computes the damage from its own tables, builds up status conditions such as poison, and decides when an enemy dies; no packet carries a damage number. The server enters at the edges: it learns of a kill, and it handles a player's death, revival and its penalty. This page explains how a hit resolves, how conditions build up and wear off, how catches work and what happens when a player dies, with the classes and tables behind each. Which enemy stands where is on the [enemies](enemies.md) page. It assumes the [game logic](../architecture/game-logic.md) and the [network layers](../architecture/network.md).
 
 !!! warning "Partial"
     The classes, members, enums and parameter names come from the ELF's debug information (DWARF), so they are facts. The combat units of the reconstruction (`cpHpDamageCtrl`, the condition classes `cOcd*`, `cpOcdCtrl`, `sObjCondition`, `nObjCondition`, the catch classes, `nRegionStatus` and `cpCorePointCtrl`, the damage and condition resources, `cPlDeadFlow`, `uGUIRetry`, `uGUIDamage`, `uLantern`; 91 classes) hold 830 methods with code: 584 have a *rendered* body (code the reconstruction recovered) and 246 are *stubs* (a body not recovered) ([glossary](../../reference/glossary.md)). The drivers are stubs: `cpHpDamageCtrl::calcDamage`, `calcDamagePrepare`, `executeCalcDamage`, `executeCalcDamageCore` and `applyDamageToHp`, `cpOcdCtrl::calcOcdDamage`, `addOcdDamage` and `update`, `cpCatchCtrl::setCatch` and `isCatch`, `cPlDeadFlow::moveAlive`, `moveInjured` and `moveLost`. Where this page tells what a driver does, it cites the driver's DWARF locals or IDA's decompilation of the ELF (corroboration only), and says so.
@@ -20,6 +20,8 @@ So the client computes every hit, every condition and every catch itself; the se
 
 ## The construction
 
+Combat is spread over a few components on each unit and one system that tracks conditions. This section describes them in the order a hit meets them: the damage component first, then the conditions.
+
 - **`cpHpDamageCtrl : cpComponent`** (`cpHpDamageCtrl.h`), a unit's damage component. Per hit it fills the hit's `cHpDamageInfo` (`cHitInfoAfter::mHpDamageInfo`): `mNormalDamage`, `mEnchantDamage`, `mDamage`, `mDamageGui`, `mPawnAdjFinalDamage`, `mIsRelustNoDamage`, `mAttackReactionType`. It names the sides by `ATTACKER_TYPE` (`PLAYER_MYSELF`, `PLAYER_OTHER`, `POWN`, `HUMAN_ENEMY`, `ENEMY`, `NPC`, `SHELL`) and keeps the damage's effect and sound (`cDamageEffInfo`, `cDamageSeInfo`).
 - **`sObjCollision`** holds the shared damage tables: `sObjCollision::createResource` loads `RES_ID_CALC_DM_PARAM`, `RES_ID_DM_ADJ_LIMIT`, `RES_ID_DM_WEIGHT_PARAM`, `RES_ID_DAMAGESAVEEM_DAMAGE_SAVE`, `RES_ID_BLOWDAMAGESAVE_BLOW_SAVE`, `RES_ID_DAMAGESPADJ_DAMAGE_SPADJ`, `RES_ID_CAUGHTDAMAGERATETBL_CDRT` and `RES_ID_CAUGHTDAMAGERATEREFTBL_CDRR` (IDA's cross-references of those strings), and gives the damage's bounds (`getHpDamageMin`, `getHpDamageMax`). `rCalcDamage.h` declares the record classes: `cAdjLimitParam` (`mHpDamageAtkAdjMax[7]`, `mHpDamageDefAdjMin[7]`, `mGuardAtkAdjMax[5]`, `mShrinkAtkAdjMax[5]`, ...), `cCalcDamageLvAdj`, `cCalcDamageAtdmAdj`, `cDamageSpecialAdj`, `cShrinkBlowValue` and the save tables.
 - **The regions.** An enemy's body is a parent region and its child regions (`cParentRegionStatus`, `cChildRegionStatus`, `nRegionStatus`): HP, the shrink, blow, down and shake points (`ShPMax`, `BlPMax`, `DownPMax` in the files), a break reaction (`mBreakReactionNo`) and regeneration *(the file's field names: ddon-extractor's)*.
@@ -31,7 +33,7 @@ So the client computes every hit, every condition and every catch itself; the se
 
 ## How a hit resolves
 
-The question: what does the client compute between a hit and the damage it shows, and where do conditions, catches and death branch off? Boxes are the client's steps, the external ones the packets.
+This section follows one hit from the moment it lands to the damage the player sees, and shows where conditions, catches and death branch off on the way. In the diagram, boxes are the client's steps, the external ones the packets.
 
 ```mermaid
 --8<-- "diagrams/feature-combat-hit.mmd"
@@ -49,7 +51,7 @@ The question: what does the client compute between a hit and the damage it shows
 
 ## Death, revival and the penalty
 
-The packets are DWARF's classes ([all of them](../../reference/combat/packets.md)), the client's handlers IDA's:
+A player's death is where combat hands over to the server: the client reports it, and the server decides the revival and its cost. The packets are DWARF's classes ([all of them](../../reference/combat/packets.md)), the client's handlers IDA's:
 
 - **Reviving** costs one of three things: a revive point (`C2S_CHARACTER_POINT_REVIVE_REQ` → `S2C_CHARACTER_POINT_REVIVE_RES`, `m_ucRevivePoint` left), GP (`..._GOLDEN_REVIVE_RES`, `m_unGP`), or a penalty (`..._PENALTY_REVIVE_RES`). The points refill on the server's clock (`S2C_GET_REVIVE_POINT_RES`, `S2C_GET_REVIVE_CHARGEABLE_TIME_RES` with `m_unRemainTime`, `S2C_CHARGE_REVIVE_POINT_RES`, `S2C_UPDATE_REVIVE_POINT_NOTICE`). The party learns of it from `S2C_CHARACTER_REVIVE_NOTICE`; pawns have the same three (`S2C_PAWN_POINT_REVIVE_RES`, `..._GOLDEN_...`, `S2C_PAWN_REVIVE_NOTICE`), and a pawn lost for good the "lost pawn" ones, with a wallet option (`S2C_LOST_PAWN_WALLET_REVIVE_RES`: `m_ucType`, `m_unValue`).
 - **The death penalty** is a condition the server switches on: `OnPacket_S2C_START_DEATH_PENALTY_NOTICE` reads `m_unRemainTime` and, if it is not 0, applies condition `0x3006` to the player (`cpOcdCtrl::reqOcdApply(0x3006, OCD_REASON_NONE, ...)`, or `cContextInterface::setOcdActiveData` when the unit is not on the stage), unless the death flow is still running (IDA). `S2C_FINISH_DEATH_PENALTY_NOTICE` ends it; the `_OTHER_` notices carry another character's id. An inn stay heals it for a price (`S2C_GET_PENALTY_HEAL_STAY_PRICE_RES`, `S2C_STAY_PENALTY_HEAL_INN_RES`: `m_ucPointType`, `m_unPoint`).
@@ -59,7 +61,7 @@ Both conditions sit in bank 3 of the condition ids (next section); that the clie
 
 ## Status conditions
 
-A condition is an `OcdUID`, and the tables number them in five banks of `0x1000`. Of the 376 status tables (`.osp`, the per-enemy ones and the common ones), 307 list the same 74 ids and the other 69 the same 75, one more in bank 1, which then has 31 ids, as many as `OCD_BAD_TYPE` has values; 313 of the 315 immunity tables (`.oIp`) list the 74. A table so gives every condition its parameters, even where the enemy never suffers it:
+Conditions such as poison or sleep are numbered, and the numbering shows how the tables share them between enemies. A condition is an `OcdUID`, and the tables number them in five banks of `0x1000`. Of the 376 status tables (`.osp`, the per-enemy ones and the common ones), 307 list the same 74 ids and the other 69 the same 75, one more in bank 1, which then has 31 ids, as many as `OCD_BAD_TYPE` has values; 313 of the 315 immunity tables (`.oIp`) list the 74. A table so gives every condition its parameters, even where the enemy never suffers it:
 
 | Bank | Ids | Count | Named |
 | --- | --- | --- | --- |
@@ -72,6 +74,8 @@ A condition is an `OcdUID`, and the tables number them in five banks of `0x1000`
 Each id's row holds `Endurance`, `ActiveTime`, `CureWaitTime`, `CureValue`, `IsEffective`, `IsTimeRecover` and two free parameters *(the field names: ddon-extractor's, which match `cOcdStatusParam`'s getters)*; the `.oIp` row of an id holds its immunity (`ImmuneRate`, `ImmuneNum`). `uEnemy::registResource` gives a small enemy the common table `OCD_COMMON_EM` and a large one `OCD_COMMON_BIG_EM`, by its class (IDA), before its own table.
 
 ## The resources
+
+Combat reads per-enemy tables from each enemy's archive and a few common ones. The table gives every class it reads, with its path and the code that loads it.
 
 | Class | Files | Path | Who loads it |
 | --- | --- | --- | --- |
@@ -105,11 +109,15 @@ The enums are DWARF's ([all of them, with their values and the code that names e
 
 ## Client side and server side
 
+Putting the pieces together, each side decides its own part of a fight, as far as the evidence reaches.
+
 - **The client decides** a hit's damage, its reaction, its conditions and catches, from its own tables and the attack's; it decides when an enemy dies and tells the server. No packet carries a damage number.
 - **The server decides** what scales the client's numbers (the enemy's level, its named rates), whether a player's death costs a point, GP or a penalty, how long the penalty and the lantern last, and how revive points refill. The export defines 27 of the 29 death, revival and lantern packets it names (27 S2C, 2 C2S declared only); the C2S requests the client sends (`Send_C2S_CHARACTER_POINT_REVIVE_REQ`, ...) are in the ELF, but their classes are not in the export.
 - **Where the evidence stops:** the drivers are stubs, so the damage formula above is IDA's reading of one function, `calcDamage`; `calcFinalAttack`'s arithmetic, the order of the adjustments in `calcDamagePrepare` and the condition accumulation are named by DWARF's locals only. The banks `0x0000`, `0x2000`, `0x3000` and `0x4000` have no enum in DWARF, so their conditions are known by number.
 
 ## Two hits, table by table
+
+Two hits make the rest concrete, each followed through the tables it reads.
 
 ### A Goblin strikes and poisons
 

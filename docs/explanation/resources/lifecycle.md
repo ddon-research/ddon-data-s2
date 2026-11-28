@@ -11,7 +11,7 @@ How a path becomes a live resource and how it goes away: `sResource`'s tables an
 | --- | --- | --- |
 | Is | the one loader and registry | one loaded file |
 | Holds | a type table (`TypeInfo mTypeInfo[1024]`: DTI, extension, attributes), a resource table (`cResource* mpTable[16384]`), a load list (`mpLoadList[1024]`), the loader thread, up to four decode threads with a ring of `RESOURCEWORK` records, the root, resource and native paths | its path (`mPath[64]`, without extension), reference count, attributes, state, quality, tag, size and a 64-bit id |
-| Main calls | `create(path, dti, mode)` and its overloads, `makeID(dti, path)`, `getFullPath`, `getResourceDTI(ext, isNative, base)`, `addRef`, `release` | the virtuals `getExt` (slot 7), `create` (9), `loadEnd` (10), `load(MtStream&)` (11), `save(MtStream&)` (12), `convert` (13), `convertEx` (14), `clear` (15) |
+| Main calls | `create(path, dti, mode)` and its overloads, `makeID(dti, path)`, `getFullPath`, `getResourceDTI(ext, isNative, base)`, `addRef`, `release` | the virtuals, by vtable slot ([the entry, counting from 0, in the class's table of virtual functions, the entry a call through a base-class pointer uses](../../reference/glossary.md)): `getExt` (slot 7), `create` (9), `loadEnd` (10), `load(MtStream&)` (11), `save(MtStream&)` (12), `convert` (13), `convertEx` (14), `clear` (15) |
 
 A resource is found by id: `makeID` combines the type and the path, and `findTable`, `registTable` and `releaseTable` keep the table. `create(u64 id)` returns a resource already registered under an id; an [ARCS archive](../../reference/formats/archive.md#arcs) is a list of such ids.
 

@@ -1,6 +1,6 @@
 # Items, equipment and crafting
 
-How items are built in the client: the catalogue every item comes from, the bags and storages that hold a character's items, the equipment slots, the crafting manager, the files they read, how item ids and weapon archives are numbered, the types, and what the client stores against what the server sends. For readers who know the [game logic](../architecture/game-logic.md) and the [network layers](../architecture/network.md).
+Every item in the game, from a healing potion to a weapon, is one record in a catalogue the client loads once. What a character owns, how many and where, is the server's: the client asks for it and shows it. This page explains how the two meet: the objects that hold an item from its catalogue record to a stack in a bag, how an item moves between storages and onto a character's equipment slots, how crafting works, the files the items read, and how item ids and weapon archives are numbered. It assumes the [game logic](../architecture/game-logic.md) and the [network layers](../architecture/network.md).
 
 !!! warning "Partial"
     The classes, members, enums and parameter names come from the ELF's debug information (DWARF), so they are facts. The item units of the reconstruction (every class whose unit names an item, equipment, crafting, a storage, gathering or a weapon, and `cNetGameServer`'s methods that do) hold 1,992 methods with code in 114 classes: 1,276 have a *rendered* body (code the reconstruction recovered) and 716 are *stubs* (a body not recovered) ([glossary](../../reference/glossary.md)). `sItemManager` has 226 (102 rendered), `sCraftManager` 222 (108), `rItemList` 97 (83), `cEquipData` 132 (83) and `uGUICraft` 131 (37). The catalogue's code is rendered (`rItemList::getItemList`, `createIndexTable`, `sItemManager::loadResource`, `getItemParam`, `getItemBagType`); most request functions are stubs (`changeJob`, `setEquip`, `useItemsFunc`, `sCraftManager::loadCraftResource`, `setRecipe`). Where this page tells what a stub does, it cites its DWARF locals and parameters, or the ELF's strings, and says so.
@@ -22,7 +22,7 @@ So the client holds the catalogue, the models and the rates, and the server hold
 
 ## The construction
 
-The question the diagram answers: which objects hold an item in memory, from the catalogue's record to a stack in a bag, and which hold a craft? A filled diamond is ownership, the plain arrow a pointer, the dotted arrow a use; the members named are DWARF's.
+An item exists in memory twice over: once as its catalogue record, which never changes, and once per stack a character owns, which points back at the record. Crafting has objects of its own beside them. The diagram shows both and how they link. A filled diamond is ownership, the plain arrow a pointer, the dotted arrow a use; the members named are DWARF's.
 
 ```mermaid
 --8<-- "diagrams/feature-items-classes.mmd"
@@ -41,7 +41,7 @@ The item feature's closure, every class its types reach, holds 79 classes, of wh
 
 ## How an item moves
 
-The question: what happens between the catalogue loading and an item changing hands? Boxes are the client's steps, the external ones the packets.
+This section follows an item from the catalogue's loading to the moment it changes hands, which always goes through the server. In the diagram, boxes are the client's steps, the external ones the packets.
 
 ```mermaid
 --8<-- "diagrams/feature-items-life.mmd"
@@ -58,7 +58,7 @@ The client files hold no recipe. The class `rCraftRecipe` (`cCraftRecipe`: `mRec
 
 ## The resources
 
-Every class the items read, with its path. Counted over the client dump (build 02030004); "loose" are the files the extractor wrote out of their archives.
+The items read one large catalogue and a set of tables beside it, for weapons, crafting and equipment. The table gives every class the items read, with its path. The counts are files of the PC client, build 02030004; "loose" are the files the extractor wrote out of their archives.
 
 | Class | Files | Path in the archive | Who loads it |
 | --- | --- | --- | --- |
@@ -84,7 +84,7 @@ Who loads what is DWARF's (the loaders' locals), a rendered body where one is na
 
 ## Item ids
 
-An item is one number, `rItemParam::mItemId : u32`, a key into the catalogue's index (above). Over the 13,459 items of `itemlist.ipa`, the ids run from 34 to 17,154, each used once, and every record's `mNameId` equals its index in the file, so the name package is in catalogue order. The [item reference](../../reference/items/ids.md) has the full measured tables:
+The catalogue is keyed by one number, and knowing how that number behaves lets a reader find any item's record and texts. An item is one number, `rItemParam::mItemId : u32`, a key into the catalogue's index (above). Over the 13,459 items of `itemlist.ipa`, the ids run from 34 to 17,154, each used once, and every record's `mNameId` equals its index in the file, so the name package is in catalogue order. The [item reference](../../reference/items/ids.md) has the full measured tables:
 
 | Category (`mCategory`) | Items | Ids | Runs of consecutive ids |
 | --- | --- | --- | --- |
@@ -112,11 +112,15 @@ The enums are DWARF's ([all 57 of the feature, with their values and the code th
 
 ## Client side and server side
 
+Putting the pieces together, each side decides its own part of an item, as far as the evidence reaches.
+
 - **The client decides** what an item is: its name, kind, price, stack size, the level and jobs that may use it, its stats and model (the catalogue and the weapon tables); whether a piece fits a slot and a job before it asks (`getUseJob`, `isWeaponCategory`, the jewelry limits `mJewelryEquipLimit`) *(the refusals are inferred: `isCanEquip` is a stub)*; and the rates, caps and costs the craft menu shows (the craft tables).
 - **The server decides** what each character owns, in which storage and slot, with which UID, crests, upgrades and colour; which recipes exist and what they cost; how long a craft takes and what it yields; and what a drop, a gathering point, a quest reward or a shop sale adds. The feature has 73 server-to-client and 23 client-to-server packet classes, and 50 `CData` classes in `Item.h`, `Craft.h`, `DispelItem.h` (the dispel exchange: `S2C_GET_DISPEL_ITEM_LIST_RES`, `EXCHANGE_DISPEL_ITEM_RES`) and the others. The ELF holds no server code: everything said of the server is *inferred* from the packets' fields and what the client does with them.
 - **Where the evidence stops:** the request functions' bodies (`...Func`) are stubs, so how each answer lands in the bags is told from the names; and the dump's catalogue is a newer build than the ELF, with categories the ELF's enum lacks.
 
 ## Two items, file by file
+
+Two items make the rest concrete: a consumable, which is little more than its catalogue record, and a weapon, which also has a model and a table of its own.
 
 ### A consumable: 34, "Healing Potion"
 

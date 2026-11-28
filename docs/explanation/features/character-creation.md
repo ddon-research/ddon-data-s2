@@ -1,6 +1,6 @@
 # Character creation
 
-How the client builds the editor for a new character, a new pawn and the beauty parlour: the classes, the steps, the palettes and presets it offers, the files of the NPCs' and enemies' looks that share its format, and what the client offers against what the server unlocks and stores. For readers who know the [game logic](../architecture/game-logic.md).
+One editor makes every new character, every new pawn and every change at the beauty parlour. The client offers the choices, from the palettes and presets in its files, and the server unlocks some of them and stores the result. This page explains the editor's classes and steps, the palettes and presets it offers, the files of the NPCs' and enemies' looks that share the editor's format, and which side decides what. It assumes the [game logic](../architecture/game-logic.md).
 
 !!! warning "Partial"
     The classes, members, enums and parameter names come from the ELF's debug information (DWARF), so they are facts. The editor's units (`aCharacterEdit`, `uCharacterEdit`, `cpCharacterEdit`, `nCharacterEdit`, `uGUICharacterEdit`, `uGUICharacterEditPopCard`, `uGUICharaEditPartsWrap`, `cCharacterEditPaletteBase`, the eleven resource classes and `Protocol/PacketData/CharacterEdit`) hold 763 methods with code: 485 have a *rendered* body (code the reconstruction recovered) and 278 are *stubs* (a body not recovered) ([glossary](../../reference/glossary.md)). The step driver `aCharacterEditGame::moveMain` is a stub, as are 60 of `cpCharacterEdit`'s 77 methods; where this page tells what they do, it reads the enums and the members, and says so.
@@ -21,6 +21,8 @@ So the client holds every choice the editor can show; the server says which of t
 
 ## The construction
 
+The editor is a game state of its own, with a unit that shows the character and a GUI that offers the choices. This section describes them from the state down.
+
 - **`aCharacterEditGame : aStage`** (`DD_ONLINE/prog/aCharacterEdit.h`), the editor as a game state: the data edited (`mEditData : cCharacterData::stPawnData`), the editor unit (`mpCharacterEdit : uCharacterEdit*`), what is edited (`mEditType`, `mCharEditPawnSlotNo`), its music (`mprBgm : rSoundStreamRequest*`) and archive loader (`mArcLoader : cArcLoader04`). Its steps are an unnamed enum of 25, `MOVE_R1_INIT` 0 to `MOVE_R1_END` 24 (below).
 - **`uCharacterEdit : uCharacterEditBase`**, the editor unit: its main steps (`MOVE_MAIN`, 30 values), loading (`EDIT_LOAD_RNO`), registering a character (`CHARA_REGIST_ROUTINE`, `CHARA_REGIST_RESULT`), paying with gold stones (`GOLD_STONE_ROUTINE`, `GOLD_STONE_RESULT`, `GOLD_DIALOG_POS`), saving and loading a look (`EDIT_SAVE_LOAD_ROUTINE`), the redo and undo of each edit (`registerRedoUndo(EDIT_TYPE)`, a rendered caller in `uGUICharacterEdit`), and its camera (`uCharacterEditCameraBase`, with `CAMERA_MOVE` and `MODE`). It loads the stage parameters `RES_ID_STG_PARAM` from `character_edit_select` ([rEditStageParam](../../reference/resource-classes/stage-and-map/rEditStageParam.md)) and `RES_ID_VOICE_PITCH` (rendered bodies).
 - **`cpCharacterEdit`**, the component on the model that applies a look: it loads the body presets `RES_ID_HUMAN_M_PRESET_EDT` and `RES_ID_HUMAN_F_PRESET_EDT` and three fat adjustments (`RES_ID_JOB_FAT_ADJUST`, `RES_ID_EVENT_FAT_ADJUST`, `RES_ID_CUSTOM_FAT_ADJUST`) from `character_edit_common` (string literals of its rendered bodies).
@@ -30,6 +32,8 @@ So the client holds every choice the editor can show; the server says which of t
 - **The presets:** [rFacialEditJointPreset](../../reference/resource-classes/animation-and-motion/rFacialEditJointPreset.md) (per joint `mJntNo`, `mTrans`, `mRot`, `mScale`), [rCharacterEditMuscle](../../reference/resource-classes/game-data-tables/rCharacterEditMuscle.md) (`mFatP`, `mFatM`, `mMuscle`) and [rCharacterEdit](../../reference/resource-classes/game-data-other/rCharacterEdit.md) (one `cEditParam`, a whole look).
 
 ## How a character is made
+
+This section follows a new character from entering the editor to the server storing it.
 
 ```mermaid
 --8<-- "diagrams/feature-character-creation-flow.mmd"
@@ -81,12 +85,16 @@ The enums are DWARF's ([all 53 named ones and the classes' unnamed ones](../../r
 
 ## Client side and server side
 
+Putting the pieces together, each side decides its own part of a character's look, as far as the evidence reaches.
+
 - **The client decides** what can be chosen, how each value changes the model, the cameras, the stage, the presets, and the name's characters before it asks the server.
 - **The server decides** which parts are unlocked (`S2C_GET_UNLOCKED_EDIT_PARTS_LIST_RES`: per sex a list of `CDataEditParts`, `m_unParamType` and `m_PartsIdList`; `S2C_RELEASED_EDIT_PARTS_LIST_GET_RES`: `CDataUnlockEditParam`, a palette entry by `m_unParamTypeId` and `m_unUID` with `m_ucUnlockType`), what an edit costs and whether it is paid (`S2C_UPDATE_CHARACTER_EDIT_PARAM_RES`: `m_unGP`; the GP voice lists and prices), and it stores the look and tells the others (`S2C_UPDATE_EDIT_PARAM_NOTICE`: `m_unCharacterId`, `m_unPawnId`, `m_EditInfo`). The palette's `mUID` is the id the unlock names *(inferred from the shared member name)*. The ELF holds no server code.
 - **The look on the wire** is `CDataEditInfo`: sex, voice and pitch, personality and speech frequency, body type, the palette choices (`m_ucHair`, `m_ucBeard`, `m_ucMakeup`, `m_ucScar`, the eye, nose and mouth presets, the eyebrow texture), seven colours, and 50 `u16` values for the face's shape, named in romanised Japanese (`m_usSokutobu` the side of the head, `m_usHitai` the forehead, `m_usMimiJyouge` the ear's height, ...), and the body's (`m_usHeight`, `m_usHeadSize`, `m_usFat`, `m_usMuscle`, `m_usMotionFilter`) *(the glosses inferred from the romanisation)*.
 - **Where the evidence stops:** the step driver and most of the component are stubs, so which palette folder serves which editor and how an unlock filters the palette are not read.
 
 ## Two looks, file by file
+
+Two looks make the rest concrete: the player's hair, chosen in the editor, and an NPC's look, kept in the editor's own format.
 
 ### The player's hair
 

@@ -1,6 +1,6 @@
 # Events, cutscenes and the scenario
 
-How the client plays a story event (a cutscene, a movie, a scripted scene with NPCs) and how a stage's trigger areas start doors and scripts: the classes that hold them, how an event is requested and played, the files they read, how an event is named, its types, and what the client decides against what the server sends. For readers who know the [game logic](../architecture/game-logic.md) and [Quests](quests.md).
+The story of Dragon's Dogma Online is told in events: cutscenes, movies and scripted scenes with NPCs, usually started by a quest. Beside them, each stage has trigger areas that open doors and start scripts when a player walks in. The client plays both from its own files. This page explains the classes that hold an event while it plays and a stage's trigger areas, how an event is requested and played, the files they read, how an event is named, and which side decides what. It assumes the [game logic](../architecture/game-logic.md) and [Quests](quests.md).
 
 !!! warning "Partial"
     The classes, members, enums and parameter names come from the ELF's debug information (DWARF), so they are facts. The event and scenario units (`sEventManager`, `sScenario`, `cScenario`, `cScenarioElement`, `rScenario`, `rEventParam`, `uGUIEventSkip`, `rPrologueHmStatus`, `rScheduler`, `rCameraList`) hold 222 methods with code: 168 have a *rendered* body (code the reconstruction recovered) and 54 are *stubs* (a body not recovered) ([glossary](../../reference/glossary.md)). The drivers are stubs: `sEventManager::move` and its steps `move_r0_sync`, `move_r0_play`, `move_r0_cancel`, `move_r0_final`, `move_r0_init_fsm`, `move_r0_jump`, and `requestEvent`, `reserveEvent`, `loadResource`, `loadResourceFSM`; `sScenario::addResource` and `cScenario::move`. Where this page tells what a driver does, it cites its DWARF locals or IDA's decompilation of the ELF (corroboration only), and says so.
@@ -20,7 +20,7 @@ So events are the client's: the list, the files and the playing are all in the d
 
 ## The construction
 
-The question the diagram answers: which objects hold an event while it plays, and which hold a stage's trigger areas? A filled diamond is ownership, the plain arrow a pointer, the empty triangle inheritance; the members named are DWARF's.
+An event and a stage's trigger areas are held by separate objects, though both are started by what the player does. The diagram shows both. A filled diamond is ownership, the plain arrow a pointer, the empty triangle inheritance; the members named are DWARF's.
 
 ```mermaid
 --8<-- "diagrams/feature-events-classes.mmd"
@@ -36,7 +36,7 @@ The question the diagram answers: which objects hold an event while it plays, an
 
 ## How an event plays
 
-The question: what happens between a quest command and the end of a cutscene? Boxes are the client's states; the data boxes the files.
+This section follows an event from the quest command that asks for it to the end of the cutscene. In the diagram, boxes are the client's states; the data boxes the files.
 
 ```mermaid
 --8<-- "diagrams/feature-events-play.mmd"
@@ -51,7 +51,7 @@ The question: what happens between a quest command and the end of a cutscene? Bo
 
 ## The resources
 
-Every class an event or a trigger area reads ([all paths, with their counts](../../reference/events/files.md)):
+Each event has an archive of its own, and the trigger areas sit in the stage's files. The table gives every class an event or a trigger area reads ([all paths, with their counts](../../reference/events/files.md)):
 
 | Class | Files | Path | Who loads it |
 | --- | --- | --- | --- |
@@ -66,7 +66,7 @@ What an archive holds depends on the type, over the 234 listed events that have 
 
 ## Naming
 
-An event is named by its stage and its number: `st<4>ev<3>`, the archive `event/st<4>/st<4>ev<3>.arc`, from the entry's `mStage` and `mEvNo`; the ELF's formats are `%s\st%04d\ev%03d\st%04d_ev%03d` and the paths above.
+An event's files are found from two numbers, which is why a quest can name an event with a stage and an event number alone. An event is named by its stage and its number: `st<4>ev<3>`, the archive `event/st<4>/st<4>ev<3>.arc`, from the entry's `mStage` and `mEvNo`; the ELF's formats are `%s\st%04d\ev%03d\st%04d_ev%03d` and the paths above.
 
 | Name | What | Count |
 | --- | --- | --- |
@@ -91,12 +91,16 @@ No entry names a quest: `mQuestId` is 0 in all 235. An event belongs to a quest 
 
 ## Client side and server side
 
+Putting the pieces together, each side decides its own part of an event, as far as the evidence reaches.
+
 - **The client decides** which event a number is, what it plays and for how long, its lighting by the hour, which stage objects it hides, and which doors and trigger areas a stage has.
 - **The server decides** when a quest plays an event (the `resultEventExec` commands in the process states it sends; [Quests](quests.md)), and relays the party's sync: the ready, cancel and finish bits go through `sNetworkExt::setNotifySync` and `clrNotifySync` on the game server connection *(the packet that carries them is not named in the bodies read; inferred from the calls)*. The ELF holds no server code.
 - **Packets with an event's name** are not this feature's: `S2C_EVENT_CODE_INPUT_RES` (`m_wstrName`) answers a code entered in a menu, and `S2C_EVENT_ACHIEVEMENT_*` are achievements.
 - **Where the evidence stops:** the step functions (`move_r0_*`) are stubs, so the order of sync, play and finish is read from the names; the cast's casting (`updateCasting`) and the movie's sync are not read.
 
 ## Two events, file by file
+
+Three examples make the rest concrete: an event scripted with NPCs, a movie and one of a stage's doors, each through its files.
 
 ### An FSM event: st0100ev010
 

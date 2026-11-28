@@ -37,6 +37,7 @@ extra_javascript = [
 nav = [
   { "Home" = "index.md" },
   { "About these docs" = "about.md" },
+  { "Writing these pages" = "about/writing.md" },
   { "Explanation" = [
     { "Architecture overview" = "explanation/architecture/index.md" },
     { "Frameworks and their boundary" = "explanation/architecture/frameworks.md" },

@@ -1,0 +1,32 @@
+# About the cross-cutting concepts
+
+The ideas every subsystem shares: the object model, the run-time type registry, properties, allocators and the system singleton. They come from MT and XFramework and appear in almost every class of the game. For readers who know the [layers](index.md#5-building-blocks-level-1).
+
+!!! warning "Partial"
+    The classes and their members are DWARF declarations. The registry's core is partly reconstructed: `MtDTI::from(name, root)` has a body in the reconstruction bundle of 2026-11-28, while `MtDTI`'s constructor, which registers a type and gives it its id, is a stub. How the 32-bit id is computed is therefore *inferred*.
+
+## MtObject
+
+`MtObject` (`MT/MtObject.h`) is the root of nearly every class. Its virtuals are the same in every subclass, in slot order: a destructor, `createUI(MtProperty&)` at slot 2, `isEnableInstance()` at 3, `createProperty(MtPropertyList&)` at 4 and `getDTI()` at 5. A class's own virtuals start after them; `cUnit::move` at slot 9 or `cResource::load` at slot 11 are numbered on that base.
+
+## The type registry: MtDTI
+
+Every `MtObject` class has a static `DTI` of a nested `MyDTI : MtDTI` class and returns it from `getDTI()`. An `MtDTI` (`MT/MtDTI.h`) records the class's name, its parent, child and sibling types (`mpParent`, `mpChild`, `mpNext`), its size (23 bits), an allocator index (6 bits), attributes (3 bits) and a 32-bit id (`mID`). `MyDTI::newInstance()` creates an object of the class; the definitions show the arguments, for example `sDDOMain::DTI("sDDOMain", &sMain::DTI, 0x57FB0, 0, 0)`.
+
+`MtDTI::from(u32 id)` and `from(name, root)` find a type. This is how files name classes: an archive entry, an XFS object and a serialized property all carry a DTI id, and the loader turns it into an object with `newInstance` ([Resource lifecycle](../resources/lifecycle.md)). The id is a hash of the class name *(inferred: `MtDTI.cpp` includes `MtCRC.h`, the definitions pass 0 for the id, and the resource census matches unknown archive type ids against hashes of class names)*.
+
+## Properties
+
+`createProperty(MtPropertyList&)` lists an object's fields as `MtProperty` records: name, type, offset or getter and setter. The serializer reads and writes objects through these lists ([XFS](../../reference/formats/xfs.md)), and the debug UI shows them through `createUI`. `sApp`'s setting items (`sApp::Item`, 256 of them) are properties too.
+
+## Allocators
+
+Every class has a static `getAllocator()` and class-scoped `operator new` and `operator delete` with an alignment. The reconstructed bodies route them to `MtMemoryAllocator::getAllocator(Class::DTI)`, so the allocator is chosen by the type's allocator index. `MtMemory::getAllocator(n)` gives the numbered heaps directly; `rArchive`'s zlib callbacks use heap 12.
+
+## Systems
+
+A system is a `cSystem : MtObject` with one instance, `getInstance()` and the static `mpInstance` ([Frameworks and their boundary](frameworks.md)). `cSystem` adds a critical section, `reset`, `move`, `createMenu` and `applyWorldOffset`. `cSystem` befriends the systems that need its locks, and `sMain` befriends the classes that read its timers, which is why DWARF lists long `friend` sets on both.
+
+## World offset
+
+`cSystem::applyWorldOffset` and `cUnit::applyWorldOffset` take an offset and an absolute offset, and `sDDOMain` holds an `sWorldOffset`: the world can be shifted under every system and unit at once *(inferred from the names; the bodies are not examined here)*.

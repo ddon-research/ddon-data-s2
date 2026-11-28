@@ -1,0 +1,90 @@
+# About the game logic
+
+Where the game's logic lives and what drives it: units on move lines, the character hierarchy, components such as the jobs, AI and state machines, quests, parties and pawns. For readers who know the [frame order](main-loop.md#the-order-of-a-frame).
+
+!!! warning "Partial"
+    The class hierarchy is DWARF's. Of the methods with code the reconstruction bundle of 2026-11-28 holds for the game's own classes (everything in `DD_ONLINE/prog/` not counted under another subsystem), 14,529 of 20,232 have bodies; for AI and state machines, 1,205 of 1,586. The drivers (`sUnit::move(MOVE_LINE)`, `cAIFSM::Core::move`, `cAIFSM::createCore`) are stubs, so how a unit's or a state machine's step chooses its work rests on declarations.
+
+## Areas: the application's scenes
+
+The client runs one scene at a time, an area. `cArea : MtObject` (`XFramework/cArea.h`) has `load`, `init`, `move` and `final`, a shader segment (`getShaderSegment`, `mpShaderArchive`) and a step number (`mRno`, split into four bytes). `sArea` keeps 512 `AreaInfo` records, each a name, a DTI and parent, child and sibling links, up to 8 live areas (`mpArea[8]`) and the area to jump to next (`mpJumpArea`).
+
+The game's areas are in `DD_ONLINE/prog/`: `aInit` and `aTitle` (both `cAreaExt`), `aStage` with `aLobby` and `aCharacterEditGame` below it, `aGame` and `aBase` (both `cArea`), and `aMenu`. The compile units add development areas (`aAutoCheck`, `aDDOBenchmark`, `aDevelopArea`, `aEquipCapture`, `aGUIShaderMake`, 20 `a*` units in all). The DTI pointer in `AreaInfo` suggests a jump names its target by type *(inferred: the `sArea` bodies that jump are not examined here)*.
+
+## Units and move lines
+
+Everything that exists in the world, and much that only takes part in the frame, is a unit. `cUnit : MtObject` (`XFramework/cUnit.h`) declares the four steps as virtual functions:
+
+| Virtual | Slot | Phase of `sUnit::MoveLine::ePhase` |
+| --- | --- | --- |
+| `move()` | 9 | `PHASE_MOVE` |
+| `sync()` | 11 | `PHASE_SYNC` |
+| `moveAfter()` | 10 | `PHASE_MOVEAFTER` |
+| `draw(cDraw*)` | 12 | `PHASE_DRAW` |
+
+A unit sits in a doubly linked list (`mpNextUnit`, `mpPrevUnit`) on one move line, a 7-bit field (`mMoveLine`). `sUnit` (`XFramework/sUnit.h`) holds the lines: `MOVE_LINE` runs from `LINE_0` to `LINE_63` (`MAX_MOVELINE = 64`, `NOT_CHAINED = 127`), and each `sUnit::MoveLine` has its own delta time, pause and draw flags and a parallel flag (`mParallel`, set by default in its reconstructed constructor). Units also belong to 64-bit unit groups (`mUnitGroup`, `getDefaultUnitGroup`), which `sUnit` can stop moving or drawing as a set (`isGroupMove`, `isGroupDraw`).
+
+## The character hierarchy
+
+The question: how do the game's world objects derive from the framework's unit? An arrow points from a class to its base; every edge is DWARF inheritance, and the framework's classes are the four at the top.
+
+```mermaid
+classDiagram
+    direction BT
+    class cUnit:::fw
+    class uCoord:::fw
+    class uBaseModel:::fw
+    class uModel:::fw
+    class uDDOModel:::game
+    class uCharacter:::game
+    class uHuman:::game
+    class uPlayer:::game
+    class uNpc:::game
+    class uEnemy:::game
+    class uShlBase:::game
+    class uOmModel:::game
+    classDef fw fill:#dbeafe,stroke:#1d4ed8,color:#0c1a3d
+    classDef game fill:#dcfce7,stroke:#15803d,color:#052e16
+    uCoord --|> cUnit
+    uBaseModel --|> uCoord
+    uModel --|> uBaseModel
+    uDDOModel --|> uModel
+    uCharacter --|> uDDOModel
+    uHuman --|> uCharacter
+    uPlayer --|> uHuman
+    uNpc --|> uHuman
+    uEnemy --|> uCharacter
+    uShlBase --|> uDDOModel
+    uOmModel --|> uDDOModel
+```
+
+Legend: blue, XFramework (`capdev200/XFramework`); green, the game (`DD_ONLINE/prog`).
+
+- `uCoord` adds a position in the world; `uModel` a model to draw ([Rendering](rendering.md)).
+- `uDDOModel` is the game's model unit. Below it are characters, weapons and armour (`uWeapon`, `uArmor`), animals (`uAnimal`), shells (`uShlBase`, the base of most of the 68 `uShl*` classes: arrows, homing shots, spell effects) and objects in the world (`uOmModel`, `uOmSimple`).
+- `uHuman` splits into the player (`uPlayer`) and the non-player humans (`uNpc`). Pawns are humans too *(inferred: no `uPawn` class exists; the pawn systems below work on `uHuman`)*.
+- Enemy behaviour is per enemy kind: 105 `nEnemy*` compile units, most named by a six-digit enemy number (`nEnemy010150`, `nEnemy015201`) or an action (`nEnemyAction015506`).
+
+## Components and jobs
+
+Behaviour that a unit owns is often a component. `cpComponent : MtObject` is the base of 100 classes in the reconstructed headers, from the 140 `cp*` compile units. The ten vocations are components: `cpJob01` to `cpJob10` derive from `cpJobBase : cpComponent`. Shells (`cpShlBase`, `cpShlCondition`, `cpShlSelector`), enemy parts (`cpContentsEnemy`, `cpEnemyBloodStain`) and controllers such as `cpCatchCtrl` and `cpReturnTerritory` follow the same pattern. That `cp` stands for a component part is *inferred* from the base class's name.
+
+## AI and state machines
+
+| Layer | Classes | Where |
+| --- | --- | --- |
+| Framework AI | `sAI`, `cAI`, `cAIObject`, `cAIFSM : cAIObject`, `cAITask`, the services `cAISvFSM`, `cAISvPathFinding`, `cAISvDynamicPathFinding`, `cAISvOpenField`; resources `rAIFSM`, `rAIConditionTree`, `rAIWayPointGraph`, `rNavigationMesh` | `XFramework/` |
+| Game AI | `sAIExt : sAI`, the pawn systems `sAIPawnSys`, `sAIPawnTalkMgr`, `sAIPawnNotice`, 33 `cFSM*` classes, `nFsm`, tables such as `rAIPawnOrder` and `rAIPawnSkillParamTbl` | `DD_ONLINE/prog/` |
+
+`cAIFSM` runs a state machine whose nodes and transitions come from an `rAIFSM` resource (`cAIFSM::Core::createInfoFromResource`, a stub); `rAIFSM` is an [XFS](../../reference/formats/xfs.md) file. The frame steps AI at `MOVE_PROFILE_090_MOVE_AI` and again after the units (`340_MOVEAFTER_AI`), and pawn AI at `250_MOVE_AIPAWNNOTICE` and `260_MOVE_AIPAWNSYSTEM`.
+
+## Quests, parties and the server
+
+The game's state of record is on the server: quests, parties, items and pawns arrive as packets ([Network](network.md)). On the client:
+
+- **Quests:** `sQuestManagerExt` (a `cSystem`) and 56 `cQuest*` classes (`cQuestTask`, `cQuestSet`, `cQuestGroup`, `cQuestStage`), stepped at `120_MOVE_QUESTMANAGER`; quest lists come from resources (`rQuestList`, an XFS file).
+- **Parties and sessions:** `cNetGameServer` carries the flows (`joinPartyFlow`) and the member records (`m_bIsLeader`, `m_bIsPawn`, `m_ucJoinState`).
+- **Managers of units:** `sPlayerManager`, `sEnemyManager`, `sNpcManager`, `sOmManager` and `sShlManager`, all `sUnitManager`.
+- **Other game systems:** `sItemManager`, `sCraftManager`, `sBazaarManager`, `sReward`, `sMyRoom`, `sClanKyoten`, `sTalkManager`, `sEventManager`, `sScenario`, `sWeatherManager`, `sFlag`.
+
+How a server reply changes a quest or a party on the client is in `cNetGameServer`'s handlers, 1,086 of whose 2,063 methods with code are stubs; it is not described here.

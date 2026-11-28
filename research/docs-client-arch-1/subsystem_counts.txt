@@ -1,0 +1,58 @@
+ai	DD_ONLINE	with code 786	stubs 180	bodies 606
+ai	XFramework	with code 800	stubs 201	bodies 599
+ai	generated	with code 0	stubs 0	bodies 0
+ai	unmapped	with code 0	stubs 0	bodies 0
+animation	DD_ONLINE	with code 377	stubs 80	bodies 297
+animation	XFramework	with code 555	stubs 166	bodies 389
+animation	unmapped	with code 0	stubs 0	bodies 0
+camera	DD_ONLINE	with code 429	stubs 135	bodies 294
+camera	XFramework	with code 69	stubs 23	bodies 46
+camera	unmapped	with code 0	stubs 0	bodies 0
+framework-core	DD_ONLINE	with code 453	stubs 138	bodies 315
+framework-core	MT	with code 1312	stubs 468	bodies 844
+framework-core	XFramework	with code 969	stubs 328	bodies 641
+framework-core	generated	with code 1	stubs 1	bodies 0
+framework-core	unmapped	with code 0	stubs 0	bodies 0
+game	DD_ONLINE	with code 19952	stubs 5594	bodies 14358
+game	XFramework	with code 188	stubs 43	bodies 145
+game	ZLIB	with code 0	stubs 0	bodies 0
+game	generated	with code 92	stubs 66	bodies 26
+game	unmapped	with code 0	stubs 0	bodies 0
+gui	DD_ONLINE	with code 9935	stubs 3892	bodies 6043
+gui	XFramework	with code 957	stubs 268	bodies 689
+gui	generated	with code 0	stubs 0	bodies 0
+gui	unmapped	with code 0	stubs 0	bodies 0
+input	DD_ONLINE	with code 125	stubs 44	bodies 81
+input	XFramework	with code 106	stubs 47	bodies 59
+network	DD_ONLINE	with code 5550	stubs 1573	bodies 3977
+network	MT	with code 420	stubs 199	bodies 221
+network	XFramework	with code 1689	stubs 599	bodies 1090
+physics-collision	DD_ONLINE	with code 242	stubs 64	bodies 178
+physics-collision	XFramework	with code 1578	stubs 730	bodies 848
+physics-collision	generated	with code 0	stubs 0	bodies 0
+physics-collision	unmapped	with code 0	stubs 0	bodies 0
+render	DD_ONLINE	with code 559	stubs 192	bodies 367
+render	XFramework	with code 2888	stubs 1245	bodies 1643
+render	unmapped	with code 0	stubs 0	bodies 0
+resource	DD_ONLINE	with code 112	stubs 29	bodies 83
+resource	MT	with code 237	stubs 42	bodies 195
+resource	XFramework	with code 142	stubs 33	bodies 109
+resource	unmapped	with code 0	stubs 0	bodies 0
+sound	DD_ONLINE	with code 889	stubs 225	bodies 664
+sound	XFramework	with code 838	stubs 332	bodies 506
+sound	generated	with code 6	stubs 4	bodies 2
+sound	unmapped	with code 0	stubs 0	bodies 0
+== by subsystem
+ai	with code 1586	stubs 381	bodies 1205	share 76%
+animation	with code 932	stubs 246	bodies 686	share 74%
+camera	with code 498	stubs 158	bodies 340	share 68%
+framework-core	with code 2735	stubs 935	bodies 1800	share 66%
+game	with code 20232	stubs 5703	bodies 14529	share 72%
+gui	with code 10892	stubs 4160	bodies 6732	share 62%
+input	with code 231	stubs 91	bodies 140	share 61%
+network	with code 7659	stubs 2371	bodies 5288	share 69%
+physics-collision	with code 1820	stubs 794	bodies 1026	share 56%
+render	with code 3447	stubs 1437	bodies 2010	share 58%
+resource	with code 491	stubs 104	bodies 387	share 79%
+sound	with code 1733	stubs 561	bodies 1172	share 68%
+all	with code 52256	stubs 16941	bodies 35315

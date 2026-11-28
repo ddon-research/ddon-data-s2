@@ -1,0 +1,51 @@
+# Source tree
+
+The client's source tree as its DWARF records it, and where each part sits in this repository's reconstruction under `recompilation/src/`. Counts are compile units (CUs) in the PS4 ELF, build 02020005: 2,305 in all. Each CU's `DW_AT_comp_dir` and `DW_AT_name` give its place; the build root was `D:\publishDDO_PS4_02_02_Master\DDO_02_02\`.
+
+!!! warning "Partial"
+    The reconstruction under `recompilation/src/` covers the type closure of the 291 resource classes, not every CU: a CU's classes appear there when a resource class reaches them.
+
+## Trees
+
+| Tree (under the build root) | CUs | Holds | In `recompilation/src/` |
+| --- | --- | --- | --- |
+| `DD_ONLINE\prog` | 1,601 | the game | `DD_ONLINE/prog/` |
+| `DD_ONLINE\prog`'s subfolders | 31 | the web browser front (`Browser`), the patch downloader (`HttpPatchDL`), the packet definitions (`Protocol`) | `DD_ONLINE/prog/` |
+| `capdev200\XFramework` | 512 | Capcom's application framework | `XFramework/` |
+| `capdev200\MT` | 99 | MT, the base library | `MT/` |
+| `DD_ONLINE\middleware\snj_browser_ps3\sdk\wave\target\win32` | 61 | the embedded browser SDK, in C | not reconstructed |
+| `capdev200\Middleware\Camellia` | 1 | the Camellia cipher (`cCamellia.cpp`) | not reconstructed |
+
+zlib is linked in and its headers are reached from `rArchive`; the reconstruction keeps them under `ZLIB/`. `generated/` holds files the reconstruction derives rather than reads from a header.
+
+## Folders under `DD_ONLINE\prog`
+
+| Folder | CUs | Holds |
+| --- | --- | --- |
+| `.` (the folder itself) | 1,601 | the game's classes, one CU per class |
+| `HttpPatchDL\…` | 23 | the patch client: `httpPatch*`, `sha256`, `diffPatcher`, a download manager, small platform helpers |
+| `Browser` | 4 | `cBrowser*`, the game's side of the embedded browser |
+| `Protocol\LoginSession` | 2 | `C2L.cpp`, `L2C.cpp`: the login server's packets |
+| `Protocol\UserSession` | 2 | `C2S.cpp`, `S2C.cpp`: the game server's packets |
+
+## File names
+
+A CU is named for its class, and the class's first letter tells its kind ([Frameworks and their boundary](../explanation/architecture/frameworks.md#name-prefixes)). The game's CUs by prefix:
+
+| Prefix | Kind | CUs in `DD_ONLINE` |
+| --- | --- | --- |
+| `u` | units | 382 |
+| `c` | plain classes | 357 |
+| `r` | resources | 269 |
+| `t` | tools and debug tasks | 173 |
+| `n` | namespaces (enemy behaviours and others) | 162 |
+| `cp` | components | 140 |
+| `s` | systems | 94 |
+| `a` | applications (game modes) | 20 |
+| other | helpers, the patch client's files and the packet files | 35 |
+
+XFramework's: 161 `c`, 99 `n`, 99 `u`, 85 `r`, 67 `s`, 1 `cp`. MT's 99 all begin with `Mt`.
+
+## Where to find a class
+
+The reconstruction keeps the original folder of each class: a class declared in `XFramework\cResource.h` is in `recompilation/src/XFramework/cResource.h`. [Find a class](../how-to/find-a-class.md) gives the steps.

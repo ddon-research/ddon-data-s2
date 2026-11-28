@@ -1,0 +1,35 @@
+# DDON client documentation
+
+These pages describe the Dragon's Dogma Online client itself: how the PS4 build 02020005 is put together, which framework owns which concern, how a frame runs, and how the client loads its resource files. They are for reverse engineers and C++ programmers who want to read or reuse the reconstructed client. Start with [About these docs](about.md) for the conventions, then the [architecture overview](explanation/architecture/index.md).
+
+!!! warning "Partial"
+    The reconstruction is not complete. Its bundle of 2026-11-28 covers the type closure of the 291 resource classes, not the whole executable, and gives a body to 54,974 of its 72,468 method definitions (76%); 16,941 methods with code are stubs. Each page says what its subsystem has and lacks.
+
+## Three homes
+
+The project keeps three sets of documents apart:
+
+| Home | Holds |
+| --- | --- |
+| This repository, `docs/` | the client: its architecture, subsystems, resource formats and classes |
+| The reconstructor's repository, its `docs/` | the tool that reconstructs the client from the ELF's DWARF: its pipeline, oracles, gates and commands |
+| `recompilation/README.md` in this repository | the exported recompilation project: how to build and run the reconstructed sources |
+
+A page here never documents the reconstructor's internals; it names the evidence a statement rests on (a DWARF source path, a class, a body, a file) and leaves the tool to its own documentation.
+
+## Where to go
+
+| You want to | Read |
+| --- | --- |
+| understand the client as a whole | [Architecture overview](explanation/architecture/index.md) |
+| see which framework owns a concern | [Frameworks and their boundary](explanation/architecture/frameworks.md) |
+| follow one frame | [Main loop and threads](explanation/architecture/main-loop.md) |
+| understand resource loading | [Resource lifecycle](explanation/resources/lifecycle.md) |
+| look up a file format | [Archive](reference/formats/archive.md), [XFS](reference/formats/xfs.md), [rTbl2](reference/formats/rtbl2.md) |
+| read a table file by hand | [Read an rTbl2 table](how-to/read-an-rtbl2-table.md) |
+| find a class in the reconstructed sources | [Find a class and its bodies](how-to/find-a-class.md) |
+| look up a term | [Glossary](reference/glossary.md) |
+
+## Building these pages
+
+`bash tools/docs/check.sh` checks the navigation, renders every Mermaid diagram with mermaid-cli and runs the strict Zensical build into `tools/docs/site/`.

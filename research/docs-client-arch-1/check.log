@@ -1,0 +1,16 @@
+Navigation: 26 pages; 0 problems.
+Rendered 12 Mermaid diagrams with mermaid-cli 12.2.0 (mermaid 12.4.0); 0 failed.
+Diagram types: classDiagram 2, flowchart 5, architecture-beta 1, stateDiagram-v2 1, sequenceDiagram 3
+Using CPython 3.15.2
+Creating virtual environment at: tools\docs\.venv
+Downloading zensical-ui (9.6MiB)
+Downloading zensical (9.2MiB)
+ Downloaded zensical
+ Downloaded zensical-ui
+warning: Failed to hardlink files; falling back to full copy. This may lead to degraded performance.
+         If the cache and target directories are on different filesystems, hardlinking may not be supported.
+         If this is intentional, set `export UV_LINK_MODE=copy` or use `--link-mode=copy` to suppress this warning.
+Installed 11 packages in 15.41s
+Build started
+No issues found
+Build finished in 0.39s

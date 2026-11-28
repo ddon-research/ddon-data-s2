@@ -1,0 +1,24 @@
+== comp_dir
+1632 D:\\publishDDO_PS4_02_02_Master\\DDO_02_02\\DD_ONLINE
+512 D:\\publishDDO_PS4_02_02_Master\\DDO_02_02\\capdev200\\XFramework
+99 D:\\publishDDO_PS4_02_02_Master\\DDO_02_02\\capdev200\\MT
+61 D:\\publishDDO_PS4_02_02_Master\\DDO_02_02\\DD_ONLINE\\middleware\\snj_browser_ps3\\sdk\\wave\\target\\win32
+1 D:\\publishDDO_PS4_02_02_Master\\DDO_02_02\\capdev200\\Middleware\\Camellia
+== level 1
+1 Camellia:D:
+31 DD_ONLINE:D:
+1601 DD_ONLINE:prog
+99 MT:..
+512 XFramework:..
+2 win32:.
+3 win32:..
+56 win32:D:
+== level 2
+1 Camellia:D:/publishDDO_PS4_02_02_Master cCamellia.cpp
+31 DD_ONLINE:D:/publishDDO_PS4_02_02_Master cBrowser.cpp cBrowserApplicationTask.cpp cBrowserJSFunctions.cpp cBrowserRenderDevice.cpp sSkeletonTool.cpp HPDDbgMoji.cpp httpPatch.cpp httpPatchClient.cpp httpPatchEntry.cpp httpPatchFileCtrl.cpp httpPatchListener.cpp httpPatchManager.cpp
+1601 DD_ONLINE:prog aAutoCheck.cpp aBase.cpp aCharacterEdit.cpp aCharacterEditTest.cpp aDDOBenchmark.cpp aDevelopArea.cpp aEquipCapture.cpp aGame.cpp aGUIShaderMake.cpp aInit.cpp aLobby.cpp aLogo.cpp
+99 MT:../MT MtJsonReader.cpp MtMemoryAllocator.cpp MtAllocator.cpp MtAllocatorEx.cpp MtDebug.cpp MtDTI.cpp MtMemory.cpp MtObject.cpp MtProperty.cpp MtPropertyList.cpp MtScalableAllocator.cpp MtThread.cpp
+512 XFramework:../XFramework cCaplink.cpp cCaplinkChatGroupCreate.cpp cCaplinkChatGroupListGet.cpp cCaplinkChatGroupMemberAdd.cpp cCaplinkChatGroupMemberLeave.cpp cCaplinkChatGroupMemberListGet.cpp cCaplinkChatGroupMemberReject.cpp cCaplinkChatGroupModify.cpp cCaplinkChatGroupRemove.cpp cCaplinkChatGroupResign.cpp cCaplinkChatLastId.cpp cCaplinkChatListGet.cpp
+2 win32:. snj_browser.cpp target_win32.c
+3 win32:.. main.c netif_impl_lan.c netif_impl_ppp.c
+56 win32:D:/publishDDO_PS4_02_02_Master standard_browser.c standard_browser_action.c standard_browser_cmd.c standard_browser_dombind.c standard_browser_event.c deco_dialog_compo.c deco_prefdlg.c deco_util.c standard_system.c wave_compo_candidate.c wave_compo_itembox.c standard_network.c

@@ -19,6 +19,10 @@ A collection of Ghidra data dumps for the DDON executables.
 
 A collection of JSON exports of the client resource files.
 
+=== docs
+
+The client's documentation (architecture, resource formats), built with `bash tools/docs/check.sh` (needs node, npm and uv; the site lands in `tools/docs/site/`).
+
 === research
 
 ImHex patterns for the resource classes of client 02030004 (`research/02030004/r<Type>-pattern.cpp`) and related notes, moved from ddon-data. Season 3 patterns stay in ddon-data.

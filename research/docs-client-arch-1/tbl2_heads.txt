@@ -1,0 +1,6 @@
+rAchievement	.acv	u32@0=2	u32@4=1318	size=18460	version column: load: 2 (rTbl2<T>::loadRoot compares u32@0 with getDataVersion()); dis
+rAIPawnSkillParamTbl	.aps	u32@0=6	u32@4=1946600510	size=24852	version column: load: 6 (rTbl2<T>::loadRoot compares u32@0 with getDataVersion()); dis
+rAIPawnOrder	.pao	u32@0=15	u32@4=43	size=2416	version column: load: 15 (rTbl2<T>::loadRoot compares u32@0 with getDataVersion()); di
+rAIPawnActNoSwitch	.pas	u32@0=5	u32@4=706054705	size=252	version column: load: 5 (rTbl2<T>::loadRoot compares u32@0 with getDataVersion()); dis
+rAIPawnAutoWordTbl	.paw	u32@0=4	u32@4=106	size=8912	version column: load: 4 (rTbl2<T>::loadRoot compares u32@0 with getDataVersion()); dis
+rAIPawnEmParam	.pep	u32@0=15	u32@4=1138819072	size=364	version column: load: 15 (rTbl2<T>::loadRoot compares u32@0 with getDataVersion()); di

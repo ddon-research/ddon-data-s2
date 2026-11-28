@@ -1,0 +1,67 @@
+== directories
+1 Camellia D:/publishDDO_PS4_02_02_Master/DDO_02_02/capdev200/Middleware/Camellia cCamellia.cpp
+99 MT ../MT MtJsonReader.cpp MtMemoryAllocator.cpp MtAllocator.cpp MtAllocatorEx.cpp MtDebug.cpp MtDTI.cpp MtMemory.cpp MtObject.cpp MtProperty.cpp MtPropertyList.cpp MtScalableAllocator.cpp MtThread.cpp MtType.cpp MtGeomCapsule.cpp MtGeometry3D.cpp
+512 XFramework ../XFramework cCaplink.cpp cCaplinkChatGroupCreate.cpp cCaplinkChatGroupListGet.cpp cCaplinkChatGroupMemberAdd.cpp cCaplinkChatGroupMemberLeave.cpp cCaplinkChatGroupMemberListGet.cpp cCaplinkChatGroupMemberReject.cpp cCaplinkChatGroupModify.cpp cCaplinkChatGroupRemove.cpp cCaplinkChatGroupResign.cpp cCaplinkChatLastId.cpp cCaplinkChatListGet.cpp cCaplinkChatRead.cpp cCaplinkChatSend.cpp cCaplinkContentAchievementGet.cpp
+1601 prog . aAutoCheck.cpp aBase.cpp aCharacterEdit.cpp aCharacterEditTest.cpp aDDOBenchmark.cpp aDevelopArea.cpp aEquipCapture.cpp aGame.cpp aGUIShaderMake.cpp aInit.cpp aLobby.cpp aLogo.cpp aMenu.cpp aNative.cpp aNativeExt.cpp
+4 prog Browser cBrowser.cpp cBrowserApplicationTask.cpp cBrowserJSFunctions.cpp cBrowserRenderDevice.cpp
+1 prog HttpPatchDL HPDDbgMoji.cpp
+1 prog HttpPatchDL/appli sSkeletonTool.cpp
+8 prog HttpPatchDL/modules/httpPatch httpPatch.cpp httpPatchClient.cpp httpPatchEntry.cpp httpPatchFileCtrl.cpp httpPatchListener.cpp httpPatchManager.cpp httpPatchResultCtrl.cpp httpPatchTypes.cpp
+4 prog HttpPatchDL/modules/httpPatch/utility hash.cpp requestQueue.cpp sha256.cpp SlideDic.cpp
+1 prog HttpPatchDL/modules/network networkHttpDownloadManager.cpp
+1 prog HttpPatchDL/xXFramework cHttpClient_C.cpp
+7 prog HttpPatchDL/xvia atomic.cpp diffPatcher.cpp directory.cpp file.cpp path.cpp str.cpp thread.cpp
+2 prog Protocol/LoginSession C2L.cpp L2C.cpp
+2 prog Protocol/UserSession C2S.cpp S2C.cpp
+2 win32  snj_browser.cpp target_win32.c
+3 win32 .. main.c netif_impl_lan.c netif_impl_ppp.c
+6 win32 D:/publishDDO_PS4_02_02_Master/DDO_02_02/DD_ONLINE/middleware/snj_browser_ps3/sdk/wave/apps/browser standard_browser.c standard_browser_action.c standard_browser_cmd.c standard_browser_dombind.c standard_browser_event.c app_browser_ext.c
+31 win32 D:/publishDDO_PS4_02_02_Master/DDO_02_02/DD_ONLINE/middleware/snj_browser_ps3/sdk/wave/apps/browser/parts browser_bookmark_dialog.c browser_bookmark_menu.c browser_button_back.c browser_button_forward.c browser_button_page_load.c browser_button_vp.c browser_certinfo_dialog.c browser_cert_dialog.c browser_clientcert_dialog.c browser_clientcert_import_dialog.c browser_clientcert_select_dialog.c browser_download_dialog.c browser_enterurl_dialog.c browser_generic_parts.c browser_icon_connection.c
+8 win32 D:/publishDDO_PS4_02_02_Master/DDO_02_02/DD_ONLINE/middleware/snj_browser_ps3/sdk/wave/apps/common deco_dialog_compo.c deco_prefdlg.c deco_util.c standard_system.c wave_compo_candidate.c wave_compo_itembox.c list_view_handler.c tabbed_menu_handler.c
+3 win32 D:/publishDDO_PS4_02_02_Master/DDO_02_02/DD_ONLINE/middleware/snj_browser_ps3/sdk/wave/apps/netmngr standard_network.c access_point_dialog.c deco_dialup_select.c
+1 win32 D:/publishDDO_PS4_02_02_Master/DDO_02_02/DD_ONLINE/middleware/snj_browser_ps3/sdk/wave/apps/softkey softkey_external.c
+7 win32 D:/publishDDO_PS4_02_02_Master/DDO_02_02/DD_ONLINE/middleware/snj_browser_ps3/sdk/wave/target/win32/peer wv_peer_app.c wv_peer_file.c wv_peer_js.c wv_peer_net.c wv_peer_system.c wv_peer_wave.c wv_peer_time.c
+== prefixes
+1 Camellia c cCamellia.cpp
+99 MT - MtJsonReader.cpp MtMemoryAllocator.cpp MtAllocator.cpp MtAllocatorEx.cpp MtDebug.cpp MtDTI.cpp MtMemory.cpp MtObject.cpp MtProperty.cpp MtPropertyList.cpp MtScalableAllocator.cpp MtThread.cpp MtType.cpp MtGeomCapsule.cpp MtGeometry3D.cpp
+161 XFramework c cCaplink.cpp cCaplinkChatGroupCreate.cpp cCaplinkChatGroupListGet.cpp cCaplinkChatGroupMemberAdd.cpp cCaplinkChatGroupMemberLeave.cpp cCaplinkChatGroupMemberListGet.cpp cCaplinkChatGroupMemberReject.cpp cCaplinkChatGroupModify.cpp cCaplinkChatGroupRemove.cpp cCaplinkChatGroupResign.cpp cCaplinkChatLastId.cpp cCaplinkChatListGet.cpp cCaplinkChatRead.cpp cCaplinkChatSend.cpp cCaplinkContentAchievementGet.cpp
+1 XFramework cp cpChain.cpp
+99 XFramework n nNetworkSessionDriver.cpp nAITaskPerformance.cpp nAutomation.cpp nEffect.cpp nMotion.cpp nPrim.cpp nDraw.cpp nDrawBlendState.cpp nDrawBuffer.cpp nDrawCommandCache.cpp nDrawDepthStencilState.cpp nDrawIndexBuffer.cpp nDrawInputLayout.cpp nDrawRasterizerState.cpp nDrawResource.cpp
+85 XFramework r rFullbodyIKHuman2.cpp rSoundBank.cpp rTextureJpeg.cpp rArchive.cpp rCameraList.cpp rCloud.cpp rConvexHull.cpp rDeformWeightMap.cpp rGraphPatch.cpp rGrass.cpp rGrass2.cpp rGrassWind.cpp rImplicitSurface.cpp rISC.cpp rMaterial.cpp
+67 XFramework s sCommonDialog.cpp sFile.cpp sMovie.cpp sPlatformUtil.cpp sSavedata.cpp sUserManager.cpp sAI.cpp sApp.cpp sArea.cpp sBenchmark.cpp sCamera.cpp sCapture.cpp sCoprocessor.cpp sEffect.cpp sGpuParticle.cpp
+99 XFramework u uAdhesion.cpp uAmbientShadow.cpp uBaseModel.cpp uCamera.cpp uChain.cpp uCloud.cpp uCnsLookAtEyeball.cpp uCoord.cpp uDPEnvMap.cpp uEnvMap.cpp uFacial.cpp uFilter.cpp uFog.cpp uFreeCamera.cpp uFullbodyIKHuman2.cpp
+18 prog - HPDDbgMoji.cpp hash.cpp SlideDic.cpp atomic.cpp directory.cpp file.cpp path.cpp str.cpp thread.cpp main.cpp DDOAllocator.cpp C2L.cpp L2C.cpp C2S.cpp S2C.cpp
+20 prog a aAutoCheck.cpp aBase.cpp aCharacterEdit.cpp aCharacterEditTest.cpp aDDOBenchmark.cpp aDevelopArea.cpp aEquipCapture.cpp aGame.cpp aGUIShaderMake.cpp aInit.cpp aLobby.cpp aLogo.cpp aMenu.cpp aNative.cpp aNativeExt.cpp
+357 prog c cBrowser.cpp cBrowserApplicationTask.cpp cBrowserJSFunctions.cpp cBrowserRenderDevice.cpp cAcquirementData.cpp cAction.cpp cActiveQuestManager.cpp cActList.cpp cAIGrid.cpp cAIRouteInfo.cpp cAITargetInfo.cpp cArcLoader.cpp cAreaExt.cpp cAreaHit.cpp cAreaHitElement.cpp
+140 prog cp cpContentsEnemy.cpp cpContentsPlayer.cpp cpEnemyBloodStain.cpp cpEnemySbc.cpp cpErosionEnemyBase.cpp cpErosionEnemySmall.cpp cpHumanWarpCtrl.cpp cpItemThrow.cpp cpShlBase.cpp cpShlCollision.cpp cpShlCondition.cpp cpShlConditionJob10.cpp cpShlKeyFrame.cpp cpShlSelector.cpp cpShlSelectorJob10.cpp
+1 prog dd dd_dbg.cpp
+1 prog diff diffPatcher.cpp
+1 prog estimate estimate_cast.cpp
+8 prog http httpPatch.cpp httpPatchClient.cpp httpPatchEntry.cpp httpPatchFileCtrl.cpp httpPatchListener.cpp httpPatchManager.cpp httpPatchResultCtrl.cpp httpPatchTypes.cpp
+162 prog n nEnemy010150.cpp nEnemy010605.cpp nEnemy010611.cpp nEnemy015017.cpp nEnemy015201.cpp nEnemy015320.cpp nEnemy015321.cpp nEnemy015717.cpp nEnemyAction015506.cpp nEnemyAction015720.cpp nEnemyAction015850.cpp nEnemyAction020601.cpp nEnemyAction022000.cpp nEnemyEnv_Float.cpp nEnemyEnv_Ground.cpp
+1 prog network networkHttpDownloadManager.cpp
+1 prog object objectString.cpp
+269 prog r rAbilityList.cpp rAchievement.cpp rAcquirement.cpp rAddItemList.cpp rAdjustParam.cpp rAIPawnActNoSwitch.cpp rAIPawnAutoWordTbl.cpp rAIPawnEmParam.cpp rAIPawnEmTbl.cpp rAIPawnOrder.cpp rAIPawnSkillParam.cpp rAISensor.cpp rAnimalData.cpp rArchiveImport.cpp rArchiveListArray.cpp
+1 prog request requestQueue.cpp
+1 prog res res_ptr.cpp
+1 prog rk rkThinkData.cpp
+94 prog s sSkeletonTool.cpp sAIExt.cpp sAIPawnNotice.cpp sAIPawnSys.cpp sAIPawnTalkMgr.cpp sAppExt.cpp sArchiveManager.cpp sAreaExt.cpp sAreaHit.cpp sBakingJointOrder.cpp sBazaarManager.cpp sBrowser.cpp sCameraExt.cpp sCaplinkManager.cpp sChat.cpp
+1 prog sha sha256.cpp
+173 prog t tAbilityList.cpp tActionUnitCheckTool.cpp tActionUnitMotionCheck.cpp tAIDebug.cpp tAISensor.cpp tArchiveLoadSpeedChecker.cpp tAttackParamCheck.cpp tAutoPerformanceCheck.cpp tAutoPerformanceCheckBase.cpp tAutoPerformanceCheckMemoryInfo.cpp tAutoPerformanceCheckPointMake.cpp tCharParamEnemy.cpp tCnsDDOIK.cpp tDamageProfiler.cpp tDDOArchiveMemorySort.cpp
+382 prog u uAimCheck.cpp uAnimal.cpp uArmor.cpp uAutoCheckUnit.cpp uBlurFilterExt.cpp uCameraBase.cpp uCameraGame.cpp uCharacter.cpp uCharacterEdit.cpp uCharacterSelect.cpp uCnsBoneScale.cpp uCnsBowUpper.cpp uCnsDDOIK.cpp uCnsEdit.cpp uCnsHeadCtrl.cpp
+1 win32 - main.c
+1 win32 access access_point_dialog.c
+1 win32 animation animation_icon.c
+1 win32 app app_browser_ext.c
+29 win32 browser browser_bookmark_dialog.c browser_bookmark_menu.c browser_button_back.c browser_button_forward.c browser_button_page_load.c browser_button_vp.c browser_certinfo_dialog.c browser_cert_dialog.c browser_clientcert_dialog.c browser_clientcert_import_dialog.c browser_clientcert_select_dialog.c browser_download_dialog.c browser_enterurl_dialog.c browser_generic_parts.c browser_icon_connection.c
+1 win32 cert cert_manager.c
+4 win32 deco deco_dialog_compo.c deco_prefdlg.c deco_util.c deco_dialup_select.c
+1 win32 list list_view_handler.c
+2 win32 netif netif_impl_lan.c netif_impl_ppp.c
+1 win32 snj snj_browser.cpp
+1 win32 softkey softkey_external.c
+7 win32 standard standard_browser.c standard_browser_action.c standard_browser_cmd.c standard_browser_dombind.c standard_browser_event.c standard_system.c standard_network.c
+1 win32 tabbed tabbed_menu_handler.c
+1 win32 target target_win32.c
+2 win32 wave wave_compo_candidate.c wave_compo_itembox.c
+7 win32 wv wv_peer_app.c wv_peer_file.c wv_peer_js.c wv_peer_net.c wv_peer_system.c wv_peer_wave.c wv_peer_time.c

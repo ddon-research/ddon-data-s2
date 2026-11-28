@@ -1,0 +1,61 @@
+[project]
+site_name = "DDON client (season 2)"
+site_description = "The architecture of the Dragon's Dogma Online PS4 client, build 02020005, and its resource machinery, as reconstructed from the ELF's DWARF."
+docs_dir = "docs"
+site_dir = "tools/docs/site"
+strict = true
+nav = [
+  { "Home" = "index.md" },
+  { "About these docs" = "about.md" },
+  { "Explanation" = [
+    { "Architecture overview" = "explanation/architecture/index.md" },
+    { "Frameworks and their boundary" = "explanation/architecture/frameworks.md" },
+    { "Main loop and threads" = "explanation/architecture/main-loop.md" },
+    { "Game logic" = "explanation/architecture/game-logic.md" },
+    { "Network" = "explanation/architecture/network.md" },
+    { "GUI" = "explanation/architecture/gui.md" },
+    { "Rendering" = "explanation/architecture/rendering.md" },
+    { "Sound" = "explanation/architecture/sound.md" },
+    { "Input, camera, physics, animation" = "explanation/architecture/input-camera-physics-animation.md" },
+    { "Resources" = "explanation/architecture/resources.md" },
+    { "Cross-cutting concepts" = "explanation/architecture/concepts.md" },
+    { "Resource lifecycle" = "explanation/resources/lifecycle.md" },
+    { "Wrapper formats" = "explanation/resources/wrappers.md" },
+    { "PS4 and PC layouts" = "explanation/resources/ps4-and-pc.md" },
+  ] },
+  { "Reference" = [
+    { "Source tree" = "reference/source-tree.md" },
+    { "Archive (ARC, ARCC, ARCS)" = "reference/formats/archive.md" },
+    { "XFS" = "reference/formats/xfs.md" },
+    { "rTbl2" = "reference/formats/rtbl2.md" },
+    { "Versions and extensions" = "reference/versions-and-extensions.md" },
+    { "Resource classes" = "reference/resource-classes/index.md" },
+    { "Glossary" = "reference/glossary.md" },
+  ] },
+  { "How-to" = [
+    { "Find a class and its bodies" = "how-to/find-a-class.md" },
+    { "Read an rTbl2 table" = "how-to/read-an-rtbl2-table.md" },
+    { "List an archive's entries" = "how-to/list-an-archive.md" },
+  ] },
+]
+
+[project.validation]
+invalid_links = true
+invalid_link_anchors = true
+
+[project.markdown_extensions]
+admonition = {}
+pymdownx.details = {}
+tables = {}
+toc = { permalink = true }
+pymdownx.superfences.custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]
+
+[project.theme]
+language = "en"
+
+[project.theme.features]
+navigation.sections = true
+navigation.path = true
+content.code.copy = true

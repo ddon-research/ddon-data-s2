@@ -1,0 +1,63 @@
+# XFS (MT serializer, binary)
+
+The binary layout `MtSerializer::deserializeBinary` reads and `serializeBinary` writes (`MT/MtSerializer.h`, `MtSerializer.cpp`), in its PS4 form. All values are little-endian. What XFS is for: [Wrapper formats](../../explanation/resources/wrappers.md#xfs-serialized-objects).
+
+!!! warning "Partial"
+    The struct layouts are DWARF facts. The reading order is from the bundle of 2026-11-28: `deserializeBinary` and `readClass` are harness-verified bodies, `readStaticProperty` is harness-verified but differs from the ELF's code in places, `serializeBinary` is a recorded body, and `readDynamicProperty` and `skipProperty` are not described here. The encoding of each property type's value is left to the per-class pages.
+
+## Header
+
+`MtSerializer::HEADER`, 0x18 bytes:
+
+| Offset | Type | Field | Value |
+| --- | --- | --- | --- |
+| 0x00 | `u32` | `magic` | 0x00534658, `XFS\0` |
+| 0x04 | `u16` | `major_version` | must equal `MtSerializer::MAJOR_VERSION`, 15 |
+| 0x06 | `u16` | `minor_version` | must equal the version the caller passes: the class's data version |
+| 0x08 | `u32` | `max_object_id` | the number of object slots to allocate |
+| 0x0C | `u32` | `reserved` | |
+| 0x10 | `u32` | `object_num` | the number of object types in the database |
+| 0x14 | `u32` | `database_size` | the database's size in bytes |
+
+## Database
+
+`database_size` bytes after the header, read whole into memory. It starts with `object_num` offsets, one per object type, each 8 bytes on the PS4; adding the database's address to an offset gives its `OBJECTDATA`. The names inside are offsets from the database's start in the same way.
+
+`MtSerializer::OBJECTDATA`, a header of 0x10 bytes and its property records:
+
+| Offset | Type | Field | Meaning |
+| --- | --- | --- | --- |
+| 0x00 | `u32` (8-byte slot) | `id` | the class's DTI id; the reader replaces it with the `MtDTI*` |
+| 0x08 | bits 0-14 | `prop_num` | the number of property records |
+| 0x08 | bit 15 | `init` | set once the records are mapped to the class's properties (`mappingObject` runs while it is clear) |
+| 0x0C | `u32` | `padding1` | |
+| 0x10 | `PROPERTYDATA[prop_num]` | `prop` | |
+
+`MtSerializer::PROPERTYDATA`, 0x50 bytes on the PS4:
+
+| Offset | Type | Field | Meaning |
+| --- | --- | --- | --- |
+| 0x00 | offset (8-byte slot) | `name` | the property's name |
+| 0x08 | bits 0-7 | `type` | the property's value type |
+| 0x08 | bits 8-15 | `attr` | its attributes; `MtProperty::ATTR_DYNAMIC` selects the dynamic reader |
+| 0x08 | bits 16-30 | `bytes` | the value's size |
+| 0x08 | bit 31 | `disable` | when set, the reader skips the value; set for a property the class lacks *(inferred: `mappingObject` is not examined here)* |
+| 0x0C | `u32` | `padding1` | |
+| 0x10 | two `u32`, or two 16-byte member-function pointers | `offset`, `count` or `getter`, `getcount` | where the value goes in the object *(inferred: filled in memory by `mappingObject`)* |
+| 0x30 | two 16-byte member-function pointers | `setter`, `setcount` | the same, for properties set through functions *(inferred)* |
+
+## Objects
+
+After the database come the objects, read by `readClass`. Each starts with a `u32` `MtSerializer::CLASSDATA`:
+
+| Bits | Field | Meaning |
+| --- | --- | --- |
+| 0 | `inst` | 1 when the object's contents follow here; 0 for a reference to an object already read |
+| 1-15 | `type` | the index of its `OBJECTDATA`; 32,767 (`OBJECTDATA_NULL`) is a null pointer |
+| 16-31 | `id` | the object's slot, below `max_object_id` |
+
+For an instance, the reader creates the object from the type's DTI (or uses the object the caller passed, when it is of that kind), reads a size of pointer width (8 bytes on the PS4), then one value per property record in order. The first object is the root.
+
+## PS4 and PC
+
+The PC client's XFS files are 32-bit: the offset slots are 4 bytes and the property records smaller, since the PC's pointers and member-function pointers are smaller. The PS4 reader cannot read them as they are, so the reconstruction's host converts them (`xfs::to_ps4`) for the 22 classes the resource census counts as 32-bit XFS ([PS4 and PC layouts](../../explanation/resources/ps4-and-pc.md)). Every PC XFS file the census read has major version 15.

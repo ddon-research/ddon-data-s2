@@ -1,0 +1,39 @@
+# rTbl2 table
+
+The layout `rTbl2<T>::load` reads (`DD_ONLINE/prog/rTbl2.h`, `rTbl2.cpp`): the base of 160 of the game's 291 resource classes. All values are little-endian. What the family is for: [Wrapper formats](../../explanation/resources/wrappers.md#rtbl2-tables).
+
+!!! warning "Partial"
+    The layout below is the default `loadCore`. A class that overrides `loadCore` (slot 21) reads something else after the version, and each record's layout is its class's `loadData`; both belong on the per-class pages, which come later. The version check is from the template bodies in `rTbl2.h`; the disk check is the resource census of 2026-11-28 and a six-file sample.
+
+## Layout
+
+| Offset | Type | Field | Read by |
+| --- | --- | --- | --- |
+| 0x0 | `u32` | version | `loadRoot`: the load fails unless it equals the class's `getDataVersion()` |
+| 0x4 | `u32` | record count | the default `loadCore`, which then allocates the records |
+| 0x8 | records | `count` records of the class's type `T` | `loadData(r, &mpData[i])`, once per record |
+
+Values are read through `MtDataReader` (a 4,096-byte buffer over the stream); `rTbl2Base::readDataValue` reads a `u32` with `nDDOIO::readData`.
+
+## In memory
+
+`rTbl2Base : cResource` is 0x70 bytes. `rTbl2<T>` adds `mpData` (`T*`) at 0x70 and `mDataNum` at 0x78. `getData(i)` and `getDataNum()` serve them.
+
+## On disk
+
+In all 160 rTbl2 classes, `u32` at 0 equals the class's `getDataVersion()` in every sampled file (up to 64 per extension; resource census). For the default `loadCore`, `u32` at 4 is the record count:
+
+| Class | Extension | Version at 0x0 | `u32` at 0x4 | File size |
+| --- | --- | --- | --- | --- |
+| `rAchievement` | `.acv` | 2 | 1,318 | 18,460 |
+| `rAIPawnOrder` | `.pao` | 15 | 43 | 2,416 |
+| `rAIPawnAutoWordTbl` | `.paw` | 4 | 106 | 8,912 |
+| `rAIPawnSkillParamTbl` | `.aps` | 6 | not a count | 24,852 |
+| `rAIPawnActNoSwitch` | `.pas` | 5 | not a count | 252 |
+| `rAIPawnEmParam` | `.pep` | 15 | not a count | 364 |
+
+In the last three, the word at 4 is not a plausible count: those classes read their own body after the version *(inferred from the values; their `loadCore` and `loadData` are not examined here)*.
+
+## Saving
+
+`rTbl2` declares no `save`: a table class that declares none of its own inherits `cResource::save`, which returns false.

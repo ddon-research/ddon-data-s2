@@ -73,7 +73,7 @@ The flowchart groups the 25 passes in the order of the enum. An arrow means "run
 --8<-- "diagrams/architecture-render-passes.mmd"
 ```
 
-The order is the enum's, and the replay follows it because the pass sits in the top bits of each tag's sort key *(inferred from the key's layout)*. The groups, from the first to the last:
+The order is the enum's, and the replay follows it because the pass sits in the top bits of each tag's sort key *(inferred from the key's layout)*. The groups, from the first to the last *(what each pass does is inferred from its name, the scene's targets and the effect file's deferred lighting functions)*:
 
 1. **Depth.** `PASS_SUBSCENE` and `PASS_BEGIN` open the frame. `PASS_BACKFACE_ZPASS` writes the depth of back faces (the scene keeps a back-face depth texture for it), and `PASS_ZPREPASS` writes the depth of the opaque surfaces, so that later passes shade each pixel once.
 2. **The G-buffer and the lights.** `PASS_GBUFFER` and `PASS_GBUFFER_OVERLAP` fill the G-buffer with normals and depth. `PASS_LIGHT_MASK` marks which pixels a light can reach, and `PASS_LIGHTING` adds each light into the two light accumulation buffers (`mpLightAccumulation0`, `mpLightAccumulation1`). `PASS_GBUFFER_TRANS` and `PASS_LIGHTING_TRANS` do the same for transparent surfaces, in a smaller buffer: the transparent layers are a quarter of the screen with four layers or one, or full size with one (`DEFERRED_LIGHTING_TRANSPARENT_TYPE`). `PASS_AMBIENT_MASK` marks the ambient shadows, and `PASS_TANGENT` writes the tangents a few materials need.

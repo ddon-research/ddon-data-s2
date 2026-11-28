@@ -34,6 +34,8 @@ A list of reverb settings: per entry an id, an output level and an `sSound::Reve
 
 ## Data model
 
+A reverb list holds reverb presets, each an id, an output level and the reverb's settings (`sSound::ReverbParameter`, the room, decay, reflection and diffusion values of a standard reverb model). The game has one list in `sound/set/rv`, and 353 stage folders carry their own copy *(the override is inferred from the paths)*.
+
 <!-- data-model:generated begin -->
 The classes `rSoundReverb` holds its data in, from the DWARF layout records: 5 types with 21 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -47,18 +49,18 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rSoundReverb::MyDTI` |  | `MtDTI` | 0 |
-| `rSoundReverb::cSoundReverbData` |  | `MtObject` | 3 |
-| `rSoundReverb::cSoundReverbData::MyDTI` |  | `MtDTI` | 0 |
+| `rSoundReverb::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
+| `rSoundReverb::cSoundReverbData` | One reverb preset: its id, the reverb settings and an output level. | `MtObject` | 3 |
+| `rSoundReverb::cSoundReverbData::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rSoundReverb`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mHeader` | `rSoundReverb::HEADER` | 12 |  |
-| 0x80 | `mReverb` | `MtTypedArray<rSoundReverb::cSoundReverbData>` | 32 |  |
-| 0xa0 | `mpIdToIndexTbl` | `u16*` |  |  |
-| 0xa8 | `mIdToIndexTblNum` | `u16` |  |  |
+| 0x70 | `mHeader` | `rSoundReverb::HEADER` | 12 | A copy of the file's header. |
+| 0x80 | `mReverb` | `MtTypedArray<rSoundReverb::cSoundReverbData>` | 32 | The presets, one `cSoundReverbData` per entry. |
+| 0xa0 | `mpIdToIndexTbl` | `u16*` |  | The lookup from a preset's id to its index. |
+| 0xa8 | `mIdToIndexTblNum` | `u16` |  | The size of that lookup. |
 
 ### Nested types
 
@@ -68,10 +70,10 @@ A struct of 12 bytes (0xc); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `Magic` | `u32` |  |  |
-| 0x4 | `Version` | `u8` |  |  |
-| 0x6 | `ArrayNum` | `u16` |  |  |
-| 0x8 | `OneSize` | `u16` |  |  |
+| 0x0 | `Magic` | `u32` |  | The file's magic, checked by `load`. |
+| 0x4 | `Version` | `u8` |  | The format version, checked by `load`. |
+| 0x6 | `ArrayNum` | `u16` |  | The number of presets. |
+| 0x8 | `OneSize` | `u16` |  | The size of one preset in the file. *(inferred: the name)* |
 
 #### `rSoundReverb::MyDTI`
 
@@ -85,9 +87,9 @@ A class of 72 bytes (0x48); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mId` | `u32` |  |  |
-| 0xc | `mReverbData` | `sSound::ReverbParameter` | 56 |  |
-| 0x44 | `mOutputLevel` | `f32` |  |  |
+| 0x8 | `mId` | `u32` |  | The preset's id, which sub-mixers and zones name. *(inferred: the names)* |
+| 0xc | `mReverbData` | `sSound::ReverbParameter` | 56 | The reverb settings, an `sSound::ReverbParameter`. |
+| 0x44 | `mOutputLevel` | `f32` |  | The reverb's output level. *(inferred: the name)* |
 
 #### `rSoundReverb::cSoundReverbData::MyDTI`
 

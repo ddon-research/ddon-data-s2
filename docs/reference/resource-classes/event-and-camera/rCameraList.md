@@ -41,6 +41,8 @@ The camera cuts of one cut scene: per camera, the motion curves of its position,
 
 ## Data model
 
+A camera list holds the camera cuts of one cut scene. Its file is one block relocated in place: a header with the number of cameras, then per camera its length in frames and four curves, the position, the look-at point, the rotation and the field of view, each an `nMotion` curve of the same kind the motion lists use for joints ([rMotionList](../animation-and-motion/rMotionList.md)). The 37 files sit beside the events' timelines, and the [rScheduler](rScheduler.md) of an event creates its camera list as a resource.
+
 <!-- data-model:generated begin -->
 The classes `rCameraList` holds its data in, from the DWARF layout records: 5 types with 37 fields, 1 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -54,13 +56,13 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rCameraList::MyDTI` |  | `MtDTI` | 0 |
+| `rCameraList::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rCameraList`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mpHdr` | `rCameraList::CAMERA_LIST_HDR*` |  |  |
+| 0x70 | `mpHdr` | `rCameraList::CAMERA_LIST_HDR*` |  | The whole file as one block, read and relocated in place by `load`: the header, then the cameras it points at. |
 
 ### Nested types
 
@@ -70,15 +72,15 @@ A class of 216 bytes (0xd8); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `userdata` | `s32[8]` |  |  |
-| 0x20 | `frame_num` | `u32` |  |  |
-| 0x24 | `fovtype` | `u32` |  |  |
-| 0x28 | `aspect` | `f32` |  |  |
-| 0x2c | `padding` | `u32` |  |  |
-| 0x30 | `mot_pos` | `nMotion::MOTION_PARAM` | 48 |  |
-| 0x60 | `mot_target` | `nMotion::MOTION_PARAM` | 48 |  |
-| 0x90 | `mot_quat` | `nMotion::MOTION_PARAM` | 48 |  |
-| 0xc0 | `mot_fov` | `nMotion::CURVE_PARAM` | 24 |  |
+| 0x0 | `userdata` | `s32[8]` |  | Eight words for the tool or the game's own use, not read by the load. *(inferred: the name)* |
+| 0x20 | `frame_num` | `u32` |  | The cut's length in frames. *(inferred: the name)* |
+| 0x24 | `fovtype` | `u32` |  | How `mot_fov` is to be read, for example as a vertical or a horizontal angle. *(inferred: the name)* |
+| 0x28 | `aspect` | `f32` |  | The aspect ratio the cut was authored for. *(inferred: the name)* |
+| 0x2c | `padding` | `u32` |  | Padding to align the curves that follow. |
+| 0x30 | `mot_pos` | `nMotion::MOTION_PARAM` | 48 | The camera's position over the cut, an `nMotion::MOTION_PARAM` curve whose `pparam` and `pparamex` offsets `load` relocates. |
+| 0x60 | `mot_target` | `nMotion::MOTION_PARAM` | 48 | The point the camera looks at over the cut, a `MOTION_PARAM` curve relocated the same way. |
+| 0x90 | `mot_quat` | `nMotion::MOTION_PARAM` | 48 | The camera's rotation over the cut, a `MOTION_PARAM` curve relocated the same way. *(inferred: the name, a quaternion)* |
+| 0xc0 | `mot_fov` | `nMotion::CURVE_PARAM` | 24 | The field of view over the cut, an `nMotion::CURVE_PARAM` float curve whose `pparam` `load` relocates. |
 
 #### `rCameraList::CAMERA_LIST_HDR`
 
@@ -86,10 +88,10 @@ A struct of 16 bytes (0x10); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `magic` | `u32` |  |  |
-| 0x4 | `version` | `u16` |  |  |
-| 0x6 | `camera_num` | `u16` |  |  |
-| 0x8 | `pcamera` | `rCameraList::CAMERA_INFO* [1]` |  |  |
+| 0x0 | `magic` | `u32` |  | The file's magic, 0x4d434c (`LCM\0`); `load` fails on any other. |
+| 0x4 | `version` | `u16` |  | The format version, which must equal `DATA_VERSION`. |
+| 0x6 | `camera_num` | `u16` |  | The number of cameras (cuts) in `pcamera`. |
+| 0x8 | `pcamera` | `rCameraList::CAMERA_INFO* [1]` |  | One file offset per camera, which `load` turns into a pointer to its `CAMERA_INFO`; a null offset stays null. |
 
 #### `rCameraList::MyDTI`
 

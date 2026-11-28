@@ -15,20 +15,20 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `(anonymous)` | `nMotion::KEYINFO_U32::anonymous_type` |  |  |
-| 0x0 | `opt` | `u32` |  |  |
-| 0x0 | `(anonymous)` | `anonymous_type` |  |  |
-| 0x0 | `curve` | `u32` |  |  |
-| 0x0 | `frame` | `u32` |  |  |
-| 0x0 | `reserved` | `u32` |  |  |
-| 0x4 | `(anonymous)` | `nMotion::KEYINFO_U32::anonymous_type` |  |  |
-| 0x4 | `value` | `u32` |  |  |
-| 0x4 | `valS32` | `s32` |  |  |
-| 0x4 | `valF32` | `f32` |  |  |
-| 0x8 | `(anonymous)` | `nMotion::KEYINFO_U32::anonymous_type` |  |  |
-| 0x8 | `paramU` | `u32[2]` |  |  |
-| 0x8 | `paramS` | `s32[2]` |  |  |
-| 0x8 | `paramF` | `f32[2]` |  |  |
+| 0x0 | `(anonymous)` | `nMotion::KEYINFO_U32::anonymous_type` |  | A union: the fields after it at the same offset are readings of the same bytes, as a word, its bit-fields, or a value of another type. |
+| 0x0 | `opt` | `u32` |  | The bit-fields as one word. |
+| 0x0 | `(anonymous)` | `anonymous_type` |  | A union: the fields after it at the same offset are readings of the same bytes, as a word, its bit-fields, or a value of another type. |
+| 0x0 | `curve` | `u32` |  | The key's interpolation, 8 bits. *(inferred: the name)* |
+| 0x0 | `frame` | `u32` |  | The key's frame, 16 bits. *(inferred: the name)* |
+| 0x0 | `reserved` | `u32` |  | 8 unused bits. |
+| 0x4 | `(anonymous)` | `nMotion::KEYINFO_U32::anonymous_type` |  | A union: the fields after it at the same offset are readings of the same bytes, as a word, its bit-fields, or a value of another type. |
+| 0x4 | `value` | `u32` |  | The key's value as an unsigned word. |
+| 0x4 | `valS32` | `s32` |  | The same as a signed integer. |
+| 0x4 | `valF32` | `f32` |  | The same as a float. |
+| 0x8 | `(anonymous)` | `nMotion::KEYINFO_U32::anonymous_type` |  | A union: the fields after it at the same offset are readings of the same bytes, as a word, its bit-fields, or a value of another type. |
+| 0x8 | `paramU` | `u32[2]` |  | Two parameters of the key, as unsigned words. *(inferred: the name)* |
+| 0x8 | `paramS` | `s32[2]` |  | The same as signed integers. |
+| 0x8 | `paramF` | `f32[2]` |  | The same as floats. |
 
 ## Where the code reads it
 

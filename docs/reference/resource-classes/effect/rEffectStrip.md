@@ -40,6 +40,8 @@ A strip (ribbon) effect's geometry: parts, joints, vertices and indices in one p
 
 ## Data model
 
+A strip is the geometry of a ribbon effect: parts, joints, and vertices with up to four joint weights each, so the strip bends with a model. Effect lists use a strip as the range their particles are set along or a path they move along. 72 files.
+
 <!-- data-model:generated begin -->
 The classes `rEffectStrip` holds its data in, from the DWARF layout records: 2 types with 16 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -53,19 +55,19 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rEffectStrip::MyDTI` |  | `MtDTI` | 0 |
-| `rEffectStrip::VERTEX_PARAM` |  |  | 16 |
+| `rEffectStrip::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
+| `rEffectStrip::VERTEX_PARAM` | One vertex of the strip: its position, normal and up to four joints with their weights. |  | 16 |
 
 ### Fields of `rEffectStrip`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mpParamBuff` | `u8*` |  |  |
-| 0x78 | `mParamBuffSize` | `u32` |  |  |
-| 0x7c | `mPartsNum` | `u32` |  |  |
-| 0x80 | `mJointNum` | `u32` |  |  |
-| 0x84 | `mTotalVertexNum` | `u32` |  |  |
-| 0x88 | `mTotalIndexNum` | `u32` |  |  |
+| 0x70 | `mpParamBuff` | `u8*` |  | The parameter block after the header, copied whole: parts, joints, vertices and indices. |
+| 0x78 | `mParamBuffSize` | `u32` |  | Its size, the header's `ParamBuffSize`; 0 fails the load. |
+| 0x7c | `mPartsNum` | `u32` |  | The number of parts, from the header. |
+| 0x80 | `mJointNum` | `u32` |  | The number of joints, from the header. |
+| 0x84 | `mTotalVertexNum` | `u32` |  | The number of vertices, from the header. |
+| 0x88 | `mTotalIndexNum` | `u32` |  | The number of indices, from the header. |
 
 ### Nested types
 
@@ -81,22 +83,22 @@ A struct of 32 bytes (0x20); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `Pos` | `MtFloat3` | 12 |  |
-| 0xc | `(anonymous)` | `rEffectStrip::VERTEX_PARAM::anonymous_type` |  |  |
-| 0xc | `BlendIndices` | `u32` |  |  |
-| 0xc | `(anonymous)` | `anonymous_type` |  |  |
-| 0xc | `BlendIndex0` | `u32` |  |  |
-| 0xc | `BlendIndex1` | `u32` |  |  |
-| 0xc | `BlendIndex2` | `u32` |  |  |
-| 0xc | `BlendIndex3` | `u32` |  |  |
-| 0x10 | `Norm` | `MtFloat3` | 12 |  |
-| 0x1c | `(anonymous)` | `rEffectStrip::VERTEX_PARAM::anonymous_type` |  |  |
-| 0x1c | `BlendWeights` | `u32` |  |  |
-| 0x1c | `(anonymous)` | `anonymous_type` |  |  |
-| 0x1c | `BlendWeight0` | `u32` |  |  |
-| 0x1c | `BlendWeight1` | `u32` |  |  |
-| 0x1c | `BlendWeight2` | `u32` |  |  |
-| 0x1c | `BlendWeight3` | `u32` |  |  |
+| 0x0 | `Pos` | `MtFloat3` | 12 | The vertex's position. |
+| 0xc | `(anonymous)` | `rEffectStrip::VERTEX_PARAM::anonymous_type` |  | A union: the fields after it at the same offset read the same word as one value or as its four bytes. |
+| 0xc | `BlendIndices` | `u32` |  | The four joint indices as one word. |
+| 0xc | `(anonymous)` | `anonymous_type` |  | A union: the fields after it at the same offset read the same word as one value or as its four bytes. |
+| 0xc | `BlendIndex0` | `u32` |  | The first joint index. *(inferred: the name)* |
+| 0xc | `BlendIndex1` | `u32` |  | The second. *(inferred: the name)* |
+| 0xc | `BlendIndex2` | `u32` |  | The third. *(inferred: the name)* |
+| 0xc | `BlendIndex3` | `u32` |  | The fourth. *(inferred: the name)* |
+| 0x10 | `Norm` | `MtFloat3` | 12 | The vertex's normal. |
+| 0x1c | `(anonymous)` | `rEffectStrip::VERTEX_PARAM::anonymous_type` |  | A union: the fields after it at the same offset read the same word as one value or as its four bytes. |
+| 0x1c | `BlendWeights` | `u32` |  | The four weights as one word. |
+| 0x1c | `(anonymous)` | `anonymous_type` |  | A union: the fields after it at the same offset read the same word as one value or as its four bytes. |
+| 0x1c | `BlendWeight0` | `u32` |  | The first joint's weight. *(inferred: the name)* |
+| 0x1c | `BlendWeight1` | `u32` |  | The second's. *(inferred: the name)* |
+| 0x1c | `BlendWeight2` | `u32` |  | The third's. *(inferred: the name)* |
+| 0x1c | `BlendWeight3` | `u32` |  | The fourth's. *(inferred: the name)* |
 
 ### Enums
 

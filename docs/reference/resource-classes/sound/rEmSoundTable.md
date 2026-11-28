@@ -45,6 +45,8 @@ An [rTbl2](../../formats/rtbl2.md) table of `cEmSoundTable` records, read by `rT
 
 ## Data model
 
+An enemy's sound table lists the sounds attached to its body: each `cEmSoundTable` a sound number, the bone it plays at with an offset, whether it follows the bone and whether it stops once the enemy has died. 243 records over 126 enemies; the sound numbers (100 to 602, mostly 501) are request numbers of the enemy's sound requests *(inferred from the names)*. Its effect counterpart is [rEmEffectTable](../effect/rEmEffectTable.md).
+
 <!-- data-model:generated begin -->
 The classes `rEmSoundTable` holds its data in, from the DWARF layout records: 2 types with 8 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -58,8 +60,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cEmSoundTable`](../../data-classes/sound/cEmSoundTable.md) |  | `MtObject` | 8 |
-| `rEmSoundTable::MyDTI` |  | `MtDTI` | 0 |
+| [`cEmSoundTable`](../../data-classes/sound/cEmSoundTable.md) | One sound an enemy plays: which sound number, on which bone and offset, whether it follows the bone and whether it plays on death; 243 over 126 files. | `MtObject` | 8 |
+| `rEmSoundTable::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rEmSoundTable`
 

@@ -14,11 +14,11 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mEmId` | `u32` |  |  |
-| 0xc | `mRange1` | `f32` |  |  |
-| 0x10 | `mRange2` | `f32` |  |  |
-| 0x14 | `mCamera` | `u32` |  |  |
-| 0x18 | `mGroup` | `bool` |  |  |
+| 0x8 | `mEmId` | `u32` |  | The enemy id (such as 0x015000, the Cyclops; 0x015030, the Grand Ent), which the enemy names resolve for 132 of the 137 records. |
+| 0xc | `mRange1` | `f32` |  | The nearer of the camera's two distances to the enemy, 800 to 8000 world units; 1000 for the Cyclops. *(inferred: the name)* |
+| 0x10 | `mRange2` | `f32` |  | The farther distance, 1000 to 10000, always above `mRange1` (1400 for the Cyclops). *(inferred: the name)* |
+| 0x14 | `mCamera` | `u32` |  | The camera kind used for the enemy, 0 to 5; 1 on 49 enemies. *(inferred: the name)* |
+| 0x18 | `mGroup` | `bool` |  | Whether the camera frames the enemy's group; true on 18 enemies. *(inferred: the name)* |
 
 ## Enums
 

@@ -15,17 +15,17 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `(anonymous)` | `nMotion::CURVE_PARAM::anonymous_type` |  |  |
-| 0x0 | `(anonymous)` | `anonymous_type` |  |  |
-| 0x0 | `type` | `u32` |  |  |
-| 0x0 | `usage` | `u32` |  |  |
-| 0x0 | `curve_type` | `u32` |  |  |
-| 0x0 | `curve_no` | `u32` |  |  |
-| 0x0 | `header` | `u32` |  |  |
-| 0x4 | `param_size` | `u32` |  |  |
-| 0x8 | `fbottom` | `f32` |  |  |
-| 0xc | `frange` | `f32` |  |  |
-| 0x10 | `pparam` | `void*` |  |  |
+| 0x0 | `(anonymous)` | `nMotion::CURVE_PARAM::anonymous_type` |  | The union of the word at 0x0: the whole `header`, or its bit-fields `type`, `usage`, `curve_type` and `curve_no`. |
+| 0x0 | `(anonymous)` | `anonymous_type` |  | The union of the word at 0x0: the whole `header`, or its bit-fields `type`, `usage`, `curve_type` and `curve_no`. |
+| 0x0 | `type` | `u32` |  | The curve's key format, which selects the function that reads it. *(inferred: the name, as `MOTION_PARAM`'s type)* |
+| 0x0 | `usage` | `u32` |  | What the curve drives. *(inferred: the name)* |
+| 0x0 | `curve_type` | `u32` |  | The curve's interpolation. *(inferred: the name)* |
+| 0x0 | `curve_no` | `u32` |  | The curve's number in its owner. *(inferred: the name)* |
+| 0x0 | `header` | `u32` |  | The four bit-fields as one word. |
+| 0x4 | `param_size` | `u32` |  | The size of the key data at `pparam`, in bytes. *(inferred: the name)* |
+| 0x8 | `fbottom` | `f32` |  | The value's lower bound, which decodes the packed keys with `frange`. *(inferred: the names)* |
+| 0xc | `frange` | `f32` |  | The value's range above `fbottom`. *(inferred: the names)* |
+| 0x10 | `pparam` | `void*` |  | The key data, a file offset that the owning list's `load` relocates (in [rCameraList](../../resource-classes/event-and-camera/rCameraList.md), the field of view). |
 
 ## Enums
 

@@ -36,6 +36,8 @@ The one property, from `rCameraQuakeList::createProperty`, is `mQuakeList` (0x70
 
 ## Data model
 
+`cam_quake.cql` is the game's one table of camera shakes, an XFS object database of named `cQuakeParam` entries (such as `EverFall` and `Dragon_0`): each a magnitude and a position, how far it reaches, its head, main and tail times and its fade curves. A camera setting picks a shake by number (`cCamExParam::mQuakeNo`); the code that plays the shakes is not examined here.
+
 <!-- data-model:generated begin -->
 The classes `rCameraQuakeList` holds its data in, from the DWARF layout records: 1 type with 0 fields, 1 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -49,13 +51,13 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rCameraQuakeList::MyDTI` |  | `MtDTI` | 0 |
+| `rCameraQuakeList::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rCameraQuakeList`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mQuakeList` | `MtArray` | 32 |  |
+| 0x70 | `mQuakeList` | `MtArray` | 32 | The named camera shakes, an `MtArray` of `cQuakeParam` objects (name, head, main and tail times, magnitude, position, radius, spread, damping, period, roll and fade curves), deserialized from the XFS data; `cCamExParam::mQuakeNo` picks one by its position *(inferred: the name)*. |
 
 ### Nested types
 

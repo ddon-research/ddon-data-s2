@@ -48,6 +48,8 @@ ddon-extractor's JSON agrees on all 128 values compared.
 
 ## Data model
 
+`vfxlightinf.eli` says how strongly the scene's light acts on visual effects: 16 steps, each a light intensity (0 to 5) with five custom values and two environment values. What the custom and environment values scale is not in the evidence.
+
 <!-- data-model:generated begin -->
 The classes `rVfxLightInfluence` holds its data in, from the DWARF layout records: 2 types with 8 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -61,8 +63,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cVfxLightInfluence`](../../data-classes/effect/cVfxLightInfluence.md) |  | `MtObject` | 8 |
-| `rVfxLightInfluence::MyDTI` |  | `MtDTI` | 0 |
+| [`cVfxLightInfluence`](../../data-classes/effect/cVfxLightInfluence.md) | One step of how strongly the scene's light acts on effects: a light intensity with its custom and environment values; 16 in the one file. | `MtObject` | 8 |
+| `rVfxLightInfluence::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rVfxLightInfluence`
 

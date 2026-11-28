@@ -15,23 +15,23 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `param` | `nMotion::MOTION_PARAM*` |  |  |
-| 0x8 | `param_num` | `u32` |  |  |
-| 0xc | `frame_num` | `u32` |  |  |
-| 0x10 | `loop_frame` | `s32` |  |  |
-| 0x20 | `base_trans` | `MtVector3` | 16 |  |
-| 0x30 | `base_quat` | `MtQuaternion` | 16 |  |
-| 0x40 | `(anonymous)` | `nMotion::MOTION_INFO::anonymous_type` |  |  |
-| 0x40 | `(anonymous)` | `anonymous_type` |  |  |
-| 0x40 | `attr` | `u32` |  |  |
-| 0x40 | `kf_num` | `u32` |  |  |
-| 0x40 | `seq_num` | `u32` |  |  |
-| 0x40 | `duplicate` | `u32` |  |  |
-| 0x40 | `reserved` | `u32` |  |  |
-| 0x40 | `info` | `u32` |  |  |
-| 0x44 | `padding` | `u32` |  |  |
-| 0x48 | `seq_info` | `nMotion::SEQUENCE_INFO*` |  |  |
-| 0x50 | `kf_info` | `nMotion::KEYFRAME_INFO*` |  |  |
+| 0x0 | `param` | `nMotion::MOTION_PARAM*` |  | The motion's curves, one `MOTION_PARAM` per animated joint channel, an offset that `rMotionList::load` relocates. |
+| 0x8 | `param_num` | `u32` |  | The number of curves at `param`. |
+| 0xc | `frame_num` | `u32` |  | The motion's length in frames. *(inferred: the name)* |
+| 0x10 | `loop_frame` | `s32` |  | The frame the motion loops back to, or -1 when it does not loop. *(inferred: the name)* |
+| 0x20 | `base_trans` | `MtVector3` | 16 | The root's translation the motion starts from. *(inferred: the name)* |
+| 0x30 | `base_quat` | `MtQuaternion` | 16 | The root's rotation it starts from. *(inferred: the name)* |
+| 0x40 | `(anonymous)` | `nMotion::MOTION_INFO::anonymous_type` |  | A union: the fields after it at the same offset are readings of the same bytes, the word or its bit-fields. |
+| 0x40 | `(anonymous)` | `anonymous_type` |  | A union: the fields after it at the same offset are readings of the same bytes, the word or its bit-fields. |
+| 0x40 | `attr` | `u32` |  | Attribute bits of the motion, 16 bits. *(inferred: the name)* |
+| 0x40 | `kf_num` | `u32` |  | The number of key frame tracks at `kf_info`, 5 bits. |
+| 0x40 | `seq_num` | `u32` |  | The number of sequence pages, 3 bits. *(inferred: the name)* |
+| 0x40 | `duplicate` | `u32` |  | 3 bits that say which parts the motion shares with another, so `load` leaves them alone: `D_MOTION` 1 (the curves), `D_SEQUENCE` 2, `D_KEYFRAME` 4. |
+| 0x40 | `reserved` | `u32` |  | 5 unused bits. |
+| 0x40 | `info` | `u32` |  | The bit-fields as one word. |
+| 0x44 | `padding` | `u32` |  | Padding. |
+| 0x48 | `seq_info` | `nMotion::SEQUENCE_INFO*` |  | The motion's sequence data, `SEQUENCE_INFO` per page, relocated by `load`. |
+| 0x50 | `kf_info` | `nMotion::KEYFRAME_INFO*` |  | The key frame tracks, `kf_num` `KEYFRAME_INFO`, relocated by `load`. |
 
 ## Enums
 

@@ -14,7 +14,7 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mValue` | `u32` |  |  |
+| 0x8 | `mValue` | `u32` |  | An unused word; the 246 files hold no record. |
 
 ## Where the code reads it
 

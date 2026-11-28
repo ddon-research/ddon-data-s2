@@ -48,6 +48,8 @@ ddon-extractor's JSON agrees on all 685 values compared.
 
 ## Data model
 
+`em_large_camera.lcp` tells the camera how to frame large enemies: per enemy id two distances, a camera kind and a group flag. Its 137 ids resolve through the enemy names for 132 of them, such as the Cyclops and its armoured kind (both 1,000 and 1,400), the Grand Ent (1,800 and 2,500) and the Troll.
+
 <!-- data-model:generated begin -->
 The classes `rLargeCameraParam` holds its data in, from the DWARF layout records: 2 types with 5 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -61,8 +63,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cLargeCameraParam`](../../data-classes/event-and-camera/cLargeCameraParam.md) |  | `MtObject` | 5 |
-| `rLargeCameraParam::MyDTI` |  | `MtDTI` | 0 |
+| [`cLargeCameraParam`](../../data-classes/event-and-camera/cLargeCameraParam.md) | The camera setting for one large enemy: its enemy id, two distances, the camera kind and a group flag; 137 enemies, such as the Cyclops, the Ent and the Troll. | `MtObject` | 5 |
+| `rLargeCameraParam::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rLargeCameraParam`
 

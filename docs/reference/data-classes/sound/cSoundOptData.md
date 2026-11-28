@@ -14,9 +14,9 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mCategory` | `u32` |  |  |
-| 0xc | `mItem` | `u32` |  |  |
-| 0x10 | `mChannel` | `s32[6]` |  |  |
+| 0x8 | `mCategory` | `u32` |  | The option's category, 0 to 3. *(inferred: the name)* |
+| 0xc | `mItem` | `u32` |  | The item in the category, 0 to 5. *(inferred: the name)* |
+| 0x10 | `mChannel` | `s32[6]` |  | Up to six channel numbers the item sets, the unused ones -1: for example 80 and 81 for category 3, item 0, or 101, 102, 104, 105 and 106 for category 0, item 2. *(inferred: the name; what a channel number names is not in the evidence)* |
 
 ## Enums
 

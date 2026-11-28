@@ -14,8 +14,8 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mWeatherID` | `s32` |  |  |
-| 0x10 | `mpEfcParam` | `res_ptr<rWeatherEffectParam>` | 8 |  |
+| 0x8 | `mWeatherID` | `s32` |  | The weather id, 1, 2 and 3 in every file: fine, cloudy and rainy, as [Weather and time](../../../explanation/features/weather.md) reads them. *(the names are inferred there)* |
+| 0x10 | `mpEfcParam` | `res_ptr<rWeatherEffectParam>` | 8 | The weather's effect corrections, an [rWeatherEffectParam](../../resource-classes/effect/rWeatherEffectParam.md) created from a class name and a path. |
 
 ## Where the code reads it
 

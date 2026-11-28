@@ -14,61 +14,61 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mType` | `nCameraGame::CAMERA_TYPE` |  |  |
-| 0x10 | `mComment` | `MtString` | 8 |  |
-| 0x18 | `mRelVer` | `u16` |  |  |
-| 0x1c | `mPriority` | `s32` |  |  |
-| 0x20 | `mConditionFlag` | `u32` |  |  |
-| 0x24 | `mConditionPlDist` | `f32` |  |  |
-| 0x28 | `mConditionCamDist` | `f32` |  |  |
-| 0x2c | `mQuakeNo` | `s32` |  |  |
-| 0x30 | `mIsWaitCameraEnd` | `bool` |  |  |
-| 0x34 | `mEnableFrame` | `f32` |  |  |
-| 0x38 | `mCantReqFrame` | `f32` |  |  |
-| 0x3c | `mRequestGroup` | `s32` |  |  |
-| 0x40 | `mCantReqGroupBit` | `u32` |  |  |
-| 0x44 | `mCangReqFrameGroup` | `f32` |  |  |
-| 0x48 | `mCameraTarget` | `nCameraGame::TARGET_TYPE` |  |  |
-| 0x4c | `mGroup` | `u32` |  |  |
-| 0x50 | `mId` | `u32` |  |  |
-| 0x54 | `mTargetJoint` | `s32` |  |  |
-| 0x58 | `mDistance` | `f32` |  |  |
-| 0x5c | `mHeight` | `f32` |  |  |
-| 0x60 | `mOffsetX` | `f32` |  |  |
-| 0x64 | `mOffsetZ` | `f32` |  |  |
-| 0x68 | `mFov` | `f32` |  |  |
-| 0x6c | `mRoll` | `f32` |  |  |
-| 0x70 | `mCtrlOption` | `u32` |  |  |
-| 0x74 | `mAngLimitXMin` | `f32` |  |  |
-| 0x78 | `mAngLimitXMax` | `f32` |  |  |
-| 0x7c | `mCtrlCurve` | `MtHermiteCurve` | 64 |  |
-| 0xbc | `mInterCamRate` | `f32` |  |  |
-| 0xc0 | `mMargin` | `MtVector3` | 16 |  |
-| 0xd0 | `mMarginAdjPow` | `f32` |  |  |
-| 0xd4 | `mStartInterType` | `cCamInterPreset::INTER_TYPE` |  |  |
-| 0xd8 | `mStartFrameType` | `cCamInterPreset::FRAME_TYPE` |  |  |
-| 0xdc | `mStartInterFrame` | `f32` |  |  |
-| 0xe0 | `mStartInterCurve` | `MtHermiteCurve` | 64 |  |
-| 0x120 | `mEndInterType` | `cCamInterPreset::INTER_TYPE` |  |  |
-| 0x124 | `mEndFrameType` | `cCamInterPreset::FRAME_TYPE` |  |  |
-| 0x128 | `mEndInterCurve` | `MtHermiteCurve` | 64 |  |
-| 0x168 | `mEndInterFrame` | `f32` |  |  |
-| 0x16c | `mDofFilterFlag` | `u32` |  |  |
-| 0x170 | `mDOFFilterNearBlurLimit` | `f32` |  |  |
-| 0x174 | `mDOFFilterFarBlurLimit` | `f32` |  |  |
-| 0x178 | `mDOFFilterNear` | `f32` |  |  |
-| 0x17c | `mDOFFilterFar` | `f32` |  |  |
-| 0x180 | `mDOFFilterFocal` | `f32` |  |  |
-| 0x190 | `mDOFFilterGradateColor` | `MtVector3` | 16 |  |
-| 0x1a0 | `mprCameraParamList` | `rCameraParamList*` |  |  |
-| 0x1a8 | `mCameraParamListIndex` | `u32` |  |  |
-| 0x1ac | `mScrAdjustType` | `cCamExParam::SCR_ADJST_TYPE` |  |  |
-| 0x1b0 | `mScrAdjustFlag` | `u32` |  |  |
-| 0x1b4 | `mScrAdjustHeight` | `f32` |  |  |
-| 0x1b8 | `mIsKeepAngle` | `bool` |  |  |
-| 0x1bc | `mKeepAngleType` | `cCamExParam::KEEP_ANGLE_TYPE` |  |  |
-| 0x1c0 | `mKeepTargetPos` | `MtVector3` | 16 |  |
-| 0x1d0 | `mSysFlag` | `u32` |  |  |
+| 0x8 | `mType` | `nCameraGame::CAMERA_TYPE` |  | The camera kind, a `nCameraGame::CAMERA_TYPE` (normal, third person, talk, first person, lock-on, animated, motion, target, template, photo and others); it decides which `cCamExParam` subclass and camera implementation are used. |
+| 0x10 | `mComment` | `MtString` | 8 | A comment from the tool. *(inferred: the name)* |
+| 0x18 | `mRelVer` | `u16` |  | The release version the setting belongs to. *(inferred: the name, as `EffectElement`'s release version)* |
+| 0x1c | `mPriority` | `s32` |  | The setting's priority against other camera requests. *(inferred: the name)* |
+| 0x20 | `mConditionFlag` | `u32` |  | Bits saying which of the conditions below must hold for the camera to start. *(inferred: the name)* |
+| 0x24 | `mConditionPlDist` | `f32` |  | A condition: the player's distance. *(inferred: the name)* |
+| 0x28 | `mConditionCamDist` | `f32` |  | A condition: the camera's distance. *(inferred: the name)* |
+| 0x2c | `mQuakeNo` | `s32` |  | The camera shake to play, an entry of `cam_quake.cql` ([rCameraQuakeList](../../resource-classes/event-and-camera/rCameraQuakeList.md)), or -1 for none. *(inferred: the name)* |
+| 0x30 | `mIsWaitCameraEnd` | `bool` |  | Whether the request waits for the current camera to end. *(inferred: the name)* |
+| 0x34 | `mEnableFrame` | `f32` |  | The number of frames the camera stays active. *(inferred: the name)* |
+| 0x38 | `mCantReqFrame` | `f32` |  | The frames during which no new request is taken. *(inferred: the name)* |
+| 0x3c | `mRequestGroup` | `s32` |  | The request group the setting belongs to. *(inferred: the name)* |
+| 0x40 | `mCantReqGroupBit` | `u32` |  | Bits of the groups that cannot request while this camera runs. *(inferred: the name)* |
+| 0x44 | `mCangReqFrameGroup` | `f32` |  | The frames the group block lasts (the spelling `Cang` is the game's). *(inferred: the name)* |
+| 0x48 | `mCameraTarget` | `nCameraGame::TARGET_TYPE` |  | What the camera follows, a `nCameraGame::TARGET_TYPE`: the player, the requester, a world point, a placed enemy, NPC or object and others; read by `cCamImpBase::getCameraTarget`. |
+| 0x4c | `mGroup` | `u32` |  | The group number of a placed target (with `mId`). *(inferred: the name and the `TARGET_TYPE_SET_*` targets)* |
+| 0x50 | `mId` | `u32` |  | The id of a placed target in its group. *(inferred: the name)* |
+| 0x54 | `mTargetJoint` | `s32` |  | The target's joint the camera aims at, or -1 for its origin. *(inferred: the name)* |
+| 0x58 | `mDistance` | `f32` |  | The camera's distance from the target, in world units. *(inferred: the name)* |
+| 0x5c | `mHeight` | `f32` |  | The camera's height above the target. *(inferred: the name)* |
+| 0x60 | `mOffsetX` | `f32` |  | A sideways offset of the look-at point. *(inferred: the name)* |
+| 0x64 | `mOffsetZ` | `f32` |  | A forward offset of the look-at point. *(inferred: the name)* |
+| 0x68 | `mFov` | `f32` |  | The field of view, in degrees. *(inferred: the name)* |
+| 0x6c | `mRoll` | `f32` |  | The camera's roll. *(inferred: the name)* |
+| 0x70 | `mCtrlOption` | `u32` |  | Bits of what the player may still control. *(inferred: the name)* |
+| 0x74 | `mAngLimitXMin` | `f32` |  | The lowest pitch the player may turn the camera to. *(inferred: the name)* |
+| 0x78 | `mAngLimitXMax` | `f32` |  | The highest pitch. *(inferred: the name)* |
+| 0x7c | `mCtrlCurve` | `MtHermiteCurve` | 64 | The response curve of the player's control. *(inferred: the name)* |
+| 0xbc | `mInterCamRate` | `f32` |  | The blend rate between this camera and the one before. *(inferred: the name)* |
+| 0xc0 | `mMargin` | `MtVector3` | 16 | A margin around the target, per axis. *(inferred: the name)* |
+| 0xd0 | `mMarginAdjPow` | `f32` |  | How strongly the margin is corrected. *(inferred: the name)* |
+| 0xd4 | `mStartInterType` | `cCamInterPreset::INTER_TYPE` |  | How the camera blends in, a `cCamInterPreset::INTER_TYPE` (linear or rotating, around the player or in the world). |
+| 0xd8 | `mStartFrameType` | `cCamInterPreset::FRAME_TYPE` |  | How the blend-in time is measured, a `cCamInterPreset::FRAME_TYPE` (frames, or a speed over the camera's or target's distance). |
+| 0xdc | `mStartInterFrame` | `f32` |  | The blend-in time. *(inferred: the name)* |
+| 0xe0 | `mStartInterCurve` | `MtHermiteCurve` | 64 | The blend-in's easing curve. *(inferred: the name)* |
+| 0x120 | `mEndInterType` | `cCamInterPreset::INTER_TYPE` |  | How the camera blends out, a `cCamInterPreset::INTER_TYPE`; read by `cCamImpBase::setEndInterporate`. |
+| 0x124 | `mEndFrameType` | `cCamInterPreset::FRAME_TYPE` |  | How the blend-out time is measured, a `cCamInterPreset::FRAME_TYPE`. |
+| 0x128 | `mEndInterCurve` | `MtHermiteCurve` | 64 | The blend-out's easing curve. *(inferred: the name)* |
+| 0x168 | `mEndInterFrame` | `f32` |  | The blend-out time. *(inferred: the name)* |
+| 0x16c | `mDofFilterFlag` | `u32` |  | Whether and how the depth-of-field filter is used. *(inferred: the name)* |
+| 0x170 | `mDOFFilterNearBlurLimit` | `f32` |  | The depth of field's strongest blur in front of the focus. *(inferred: the name)* |
+| 0x174 | `mDOFFilterFarBlurLimit` | `f32` |  | The strongest blur behind the focus. *(inferred: the name)* |
+| 0x178 | `mDOFFilterNear` | `f32` |  | The near distance of the depth of field. *(inferred: the name)* |
+| 0x17c | `mDOFFilterFar` | `f32` |  | The far distance. *(inferred: the name)* |
+| 0x180 | `mDOFFilterFocal` | `f32` |  | The focal distance. *(inferred: the name)* |
+| 0x190 | `mDOFFilterGradateColor` | `MtVector3` | 16 | A colour the blur shades towards. *(inferred: the name)* |
+| 0x1a0 | `mprCameraParamList` | `rCameraParamList*` |  | The list the setting belongs to, set by `rCameraParamList::load`. |
+| 0x1a8 | `mCameraParamListIndex` | `u32` |  | The setting's index in that list, set by `rCameraParamList::load`. |
+| 0x1ac | `mScrAdjustType` | `cCamExParam::SCR_ADJST_TYPE` |  | How the screen adjustment works, a `cCamExParam::SCR_ADJST_TYPE` (normal, `T2C`, caught). *(inferred: the names)* |
+| 0x1b0 | `mScrAdjustFlag` | `u32` |  | Bits of the screen adjustment. *(inferred: the name)* |
+| 0x1b4 | `mScrAdjustHeight` | `f32` |  | The height of the screen adjustment. *(inferred: the name)* |
+| 0x1b8 | `mIsKeepAngle` | `bool` |  | Whether the camera keeps an angle when it ends. *(inferred: the name)* |
+| 0x1bc | `mKeepAngleType` | `cCamExParam::KEEP_ANGLE_TYPE` |  | Which angle it keeps, a `cCamExParam::KEEP_ANGLE_TYPE` (the current camera's, the player towards the look point or a position, or a reset). |
+| 0x1c0 | `mKeepTargetPos` | `MtVector3` | 16 | The position the kept angle looks at. *(inferred: the name)* |
+| 0x1d0 | `mSysFlag` | `u32` |  | System flags of the setting, not from the file. *(inferred: the name)* |
 
 ## Enums
 

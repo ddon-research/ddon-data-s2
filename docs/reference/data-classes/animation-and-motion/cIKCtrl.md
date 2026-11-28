@@ -14,7 +14,7 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mDummy` | `u32` |  |  |
+| 0x8 | `mDummy` | `u32` |  | An unused word; the 260 files hold no record. |
 
 ## Enums
 

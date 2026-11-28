@@ -15,10 +15,10 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `work` | `u16[32]` |  |  |
-| 0x40 | `seq_num` | `u32` |  |  |
-| 0x44 | `padding` | `u32` |  |  |
-| 0x48 | `seq` | `u32*` |  |  |
+| 0x0 | `work` | `u16[32]` |  | 32 values for the game's use on this page. *(inferred: the name)* |
+| 0x40 | `seq_num` | `u32` |  | The number of sequence words at `seq`. *(inferred: the name)* |
+| 0x44 | `padding` | `u32` |  | Padding. |
+| 0x48 | `seq` | `u32*` |  | The page's sequence words, flags per frame range that the game reads to time actions during the motion, relocated by `load` unless shared (`D_SEQUENCE`). *(inferred: the name, as `rHeadCtrl`'s `mSeqPage`)* |
 
 ## Where the code reads it
 

@@ -45,6 +45,8 @@ An [rTbl2](../../formats/rtbl2.md) table of `cJointInfo` records, read by `rTbl2
 
 ## Data model
 
+A joint information file marks the joints of a character, enemy or object that the game asks for by id: each `cJointInfo` gives a joint number, an id from 0 up, attribute bits, a radius and an offset. What the game does with a marked joint, such as aiming at it or checking a hit around it, is not in the evidence. 1,488 records over 326 files.
+
 <!-- data-model:generated begin -->
 The classes `rJointInfo` holds its data in, from the DWARF layout records: 2 types with 5 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -58,8 +60,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cJointInfo`](../../data-classes/animation-and-motion/cJointInfo.md) |  | `MtObject` | 5 |
-| `rJointInfo::MyDTI` |  | `MtDTI` | 0 |
+| [`cJointInfo`](../../data-classes/animation-and-motion/cJointInfo.md) | One joint of a model marked for the game's use, with a radius, an offset and an id; 1,488 over 326 files. | `MtObject` | 5 |
+| `rJointInfo::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rJointInfo`
 

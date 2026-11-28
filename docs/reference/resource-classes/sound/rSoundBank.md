@@ -12,7 +12,7 @@ A bank of sound effects: programs that select elements, elements that each name 
 | --- | --- |
 | Extension | `.sbkr` |
 | Version | `mVersion` (`u32` at 0x4, after the magic `SBKR`); 4 in 64 of 64 sampled files |
-| DTI id | `0x15d782fb` |
+| [DTI](../../glossary.md#dti) id | `0x15d782fb` |
 | Base chain | `rSoundBank : cResource : MtObject` |
 | Category | [Sound](index.md) |
 | Header | `recompilation/src/XFramework/rSoundBank.h` |
@@ -26,14 +26,14 @@ A bank of sound effects: programs that select elements, elements that each name 
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit sound programs, `pc32`) |
 | Files | 7,175 loose files; 7,175 archive entries, each with a loose twin |
-| Load and save code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 7,175 of 7,175 files |
 | Save | own 7,175 of 7,175 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-`rSoundBank::load` (0xe45a70, a recorded body) reads through an `MtDataReader`:
+`rSoundBank::load` (0xe45a70, a [recorded body](../../glossary.md#body)) reads through an `MtDataReader`:
 
 1. A `Header`: `mMagic` must be 0x524b4253 (`SBKR`) and `mVersion` the class's `mVersion`. It frees the previous data and takes `mProgramNum`, `mElementNum` and `mBusNum`.
 2. One allocation holds the `Program`, `Element` and `Bus` arrays in that order.
@@ -249,11 +249,11 @@ Blue: framework classes (`XFramework` headers); green: game classes (`DD_ONLINE`
 
 ## Algorithms
 
-The bank's sources are wave files. On the PC they are RIFF WAVE files in Microsoft ADPCM (`wFormatTag` 2, 4 bits per sample, 128 samples per block); the PS4 build plays ATRAC9 through its AT9 source classes instead. The sources' DTI ids in the PC banks are those of [rSoundSourceMSADPCM](../sound/rSoundSourceMSADPCM.md) (algorithms table, resource graph 2026-11-28).
+The bank's sources are wave files. On the PC they are RIFF WAVE files in Microsoft ADPCM (`wFormatTag` 2, 4 bits per sample, 128 samples per block); the PS4 build plays ATRAC9 through its AT9 source classes instead. The sources' DTI ids in the PC banks are those of [rSoundSourceMSADPCM](../sound/rSoundSourceMSADPCM.md) (the resource graph's algorithms table).
 
 ## Layout differences
 
-A `Program`'s `mpElements` is pointer-sized: the PC file holds 4-byte slots, the PS4 reads 8. The host's `pc32` translation (`sound_bank.rs`) widens the programs at staging ([PS4 and PC](../../../explanation/resources/ps4-and-pc.md)).
+A `Program`'s `mpElements` is pointer-sized: the PC file holds 4-byte slots, the PS4 reads 8. The host's PC-to-PS4 translation widens the programs at staging ([PS4 and PC](../../../explanation/resources/ps4-and-pc.md)).
 
 ## Sample files
 

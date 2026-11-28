@@ -4,7 +4,7 @@ status: reconstructed
 
 # rEmScrAdjust
 
-Enemy terrain-collision ("scr") adjustments: per size class, the collision radius and height, the fall limit and the range of the ground-normal check *(inferred from the member names)*.
+Enemy terrain-collision ("scr") adjustments: per size class, the collision radius and height, the fall limit and the range of the ground-normal check *([inferred](../../glossary.md#inferred) from the member names)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ Enemy terrain-collision ("scr") adjustments: per size class, the collision radiu
 | --- | --- |
 | Extension | `.em_scr_adj` |
 | Version | `u32` at 0x0 = 4 (`getDataVersion()`, `cEmScrAdjust::DATA_VERSION`) |
-| DTI id | `0x5c7c2df7` |
+| [DTI](../../glossary.md#dti) id | `0x5c7c2df7` |
 | Base chain | `rEmScrAdjust : rTbl2<cEmScrAdjust> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rEmScrAdjust.h` |
@@ -23,10 +23,10 @@ Enemy terrain-collision ("scr") adjustments: per size class, the collision radiu
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 1 loose file; 1 archive entry with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1 of 1 file (all-roots run t649) |
 | Save | own 0; derived 1 of 1 round trip |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

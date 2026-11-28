@@ -4,7 +4,7 @@ status: reconstructed
 
 # rCaughtDamageRateTbl
 
-A list of damage rates for a character that is caught or held, indexed through [rCaughtDamageRateRefTbl](rCaughtDamageRateRefTbl.md) *(inferred from the names and the one `f32` field)*.
+A list of damage rates for a character that is caught or held, indexed through [rCaughtDamageRateRefTbl](rCaughtDamageRateRefTbl.md) *([inferred](../../glossary.md#inferred) from the names and the one `f32` field)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ A list of damage rates for a character that is caught or held, indexed through [
 | --- | --- |
 | Extension | `.cdrt` |
 | Version | `u32` at 0x0 = 1 (`getDataVersion()`, `cCaughtDamageRate::DATA_VERSION`) |
-| DTI id | `0x7daa553d` |
+| [DTI](../../glossary.md#dti) id | `0x7daa553d` |
 | Base chain | `rCaughtDamageRateTbl : rTbl2<cCaughtDamageRate> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rCaughtDamageRateTbl.h` |
@@ -23,10 +23,10 @@ A list of damage rates for a character that is caught or held, indexed through [
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 1 loose file; 1 archive entry with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1 of 1 file (all-roots run t649) |
 | Save | own 0; derived 1 of 1 round trip |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

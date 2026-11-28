@@ -3,14 +3,14 @@ status: partial
 ---
 
 <!--
-The class-page template (B1176). zensical.toml's exclude_docs keeps this file out of the build.
+The class-page template. zensical.toml's exclude_docs keeps this file out of the build.
 Copy it by hand to docs/reference/resource-classes/<category-slug>/<class>.md and write each
 section from the evidence; leave out a section with no evidence instead of padding it.
 
 - Front matter: `status: reconstructed` when classes.tsv's status is `whole`, otherwise
   `status: partial`.
 - Evidence: classes.tsv (the census), categories.tsv, edges-dwarf.tsv and edges-files.tsv,
-  algorithms.tsv and samples.tsv (the graph), and the golden bundle's header and bodies.
+  algorithms.tsv and samples.tsv (the graph), and the reconstruction's header and bodies.
   DWARF is authoritative; a statement that rests on names is marked *inferred*.
 - Link the shared formats (archive, XFS, rTbl2) and the explanation pages; do not repeat them.
 - Add the class to its category's index table: class, extension, status, one-line purpose.

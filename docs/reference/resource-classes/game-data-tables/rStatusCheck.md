@@ -12,7 +12,7 @@ Per-enemy status checks: each record gives a group, a check type with three syst
 | --- | --- |
 | Extension | `.sck` |
 | Version | `u32` at 0x0 = 4 (`getDataVersion()`; `cStatusCheck::DATA_VERSION` is a `u16` 4) |
-| DTI id | `0x392c4658` |
+| [DTI](../../glossary.md#dti) id | `0x392c4658` |
 | Base chain | `rStatusCheck : rTbl2<cStatusCheck> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rStatusCheck.h` |
@@ -23,10 +23,10 @@ Per-enemy status checks: each record gives a group, a check type with three syst
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 41 loose files; 41 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 41 of 41 files (all-roots run t649) |
 | Save | own 0; derived 41 of 41 round trips |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

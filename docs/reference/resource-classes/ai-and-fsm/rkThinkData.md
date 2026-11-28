@@ -4,7 +4,7 @@ status: reconstructed
 
 # rkThinkData
 
-An enemy's thinking tables: lists of think records, each a table type, flags, distance, angle and height windows, the action to take and the function to call; one file per enemy kind, plus one for NPCs *(inferred from the members and the file names `think…`)*.
+An enemy's thinking tables: lists of think records, each a table type, flags, distance, angle and height windows, the action to take and the function to call; one file per enemy kind, plus one for NPCs *([inferred](../../glossary.md#inferred) from the members and the file names `think…`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ An enemy's thinking tables: lists of think records, each a table type, flags, di
 | --- | --- |
 | Extension | `.pen` |
 | Version | 20 (`DATA_VERSION`): `u32` at 0x4 after the magic `pen\0` (0x6e6570); 20 in 64 of 64 sampled files |
-| DTI id | `0x593653d3` |
+| [DTI](../../glossary.md#dti) id | `0x593653d3` |
 | Base chain | `rkThinkData : cResource : MtObject` |
 | Category | [AI and FSM](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rkThinkData.h` |
@@ -23,10 +23,10 @@ An enemy's thinking tables: lists of think records, each a table type, flags, di
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit declared sizes, `pc32`) |
 | Files | 381 loose; 381 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: out-of-line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 381 of 381 |
 | Save | own 381 of 381 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

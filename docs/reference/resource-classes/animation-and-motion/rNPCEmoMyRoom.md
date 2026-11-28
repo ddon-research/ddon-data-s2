@@ -4,7 +4,7 @@ status: reconstructed
 
 # rNPCEmoMyRoom
 
-The emotes NPCs perform in the player's room: per entry an id and a list of motions, with male and female motion numbers, a finger pose and a loop flag *(inferred from the fields `mUID`, `mMotNoM`, `mMotNoW`, `mFinger`, `mLoop` and the file's folder `MyRoom/etc/npc`)*.
+The emotes NPCs perform in the player's room: per entry an id and a list of motions, with male and female motion numbers, a finger pose and a loop flag *([inferred](../../glossary.md#inferred) from the fields `mUID`, `mMotNoM`, `mMotNoW`, `mFinger`, `mLoop` and the file's folder `MyRoom/etc/npc`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The emotes NPCs perform in the player's room: per entry an id and a list of moti
 | --- | --- |
 | Extension | `.nem` |
 | Version | `DATA_VERSION` 2 (`u32` at 0x4, after the magic `nem\0`) |
-| DTI id | `0x68ba0040` |
+| [DTI](../../glossary.md#dti) id | `0x68ba0040` |
 | Base chain | `rNPCEmoMyRoom : cResource : MtObject` |
 | Category | [Animation and motion](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rNPCEmoMyRoom.h` |
@@ -23,14 +23,14 @@ The emotes NPCs perform in the player's room: per entry an id and a list of moti
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit declared sizes, `pc32`) |
 | Files | 1 loose file; 1 archive entry |
-| Load and save code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 1 of 1 files |
 | Save | own 1 of 1 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-The same block layout as [rEmoteGroup](rEmoteGroup.md). `rNPCEmoMyRoom::load` (0x6aad80, a recorded body) reads `u32` magic 0x6d656e (`nem\0`) and `u32` version, then the entry count and the block size, and allocates the block. Per entry: `mTransOff` (a `u8`, true when 1), `mUID` (`u32`), a `u32` motion count, and per motion `mMotNoM`, `mMotNoW`, `mFinger` and `mLoop` (`s16` each), placed after the entry array at 16-byte alignment. `mpArray` and `mArrayNum` take the block and the count.
+The same block layout as [rEmoteGroup](rEmoteGroup.md). `rNPCEmoMyRoom::load` (0x6aad80, a [recorded body](../../glossary.md#body)) reads `u32` magic 0x6d656e (`nem\0`) and `u32` version, then the entry count and the block size, and allocates the block. Per entry: `mTransOff` (a `u8`, true when 1), `mUID` (`u32`), a `u32` motion count, and per motion `mMotNoM`, `mMotNoW`, `mFinger` and `mLoop` (`s16` each), placed after the entry array at 16-byte alignment. `mpArray` and `mArrayNum` take the block and the count.
 
 `rNPCEmoMyRoom::save` (0x6ab070, a recorded body) writes the same fields, with the block size computed from the records.
 

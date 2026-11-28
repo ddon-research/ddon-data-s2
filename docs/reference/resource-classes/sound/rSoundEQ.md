@@ -12,7 +12,7 @@ The game's list of sound equalizer settings: per entry an id, a category and an 
 | --- | --- |
 | Extension | `.equr` |
 | Version | `NativeFileVersion = 1`: `HEADER::Version`, a `u8` at 0x4 after the magic `EQUR` (`NativeFileMagic`); `HEADER::ArrayNum` (`u16` at 0x6) follows, so the `u32` at 0x4 reads 0x90001 (version 1, 9 entries) in its one file |
-| DTI id | `0x2b40ae8f` |
+| [DTI](../../glossary.md#dti) id | `0x2b40ae8f` |
 | Base chain | `rSoundEQ : cResource : MtObject` |
 | Category | [Sound](index.md) |
 | Header | `recompilation/src/XFramework/rSoundEQ.h` |
@@ -23,10 +23,10 @@ The game's list of sound equalizer settings: per entry an id, a category and an 
 | --- | --- |
 | In scope | yes: no layout difference recorded |
 | Files | 1 loose file; 1 archive entry |
-| Load and save code | load: out of line; save: absent (only `cResource::save`) |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent (only `cResource::save`) |
 | Load | 1 of 1 files |
 | Save | derived 1 of 1 (a written derived save) |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

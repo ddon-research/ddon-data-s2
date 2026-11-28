@@ -4,7 +4,7 @@ status: reconstructed
 
 # rMsgSet
 
-A conversation script: groups of messages, each group naming its speaker (NPC) and each message pointing into a message package by index, with its display type and time, motion, voice and face; used for quests, pawn talk and NPC dialogue *(inferred from the members and the folders)*.
+A conversation script: groups of messages, each group naming its speaker (NPC) and each message pointing into a message package by index, with its display type and time, motion, voice and face; used for quests, pawn talk and NPC dialogue *([inferred](../../glossary.md#inferred) from the members and the folders)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ A conversation script: groups of messages, each group naming its speaker (NPC) a
 | --- | --- |
 | Extension | `.mss` |
 | Version | 3 (`DATA_VERSION`): `u16` at 0x4 after the magic `mgst` (`MAGIC`); 3 in 64 of 64 sampled files |
-| DTI id | `0x133917ba` |
+| [DTI](../../glossary.md#dti) id | `0x133917ba` |
 | Base chain | `rMsgSet : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rMsgSet.h` |
@@ -23,14 +23,14 @@ A conversation script: groups of messages, each group naming its speaker (NPC) a
 | --- | --- |
 | In scope | yes: no whole-root line in `format-census.txt` |
 | Files | 4,655 loose; 4,655 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: out-of-line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 4,655 of 4,655 |
 | Save | own 4,655 of 4,655 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-`rMsgSet::load` (0x6a5580, a recorded body) reads the magic (`u32`) and the version (`u16`), then the total group and message counts. It allocates one block for all groups and messages (`mpNativeMsgGroupArray`, `mpNativeMsgDataArray`), constructs them in place, and sizes `mArray` (0x70). For each group slot it reads one byte: 0 leaves the slot empty; otherwise `cMsgGroup::load` reads the group (`mGroupSerial`, `mGroupType`, `mNpcId`, `mGroupNameSerial`, `mNameDispOff`) and its messages from the preallocated pool. Each `cMsgData` holds `mMsgSerial`, `mGmdIndex` (the message's index in its [rGUIMessage](rGUIMessage.md) package *(inferred from the name)*), `mMsgType`, `mJumpGroupSerial`, `mDispType`, `mDispTime`, `mSetMotion`, `mVoiceReqNo` and `mTalkFaceType`.
+`rMsgSet::load` (0x6a5580, a [recorded body](../../glossary.md#body)) reads the magic (`u32`) and the version (`u16`), then the total group and message counts. It allocates one block for all groups and messages (`mpNativeMsgGroupArray`, `mpNativeMsgDataArray`), constructs them in place, and sizes `mArray` (0x70). For each group slot it reads one byte: 0 leaves the slot empty; otherwise `cMsgGroup::load` reads the group (`mGroupSerial`, `mGroupType`, `mNpcId`, `mGroupNameSerial`, `mNameDispOff`) and its messages from the preallocated pool. Each `cMsgData` holds `mMsgSerial`, `mGmdIndex` (the message's index in its [rGUIMessage](rGUIMessage.md) package *(inferred from the name)*), `mMsgType`, `mJumpGroupSerial`, `mDispType`, `mDispTime`, `mSetMotion`, `mVoiceReqNo` and `mTalkFaceType`.
 
 `rMsgSet::save` (0x6a5a50) writes the magic and version, counts the groups and messages present, writes both totals, then per slot a 0 byte for an empty one or a 1 byte and the group's `save`.
 

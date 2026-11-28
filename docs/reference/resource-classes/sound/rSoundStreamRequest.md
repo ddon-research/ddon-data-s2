@@ -12,7 +12,7 @@ The table for streamed sound, music and spoken lines: stream sources with their 
 | --- | --- |
 | Extension | `.stqr` |
 | Version | `NativeFileVersion = 2` (`u32` at 0x4, after the magic `STQR`); 2 in 64 of 64 sampled files |
-| DTI id | `0x167dbbff` |
+| [DTI](../../glossary.md#dti) id | `0x167dbbff` |
 | Base chain | `rSoundStreamRequest : cResource : MtObject` |
 | Category | [Sound](index.md) |
 | Header | `recompilation/src/XFramework/rSoundStreamRequest.h` |
@@ -26,14 +26,14 @@ The table for streamed sound, music and spoken lines: stream sources with their 
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit sound requests, `pc32`) |
 | Files | 1,323 loose files; 1,323 archive entries, each with a loose twin |
-| Load and save code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 1,323 of 1,323 files |
 | Save | own 1, derived 1,323 of 1,323 (a written derived save) |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-`rSoundStreamRequest::load` (0x1203730, a recorded body) frees the previous data, reads the file into `mpRawData` and checks `Magic` and `Version` as [rSoundRequest](rSoundRequest.md) does. Then:
+`rSoundStreamRequest::load` (0x1203730, a [recorded body](../../glossary.md#body)) frees the previous data, reads the file into `mpRawData` and checks `Magic` and `Version` as [rSoundRequest](rSoundRequest.md) does. Then:
 
 1. `mSourceNum` and `mElementNum` come from the header, and `mpElement` points at `ElementOffset`. It allocates `mSourceNum` `SoundSource` objects.
 2. Per source, the `StreamInfo` at `StreamInfoOffset` gives its path; the element whose `mSrcFileNameTableIndex` names the source is required. A disk read (`SOUND_STREAM_READ_DISK`) adds mode bits by `mDiskLocation`. When the sound system uses stream source packages and the location allows, one [rSoundStreamSourcePackage](rSoundStreamSourcePackage.md) of the request's own path is created and shared. A memory read (`SOUND_STREAM_READ_MEMORY`) creates the source now, from the package or as an [rSoundSource](rSoundSource.md) of the DTI in `StreamInfo`.

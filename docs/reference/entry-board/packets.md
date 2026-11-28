@@ -1,12 +1,12 @@
 # Entry board, quick party and raids: packets
 
-Every packet of the feature as DWARF declares it (the export's `Protocol/UserSession/S2C.h` and `cNetGameServer.h`), with the state of its code in the reconstruction bundle of 2026-11-28 (`output_2026-11-28_031_merge664`). The explanation is [Entry board, quick party and raids](../../explanation/features/entry-board.md).
+Every packet of the feature as DWARF declares it (the export's `Protocol/UserSession/S2C.h` and `cNetGameServer.h`), with the state of its code in the reconstruction. The explanation is [Entry board, quick party and raids](../../explanation/features/entry-board.md).
 
 - **Members** are the packet class's data members in declaration order, without the two every packet has (`m_usError`, the answer's error code, and `m_bIsReceived`). Where *ReadPacket* is `rendered`, its body reads them in this order (the wire order); `inlined in its reader` means the ELF has no out-of-line `ReadPacket` and the reads sit inside `cSeedGameSvConnection::OnPacket_<name>`, whose body is a stub here, so the order is the declaration's, not a read.
 - **Reader** is `cSeedGameSvConnection::OnPacket_<name>(CPacket*)`, which reads the packet, sets the request's status and calls the **handler**, `cNetGameServer::OnPacket_<name>(packet&)`; `none` means the ELF has no out-of-line copy of that function.
 - A request is `cSeedGameSvConnection::Send_<name>`, whose parameters (DWARF's names) are the packet's fields; the *wrapper* is the `cNetGameServer` function that calls it, and the *request slot* the index it sets in `mStatus[]`, `mErrorCode[]` and `mComTimer[]`. The last column names rendered bodies that call a function of the wrapper's name (a lead: a name match, not a resolved call). An empty cell is a stub or no caller found, never a proof that none exists.
 
-FEATURES-0 assigned packets by a token of their name; the payload decides here, and the packets it gives to another feature are listed at the end. `social_census.py` writes the tables.
+A packet belongs to the feature whose data its payload carries; the packets named for this feature that carry another's are listed at the end.
 
 ### The server's packets (S2C)
 

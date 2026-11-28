@@ -4,7 +4,7 @@ status: reconstructed
 
 # rErosionInfoRes
 
-The timers of an enemy's erosion: per record, four regeneration timers and the timers that cancel it. It sits beside the enemy's [rErosionRegion](rErosionRegion.md) file in the same folder *(inferred from the member and file names)*.
+The timers of an enemy's erosion: per record, four regeneration timers and the timers that cancel it. It sits beside the enemy's [rErosionRegion](rErosionRegion.md) file in the same folder *([inferred](../../glossary.md#inferred) from the member and file names)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The timers of an enemy's erosion: per record, four regeneration timers and the t
 | --- | --- |
 | Extension | `.reg_info` |
 | Version | `u32` at 0x0 = 2 (`getDataVersion()`, `cErosionInfoRes::DATA_VERSION`) |
-| DTI id | `0x67efad39` |
+| [DTI](../../glossary.md#dti) id | `0x67efad39` |
 | Base chain | `rErosionInfoRes : rTbl2<cErosionInfoRes> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rErosionRegion.h` (shared with the other erosion tables) |
@@ -23,10 +23,10 @@ The timers of an enemy's erosion: per record, four regeneration timers and the t
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 8 loose files; 8 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 8 of 8 files (all-roots run t649) |
 | Save | own 0; derived 8 of 8 round trips |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

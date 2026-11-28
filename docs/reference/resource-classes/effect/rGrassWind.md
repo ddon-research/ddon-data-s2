@@ -4,7 +4,7 @@ status: reconstructed
 
 # rGrassWind
 
-A wind effect on grass, played by effect lists: a target class, a frame count, priority, loop and auto-death flags, and named parameter sets with a range and a list of parameters *(inferred from the members `mMaxFrame`, `mLoop`, `mAutoDeath`, `mParamSetArray`, the class name and the files' folder `effect/grw`)*.
+A wind effect on grass, played by effect lists: a target class, a frame count, priority, loop and auto-death flags, and named parameter sets with a range and a list of parameters *([inferred](../../glossary.md#inferred) from the members `mMaxFrame`, `mLoop`, `mAutoDeath`, `mParamSetArray`, the class name and the files' folder `effect/grw`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ A wind effect on grass, played by effect lists: a target class, a frame count, p
 | --- | --- |
 | Extension | `.grw` |
 | Version | `DATA_VERSION` 3396 (`u16` at 0x4, after the magic `GRW\0`) |
-| DTI id | `0x0437bcf2` |
+| [DTI](../../glossary.md#dti) id | `0x0437bcf2` |
 | Base chain | `rGrassWind : cResource : MtObject` |
 | Category | [Effect](index.md) |
 | Header | `recompilation/src/XFramework/rGrassWind.h` |
@@ -23,14 +23,14 @@ A wind effect on grass, played by effect lists: a target class, a frame count, p
 | --- | --- |
 | In scope | yes: no layout difference recorded |
 | Files | 179 loose files; 179 archive entries |
-| Load and save code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 179 of 179 files |
 | Save | own 179 of 179 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-`rGrassWind::load` (0x11d15e0, a recorded body) reads raw from the stream:
+`rGrassWind::load` (0x11d15e0, a [recorded body](../../glossary.md#body)) reads raw from the stream:
 
 1. A `HEADER`; `magic` must be `HEADER_MAGIC` and `version` `DATA_VERSION`.
 2. `mDTI`, `mMaxFrame`, `mPriority` (`u32` each), `mLoop` and `mAutoDeath` (one byte each).

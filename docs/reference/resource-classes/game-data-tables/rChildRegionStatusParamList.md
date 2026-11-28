@@ -4,7 +4,7 @@ status: reconstructed
 
 # rChildRegionStatusParamList
 
-An enemy's set of region states: each record names a status (number, type, priority) and carries a whole [rChildRegionStatusParam](rChildRegionStatusParam.md) table of hit regions for that state, one file per enemy under `obj/em/<id>/params` *(inferred from the member names)*.
+An enemy's set of region states: each record names a status (number, type, priority) and carries a whole [rChildRegionStatusParam](rChildRegionStatusParam.md) table of hit regions for that state, one file per enemy under `obj/em/<id>/params` *([inferred](../../glossary.md#inferred) from the member names)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ An enemy's set of region states: each record names a status (number, type, prior
 | --- | --- |
 | Extension | `.rsl` |
 | Version | `u32` at 0x0 = 65 (`getDataVersion()`) |
-| DTI id | `0x4e7a257a` |
+| [DTI](../../glossary.md#dti) id | `0x4e7a257a` |
 | Base chain | `rChildRegionStatusParamList : rTbl2<cChildRegionStatusParamList> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rRegionStatusParam.h` |
@@ -23,10 +23,10 @@ An enemy's set of region states: each record names a status (number, type, prior
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 317 loose files; 317 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 317 of 317 files (all-roots run t649) |
 | Save | own 0; derived 317 of 317 round trips (written route) |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

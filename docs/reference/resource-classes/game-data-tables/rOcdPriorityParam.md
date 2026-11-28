@@ -12,7 +12,7 @@ The rules between "Ocd" states: each record gives an Ocd id, its class and rank,
 | --- | --- |
 | Extension | `.opp` |
 | Version | `u32` at 0x0 = 23 (`getDataVersion()`) |
-| DTI id | `0x2c526da6` |
+| [DTI](../../glossary.md#dti) id | `0x2c526da6` |
 | Base chain | `rOcdPriorityParam : rTbl2<cOcdPriorityParam> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rOcdPriority.h` |
@@ -23,14 +23,14 @@ The rules between "Ocd" states: each record gives an Ocd id, its class and rank,
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1 of 1 files (all-roots run t649; golden t661 the same) |
 | Save | own 0; derived 1 of 1 round trips |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cOcdPriorityParam>::load` (0x1aaa420), the default `loadCore` (0x1aaa530), then `rOcdPriorityParam::loadData` (0x6c5ed0, a recorded body) per record, which reads each field with `nDDOIO::readData` at its DWARF width, 93 bytes on disk (`ocdPriority.opp`: 75 records, 6,983 bytes). The read order is not the member order: the two flags and the apply count come before the class and rank.
+The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cOcdPriorityParam>::load` (0x1aaa420), the default `loadCore` (0x1aaa530), then `rOcdPriorityParam::loadData` (0x6c5ed0, a [recorded body](../../glossary.md#body)) per record, which reads each field with `nDDOIO::readData` at its DWARF width, 93 bytes on disk (`ocdPriority.opp`: 75 records, 6,983 bytes). The read order is not the member order: the two flags and the apply count come before the class and rank.
 
 | Order | Field | Type | Offset in `cOcdPriorityParam` |
 | --- | --- | --- | --- |

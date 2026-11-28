@@ -4,7 +4,7 @@ status: reconstructed
 
 # rSoundOptData
 
-The sound options table: per option category and item, a value for each of 6 channels *(inferred from the record fields `mCategory`, `mItem`, `mChannel[6]` and the file name `option.sot`; what the channels are is not in the evidence)*.
+The sound options table: per option category and item, a value for each of 6 channels *([inferred](../../glossary.md#inferred) from the record fields `mCategory`, `mItem`, `mChannel[6]` and the file name `option.sot`; what the channels are is not in the evidence)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The sound options table: per option category and item, a value for each of 6 cha
 | --- | --- |
 | Extension | `.sot` |
 | Version | 1 (`u32` at 0x0, the rTbl2 version) |
-| DTI id | `0x6b3ced04` |
+| [DTI](../../glossary.md#dti) id | `0x6b3ced04` |
 | Base chain | `rSoundOptData : rTbl2Base : cResource : MtObject` |
 | Category | [Sound](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rSoundOptData.h` |
@@ -23,10 +23,10 @@ The sound options table: per option category and item, a value for each of 6 cha
 | --- | --- |
 | In scope | yes: no layout difference recorded |
 | Files | 1 loose file; 1 archive entry |
-| Load and save code | load: out of line; save: absent (only `cResource::save`) |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent (only `cResource::save`) |
 | Load | 1 of 1 files |
 | Save | derived 1 of 1 (an inverted derived save) |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

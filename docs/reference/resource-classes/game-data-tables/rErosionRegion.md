@@ -4,7 +4,7 @@ status: reconstructed
 
 # rErosionRegion
 
-The erosion regions of an enemy: each record gives a region category and up to three joints, each with the shell index fired when the region breaks and when it regrows, plus the joints and type of a scale change *(inferred from the member names; "ersion" is the file's own spelling)*.
+The erosion regions of an enemy: each record gives a region category and up to three joints, each with the shell index fired when the region breaks and when it regrows, plus the joints and type of a scale change *([inferred](../../glossary.md#inferred) from the member names; "ersion" is the file's own spelling)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The erosion regions of an enemy: each record gives a region category and up to t
 | --- | --- |
 | Extension | `.reg_ersion` |
 | Version | `u32` at 0x0 = 6 (`getDataVersion()`, `cErosionRegionRes::DATA_VERSION`) |
-| DTI id | `0x084a77d5` |
+| [DTI](../../glossary.md#dti) id | `0x084a77d5` |
 | Base chain | `rErosionRegion : rTbl2<cErosionRegionRes> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rErosionRegion.h` |
@@ -23,10 +23,10 @@ The erosion regions of an enemy: each record gives a region category and up to t
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 8 loose files; 8 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 8 of 8 files (all-roots run t649) |
 | Save | own 0; derived 8 of 8 round trips |
-| Status | whole; every load method proven |
+| [Status](../../glossary.md#whole) | whole; every load method proven |
 
 ## Inner workings
 

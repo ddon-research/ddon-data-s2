@@ -4,7 +4,7 @@ status: reconstructed
 
 # rLandInfo
 
-The list of lands, each with the areas it holds: the level above areas in the world's hierarchy *(inferred from the members `mLandId` and `mAreaArray` of `mAreaId`s)*.
+The list of lands, each with the areas it holds: the level above areas in the world's hierarchy *([inferred](../../glossary.md#inferred) from the members `mLandId` and `mAreaArray` of `mAreaId`s)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The list of lands, each with the areas it holds: the level above areas in the wo
 | --- | --- |
 | Extension | `.lai` |
 | Version | 2 (`u32` at 0x4, after the magic `LAI\0`) |
-| DTI id | `0x00e36e23` |
+| [DTI](../../glossary.md#dti) id | `0x00e36e23` |
 | Base chain | `rLandInfo : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rLandInfo.h` |
@@ -23,10 +23,10 @@ The list of lands, each with the areas it holds: the level above areas in the wo
 | --- | --- |
 | In scope | yes: no layout difference recorded |
 | Files | 1 loose file; 1 archive entry |
-| Load and save code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 1 of 1 files |
 | Save | 1 of 1 round-trip through its own save |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
@@ -36,7 +36,7 @@ The list of lands, each with the areas it holds: the level above areas in the wo
 2. `u32` version, 2.
 3. `mLandInfo` through `nDDOIO::readMtArray`: a count, then per `cLandInfo` its `mLandId` (`u32`) and `mAreaArray`, a count and one `u32` `mAreaId` per `cLandAreaInfo`.
 
-`rLandInfo::save` (0x692270, a harness-verified body) writes the same fields in the same order.
+`rLandInfo::save` (0x692270, a [harness-verified body](../../glossary.md#body)) writes the same fields in the same order.
 
 ## Sample values
 

@@ -4,7 +4,7 @@ icon: lucide/database
 
 # Game data (other)
 
-Game rules and content that are not plain tables: abilities, items, equipment parts, quests and tutorials, NPC data and talk, enemy parameters, shell (projectile) parameters, and object keys. 25 pages: the graph's 24 classes and [cResource](../game-data-other/cResource.md), the base through which every class named by a DTI in the data is loaded (resource graph, 2026-11-28).
+Game rules and content that are not plain tables: abilities, items, equipment parts, quests and tutorials, NPC data and talk, enemy parameters, shell (projectile) parameters, and object keys. 25 pages: the graph's 24 classes and [cResource](../game-data-other/cResource.md), the base through which every class named by a DTI in the data is loaded ([resource graph](../../glossary.md#resource-graph)).
 
 | Class | Extension | Status | Purpose |
 | --- | --- | --- | --- |

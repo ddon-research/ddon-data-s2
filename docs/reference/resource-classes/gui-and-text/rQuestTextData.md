@@ -4,7 +4,7 @@ status: reconstructed
 
 # rQuestTextData
 
-The texts a quest shows: a short list of entries, each a text type and the index of its message in the quest's message package; one file per quest *(inferred from the members and the folders `quest/<id>/ui/00_param/quest_text`)*.
+The texts a quest shows: a short list of entries, each a text type and the index of its message in the quest's message package; one file per quest *([inferred](../../glossary.md#inferred) from the members and the folders `quest/<id>/ui/00_param/quest_text`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The texts a quest shows: a short list of entries, each a text type and the index
 | --- | --- |
 | Extension | `.qtd` |
 | Version | 2: `u32` at 0x4 after the magic `QTD\0` (0x445451); 2 in 64 of 64 sampled files |
-| DTI id | `0x1346ab64` |
+| [DTI](../../glossary.md#dti) id | `0x1346ab64` |
 | Base chain | `rQuestTextData : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rQuestTextData.h` |
@@ -23,10 +23,10 @@ The texts a quest shows: a short list of entries, each a text type and the index
 | --- | --- |
 | In scope | yes: no whole-root line in `format-census.txt` |
 | Files | 1,355 loose; 1,355 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: out-of-line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 1,355 of 1,355 |
 | Save | own 1,355 of 1,355 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

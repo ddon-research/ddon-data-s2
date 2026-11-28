@@ -4,7 +4,7 @@ status: reconstructed
 
 # rErosionSmallInfoRes
 
-The erosion settings of a small enemy: one record of cancel and cancel-wait timers and the scale rates while the erosion is active and inactive *(inferred from the member names)*.
+The erosion settings of a small enemy: one record of cancel and cancel-wait timers and the scale rates while the erosion is active and inactive *([inferred](../../glossary.md#inferred) from the member names)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The erosion settings of a small enemy: one record of cancel and cancel-wait time
 | --- | --- |
 | Extension | `.eroSmall_info` |
 | Version | `u32` at 0x0 = 4 (`getDataVersion()`, `cErosionSmallInfoRes::DATA_VERSION`) |
-| DTI id | `0x68b68e59` |
+| [DTI](../../glossary.md#dti) id | `0x68b68e59` |
 | Base chain | `rErosionSmallInfoRes : rTbl2<cErosionSmallInfoRes> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rErosionRegion.h` (shared with the other erosion tables) |
@@ -23,10 +23,10 @@ The erosion settings of a small enemy: one record of cancel and cancel-wait time
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 14 loose files; 14 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 14 of 14 files (all-roots run t649) |
 | Save | own 0; derived 14 of 14 round trips |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

@@ -4,14 +4,14 @@ status: partial
 
 # cResource
 
-The base class of every resource: it holds the path, the reference count, the attributes and the state that the resource manager keeps for each loaded file *(inferred from the members)*, and declares the virtual `load`, `save` and `getExt` that each resource class overrides. Where a file names its class by DTI id, the code that reads it creates the class at run time and calls its `load` through this base.
+The base class of every resource: it holds the path, the reference count, the attributes and the state that the resource manager keeps for each loaded file *([inferred](../../glossary.md#inferred) from the members)*, and declares the virtual `load`, `save` and `getExt` that each resource class overrides. Where a file names its class by DTI id, the code that reads it creates the class at run time and calls its `load` through this base.
 
 ## At a glance
 
 | | |
 | --- | --- |
 | Extension | none: each subclass's `getExt` gives its own |
-| DTI id | `0x5cdd1f19` (the JAMCRC of `cResource`); as a load target the DTI is read from the file |
+| [DTI](../../glossary.md#dti) id | `0x5cdd1f19` (the JAMCRC of `cResource`); as a load target the DTI is read from the file |
 | Base chain | `cResource : MtObject` |
 | Category | [Game data (other)](index.md), placed here for the graph's `any (dynamic DTI)` row |
 | Header | `recompilation/src/XFramework/cResource.h` |
@@ -44,7 +44,7 @@ The members, in order:
 
 So every subclass's own members start at 0x70.
 
-The virtual functions a resource class overrides, by vtable slot: `getExt` (7), `compact` (8), `create` (9), `loadEnd` (10), `load(MtStream&)` (11), `save(MtStream&)` (12), `convert` (13), `convertEx(MtStream&, CONVERT_TYPE)` (14) and `clear` (15). Non-virtual `saveAs(path)` saves under another path.
+The virtual functions a resource class overrides, by [vtable slot](../../glossary.md#vtable-slot) (the entry, counted from 0, of the class's virtual function table that a call through a base-class pointer reaches): `getExt` (7), `compact` (8), `create` (9), `loadEnd` (10), `load(MtStream&)` (11), `save(MtStream&)` (12), `convert` (13), `convertEx(MtStream&, CONVERT_TYPE)` (14) and `clear` (15). Non-virtual `saveAs(path)` saves under another path.
 
 The enums:
 

@@ -4,7 +4,7 @@ status: reconstructed
 
 # rLargeCameraParam
 
-The camera settings for large enemies: per enemy id two ranges, a camera and a group *(inferred from the record fields `mEmId`, `mRange1`, `mRange2`, `mCamera`, `mGroup` and the file name `em_large_camera.lcp`)*.
+The camera settings for large enemies: per enemy id two ranges, a camera and a group *([inferred](../../glossary.md#inferred) from the record fields `mEmId`, `mRange1`, `mRange2`, `mCamera`, `mGroup` and the file name `em_large_camera.lcp`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The camera settings for large enemies: per enemy id two ranges, a camera and a g
 | --- | --- |
 | Extension | `.lcp` |
 | Version | 3 (`u32` at 0x0, the rTbl2 version) |
-| DTI id | `0x639f3ad8` |
+| [DTI](../../glossary.md#dti) id | `0x639f3ad8` |
 | Base chain | `rLargeCameraParam : rTbl2Base : cResource : MtObject` |
 | Category | [Event and camera](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rLargeCameraParam.h` |
@@ -23,10 +23,10 @@ The camera settings for large enemies: per enemy id two ranges, a camera and a g
 | --- | --- |
 | In scope | yes: no layout difference recorded |
 | Files | 1 loose file; 1 archive entry |
-| Load and save code | load: out of line; save: absent (only `cResource::save`) |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent (only `cResource::save`) |
 | Load | 1 of 1 files |
 | Save | derived 1 of 1 (an inverted derived save) |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

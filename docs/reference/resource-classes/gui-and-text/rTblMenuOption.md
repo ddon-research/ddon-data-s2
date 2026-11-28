@@ -4,7 +4,7 @@ status: reconstructed
 
 # rTblMenuOption
 
-The layout of an options menu: categories, tabs, captions and the settings under each, with the control type and pull-down choices of each setting; one file per options screen *(inferred from the members and the file names `MenuOption…`)*.
+The layout of an options menu: categories, tabs, captions and the settings under each, with the control type and pull-down choices of each setting; one file per options screen *([inferred](../../glossary.md#inferred) from the members and the file names `MenuOption…`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The layout of an options menu: categories, tabs, captions and the settings under
 | --- | --- |
 | Extension | `.tmo` |
 | Version | XFS 15, minor version 4 (`DATA_VERSION = 4`); `u16` at 0x6 is 4 in 3 of 3 files |
-| DTI id | `0x18b8fb84` |
+| [DTI](../../glossary.md#dti) id | `0x18b8fb84` |
 | Base chain | `rTblMenuOption : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rTblMenuOption.h` |
@@ -23,10 +23,10 @@ The layout of an options menu: categories, tabs, captions and the settings under
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit XFS, `xfs::to_ps4`) |
 | Files | 3 loose; 3 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: out-of-line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 3 of 3 |
 | Save | own 3 of 3 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

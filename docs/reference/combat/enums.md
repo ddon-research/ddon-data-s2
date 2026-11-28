@@ -2,7 +2,7 @@
 
 The named enums of damage, status conditions, catches, body regions and the player's death (`nObjCondition`, `nCatch`, `nRegionStatus`, `cpHpDamageCtrl`, `cpOcdCtrl`, `cOcdBase`, `cPlDeadFlow` and the others), with their enumerators and values as DWARF gives them, and the code that names each value ([Combat](../../explanation/features/combat.md#types-and-categories)).
 
-The column *Rendered bodies naming it* counts the functions of the reconstruction bundle of 2026-11-28 (`output_2026-11-28_031_merge664`) whose rendered body names the enumerator after `::`. A stub names nothing, and a value the code compares by number is not counted, so the count is a floor of the code that branches on the value. Two enumerators share a value where DWARF says so.
+The column *Rendered bodies naming it* counts the functions of the reconstruction whose [rendered body](../glossary.md#rendered-body) names the enumerator after `::`. A stub names nothing, and a value the code compares by number is not counted, so the count is a floor of the code that branches on the value. Two enumerators share a value where DWARF says so.
 ### `cOcdBase::OCD_CURE_MODE`
 
 | Enumerator | Value | Rendered bodies naming it | For example |

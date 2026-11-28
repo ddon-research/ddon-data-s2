@@ -4,7 +4,7 @@ status: reconstructed
 
 # rStartPos
 
-The places a player can enter a stage: per start position, a position, an angle and seven offset positions and angles *(inferred from the members of `rStartPos::Info`; seven offsets would suit a party of up to eight, also inferred)*. One file per stage, beside its [rStageInfo](rStageInfo.md).
+The places a player can enter a stage: per start position, a position, an angle and seven offset positions and angles *([inferred](../../glossary.md#inferred) from the members of `rStartPos::Info`; seven offsets would suit a party of up to eight, also inferred)*. One file per stage, beside its [rStageInfo](rStageInfo.md).
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The places a player can enter a stage: per start position, a position, an angle 
 | --- | --- |
 | Extension | `.stp` |
 | Version | `DATA_VERSION` 2, as the [XFS](../../formats/xfs.md) minor version (`u16` at 0x6); the PC files are XFS 15.2 |
-| DTI id | `0x671f21da` |
+| [DTI](../../glossary.md#dti) id | `0x671f21da` |
 | Base chain | `rStartPos : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rStartPos.h` |
@@ -23,10 +23,10 @@ The places a player can enter a stage: per start position, a position, an angle 
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit XFS, `xfs::to_ps4`) |
 | Files | 289 loose files; 289 archive entries |
-| Load and save code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 289 of 289 files, after translation |
 | Save | 289 of 289 round-trip through its own save |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

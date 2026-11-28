@@ -4,7 +4,7 @@ status: reconstructed
 
 # rWaypoint2
 
-The second form of [rWaypoint](rWaypoint.md): the same points, with routes that join up to eight points *(inferred from the members and the file name `st0211_waypoint2`)*.
+The second form of [rWaypoint](rWaypoint.md): the same points, with routes that join up to eight points *([inferred](../../glossary.md#inferred) from the members and the file name `st0211_waypoint2`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The second form of [rWaypoint](rWaypoint.md): the same points, with routes that 
 | --- | --- |
 | Extension | `.wp2` |
 | Version | 1 (`DATA_VERSION`): `u32` at 0x4 after the magic `WP2\0` (0x325057); 1 in the one file |
-| DTI id | `0x0ae885c2` |
+| [DTI](../../glossary.md#dti) id | `0x0ae885c2` |
 | Base chain | `rWaypoint2 : rWaypoint : cResource : MtObject` |
 | Category | [AI and FSM](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rWaypoint2.h` |
@@ -23,10 +23,10 @@ The second form of [rWaypoint](rWaypoint.md): the same points, with routes that 
 | --- | --- |
 | In scope | yes: no whole-root line in `format-census.txt` |
 | Files | 1 loose; 1 archive entry, with a loose twin |
-| Load and save code | load: out-of-line; save: out-of-line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 1 of 1 |
 | Save | own 1 of 1 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

@@ -4,7 +4,7 @@ status: partial
 
 # rPawnAIAction
 
-The pawns' action catalogue: per action, its group, life and stand-off frames, the action interfaces it runs, the jobs that may use it, the use rate and range, and the stamina window it needs *(inferred from the members and the file name `pwact_tbl`)*.
+The pawns' action catalogue: per action, its group, life and stand-off frames, the action interfaces it runs, the jobs that may use it, the use rate and range, and the stamina window it needs *([inferred](../../glossary.md#inferred) from the members and the file name `pwact_tbl`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The pawns' action catalogue: per action, its group, life and stand-off frames, t
 | --- | --- |
 | Extension | `.paa` |
 | Version | 68 (`DATA_VERSION`): `u32` at 0x0, compared with `getDataVersion()` by `rTbl2<T>::loadRoot`; 68 in the one file |
-| DTI id | `0x42307d4f` |
+| [DTI](../../glossary.md#dti) id | `0x42307d4f` |
 | Base chain | `rPawnAIAction : rTbl2<cPawnAIAction> : rTbl2Base : cResource : MtObject` |
 | Category | [AI and FSM](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rPawnAI.h` |
@@ -26,10 +26,10 @@ The pawns' action catalogue: per action, its group, life and stand-off frames, t
 | --- | --- |
 | In scope | yes: no whole-root line in `format-census.txt` |
 | Files | 1 loose; 1 archive entry, with a loose twin |
-| Load and save code | load: out-of-line (`loadCore`, `loadData`, `rTbl2<T>::load`; `loadRoot` inlined); save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line (`loadCore`, `loadData`, `rTbl2<T>::load`; `loadRoot` inlined); save: absent |
 | Load | 0 of 1 (trap in load: `cPawnAIAction::cPawnAIAction()`) |
 | Save | own 0; derived 0 of 1 |
-| Status | partial: load 0 of 1; round trip 0 of 1 (no own or derived save) |
+| [Status](../../glossary.md#whole) | partial: load 0 of 1; round trip 0 of 1 (no own or derived save) |
 
 ## Inner workings
 

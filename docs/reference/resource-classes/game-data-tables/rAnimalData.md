@@ -4,7 +4,7 @@ status: reconstructed
 
 # rAnimalData
 
-The positions and orientations at which animals are placed in the player's room (`MyRoom`, stage `st0211`) *(inferred from the members and the one file's folder)*.
+The positions and orientations at which animals are placed in the player's room (`MyRoom`, stage `st0211`) *([inferred](../../glossary.md#inferred) from the members and the one file's folder)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The positions and orientations at which animals are placed in the player's room 
 | --- | --- |
 | Extension | `.aml` |
 | Version | `u32` at 0x0 = 0 (`getDataVersion()`, `cAnimalData::DATA_VERSION`) |
-| DTI id | `0x41c5c0ce` |
+| [DTI](../../glossary.md#dti) id | `0x41c5c0ce` |
 | Base chain | `rAnimalData : rTbl2<cAnimalData> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rAnimalData.h` |
@@ -23,10 +23,10 @@ The positions and orientations at which animals are placed in the player's room 
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 1 loose file; 1 archive entry with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1 of 1 file (all-roots run t649) |
 | Save | own 0; derived 1 of 1 round trip |
-| Status | whole; every load method proven |
+| [Status](../../glossary.md#whole) | whole; every load method proven |
 
 ## Inner workings
 

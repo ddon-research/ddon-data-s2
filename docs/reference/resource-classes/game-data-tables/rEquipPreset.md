@@ -4,7 +4,7 @@ status: reconstructed
 
 # rEquipPreset
 
-An equipment preset for the character editor: the list of item ids a job or a coordinate outfit puts on the character. Every file holds ten items (`job05.equip_preset`, `coordinate01.equip_preset`) *(inferred from the member and file names)*.
+An equipment preset for the character editor: the list of item ids a job or a coordinate outfit puts on the character. Every file holds ten items (`job05.equip_preset`, `coordinate01.equip_preset`) *([inferred](../../glossary.md#inferred) from the member and file names)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ An equipment preset for the character editor: the list of item ids a job or a co
 | --- | --- |
 | Extension | `.equip_preset` |
 | Version | `u32` at 0x0 = 7 (`getDataVersion()`, `cEquipPreset::DATA_VERSION`) |
-| DTI id | `0x7106d076` |
+| [DTI](../../glossary.md#dti) id | `0x7106d076` |
 | Base chain | `rEquipPreset : rTbl2<cEquipPreset> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rEquipPreset.h` |
@@ -23,10 +23,10 @@ An equipment preset for the character editor: the list of item ids a job or a co
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 21 loose files; 21 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 21 of 21 files (all-roots run t649) |
 | Save | own 0; derived 21 of 21 round trips |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

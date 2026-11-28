@@ -4,7 +4,7 @@ status: reconstructed
 
 # rEnemyLocalEst
 
-An enemy's local event settings: each record ties a status and a bit number to a control (type, index and bit command), with flags for checking the bit, playing always and switching off at set-up *(inferred from the member names; "Est" is not expanded in DWARF)*.
+An enemy's local event settings: each record ties a status and a bit number to a control (type, index and bit command), with flags for checking the bit, playing always and switching off at set-up *([inferred](../../glossary.md#inferred) from the member names; "Est" is not expanded in DWARF)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ An enemy's local event settings: each record ties a status and a bit number to a
 | --- | --- |
 | Extension | `.ele` |
 | Version | `u32` at 0x0 = 259 (`getDataVersion()`, `cEnemyLocalEstTable::DATA_VERSION`) |
-| DTI id | `0x603bfc6d` |
+| [DTI](../../glossary.md#dti) id | `0x603bfc6d` |
 | Base chain | `rEnemyLocalEst : rTbl2<cEnemyLocalEstTable> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rEnemyLocalEst.h` |
@@ -23,10 +23,10 @@ An enemy's local event settings: each record ties a status and a bit number to a
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 224 loose files; 224 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 224 of 224 files (all-roots run t649) |
 | Save | own 0; derived 224 of 224 round trips |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

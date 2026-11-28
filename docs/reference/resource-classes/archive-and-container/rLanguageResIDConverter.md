@@ -4,7 +4,7 @@ status: reconstructed
 
 # rLanguageResIDConverter
 
-A lookup from a resource to its language-specific version: a 256-bucket hash table of entries, each a DTI id, the hash of the base path and the hash of the language's path *(inferred from the members `dtiId`, `hashBase`, `hashLng` of `stResList` and the buckets `topOfs[256]`, `nodeNum[256]`)*. One file, for Japanese: `lng_jpn/lng/lng_jpn.lrc`.
+A lookup from a resource to its language-specific version: a 256-bucket hash table of entries, each a DTI id, the hash of the base path and the hash of the language's path *([inferred](../../glossary.md#inferred) from the members `dtiId`, `hashBase`, `hashLng` of `stResList` and the buckets `topOfs[256]`, `nodeNum[256]`)*. One file, for Japanese: `lng_jpn/lng/lng_jpn.lrc`.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ A lookup from a resource to its language-specific version: a 256-bucket hash tab
 | --- | --- |
 | Extension | `.lrc` |
 | Version | `DATA_VERSION` 1 (`u32` at 0x0) |
-| DTI id | `0x7fd7959f` |
+| [DTI](../../glossary.md#dti) id | `0x7fd7959f` |
 | Base chain | `rLanguageResIDConverter : cResource : MtObject` |
 | Category | [Archive and container](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rLanguageResIDConverter.h` |
@@ -23,10 +23,10 @@ A lookup from a resource to its language-specific version: a 256-bucket hash tab
 | --- | --- |
 | In scope | yes: no layout difference recorded |
 | Files | 1 loose file; 1 archive entry |
-| Load and save code | load: out of line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent |
 | Load | 1 of 1 file |
 | Save | 1 of 1 round-trips through a derived save |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

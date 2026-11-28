@@ -4,7 +4,7 @@ status: reconstructed
 
 # rEmDmgTimerTbl
 
-Per-enemy damage timers: for each type, a time in seconds or frames, one small file per enemy under `obj/em/<id>/params` *(inferred from the member names; the unit of `mTimer` is not in DWARF)*.
+Per-enemy damage timers: for each type, a time in seconds or frames, one small file per enemy under `obj/em/<id>/params` *([inferred](../../glossary.md#inferred) from the member names; the unit of `mTimer` is not in DWARF)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ Per-enemy damage timers: for each type, a time in seconds or frames, one small f
 | --- | --- |
 | Extension | `.dtt` |
 | Version | `u32` at 0x0 = 2 (`getDataVersion()`, `cEmDmgTimerTbl::DATA_VERSION`) |
-| DTI id | `0x5a266dd0` |
+| [DTI](../../glossary.md#dti) id | `0x5a266dd0` |
 | Base chain | `rEmDmgTimerTbl : rTbl2<cEmDmgTimerTbl> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rEmDmgTimerTbl.h` |
@@ -23,10 +23,10 @@ Per-enemy damage timers: for each type, a time in seconds or frames, one small f
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 302 loose files; 302 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 302 of 302 files (all-roots run t649) |
 | Save | own 0; derived 302 of 302 round trips |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

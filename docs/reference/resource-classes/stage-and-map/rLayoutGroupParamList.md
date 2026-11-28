@@ -4,7 +4,7 @@ status: reconstructed
 
 # rLayoutGroupParamList
 
-Parameters per layout group of a stage: up to 512 groups, each with its area-hit shapes and zone shapes, so that a group of placed objects can be switched or tested by region *(inferred from the members `mGroupList`, `cGroupParam`, `AreaHitShape` and `nZone::ShapeInfo*`)*.
+Parameters per layout group of a stage: up to 512 groups, each with its area-hit shapes and zone shapes, so that a group of placed objects can be switched or tested by region *([inferred](../../glossary.md#inferred) from the members `mGroupList`, `cGroupParam`, `AreaHitShape` and `nZone::ShapeInfo*`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ Parameters per layout group of a stage: up to 512 groups, each with its area-hit
 | --- | --- |
 | Extension | `.gpl` |
 | Version | 64 (`u32` at 0x4, after the magic `gpl\0`); the census did not find it, because the comparison is in `rLayoutGroupParam.cpp` |
-| DTI id | `0x2a37242d` |
+| [DTI](../../glossary.md#dti) id | `0x2a37242d` |
 | Base chain | `rLayoutGroupParamList : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.h` |
@@ -23,14 +23,14 @@ Parameters per layout group of a stage: up to 512 groups, each with its area-hit
 | --- | --- |
 | In scope | yes: no layout difference recorded |
 | Files | 2,054 loose files; 2,054 archive entries |
-| Load and save code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 2,054 of 2,054 files |
 | Save | 2,054 of 2,054 round-trip through a derived save; its own save round-trips none |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-`rLayoutGroupParamList::load` (0x69bd00, a recorded body) reads through an `MtDataReader`:
+`rLayoutGroupParamList::load` (0x69bd00, a [recorded body](../../glossary.md#body)) reads through an `MtDataReader`:
 
 1. `u32` magic, 0x6c7067 (`gpl\0`).
 2. `u32` version, 64.

@@ -1,28 +1,35 @@
-:toc:
-:toc-placement!:
+= DDON client, season 2
 
-toc::[]
+The Dragon's Dogma Online client as reconstructed from its PS4 executable, build 02020005 (season 2): the documentation of its architecture and resource files, the C++ reconstruction of its resource classes, and the data and research both rest on. It is for reverse engineers and C++ programmers who read or reuse the game's data and code.
 
-== About
+The reconstruction is not complete: the https://ddon-research.github.io/ddon-data-s2/[documentation's Home page] gives what it covers and how much of it has a body.
 
-Personal data dumps, exports, and research regarding the DDON client.
+== What is where
 
-'''
+`docs/`:: The documentation site: the client's architecture, its features, the resource classes and their file formats, how-to guides and a glossary. Its configuration is `zensical.toml` at the root.
+`recompilation/`:: The reconstructed C++ sources, in the original source tree's folders, with their CMake build, the load/save library that loads and saves the game's resource files, a sample program and a layout test. Its link:recompilation/README.md[README] says what is reconstructed and how to build it.
+`includes/`:: Text the pages share: the abbreviations every page explains on hover.
+`packets/`:: The names of the PC client's network packets, build 02030004, one per line.
+`research/`:: Working material behind the pages: ImHex patterns and decompiled functions for the PC client's resource classes (`research/02030004/`), and the scripts and notes the documentation's counts were taken with.
+`binaries/`:: Decompiler output for an older PS4 build, 02000004: the type headers and the decompiled C of the game's executable and of its launcher. It corroborates; the pages rest on build 02020005's DWARF.
+`tools/`:: The documentation's build and checks (`tools/docs/`).
+`client/`:: JSON exports of the PC client's resource files, build 02030004, and tables that list them. The measurements read them; they are not part of the published site.
 
-== What can you find where?
+== The documentation
 
-=== binaries
+The site is built with https://zensical.org/[Zensical]. One command checks it and builds it into `tools/docs/site/`; it needs `node`, `npm` and `uv` on the `PATH`:
 
-A collection of Ghidra data dumps for the DDON executables.
+[source,bash]
+----
+bash tools/docs/check.sh
+----
 
-=== client
+It checks the navigation, every Mermaid diagram, every draw.io diagram and its SVG export, and that no page names the project's internal work, then builds the site strictly. Open `tools/docs/site/index.html`, or serve the folder with any static file server. The published site is https://ddon-research.github.io/ddon-data-s2/.
 
-A collection of JSON exports of the client resource files.
+== The reconstruction
 
-=== docs
+`recompilation/` builds on its own with CMake. Its link:recompilation/README.md[README] gives the prerequisites, the presets for each platform and how to load a resource file with the load/save library.
 
-The client's documentation (architecture, resource formats), built with `bash tools/docs/check.sh` (needs node, npm and uv; the site lands in `tools/docs/site/`).
+== Licence
 
-=== research
-
-ImHex patterns for the resource classes of client 02030004 (`research/02030004/r<Type>-pattern.cpp`) and related notes, moved from ddon-data. Season 3 patterns stay in ddon-data.
+The reconstruction in `recompilation/` is published under MIT OR Apache-2.0, at your option.

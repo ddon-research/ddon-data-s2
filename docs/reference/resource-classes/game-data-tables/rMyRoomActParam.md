@@ -4,7 +4,7 @@ status: reconstructed
 
 # rMyRoomActParam
 
-What the NPCs (pawns) do in the player's room: each record is one action at a position and angle, with a waypoint, an NPC motion, a start index, up to five room objects it needs, a message, a condition, a linked action and level, an equipment change, and three flags (griffin, no avoiding, alone) *(inferred from the member and file names, `MyRoom/etc/npc/myRoomAct.mra`)*.
+What the NPCs (pawns) do in the player's room: each record is one action at a position and angle, with a waypoint, an NPC motion, a start index, up to five room objects it needs, a message, a condition, a linked action and level, an equipment change, and three flags (griffin, no avoiding, alone) *([inferred](../../glossary.md#inferred) from the member and file names, `MyRoom/etc/npc/myRoomAct.mra`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ What the NPCs (pawns) do in the player's room: each record is one action at a po
 | --- | --- |
 | Extension | `.mra` |
 | Version | `u32` at 0x0 = 14 (`getDataVersion()`, `cMyRoomActParam::DATA_VERSION`) |
-| DTI id | `0x3fbb86cc` |
+| [DTI](../../glossary.md#dti) id | `0x3fbb86cc` |
 | Base chain | `rMyRoomActParam : rTbl2<cMyRoomActParam> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rMyRoomActParam.h` |
@@ -23,10 +23,10 @@ What the NPCs (pawns) do in the player's room: each record is one action at a po
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1 of 1 file (all-roots run t649) |
 | Save | own 0; derived 1 of 1 round trip |
-| Status | whole; every load method proven |
+| [Status](../../glossary.md#whole) | whole; every load method proven |
 
 ## Inner workings
 

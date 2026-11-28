@@ -4,7 +4,7 @@ status: reconstructed
 
 # rEmLvUpParam
 
-How an enemy's stats grow with its level: per level, corrections to HP, shrink and blow points (ten each), ailment, attack, defence, power, guard, down and shake values. Files are named for a growth profile (`s_phy_b_ma_c`: small, physical rank b, magic rank c) under `obj/em/EmLvUp` *(inferred from the member and file names)*.
+How an enemy's stats grow with its level: per level, corrections to HP, shrink and blow points (ten each), ailment, attack, defence, power, guard, down and shake values. Files are named for a growth profile (`s_phy_b_ma_c`: small, physical rank b, magic rank c) under `obj/em/EmLvUp` *([inferred](../../glossary.md#inferred) from the member and file names)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ How an enemy's stats grow with its level: per level, corrections to HP, shrink a
 | --- | --- |
 | Extension | `.lup` |
 | Version | `u32` at 0x0 = 7 (`getDataVersion()`, `cEmLvUpParam::DATA_VERSION`) |
-| DTI id | `0x44121bd3` |
+| [DTI](../../glossary.md#dti) id | `0x44121bd3` |
 | Base chain | `rEmLvUpParam : rTbl2<cEmLvUpParam> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rEmLvUpParam.h` |
@@ -23,10 +23,10 @@ How an enemy's stats grow with its level: per level, corrections to HP, shrink a
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 316 loose files; 316 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 316 of 316 files (all-roots run t649) |
 | Save | own 0; derived 316 of 316 round trips |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

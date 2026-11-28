@@ -12,7 +12,7 @@ The inverse-kinematics setup of a character or enemy: which IK constraint drives
 | --- | --- |
 | Extension | `.ikctrl` |
 | Version | 2 (`u32` at 0x0, the rTbl2 version) |
-| DTI id | `0x1d44d227` |
+| [DTI](../../glossary.md#dti) id | `0x1d44d227` |
 | Base chain | `rIKCtrl : rTbl2Base : cResource : MtObject` |
 | Category | [Animation and motion](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rIKCtrl.h` |
@@ -23,14 +23,14 @@ The inverse-kinematics setup of a character or enemy: which IK constraint drives
 | --- | --- |
 | In scope | yes: no layout difference recorded |
 | Files | 260 loose files; 260 archive entries |
-| Load and save code | load: out of line; save: absent (only `cResource::save`) |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent (only `cResource::save`) |
 | Load | 260 of 260 files |
 | Save | derived 260 of 260 (an inverted derived save) |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-An [rTbl2](../../formats/rtbl2.md) table with a header of its own. After the version, `rIKCtrl::loadCore` (0x67f7d0, a recorded body) reads:
+An [rTbl2](../../formats/rtbl2.md) table with a header of its own. After the version, `rIKCtrl::loadCore` (0x67f7d0, a [recorded body](../../glossary.md#body)) reads:
 
 1. Four `cResPath<rCnsIK>`, `mCnsIKResPath_RArm`, `_LArm`, `_RLeg`, `_LLeg`: each a DTI id and a path.
 2. `mFullbodyIKResPath`, a `cResPath<rFullbodyIKHuman2>`.

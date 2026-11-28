@@ -4,7 +4,7 @@ status: partial
 
 # rCollNode
 
-A table of an object's collision nodes: per node its collision geometry, a node id, an index, flags and an attribute *(inferred from the members of `cCollNode`)*. It is not one of the 291 roots: the game reaches it only through [rObjCollision](rObjCollision.md).
+A table of an object's collision nodes: per node its collision geometry, a node id, an index, flags and an attribute *([inferred](../../glossary.md#inferred) from the members of `cCollNode`)*. It is not one of the 291 roots: the game reaches it only through [rObjCollision](rObjCollision.md).
 
 ## At a glance
 

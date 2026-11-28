@@ -4,7 +4,7 @@ status: reconstructed
 
 # rDDOModelMontage
 
-How a piece of equipment is assembled on a character model: its parts, the montages that show or hide them, colours, hidden parts, sound effects, body and expression settings *(inferred from the header's tables `parts`, `montage`, `color`, `hide`, `se`, `body`, `expression`)*. Every armour and many weapons have one; 2,038 files.
+How a piece of equipment is assembled on a character model: its parts, the montages that show or hide them, colours, hidden parts, sound effects, body and expression settings *([inferred](../../glossary.md#inferred) from the header's tables `parts`, `montage`, `color`, `hide`, `se`, `body`, `expression`)*. Every armour and many weapons have one; 2,038 files.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ How a piece of equipment is assembled on a character model: its parts, the monta
 | --- | --- |
 | Extension | `.dmt` |
 | Version | `DATA_VERSION` 10 (at 0x4, after the magic 0x544d44, `DMT\0`) |
-| DTI id | `0x2de19f3e` |
+| [DTI](../../glossary.md#dti) id | `0x2de19f3e` |
 | Base chain | `rDDOModelMontage : cResource : MtObject` |
 | Category | [Model and mesh](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rDDOModelMontage.h` |
@@ -23,14 +23,14 @@ How a piece of equipment is assembled on a character model: its parts, the monta
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit montage offsets, `pc32`) |
 | Files | 2,038 loose files; 2,038 archive entries |
-| Load and save code | load: out of line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent |
 | Load | 2,038 of 2,038 files, after translation |
 | Save | 2,038 of 2,038 round-trip through a derived save |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-`rDDOModelMontage::load` (0x65edb0, a recorded body) reads the whole file into one buffer, `mpHeader`, checks the magic and the version, and turns every stored offset into a pointer by adding the buffer's address:
+`rDDOModelMontage::load` (0x65edb0, a [recorded body](../../glossary.md#body)) reads the whole file into one buffer, `mpHeader`, checks the magic and the version, and turns every stored offset into a pointer by adding the buffer's address:
 
 1. The header's table offsets: `parts`, `mindex`, `montage`, `color`, `hide`, `se`, `body`, `expression`.
 2. Each of the `montage_max` entries of `mindex` that is not zero, and the offsets inside the tables.

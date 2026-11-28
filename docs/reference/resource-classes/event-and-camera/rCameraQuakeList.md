@@ -12,7 +12,7 @@ The game's one table of camera shakes: named shakes, each with its head, main an
 | --- | --- |
 | Extension | `.cql` |
 | Version | `DATA_VERSION` 1, the XFS minor version (`u16` at 0x6) |
-| DTI id | `0x3a947ac1` |
+| [DTI](../../glossary.md#dti) id | `0x3a947ac1` |
 | Base chain | `rCameraQuakeList : cResource : MtObject` |
 | Category | [Event and camera](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rCameraQuakeList.h` |
@@ -23,10 +23,10 @@ The game's one table of camera shakes: named shakes, each with its head, main an
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit XFS, `xfs::to_ps4`) |
 | Files | 1 loose file; 1 archive entry |
-| Load and save code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 1 of 1 files |
 | Save | own 1 of 1 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

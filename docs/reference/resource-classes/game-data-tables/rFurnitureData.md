@@ -4,7 +4,7 @@ status: reconstructed
 
 # rFurnitureData
 
-Where the furniture of the player's room stands: each record places one object (`mOmId`) at a position with an angle. One file, `st0211.fnd`, for the room stage `st0211` *(inferred from the member and file names)*.
+Where the furniture of the player's room stands: each record places one object (`mOmId`) at a position with an angle. One file, `st0211.fnd`, for the room stage `st0211` *([inferred](../../glossary.md#inferred) from the member and file names)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ Where the furniture of the player's room stands: each record places one object (
 | --- | --- |
 | Extension | `.fnd` |
 | Version | `u32` at 0x0 = 4 (`getDataVersion()`, `cFurnitureData::DATA_VERSION`) |
-| DTI id | `0x3093161c` |
+| [DTI](../../glossary.md#dti) id | `0x3093161c` |
 | Base chain | `rFurnitureData : rTbl2<cFurnitureData> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rFurnitureData.h` |
@@ -23,10 +23,10 @@ Where the furniture of the player's room stands: each record places one object (
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1 of 1 file (all-roots run t649) |
 | Save | own 0; derived 1 of 1 round trip |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

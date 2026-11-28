@@ -12,7 +12,7 @@ A GUI layout: one screen or widget, with its objects, animations and the resourc
 | --- | --- |
 | Extension | `.gui` |
 | Version | 0x21f13 (139,027): `HEADER::version`, `u32` at 0x4 after the magic `GUI\0` (0x495547); the same in 64 of 64 sampled files |
-| DTI id | `0x22948394` |
+| [DTI](../../glossary.md#dti) id | `0x22948394` |
 | Base chain | `rGUI : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
 | Header | `recompilation/src/XFramework/rGUI.h` |
@@ -26,10 +26,10 @@ A GUI layout: one screen or widget, with its objects, animations and the resourc
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit GUI records, `pc32`) |
 | Files | 484 loose; 484 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: out-of-line, but it returns false |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line, but it returns false |
 | Load | 484 of 484 |
 | Save | own 0; derived 484 of 484 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

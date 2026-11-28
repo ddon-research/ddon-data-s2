@@ -12,7 +12,7 @@ A stage's grass: a vertex buffer of grass blades split into clusters with boundi
 | --- | --- |
 | Extension | `.grs` |
 | Version | `DATA_VERSION` 4048 (`u16` at 0x4, after a `u32` magic) |
-| DTI id | `0x2739b57c` |
+| [DTI](../../glossary.md#dti) id | `0x2739b57c` |
 | Base chain | `rGrass : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/XFramework/rGrass.h` |
@@ -23,14 +23,14 @@ A stage's grass: a vertex buffer of grass blades split into clusters with boundi
 | --- | --- |
 | In scope | yes: no layout difference recorded |
 | Files | 429 loose files; 429 archive entries |
-| Load and save code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 429 of 429 files |
 | Save | 429 of 429 round-trip through its own save |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-`rGrass::load` (0x11c7fe0, a harness-verified body) reads through an `MtDataReader` whose buffer is the smaller of the file and `sResource::getRGrassDataReaderBufferSizeByte()`:
+`rGrass::load` (0x11c7fe0, a [harness-verified body](../../glossary.md#body)) reads through an `MtDataReader` whose buffer is the smaller of the file and `sResource::getRGrassDataReaderBufferSizeByte()`:
 
 1. `HEADER`: `u32` `magic`, `u16` `version`, `u16` `dummy`. The load continues only when magic and version equal the class's own.
 2. `mUseComp` (`bool`), `mGrassType`, `mVertexCount`, `mVertexStride` (`u32`), `mMaxLength` (`f32`).

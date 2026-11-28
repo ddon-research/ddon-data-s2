@@ -4,7 +4,7 @@ status: reconstructed
 
 # rCraftSkillCost
 
-The cost-reduction rates of the crafting skills: per skill total, four cost rates *(inferred from the member names)*.
+The cost-reduction rates of the crafting skills: per skill total, four cost rates *([inferred](../../glossary.md#inferred) from the member names)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The cost-reduction rates of the crafting skills: per skill total, four cost rate
 | --- | --- |
 | Extension | `.ckc` |
 | Version | `u32` at 0x0 = 2 (`getDataVersion()`, `cCraftSkillCostData::DATA_VERSION`) |
-| DTI id | `0x7766ace5` |
+| [DTI](../../glossary.md#dti) id | `0x7766ace5` |
 | Base chain | `rCraftSkillCost : rTbl2<cCraftSkillCostData> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rCraftSkillCost.h` |
@@ -23,10 +23,10 @@ The cost-reduction rates of the crafting skills: per skill total, four cost rate
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 3 loose files; 3 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 3 of 3 files (all-roots run t649) |
 | Save | own 0; derived 3 of 3 round trips |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

@@ -4,7 +4,7 @@ status: reconstructed
 
 # rEquipPartsInfo
 
-A list of equipment part numbers for the character editor, kept as one block *(inferred from the layout and the file name `equip_parts`)*.
+A list of equipment part numbers for the character editor, kept as one block *([inferred](../../glossary.md#inferred) from the layout and the file name `equip_parts`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ A list of equipment part numbers for the character editor, kept as one block *(i
 | --- | --- |
 | Extension | `.epi` |
 | Version | 1 (`DATA_VERSION`): `HEADER::version`, `u32` at 0x4 after the magic `EPI\0` (0x495045); 1 in the one file |
-| DTI id | `0x346dc495` |
+| [DTI](../../glossary.md#dti) id | `0x346dc495` |
 | Base chain | `rEquipPartsInfo : cResource : MtObject` |
 | Category | [Game data (other)](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rEquipPartsInfo.h` |
@@ -23,10 +23,10 @@ A list of equipment part numbers for the character editor, kept as one block *(i
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit record tables, `pc32`) |
 | Files | 1 loose; 1 archive entry, with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1 of 1 |
 | Save | own 0; derived 1 of 1 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

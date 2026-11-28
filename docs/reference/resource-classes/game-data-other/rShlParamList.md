@@ -4,7 +4,7 @@ status: partial
 
 # rShlParamList
 
-The parameters of shells (projectiles and attack bodies) for one enemy or job: groups of shell parameters, each with a name, effect, sound and collision paths and a version, plus the list's common effect and sound paths *(inferred from the members and the file names)*.
+The parameters of shells (projectiles and attack bodies) for one enemy or job: groups of shell parameters, each with a name, effect, sound and collision paths and a version, plus the list's common effect and sound paths *([inferred](../../glossary.md#inferred) from the members and the file names)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The parameters of shells (projectiles and attack bodies) for one enemy or job: g
 | --- | --- |
 | Extension | `.shl` |
 | Version | XFS 15, minor version 31 (`DATA_VERSION = 31`); `u16` at 0x6 is 31 in 64 of 64 sampled files |
-| DTI id | `0x325aaca5` |
+| [DTI](../../glossary.md#dti) id | `0x325aaca5` |
 | Base chain | `rShlParamList : cResource : MtObject` |
 | Category | [Game data (other)](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rShlParamList.h` |
@@ -26,10 +26,10 @@ The parameters of shells (projectiles and attack bodies) for one enemy or job: g
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit XFS, `xfs::to_ps4`) |
 | Files | 329 loose; 329 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: out-of-line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 325 of 329 |
 | Save | own 323 of 329; derived 325 of 329 |
-| Status | partial: 325 of 329 files |
+| [Status](../../glossary.md#whole) | partial: 325 of 329 files |
 
 ## Inner workings
 

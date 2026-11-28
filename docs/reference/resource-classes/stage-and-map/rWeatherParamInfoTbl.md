@@ -4,7 +4,7 @@ status: reconstructed
 
 # rWeatherParamInfoTbl
 
-How each weather looks on one stage: per weather its light parameters, the sound volume, the star intensity, light scales and colours, a fog curve ([rWeatherFogInfo](rWeatherFogInfo.md)), a weather sound and its clouds *(inferred from the members of `cWeatherParamInfo`)*.
+How each weather looks on one stage: per weather its light parameters, the sound volume, the star intensity, light scales and colours, a fog curve ([rWeatherFogInfo](rWeatherFogInfo.md)), a weather sound and its clouds *([inferred](../../glossary.md#inferred) from the members of `cWeatherParamInfo`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ How each weather looks on one stage: per weather its light parameters, the sound
 | --- | --- |
 | Extension | `.wtl` |
 | Version | 12 (`u32` at 0x0, compared by `rTbl2<T>::loadRoot` with `getDataVersion()`) |
-| DTI id | `0x735d81fa` |
+| [DTI](../../glossary.md#dti) id | `0x735d81fa` |
 | Base chain | `rWeatherParamInfoTbl : rTbl2<cWeatherParamInfo> : rTbl2Base : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rWeatherInfo.h` |
@@ -23,14 +23,14 @@ How each weather looks on one stage: per weather its light parameters, the sound
 | --- | --- |
 | In scope | yes: no layout difference recorded |
 | Files | 64 loose files; 64 archive entries |
-| Load and save code | load: out of line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent |
 | Load | 64 of 64 files |
 | Save | 64 of 64 round-trip through a derived save |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-The [rTbl2](../../formats/rtbl2.md) table loads through `rTbl2<cWeatherParamInfo>::load` (0x1aba450, rendered) and `loadCore`, which call `rWeatherParamInfoTbl::loadData` (0x714970, a recorded body) once per record:
+The [rTbl2](../../formats/rtbl2.md) table loads through `rTbl2<cWeatherParamInfo>::load` (0x1aba450, rendered) and `loadCore`, which call `rWeatherParamInfoTbl::loadData` (0x714970, a [recorded body](../../glossary.md#body)) once per record:
 
 1. `mWeatherParam` by its own `load`.
 2. `mWeatherID`, `mWeatherSoundVolume`, `mWeatherStarIntensity`, `mLightMainIntensityScale`, `mLightMainSatuationScale`, `mLightSubDayColor`, `mLightHemiDayColor`, `mLightHemiDayRevColor`.

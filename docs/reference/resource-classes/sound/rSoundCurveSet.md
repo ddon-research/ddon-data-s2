@@ -12,7 +12,7 @@ The game's set of sound curves: lists that refer to curves, each curve a series 
 | --- | --- |
 | Extension | `.scsr` |
 | Version | `NativeFileVersion = 2` (`u32` at 0x4, after the magic `SCSR`); 2 in its one file |
-| DTI id | `0x0ecd7df4` |
+| [DTI](../../glossary.md#dti) id | `0x0ecd7df4` |
 | Base chain | `rSoundCurveSet : cResource : MtObject` |
 | Category | [Sound](index.md) |
 | Header | `recompilation/src/XFramework/rSoundCurveSet.h` |
@@ -23,14 +23,14 @@ The game's set of sound curves: lists that refer to curves, each curve a series 
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit record tables, `pc32`) |
 | Files | 1 loose file; 1 archive entry |
-| Load and save code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 1 of 1 files |
 | Save | own 1 of 1 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-`rSoundCurveSet::load` (0x13708b0, a recorded body) reads the whole file into one block and checks the `NATIVE_FILE_HEADER`'s `Magic` and `Version`; a mismatch frees the block and fails. The block replaces `mpRawData`, then:
+`rSoundCurveSet::load` (0x13708b0, a [recorded body](../../glossary.md#body)) reads the whole file into one block and checks the `NATIVE_FILE_HEADER`'s `Magic` and `Version`; a mismatch frees the block and fails. The block replaces `mpRawData`, then:
 
 1. `mpLists` follows the header: `ListNum` `List` records.
 2. `mpCurveRefs` follows the lists: `CurveNum` offsets, each relocated into a `Curve*`.

@@ -4,7 +4,7 @@ status: reconstructed
 
 # rDDOModelMontageEm
 
-The enemy form of [rDDOModelMontage](rDDOModelMontage.md): which parts of an enemy model a montage shows, and their colours (specular and albedo) *(inferred from the header's tables `parts`, `montage`, `cindex` and the colour record's members)*.
+The enemy form of [rDDOModelMontage](rDDOModelMontage.md): which parts of an enemy model a montage shows, and their colours (specular and albedo) *([inferred](../../glossary.md#inferred) from the header's tables `parts`, `montage`, `cindex` and the colour record's members)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The enemy form of [rDDOModelMontage](rDDOModelMontage.md): which parts of an ene
 | --- | --- |
 | Extension | `.dme` |
 | Version | `DATA_VERSION` 2 (at 0x4, after the magic 0x454d44, `DME\0`) |
-| DTI id | `0x1f789eec` |
+| [DTI](../../glossary.md#dti) id | `0x1f789eec` |
 | Base chain | `rDDOModelMontageEm : cResource : MtObject` |
 | Category | [Model and mesh](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rDDOModelMontageEm.h` |
@@ -23,14 +23,14 @@ The enemy form of [rDDOModelMontage](rDDOModelMontage.md): which parts of an ene
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit montage offsets, `pc32`) |
 | Files | 336 loose files; 336 archive entries |
-| Load and save code | load: out of line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent |
 | Load | 336 of 336 files, after translation |
 | Save | 336 of 336 round-trip through a derived save |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-`rDDOModelMontageEm::load` (0x65f730, a recorded body) reads the whole file into `mpHeader`, checks the magic and the version, and adds the buffer's address to each stored offset: `parts`, `mindex`, `montage`, `cindex`, then each `mindex` entry that is not zero.
+`rDDOModelMontageEm::load` (0x65f730, a [recorded body](../../glossary.md#body)) reads the whole file into `mpHeader`, checks the magic and the version, and adds the buffer's address to each stored offset: `parts`, `mindex`, `montage`, `cindex`, then each `mindex` entry that is not zero.
 
 The header holds `magic`, `version`, `parts_num`, `montage_num`, `montage_max`, `color_num`, `material_num` and the four table offsets. A montage holds `kind[8]`, an `id` and `modelColor`; a colour record holds `specular`, `albedo` and an `index`. `applyMontage` and `applyMontageFirstSet` apply a montage to a `uModel`. The game cannot write these files; the derived save is written by hand.
 

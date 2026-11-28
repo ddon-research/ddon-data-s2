@@ -4,7 +4,7 @@ status: reconstructed
 
 # rCaughtInfoParam
 
-How a character is held when caught (grabbed): per catch type, the caught-action table to play and the fixed position and angle offsets; one file per enemy kind or body type (`em_goblin_s`, `humanenemy`) *(inferred from the members and the folders `obj/catchparam`)*.
+How a character is held when caught (grabbed): per catch type, the caught-action table to play and the fixed position and angle offsets; one file per enemy kind or body type (`em_goblin_s`, `humanenemy`) *([inferred](../../glossary.md#inferred) from the members and the folders `obj/catchparam`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ How a character is held when caught (grabbed): per catch type, the caught-action
 | --- | --- |
 | Extension | `.caip` |
 | Version | 15: `u32` at 0x0, compared with `getDataVersion()` by `rTbl2<T>::loadRoot`; 15 in 64 of 64 sampled files |
-| DTI id | `0x6aff2211` |
+| [DTI](../../glossary.md#dti) id | `0x6aff2211` |
 | Base chain | `rCaughtInfoParam : rTbl2<cCaughtInfoParam> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data (other)](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rCaughtInfoParam.h` |
@@ -23,10 +23,10 @@ How a character is held when caught (grabbed): per catch type, the caught-action
 | --- | --- |
 | In scope | yes: no whole-root line in `format-census.txt` |
 | Files | 197 loose; 197 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line (`loadData`, `rTbl2<T>::load`, `rTbl2<T>::loadCore`; `loadRoot` inlined); save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line (`loadData`, `rTbl2<T>::load`, `rTbl2<T>::loadCore`; `loadRoot` inlined); save: absent |
 | Load | 197 of 197 |
 | Save | own 0; derived 197 of 197 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

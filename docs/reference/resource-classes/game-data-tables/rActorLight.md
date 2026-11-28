@@ -12,7 +12,7 @@ The point lights that light characters per stage: each record names a stage, a c
 | --- | --- |
 | Extension | `.ali` |
 | Version | `u16` at 0x4 = 1 (`cActorLight::DATA_VERSION`), after the `rTable` magic `TBL\0` |
-| DTI id | `0x5957ff9c` |
+| [DTI](../../glossary.md#dti) id | `0x5957ff9c` |
 | Base chain | `rActorLight : rTable : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/sLightExt.h` |
@@ -23,14 +23,14 @@ The point lights that light characters per stage: each record names a stage, a c
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 2 loose files; 2 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: out-of-line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 2 of 2 files (all-roots run t649; golden t661 2 of 2) |
 | Save | own 2 of 2 round trips; derived 0 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-An `rTable`, not an `rTbl2`: `rActorLight::load` (0x1ac6690) wraps the stream in a 4,096-byte `MtDataReader` and calls `loadData(MtDataReader&)` (0x1ac6910, a recorded body):
+An `rTable`, not an `rTbl2`: `rActorLight::load` (0x1ac6690) wraps the stream in a 4,096-byte `MtDataReader` and calls `loadData(MtDataReader&)` (0x1ac6910, a [recorded body](../../glossary.md#body)):
 
 | Offset | Type | Field |
 | --- | --- | --- |

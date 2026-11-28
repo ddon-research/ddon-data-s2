@@ -4,7 +4,7 @@ status: reconstructed
 
 # rRenderTargetTexture
 
-A texture the game renders into at run time, such as the sky's cube map: the file holds only a texture header that gives the type, size, mip count and format, and whether the size follows the screen *(inferred from the header's `render_target` and `auto_resize` bits and the file name `DDCube0_CM`)*. Most files are 16 bytes.
+A texture the game renders into at run time, such as the sky's cube map: the file holds only a texture header that gives the type, size, mip count and format, and whether the size follows the screen *([inferred](../../glossary.md#inferred) from the header's `render_target` and `auto_resize` bits and the file name `DDCube0_CM`)*. Most files are 16 bytes.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ A texture the game renders into at run time, such as the sky's cube map: the fil
 | --- | --- |
 | Extension | `.rtex` |
 | Version | 0x9e, 158 (the header's version field, after the magic 0x585452, `RTX\0`) |
-| DTI id | `0x7808ea10` |
+| [DTI](../../glossary.md#dti) id | `0x7808ea10` |
 | Base chain | `rRenderTargetTexture : rTexture : cResource : MtObject` |
 | Category | [Texture and material](index.md) |
 | Header | `recompilation/src/XFramework/rRenderTargetTexture.h` |
@@ -23,14 +23,14 @@ A texture the game renders into at run time, such as the sky's cube map: the fil
 | --- | --- |
 | In scope | yes: no layout difference recorded |
 | Files | 1,773 loose files; 1,773 archive entries |
-| Load and save code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 1,773 of 1,773 files |
 | Save | 1,772 round-trip through its own save; 1,773 of 1,773 through the derived save |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-`rRenderTargetTexture::load` (0x11ddb60, an approximate body that the harness verifies) reads the 16-byte [rTexture](rTexture.md) `HEADER` and checks the magic, version 0x9e and the `render_target` bit. Then:
+`rRenderTargetTexture::load` (0x11ddb60, an [approximate body](../../glossary.md#body) that the harness verifies) reads the 16-byte [rTexture](rTexture.md) `HEADER` and checks the magic, version 0x9e and the `render_target` bit. Then:
 
 - With `auto_resize`, the stored width and height are fractions of 4,096 of the screen size, and the load scales them to `sRender`'s screen.
 - Otherwise it keeps the stored size and halves it, one mip level at a time, until it fits the screen.

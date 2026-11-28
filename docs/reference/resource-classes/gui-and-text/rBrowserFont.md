@@ -4,7 +4,7 @@ status: reconstructed
 
 # rBrowserFont
 
-A font for the launcher's built-in browser: a fixed header and one block of font data, about 2 MB, kept as it is *(inferred from the layout and the folder `launcher/ui/l_uGUITitle/etc/browser`)*.
+A font for the launcher's built-in browser: a fixed header and one block of font data, about 2 MB, kept as it is *([inferred](../../glossary.md#inferred) from the layout and the folder `launcher/ui/l_uGUITitle/etc/browser`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ A font for the launcher's built-in browser: a fixed header and one block of font
 | --- | --- |
 | Extension | `.bft` |
 | Version | 0x20140000 (`DATA_VERSION`, 538,181,632): `u32` at 0x0; the same in 2 of 2 files |
-| DTI id | `0x42c59a8c` |
+| [DTI](../../glossary.md#dti) id | `0x42c59a8c` |
 | Base chain | `rBrowserFont : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rBrowserFont.h` |
@@ -23,10 +23,10 @@ A font for the launcher's built-in browser: a fixed header and one block of font
 | --- | --- |
 | In scope | yes: no whole-root line in `format-census.txt` |
 | Files | 2 loose; 2 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: out-of-line, but it writes nothing |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line, but it writes nothing |
 | Load | 2 of 2 |
 | Save | own 0; derived 2 of 2 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

@@ -4,7 +4,7 @@ status: reconstructed
 
 # rSituationMsgCtrl
 
-When an NPC's or pawn's message groups apply: per group serial, the quest that starts the window and the quest that ends it, each with a flag for whether its start or its end counts; one file per NPC and per pawn talk set *(inferred from the members and the folders)*.
+When an NPC's or pawn's message groups apply: per group serial, the quest that starts the window and the quest that ends it, each with a flag for whether its start or its end counts; one file per NPC and per pawn talk set *([inferred](../../glossary.md#inferred) from the members and the folders)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ When an NPC's or pawn's message groups apply: per group serial, the quest that s
 | --- | --- |
 | Extension | `.smc` |
 | Version | 2: `u32` at 0x4 after the magic `SMC\0` (0x434d53); 2 in 64 of 64 sampled files |
-| DTI id | `0x11349ea6` |
+| [DTI](../../glossary.md#dti) id | `0x11349ea6` |
 | Base chain | `rSituationMsgCtrl : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rSituationMsgCtrl.h` |
@@ -23,10 +23,10 @@ When an NPC's or pawn's message groups apply: per group serial, the quest that s
 | --- | --- |
 | In scope | yes: no whole-root line in `format-census.txt` |
 | Files | 577 loose; 577 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: out-of-line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 577 of 577 |
 | Save | own 577 of 577 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

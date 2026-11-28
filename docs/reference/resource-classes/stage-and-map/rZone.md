@@ -4,7 +4,7 @@ status: partial
 
 # rZone
 
-A set of shapes laid out in space, grouped and indexed for fast lookup, that the game uses to switch behaviour by place: sound zones, light and fog zones, effect zones, indoor zones *(inferred from the members `mpLayoutElements`, `mpGroupManagerArray`, `mpGrid` and from the members that hold it, such as `rStageInfo::mprSoundZone` and `rSoundAreaInfo::mpSndZoneRes`)*. With 3,141 files it is the most common class in this category.
+A set of shapes laid out in space, grouped and indexed for fast lookup, that the game uses to switch behaviour by place: sound zones, light and fog zones, effect zones, indoor zones *([inferred](../../glossary.md#inferred) from the members `mpLayoutElements`, `mpGroupManagerArray`, `mpGrid` and from the members that hold it, such as `rStageInfo::mprSoundZone` and `rSoundAreaInfo::mpSndZoneRes`)*. With 3,141 files it is the most common class in this category.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ A set of shapes laid out in space, grouped and indexed for fast lookup, that the
 | --- | --- |
 | Extension | `.zon` |
 | Version | `DATA_VERSION` 2016020100 (`u32` at 0x4, after the magic `DATA_MAGIC`, 0x6e6f7a, `zon\0`) |
-| DTI id | `0x1b520b68` |
+| [DTI](../../glossary.md#dti) id | `0x1b520b68` |
 | Base chain | `rZone : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/XFramework/rZone.h` |
@@ -26,14 +26,14 @@ A set of shapes laid out in space, grouped and indexed for fast lookup, that the
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit XFS, `xfs::to_ps4`) |
 | Files | 3,141 loose files; 3,141 archive entries |
-| Load and save code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 2,742 of 3,141 files, after translation; 399 end in an empty read |
 | Save | 2,687 round-trip through its own save; 3,141 of 3,141 through the derived save |
-| Status | partial: 2,742 of 3,141 files load |
+| [Status](../../glossary.md#whole) | partial: 2,742 of 3,141 files load |
 
 ## Inner workings
 
-`rZone::load` (0x1220020, an approximate body that the harness verifies) reads through an `MtDataReader`:
+`rZone::load` (0x1220020, an [approximate body](../../glossary.md#body) that the harness verifies) reads through an `MtDataReader`:
 
 1. `u32` magic and `u32` version, compared with `DATA_MAGIC` and `DATA_VERSION`.
 2. `mBroadPhaseMode` (`u32`), then the category: a `u32` length and that many characters into `mCategoryName`, `mCategoryDtiID` and `mCategoryAttribute`.

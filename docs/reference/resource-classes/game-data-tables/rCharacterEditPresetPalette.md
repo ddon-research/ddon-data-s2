@@ -4,7 +4,7 @@ status: reconstructed
 
 # rCharacterEditPresetPalette
 
-The character editor's face-part presets (eyes, mouth, nose): each entry names a facial joint preset to apply *(inferred from the members and the file names)*.
+The character editor's face-part presets (eyes, mouth, nose): each entry names a facial joint preset to apply *([inferred](../../glossary.md#inferred) from the members and the file names)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The character editor's face-part presets (eyes, mouth, nose): each entry names a
 | --- | --- |
 | Extension | `.edt_pset_pal` |
 | Version | `u32` at 0x0 = 34 (`getDataVersion()`, `cCharacterEditPresetPalette::DATA_VERSION`) |
-| DTI id | `0x5b5257e6` |
+| [DTI](../../glossary.md#dti) id | `0x5b5257e6` |
 | Base chain | `rCharacterEditPresetPalette : rTbl2<cCharacterEditPresetPalette> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rCharacterEditPresetPalette.h` |
@@ -23,10 +23,10 @@ The character editor's face-part presets (eyes, mouth, nose): each entry names a
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 3 loose files; 3 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 3 of 3 files (all-roots run t649) |
 | Save | own 0; derived 3 of 3 round trips |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

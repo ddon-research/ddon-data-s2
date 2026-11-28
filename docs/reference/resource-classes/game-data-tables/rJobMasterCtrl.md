@@ -4,7 +4,7 @@ status: reconstructed
 
 # rJobMasterCtrl
 
-The job masters, one per job: each record names the job, the job level they start at, the talk groups of the first meeting, training and first order, the job's tutorial quest and the job master's tutorial quest, and the area and area rank they require *(inferred from the member names; `Traning` is DWARF's spelling)*. One file, `game_common/etc/jobMasterCtrl.jmc`.
+The job masters, one per job: each record names the job, the job level they start at, the talk groups of the first meeting, training and first order, the job's tutorial quest and the job master's tutorial quest, and the area and area rank they require *([inferred](../../glossary.md#inferred) from the member names; `Traning` is DWARF's spelling)*. One file, `game_common/etc/jobMasterCtrl.jmc`.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The job masters, one per job: each record names the job, the job level they star
 | --- | --- |
 | Extension | `.jmc` (`getExt()`, 0x1a95f90) |
 | Version | `u32` at 0x0 = 256 (`getDataVersion()`, `rJobMasterCtrl::DATA_VERSION`) |
-| DTI id | `0x32328d7f` |
+| [DTI](../../glossary.md#dti) id | `0x32328d7f` |
 | Base chain | `rJobMasterCtrl : rTbl2<cJobMasterCtrl> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rJobMasterCtrl.h` |
@@ -23,10 +23,10 @@ The job masters, one per job: each record names the job, the job level they star
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
-| Load and save code | load: out-of-line; save: out-of-line (`saveData`) |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line (`saveData`) |
 | Load | 1 of 1 file (all-roots run t649) |
 | Save | own 0; derived 1 of 1 round trip |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
@@ -40,7 +40,7 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cJobMasterCtrl>::load` (0x1a9
 | `mJobTutorialQuestId`, `mJobMasterTutorialQuestId` | 0x1c, 0x20 |
 | `mAreaId`, `mAreaRank` | 0x24, 0x28 |
 
-The class keeps its per-record writer: `rJobMasterCtrl::saveData` (0x68e6a0, vtable slot 22) writes the nine fields back through `nDDOIO::writeData` in the same order. The class has no `save` of its own, so the census counts no own round trip; the reconstruction's derived save writes the same layout.
+The class keeps its per-record writer: `rJobMasterCtrl::saveData` (0x68e6a0, [vtable slot](../../glossary.md#vtable-slot) 22, the entry, counted from 0, of the class's virtual function table that a call through a base-class pointer reaches) writes the nine fields back through `nDDOIO::writeData` in the same order. The class has no `save` of its own, so the census counts no own round trip; the reconstruction's derived save writes the same layout.
 
 ## Sample values
 

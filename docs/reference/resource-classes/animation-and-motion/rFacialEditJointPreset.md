@@ -4,7 +4,7 @@ status: reconstructed
 
 # rFacialEditJointPreset
 
-A character-editor face preset: per face joint, a translation, rotation and scale to apply, one file per eye, mouth or other facial part *(inferred from the record fields `mJntNo`, `mTrans`, `mRot`, `mScale` and the files' folder `edit/preset/face`)*.
+A character-editor face preset: per face joint, a translation, rotation and scale to apply, one file per eye, mouth or other facial part *([inferred](../../glossary.md#inferred) from the record fields `mJntNo`, `mTrans`, `mRot`, `mScale` and the files' folder `edit/preset/face`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ A character-editor face preset: per face joint, a translation, rotation and scal
 | --- | --- |
 | Extension | `.fedt_jntpreset` |
 | Version | 256 (`u32` at 0x0, the rTbl2 version) |
-| DTI id | `0x06b6711a` |
+| [DTI](../../glossary.md#dti) id | `0x06b6711a` |
 | Base chain | `rFacialEditJointPreset : rTbl2Base : cResource : MtObject` |
 | Category | [Animation and motion](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rFacialEditJointPreset.h` |
@@ -23,10 +23,10 @@ A character-editor face preset: per face joint, a translation, rotation and scal
 | --- | --- |
 | In scope | yes: no layout difference recorded |
 | Files | 625 loose files; 625 archive entries |
-| Load and save code | load: out of line; save: absent (only `cResource::save`) |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent (only `cResource::save`) |
 | Load | 625 of 625 files |
 | Save | derived 625 of 625 (an inverted derived save) |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

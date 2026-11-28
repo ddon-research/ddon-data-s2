@@ -4,7 +4,7 @@ status: reconstructed
 
 # rTutorialQuestGroup
 
-Groups of tutorial quests: per group its id and the quest ids it holds *(inferred from the members and the file name `tutorialQuestGroup`)*.
+Groups of tutorial quests: per group its id and the quest ids it holds *([inferred](../../glossary.md#inferred) from the members and the file name `tutorialQuestGroup`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ Groups of tutorial quests: per group its id and the quest ids it holds *(inferre
 | --- | --- |
 | Extension | `.tqg` |
 | Version | 1: `u16` at 0x4 after the magic `TQG\0` (0x475154) |
-| DTI id | `0x03576e7e` |
+| [DTI](../../glossary.md#dti) id | `0x03576e7e` |
 | Base chain | `rTutorialQuestGroup : cResource : MtObject` |
 | Category | [Game data (other)](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rTutorialQuestGroup.h` |
@@ -23,14 +23,14 @@ Groups of tutorial quests: per group its id and the quest ids it holds *(inferre
 | --- | --- |
 | In scope | yes: no whole-root line in `format-census.txt` |
 | Files | 1 loose; 1 archive entry, with a loose twin |
-| Load and save code | load: out-of-line; save: out-of-line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 1 of 1 |
 | Save | own 1 of 1 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-`rTutorialQuestGroup::load` (0x70f350, a rendered body) reads the magic as a `u32` and the version as a `u16` (either wrong returns false), then `mGroups` (0x70, `MtTypedArray<cGroup>`) with `nDDOIO::readMtArray`. Each `cGroup` has its own `load` and `save` (vtable slots 7 and 6) and holds `mQuestIds` (0x8, `MtTypedArray<cQuestId>`) and `mGroupId` (0x28, `u32`); each `cQuestId` holds `mId` (0x8, `u32`). `rTutorialQuestGroup::save` (0x70f270, a recorded body) writes the magic, the `u16` 1, the group count and each group's `save`.
+`rTutorialQuestGroup::load` (0x70f350, a rendered body) reads the magic as a `u32` and the version as a `u16` (either wrong returns false), then `mGroups` (0x70, `MtTypedArray<cGroup>`) with `nDDOIO::readMtArray`. Each `cGroup` has its own `load` and `save` ([vtable slots](../../glossary.md#vtable-slot) 7 and 6, the entry, counted from 0, of the class's virtual function table that a call through a base-class pointer reaches) and holds `mQuestIds` (0x8, `MtTypedArray<cQuestId>`) and `mGroupId` (0x28, `u32`); each `cQuestId` holds `mId` (0x8, `u32`). `rTutorialQuestGroup::save` (0x70f270, a [recorded body](../../glossary.md#body)) writes the magic, the `u16` 1, the group count and each group's `save`.
 
 ## Sample values
 

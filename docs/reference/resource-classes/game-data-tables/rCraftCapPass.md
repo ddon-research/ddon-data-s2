@@ -4,7 +4,7 @@ status: reconstructed
 
 # rCraftCapPass
 
-The crafting level caps: per recipe, the level it starts at, its cap, the game version and round that raised it, and a type *(inferred from the member names)*. The same file ships with the crafting data and with two UI archives.
+The crafting level caps: per recipe, the level it starts at, its cap, the game version and round that raised it, and a type *([inferred](../../glossary.md#inferred) from the member names)*. The same file ships with the crafting data and with two UI archives.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The crafting level caps: per recipe, the level it starts at, its cap, the game v
 | --- | --- |
 | Extension | `.ccp` |
 | Version | `u32` at 0x0 = 2 (`getDataVersion()`, `cCraftCapPassData::DATA_VERSION`) |
-| DTI id | `0x72490158` |
+| [DTI](../../glossary.md#dti) id | `0x72490158` |
 | Base chain | `rCraftCapPass : rTbl2<cCraftCapPassData> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rCraftCapPass.h` |
@@ -23,10 +23,10 @@ The crafting level caps: per recipe, the level it starts at, its cap, the game v
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 3 loose files; 3 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 3 of 3 files (all-roots run t649) |
 | Save | own 0; derived 3 of 3 round trips |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

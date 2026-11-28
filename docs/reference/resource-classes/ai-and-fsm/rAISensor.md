@@ -4,7 +4,7 @@ status: reconstructed
 
 # rAISensor
 
-A character's senses: a list of sensor volumes, each a sphere with a direction and effective angle, attached to a joint and filtered by category, group and status flags; one file per enemy and one for pawns *(inferred from the members and the folders)*.
+A character's senses: a list of sensor volumes, each a sphere with a direction and effective angle, attached to a joint and filtered by category, group and status flags; one file per enemy and one for pawns *([inferred](../../glossary.md#inferred) from the members and the folders)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ A character's senses: a list of sensor volumes, each a sphere with a direction a
 | --- | --- |
 | Extension | `.sn2` |
 | Version | 1 (`DATA_VERSION`): `u32` at 0x4 after the magic `SNR2` (`MAGIC_NUM` 0x32524e53); 1 in 64 of 64 sampled files |
-| DTI id | `0x79ef41fe` |
+| [DTI](../../glossary.md#dti) id | `0x79ef41fe` |
 | Base chain | `rAISensor : cResource : MtObject` |
 | Category | [AI and FSM](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rAISensor.h` |
@@ -23,10 +23,10 @@ A character's senses: a list of sensor volumes, each a sphere with a direction a
 | --- | --- |
 | In scope | yes: no whole-root line in `format-census.txt` |
 | Files | 373 loose; 373 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 373 of 373 |
 | Save | own 0; derived 373 of 373 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

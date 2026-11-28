@@ -4,7 +4,7 @@ status: reconstructed
 
 # rJointEx2
 
-Extra joint rules of a model: joints that follow a reference joint's rotation at a rate, with a twist share, an added rotation and limits per axis *(inferred from the record fields `mRefJntNo`, `mRate`, `mTwistRate`, `mRotAdd`, `mLimitMin`, `mLimitMax` and the files' folder `model`)*.
+Extra joint rules of a model: joints that follow a reference joint's rotation at a rate, with a twist share, an added rotation and limits per axis *([inferred](../../glossary.md#inferred) from the record fields `mRefJntNo`, `mRate`, `mTwistRate`, `mRotAdd`, `mLimitMin`, `mLimitMax` and the files' folder `model`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ Extra joint rules of a model: joints that follow a reference joint's rotation at
 | --- | --- |
 | Extension | `.jex2` |
 | Version | 3 (`u32` at 0x0, the rTbl2 version) |
-| DTI id | `0x36c4af0b` |
+| [DTI](../../glossary.md#dti) id | `0x36c4af0b` |
 | Base chain | `rJointEx2 : rTbl2Base : cResource : MtObject` |
 | Category | [Animation and motion](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rJointEx2.h` |
@@ -23,14 +23,14 @@ Extra joint rules of a model: joints that follow a reference joint's rotation at
 | --- | --- |
 | In scope | yes: no layout difference recorded |
 | Files | 120 loose files; 120 archive entries |
-| Load and save code | load: out of line; save: absent (only `cResource::save`) |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent (only `cResource::save`) |
 | Load | 120 of 120 files |
 | Save | derived 120 of 120 (an inverted derived save) |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-An [rTbl2](../../formats/rtbl2.md) table of `cJointEx2` records; `rJointEx2::loadCore` (0x68f360) is the plain `rTbl2<cJointEx2>::loadCore`. `rJointEx2::loadData` (0x68f230, a recorded body) reads per record `mJntNo`, `mRefJntNo`, `mAxis`, `mLimitAxis`, `mRate`, `mTwistRate`, `mRotAdd` (three floats), `mLimitMin` and `mLimitMax`.
+An [rTbl2](../../formats/rtbl2.md) table of `cJointEx2` records; `rJointEx2::loadCore` (0x68f360) is the plain `rTbl2<cJointEx2>::loadCore`. `rJointEx2::loadData` (0x68f230, a [recorded body](../../glossary.md#body)) reads per record `mJntNo`, `mRefJntNo`, `mAxis`, `mLimitAxis`, `mRate`, `mTwistRate`, `mRotAdd` (three floats), `mLimitMin` and `mLimitMax`.
 
 ## Sample values
 

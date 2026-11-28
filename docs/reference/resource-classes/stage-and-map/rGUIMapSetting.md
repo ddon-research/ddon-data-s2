@@ -4,7 +4,7 @@ status: reconstructed
 
 # rGUIMapSetting
 
-How the map screen lays out one map: its centre and rectangle, the floor base, how many textures tile it, scale and offsets, and a list of shapes per floor that mark regions *(inferred from the member names; one file per map, in `ui/02_map/map`)*.
+How the map screen lays out one map: its centre and rectangle, the floor base, how many textures tile it, scale and offsets, and a list of shapes per floor that mark regions *([inferred](../../glossary.md#inferred) from the member names; one file per map, in `ui/02_map/map`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ How the map screen lays out one map: its centre and rectangle, the floor base, h
 | --- | --- |
 | Extension | `.gmp` |
 | Version | 6 (`u32` at 0x4, after `DATA_MAGIC`); the header's `DATA_VERSION` is 4, but the load compares with 6, and the files hold 6 |
-| DTI id | `0x2dcfba48` |
+| [DTI](../../glossary.md#dti) id | `0x2dcfba48` |
 | Base chain | `rGUIMapSetting : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rGUIMapSetting.h` |
@@ -23,19 +23,19 @@ How the map screen lays out one map: its centre and rectangle, the floor base, h
 | --- | --- |
 | In scope | yes: no layout difference recorded |
 | Files | 232 loose files; 232 archive entries |
-| Load and save code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 232 of 232 files |
 | Save | 232 of 232 round-trip through its own save |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-`rGUIMapSetting::load` (0x67cb30, a recorded body) reads through `nDDOIO::readData`:
+`rGUIMapSetting::load` (0x67cb30, a [recorded body](../../glossary.md#body)) reads through `nDDOIO::readData`:
 
 1. `u32` magic, `DATA_MAGIC`.
 2. `u32` version, 6 (the constant at 0x67cb91).
 3. `mCenter` (two floats), `mFloorBaseId`, `mFloorBaseSizeId`, `mTextureNumX`, `mTextureNumY`, `mRect`, `mFoundationScale`, `mOffsetPosX`, `mOffsetPosY` and `mUseIdTex`.
-4. `mArray` through `nDDOIO::readMtArray`: a count, then `cData` entries, each read by `cData::load` (slot 6): a shape (`mpShape`, an `AreaHitShape`, of `mShapeType`), `mFloorId` and `mVisible`.
+4. `mArray` through `nDDOIO::readMtArray`: a count, then `cData` entries, each read by `cData::load` ([vtable slot](../../glossary.md#vtable-slot) 6, the entry, counted from 0, of the class's virtual function table that a call through a base-class pointer reaches): a shape (`mpShape`, an `AreaHitShape`, of `mShapeType`), `mFloorId` and `mVisible`.
 
 `rGUIMapSetting::save` (0x67cd50, a harness-verified body) writes the same, with version 6, and each entry through `cData::save`.
 

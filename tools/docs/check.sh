@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # The client docs' check: navigation, every Mermaid diagram through mmdc, every draw.io pair
 # (validate_drawio.py, a port of the reconstructor's xtask diagram check, so neither the
-# reconstructor nor draw.io is needed), then the strict, clean Zensical build.
+# reconstructor nor draw.io is needed), no project-internal mention in the pages
+# (validate_internals.py), then the strict, clean Zensical build.
 # Run from anywhere: bash tools/docs/check.sh
 # First run (or after a lockfile change): npm ci --prefix tools/docs
 set -euo pipefail
@@ -14,6 +15,7 @@ root="$(cd "$here/../.." && pwd)"
 node "$here/validate-nav.mjs"
 node "$here/validate-mermaid.mjs"
 uv run --project "$here" --locked python "$here/validate_drawio.py"
+uv run --project "$here" --locked python "$here/validate_internals.py"
 cd "$root"
 uv run --project "$here" --locked zensical build --strict --clean -f zensical.toml
 # The theme's features must reach the built page: a TOML table in their place is silently

@@ -4,7 +4,7 @@ status: partial
 
 # rCollIndex
 
-A table that maps an object's collision entries to their collision nodes and attack data, with a link id *(inferred from the members `mNode`, `mAttack`, `mLinkID` and `mLinkTop` of `cCollIndex`)*. It is not one of the 291 roots: the game reaches it only through [rObjCollision](rObjCollision.md).
+A table that maps an object's collision entries to their collision nodes and attack data, with a link id *([inferred](../../glossary.md#inferred) from the members `mNode`, `mAttack`, `mLinkID` and `mLinkTop` of `cCollIndex`)*. It is not one of the 291 roots: the game reaches it only through [rObjCollision](rObjCollision.md).
 
 ## At a glance
 

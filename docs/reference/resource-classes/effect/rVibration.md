@@ -4,7 +4,7 @@ status: reconstructed
 
 # rVibration
 
-Controller vibration patterns that effects and cut scenes play: a frame rate, a list count and a parameter block *(inferred from the class name, its use by `rEffectList::ResourceInfo::mpExtVibration` and by schedulers, and the members `mBaseFps`, `mListNum`)*.
+Controller vibration patterns that effects and cut scenes play: a frame rate, a list count and a parameter block *([inferred](../../glossary.md#inferred) from the class name, its use by `rEffectList::ResourceInfo::mpExtVibration` and by schedulers, and the members `mBaseFps`, `mListNum`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ Controller vibration patterns that effects and cut scenes play: a frame rate, a 
 | --- | --- |
 | Extension | `.vib` |
 | Version | 0x20110824 (`u32` at 0x4, after the magic `VIB\0`), a constant in the load |
-| DTI id | `0x358012e8` |
+| [DTI](../../glossary.md#dti) id | `0x358012e8` |
 | Base chain | `rVibration : cResource : MtObject` |
 | Category | [Effect](index.md) |
 | Header | `recompilation/src/XFramework/rVibration.h` |
@@ -23,14 +23,14 @@ Controller vibration patterns that effects and cut scenes play: a frame rate, a 
 | --- | --- |
 | In scope | yes: no layout difference recorded |
 | Files | 165 loose files; 165 archive entries |
-| Load and save code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 165 of 165 files |
 | Save | own 165 of 165 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-`rVibration::load` (0x1205b20, an approximate body) reads the whole file into a temporary buffer and checks its 16-byte `VIB_HEADER`:
+`rVibration::load` (0x1205b20, an [approximate body](../../glossary.md#body)) reads the whole file into a temporary buffer and checks its 16-byte `VIB_HEADER`:
 
 1. `Magic` must be 0x424956 (`VIB\0`) and `Version` 0x20110824.
 2. `mBaseFps` (stored as an integer, read as a float) and `mListNum` come from the header; a `ParamBuffSize` of 0 fails the load.

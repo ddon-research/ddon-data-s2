@@ -4,7 +4,7 @@ status: reconstructed
 
 # rJobLevelUpTbl2
 
-What a job gains per level: each record gives a level and the attack, defence, magic attack and magic defence for it, one file per job (`job01.jlt2` to `job09.jlt2`) *(inferred from the member and file names)*.
+What a job gains per level: each record gives a level and the attack, defence, magic attack and magic defence for it, one file per job (`job01.jlt2` to `job09.jlt2`) *([inferred](../../glossary.md#inferred) from the member and file names)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ What a job gains per level: each record gives a level and the attack, defence, m
 | --- | --- |
 | Extension | `.jlt2` |
 | Version | `u32` at 0x0 = 1 (`getDataVersion()`, `cIncreaseParam2::DATA_VERSION`) |
-| DTI id | `0x6f98baa5` |
+| [DTI](../../glossary.md#dti) id | `0x6f98baa5` |
 | Base chain | `rJobLevelUpTbl2 : rTbl2<cIncreaseParam2> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rJobLevelUpTbl.h` |
@@ -23,10 +23,10 @@ What a job gains per level: each record gives a level and the attack, defence, m
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 9 loose files; 9 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 9 of 9 files (all-roots run t649) |
 | Save | own 0; derived 9 of 9 round trips |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

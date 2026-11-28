@@ -11,7 +11,7 @@ An enemy-linkage resource that three enemy archives carry but the season 2 PS4 b
 | | |
 | --- | --- |
 | Extension | none in the ELF; the PC client (season 3, 03040008) names `lae` beside the class, a lead only |
-| DTI id | `0x53dec7d3`, the archive entries' type id, which is the JAMCRC of `rLinkageEnemy`; no DTI of it in the ELF |
+| [DTI](../../glossary.md#dti) id | `0x53dec7d3`, the archive entries' type id, which is the JAMCRC of `rLinkageEnemy`; no DTI of it in the ELF |
 | Base chain | not in the ELF's DWARF |
 | Category | [Game data (other)](index.md) |
 | Header | none: the reconstruction has no type for it |
@@ -25,7 +25,7 @@ An enemy-linkage resource that three enemy archives carry but the season 2 PS4 b
 | --- | --- |
 | In scope | no: not a census root |
 | Files | 3 archive entries, in `EM022000.arc`, `EM080400.arc` and `EM080500.arc` |
-| Load and save code | none in the ELF |
+| [Load and save](../../glossary.md#load-and-save) code | none in the ELF |
 | Load | 3 of 3 kept by a host class |
 | Status | not a root; kept as bytes |
 

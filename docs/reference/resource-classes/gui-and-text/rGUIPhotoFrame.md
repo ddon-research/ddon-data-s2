@@ -4,13 +4,13 @@ status: partial
 
 # rGUIPhotoFrame
 
-A photo frame for the GUI, by its name *(inferred: the name is all the evidence holds)*. It is not one of the census's 291 roots: no file of it was found, and the reconstruction's sources hold no header for it.
+A photo frame for the GUI, by its name *([inferred](../../glossary.md#inferred): the name is all the evidence holds)*. It is not one of the census's 291 roots: no file of it was found, and the reconstruction's sources hold no header for it.
 
 ## At a glance
 
 | | |
 | --- | --- |
-| DTI id | `0x689cd6d5` (in `lng_jpn.lrc`; it matches the DTI rule below) |
+| [DTI](../../glossary.md#dti) id | `0x689cd6d5` (in `lng_jpn.lrc`; it matches the DTI rule below) |
 | Category | [GUI and text](index.md) |
 
 ## Status

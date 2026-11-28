@@ -4,7 +4,7 @@ status: reconstructed
 
 # rAbilityList
 
-What each ability does: per ability a list of parameters, each a parameter type, a correction type and a value per level *(inferred from the members and the file name `abilityinfo`)*.
+What each ability does: per ability a list of parameters, each a parameter type, a correction type and a value per level *([inferred](../../glossary.md#inferred) from the members and the file name `abilityinfo`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ What each ability does: per ability a list of parameters, each a parameter type,
 | --- | --- |
 | Extension | `.abl` |
 | Version | 8 (`DATA_VERSION`): `u32` at 0x4 after the magic `abl0` (0x306c6261); 8 in the one file |
-| DTI id | `0x46eafaf7` |
+| [DTI](../../glossary.md#dti) id | `0x46eafaf7` |
 | Base chain | `rAbilityList : cResource : MtObject` |
 | Category | [Game data (other)](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rAbilityList.h` |
@@ -23,14 +23,14 @@ What each ability does: per ability a list of parameters, each a parameter type,
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit declared sizes, `pc32`) |
 | Files | 1 loose; 1 archive entry, with a loose twin |
-| Load and save code | load: out-of-line; save: out-of-line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 1 of 1 |
 | Save | own 1 of 1 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-`rAbilityList::load` (0x63c9a0, a recorded body) reads the magic and the version (either wrong returns false) and empties `mDataList` (0x70). It then reads the size of the buffer all the records need; 0 means an empty list. Otherwise it allocates that buffer (8-byte aligned), reads the ability count, carves that many `cAbilityData` out of the buffer and loads each with `cAbilityData::load(r, buffer)`, which carves its own arrays from the same buffer: `mParamArray` of `cAbilityParam` (`mParamType`, `mCorrectType`, and `mParamDataArray` of `cParamData`: `mLv`, `mParam`).
+`rAbilityList::load` (0x63c9a0, a [recorded body](../../glossary.md#body)) reads the magic and the version (either wrong returns false) and empties `mDataList` (0x70). It then reads the size of the buffer all the records need; 0 means an empty list. Otherwise it allocates that buffer (8-byte aligned), reads the ability count, carves that many `cAbilityData` out of the buffer and loads each with `cAbilityData::load(r, buffer)`, which carves its own arrays from the same buffer: `mParamArray` of `cAbilityParam` (`mParamType`, `mCorrectType`, and `mParamDataArray` of `cParamData`: `mLv`, `mParam`).
 
 `rAbilityList::save` (0x63cd00) writes the magic and version, the buffer size summed from each record's `getAllocateSize()`, the count and each record's `save`.
 

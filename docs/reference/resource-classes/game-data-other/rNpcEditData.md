@@ -4,7 +4,7 @@ status: reconstructed
 
 # rNpcEditData
 
-What an NPC wears and holds: sixteen equipment ids and one item id, one file per NPC look (`nNNNN_00`), beside its [rCharacterEdit](rCharacterEdit.md) *(inferred from the members and the folders `obj/np/np400000/edit`)*.
+What an NPC wears and holds: sixteen equipment ids and one item id, one file per NPC look (`nNNNN_00`), beside its [rCharacterEdit](rCharacterEdit.md) *([inferred](../../glossary.md#inferred) from the members and the folders `obj/np/np400000/edit`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ What an NPC wears and holds: sixteen equipment ids and one item id, one file per
 | --- | --- |
 | Extension | `.ned` |
 | Version | 3: `u32` at 0x4 after the magic `NED\0` (0x44454e); 3 in 64 of 64 sampled files |
-| DTI id | `0x4a6a1348` |
+| [DTI](../../glossary.md#dti) id | `0x4a6a1348` |
 | Base chain | `rNpcEditData : cResource : MtObject` |
 | Category | [Game data (other)](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rNpcEditData.h` |
@@ -23,10 +23,10 @@ What an NPC wears and holds: sixteen equipment ids and one item id, one file per
 | --- | --- |
 | In scope | yes: no whole-root line in `format-census.txt` |
 | Files | 585 loose; 585 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: out-of-line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 585 of 585 |
 | Save | own 585 of 585 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

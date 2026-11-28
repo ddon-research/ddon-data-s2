@@ -12,7 +12,7 @@ A texture in MT Framework's own container: a 16-byte header of bit fields, spher
 | --- | --- |
 | Extension | `.tex` |
 | Version | `DATA_VERSION` 157, in a 16-bit field of the header with an sRGB flag: 0x2000 \| 157 with sRGB, 0xa000 \| 157 without (`getDataVersion`) |
-| DTI id | `0x241f5deb` |
+| [DTI](../../glossary.md#dti) id | `0x241f5deb` |
 | Base chain | `rTexture : cResource : MtObject` |
 | Category | [Texture and material](index.md) |
 | Header | `recompilation/src/XFramework/rTexture.h` |
@@ -23,14 +23,14 @@ A texture in MT Framework's own container: a 16-byte header of bit fields, spher
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit texture offsets, `pc32`) |
 | Files | 81,927 loose files; 81,927 archive entries |
-| Load and save code | load: out of line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent |
 | Load | 81,927 of 81,927 files, after translation |
 | Save | 81,927 of 81,927 round-trip through a derived save |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-`rTexture::load` (0x11e1ee0, an approximate body that the harness verifies) sizes its reader from `sResource::getRTextureDataReaderBufferSizeByte` and reads:
+`rTexture::load` (0x11e1ee0, an [approximate body](../../glossary.md#body) that the harness verifies) sizes its reader from `sResource::getRTextureDataReaderBufferSizeByte` and reads:
 
 1. The `HEADER` in one block, its magic 0x584554 (`TEX\0`) and its version compared with `getDataVersion()`. The width, height and depth are stored shifted right by `prebias`.
 2. For a cube map (`TT_CUBE`), the `SHFACTOR`: 0x6c bytes, nine RGB spherical-harmonics coefficients.
@@ -188,7 +188,7 @@ rTexture has 13 resource neighbours, too many for one diagram; the category grap
 
 ## Layout differences
 
-The PC subresource offsets are `u32`; the PS4 load reads `uintptr`, 8 bytes. The host widens the table and moves each offset (`pc32`, `crates/reconstructor-harness/src/pc32/texture.rs`). The PS4 uploads through Gnm (tile modes, `initAs2dArray`), the PC through D3D ([PS4 and PC layouts](../../../explanation/resources/ps4-and-pc.md)). The client also holds 12 loose `.dds` files, which no class loads.
+The PC subresource offsets are `u32`; the PS4 load reads `uintptr`, 8 bytes. The host widens the table and moves each offset (its PC-to-PS4 translation). The PS4 uploads through Gnm (tile modes, `initAs2dArray`), the PC through D3D ([PS4 and PC layouts](../../../explanation/resources/ps4-and-pc.md)). The client also holds 12 loose `.dds` files, which no class loads.
 
 ## Sample files
 

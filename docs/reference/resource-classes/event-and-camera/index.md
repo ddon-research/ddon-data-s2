@@ -4,7 +4,7 @@ icon: lucide/camera
 
 # Event and camera
 
-Cut scenes and their timing ([rScenario](../event-and-camera/rScenario.md), [rScheduler](../event-and-camera/rScheduler.md), [rEventParam](../event-and-camera/rEventParam.md)), and the camera data: camera lists, parameters and shakes. 7 classes (resource graph, 2026-11-28).
+Cut scenes and their timing ([rScenario](../event-and-camera/rScenario.md), [rScheduler](../event-and-camera/rScheduler.md), [rEventParam](../event-and-camera/rEventParam.md)), and the camera data: camera lists, parameters and shakes. 7 classes ([resource graph](../../glossary.md#resource-graph)).
 
 | Class | Extension | Status | Purpose |
 | --- | --- | --- | --- |

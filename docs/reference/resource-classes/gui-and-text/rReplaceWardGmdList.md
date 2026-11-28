@@ -4,7 +4,7 @@ status: reconstructed
 
 # rReplaceWardGmdList
 
-A list of message packages, one path per row; the file name `same_letter_list` suggests the packages that hold words to replace in text *(inferred from the class and file names)*.
+A list of message packages, one path per row; the file name `same_letter_list` suggests the packages that hold words to replace in text *([inferred](../../glossary.md#inferred) from the class and file names)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ A list of message packages, one path per row; the file name `same_letter_list` s
 | --- | --- |
 | Extension | `.repgmdlist` |
 | Version | 1: `u32` at 0x0, compared with `getDataVersion()` by `rTbl2<T>::loadRoot`; 1 in the one file |
-| DTI id | `0x0c151dd8` |
+| [DTI](../../glossary.md#dti) id | `0x0c151dd8` |
 | Base chain | `rReplaceWardGmdList : rTbl2<cReplaceWardGmdList> : rTbl2Base : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rReplaceWardGmdList.h` |
@@ -23,10 +23,10 @@ A list of message packages, one path per row; the file name `same_letter_list` s
 | --- | --- |
 | In scope | yes: no whole-root line in `format-census.txt` |
 | Files | 1 loose; 1 archive entry, with a loose twin |
-| Load and save code | load: out-of-line (`loadData`, `rTbl2<T>::load`, `rTbl2<T>::loadCore`; `loadRoot` inlined); save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line (`loadData`, `rTbl2<T>::load`, `rTbl2<T>::loadCore`; `loadRoot` inlined); save: absent |
 | Load | 1 of 1 |
 | Save | own 0; derived 1 of 1 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

@@ -4,7 +4,7 @@ status: reconstructed
 
 # rWaypoint
 
-A stage's waypoint graph: points with a radius, and routes that join up to four points with a weight each, for characters to move along *(inferred from the members and the file name `st0405_waypoint`)*.
+A stage's waypoint graph: points with a radius, and routes that join up to four points with a weight each, for characters to move along *([inferred](../../glossary.md#inferred) from the members and the file name `st0405_waypoint`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ A stage's waypoint graph: points with a radius, and routes that join up to four 
 | --- | --- |
 | Extension | `.wpt` |
 | Version | 2 (`DATA_VERSION`): `u32` at 0x4 after the magic `WPT\0` (0x545057); 2 in the one file |
-| DTI id | `0x682be5bc` |
+| [DTI](../../glossary.md#dti) id | `0x682be5bc` |
 | Base chain | `rWaypoint : cResource : MtObject` |
 | Category | [AI and FSM](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rWaypoint.h` |
@@ -23,10 +23,10 @@ A stage's waypoint graph: points with a radius, and routes that join up to four 
 | --- | --- |
 | In scope | yes: no whole-root line in `format-census.txt` |
 | Files | 1 loose; 1 archive entry, with a loose twin |
-| Load and save code | load: out-of-line; save: out-of-line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 1 of 1 |
 | Save | own 1 of 1 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

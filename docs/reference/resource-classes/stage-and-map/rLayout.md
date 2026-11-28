@@ -4,7 +4,7 @@ status: reconstructed
 
 # rLayout
 
-What a stage places, and where: enemies, NPCs, general points and 18 kinds of objects (doors, levers, ladders, treasure boxes, warps and more), one set-info record each. A stage has many layout files, split by part and time of day *(inferred from the file names, such as `st0123_16m19n_p13`, and from `filePath2LayoutID` and `filePath2SplitID`)*. The largest class on disk after [rTexture](../texture-and-material/rTexture.md): 13,648 files.
+What a stage places, and where: enemies, NPCs, general points and 18 kinds of objects (doors, levers, ladders, treasure boxes, warps and more), one set-info record each. A stage has many layout files, split by part and time of day *([inferred](../../glossary.md#inferred) from the file names, such as `st0123_16m19n_p13`, and from `filePath2LayoutID` and `filePath2SplitID`)*. The largest class on disk after [rTexture](../texture-and-material/rTexture.md): 13,648 files.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ What a stage places, and where: enemies, NPCs, general points and 18 kinds of ob
 | --- | --- |
 | Extension | `.lot` |
 | Version | 0x75, 117 (`u32` at 0x4, after the magic `lot\0`) |
-| DTI id | `0x15302ef4` |
+| [DTI](../../glossary.md#dti) id | `0x15302ef4` |
 | Base chain | `rLayout : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rLayout.h` |
@@ -23,19 +23,19 @@ What a stage places, and where: enemies, NPCs, general points and 18 kinds of ob
 | --- | --- |
 | In scope | yes: no layout difference recorded |
 | Files | 13,648 loose files; 13,648 archive entries |
-| Load and save code | load: out of line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent |
 | Load | 13,648 of 13,648 files |
 | Save | 13,648 of 13,648 round-trip through a derived save; the class has no save of its own |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-`rLayout::load` (0x693e60, a harness-verified body) reads through an `MtDataReader`:
+`rLayout::load` (0x693e60, a [harness-verified body](../../glossary.md#body)) reads through an `MtDataReader`:
 
 1. `u32` magic, 0x746f6c (`lot\0`).
 2. `u32` version, 0x75.
 3. `mSetInfoNeedNums`: 22 counts, one per `rLayout::SET_INFO_ALLOC` slot (`cSetInfoEnemy`, `cSetInfoNpc`, `cSetInfoGeneralPoint`, `cSetInfoOm` and 18 of its kinds, from `cSetInfoOmBoard` to `cSetInfoOmBadStatus`). The load sizes one buffer from the first 21 and builds those objects in it; the other kinds, `cSetInfoOmBadStatus` included, are created one by one.
-4. A `u32` count, then that many `SetInfo` records, each by `SetInfo::load` (slot 6): an `s32` `mID`, an `s32` kind id that `nLayout::getSetInfoDtiFromTable` turns into the kind's DTI, then the kind's own fields into the next free object of that kind.
+4. A `u32` count, then that many `SetInfo` records, each by `SetInfo::load` ([vtable slot](../../glossary.md#vtable-slot) 6, the entry, counted from 0, of the class's virtual function table that a call through a base-class pointer reaches): an `s32` `mID`, an `s32` kind id that `nLayout::getSetInfoDtiFromTable` turns into the kind's DTI, then the kind's own fields into the next free object of that kind.
 5. From the file's path, `filePath2LayoutID` and `filePath2SplitID` set the layout and split ids, and `mIndex` maps each record's `mID` to its position.
 
 The game cannot write these files: `rLayout` inherits `cResource::save`, which returns false.

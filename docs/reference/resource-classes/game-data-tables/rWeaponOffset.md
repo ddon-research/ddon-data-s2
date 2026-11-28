@@ -12,7 +12,7 @@ Where the player's weapons attach: each record gives a constraint type, then for
 | --- | --- |
 | Extension | `.wpn_ofs` |
 | Version | `u32` at 0x0 = 3 (`getDataVersion()`, `cWeaponOffset::DATA_VERSION`) |
-| DTI id | `0x30e3be3a` |
+| [DTI](../../glossary.md#dti) id | `0x30e3be3a` |
 | Base chain | `rWeaponOffset : rTbl2<cWeaponOffset> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rWeaponOffset.h` |
@@ -23,10 +23,10 @@ Where the player's weapons attach: each record gives a constraint type, then for
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 3 loose files; 3 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 3 of 3 files (all-roots run t649) |
 | Save | own 0; derived 3 of 3 round trips |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

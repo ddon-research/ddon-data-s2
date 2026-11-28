@@ -4,7 +4,7 @@ status: reconstructed
 
 # rBitTable
 
-Small per-enemy bit sets keyed by a command type (`collisionBit`, `scaleBit`, `montageBit` under each enemy's `params` folder): which collisions, scales or montage parts a command switches *(inferred from the file names and the two-field record)*.
+Small per-enemy bit sets keyed by a command type (`collisionBit`, `scaleBit`, `montageBit` under each enemy's `params` folder): which collisions, scales or montage parts a command switches *([inferred](../../glossary.md#inferred) from the file names and the two-field record)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ Small per-enemy bit sets keyed by a command type (`collisionBit`, `scaleBit`, `m
 | --- | --- |
 | Extension | `.btb` |
 | Version | `u32` at 0x0 = 2 (`getDataVersion()`, `cBitTable::DATA_VERSION`) |
-| DTI id | `0x534cd42c` |
+| [DTI](../../glossary.md#dti) id | `0x534cd42c` |
 | Base chain | `rBitTable : rTbl2<cBitTable> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rBitTable.h` |
@@ -23,10 +23,10 @@ Small per-enemy bit sets keyed by a command type (`collisionBit`, `scaleBit`, `m
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 1,237 loose files; 1,237 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1,237 of 1,237 files (all-roots run t649; golden t661 the same) |
 | Save | own 0; derived 1,237 of 1,237 round trips |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

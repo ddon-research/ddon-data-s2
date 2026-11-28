@@ -12,7 +12,7 @@ The effects an enemy, object, stage or player model can show, and when: indexed 
 | --- | --- |
 | Extension | `.epv` |
 | Version | `EP_VERSION = 20` (`u32` at 0x4, after the magic `epv\0`); 20 in 64 of 64 sampled files |
-| DTI id | `0x12191ba1` |
+| [DTI](../../glossary.md#dti) id | `0x12191ba1` |
 | Base chain | `rEffectProvider : cResource : MtObject` |
 | Category | [Effect](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rEffectProvider.h` |
@@ -23,14 +23,14 @@ The effects an enemy, object, stage or player model can show, and when: indexed 
 | --- | --- |
 | In scope | yes: no layout difference recorded |
 | Files | 1,882 loose files; 1,882 archive entries |
-| Load and save code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 1,882 of 1,882 files |
 | Save | own 1,882 of 1,882 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-`rEffectProvider::load` (0x663650, a recorded body) reads through an `MtDataReader` into `mInfo.mEffectInfo`:
+`rEffectProvider::load` (0x663650, a [recorded body](../../glossary.md#body)) reads through an `MtDataReader` into `mInfo.mEffectInfo`:
 
 1. `u32` magic 0x767065 (`epv\0`) and `u32` version `EP_VERSION`.
 2. A `u32` index count; per `EffectIndex`, a `u32` element count; per `EffectElement`:

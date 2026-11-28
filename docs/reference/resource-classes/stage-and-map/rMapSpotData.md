@@ -4,7 +4,7 @@ status: reconstructed
 
 # rMapSpotData
 
-The spots a stage's map screen labels: each a position with a message id, a floor and a group, and whether the floor is checked *(inferred from the members of `rMapSpotData::Data`)*. One file per stage, in `scr/msd`.
+The spots a stage's map screen labels: each a position with a message id, a floor and a group, and whether the floor is checked *([inferred](../../glossary.md#inferred) from the members of `rMapSpotData::Data`)*. One file per stage, in `scr/msd`.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The spots a stage's map screen labels: each a position with a message id, a floo
 | --- | --- |
 | Extension | `.msd` |
 | Version | `DATA_VERSION` 0 (`u32` at 0x4, after the magic `msd\0`) |
-| DTI id | `0x71b58247` |
+| [DTI](../../glossary.md#dti) id | `0x71b58247` |
 | Base chain | `rMapSpotData : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rMapSpotData.h` |
@@ -23,14 +23,14 @@ The spots a stage's map screen labels: each a position with a message id, a floo
 | --- | --- |
 | In scope | yes: no layout difference recorded |
 | Files | 13 loose files; 13 archive entries |
-| Load and save code | load: out of line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent |
 | Load | 13 of 13 files |
 | Save | 13 of 13 round-trip through a derived save |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-`rMapSpotData::load` (0x6a4180, a recorded body) reads through an `MtDataReader`:
+`rMapSpotData::load` (0x6a4180, a [recorded body](../../glossary.md#body)) reads through an `MtDataReader`:
 
 1. `u32` magic, 0x64736d (`msd\0`).
 2. `u32` version, `DATA_VERSION`, 0.

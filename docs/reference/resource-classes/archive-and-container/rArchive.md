@@ -12,7 +12,7 @@ MT Framework's archive: a table of entries, each a path, a class (DTI id), a pac
 | --- | --- |
 | Extension | `.arc` |
 | Version | `DATA_VERSION` 7 (`u16` at 0x4, after the magic `ARCC`, `ARC\0` or `ARCS`) |
-| DTI id | `0x73850d05` |
+| [DTI](../../glossary.md#dti) id | `0x73850d05` |
 | Base chain | `rArchive : cResource : MtObject` |
 | Category | [Archive and container](index.md) |
 | Header | `recompilation/src/XFramework/rArchive.h` |
@@ -23,14 +23,14 @@ MT Framework's archive: a table of entries, each a path, a class (DTI id), a pac
 | --- | --- |
 | In scope | yes: no layout difference recorded |
 | Files | 18,918 loose files (16,923 `ARCC`, 1,995 `ARCS`); 1,995 archive entries |
-| Load and save code | load: out of line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent |
 | Load | 18,918 of 18,918 files |
 | Save | 18,918 of 18,918 round-trip through a derived save |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-`rArchive::load` (0x11c1370, an approximate body that the harness verifies; `shared/rArchive.cpp:67-286`):
+`rArchive::load` (0x11c1370, an [approximate body](../../glossary.md#body) that the harness verifies; `shared/rArchive.cpp:67-286`):
 
 1. The 8-byte `ARCHIVE_HDR`: `u32` magic, `u16` version (7), `u16` `resource_num`. The load accepts three magics: 0x00435241 (`ARC\0`, plain), 0x43435241 (`ARCC`, ciphered) and 0x53435241 (`ARCS`, a list of resource ids).
 2. `resource_num` `RESOURCE_INFO` records of 0x50 bytes: `char path[64]`, `u32 type` (the DTI id), `u32 datasize` (packed), a `u32` of `orgsize` (29 bits, unpacked) and `quality` (3 bits), and `u32 offset`. An `ARCS` file holds `u64` resource ids instead.

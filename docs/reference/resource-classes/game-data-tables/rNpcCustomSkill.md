@@ -12,7 +12,7 @@ The custom skills NPCs fight with: each record gives a think (AI) id, up to four
 | --- | --- |
 | Extension | `.ncs` |
 | Version | `u32` at 0x0 = 5 (`getDataVersion()`, `cNpcCustomSkill::DATA_VERSION`) |
-| DTI id | `0x4758ba86` |
+| [DTI](../../glossary.md#dti) id | `0x4758ba86` |
 | Base chain | `rNpcCustomSkill : rTbl2<cNpcCustomSkill> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rNpcCustomSkill.h` |
@@ -23,10 +23,10 @@ The custom skills NPCs fight with: each record gives a think (AI) id, up to four
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1 of 1 files (all-roots run t649; golden t661 the same) |
 | Save | own 0; derived 1 of 1 round trips |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

@@ -4,7 +4,7 @@ status: reconstructed
 
 # rBakeJoint
 
-The player model's joint baking sets for cut scenes and in-game, at high and low detail: per entry a bake setting and a reference joint *(inferred from the record fields `mBake`, `mRefJnt` and the file names `bake_event_high`, `bake_ingame_low`)*.
+The player model's joint baking sets for cut scenes and in-game, at high and low detail: per entry a bake setting and a reference joint *([inferred](../../glossary.md#inferred) from the record fields `mBake`, `mRefJnt` and the file names `bake_event_high`, `bake_ingame_low`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The player model's joint baking sets for cut scenes and in-game, at high and low
 | --- | --- |
 | Extension | `.bjt` |
 | Version | 3 (`u32` at 0x0, the rTbl2 version) |
-| DTI id | `0x49726b60` |
+| [DTI](../../glossary.md#dti) id | `0x49726b60` |
 | Base chain | `rBakeJoint : rTbl2Base : cResource : MtObject` |
 | Category | [Animation and motion](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rBakeJoint.h` |
@@ -23,14 +23,14 @@ The player model's joint baking sets for cut scenes and in-game, at high and low
 | --- | --- |
 | In scope | yes: no layout difference recorded |
 | Files | 4 loose files; 4 archive entries |
-| Load and save code | load: out of line; save: absent (only `cResource::save`) |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent (only `cResource::save`) |
 | Load | 4 of 4 files |
 | Save | derived 4 of 4 (an inverted derived save) |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-An [rTbl2](../../formats/rtbl2.md) table of `cBakeJoint` records. `rBakeJoint::loadCore` (0x6481f0, a recorded body) reads the record count, replaces `mpData` with a new array of that many records and reads each with `rBakeJoint::loadData` (0x648180): `mBake`, then `mRefJnt` (`u8`).
+An [rTbl2](../../formats/rtbl2.md) table of `cBakeJoint` records. `rBakeJoint::loadCore` (0x6481f0, a [recorded body](../../glossary.md#body)) reads the record count, replaces `mpData` with a new array of that many records and reads each with `rBakeJoint::loadData` (0x648180): `mBake`, then `mRefJnt` (`u8`).
 
 ## Sample values
 

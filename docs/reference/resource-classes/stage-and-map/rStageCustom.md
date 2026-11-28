@@ -4,7 +4,7 @@ status: reconstructed
 
 # rStageCustom
 
-Which set of parts a customizable stage uses, and the areas it has: a reference to one parts resource ([rStageCustomParts](rStageCustomParts.md) or [rStageCustomPartsEx](rStageCustomPartsEx.md)) and a list of areas with an area number, a filter and a group *(inferred from the members `mprParts` and `rStageCustom::Area`)*.
+Which set of parts a customizable stage uses, and the areas it has: a reference to one parts resource ([rStageCustomParts](rStageCustomParts.md) or [rStageCustomPartsEx](rStageCustomPartsEx.md)) and a list of areas with an area number, a filter and a group *([inferred](../../glossary.md#inferred) from the members `mprParts` and `rStageCustom::Area`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ Which set of parts a customizable stage uses, and the areas it has: a reference 
 | --- | --- |
 | Extension | `.sca` |
 | Version | `DATA_VERSION` 9 (`u32` at 0x4, after the magic `sca\0`) |
-| DTI id | `0x59f75535` |
+| [DTI](../../glossary.md#dti) id | `0x59f75535` |
 | Base chain | `rStageCustom : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rStageCustom.h` |
@@ -23,14 +23,14 @@ Which set of parts a customizable stage uses, and the areas it has: a reference 
 | --- | --- |
 | In scope | yes: no layout difference recorded |
 | Files | 159 loose files; 159 archive entries |
-| Load and save code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 159 of 159 files |
 | Save | 159 of 159 round-trip through its own save |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-`rStageCustom::load` (0x6f2960, a harness-verified body) reads through an `MtDataReader`:
+`rStageCustom::load` (0x6f2960, a [harness-verified body](../../glossary.md#body)) reads through an `MtDataReader`:
 
 1. `u32` magic, 0x616373 (`sca\0`), and `u32` version, 9.
 2. A string of up to 64 characters: the parts resource's class name. When it is not empty, the load finds its DTI with `MtDTI::from(name, cResource::DTI)`, reads a second string, the path, and creates the parts resource at once with `sResource::create(dti, path, MODE_BLOCKING)` into `mprParts`.

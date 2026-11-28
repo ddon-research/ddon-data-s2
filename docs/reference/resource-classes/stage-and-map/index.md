@@ -4,7 +4,7 @@ icon: lucide/map
 
 # Stage and map
 
-The files that describe the world's places: stages and areas, how they connect ([rStageAdjoinList](../stage-and-map/rStageAdjoinList.md), [rStageConnect](../stage-and-map/rStageConnect.md), [rStageJoint](../stage-and-map/rStageJoint.md)), what each holds ([rStageInfo](../stage-and-map/rStageInfo.md), [rLayout](../stage-and-map/rLayout.md), [rZone](../stage-and-map/rZone.md)), the field and map screens' data ([rFieldMapData](../stage-and-map/rFieldMapData.md), [rMapSpotData](../stage-and-map/rMapSpotData.md)), navigation ([rNavigationMesh](../stage-and-map/rNavigationMesh.md)), start and warp points, occluders, and the sky, grass and weather of a stage. 42 classes (resource graph, 2026-11-28); stage classes reference each other more than any other category does, and reach sound, effects, textures and collision.
+The files that describe the world's places: stages and areas, how they connect ([rStageAdjoinList](../stage-and-map/rStageAdjoinList.md), [rStageConnect](../stage-and-map/rStageConnect.md), [rStageJoint](../stage-and-map/rStageJoint.md)), what each holds ([rStageInfo](../stage-and-map/rStageInfo.md), [rLayout](../stage-and-map/rLayout.md), [rZone](../stage-and-map/rZone.md)), the field and map screens' data ([rFieldMapData](../stage-and-map/rFieldMapData.md), [rMapSpotData](../stage-and-map/rMapSpotData.md)), navigation ([rNavigationMesh](../stage-and-map/rNavigationMesh.md)), start and warp points, occluders, and the sky, grass and weather of a stage. 42 classes ([resource graph](../../glossary.md#resource-graph)); stage classes reference each other more than any other category does, and reach sound, effects, textures and collision.
 
 | Class | Extension | Status | Purpose |
 | --- | --- | --- | --- |

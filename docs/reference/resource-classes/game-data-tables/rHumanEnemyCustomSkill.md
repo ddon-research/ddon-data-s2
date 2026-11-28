@@ -4,7 +4,7 @@ status: reconstructed
 
 # rHumanEnemyCustomSkill
 
-The custom-skill lists of human enemies: each list has an id and four custom skills, each with its level *(inferred from the member and file names)*. A [rHumanEnemyPreset](rHumanEnemyPreset.md) names a list by `mCustomSkillListId`. One file, `game_common/param/hmem/customlist.hmcs`.
+The custom-skill lists of human enemies: each list has an id and four custom skills, each with its level *([inferred](../../glossary.md#inferred) from the member and file names)*. A [rHumanEnemyPreset](rHumanEnemyPreset.md) names a list by `mCustomSkillListId`. One file, `game_common/param/hmem/customlist.hmcs`.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The custom-skill lists of human enemies: each list has an id and four custom ski
 | --- | --- |
 | Extension | `.hmcs` |
 | Version | `u32` at 0x0 = 3 (`getDataVersion()`, `cHumanEnemyCustomSkill::DATA_VERSION`) |
-| DTI id | `0x6c98b385` |
+| [DTI](../../glossary.md#dti) id | `0x6c98b385` |
 | Base chain | `rHumanEnemyCustomSkill : rTbl2<cHumanEnemyCustomSkill> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rHumanEnemyCustomSkill.h` |
@@ -23,10 +23,10 @@ The custom-skill lists of human enemies: each list has an id and four custom ski
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1 of 1 file (all-roots run t649) |
 | Save | own 0; derived 1 of 1 round trip |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

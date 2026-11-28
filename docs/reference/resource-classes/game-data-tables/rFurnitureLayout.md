@@ -4,7 +4,7 @@ status: reconstructed
 
 # rFurnitureLayout
 
-The furniture slots of the player's room: each slot has an id, the group it belongs to, whether its furniture can be removed, a sort number and the index of its name in a GMD message file *(inferred from the member and file names)*. One file, `MyRoom/param/furniture_layout.fnl`.
+The furniture slots of the player's room: each slot has an id, the group it belongs to, whether its furniture can be removed, a sort number and the index of its name in a GMD message file *([inferred](../../glossary.md#inferred) from the member and file names)*. One file, `MyRoom/param/furniture_layout.fnl`.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The furniture slots of the player's room: each slot has an id, the group it belo
 | --- | --- |
 | Extension | `.fnl` |
 | Version | `u32` at 0x0 = 1 (`getDataVersion()`, `cFurnitureLayout::DATA_VERSION`) |
-| DTI id | `0x032417b3` |
+| [DTI](../../glossary.md#dti) id | `0x032417b3` |
 | Base chain | `rFurnitureLayout : rTbl2<cFurnitureLayout> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rFurnitureItem.h` (shared with [rFurnitureItem](rFurnitureItem.md)) |
@@ -23,10 +23,10 @@ The furniture slots of the player's room: each slot has an id, the group it belo
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1 of 1 file (all-roots run t649) |
 | Save | own 0; derived 1 of 1 round trip |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

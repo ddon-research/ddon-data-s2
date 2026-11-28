@@ -4,7 +4,7 @@ status: reconstructed
 
 # rAIPawnOrder
 
-The orders a player can give pawns: each row an order id, type, group and category, the frames it stays enabled, and the action it triggers or cancels *(inferred from the members and the file name `pw_odr`)*.
+The orders a player can give pawns: each row an order id, type, group and category, the frames it stays enabled, and the action it triggers or cancels *([inferred](../../glossary.md#inferred) from the members and the file name `pw_odr`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The orders a player can give pawns: each row an order id, type, group and catego
 | --- | --- |
 | Extension | `.pao` |
 | Version | 15: `u32` at 0x0, compared with `getDataVersion()` by `rTbl2<T>::loadRoot`; 15 in the one file |
-| DTI id | `0x3edae6e3` |
+| [DTI](../../glossary.md#dti) id | `0x3edae6e3` |
 | Base chain | `rAIPawnOrder : rTbl2<cAIPawnOrderParam> : rTbl2Base : cResource : MtObject` |
 | Category | [AI and FSM](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rAIPawnOrder.h` |
@@ -23,10 +23,10 @@ The orders a player can give pawns: each row an order id, type, group and catego
 | --- | --- |
 | In scope | yes: no whole-root line in `format-census.txt` |
 | Files | 1 loose; 1 archive entry, with a loose twin |
-| Load and save code | load: out-of-line (`loadCore`, `loadData`, `rTbl2<T>::load`; `loadRoot` inlined); save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line (`loadCore`, `loadData`, `rTbl2<T>::load`; `loadRoot` inlined); save: absent |
 | Load | 1 of 1 |
 | Save | own 0; derived 1 of 1 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

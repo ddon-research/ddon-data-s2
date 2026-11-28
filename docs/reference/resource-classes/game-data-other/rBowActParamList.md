@@ -12,7 +12,7 @@ The bow actions' parameters for one job, as a serialized list: per action its ca
 | --- | --- |
 | Extension | `.bap` |
 | Version | XFS 15, minor version 20 (`DATA_VERSION = 20`); `u16` at 0x6 is 20 in 2 of 2 files |
-| DTI id | `0x5b334013` |
+| [DTI](../../glossary.md#dti) id | `0x5b334013` |
 | Base chain | `rBowActParamList : cResource : MtObject` |
 | Category | [Game data (other)](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rBowActParamList.h` |
@@ -23,10 +23,10 @@ The bow actions' parameters for one job, as a serialized list: per action its ca
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit XFS, `xfs::to_ps4`) |
 | Files | 2 loose; 2 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: out-of-line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 2 of 2 |
 | Save | own 2 of 2 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

@@ -12,7 +12,7 @@ A list of tag and offset pairs for NPCs, one file in the shared NPC data *(the p
 | --- | --- |
 | Extension | `.nci` |
 | Version | `u32` at 0x0 = 2 (`getDataVersion()`, `cNpcConstItem::DATA_VERSION`) |
-| DTI id | `0x1d572fed` |
+| [DTI](../../glossary.md#dti) id | `0x1d572fed` |
 | Base chain | `rNpcConstItem : rTbl2<cNpcConstItem> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rNpcConstItem.h` |
@@ -23,10 +23,10 @@ A list of tag and offset pairs for NPCs, one file in the shared NPC data *(the p
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1 of 1 files (all-roots run t649; golden t661 the same) |
 | Save | own 0; derived 1 of 1 round trips |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

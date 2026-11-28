@@ -12,7 +12,7 @@ A set of animations (motions) for a character, enemy, object or cut scene: per m
 | --- | --- |
 | Extension | `.lmt` |
 | Version | `DATA_VERSION` 67 (`u16` at 0x4, after the magic `LMT\0`) |
-| DTI id | `0x76820d81` |
+| [DTI](../../glossary.md#dti) id | `0x76820d81` |
 | Base chain | `rMotionList : cResource : MtObject` |
 | Category | [Animation and motion](index.md) |
 | Header | `recompilation/src/XFramework/rMotionList.h` |
@@ -23,14 +23,14 @@ A set of animations (motions) for a character, enemy, object or cut scene: per m
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit motion offsets, `pc32`) |
 | Files | 1,818 loose files; 1,818 archive entries, each with a loose twin |
-| Load and save code | load: out of line; save: out of line, returns false |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line, returns false |
 | Load | 1,818 of 1,818 files |
 | Save | own 0, derived 1,818 of 1,818 (a written derived save) |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-`rMotionList::load` (0x11d8af0, a recorded body) clears the object, reads the whole stream into one block and relocates it:
+`rMotionList::load` (0x11d8af0, a [recorded body](../../glossary.md#body)) clears the object, reads the whole stream into one block and relocates it:
 
 1. An empty stream fails. The block becomes `mpHdr`, a `MOTION_LIST_HDR`; `magic` must be 0x544d4c (`LMT\0`) and `version` `DATA_VERSION`.
 2. For each of `motion_num` slots, a non-null `pmotion[i]` offset becomes a pointer to an `nMotion::MOTION_INFO`, and its `param` offset a pointer to its `MOTION_PARAM` array.

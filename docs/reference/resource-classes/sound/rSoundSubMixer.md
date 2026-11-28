@@ -12,7 +12,7 @@ One sub-mixer state: whether it is active, its priority, equalizer and reverb pr
 | --- | --- |
 | Extension | `.smxr` |
 | Version | `NativeFileVersion = 1` (`u32` at 0x4, after the magic `SMXR`); 1 in 28 of 28 files |
-| DTI id | `0x30fc745f` |
+| [DTI](../../glossary.md#dti) id | `0x30fc745f` |
 | Base chain | `rSoundSubMixer : cResource : MtObject` |
 | Category | [Sound](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rSoundSubMixer.h` |
@@ -23,14 +23,14 @@ One sub-mixer state: whether it is active, its priority, equalizer and reverb pr
 | --- | --- |
 | In scope | yes: no layout difference recorded |
 | Files | 28 loose files; 28 archive entries |
-| Load and save code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 28 of 28 files |
 | Save | own 28 of 28 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-`rSoundSubMixer::load` (0x6ff040, a recorded body) reads through an `MtDataReader`:
+`rSoundSubMixer::load` (0x6ff040, a [recorded body](../../glossary.md#body)) reads through an `MtDataReader`:
 
 1. A `NATIVE_FILE_HEADER`; `Magic` and `Version` must match. The previous faders are deleted.
 2. `mActive`, `mPriority` (`s8`), alignment to 4, then the `mEQPreset` and `mReverbPreset` blocks.

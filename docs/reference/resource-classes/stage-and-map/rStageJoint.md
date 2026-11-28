@@ -4,7 +4,7 @@ status: reconstructed
 
 # rStageJoint
 
-How a large field stage is split into a grid of areas and which parts each area joins: a grid parameter (start, cell size, cell counts and an area index per cell), a list of part records and a record kept for the whole stage *(inferred from the members of `rStageJoint::Param`, `Info` and `mPersistentInfo`)*. Only 8 field stages have one.
+How a large field stage is split into a grid of areas and which parts each area joins: a grid parameter (start, cell size, cell counts and an area index per cell), a list of part records and a record kept for the whole stage *([inferred](../../glossary.md#inferred) from the members of `rStageJoint::Param`, `Info` and `mPersistentInfo`)*. Only 8 field stages have one.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ How a large field stage is split into a grid of areas and which parts each area 
 | --- | --- |
 | Extension | `.sja` |
 | Version | `DATA_VERSION` 19 (at 0x4, after the magic `sja\0`) |
-| DTI id | `0x5d25e20a` |
+| [DTI](../../glossary.md#dti) id | `0x5d25e20a` |
 | Base chain | `rStageJoint : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rStageJoint.h` |
@@ -23,14 +23,14 @@ How a large field stage is split into a grid of areas and which parts each area 
 | --- | --- |
 | In scope | yes: no layout difference recorded |
 | Files | 8 loose files; 8 archive entries |
-| Load and save code | load: out of line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent |
 | Load | 8 of 8 files |
 | Save | 8 of 8 round-trip through a derived save |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-`rStageJoint::load` (0x6f7810, a recorded body) reads through an `MtDataReader`:
+`rStageJoint::load` (0x6f7810, a [recorded body](../../glossary.md#body)) reads through an `MtDataReader`:
 
 1. `u32` magic, 0x616a73 (`sja\0`), and `u32` version, 19.
 2. `mParam` by `Param::load`: `mStartX`, `mStartZ`, `mDeltaX`, `mDeltaZ` (`f32`), `mAreaNumX`, `mAreaNumZ` (`u32`) and the area grid `mpArea`.

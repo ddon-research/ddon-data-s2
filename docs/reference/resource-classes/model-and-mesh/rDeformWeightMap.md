@@ -4,7 +4,7 @@ status: reconstructed
 
 # rDeformWeightMap
 
-The soft-body simulation of a model's cloth or hair: wind, collision and gravity settings, then per level of detail the particle count and the vertex, joint, weight and normal data, which the load uploads as GPU textures *(inferred from the members it reads, such as `mGrassWind`, `mGravity`, `mpLOD` and the `mpTex*` textures)*.
+The soft-body simulation of a model's cloth or hair: wind, collision and gravity settings, then per level of detail the particle count and the vertex, joint, weight and normal data, which the load uploads as GPU textures *([inferred](../../glossary.md#inferred) from the members it reads, such as `mGrassWind`, `mGravity`, `mpLOD` and the `mpTex*` textures)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The soft-body simulation of a model's cloth or hair: wind, collision and gravity
 | --- | --- |
 | Extension | `.dwm` |
 | Version | `DATA_VERSION` 53 (`u32` at 0x4, after the magic 0x4D5744, `DWM\0`; the load keeps the low byte) |
-| DTI id | `0x69a5c538` |
+| [DTI](../../glossary.md#dti) id | `0x69a5c538` |
 | Base chain | `rDeformWeightMap : cResource : MtObject` |
 | Category | [Model and mesh](index.md) |
 | Header | `recompilation/src/XFramework/rDeformWeightMap.h` |
@@ -23,14 +23,14 @@ The soft-body simulation of a model's cloth or hair: wind, collision and gravity
 | --- | --- |
 | In scope | yes: no layout difference recorded |
 | Files | 759 loose files; 759 archive entries |
-| Load and save code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 759 of 759 files |
 | Save | 759 of 759 round-trip through its own save |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-`rDeformWeightMap::load` (0x11c5a30, an approximate body that the harness verifies) reads through an `MtDataReader`:
+`rDeformWeightMap::load` (0x11c5a30, an [approximate body](../../glossary.md#body) that the harness verifies) reads through an `MtDataReader`:
 
 1. `u32` magic and `u32` version into `mHeader`.
 2. The settings, each a `u32` or `f32`: the wind flags and scales, the collision switches and filters (`mNCollision`, `mScrCollision`, `mSbcType`, `mColliderType` and more), `mVtxColSize`, `mResetRestart`, `mSimCulling`, `mAlpha`, `mMaxIterate`, `mGravity` (three floats), `mWeightOffset`, `mAvoidZFight`, the world coefficients, `mBaseJointNo`, `mWindGroupMask`, `mSoundThreashold`, `mLocalOnly`.

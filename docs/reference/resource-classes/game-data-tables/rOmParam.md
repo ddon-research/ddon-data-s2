@@ -12,7 +12,7 @@ The catalogue of stage objects ("Om"): each record gives an object id and its un
 | --- | --- |
 | Extension | `.omp` |
 | Version | `u16` at 0x4 = 56 (`cOmParam::DATA_VERSION`), after the `rTable` magic `TBL\0` |
-| DTI id | `0x51980bff` |
+| [DTI](../../glossary.md#dti) id | `0x51980bff` |
 | Base chain | `rOmParam : rTable : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rOmParam.h` |
@@ -23,10 +23,10 @@ The catalogue of stage objects ("Om"): each record gives an object id and its un
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 2 loose files; 2 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: out-of-line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 2 of 2 files (all-roots run t649; golden t661 the same) |
 | Save | own 2 of 2 round trips; derived 0 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
@@ -66,7 +66,7 @@ An `rTable`, not an `rTbl2`: `rOmParam::load` (0x1aaa8b0) wraps the stream in a 
 
 Two members are not in the file: `mOmComment` (`MtString`, 0x20) and `mJointNum` (`s32`, 0x2c).
 
-`rOmParam::save` (0x1aaa920) wraps the stream in an `MtDataWriter` and calls the inlined `saveData(MtDataWriter&)`, which writes the magic, `cOmParam::DATA_VERSION` as a `u16`, a zero `u16` and the count, then `saveData(out, pData)` (0x6c6b10, a recorded body) per record in the load's order.
+`rOmParam::save` (0x1aaa920) wraps the stream in an `MtDataWriter` and calls the inlined `saveData(MtDataWriter&)`, which writes the magic, `cOmParam::DATA_VERSION` as a `u16`, a zero `u16` and the count, then `saveData(out, pData)` (0x6c6b10, a [recorded body](../../glossary.md#body)) per record in the load's order.
 
 ## Sample values
 

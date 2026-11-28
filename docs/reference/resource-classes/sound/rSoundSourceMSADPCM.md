@@ -12,7 +12,7 @@ The PC client's sound waves: RIFF WAVE files in Microsoft ADPCM, one per sound a
 | --- | --- |
 | Extension | `.xsew` |
 | Version | none; a RIFF WAVE file |
-| DTI id | `0x724df879`, the hash of the name `rSoundSourceMSADPCM`; the PS4 ELF has no `MtDTI` with this id |
+| [DTI](../../glossary.md#dti) id | `0x724df879`, the hash of the name `rSoundSourceMSADPCM`; the PS4 ELF has no `MtDTI` with this id |
 | Base chain | none in the PS4 ELF |
 | Category | [Sound](index.md) |
 | Header | none: no DWARF for this class |
@@ -26,7 +26,7 @@ The PC client's sound waves: RIFF WAVE files in Microsoft ADPCM, one per sound a
 | --- | --- |
 | In scope | not a root: no class in the PS4 build |
 | Files | 90,483 `.xsew` loose files, the 90,483 entries of type 0x724df879 |
-| Load and save code | none in the ELF |
+| [Load and save](../../glossary.md#load-and-save) code | none in the ELF |
 | Status | kept by a host class in the harness |
 
 ## Inner workings

@@ -4,7 +4,7 @@ status: reconstructed
 
 # rSwingModel
 
-The wind sway of an object's model: per primitive the quantization scale and offset of its vertices, its vertex range and stride, and wind and billboard flags, followed by a vertex buffer *(inferred from the members of `PRIMITIVE_QUANT_INFO`, such as `no_wind` and `billboard_flag`, and `mSwingMode`, `mFrequencyFactor`)*.
+The wind sway of an object's model: per primitive the quantization scale and offset of its vertices, its vertex range and stride, and wind and billboard flags, followed by a vertex buffer *([inferred](../../glossary.md#inferred) from the members of `PRIMITIVE_QUANT_INFO`, such as `no_wind` and `billboard_flag`, and `mSwingMode`, `mFrequencyFactor`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The wind sway of an object's model: per primitive the quantization scale and off
 | --- | --- |
 | Extension | `.swm` |
 | Version | `DATA_VERSION` 3805 (`u16` at 0x4, after `HEADER_MAGIC = 0x4d5753`, `SWM\0`) |
-| DTI id | `0x257d2f7c` |
+| [DTI](../../glossary.md#dti) id | `0x257d2f7c` |
 | Base chain | `rSwingModel : cResource : MtObject` |
 | Category | [Model and mesh](index.md) |
 | Header | `recompilation/src/XFramework/rSwingModel.h` |
@@ -23,14 +23,14 @@ The wind sway of an object's model: per primitive the quantization scale and off
 | --- | --- |
 | In scope | yes: no layout difference recorded |
 | Files | 206 loose files; 206 archive entries |
-| Load and save code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 206 of 206 files |
 | Save | 206 of 206 round-trip through a derived save |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-`rSwingModel::load` (0x11e1920, a recorded body) reads straight from the stream:
+`rSwingModel::load` (0x11e1920, a [recorded body](../../glossary.md#body)) reads straight from the stream:
 
 1. The `HEADER`: `magic` (`u32`), `version` and a `u16` that is not used.
 2. A `u32` primitive count, then that many `PRIMITIVE_QUANT_INFO` records in one block into `mpPrimQuantInfo`: `quant_scale`, `vertex_base`, `quant_offset`, and a word of bit fields (`vertex_num`, `vertex_stride`, `no_wind`, the three billboard flags).

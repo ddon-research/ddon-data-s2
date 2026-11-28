@@ -4,7 +4,7 @@ status: reconstructed
 
 # rOccluderEx
 
-The game's list of occluder areas for a stage: an XFS object graph whose entries name the [rOccluder](rOccluder.md) files to use per area *(inferred from the member `mAreaList` and the 46 `.occ` paths in its files)*.
+The game's list of occluder areas for a stage: an XFS object graph whose entries name the [rOccluder](rOccluder.md) files to use per area *([inferred](../../glossary.md#inferred) from the member `mAreaList` and the 46 `.occ` paths in its files)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The game's list of occluder areas for a stage: an XFS object graph whose entries
 | --- | --- |
 | Extension | `.oce` |
 | Version | `DATA_VERSION` 1, as the [XFS](../../formats/xfs.md) minor version (`u16` at 0x6); the PC files are XFS 15.1 |
-| DTI id | `0x151b711a` |
+| [DTI](../../glossary.md#dti) id | `0x151b711a` |
 | Base chain | `rOccluderEx : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rOccluderExt.h` |
@@ -23,10 +23,10 @@ The game's list of occluder areas for a stage: an XFS object graph whose entries
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit XFS, `xfs::to_ps4`) |
 | Files | 17 loose files; 17 archive entries |
-| Load and save code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 17 of 17 files, after translation |
 | Save | 17 of 17 round-trip through its own save |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

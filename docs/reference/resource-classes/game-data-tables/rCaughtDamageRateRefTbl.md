@@ -4,7 +4,7 @@ status: reconstructed
 
 # rCaughtDamageRateRefTbl
 
-An index table that maps each case to a row of [rCaughtDamageRateTbl](rCaughtDamageRateTbl.md), the damage rates applied while a character is caught *(inferred from the names and the one `u32` field)*.
+An index table that maps each case to a row of [rCaughtDamageRateTbl](rCaughtDamageRateTbl.md), the damage rates applied while a character is caught *([inferred](../../glossary.md#inferred) from the names and the one `u32` field)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ An index table that maps each case to a row of [rCaughtDamageRateTbl](rCaughtDam
 | --- | --- |
 | Extension | `.cdrr` |
 | Version | `u32` at 0x0 = 1 (`getDataVersion()`, `cCaughtDamageRateReference::DATA_VERSION`) |
-| DTI id | `0x2ec2e88a` |
+| [DTI](../../glossary.md#dti) id | `0x2ec2e88a` |
 | Base chain | `rCaughtDamageRateRefTbl : rTbl2<cCaughtDamageRateReference> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rCaughtDamageRateRefTbl.h` |
@@ -23,10 +23,10 @@ An index table that maps each case to a row of [rCaughtDamageRateTbl](rCaughtDam
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 1 loose file; 1 archive entry with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1 of 1 file (all-roots run t649) |
 | Save | own 0; derived 1 of 1 round trip |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

@@ -4,7 +4,7 @@ status: reconstructed
 
 # rTutorialList
 
-The list of tutorial guides: per guide its id, sort order, title message index, category and the quest that opens it *(inferred from the members and the file name `tutorial_guide_list`)*.
+The list of tutorial guides: per guide its id, sort order, title message index, category and the quest that opens it *([inferred](../../glossary.md#inferred) from the members and the file name `tutorial_guide_list`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The list of tutorial guides: per guide its id, sort order, title message index, 
 | --- | --- |
 | Extension | `.tlt` |
 | Version | 5: `u32` at 0x4 after the magic `TLT\0` (0x544c54); 5 in the one file |
-| DTI id | `0x4cdcd5b5` |
+| [DTI](../../glossary.md#dti) id | `0x4cdcd5b5` |
 | Base chain | `rTutorialList : cResource : MtObject` |
 | Category | [Game data (other)](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rTutorialList.h` |
@@ -23,14 +23,14 @@ The list of tutorial guides: per guide its id, sort order, title message index, 
 | --- | --- |
 | In scope | yes: no whole-root line in `format-census.txt` |
 | Files | 1 loose; 1 archive entry, with a loose twin |
-| Load and save code | load: out-of-line; save: out-of-line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 1 of 1 |
 | Save | own 1 of 1 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-`rTutorialList::load` (0x70e7e0, a rendered body) reads the magic and the version (either wrong returns false), then `mArray` (0x70) with `nDDOIO::readMtArray`: a count and that many `cTutorialNode`, five `u32` each: `mId` (0x8), `mSortNo` (0xc), `mTitleGmdIdx` (0x10), `mCategory` (0x14) and `mOpenQuestId` (0x18). `rTutorialList::save` (0x70e6b0, an approximate body) writes the magic, 5, the count and the five fields of each node.
+`rTutorialList::load` (0x70e7e0, a rendered body) reads the magic and the version (either wrong returns false), then `mArray` (0x70) with `nDDOIO::readMtArray`: a count and that many `cTutorialNode`, five `u32` each: `mId` (0x8), `mSortNo` (0xc), `mTitleGmdIdx` (0x10), `mCategory` (0x14) and `mOpenQuestId` (0x18). `rTutorialList::save` (0x70e6b0, an [approximate body](../../glossary.md#body)) writes the magic, 5, the count and the five fields of each node.
 
 ## Sample values
 

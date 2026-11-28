@@ -4,7 +4,7 @@ status: reconstructed
 
 # rEmEffectTable
 
-The effects attached to an enemy: per entry which effect index and element of its effect provider to play, on which bone and offset, when it syncs and ends, and whether it plays on death *(inferred from the record fields `mEffectIndexNo`, `mEffectElementNo`, `mBoneNo`, `mOffsetPos`, `mEffectSyncBitNo`, `mEffectEndType`, `mDieNoCall` and the files' folder `obj/em/.../params`)*.
+The effects attached to an enemy: per entry which effect index and element of its effect provider to play, on which bone and offset, when it syncs and ends, and whether it plays on death *([inferred](../../glossary.md#inferred) from the record fields `mEffectIndexNo`, `mEffectElementNo`, `mBoneNo`, `mOffsetPos`, `mEffectSyncBitNo`, `mEffectEndType`, `mDieNoCall` and the files' folder `obj/em/.../params`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The effects attached to an enemy: per entry which effect index and element of it
 | --- | --- |
 | Extension | `.eef` |
 | Version | `cEmEffectTable::DATA_VERSION` 258 (`u16` at 0x4, after the `rTable` magic `TBL\0`) |
-| DTI id | `0x24a96715` |
+| [DTI](../../glossary.md#dti) id | `0x24a96715` |
 | Base chain | `rEmEffectTable : rTable : cResource : MtObject` |
 | Category | [Effect](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rEmEffectTable.h` |
@@ -23,14 +23,14 @@ The effects attached to an enemy: per entry which effect index and element of it
 | --- | --- |
 | In scope | yes: no layout difference recorded |
 | Files | 141 loose files; 141 archive entries |
-| Load and save code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 141 of 141 files |
 | Save | own 141 of 141 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-An `rTable` table, not an rTbl2 one. `rEmEffectTable::load` (0x1a86ae0) opens an `MtDataReader` and calls `loadData(MtDataReader&)` (0x1a86c80, a recorded body):
+An `rTable` table, not an rTbl2 one. `rEmEffectTable::load` (0x1a86ae0) opens an `MtDataReader` and calls `loadData(MtDataReader&)` (0x1a86c80, a [recorded body](../../glossary.md#body)):
 
 1. `u32` magic, which must equal `rTable::mMagic`, and `u16` version, which must equal `cEmEffectTable::DATA_VERSION`; then a `u16` that is skipped.
 2. `u32` record count; per record a new `cEmEffectTable`, read by `loadData(in, pData)` (0x666db0) and added to `mArray`.

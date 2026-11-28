@@ -4,7 +4,7 @@ status: reconstructed
 
 # rCraftSkillSpd
 
-The speed rates of the crafting skills: two rates per entry *(inferred from the member names)*.
+The speed rates of the crafting skills: two rates per entry *([inferred](../../glossary.md#inferred) from the member names)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The speed rates of the crafting skills: two rates per entry *(inferred from the 
 | --- | --- |
 | Extension | `.cks` |
 | Version | `u32` at 0x0 = 3 (`getDataVersion()`, `cCraftSkillSpdData::DATA_VERSION`) |
-| DTI id | `0x565490c9` |
+| [DTI](../../glossary.md#dti) id | `0x565490c9` |
 | Base chain | `rCraftSkillSpd : rTbl2<cCraftSkillSpdData> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rCraftSkillSpd.h` |
@@ -23,10 +23,10 @@ The speed rates of the crafting skills: two rates per entry *(inferred from the 
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 3 loose files; 3 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 3 of 3 files (all-roots run t649; golden t661 the same) |
 | Save | own 0; derived 3 of 3 round trips |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

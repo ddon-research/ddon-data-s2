@@ -12,7 +12,7 @@ Stat gains bought with dogma: each record gives the dogma needed and the amount 
 | --- | --- |
 | Extension | `.sg_tbl` |
 | Version | `u32` at 0x0 = 257 (`getDataVersion()`; `cStatusGain::DATA_VERSION` is a `u16` 257) |
-| DTI id | `0x3a2f1717` |
+| [DTI](../../glossary.md#dti) id | `0x3a2f1717` |
 | Base chain | `rStatusGainTable : rTbl2<cStatusGain> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rStatusGainTable.h` |
@@ -23,10 +23,10 @@ Stat gains bought with dogma: each record gives the dogma needed and the amount 
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 4 loose files; 4 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 4 of 4 files (all-roots run t649; golden t661 the same) |
 | Save | own 0; derived 4 of 4 round trips |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

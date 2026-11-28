@@ -12,7 +12,7 @@ Occlusion quads for a room or field part: four corners each, with active and ena
 | --- | --- |
 | Extension | `.occ` |
 | Version | `DATA_VERSION` 3411 (`u16` at 0x4, after a `u32` `HEADER_MAGIC`) |
-| DTI id | `0x6a5cdd23` |
+| [DTI](../../glossary.md#dti) id | `0x6a5cdd23` |
 | Base chain | `rOccluder : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/XFramework/rOccluder.h` |
@@ -23,14 +23,14 @@ Occlusion quads for a room or field part: four corners each, with active and ena
 | --- | --- |
 | In scope | yes: no layout difference recorded |
 | Files | 46 loose files; 46 archive entries |
-| Load and save code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 46 of 46 files |
 | Save | 46 of 46 round-trip through its own save |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-`rOccluder::load` (0x11dd430, a recorded body) reads the stream directly:
+`rOccluder::load` (0x11dd430, a [recorded body](../../glossary.md#body)) reads the stream directly:
 
 1. `HEADER`, 8 bytes: `u32` `magic` (`HEADER_MAGIC`), `u16` `version` (3411), `u16` `dummy`.
 2. `mOccluderCount`, a `u32`; the load allocates that many `cQuad`.

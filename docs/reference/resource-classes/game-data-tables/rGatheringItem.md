@@ -4,7 +4,7 @@ status: reconstructed
 
 # rGatheringItem
 
-The items that can be gathered: each record pairs an item number with a gathering type *(inferred from the member and file names)*. One file for the whole game, `game_common/param/gathering_item.gat`.
+The items that can be gathered: each record pairs an item number with a gathering type *([inferred](../../glossary.md#inferred) from the member and file names)*. One file for the whole game, `game_common/param/gathering_item.gat`.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The items that can be gathered: each record pairs an item number with a gatherin
 | --- | --- |
 | Extension | `.gat` |
 | Version | `u32` at 0x0 = 1 (`getDataVersion()`, `cGatheringItem::DATA_VERSION`) |
-| DTI id | `0x3ba9e8ca` |
+| [DTI](../../glossary.md#dti) id | `0x3ba9e8ca` |
 | Base chain | `rGatheringItem : rTbl2<cGatheringItem> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rGatheringItem.h` |
@@ -23,10 +23,10 @@ The items that can be gathered: each record pairs an item number with a gatherin
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1 of 1 file (all-roots run t649) |
 | Save | own 0; derived 1 of 1 round trip |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

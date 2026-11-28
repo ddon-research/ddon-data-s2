@@ -12,7 +12,7 @@ The large body parts ("parent regions") of an enemy or human: per region, its ca
 | --- | --- |
 | Extension | `.prs` |
 | Version | `u32` at 0x0 = 65 (`getDataVersion()`) |
-| DTI id | `0x25f75acf` |
+| [DTI](../../glossary.md#dti) id | `0x25f75acf` |
 | Base chain | `rParentRegionStatusParam : rTbl2<cParentRegionStatusParam> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rRegionStatusParam.h` |
@@ -23,14 +23,14 @@ The large body parts ("parent regions") of an enemy or human: per region, its ca
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 374 loose files; 374 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 374 of 374 files (all-roots run t649) |
 | Save | own 0; derived 374 of 374 round trips (a written derived save) |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cParentRegionStatusParam>::load` (0x1aafad0), the default `loadCore` (0x1aafbe0, a proven instance), then `rParentRegionStatusParam::loadData` (0x6e3530, a recorded body) per record, which reads each field with `nDDOIO::readData` at its DWARF width. Of 64 sampled files, 40 hold one record and 8 hold two.
+The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cParentRegionStatusParam>::load` (0x1aafad0), the default `loadCore` (0x1aafbe0, a proven instance), then `rParentRegionStatusParam::loadData` (0x6e3530, a [recorded body](../../glossary.md#body)) per record, which reads each field with `nDDOIO::readData` at its DWARF width. Of 64 sampled files, 40 hold one record and 8 hold two.
 
 | Order | Field | Type | Offset in `cParentRegionStatusParam` |
 | --- | --- | --- | --- |

@@ -4,7 +4,7 @@ status: reconstructed
 
 # rAIFSM
 
-A finite-state machine: clusters of nodes, the links between them and the processes each node runs, with an optional condition tree; events, quests and set objects (levers) use it to script behaviour *(inferred from the members and the folders the files sit in)*.
+A finite-state machine: clusters of nodes, the links between them and the processes each node runs, with an optional condition tree; events, quests and set objects (levers) use it to script behaviour *([inferred](../../glossary.md#inferred) from the members and the folders the files sit in)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ A finite-state machine: clusters of nodes, the links between them and the proces
 | --- | --- |
 | Extension | `.fsm` |
 | Version | XFS 15, minor version 2 (`DATA_VERSION = 2`, passed to `deserializeBinary`); `u16` at 0x6 is 2 in 64 of 64 sampled files |
-| DTI id | `0x66b45610` |
+| [DTI](../../glossary.md#dti) id | `0x66b45610` |
 | Base chain | `rAIFSM : cResource : MtObject` |
 | Category | [AI and FSM](index.md) |
 | Header | `recompilation/src/XFramework/rAIFSM.h` |
@@ -23,10 +23,10 @@ A finite-state machine: clusters of nodes, the links between them and the proces
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit XFS, `xfs::to_ps4`) |
 | Files | 1,826 loose; 1,826 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1,826 of 1,826 |
 | Save | own 0; derived 1,826 of 1,826 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

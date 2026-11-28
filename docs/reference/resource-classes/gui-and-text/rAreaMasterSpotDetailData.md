@@ -4,7 +4,7 @@ status: reconstructed
 
 # rAreaMasterSpotDetailData
 
-What each Area Master spot holds: per spot id, the items found there (whether featured, whether pawns cannot take them) and the enemies (group, named id, level, rank) *(inferred from the members and the file names `am_spot_detail_NN`)*.
+What each Area Master spot holds: per spot id, the items found there (whether featured, whether pawns cannot take them) and the enemies (group, named id, level, rank) *([inferred](../../glossary.md#inferred) from the members and the file names `am_spot_detail_NN`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ What each Area Master spot holds: per spot id, the items found there (whether fe
 | --- | --- |
 | Extension | `.amsd` |
 | Version | 4: `u32` at 0x0, compared with `getDataVersion()` by `rTbl2<T>::loadRoot`; 4 in 17 of 17 files |
-| DTI id | `0x24edcc30` |
+| [DTI](../../glossary.md#dti) id | `0x24edcc30` |
 | Base chain | `rAreaMasterSpotDetailData : rTbl2<cAreaMasterSpotDetailData> : rTbl2Base : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rAreaMasterSpotData.h` |
@@ -23,10 +23,10 @@ What each Area Master spot holds: per spot id, the items found there (whether fe
 | --- | --- |
 | In scope | yes: no whole-root line in `format-census.txt` |
 | Files | 17 loose; 17 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line (`loadData`, `rTbl2<T>::load`, `rTbl2<T>::loadCore`; `loadRoot` inlined); save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line (`loadData`, `rTbl2<T>::load`, `rTbl2<T>::loadCore`; `loadRoot` inlined); save: absent |
 | Load | 17 of 17 |
 | Save | own 0; derived 17 of 17 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

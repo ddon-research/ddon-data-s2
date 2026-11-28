@@ -4,7 +4,7 @@ status: partial
 
 # rAIPathConsecutive
 
-A stage's grid of path cells for AI movement: a region divided into X by Z cells, with per-cell connection counts *(inferred from the members' names)*. It is not one of the census's 291 roots; [rStageInfo](../stage-and-map/rStageInfo.md) points to it.
+A stage's grid of path cells for AI movement: a region divided into X by Z cells, with per-cell connection counts *([inferred](../../glossary.md#inferred) from the members' names)*. It is not one of the census's 291 roots; [rStageInfo](../stage-and-map/rStageInfo.md) points to it.
 
 ## At a glance
 

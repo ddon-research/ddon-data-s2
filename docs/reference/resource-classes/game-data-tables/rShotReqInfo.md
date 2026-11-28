@@ -12,7 +12,7 @@ Where an enemy fires its shots from: each record picks a shot by group and index
 | --- | --- |
 | Extension | `.sri` |
 | Version | `u32` at 0x0 = 9 (`getDataVersion()`; `cShotReqInfo::DATA_VERSION` is a `u16` 9) |
-| DTI id | `0x26c9e638` |
+| [DTI](../../glossary.md#dti) id | `0x26c9e638` |
 | Base chain | `rShotReqInfo : rTbl2<cShotReqInfo> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rShotReqInfo.h` |
@@ -23,10 +23,10 @@ Where an enemy fires its shots from: each record picks a shot by group and index
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 138 loose files; 138 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line, every load body proven; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line, every load body proven; save: absent |
 | Load | 138 of 138 files (all-roots run t649) |
 | Save | own 0; derived 138 of 138 round trips |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

@@ -4,7 +4,7 @@ status: reconstructed
 
 # rJumpParamTbl
 
-The player's jump parameters: each record gives the vertical and forward speed, gravity, forward damping and an added ground speed, and whether it is an awakened jump with its extra height. One common table and one per job (`commonjmpparam.jmp`, `job04jmpparam.jmp`) *(inferred from the member and file names)*.
+The player's jump parameters: each record gives the vertical and forward speed, gravity, forward damping and an added ground speed, and whether it is an awakened jump with its extra height. One common table and one per job (`commonjmpparam.jmp`, `job04jmpparam.jmp`) *([inferred](../../glossary.md#inferred) from the member and file names)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The player's jump parameters: each record gives the vertical and forward speed, 
 | --- | --- |
 | Extension | `.jmp` |
 | Version | `u32` at 0x0 = 3 (`getDataVersion()`, `cJumpParam::DATA_VERSION`) |
-| DTI id | `0x00d156c3` |
+| [DTI](../../glossary.md#dti) id | `0x00d156c3` |
 | Base chain | `rJumpParamTbl : rTbl2<cJumpParam> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rJumpParamTbl.h` |
@@ -23,10 +23,10 @@ The player's jump parameters: each record gives the vertical and forward speed, 
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 14 loose files; 14 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 14 of 14 files (all-roots run t649; golden t661 the same) |
 | Save | own 0; derived 14 of 14 round trips |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

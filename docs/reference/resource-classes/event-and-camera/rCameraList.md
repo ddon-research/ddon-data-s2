@@ -4,7 +4,7 @@ status: reconstructed
 
 # rCameraList
 
-The camera cuts of one cut scene: per camera, the motion curves of its position, target, rotation and field of view *(inferred from the members `mot_pos`, `mot_target`, `mot_quat`, `mot_fov` and from the files' folder `event/.../list/camera`)*.
+The camera cuts of one cut scene: per camera, the motion curves of its position, target, rotation and field of view *([inferred](../../glossary.md#inferred) from the members `mot_pos`, `mot_target`, `mot_quat`, `mot_fov` and from the files' folder `event/.../list/camera`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The camera cuts of one cut scene: per camera, the motion curves of its position,
 | --- | --- |
 | Extension | `.lcm` |
 | Version | `DATA_VERSION` 5 (`u16` at 0x4, after the magic `LCM\0`) |
-| DTI id | `0x39c52040` |
+| [DTI](../../glossary.md#dti) id | `0x39c52040` |
 | Base chain | `rCameraList : cResource : MtObject` |
 | Category | [Event and camera](index.md) |
 | Header | `recompilation/src/XFramework/rCameraList.h` |
@@ -23,14 +23,14 @@ The camera cuts of one cut scene: per camera, the motion curves of its position,
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit record tables, `pc32`) |
 | Files | 37 loose files; 37 archive entries, each with a loose twin |
-| Load and save code | load: out of line; save: out of line, returns false |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line, returns false |
 | Load | 37 of 37 files |
 | Save | own 0, derived 37 of 37 (a written derived save) |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-`rCameraList::load` (0x11c2240, a recorded body) reads the whole stream into one block and fixes it up in place:
+`rCameraList::load` (0x11c2240, a [recorded body](../../glossary.md#body)) reads the whole stream into one block and fixes it up in place:
 
 1. It allocates `getLength()` bytes into `mpHdr` (a `CAMERA_LIST_HDR`) and reads the file into it.
 2. `magic` must be 0x4d434c (`LCM\0`) and `version` must equal `DATA_VERSION`.

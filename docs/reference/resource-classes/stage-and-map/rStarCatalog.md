@@ -4,7 +4,7 @@ status: reconstructed
 
 # rStarCatalog
 
-The star field of the sky: a list of stars, each with a right ascension, a declination, a temperature and an intensity *(inferred from the members of `rStarCatalog::StarData`)*. Every copy in the client is the same 145,772-byte `ddstar.stc`.
+The star field of the sky: a list of stars, each with a right ascension, a declination, a temperature and an intensity *([inferred](../../glossary.md#inferred) from the members of `rStarCatalog::StarData`)*. Every copy in the client is the same 145,772-byte `ddstar.stc`.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The star field of the sky: a list of stars, each with a right ascension, a decli
 | --- | --- |
 | Extension | `.stc` |
 | Version | 0 (`u32` at 0x4, after the magic `STAR`) |
-| DTI id | `0x3e356f93` |
+| [DTI](../../glossary.md#dti) id | `0x3e356f93` |
 | Base chain | `rStarCatalog : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/XFramework/rSky.h` |
@@ -23,14 +23,14 @@ The star field of the sky: a list of stars, each with a right ascension, a decli
 | --- | --- |
 | In scope | yes: no layout difference recorded |
 | Files | 64 loose files; 64 archive entries |
-| Load and save code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 64 of 64 files |
 | Save | 64 of 64 round-trip through its own save |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-`rStarCatalog::load` (0x11e0fd0, a recorded body) reads a 12-byte `Header` in one block: `mMagic` (0x52415453, `STAR`), `mVersion` (0) and `mStarNum`. It then allocates `mStarNum` records of 16 bytes and reads them in one block into `mpStarCatalog`. Each `StarData` holds four `f32`: `mRightAscension`, `mDeclination`, `mTemperature`, `mIntensity`.
+`rStarCatalog::load` (0x11e0fd0, a [recorded body](../../glossary.md#body)) reads a 12-byte `Header` in one block: `mMagic` (0x52415453, `STAR`), `mVersion` (0) and `mStarNum`. It then allocates `mStarNum` records of 16 bytes and reads them in one block into `mpStarCatalog`. Each `StarData` holds four `f32`: `mRightAscension`, `mDeclination`, `mTemperature`, `mIntensity`.
 
 `rStarCatalog::save` (0x11e10d0, an approximate body) writes the header and the records the same way.
 

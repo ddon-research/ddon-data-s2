@@ -4,7 +4,7 @@ status: partial
 
 # rPriorityThink
 
-The pawns' priority thinking: coded rules, each a list of commands (add targets, test conditions, return an action) with a priority and the orders that disable it *(inferred from the class and command names)*. It is out of the census's scope because its one PC file names a class the PS4 build does not have.
+The pawns' priority thinking: coded rules, each a list of commands (add targets, test conditions, return an action) with a priority and the orders that disable it *([inferred](../../glossary.md#inferred) from the class and command names)*. It is out of the census's scope because its one PC file names a class the PS4 build does not have.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The pawns' priority thinking: coded rules, each a list of commands (add targets,
 | --- | --- |
 | Extension | `.ptk` |
 | Version | 47: `u32` at 0x0, compared with `getDataVersion()` by `rTbl2<T>::loadRoot`; 47 in the one file |
-| DTI id | `0x1f296ec9` |
+| [DTI](../../glossary.md#dti) id | `0x1f296ec9` |
 | Base chain | `rPriorityThink : rTbl2<cPrioThkCode> : rTbl2Base : cResource : MtObject` |
 | Category | [AI and FSM](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rPriorityThink.h` |
@@ -26,7 +26,7 @@ The pawns' priority thinking: coded rules, each a list of commands (add targets,
 | --- | --- |
 | In scope | no: a whole-root line in `format-census.txt` (differs: a class the PS4 build lacks) |
 | Files | 1 loose; 1 archive entry, with a loose twin |
-| Load and save code | load: out-of-line (`loadCore`, `loadData`, `rTbl2<T>::load`; `loadRoot` inlined); save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line (`loadCore`, `loadData`, `rTbl2<T>::load`; `loadRoot` inlined); save: absent |
 | Load | 0 of 1 |
 | Save | own 0; derived 0 of 1 |
 | Status | out of scope; would be partial: load 0 of 1, round trip 0 of 1 |

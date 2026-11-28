@@ -4,7 +4,7 @@ status: reconstructed
 
 # rAIPawnAutoMotionTbl
 
-The motions a pawn plays on its own while talking or idle: each row a motion type and group, a selection and wait rule, a start-frame window and the situations it is allowed in *(inferred from the members and the file name `talk_m`)*.
+The motions a pawn plays on its own while talking or idle: each row a motion type and group, a selection and wait rule, a start-frame window and the situations it is allowed in *([inferred](../../glossary.md#inferred) from the members and the file name `talk_m`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The motions a pawn plays on its own while talking or idle: each row a motion typ
 | --- | --- |
 | Extension | `.pam` |
 | Version | none checked by the load; client build 02020005 (the load reads two `u32` words, named `magic` and `version` in DWARF, without comparing them) |
-| DTI id | `0x31a95c86` |
+| [DTI](../../glossary.md#dti) id | `0x31a95c86` |
 | Base chain | `rAIPawnAutoMotionTbl : cResource : MtObject` |
 | Category | [AI and FSM](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rAIPawnAutoWordTbl.h` |
@@ -23,10 +23,10 @@ The motions a pawn plays on its own while talking or idle: each row a motion typ
 | --- | --- |
 | In scope | yes: no whole-root line in `format-census.txt` |
 | Files | 1 loose; 1 archive entry, with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1 of 1 |
 | Save | own 0; derived 1 of 1 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

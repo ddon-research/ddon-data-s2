@@ -4,7 +4,7 @@ status: reconstructed
 
 # rTutorialDialogMessage
 
-One tutorial guide's dialog: the message indexes of its title and category, and its pages, each two words; one file per guide (`tutorial_guide_NNN`) *(inferred from the members and the file names)*.
+One tutorial guide's dialog: the message indexes of its title and category, and its pages, each two words; one file per guide (`tutorial_guide_NNN`) *([inferred](../../glossary.md#inferred) from the members and the file names)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ One tutorial guide's dialog: the message indexes of its title and category, and 
 | --- | --- |
 | Extension | `.tdm` |
 | Version | 2: `u32` at 0x4 after the magic `TDM\0` (0x4d4454); 2 in 64 of 64 sampled files |
-| DTI id | `0x7d8f00bd` |
+| [DTI](../../glossary.md#dti) id | `0x7d8f00bd` |
 | Base chain | `rTutorialDialogMessage : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rTutorialDialogMessage.h` |
@@ -23,10 +23,10 @@ One tutorial guide's dialog: the message indexes of its title and category, and 
 | --- | --- |
 | In scope | yes: no whole-root line in `format-census.txt` |
 | Files | 174 loose; 174 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: out-of-line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 174 of 174 |
 | Save | own 174 of 174 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

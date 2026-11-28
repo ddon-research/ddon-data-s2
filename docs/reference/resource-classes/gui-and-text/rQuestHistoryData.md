@@ -4,7 +4,7 @@ status: reconstructed
 
 # rQuestHistoryData
 
-The quest history list: per quest its id, the image shown and its sort order *(inferred from the members and the file name `quest_history_001`)*.
+The quest history list: per quest its id, the image shown and its sort order *([inferred](../../glossary.md#inferred) from the members and the file name `quest_history_001`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The quest history list: per quest its id, the image shown and its sort order *(i
 | --- | --- |
 | Extension | `.qhd` |
 | Version | 1: `u32` at 0x0, compared with `getDataVersion()` by `rTbl2<T>::loadRoot`; 1 in the one file |
-| DTI id | `0x3e6000f2` |
+| [DTI](../../glossary.md#dti) id | `0x3e6000f2` |
 | Base chain | `rQuestHistoryData : rTbl2<cQuestHistoryData> : rTbl2Base : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rQuestHistoryData.h` |
@@ -23,10 +23,10 @@ The quest history list: per quest its id, the image shown and its sort order *(i
 | --- | --- |
 | In scope | yes: no whole-root line in `format-census.txt` |
 | Files | 1 loose; 1 archive entry, with a loose twin |
-| Load and save code | load: out-of-line (`loadData`, `rTbl2<T>::load`, `rTbl2<T>::loadCore`; `loadRoot` inlined); save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line (`loadData`, `rTbl2<T>::load`, `rTbl2<T>::loadCore`; `loadRoot` inlined); save: absent |
 | Load | 1 of 1 |
 | Save | own 0; derived 1 of 1 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

@@ -12,7 +12,7 @@ How a partner reacts in the player's room: each record gives whether an action i
 | --- | --- |
 | Extension | `.ppr` |
 | Version | `u32` at 0x0 = 4 (`getDataVersion()`, `cPartnerReactParam::DATA_VERSION`) |
-| DTI id | `0x0875d1c5` |
+| [DTI](../../glossary.md#dti) id | `0x0875d1c5` |
 | Base chain | `rPartnerReactParam : rTbl2<cPartnerReactParam> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rPartnerReactParam.h` |
@@ -23,10 +23,10 @@ How a partner reacts in the player's room: each record gives whether an action i
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1 of 1 files (all-roots run t649) |
 | Save | own 0; derived 1 of 1 round trips |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

@@ -4,7 +4,7 @@ status: reconstructed
 
 # rSoundAttributeSe
 
-The base table of ground-material sound effects, as an XFS object database *(inferred from the class name, the file name `mt_atribase.aser` and its folder `sound/se/mt`; the objects' contents are in the XFS data, not traced here)*.
+The base table of ground-material sound effects, as an XFS object database *([inferred](../../glossary.md#inferred) from the class name, the file name `mt_atribase.aser` and its folder `sound/se/mt`; the objects' contents are in the XFS data, not traced here)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The base table of ground-material sound effects, as an XFS object database *(inf
 | --- | --- |
 | Extension | `.aser` |
 | Version | 3, the XFS minor version (`u16` at 0x6); the load passes 3 as a literal |
-| DTI id | `0x07437cce` |
+| [DTI](../../glossary.md#dti) id | `0x07437cce` |
 | Base chain | `rSoundAttributeSe : cResource : MtObject` |
 | Category | [Sound](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rSoundAttributeSe.h` |
@@ -23,10 +23,10 @@ The base table of ground-material sound effects, as an XFS object database *(inf
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit XFS, `xfs::to_ps4`) |
 | Files | 2 loose files; 2 archive entries |
-| Load and save code | load: out of line; save: out of line, returns true without writing |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line, returns true without writing |
 | Load | 2 of 2 files |
 | Save | own 0, derived 2 of 2 (a written derived save) |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

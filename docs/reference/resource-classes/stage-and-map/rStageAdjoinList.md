@@ -4,7 +4,7 @@ status: reconstructed
 
 # rStageAdjoinList
 
-A stage's exits: for each exit, the stage it leads to, the next stage on the way, the exit's position indices and a priority, plus the jump positions with their quests *(inferred from the members of `cAdjoinInfo` and `cJumpPosition`)*. One file per stage, in `marker/st*_marker`.
+A stage's exits: for each exit, the stage it leads to, the next stage on the way, the exit's position indices and a priority, plus the jump positions with their quests *([inferred](../../glossary.md#inferred) from the members of `cAdjoinInfo` and `cJumpPosition`)*. One file per stage, in `marker/st*_marker`.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ A stage's exits: for each exit, the stage it leads to, the next stage on the way
 | --- | --- |
 | Extension | `.sal` |
 | Version | 4 (`u32` at 0x4, after the magic `SAL\0`) |
-| DTI id | `0x09ec0f2e` |
+| [DTI](../../glossary.md#dti) id | `0x09ec0f2e` |
 | Base chain | `rStageAdjoinList : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rStageAdjoinList.h` |
@@ -23,10 +23,10 @@ A stage's exits: for each exit, the stage it leads to, the next stage on the way
 | --- | --- |
 | In scope | yes: only some files differ, and the host translates them |
 | Files | 297 loose files; 297 archive entries |
-| Load and save code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 297 of 297 files |
 | Save | 297 of 297 round-trip through its own save |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
@@ -38,7 +38,7 @@ A stage's exits: for each exit, the stage it leads to, the next stage on the way
 4. `mAdjoinInfo` through `nDDOIO::readMtArray`: per `cAdjoinInfo`, an index list (`mIndex`, `u16` each), `mDestinationStageNo`, `mNextStageNo` (`u16`) and `mPriority` (`u8`).
 5. `mJumpPosition`: a count, then per `cJumpPosition` a position (three floats) and `mQuestId` (`u32`).
 
-`rStageAdjoinList::save` (0x6f1620, a recorded body) writes the same, with version 4.
+`rStageAdjoinList::save` (0x6f1620, a [recorded body](../../glossary.md#body)) writes the same, with version 4.
 
 ## Sample values
 

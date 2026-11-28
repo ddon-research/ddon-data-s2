@@ -12,7 +12,7 @@ Stat sheets keyed by id: each record gives an HP rate, experience, physical and 
 | --- | --- |
 | Extension | `.ndp` |
 | Version | `u32` at 0x0 = 5 (`getDataVersion()`, `cNamedParam::DATA_VERSION`) |
-| DTI id | `0x5b413821` |
+| [DTI](../../glossary.md#dti) id | `0x5b413821` |
 | Base chain | `rNamedParam : rTbl2<cNamedParam> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rNamedParam.h` |
@@ -23,10 +23,10 @@ Stat sheets keyed by id: each record gives an HP rate, experience, physical and 
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1 of 1 files (all-roots run t649) |
 | Save | own 0; derived 1 of 1 round trips |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

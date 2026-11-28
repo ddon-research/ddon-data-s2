@@ -4,7 +4,7 @@ status: reconstructed
 
 # rWeatherFogInfo
 
-A fog curve over the day: per entry a time, the fog's start and end distances, an exponential density and a colour *(inferred from the members of `cWeatherFogInfo`)*. A weather parameter set ([rWeatherParamInfoTbl](rWeatherParamInfoTbl.md)) names one per weather.
+A fog curve over the day: per entry a time, the fog's start and end distances, an exponential density and a colour *([inferred](../../glossary.md#inferred) from the members of `cWeatherFogInfo`)*. A weather parameter set ([rWeatherParamInfoTbl](rWeatherParamInfoTbl.md)) names one per weather.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ A fog curve over the day: per entry a time, the fog's start and end distances, a
 | --- | --- |
 | Extension | `.wtf` |
 | Version | 3 (`u32` at 0x0, compared by `rTbl2<T>::loadRoot` with `getDataVersion()`) |
-| DTI id | `0x2fc59f45` |
+| [DTI](../../glossary.md#dti) id | `0x2fc59f45` |
 | Base chain | `rWeatherFogInfo : rTbl2<cWeatherFogInfo> : rTbl2Base : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rWeatherInfo.h` |
@@ -23,10 +23,10 @@ A fog curve over the day: per entry a time, the fog's start and end distances, a
 | --- | --- |
 | In scope | yes: no layout difference recorded |
 | Files | 182 loose files; 182 archive entries |
-| Load and save code | load: out of line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent |
 | Load | 182 of 182 files |
 | Save | 182 of 182 round-trip through a derived save |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

@@ -4,7 +4,7 @@ status: reconstructed
 
 # rCharacterEditModelPalette
 
-The character editor's model palettes: for each choice (beards, hair, and so on, for players and NPCs), the model to load, its id and a random-pick weight *(inferred from the members and the file names)*.
+The character editor's model palettes: for each choice (beards, hair, and so on, for players and NPCs), the model to load, its id and a random-pick weight *([inferred](../../glossary.md#inferred) from the members and the file names)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The character editor's model palettes: for each choice (beards, hair, and so on,
 | --- | --- |
 | Extension | `.edt_mod_pal` |
 | Version | `u32` at 0x0 = 34 (`getDataVersion()`, `cCharacterEditModelPalette::DATA_VERSION`) |
-| DTI id | `0x52637ee3` |
+| [DTI](../../glossary.md#dti) id | `0x52637ee3` |
 | Base chain | `rCharacterEditModelPalette : rTbl2<cCharacterEditModelPalette> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rCharacterEditModelPalette.h` |
@@ -23,10 +23,10 @@ The character editor's model palettes: for each choice (beards, hair, and so on,
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 6 loose files; 6 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 6 of 6 files (all-roots run t649) |
 | Save | own 0; derived 6 of 6 round trips |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

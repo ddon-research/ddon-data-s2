@@ -4,7 +4,7 @@ status: reconstructed
 
 # rCatchInfoParam
 
-How a character catches or grabs: the catch type, the catch-action table to use, whether the hold is fixed to a joint, a loop timer and the lever-mash points needed to break free, one file per enemy or player model under `obj/catchparam` *(inferred from the member names)*.
+How a character catches or grabs: the catch type, the catch-action table to use, whether the hold is fixed to a joint, a loop timer and the lever-mash points needed to break free, one file per enemy or player model under `obj/catchparam` *([inferred](../../glossary.md#inferred) from the member names)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ How a character catches or grabs: the catch type, the catch-action table to use,
 | --- | --- |
 | Extension | `.cip` |
 | Version | `u32` at 0x0 = 18 (`getDataVersion()`, `cCatchInfoParam::DATA_VERSION`) |
-| DTI id | `0x418c2ff7` |
+| [DTI](../../glossary.md#dti) id | `0x418c2ff7` |
 | Base chain | `rCatchInfoParam : rTbl2<cCatchInfoParam> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rCatchInfoParam.h` |
@@ -23,10 +23,10 @@ How a character catches or grabs: the catch type, the catch-action table to use,
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 80 loose files; 80 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 80 of 80 files (all-roots run t649) |
 | Save | own 0; derived 80 of 80 round trips |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

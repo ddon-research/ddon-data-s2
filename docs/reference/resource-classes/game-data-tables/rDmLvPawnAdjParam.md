@@ -4,7 +4,7 @@ status: reconstructed
 
 # rDmLvPawnAdjParam
 
-The damage formula's level adjustment for pawns: per level key, a base rate and a weapon rate *(inferred from the member names)*.
+The damage formula's level adjustment for pawns: per level key, a base rate and a weapon rate *([inferred](../../glossary.md#inferred) from the member names)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The damage formula's level adjustment for pawns: per level key, a base rate and 
 | --- | --- |
 | Extension | `.cdl_pawn` |
 | Version | `u32` at 0x0 = 2 (`getDataVersion()`, `cDmLvPawnAdjParam::DATA_VERSION`) |
-| DTI id | `0x0e17edeb` |
+| [DTI](../../glossary.md#dti) id | `0x0e17edeb` |
 | Base chain | `rDmLvPawnAdjParam : rTbl2<cDmLvPawnAdjParam> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rCalcDamage.h` |
@@ -23,10 +23,10 @@ The damage formula's level adjustment for pawns: per level key, a base rate and 
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 1 loose file; 1 archive entry with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1 of 1 file (all-roots run t649) |
 | Save | own 0; derived 1 of 1 round trip |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

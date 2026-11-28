@@ -4,7 +4,7 @@ status: reconstructed
 
 # rCameraParamList
 
-A list of camera parameter sets for an enemy, an event or a stage, each set a `cCamExParam` object, with the camera list it plays *(inferred from the members `mParamList`, `mCameraListPath` and from the files' folders `camera/cam` and `event/.../fsm`)*.
+A list of camera parameter sets for an enemy, an event or a stage, each set a `cCamExParam` object, with the camera list it plays *([inferred](../../glossary.md#inferred) from the members `mParamList`, `mCameraListPath` and from the files' folders `camera/cam` and `event/.../fsm`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ A list of camera parameter sets for an enemy, an event or a stage, each set a `c
 | --- | --- |
 | Extension | `.cpl` |
 | Version | `DATA_VERSION` 6, the XFS minor version (`u16` at 0x6) |
-| DTI id | `0x12c3bfa7` |
+| [DTI](../../glossary.md#dti) id | `0x12c3bfa7` |
 | Base chain | `rCameraParamList : cResource : MtObject` |
 | Category | [Event and camera](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rCameraParamList.h` |
@@ -23,14 +23,14 @@ A list of camera parameter sets for an enemy, an event or a stage, each set a `c
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit XFS, `xfs::to_ps4`) |
 | Files | 326 loose files; 326 archive entries, each with a loose twin |
-| Load and save code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 326 of 326 files |
 | Save | own 32, derived 326 of 326 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-`rCameraParamList::load` (0x64e660, a recorded body):
+`rCameraParamList::load` (0x64e660, a [recorded body](../../glossary.md#body)):
 
 1. An `MtSerializer` (64 KiB work buffer) deserializes the [XFS](../../formats/xfs.md) database into `this` with `DATA_VERSION` and `MODE_STATE`; a null result fails the load.
 2. It releases any previous `mprCameraList` and creates the [rCameraList](rCameraList.md) named by `mCameraListPath` through `sArchiveManager::createRes` (`ARC_LOAD_MODE_ONCE`).

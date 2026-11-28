@@ -4,7 +4,7 @@ status: reconstructed
 
 # rTexDetailEdit
 
-Per-texture detail settings: a list of texture paths, each with a form, a type and whether it ignores the detail limit *(inferred from the members `mPath`, `mForm`, `mType`, `mIgnoreLimit`)*. The scene's texture detail feeds the mip bias of [rTexture](rTexture.md) (`sScene::getTextureDetail`). One file, `base/etc/ddo_texture_detail.tde`.
+Per-texture detail settings: a list of texture paths, each with a form, a type and whether it ignores the detail limit *([inferred](../../glossary.md#inferred) from the members `mPath`, `mForm`, `mType`, `mIgnoreLimit`)*. The scene's texture detail feeds the mip bias of [rTexture](rTexture.md) (`sScene::getTextureDetail`). One file, `base/etc/ddo_texture_detail.tde`.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ Per-texture detail settings: a list of texture paths, each with a form, a type a
 | --- | --- |
 | Extension | `.tde` |
 | Version | `DATA_VERSION` 6, as the [XFS](../../formats/xfs.md) minor version (`u16` at 0x6); the PC file is XFS 15.6 |
-| DTI id | `0x6f62d575` |
+| [DTI](../../glossary.md#dti) id | `0x6f62d575` |
 | Base chain | `rTexDetailEdit : cResource : MtObject` |
 | Category | [Texture and material](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rTexDetailEdit.h` |
@@ -23,10 +23,10 @@ Per-texture detail settings: a list of texture paths, each with a form, a type a
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit XFS, `xfs::to_ps4`) |
 | Files | 1 loose file; 1 archive entry |
-| Load and save code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 1 of 1 file, after translation |
 | Save | 1 of 1 round-trips through its own save |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

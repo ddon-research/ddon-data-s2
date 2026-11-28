@@ -3,7 +3,7 @@
 These pages describe the Dragon's Dogma Online client itself: how the PS4 build 02020005 is put together, which framework owns which concern, how a frame runs, and how the client loads its resource files. They are for reverse engineers and C++ programmers who want to read or reuse the reconstructed client. Start with [About these docs](about.md) for the conventions, then the [architecture overview](explanation/architecture/index.md).
 
 !!! warning "Partial"
-    The reconstruction is not complete. Its bundle of 2026-11-28 covers the type closure of the 291 resource classes, not the whole executable, and gives a body to 54,974 of its 72,468 method definitions (76%); 16,941 methods with code are stubs. Each page says what its subsystem has and lacks.
+    The reconstruction is not complete. The reconstruction these pages describe, of 2026-11-28, covers the type closure of the 291 resource classes, not the whole executable, and gives a body to 54,974 of its 72,468 method definitions (76%); 16,941 methods with code are stubs. Each page says what its subsystem has and lacks.
 
 ## Three homes
 

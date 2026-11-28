@@ -4,7 +4,7 @@ status: reconstructed
 
 # rVfxLightInfluence
 
-The one table of how much the scene's light influences visual effects: per entry a light intensity, custom values and two environment values *(inferred from the record fields `mLightIntensity`, `mCustom1` to `mCustom6`, `mEnv1`, `mEnv2` and the file name `vfxlightinf`)*.
+The one table of how much the scene's light influences visual effects: per entry a light intensity, custom values and two environment values *([inferred](../../glossary.md#inferred) from the record fields `mLightIntensity`, `mCustom1` to `mCustom6`, `mEnv1`, `mEnv2` and the file name `vfxlightinf`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The one table of how much the scene's light influences visual effects: per entry
 | --- | --- |
 | Extension | `.eli` |
 | Version | 3 (`u32` at 0x0, the rTbl2 version; `getDataVersion` returns 3) |
-| DTI id | `0x1da085fe` |
+| [DTI](../../glossary.md#dti) id | `0x1da085fe` |
 | Base chain | `rVfxLightInfluence : rTbl2Base : cResource : MtObject` |
 | Category | [Effect](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/sEffectExt.h` (declared beside `sEffectExt`) |
@@ -23,10 +23,10 @@ The one table of how much the scene's light influences visual effects: per entry
 | --- | --- |
 | In scope | yes: no layout difference recorded |
 | Files | 1 loose file; 1 archive entry |
-| Load and save code | load: out of line; save: absent (only `cResource::save`) |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent (only `cResource::save`) |
 | Load | 1 of 1 files |
 | Save | derived 1 of 1 (an inverted derived save) |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

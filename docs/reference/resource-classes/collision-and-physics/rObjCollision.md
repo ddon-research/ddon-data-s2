@@ -4,7 +4,7 @@ status: reconstructed
 
 # rObjCollision
 
-The hit collision of a character or object: three tables in one file, the collision index ([rCollIndex](rCollIndex.md)), the collision nodes ([rCollNode](rCollNode.md)) and the attack parameters *(inferred from the members `mpCollIndex`, `mpCollNode`, `mpAttackParam`)*.
+The hit collision of a character or object: three tables in one file, the collision index ([rCollIndex](rCollIndex.md)), the collision nodes ([rCollNode](rCollNode.md)) and the attack parameters *([inferred](../../glossary.md#inferred) from the members `mpCollIndex`, `mpCollNode`, `mpAttackParam`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The hit collision of a character or object: three tables in one file, the collis
 | --- | --- |
 | Extension | `.col` |
 | Version | `DATA_VERSION` 110 (`u16` at 0x4, after the magic `mMagic`, 0x4C4F43, `COL\0`) |
-| DTI id | `0x199c56c0` |
+| [DTI](../../glossary.md#dti) id | `0x199c56c0` |
 | Base chain | `rObjCollision : cResource : MtObject` |
 | Category | [Collision and physics](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rObjCollision.h` |
@@ -23,14 +23,14 @@ The hit collision of a character or object: three tables in one file, the collis
 | --- | --- |
 | In scope | yes: no layout difference recorded |
 | Files | 1,383 loose files; 1,383 archive entries |
-| Load and save code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 1,383 of 1,383 files |
 | Save | 1,383 of 1,383 round-trip through a derived save |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-`rObjCollision::load` (0x6b0f20, a recorded body) releases any old tables, creates a new [rCollIndex](../collision-and-physics/rCollIndex.md), [rCollNode](../collision-and-physics/rCollNode.md) and [rAttackParam](../game-data-tables/rAttackParam.md), and reads:
+`rObjCollision::load` (0x6b0f20, a [recorded body](../../glossary.md#body)) releases any old tables, creates a new [rCollIndex](../collision-and-physics/rCollIndex.md), [rCollNode](../collision-and-physics/rCollNode.md) and [rAttackParam](../game-data-tables/rAttackParam.md), and reads:
 
 1. `u32` magic, `u16` version and a `u16` that is not used.
 2. When magic and version match: `mpCollIndex->loadRoot`, `mpCollNode->loadRoot`, then `mpAttackParam->loadRoot`, one [rTbl2](../game-data-tables/index.md) table after another in the same stream.

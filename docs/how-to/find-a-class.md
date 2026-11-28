@@ -10,7 +10,7 @@ Find where a client class is declared, what it derives from, and whether its met
 
     The file is named for the class and sits in its original tree: `recompilation/src/DD_ONLINE/prog/rTbl2.h` here ([Source tree](../reference/source-tree.md)). A nested class is declared inside its outer class: search for `class MtSerializer\b` to find `MtSerializer::HEADER`.
 
-2. **Read its base and layout.** The head line gives the bases (`class rTbl2Base : public cResource`). Each member carries its offset as a comment (`// offset: 0x70`) and each virtual its slot (`// vtable slot 11`); both come from DWARF.
+2. **Read its base and layout.** The head line gives the bases (`class rTbl2Base : public cResource`). Each member carries its offset as a comment (`// offset: 0x70`) and each virtual its [vtable slot](../reference/glossary.md#vtable-slot) (`// vtable slot 11`); both come from DWARF.
 
 3. **Find a method's body.** Search the `.cpp` beside the header for the qualified name:
 

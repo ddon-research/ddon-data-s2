@@ -12,7 +12,7 @@ Human ("Hm") character stats for the prologue: per job and level, physical and m
 | --- | --- |
 | Extension | `.phs` |
 | Version | `u32` at 0x0 = 0 (`getDataVersion()`, `cPrologueHmStatus::DATA_VERSION`) |
-| DTI id | `0x56d164d4` |
+| [DTI](../../glossary.md#dti) id | `0x56d164d4` |
 | Base chain | `rPrologueHmStatus : rTbl2<cPrologueHmStatus> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rPrologueHmStatus.h` |
@@ -23,14 +23,14 @@ Human ("Hm") character stats for the prologue: per job and level, physical and m
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1 of 1 files (all-roots run t649; golden t661 the same) |
 | Save | own 0; derived 1 of 1 round trips |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cPrologueHmStatus>::load` (0x1aa2a90), the default `loadCore` (0x1aa2ba0), then `rPrologueHmStatus::loadData` (0x6b6170, a recorded body) per record, which reads each field with `nDDOIO::readData` at its DWARF width, 21 bytes on disk with no padding (`prologue_status.phs`: 4 records, 92 bytes). The skills are read as id and level pairs, not in member order:
+The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cPrologueHmStatus>::load` (0x1aa2a90), the default `loadCore` (0x1aa2ba0), then `rPrologueHmStatus::loadData` (0x6b6170, a [recorded body](../../glossary.md#body)) per record, which reads each field with `nDDOIO::readData` at its DWARF width, 21 bytes on disk with no padding (`prologue_status.phs`: 4 records, 92 bytes). The skills are read as id and level pairs, not in member order:
 
 | Order | Field | Type | Offset in `cPrologueHmStatus` |
 | --- | --- | --- | --- |

@@ -4,7 +4,7 @@ status: reconstructed
 
 # rCharacterEditTexturePalette
 
-The character editor's texture palettes (eyebrows, scars, and so on, for players and NPCs): each entry names the texture to apply, its id and a random-pick weight *(inferred from the members and the file names)*.
+The character editor's texture palettes (eyebrows, scars, and so on, for players and NPCs): each entry names the texture to apply, its id and a random-pick weight *([inferred](../../glossary.md#inferred) from the members and the file names)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The character editor's texture palettes (eyebrows, scars, and so on, for players
 | --- | --- |
 | Extension | `.edt_tex_pal` |
 | Version | `u32` at 0x0 = 34 (`getDataVersion()`, `cCharacterEditTexturePalette::DATA_VERSION`) |
-| DTI id | `0x02c13f1d` |
+| [DTI](../../glossary.md#dti) id | `0x02c13f1d` |
 | Base chain | `rCharacterEditTexturePalette : rTbl2<cCharacterEditTexturePalette> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rCharacterEditTexturePalette.h` |
@@ -23,10 +23,10 @@ The character editor's texture palettes (eyebrows, scars, and so on, for players
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 7 loose files; 7 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 7 of 7 files (all-roots run t649) |
 | Save | own 0; derived 7 of 7 round trips |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

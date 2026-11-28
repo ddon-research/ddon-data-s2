@@ -1,0 +1,68 @@
+---
+status: reconstructed
+---
+
+# rCatchInfoParam
+
+How a character catches or grabs: the catch type, the catch-action table to use, whether the hold is fixed to a joint, a loop timer and the lever-mash points needed to break free, one file per enemy or player model under `obj/catchparam` *(inferred from the member names)*.
+
+## At a glance
+
+| | |
+| --- | --- |
+| Extension | `.cip` |
+| Version | `u32` at 0x0 = 18 (`getDataVersion()`, `cCatchInfoParam::DATA_VERSION`) |
+| DTI id | `0x418c2ff7` |
+| Base chain | `rCatchInfoParam : rTbl2<cCatchInfoParam> : rTbl2Base : cResource : MtObject` |
+| Category | [Game data tables](index.md) |
+| Header | `recompilation/src/DD_ONLINE/prog/rCatchInfoParam.h` |
+
+## Status
+
+| | |
+| --- | --- |
+| In scope | yes: no whole-root line in the format census |
+| Files | 80 loose files; 80 archive entries, each with a loose twin |
+| Load and save code | load: out-of-line; save: absent |
+| Load | 80 of 80 files (all-roots run t649) |
+| Save | own 0; derived 80 of 80 round trips |
+| Status | whole |
+
+## Inner workings
+
+The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cCatchInfoParam>::load` (0x1a7afc0), the default `loadCore` (0x1a7b0d0), then `rCatchInfoParam::loadData` (0x650ce0, recorded) per record, 28 bytes on disk with no padding. The read order differs from the member order:
+
+| Order | Field | Type | Offset in `cCatchInfoParam` |
+| --- | --- | --- | --- |
+| 1 | `mCatchType` | `u32` | 0x8 |
+| 2 | `mCatchActionTblNo` | `u32` | 0xc |
+| 3 | `mIsConst` | `bool` | 0x10 |
+| 4 | `mRevAdjust` | `bool` | 0x11 |
+| 5 | `mConstScaleOff` | `bool` | 0x12 |
+| 6 | `mConstJointNo` | `u32` | 0x18 |
+| 7 | `mLoopTimer` | `f32` | 0x1c |
+| 8 | `mLeverGachaPoint` | `s32` | 0x20 |
+| 9 | `mIsCheckSlaveDist` | `bool` | 0x13 |
+| 10 | `mCheckSlaveDist` | `f32` | 0x14 |
+
+No `save` of its own; the reconstruction's derived save inverts `loadData`.
+
+## References
+
+| Direction | Class | Kind |
+| --- | --- | --- |
+| loaded or held by | [rArchive](../archive-and-container/index.md) | contains: 80 entries in ARCC tables |
+| loaded or held by | [rArchiveListArray](../archive-and-container/index.md) | DTI in files: 12 hits in 6 of 24 sampled `.ala` |
+| loaded or held by | [rLanguageResIDConverter](../archive-and-container/index.md) | DTI in files: 13 hits in `lng_jpn.lrc` |
+
+## Algorithms
+
+The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+
+## Sample files
+
+| File | Bytes | Folder |
+| --- | --- | --- |
+| `nativePC/rom/EM/EM010310/obj/catchparam/em010310.cip` | 36 | `EM/EM010310/obj/catchparam` |
+| `nativePC/rom/EM/EM015030/obj/catchparam/em015000.cip` | 36 | `EM/EM015030/obj/catchparam` |
+| `Human.arc:obj\catchparam\pl000000` | 48 packed, 120 unpacked | rom root |

@@ -1,0 +1,59 @@
+---
+status: reconstructed
+---
+
+# rActorLight
+
+The point lights that light characters per stage: each record names a stage, a colour, a position and a fall-off range, and `sLightExt` holds the table (`mprActorLight`) *(the purpose is inferred from the member names and the owner)*.
+
+## At a glance
+
+| | |
+| --- | --- |
+| Extension | `.ali` |
+| Version | `u16` at 0x4 = 1 (`cActorLight::DATA_VERSION`), after the `rTable` magic `TBL\0` |
+| DTI id | `0x5957ff9c` |
+| Base chain | `rActorLight : rTable : cResource : MtObject` |
+| Category | [Game data tables](index.md) |
+| Header | `recompilation/src/DD_ONLINE/prog/sLightExt.h` |
+
+## Status
+
+| | |
+| --- | --- |
+| In scope | yes: no whole-root line in the format census |
+| Files | 2 loose files; 2 archive entries, each with a loose twin |
+| Load and save code | load: out-of-line; save: out-of-line |
+| Load | 2 of 2 files (all-roots run t649; golden t661 2 of 2) |
+| Save | own 2 of 2 round trips; derived 0 |
+| Status | whole |
+
+## Inner workings
+
+An `rTable`, not an `rTbl2`: `rActorLight::load` (0x1ac6690) wraps the stream in a 4,096-byte `MtDataReader` and calls `loadData(MtDataReader&)` (0x1ac6910, a recorded body):
+
+| Offset | Type | Field |
+| --- | --- | --- |
+| 0x0 | `u32` | magic, compared with `rTable::mMagic` (4997716, `TBL\0`) |
+| 0x4 | `u16` | version, compared with `cActorLight::DATA_VERSION` (1) |
+| 0x6 | `u16` | unused (`dmy`) |
+| 0x8 | `u32` | record count |
+| 0xc | records | each `new (16u) cActorLight`, filled by `loadData(in, pObj)` (inlined) and added to `rTable::mArray` |
+
+A record, `cActorLight`, as DWARF lays it out in memory: `mStageNo` (`s32`, 0x8), `mName` (`MtString`, 0x10), `mColor` (`MtVector3`, 0x20), `mBalance` (`f32`, 0x30), `mShadowAtten` (`MtFloat2`, 0x34), `mPos` (`MtVector3`, 0x40), `mStart` and `mEnd` (`f32`, 0x50 and 0x54). The per-record read is inlined into `loadData`, so its field order on disk is the inlined copy's.
+
+`rActorLight::save` (0x1ac6700, recorded) writes the same layout through an `MtDataWriter` and the inlined `saveData`, starting with `cActorLight::DATA_VERSION` as a `u16`.
+
+## References
+
+| Direction | Class | Kind |
+| --- | --- | --- |
+| loaded or held by | [rArchive](../archive-and-container/index.md) | contains: 2 entries in ARCC tables |
+
+## Sample files
+
+| File | Bytes | Folder |
+| --- | --- | --- |
+| `nativePC/rom/game_common/param/actorlight.ali` | 1,684 | `game_common/param` |
+| `nativePC/rom/character_edit_select/param/actorlight.ali` | 1,684 | `character_edit_select/param` |
+| `game_common.arc:param\actorlight` | 248 packed, 1,684 unpacked | rom root |

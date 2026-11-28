@@ -52,6 +52,69 @@ The game cannot write these files: the class inherits `cResource::save`.
 
 † ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 32 values compared.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rMapSpotData` holds its data in, from the DWARF layout records: 3 types with 5 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rMapSpotData.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rMapSpotData::Data` |  | `MtObject` | 5 |
+| `rMapSpotData::Data::MyDTI` |  | `MtDTI` | 0 |
+| `rMapSpotData::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rMapSpotData`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mpArray` | `rMapSpotData::Data*` |  |  |
+| 0x78 | `mArrayNum` | `u32` |  |  |
+
+### Nested types
+
+#### `rMapSpotData::Data`
+
+A class of 48 bytes (0x30); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x10 | `mPos` | `MtVector3` | 16 |  |
+| 0x20 | `mMessId` | `u32` |  |  |
+| 0x24 | `mFloorNo` | `s32` |  |  |
+| 0x28 | `mGroupNo` | `s32` |  |  |
+| 0x2c | `mFloorCheck` | `bool` |  |  |
+
+#### `rMapSpotData::Data::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rMapSpotData::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Readers
+
+- `save` (`derived/rMapSpotData.save.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

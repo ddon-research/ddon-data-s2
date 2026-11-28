@@ -1,0 +1,13 @@
+classDiagram
+    direction BT
+    class n0["rAttackParam"]
+    class n1["cAttackParam"]
+    class n2["rAttackParam::MyDTI"]
+    class n3["MtDTI"]
+    class n4["MtObject"]
+    n0 ..> n1 : creates
+    n0 ..> n2 : creates
+    n1 --|> n4
+    n2 --|> n3
+    cssClass "n0,n1,n2" application
+    cssClass "n3,n4" framework

@@ -32,6 +32,49 @@ A font for the launcher's built-in browser: a fixed header and one block of font
 
 `rBrowserFont::load` (0x648d90) clears the resource, reads the version word (anything but 0x20140000 returns false), then `mFontSize` (`u32`, 2,097,152 in both files), allocates that many bytes (16-byte aligned) as `mpFontData` and reads the block into it. `rBrowserFont::save` (0x648e60) only returns true, so the round trip uses the reconstruction's derived save.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rBrowserFont` holds its data in, from the DWARF layout records: 1 type with 0 fields, 1 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rBrowserFont.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rBrowserFont::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rBrowserFont`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mFontSize` | `u32` |  |  |
+| 0x78 | `mpFontData` | `void*` |  |  |
+
+### Nested types
+
+#### `rBrowserFont::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Readers
+
+- `save` (`derived/rBrowserFont.save.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

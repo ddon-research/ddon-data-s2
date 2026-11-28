@@ -1,0 +1,39 @@
+# `cCharacterEditColorDef`
+
+<!-- data-model:generated begin -->
+## At a glance
+
+| | |
+| --- | --- |
+| Base chain | `cCharacterEditColorDef : cCharacterEditPaletteBase : MtObject` |
+| Size | 64 bytes (0x40), a class |
+| Header | `recompilation/src/DD_ONLINE/prog/rCharacterEditColorDef.h` |
+| Reached from | [`rCharacterEditColorDef`](../../resource-classes/game-data-tables/rCharacterEditColorDef.md) |
+
+## Fields
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x14 | `mUse` | `bool` |  |  |
+| 0x20 | `mColor` | `MtVector4` | 16 |  |
+| 0x30 | `mUIColor` | `MtColor` | 4 |  |
+
+## Where the code reads it
+
+- `allocData` (`shared/rTbl2.cpp`)
+- `cCharacterEditColorDef::MyDTI::newInstance` (`rCharacterEditColorDef/rCharacterEditColorDef.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`rCharacterEditColorDef/rCharacterEditColorDef.cpp`)
+- `getDataNum` (`rCharacterEditColorDef/rCharacterEditColorDef.cpp`)
+- `load` (`rCharacterEditColorDef/rCharacterEditColorDef.cpp`)
+- `loadCore` (`rCharacterEditColorDef/rCharacterEditColorDef.cpp`)
+- `rCharacterEditColorDef::loadData` (`rCharacterEditColorDef/rCharacterEditColorDef.cpp`)
+- `save` (`derived/rCharacterEditColorDef.save.cpp`)
+- `~rTbl2` (`rCharacterEditColorDef/rCharacterEditColorDef.cpp`)
+
+## Related
+
+- Base: [`cCharacterEditPaletteBase`](cCharacterEditPaletteBase.md)
+- The resource: [`rCharacterEditColorDef`](../../resource-classes/game-data-tables/rCharacterEditColorDef.md)
+
+<!-- data-model:generated end -->

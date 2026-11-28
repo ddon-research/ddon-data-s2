@@ -1,0 +1,40 @@
+# `cAreaMasterSpotDetailData`
+
+<!-- data-model:generated begin -->
+## At a glance
+
+| | |
+| --- | --- |
+| Base chain | `cAreaMasterSpotDetailData : cUIResource : MtObject` |
+| Size | 80 bytes (0x50), a class |
+| Header | `recompilation/src/DD_ONLINE/prog/rAreaMasterSpotData.h` |
+| Reached from | [`rAreaMasterSpotDetailData`](../../resource-classes/gui-and-text/rAreaMasterSpotDetailData.md) |
+
+## Fields
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mSpotId` | `u32` |  |  |
+| 0x10 | `mItemArray` | `MtTypedArray<cSpotItemData>` | 32 |  |
+| 0x30 | `mEnemyArray` | `MtTypedArray<cSpotEnemyData>` | 32 |  |
+
+## Where the code reads it
+
+- `allocData` (`shared/rAreaMasterSpotData.cpp`)
+- `allocData` (`shared/rTbl2.cpp`)
+- `cAreaMasterSpotDetailData::MyDTI::newInstance` (`shared/rAreaMasterSpotData.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`shared/rAreaMasterSpotData.cpp`)
+- `getDataNum` (`shared/rAreaMasterSpotData.cpp`)
+- `load` (`shared/rAreaMasterSpotData.cpp`)
+- `loadCore` (`shared/rAreaMasterSpotData.cpp`)
+- `rAreaMasterSpotDetailData::loadData` (`shared/rAreaMasterSpotData.cpp`)
+- `save` (`derived/rAreaMasterSpotDetailData.save.cpp`)
+- `~rTbl2` (`shared/rAreaMasterSpotData.cpp`)
+
+## Related
+
+- Base: [`cUIResource`](../shared/cUIResource.md)
+- The resource: [`rAreaMasterSpotDetailData`](../../resource-classes/gui-and-text/rAreaMasterSpotDetailData.md)
+
+<!-- data-model:generated end -->

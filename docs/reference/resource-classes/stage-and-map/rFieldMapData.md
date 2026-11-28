@@ -55,6 +55,74 @@ The game cannot write these files: `rFieldMapData` inherits `cResource::save`, w
 
 The first 8 of 10 members. † ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 1,242 values compared.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rFieldMapData` holds its data in, from the DWARF layout records: 3 types with 10 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rFieldMapData.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rFieldMapData::Data` |  | `MtObject` | 10 |
+| `rFieldMapData::Data::MyDTI` |  | `MtDTI` | 0 |
+| `rFieldMapData::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rFieldMapData`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mpArrayData` | `rFieldMapData::Data*` |  |  |
+| 0x78 | `mArrayDataNum` | `u32` |  |  |
+
+### Nested types
+
+#### `rFieldMapData::Data`
+
+A class of 80 bytes (0x50); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mType` | `u32` |  |  |
+| 0xc | `mMessId` | `s32` |  |  |
+| 0x10 | `mSpotMessId` | `u32` |  |  |
+| 0x14 | `mID` | `u32` |  |  |
+| 0x18 | `mStageNo` | `s32` |  |  |
+| 0x1c | `mPoint` | `MtFloat2` | 8 |  |
+| 0x30 | `mWorldPos` | `MtVector3` | 16 |  |
+| 0x40 | `mDispWideMap` | `bool` |  |  |
+| 0x44 | `mVersion` | `u32` |  |  |
+| 0x48 | `mQuestId` | `u32` |  |  |
+
+#### `rFieldMapData::Data::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rFieldMapData::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Readers
+
+- `save` (`derived/rFieldMapData.save.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

@@ -1,0 +1,26 @@
+classDiagram
+    direction BT
+    class n0["rStageCustom"]
+    class n1["cResPathBase"]
+    class n2["cResPathEx"]
+    class n3["rStageCustom::Area"]
+    class n4["rStageCustom::Area::MyDTI"]
+    class n5["rStageCustom::MyDTI"]
+    class n6["rStageCustomParts::Info"]
+    class n7["MtDTI"]
+    class n8["MtObject"]
+    class n9["rStageCustomParts"]
+    n0 --> n3 : mpArrayArea
+    n0 ..> n4 : creates
+    n0 ..> n5 : creates
+    n0 ..> n6 : creates
+    n0 --> n9 : mprParts
+    n2 --|> n1
+    n3 --|> n8
+    n4 --|> n7
+    n5 --|> n7
+    n6 *-- n2 : mEfcColorZone, mEfcCtrlZone, mIndoorZoneScr +5
+    n6 --|> n8
+    cssClass "n0,n1,n2,n3,n4,n5,n6" application
+    cssClass "n7,n8" framework
+    cssClass "n9" data

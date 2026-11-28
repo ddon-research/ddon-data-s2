@@ -38,6 +38,77 @@ The game's set of sound curves: lists that refer to curves, each curve a series 
 
 `rSoundCurveSet::save` (0x1370a40, a recorded body) writes the header, the lists, a label per curve reference, and per curve its `Curve` record followed by `mElementNum` pairs of `f32`.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rSoundCurveSet` holds its data in, from the DWARF layout records: 3 types with 8 fields, 1 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rSoundCurveSet.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rSoundCurveSet::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rSoundCurveSet`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mListNum` | `u32` |  |  |
+| 0x74 | `mCurveNum` | `u32` |  |  |
+| 0x78 | `mpLists` | `rSoundCurveSet::List*` |  |  |
+| 0x80 | `mpCurves` | `rSoundCurveSet::Curve*` |  |  |
+| 0x88 | `mpCurveRefs` | `rSoundCurveSet::Curve* *` |  |  |
+| 0x90 | `mpRawData` | `void*` |  |  |
+| 0x98 | `mCurveDataSize` | `u32` |  |  |
+
+### Nested types
+
+#### `rSoundCurveSet::Curve`
+
+A struct of 16 bytes (0x10); no base.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x0 | `mElementNum` | `u32` |  |  |
+| 0x4 | `mMaxDistance` | `f32` |  |  |
+| 0x8 | `mZeroDistValue` | `f32` |  |  |
+| 0xc | `mMaxDistValue` | `f32` |  |  |
+
+#### `rSoundCurveSet::List`
+
+A struct of 8 bytes (0x8); no base.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x0 | `mID` | `s16` |  |  |
+| 0x2 | `mVolumeCurve` | `s16` |  |  |
+| 0x4 | `mEffectSendCurve` | `s16` |  |  |
+| 0x6 | `mLFECurve` | `s16` |  |  |
+
+#### `rSoundCurveSet::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Readers
+
+- `sSound::setSoundCurveSet` (`shared/sSound.cpp`)
+- `sSoundExt::releaseCommonData` (`shared/sSoundExt.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

@@ -32,6 +32,121 @@ The base table of ground-material sound effects, as an XFS object database *(inf
 
 `rSoundAttributeSe::load` (0x6f8b10) deserializes the [XFS](../../formats/xfs.md) database into `this` with an `MtSerializer` (64 KiB), version 3, `MODE_STATE`. `rSoundAttributeSe::save` (0x6f8ba0) returns true and writes nothing, so the round trip goes through a derived save that serializes the object again.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rSoundAttributeSe` holds its data in, from the DWARF layout records: 3 types with 34 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rSoundAttributeSe.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rSoundAttributeSe::MyDTI` |  | `MtDTI` | 0 |
+| `rSoundAttributeSe::cSoundAttributeSeData` |  | `MtObject` | 34 |
+| `rSoundAttributeSe::cSoundAttributeSeData::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rSoundAttributeSe`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mAttributeSeDataNum` | `s32` |  |  |
+| 0x78 | `mpAttributeSeData` | `rSoundAttributeSe::cSoundAttributeSeData*` |  |  |
+
+### Nested types
+
+#### `rSoundAttributeSe::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rSoundAttributeSe::cSoundAttributeSeData`
+
+A class of 144 bytes (0x90); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mReqType` | `u32` |  |  |
+| 0xc | `mSeReqID_00` | `u32` |  |  |
+| 0x10 | `mSeReqID_01` | `u32` |  |  |
+| 0x14 | `mSeReqID_02` | `u32` |  |  |
+| 0x18 | `mSeReqID_03` | `u32` |  |  |
+| 0x1c | `mSeReqID_04` | `u32` |  |  |
+| 0x20 | `mSeReqID_05` | `u32` |  |  |
+| 0x24 | `mSeReqID_06` | `u32` |  |  |
+| 0x28 | `mSeReqID_07` | `u32` |  |  |
+| 0x2c | `mSeReqID_08` | `u32` |  |  |
+| 0x30 | `mSeReqID_09` | `u32` |  |  |
+| 0x34 | `mSeReqID_10` | `u32` |  |  |
+| 0x38 | `mSeReqID_11` | `u32` |  |  |
+| 0x3c | `mSeReqID_12` | `u32` |  |  |
+| 0x40 | `mSeReqID_13` | `u32` |  |  |
+| 0x44 | `mSeReqID_14` | `u32` |  |  |
+| 0x48 | `mSeReqID_15` | `u32` |  |  |
+| 0x4c | `mSeReqID_16` | `u32` |  |  |
+| 0x50 | `mSeReqID_17` | `u32` |  |  |
+| 0x54 | `mSeReqID_18` | `u32` |  |  |
+| 0x58 | `mSeReqID_19` | `u32` |  |  |
+| 0x5c | `mSeReqID_20` | `u32` |  |  |
+| 0x60 | `mSeReqID_21` | `u32` |  |  |
+| 0x64 | `mSeReqID_22` | `u32` |  |  |
+| 0x68 | `mSeReqID_23` | `u32` |  |  |
+| 0x6c | `mSeReqID_24` | `u32` |  |  |
+| 0x70 | `mSeReqID_25` | `u32` |  |  |
+| 0x74 | `mSeReqID_26` | `u32` |  |  |
+| 0x78 | `mSeReqID_27` | `u32` |  |  |
+| 0x7c | `mSeReqID_28` | `u32` |  |  |
+| 0x80 | `mSeReqID_29` | `u32` |  |  |
+| 0x84 | `mSeReqID_30` | `u32` |  |  |
+| 0x88 | `mSeReqID_31` | `u32` |  |  |
+| 0x8c | `mUseFindIntersect` | `bool` |  |  |
+
+#### `rSoundAttributeSe::cSoundAttributeSeData::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Enums
+
+#### `rSoundAttributeSe::ATTRIBUTE_SE_TYPE`
+
+| Enumerator | Value | Meaning |
+| --- | --- | --- |
+| `ATTRIBUTE_SE_TYPE_ATTRIBUTE` | 0 |  |
+| `ATTRIBUTE_SE_TYPE_0` | 1 |  |
+| `ATTRIBUTE_SE_TYPE_1` | 2 |  |
+| `ATTRIBUTE_SE_TYPE_2` | 3 |  |
+| `ATTRIBUTE_SE_TYPE_3` | 4 |  |
+| `ATTRIBUTE_SE_TYPE_4` | 5 |  |
+| `ATTRIBUTE_SE_TYPE_5` | 6 |  |
+| `ATTRIBUTE_SE_TYPE_6` | 7 |  |
+| `ATTRIBUTE_SE_TYPE_7` | 8 |  |
+| `ATTRIBUTE_SE_TYPE_8` | 9 |  |
+| `ATTRIBUTE_SE_TYPE_9` | 10 |  |
+| `ATTRIBUTE_SE_TYPE_10` | 11 |  |
+
+### Readers
+
+- `aStage::getSoundAttributeRequestSeNo` (`shared/aStage.cpp`)
+- `cpMotionSe::setAttributeSe` (`shared/cpMotionSe.cpp`)
+- `sSoundExt::loadAttributeSeResource` (`shared/sSoundExt.cpp`)
+- `save` (`derived/rSoundAttributeSe.save.cpp`)
+- `uSoundMotionSe::setAttributeSe` (`shared/uSoundMotionSe.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

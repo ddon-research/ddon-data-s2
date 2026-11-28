@@ -1,0 +1,51 @@
+classDiagram
+    direction BT
+    class n0["rGrass"]
+    class n1["cDraw"]
+    class n2["cNodeParam#lt;rGrass::cCluster#gt;"]
+    class n3["cTree#lt;rGrass::cCluster#gt;"]
+    class n4["cTree#lt;rGrass::cCluster#gt;::cNode"]
+    class n5["rGrass::HEADER"]
+    class n6["rGrass::MyDTI"]
+    class n7["rGrass::cChainGrass"]
+    class n8["rGrass::cChainGrass::MyDTI"]
+    class n9["rGrass::cCluster"]
+    class n10["rGrass::cCluster::MyDTI"]
+    class n11["rGrass::cSetting"]
+    class n12["rGrass::cSetting::CBGrassChain"]
+    class n13["rGrass::cSetting::MyDTI"]
+    class n14["MtDTI"]
+    class n15["MtObject"]
+    class n16["rTexture"]
+    n0 ..> n1 : creates
+    n0 *-- n3 : mCluster
+    n0 *-- n5 : mHeader
+    n0 ..> n6 : creates
+    n0 ..> n7 : creates
+    n0 ..> n8 : creates
+    n0 *-- n9 : mCluster
+    n0 --> n9 : mpNativeClusters
+    n0 ..> n10 : creates
+    n0 *-- n11 : mSettingList
+    n0 ..> n13 : creates
+    n1 --|> n15
+    n2 --> n9 : mpData
+    n2 --|> n15
+    n3 --> n4 : mpRoot
+    n3 --> n9 : mpRoot
+    n4 --> n2 : mpParam
+    n4 --> n4 : mpRight, mpLeft
+    n4 --> n9 : mpParam, mpRight, mpLeft
+    n6 --|> n14
+    n7 --|> n15
+    n8 --|> n14
+    n9 --|> n15
+    n10 --|> n14
+    n11 *-- n7 : mChainGrassParams
+    n11 *-- n12 : mChain
+    n11 --|> n15
+    n11 --> n16 : mpAlbedoMap, mpMaskMap, mpNormalMap
+    n13 --|> n14
+    cssClass "n0,n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13" application
+    cssClass "n14,n15" framework
+    cssClass "n16" data

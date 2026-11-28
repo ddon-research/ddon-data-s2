@@ -1,0 +1,16 @@
+classDiagram
+    direction BT
+    class n0["rSoundAreaInfo"]
+    class n1["rSoundAreaInfo::MyDTI"]
+    class n2["MtDTI"]
+    class n3["rSoundRequest"]
+    class n4["rSoundStreamRequest"]
+    class n5["rZone"]
+    n0 ..> n1 : creates
+    n0 *-- n3 : mpAttributeSTQRes, mpAmbientRes
+    n0 *-- n4 : mpBgmSTQRes, mpCycleBgmSTQRes, mpBtlBgmSTQRes
+    n0 *-- n5 : mpSndZoneRes
+    n1 --|> n2
+    cssClass "n0,n1" application
+    cssClass "n2" framework
+    cssClass "n3,n4,n5" data

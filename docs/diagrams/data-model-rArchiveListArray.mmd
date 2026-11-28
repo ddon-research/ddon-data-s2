@@ -1,0 +1,18 @@
+classDiagram
+    direction BT
+    class n0["rArchiveListArray"]
+    class n1["cArchiveListNode"]
+    class n2["cArchiveListNode::stDbgResData"]
+    class n3["cArchiveListTag"]
+    class n4["rArchiveListArray::MyDTI"]
+    class n5["rArchiveListArray::stHeader"]
+    class n6["MtDTI"]
+    n0 --> n2 : mpDbgResDat
+    n0 ..> n4 : creates
+    n0 --> n5 : mpHeader
+    n1 --> n2 : mpDbgResData
+    n3 --> n1 : mpNodeArray
+    n4 --|> n6
+    n5 *-- n3 : Tag
+    cssClass "n0,n1,n2,n3,n4,n5" application
+    cssClass "n6" framework

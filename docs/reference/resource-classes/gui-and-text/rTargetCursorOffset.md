@@ -46,6 +46,63 @@ A default [rTbl2](../../formats/rtbl2.md) table: version, record count (379), th
 
 † ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 379 values compared.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rTargetCursorOffset` holds its data in, from the DWARF layout records: 3 types with 3 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rTargetCursorOffset.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cTargetCursorOffset`](../../data-classes/gui-and-text/cTargetCursorOffset.md) |  | `cUIResource` | 3 |
+| `rTargetCursorOffset::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rTargetCursorOffset`
+
+No data members.
+
+### Nested types
+
+#### `rTargetCursorOffset::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cTargetCursorOffset` | 3 | 32 | [`cTargetCursorOffset`](../../data-classes/gui-and-text/cTargetCursorOffset.md) |
+| `cUIResource` | 0 | 8 | [`cUIResource`](../../data-classes/shared/cUIResource.md) |
+
+### Readers
+
+- `allocData` (`shared/rTbl2.cpp`)
+- `cTargetCursorOffset::MyDTI::newInstance` (`rTargetCursorOffset/rTargetCursorOffset.cpp`)
+- `cUIResource::MyDTI::newInstance` (`shared/cUIObject.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`rTargetCursorOffset/rTargetCursorOffset.cpp`)
+- `getDataNum` (`rTargetCursorOffset/rTargetCursorOffset.cpp`)
+- `load` (`rTargetCursorOffset/rTargetCursorOffset.cpp`)
+- `loadCore` (`rTargetCursorOffset/rTargetCursorOffset.cpp`)
+- `save` (`derived/rTargetCursorOffset.save.cpp`)
+- `~rTbl2` (`rTargetCursorOffset/rTargetCursorOffset.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

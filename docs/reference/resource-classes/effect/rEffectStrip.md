@@ -38,6 +38,92 @@ A strip (ribbon) effect's geometry: parts, joints, vertices and indices in one p
 
 `rEffectStrip::save` (0x11f49d0) writes the 32-byte header (magic, version, `ParamBuffSize`, a zero word, the four counts) and `mpParamBuff`, and succeeds when every byte is written.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rEffectStrip` holds its data in, from the DWARF layout records: 2 types with 16 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rEffectStrip.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rEffectStrip::MyDTI` |  | `MtDTI` | 0 |
+| `rEffectStrip::VERTEX_PARAM` |  |  | 16 |
+
+### Fields of `rEffectStrip`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mpParamBuff` | `u8*` |  |  |
+| 0x78 | `mParamBuffSize` | `u32` |  |  |
+| 0x7c | `mPartsNum` | `u32` |  |  |
+| 0x80 | `mJointNum` | `u32` |  |  |
+| 0x84 | `mTotalVertexNum` | `u32` |  |  |
+| 0x88 | `mTotalIndexNum` | `u32` |  |  |
+
+### Nested types
+
+#### `rEffectStrip::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rEffectStrip::VERTEX_PARAM`
+
+A struct of 32 bytes (0x20); no base.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x0 | `Pos` | `MtFloat3` | 12 |  |
+| 0xc | `(anonymous)` | `rEffectStrip::VERTEX_PARAM::anonymous_type` |  |  |
+| 0xc | `BlendIndices` | `u32` |  |  |
+| 0xc | `(anonymous)` | `anonymous_type` |  |  |
+| 0xc | `BlendIndex0` | `u32` |  |  |
+| 0xc | `BlendIndex1` | `u32` |  |  |
+| 0xc | `BlendIndex2` | `u32` |  |  |
+| 0xc | `BlendIndex3` | `u32` |  |  |
+| 0x10 | `Norm` | `MtFloat3` | 12 |  |
+| 0x1c | `(anonymous)` | `rEffectStrip::VERTEX_PARAM::anonymous_type` |  |  |
+| 0x1c | `BlendWeights` | `u32` |  |  |
+| 0x1c | `(anonymous)` | `anonymous_type` |  |  |
+| 0x1c | `BlendWeight0` | `u32` |  |  |
+| 0x1c | `BlendWeight1` | `u32` |  |  |
+| 0x1c | `BlendWeight2` | `u32` |  |  |
+| 0x1c | `BlendWeight3` | `u32` |  |  |
+
+### Enums
+
+#### `rEffectStrip::STRIP_FLAG`
+
+| Enumerator | Value | Meaning |
+| --- | --- | --- |
+| `STRIP_FLAG_ORDER` | 1 |  |
+| `STRIP_FLAG_REVERSE` | 2 |  |
+| `STRIP_FLAG_NORM_OFF` | 4 |  |
+| `STRIP_FLAG_PATH_LOOP` | 8 |  |
+| `STRIP_FLAG_CENTER_FIX` | 16 |  |
+| `STRIP_FLAG_ALL_PARTS` | 32 |  |
+| `STRIP_FLAG_SKINING` | 64 |  |
+
+### Readers
+
+- `rEffectList::ResourceInfo::createGeneratorResources` (`shared/rEffectList.cpp`)
+- `rEffectList::ResourceInfo::createMoveResources` (`shared/rEffectList.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 ```mermaid

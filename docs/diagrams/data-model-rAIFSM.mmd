@@ -1,0 +1,39 @@
+classDiagram
+    direction BT
+    class n0["rAIFSM"]
+    class n1["cAICopiableParameter"]
+    class n2["cAIFSMCluster"]
+    class n3["cAIFSMLink"]
+    class n4["cAIFSMNode"]
+    class n5["cAIFSMNodeProcess"]
+    class n6["cAIObject"]
+    class n7["cAIResource"]
+    class n8["cAIUserProcess"]
+    class n9["cAIUserProcessReference"]
+    class n10["rAIFSM::MyDTI"]
+    class n11["MtDTI"]
+    class n12["MtObject"]
+    class n13["rAIConditionTree"]
+    n0 --> n2 : mpRootCluster
+    n0 ..> n10 : creates
+    n0 --> n13 : mpConditionTree
+    n1 --|> n7
+    n2 --> n4 : mpNodeList
+    n2 --|> n7
+    n3 --|> n7
+    n4 --> n2 : mpSubCluster
+    n4 --> n3 : mpLinkList
+    n4 --> n5 : mpProcessList
+    n4 --|> n7
+    n5 --> n1 : mpParameter
+    n5 --> n8 : mpUpdateProcess, mpStateProcess, mpExitProcess +3
+    n5 --|> n9
+    n6 --|> n12
+    n7 --|> n12
+    n8 --|> n6
+    n8 --> n8 : mpPrev, mpNext
+    n9 --|> n7
+    n10 --|> n11
+    cssClass "n0,n1,n2,n3,n4,n5,n6,n7,n8,n9,n10" application
+    cssClass "n11,n12" framework
+    cssClass "n13" data

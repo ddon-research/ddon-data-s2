@@ -52,6 +52,95 @@ The class has no `save` of its own; the round trip uses the reconstruction's der
 | `OwnerObjectName` | "cFSMUnit" |
 | `RootCluster` | {Id: 0, InitialStateId: 0, NodeList: [9 entries], OwnerNodeUniqueId: 0, …} |
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rAIFSM` holds its data in, from the DWARF layout records: 10 types with 41 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rAIFSM.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cAIFSMCluster`](../../data-classes/ai-and-fsm/cAIFSMCluster.md) |  | `cAIResource` | 5 |
+| `rAIFSM::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rAIFSM`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mOwnerObjectName` | `MtString` | 8 |  |
+| 0x78 | `mpRootCluster` | `cAIFSMCluster*` |  |  |
+| 0x80 | `mpConditionTree` | `rAIConditionTree*` |  |  |
+| 0x88 | `mFSMAttribute` | `u32` |  |  |
+
+### Nested types
+
+#### `rAIFSM::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cAICopiableParameter` | 0 | 8 | [`cAICopiableParameter`](../../data-classes/ai-and-fsm/cAICopiableParameter.md) |
+| `cAIFSMCluster` | 5 | 32 | [`cAIFSMCluster`](../../data-classes/ai-and-fsm/cAIFSMCluster.md) |
+| `cAIFSMLink` | 3 | 24 | [`cAIFSMLink`](../../data-classes/ai-and-fsm/cAIFSMLink.md) |
+| `cAIFSMNode` | 19 | 80 | [`cAIFSMNode`](../../data-classes/ai-and-fsm/cAIFSMNode.md) |
+| `cAIFSMNodeProcess` | 7 | 80 | [`cAIFSMNodeProcess`](../../data-classes/ai-and-fsm/cAIFSMNodeProcess.md) |
+| `cAIObject` | 0 | 8 | [`cAIObject`](../../data-classes/shared/cAIObject.md) |
+| `cAIResource` | 0 | 8 | [`cAIResource`](../../data-classes/ai-and-fsm/cAIResource.md) |
+| `cAIUserProcess` | 5 | 48 | [`cAIUserProcess`](../../data-classes/ai-and-fsm/cAIUserProcess.md) |
+| `cAIUserProcessReference` | 2 | 24 | [`cAIUserProcessReference`](../../data-classes/ai-and-fsm/cAIUserProcessReference.md) |
+
+### Other resources it names
+
+- [`rAIConditionTree`](rAIConditionTree.md)
+
+### Readers
+
+- `cAICopiableParameter::MyDTI::newInstance` (`shared/cAIUserProcess.cpp`)
+- `cAIFSM::Core::ClearTransitionFromAllOnceParam::MyDTI::newInstance` (`rAIFSM/cAIFSM.cpp`)
+- `cAIFSM::Core::ClearTransitionFromAllOnceParam::copy` (`rAIFSM/cAIFSM.cpp`)
+- `cAIFSM::Core::ClusterWork::setCluster` (`rAIFSM/cAIFSM.cpp`)
+- `cAIFSM::Core::createInfoFromResource` (`rAIFSM/cAIFSM.cpp`)
+- `cAIFSM::Core::pushCluster` (`rAIFSM/cAIFSM.cpp`)
+- `cAIFSM::Core::setStatus` (`rAIFSM/cAIFSM.cpp`)
+- `cAIFSM::getResource` (`rAIFSM/cAIFSM.cpp`)
+- `cAIFSM::setResource` (`rAIFSM/cAIFSM.cpp`)
+- `cAIFSMCluster::MyDTI::newInstance` (`shared/rAIFSM.cpp`)
+- `cAIFSMLink::MyDTI::newInstance` (`shared/rAIFSM.cpp`)
+- `cAIFSMNode::MyDTI::newInstance` (`shared/rAIFSM.cpp`)
+- `cAIFSMNodeProcess::MyDTI::newInstance` (`shared/rAIFSM.cpp`)
+- `cAIObject::MyDTI::newInstance` (`shared/cAIObject.cpp`)
+- `cAIResource::MyDTI::newInstance` (`shared/cAIObject.cpp`)
+- `cAIUserProcessContainer::addProcess` (`shared/cAIUserProcess.cpp`)
+- `cAIUserProcessContainer::eraseProcessAll` (`shared/cAIUserProcess.cpp`)
+- `cAIUserProcessContainer::getProcess` (`shared/cAIUserProcess.cpp`)
+- `cAIUserProcessContainer::getProcessNum` (`shared/cAIUserProcess.cpp`)
+- `cAIUserProcessContainer::searchProcess` (`shared/cAIUserProcess.cpp`)
+- `cAIUserProcessContainer::setProcess` (`shared/cAIUserProcess.cpp`)
+- `cAIUserProcessReference::MyDTI::newInstance` (`shared/cAIUserProcess.cpp`)
+- `cFSMCore::setupFSM` (`rAIFSM/cFSMCore.cpp`)
+- `cFSMOrderParamCallEvent::copy` (`rAIFSM/cFSMOrderParam.cpp`)
+- `cFSMOrderParamSetEnemy::copy` (`rAIFSM/cFSMOrderParam.cpp`)
+- and 3 more
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 ```mermaid

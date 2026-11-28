@@ -46,6 +46,63 @@ An [rTbl2](../../formats/rtbl2.md) table with the default `loadCore`: the versio
 
 † ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 386 values compared.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rLayoutPreset` holds its data in, from the DWARF layout records: 2 types with 3 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rLayoutPreset.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cLayoutPreset`](../../data-classes/stage-and-map/cLayoutPreset.md) |  | `MtObject` | 3 |
+| `rLayoutPreset::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rLayoutPreset`
+
+No data members.
+
+### Nested types
+
+#### `rLayoutPreset::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cLayoutPreset` | 3 | 24 | [`cLayoutPreset`](../../data-classes/stage-and-map/cLayoutPreset.md) |
+
+### Readers
+
+- `allocData` (`shared/rTbl2.cpp`)
+- `cLayoutPreset::MyDTI::newInstance` (`rLayoutPreset/rLayoutPreset.cpp`)
+- `cLayoutSetEnemy::createUnitEnemy` (`shared/cLayoutSetEnemy.cpp`)
+- `cLayoutSetEnemy::getEnemySetTblIndex` (`shared/cLayoutSetEnemy.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`rLayoutPreset/rLayoutPreset.cpp`)
+- `getDataNum` (`rLayoutPreset/rLayoutPreset.cpp`)
+- `load` (`rLayoutPreset/rLayoutPreset.cpp`)
+- `loadCore` (`rLayoutPreset/rLayoutPreset.cpp`)
+- `save` (`derived/rLayoutPreset.save.cpp`)
+- `~rTbl2` (`rLayoutPreset/rLayoutPreset.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

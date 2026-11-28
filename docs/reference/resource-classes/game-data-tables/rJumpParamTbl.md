@@ -57,6 +57,64 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cJumpParam>::load` (0x1a97b70
 
 1 member the dump does not print and the extractor does not name is left out. ddon-extractor's JSON agrees on all 280 values compared.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rJumpParamTbl` holds its data in, from the DWARF layout records: 2 types with 8 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rJumpParamTbl.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cJumpParam`](../../data-classes/game-data-tables/cJumpParam.md) |  | `MtObject` | 8 |
+| `rJumpParamTbl::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rJumpParamTbl`
+
+No data members.
+
+### Nested types
+
+#### `rJumpParamTbl::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cJumpParam` | 8 | 48 | [`cJumpParam`](../../data-classes/game-data-tables/cJumpParam.md) |
+
+### Readers
+
+- `allocData` (`shared/rJumpParamTbl.cpp`)
+- `allocData` (`shared/rTbl2.cpp`)
+- `cJumpParam::MyDTI::newInstance` (`shared/rJumpParamTbl.cpp`)
+- `cpJobBase::setJumpParam` (`shared/cpJobBase.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`shared/rJumpParamTbl.cpp`)
+- `getDataNum` (`shared/rJumpParamTbl.cpp`)
+- `load` (`shared/rJumpParamTbl.cpp`)
+- `loadCore` (`shared/rJumpParamTbl.cpp`)
+- `save` (`derived/rJumpParamTbl.save.cpp`)
+- `uHuman::setJumpParamTbl` (`shared/uHuman.cpp`)
+- `~rTbl2` (`shared/rJumpParamTbl.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

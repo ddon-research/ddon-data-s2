@@ -62,6 +62,64 @@ Each array is read element by element in its own loop. `mOcdLank` is DWARF's spe
 
 5 members the dump does not print and the extractor does not name are left out.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rOcdPriorityParam` holds its data in, from the DWARF layout records: 2 types with 11 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rOcdPriorityParam.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cOcdPriorityParam`](../../data-classes/game-data-tables/cOcdPriorityParam.md) |  | `MtObject` | 11 |
+| `rOcdPriorityParam::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rOcdPriorityParam`
+
+No data members.
+
+### Nested types
+
+#### `rOcdPriorityParam::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cOcdPriorityParam` | 11 | 104 | [`cOcdPriorityParam`](../../data-classes/game-data-tables/cOcdPriorityParam.md) |
+
+### Readers
+
+- `allocData` (`shared/rTbl2.cpp`)
+- `cOcdBase::setup` (`shared/cOcdBase.cpp`)
+- `cOcdPriorityParam::MyDTI::newInstance` (`rOcdPriorityParam/cOcdPriority.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`rOcdPriorityParam/rOcdPriority.cpp`)
+- `getDataNum` (`rOcdPriorityParam/rOcdPriority.cpp`)
+- `load` (`rOcdPriorityParam/rOcdPriority.cpp`)
+- `loadCore` (`rOcdPriorityParam/rOcdPriority.cpp`)
+- `sObjCondition::createResource` (`shared/sObjCondition.cpp`)
+- `sObjCondition::getPriorityData` (`shared/sObjCondition.cpp`)
+- `save` (`derived/rOcdPriorityParam.save.cpp`)
+- `~rTbl2` (`rOcdPriorityParam/rOcdPriority.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

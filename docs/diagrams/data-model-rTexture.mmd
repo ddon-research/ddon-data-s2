@@ -1,0 +1,13 @@
+classDiagram
+    direction BT
+    class n0["rTexture"]
+    class n1["rTexture::HEADER"]
+    class n2["rTexture::MyDTI"]
+    class n3["rTexture::SHFACTOR"]
+    class n4["MtDTI"]
+    n0 ..> n1 : creates
+    n0 ..> n2 : creates
+    n0 *-- n3 : mSHFactor
+    n2 --|> n4
+    cssClass "n0,n1,n2,n3" application
+    cssClass "n4" framework

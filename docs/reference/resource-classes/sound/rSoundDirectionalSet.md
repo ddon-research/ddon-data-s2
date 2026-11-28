@@ -34,6 +34,86 @@ The game's set of directional sound curves: per id a curve that gives a value fr
 
 `rSoundDirectionalSet::save` (0x11fb280, a recorded body) writes the header; per list `mID`, `mPadding` and a label for its curve (or -1); per curve `mElementNum`, `mZeroRadianValue`, `mPiRadianValue`, `mPadding` and a label for its elements (or -1); then the element arrays.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rSoundDirectionalSet` holds its data in, from the DWARF layout records: 4 types with 10 fields, 1 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rSoundDirectionalSet.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rSoundDirectionalSet::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rSoundDirectionalSet`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mListNum` | `u32` |  |  |
+| 0x74 | `mCurveNum` | `u32` |  |  |
+| 0x78 | `mpLists` | `rSoundDirectionalSet::List*` |  |  |
+| 0x80 | `mpCurves` | `rSoundDirectionalSet::DirectionalCurve*` |  |  |
+| 0x88 | `mpRawData` | `void*` |  |  |
+| 0x90 | `mpIdToIndexTbl` | `u16*` |  |  |
+| 0x98 | `mIdToIndexTblNum` | `u16` |  |  |
+
+### Nested types
+
+#### `rSoundDirectionalSet::DirectionalCurve`
+
+A struct of 24 bytes (0x18); no base.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x0 | `mElementNum` | `u32` |  |  |
+| 0x4 | `mZeroRadianValue` | `f32` |  |  |
+| 0x8 | `mPiRadianValue` | `f32` |  |  |
+| 0xc | `mPadding` | `u32` |  |  |
+| 0x10 | `mpElementData` | `rSoundDirectionalSet::Element*` |  |  |
+
+#### `rSoundDirectionalSet::Element`
+
+A struct of 8 bytes (0x8); no base.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x0 | `mAngle` | `f32` |  |  |
+| 0x4 | `mValue` | `f32` |  |  |
+
+#### `rSoundDirectionalSet::List`
+
+A struct of 16 bytes (0x10); no base.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x0 | `mID` | `u32` |  |  |
+| 0x4 | `mPadding` | `u32` |  |  |
+| 0x8 | `mpCurve` | `rSoundDirectionalSet::DirectionalCurve*` |  |  |
+
+#### `rSoundDirectionalSet::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Readers
+
+- `sSound::setSoundDirectionalSet` (`shared/sSound.cpp`)
+- `sSoundExt::releaseCommonData` (`shared/sSoundExt.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

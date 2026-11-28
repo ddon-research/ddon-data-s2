@@ -46,6 +46,67 @@ An [rTbl2](../../formats/rtbl2.md) table of `cFacialEditJointPreset` records, re
 
 3 members the dump does not print and the extractor does not name are left out.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rFacialEditJointPreset` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rFacialEditJointPreset.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cFacialEditJointPreset`](../../data-classes/animation-and-motion/cFacialEditJointPreset.md) |  | `MtObject` | 4 |
+| `rFacialEditJointPreset::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rFacialEditJointPreset`
+
+No data members.
+
+### Nested types
+
+#### `rFacialEditJointPreset::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cFacialEditJointPreset` | 4 | 64 | [`cFacialEditJointPreset`](../../data-classes/animation-and-motion/cFacialEditJointPreset.md) |
+
+### Readers
+
+- `allocData` (`shared/rFacialEditJointPreset.cpp`)
+- `allocData` (`shared/rTbl2.cpp`)
+- `cFacialEditJointPreset::MyDTI::newInstance` (`shared/rFacialEditJointPreset.cpp`)
+- `cpCharacterEdit::getFacialEditJointPresetRes` (`shared/cpCharacterEdit.cpp`)
+- `cpCharacterEdit::getOrgJointPresetRes` (`shared/cpCharacterEdit.cpp`)
+- `cpCharacterEdit::setFacialEditJointPresetRes` (`shared/cpCharacterEdit.cpp`)
+- `cpCharacterEdit::setOrgJointPresetRes` (`shared/cpCharacterEdit.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`shared/rFacialEditJointPreset.cpp`)
+- `getDataNum` (`shared/rFacialEditJointPreset.cpp`)
+- `load` (`shared/rFacialEditJointPreset.cpp`)
+- `loadCore` (`shared/rFacialEditJointPreset.cpp`)
+- `save` (`derived/rCharacterEditPresetPalette.save.cpp`)
+- `save` (`derived/rFacialEditJointPreset.save.cpp`)
+- `~rTbl2` (`shared/rFacialEditJointPreset.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

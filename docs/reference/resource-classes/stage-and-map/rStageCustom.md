@@ -51,6 +51,91 @@ Which set of parts a customizable stage uses, and the areas it has: a reference 
 | {En: "Volden Mines", Jp: "Volden Mines"} | 4 | 0 | -1 |
 | {En: "Betland Plains", Jp: "Betland Plains"} | 8 | 0 | -1 |
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rStageCustom` holds its data in, from the DWARF layout records: 6 types with 28 fields, 4 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rStageCustom.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rStageCustom::Area` |  | `MtObject` | 3 |
+| `rStageCustom::Area::MyDTI` |  | `MtDTI` | 0 |
+| `rStageCustom::MyDTI` |  | `MtDTI` | 0 |
+| [`rStageCustomParts::Info`](rStageCustomParts.md) |  | `MtObject` | 24 |
+
+### Fields of `rStageCustom`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mprParts` | `rStageCustomParts*` |  |  |
+| 0x78 | `mpArrayArea` | `rStageCustom::Area*` |  |  |
+| 0x80 | `mArrayAreaNum` | `u32` |  |  |
+| 0x84 | `mPartsDataNo` | `s32` |  |  |
+
+### Nested types
+
+#### `rStageCustom::Area`
+
+A class of 16 bytes (0x10); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mAreaNo` | `s8` |  |  |
+| 0x9 | `mFilterNo` | `u8` |  |  |
+| 0xc | `mGroupNo` | `s32` |  |  |
+
+#### `rStageCustom::Area::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rStageCustom::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cResPathBase` | 1 | 8 | [`cResPathBase`](../../data-classes/stage-and-map/cResPathBase.md) |
+| `cResPathEx` | 0 | 8 | [`cResPathEx`](../../data-classes/stage-and-map/cResPathEx.md) |
+| `rStageCustomParts::Info` | 24 | 832 | [`rStageCustomParts::Info`](rStageCustomParts.md) |
+
+### Other resources it names
+
+- [`rStageCustomParts`](rStageCustomParts.md)
+
+### Readers
+
+- `cStageCtrl::createCustomArea` (`shared/cStageCtrl.cpp`)
+- `rStageCustomParts::getInfo` (`shared/rStageCustomParts.cpp`)
+- `rStageCustomParts::searchInfo` (`shared/rStageCustomParts.cpp`)
+- `rStageCustomPartsEx::getInfo` (`shared/rStageCustomPartsEx.cpp`)
+- `rStageCustomPartsEx::searchInfo` (`shared/rStageCustomPartsEx.cpp`)
+- `rStageJoint::Info::hasInfo` (`shared/rStageJoint.cpp`)
+- `uStagePartsCtrl::getAreaSize` (`rStageConnect/uStageParts.cpp`)
+- `uStagePartsCtrl::getMdlSdlPath` (`rStageConnect/uStageParts.cpp`)
+- `uStagePartsCtrl::getPartsGroupNo` (`rStageConnect/uStageParts.cpp`)
+- `uStagePartsCtrl::getSplitBgmInfo` (`rStageConnect/uStageParts.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 ```mermaid

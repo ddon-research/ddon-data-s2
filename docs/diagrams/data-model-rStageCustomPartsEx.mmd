@@ -1,0 +1,74 @@
+classDiagram
+    direction BT
+    class n0["rStageCustomPartsEx"]
+    class n1["AreaHitShape"]
+    class n2["cDayNightColorFogParam"]
+    class n3["cResPathBase"]
+    class n4["cResPathEx"]
+    class n5["cWeatherObjectRes"]
+    class n6["nZone::ShapeInfoBase"]
+    class n7["rStageCustomParts::Filter"]
+    class n8["rStageCustomParts::Info"]
+    class n9["rStageCustomPartsEx::AreaParam"]
+    class n10["rStageCustomPartsEx::AreaParam::MyDTI"]
+    class n11["rStageCustomPartsEx::ColorFog"]
+    class n12["rStageCustomPartsEx::ColorFog::MyDTI"]
+    class n13["rStageCustomPartsEx::FilterEx"]
+    class n14["rStageCustomPartsEx::FilterEx::MyDTI"]
+    class n15["rStageCustomPartsEx::HemiSphLight"]
+    class n16["rStageCustomPartsEx::HemiSphLight::MyDTI"]
+    class n17["rStageCustomPartsEx::InfiLight"]
+    class n18["rStageCustomPartsEx::InfiLight::MyDTI"]
+    class n19["rStageCustomPartsEx::InfoEx"]
+    class n20["rStageCustomPartsEx::InfoEx::MyDTI"]
+    class n21["rStageCustomPartsEx::MyDTI"]
+    class n22["rStageCustomPartsEx::Pattern"]
+    class n23["rStageCustomPartsEx::Pattern::MyDTI"]
+    class n24["MtDTI"]
+    class n25["MtObject"]
+    n0 ..> n7 : creates
+    n0 ..> n8 : creates
+    n0 ..> n9 : creates
+    n0 ..> n10 : creates
+    n0 --> n11 : mpArrayColorFog
+    n0 ..> n12 : creates
+    n0 ..> n13 : creates
+    n0 ..> n14 : creates
+    n0 --> n15 : mpArrayHemiSphLight
+    n0 ..> n16 : creates
+    n0 --> n17 : mpArrayInfiLight
+    n0 ..> n18 : creates
+    n0 ..> n19 : creates
+    n0 ..> n20 : creates
+    n0 ..> n21 : creates
+    n0 --> n22 : mpArrayPattern
+    n0 ..> n23 : creates
+    n1 --> n6 : mpZone
+    n1 --|> n25
+    n2 --|> n5
+    n4 --|> n3
+    n5 --|> n25
+    n6 --|> n25
+    n7 --|> n25
+    n8 *-- n4 : mEfcColorZone, mEfcCtrlZone, mIndoorZoneScr +5
+    n8 --|> n25
+    n9 *-- n1 : mAreaHitShapeList
+    n9 --|> n25
+    n10 --|> n24
+    n11 *-- n2 : mBase, mNight
+    n11 --|> n25
+    n12 --|> n24
+    n13 --|> n7
+    n14 --|> n24
+    n15 --|> n25
+    n16 --|> n24
+    n17 --|> n25
+    n18 --|> n24
+    n19 --|> n8
+    n19 *-- n9 : mAreaParamList
+    n20 --|> n24
+    n21 --|> n24
+    n22 --|> n25
+    n23 --|> n24
+    cssClass "n0,n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14,n15,n16,n17,n18,n19,n20,n21,n22,n23" application
+    cssClass "n24,n25" framework

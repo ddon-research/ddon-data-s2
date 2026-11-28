@@ -1,0 +1,9 @@
+classDiagram
+    direction BT
+    class n0["rRenderTargetTexture"]
+    class n1["rRenderTargetTexture::MyDTI"]
+    class n2["MtDTI"]
+    n0 ..> n1 : creates
+    n1 --|> n2
+    cssClass "n0,n1" application
+    cssClass "n2" framework

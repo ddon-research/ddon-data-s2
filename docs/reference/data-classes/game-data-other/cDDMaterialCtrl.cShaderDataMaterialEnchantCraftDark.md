@@ -1,0 +1,35 @@
+# `cDDMaterialCtrl::cShaderDataMaterialEnchantCraftDark`
+
+<!-- data-model:generated begin -->
+## At a glance
+
+| | |
+| --- | --- |
+| Base chain | `cDDMaterialCtrl::cShaderDataMaterialEnchantCraftDark : cDDMaterialCtrl::cShaderDataMaterialEnchantCraft : cDDMaterialCtrl::cShaderDataMaterial : cDDMaterialCtrl::cShaderData : MtObject` |
+| Size | 160 bytes (0xa0), a class |
+| Header | `recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.h` |
+| Held by | `cDDMaterialCtrl::mMaterialMode_EnchantCraftDark` |
+| Reached from | [`rEquipPartsInfo`](../../resource-classes/game-data-other/rEquipPartsInfo.md), [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md) |
+
+## Fields
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x64 | `mSpecularIntencity` | `f32` |  |  |
+| 0x68 | `mReflectiveIntencity` | `f32` |  |  |
+| 0x6c | `mAlbedoIntencity` | `f32` |  |  |
+| 0x70 | `mSpecularColor` | `MtVector3` | 16 |  |
+| 0x80 | `mReflectiveColor` | `MtVector3` | 16 |  |
+| 0x90 | `mAlbedoColor` | `MtVector3` | 16 |  |
+
+## Where the code reads it
+
+No function outside these classes' own methods names them.
+
+## Related
+
+- Base: [`cDDMaterialCtrl::cShaderDataMaterialEnchantCraft`](cDDMaterialCtrl.cShaderDataMaterialEnchantCraft.md)
+- The resource: [`rEquipPartsInfo`](../../resource-classes/game-data-other/rEquipPartsInfo.md)
+- The resource: [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md)
+
+<!-- data-model:generated end -->

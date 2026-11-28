@@ -66,6 +66,132 @@ The key is not in the PS4 executable: the game asks for it through the static ca
 
 The first 8 of 11 members.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rArchive` holds its data in, from the DWARF layout records: 6 types with 32 fields, 4 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rArchive.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rArchive::CipherStream` |  | `MtStream` | 2 |
+| `rArchive::DecompressStream` |  | `MtStream` | 13 |
+| `rArchive::DecompressStream::MyDTI` |  | `MtDTI` | 0 |
+| `rArchive::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rArchive`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mStreamUseHdr` | `rArchive::ARCHIVE_HDR` | 8 |  |
+| 0x78 | `mpResource` | `cResource* *` |  |  |
+| 0x80 | `mResourceNum` | `u32` |  |  |
+| 0x84 | `mTotalSize` | `u32` |  |  |
+| 0x88 | `mCurrentSize` | `u32` |  |  |
+| 0x8c | `mElapsedTime` | `f32` |  |  |
+| 0x90 | `mbCrypted` | `u32` |  |  |
+
+### Nested types
+
+#### `rArchive::ARCHIVE_HDR`
+
+A struct of 8 bytes (0x8); no base.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x0 | `magic` | `u32` |  |  |
+| 0x4 | `version` | `u16` |  |  |
+| 0x6 | `resource_num` | `u16` |  |  |
+
+#### `rArchive::CipherStream`
+
+A class of 7544 bytes (0x1d78); bases `MtStream`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mCi` | `MtCipher` | 7528 |  |
+| 0x1d70 | `mpSt` | `MtStream*` |  |  |
+
+#### `rArchive::DecompressStream`
+
+A class of 200 bytes (0xc8); bases `MtStream`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mpIn` | `MtStream*` |  |  |
+| 0x10 | `mpArc` | `rArchive*` |  |  |
+| 0x18 | `mCurOut` | `u32` |  |  |
+| 0x1c | `mCurIn` | `u32` |  |  |
+| 0x20 | `mCurRead` | `u32` |  |  |
+| 0x24 | `mDataSize` | `u32` |  |  |
+| 0x28 | `mOrgSize` | `u32` |  |  |
+| 0x30 | `mpInBuf` | `void* [2]` |  |  |
+| 0x40 | `mInBufsize` | `u32[2]` |  |  |
+| 0x48 | `mMaxLength` | `u32` |  |  |
+| 0x4c | `mWbFlag` | `u32` |  |  |
+| 0x50 | `mInOffset` | `u32` |  |  |
+| 0x58 | `mZStream` | `z_stream` | 112 |  |
+
+#### `rArchive::DecompressStream::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rArchive::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `z_stream_s` | 14 | 112 | [`z_stream_s`](../../data-classes/archive-and-container/z_stream_s.md) |
+
+### Enums
+
+#### `rArchive::QUALITY`
+
+| Enumerator | Value | Meaning |
+| --- | --- | --- |
+| `QUALITY_LOWEST` | 0 |  |
+| `QUALITY_LOW` | 1 |  |
+| `QUALITY_DEFAULT` | 2 |  |
+| `QUALITY_HIGH` | 3 |  |
+| `QUALITY_HIGHEST` | 4 |  |
+
+### Other resources it names
+
+- `rArchive`
+
+### Readers
+
+- `cArcLoaderBase::getArcPtr` (`shared/cArcLoader.cpp`)
+- `cArcLoaderBase::setArcPtr` (`shared/cArcLoader.cpp`)
+- `cArcLoaderBase::setArcPtrIndex` (`shared/cArcLoader.cpp`)
+- `cArcLoaderBase::updateLoadFilishRes` (`shared/cArcLoader.cpp`)
+- `sGame::keepArc` (`shared/sGame.cpp`)
+- `sGame::releaseKeepArc` (`shared/sGame.cpp`)
+- `sResource::executeDecode` (`shared/sResource.cpp`)
+- `uDDOModel::setArcPtr` (`shared/uDDOModel.cpp`)
+- `~MtTypedArray` (`shared/sGame.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

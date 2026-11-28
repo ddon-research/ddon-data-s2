@@ -32,6 +32,87 @@ The game's list of occluder areas for a stage: an XFS object graph whose entries
 
 `rOccluderEx::load` (0x6b16b0) is one call: `MtSerializer::deserializeBinary` with version 1 and `MODE_STATE`, into the object itself, so the file sets `mAreaList` and the rest of the object's properties ([XFS](../../formats/xfs.md)). `rOccluderEx::save` (0x6b1740) is `serializeBinary` with the same version and mode.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rOccluderEx` holds its data in, from the DWARF layout records: 4 types with 10 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rOccluderEx.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rOccluderEx::MyDTI` |  | `MtDTI` | 0 |
+| [`sOccluderEx::Area`](../../data-classes/stage-and-map/sOccluderEx.Area.md) |  | `MtObject` | 5 |
+| [`sOccluderEx::Shape`](../../data-classes/stage-and-map/sOccluderEx.Shape.md) |  | `MtObject` | 3 |
+
+### Fields of `rOccluderEx`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mAreaList` | `MtArray` | 32 |  |
+
+### Nested types
+
+#### `rOccluderEx::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `nZone::ShapeInfoBase` | 2 | 16 | [`nZone::ShapeInfoBase`](../../data-classes/stage-and-map/nZone.ShapeInfoBase.md) |
+| `sOccluderEx::Area` | 5 | 72 | [`sOccluderEx::Area`](../../data-classes/stage-and-map/sOccluderEx.Area.md) |
+| `sOccluderEx::Shape` | 3 | 24 | [`sOccluderEx::Shape`](../../data-classes/stage-and-map/sOccluderEx.Shape.md) |
+
+### Other resources it names
+
+- [`rOccluder`](rOccluder.md)
+
+### Readers
+
+- `cSoundLayoutInfo::getOriginalShape` (`shared/uSoundZoneBase.cpp`)
+- `cZoneMultiStack::isContactShape` (`shared/cZoneListenerMulti.cpp`)
+- `nSoundZone::getShapeFromZoneLayout` (`shared/nSoundZone.cpp`)
+- `nZone::ShapeInfoAABB::copy` (`shared/nZone.cpp`)
+- `nZone::ShapeInfoAABB::movePosition` (`shared/nZone.cpp`)
+- `nZone::ShapeInfoAABB::mulMatrix` (`shared/nZone.cpp`)
+- `nZone::ShapeInfoArea::copy` (`shared/nZone.cpp`)
+- `nZone::ShapeInfoArea::movePosition` (`shared/nZone.cpp`)
+- `nZone::ShapeInfoArea::mulMatrix` (`shared/nZone.cpp`)
+- `nZone::ShapeInfoArea::mulMatrixByRotTransXYZ` (`shared/nZone.cpp`)
+- `nZone::ShapeInfoArea::rotation` (`shared/nZone.cpp`)
+- `nZone::ShapeInfoArea::rotationAngle` (`shared/nZone.cpp`)
+- `nZone::ShapeInfoCapsule::copy` (`shared/nZone.cpp`)
+- `nZone::ShapeInfoCapsule::movePosition` (`shared/nZone.cpp`)
+- `nZone::ShapeInfoCapsule::mulMatrix` (`shared/nZone.cpp`)
+- `nZone::ShapeInfoCapsule::rotation` (`shared/nZone.cpp`)
+- `nZone::ShapeInfoCone::copy` (`shared/nZone.cpp`)
+- `nZone::ShapeInfoCone::movePosition` (`shared/nZone.cpp`)
+- `nZone::ShapeInfoCone::mulMatrix` (`shared/nZone.cpp`)
+- `nZone::ShapeInfoCylinder::copy` (`shared/nZone.cpp`)
+- `nZone::ShapeInfoCylinder::movePosition` (`shared/nZone.cpp`)
+- `nZone::ShapeInfoCylinder::mulMatrix` (`shared/nZone.cpp`)
+- `nZone::ShapeInfoCylinder::rotation` (`shared/nZone.cpp`)
+- `nZone::ShapeInfoLine::copy` (`shared/nZone.cpp`)
+- `nZone::ShapeInfoLine::movePosition` (`shared/nZone.cpp`)
+- and 27 more
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

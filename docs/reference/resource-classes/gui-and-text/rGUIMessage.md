@@ -46,6 +46,125 @@ A message package: the game's text for one screen, quest, talk or list, as named
 | 3 | "FURNITURE_GROUP_NAME_4" | 4087919372 | 1976656516 | 69 | 0 | "Table" | 3 |
 | 4 | "FURNITURE_GROUP_NAME_7" | 474274699 | 2784392342 | 92 | 0 | "Bath" | 4 |
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rGUIMessage` holds its data in, from the DWARF layout records: 3 types with 13 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rGUIMessage.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rGUIMessage::INDEX` |  |  | 11 |
+| `rGUIMessage::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rGUIMessage`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mVersion` | `u32` |  |  |
+| 0x74 | `mLanguageId` | `u32` |  |  |
+| 0x78 | `mUpdateTime` | `t64` |  |  |
+| 0x80 | `mIndexNum` | `u32` |  |  |
+| 0x88 | `mpIndex` | `rGUIMessage::INDEX*` |  |  |
+| 0x90 | `mIndexNameBufferSize` | `u32` |  |  |
+| 0x98 | `mIndexNameBuffer` | `MT_CTSTR` |  |  |
+| 0xa0 | `mMessageNum` | `u32` |  |  |
+| 0xa8 | `mPackageName` | `MT_CTSTR` |  |  |
+| 0xb0 | `mBufferSize` | `u32` |  |  |
+| 0xb8 | `mBufferTop` | `MT_STR` |  |  |
+| 0xc0 | `mpMessage` | `MT_STR*` |  |  |
+| 0xc8 | `mpHashTable` | `rGUIMessage::HASH_TABLE_NODE[256]` | 2048 |  |
+
+### Nested types
+
+#### `rGUIMessage::HASH_TABLE_NODE`
+
+A union of 8 bytes (0x8); no base.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x0 | `offset` | `size_t` |  |  |
+| 0x0 | `pIndex` | `rGUIMessage::INDEX*` |  |  |
+
+#### `rGUIMessage::INDEX`
+
+A struct of 32 bytes (0x20); no base.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x0 | `index` | `u32` |  |  |
+| 0x0 | `isSameHashDiffName` | `u32` |  |  |
+| 0x4 | `hashA` | `u32` |  |  |
+| 0x8 | `hashB` | `u32` |  |  |
+| 0xc | `padding` | `u32` |  |  |
+| 0x10 | `(anonymous)` | `rGUIMessage::INDEX::anonymous_type` |  |  |
+| 0x10 | `offset` | `size_t` |  |  |
+| 0x10 | `pName` | `MT_CTSTR` |  |  |
+| 0x18 | `(anonymous)` | `rGUIMessage::INDEX::anonymous_type` |  |  |
+| 0x18 | `linkOffst` | `size_t` |  |  |
+| 0x18 | `pLink` | `rGUIMessage::INDEX*` |  |  |
+
+#### `rGUIMessage::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Enums
+
+#### `rGUIMessage::INSERT_RESULT`
+
+| Enumerator | Value | Meaning |
+| --- | --- | --- |
+| `INSERT_SUCCESS` | 0 |  |
+| `INSERT_FAILURE_NULL_NAME` | 1 |  |
+| `INSERT_FAILURE_NULL_INSERT_PTR` | 2 |  |
+| `INSERT_FAILURE_HASH_TABLE_OVERFLOW` | 3 |  |
+| `INSERT_FAILURE_HASH_MODE_UNKNOWN` | 4 |  |
+
+### Readers
+
+- `cAcquirement::cNormalSkillData::loadResource` (`shared/cAcquirementData.cpp`)
+- `cAcquirement::cSkillDataBase::getMsg` (`shared/cAcquirementData.cpp`)
+- `cFurnitureMenuFlow::start` (`shared/cFurnitureMenuFlow.cpp`)
+- `cGUIUtility::GetItemEquipCategoryName` (`shared/cGUIUtility.cpp`)
+- `cGUIUtility::GetJobInfoMsg` (`shared/cGUIUtility.cpp`)
+- `cGUIUtility::GetMsgFromIndexName` (`shared/cGUIUtility.cpp`)
+- `cGUIUtility::getCrestElementParamMsg` (`shared/cGUIUtility.cpp`)
+- `cGUIUtility::getEquipPartsName` (`shared/cGUIUtility.cpp`)
+- `cGUIUtility::getEquipPartsNameFromCategory` (`shared/cGUIUtility.cpp`)
+- `cGUIUtility::getWeightRankMsg` (`shared/cGUIUtility.cpp`)
+- `cMenuUILargeSetting::move` (`shared/cMenuBase.cpp`)
+- `cQuestResourceManager::getCycleContentsInfo` (`shared/cQuestResourceManager.cpp`)
+- `cQuestResourceManager::getCycleContentsName` (`shared/cQuestResourceManager.cpp`)
+- `cQuestResourceManager::getCycleContentsOrderPlace` (`shared/cQuestResourceManager.cpp`)
+- `cQuestResourceManager::initGame` (`shared/cQuestResourceManager.cpp`)
+- `cQuestSvRequestManager::canRequest` (`rCharacterEditCameraParam/cQuestSvRequestManager.cpp`)
+- `cSystemCheck::loadResource` (`shared/cSystemCheck.cpp`)
+- `cTalkMsgData::setMsgData` (`shared/cTalkMsgData.cpp`)
+- `nFurnitureMenuFlow::cFurnitureGroupListItems::init` (`shared/nFurnitureMenuFlow.cpp`)
+- `nFurnitureMenuFlow::cFurnitureListItems::init` (`shared/nFurnitureMenuFlow.cpp`)
+- `nQuest::cGUIAreaMasterData::getRepeatBonusMsg` (`shared/nQuest.cpp`)
+- `nQuest::cGUIInfoData::getRepeatBonusMsg` (`shared/nQuest.cpp`)
+- `nQuest::cGUIListData::setupRepeatBonusMsg` (`shared/nQuest.cpp`)
+- `rGUI::setData` (`rGUI/rGUI.cpp`)
+- `rItemList::rItemParam::getItemInfo` (`shared/rItemList.cpp`)
+- and 86 more
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 ```mermaid

@@ -1,0 +1,40 @@
+classDiagram
+    direction BT
+    class n0["rDDOModelMontage"]
+    class n1["cBakeModel"]
+    class n2["rDDOModelMontage::BODY_INFO"]
+    class n3["rDDOModelMontage::COLOR_INFO"]
+    class n4["rDDOModelMontage::EXPRESSION_INFO"]
+    class n5["rDDOModelMontage::HEADER"]
+    class n6["rDDOModelMontage::HIDE_INFO"]
+    class n7["rDDOModelMontage::MONTAGE"]
+    class n8["rDDOModelMontage::MyDTI"]
+    class n9["rDDOModelMontage::OTHER_INFO"]
+    class n10["rDDOModelMontage::PARTS"]
+    class n11["rDDOModelMontage::SE_INFO"]
+    class n12["rModel::BOUNDARY_INFO"]
+    class n13["rModel::PRIMITIVE_INFO"]
+    class n14["MtDTI"]
+    class n15["MtObject"]
+    class n16["rModel"]
+    n0 ..> n1 : creates
+    n0 ..> n3 : creates
+    n0 --> n5 : mpHeader
+    n0 ..> n7 : creates
+    n0 ..> n8 : creates
+    n1 --> n13 : mpPrimitiveInfo
+    n1 --|> n15
+    n1 --> n16 : mpModel
+    n5 --> n2 : body
+    n5 --> n3 : color
+    n5 --> n4 : expression
+    n5 --> n6 : hide
+    n5 --> n7 : mindex, montage
+    n5 *-- n9 : other
+    n5 --> n10 : parts
+    n5 --> n11 : se
+    n8 --|> n14
+    n13 --> n12 : boundary
+    cssClass "n0,n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13" application
+    cssClass "n14,n15" framework
+    cssClass "n16" data

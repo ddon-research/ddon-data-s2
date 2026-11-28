@@ -58,6 +58,114 @@ A sample of 4,000 of the PC `.tex` files: magic `TEX\0` and version 0x209d in al
 | `MipLevelOffset` | [40, 2088, 2600, 2728, …] (6) |
 | `TextureArray` | [1 entries] |
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rTexture` holds its data in, from the DWARF layout records: 3 types with 17 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rTexture.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rTexture::HEADER` |  |  | 14 |
+| `rTexture::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rTexture`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mSHFactor` | `rTexture::SHFACTOR` | 108 |  |
+| 0xe0 | `mpTexture` | `nDraw::Texture*` |  |  |
+| 0xe8 | `mOrgInvWidth` | `f32` |  |  |
+| 0xec | `mOrgInvHeight` | `f32` |  |  |
+| 0xf0 | `mOrgWidth` | `u32` |  |  |
+| 0xf4 | `mOrgHeight` | `u32` |  |  |
+| 0xf8 | `mOrgDepth` | `u32` |  |  |
+| 0xfc | `mDetailBias` | `u32` |  |  |
+| 0x100 | `mbStream` | `bool` |  |  |
+| 0x104 | `mStreamLv` | `u32` |  |  |
+
+### Nested types
+
+#### `rTexture::HEADER`
+
+A struct of 16 bytes (0x10); no base.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x0 | `magic` | `u32` |  |  |
+| 0x4 | `version` | `u32` |  |  |
+| 0x4 | `attr` | `u32` |  |  |
+| 0x4 | `prebias` | `u32` |  |  |
+| 0x4 | `type` | `u32` |  |  |
+| 0x8 | `level_count` | `u32` |  |  |
+| 0x8 | `width` | `u32` |  |  |
+| 0x8 | `height` | `u32` |  |  |
+| 0xc | `array_count` | `u32` |  |  |
+| 0xc | `format` | `u32` |  |  |
+| 0xc | `depth` | `u32` |  |  |
+| 0xc | `auto_resize` | `u32` |  |  |
+| 0xc | `render_target` | `u32` |  |  |
+| 0xc | `use_vtf` | `u32` |  |  |
+
+#### `rTexture::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rTexture::SHFACTOR`
+
+A struct of 108 bytes (0x6c); no base.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x0 | `r` | `f32[9]` |  |  |
+| 0x24 | `g` | `f32[9]` |  |  |
+| 0x48 | `b` | `f32[9]` |  |  |
+
+### Readers
+
+- `cCaplinkProfIconLoader::clear` (`shared/uGUICaplinkProfile.cpp`)
+- `cCaplinkProfIconLoader::request` (`shared/uGUICaplinkProfile.cpp`)
+- `cCaplinkProfIconLoader::update` (`shared/uGUICaplinkProfile.cpp`)
+- `cDDMaterialCtrl::cShaderDataStatusAilments::setTextureForMaterial` (`shared/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataWetOil::setTextureForMaterial` (`shared/cDDMaterialCtrl.cpp`)
+- `cGUIObjTextureRef::setReferenceTexture` (`rCharacterEditCameraParam/cGUIObjTextureRef.cpp`)
+- `cSwingModel::setDepthBiasTexture` (`shared/cSwing.cpp`)
+- `rEffect2D::ResourceInfo::createTexture` (`shared/rEffect2D.cpp`)
+- `rEffect2D::setupResourceInfo` (`shared/rEffect2D.cpp`)
+- `rEffectList::ResourceInfo::createTexture` (`shared/rEffectList.cpp`)
+- `rEffectList::ResourceInfo::getTextureInvH` (`shared/rEffectList.cpp`)
+- `rEffectList::ResourceInfo::getTextureInvW` (`shared/rEffectList.cpp`)
+- `rGUI::replaceTexture` (`rGUI/rGUI.cpp`)
+- `rGUI::setData` (`rGUI/rGUI.cpp`)
+- `rGUIFont::load` (`shared/rGUIFont.cpp`)
+- `rGrass::cSetting::load` (`rGrass/rGrass.cpp`)
+- `rGrass::cSetting::setAlbedoTexture` (`rGrass/rGrass.cpp`)
+- `rGrass::cSetting::setMaskTexture` (`rGrass/rGrass.cpp`)
+- `rGrass::cSetting::setNormalTexture` (`rGrass/rGrass.cpp`)
+- `rMaterial::load` (`shared/rMaterial.cpp`)
+- `rMaterial::loadEnd` (`shared/rMaterial.cpp`)
+- `rRenderTargetTexture::load` (`shared/rRenderTargetTexture.cpp`)
+- `rRenderTargetTexture::save` (`shared/rRenderTargetTexture.cpp`)
+- `rSky::load` (`shared/rSky.cpp`)
+- `rTextureJpeg::MyDTI::newInstance` (`shared/rTextureJpeg.cpp`)
+- and 32 more
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 rTexture has 13 resource neighbours, too many for one diagram; the category graph on [About how the resources connect](../../../explanation/resources/connectedness.md) shows the links between [the categories](../index.md#the-categories) instead.

@@ -1,0 +1,18 @@
+classDiagram
+    direction BT
+    class n0["rDDOModelMontageEm"]
+    class n1["rDDOModelMontageEm::COLOR_INFO"]
+    class n2["rDDOModelMontageEm::HEADER"]
+    class n3["rDDOModelMontageEm::MONTAGE"]
+    class n4["rDDOModelMontageEm::MyDTI"]
+    class n5["rDDOModelMontageEm::PARTS"]
+    class n6["MtDTI"]
+    n0 --> n2 : mpHeader
+    n0 ..> n3 : creates
+    n0 ..> n4 : creates
+    n2 --> n1 : cindex
+    n2 --> n3 : mindex, montage
+    n2 --> n5 : parts
+    n4 --|> n6
+    cssClass "n0,n1,n2,n3,n4,n5" application
+    cssClass "n6" framework

@@ -49,6 +49,66 @@ The motions a pawn plays on its own while talking or idle: each row a motion typ
 
 The first 8 of 12 members.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rAIPawnAutoMotionTbl` holds its data in, from the DWARF layout records: 4 types with 9 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rAIPawnAutoMotionTbl.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cAIPawnAutoMotionNode`](../../data-classes/ai-and-fsm/cAIPawnAutoMotionNode.md) |  | `cAIResource` | 8 |
+| `rAIPawnAutoMotionTbl::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rAIPawnAutoMotionTbl`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mArray` | `MtTypedArray<cAIPawnAutoMotionNode>` | 32 |  |
+
+### Nested types
+
+#### `rAIPawnAutoMotionTbl::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cAIPawnAutoMotionNode` | 8 | 40 | [`cAIPawnAutoMotionNode`](../../data-classes/ai-and-fsm/cAIPawnAutoMotionNode.md) |
+| `cAIResource` | 0 | 8 | [`cAIResource`](../../data-classes/ai-and-fsm/cAIResource.md) |
+| `nDDOUtility::cBitSet<10>` | 1 | 4 | [`nDDOUtility::cBitSet<10>`](../../data-classes/ai-and-fsm/nDDOUtility.cBitSet-10.md) |
+
+### Readers
+
+- `cAIFSM::Core::ClearTransitionFromAllOnceParam::MyDTI::newInstance` (`rAIFSM/cAIFSM.cpp`)
+- `cAIPawnAutoMotionNode::MyDTI::newInstance` (`shared/rAIPawnAutoWordTbl.cpp`)
+- `cAIResource::MyDTI::newInstance` (`shared/cAIObject.cpp`)
+- `nDDOIO::readMtArray` (`shared/rAIPawnAutoWordTbl.cpp`)
+- `sAIPawnTalkMgr::lotAIPawnTalkMotioin` (`shared/sAIPawnTalkMgr.cpp`)
+- `sAIPawnTalkMgr::lotAIPawnTalkWaitFrame` (`shared/sAIPawnTalkMgr.cpp`)
+- `sAIPawnTalkMgr::lotPawnTalkMotNode` (`shared/sAIPawnTalkMgr.cpp`)
+- `sAIPawnTalkMgr::searchAIPawnTalkMotion` (`shared/sAIPawnTalkMgr.cpp`)
+- `save` (`derived/rAIPawnAutoMotionTbl.save.cpp`)
+- `~MtTypedArray` (`shared/rAIPawnAutoWordTbl.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

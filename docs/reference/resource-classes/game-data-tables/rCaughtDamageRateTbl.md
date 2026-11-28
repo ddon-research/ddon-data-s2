@@ -52,6 +52,62 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ddon-extractor's JSON agrees on all 11 values compared.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rCaughtDamageRateTbl` holds its data in, from the DWARF layout records: 2 types with 1 field, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rCaughtDamageRateTbl.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cCaughtDamageRate`](../../data-classes/game-data-tables/cCaughtDamageRate.md) |  | `MtObject` | 1 |
+| `rCaughtDamageRateTbl::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rCaughtDamageRateTbl`
+
+No data members.
+
+### Nested types
+
+#### `rCaughtDamageRateTbl::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cCaughtDamageRate` | 1 | 16 | [`cCaughtDamageRate`](../../data-classes/game-data-tables/cCaughtDamageRate.md) |
+
+### Readers
+
+- `allocData` (`shared/rTbl2.cpp`)
+- `cCaughtDamageRate::MyDTI::newInstance` (`rCaughtDamageRateTbl/rCaughtDamageRateTbl.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`rCaughtDamageRateTbl/rCaughtDamageRateTbl.cpp`)
+- `getDataNum` (`rCaughtDamageRateTbl/rCaughtDamageRateTbl.cpp`)
+- `load` (`rCaughtDamageRateTbl/rCaughtDamageRateTbl.cpp`)
+- `loadCore` (`rCaughtDamageRateTbl/rCaughtDamageRateTbl.cpp`)
+- `sObjCollision::createResource` (`shared/sObjCollision.cpp`)
+- `save` (`derived/rCaughtDamageRateTbl.save.cpp`)
+- `~rTbl2` (`rCaughtDamageRateTbl/rCaughtDamageRateTbl.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

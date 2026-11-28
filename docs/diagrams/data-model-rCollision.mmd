@@ -1,0 +1,59 @@
+classDiagram
+    direction BT
+    class n0["rCollision"]
+    class n1["cBVHCollision"]
+    class n2["cBVHCollision::Header"]
+    class n3["cBVHCollision::JobParamOfLine"]
+    class n4["cBVHCollision::NodeBinaryBasic"]
+    class n5["cBVHCollision::NodeBinaryCommon"]
+    class n6["cBVHCollision::NodeBinaryOptimize"]
+    class n7["cBVHCollision::NodeQuad"]
+    class n8["cBVHCollision::NodeQuadBase"]
+    class n9["cBVHCollision::cWorkBuildOnlineFast"]
+    class n10["cGridCollision"]
+    class n11["cGridCollision::StaticGridInfo"]
+    class n12["cGridCollision::cCellRegisterArrayBase"]
+    class n13["cGridCollisionRegistInfo"]
+    class n14["nCollision::ScrMaterialInfo"]
+    class n15["rCollision::Header"]
+    class n16["rCollision::Leaf"]
+    class n17["rCollision::MaterialInfo"]
+    class n18["rCollision::MyDTI"]
+    class n19["rCollision::PartsInfo"]
+    class n20["rCollision::Triangle"]
+    class n21["rCollision::Vertex"]
+    class n22["MtDTI"]
+    class n23["MtObject"]
+    n0 --> n1 : mpBvh
+    n0 --> n10 : mpGrid
+    n0 --> n13 : mpGridRegistInfo
+    n0 *-- n15 : mHeader
+    n0 --> n16 : mpLeaf
+    n0 --> n17 : mpMaterialInfo
+    n0 ..> n18 : creates
+    n0 --> n19 : mpPartsInfo
+    n0 --> n20 : mpTriangle
+    n0 --> n21 : mpVertex
+    n1 *-- n2 : mHeader
+    n1 --> n4 : mpRootNodeBinary
+    n1 --> n6 : mpRootNodeBinaryOptimize
+    n1 --> n7 : mpRootNodeQuad
+    n1 --> n9 : mpBuildOnlineWork
+    n1 --|> n23
+    n3 --> n4 : pRootNode
+    n4 --> n4 : pChild
+    n4 *-- n5 : NodeCommon
+    n6 *-- n5 : NodeCommon
+    n7 --|> n8
+    n9 --> n3 : mpStackOnlineBuildAll, mpStackOnlineBuild
+    n9 --|> n23
+    n10 --> n11 : mpStaticGridInfo
+    n10 --> n12 : mpGridInfo
+    n10 --|> n23
+    n17 --|> n14
+    n18 --|> n22
+    n19 --> n1 : pBvh
+    n19 --> n10 : pGrid
+    n19 --> n13 : pGridRegistInfo
+    cssClass "n0,n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14,n15,n16,n17,n18,n19,n20,n21" application
+    cssClass "n22,n23" framework

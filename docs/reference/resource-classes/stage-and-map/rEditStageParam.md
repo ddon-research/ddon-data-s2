@@ -56,6 +56,126 @@ The settings of the character editor's stage: weather and time of day per entry,
 
 The first 8 of 17 members.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rEditStageParam` holds its data in, from the DWARF layout records: 9 types with 22 fields, 7 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rEditStageParam.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rEditStageParam::Info` |  | `MtObject` | 17 |
+| `rEditStageParam::Info::MyDTI` |  | `MtDTI` | 0 |
+| `rEditStageParam::Info::WeatherData` |  | `MtObject` | 3 |
+| `rEditStageParam::Info::WeatherData::MyDTI` |  | `MtDTI` | 0 |
+| `rEditStageParam::List` |  | `MtObject` | 1 |
+| `rEditStageParam::List::MyDTI` |  | `MtDTI` | 0 |
+| `rEditStageParam::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rEditStageParam`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mpArrayInfo` | `rEditStageParam::Info*` |  |  |
+| 0x78 | `mArrayInfoNum` | `u32` |  |  |
+| 0x80 | `mpArrayList` | `rEditStageParam::List*` |  |  |
+| 0x88 | `mArrayListNum` | `u32` |  |  |
+
+### Nested types
+
+#### `rEditStageParam::Info`
+
+A class of 512 bytes (0x200); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mModelSdl` | `MT_CHAR[64]` |  |  |
+| 0x48 | `mFilterSdl` | `MT_CHAR[64]` |  |  |
+| 0x88 | `mLightSdl` | `MT_CHAR[64]` |  |  |
+| 0xc8 | `mOmListSdl` | `MT_CHAR[64]` |  |  |
+| 0x108 | `mReverb` | `u32` |  |  |
+| 0x110 | `mPlPos` | `MtVector3` | 16 |  |
+| 0x120 | `mPlRotY` | `f32` |  |  |
+| 0x124 | `mWeatherStageInfo` | `MT_CHAR[64]` |  |  |
+| 0x164 | `mWeatherParamInfo` | `MT_CHAR[64]` |  |  |
+| 0x1a8 | `mWeatherData` | `rEditStageParam::Info::WeatherData[2]` | 48 |  |
+| 0x1d8 | `mpSkyWep` | `cResPathEx` | 8 |  |
+| 0x1e0 | `mpRoomWep` | `cResPathEx` | 8 |  |
+| 0x1e8 | `mpEpv` | `cResPathEx` | 8 |  |
+| 0x1f0 | `mEpvIndexAlways` | `s32` |  |  |
+| 0x1f4 | `mEpvIndexDay` | `s32` |  |  |
+| 0x1f8 | `mEpvIndexNight` | `s32` |  |  |
+| 0x1fc | `mFlag` | `u32` |  |  |
+
+#### `rEditStageParam::Info::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rEditStageParam::Info::WeatherData`
+
+A class of 24 bytes (0x18); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mWeatherID` | `u32` |  |  |
+| 0xc | `mHour` | `u32` |  |  |
+| 0x10 | `mMinite` | `u32` |  |  |
+
+#### `rEditStageParam::Info::WeatherData::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rEditStageParam::List`
+
+A class of 16 bytes (0x10); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mListTbl` | `s8[8]` |  |  |
+
+#### `rEditStageParam::List::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rEditStageParam::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cResPathBase` | 1 | 8 | [`cResPathBase`](../../data-classes/stage-and-map/cResPathBase.md) |
+| `cResPathEx` | 0 | 8 | [`cResPathEx`](../../data-classes/stage-and-map/cResPathEx.md) |
+
+### Readers
+
+- `rStageJoint::Info::hasInfo` (`shared/rStageJoint.cpp`)
+- `uCharacterEditBase::isStageChangeTime` (`shared/uCharacterEdit.cpp`)
+- `uCharacterEditBase::moveLoadArc` (`shared/uCharacterEdit.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 ```mermaid

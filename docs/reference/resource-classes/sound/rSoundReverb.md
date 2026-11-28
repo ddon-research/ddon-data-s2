@@ -32,6 +32,92 @@ A list of reverb settings: per entry an id, an output level and an `sSound::Reve
 
 `rSoundReverb::load` (0x1201a20, a harness-verified approximate body) checks the object's current `mHeader` magic and version, reads the whole file into a temporary buffer and checks the file's `HEADER` too; any mismatch fails. It copies the header into `mHeader`, deletes the previous `mReverb` entries and, for each of `ArrayNum` entries, reads a `u32` id, an `f32` output level and an `sSound::ReverbParameter`, adding a `cSoundReverbData` that copies them under the name `NONE`. `createIdToIndexTbl` builds the id lookup. There is no own save; a written derived save makes the round trip.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rSoundReverb` holds its data in, from the DWARF layout records: 5 types with 21 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rSoundReverb.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rSoundReverb::MyDTI` |  | `MtDTI` | 0 |
+| `rSoundReverb::cSoundReverbData` |  | `MtObject` | 3 |
+| `rSoundReverb::cSoundReverbData::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rSoundReverb`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mHeader` | `rSoundReverb::HEADER` | 12 |  |
+| 0x80 | `mReverb` | `MtTypedArray<rSoundReverb::cSoundReverbData>` | 32 |  |
+| 0xa0 | `mpIdToIndexTbl` | `u16*` |  |  |
+| 0xa8 | `mIdToIndexTblNum` | `u16` |  |  |
+
+### Nested types
+
+#### `rSoundReverb::HEADER`
+
+A struct of 12 bytes (0xc); no base.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x0 | `Magic` | `u32` |  |  |
+| 0x4 | `Version` | `u8` |  |  |
+| 0x6 | `ArrayNum` | `u16` |  |  |
+| 0x8 | `OneSize` | `u16` |  |  |
+
+#### `rSoundReverb::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rSoundReverb::cSoundReverbData`
+
+A class of 72 bytes (0x48); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mId` | `u32` |  |  |
+| 0xc | `mReverbData` | `sSound::ReverbParameter` | 56 |  |
+| 0x44 | `mOutputLevel` | `f32` |  |  |
+
+#### `rSoundReverb::cSoundReverbData::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `sSound::ReverbParameter` | 14 | 56 | [`sSound::ReverbParameter`](../../data-classes/sound/sSound.ReverbParameter.md) |
+
+### Readers
+
+- `sSound::NativeSystemPS4::ReverbResourceWorkPS4::move` (`shared/sSound.cpp`)
+- `sSound::getReverbResource` (`shared/sSound.cpp`)
+- `sSound::setReverb` (`shared/sSound.cpp`)
+- `sSound::setReverbResource` (`shared/sSound.cpp`)
+- `sSoundExt::releaseCommonData` (`shared/sSoundExt.cpp`)
+- `save` (`derived/rSoundReverb.save.cpp`)
+- `~MtTypedArray` (`rSoundReverb/rSoundReverb.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 ```mermaid

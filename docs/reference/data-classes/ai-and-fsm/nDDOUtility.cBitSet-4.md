@@ -1,0 +1,28 @@
+# `nDDOUtility::cBitSet<4>`
+
+<!-- data-model:generated begin -->
+## At a glance
+
+| | |
+| --- | --- |
+| Base chain | `nDDOUtility::cBitSet<4>` |
+| Size | 4 bytes (0x4), a class |
+| Header | `recompilation/src/DD_ONLINE/prog/nDDOUtility.h` |
+| Held by | `cPrioThkCode::mDisableTypeFlag` |
+| Reached from | [`rPriorityThink`](../../resource-classes/ai-and-fsm/rPriorityThink.md) |
+
+## Fields
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x0 | `mBit` | `u32[1]` |  |  |
+
+## Where the code reads it
+
+No function outside these classes' own methods names them.
+
+## Related
+
+- The resource: [`rPriorityThink`](../../resource-classes/ai-and-fsm/rPriorityThink.md)
+
+<!-- data-model:generated end -->

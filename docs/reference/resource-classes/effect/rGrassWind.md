@@ -38,6 +38,113 @@ A wind effect on grass, played by effect lists: a target class, a frame count, p
 
 `rGrassWind::save` (0x11d1860, a recorded body) writes the header with a zero `dummy`, the same fields, and only the enabled parameter sets, each by `cParamSet::save` (0x11d1f70).
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rGrassWind` holds its data in, from the DWARF layout records: 6 types with 18 fields, 4 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rGrassWind.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rGrassWind::MyDTI` |  | `MtDTI` | 0 |
+| `rGrassWind::cParamSet` |  | `MtObject` | 5 |
+| `rGrassWind::cParamSet::MyDTI` |  | `MtDTI` | 0 |
+| `rGrassWind::cParamSetSync` |  |  | 5 |
+
+### Fields of `rGrassWind`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mParamSetArray` | `MtArray` | 32 |  |
+| 0x90 | `mMaxFrame` | `u32` |  |  |
+| 0x94 | `mDTI` | `u32` |  |  |
+| 0x98 | `mLoop` | `bool` |  |  |
+| 0x99 | `mAutoDeath` | `bool` |  |  |
+| 0x9c | `mPriority` | `u32` |  |  |
+
+### Nested types
+
+#### `rGrassWind::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rGrassWind::cParamSet`
+
+A class of 40 bytes (0x28); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mName` | `MtString` | 8 |  |
+| 0x10 | `mMax` | `f32` |  |  |
+| 0x14 | `mMin` | `f32` |  |  |
+| 0x18 | `mParamNum` | `u32` |  |  |
+| 0x20 | `mpParams` | `rGrassWind::cParams*` |  |  |
+
+#### `rGrassWind::cParamSet::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rGrassWind::cParamSetSync`
+
+A class of 3872 bytes (0xf20); no base.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x0 | `mCurrentFrame` | `f32` |  |  |
+| 0x8 | `mpResource` | `rGrassWind*` |  |  |
+| 0x10 | `mpUnit` | `cUnit*` |  |  |
+| 0x18 | `mPropNum` | `u32` |  |  |
+| 0x20 | `mProps` | `rGrassWind::cParamSetSync::syncParams[32]` | 3840 |  |
+
+#### `rGrassWind::cParamSetSync::syncParams`
+
+A struct of 120 bytes (0x78); no base.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x0 | `mProp` | `MtProperty` | 112 |  |
+| 0x70 | `mpParams` | `rGrassWind::cParamSet*` |  |  |
+
+#### `rGrassWind::cParams`
+
+A class of 4 bytes (0x4); no base.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x0 | `(anonymous)` | `rGrassWind::cParams::anonymous_type` |  |  |
+| 0x0 | `(anonymous)` | `anonymous_type` |  |  |
+| 0x0 | `mSelect` | `u32` |  |  |
+| 0x0 | `mValue` | `u32` |  |  |
+| 0x0 | `mFrameNo` | `u32` |  |  |
+| 0x0 | `mKey` | `u32` |  |  |
+
+### Other resources it names
+
+- `rGrassWind`
+
+### Readers
+
+- `uGrassEffect::getResource` (`shared/uGrassEffect.cpp`)
+- `uGrassEffect::setResource` (`shared/uGrassEffect.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 ```mermaid

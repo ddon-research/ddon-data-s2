@@ -1,0 +1,19 @@
+classDiagram
+    direction BT
+    class n0["rSoundSubMixerSet"]
+    class n1["rSoundSubMixerSet::BasicSubMixers"]
+    class n2["rSoundSubMixerSet::BasicSubMixers::MyDTI"]
+    class n3["rSoundSubMixerSet::MyDTI"]
+    class n4["MtDTI"]
+    class n5["MtObject"]
+    class n6["rSoundSubMixer"]
+    n0 ..> n1 : creates
+    n0 ..> n2 : creates
+    n0 ..> n3 : creates
+    n1 --|> n5
+    n1 --> n6 : mpResource0, mpResource1, mpResource2 +5
+    n2 --|> n4
+    n3 --|> n4
+    cssClass "n0,n1,n2,n3" application
+    cssClass "n4,n5" framework
+    cssClass "n6" data

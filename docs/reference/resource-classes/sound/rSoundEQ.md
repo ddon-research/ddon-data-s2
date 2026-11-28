@@ -32,6 +32,91 @@ The game's list of sound equalizer settings: per entry an id, a category and an 
 
 `rSoundEQ::load` (0x13712a0, a harness-verified approximate body) reads the whole file into a temporary buffer from the shared allocator and checks the `HEADER`'s `Magic` and `Version`; a mismatch frees it and fails. It copies the header into `mHeader`, deletes the previous entries and, for each of `ArrayNum` entries, reads a `u32` id, a `u32` category and an `sSound::EQParameter`, and adds a `cEQData` that copies them under the name `NONE`. `createIdToIndexTbl` builds the id lookup. There is no own save; a written derived save makes the round trip.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rSoundEQ` holds its data in, from the DWARF layout records: 5 types with 22 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rSoundEQ.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rSoundEQ::MyDTI` |  | `MtDTI` | 0 |
+| `rSoundEQ::cEQData` |  | `MtObject` | 3 |
+| `rSoundEQ::cEQData::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rSoundEQ`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mHeader` | `rSoundEQ::HEADER` | 12 |  |
+| 0x80 | `mSoundEQ` | `MtTypedArray<rSoundEQ::cEQData>` | 32 |  |
+| 0xa0 | `mpIdToIndexTbl` | `u16*` |  |  |
+| 0xa8 | `mIdToIndexTblNum` | `u16` |  |  |
+
+### Nested types
+
+#### `rSoundEQ::HEADER`
+
+A struct of 12 bytes (0xc); no base.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x0 | `Magic` | `u32` |  |  |
+| 0x4 | `Version` | `u8` |  |  |
+| 0x6 | `ArrayNum` | `u16` |  |  |
+| 0x8 | `OneSize` | `u16` |  |  |
+
+#### `rSoundEQ::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rSoundEQ::cEQData`
+
+A class of 80 bytes (0x50); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mId` | `u32` |  |  |
+| 0xc | `mCategory` | `u32` |  |  |
+| 0x10 | `mEQData` | `sSound::EQParameter` | 60 |  |
+
+#### `rSoundEQ::cEQData::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `sSound::EQParameter` | 15 | 60 | [`sSound::EQParameter`](../../data-classes/sound/sSound.EQParameter.md) |
+
+### Readers
+
+- `sSound::NativeSystemPS4::EQResourceWorkPS4::move` (`shared/sSound.cpp`)
+- `sSound::setEQ` (`shared/sSound.cpp`)
+- `sSound::setEQId` (`shared/sSound.cpp`)
+- `sSoundExt::releaseCommonData` (`shared/sSoundExt.cpp`)
+- `save` (`derived/rSoundEQ.save.cpp`)
+- `~MtTypedArray` (`rSoundEQ/rSoundEQ.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

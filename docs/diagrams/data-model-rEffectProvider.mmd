@@ -1,0 +1,71 @@
+classDiagram
+    direction BT
+    class n0["rEffectProvider"]
+    class n1["nDDOUtility::cBitSet#lt;32#gt;"]
+    class n2["rEffectProvider::EffectElement"]
+    class n3["rEffectProvider::EffectElement::MyDTI"]
+    class n4["rEffectProvider::EffectEventParam"]
+    class n5["rEffectProvider::EffectEventParam::MyDTI"]
+    class n6["rEffectProvider::EffectIndex"]
+    class n7["rEffectProvider::EffectIndex::MyDTI"]
+    class n8["rEffectProvider::EffectMotSyncParam"]
+    class n9["rEffectProvider::EffectMotSyncParam::MyDTI"]
+    class n10["rEffectProvider::EffectParam"]
+    class n11["rEffectProvider::EffectParam::MyDTI"]
+    class n12["rEffectProvider::INFO_BASE"]
+    class n13["rEffectProvider::INFO_BASE::MyDTI"]
+    class n14["rEffectProvider::INFO_EFFECT"]
+    class n15["rEffectProvider::INFO_EFFECT::MyDTI"]
+    class n16["rEffectProvider::INFO_PROV"]
+    class n17["rEffectProvider::INFO_PROV::MyDTI"]
+    class n18["rEffectProvider::MyDTI"]
+    class n19["MtDTI"]
+    class n20["MtObject"]
+    class n21["rEffect2D"]
+    class n22["rEffectList"]
+    n0 ..> n2 : creates
+    n0 ..> n3 : creates
+    n0 ..> n4 : creates
+    n0 ..> n5 : creates
+    n0 ..> n6 : creates
+    n0 ..> n7 : creates
+    n0 ..> n8 : creates
+    n0 ..> n9 : creates
+    n0 ..> n10 : creates
+    n0 ..> n11 : creates
+    n0 ..> n12 : creates
+    n0 ..> n13 : creates
+    n0 ..> n14 : creates
+    n0 ..> n15 : creates
+    n0 *-- n16 : mInfo
+    n0 ..> n17 : creates
+    n0 ..> n18 : creates
+    n2 *-- n10 : mEffectParam
+    n2 --|> n20
+    n2 --> n21 : mpEffect2D
+    n2 --> n22 : mpEffectList
+    n3 --|> n19
+    n4 --|> n20
+    n5 --|> n19
+    n6 --> n2 : mpEffectElement
+    n6 --|> n20
+    n7 --|> n19
+    n8 --|> n20
+    n9 --|> n19
+    n10 *-- n1 : mWeatherOnBit
+    n10 --|> n20
+    n11 --|> n19
+    n12 --|> n20
+    n13 --|> n19
+    n14 --> n4 : mpEventList
+    n14 --> n6 : mpEffectIndex
+    n14 --> n8 : mpMotSyncList
+    n14 --|> n12
+    n15 --|> n19
+    n16 *-- n14 : mEffectInfo
+    n16 --|> n20
+    n17 --|> n19
+    n18 --|> n19
+    cssClass "n0,n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14,n15,n16,n17,n18" application
+    cssClass "n19,n20" framework
+    cssClass "n21,n22" data

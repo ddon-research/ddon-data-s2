@@ -40,6 +40,209 @@ A stage's grass: a vertex buffer of grass blades split into clusters with boundi
 
 `rGrass::save` (0x11c7d60, a recorded body) writes the file back.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rGrass` holds its data in, from the DWARF layout records: 13 types with 88 fields, 8 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rGrass.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cDraw`](../../data-classes/stage-and-map/cDraw.md) |  | `MtObject` | 37 |
+| `rGrass::MyDTI` |  | `MtDTI` | 0 |
+| `rGrass::cChainGrass` |  | `MtObject` | 3 |
+| `rGrass::cChainGrass::MyDTI` |  | `MtDTI` | 0 |
+| `rGrass::cCluster` |  | `MtObject` | 9 |
+| `rGrass::cCluster::MyDTI` |  | `MtDTI` | 0 |
+| `rGrass::cSetting` |  | `MtObject` | 23 |
+| `rGrass::cSetting::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rGrass`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mHeader` | `rGrass::HEADER` | 8 |  |
+| 0x78 | `mCluster` | `cTree<rGrass::cCluster>` | 56 |  |
+| 0xb0 | `mParams` | `MtArray` | 32 |  |
+| 0xd0 | `mClusters` | `MtArray` | 32 |  |
+| 0xf0 | `mpNativeClusters` | `rGrass::cCluster*` |  |  |
+| 0xf8 | `mUseComp` | `bool` |  |  |
+| 0xfc | `mVertexCount` | `u32` |  |  |
+| 0x100 | `mVertexStride` | `u32` |  |  |
+| 0x104 | `mGrassType` | `u32` |  |  |
+| 0x108 | `mMaxLength` | `f32` |  |  |
+| 0x110 | `mpVertexBuffer` | `nDraw::VertexBuffer*` |  |  |
+| 0x120 | `mSettingList` | `rGrass::cSetting[8]` | 10496 |  |
+
+### Nested types
+
+#### `rGrass::HEADER`
+
+A struct of 8 bytes (0x8); no base.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x0 | `magic` | `u32` |  |  |
+| 0x4 | `version` | `u16` |  |  |
+| 0x6 | `dummy` | `u16` |  |  |
+
+#### `rGrass::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rGrass::cChainGrass`
+
+A class of 32 bytes (0x20); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mPower` | `f32` |  |  |
+| 0xc | `mTheta` | `f32` |  |  |
+| 0x10 | `mDirection` | `MtVector3` | 16 |  |
+
+#### `rGrass::cChainGrass::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rGrass::cCluster`
+
+A class of 336 bytes (0x150); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mIndexCount` | `u32` |  |  |
+| 0xc | `mVertexCount` | `u32` |  |  |
+| 0x10 | `mDistance` | `f32` |  |  |
+| 0x20 | `mDequantizationCoordScale` | `MtVector4` | 16 |  |
+| 0x30 | `mDequantizationCoordOffset` | `MtVector4` | 16 |  |
+| 0x40 | `mWindDirection` | `MtVector4[2][8]` | 256 |  |
+| 0x140 | `mGlobalRing` | `u8` |  |  |
+| 0x144 | `mVertexBase` | `s32` |  |  |
+| 0x148 | `mVertexStride` | `u32` |  |  |
+
+#### `rGrass::cCluster::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rGrass::cSetting`
+
+A class of 1312 bytes (0x520); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mRatio` | `f32` |  |  |
+| 0xc | `mCurveBeginValue` | `f32` |  |  |
+| 0x10 | `mCurveEndValue` | `f32` |  |  |
+| 0x20 | `mChainGrassParams` | `rGrass::cChainGrass[2]` | 64 |  |
+| 0x60 | `mGlobalWindParam` | `MtVector4` | 16 |  |
+| 0x70 | `mColorOffset` | `MtVector4` | 16 |  |
+| 0x80 | `mColorScale` | `MtVector4` | 16 |  |
+| 0x90 | `mChain` | `rGrass::cSetting::CBGrassChain` | 1024 |  |
+| 0x490 | `mChainGrass` | `MtVector4*` |  |  |
+| 0x498 | `mChainGrassNormal` | `MtVector3*` |  |  |
+| 0x4a0 | `mChainGrassTangent` | `MtVector3*` |  |  |
+| 0x4a8 | `mWeightCurve` | `MtHermiteCurve` | 64 |  |
+| 0x4e8 | `mpAlbedoMap` | `rTexture*` |  |  |
+| 0x4f0 | `mpMaskMap` | `rTexture*` |  |  |
+| 0x4f8 | `mpNormalMap` | `rTexture*` |  |  |
+| 0x500 | `mSpecularPower` | `f32` |  |  |
+| 0x504 | `mTranslucent` | `f32` |  |  |
+| 0x508 | `mScale` | `f32` |  |  |
+| 0x50c | `mAspect` | `f32` |  |  |
+| 0x510 | `mBegin` | `f32` |  |  |
+| 0x514 | `mWidth` | `f32` |  |  |
+| 0x518 | `mColorOne` | `MtColor` | 4 |  |
+| 0x51c | `mColorTwo` | `MtColor` | 4 |  |
+
+#### `rGrass::cSetting::CBGrassChain`
+
+A struct of 1024 bytes (0x400); no base.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x0 | `chain` | `MtVector4[16]` | 256 |  |
+| 0x100 | `normal` | `MtVector3[16]` | 256 |  |
+| 0x200 | `tangent` | `MtVector3[16]` | 256 |  |
+| 0x300 | `uv` | `MtVector4[16]` | 256 |  |
+
+#### `rGrass::cSetting::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cDraw` | 37 | 601648 | [`cDraw`](../../data-classes/stage-and-map/cDraw.md) |
+| `cNodeParam<rGrass::cCluster>` | 3 | 64 | [`cNodeParam<rGrass::cCluster>`](../../data-classes/stage-and-map/cNodeParam-rGrass.cCluster.md) |
+| `cTree<rGrass::cCluster>` | 3 | 56 | [`cTree<rGrass::cCluster>`](../../data-classes/stage-and-map/cTree-rGrass.cCluster.md) |
+| `cTree<rGrass::cCluster>::cNode` | 3 | 32 | [`cTree<rGrass::cCluster>::cNode`](../../data-classes/stage-and-map/cTree-rGrass.cCluster.cNode.md) |
+
+### Enums
+
+#### `rGrass::GRASSTYPE`
+
+| Enumerator | Value | Meaning |
+| --- | --- | --- |
+| `GT_QUAD` | 0 |  |
+| `GT_CHAIN` | 1 |  |
+| `GT_MAX` | 2 |  |
+
+### Other resources it names
+
+- [`rTexture`](../texture-and-material/rTexture.md)
+
+### Readers
+
+- `cBakeModel::callDrawPrimWrapper` (`shared/cBakeModel.cpp`)
+- `cBakeModel::drawIndexedPolymorphic` (`shared/cBakeModel.cpp`)
+- `cBakeModel::issueBakedModel` (`shared/cBakeModel.cpp`)
+- `cBakeModel::issueBakingModel` (`shared/cBakeModel.cpp`)
+- `cBakeModel::setTransparencySortPolymorphic` (`shared/cBakeModel.cpp`)
+- `cBakeModelEx::callDrawPrimWrapper` (`shared/cBakeModel.cpp`)
+- `cBakeModelEx::drawIndexedPolymorphic` (`shared/cBakeModel.cpp`)
+- `cBakeModelEx::issueBakedSoftModel` (`shared/cBakeModel.cpp`)
+- `cBakeModelEx::resetSoftBodyStream` (`shared/cBakeModel.cpp`)
+- `cBakeModelEx::setTransparencySortPolymorphic` (`shared/cBakeModel.cpp`)
+- `cInstancingCulling::begin` (`shared/cInstancing.cpp`)
+- `cInstancingCulling::beginRecord` (`shared/cInstancing.cpp`)
+- `cInstancingCulling::culling` (`shared/cInstancing.cpp`)
+- `cInstancingCulling::drawBillboard` (`shared/cInstancing.cpp`)
+- `cInstancingCulling::drawInstance` (`shared/cInstancing.cpp`)
+- `cInstancingCulling::end` (`shared/cInstancing.cpp`)
+- `cInstancingCulling::endRecord` (`shared/cInstancing.cpp`)
+- `cInstancingDynamic::culling` (`shared/cInstancing.cpp`)
+- `cInstancingDynamic::getInstancingSize` (`shared/cInstancing.cpp`)
+- `cLightVolume::draw` (`shared/cLightVolume.cpp`)
+- `cLightVolume::isCulling` (`shared/cLightVolume.cpp`)
+- `cParticle2DGenerator::draw` (`shared/cParticle2D.cpp`)
+- `cParticle2DGenerator::drawParticleLineLoop` (`shared/cParticle2D.cpp`)
+- `cParticle2DGenerator::drawParticleModelLoop` (`shared/cParticle2D.cpp`)
+- `cParticle2DGenerator::drawParticlePolylineLoop` (`shared/cParticle2D.cpp`)
+- and 355 more
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 ```mermaid

@@ -1,0 +1,23 @@
+classDiagram
+    direction BT
+    class n0["rSoundStreamRequest"]
+    class n1["rSoundStreamRequest::Element"]
+    class n2["rSoundStreamRequest::MyDTI"]
+    class n3["rSoundStreamRequest::SoundSource"]
+    class n4["rSoundStreamRequest::StreamInfo"]
+    class n5["MtDTI"]
+    class n6["rSoundSource"]
+    class n7["rSoundStreamSourcePackage"]
+    n0 --> n1 : mpElement
+    n0 ..> n2 : creates
+    n0 --> n3 : mpSoundSource
+    n0 ..> n4 : creates
+    n0 *-- n6 : mSourceResourceList
+    n0 --> n7 : mpStreamSourcePackage
+    n1 --> n3 : mpSource
+    n2 --|> n5
+    n3 --> n6 : mpSource
+    n3 --> n7 : mpStreamSourcePackage
+    cssClass "n0,n1,n2,n3,n4" application
+    cssClass "n5" framework
+    cssClass "n6,n7" data

@@ -38,6 +38,122 @@ The soft-body simulation of a model's cloth or hair: wind, collision and gravity
 
 `rDeformWeightMap::save` (0x11c4f50, approximate, harness-verified) writes the same back.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rDeformWeightMap` holds its data in, from the DWARF layout records: 3 types with 16 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rDeformWeightMap.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rDeformWeightMap::LOD` |  |  | 14 |
+| `rDeformWeightMap::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rDeformWeightMap`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mpLOD` | `rDeformWeightMap::LOD*` |  |  |
+| 0x78 | `mpQuadVB` | `nDraw::VertexBuffer*` |  |  |
+| 0x80 | `mNumLOD` | `u32` |  |  |
+| 0x88 | `mpVertexBase` | `u32*` |  |  |
+| 0x90 | `mVertexBaseNum` | `u32` |  |  |
+| 0x94 | `mSoftBodyVBstride` | `u32` |  |  |
+| 0x98 | `mpIsSimPerPrim` | `s32*` |  |  |
+| 0xa0 | `mpReductionVertexBase` | `u32*` |  |  |
+| 0xa8 | `mPrimNum` | `u32` |  |  |
+| 0xac | `mHeader` | `rDeformWeightMap::HEADER` | 8 |  |
+| 0xb4 | `mGrassWind` | `bool` |  |  |
+| 0xb5 | `mDetailedWind` | `bool` |  |  |
+| 0xb6 | `mPseudoWind` | `bool` |  |  |
+| 0xb8 | `mWindScalePoint` | `f32` |  |  |
+| 0xbc | `mWindScaleDirection` | `f32` |  |  |
+| 0xc0 | `mNCollision` | `bool` |  |  |
+| 0xc4 | `mNCGlobalWeight` | `f32` |  |  |
+| 0xc8 | `mImageSpaceCollision` | `bool` |  |  |
+| 0xc9 | `mApproxScrCollision` | `bool` |  |  |
+| 0xca | `mScrCollision` | `bool` |  |  |
+| 0xcc | `mSbcType` | `u32` |  |  |
+| 0xd0 | `mSbcFilter` | `u32` |  |  |
+| 0xd4 | `mColliderCollision` | `bool` |  |  |
+| 0xd8 | `mColliderType` | `u32` |  |  |
+| 0xdc | `mColliderFilter` | `u32` |  |  |
+| 0xe0 | `mVtxColSize` | `f32` |  |  |
+| 0xe4 | `mAvoidZFight` | `f32` |  |  |
+| 0xe8 | `mResetRestart` | `bool` |  |  |
+| 0xe9 | `mSimCulling` | `bool` |  |  |
+| 0xec | `mAlpha` | `f32` |  |  |
+| 0xf0 | `mMaxIterate` | `u32` |  |  |
+| 0x100 | `mGravity` | `MtVector3` | 16 |  |
+| 0x110 | `mWeightOffset` | `f32` |  |  |
+| 0x114 | `mWorldCoeffTrans` | `f32` |  |  |
+| 0x118 | `mWorldCoeffRot` | `f32` |  |  |
+| 0x11c | `mBaseJointNo` | `s32` |  |  |
+| 0x120 | `mWindGroupMask` | `u32` |  |  |
+| 0x124 | `mSoundThreashold` | `f32` |  |  |
+| 0x128 | `mLocalOnly` | `bool` |  |  |
+
+### Nested types
+
+#### `rDeformWeightMap::HEADER`
+
+A struct of 8 bytes (0x8); no base.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x0 | `magic` | `u32` |  |  |
+| 0x4 | `version` | `u8` |  |  |
+
+#### `rDeformWeightMap::LOD`
+
+A struct of 160 bytes (0xa0); no base.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x0 | `mNumParticles` | `u32` |  |  |
+| 0x4 | `mVtxTexH` | `u32` |  |  |
+| 0x8 | `mWindBarycentricIdx` | `u32` |  |  |
+| 0x10 | `mpTexInit` | `nDraw::Texture*` |  |  |
+| 0x18 | `mpTexBatchVtx` | `nDraw::Texture* [8]` |  |  |
+| 0x58 | `mpTexFixPrimVtx` | `nDraw::Texture*` |  |  |
+| 0x60 | `mpTexFixJoint` | `nDraw::Texture*` |  |  |
+| 0x68 | `mpTexFixWeight` | `nDraw::Texture*` |  |  |
+| 0x70 | `mpTexFixNormal` | `nDraw::Texture*` |  |  |
+| 0x78 | `mpTexWindNormal` | `nDraw::Texture*` |  |  |
+| 0x80 | `mpTexPseudoWind` | `nDraw::Texture*` |  |  |
+| 0x88 | `mpSoftBodyVB` | `nDraw::VertexBuffer*` |  |  |
+| 0x90 | `mVbByteIdx` | `u32*` |  |  |
+| 0x98 | `mVbPrimIdx` | `u32*` |  |  |
+
+#### `rDeformWeightMap::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Readers
+
+- `cpSoftBody::getSoftBodyResource` (`shared/cpSoftBody.cpp`)
+- `cpSoftBody::setSoftBody` (`shared/cpSoftBody.cpp`)
+- `cpSoftBody::setSoftBodyResource` (`shared/cpSoftBody.cpp`)
+- `save` (`derived/rWeaponResTable.save.cpp`)
+- `uArmor::createArmorModel` (`shared/uArmor.cpp`)
+- `uSimSoftBody::setDeformWeightMap` (`shared/uSimSoftBody.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

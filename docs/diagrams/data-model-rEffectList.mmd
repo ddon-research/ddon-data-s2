@@ -1,0 +1,32 @@
+classDiagram
+    direction BT
+    class n0["rEffectList"]
+    class n1["rEffectList::EFL_GENERATOR"]
+    class n2["rEffectList::EFL_MOVE_COMMON"]
+    class n3["rEffectList::EFL_PARTICLE_COMMON"]
+    class n4["rEffectList::MyDTI"]
+    class n5["rEffectList::ResourceInfo"]
+    class n6["MtDTI"]
+    class n7["rEffectAnim"]
+    class n8["rEffectStrip"]
+    class n9["rModel"]
+    class n10["rSoundRequest"]
+    class n11["rTexture"]
+    class n12["rVibration"]
+    n0 --> n0 : mpSerialEffect
+    n0 ..> n1 : creates
+    n0 ..> n2 : creates
+    n0 ..> n3 : creates
+    n0 ..> n4 : creates
+    n0 --> n5 : mResourceInfo
+    n4 --|> n6
+    n5 --> n0 : mpBounceEffect, mpFinishEffect
+    n5 --> n7 : mpAnim
+    n5 --> n8 : mpRangeStrip, mpPathStrip
+    n5 --> n9 : mpModel
+    n5 --> n10 : mpSoundRequest
+    n5 --> n11 : mpTexture
+    n5 --> n12 : mpExtVibration
+    cssClass "n0,n1,n2,n3,n4,n5" application
+    cssClass "n6" framework
+    cssClass "n7,n8,n9,n10,n11,n12" data

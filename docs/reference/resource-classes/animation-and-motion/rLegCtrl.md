@@ -38,6 +38,102 @@ An [rTbl2](../../formats/rtbl2.md) table with a header of its own. After the ver
 
 The file holds no record.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rLegCtrl` holds its data in, from the DWARF layout records: 2 types with 1 field, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rLegCtrl.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cLegCtrl`](../../data-classes/animation-and-motion/cLegCtrl.md) |  | `MtObject` | 1 |
+| `rLegCtrl::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rLegCtrl`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x7c | `mDisablePS3` | `bool` |  |  |
+| 0x80 | `mDiffMax` | `f32` |  |  |
+| 0x84 | `mDiffMin` | `f32` |  |  |
+| 0x88 | `mCOGMin` | `f32` |  |  |
+| 0x8c | `mDiffSpeed` | `f32` |  |  |
+| 0x90 | `mPitchSpeed` | `f32` |  |  |
+| 0x94 | `mFootDiffSpeed` | `f32` |  |  |
+| 0x98 | `mResetDiffSpeed` | `f32` |  |  |
+| 0x9c | `mResetFootDiffSpeed` | `f32` |  |  |
+| 0xa0 | `mHandBlend` | `f32` |  |  |
+| 0xa4 | `mHandHeight` | `f32` |  |  |
+| 0xa8 | `mHandHeel` | `f32` |  |  |
+| 0xac | `mHandToe` | `f32` |  |  |
+| 0xb0 | `mFootBlend` | `f32` |  |  |
+| 0xb4 | `mFootHeight` | `f32` |  |  |
+| 0xb8 | `mFootToe` | `f32` |  |  |
+| 0xbc | `mFootHeel` | `f32` |  |  |
+| 0xc0 | `mCheckHeightHand` | `f32` |  |  |
+| 0xc4 | `mCheckHeight` | `f32` |  |  |
+| 0xc8 | `mLegType` | `u32` |  |  |
+| 0xcc | `mFlag` | `u32` |  |  |
+
+### Nested types
+
+#### `rLegCtrl::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cLegCtrl` | 1 | 16 | [`cLegCtrl`](../../data-classes/animation-and-motion/cLegCtrl.md) |
+
+### Enums
+
+#### `rLegCtrl::FLAG`
+
+| Enumerator | Value | Meaning |
+| --- | --- | --- |
+| `FLAG_RESET_NO_GROUND` | 1 |  |
+
+#### `rLegCtrl::LEG_TYPE`
+
+| Enumerator | Value | Meaning |
+| --- | --- | --- |
+| `LEG_TYPE_2` | 0 |  |
+| `LEG_TYPE_4_S` | 1 |  |
+| `LEG_TYPE_4_L` | 2 |  |
+
+### Readers
+
+- `allocData` (`rLegCtrl/rLegCtrl.cpp`)
+- `allocData` (`shared/rTbl2.cpp`)
+- `cLegCtrl::MyDTI::newInstance` (`rLegCtrl/rLegCtrl.cpp`)
+- `cpLegCtrl::setResource` (`shared/cpLegCtrl.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`rLegCtrl/rLegCtrl.cpp`)
+- `getDataNum` (`rLegCtrl/rLegCtrl.cpp`)
+- `load` (`rLegCtrl/rLegCtrl.cpp`)
+- `loadCore` (`rLegCtrl/rLegCtrl.cpp`)
+- `save` (`derived/rLegCtrl.save.cpp`)
+- `uHuman::initLegCtrl` (`shared/uHuman.cpp`)
+- `~rTbl2` (`rLegCtrl/rLegCtrl.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

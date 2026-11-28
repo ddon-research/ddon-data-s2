@@ -1,0 +1,20 @@
+classDiagram
+    direction BT
+    class n0["rSoundMotionSe"]
+    class n1["rSoundMotionSe::HEADER"]
+    class n2["rSoundMotionSe::MyDTI"]
+    class n3["rSoundMotionSe::cSoundMotionSeData"]
+    class n4["rSoundMotionSe::cSoundMotionSeData::MOTION_SE_DATA"]
+    class n5["rSoundMotionSe::cSoundMotionSeData::MyDTI"]
+    class n6["MtDTI"]
+    class n7["MtObject"]
+    n0 *-- n1 : mHeader
+    n0 ..> n2 : creates
+    n0 *-- n3 : mMotionSe
+    n0 ..> n5 : creates
+    n2 --|> n6
+    n3 *-- n4 : mData
+    n3 --|> n7
+    n5 --|> n6
+    cssClass "n0,n1,n2,n3,n4,n5" application
+    cssClass "n6,n7" framework

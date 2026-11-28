@@ -1,0 +1,11 @@
+classDiagram
+    direction BT
+    class n0["rGUIIconInfo"]
+    class n1["nGUI::ICON_INFO"]
+    class n2["rGUIIconInfo::MyDTI"]
+    class n3["MtDTI"]
+    n0 --> n1 : mpIconInfo
+    n0 ..> n2 : creates
+    n2 --|> n3
+    cssClass "n0,n1,n2" application
+    cssClass "n3" framework

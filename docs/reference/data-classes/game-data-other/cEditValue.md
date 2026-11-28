@@ -1,0 +1,36 @@
+# `cEditValue`
+
+<!-- data-model:generated begin -->
+## At a glance
+
+| | |
+| --- | --- |
+| Base chain | `cEditValue : MtObject` |
+| Size | 32 bytes (0x20), a class |
+| Header | `recompilation/src/DD_ONLINE/prog/cEditParam.h` |
+| Held by | `cEditParam::mAgosakihaba`, `cEditParam::mAgosakijyouge`, `cEditParam::mAgozengo`, `cEditParam::mAnkleOffset`, `cEditParam::mArmScaleYZ`, `cEditParam::mBellySize`, `cEditParam::mElfmimi`, `cEditParam::mErahonehaba`, `cEditParam::mErahonejyouge`, `cEditParam::mEyebrowUVOffsetX`, `cEditParam::mEyebrowUVOffsetY`, `cEditParam::mFat`, `cEditParam::mHanahaba`, `cEditParam::mHanajyouge`, `cEditParam::mHanakakudo`, `cEditParam::mHanakuchijyouge`, `cEditParam::mHanatakasa`, `cEditParam::mHeadRateM`, `cEditParam::mHeadRateP`, `cEditParam::mHeadSize`, `cEditParam::mHeight`, `cEditParam::mHeightScaleArmRateM`, `cEditParam::mHeightScaleArmRateP`, `cEditParam::mHeightScaleBodyRateM`, `cEditParam::mHeightScaleBodyRateP`, `cEditParam::mHeightScaleLegRateM`, `cEditParam::mHeightScaleLegRateP`, `cEditParam::mHitai`, `cEditParam::mHitomiookisa`, `cEditParam::mHohobonejyouge`, `cEditParam::mHohoboneryou`, `cEditParam::mHohoniku`, `cEditParam::mKannkaku`, `cEditParam::mKoshiOffset`, `cEditParam::mKoshiScale`, `cEditParam::mKoshiSize`, `cEditParam::mKuchiatsusa`, `cEditParam::mKuchihaba`, `cEditParam::mMabisasijyouge`, `cEditParam::mMayukaiten`, `cEditParam::mMekaiten`, `cEditParam::mMeookisa`, `cEditParam::mMikenhaba`, `cEditParam::mMikentakasa`, `cEditParam::mMimijyouge`, `cEditParam::mMimimuki`, `cEditParam::mMimiookisa`, `cEditParam::mMotionFilter`, `cEditParam::mMuscle`, `cEditParam::mMuscleAlbedoBlendRate`, `cEditParam::mMuscleDetailNormalPower`, `cEditParam::mNeckOffset`, `cEditParam::mNeckScale`, `cEditParam::mSokutoubu`, `cEditParam::mTeatScale`, `cEditParam::mTekubiOffset`, `cEditParam::mTekubiSize`, `cEditParam::mThighScale`, `cEditParam::mUpperBodyScaleX`, `cEditParam::mUpperBodyScaleZ`, `cEditParam::mWrinkle`, `cEditParam::mWrinkleAlbedoBlendRate`, `cEditParam::mWrinkleDetailNormalPower` |
+| Reached from | [`rCharacterEdit`](../../resource-classes/game-data-other/rCharacterEdit.md) |
+
+## Fields
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mDefault` | `f32` |  |  |
+| 0xc | `mMin` | `f32` |  |  |
+| 0x10 | `mMax` | `f32` |  |  |
+| 0x14 | `mFlag` | `u32` |  |  |
+| 0x18 | `mDiv` | `s16` |  |  |
+| 0x1c | `mValue` | `f32` |  |  |
+
+## Where the code reads it
+
+- `cEditValue::MyDTI::newInstance` (`shared/cEditParam.cpp`)
+- `uCharacterEdit::getEditValueParameter` (`shared/uCharacterEdit.cpp`)
+- `uGUICharacterEdit::getSliderPosFromVal` (`rCharacterEditCameraParam/uGUICharacterEdit.cpp`)
+
+## Related
+
+- Base: `MtObject`
+- The resource: [`rCharacterEdit`](../../resource-classes/game-data-other/rCharacterEdit.md)
+
+<!-- data-model:generated end -->

@@ -1,0 +1,23 @@
+classDiagram
+    direction BT
+    class n0["rNPCEmoMyRoom"]
+    class n1["rNPCEmoMyRoom::InfoBinary"]
+    class n2["rNPCEmoMyRoom::InfoBinary::MotDataBinary"]
+    class n3["rNPCEmoMyRoom::InfoBinary::MotDataBinary::MyDTI"]
+    class n4["rNPCEmoMyRoom::InfoBinary::MyDTI"]
+    class n5["rNPCEmoMyRoom::MyDTI"]
+    class n6["MtDTI"]
+    class n7["MtObject"]
+    n0 --> n1 : mpArray
+    n0 ..> n2 : creates
+    n0 ..> n3 : creates
+    n0 ..> n4 : creates
+    n0 ..> n5 : creates
+    n1 --> n2 : mpMotList
+    n1 --|> n7
+    n2 --|> n7
+    n3 --|> n6
+    n4 --|> n6
+    n5 --|> n6
+    cssClass "n0,n1,n2,n3,n4,n5" application
+    cssClass "n6,n7" framework

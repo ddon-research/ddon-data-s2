@@ -46,6 +46,84 @@ How actions use up stamina for one job or for every job: a table of lists, each 
 
 *Inferred:* from record 1 on, the extractor's reading slips: record 1's and 2's `UpdateType` (1050253722, 1069547520) are the bits of the `f32` 0.3 and 1.5, records 3 and 4 hold the bits of 2.0 and 1.0 (1073741824, 1065353216) in every integer column, and record 1's first `Stamina` is 5.6e-45, the `f32` whose bits are 4. The harness loads and round-trips this file but prints no field dump for it, so these values are the extractor's and are not confirmed.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rStaminaDecTbl` holds its data in, from the DWARF layout records: 3 types with 6 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rStaminaDecTbl.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cStaminaDecList`](../../data-classes/game-data-other/cStaminaDecList.md) |  | `MtObject` | 5 |
+| `rStaminaDecTbl::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rStaminaDecTbl`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mDecTbl` | `MtTypedArray<cStaminaDecList>` | 32 |  |
+
+### Nested types
+
+#### `rStaminaDecTbl::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cStaminaDecList` | 5 | 56 | [`cStaminaDecList`](../../data-classes/game-data-other/cStaminaDecList.md) |
+| `cStaminaDecParam` | 1 | 16 | [`cStaminaDecParam`](../../data-classes/game-data-other/cStaminaDecParam.md) |
+
+### Enums
+
+#### `nStamina::CONTINUATION_TYPE`
+
+| Enumerator | Value | Meaning |
+| --- | --- | --- |
+| `TYPE_ALWAYS` | 0 |  |
+| `TYPE_ONE_TIME` | 1 |  |
+
+#### `nStamina::UPDATE_TYPE`
+
+| Enumerator | Value | Meaning |
+| --- | --- | --- |
+| `TYPE_DECREASE` | 0 |  |
+| `TYPE_RECOVERY` | 1 |  |
+
+#### `nStamina::VALUE_TYPE`
+
+| Enumerator | Value | Meaning |
+| --- | --- | --- |
+| `TYPE_REAL` | 0 |  |
+| `TYPE_RATE` | 1 |  |
+
+### Readers
+
+- `cStaminaDecList::MyDTI::newInstance` (`shared/rStaminaDecTbl.cpp`)
+- `cStaminaDecParam::MyDTI::newInstance` (`shared/rStaminaDecTbl.cpp`)
+- `cpJobBase::setStaminaParam` (`shared/cpJobBase.cpp`)
+- `uHuman::getStaminaDecList` (`shared/uHuman.cpp`)
+- `uHuman::setStaminaDecTbl` (`shared/uHuman.cpp`)
+- `~MtTypedArray` (`shared/rStaminaDecTbl.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

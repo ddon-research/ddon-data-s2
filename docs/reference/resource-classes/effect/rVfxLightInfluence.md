@@ -46,6 +46,62 @@ An [rTbl2](../../formats/rtbl2.md) table of `cVfxLightInfluence` records, read b
 
 ddon-extractor's JSON agrees on all 128 values compared.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rVfxLightInfluence` holds its data in, from the DWARF layout records: 2 types with 8 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rVfxLightInfluence.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cVfxLightInfluence`](../../data-classes/effect/cVfxLightInfluence.md) |  | `MtObject` | 8 |
+| `rVfxLightInfluence::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rVfxLightInfluence`
+
+No data members.
+
+### Nested types
+
+#### `rVfxLightInfluence::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cVfxLightInfluence` | 8 | 40 | [`cVfxLightInfluence`](../../data-classes/effect/cVfxLightInfluence.md) |
+
+### Readers
+
+- `allocData` (`shared/rTbl2.cpp`)
+- `cVfxLightInfluence::MyDTI::newInstance` (`shared/sEffectExt.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`shared/sEffectExt.cpp`)
+- `getDataNum` (`shared/sEffectExt.cpp`)
+- `load` (`shared/sEffectExt.cpp`)
+- `loadCore` (`shared/sEffectExt.cpp`)
+- `sEffectExt::getCommonELI` (`shared/sEffectExt.cpp`)
+- `save` (`derived/rVfxLightInfluence.save.cpp`)
+- `~rTbl2` (`shared/sEffectExt.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

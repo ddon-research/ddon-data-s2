@@ -32,6 +32,104 @@ A sequenced ambient sound of a stage area, such as distant birds, waves or night
 
 `rSoundSequenceSe::load` (0x6fc300) deserializes the [XFS](../../formats/xfs.md) database into `this` with an `MtSerializer` (64 KiB), version 1, `MODE_STATE`. When the deserialized `mpRequest` is an intermediate resource, it is replaced by its native resource through `sResource::createNative` and the intermediate one is released.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rSoundSequenceSe` holds its data in, from the DWARF layout records: 6 types with 8 fields, 5 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rSoundSequenceSe.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rSoundSequenceSe::MyDTI` |  | `MtDTI` | 0 |
+| `rSoundSequenceSe::SequenceSe` |  | `MtObject` | 4 |
+| `rSoundSequenceSe::SequenceSe::Command` |  | `MtObject` | 2 |
+| `rSoundSequenceSe::SequenceSe::Command::MyDTI` |  | `MtDTI` | 0 |
+| `rSoundSequenceSe::SequenceSe::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rSoundSequenceSe`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mpRequest` | `rSoundRequest*` |  |  |
+| 0x78 | `mPauseStatus` | `s32` |  |  |
+| 0x7c | `mHeader` | `rSoundSequenceSe::HEADER` | 8 |  |
+| 0x88 | `mSeqSe` | `MtTypedArray<rSoundSequenceSe::SequenceSe>` | 32 |  |
+
+### Nested types
+
+#### `rSoundSequenceSe::HEADER`
+
+A struct of 8 bytes (0x8); no base.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x0 | `Magic` | `u32` |  |  |
+| 0x4 | `Version` | `u8` |  |  |
+
+#### `rSoundSequenceSe::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rSoundSequenceSe::SequenceSe`
+
+A class of 56 bytes (0x38); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mpToolAdrs` | `MtObject*` |  |  |
+| 0x10 | `mRequestNo` | `u16` |  |  |
+| 0x12 | `mIndex` | `u16` |  |  |
+| 0x18 | `mCommand` | `MtTypedArray<rSoundSequenceSe::SequenceSe::Command>` | 32 |  |
+
+#### `rSoundSequenceSe::SequenceSe::Command`
+
+A class of 24 bytes (0x18); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mCommand` | `u8` |  |  |
+| 0xc | `mValue` | `f32[2]` |  |  |
+
+#### `rSoundSequenceSe::SequenceSe::Command::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rSoundSequenceSe::SequenceSe::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Other resources it names
+
+- [`rSoundRequest`](rSoundRequest.md)
+
+### Readers
+
+- `save` (`derived/rSoundSequenceSe.save.cpp`)
+- `uSoundSequenceSe::playSequenceSe` (`shared/uSoundSequenceSe.cpp`)
+- `uSoundSequenceSe::requestSe` (`shared/uSoundSequenceSe.cpp`)
+- `uSoundSequenceSe::setSequenceSe` (`shared/uSoundSequenceSe.cpp`)
+- `~MtTypedArray` (`shared/rSoundSequenceSe.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 ```mermaid

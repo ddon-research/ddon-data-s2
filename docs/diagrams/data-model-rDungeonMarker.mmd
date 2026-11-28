@@ -1,0 +1,28 @@
+classDiagram
+    direction BT
+    class n0["rDungeonMarker"]
+    class n1["rDungeonMarker::MyDTI"]
+    class n2["rDungeonMarker::cPosition"]
+    class n3["rDungeonMarker::cPosition::MyDTI"]
+    class n4["rDungeonMarker::cWarpInfo"]
+    class n5["rDungeonMarker::cWarpInfo::MyDTI"]
+    class n6["rDungeonMarker::cWarpInfo::cIndex"]
+    class n7["rDungeonMarker::cWarpInfo::cIndex::MyDTI"]
+    class n8["MtDTI"]
+    class n9["MtObject"]
+    n0 ..> n1 : creates
+    n0 ..> n2 : creates
+    n0 ..> n3 : creates
+    n0 ..> n4 : creates
+    n0 ..> n5 : creates
+    n0 ..> n6 : creates
+    n0 ..> n7 : creates
+    n1 --|> n8
+    n2 --|> n9
+    n3 --|> n8
+    n4 --|> n9
+    n5 --|> n8
+    n6 --|> n9
+    n7 --|> n8
+    cssClass "n0,n1,n2,n3,n4,n5,n6,n7" application
+    cssClass "n8,n9" framework

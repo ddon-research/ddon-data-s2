@@ -56,6 +56,67 @@ The class has no `save`; the round trip uses the reconstruction's derived save.
 
 † ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 318 values compared.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rAIPawnAutoWordTbl` holds its data in, from the DWARF layout records: 3 types with 5 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rAIPawnAutoWordTbl.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cAIPawnAutoWordNode`](../../data-classes/ai-and-fsm/cAIPawnAutoWordNode.md) |  | `cAIResource` | 5 |
+| `rAIPawnAutoWordTbl::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rAIPawnAutoWordTbl`
+
+No data members.
+
+### Nested types
+
+#### `rAIPawnAutoWordTbl::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cAIPawnAutoWordNode` | 5 | 96 | [`cAIPawnAutoWordNode`](../../data-classes/ai-and-fsm/cAIPawnAutoWordNode.md) |
+| `cAIResource` | 0 | 8 | [`cAIResource`](../../data-classes/ai-and-fsm/cAIResource.md) |
+
+### Readers
+
+- `allocData` (`shared/rAIPawnAutoWordTbl.cpp`)
+- `allocData` (`shared/rTbl2.cpp`)
+- `cAIFSM::Core::ClearTransitionFromAllOnceParam::MyDTI::newInstance` (`rAIFSM/cAIFSM.cpp`)
+- `cAIPawnAutoWordNode::MyDTI::newInstance` (`shared/rAIPawnAutoWordTbl.cpp`)
+- `cAIResource::MyDTI::newInstance` (`shared/cAIObject.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`shared/rAIPawnAutoWordTbl.cpp`)
+- `getDataNum` (`shared/rAIPawnAutoWordTbl.cpp`)
+- `load` (`shared/rAIPawnAutoWordTbl.cpp`)
+- `loadCore` (`shared/rAIPawnAutoWordTbl.cpp`)
+- `sAIPawnTalkMgr::searchAIPawnTalkWordNode` (`shared/sAIPawnTalkMgr.cpp`)
+- `save` (`derived/rAIPawnAutoWordTbl.save.cpp`)
+- `~MtTypedArray` (`shared/sAIPawnTalkMgr.cpp`)
+- `~rTbl2` (`shared/rAIPawnAutoWordTbl.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

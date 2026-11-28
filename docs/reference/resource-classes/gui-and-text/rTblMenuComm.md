@@ -32,6 +32,84 @@ The entries of a communication menu (emotes, pawn commands, simple chat texts): 
 
 `rTblMenuComm::load` (0x70a410) is an [XFS](../../formats/xfs.md) object load, `deserializeBinary(in, 3, this, MODE_STATE)`; `rTblMenuComm::save` (0x70a4a0) is its mirror, `serializeBinary(out, 3, this, MODE_STATE, &DTI)`. The properties fill `mResourceType` (0x70) and `mArray` (0x78), a list of `cDataList` (`mCtgrId` and `mList`), each list of `cData` (`mId`, `mId2`, `mVoiceId`).
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rTblMenuComm` holds its data in, from the DWARF layout records: 5 types with 5 fields, 5 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rTblMenuComm.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rTblMenuComm::MyDTI` |  | `MtDTI` | 0 |
+| `rTblMenuComm::cData` |  | `MtObject` | 3 |
+| `rTblMenuComm::cData::MyDTI` |  | `MtDTI` | 0 |
+| `rTblMenuComm::cDataList` |  | `MtObject` | 2 |
+| `rTblMenuComm::cDataList::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rTblMenuComm`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mResourceType` | `u32` |  |  |
+| 0x78 | `mArray` | `MtTypedArray<rTblMenuComm::cDataList>` | 32 |  |
+
+### Nested types
+
+#### `rTblMenuComm::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rTblMenuComm::cData`
+
+A class of 24 bytes (0x18); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mId` | `u32` |  |  |
+| 0xc | `mId2` | `u32` |  |  |
+| 0x10 | `mVoiceId` | `u32` |  |  |
+
+#### `rTblMenuComm::cData::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rTblMenuComm::cDataList`
+
+A class of 48 bytes (0x30); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mCtgrId` | `u32` |  |  |
+| 0x10 | `mList` | `MtTypedArray<rTblMenuComm::cData>` | 32 |  |
+
+#### `rTblMenuComm::cDataList::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Readers
+
+- `~MtTypedArray` (`rTblMenuComm/rTblMenuComm.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

@@ -56,6 +56,138 @@ The parts a customizable stage is built from: per part, the names of its model, 
 
 The first 8 of 29 members.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rStageCustomParts` holds its data in, from the DWARF layout records: 9 types with 28 fields, 7 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rStageCustomParts.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rStageCustomParts::Filter` |  | `MtObject` | 1 |
+| `rStageCustomParts::Filter::MyDTI` |  | `MtDTI` | 0 |
+| `rStageCustomParts::Info` |  | `MtObject` | 24 |
+| `rStageCustomParts::Info::MyDTI` |  | `MtDTI` | 0 |
+| `rStageCustomParts::MyDTI` |  | `MtDTI` | 0 |
+| `rStageCustomParts::Param` |  | `MtObject` | 2 |
+| `rStageCustomParts::Param::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rStageCustomParts`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mParam` | `rStageCustomParts::Param` | 16 |  |
+| 0x80 | `mpArrayInfo` | `rStageCustomParts::Info*` |  |  |
+| 0x88 | `mArrayInfoNum` | `u32` |  |  |
+| 0x90 | `mpArrayFilter` | `rStageCustomParts::Filter*` |  |  |
+| 0x98 | `mArrayFilterNum` | `u32` |  |  |
+
+### Nested types
+
+#### `rStageCustomParts::Filter`
+
+A class of 72 bytes (0x48); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mFilter` | `MT_CHAR[64]` |  |  |
+
+#### `rStageCustomParts::Filter::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rStageCustomParts::Info`
+
+A class of 832 bytes (0x340); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mModel` | `MT_CHAR[64]` |  |  |
+| 0x48 | `mScrSbc` | `MT_CHAR[3][64]` |  |  |
+| 0x108 | `mEffSbc` | `MT_CHAR[3][64]` |  |  |
+| 0x1c8 | `mLight` | `MT_CHAR[64]` |  |  |
+| 0x208 | `mNaviMesh` | `MT_CHAR[64]` |  |  |
+| 0x248 | `mEpv` | `MT_CHAR[64]` |  |  |
+| 0x288 | `mOccluder` | `MT_CHAR[64]` |  |  |
+| 0x2c8 | `mAreaNo` | `u16` |  |  |
+| 0x2ca | `mType` | `u16` |  |  |
+| 0x2cc | `mSize` | `u32` |  |  |
+| 0x2d0 | `mOffsetZ` | `f32` |  |  |
+| 0x2d4 | `mEpvIndexAlways` | `s32` |  |  |
+| 0x2d8 | `mEpvIndexDay` | `s32` |  |  |
+| 0x2dc | `mEpvIndexNight` | `s32` |  |  |
+| 0x2e0 | `mColor` | `MtColor` | 4 |  |
+| 0x2e8 | `mComment` | `MtString` | 8 |  |
+| 0x2f0 | `mEfcColorZone` | `cResPathEx` | 8 |  |
+| 0x2f8 | `mEfcCtrlZone` | `cResPathEx` | 8 |  |
+| 0x300 | `mIndoorZoneScr` | `cResPathEx` | 8 |  |
+| 0x308 | `mIndoorZoneEfc` | `cResPathEx` | 8 |  |
+| 0x310 | `mLightAndFogZone` | `cResPathEx` | 8 |  |
+| 0x318 | `mSoundAreaInfo` | `cResPathEx` | 8 |  |
+| 0x320 | `mZoneUnitCtrl` | `cResPathEx[3]` | 24 |  |
+| 0x338 | `mZoneStatus` | `cResPathEx` | 8 |  |
+
+#### `rStageCustomParts::Info::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rStageCustomParts::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rStageCustomParts::Param`
+
+A class of 16 bytes (0x10); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mDelta` | `f32` |  |  |
+| 0xc | `mOffsetY` | `f32` |  |  |
+
+#### `rStageCustomParts::Param::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cResPathBase` | 1 | 8 | [`cResPathBase`](../../data-classes/stage-and-map/cResPathBase.md) |
+| `cResPathEx` | 0 | 8 | [`cResPathEx`](../../data-classes/stage-and-map/cResPathEx.md) |
+
+### Readers
+
+- `rStageCustom::getAreaInfo` (`rStageCustom/rStageCustom.cpp`)
+- `rStageCustom::load` (`rStageCustom/rStageCustom.cpp`)
+- `rStageCustomPartsEx::getFilter` (`shared/rStageCustomPartsEx.cpp`)
+- `rStageCustomPartsEx::getInfo` (`shared/rStageCustomPartsEx.cpp`)
+- `rStageCustomPartsEx::searchInfo` (`shared/rStageCustomPartsEx.cpp`)
+- `rStageJoint::Info::hasInfo` (`shared/rStageJoint.cpp`)
+- `uStagePartsCtrl::getAreaSize` (`rStageConnect/uStageParts.cpp`)
+- `uStagePartsCtrl::getMdlSdlPath` (`rStageConnect/uStageParts.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 ```mermaid

@@ -54,6 +54,172 @@ A stage part's navigation mesh for the AI's path finding: vertices, polygon node
 
 The first 8 of 10 members.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rNavigationMesh` holds its data in, from the DWARF layout records: 18 types with 72 fields, 7 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rNavigationMesh.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cAIQuadTree`](../../data-classes/stage-and-map/cAIQuadTree.md) |  | `cAITreeBase` | 4 |
+| [`cAITreeBase::Node`](../../data-classes/stage-and-map/cAITreeBase.Node.md) |  | `MtObject` | 2 |
+| `rNavigationMesh::MyDTI` |  | `MtDTI` | 0 |
+| `rNavigationMesh::nodeData` |  | `MtObject` | 12 |
+| `rNavigationMesh::nodeData::MyDTI` |  | `MtDTI` | 0 |
+| `rNavigationMesh::nodeInfo` |  | `MtObject` | 2 |
+| `rNavigationMesh::nodeInfo::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rNavigationMesh`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x80 | `mCoreHeader` | `rNavigationMesh::HEADER` | 16 |  |
+| 0x90 | `mpQuadTree` | `cAIQuadTree*` |  |  |
+| 0x98 | `mName` | `MtString` | 8 |  |
+| 0xa0 | `mpPolygonVertex` | `MtVector3*` |  |  |
+| 0xa8 | `mpNearWall` | `bool*` |  |  |
+| 0xb0 | `mpWallDistance` | `u16*` |  |  |
+| 0xb8 | `mNumberOfVertex` | `u32` |  |  |
+| 0xc0 | `mpNode` | `rNavigationMesh::nodeData*` |  |  |
+| 0xc8 | `mNumberOfNode` | `u32` |  |  |
+| 0xd0 | `mpNodeInfo` | `rNavigationMesh::nodeInfo*` |  |  |
+| 0xd8 | `mNumberOfNodeInfo` | `u32` |  |  |
+| 0xdc | `mNumberOfTotalAttribute` | `u32` |  |  |
+| 0xe0 | `mNumberOfTotalLink` | `u32` |  |  |
+| 0xe4 | `mNumberOfTotalIndex` | `u32` |  |  |
+| 0xe8 | `mpNodeBuffer` | `u32*` |  |  |
+
+### Nested types
+
+#### `rNavigationMesh::HEADER`
+
+A struct of 16 bytes (0x10); no base.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x0 | `magic` | `u32` |  |  |
+| 0x4 | `version` | `u32` |  |  |
+| 0x8 | `type` | `u32` |  |  |
+| 0xc | `attributeBuffer` | `u32` |  |  |
+
+#### `rNavigationMesh::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rNavigationMesh::nodeData`
+
+A class of 112 bytes (0x70); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mIndex` | `s32` |  |  |
+| 0x10 | `mpAttribute` | `u32*` |  |  |
+| 0x18 | `mNumberOfAttribute` | `u32` |  |  |
+| 0x20 | `mDir` | `MtVector3` | 16 |  |
+| 0x30 | `mLength` | `f32` |  |  |
+| 0x38 | `mpCAttribute` | `u32*` |  |  |
+| 0x40 | `mNumberOfCAttribute` | `u32` |  |  |
+| 0x48 | `mPolygonArea` | `rNavigationMesh::nodeData::PolygonArea` | 16 |  |
+| 0x58 | `mpLinkInformation` | `rNavigationMesh::nodeData::LinkInfo*` |  |  |
+| 0x60 | `mNumberOfLink` | `u32` |  |  |
+| 0x64 | `mConnect` | `bool` |  |  |
+| 0x65 | `mNoMemFree` | `bool` |  |  |
+
+#### `rNavigationMesh::nodeData::LinkInfo`
+
+A struct of 24 bytes (0x18); no base.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x0 | `mLinkNodeIndex` | `s32` |  |  |
+| 0x4 | `mAttribute` | `u32` |  |  |
+| 0x8 | `mPortalNumber` | `u32` |  |  |
+| 0xc | `mLinkCost` | `f32` |  |  |
+| 0x10 | `mSize` | `f32` |  |  |
+| 0x14 | `mHeight` | `f32` |  |  |
+
+#### `rNavigationMesh::nodeData::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rNavigationMesh::nodeData::PolygonArea`
+
+A struct of 16 bytes (0x10); no base.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x0 | `mpVertexIndex` | `s32*` |  |  |
+| 0x8 | `mNumberOfIndex` | `u32` |  |  |
+
+#### `rNavigationMesh::nodeInfo`
+
+A class of 48 bytes (0x30); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mNodeOffset` | `u32` |  |  |
+| 0x10 | `mAABB` | `MtAABB` | 32 |  |
+
+#### `rNavigationMesh::nodeInfo::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cAIObject` | 0 | 8 | [`cAIObject`](../../data-classes/shared/cAIObject.md) |
+| `cAIQuadTree` | 4 | 208 | [`cAIQuadTree`](../../data-classes/stage-and-map/cAIQuadTree.md) |
+| `cAITask` | 17 | 136 | [`cAITask`](../../data-classes/stage-and-map/cAITask.md) |
+| `cAITaskJobPrim` | 5 | 48 | [`cAITaskJobPrim`](../../data-classes/stage-and-map/cAITaskJobPrim.md) |
+| `cAITaskJobPrimList` | 2 | 24 | [`cAITaskJobPrimList`](../../data-classes/stage-and-map/cAITaskJobPrimList.md) |
+| `cAITreeBase` | 5 | 160 | [`cAITreeBase`](../../data-classes/stage-and-map/cAITreeBase.md) |
+| `cAITreeBase::Node` | 2 | 24 | [`cAITreeBase::Node`](../../data-classes/stage-and-map/cAITreeBase.Node.md) |
+| `cAITreeBase::Node::ObjectList` | 2 | 16 | [`cAITreeBase::Node::ObjectList`](../../data-classes/stage-and-map/cAITreeBase.Node.ObjectList.md) |
+| `nAI::TaskPerformanceInfo` | 6 | 40 | [`nAI::TaskPerformanceInfo`](../../data-classes/stage-and-map/nAI.TaskPerformanceInfo.md) |
+| `nAI::TaskPerformanceInfo::LOD` | 3 | 24 | [`nAI::TaskPerformanceInfo::LOD`](../../data-classes/stage-and-map/nAI.TaskPerformanceInfo.LOD.md) |
+
+### Readers
+
+- `cAIAStar::createJobList` (`shared/cAI.cpp`)
+- `cAINavPathTrace::createJobList` (`rPawnAIAction/cAIPathTrace.cpp`)
+- `cAIObject::MyDTI::newInstance` (`shared/cAIObject.cpp`)
+- `cAISvNavPathFinding::setNavCell` (`shared/cAISvPathFinding.cpp`)
+- `cAISvNavPathFinding::setNavigationMesh` (`shared/cAISvPathFinding.cpp`)
+- `cAISvNavPathFinding::setTree` (`shared/cAISvPathFinding.cpp`)
+- `cAITaskJobPrimList::MyDTI::newInstance` (`shared/cAITask.cpp`)
+- `cAITreeBase::MyDTI::newInstance` (`shared/cAI.cpp`)
+- `cAITreeBase::Node::MyDTI::newInstance` (`shared/cAI.cpp`)
+- `nAI::TaskPerformanceInfo::MyDTI::newInstance` (`rNavigationMesh/nAITaskPerformance.cpp`)
+- `rStageInfo::setNaviMesh` (`rStageInfo/rStageInfo.cpp`)
+- `sAI::entryBackgroundTask` (`shared/sAI.cpp`)
+- `sAI::getTaskPerformanceInfo` (`shared/sAI.cpp`)
+- `sAI::removeBackgroundTask` (`shared/sAI.cpp`)
+- `sAI::searchTaskPerformanceInfo` (`shared/sAI.cpp`)
+- `sAI::setTaskPerformanceInfo` (`shared/sAI.cpp`)
+- `sAIExt::setNavigationMesh` (`shared/sAIExt.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 ```mermaid

@@ -1,0 +1,16 @@
+classDiagram
+    direction BT
+    class n0["rObjCollision"]
+    class n1["rObjCollision::MyDTI"]
+    class n2["MtDTI"]
+    class n3["rAttackParam"]
+    class n4["rCollIndex"]
+    class n5["rCollNode"]
+    n0 ..> n1 : creates
+    n0 --> n3 : mpAttackParam
+    n0 --> n4 : mpCollIndex
+    n0 --> n5 : mpCollNode
+    n1 --|> n2
+    cssClass "n0,n1" application
+    cssClass "n2" framework
+    cssClass "n3,n4,n5" data

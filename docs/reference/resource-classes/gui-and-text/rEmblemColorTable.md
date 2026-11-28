@@ -46,6 +46,61 @@ A default [rTbl2](../../formats/rtbl2.md) table: version, record count (32), the
 
 1 member the dump does not print and the extractor does not name is left out.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rEmblemColorTable` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rEmblemColorTable.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cEmblemColorTable`](../../data-classes/gui-and-text/cEmblemColorTable.md) |  | `MtObject` | 2 |
+| `rEmblemColorTable::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rEmblemColorTable`
+
+No data members.
+
+### Nested types
+
+#### `rEmblemColorTable::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cEmblemColorTable` | 2 | 16 | [`cEmblemColorTable`](../../data-classes/gui-and-text/cEmblemColorTable.md) |
+
+### Readers
+
+- `allocData` (`shared/rTbl2.cpp`)
+- `cEmblemColorTable::MyDTI::newInstance` (`rEmblemColorTable/rEmblemColorTable.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`rEmblemColorTable/rEmblemColorTable.cpp`)
+- `getDataNum` (`rEmblemColorTable/rEmblemColorTable.cpp`)
+- `load` (`rEmblemColorTable/rEmblemColorTable.cpp`)
+- `loadCore` (`rEmblemColorTable/rEmblemColorTable.cpp`)
+- `save` (`derived/rEmblemColorTable.save.cpp`)
+- `~rTbl2` (`rEmblemColorTable/rEmblemColorTable.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

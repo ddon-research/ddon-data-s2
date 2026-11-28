@@ -60,6 +60,140 @@ There is no own save; the round trip goes through a derived save that writes the
 
 The first 8 of 12 members.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rScheduler` holds its data in, from the DWARF layout records: 4 types with 28 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rScheduler.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rScheduler::KEY` |  |  | 2 |
+| `rScheduler::MyDTI` |  | `MtDTI` | 0 |
+| `rScheduler::TRACK` |  |  | 16 |
+
+### Fields of `rScheduler`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mpHeader` | `rScheduler::HEADER*` |  |  |
+
+### Nested types
+
+#### `rScheduler::HEADER`
+
+A struct of 80 bytes (0x50); no base.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x0 | `magic` | `u32` |  |  |
+| 0x4 | `version` | `u16` |  |  |
+| 0x6 | `track_num` | `u16` |  |  |
+| 0x8 | `crc` | `u32` |  |  |
+| 0xc | `frame_max` | `u32` |  |  |
+| 0xc | `floor_frame` | `u32` |  |  |
+| 0xc | `reserved` | `u32` |  |  |
+| 0x10 | `base_track` | `u32` |  |  |
+| 0x18 | `meta_data` | `u8*` |  |  |
+| 0x20 | `track` | `rScheduler::TRACK[1]` | 48 |  |
+
+#### `rScheduler::KEY`
+
+A struct of 4 bytes (0x4); no base.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x0 | `frame` | `u32` |  |  |
+| 0x0 | `mode` | `u32` |  |  |
+
+#### `rScheduler::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rScheduler::TRACK`
+
+A struct of 48 bytes (0x30); no base.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x0 | `track_type` | `u32` |  |  |
+| 0x0 | `prop_type` | `u32` |  |  |
+| 0x0 | `key_num` | `u32` |  |  |
+| 0x4 | `(anonymous)` | `rScheduler::TRACK::anonymous_type` |  |  |
+| 0x4 | `parent_index` | `u32` |  |  |
+| 0x4 | `move_line` | `s32` |  |  |
+| 0x8 | `(anonymous)` | `rScheduler::TRACK::anonymous_type` |  |  |
+| 0x8 | `prop_name` | `MT_CTSTR` |  |  |
+| 0x8 | `track_name` | `MT_CTSTR` |  |  |
+| 0x10 | `(anonymous)` | `rScheduler::TRACK::anonymous_type` |  |  |
+| 0x10 | `prop_index` | `u32` |  |  |
+| 0x10 | `dti_id` | `u32` |  |  |
+| 0x10 | `pdti` | `const MtDTI*` |  |  |
+| 0x18 | `unit_group` | `u64` |  |  |
+| 0x20 | `key_frame` | `rScheduler::KEY*` |  |  |
+| 0x28 | `key_value` | `u8*` |  |  |
+
+### Enums
+
+#### `rScheduler::KEY::MODE`
+
+| Enumerator | Value | Meaning |
+| --- | --- | --- |
+| `MODE_CONSTANT` | 0 |  |
+| `MODE_OFFSET` | 1 |  |
+| `MODE_TRIGGER` | 2 |  |
+| `MODE_LINEAR` | 3 |  |
+| `MODE_OFFSET_F` | 4 |  |
+| `MODE_HERMITE` | 5 |  |
+
+#### `rScheduler::TRACK::TYPE`
+
+| Enumerator | Value | Meaning |
+| --- | --- | --- |
+| `TYPE_UNKNOWN` | 0 |  |
+| `TYPE_ROOT` | 1 |  |
+| `TYPE_UNIT` | 2 |  |
+| `TYPE_SYSTEM` | 3 |  |
+| `TYPE_SCHEDULER` | 4 |  |
+| `TYPE_OBJECT` | 5 |  |
+| `TYPE_INT` | 6 |  |
+| `TYPE_INT64` | 7 |  |
+| `TYPE_VECTOR` | 8 |  |
+| `TYPE_FLOAT` | 9 |  |
+| `TYPE_FLOAT64` | 10 |  |
+| `TYPE_BOOL` | 11 |  |
+| `TYPE_REF` | 12 |  |
+| `TYPE_RESOURCE` | 13 |  |
+| `TYPE_STRING` | 14 |  |
+| `TYPE_EVENT` | 15 |  |
+| `TYPE_MATRIX` | 16 |  |
+
+### Readers
+
+- `rStageInfo::setFltScheduler` (`rStageInfo/rStageInfo.cpp`)
+- `rStageInfo::setScrScheduler` (`rStageInfo/rStageInfo.cpp`)
+- `rWeatherStageInfo::load` (`shared/rWeatherInfo.cpp`)
+- `save` (`derived/rScheduler.save.cpp`)
+- `uScheduler::getMarker` (`shared/uScheduler.cpp`)
+- `uScheduler::getUnitIndex` (`shared/uScheduler.cpp`)
+- `uScheduler::setData` (`shared/uScheduler.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 rScheduler has 29 resource neighbours, too many for one diagram; the category graph on [About how the resources connect](../../../explanation/resources/connectedness.md) shows the links between [the categories](../index.md#the-categories) instead.

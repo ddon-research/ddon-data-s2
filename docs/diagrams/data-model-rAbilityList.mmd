@@ -1,0 +1,19 @@
+classDiagram
+    direction BT
+    class n0["rAbilityList"]
+    class n1["cAbilityData"]
+    class n2["cAbilityParam"]
+    class n3["cAbilityParam::cParamData"]
+    class n4["rAbilityList::MyDTI"]
+    class n5["MtDTI"]
+    class n6["MtObject"]
+    n0 *-- n1 : mDataList
+    n0 ..> n4 : creates
+    n1 *-- n2 : mParamArray
+    n1 --|> n6
+    n2 *-- n3 : mParamDataArray
+    n2 --|> n6
+    n3 --|> n6
+    n4 --|> n5
+    cssClass "n0,n1,n2,n3,n4" application
+    cssClass "n5,n6" framework

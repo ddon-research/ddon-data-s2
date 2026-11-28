@@ -40,6 +40,80 @@ A set of animations (motions) for a character, enemy, object or cut scene: per m
 
 `rMotionList::save` (0x11d8ce0) returns false; the round trip goes through a derived save that writes the block back with every pointer turned into its offset.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rMotionList` holds its data in, from the DWARF layout records: 7 types with 60 fields, 1 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rMotionList.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rMotionList::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rMotionList`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mpHdr` | `rMotionList::MOTION_LIST_HDR*` |  |  |
+
+### Nested types
+
+#### `rMotionList::MOTION_LIST_HDR`
+
+A struct of 16 bytes (0x10); no base.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x0 | `magic` | `u32` |  |  |
+| 0x4 | `version` | `u16` |  |  |
+| 0x6 | `motion_num` | `u16` |  |  |
+| 0x8 | `pmotion` | `nMotion::MOTION_INFO* [1]` |  |  |
+
+#### `rMotionList::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `nMotion::KEYFRAME_INFO` | 8 | 16 | [`nMotion::KEYFRAME_INFO`](../../data-classes/animation-and-motion/nMotion.KEYFRAME_INFO.md) |
+| `nMotion::KEYINFO_U32` | 14 | 16 | [`nMotion::KEYINFO_U32`](../../data-classes/animation-and-motion/nMotion.KEYINFO_U32.md) |
+| `nMotion::MOTION_INFO` | 17 | 96 | [`nMotion::MOTION_INFO`](../../data-classes/animation-and-motion/nMotion.MOTION_INFO.md) |
+| `nMotion::MOTION_PARAM` | 13 | 48 | [`nMotion::MOTION_PARAM`](../../data-classes/shared/nMotion.MOTION_PARAM.md) |
+| `nMotion::SEQUENCE_INFO` | 4 | 80 | [`nMotion::SEQUENCE_INFO`](../../data-classes/animation-and-motion/nMotion.SEQUENCE_INFO.md) |
+
+### Readers
+
+- `nMotion::setupParam` (`shared/nMotion.cpp`)
+- `rCameraList::load` (`shared/rCameraList.cpp`)
+- `save` (`derived/rCameraList.save.cpp`)
+- `save` (`derived/rMotionList.save.cpp`)
+- `uCharacterSelect::updateModel` (`shared/uCharacterSelect.cpp`)
+- `uDDOModel::getMotionInfo` (`shared/uDDOModel.cpp`)
+- `uMockUpModel::getMotionMaxFrame` (`shared/uMockUpModel.cpp`)
+- `uMockUpModel::setEmotionList` (`shared/uMockUpModel.cpp`)
+- `uModel::getMotionListProp` (`shared/uModel.cpp`)
+- `uModel::setMotionList` (`shared/uModel.cpp`)
+- `uModel::setupMotionParam` (`shared/uModel.cpp`)
+- `uUIMockUp::setupFromSaveData` (`shared/uUIMockUp.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

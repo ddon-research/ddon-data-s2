@@ -1,0 +1,27 @@
+classDiagram
+    direction BT
+    class n0["rModel"]
+    class n1["rModel::BOUNDARY_INFO"]
+    class n2["rModel::JOINT_INFO"]
+    class n3["rModel::MATERIAL_NAME"]
+    class n4["rModel::MODEL_INFO"]
+    class n5["rModel::MyDTI"]
+    class n6["rModel::PARTS_INFO"]
+    class n7["rModel::PRIMITIVE_INFO"]
+    class n8["rModel::RECALCNORMAL_INFO"]
+    class n9["MtDTI"]
+    class n10["rMaterial"]
+    n0 --> n1 : mBoundaryInfo
+    n0 --> n2 : mJointInfo
+    n0 --> n3 : mMaterialName
+    n0 *-- n4 : mModelInfo
+    n0 ..> n5 : creates
+    n0 --> n6 : mPartsInfo
+    n0 --> n7 : mPrimitiveInfo
+    n0 *-- n8 : mRCNInfo
+    n0 --> n10 : mpMaterial
+    n5 --|> n9
+    n7 --> n1 : boundary
+    cssClass "n0,n1,n2,n3,n4,n5,n6,n7,n8" application
+    cssClass "n9" framework
+    cssClass "n10" data

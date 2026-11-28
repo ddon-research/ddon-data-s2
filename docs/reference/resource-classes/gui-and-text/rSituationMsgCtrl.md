@@ -44,6 +44,70 @@ When an NPC's or pawn's message groups apply: per group serial, the quest that s
 | 0 | 19914 | false | false | 0 |
 | 0 | 19915 | false | false | 0 |
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rSituationMsgCtrl` holds its data in, from the DWARF layout records: 3 types with 5 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rSituationMsgCtrl.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rSituationMsgCtrl::MyDTI` |  | `MtDTI` | 0 |
+| `rSituationMsgCtrl::cSituationData` |  | `MtObject` | 5 |
+| `rSituationMsgCtrl::cSituationData::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rSituationMsgCtrl`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mArray` | `MtTypedArray<rSituationMsgCtrl::cSituationData>` | 32 |  |
+
+### Nested types
+
+#### `rSituationMsgCtrl::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rSituationMsgCtrl::cSituationData`
+
+A class of 32 bytes (0x20); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mGroupSerial` | `u32` |  |  |
+| 0xc | `mStartQuestId` | `u32` |  |  |
+| 0x10 | `mIsStartQuestIdStart` | `bool` |  |  |
+| 0x14 | `mEndQuestId` | `u32` |  |  |
+| 0x18 | `mIsEndQuestIdStart` | `bool` |  |  |
+
+#### `rSituationMsgCtrl::cSituationData::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Readers
+
+- `nDDOIO::readMtArray` (`rSituationMsgCtrl/rSituationMsgCtrl.cpp`)
+- `nDDOIO::writeMtArray` (`rSituationMsgCtrl/rSituationMsgCtrl.cpp`)
+- `~MtTypedArray` (`rSituationMsgCtrl/rSituationMsgCtrl.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

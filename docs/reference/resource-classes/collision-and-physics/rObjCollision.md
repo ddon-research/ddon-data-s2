@@ -37,6 +37,65 @@ The hit collision of a character or object: three tables in one file, the collis
 
 `rObjCollision::save` (0x6b1230, rendered) writes only the magic, version 110 and a zero `u16`, not the tables, so the census round-trips the files through a derived save.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rObjCollision` holds its data in, from the DWARF layout records: 1 type with 0 fields, 1 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rObjCollision.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rObjCollision::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rObjCollision`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mpCollIndex` | `rCollIndex*` |  |  |
+| 0x78 | `mpCollNode` | `rCollNode*` |  |  |
+| 0x80 | `mpAttackParam` | `rAttackParam*` |  |  |
+
+### Nested types
+
+#### `rObjCollision::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Other resources it names
+
+- [`rAttackParam`](../game-data-tables/rAttackParam.md)
+- [`rCollIndex`](rCollIndex.md)
+- [`rCollNode`](rCollNode.md)
+
+### Readers
+
+- `cOmComponent::eraseObjCollision` (`shared/cOmComponent.cpp`)
+- `cOmComponent::initObjCollision` (`shared/cOmComponent.cpp`)
+- `cpJobBase::setCollision` (`shared/cpJobBase.cpp`)
+- `cpObjCollisionBase::createNodeCore` (`shared/cpObjCollision.cpp`)
+- `cpObjCollisionBase::createNodeFromIndex` (`shared/cpObjCollision.cpp`)
+- `cpObjCollisionBase::setResource` (`shared/cpObjCollision.cpp`)
+- `sObjCollision::registResFromObjCol` (`shared/sObjCollision.cpp`)
+- `sObjCollision::releaseResFromObjCol` (`shared/sObjCollision.cpp`)
+- `save` (`derived/rObjCollision.save.cpp`)
+- `uHuman::resetCstmCollision` (`shared/uHuman.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 ```mermaid

@@ -1,0 +1,20 @@
+classDiagram
+    direction BT
+    class n0["rSoundReverb"]
+    class n1["rSoundReverb::HEADER"]
+    class n2["rSoundReverb::MyDTI"]
+    class n3["rSoundReverb::cSoundReverbData"]
+    class n4["rSoundReverb::cSoundReverbData::MyDTI"]
+    class n5["sSound::ReverbParameter"]
+    class n6["MtDTI"]
+    class n7["MtObject"]
+    n0 *-- n1 : mHeader
+    n0 ..> n2 : creates
+    n0 *-- n3 : mReverb
+    n0 ..> n4 : creates
+    n2 --|> n6
+    n3 *-- n5 : mReverbData
+    n3 --|> n7
+    n4 --|> n6
+    cssClass "n0,n1,n2,n3,n4,n5" application
+    cssClass "n6,n7" framework

@@ -39,6 +39,82 @@ The groups of emotes for the NPCs of the player's room: each group a list of emo
 
 `rEmoteGroup::save` (0x6684c0, a recorded body) writes the magic and version, the group count, the block size computed the same way, and per group its count and its `mEmo` values.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rEmoteGroup` holds its data in, from the DWARF layout records: 5 types with 3 fields, 5 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rEmoteGroup.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rEmoteGroup::InfoBinary` |  | `MtObject` | 2 |
+| `rEmoteGroup::InfoBinary::MotDataBinary` |  | `MtObject` | 1 |
+| `rEmoteGroup::InfoBinary::MotDataBinary::MyDTI` |  | `MtDTI` | 0 |
+| `rEmoteGroup::InfoBinary::MyDTI` |  | `MtDTI` | 0 |
+| `rEmoteGroup::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rEmoteGroup`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mpArray` | `rEmoteGroup::InfoBinary*` |  |  |
+| 0x78 | `mArrayNum` | `u32` |  |  |
+
+### Nested types
+
+#### `rEmoteGroup::InfoBinary`
+
+A class of 24 bytes (0x18); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mpMotList` | `rEmoteGroup::InfoBinary::MotDataBinary*` |  |  |
+| 0x10 | `mMotListNum` | `u32` |  |  |
+
+#### `rEmoteGroup::InfoBinary::MotDataBinary`
+
+A class of 16 bytes (0x10); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mEmo` | `s16` |  |  |
+
+#### `rEmoteGroup::InfoBinary::MotDataBinary::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rEmoteGroup::InfoBinary::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rEmoteGroup::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Readers
+
+No function outside these classes' own methods names them.
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

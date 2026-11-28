@@ -1,0 +1,22 @@
+classDiagram
+    direction BT
+    class n0["rWaypoint"]
+    class n1["rWaypoint::MyDTI"]
+    class n2["rWaypoint::cPoint"]
+    class n3["rWaypoint::cPoint::MyDTI"]
+    class n4["rWaypoint::cRoute"]
+    class n5["rWaypoint::cRoute::MyDTI"]
+    class n6["MtDTI"]
+    class n7["MtObject"]
+    n0 ..> n1 : creates
+    n0 *-- n2 : mPointList
+    n0 ..> n3 : creates
+    n0 *-- n4 : mRouteList
+    n0 ..> n5 : creates
+    n1 --|> n6
+    n2 --|> n7
+    n3 --|> n6
+    n4 --|> n7
+    n5 --|> n6
+    cssClass "n0,n1,n2,n3,n4,n5" application
+    cssClass "n6,n7" framework

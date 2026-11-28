@@ -1,0 +1,15 @@
+classDiagram
+    direction BT
+    class n0["rSoundRequest"]
+    class n1["rSoundRequest::Element"]
+    class n2["rSoundRequest::MyDTI"]
+    class n3["MtDTI"]
+    class n4["rSoundBank"]
+    n0 --> n1 : mpElement
+    n0 ..> n2 : creates
+    n0 *-- n4 : mBankList
+    n1 --> n4 : mpBank
+    n2 --|> n3
+    cssClass "n0,n1,n2" application
+    cssClass "n3" framework
+    cssClass "n4" data

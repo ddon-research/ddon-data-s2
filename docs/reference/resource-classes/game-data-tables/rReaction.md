@@ -59,6 +59,74 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 † ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 15 values compared.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rReaction` holds its data in, from the DWARF layout records: 5 types with 20 fields, 4 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rReaction.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cReaction`](../../data-classes/game-data-tables/cReaction.md) |  | `MtObject` | 7 |
+| [`cReaction::cAction`](../../data-classes/game-data-tables/cReaction.cAction.md) |  | `MtObject` | 4 |
+| [`cReaction::cCondition`](../../data-classes/game-data-tables/cReaction.cCondition.md) |  | `MtObject` | 5 |
+| `rReaction::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rReaction`
+
+No data members.
+
+### Nested types
+
+#### `rReaction::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cReaction` | 7 | 312 | [`cReaction`](../../data-classes/game-data-tables/cReaction.md) |
+| `cReaction::cAction` | 4 | 24 | [`cReaction::cAction`](../../data-classes/game-data-tables/cReaction.cAction.md) |
+| `cReaction::cCondition` | 5 | 40 | [`cReaction::cCondition`](../../data-classes/game-data-tables/cReaction.cCondition.md) |
+| `cReaction::cTrigger` | 4 | 24 | [`cReaction::cTrigger`](../../data-classes/game-data-tables/cReaction.cTrigger.md) |
+
+### Readers
+
+- `allocData` (`shared/rReaction.cpp`)
+- `allocData` (`shared/rTbl2.cpp`)
+- `cReaction::MyDTI::newInstance` (`shared/rReaction.cpp`)
+- `cReaction::cAction::MyDTI::newInstance` (`shared/rReaction.cpp`)
+- `cReaction::cCondition::MyDTI::newInstance` (`shared/rReaction.cpp`)
+- `cReaction::cTrigger::MyDTI::newInstance` (`shared/rReaction.cpp`)
+- `cpReaction::checkCondDamageAng` (`shared/cpReaction.cpp`)
+- `cpReaction::checkCondition` (`shared/cpReaction.cpp`)
+- `cpReaction::isTriggerCheck` (`shared/cpReaction.cpp`)
+- `cpReaction::setResource` (`shared/cpReaction.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`shared/rReaction.cpp`)
+- `getDataNum` (`shared/rReaction.cpp`)
+- `load` (`shared/rReaction.cpp`)
+- `loadCore` (`shared/rReaction.cpp`)
+- `save` (`derived/rReaction.save.cpp`)
+- `~rTbl2` (`shared/rReaction.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

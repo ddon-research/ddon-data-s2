@@ -1,0 +1,46 @@
+# `cDynamicBVHCollision::Node`
+
+<!-- data-model:generated begin -->
+## At a glance
+
+| | |
+| --- | --- |
+| Base chain | `cDynamicBVHCollision::Node : MtObject` |
+| Size | 64 bytes (0x40), a class |
+| Header | `recompilation/src/XFramework/cDynamicBVHCollision.h` |
+| Held by | `cDynamicBVHCollision::mpReservedNodeArray`, `cDynamicBVHCollision::mpRoot`, `cDynamicBVHCollision::mppReservedNodeNoUseArray`, `cDynamicBVHCollision::Node::mpChild`, `cDynamicBVHCollision::Node::mpParent`, `nZone::cLayoutElement::mpDynamicBVHNode` |
+| Reached from | [`rZone`](../../resource-classes/stage-and-map/rZone.md) |
+
+## Fields
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mpParent` | `cDynamicBVHCollision::Node*` |  |  |
+| 0x10 | `(anonymous)` | `cDynamicBVHCollision::Node::anonymous_type` |  |  |
+| 0x10 | `(anonymous)` | `anonymous_type` |  |  |
+| 0x10 | `mpChild` | `cDynamicBVHCollision::Node* [2]` |  |  |
+| 0x10 | `mpLeaf` | `MtObject*` |  |  |
+| 0x20 | `mAABB` | `MtAABB` | 32 |  |
+
+## Where the code reads it
+
+- `cDynamicBVHCollision::Node::MyDTI::newInstance` (`shared/cDynamicBVHCollision.cpp`)
+- `cDynamicBVHCollision::applyWorldOffsetCore` (`shared/cDynamicBVHCollision.cpp`)
+- `cDynamicBVHCollision::createNewNodeForNode` (`shared/cDynamicBVHCollision.cpp`)
+- `cDynamicBVHCollision::deleteTreeAllCore` (`shared/cDynamicBVHCollision.cpp`)
+- `cDynamicBVHCollision::insertLeaf` (`shared/cDynamicBVHCollision.cpp`)
+- `cDynamicBVHCollision::removeLeaf` (`shared/cDynamicBVHCollision.cpp`)
+- `cDynamicBVHCollision::splitAndStockNode` (`shared/cDynamicBVHCollision.cpp`)
+- `cDynamicBVHCollision::unregistAllCore` (`shared/cDynamicBVHCollision.cpp`)
+- `cDynamicBVHCollision::updateLeaf` (`shared/cDynamicBVHCollision.cpp`)
+- `nCollision::cCollisionNodeGroup::registDynamicBVHNode` (`shared/nCollisionNode.cpp`)
+- `sCollision::cSbcArrayBP::runReserveInfoRCollisionMatrixIdentity` (`shared/sCollision.cpp`)
+- `sCollision::cSbcSkinMesh::runUnregisterUnitReserveAll` (`shared/sCollision.cpp`)
+- `sScene::attachNode` (`shared/sScene.cpp`)
+
+## Related
+
+- Base: `MtObject`
+- The resource: [`rZone`](../../resource-classes/stage-and-map/rZone.md)
+
+<!-- data-model:generated end -->

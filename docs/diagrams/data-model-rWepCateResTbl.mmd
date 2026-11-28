@@ -1,0 +1,18 @@
+classDiagram
+    direction BT
+    class n0["rWepCateResTbl"]
+    class n1["cWepCateResTbl"]
+    class n2["rWepCateResTbl::MyDTI"]
+    class n3["MtDTI"]
+    class n4["MtObject"]
+    class n5["rEffectProvider"]
+    class n6["rSoundRequest"]
+    n0 ..> n1 : creates
+    n0 ..> n2 : creates
+    n1 --|> n4
+    n1 *-- n5 : mpEffRes
+    n1 *-- n6 : mpSndRes
+    n2 --|> n3
+    cssClass "n0,n1,n2" application
+    cssClass "n3,n4" framework
+    cssClass "n5,n6" data

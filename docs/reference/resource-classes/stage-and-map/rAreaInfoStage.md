@@ -50,6 +50,66 @@ A table that assigns each stage number to an area id: which area a stage lies in
 | 1 | {En: "Hidell Plains", Jp: "Hidell Plains"} | {En: "The White Dragon Temple", Jp: "The White Dragon Temple"} | 200 |
 | 1 | {En: "Hidell Plains", Jp: "Hidell Plains"} | {En: "Audience Chamber", Jp: "Audience Chamber"} | 201 |
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rAreaInfoStage` holds its data in, from the DWARF layout records: 3 types with 2 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rAreaInfoStage.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rAreaInfoStage::MyDTI` |  | `MtDTI` | 0 |
+| `rAreaInfoStage::cAreaInfoStage` |  | `MtObject` | 2 |
+| `rAreaInfoStage::cAreaInfoStage::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rAreaInfoStage`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mAreaInfoStage` | `MtTypedArray<rAreaInfoStage::cAreaInfoStage>` | 32 |  |
+
+### Nested types
+
+#### `rAreaInfoStage::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rAreaInfoStage::cAreaInfoStage`
+
+A class of 16 bytes (0x10); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mStageNo` | `u32` |  |  |
+| 0xc | `mAreaId` | `u32` |  |  |
+
+#### `rAreaInfoStage::cAreaInfoStage::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Readers
+
+- `nDDOIO::readMtArray` (`rAreaInfoStage/rAreaInfoStage.cpp`)
+- `~MtTypedArray` (`rAreaInfoStage/rAreaInfoStage.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

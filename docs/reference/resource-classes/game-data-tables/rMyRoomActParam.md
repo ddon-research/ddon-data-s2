@@ -66,6 +66,62 @@ All but the last two go through `nDDOIO::readData`. No `save` of its own; the re
 
 The first 8 of 18 members. † ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 340 values compared.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rMyRoomActParam` holds its data in, from the DWARF layout records: 2 types with 18 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rMyRoomActParam.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cMyRoomActParam`](../../data-classes/game-data-tables/cMyRoomActParam.md) |  | `MtObject` | 18 |
+| `rMyRoomActParam::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rMyRoomActParam`
+
+No data members.
+
+### Nested types
+
+#### `rMyRoomActParam::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cMyRoomActParam` | 18 | 80 | [`cMyRoomActParam`](../../data-classes/game-data-tables/cMyRoomActParam.md) |
+
+### Readers
+
+- `allocData` (`rMyRoomActParam/rMyRoomActParam.cpp`)
+- `allocData` (`shared/rTbl2.cpp`)
+- `cMyRoomActParam::MyDTI::newInstance` (`rMyRoomActParam/rMyRoomActParam.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`rMyRoomActParam/rMyRoomActParam.cpp`)
+- `getDataNum` (`rMyRoomActParam/rMyRoomActParam.cpp`)
+- `load` (`rMyRoomActParam/rMyRoomActParam.cpp`)
+- `loadCore` (`rMyRoomActParam/rMyRoomActParam.cpp`)
+- `save` (`derived/rMyRoomActParam.save.cpp`)
+- `~rTbl2` (`rMyRoomActParam/rMyRoomActParam.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

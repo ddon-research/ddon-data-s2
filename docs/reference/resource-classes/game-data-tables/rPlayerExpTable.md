@@ -53,6 +53,64 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ddon-extractor's JSON agrees on all 160 values compared.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rPlayerExpTable` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rPlayerExpTable.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cPlayerExpTable`](../../data-classes/game-data-tables/cPlayerExpTable.md) |  | `MtObject` | 2 |
+| `rPlayerExpTable::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rPlayerExpTable`
+
+No data members.
+
+### Nested types
+
+#### `rPlayerExpTable::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cPlayerExpTable` | 2 | 16 | [`cPlayerExpTable`](../../data-classes/game-data-tables/cPlayerExpTable.md) |
+
+### Readers
+
+- `allocData` (`shared/rTbl2.cpp`)
+- `cContextPlayerInfo::getNeedExp` (`shared/cContextPlayerInfo.cpp`)
+- `cPlayerExpTable::MyDTI::newInstance` (`rPlayerExpTable/rPlayerExpTable.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`rPlayerExpTable/rPlayerExpTable.cpp`)
+- `getDataNum` (`rPlayerExpTable/rPlayerExpTable.cpp`)
+- `load` (`rPlayerExpTable/rPlayerExpTable.cpp`)
+- `loadCore` (`rPlayerExpTable/rPlayerExpTable.cpp`)
+- `sGame::LoadPlayerExpTable` (`shared/sGame.cpp`)
+- `sGame::getPlayerExpTable` (`shared/sGame.cpp`)
+- `save` (`derived/rPlayerExpTable.save.cpp`)
+- `~rTbl2` (`rPlayerExpTable/rPlayerExpTable.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

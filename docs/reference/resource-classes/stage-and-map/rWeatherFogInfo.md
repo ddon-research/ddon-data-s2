@@ -44,6 +44,65 @@ The [rTbl2](../../formats/rtbl2.md) table loads through `rTbl2<cWeatherFogInfo>:
 
 † ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 12 values compared.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rWeatherFogInfo` holds its data in, from the DWARF layout records: 3 types with 6 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rWeatherFogInfo.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cWeatherFogInfo`](../../data-classes/stage-and-map/cWeatherFogInfo.md) |  | `cWeatherObjectRes` | 6 |
+| `rWeatherFogInfo::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rWeatherFogInfo`
+
+No data members.
+
+### Nested types
+
+#### `rWeatherFogInfo::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cWeatherFogInfo` | 6 | 48 | [`cWeatherFogInfo`](../../data-classes/stage-and-map/cWeatherFogInfo.md) |
+| `cWeatherObjectRes` | 0 | 8 | [`cWeatherObjectRes`](../../data-classes/shared/cWeatherObjectRes.md) |
+
+### Readers
+
+- `allocData` (`shared/rTbl2.cpp`)
+- `cCommonSkyFogData::initFromData` (`shared/uSkyFog.cpp`)
+- `cWeatherFogInfo::MyDTI::newInstance` (`shared/rWeatherInfo.cpp`)
+- `cWeatherObjectRes::MyDTI::newInstance` (`shared/nWeather.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`shared/rWeatherInfo.cpp`)
+- `getDataNum` (`shared/rWeatherInfo.cpp`)
+- `load` (`shared/rWeatherInfo.cpp`)
+- `loadCore` (`shared/rWeatherInfo.cpp`)
+- `rWeatherParamInfoTbl::loadData` (`shared/rWeatherInfo.cpp`)
+- `save` (`derived/rWeatherFogInfo.save.cpp`)
+- `~rTbl2` (`shared/rWeatherInfo.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

@@ -56,6 +56,77 @@ A stage's sky: the sky resources, the model scheduler, the star model, texture a
 
 The first 8 of 11 members.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rWeatherStageInfo` holds its data in, from the DWARF layout records: 1 type with 0 fields, 1 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rWeatherStageInfo.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rWeatherStageInfo::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rWeatherStageInfo`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mpSkyRes` | `res_ptr<rSky>` | 8 |  |
+| 0x78 | `mpRefSkyRes` | `res_ptr<rSky>` | 8 |  |
+| 0x80 | `mpModelScheduler` | `res_ptr<rScheduler>` | 8 |  |
+| 0x88 | `mpStarModel` | `res_ptr<rModel>` | 8 |  |
+| 0x90 | `mpStarTex` | `res_ptr<rTexture>` | 8 |  |
+| 0x98 | `mpStarCatalog` | `res_ptr<rStarCatalog>` | 8 |  |
+| 0xa0 | `mStarSize` | `f32` |  |  |
+| 0xa4 | `mStarrySkyIntensity` | `f32` |  |  |
+| 0xa8 | `mStarTwinkleAmplitude` | `f32` |  |  |
+| 0xb0 | `mEnvMapBaseColor` | `MtVector3[2]` | 32 |  |
+| 0xd0 | `mEnvMapBlendColorScale` | `f32[2]` |  |  |
+
+### Nested types
+
+#### `rWeatherStageInfo::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Enums
+
+#### `rWeatherStageInfo::ResStatus`
+
+| Enumerator | Value | Meaning |
+| --- | --- | --- |
+| `MAGIC_NUM` | 1598640983 |  |
+| `DATA_VERSION` | 7 |  |
+
+### Other resources it names
+
+- [`rModel`](../model-and-mesh/rModel.md)
+- [`rScheduler`](../event-and-camera/rScheduler.md)
+- [`rSky`](rSky.md)
+- [`rStarCatalog`](rStarCatalog.md)
+- [`rTexture`](../texture-and-material/rTexture.md)
+
+### Readers
+
+- `aTitle::loadResTitleWeather` (`shared/aTitle.cpp`)
+- `sWeatherManager::loadResStageWeatherSkyStar` (`rLayout/sWeatherManager.cpp`)
+- `sWeatherManager::setWeatherStageInfo` (`rLayout/sWeatherManager.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 ```mermaid

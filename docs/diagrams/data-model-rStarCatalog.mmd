@@ -1,0 +1,11 @@
+classDiagram
+    direction BT
+    class n0["rStarCatalog"]
+    class n1["rStarCatalog::MyDTI"]
+    class n2["rStarCatalog::StarData"]
+    class n3["MtDTI"]
+    n0 ..> n1 : creates
+    n0 --> n2 : mpStarCatalog
+    n1 --|> n3
+    cssClass "n0,n1,n2" application
+    cssClass "n3" framework

@@ -87,6 +87,76 @@ The first 8 of 60 members.
 
 *Inferred:* the extractor's `ArcTagID` is 1148846080 (0x447A0000, the bits of the `f32` 1000) in all 1,943 records, and its first record's `TargetJntNo` is 1065353216 (0x3F800000, the bits of 1.0). The load reads these two as `u32` and `s32` (order 16 above), so either the file holds floats there or the extractor's fields are shifted; no field dump covers this file to decide.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rOmParam` holds its data in, from the DWARF layout records: 2 types with 55 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rOmParam.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cOmParam`](../../data-classes/game-data-tables/cOmParam.md) |  | `MtObject` | 55 |
+| `rOmParam::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rOmParam`
+
+No data members.
+
+### Nested types
+
+#### `rOmParam::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cOmParam` | 55 | 416 | [`cOmParam`](../../data-classes/game-data-tables/cOmParam.md) |
+
+### Other resources it names
+
+- [`rCaughtInfoParam`](../game-data-other/rCaughtInfoParam.md)
+- [`rCollision`](../collision-and-physics/rCollision.md)
+- [`rDeformWeightMap`](../model-and-mesh/rDeformWeightMap.md)
+- [`rEffectProvider`](../effect/rEffectProvider.md)
+- [`rJointInfo`](../animation-and-motion/rJointInfo.md)
+- [`rModel`](../model-and-mesh/rModel.md)
+- [`rMotionList`](../animation-and-motion/rMotionList.md)
+- [`rObjCollision`](../collision-and-physics/rObjCollision.md)
+- [`rRigidBody`](../collision-and-physics/rRigidBody.md)
+- [`rSoundMotionSe`](../sound/rSoundMotionSe.md)
+- [`rSoundRequest`](../sound/rSoundRequest.md)
+- [`rSwingModel`](../model-and-mesh/rSwingModel.md)
+- [`rZone`](../stage-and-map/rZone.md)
+
+### Readers
+
+- `cOmComponent::initMotionSe` (`shared/cOmComponent.cpp`)
+- `cOmControl::getOmParam` (`shared/cOmControl.cpp`)
+- `cOmControl::initLot` (`shared/cOmControl.cpp`)
+- `cOmParam::MyDTI::newInstance` (`rOmParam/rOmParam.cpp`)
+- `sOmManager::findOmParam` (`shared/sOmManager.cpp`)
+- `sOmManager::getGatherGrp` (`shared/sOmManager.cpp`)
+- `sOmManager::setOMPResource` (`shared/sOmManager.cpp`)
+- `uOmModel::getOmParam` (`shared/uOmModel.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 rOmParam has 13 resource neighbours, too many for one diagram; the category graph on [About how the resources connect](../../../explanation/resources/connectedness.md) shows the links between [the categories](../index.md#the-categories) instead.

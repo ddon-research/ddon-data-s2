@@ -35,6 +35,87 @@ The pawns' action catalogue: per action, its group, life and stand-off frames, t
 
 An [rTbl2](../../formats/rtbl2.md) table with its own `loadCore` (0x6caec0): after the version it reads two `u32` words (DWARF names them `magic_act` and `magic_other`), the record count with `readDataValue`, allocates the records with `allocData` (which constructs each `cPawnAIAction`), and reads each by `loadData` (0x6caeb0), which calls the record's own `cPawnAIAction::load`. A record holds, among 30 members, `mPawnActID` (0x8), `mGroup` (0xc), `mLifeFrame` and `mStandOffFrame` (0x1c, 0x20), `mpActInters` (0x28, `MtTypedArray<cPawnAIActInter>`: a name id and an owned command interface each), the command control, cancel and check flags, `mEnableJobFlag` (0x54), `mUseRate` and `mUseRangeMin`/`Max` (0x60 to 0x68), and the stamina limits (0x74 onwards).
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rPawnAIAction` holds its data in, from the DWARF layout records: 11 types with 40 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rPawnAIAction.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cPawnAIAction`](../../data-classes/ai-and-fsm/cPawnAIAction.md) |  | `cAIResource` | 30 |
+| `rPawnAIAction::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rPawnAIAction`
+
+No data members.
+
+### Nested types
+
+#### `rPawnAIAction::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cAIResource` | 0 | 8 | [`cAIResource`](../../data-classes/ai-and-fsm/cAIResource.md) |
+| `cPawnAIActInter` | 2 | 24 | [`cPawnAIActInter`](../../data-classes/ai-and-fsm/cPawnAIActInter.md) |
+| `cPawnAIAction` | 30 | 176 | [`cPawnAIAction`](../../data-classes/ai-and-fsm/cPawnAIAction.md) |
+| `cPawnActInterBase` | 2 | 16 | [`cPawnActInterBase`](../../data-classes/ai-and-fsm/cPawnActInterBase.md) |
+| `nDDOUtility::cBitSet<10>` | 1 | 4 | [`nDDOUtility::cBitSet<10>`](../../data-classes/ai-and-fsm/nDDOUtility.cBitSet-10.md) |
+| `nDDOUtility::cBitSet<11>` | 1 | 4 | [`nDDOUtility::cBitSet<11>`](../../data-classes/ai-and-fsm/nDDOUtility.cBitSet-11.md) |
+| `nDDOUtility::cBitSet<128>` | 1 | 16 | [`nDDOUtility::cBitSet<128>`](../../data-classes/ai-and-fsm/nDDOUtility.cBitSet-128.md) |
+| `nDDOUtility::cBitSet<22>` | 1 | 4 | [`nDDOUtility::cBitSet<22>`](../../data-classes/ai-and-fsm/nDDOUtility.cBitSet-22.md) |
+| `nDDOUtility::cBitSet<33>` | 1 | 8 | [`nDDOUtility::cBitSet<33>`](../../data-classes/ai-and-fsm/nDDOUtility.cBitSet-33.md) |
+| `nDDOUtility::cScopedPtr<cPawnActInterBase>` | 1 | 8 | [`nDDOUtility::cScopedPtr<cPawnActInterBase>`](../../data-classes/ai-and-fsm/nDDOUtility.cScopedPtr-cPawnActInterBase.md) |
+
+### Readers
+
+- `allocData` (`shared/rPawnAI.cpp`)
+- `allocData` (`shared/rTbl2.cpp`)
+- `cAIFSM::Core::ClearTransitionFromAllOnceParam::MyDTI::newInstance` (`rAIFSM/cAIFSM.cpp`)
+- `cAIResource::MyDTI::newInstance` (`shared/cAIObject.cpp`)
+- `cPawnAIActInter::MyDTI::newInstance` (`shared/rPawnAI.cpp`)
+- `cPawnActInterBase::MyDTI::newInstance` (`shared/cPawnActInterface.cpp`)
+- `cPawnActInterface::addPawnActInter` (`shared/cPawnActInterface.cpp`)
+- `cPawnActInterface::addPawnActInterPre` (`shared/cPawnActInterface.cpp`)
+- `cPawnActInterface::getActiveActInter` (`shared/cPawnActInterface.cpp`)
+- `cPrioThkCmd::addEnableActID` (`shared/rPriorityThink.cpp`)
+- `cPrioThkCmd::calcDoAction` (`shared/rPriorityThink.cpp`)
+- `cPrioThkCmd::getProperTarget` (`shared/rPriorityThink.cpp`)
+- `cPrioThkCmd::isEnableActInterSupportAfter` (`shared/rPriorityThink.cpp`)
+- `cPrioThkCmd::isEnableActInterSupportNearEm` (`shared/rPriorityThink.cpp`)
+- `cPrioThkCmd::isEnableActInterSupportPartyNoElmC` (`shared/rPriorityThink.cpp`)
+- `cPrioThkCmd::isEnableActInterSupportPartyNoEnchant` (`shared/rPriorityThink.cpp`)
+- `cPrioThkCmd::isEnableActInterSupportPre` (`shared/rPriorityThink.cpp`)
+- `cPrioThkCmd::isEnableActInterSupportSameElemWithOrder` (`shared/rPriorityThink.cpp`)
+- `cPrioThkCmdRetOrder::findPawnAIAction` (`shared/rPriorityThink.cpp`)
+- `cpPawnThink::addResActInterTable` (`rPawnAIAction/cpPawnThink.cpp`)
+- `cpPawnThink::isPawnOrderTargetCure` (`rPawnAIAction/cpPawnThink.cpp`)
+- `cpPawnThink::isPawnOrderTargetEnchant` (`rPawnAIAction/cpPawnThink.cpp`)
+- `cpPawnThink::isPawnOrderTargetOn` (`rPawnAIAction/cpPawnThink.cpp`)
+- `cpPawnThink::isPawnOrderTargetPowerDn` (`rPawnAIAction/cpPawnThink.cpp`)
+- `cpPawnThink::isPawnOrderTargetPowerDnOcd` (`rPawnAIAction/cpPawnThink.cpp`)
+- and 11 more
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

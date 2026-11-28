@@ -44,6 +44,69 @@ One tutorial guide's dialog: the message indexes of its title and category, and 
 | 62 | {En: "もし他のプレイヤーや、そのポーンを含んだ  パーティーを編成している場合は、ポ…", Jp: "もし他のプレイヤーや、そのポーンを含んだ  パーティーを編成している場合は、ポ…"} | 3 |
 | 41 | {En: "最後に、パーティープレイ中にパーティー  から離脱した場合は、白竜神殿からの …", Jp: "最後に、パーティープレイ中にパーティー  から離脱した場合は、白竜神殿からの …"} | 4 |
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rTutorialDialogMessage` holds its data in, from the DWARF layout records: 3 types with 2 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rTutorialDialogMessage.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rTutorialDialogMessage::MyDTI` |  | `MtDTI` | 0 |
+| `rTutorialDialogMessage::cDialogPage` |  | `MtObject` | 2 |
+| `rTutorialDialogMessage::cDialogPage::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rTutorialDialogMessage`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mTitleGmdIdx` | `u32` |  |  |
+| 0x74 | `mCategoryGmdIdx` | `u32` |  |  |
+| 0x78 | `mPageInfo` | `MtTypedArray<rTutorialDialogMessage::cDialogPage>` | 32 |  |
+
+### Nested types
+
+#### `rTutorialDialogMessage::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rTutorialDialogMessage::cDialogPage`
+
+A class of 16 bytes (0x10); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mTextGmdIdx` | `u32` |  |  |
+| 0xc | `mImageId` | `u32` |  |  |
+
+#### `rTutorialDialogMessage::cDialogPage::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Readers
+
+- `nDDOIO::readMtArray` (`rTutorialDialogMessage/rTutorialDialogMessage.cpp`)
+- `sTutorialGuide::cOpenGuideNo::getImageId` (`shared/sTutorialGuide.cpp`)
+- `~MtTypedArray` (`rTutorialDialogMessage/rTutorialDialogMessage.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

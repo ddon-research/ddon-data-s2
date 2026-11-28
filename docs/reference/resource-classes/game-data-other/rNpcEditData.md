@@ -32,6 +32,68 @@ What an NPC wears and holds: sixteen equipment ids and one item id, one file per
 
 `rNpcEditData::load` (0x6aa5a0) reads the magic and the version (either wrong returns false), then a `u32` word count and that many words into `mEquip`, then `mItem` (`u32`). `rNpcEditData::save` (0x6aa680) writes the magic, 3, the count 16, the 64 bytes of `mEquip` and `mItem`, which makes every file 80 bytes.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rNpcEditData` holds its data in, from the DWARF layout records: 1 type with 0 fields, 1 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rNpcEditData.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rNpcEditData::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rNpcEditData`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `(anonymous)` | `rNpcEditData::anonymous_type` |  |  |
+| 0x70 | `(anonymous)` | `anonymous_type` |  |  |
+| 0x70 | `mEquipDummy` | `u32` |  |  |
+| 0x74 | `mWepMain` | `u32` |  |  |
+| 0x78 | `mWepSub` | `u32` |  |  |
+| 0x7c | `mArmorHelm` | `u32` |  |  |
+| 0x80 | `mArmorBody` | `u32` |  |  |
+| 0x84 | `mWearBody` | `u32` |  |  |
+| 0x88 | `mArmorArm` | `u32` |  |  |
+| 0x8c | `mArmorLeg` | `u32` |  |  |
+| 0x90 | `mWearLeg` | `u32` |  |  |
+| 0x94 | `mAccessory` | `u32` |  |  |
+| 0x98 | `mJewelry1` | `u32` |  |  |
+| 0x9c | `mJewelry2` | `u32` |  |  |
+| 0xa0 | `mJewelry3` | `u32` |  |  |
+| 0xa4 | `mJewelry4` | `u32` |  |  |
+| 0xa8 | `mJewelry5` | `u32` |  |  |
+| 0xac | `mLantern` | `u32` |  |  |
+| 0x70 | `mEquip` | `u32[16]` |  |  |
+| 0xb0 | `mItem` | `u32` |  |  |
+
+### Nested types
+
+#### `rNpcEditData::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Readers
+
+- `uDDOActorModelPl::getNpcEquipRes` (`shared/uDDOActorModelPl.cpp`)
+- `uDDOActorModelPl::setNpcEquipRes` (`shared/uDDOActorModelPl.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

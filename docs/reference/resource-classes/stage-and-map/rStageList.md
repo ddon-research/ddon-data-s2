@@ -49,6 +49,72 @@ The list of every stage in the game: per stage its number, type, recommended lev
 | 3 | 0 | 4 | {En: "Craft Room", Jp: "Craft Room"} | 202 | 1 | "STAGE_TYPE_LOBBY" | 8224 |
 | 4 | 0 | 5 | {En: "Cave Harbor", Jp: "Cave Harbor"} | 203 | 1 | "STAGE_TYPE_LOBBY" | 256 |
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rStageList` holds its data in, from the DWARF layout records: 3 types with 5 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rStageList.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rStageList::Info` |  | `MtObject` | 5 |
+| `rStageList::Info::MyDTI` |  | `MtDTI` | 0 |
+| `rStageList::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rStageList`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mpArrayInfo` | `rStageList::Info*` |  |  |
+| 0x78 | `mArrayInfoNum` | `u32` |  |  |
+
+### Nested types
+
+#### `rStageList::Info`
+
+A class of 32 bytes (0x20); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mStageNo` | `u32` |  |  |
+| 0xc | `mType` | `u32` |  |  |
+| 0x10 | `mRecommendLevel` | `u8` |  |  |
+| 0x14 | `mMessageId` | `u32` |  |  |
+| 0x18 | `mVersion` | `u32` |  |  |
+
+#### `rStageList::Info::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rStageList::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Readers
+
+- `sAreaExt::convertStageIndex` (`shared/sAreaExt.cpp`)
+- `sAreaExt::isExistStage` (`shared/sAreaExt.cpp`)
+- `sAreaExt::jumpStage` (`shared/sAreaExt.cpp`)
+- `sAreaExt::loadResource` (`shared/sAreaExt.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

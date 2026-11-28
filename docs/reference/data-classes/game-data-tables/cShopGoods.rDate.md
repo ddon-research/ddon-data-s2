@@ -1,0 +1,31 @@
+# `cShopGoods::rDate`
+
+<!-- data-model:generated begin -->
+## At a glance
+
+| | |
+| --- | --- |
+| Base chain | `cShopGoods::rDate : MtObject` |
+| Size | 16 bytes (0x10), a class |
+| Header | `recompilation/src/DD_ONLINE/prog/rShopGoods.h` |
+| Held by | `cShopGoods::mEndDate`, `cShopGoods::mRealDate`, `cShopGoods::mStartDate` |
+| Reached from | [`rShopGoods`](../../resource-classes/game-data-tables/rShopGoods.md) |
+
+## Fields
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mYear` | `u16` |  |  |
+| 0xa | `mMonth` | `u8` |  |  |
+| 0xb | `mDay` | `u8` |  |  |
+
+## Where the code reads it
+
+- `cShopGoods::rDate::MyDTI::newInstance` (`shared/rShopGoods.cpp`)
+
+## Related
+
+- Base: `MtObject`
+- The resource: [`rShopGoods`](../../resource-classes/game-data-tables/rShopGoods.md)
+
+<!-- data-model:generated end -->

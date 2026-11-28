@@ -38,6 +38,62 @@ A default [rTbl2](../../formats/rtbl2.md) table: version and record count; the o
 
 The file holds no record.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rTbl2ChatMacro` holds its data in, from the DWARF layout records: 2 types with 3 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rTbl2ChatMacro.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cTbl2ChatMacro`](../../data-classes/gui-and-text/cTbl2ChatMacro.md) |  | `MtObject` | 3 |
+| `rTbl2ChatMacro::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rTbl2ChatMacro`
+
+No data members.
+
+### Nested types
+
+#### `rTbl2ChatMacro::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cTbl2ChatMacro` | 3 | 24 | [`cTbl2ChatMacro`](../../data-classes/gui-and-text/cTbl2ChatMacro.md) |
+
+### Readers
+
+- `allocData` (`shared/rTbl2.cpp`)
+- `cTbl2ChatMacro::MyDTI::newInstance` (`shared/rTbl2ChatMacro.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`shared/rTbl2ChatMacro.cpp`)
+- `getDataNum` (`shared/rTbl2ChatMacro.cpp`)
+- `load` (`shared/rTbl2ChatMacro.cpp`)
+- `loadCore` (`shared/rTbl2ChatMacro.cpp`)
+- `save` (`derived/rTbl2ChatMacro.save.cpp`)
+- `~MtTypedArray` (`shared/sGUIExt.cpp`)
+- `~rTbl2` (`shared/rTbl2ChatMacro.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

@@ -46,6 +46,67 @@ A default [rTbl2](../../formats/rtbl2.md) table: version, record count (20), the
 
 6 members the dump does not print and the extractor does not name are left out.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rCharacterEditCameraParam` holds its data in, from the DWARF layout records: 4 types with 15 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rCharacterEditCameraParam.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cCharacterEditCameraParam`](../../data-classes/gui-and-text/cCharacterEditCameraParam.md) |  | `MtObject` | 9 |
+| `rCharacterEditCameraParam::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rCharacterEditCameraParam`
+
+No data members.
+
+### Nested types
+
+#### `rCharacterEditCameraParam::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cCharacterEditCameraParam` | 9 | 208 | [`cCharacterEditCameraParam`](../../data-classes/gui-and-text/cCharacterEditCameraParam.md) |
+| `cCharacterEditCameraParam::cCameraParam` | 4 | 64 | [`cCharacterEditCameraParam::cCameraParam`](../../data-classes/gui-and-text/cCharacterEditCameraParam.cCameraParam.md) |
+| `uCharacterEditCameraBase::cLimit` | 2 | 16 | [`uCharacterEditCameraBase::cLimit`](../../data-classes/gui-and-text/uCharacterEditCameraBase.cLimit.md) |
+
+### Readers
+
+- `allocData` (`shared/rTbl2.cpp`)
+- `cCharacterEditCameraParam::MyDTI::newInstance` (`rCharacterEditCameraParam/rCharacterEditCameraParam.cpp`)
+- `cCharacterEditCameraParam::cCameraParam::MyDTI::newInstance` (`rCharacterEditCameraParam/rCharacterEditCameraParam.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`rCharacterEditCameraParam/rCharacterEditCameraParam.cpp`)
+- `getDataNum` (`rCharacterEditCameraParam/rCharacterEditCameraParam.cpp`)
+- `load` (`rCharacterEditCameraParam/rCharacterEditCameraParam.cpp`)
+- `loadCore` (`rCharacterEditCameraParam/rCharacterEditCameraParam.cpp`)
+- `save` (`derived/rCharacterEditCameraParam.save.cpp`)
+- `uCharacterEditCameraBase::cLimit::MyDTI::newInstance` (`shared/uCharacterEdit.cpp`)
+- `uCharacterEditCameraBase::getCameraParam` (`shared/uCharacterEdit.cpp`)
+- `uCharacterSelectCamera::updateCameraParam` (`shared/uCharacterSelect.cpp`)
+- `~rTbl2` (`rCharacterEditCameraParam/rCharacterEditCameraParam.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

@@ -1,0 +1,28 @@
+classDiagram
+    direction BT
+    class n0["rSoundSequenceSe"]
+    class n1["rSoundSequenceSe::HEADER"]
+    class n2["rSoundSequenceSe::MyDTI"]
+    class n3["rSoundSequenceSe::SequenceSe"]
+    class n4["rSoundSequenceSe::SequenceSe::Command"]
+    class n5["rSoundSequenceSe::SequenceSe::Command::MyDTI"]
+    class n6["rSoundSequenceSe::SequenceSe::MyDTI"]
+    class n7["MtDTI"]
+    class n8["MtObject"]
+    class n9["rSoundRequest"]
+    n0 *-- n1 : mHeader
+    n0 ..> n2 : creates
+    n0 *-- n3 : mSeqSe
+    n0 ..> n4 : creates
+    n0 ..> n5 : creates
+    n0 ..> n6 : creates
+    n0 --> n9 : mpRequest
+    n2 --|> n7
+    n3 *-- n4 : mCommand
+    n3 --|> n8
+    n4 --|> n8
+    n5 --|> n7
+    n6 --|> n7
+    cssClass "n0,n1,n2,n3,n4,n5,n6" application
+    cssClass "n7,n8" framework
+    cssClass "n9" data

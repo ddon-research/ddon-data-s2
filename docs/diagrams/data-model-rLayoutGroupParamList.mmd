@@ -1,0 +1,81 @@
+classDiagram
+    direction BT
+    class n0["rLayoutGroupParamList"]
+    class n1["AreaHitShape"]
+    class n2["AreaHitShape::NativeAllocInfo"]
+    class n3["CDataNamedEnemyParamClient"]
+    class n4["CPacketDataBase"]
+    class n5["cAreaHit"]
+    class n6["cGroupParam"]
+    class n7["cGroupParam::GuardData"]
+    class n8["cGroupParam::cID"]
+    class n9["cGroupParam::cLifeArea"]
+    class n10["cGroupParam::stDeleteCondition"]
+    class n11["cGroupParam::stLoadCondition"]
+    class n12["cGroupParam::stSetCondition"]
+    class n13["nLayout::stLayoutID"]
+    class n14["nLayout::stSplitID"]
+    class n15["nLayoutGroupParam::NativeAllocInfo"]
+    class n16["nZone::ShapeInfoAABB"]
+    class n17["nZone::ShapeInfoArea"]
+    class n18["nZone::ShapeInfoBase"]
+    class n19["nZone::ShapeInfoCone"]
+    class n20["nZone::ShapeInfoCylinder"]
+    class n21["nZone::ShapeInfoOBB"]
+    class n22["nZone::ShapeInfoSphere"]
+    class n23["rLayoutGroupParamList::MyDTI"]
+    class n24["MtDTI"]
+    class n25["MtObject"]
+    n0 ..> n1 : creates
+    n0 --> n6 : mpGroupParamBuff
+    n0 ..> n8 : creates
+    n0 ..> n9 : creates
+    n0 *-- n15 : mAllocInfo
+    n0 ..> n16 : creates
+    n0 ..> n17 : creates
+    n0 ..> n19 : creates
+    n0 ..> n20 : creates
+    n0 ..> n21 : creates
+    n0 ..> n22 : creates
+    n0 ..> n23 : creates
+    n1 --> n18 : mpZone
+    n1 --|> n25
+    n2 --> n16 : pShapeAABBArray
+    n2 --> n17 : pShapeBoxArray
+    n2 --> n19 : pShapeConeArray
+    n2 --> n20 : pShapeCylinderArray
+    n2 --> n21 : pShapeOBBArray
+    n2 --> n22 : pShapeSphereArray
+    n3 --|> n4
+    n4 --|> n25
+    n5 --> n1 : mpShape
+    n5 --|> n25
+    n6 *-- n1 : mAreaHitShapeList, mKillAreaList
+    n6 *-- n3 : mNameEnemyParams
+    n6 *-- n5 : mAreaHitList
+    n6 *-- n7 : mGuardData
+    n6 *-- n8 : mLayoutIDArray
+    n6 *-- n9 : mLifeAreaArray
+    n6 *-- n10 : mDeleteCondition
+    n6 *-- n11 : mLoadCondition
+    n6 *-- n12 : mSetCondition
+    n6 --|> n25
+    n8 *-- n13 : mLayoutID
+    n8 *-- n14 : mSplitID
+    n8 --|> n25
+    n9 *-- n1 : mShapeList
+    n9 --|> n25
+    n15 --> n1 : pAreaHitShapeArray
+    n15 *-- n2 : ShapeAllocInfo
+    n15 --> n8 : pIdArray
+    n15 --> n9 : pLifeAreaArray
+    n16 --|> n18
+    n17 --|> n18
+    n18 --|> n25
+    n19 --|> n18
+    n20 --|> n18
+    n21 --|> n18
+    n22 --|> n18
+    n23 --|> n24
+    cssClass "n0,n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14,n15,n16,n17,n18,n19,n20,n21,n22,n23" application
+    cssClass "n24,n25" framework

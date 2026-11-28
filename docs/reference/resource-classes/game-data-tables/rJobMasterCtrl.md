@@ -59,6 +59,64 @@ The class keeps its per-record writer: `rJobMasterCtrl::saveData` (0x68e6a0, vta
 
 The first 8 of 9 members. ddon-extractor's JSON agrees on all 90 values compared.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rJobMasterCtrl` holds its data in, from the DWARF layout records: 2 types with 9 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rJobMasterCtrl.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cJobMasterCtrl`](../../data-classes/game-data-tables/cJobMasterCtrl.md) |  | `MtObject` | 9 |
+| `rJobMasterCtrl::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rJobMasterCtrl`
+
+No data members.
+
+### Nested types
+
+#### `rJobMasterCtrl::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cJobMasterCtrl` | 9 | 48 | [`cJobMasterCtrl`](../../data-classes/game-data-tables/cJobMasterCtrl.md) |
+
+### Readers
+
+- `allocData` (`shared/rTbl2.cpp`)
+- `cJobMasterCtrl::MyDTI::newInstance` (`rJobMasterCtrl/rJobMasterCtrl.cpp`)
+- `cQuestResourceManager::getJobMasterCtrlData` (`shared/cQuestResourceManager.cpp`)
+- `cQuestResourceManager::initGame` (`shared/cQuestResourceManager.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`rJobMasterCtrl/rJobMasterCtrl.cpp`)
+- `getDataNum` (`rJobMasterCtrl/rJobMasterCtrl.cpp`)
+- `load` (`rJobMasterCtrl/rJobMasterCtrl.cpp`)
+- `loadCore` (`rJobMasterCtrl/rJobMasterCtrl.cpp`)
+- `sQuestManagerExt::getJobMasterCtrlData` (`shared/sQuestManagerExt.cpp`)
+- `save` (`derived/rJobMasterCtrl.save.cpp`)
+- `~rTbl2` (`rJobMasterCtrl/rJobMasterCtrl.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

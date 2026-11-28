@@ -49,6 +49,68 @@ So on disk each record is a whole child-region table followed by 12 bytes. No `s
 
 1 member the dump does not print and the extractor does not name is left out. ddon-extractor's JSON agrees on the 1 value compared.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rChildRegionStatusParamList` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rChildRegionStatusParamList.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cChildRegionStatusParamList`](../../data-classes/game-data-tables/cChildRegionStatusParamList.md) |  | `MtObject` | 4 |
+| `rChildRegionStatusParamList::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rChildRegionStatusParamList`
+
+No data members.
+
+### Nested types
+
+#### `rChildRegionStatusParamList::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cChildRegionStatusParamList` | 4 | 32 | [`cChildRegionStatusParamList`](../../data-classes/game-data-tables/cChildRegionStatusParamList.md) |
+
+### Other resources it names
+
+- [`rChildRegionStatusParam`](rChildRegionStatusParam.md)
+
+### Readers
+
+- `allocData` (`shared/rRegionStatusParam.cpp`)
+- `allocData` (`shared/rTbl2.cpp`)
+- `cChildRegionStatusParamList::MyDTI::newInstance` (`shared/rRegionStatusParam.cpp`)
+- `cpRegionStatusCtrl::setRegionStatusParamListRes` (`rPriorityThink/cpRegionStatusCtrl.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`shared/rRegionStatusParam.cpp`)
+- `getDataNum` (`shared/rRegionStatusParam.cpp`)
+- `load` (`shared/rRegionStatusParam.cpp`)
+- `loadCore` (`shared/rRegionStatusParam.cpp`)
+- `save` (`derived/rChildRegionStatusParamList.save.cpp`)
+- `table_rChildRegionStatusParamList` (`derived/rChildRegionStatusParamList.save.cpp`)
+- `~rTbl2` (`shared/rRegionStatusParam.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

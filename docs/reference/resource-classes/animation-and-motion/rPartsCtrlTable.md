@@ -43,6 +43,62 @@ An [rTbl2](../../formats/rtbl2.md) table of `cPartsCtrlTable` records, read by `
 
 † ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 1 values compared.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rPartsCtrlTable` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rPartsCtrlTable.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cPartsCtrlTable`](../../data-classes/animation-and-motion/cPartsCtrlTable.md) |  | `MtObject` | 2 |
+| `rPartsCtrlTable::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rPartsCtrlTable`
+
+No data members.
+
+### Nested types
+
+#### `rPartsCtrlTable::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cPartsCtrlTable` | 2 | 80 | [`cPartsCtrlTable`](../../data-classes/animation-and-motion/cPartsCtrlTable.md) |
+
+### Readers
+
+- `allocData` (`shared/rTbl2.cpp`)
+- `cPartsCtrlTable::MyDTI::newInstance` (`rPartsCtrlTable/rPartsCtrlTable.cpp`)
+- `cpPartsCtrl::setPartsCrtlTableRes` (`shared/cpPartsCtrl.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`rPartsCtrlTable/rPartsCtrlTable.cpp`)
+- `getDataNum` (`rPartsCtrlTable/rPartsCtrlTable.cpp`)
+- `load` (`rPartsCtrlTable/rPartsCtrlTable.cpp`)
+- `loadCore` (`rPartsCtrlTable/rPartsCtrlTable.cpp`)
+- `save` (`derived/rPartsCtrlTable.save.cpp`)
+- `~rTbl2` (`rPartsCtrlTable/rPartsCtrlTable.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

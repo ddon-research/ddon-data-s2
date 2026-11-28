@@ -46,6 +46,72 @@ A default [rTbl2](../../formats/rtbl2.md) table: version, record count (79), the
 
 ddon-extractor's JSON agrees on all 316 values compared.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rKeyConfigTextTable` holds its data in, from the DWARF layout records: 3 types with 6 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rKeyConfigTextTable.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`nKeyConfigTextTable::cKeyText`](../../data-classes/gui-and-text/nKeyConfigTextTable.cKeyText.md) |  | `cUIObject` | 6 |
+| `rKeyConfigTextTable::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rKeyConfigTextTable`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x80 | `mSortedArray` | `nKeyConfigTextTable::KeyTexts` |  |  |
+
+### Nested types
+
+#### `rKeyConfigTextTable::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cUIObject` | 0 | 8 | [`cUIObject`](../../data-classes/gui-and-text/cUIObject.md) |
+| `nKeyConfigTextTable::cKeyText` | 6 | 32 | [`nKeyConfigTextTable::cKeyText`](../../data-classes/gui-and-text/nKeyConfigTextTable.cKeyText.md) |
+
+### Readers
+
+- `allocData` (`shared/rTbl2.cpp`)
+- `cUIObject::MyDTI::newInstance` (`shared/cUIObject.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`rKeyConfigTextTable/rKeyConfigTextTable.cpp`)
+- `getDataNum` (`rKeyConfigTextTable/rKeyConfigTextTable.cpp`)
+- `load` (`rKeyConfigTextTable/rKeyConfigTextTable.cpp`)
+- `loadCore` (`rKeyConfigTextTable/rKeyConfigTextTable.cpp`)
+- `nKeyConfigTextTable::cKeyText::MyDTI::newInstance` (`rKeyConfigTextTable/rKeyConfigTextTable.cpp`)
+- `nMenuKeyConfig::KeyListItems::getDetail` (`shared/nMenuKeyConfig.cpp`)
+- `nMenuKeyConfig::KeyListItems::getGroupId` (`shared/nMenuKeyConfig.cpp`)
+- `nMenuKeyConfig::KeyListItems::getKeyCustom` (`shared/nMenuKeyConfig.cpp`)
+- `nMenuKeyConfig::KeyListItems::getKeyCustomData` (`shared/nMenuKeyConfig.cpp`)
+- `nMenuKeyConfig::KeyListItems::getSerialNumber` (`shared/nMenuKeyConfig.cpp`)
+- `save` (`derived/rKeyConfigTextTable.save.cpp`)
+- `uGUIKeyConfig::getResTextTable` (`shared/uGUIKeyConfig.cpp`)
+- `~MtTypedArray` (`rKeyConfigTextTable/rKeyConfigTextTable.cpp`)
+- `~rTbl2` (`rKeyConfigTextTable/rKeyConfigTextTable.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

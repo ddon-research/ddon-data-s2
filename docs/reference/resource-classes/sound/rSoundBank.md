@@ -43,6 +43,192 @@ A bank of sound effects: programs that select elements, elements that each name 
 
 `rSoundBank::loadEnd` (0xe45cf0) prepares each source in use for buffering and releases the others. `rSoundBank::save` (0xe45d80, a recorded body) writes the header, the programs with their element pointers turned back into indices, and per element its source's path and DTI id (the parent class's id when the source class is intermediate), or a zero id and an empty string, followed by the element's fields from `mOscillator` on; then the buses.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rSoundBank` holds its data in, from the DWARF layout records: 4 types with 65 fields, 4 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rSoundBank.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rSoundBank::Bus` |  |  | 4 |
+| `rSoundBank::Element` |  |  | 53 |
+| `rSoundBank::MyDTI` |  | `MtDTI` | 0 |
+| `rSoundBank::Program` |  |  | 8 |
+
+### Fields of `rSoundBank`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mProgramNum` | `u32` |  |  |
+| 0x78 | `mpProgramArray` | `rSoundBank::Program*` |  |  |
+| 0x80 | `mElementNum` | `u32` |  |  |
+| 0x88 | `mpElementArray` | `rSoundBank::Element*` |  |  |
+| 0x90 | `mBusNum` | `u32` |  |  |
+| 0x98 | `mpBusArray` | `rSoundBank::Bus*` |  |  |
+
+### Nested types
+
+#### `rSoundBank::Bus`
+
+A struct of 8 bytes (0x8); no base.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x0 | `mLevel` | `f32` |  |  |
+| 0x4 | `mBusNo` | `u8` |  |  |
+| 0x5 | `mPadding` | `u8` |  |  |
+| 0x6 | `mPitch` | `s16` |  |  |
+
+#### `rSoundBank::Element`
+
+A struct of 88 bytes (0x58); no base.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x0 | `mpSource` | `rSoundSource*` |  |  |
+| 0x8 | `mDTIID` | `u32` |  |  |
+| 0xc | `mOscillator` | `u8` |  |  |
+| 0xd | `mAttribute` | `u8` |  |  |
+| 0xe | `mAttribute2` | `u8` |  |  |
+| 0xf | `mAlternateGroup` | `u8` |  |  |
+| 0x10 | `mRandomTrigger` | `u8` |  |  |
+| 0x11 | `mLevel` | `u8` |  |  |
+| 0x12 | `mRandomLevelLow` | `u8` |  |  |
+| 0x13 | `mRandomLevelHigh` | `u8` |  |  |
+| 0x14 | `mPan` | `s8` |  |  |
+| 0x15 | `mRandomPanLeft` | `s8` |  |  |
+| 0x16 | `mRandomPanRight` | `s8` |  |  |
+| 0x17 | `mLinkGroup` | `u8` |  |  |
+| 0x18 | `mPitch` | `s16` |  |  |
+| 0x1a | `mRandomPitchLow` | `s16` |  |  |
+| 0x1c | `mRandomPitchHigh` | `s16` |  |  |
+| 0x1e | `mDelayTime` | `u16` |  |  |
+| 0x20 | `mVelocityLowRange` | `u8` |  |  |
+| 0x21 | `mVelocityHighRange` | `u8` |  |  |
+| 0x22 | `mVelocityLowLevel` | `u8` |  |  |
+| 0x23 | `mVelocityHighLevel` | `u8` |  |  |
+| 0x24 | `mVelocityCurve` | `MtEaseCurve` | 8 |  |
+| 0x2c | `mAEGAttackTime` | `u16` |  |  |
+| 0x2e | `mAEGDecayTime` | `u16` |  |  |
+| 0x30 | `mAEGSustainRate` | `s16` |  |  |
+| 0x32 | `mAEGReleaseTime` | `u16` |  |  |
+| 0x34 | `mPEGAttackTime` | `u16` |  |  |
+| 0x36 | `mPEGDecayTime` | `u16` |  |  |
+| 0x38 | `mPEGSustainRate` | `s16` |  |  |
+| 0x3a | `mPEGReleaseTime` | `u16` |  |  |
+| 0x3c | `mAEGSustainLevel` | `u8` |  |  |
+| 0x3d | `mAEGRateScaling` | `s8` |  |  |
+| 0x3e | `mAEGRateVelocitySens` | `s8` |  |  |
+| 0x3f | `mPEGInitialLevel` | `s8` |  |  |
+| 0x40 | `mPEGAttackLevel` | `s8` |  |  |
+| 0x41 | `mPEGSustainLevel` | `s8` |  |  |
+| 0x42 | `mPEGReleaseLevel` | `s8` |  |  |
+| 0x43 | `mPEGRateScaling` | `s8` |  |  |
+| 0x44 | `mPEGRateVelocitySens` | `s8` |  |  |
+| 0x45 | `mPEGRange` | `s8` |  |  |
+| 0x46 | `mRandomValueLow` | `u16` |  |  |
+| 0x48 | `mRandomValueHigh` | `u16` |  |  |
+| 0x4a | `mFilterType` | `u8` |  |  |
+| 0x4b | `mFilterQ` | `u8` |  |  |
+| 0x4c | `mFilterGain` | `s16` |  |  |
+| 0x4e | `mFilterFreq` | `u16` |  |  |
+| 0x50 | `mRandomFilterFreqRange` | `u16` |  |  |
+| 0x52 | `mFilterFreqVelocitySens` | `s8` |  |  |
+| 0x53 | `mOriginalKey` | `u8` |  |  |
+| 0x54 | `mLowKey` | `u8` |  |  |
+| 0x55 | `mHighKey` | `u8` |  |  |
+| 0x56 | `mFlangingTime` | `u16` |  |  |
+
+#### `rSoundBank::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rSoundBank::Program`
+
+A struct of 24 bytes (0x18); no base.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x0 | `mProgramNumber` | `u32` |  |  |
+| 0x0 | `mMonophonic` | `u32` |  |  |
+| 0x0 | `mElementNum` | `u32` |  |  |
+| 0x0 | `mHistoricalRandom` | `u32` |  |  |
+| 0x0 | `mPadding` | `u32` |  |  |
+| 0x8 | `mpElements` | `rSoundBank::Element*` |  |  |
+| 0x10 | `mRandomAmount` | `u32` |  |  |
+| 0x10 | `mOutputBus` | `u32` |  |  |
+
+### Enums
+
+#### `rSoundBank::ElementAttribute`
+
+| Enumerator | Value | Meaning |
+| --- | --- | --- |
+| `FIXED_KEY` | 1 |  |
+| `RANDOM_LEVEL` | 2 |  |
+| `RANDOM_PITCH` | 4 |  |
+| `RANDOM_PANNING` | 8 |  |
+| `AMP_ENVELOPE` | 16 |  |
+| `PITCH_ENVELOPE` | 32 |  |
+| `HISTORICAL_RANDOM` | 64 |  |
+
+#### `rSoundBank::ElementAttribute2`
+
+| Enumerator | Value | Meaning |
+| --- | --- | --- |
+| `SECONDARY` | 1 |  |
+| `FILTER` | 2 |  |
+| `RANDOM_FILTER_FREQ` | 4 |  |
+| `BLANK` | 16 |  |
+
+#### `rSoundBank::OscillatorType`
+
+| Enumerator | Value | Meaning |
+| --- | --- | --- |
+| `OT_WAVE` | 0 |  |
+| `OT_SINE` | 1 |  |
+| `OT_SQUARE` | 2 |  |
+| `OT_SQUARE_1_3` | 3 |  |
+| `OT_SQUARE_1_7` | 4 |  |
+| `OT_SAW` | 5 |  |
+| `OT_TRIANGLE` | 6 |  |
+| `OT_SAMPLE_HOLD` | 7 |  |
+
+### Other resources it names
+
+- [`rSoundSource`](rSoundSource.md)
+
+### Readers
+
+- `rSoundRequest::freeMemory` (`shared/rSoundRequest.cpp`)
+- `rSoundRequest::save` (`shared/rSoundRequest.cpp`)
+- `rSoundRequest::setup` (`shared/rSoundRequest.cpp`)
+- `sSound::SeVoice::applyAmpEnvelope` (`shared/sSound.cpp`)
+- `sSound::checkFlanging` (`shared/sSound.cpp`)
+- `sSound::executeExtractPlaySe` (`shared/sSound.cpp`)
+- `sSound::extractPlaySeCallback` (`shared/sSound.cpp`)
+- `sSound::findRandomHistory` (`shared/sSound.cpp`)
+- `sSound::removeRandomHistory` (`shared/sSound.cpp`)
+- `sSound::stopExclusiveSeVoice` (`shared/sSound.cpp`)
+- `~MtTypedArray` (`shared/rSoundRequest.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 ```mermaid

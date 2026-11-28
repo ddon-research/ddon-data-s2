@@ -1,0 +1,17 @@
+classDiagram
+    direction BT
+    class n0["rCameraList"]
+    class n1["nMotion::CURVE_PARAM"]
+    class n2["nMotion::MOTION_PARAM"]
+    class n3["rCameraList::CAMERA_INFO"]
+    class n4["rCameraList::CAMERA_LIST_HDR"]
+    class n5["rCameraList::MyDTI"]
+    class n6["MtDTI"]
+    n0 --> n4 : mpHdr
+    n0 ..> n5 : creates
+    n3 *-- n1 : mot_fov
+    n3 *-- n2 : mot_pos, mot_target, mot_quat
+    n4 --> n3 : pcamera
+    n5 --|> n6
+    cssClass "n0,n1,n2,n3,n4,n5" application
+    cssClass "n6" framework

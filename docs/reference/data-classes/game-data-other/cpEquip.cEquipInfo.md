@@ -1,0 +1,70 @@
+# `cpEquip::cEquipInfo`
+
+<!-- data-model:generated begin -->
+## At a glance
+
+| | |
+| --- | --- |
+| Base chain | `cpEquip::cEquipInfo : MtObject` |
+| Size | 96 bytes (0x60), a class |
+| Header | `recompilation/src/DD_ONLINE/prog/cpEquip.h` |
+| Held by | `cpEquip::mArmor`, `cpEquip::mBeard`, `cpEquip::mHair`, `cpEquip::mLantern`, `cpEquip::mMakeup`, `cpEquip::mNpcItem`, `cpEquip::mUnderwear`, `cpEquip::mUnderwear2`, `cpEquip::mWeapon` |
+| Reached from | [`rEquipPartsInfo`](../../resource-classes/game-data-other/rEquipPartsInfo.md), [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md) |
+
+## Fields
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mUpdate` | `bool` |  |  |
+| 0x10 | `mpModel` | `uModel*` |  |  |
+| 0x18 | `mpModelRes` | `rModel*` |  |  |
+| 0x20 | `mpOwner` | `uModel*` |  |  |
+| 0x28 | `mpWepResData` | `cWeaponResTable*` |  |  |
+| 0x30 | `mPartsPatern` | `u8` |  |  |
+| 0x31 | `mColorPatern` | `s8` |  |  |
+| 0x32 | `mModelType` | `u8` |  |  |
+| 0x33 | `mOtherInfo` | `u8` |  |  |
+| 0x34 | `mHideInfo` | `u32` |  |  |
+| 0x38 | `mpMontage` | `rDDOModelMontage*` |  |  |
+| 0x40 | `mMontageType` | `u32` |  |  |
+| 0x44 | `mWepCategory` | `nWeapon::WEAPON_CATEGORY` |  |  |
+| 0x48 | `mBakeType` | `cpEquip::BAKE_TYPE` |  |  |
+| 0x4c | `mBakeIndex` | `u8` |  |  |
+| 0x50 | `mBakeHandle` | `sBakingJointOrder::BAKE_HANDLE` |  |  |
+| 0x58 | `mpDDMrlCtrl` | `cDDMaterialCtrl*` |  |  |
+
+## Enums
+
+### `nWeapon::WEAPON_CATEGORY`
+
+| Enumerator | Value | Meaning |
+| --- | --- | --- |
+| `HAND` | 0 |  |
+| `WEPON_CATEGORY_TOP` | 1 |  |
+| `SWORD` | 1 |  |
+| `SHIELD` | 2 |  |
+| `GSWORD` | 3 |  |
+| `SHIELD_L` | 4 |  |
+| `MACE` | 5 |  |
+| `DAGGER` | 6 |  |
+| `BOW` | 7 |  |
+| `GUN` | 8 |  |
+| `BOW_MG` | 9 |  |
+| `QUIVER` | 10 |  |
+| `WAND` | 11 |  |
+| `WAND_DX` | 12 |  |
+| `LANCE` | 13 |  |
+| `WIRE` | 14 |  |
+| `WEAPON_CATEGORY_NUM` | 15 |  |
+
+## Where the code reads it
+
+No function outside these classes' own methods names them.
+
+## Related
+
+- Base: `MtObject`
+- The resource: [`rEquipPartsInfo`](../../resource-classes/game-data-other/rEquipPartsInfo.md)
+- The resource: [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md)
+
+<!-- data-model:generated end -->

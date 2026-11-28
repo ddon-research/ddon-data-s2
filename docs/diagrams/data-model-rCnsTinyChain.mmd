@@ -1,0 +1,17 @@
+classDiagram
+    direction BT
+    class n0["rCnsTinyChain"]
+    class n1["rCnsTinyChain::ChainData"]
+    class n2["rCnsTinyChain::ChainGroup"]
+    class n3["rCnsTinyChain::ChainNode"]
+    class n4["rCnsTinyChain::Header"]
+    class n5["rCnsTinyChain::MyDTI"]
+    class n6["MtDTI"]
+    n0 *-- n1 : mData
+    n0 --> n2 : mpChainGroup
+    n0 --> n3 : mpChainNode
+    n0 *-- n4 : mHeader
+    n0 ..> n5 : creates
+    n5 --|> n6
+    cssClass "n0,n1,n2,n3,n4,n5" application
+    cssClass "n6" framework

@@ -60,6 +60,69 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`. [rHu
 
 The first 8 of 45 members. ddon-extractor's JSON names none of the printed members: not compared.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rJobBaseParam` holds its data in, from the DWARF layout records: 2 types with 45 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rJobBaseParam.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`nJobParam::cJobInfo`](../../data-classes/game-data-tables/nJobParam.cJobInfo.md) |  | `MtObject` | 45 |
+| `rJobBaseParam::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rJobBaseParam`
+
+No data members.
+
+### Nested types
+
+#### `rJobBaseParam::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `nJobParam::cJobInfo` | 45 | 112 | [`nJobParam::cJobInfo`](../../data-classes/game-data-tables/nJobParam.cJobInfo.md) |
+
+### Readers
+
+- `allocData` (`shared/rTbl2.cpp`)
+- `cContextPlayerInfo::applyAbility` (`shared/cContextPlayerInfo.cpp`)
+- `cContextPlayerInfo::calcBadStatus` (`shared/cContextPlayerInfo.cpp`)
+- `cContextPlayerInfo::calcGoodStatus` (`shared/cContextPlayerInfo.cpp`)
+- `cNetGameServer::copyJobData` (`shared/cNetGameServer.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`shared/rTbl2.cpp`)
+- `getDataNum` (`shared/rTbl2.cpp`)
+- `load` (`shared/rTbl2.cpp`)
+- `loadCore` (`shared/rTbl2.cpp`)
+- `nJobParam::cJobInfo::MyDTI::newInstance` (`shared/nJobParam.cpp`)
+- `sGame::createHumanParam` (`shared/sGame.cpp`)
+- `sNpcManager::calcJobParam` (`rLayout/sNpcManager.cpp`)
+- `save` (`derived/rJobBaseParam.save.cpp`)
+- `uGUIArisenCard::initStatus` (`shared/uGUIArisenCard.cpp`)
+- `uGUIBase::setExpGauge` (`shared/uGUIBase.cpp`)
+- `~rTbl2` (`shared/rTbl2.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

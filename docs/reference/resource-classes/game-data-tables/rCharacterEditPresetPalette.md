@@ -54,6 +54,71 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 1 member the dump does not print and the extractor does not name is left out.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rCharacterEditPresetPalette` holds its data in, from the DWARF layout records: 3 types with 5 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rCharacterEditPresetPalette.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cCharacterEditPresetPalette`](../../data-classes/game-data-tables/cCharacterEditPresetPalette.md) |  | `cCharacterEditPaletteBase` | 2 |
+| `rCharacterEditPresetPalette::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rCharacterEditPresetPalette`
+
+No data members.
+
+### Nested types
+
+#### `rCharacterEditPresetPalette::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cCharacterEditPaletteBase` | 3 | 24 | [`cCharacterEditPaletteBase`](../../data-classes/game-data-tables/cCharacterEditPaletteBase.md) |
+| `cCharacterEditPresetPalette` | 2 | 32 | [`cCharacterEditPresetPalette`](../../data-classes/game-data-tables/cCharacterEditPresetPalette.md) |
+
+### Other resources it names
+
+- [`rFacialEditJointPreset`](../animation-and-motion/rFacialEditJointPreset.md)
+
+### Readers
+
+- `allocData` (`rCharacterEditPresetPalette/rCharacterEditPresetPalette.cpp`)
+- `allocData` (`shared/rTbl2.cpp`)
+- `cCharacterEditPresetPalette::MyDTI::newInstance` (`rCharacterEditPresetPalette/rCharacterEditPresetPalette.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`rCharacterEditPresetPalette/rCharacterEditPresetPalette.cpp`)
+- `getDataNum` (`rCharacterEditPresetPalette/rCharacterEditPresetPalette.cpp`)
+- `load` (`rCharacterEditPresetPalette/rCharacterEditPresetPalette.cpp`)
+- `loadCore` (`rCharacterEditPresetPalette/rCharacterEditPresetPalette.cpp`)
+- `save` (`derived/rCharacterEditModelPalette.save.cpp`)
+- `save` (`derived/rCharacterEditPresetPalette.save.cpp`)
+- `save` (`derived/rCharacterEditTexturePalette.save.cpp`)
+- `save` (`derived/rCharacterEditVoicePalette.save.cpp`)
+- `save` (`derived/rEquipPresetPalette.save.cpp`)
+- `~rTbl2` (`rCharacterEditPresetPalette/rCharacterEditPresetPalette.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

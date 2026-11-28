@@ -39,6 +39,103 @@ A block layout like [rEmoteGroup](rEmoteGroup.md)'s, repeated for 8 types. `rNPC
 
 `rNPCMotionSet::save` (0x6af2f0, a harness-verified approximate body) writes the same, with each type's block size computed from its records.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rNPCMotionSet` holds its data in, from the DWARF layout records: 5 types with 18 fields, 5 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rNPCMotionSet.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rNPCMotionSet::InfoBinary` |  | `MtObject` | 7 |
+| `rNPCMotionSet::InfoBinary::MotDataBinary` |  | `MtObject` | 11 |
+| `rNPCMotionSet::InfoBinary::MotDataBinary::MyDTI` |  | `MtDTI` | 0 |
+| `rNPCMotionSet::InfoBinary::MyDTI` |  | `MtDTI` | 0 |
+| `rNPCMotionSet::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rNPCMotionSet`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mpArray` | `rNPCMotionSet::InfoBinary* [8]` |  |  |
+| 0xb0 | `mArrayNum` | `u32[8]` |  |  |
+
+### Nested types
+
+#### `rNPCMotionSet::InfoBinary`
+
+A class of 32 bytes (0x20); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mpMotList` | `rNPCMotionSet::InfoBinary::MotDataBinary*` |  |  |
+| 0x10 | `mMotListNum` | `u32` |  |  |
+| 0x14 | `mTransOff` | `bool` |  |  |
+| 0x15 | `mRandomOn` | `bool` |  |  |
+| 0x16 | `mTalkMot` | `s16` |  |  |
+| 0x18 | `mHeadCtrl` | `s16` |  |  |
+| 0x1a | `mTurnType` | `u8` |  |  |
+
+#### `rNPCMotionSet::InfoBinary::MotDataBinary`
+
+A class of 24 bytes (0x18); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mMotionNo` | `s16` |  |  |
+| 0xa | `mWait` | `s16` |  |  |
+| 0xc | `mRandWait` | `s16` |  |  |
+| 0xe | `mStartFrame` | `s16` |  |  |
+| 0x10 | `mBankNo` | `u8` |  |  |
+| 0x11 | `mProbability` | `u8` |  |  |
+| 0x12 | `mNext` | `s8` |  |  |
+| 0x13 | `mFrame` | `s8` |  |  |
+| 0x14 | `mDispItem` | `bool` |  |  |
+| 0x15 | `mPlayMusic` | `bool` |  |  |
+| 0x16 | `mDisableCancel` | `bool` |  |  |
+
+#### `rNPCMotionSet::InfoBinary::MotDataBinary::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rNPCMotionSet::InfoBinary::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rNPCMotionSet::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Readers
+
+- `sNpcManager::getHeadCtrl` (`rLayout/sNpcManager.cpp`)
+- `sNpcManager::getMotionListNum` (`rLayout/sNpcManager.cpp`)
+- `sNpcManager::getTalkMot` (`rLayout/sNpcManager.cpp`)
+- `sNpcManager::getTurnType` (`rLayout/sNpcManager.cpp`)
+- `sNpcManager::isDisableCancel` (`rLayout/sNpcManager.cpp`)
+- `sNpcManager::isRandomOn` (`rLayout/sNpcManager.cpp`)
+- `sNpcManager::isTransOff` (`rLayout/sNpcManager.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

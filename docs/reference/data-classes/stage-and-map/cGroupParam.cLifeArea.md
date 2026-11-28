@@ -1,0 +1,32 @@
+# `cGroupParam::cLifeArea`
+
+<!-- data-model:generated begin -->
+## At a glance
+
+| | |
+| --- | --- |
+| Base chain | `cGroupParam::cLifeArea : MtObject` |
+| Size | 40 bytes (0x28), a class |
+| Header | `recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.h` |
+| Held by | `cGroupParam::mLifeAreaArray`, `nLayoutGroupParam::NativeAllocInfo::pLifeAreaArray` |
+| Reached from | [`rLayoutGroupParamList`](../../resource-classes/stage-and-map/rLayoutGroupParamList.md) |
+
+## Fields
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mShapeList` | `MtTypedArray<AreaHitShape>` | 32 |  |
+
+## Where the code reads it
+
+- `cGroupParam::cLifeArea::MyDTI::newInstance` (`shared/rLayoutGroupParam.cpp`)
+- `rLayoutGroupParamList::load` (`shared/rLayoutGroupParam.cpp`)
+- `save` (`derived/rLayoutGroupParamList.save.cpp`)
+- `~MtTypedArray` (`shared/rLayoutGroupParam.cpp`)
+
+## Related
+
+- Base: `MtObject`
+- The resource: [`rLayoutGroupParamList`](../../resource-classes/stage-and-map/rLayoutGroupParamList.md)
+
+<!-- data-model:generated end -->

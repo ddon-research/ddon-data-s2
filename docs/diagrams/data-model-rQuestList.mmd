@@ -1,0 +1,24 @@
+classDiagram
+    direction BT
+    class n0["rQuestList"]
+    class n1["cQuestGroup"]
+    class n2["cQuestSet"]
+    class n3["cQuestStage"]
+    class n4["cSetInfo"]
+    class n5["nLayout::stLayoutID"]
+    class n6["rQuestList::MyDTI"]
+    class n7["MtDTI"]
+    class n8["MtObject"]
+    n0 *-- n3 : mQuestStage
+    n0 ..> n6 : creates
+    n1 *-- n2 : mQusetSet
+    n1 --|> n8
+    n2 --> n4 : mpSetInfo
+    n2 *-- n5 : mLayoutId
+    n2 --|> n8
+    n3 *-- n1 : mQuestGrp
+    n3 --|> n8
+    n4 --|> n8
+    n6 --|> n7
+    cssClass "n0,n1,n2,n3,n4,n5,n6" application
+    cssClass "n7,n8" framework

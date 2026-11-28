@@ -1,0 +1,65 @@
+# `cArcLoaderBase`
+
+<!-- data-model:generated begin -->
+## At a glance
+
+| | |
+| --- | --- |
+| Base chain | `cArcLoaderBase : MtObject` |
+| Size | 48 bytes (0x30), a class |
+| Header | `recompilation/src/DD_ONLINE/prog/cArcLoader.h` |
+| Held by | `cpEquip::stRequestArc::mTicket` |
+| Reached from | [`rEquipPartsInfo`](../../resource-classes/game-data-other/rEquipPartsInfo.md), [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md) |
+
+## Fields
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mppArc` | `rArchive* *` |  |  |
+| 0x10 | `mMaxNum` | `u8` |  |  |
+| 0x18 | `mpTag` | `ARC_TAGID*` |  |  |
+| 0x20 | `mNum` | `u8` |  |  |
+| 0x21 | `mReqNum` | `u8` |  |  |
+| 0x22 | `mPickedFlag` | `u8` |  |  |
+| 0x23 | `mTicketEnable` | `u8` |  |  |
+| 0x24 | `mPri` | `s16` |  |  |
+| 0x26 | `mHandle` | `s16` |  |  |
+| 0x28 | `mState` | `u8` |  |  |
+| 0x29 | `mRetFlag` | `u8` |  |  |
+
+## Where the code reads it
+
+- `aBase::final` (`shared/aBase.cpp`)
+- `aInit::final` (`shared/aInit.cpp`)
+- `aLobby::final` (`shared/aLobby.cpp`)
+- `cAcquirement::cSkillDataBase::release` (`shared/cAcquirementData.cpp`)
+- `cAcquirement::cSkillDataBase::updateLoad` (`shared/cAcquirementData.cpp`)
+- `cArcLoaderBase::MyDTI::newInstance` (`shared/cArcLoader.cpp`)
+- `cAsyncArc::cancelArc` (`shared/cArcLoader.cpp`)
+- `cGUIClanExecutor::start` (`shared/cGUIClanExecutor.cpp`)
+- `cGUIClanExecutor::~cGUIClanExecutor` (`shared/cGUIClanExecutor.cpp`)
+- `cGUIContentsExecutor::release` (`shared/cGUIContentsExecutor.cpp`)
+- `cMenuAreaMaster::exitMenu` (`shared/cMenuBase.cpp`)
+- `cMenuAreaMaster::~cMenuAreaMaster` (`shared/cMenuBase.cpp`)
+- `cQuestResourceManager::cQuestContentResource::~cQuestContentResource` (`shared/cQuestResourceManager.cpp`)
+- `cQuestResourceManager::cQuestResource::~cQuestResource` (`shared/cQuestResourceManager.cpp`)
+- `cpTalkPawn::~cpTalkPawn` (`shared/cpTalkPawn.cpp`)
+- `sArchiveManager::addArcLoader` (`shared/sArchiveManager.cpp`)
+- `sArchiveManager::eraseArcLoader` (`shared/sArchiveManager.cpp`)
+- `sArchiveManager::moveArcLoaderErase` (`shared/sArchiveManager.cpp`)
+- `sArchiveManager::moveArcLoaderLoadFinish` (`shared/sArchiveManager.cpp`)
+- `sArchiveManager::moveArcLoaderLoadReq` (`shared/sArchiveManager.cpp`)
+- `sItemManager::releaseResource` (`shared/sItemManager.cpp`)
+- `sMarker::finalGame` (`rCharacterEditCameraParam/sMarker.cpp`)
+- `sNpcManager::loadFsmMotionArc` (`rLayout/sNpcManager.cpp`)
+- `sNpcManager::releaseCoFullMotionArc` (`rLayout/sNpcManager.cpp`)
+- `sNpcManager::releaseCoMotionArc` (`rLayout/sNpcManager.cpp`)
+- and 17 more
+
+## Related
+
+- Base: `MtObject`
+- The resource: [`rEquipPartsInfo`](../../resource-classes/game-data-other/rEquipPartsInfo.md)
+- The resource: [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md)
+
+<!-- data-model:generated end -->

@@ -38,6 +38,146 @@ A list of camera parameter sets for an enemy, an event or a stage, each set a `c
 
 `rCameraParamList::save` (0x64e780) serializes `this` as XFS version 6 with the class's DTI.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rCameraParamList` holds its data in, from the DWARF layout records: 2 types with 55 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rCameraParamList.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cCamExParam`](../../data-classes/event-and-camera/cCamExParam.md) |  | `MtObject` | 55 |
+| `rCameraParamList::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rCameraParamList`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mParamList` | `MtArray` | 32 |  |
+| 0x90 | `mCameraListPath` | `MtString` | 8 |  |
+| 0x98 | `mprCameraList` | `rCameraList*` |  |  |
+
+### Nested types
+
+#### `rCameraParamList::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cCamExParam` | 55 | 480 | [`cCamExParam`](../../data-classes/event-and-camera/cCamExParam.md) |
+
+### Enums
+
+#### `cCamInterPreset::FRAME_TYPE`
+
+| Enumerator | Value | Meaning |
+| --- | --- | --- |
+| `FRAME_NORMAL` | 0 |  |
+| `FRAME_CAMERA_DIST_SPEED` | 1 |  |
+| `FRAME_TARGET_DIST_SPEED` | 2 |  |
+
+#### `cCamInterPreset::INTER_TYPE`
+
+| Enumerator | Value | Meaning |
+| --- | --- | --- |
+| `INTER_TYPE_PL_LINER` | 0 |  |
+| `INTER_TYPE_PL_ROTATE` | 1 |  |
+| `INTER_TYPE_WORLD_LINER` | 2 |  |
+| `INTER_TYPE_WORLD_ROTATE` | 3 |  |
+
+#### `nCameraGame::CAMERA_TYPE`
+
+| Enumerator | Value | Meaning |
+| --- | --- | --- |
+| `TYPE_NML` | 0 |  |
+| `TYPE_TPS` | 1 |  |
+| `TYPE_TALK` | 2 |  |
+| `TYPE_FPS` | 3 |  |
+| `TYPE_LOCK` | 4 |  |
+| `TYPE_QFPS` | 5 |  |
+| `TYPE_MAGIC` | 6 |  |
+| `TYPE_ANIM` | 7 |  |
+| `TYPE_SDR` | 8 |  |
+| `TYPE_MOT` | 9 |  |
+| `TYPE_MOT_T` | 10 |  |
+| `TYPE_ANIM_T` | 11 |  |
+| `TYPE_TARGET` | 12 |  |
+| `TYPE_EM_CLIMB` | 13 |  |
+| `TYPE_TEMPLATE` | 14 |  |
+| `TYPE_PHOTO` | 15 |  |
+| `TYPE_NML2` | 16 |  |
+| `TYPE_TPS2` | 17 |  |
+| `TYPE_ANIM2` | 18 |  |
+
+#### `nCameraGame::TARGET_TYPE`
+
+| Enumerator | Value | Meaning |
+| --- | --- | --- |
+| `TARGET_TYPE_PLAYER` | 0 |  |
+| `TARGET_TYPE_REQ_OWNER` | 1 |  |
+| `TARGET_TYPE_WORLD` | 2 |  |
+| `TARGET_TYPE_SHL` | 3 |  |
+| `TARGET_TYPE_TALK` | 4 |  |
+| `TARGET_TYPE_SET_EM` | 5 |  |
+| `TARGET_TYPE_SET_NPC` | 6 |  |
+| `TARGET_TYPE_SET_OM` | 7 |  |
+| `TARGET_TYPE_PL_EX` | 8 |  |
+| `TARGET_TYPE_TEMP_A` | 9 |  |
+| `TARGET_TYPE_TEMP_B` | 10 |  |
+
+### Other resources it names
+
+- [`rCameraList`](rCameraList.md)
+- `rCameraParamList`
+
+### Readers
+
+- `aStage::getCameraParamEvt` (`shared/aStage.cpp`)
+- `aStage::getCameraParamFld` (`shared/aStage.cpp`)
+- `aStage::requestCameraEvt` (`shared/aStage.cpp`)
+- `cCamExParamAnim2::copy` (`rCameraParamList/cCameraGameAnim.cpp`)
+- `cCamExParamAnim2::createCamImpInstance` (`rCameraParamList/cCameraGameAnim.cpp`)
+- `cCamExParamAnim::copy` (`rCameraParamList/cCameraGameAnim.cpp`)
+- `cCamExParamAnim::createCamImpInstance` (`rCameraParamList/cCameraGameAnim.cpp`)
+- `cCamExParamLock::copy` (`rCameraParamList/cCameraGameLock.cpp`)
+- `cCamExParamMot::copy` (`rCameraParamList/cCameraGameMot.cpp`)
+- `cCamExParamMot::createCamImpInstance` (`rCameraParamList/cCameraGameMot.cpp`)
+- `cCamExParamNml2::copy` (`rCameraParamList/cCameraGameNml.cpp`)
+- `cCamExParamNml::copy` (`rCameraParamList/cCameraGameNml.cpp`)
+- `cCamExParamPhoto::copy` (`rCameraParamList/cCameraGamePhoto.cpp`)
+- `cCamExParamSdr::copy` (`shared/uCameraGame.cpp`)
+- `cCamExParamTarget::copy` (`shared/uCameraGame.cpp`)
+- `cCamExParamTemplate::copy` (`rCameraParamList/cCameraGameTemplate.cpp`)
+- `cCamExParamTps2::copy` (`rCameraParamList/cCameraGameTps.cpp`)
+- `cCamExParamTps::copy` (`rCameraParamList/cCameraGameTps.cpp`)
+- `cCamImpBase::getCameraTarget` (`shared/uCameraGame.cpp`)
+- `cCamImpBase::setEndInterporate` (`shared/uCameraGame.cpp`)
+- `cpJobBase::setCameraParam` (`shared/cpJobBase.cpp`)
+- `rStageInfo::setCmrPrmLstEvt` (`rStageInfo/rStageInfo.cpp`)
+- `rStageInfo::setCmrPrmLstFld` (`rStageInfo/rStageInfo.cpp`)
+- `sCameraExt::createParamList` (`shared/sCameraExt.cpp`)
+- `sCameraExt::getCameraParamCmnAct` (`shared/sCameraExt.cpp`)
+- and 13 more
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 ```mermaid

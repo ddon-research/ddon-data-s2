@@ -58,6 +58,63 @@ The first five go through `nDDOIO::readData`. No `save` of its own; the reconstr
 
 `mCustomSkillListId` and `mEquipListId` match the `mId` of [rHumanEnemyCustomSkill](rHumanEnemyCustomSkill.md) and [rHumanEnemyEquip](rHumanEnemyEquip.md) records (1, 2, 4, 5, 6 and 2, 13, 14, 15, 16) *(inferred from the names and the equal values)*.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rHumanEnemyPreset` holds its data in, from the DWARF layout records: 2 types with 7 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rHumanEnemyPreset.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cHumanEnemyPreset`](../../data-classes/game-data-tables/cHumanEnemyPreset.md) |  | `MtObject` | 7 |
+| `rHumanEnemyPreset::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rHumanEnemyPreset`
+
+No data members.
+
+### Nested types
+
+#### `rHumanEnemyPreset::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cHumanEnemyPreset` | 7 | 32 | [`cHumanEnemyPreset`](../../data-classes/game-data-tables/cHumanEnemyPreset.md) |
+
+### Readers
+
+- `allocData` (`shared/rTbl2.cpp`)
+- `cHumanEnemyPreset::MyDTI::newInstance` (`rHumanEnemyPreset/rHumanEnemyPreset.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`rHumanEnemyPreset/rHumanEnemyPreset.cpp`)
+- `getDataNum` (`rHumanEnemyPreset/rHumanEnemyPreset.cpp`)
+- `load` (`rHumanEnemyPreset/rHumanEnemyPreset.cpp`)
+- `loadCore` (`rHumanEnemyPreset/rHumanEnemyPreset.cpp`)
+- `sEnemyManager::getHumanEnemyCustomSkill` (`shared/sEnemyManager.cpp`)
+- `sEnemyManager::getHumanEnemyEquipData` (`shared/sEnemyManager.cpp`)
+- `save` (`derived/rHumanEnemyPreset.save.cpp`)
+- `~rTbl2` (`rHumanEnemyPreset/rHumanEnemyPreset.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

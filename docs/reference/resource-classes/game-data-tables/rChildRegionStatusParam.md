@@ -59,6 +59,68 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cChildRegionStatusParam>::loa
 
 The first 8 of 18 printed members; 14 members the dump does not print are left out. ddon-extractor's JSON disagrees on 3 of 17 scalar values compared, and the reconstruction's load decides: `mBlowAdj` reads 1 here and 0 in the extractor, `mDownAdj` 0 and 1, `mShakeAdjShake` 0 and 1. The extractor's values for the members the dump does not print are left out for that reason.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rChildRegionStatusParam` holds its data in, from the DWARF layout records: 2 types with 32 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rChildRegionStatusParam.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cChildRegionStatusParam`](../../data-classes/game-data-tables/cChildRegionStatusParam.md) |  | `MtObject` | 32 |
+| `rChildRegionStatusParam::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rChildRegionStatusParam`
+
+No data members.
+
+### Nested types
+
+#### `rChildRegionStatusParam::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cChildRegionStatusParam` | 32 | 352 | [`cChildRegionStatusParam`](../../data-classes/game-data-tables/cChildRegionStatusParam.md) |
+
+### Readers
+
+- `allocData` (`shared/rRegionStatusParam.cpp`)
+- `allocData` (`shared/rTbl2.cpp`)
+- `cChildRegionStatus::setParamFromRes` (`shared/cChildRegionStatus.cpp`)
+- `cChildRegionStatusParam::MyDTI::newInstance` (`shared/rRegionStatusParam.cpp`)
+- `cpHpDamageCtrl::addChildRegion` (`shared/cpHpDamageCtrl.cpp`)
+- `cpHpDamageCtrl::initChildRegion` (`shared/cpHpDamageCtrl.cpp`)
+- `cpHpDamageCtrl::setResChildRegion` (`shared/cpHpDamageCtrl.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`shared/rRegionStatusParam.cpp`)
+- `getDataNum` (`shared/rRegionStatusParam.cpp`)
+- `load` (`shared/rRegionStatusParam.cpp`)
+- `loadCore` (`shared/rRegionStatusParam.cpp`)
+- `save` (`derived/rChildRegionStatusParam.save.cpp`)
+- `table_rChildRegionStatusParam` (`derived/rChildRegionStatusParamList.save.cpp`)
+- `uHuman::setupBeforeContext` (`shared/uHuman.cpp`)
+- `~rTbl2` (`shared/rRegionStatusParam.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

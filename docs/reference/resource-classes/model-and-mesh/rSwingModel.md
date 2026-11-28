@@ -38,6 +38,88 @@ The wind sway of an object's model: per primitive the quantization scale and off
 
 `rSwingModel::save` (0x11e1910, rendered) returns false without writing, so the census round-trips it through a derived save.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rSwingModel` holds its data in, from the DWARF layout records: 2 types with 10 fields, 1 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rSwingModel.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rSwingModel::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rSwingModel`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mpPrimQuantInfo` | `rSwingModel::PRIMITIVE_QUANT_INFO*` |  |  |
+| 0x78 | `mpVertexBuffer` | `nDraw::VertexBuffer*` |  |  |
+| 0x80 | `mHighPrecisionMode` | `bool` |  |  |
+| 0x81 | `mAdjustPosition` | `bool` |  |  |
+| 0x82 | `mAdjustNormalTangent` | `bool` |  |  |
+| 0x83 | `mUseWorldPosition` | `bool` |  |  |
+| 0x84 | `mSwingMode` | `u32` |  |  |
+| 0x88 | `mFrequencyFactor` | `f32` |  |  |
+
+### Nested types
+
+#### `rSwingModel::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rSwingModel::PRIMITIVE_QUANT_INFO`
+
+A struct of 64 bytes (0x40); no base.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x0 | `quant_scale` | `MtVector3` | 16 |  |
+| 0x10 | `vertex_base` | `u32` |  |  |
+| 0x20 | `quant_offset` | `MtVector3` | 16 |  |
+| 0x30 | `vertex_num` | `u32` |  |  |
+| 0x30 | `vertex_stride` | `u32` |  |  |
+| 0x30 | `no_wind` | `u32` |  |  |
+| 0x30 | `billboard_flag` | `u32` |  |  |
+| 0x30 | `billboard_rotate` | `u32` |  |  |
+| 0x30 | `billboard_fix_axis` | `u32` |  |  |
+| 0x30 | `reserved` | `u32` |  |  |
+
+### Enums
+
+#### `rSwingModel::SWING_MODE`
+
+| Enumerator | Value | Meaning |
+| --- | --- | --- |
+| `SM_DEFAULT` | 0 |  |
+| `SM_YAXIS` | 1 |  |
+| `SM_ALL` | 2 |  |
+| `SM_BILLBOARD` | 3 |  |
+
+### Readers
+
+- `cSwingModel::getAfterSwing` (`shared/cSwing.cpp`)
+- `cSwingModel::getSwing` (`shared/cSwing.cpp`)
+- `cSwingModel::initContext` (`shared/cSwing.cpp`)
+- `cSwingModel::setAfterSwing` (`shared/cSwing.cpp`)
+- `cSwingModel::setSwing` (`shared/cSwing.cpp`)
+- `save` (`derived/rSwingModel.save.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

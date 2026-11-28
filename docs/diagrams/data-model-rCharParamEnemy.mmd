@@ -1,0 +1,24 @@
+classDiagram
+    direction BT
+    class n0["rCharParamEnemy"]
+    class n1["cCharParam"]
+    class n2["cCharParamEnemy"]
+    class n3["cCharParamEnemy::cGuardCounter"]
+    class n4["cCharParamEnemy::cJumpAttackSpeed"]
+    class n5["cCharParamEnemyFly"]
+    class n6["rCharParamEnemy::MyDTI"]
+    class n7["MtDTI"]
+    class n8["MtObject"]
+    n0 --> n2 : mpCharParamEnemy
+    n0 ..> n5 : creates
+    n0 ..> n6 : creates
+    n1 --|> n8
+    n2 --|> n1
+    n2 *-- n3 : mGuardCounter
+    n2 *-- n4 : mJumpAttackSpeed
+    n3 --|> n8
+    n4 --|> n8
+    n5 --|> n2
+    n6 --|> n7
+    cssClass "n0,n1,n2,n3,n4,n5,n6" application
+    cssClass "n7,n8" framework

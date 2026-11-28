@@ -49,6 +49,69 @@ An [rTbl2](../../formats/rtbl2.md) table; `loadCore` (0x6402a0) hands over to th
 
 The first 8 of 10 members. ddon-extractor's JSON agrees on all 387 values compared.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rAIPawnOrder` holds its data in, from the DWARF layout records: 4 types with 11 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rAIPawnOrder.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cAIPawnOrderParam`](../../data-classes/ai-and-fsm/cAIPawnOrderParam.md) |  | `cAIResource` | 10 |
+| `rAIPawnOrder::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rAIPawnOrder`
+
+No data members.
+
+### Nested types
+
+#### `rAIPawnOrder::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cAIPawnOrderParam` | 10 | 64 | [`cAIPawnOrderParam`](../../data-classes/ai-and-fsm/cAIPawnOrderParam.md) |
+| `cAIResource` | 0 | 8 | [`cAIResource`](../../data-classes/ai-and-fsm/cAIResource.md) |
+| `nDDOUtility::cBitSet<128>` | 1 | 16 | [`nDDOUtility::cBitSet<128>`](../../data-classes/ai-and-fsm/nDDOUtility.cBitSet-128.md) |
+
+### Readers
+
+- `allocData` (`shared/rAIPawnOrder.cpp`)
+- `allocData` (`shared/rTbl2.cpp`)
+- `cAIFSM::Core::ClearTransitionFromAllOnceParam::MyDTI::newInstance` (`rAIFSM/cAIFSM.cpp`)
+- `cAIPawnOrderParam::MyDTI::newInstance` (`shared/rAIPawnOrder.cpp`)
+- `cAIResource::MyDTI::newInstance` (`shared/cAIObject.cpp`)
+- `cPrioThkCmdRetOrder::findPawnAIAction` (`shared/rPriorityThink.cpp`)
+- `cpPawnThink::isPawnOrderTargetOn` (`rPawnAIAction/cpPawnThink.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`shared/rAIPawnOrder.cpp`)
+- `getDataNum` (`shared/rAIPawnOrder.cpp`)
+- `load` (`shared/rAIPawnOrder.cpp`)
+- `loadCore` (`shared/rAIPawnOrder.cpp`)
+- `sAIPawnSys::getPawnOrderFormId` (`shared/sAIPawnSys.cpp`)
+- `save` (`derived/rAIPawnOrder.save.cpp`)
+- `~rTbl2` (`shared/rAIPawnOrder.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

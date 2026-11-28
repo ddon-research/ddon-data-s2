@@ -64,6 +64,62 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 The first 8 of 10 members. ddon-extractor's JSON agrees on all 9 values compared.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rCatchInfoParam` holds its data in, from the DWARF layout records: 2 types with 10 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rCatchInfoParam.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cCatchInfoParam`](../../data-classes/game-data-tables/cCatchInfoParam.md) |  | `MtObject` | 10 |
+| `rCatchInfoParam::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rCatchInfoParam`
+
+No data members.
+
+### Nested types
+
+#### `rCatchInfoParam::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cCatchInfoParam` | 10 | 40 | [`cCatchInfoParam`](../../data-classes/game-data-tables/cCatchInfoParam.md) |
+
+### Readers
+
+- `allocData` (`shared/rTbl2.cpp`)
+- `cCatchInfoParam::MyDTI::newInstance` (`rCatchInfoParam/rCatchInfoParam.cpp`)
+- `cpCatchCtrl::setResource` (`shared/cpCatchCtrl.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`rCatchInfoParam/rCatchInfoParam.cpp`)
+- `getDataNum` (`rCatchInfoParam/rCatchInfoParam.cpp`)
+- `load` (`rCatchInfoParam/rCatchInfoParam.cpp`)
+- `loadCore` (`rCatchInfoParam/rCatchInfoParam.cpp`)
+- `save` (`derived/rCatchInfoParam.save.cpp`)
+- `~rTbl2` (`rCatchInfoParam/rCatchInfoParam.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

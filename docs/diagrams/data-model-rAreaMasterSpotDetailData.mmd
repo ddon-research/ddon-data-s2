@@ -1,0 +1,21 @@
+classDiagram
+    direction BT
+    class n0["rAreaMasterSpotDetailData"]
+    class n1["cAreaMasterSpotDetailData"]
+    class n2["cSpotEnemyData"]
+    class n3["cSpotItemData"]
+    class n4["cUIResource"]
+    class n5["rAreaMasterSpotDetailData::MyDTI"]
+    class n6["MtDTI"]
+    class n7["MtObject"]
+    n0 ..> n1 : creates
+    n0 ..> n5 : creates
+    n1 *-- n2 : mEnemyArray
+    n1 *-- n3 : mItemArray
+    n1 --|> n4
+    n2 --|> n4
+    n3 --|> n4
+    n4 --|> n7
+    n5 --|> n6
+    cssClass "n0,n1,n2,n3,n4,n5" application
+    cssClass "n6,n7" framework

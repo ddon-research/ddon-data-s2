@@ -51,6 +51,62 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cErosionRegionScaleChange>::l
 
 1 member the dump does not print and the extractor does not name is left out.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rErosionRegionScaleChange` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rErosionRegionScaleChange.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cErosionRegionScaleChange`](../../data-classes/game-data-tables/cErosionRegionScaleChange.md) |  | `MtObject` | 2 |
+| `rErosionRegionScaleChange::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rErosionRegionScaleChange`
+
+No data members.
+
+### Nested types
+
+#### `rErosionRegionScaleChange::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cErosionRegionScaleChange` | 2 | 48 | [`cErosionRegionScaleChange`](../../data-classes/game-data-tables/cErosionRegionScaleChange.md) |
+
+### Readers
+
+- `allocData` (`shared/rTbl2.cpp`)
+- `cErosionRegionScaleChange::MyDTI::newInstance` (`rErosionRegionScaleChange/rErosionRegionScaleChange.cpp`)
+- `cpErosionEnemy::setErosionScaleChangeRes` (`shared/cpErosionEnemy.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`rErosionRegionScaleChange/rErosionRegionScaleChange.cpp`)
+- `getDataNum` (`rErosionRegionScaleChange/rErosionRegionScaleChange.cpp`)
+- `load` (`rErosionRegionScaleChange/rErosionRegionScaleChange.cpp`)
+- `loadCore` (`rErosionRegionScaleChange/rErosionRegionScaleChange.cpp`)
+- `save` (`derived/rErosionRegionScaleChange.save.cpp`)
+- `~rTbl2` (`rErosionRegionScaleChange/rErosionRegionScaleChange.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

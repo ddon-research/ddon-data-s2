@@ -1,0 +1,17 @@
+classDiagram
+    direction BT
+    class n0["rCameraParamList"]
+    class n1["cCamExParam"]
+    class n2["rCameraParamList::MyDTI"]
+    class n3["MtDTI"]
+    class n4["MtObject"]
+    class n5["rCameraList"]
+    n0 ..> n1 : creates
+    n0 ..> n2 : creates
+    n0 --> n5 : mprCameraList
+    n1 --> n0 : mprCameraParamList
+    n1 --|> n4
+    n2 --|> n3
+    cssClass "n0,n1,n2" application
+    cssClass "n3,n4" framework
+    cssClass "n5" data

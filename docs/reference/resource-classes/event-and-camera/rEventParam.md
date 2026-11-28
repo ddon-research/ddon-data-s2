@@ -51,6 +51,74 @@ An [rTbl2](../../formats/rtbl2.md) table of `cEventParam` records. `rEventParam:
 
 The first 8 of 13 members. 1 member the dump does not print and the extractor does not name is left out. ddon-extractor's JSON agrees on all 2,585 values compared.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rEventParam` holds its data in, from the DWARF layout records: 3 types with 19 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rEventParam.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cEventParam`](../../data-classes/event-and-camera/cEventParam.md) |  | `MtObject` | 14 |
+| [`cEventParam::cOmList`](../../data-classes/event-and-camera/cEventParam.cOmList.md) |  | `MtObject` | 5 |
+| `rEventParam::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rEventParam`
+
+No data members.
+
+### Nested types
+
+#### `rEventParam::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cEventParam` | 14 | 80 | [`cEventParam`](../../data-classes/event-and-camera/cEventParam.md) |
+| `cEventParam::cOmList` | 5 | 24 | [`cEventParam::cOmList`](../../data-classes/event-and-camera/cEventParam.cOmList.md) |
+
+### Readers
+
+- `aStage::stopMoveUnitLight` (`shared/aStage.cpp`)
+- `allocData` (`shared/rEventParam.cpp`)
+- `allocData` (`shared/rTbl2.cpp`)
+- `cEventParam::MyDTI::newInstance` (`shared/rEventParam.cpp`)
+- `cEventParam::cOmList::MyDTI::newInstance` (`shared/rEventParam.cpp`)
+- `cQuestTask::cQuestProcess::resultEventExec` (`shared/cQuestTask.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`shared/rEventParam.cpp`)
+- `getDataNum` (`shared/rEventParam.cpp`)
+- `load` (`shared/rEventParam.cpp`)
+- `loadCore` (`shared/rEventParam.cpp`)
+- `sEventManager::getEventID` (`shared/sEventManager.cpp`)
+- `sEventManager::getEventParam` (`shared/sEventManager.cpp`)
+- `sEventManager::getEventStage` (`shared/sEventManager.cpp`)
+- `sEventManager::loadCmnResource` (`shared/sEventManager.cpp`)
+- `sEventManager::reqPlay` (`shared/sEventManager.cpp`)
+- `sOmManager::startCutscene` (`shared/sOmManager.cpp`)
+- `save` (`derived/rEventParam.save.cpp`)
+- `~MtTypedArray` (`shared/rEventParam.cpp`)
+- `~rTbl2` (`shared/rEventParam.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 ```mermaid

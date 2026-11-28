@@ -1,0 +1,28 @@
+classDiagram
+    direction BT
+    class n0["rWeatherParamInfoTbl"]
+    class n1["cWeatherCloudModel"]
+    class n2["cWeatherObjectRes"]
+    class n3["cWeatherParam"]
+    class n4["cWeatherParamInfo"]
+    class n5["rWeatherParamInfoTbl::MyDTI"]
+    class n6["MtDTI"]
+    class n7["MtObject"]
+    class n8["rModel"]
+    class n9["rSoundRequest"]
+    class n10["rWeatherFogInfo"]
+    n0 ..> n4 : creates
+    n0 ..> n5 : creates
+    n1 --|> n2
+    n1 *-- n8 : mpModel
+    n2 --|> n7
+    n3 --|> n2
+    n4 *-- n1 : mClouds
+    n4 --|> n2
+    n4 *-- n3 : mWeatherParam
+    n4 *-- n9 : mpSoundReq
+    n4 *-- n10 : mpFogParam
+    n5 --|> n6
+    cssClass "n0,n1,n2,n3,n4,n5" application
+    cssClass "n6,n7" framework
+    cssClass "n8,n9,n10" data

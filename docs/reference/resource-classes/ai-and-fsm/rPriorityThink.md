@@ -35,6 +35,82 @@ The pawns' priority thinking: coded rules, each a list of commands (add targets,
 
 An [rTbl2](../../formats/rtbl2.md) table. After the version, `loadCore` (0x6d07a0) reads one `u32` (named `magic_act` in DWARF) and calls the default `rTbl2<T>::loadCore`. `loadData` (0x6d0710) reads each `cPrioThkCode`: `mCommands` (0x8) with `nDDOIO::readMtArrayEx`, which creates each command from a DTI id in the file *(inferred: the failing file names a DTI)*; the commands are the `cPrioThkCmd*` classes (`Add…`, `Is…`, `Con…`, `Fil…`, `Ret…`). Then come `mPrio` (0x28, `s32`), `mID` (0x2c), `mDisableOrder` (0x30) and `mDisableTypeFlag` (0x50) as word count and words, and `mCodeFlag` (0x54). The load presumably fails at the command whose DTI the PS4 build lacks *(inferred)*.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rPriorityThink` holds its data in, from the DWARF layout records: 6 types with 8 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rPriorityThink.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cPrioThkCode`](../../data-classes/ai-and-fsm/cPrioThkCode.md) |  | `cAIResource` | 6 |
+| `rPriorityThink::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rPriorityThink`
+
+No data members.
+
+### Nested types
+
+#### `rPriorityThink::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cAIResource` | 0 | 8 | [`cAIResource`](../../data-classes/ai-and-fsm/cAIResource.md) |
+| `cPrioThkCmd` | 0 | 8 | [`cPrioThkCmd`](../../data-classes/ai-and-fsm/cPrioThkCmd.md) |
+| `cPrioThkCode` | 6 | 88 | [`cPrioThkCode`](../../data-classes/ai-and-fsm/cPrioThkCode.md) |
+| `nDDOUtility::cBitSet<256>` | 1 | 32 | [`nDDOUtility::cBitSet<256>`](../../data-classes/ai-and-fsm/nDDOUtility.cBitSet-256.md) |
+| `nDDOUtility::cBitSet<4>` | 1 | 4 | [`nDDOUtility::cBitSet<4>`](../../data-classes/ai-and-fsm/nDDOUtility.cBitSet-4.md) |
+
+### Readers
+
+- `allocData` (`shared/rPriorityThink.cpp`)
+- `allocData` (`shared/rTbl2.cpp`)
+- `cAIFSM::Core::ClearTransitionFromAllOnceParam::MyDTI::newInstance` (`rAIFSM/cAIFSM.cpp`)
+- `cAIResource::MyDTI::newInstance` (`shared/cAIObject.cpp`)
+- `cPrioThkCmd::MyDTI::newInstance` (`shared/rPriorityThink.cpp`)
+- `cPrioThkCmdAddAnimalCoop::check` (`shared/rPriorityThink.cpp`)
+- `cPrioThkCmdAddAnimalProtect::check` (`shared/rPriorityThink.cpp`)
+- `cPrioThkCmdAddBase::addResultAllEnemy` (`shared/rPriorityThink.cpp`)
+- `cPrioThkCmdAddBase::check` (`shared/rPriorityThink.cpp`)
+- `cPrioThkCmdAddBreakTarget::check` (`shared/rPriorityThink.cpp`)
+- `cPrioThkCmdAddCoreNearTarget::check` (`shared/rPriorityThink.cpp`)
+- `cPrioThkCmdAddEnemy::check` (`shared/rPriorityThink.cpp`)
+- `cPrioThkCmdAddEnemyClimb::check` (`shared/rPriorityThink.cpp`)
+- `cPrioThkCmdAddEnemyHp::check` (`shared/rPriorityThink.cpp`)
+- `cPrioThkCmdAddEnemyRange::check` (`shared/rPriorityThink.cpp`)
+- `cPrioThkCmdAddErosionRequest::check` (`shared/rPriorityThink.cpp`)
+- `cPrioThkCmdAddEvaluation::check` (`shared/rPriorityThink.cpp`)
+- `cPrioThkCmdAddHiPrioEnemy::check` (`shared/rPriorityThink.cpp`)
+- `cPrioThkCmdAddParty::check` (`shared/rPriorityThink.cpp`)
+- `cPrioThkCmdAddParty::checkEx` (`shared/rPriorityThink.cpp`)
+- `cPrioThkCmdAddParty::checkSub` (`shared/rPriorityThink.cpp`)
+- `cPrioThkCmdAddPartyAction::checkEx` (`shared/rPriorityThink.cpp`)
+- `cPrioThkCmdAddPartyHp::checkEx` (`shared/rPriorityThink.cpp`)
+- `cPrioThkCmdAddPartyHpForShift::checkEx` (`shared/rPriorityThink.cpp`)
+- `cPrioThkCmdAddPartyOcd::checkEx` (`shared/rPriorityThink.cpp`)
+- and 84 more
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

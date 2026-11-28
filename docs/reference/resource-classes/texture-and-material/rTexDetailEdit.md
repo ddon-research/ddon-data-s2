@@ -44,6 +44,87 @@ Per-texture detail settings: a list of texture paths, each with a form, a type a
 | 1 | "effect\tex\cm\t_cm02_00_BM" | 0 | "DETAIL_TYPE_HIGHEST" |
 | 1 | "effect\tex\cm\t_cm02_04_BM" | 0 | "DETAIL_TYPE_HIGHEST" |
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rTexDetailEdit` holds its data in, from the DWARF layout records: 3 types with 4 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rTexDetailEdit.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rTexDetailEdit::DetailParam` |  | `MtObject` | 4 |
+| `rTexDetailEdit::DetailParam::MyDTI` |  | `MtDTI` | 0 |
+| `rTexDetailEdit::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rTexDetailEdit`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mEditList` | `MtArray` | 32 |  |
+
+### Nested types
+
+#### `rTexDetailEdit::DetailParam`
+
+A class of 32 bytes (0x20); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mPath` | `MtString` | 8 |  |
+| 0x10 | `mForm` | `u32` |  |  |
+| 0x14 | `mType` | `u32` |  |  |
+| 0x18 | `mIgnoreLimit` | `u32` |  |  |
+
+#### `rTexDetailEdit::DetailParam::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rTexDetailEdit::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Enums
+
+#### `rTexDetailEdit::DETAIL_TYPE`
+
+| Enumerator | Value | Meaning |
+| --- | --- | --- |
+| `DETAIL_TYPE_HIGHEST` | 0 |  |
+| `DETAIL_TYPE_HIGH` | 1 |  |
+| `DETAIL_TYPE_MEDIUM` | 2 |  |
+| `DETAIL_TYPE_LOW` | 3 |  |
+| `DETAIL_TYPE_LOWEST` | 4 |  |
+
+#### `rTexDetailEdit::TEX_LIMIT`
+
+| Enumerator | Value | Meaning |
+| --- | --- | --- |
+| `TEX_LIMIT_ON` | 0 |  |
+| `TEX_LIMIT_OFF` | 1 |  |
+| `TEX_LIMIT_NUM` | 2 |  |
+
+### Readers
+
+- `sSceneExt::loadTxd` (`shared/sSceneExt.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

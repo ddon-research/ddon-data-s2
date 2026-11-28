@@ -77,6 +77,56 @@ The dates are `rDate` members, read field by field. `mGoodsIndex` (`u32`, 0x1c) 
 
 The first 8 of 17 members.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rShopGoods` holds its data in, from the DWARF layout records: 3 types with 18 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rShopGoods.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cShopGoods`](../../data-classes/game-data-tables/cShopGoods.md) |  | `MtObject` | 15 |
+| `rShopGoods::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rShopGoods`
+
+No data members.
+
+### Nested types
+
+#### `rShopGoods::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cShopGoods` | 15 | 96 | [`cShopGoods`](../../data-classes/game-data-tables/cShopGoods.md) |
+| `cShopGoods::rDate` | 3 | 16 | [`cShopGoods::rDate`](../../data-classes/game-data-tables/cShopGoods.rDate.md) |
+
+### Readers
+
+- `cShopGoods::MyDTI::newInstance` (`shared/rShopGoods.cpp`)
+- `cShopGoods::rDate::MyDTI::newInstance` (`shared/rShopGoods.cpp`)
+- `~MtTypedArray` (`shared/sItemManager.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

@@ -1,0 +1,33 @@
+classDiagram
+    direction BT
+    class n0["rEditStageParam"]
+    class n1["cResPathBase"]
+    class n2["cResPathEx"]
+    class n3["rEditStageParam::Info"]
+    class n4["rEditStageParam::Info::MyDTI"]
+    class n5["rEditStageParam::Info::WeatherData"]
+    class n6["rEditStageParam::Info::WeatherData::MyDTI"]
+    class n7["rEditStageParam::List"]
+    class n8["rEditStageParam::List::MyDTI"]
+    class n9["rEditStageParam::MyDTI"]
+    class n10["MtDTI"]
+    class n11["MtObject"]
+    n0 --> n3 : mpArrayInfo
+    n0 ..> n4 : creates
+    n0 ..> n5 : creates
+    n0 ..> n6 : creates
+    n0 --> n7 : mpArrayList
+    n0 ..> n8 : creates
+    n0 ..> n9 : creates
+    n2 --|> n1
+    n3 *-- n2 : mpSkyWep, mpRoomWep, mpEpv
+    n3 *-- n5 : mWeatherData
+    n3 --|> n11
+    n4 --|> n10
+    n5 --|> n11
+    n6 --|> n10
+    n7 --|> n11
+    n8 --|> n10
+    n9 --|> n10
+    cssClass "n0,n1,n2,n3,n4,n5,n6,n7,n8,n9" application
+    cssClass "n10,n11" framework

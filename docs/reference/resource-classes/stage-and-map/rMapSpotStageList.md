@@ -52,6 +52,65 @@ The game cannot write the file: the class inherits `cResource::save`.
 
 ddon-extractor's JSON agrees on all 13 values compared.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rMapSpotStageList` holds its data in, from the DWARF layout records: 3 types with 1 field, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rMapSpotStageList.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rMapSpotStageList::Data` |  | `MtObject` | 1 |
+| `rMapSpotStageList::Data::MyDTI` |  | `MtDTI` | 0 |
+| `rMapSpotStageList::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rMapSpotStageList`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mpArray` | `rMapSpotStageList::Data*` |  |  |
+| 0x78 | `mArrayNum` | `u32` |  |  |
+
+### Nested types
+
+#### `rMapSpotStageList::Data`
+
+A class of 16 bytes (0x10); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mStageNo` | `s32` |  |  |
+
+#### `rMapSpotStageList::Data::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rMapSpotStageList::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Readers
+
+- `save` (`derived/rMapSpotStageList.save.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

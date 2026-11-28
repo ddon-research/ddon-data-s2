@@ -60,6 +60,102 @@ No `save` of its own; the reconstruction's derived save inverts `loadCore` and `
 
 ddon-extractor's JSON names none of the printed members: not compared.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rEnemyReactResEx` holds its data in, from the DWARF layout records: 2 types with 5 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rEnemyReactResEx.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cEnemyReactRes`](../../data-classes/game-data-tables/cEnemyReactRes.md) |  | `MtObject` | 5 |
+| `rEnemyReactResEx::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rEnemyReactResEx`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x7c | `mOverallConditionsType` | `u32` |  |  |
+| 0x80 | `mOverallConditions0` | `f32` |  |  |
+| 0x84 | `mOverallConditions1` | `f32` |  |  |
+| 0x88 | `mOverallConditionsBit` | `u64` |  |  |
+| 0x90 | `mOverallConditionsBitMode` | `bool` |  |  |
+| 0x91 | `mOverallConditionsReverse` | `bool` |  |  |
+| 0x94 | `mWhereType` | `u32[8]` |  |  |
+| 0xb4 | `mWhereNo` | `s32[8]` |  |  |
+| 0xd4 | `mWhereNoRev` | `bool` |  |  |
+| 0xd5 | `mPlayTypeHP` | `bool` |  |  |
+| 0xd8 | `mPlayTypeHPParam` | `f32[2]` |  |  |
+| 0xe0 | `mPlayTypeHPParamReverse` | `bool` |  |  |
+| 0xe4 | `mPlayTypeUseSeq` | `u32` |  |  |
+| 0xe8 | `mPlayTypeUseSeqWorkNo` | `u32` |  |  |
+| 0xec | `mPlayTypeSeqNo` | `u32` |  |  |
+| 0xf0 | `mPlayTypeSeqWorkNo` | `u32` |  |  |
+| 0xf4 | `mPlayTypeGuard` | `u32` |  |  |
+| 0xf8 | `mPlayTypeNamed` | `u32` |  |  |
+| 0xfc | `mPlayTypeAnger` | `u32` |  |  |
+| 0x100 | `mPlayTypeNanteki` | `u32` |  |  |
+| 0x104 | `mPlayTypeYojinoboriAttack` | `u32` |  |  |
+| 0x108 | `mCountType` | `bool[12]` |  |  |
+| 0x114 | `mResetTypeBlow` | `bool` |  |  |
+| 0x118 | `mResetTypeBlowCount` | `u32` |  |  |
+| 0x11c | `mResetTypeShrink` | `bool` |  |  |
+| 0x120 | `mResetTypeShrinkCount` | `u32` |  |  |
+| 0x124 | `mResetTypeDown` | `bool` |  |  |
+| 0x128 | `mResetTypeDownCount` | `u32` |  |  |
+| 0x12c | `mResetType` | `u32` |  |  |
+| 0x130 | `mFResetParam` | `f32` |  |  |
+| 0x134 | `mUResetParam` | `u32` |  |  |
+| 0x138 | `mResultThinkTable` | `bool` |  |  |
+| 0x13c | `mResultThinkTableNo` | `s32` |  |  |
+| 0x140 | `mResultThinkTableActionGet` | `bool` |  |  |
+| 0x141 | `mResultAction` | `bool` |  |  |
+| 0x144 | `mResultActionNo` | `u32` |  |  |
+
+### Nested types
+
+#### `rEnemyReactResEx::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cEnemyReactRes` | 5 | 32 | [`cEnemyReactRes`](../../data-classes/game-data-tables/cEnemyReactRes.md) |
+
+### Readers
+
+- `allocData` (`rEnemyReactResEx/rEnemyReactResEx.cpp`)
+- `allocData` (`shared/rTbl2.cpp`)
+- `cEnemyReactRes::MyDTI::newInstance` (`rEnemyReactResEx/rEnemyReactResEx.cpp`)
+- `cpEnemyReact::checkCountConditions` (`shared/cpEnemyReact.cpp`)
+- `cpEnemyReact::checkPlayType` (`shared/cpEnemyReact.cpp`)
+- `cpEnemyReact::setResource` (`shared/cpEnemyReact.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`rEnemyReactResEx/rEnemyReactResEx.cpp`)
+- `getDataNum` (`rEnemyReactResEx/rEnemyReactResEx.cpp`)
+- `load` (`rEnemyReactResEx/rEnemyReactResEx.cpp`)
+- `loadCore` (`rEnemyReactResEx/rEnemyReactResEx.cpp`)
+- `save` (`derived/rEnemyReactResEx.save.cpp`)
+- `~rTbl2` (`rEnemyReactResEx/rEnemyReactResEx.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

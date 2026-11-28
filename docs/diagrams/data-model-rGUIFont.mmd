@@ -1,0 +1,17 @@
+classDiagram
+    direction BT
+    class n0["rGUIFont"]
+    class n1["rGUIFont::CHAR"]
+    class n2["rGUIFont::MyDTI"]
+    class n3["rGUIFont::SRC_CHAR"]
+    class n4["MtDTI"]
+    class n5["rTexture"]
+    n0 --> n0 : mpLayoutNext
+    n0 --> n1 : mpChar
+    n0 ..> n2 : creates
+    n0 --> n3 : mpSourceChar, mpRequestLayoutCharList, mpLayoutCharList
+    n0 --> n5 : mpLayoutTexture, mpTexture
+    n2 --|> n4
+    cssClass "n0,n1,n2,n3" application
+    cssClass "n4" framework
+    cssClass "n5" data

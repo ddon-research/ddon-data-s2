@@ -55,6 +55,70 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cWepCateResTbl>::load` (0x1ab
 
 † ddon-extractor's value: the dump does not print this member's type. 3 members the dump does not print and the extractor does not name are left out. ddon-extractor's JSON agrees on all 14 values compared.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rWepCateResTbl` holds its data in, from the DWARF layout records: 2 types with 5 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rWepCateResTbl.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cWepCateResTbl`](../../data-classes/game-data-tables/cWepCateResTbl.md) |  | `MtObject` | 5 |
+| `rWepCateResTbl::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rWepCateResTbl`
+
+No data members.
+
+### Nested types
+
+#### `rWepCateResTbl::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cWepCateResTbl` | 5 | 48 | [`cWepCateResTbl`](../../data-classes/game-data-tables/cWepCateResTbl.md) |
+
+### Other resources it names
+
+- [`rEffectProvider`](../effect/rEffectProvider.md)
+- [`rSoundRequest`](../sound/rSoundRequest.md)
+
+### Readers
+
+- `allocData` (`shared/rTbl2.cpp`)
+- `deleteData` (`rWepCateResTbl/rWepCateResTbl.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`rWepCateResTbl/rWepCateResTbl.cpp`)
+- `getDataNum` (`rWepCateResTbl/rWepCateResTbl.cpp`)
+- `load` (`rWepCateResTbl/rWepCateResTbl.cpp`)
+- `loadCore` (`rWepCateResTbl/rWepCateResTbl.cpp`)
+- `sEffectExt::getEpvResourceFromWeaponCategory` (`shared/sEffectExt.cpp`)
+- `sGame::createWepArcParam` (`shared/sGame.cpp`)
+- `sGame::getWepCateResData` (`shared/sGame.cpp`)
+- `sSoundExt::getSndWepCategoryResource` (`shared/sSoundExt.cpp`)
+- `save` (`derived/rWepCateResTbl.save.cpp`)
+- `~rTbl2` (`rWepCateResTbl/rWepCateResTbl.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 The resource paths are DTI ids inside both files:

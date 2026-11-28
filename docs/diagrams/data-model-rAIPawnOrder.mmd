@@ -1,0 +1,17 @@
+classDiagram
+    direction BT
+    class n0["rAIPawnOrder"]
+    class n1["cAIPawnOrderParam"]
+    class n2["cAIResource"]
+    class n3["nDDOUtility::cBitSet#lt;128#gt;"]
+    class n4["rAIPawnOrder::MyDTI"]
+    class n5["MtDTI"]
+    class n6["MtObject"]
+    n0 ..> n1 : creates
+    n0 ..> n4 : creates
+    n1 --|> n2
+    n1 *-- n3 : mOrderAttrActGroup
+    n2 --|> n6
+    n4 --|> n5
+    cssClass "n0,n1,n2,n3,n4" application
+    cssClass "n5,n6" framework

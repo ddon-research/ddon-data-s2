@@ -34,6 +34,159 @@ The table a game object plays its sound effects through: request elements that p
 
 `rSoundRequest::save` (0x1200f20, a recorded body) writes, when there are elements: a `WriteHeader` with the element, speaker-set, speaker, directional-curve and curve-element counts; labelled offsets to each table (-1 for an absent one); the elements with their bank, speaker-set and package pointers cleared; a label per bank and the banks' paths; then, 16-byte aligned, the speaker sets, the speakers, the directional curves and their elements, each cross-reference written as an index or -1.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rSoundRequest` holds its data in, from the DWARF layout records: 2 types with 49 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rSoundRequest.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rSoundRequest::Element` |  |  | 49 |
+| `rSoundRequest::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rSoundRequest`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mpRawData` | `u8*` |  |  |
+| 0x78 | `mElementNum` | `u32` |  |  |
+| 0x80 | `mpElement` | `rSoundRequest::Element*` |  |  |
+| 0x88 | `mpSpeakerSets` | `void*` |  |  |
+| 0x90 | `mpSpeakers` | `void*` |  |  |
+| 0x98 | `mpDirectionalCurves` | `void*` |  |  |
+| 0xa0 | `mpDirectionalCurveElements` | `void*` |  |  |
+| 0xa8 | `mSpeakerSetNum` | `u32` |  |  |
+| 0xac | `mSpeakerNum` | `u32` |  |  |
+| 0xb0 | `mDirectionalCurveNum` | `u32` |  |  |
+| 0xb4 | `mDirectionalCurveElementNum` | `u32` |  |  |
+| 0xb8 | `mBankList` | `MtTypedArray<rSoundBank>` | 32 |  |
+| 0xd8 | `mpReqNoToIndexTbl` | `u16*` |  |  |
+| 0xe0 | `mReqNoToIndexTblNum` | `u16` |  |  |
+
+### Nested types
+
+#### `rSoundRequest::Element`
+
+A struct of 144 bytes (0x90); no base.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x0 | `mReqNo` | `u16` |  |  |
+| 0x2 | `mKey` | `u8` |  |  |
+| 0x3 | `mVelocity` | `u8` |  |  |
+| 0x4 | `mCategory` | `u32` |  |  |
+| 0x8 | `mCommand` | `u32` |  |  |
+| 0xc | `mGlobal` | `u8` |  |  |
+| 0xd | `pad_01` | `u8` |  |  |
+| 0xe | `mID_1` | `s16` |  |  |
+| 0x10 | `mID_2` | `s16` |  |  |
+| 0x12 | `mID_3` | `s16` |  |  |
+| 0x14 | `mPriority` | `u8` |  |  |
+| 0x15 | `mPrioMode` | `u8` |  |  |
+| 0x16 | `pad_02` | `s16` |  |  |
+| 0x18 | `mLimit` | `u32` |  |  |
+| 0x1c | `mLink` | `s16` |  |  |
+| 0x1e | `mProgramNo` | `s16` |  |  |
+| 0x20 | `mPan` | `s16` |  |  |
+| 0x22 | `pad_04` | `s16` |  |  |
+| 0x24 | `mVol` | `f32` |  |  |
+| 0x28 | `mEffectSend` | `f32` |  |  |
+| 0x2c | `mPitchShift` | `s32` |  |  |
+| 0x30 | `mDelayTimer` | `u32` |  |  |
+| 0x34 | `mBookingTimer` | `u32` |  |  |
+| 0x38 | `mVolumeCurveID` | `s32` |  |  |
+| 0x3c | `mEffectCurveID` | `s32` |  |  |
+| 0x40 | `mDirectionalCurveID` | `s32` |  |  |
+| 0x44 | `mFreeArea00_07` | `u32` |  |  |
+| 0x48 | `mFreeArea08` | `u8` |  |  |
+| 0x49 | `mFreeArea09` | `u8` |  |  |
+| 0x4a | `mFreeArea10` | `u8` |  |  |
+| 0x4b | `mFreeArea11` | `u8` |  |  |
+| 0x4c | `mFreeArea12` | `s16` |  |  |
+| 0x4e | `mFreeArea13` | `s16` |  |  |
+| 0x50 | `mFreeArea14` | `s16` |  |  |
+| 0x52 | `mFreeArea15` | `s16` |  |  |
+| 0x54 | `mBankFileNameTableIndex` | `s32` |  |  |
+| 0x58 | `mpBank` | `rSoundBank*` |  |  |
+| 0x60 | `mpPackage` | `cResource*` |  |  |
+| 0x68 | `mLFESend` | `f32` |  |  |
+| 0x6c | `mLFECurveID` | `s32` |  |  |
+| 0x70 | `mCenterVolume` | `u32` |  |  |
+| 0x74 | `mEqNo` | `s16` |  |  |
+| 0x76 | `mEqEffectNo` | `s16` |  |  |
+| 0x78 | `mEffectNo` | `s16` |  |  |
+| 0x7a | `pad_03` | `s16` |  |  |
+| 0x7c | `mInteriorDistance` | `f32` |  |  |
+| 0x80 | `mDopplerScaler` | `f32` |  |  |
+| 0x84 | `mSpeakerSetIndex` | `s32` |  |  |
+| 0x88 | `mpSpeakerSet` | `void*` |  |  |
+
+#### `rSoundRequest::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Enums
+
+#### `rSoundRequest::SOUND_REQUEST_CATEGORY`
+
+| Enumerator | Value | Meaning |
+| --- | --- | --- |
+| `SOUND_REQUEST_SE` | 0 |  |
+| `SOUND_REQUEST_ENV` | 1 |  |
+| `SOUND_REQUEST_VOICE` | 2 |  |
+| `SOUND_REQUEST_SYSTEM` | 3 |  |
+| `SOUND_REQUEST_CATEGORY_NUM` | 4 |  |
+
+### Other resources it names
+
+- [`rSoundBank`](rSoundBank.md)
+
+### Readers
+
+- `aStage::getSoundAttributeRequest` (`shared/aStage.cpp`)
+- `cMenuBreakupParty::moveBreakupParty` (`shared/cMenuBase.cpp`)
+- `cMenuDialogFlow::setDialogSE` (`shared/cMenuSupport.cpp`)
+- `cOmComponent::initMotionSe` (`shared/cOmComponent.cpp`)
+- `cParticleManager::getSoundRequest` (`shared/cParticleManager.cpp`)
+- `cPlActWpnBow::initChargeEfct` (`shared/cHumanActBow.cpp`)
+- `cPlActWpnBow::requestScopeSeBgn` (`shared/cHumanActBow.cpp`)
+- `cPlActWpnBow::requestScopeSeEnd` (`shared/cHumanActBow.cpp`)
+- `cPlayerLoadManager::setWeaponMotSe` (`shared/cPlayerLoadManager.cpp`)
+- `cpErosionEnemyBase::setErosionSoundRes` (`shared/cpErosionEnemyBase.cpp`)
+- `cpErosionSuperEnemy::setErosionSuperSoundRes` (`shared/cpErosionEnemy.cpp`)
+- `cpJob03::changeArrowType` (`shared/cpJob03.cpp`)
+- `cpJob03::setupCustomData` (`shared/cpJob03.cpp`)
+- `cpJob08::setupCustomData` (`shared/cpJob08.cpp`)
+- `cpJob09::endGoldBody` (`shared/cpJob09.cpp`)
+- `cpJob09::finishAlchemyCoreEffec` (`shared/cpJob09.cpp`)
+- `cpJob10::reqDispNoSpirit` (`shared/cpjob10.cpp`)
+- `cpJobBase::setJobSe` (`shared/cpJobBase.cpp`)
+- `cpMotionSe::getRequest` (`shared/cpMotionSe.cpp`)
+- `cpMotionSe::setMotionSeVoice` (`shared/cpMotionSe.cpp`)
+- `cpMotionSe::setMotionSeVoicePawn` (`shared/cpMotionSe.cpp`)
+- `cpMotionSe::setRequest` (`shared/cpMotionSe.cpp`)
+- `rEffectList::ResourceInfo::createGeneratorResources` (`shared/rEffectList.cpp`)
+- `rSoundAreaInfo::getAttributeRes` (`shared/rSoundAreaInfo.cpp`)
+- `rSoundAreaInfo::getAttributeResToScrAttr` (`shared/rSoundAreaInfo.cpp`)
+- and 105 more
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 rSoundRequest has 14 resource neighbours, too many for one diagram; the category graph on [About how the resources connect](../../../explanation/resources/connectedness.md) shows the links between [the categories](../index.md#the-categories) instead.

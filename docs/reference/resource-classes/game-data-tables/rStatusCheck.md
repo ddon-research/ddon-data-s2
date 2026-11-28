@@ -55,6 +55,63 @@ Fields 1 to 5 go through `nDDOIO::readData`, the last two through `readU8`. No `
 
 † ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 12 values compared.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rStatusCheck` holds its data in, from the DWARF layout records: 2 types with 7 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rStatusCheck.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cStatusCheck`](../../data-classes/game-data-tables/cStatusCheck.md) |  | `MtObject` | 7 |
+| `rStatusCheck::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rStatusCheck`
+
+No data members.
+
+### Nested types
+
+#### `rStatusCheck::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cStatusCheck` | 7 | 40 | [`cStatusCheck`](../../data-classes/game-data-tables/cStatusCheck.md) |
+
+### Readers
+
+- `allocData` (`shared/rTbl2.cpp`)
+- `cStatusCheck::MyDTI::newInstance` (`rStatusCheck/rStatusCheck.cpp`)
+- `cpStatusCheck::checkType` (`shared/cpStatusCheck.cpp`)
+- `cpStatusCheck::setResource` (`shared/cpStatusCheck.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`rStatusCheck/rStatusCheck.cpp`)
+- `getDataNum` (`rStatusCheck/rStatusCheck.cpp`)
+- `load` (`rStatusCheck/rStatusCheck.cpp`)
+- `loadCore` (`rStatusCheck/rStatusCheck.cpp`)
+- `save` (`derived/rStatusCheck.save.cpp`)
+- `~rTbl2` (`rStatusCheck/rStatusCheck.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

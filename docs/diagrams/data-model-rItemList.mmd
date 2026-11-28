@@ -1,0 +1,86 @@
+classDiagram
+    direction BT
+    class n0["rItemList"]
+    class n1["rItemList::MyDTI"]
+    class n2["rItemList::rEquipParamS32"]
+    class n3["rItemList::rEquipParamS32::MyDTI"]
+    class n4["rItemList::rEquipParamS32::PARAM"]
+    class n5["rItemList::rEquipParamS8"]
+    class n6["rItemList::rEquipParamS8::MyDTI"]
+    class n7["rItemList::rEquipParamS8::PARAM"]
+    class n8["rItemList::rItemParam"]
+    class n9["rItemList::rItemParam::MyDTI"]
+    class n10["rItemList::rItemParam::SUB_CATEGORY"]
+    class n11["rItemList::rItemParamXml"]
+    class n12["rItemList::rItemParamXml::MyDTI"]
+    class n13["rItemList::rParam"]
+    class n14["rItemList::rParam::ABILITY_ASSIGNMENT"]
+    class n15["rItemList::rParam::ABILITY_LEARNING"]
+    class n16["rItemList::rParam::AP_GET"]
+    class n17["rItemList::rParam::JP_GET"]
+    class n18["rItemList::rParam::MyDTI"]
+    class n19["rItemList::rParam::PARAM"]
+    class n20["rItemList::rParam::SKILL_LEARNING"]
+    class n21["rItemList::rProtectorParam"]
+    class n22["rItemList::rProtectorParam::MyDTI"]
+    class n23["rItemList::rVsEnemyParam"]
+    class n24["rItemList::rVsEnemyParam::MyDTI"]
+    class n25["rItemList::rWeaponParam"]
+    class n26["rItemList::rWeaponParam::MyDTI"]
+    class n27["MtDTI"]
+    class n28["MtObject"]
+    n0 ..> n1 : creates
+    n0 ..> n2 : creates
+    n0 ..> n3 : creates
+    n0 --> n5 : mpEquipParamS8List
+    n0 ..> n6 : creates
+    n0 --> n8 : mpItemList
+    n0 ..> n9 : creates
+    n0 ..> n11 : creates
+    n0 ..> n12 : creates
+    n0 --> n13 : mpParamList
+    n0 ..> n18 : creates
+    n0 --> n21 : mpProtectParamList
+    n0 ..> n22 : creates
+    n0 --> n23 : mpVsParamList
+    n0 ..> n24 : creates
+    n0 --> n25 : mpWeaponParamList
+    n0 ..> n26 : creates
+    n1 --|> n27
+    n2 *-- n4 : mValue
+    n2 --|> n28
+    n3 --|> n27
+    n5 *-- n7 : mValue
+    n5 --|> n28
+    n6 --|> n27
+    n8 *-- n10 : mCategory2
+    n8 --> n13 : mpItemParamList
+    n8 --> n21 : mpProtectorParam
+    n8 --> n23 : mpVsEmList
+    n8 --> n25 : mpWeaponParam
+    n8 --|> n28
+    n9 --|> n27
+    n11 *-- n13 : mItemParamList
+    n11 --> n13 : mpItemParamList
+    n11 *-- n23 : mVsEmList
+    n11 --> n23 : mpVsEmList
+    n11 --|> n28
+    n12 --|> n27
+    n13 *-- n19 : mParam
+    n13 --|> n28
+    n18 --|> n27
+    n19 *-- n14 : mAbilityAssignment
+    n19 *-- n15 : mAbilityLearning
+    n19 *-- n16 : mAp
+    n19 *-- n17 : mJp
+    n19 *-- n20 : mSkillLearning
+    n21 --> n5 : mpEquipParamS8List
+    n21 --|> n28
+    n22 --|> n27
+    n23 --|> n28
+    n24 --|> n27
+    n25 --> n5 : mpEquipParamS8List
+    n25 --|> n28
+    n26 --|> n27
+    cssClass "n0,n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14,n15,n16,n17,n18,n19,n20,n21,n22,n23,n24,n25,n26" application
+    cssClass "n27,n28" framework

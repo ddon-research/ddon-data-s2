@@ -44,6 +44,67 @@ The places a player can enter a stage: per start position, a position, an angle 
 | 0.194195 | [0, 0, 0, 0, …] (7) | [7 entries] | {X: -111111, Y: 3658.07, Z: -113483} |
 | -0.274631 | [0, -0.188451, 0, 0, …] (7) | [7 entries] | {X: -92203.1, Y: 5879.16, Z: -127134} |
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rStartPos` holds its data in, from the DWARF layout records: 3 types with 4 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rStartPos.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rStartPos::Info` |  | `MtObject` | 4 |
+| `rStartPos::Info::MyDTI` |  | `MtDTI` | 0 |
+| `rStartPos::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rStartPos`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mInfoList` | `MtArray` | 32 |  |
+
+### Nested types
+
+#### `rStartPos::Info`
+
+A class of 192 bytes (0xc0); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x10 | `mPos` | `MtVector3` | 16 |  |
+| 0x20 | `mAng` | `f32` |  |  |
+| 0x30 | `mOfsPos` | `MtVector3[7]` | 112 |  |
+| 0xa0 | `mOfsAng` | `f32[7]` |  |  |
+
+#### `rStartPos::Info::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rStartPos::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Readers
+
+- `rStageInfo::setStartPos` (`rStageInfo/rStageInfo.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

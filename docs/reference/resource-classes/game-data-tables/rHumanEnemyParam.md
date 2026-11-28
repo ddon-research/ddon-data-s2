@@ -53,6 +53,77 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cHumanEnemyParam>::load` (0x1
 | 990 | 5000 | 372 | 372 | 0 | 5400 | 0 |
 | 1320 | 5000 | 533 | 533 | 0 | 5400 | 0 |
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rHumanEnemyParam` holds its data in, from the DWARF layout records: 3 types with 52 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rHumanEnemyParam.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cHumanEnemyParam`](../../data-classes/game-data-tables/cHumanEnemyParam.md) |  | `nJobParam::cJobInfo` | 7 |
+| `rHumanEnemyParam::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rHumanEnemyParam`
+
+No data members.
+
+### Nested types
+
+#### `rHumanEnemyParam::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cHumanEnemyParam` | 7 | 144 | [`cHumanEnemyParam`](../../data-classes/game-data-tables/cHumanEnemyParam.md) |
+| `nJobParam::cJobInfo` | 45 | 112 | [`nJobParam::cJobInfo`](../../data-classes/game-data-tables/nJobParam.cJobInfo.md) |
+
+### Readers
+
+- `allocData` (`shared/rTbl2.cpp`)
+- `cContextPlayerInfo::applyAbility` (`shared/cContextPlayerInfo.cpp`)
+- `cContextPlayerInfo::calcBadStatus` (`shared/cContextPlayerInfo.cpp`)
+- `cContextPlayerInfo::calcGoodStatus` (`shared/cContextPlayerInfo.cpp`)
+- `cHumanEnemyParam::MyDTI::newInstance` (`rHumanEnemyParam/rHumanEnemyParam.cpp`)
+- `cNetGameServer::copyJobData` (`shared/cNetGameServer.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`rHumanEnemyParam/rHumanEnemyParam.cpp`)
+- `getData` (`shared/rTbl2.cpp`)
+- `getDataNum` (`rHumanEnemyParam/rHumanEnemyParam.cpp`)
+- `getDataNum` (`shared/rTbl2.cpp`)
+- `load` (`rHumanEnemyParam/rHumanEnemyParam.cpp`)
+- `load` (`shared/rTbl2.cpp`)
+- `loadCore` (`rHumanEnemyParam/rHumanEnemyParam.cpp`)
+- `loadCore` (`shared/rTbl2.cpp`)
+- `nJobParam::cJobInfo::MyDTI::newInstance` (`shared/nJobParam.cpp`)
+- `rJobBaseParam::loadData` (`shared/cContextPlayerInfo.cpp`)
+- `sNpcManager::calcJobParam` (`rLayout/sNpcManager.cpp`)
+- `save` (`derived/rHumanEnemyParam.save.cpp`)
+- `save` (`derived/rJobBaseParam.save.cpp`)
+- `uGUIArisenCard::initStatus` (`shared/uGUIArisenCard.cpp`)
+- `uGUIBase::setExpGauge` (`shared/uGUIBase.cpp`)
+- `~rTbl2` (`rHumanEnemyParam/rHumanEnemyParam.cpp`)
+- `~rTbl2` (`shared/rTbl2.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

@@ -1,0 +1,24 @@
+classDiagram
+    direction BT
+    class n0["rWeaponResTable"]
+    class n1["cWeaponResTable"]
+    class n2["rWeaponResTable::MyDTI"]
+    class n3["MtDTI"]
+    class n4["MtObject"]
+    class n5["rDDOModelMontage"]
+    class n6["rDeformWeightMap"]
+    class n7["rEffectProvider"]
+    class n8["rModel"]
+    class n9["rSoundRequest"]
+    n0 ..> n1 : creates
+    n0 ..> n2 : creates
+    n1 --|> n4
+    n1 *-- n5 : mpMontageRes, mpMontageRes2
+    n1 *-- n6 : mpDeformWeightMapRes
+    n1 *-- n7 : mpEffRes
+    n1 *-- n8 : mpModelRes, mpModelRes2
+    n1 *-- n9 : mpSndRes
+    n2 --|> n3
+    cssClass "n0,n1,n2" application
+    cssClass "n3,n4" framework
+    cssClass "n5,n6,n7,n8,n9" data

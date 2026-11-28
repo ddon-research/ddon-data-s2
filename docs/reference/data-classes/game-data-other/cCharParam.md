@@ -1,0 +1,28 @@
+# `cCharParam`
+
+<!-- data-model:generated begin -->
+## At a glance
+
+| | |
+| --- | --- |
+| Base chain | `cCharParam : MtObject` |
+| Size | 16 bytes (0x10), a class |
+| Header | `recompilation/src/DD_ONLINE/prog/cCharParam.h` |
+| Reached from | [`rCharParamEnemy`](../../resource-classes/game-data-other/rCharParamEnemy.md) |
+
+## Fields
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mVersion` | `u16` |  |  |
+
+## Where the code reads it
+
+- `cCharParam::MyDTI::newInstance` (`rCharParamEnemy/cCharParam.cpp`)
+
+## Related
+
+- Base: `MtObject`
+- The resource: [`rCharParamEnemy`](../../resource-classes/game-data-other/rCharParamEnemy.md)
+
+<!-- data-model:generated end -->

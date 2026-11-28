@@ -56,6 +56,79 @@ The game cannot write the table; the derived save inverts the load.
 
 The first 8 of 9 members. † ddon-extractor's value: the dump does not print this member's type. 3 members the dump does not print and the extractor does not name are left out. ddon-extractor's JSON agrees on all 15 values compared.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rWeatherParamInfoTbl` holds its data in, from the DWARF layout records: 5 types with 32 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rWeatherParamInfoTbl.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cWeatherParamInfo`](../../data-classes/stage-and-map/cWeatherParamInfo.md) |  | `cWeatherObjectRes` | 12 |
+| `rWeatherParamInfoTbl::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rWeatherParamInfoTbl`
+
+No data members.
+
+### Nested types
+
+#### `rWeatherParamInfoTbl::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cWeatherCloudModel` | 8 | 48 | [`cWeatherCloudModel`](../../data-classes/stage-and-map/cWeatherCloudModel.md) |
+| `cWeatherObjectRes` | 0 | 8 | [`cWeatherObjectRes`](../../data-classes/shared/cWeatherObjectRes.md) |
+| `cWeatherParam` | 12 | 96 | [`cWeatherParam`](../../data-classes/stage-and-map/cWeatherParam.md) |
+| `cWeatherParamInfo` | 12 | 240 | [`cWeatherParamInfo`](../../data-classes/stage-and-map/cWeatherParamInfo.md) |
+
+### Other resources it names
+
+- [`rModel`](../model-and-mesh/rModel.md)
+- [`rSoundRequest`](../sound/rSoundRequest.md)
+- [`rWeatherFogInfo`](rWeatherFogInfo.md)
+
+### Readers
+
+- `aTitle::loadResTitleWeather` (`shared/aTitle.cpp`)
+- `allocData` (`shared/rTbl2.cpp`)
+- `cWeatherCloudModel::MyDTI::newInstance` (`shared/rWeatherInfo.cpp`)
+- `cWeatherObjectRes::MyDTI::newInstance` (`shared/nWeather.cpp`)
+- `cWeatherParam::MyDTI::newInstance` (`shared/rWeatherInfo.cpp`)
+- `cWeatherParamInfo::MyDTI::newInstance` (`shared/rWeatherInfo.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`shared/rWeatherInfo.cpp`)
+- `getDataNum` (`shared/rWeatherInfo.cpp`)
+- `load` (`shared/rWeatherInfo.cpp`)
+- `loadCore` (`shared/rWeatherInfo.cpp`)
+- `nDDOIO::readMtArray` (`shared/rWeatherInfo.cpp`)
+- `sWeatherManager::initWeatherCloudSub` (`rLayout/sWeatherManager.cpp`)
+- `sWeatherManager::setWeatherID` (`rLayout/sWeatherManager.cpp`)
+- `sWeatherManager::setWeatherParamInfoTbl` (`rLayout/sWeatherManager.cpp`)
+- `save` (`derived/rWeatherParamInfoTbl.save.cpp`)
+- `~MtTypedArray` (`shared/rWeatherInfo.cpp`)
+- `~rTbl2` (`shared/rWeatherInfo.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 ```mermaid

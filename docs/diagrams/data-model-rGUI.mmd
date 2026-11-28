@@ -1,0 +1,99 @@
+classDiagram
+    direction BT
+    class n0["rGUI"]
+    class n1["cGUIFontFilter"]
+    class n2["nGUI::ACTION"]
+    class n3["nGUI::ANIMATION"]
+    class n4["nGUI::CAMERA_SETTING"]
+    class n5["nGUI::FLOW"]
+    class n6["nGUI::FLOW_FUNCTION"]
+    class n7["nGUI::FLOW_INPUT"]
+    class n8["nGUI::FLOW_PROCESS"]
+    class n9["nGUI::FLOW_SWITCH"]
+    class n10["nGUI::FONT"]
+    class n11["nGUI::GENERALRESOURCE"]
+    class n12["nGUI::GUIRESOURCE"]
+    class n13["nGUI::INIT_PARAM"]
+    class n14["nGUI::INPUT_CONDITION"]
+    class n15["nGUI::INSTANCE"]
+    class n16["nGUI::KEY"]
+    class n17["nGUI::MESSAGE"]
+    class n18["nGUI::OBJECT"]
+    class n19["nGUI::OBJ_SEQUENCE"]
+    class n20["nGUI::PARAM"]
+    class n21["nGUI::PROP_SETTER"]
+    class n22["nGUI::SEQUENCE"]
+    class n23["nGUI::SWITCH_CONDITION"]
+    class n24["nGUI::SWITCH_OPERATOR"]
+    class n25["nGUI::TEXTURE"]
+    class n26["nGUI::VARIABLE"]
+    class n27["nGUI::VERTEX"]
+    class n28["rGUI::AnimationSearch"]
+    class n29["rGUI::HEADER"]
+    class n30["rGUI::InstanceNeedObjectInfo"]
+    class n31["rGUI::MyDTI"]
+    class n32["rGUI::ObjectSearch"]
+    class n33["MtDTI"]
+    class n34["MtObject"]
+    class n35["rGUIFont"]
+    class n36["rTexture"]
+    n0 --> n1 : mpFontFilter
+    n0 ..> n28 : creates
+    n0 --> n29 : mpHeader
+    n0 --> n30 : mpInstanceNeedObjectInfo
+    n0 ..> n31 : creates
+    n0 ..> n32 : creates
+    n1 --|> n34
+    n3 --> n22 : pSequence
+    n5 --> n5 : nextAdrs
+    n5 --> n6 : functionAdrs
+    n5 --> n7 : inputAdrs
+    n5 --> n9 : switchAdrs
+    n6 --> n5 : startAdrs, nextAdrs
+    n7 --> n14 : conditionAdrs
+    n8 --> n2 : actionAdrs
+    n8 --> n5 : nextAdrs
+    n9 --> n23 : conditionAdrs
+    n10 --> n35 : pFont
+    n13 --> n21 : pFunc
+    n14 --> n5 : nextAdrs
+    n15 --> n13 : pInitParam
+    n18 --> n13 : pInitParam
+    n18 --> n19 : pObjSequence
+    n19 --> n13 : pInitParam
+    n19 --> n20 : pParam
+    n20 --> n16 : keyFrame
+    n20 --> n21 : pFunc
+    n23 --> n5 : nextAdrs
+    n23 --> n24 : operatorAdrs
+    n25 --> n36 : pTexture
+    n29 --> n2 : pAction
+    n29 --> n3 : pAnimation
+    n29 --> n4 : pCameraSetting
+    n29 --> n5 : startFlowAdrs, pFlow
+    n29 --> n6 : pFlowFunction
+    n29 --> n7 : pFlowInput
+    n29 --> n8 : pFlowProcess
+    n29 --> n9 : pFlowSwitch
+    n29 --> n10 : pFont
+    n29 --> n11 : pGeneralResource
+    n29 --> n12 : pGUIResource
+    n29 --> n13 : pInitParam
+    n29 --> n14 : pInputCondition
+    n29 --> n15 : pInstance
+    n29 --> n16 : pKey
+    n29 --> n17 : pMessage
+    n29 --> n18 : pObject
+    n29 --> n19 : pObjSequence
+    n29 --> n20 : pParam, pInstExeParam
+    n29 --> n22 : pSequence
+    n29 --> n23 : pSwitchCondition
+    n29 --> n24 : pSwitchOperator
+    n29 --> n25 : pTexture
+    n29 --> n26 : pVariable
+    n29 --> n27 : pVertex
+    n31 --|> n33
+    n32 --> n0 : pGUI
+    cssClass "n0,n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14,n15,n16,n17,n18,n19,n20,n21,n22,n23,n24,n25,n26,n27,n28,n29,n30,n31,n32" application
+    cssClass "n33,n34" framework
+    cssClass "n35,n36" data

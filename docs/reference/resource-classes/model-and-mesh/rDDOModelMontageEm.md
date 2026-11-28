@@ -34,6 +34,112 @@ The enemy form of [rDDOModelMontage](rDDOModelMontage.md): which parts of an ene
 
 The header holds `magic`, `version`, `parts_num`, `montage_num`, `montage_max`, `color_num`, `material_num` and the four table offsets. A montage holds `kind[8]`, an `id` and `modelColor`; a colour record holds `specular`, `albedo` and an `index`. `applyMontage` and `applyMontageFirstSet` apply a montage to a `uModel`. The game cannot write these files; the derived save is written by hand.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rDDOModelMontageEm` holds its data in, from the DWARF layout records: 5 types with 23 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rDDOModelMontageEm.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rDDOModelMontageEm::MONTAGE` |  |  | 4 |
+| `rDDOModelMontageEm::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rDDOModelMontageEm`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mpHeader` | `rDDOModelMontageEm::HEADER*` |  |  |
+
+### Nested types
+
+#### `rDDOModelMontageEm::COLOR_INFO`
+
+A struct of 48 bytes (0x30); no base.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x0 | `specular` | `MtVector3` | 16 |  |
+| 0x10 | `albedo` | `MtVector3` | 16 |  |
+| 0x20 | `index` | `u32` |  |  |
+| 0x24 | `padding` | `u32[3]` |  |  |
+
+#### `rDDOModelMontageEm::HEADER`
+
+A struct of 64 bytes (0x40); no base.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x0 | `magic` | `u32` |  |  |
+| 0x4 | `version` | `u32` |  |  |
+| 0x8 | `parts_num` | `u32` |  |  |
+| 0xc | `montage_num` | `u32` |  |  |
+| 0x10 | `montage_max` | `u32` |  |  |
+| 0x14 | `color_num` | `u32` |  |  |
+| 0x18 | `material_num` | `u32` |  |  |
+| 0x20 | `parts` | `rDDOModelMontageEm::PARTS*` |  |  |
+| 0x28 | `mindex` | `rDDOModelMontageEm::MONTAGE* *` |  |  |
+| 0x30 | `montage` | `rDDOModelMontageEm::MONTAGE*` |  |  |
+| 0x38 | `cindex` | `rDDOModelMontageEm::COLOR_INFO*` |  |  |
+
+#### `rDDOModelMontageEm::MONTAGE`
+
+A struct of 40 bytes (0x28); no base.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x0 | `kind` | `u32[8]` |  |  |
+| 0x20 | `id` | `u32` |  |  |
+| 0x24 | `modelColor` | `s8` |  |  |
+| 0x25 | `dummy` | `s8[3]` |  |  |
+
+#### `rDDOModelMontageEm::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rDDOModelMontageEm::PARTS`
+
+A struct of 12 bytes (0xc); no base.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x0 | `no` | `u16` |  |  |
+| 0x2 | `type` | `u16` |  |  |
+| 0x4 | `group` | `u32` |  |  |
+| 0x8 | `flg` | `u32` |  |  |
+
+### Enums
+
+#### `rDDOModelMontageEm::PARTS_DISP`
+
+| Enumerator | Value | Meaning |
+| --- | --- | --- |
+| `PARTS_SET` | 0 |  |
+| `PARTS_ON` | 1 |  |
+| `PARTS_OFF` | 2 |  |
+
+### Readers
+
+- `cpEmMontageCtrl::setEmMontage` (`rAIFSM/cpEmMontageCtrl.cpp`)
+- `cpStatusChange::setEmMotageResource` (`shared/cpStatusChange.cpp`)
+- `save` (`derived/rDDOModelMontageEm.save.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

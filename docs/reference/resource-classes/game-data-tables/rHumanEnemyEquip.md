@@ -59,6 +59,63 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 The first 8 of 11 members. ddon-extractor's JSON agrees on all 627 values compared.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rHumanEnemyEquip` holds its data in, from the DWARF layout records: 2 types with 11 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rHumanEnemyEquip.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cHumanEnemyEquip`](../../data-classes/game-data-tables/cHumanEnemyEquip.md) |  | `MtObject` | 11 |
+| `rHumanEnemyEquip::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rHumanEnemyEquip`
+
+No data members.
+
+### Nested types
+
+#### `rHumanEnemyEquip::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cHumanEnemyEquip` | 11 | 56 | [`cHumanEnemyEquip`](../../data-classes/game-data-tables/cHumanEnemyEquip.md) |
+
+### Readers
+
+- `allocData` (`shared/rTbl2.cpp`)
+- `cEquipData::setHumanEnemyEquip` (`shared/cEquipData.cpp`)
+- `cHumanEnemyEquip::MyDTI::newInstance` (`rHumanEnemyEquip/rHumanEnemyEquip.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`rHumanEnemyEquip/rHumanEnemyEquip.cpp`)
+- `getDataNum` (`rHumanEnemyEquip/rHumanEnemyEquip.cpp`)
+- `load` (`rHumanEnemyEquip/rHumanEnemyEquip.cpp`)
+- `loadCore` (`rHumanEnemyEquip/rHumanEnemyEquip.cpp`)
+- `sEnemyManager::getHumanEnemyEquipData` (`shared/sEnemyManager.cpp`)
+- `save` (`derived/rHumanEnemyEquip.save.cpp`)
+- `~rTbl2` (`rHumanEnemyEquip/rHumanEnemyEquip.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

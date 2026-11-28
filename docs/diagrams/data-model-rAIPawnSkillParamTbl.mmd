@@ -1,0 +1,19 @@
+classDiagram
+    direction BT
+    class n0["rAIPawnSkillParamTbl"]
+    class n1["cAIPawnSkillParamNode"]
+    class n2["cAIResource"]
+    class n3["nDDOUtility::cBitSet#lt;14#gt;"]
+    class n4["rAIPawnSkillParamTbl::MyDTI"]
+    class n5["stSkillRangeXZY"]
+    class n6["MtDTI"]
+    class n7["MtObject"]
+    n0 ..> n1 : creates
+    n0 ..> n4 : creates
+    n1 --|> n2
+    n1 *-- n3 : mAIPawnSkillParamFlag
+    n1 *-- n5 : mSkillRange
+    n2 --|> n7
+    n4 --|> n6
+    cssClass "n0,n1,n2,n3,n4,n5" application
+    cssClass "n6,n7" framework

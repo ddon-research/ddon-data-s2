@@ -46,6 +46,77 @@ The second form of [rWaypoint](rWaypoint.md): the same points, with routes that 
 | {X: 17.9857, Y: 0.10707, Z: 719.962} | 153 |
 | {X: 375.348, Y: 0.10707, Z: 788.795} | 156 |
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rWaypoint2` holds its data in, from the DWARF layout records: 4 types with 4 fields, 4 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rWaypoint2.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rWaypoint2::MyDTI` |  | `MtDTI` | 0 |
+| `rWaypoint2::cRoute2` |  | `MtObject` | 2 |
+| `rWaypoint2::cRoute2::MyDTI` |  | `MtDTI` | 0 |
+| [`rWaypoint::cPoint`](rWaypoint.md) |  | `MtObject` | 2 |
+
+### Fields of `rWaypoint2`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0xb0 | `mRouteList2` | `MtTypedArray<rWaypoint2::cRoute2>` | 32 |  |
+
+### Nested types
+
+#### `rWaypoint2::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rWaypoint2::cRoute2`
+
+A class of 72 bytes (0x48); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mPointIdx` | `s32[8]` |  |  |
+| 0x28 | `mWeight` | `f32[8]` |  |  |
+
+#### `rWaypoint2::cRoute2::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `rWaypoint::cPoint` | 2 | 48 | [`rWaypoint::cPoint`](rWaypoint.md) |
+
+### Readers
+
+- `cpWaypoint::getNextPoint` (`rLayout/cpWaypoint.cpp`)
+- `nDDOIO::readMtArray` (`rWaypoint2/rWaypoint2.cpp`)
+- `nDDOIO::readMtArray` (`shared/rWaypoint.cpp`)
+- `rWaypoint::cPoint::MyDTI::newInstance` (`shared/rWaypoint.cpp`)
+- `~MtTypedArray` (`rWaypoint2/rWaypoint2.cpp`)
+- `~MtTypedArray` (`shared/rWaypoint.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

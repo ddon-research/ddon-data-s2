@@ -1,0 +1,16 @@
+classDiagram
+    direction BT
+    class n0["rChildRegionStatusParamList"]
+    class n1["cChildRegionStatusParamList"]
+    class n2["rChildRegionStatusParamList::MyDTI"]
+    class n3["MtDTI"]
+    class n4["MtObject"]
+    class n5["rChildRegionStatusParam"]
+    n0 ..> n1 : creates
+    n0 ..> n2 : creates
+    n1 --|> n4
+    n1 --> n5 : mpChildRegion
+    n2 --|> n3
+    cssClass "n0,n1,n2" application
+    cssClass "n3,n4" framework
+    cssClass "n5" data

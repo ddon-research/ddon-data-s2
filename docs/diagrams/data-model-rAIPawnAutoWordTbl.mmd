@@ -1,0 +1,15 @@
+classDiagram
+    direction BT
+    class n0["rAIPawnAutoWordTbl"]
+    class n1["cAIPawnAutoWordNode"]
+    class n2["cAIResource"]
+    class n3["rAIPawnAutoWordTbl::MyDTI"]
+    class n4["MtDTI"]
+    class n5["MtObject"]
+    n0 ..> n1 : creates
+    n0 ..> n3 : creates
+    n1 --|> n2
+    n2 --|> n5
+    n3 --|> n4
+    cssClass "n0,n1,n2,n3" application
+    cssClass "n4,n5" framework

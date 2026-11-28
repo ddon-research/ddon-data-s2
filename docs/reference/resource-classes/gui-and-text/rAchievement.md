@@ -46,6 +46,64 @@ A default [rTbl2](../../formats/rtbl2.md) table: version, record count (1,318), 
 
 ddon-extractor's JSON agrees on all 6,590 values compared.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rAchievement` holds its data in, from the DWARF layout records: 3 types with 5 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rAchievement.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cAchievementData`](../../data-classes/gui-and-text/cAchievementData.md) |  | `cUIResource` | 5 |
+| `rAchievement::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rAchievement`
+
+No data members.
+
+### Nested types
+
+#### `rAchievement::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cAchievementData` | 5 | 24 | [`cAchievementData`](../../data-classes/gui-and-text/cAchievementData.md) |
+| `cUIResource` | 0 | 8 | [`cUIResource`](../../data-classes/shared/cUIResource.md) |
+
+### Readers
+
+- `allocData` (`shared/rTbl2.cpp`)
+- `cAchievementData::MyDTI::newInstance` (`shared/rAchievement.cpp`)
+- `cUIResource::MyDTI::newInstance` (`shared/cUIObject.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`shared/rAchievement.cpp`)
+- `getDataNum` (`shared/rAchievement.cpp`)
+- `load` (`shared/rAchievement.cpp`)
+- `loadCore` (`shared/rAchievement.cpp`)
+- `sGUIExt::getAchievementData` (`shared/sGUIExt.cpp`)
+- `save` (`derived/rAchievement.save.cpp`)
+- `~rTbl2` (`shared/rAchievement.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

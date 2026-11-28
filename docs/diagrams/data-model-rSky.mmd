@@ -1,0 +1,12 @@
+classDiagram
+    direction BT
+    class n0["rSky"]
+    class n1["rSky::MyDTI"]
+    class n2["MtDTI"]
+    class n3["rTexture"]
+    n0 ..> n1 : creates
+    n0 --> n3 : mpSunTexture, mpMoonTexture
+    n1 --|> n2
+    cssClass "n0,n1" application
+    cssClass "n2" framework
+    cssClass "n3" data

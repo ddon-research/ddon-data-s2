@@ -1,0 +1,16 @@
+classDiagram
+    direction BT
+    class n0["rStageList"]
+    class n1["rStageList::Info"]
+    class n2["rStageList::Info::MyDTI"]
+    class n3["rStageList::MyDTI"]
+    class n4["MtDTI"]
+    class n5["MtObject"]
+    n0 --> n1 : mpArrayInfo
+    n0 ..> n2 : creates
+    n0 ..> n3 : creates
+    n1 --|> n5
+    n2 --|> n4
+    n3 --|> n4
+    cssClass "n0,n1,n2,n3" application
+    cssClass "n4,n5" framework

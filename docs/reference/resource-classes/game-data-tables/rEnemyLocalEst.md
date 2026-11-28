@@ -63,6 +63,64 @@ All but `mPlayAlways` go through `nDDOIO::readData`. No `save` of its own; the r
 
 The first 8 of 9 members. ddon-extractor's JSON agrees on all 36 values compared.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rEnemyLocalEst` holds its data in, from the DWARF layout records: 2 types with 9 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rEnemyLocalEst.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cEnemyLocalEstTable`](../../data-classes/game-data-tables/cEnemyLocalEstTable.md) |  | `MtObject` | 9 |
+| `rEnemyLocalEst::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rEnemyLocalEst`
+
+No data members.
+
+### Nested types
+
+#### `rEnemyLocalEst::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cEnemyLocalEstTable` | 9 | 40 | [`cEnemyLocalEstTable`](../../data-classes/game-data-tables/cEnemyLocalEstTable.md) |
+
+### Readers
+
+- `allocData` (`shared/rTbl2.cpp`)
+- `cEnemyLocalEstTable::MyDTI::newInstance` (`rEnemyLocalEst/rEnemyLocalEst.cpp`)
+- `cpEnemyLocalEst::checkStatusPartsNo` (`shared/cpEnemyLocalEst.cpp`)
+- `cpEnemyLocalEst::setPlay` (`shared/cpEnemyLocalEst.cpp`)
+- `cpEnemyLocalEst::setResource` (`shared/cpEnemyLocalEst.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`rEnemyLocalEst/rEnemyLocalEst.cpp`)
+- `getDataNum` (`rEnemyLocalEst/rEnemyLocalEst.cpp`)
+- `load` (`rEnemyLocalEst/rEnemyLocalEst.cpp`)
+- `loadCore` (`rEnemyLocalEst/rEnemyLocalEst.cpp`)
+- `save` (`derived/rEnemyLocalEst.save.cpp`)
+- `~rTbl2` (`rEnemyLocalEst/rEnemyLocalEst.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

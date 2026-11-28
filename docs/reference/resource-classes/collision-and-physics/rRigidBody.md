@@ -38,6 +38,113 @@ The rigid bodies of a breakable object: per body a joint, collision and part mas
 
 `rRigidBody::save` (0x1206b10, rendered) and `saveCore` (0x1206b80, recorded) write the header and the buffer back.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rRigidBody` holds its data in, from the DWARF layout records: 4 types with 42 fields, 1 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rRigidBody.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rRigidBody::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rRigidBody`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mHeader` | `rRigidBody::HEADER` | 48 |  |
+| 0xa0 | `mBuffer` | `BYTE*` |  |  |
+| 0xa8 | `mRigidBody` | `rRigidBody::RIGID_BODY*` |  |  |
+
+### Nested types
+
+#### `rRigidBody::GEOMETRY`
+
+A struct of 24 bytes (0x18); no base.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x0 | `Type` | `s32` |  |  |
+| 0x0 | `MaterialNo` | `s32` |  |  |
+| 0x4 | `padding` | `u32` |  |  |
+| 0x8 | `Parameter` | `f32*` |  |  |
+| 0x10 | `UseBit` | `u32` |  |  |
+| 0x14 | `Density` | `f32` |  |  |
+
+#### `rRigidBody::HEADER`
+
+A struct of 48 bytes (0x30); no base.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x0 | `Magic` | `u32` |  |  |
+| 0x4 | `Version` | `u32` |  |  |
+| 0x8 | `NumLevel` | `u32` |  |  |
+| 0x8 | `NumRigidBody` | `u32` |  |  |
+| 0xc | `NumGeometry` | `u32` |  |  |
+| 0x10 | `ModelScale` | `MtFloat3A` | 12 |  |
+| 0x1c | `NumParameter` | `u32` |  |  |
+| 0x20 | `StartShowBit` | `u32[4]` |  |  |
+
+#### `rRigidBody::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rRigidBody::RIGID_BODY`
+
+A struct of 184 bytes (0xb8); no base.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x0 | `JointNo` | `s32` |  |  |
+| 0x4 | `StateBit` | `u32` |  |  |
+| 0x8 | `CollisionID` | `u32` |  |  |
+| 0xc | `CollisionBit` | `u32` |  |  |
+| 0x10 | `PartBit` | `u32[4]` |  |  |
+| 0x20 | `CenterOffset` | `MtFloat3A` | 12 |  |
+| 0x2c | `Restitution` | `f32` |  |  |
+| 0x30 | `StaticFriction` | `f32` |  |  |
+| 0x34 | `KineticFriction` | `f32` |  |  |
+| 0x38 | `LinearDamping` | `f32` |  |  |
+| 0x3c | `AngularDamping` | `f32` |  |  |
+| 0x40 | `InertiaTensor` | `MtFloat3x3` | 36 |  |
+| 0x64 | `padding` | `u32` |  |  |
+| 0x68 | `Geometry` | `rRigidBody::GEOMETRY*` |  |  |
+| 0x70 | `NumGeometry` | `u32` |  |  |
+| 0x74 | `Mass` | `f32` |  |  |
+| 0x78 | `LinearVelocity` | `MtFloat3A` | 12 |  |
+| 0x84 | `MaxLinearVelocity` | `f32` |  |  |
+| 0x88 | `AngularVelocity` | `MtFloat3A` | 12 |  |
+| 0x94 | `MaxAngularVelocity` | `f32` |  |  |
+| 0x98 | `reserve` | `u32` |  |  |
+| 0x9c | `LevelBit` | `u32` |  |  |
+| 0xa0 | `PrimaryFilter` | `u32` |  |  |
+| 0xa4 | `PrimaryAttribute` | `u32` |  |  |
+| 0xa8 | `SecondaryFilter` | `u32` |  |  |
+| 0xac | `SecondaryAttribute` | `u32` |  |  |
+| 0xb0 | `ScrollType` | `u32` |  |  |
+| 0xb4 | `ScrollFilter` | `u32` |  |  |
+
+### Readers
+
+No function outside these classes' own methods names them.
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

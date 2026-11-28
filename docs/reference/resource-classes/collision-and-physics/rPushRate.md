@@ -46,6 +46,62 @@ The [rTbl2](../../formats/rtbl2.md) table loads through `rTbl2<cPushRate>::load`
 
 † ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON names none of the printed members: not compared.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rPushRate` holds its data in, from the DWARF layout records: 2 types with 1 field, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rPushRate.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cPushRate`](../../data-classes/collision-and-physics/cPushRate.md) |  | `MtObject` | 1 |
+| `rPushRate::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rPushRate`
+
+No data members.
+
+### Nested types
+
+#### `rPushRate::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cPushRate` | 1 | 32 | [`cPushRate`](../../data-classes/collision-and-physics/cPushRate.md) |
+
+### Readers
+
+- `allocData` (`shared/rTbl2.cpp`)
+- `cPushRate::MyDTI::newInstance` (`rPushRate/rPushRate.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`rPushRate/rPushRate.cpp`)
+- `getDataNum` (`rPushRate/rPushRate.cpp`)
+- `load` (`rPushRate/rPushRate.cpp`)
+- `loadCore` (`rPushRate/rPushRate.cpp`)
+- `sObjCollision::createResource` (`shared/sObjCollision.cpp`)
+- `save` (`derived/rPushRate.save.cpp`)
+- `~rTbl2` (`rPushRate/rPushRate.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

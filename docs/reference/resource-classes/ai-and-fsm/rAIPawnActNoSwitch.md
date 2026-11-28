@@ -54,6 +54,66 @@ The class has no `save`; the round trip uses the reconstruction's derived save.
 
 1 member the dump does not print and the extractor does not name is left out. ddon-extractor's JSON agrees on all 30 values compared.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rAIPawnActNoSwitch` holds its data in, from the DWARF layout records: 3 types with 4 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rAIPawnActNoSwitch.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cAIPawnActNoSwitch`](../../data-classes/ai-and-fsm/cAIPawnActNoSwitch.md) |  | `MtObject` | 3 |
+| `rAIPawnActNoSwitch::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rAIPawnActNoSwitch`
+
+No data members.
+
+### Nested types
+
+#### `rAIPawnActNoSwitch::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cAIPawnActNoSwitch` | 3 | 24 | [`cAIPawnActNoSwitch`](../../data-classes/ai-and-fsm/cAIPawnActNoSwitch.md) |
+| `nDDOUtility::cBitSet<6>` | 1 | 4 | [`nDDOUtility::cBitSet<6>`](../../data-classes/ai-and-fsm/nDDOUtility.cBitSet-6.md) |
+
+### Readers
+
+- `allocData` (`shared/rAIPawnActNoSwitch.cpp`)
+- `allocData` (`shared/rTbl2.cpp`)
+- `cAIPawnActNoSwitch::MyDTI::newInstance` (`shared/rAIPawnActNoSwitch.cpp`)
+- `cpPawnThink::addAIPawnActNoSwitchRes` (`rPawnAIAction/cpPawnThink.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`shared/rAIPawnActNoSwitch.cpp`)
+- `getDataNum` (`shared/rAIPawnActNoSwitch.cpp`)
+- `load` (`shared/rAIPawnActNoSwitch.cpp`)
+- `loadCore` (`shared/rAIPawnActNoSwitch.cpp`)
+- `save` (`derived/rAIPawnActNoSwitch.save.cpp`)
+- `table_rAIPawnActNoSwitch` (`derived/rAIPawnActNoSwitch.save.cpp`)
+- `~MtTypedArray` (`rPawnAIAction/cpPawnThink.cpp`)
+- `~rTbl2` (`shared/rAIPawnActNoSwitch.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

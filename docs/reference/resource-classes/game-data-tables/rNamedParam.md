@@ -71,6 +71,66 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 The first 8 of 24 members. ddon-extractor's JSON agrees on all 28,176 values compared.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rNamedParam` holds its data in, from the DWARF layout records: 2 types with 24 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rNamedParam.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cNamedParam`](../../data-classes/game-data-tables/cNamedParam.md) |  | `MtObject` | 24 |
+| `rNamedParam::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rNamedParam`
+
+No data members.
+
+### Nested types
+
+#### `rNamedParam::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cNamedParam` | 24 | 64 | [`cNamedParam`](../../data-classes/game-data-tables/cNamedParam.md) |
+
+### Readers
+
+- `allocData` (`shared/rTbl2.cpp`)
+- `cCycle04QuestManager::cCycle04QuestManager` (`shared/cCycle04QuestManager.cpp`)
+- `cCycle04QuestManager::getRaidBossEnemyParam` (`shared/cCycle04QuestManager.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`rNamedParam/rNamedParam.cpp`)
+- `getDataNum` (`rNamedParam/rNamedParam.cpp`)
+- `load` (`rNamedParam/rNamedParam.cpp`)
+- `loadCore` (`rNamedParam/rNamedParam.cpp`)
+- `sQuestManagerExt::getRaidBossEnemyParam` (`shared/sQuestManagerExt.cpp`)
+- `sSetManager::getNamedData` (`shared/sSetManager.cpp`)
+- `sSetManager::getNamedMessage` (`shared/sSetManager.cpp`)
+- `save` (`derived/rNamedParam.save.cpp`)
+- `uCharacter::getNamedParam` (`shared/uCharacter.cpp`)
+- `~rTbl2` (`rNamedParam/rNamedParam.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

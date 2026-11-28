@@ -1,0 +1,15 @@
+classDiagram
+    direction BT
+    class n0["rGUIMessage"]
+    class n1["rGUIMessage::HASH_TABLE_NODE"]
+    class n2["rGUIMessage::INDEX"]
+    class n3["rGUIMessage::MyDTI"]
+    class n4["MtDTI"]
+    n0 *-- n1 : mpHashTable
+    n0 --> n2 : mpIndex
+    n0 ..> n3 : creates
+    n1 --> n2 : pIndex
+    n2 --> n2 : pLink
+    n3 --|> n4
+    cssClass "n0,n1,n2,n3" application
+    cssClass "n4" framework

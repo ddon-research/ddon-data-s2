@@ -1,0 +1,12 @@
+/* The page width follows the window. The theme caps its grid (header, page and footer) at 61rem,
+   which is 1220 px of a 1280 px window but 1464 px of a 2560 px one; the grid takes 96% of the
+   window instead, never less than the theme's cap, so a window narrower than that is unchanged and
+   both sidebars keep their places. Tables, code and diagrams use the whole column; running prose
+   keeps a readable line of at most 45rem (about 100 characters). */
+.md-grid {
+  max-width: max(61rem, 96vw);
+}
+
+.md-typeset > :is(p, ul, ol, dl, blockquote) {
+  max-width: 45rem;
+}

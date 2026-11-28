@@ -18,6 +18,7 @@ extra_css = [
   "stylesheets/ddon-palette.css",
   "https://unpkg.com/glightbox@3.3.1/dist/css/glightbox.min.css",
   "stylesheets/zoom.css",
+  "stylesheets/width.css",
 ]
 # The Mermaid the site renders with: the version tools/docs's mmdc lock holds (validate-mermaid.mjs
 # fails when they differ). Zensical's bundle skips its own CDN fetch when this one is loaded.

@@ -1,0 +1,60 @@
+classDiagram
+    direction LR
+    class sAreaExt:::application {
+        mpStageList : rStageList*
+        mIsAreaJumpSync
+        jumpStage(stageNo, posNo)
+        convertStageId(stgNo)
+    }
+    class aStage:::application {
+        mpStageInfo : rStageInfo*
+        mprStartPos : rStartPos*
+        mpStageConnect : rStageConnect*
+        mGuardData : GuardData
+        mWarpStartPosNo, mWarpType
+        requestStageJump(stageNo, posNo, fadeType, isSync)
+        requestWarp(startPosNo, type)
+    }
+    class GuardData:::data {
+        mJmpStatus
+        mJmpStageNo
+        mJmpPosNo
+    }
+    class uStageFieldCtrl:::application
+    class uStageJointCtrl:::application
+    class uStagePartsCtrl:::application
+    class rStageInfo:::data {
+        mFlag
+        mIsCraftStage
+    }
+    class rStageList:::data {
+        Info : mStageNo, mType, mRecommendLevel
+        isLobby(stgNo), isField(stgNo)
+    }
+    class sMarker:::application {
+        mpFieldAreaList : rFieldAreaList*
+        mpStageAdjoinListRes : rStageAdjoinList*
+        mpFieldAreaAdjoinListRes
+        mpStageMarkerInfo[4], mpFieldAreaMarkerInfo[4]
+        mStageNo, mFieldAreaId
+    }
+    class sOmManager:::application {
+        mWarpList : cWarpData[]
+        mpWarpNearest : cWarpData*
+        mWarpArcLoader : cOmArcLoader[]
+    }
+    class cWarpData:::data {
+        mType
+        mNextStageNo
+        mNextStartPos
+        mpOwner
+    }
+    sAreaExt --> rStageList : mpStageList
+    sAreaExt --> aStage : jump(dti)
+    aStage *-- GuardData
+    aStage --> rStageInfo
+    aStage --> uStageFieldCtrl : mFlag 0x20
+    aStage --> uStageJointCtrl : mFlag 2
+    aStage --> uStagePartsCtrl : mFlag 8
+    sMarker --> rStageList
+    sOmManager *-- cWarpData

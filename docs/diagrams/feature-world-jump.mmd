@@ -1,0 +1,18 @@
+flowchart TD
+    list["Server: S2C_GET_STAGE_LIST_RES<br/>CDataStageInfo: m_ulID, m_ulStageNo, m_StageAttribute"]:::external --> conv["cNetGameServer::convertStageNoToId<br/>stage number to stage id"]:::application
+    om["a warp object (cSetInfoOmWarp)<br/>or a door, an event, a quest result"]:::data --> req
+    rim["the warp menu (uGUIRimWarp)<br/>C2S_WARP_REQ: current and destination point, price"]:::external -->|"S2C_WARP_RES: m_unWarpPointID, m_unrim"| req
+    req["aStage::requestStageJump(stageNo, posNo, fadeType, isSync)"]:::application --> chk{"listed in rStageList, and<br/>known to the server (id != 0)?"}:::application
+    conv -.-> chk
+    chk -->|no| refuse["refused: returns false"]:::application
+    chk -->|yes| guard["GuardData: mJmpStatus 1,<br/>mJmpStageNo, mJmpPosNo;<br/>mpJmpDTI aStage, or aLobby for a lobby"]:::application
+    guard --> area["sAreaExt::jumpStage(stageNo, posNo)<br/>sGame::mGuardData.mReqStageNo, mReqStartPosNo<br/>sArea::jump(aStage, aLobby or aCharacterEditGame)"]:::application
+    area --> init["aStage::initStageArchive(stgNo)<br/>scr\st%04d\etc\st%04d as rStageInfo<br/>archive tag st%04d_00m00n"]:::application
+    init -->|"mFlag 0x20"| field["uStageFieldCtrl::initSplitData<br/>the split grid; layouts st%04d_%02dm%02dn"]:::application
+    init -->|"mFlag 2"| joint["uStageJointCtrl"]:::application
+    init -->|"mFlag 8"| parts["uStagePartsCtrl, rStageConnect"]:::application
+    init -->|no rStageInfo| title["back to aTitle"]:::application
+    field --> start["rStartPos: the position for posNo"]:::data
+    joint --> start
+    parts --> start
+    start --> change["S2C_AREA_CHANGE_RES<br/>m_unStageNo, m_bIsBase, m_StageFeatureList"]:::external

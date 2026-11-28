@@ -1,0 +1,14 @@
+flowchart TD
+    base["S2C_GAME_TIME_GET_BASEINFO_RES<br/>CDataGameTimeBaseInfo, m_WeatherLoop,<br/>m_WeatherSchedule, m_MoonSchedule"]:::external --> info["cGameTimeWeatherMoonInfo<br/>mBaseInfo, mWeatherLoops, mWeatherSchedules,<br/>mMoonAgeLoopSec, mMoonSchedules"]:::application
+    tnote["S2C_TIME_UPDATE_NOTICE<br/>CDataGameTime: hour, min, sec, moon"]:::external -->|"reqGameTime(3600000 h + 60000 m + 1000 s),<br/>reqMoonAge(m_ucMoon)"| game
+    wnote["S2C_WEATHER_UPDATE_NOTICE<br/>m_unWeatherID"]:::external -->|"reqWeatherID(id)"| game
+    game["sGame: cGameTime (mMSec), cGameWeather (mWeatherID),<br/>cGameMoonAge: a request taken at the next update"]:::application
+    info -.->|"the schedules (their reader not read)"| game
+    game --> wm["sWeatherManager::move, each frame"]:::application
+    wm --> time["updateWeatherTime<br/>synced: mWeatherTime = sGame::getGameTime()<br/>else + delta x 16000 x mTimeScale ms, wrapping at 86,400,000"]:::application
+    time --> over{"event or quest weather on?"}:::application
+    over -->|"yes: mEventWeatherTime or the custom time"| sky
+    over -->|no| sky["updateSkyParam, updateWeatherScript,<br/>updateLightParam, updateWeatherParamBlend"]:::application
+    stage["the stage's scr\sky\ files:<br/>.wsi (sky, stars), .wtl (per weather id), .wtf (fog)"]:::data --> sky
+    tbl["weather\scr\sky\weathertbl.wta<br/>(rWeatherInfoTbl)"]:::data --> sky
+    sky --> phase["mDayNightBlendRate below 0.5:<br/>sEffectExt::mTimeFilter 1, else 2"]:::application

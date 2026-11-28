@@ -58,3 +58,5 @@ What pawns say about a quest: per message group, its message type, response type
 | `nativePC/rom/MyRoom/etc/npc/PawnQuestTalk.pqt` | 628 | `MyRoom/etc/npc` |
 | `nativePC/rom/quest/q80201012/quest/80201012/q80201012.pqt` | 68 | `quest/q80201012/quest/80201012` |
 | `quest/q80200000.arc:quest\80200000\q80200000` | 56 packed, 68 unpacked | `quest` |
+
+How quests use this class: [Quests](../../../explanation/features/quests.md).

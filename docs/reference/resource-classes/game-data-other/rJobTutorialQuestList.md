@@ -56,3 +56,5 @@ The job tutorial quests: a list of quest ids *(inferred from the member and the 
 | --- | --- | --- |
 | `nativePC/rom/game_common/quest/jobTutorialQuestList.jtq` | 66 | `game_common/quest` |
 | `game_common.arc:quest\jobTutorialQuestList` | 56 packed, 66 unpacked | `.` |
+
+How quests use this class: [Quests](../../../explanation/features/quests.md).

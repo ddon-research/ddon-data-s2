@@ -1,0 +1,14 @@
+flowchart TD
+    list["Server: S2C_GET_*_QUEST_LIST_RES<br/>CDataQuestList per quest"]:::external --> task["cQuestManagerBase<br/>(one per QUEST_TYPE)<br/>holds a cQuestTask"]:::application
+    task --> res["cQuestResourceManager<br/>loads archive q%08d:<br/>texts, talk, examine"]:::application
+    task --> order{"ordered?<br/>cQuestSvReqQuestOrder, S2C_QUEST_ORDER_RES"}:::application
+    order -->|CDataQuestProcessState list| proc["cQuestProcess per process<br/>block, check and result commands"]:::application
+    proc --> exec["STATUS_EXECUTE_COMMAND<br/>result commands: flags, markers,<br/>events, layout flags"]:::application
+    exec --> check["STATUS_QUEST_PROGRESS<br/>check commands each frame:<br/>talk, kill, item, stage, flag"]:::application
+    check -->|a check passes| req["C2S_QUEST_PROGRESS_REQ<br/>key, schedule id, process no"]:::external
+    req --> wait["STATUS_WAIT_PROGRESS"]:::application
+    wait -->|"S2C_QUEST_PROGRESS_RES:<br/>next process states"| proc
+    wait -->|no next block| done["STATUS_PROCESS_END"]:::application
+    done --> clear["S2C_QUEST_COMPLETE_NOTICE<br/>rewards"]:::external
+    flags["layout flags"]:::data -.-> set["sSetManager::addQuestList<br/>quest\%08d\q%08d_st%04d (rQuestList)<br/>groups appear on their flag"]:::application
+    exec -.-> flags

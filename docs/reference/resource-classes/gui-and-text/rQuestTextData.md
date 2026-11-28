@@ -58,3 +58,5 @@ The texts a quest shows: a short list of entries, each a text type and the index
 | `nativePC/rom/quest/q00000001/ui/00_param/quest_text/q00000001_00.qtd` | 44 | `quest/q00000001/ui/00_param/quest_text` |
 | `nativePC/rom/quest/q21016024/ui/00_param/quest_text/q21016024_00.qtd` | 52 | `quest/q21016024/ui/00_param/quest_text` |
 | `quest/q00000001.arc:ui\00_param\quest_text\q00000001_00` | 32 packed, 44 unpacked | `quest` |
+
+How quests use this class: [Quests](../../../explanation/features/quests.md).

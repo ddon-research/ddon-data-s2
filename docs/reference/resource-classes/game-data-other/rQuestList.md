@@ -66,3 +66,5 @@ The PC files are 32-bit XFS; the host rewrites them to the PS4's 64-bit layout a
 | `nativePC/rom/quest/q00000001/quest/00000001/q00000001_st0101.qst` | 2,144 | `quest/q00000001/quest/00000001` |
 | `nativePC/rom/quest/q60000006/quest/60000006/q60000006_st0100.qst` | 1,815 | `quest/q60000006/quest/60000006` |
 | `quest/q00000001.arc:quest\00000001\q00000001_st0101` | 752 packed, 2,144 unpacked | `quest` |
+
+How quests use this class: [Quests](../../../explanation/features/quests.md).

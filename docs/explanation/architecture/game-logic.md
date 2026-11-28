@@ -60,7 +60,7 @@ Behaviour that a unit owns is often a component. `cpComponent : MtObject` is the
 
 The game's state of record is on the server: quests, parties, items and pawns arrive as packets ([Network](network.md)). On the client:
 
-- **Quests:** `sQuestManagerExt` (a `cSystem`) and 56 `cQuest*` classes (`cQuestTask`, `cQuestSet`, `cQuestGroup`, `cQuestStage`), stepped at `120_MOVE_QUESTMANAGER`; quest lists come from resources (`rQuestList`, an XFS file).
+- **Quests:** `sQuestManagerExt` (a `cSystem`) and 56 `cQuest*` classes (`cQuestTask`, `cQuestSet`, `cQuestGroup`, `cQuestStage`), stepped at `120_MOVE_QUESTMANAGER`; quest lists come from resources (`rQuestList`, an XFS file). In depth: [Quests](../features/quests.md).
 - **Parties and sessions:** `cNetGameServer` carries the flows (`joinPartyFlow`) and the member records (`m_bIsLeader`, `m_bIsPawn`, `m_ucJoinState`).
 - **Managers of units:** `sPlayerManager`, `sEnemyManager`, `sNpcManager`, `sOmManager` and `sShlManager`, all `sUnitManager`.
 - **Other game systems:** `sItemManager`, `sCraftManager`, `sBazaarManager`, `sReward`, `sMyRoom`, `sClanKyoten`, `sTalkManager`, `sEventManager`, `sScenario`, `sWeatherManager`, `sFlag`.

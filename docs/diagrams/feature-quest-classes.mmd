@@ -1,0 +1,77 @@
+classDiagram
+    direction LR
+    class sQuestManagerExt:::application {
+        mManagerInfo : cManagerInfo[]
+        mFunctionInfo : cFunctionInfo[]
+        mClearedMainQuestList
+        mClearedTutorialQuestList
+    }
+    class cQuestManagerBase:::application {
+        mQuestTask : cQuestTask[]
+    }
+    class cQuestFunctionManagerBase:::application
+    class cQuestTask:::application {
+        mQuestId : QUEST_ID
+        mScheduleId : SCHEDULE_ID
+        mTaskParam : cQuestTaskParam
+        mpMyData, mpLeaderData
+    }
+    class cQuestTaskParam:::application {
+        mQuestType, mBaseLevel, mAreaId
+        rewards, order conditions
+    }
+    class cQuestPersonalData:::application {
+        mProcessList : cQuestProcess[]
+        mQuestFlag, mQuestFlagFsm
+        mQuestLayoutFlag
+    }
+    class cQuestProcess:::application {
+        mProcessNo, mCurrentBlockNo
+        mStatus
+        mCheckCommandGourpList
+        mResultCommandList
+    }
+    class cQuestCommand:::application {
+        m_usCommand
+        m_nParam01..04
+    }
+    class cQuestResourceManager:::application {
+        mpQuestResource[200]
+        mpQuestSequence, mpJobTutoQuestList
+        mpTutoQuestGroup, mpCycleQuestInfo
+    }
+    class sSetManager:::application {
+        mQuestUnitMgr : cQuestUnitManager[]
+    }
+    class cQuestUnitManager:::application {
+        mQuestId, mStageNo
+        mpQuestList : rQuestList
+    }
+    class rQuestList:::application {
+        mQuestStage : cQuestStage[]
+    }
+    class cQuestStage:::application {
+        mStageNo
+        mQuestGrp : cQuestGroup[]
+    }
+    class cQuestGroup:::application {
+        mGroupNo, mCondition, mEraseCondition
+        mQusetSet : cQuestSet[]
+    }
+    class cQuestSet:::application {
+        mKind, mUnitNo, mOmID
+        mpSetInfo
+    }
+    sQuestManagerExt "1" *-- "9" cQuestManagerBase : cManagerInfo by QUEST_TYPE
+    sQuestManagerExt "1" *-- "13" cQuestFunctionManagerBase : cFunctionInfo by FUNCTION_TYPE
+    cQuestFunctionManagerBase <|-- cQuestResourceManager
+    cQuestManagerBase "1" *-- "*" cQuestTask
+    cQuestTask *-- cQuestTaskParam
+    cQuestTask *-- cQuestPersonalData : mine, leader's
+    cQuestPersonalData "1" *-- "*" cQuestProcess
+    cQuestProcess "1" *-- "*" cQuestCommand : check groups, results
+    sSetManager "1" *-- "*" cQuestUnitManager : one per quest on the stage
+    cQuestUnitManager --> rQuestList
+    rQuestList "1" *-- "*" cQuestStage
+    cQuestStage "1" *-- "*" cQuestGroup
+    cQuestGroup "1" *-- "*" cQuestSet

@@ -46,6 +46,9 @@ nav = [
       { "Items, equipment and crafting" = "explanation/features/items.md" },
       { "Enemies and spawning" = "explanation/features/enemies.md" },
       { "Combat" = "explanation/features/combat.md" },
+      { "Shops, the bazaar, the gacha and GP" = "explanation/features/shops.md" },
+      { "Achievements, stamps and rankings" = "explanation/features/achievements.md" },
+      { "Login, characters, servers and the lobby" = "explanation/features/session.md" },
     ] },
   ] },
   { "Reference" = [
@@ -76,6 +79,16 @@ nav = [
       { "Combat files" = "reference/combat/files.md" },
       { "Combat enums" = "reference/combat/enums.md" },
       { "Death, revival and lantern packets" = "reference/combat/packets.md" },
+    ] },
+    { "Shops" = [
+      { "Shop packets" = "reference/shops/packets.md" },
+      { "Shop goods tables" = "reference/shops/goods.md" },
+    ] },
+    { "Achievements" = [
+      { "Achievement packets and tables" = "reference/achievements/tables.md" },
+    ] },
+    { "Session" = [
+      { "Session packets" = "reference/session/packets.md" },
     ] },
     { "Archive (ARC, ARCC, ARCS)" = "reference/formats/archive.md" },
     { "XFS" = "reference/formats/xfs.md" },

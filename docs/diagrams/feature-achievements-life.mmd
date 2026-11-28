@@ -1,0 +1,17 @@
+flowchart TD
+    acv["sGUIExt::mpAchievement : rAchievement<br/>gui_cmn: achievement.acv, 1,318 records<br/>mID, mTargetNum, mMessageIndex, mCategory, mTrophy"]:::application
+    ach["uGUIArisenCard, uGUIArisenCardPop<br/>RES_ID_ACHIEVEMENTTOTALINFO_ACH<br/>rAchievementHeader: mNum per category"]:::application
+    names["ACHIEVEMENT_NAME_%d<br/>sGUIExt::getAchievementName"]:::application
+    prog["S2C_ACHIEVEMENT_GET_PROGRESS_LIST_RES<br/>CDataAchievementProgress: identifier,<br/>current number, sequence, completion date"]:::external
+    done["S2C_ACHIEVEMENT_COMPLETE_NTC"]:::external
+    card["the Arisen card's page:<br/>per category achieved / target<br/>(CDataAchieveCategoryStatus)"]:::application
+    reward["S2C_ACHIEVEMENT_GET_REWARD_LIST_RES,<br/>RECEIVABLE_REWARD_NTC, REWARD_RECEIVE_RES<br/>CDataAchievementRewardProgress"]:::external
+    stamp["uGUILoginBonus<br/>S2C_STAMP_BONUS_CHECK_RES, GET_LIST_RES<br/>CDataStampBonusDaily, CDataStampBonusTotal"]:::external
+    rank["uGUIRankingBoard<br/>S2C_RANKING_BOARD_LIST_RES, RANKING_DATA_RANK_RES<br/>CDataRankingBoard, CDataRankingData"]:::external
+    acv --> names --> card
+    ach --> card
+    prog --> card
+    done --> card
+    reward --> card
+    stamp -.-> card
+    rank -.-> card

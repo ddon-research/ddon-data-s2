@@ -1,0 +1,52 @@
+classDiagram
+    direction LR
+    class sItemManager:::application {
+        mShopArcTicket : TICKET (sg300000)
+        mActiveShop : cShop*
+        mShopBuyLimit : u32
+        mRequest : stRequest[]
+    }
+    class cShop:::application {
+        mShopNo : u32 (ShopType)
+        mGoods : cShopGoods[]
+        mpGoodsList : rShopGoods*
+        mIsBusy, mResult
+    }
+    class cShopGoods:::application {
+        mCategory : CATEGORY_TYPE
+        mID : item id
+        mPrice : u64
+        mGoldType : wallet type
+        mGoodsIndex : u32
+        mSaleType, mStockNum, mMaxStockNum
+        mStartDate, mEndDate, mRealDate
+    }
+    class rShopGoods:::application {
+        rTable of cShopGoods
+        goods_*.spg_tbl
+    }
+    class sBazaarManager:::application {
+        mCharInfoCtrl : cBazaarCharListCtrl
+        mItemListCtrl : cBazaarItemListCtrl
+        mItemInfoCtrl : cBazaarItemInfoCtrl
+        mItemPrimCtrl : cBazaarItemPrimLimit
+        mExhibitItemCtrl
+        mProceedsCtrl
+    }
+    class cNetGameServer:::application {
+        getShopGoodsList(shopId)
+        buyShopGoods(goodsIndex, dealNum, storageType, price)
+        getBazaar..., getGachaList, getGPShopLineup
+    }
+    class CDataGoodsParam:::external {
+        m_unIndex, m_unPrice
+        m_unStock, m_unMaxStock
+        m_unRequireFavorite, m_unItemID
+    }
+    sItemManager "1" *-- "0..1" cShop : the open shop
+    cShop "1" *-- "*" cShopGoods
+    cShop --> rShopGoods : released, never set by a rendered body
+    rShopGoods "1" *-- "*" cShopGoods
+    cShop ..> CDataGoodsParam : setGoodsList builds a cShopGoods per entry
+    sItemManager ..> cNetGameServer : getGoodsListFunc, buyGoodsFunc
+    sBazaarManager ..> cNetGameServer : req... then set...ToServer

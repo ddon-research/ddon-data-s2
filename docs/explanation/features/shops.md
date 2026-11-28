@@ -1,0 +1,124 @@
+# Shops, the bazaar, the gacha and GP
+
+How buying and selling are built in the client: the NPC shops, the bazaar where players sell to each other, the gacha and box gacha, and the GP shop and courses bought with real money. The client holds the menus and the item catalogue; the server holds almost everything else, so this page leans on the packets and says where the client's knowledge ends. Item ids are the [items page](items.md#item-ids)'s; this page does not repeat them. For readers who know the [game logic](../architecture/game-logic.md) and the [network layers](../architecture/network.md).
+
+!!! warning "Partial"
+    The classes, members, enums and parameter names are DWARF's. The shop units of the reconstruction bundle of 2026-11-28 (`output_2026-11-28_031_merge664`: every class whose unit names a shop, the bazaar, a gacha, GP, DLC or a course, and the methods of `cNetGameServer` and its connection that do) hold 1,062 methods with code in 53 classes, of which 727 have rendered bodies and 335 are stubs. `uGUIGPShop` has 177 (107 rendered), `cSeedGameSvConnection`'s shop methods 101 (42), `cNetGameServer`'s 88 (65), `sBazaarManager` 86 (61), `uGUIBoxGachaInfo` 72 (37) and `uGUIShopBuy` 39 (31). The requests are rendered (`cNetGameServer::getShopGoodsList`, `getBazaarItemInfo`, `getGachaList`, `getGPShopLineup`, `sBazaarManager::reqGetAnExhibitItemList`); the code that turns an answer into the shop's list is mostly stubs (`sItemManager::cShop::setGoodsList`, `buyGoodsFunc`, `cNetGameServer::buyShopGoods`, `sBazaarManager::setBazaar...ToServer`). Where this page tells what a stub does, it cites its DWARF locals, or IDA's decompilation of the ELF as corroboration, and says so.
+
+## At a glance
+
+| | Client side (files) | Server side (packets) |
+| --- | --- | --- |
+| What an item is, its name and catalogue price | [rItemList](../../reference/resource-classes/game-data-other/rItemList.md) ([items](items.md)) | |
+| What an NPC shop sells, at what price, how many are left | 7 [rShopGoods](../../reference/resource-classes/game-data-tables/rShopGoods.md) tables in `sg300000`, which this build's shop code does not read (below) | `S2C_GET_SHOP_GOODS_LIST_RES`: a `CDataGoodsParam` per line (index, price, stock, maximum stock, favour, item id) |
+| A purchase or a sale | | `C2S_BUY_SHOP_GOODS_REQ` (goods index, number, storage, price), `S2C_BUY_SHOP_GOODS_RES` and `S2C_SELL_ITEM_RES` (the wallet's new balance) |
+| The bazaar: who sells what, at what price, the price limits, the proceeds | | `S2C_BAZAAR_GET_ITEM_LIST_RES`, `GET_ITEM_INFO_RES`, `GET_ITEM_PRICE_LIMIT_RES`, `GET_CHARACTER_LIST_RES`, `PROCEEDS_NTC` |
+| The gacha and box gacha: what they hold, the odds, the price | the menus (`RES_ID_BOX_GACHA_INFO_GUI`, `RES_ID_GACHA_GMD`) | `S2C_GACHA_LIST_RES` (`CDataGachaInfo`), `S2C_BOX_GACHA_LIST_RES` (`CDataBoxGachaInfo`): items, numbers, stock, `m_dProbability` |
+| GP: the balance, the shop's lineup, the courses and their effects | the course effects' names (`E_GP_COURSE_EFFECT`, 37 values) | `S2C_GET_GP_RES`, `GP_SHOP_GET_*_LINEUP_RES`, `GP_COURSE_GET_VALID_LIST_RES`, `L2C_GP_COURSE_GET_INFO_RES` |
+
+So the client draws the menus and checks what it can (the wallet, the bag's room, the buy limit), and the server decides what is on sale, at what price, and what a purchase gives. The ELF holds no server code: everything said of the server is *inferred* from the packets' fields and what the client does with them.
+
+## The construction
+
+The question the diagram answers: which objects hold a shop in memory, and where does each line of its list come from? A filled diamond is ownership, the plain arrow a pointer, the dotted arrow a use; the members named are DWARF's.
+
+```mermaid
+--8<-- "diagrams/feature-shops-classes.mmd"
+```
+
+- **`sItemManager`** (`sItemManager.h`, the items' singleton) owns the NPC shop: `mShopArcTicket : TICKET`, the archive ticket that `loadResource` takes for `sg300000` (a rendered body: `IssueTicket`, `addTagEx(convTagId("sg300000"))`, `attestationTicket`), `mActiveShop : cShop*`, the shop that is open, and `mShopBuyLimit` (`ShopBuyLimit = 999`, the most of one line bought at once). `getShopListFunc`, `getGoodsListFunc`, `buyGoodsFunc` and `sellItemFunc` are its request steps.
+- **`sItemManager::cShop`**, one open shop: `mShopNo : u32`, a `ShopType` (`SHOP_TYPE_ITEM` 0, `ARMS` 1, `MATERIAL` 2, `GENERAL` 3, `DOGMA01` 4, `DOGMA02` 5, `DOGMA03` 6, `SHOP_TYPE_NUM` 7), `mGoods : MtTypedArray<cShopGoods>`, the lines on sale, `mpGoodsList : rShopGoods*`, and `mIsBusy`, `mResult`. Its requests are templates: `getGoodsListReq(ShopNo)`, `buyGoodsReq(targetNo, goodsIndex, dealNum)`, `sellItemReq(StorageItemUIDListVec&)`; `canBuy(goodsIndex)`, `searchGoods`, `reduceStock` and `isAvailableCategory(ITEM_CATEGORY)` are declared with no code in the ELF.
+- **`cShopGoods : MtObject`** (`rShopGoods.h`), one line: `mCategory : u8` (a `CATEGORY_TYPE`), `mID : u32` (the item id), `mPrice : u64`, `mGoldType : u8`, `mGoodsIndex : u32` (the server's index, not in the file), `mSaleType` (`SALE_TYPE`), `mRequiedFavorite : u16`, the sale window `mStartDate`, `mEndDate`, the stock (`mStockNum`, `mMaxStockNum`, `mReplenishRate`, `mReplenishType`, `mInGameDays`) and `mRealDate`.
+- **`rShopGoods : rTable`**, a table of `cShopGoods` read by `loadData` (a recorded body); the [class page](../../reference/resource-classes/game-data-tables/rShopGoods.md) has its layout.
+- **`uGUIShopBuy`**, the buy and sell menu (`loadResource` takes `RES_ID_SHOP_BUY_GUI` and `RES_ID_SHOP_GMD`): `setupBuy`, `setupSell`, `setBuy`, `updateMoney`, `sellCallBack` are rendered; `initBuy`, `setInfoBuy`, `setDecide` and `checkEnableUse` are stubs. `uGUIShop` and `uGUIShopTitle` head the shop (the ELF names `RES_ID_SHOP_GUI` and `RES_ID_SHOP_TITLE_GMD`); `uGUIShopTitle` shows the wallet (`changeMoneyType`, `updateMoney`, stubs).
+- **`sBazaarManager : cSystem`** (`sBazaarManager.h`), the bazaar: `mCharInfoCtrl : cBazaarCharListCtrl` (one's own exhibits, `cBazaarCharListData`: `mState`, `mItemId`, `mNum`, `mPrice`, `mTime`, `mProceeds`, `mBazaarId`, `mSequence`; `DATA_MAX = 5`), `mItemListCtrl` (the items on sale, `cBazaarItemListData`: `mItemId`, `mEventNum`), `mItemInfoCtrl` (one item's offers, `cBazaarItemInfoData`, and its history, `cBazaarItemHistoryData`: `mNum`, `mPrice`, `mCreated`), `mItemPrimCtrl : cBazaarItemPrimLimit` (`mLow_pri`, `mHigh_pri`, `mNumLimit`: the price limits the server sets), `mExhibitItemCtrl` and `mProceedsCtrl`, and a result per request (`mGetAnExhibitItemReqResult`, `mStartExhibitReqResult`, `mCancelExhibitReqResult` and the others). The `uGUIBazaar*` menus (`DealSheet`, `History`, `ItemSearch`, `PopBuy`, `PopInfo`, `PopItemList`, `PopPriceSetting`) draw it.
+- **The gacha** is all menu and packet: `uGUIBoxGachaInfo` (72 methods) shows a box gacha, and its `GACHA_BTN_FLAG` bits say why the draw button is off (`BOUGHT_BOX_MAX` 1, `GP_NOT_ENOUGH` 2, `CT_NOT_ENOUGH` 4, `GP_NOT_LINEDUP` 8, `CT_NOT_LINEDUP` 16, `BOX_FAIL` 32, `BOX_FULL` 64, `DRAW_FAIL` 128). No client class holds a gacha's contents; `cLeverGacha`, despite its name, is a stick-input helper (`mOldLvLx`, `mOldMouseX`) and not part of the feature.
+- **GP** (the paid currency, `WALLET_POINT_TYPE_GP` 5) has its own menu, `uGUIGPShop` (177 methods, the feature's largest class) with `uGUIGPShopDialog` and `uGUIGPConfirm`, reached from the game menu's `uGUIGameMenu::GP_CONTENTS` (`GP_SHOP` 0, `GP_STATUS` 1, `GP_CHARGE` 2, `GP_GACHA` 3, `GP_LOGIN_BONUS` 4, `GP_PSSTORE` 5, `GP_CODE_INPUT` 6).
+- **`cNetGameServer`** sends each request and keeps each answer: `getShopGoodsList(shopId)` (a proven body: `Send_C2S_GET_SHOP_GOODS_LIST_REQ(shopId)`, status slot 357), `buyShopGoods(goodsIndex, dealNum, storageType, price)`, `sellItem`, the bazaar's `getBazaarItemInfo`, `getBazaarItemPrimLimit`, `cancelBazaarExhibit`, `restartBazaarExhibit`, the gacha's `getGachaList`, `setGachaBuy`, `getBoxGachaItem`, the GP shop's `getGPShopLineup`, `reqGPShopBuyItem`, `getGPValidList`, and the DLC's `reqDLCLineupUse`.
+
+FEATURES-0 counted 18 classes for the feature, 15 of them menus and GUI, and the packet census here keeps 56 packets (51 S2C, 4 C2S, 1 L2C) of 67 the name tokens matched; the 11 dropped are the clan shop's, the job value shop's and a quest's ([shop packets](../../reference/shops/packets.md)).
+
+## How a purchase goes
+
+The question: what happens between talking to a shopkeeper and the item landing in the bag? Boxes are the client's steps, the external ones the packets.
+
+```mermaid
+--8<-- "diagrams/feature-shops-life.mmd"
+```
+
+1. **The shop opens.** The NPC's shop is a `ShopType`; `getGoodsListReq(ShopNo)` queues a request whose `getGoodsListFunc` (a stub; IDA's decompilation of 0x7d8b10 corroborates) reads the number from the request's first parameter. For any number but 7 it calls `cNetGameServer::getShopGoodsList(shopId)`, which sends `C2S_GET_SHOP_GOODS_LIST_REQ`, and waits. *(Which NPC opens which number is the stage's and the server's: the client code does not name it.)*
+2. **The list.** The server answers `S2C_GET_SHOP_GOODS_LIST_RES` (`m_nResult`, `m_GoodsParamList : CDataGoodsParam[]`). `cShop::setGoodsList` (a stub of 1,320 bytes; its locals are `pPacket`, `list`, `pResParam`, `pGoods`, `category`) empties `mGoods` and, for each entry, looks the item up in the catalogue (`m_unItemID`) and builds a `cShopGoods` with `mID` the item id, `mPrice` the server's `m_unPrice`, `mGoodsIndex` the server's `m_unIndex`, `mCategory` taken from the item's `ITEM_CATEGORY` through a five-entry table (`USE_ITEM` to `CATEGORY_ITEM`, `MATERIAL_ITEM` to `CATEGORY_ELEMENT`, `ARMS` to `CATEGORY_ARMOR`, `KEY_ITEM` to `CATEGORY_ITEM`, `JOB_ITEM` to `CATEGORY_JOB`), and `mGoldType` 3 (`WALLET_POINT_TYPE_ORB`, the blood orbs) for the shops 4 to 6, `DOGMA01` to `DOGMA03`, and 1 (`WALLET_POINT_TYPE_GOLD`) for the others *(the assignments are IDA's decompilation of 0x7cf8a0, matched to DWARF's member offsets; the server's `m_unStock`, `m_unMaxStock` and `m_unRequireFavorite` are not copied there)*.
+3. **Shop 7.** For `SHOP_TYPE_NUM` (7) the client sends nothing: `setGoodsList` lists every catalogue record whose `mGrade` is 0 *(IDA; a debug or test shop is inferred from its taking the enum's count as a number)*.
+4. **The menu.** `uGUIShopBuy` shows the lines, their prices and the wallet (`updateMoney`), and caps the number at `mShopBuyLimit` *(inferred from the name; `setShopBuyLimit` stores 999 whatever it is given, an inlined body)*.
+5. **A purchase.** `buyGoodsReq(targetNo, goodsIndex, dealNum)` queues `buyGoodsFunc` (a stub; locals `goodsIndex`, `dealNum`, `storageType`, `price`, `pGoods`), which finds the line by its index (`getGoodsInfo`, inlined there) and calls `cNetGameServer::buyShopGoods(goodsIndex, dealNum, storageType, price)`: `C2S_BUY_SHOP_GOODS_REQ` carries `m_unGoodsIndex`, `m_unNum`, `m_ucStorageType` and `m_unPrice`. The server answers `S2C_BUY_SHOP_GOODS_RES` with `m_ucPointType` and `m_unPoint`, the wallet that paid and its new balance; the item itself arrives as the items' update (`ITEM_NOTICE_TYPE_SHOP_GOODS_BUY` is the notice's type, an ELF string) *(the order is inferred from the packets and the request's locals)*.
+6. **A sale.** `sellItemReq(StorageItemUIDListVec&)` sends the stacks' UIDs; `S2C_SELL_ITEM_RES` answers with the same wallet pair. The client sends no price: what an item fetches is the server's *(inferred from the request's members; the catalogue's `mPrice` is the one the menu can show)*.
+
+### The bazaar
+
+The bazaar follows the same pattern through `sBazaarManager`, whose requests are rendered and whose answers are stubs: `reqGetAnExhibitItemList` (the items on sale, `S2C_BAZAAR_GET_ITEM_LIST_RES`: `CDataBazaarItemNumOfExhibitionInfo`, an item id and how many offers), `reqGetAnExhibitItemInfo` (one item's offers, `GET_ITEM_INFO_RES`: `CDataBazaarItemInfo`, `m_ullBazaarId`, `m_usSequence`, the item, number and price, `m_llExhibitionTime`), `reqGetAnExhibitItemHistory` (`GET_ITEM_HISTORY_INFO_RES`, the past sales), `reqGetPrimLimit` (`GET_ITEM_PRICE_LIMIT_RES`, the lowest and highest price the server allows), `reqBazaarCharList` (one's own exhibits, `GET_CHARACTER_LIST_RES`: `CDataBazaarCharacterInfo`, `m_ucState`, `m_unProceeds`, `m_llExpire`), `reqStartExhibitItem`, `reqReStartExhibitItem`, `reqCancelExhibitItem` (`EXHIBIT_RES` returns the new `m_ullBazaarId`), and `reqGetBazaarProceeds` (`PROCEEDS_RES`; `C2S_BAZAAR_PROCEEDS_REQ` names the exhibit, the item and the storages to receive into). A purchase is `cNetGameServer::purchaseBazaarItem` (a stub). The prices, the limits, the expiry and the proceeds are all the server's; the client checks a price against `mLow_pri` and `mHigh_pri` before it asks *(inferred from the members; `setExhibitItemPrice` is a stub)*. Two GP course effects lengthen and shorten the exhibits (`GP_COURSE_EFFECT_BAZAAR_EXHIBIT_EXTEND` 9, `BAZAAR_RE_EXHIBIT_SHORTEN` 10).
+
+### The gacha, the box gacha and GP
+
+- **The gacha:** `S2C_GACHA_LIST_RES` sends each gacha whole (`CDataGachaInfo`: `m_unId`, the window `m_llBegin`, `m_llEnd`, the texts, `m_wstrListAddr`, `m_wstrImageAddr`, and the draw groups: `CDataGachaSettlementInfo`, the price, `m_unBasePrice`, the purchase counts and their caps; `CDataGachaDrawInfo`, the number drawn, `m_bIsBonus`, and the items with `m_unRank`, `m_unEffect` and `m_dProbability`). The draw goes through `cNetGameServer::setGachaBuy` (rendered); `S2C_GACHA_BUY_RES` returns what was drawn (`m_GachaItemList`). The odds the menu shows are the server's numbers.
+- **The box gacha** is a gacha with a finite box (`CDataBoxGachaItemInfo::m_unItemStock`, `m_usDrawNum`); `C2S_BOX_GACHA_BUY_REQ` sends `m_unId`, `m_unDrawId`, `m_unSettlementId` and `m_unPrice`, and `S2C_BOX_GACHA_RESET_RES` refills it.
+- **GP:** the balance (`S2C_GET_GP_RES`, `GET_GP_DETAIL_RES`: `CDataGPDetail`, `m_unGP`, `m_bIsFree`, `m_ullExpire`), the GP shop's lineups (items, pawns, courses: `GP_SHOP_GET_ITEM_LINEUP_RES`, `GET_PAWN_LINEUP_RES`, `GET_COURSE_LINEUP_RES`), and the courses: `CDataGPCourseInfo` (`m_unCourseID`, `m_wstrCourseName`, `m_ucAnnounceType`, a `E_GP_COURSE_ANNOUNCE_TYPE`, and `m_EffectUIDList`) and `CDataGPCourseValid` (one course a character holds, with `m_ullStartTime` and `m_ullEndTime`). The login server sends the course table itself at login (`L2C_GP_COURSE_GET_INFO_RES`, see [the session](session.md)); `S2C_GP_COURSE_START_NTC` and `END_NTC` start and end one. CAP, Capcom's own currency, converts to GP (`S2C_GET_CAP_TO_GP_CHANGE_LIST_RES`, `CHANGE_CAP_TO_GP_RES`).
+
+## The resources
+
+| Class | Files | Path in the archive | Who loads it |
+| --- | --- | --- | --- |
+| [rShopGoods](../../reference/resource-classes/game-data-tables/rShopGoods.md) | 7 | `sg300000: etc\goods_{item,equip,material,general,dogma01,dogma02,dogma03}.spg_tbl` | the archive, through `sItemManager::loadResource`'s ticket; no code of the shop reads them (below) |
+| [rGUIMessage](../../reference/resource-classes/gui-and-text/rGUIMessage.md) | | the menus' texts | `RES_ID_SHOP_GMD`, `RES_ID_SHOP_TITLE_GMD`, `RES_ID_BAZAAR_GMD`, `RES_ID_GACHA_GMD`, `RES_ID_GPSHOP_RES_GMD` |
+| rGUI | | the menus | `RES_ID_SHOP_GUI`, `RES_ID_SHOP_BUY_GUI`, `RES_ID_BOX_GACHA_INFO_GUI`, `RES_ID_GACHA_ANNOUNCE_GUI`, `RES_ID_GPSHOP_GUI`, `RES_ID_GPSHOP_DIALOG_GUI` |
+
+The `RES_ID_` names are the ELF's strings. The seven tables are the feature's only data files; FEATURES-0 counted one root (`rShopGoods`, 7 files) for the whole feature.
+
+### The goods files
+
+The seven files' names are the seven `ShopType`s: `goods_item` is `SHOP_TYPE_ITEM`, `goods_equip` `ARMS`, `goods_material` `MATERIAL`, `goods_general` `GENERAL`, and `goods_dogma01` to `03` the three `DOGMA` shops *(the pairing is inferred from the names and the order; no code joins them)*. Over their 104 records ([the full table](../../reference/shops/goods.md)):
+
+- the four gold shops' 78 records all have the price 0, the dogma shops' 26 a price of 1 to 15 with `GoldType` 3, which is the code's `WALLET_POINT_TYPE_ORB` for those shops;
+- the goods' `Category` follows the item's kind as the code's table does, `CATEGORY_ITEM` for 15 consumables and `CATEGORY_ELEMENT` for a material, except the weapons: of the 42 equipment records 16 are `CATEGORY_WEAPON` 1, which the code's table never gives;
+- 46 of the 104 item ids (all the dogma shops', 16 of `goods_material`'s and 4 of `goods_general`'s) are not in the dump's catalogue;
+- every record has `SALE_NORMAL` and `REPLENISH_GAME_DAYS`.
+
+In build 02020005 the shop takes its lines from the server's packet (step 2), and no rendered body or stub's locals set `cShop::mpGoodsList`: the rendered `sItemManager` bodies only release it, and the ELF holds no `goods_` path. So the tables are *inferred* to be an earlier, client-side design of the shops that the server's list replaced: their zero prices and their ids missing from the catalogue fit that, and the members the packet does not carry (`mSaleType`, the dates, the replenishing) are the ones the server now decides.
+
+## Types and categories
+
+The enums are DWARF's:
+
+- **`sItemManager::cShop::ShopType`**, the seven NPC shops (above), and **`cShopGoods::CATEGORY_TYPE`** (`ITEM` 0, `WEAPON` 1, `ARMOR` 2, `ELEMENT` 3, `JOB` 4), the menu's tabs *(inferred from the names)*.
+- **`cShopGoods::SALE_TYPE`** (`NORMAL` 0, `LIMITED` 1, `FAVORITE` 2) and **`REPLENISH_TYPE`** (`GAME_DAYS` 0, `REAL_DATE` 1): a line on sale always, for a time, or for an NPC's favour (`mRequiedFavorite`, and the packet's `m_unRequireFavorite`), and stock that comes back after in-game days or on a real date. Only the files use them.
+- **`nCharacter::E_WALLET_POINT_TYPE`**, the currencies: `GOLD` 1, `RIM` 2, `ORB` 3 (blood orbs), `TICKET` 4, `GP` 5, `SUPPORT` 6, `JP_RESET` 7, `CP_RESET` 8. A shop's `mGoldType` and the buy and sell answers' `m_ucPointType` are one of them; `cShop::getPointType` returns one (inlined into `setGoodsList`).
+- **`E_GP_COURSE_EFFECT`**, 37 effects a GP course grants (`generated/shared/GpCourseEffect.h`): `INFINITE_REVIVE` 1, `STRAGE_EXTEND` 2, warp discounts, `SHOP_DISCOUNT` 8, the bazaar's two, experience and reward raises (`ENEMY_EXP_UP` 18, `JOB_POINT_UP` 24), `BLOOD_ORB_UP` 37. `CDataGPCourseEffectParam` carries one with two parameters (`m_unParam0`, `m_unParam1`) *(what each parameter means is the server's)*.
+- **`uGUIBoxGachaInfo::GACHA_BTN_FLAG`** (above) and **`uGUIGameMenu::GP_CONTENTS`** (above), the menus' own.
+
+## Client side and server side
+
+- **The client decides** how a shop and the bazaar look, which tab a line goes in (from the catalogue's kind), which currency a shop is shown in (gold, or orbs for the dogma shops), the most of a line one buys at once (999), and, before it asks, whether the bag has room and the wallet enough *(inferred: `canBuy` has no code in the ELF and `checkEnableUse` is a stub)*.
+- **The server decides** which lines a shop has, their prices, stock and favour; what a sale fetches; everything in the bazaar (the offers, the limits, the expiry, the proceeds); every gacha's contents, odds and prices; the GP balance and which courses a character holds. The ELF holds no server code: all of it is *inferred* from the packets.
+- **Where the evidence stops:** the steps that apply an answer (`setGoodsList`, `buyGoodsFunc`, the bazaar's `set...ToServer`, `cNetGameServer::buyShopGoods`) are stubs, so this page reads them through their DWARF locals and IDA's decompilation; which NPC opens which shop number is not in the client's code.
+
+## Two purchases, file by file
+
+### A potion at the item shop
+
+- **The shop:** `ShopType` `SHOP_TYPE_ITEM` 0; the request is `C2S_GET_SHOP_GOODS_LIST_REQ(0)`, and a line of the answer is a `CDataGoodsParam` with `m_unItemID` 34.
+- **The line:** `setGoodsList` finds item 34 in the catalogue (`itemlist.ipa`'s record 0, "Healing Potion", `CATEGORY_USE_ITEM`) and builds a `cShopGoods` with `mID` 34, `mCategory` `CATEGORY_ITEM`, `mGoldType` 1 (gold), and the server's price and index.
+- **The file beside it:** `goods_item.spg_tbl`'s first record has the same item, 34, with price 0, `MaxStockNum` 99, `StockNum` 30, `ReplenishRate` 5 and `InGameDays` 1: the stock rules the packet no longer carries.
+- **The purchase:** `C2S_BUY_SHOP_GOODS_REQ` with the line's `m_unGoodsIndex`, the number, the storage (`m_ucStorageType`, an `nItem::E_STORAGE_TYPE`) and the price; the answer's `m_ucPointType` 1 and `m_unPoint`, the gold left.
+
+### A crest at a dogma shop
+
+- **The shop:** `SHOP_TYPE_DOGMA02` 5. Its lines get `mGoldType` 3, `WALLET_POINT_TYPE_ORB`: the dogma shops sell for blood orbs (`GP_COURSE_EFFECT_BLOOD_ORB_UP` raises what one earns).
+- **The file beside it:** `goods_dogma02.spg_tbl`, 17 records, all `CATEGORY_ELEMENT` with `GoldType` 3 and prices 5 to 10, for items 1,293 to 1,311, none of which is in the dump's catalogue.
+- **The tab:** a crest is a material in the catalogue (`ITEM_CATEGORY` 2), and the code's table puts a material under `CATEGORY_ELEMENT`, the tab the file gives it.
+
+## Sources and method
+
+- The classes, members, enums and parameter names: the exported headers, `recompilation/src/DD_ONLINE/prog/` (`sItemManager.h`, `rShopGoods.h`, `sBazaarManager.h`, `uGUIShopBuy.h`, `uGUIBoxGachaInfo.h`, `uGUIGameMenu.h`, `Protocol/PacketData/Shop.h`, `Bazaar.h`, `Gacha.h`, `BoxGacha.h`, `GP.h`, `Character.h`, `Protocol/UserSession/S2C.h`, `C2S.h`), and `generated/shared/GpCourse.h`, `GpCourseEffect.h`.
+- The bodies: the reconstruction bundle `output_2026-11-28_031_merge664`; the counts by `feature_bodies.py shops`. IDA 9.5 on a private copy of the database, read-only, decompiled `sItemManager::cShop::setGoodsList` (0x7cf8a0) and `sItemManager::getGoodsListFunc` (0x7d8b10), both stubs in the bundle, as corroboration.
+- The packets: `packets.py shops`. The files: the seven tables and the catalogue of the client dump `client/02030004` through ddon-extractor's JSON, by `feature_data.py`.
+- The ELF's strings: the `RES_ID_` names, `ITEM_NOTICE_TYPE_SHOP_GOODS_BUY`, and the absence of any `goods_` path.
+- The scripts are in the reconstructor's `specs/031-hybrid-reconstruction/research/scripts/feature-shops-1/`.

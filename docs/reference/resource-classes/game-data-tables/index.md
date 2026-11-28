@@ -49,3 +49,34 @@ The game's parameter tables, most of them `rTbl2` tables of one record type ([rT
 | [rEmScaleTable](rEmScaleTable.md) | `.esl` | reconstructed | Per-enemy bone scales over time |
 | [rEmScrAdjust](rEmScrAdjust.md) | `.em_scr_adj` | reconstructed | Enemy terrain-collision sizes |
 | [rEmStatusAdj](rEmStatusAdj.md) | `.esa` | reconstructed | Enemy attack multipliers in a raised state |
+| [rNamedParam](rNamedParam.md) | `.ndp` | reconstructed | Stat sheets keyed by id: HP, attack, defence, endurances |
+| [rNpcConstItem](rNpcConstItem.md) | `.nci` | reconstructed | NPC tag and offset pairs |
+| [rNpcCustomSkill](rNpcCustomSkill.md) | `.ncs` | reconstructed | NPC custom skills and levels per think id |
+| [rNpcIsNoSetPS3](rNpcIsNoSetPS3.md) | `.nsp` | reconstructed | NPC placements not set on PS3 |
+| [rNpcIsUseJobParamEx](rNpcIsUseJobParamEx.md) | `.ujp` | reconstructed | NPC placements that use the extended job parameters |
+| [rNpcMeetingPlace](rNpcMeetingPlace.md) | `.nmp` | reconstructed | Stage and start position where an NPC is met |
+| [rOcdElectricParam](rOcdElectricParam.md) | `.eoc` | reconstructed | Per-enemy joints for the electric Ocd state |
+| [rOcdImmuneParamRes](rOcdImmuneParamRes.md) | `.oIp` | reconstructed | Per-enemy immunity to each Ocd state |
+| [rOcdIrAdj](rOcdIrAdj.md) | `.ir_adj` | reconstructed | Ocd rank per level |
+| [rOcdIrAdjPL](rOcdIrAdjPL.md) | `.ir_adj_pl` | reconstructed | Ocd rank per item rank |
+| [rOcdPriorityParam](rOcdPriorityParam.md) | `.opp` | reconstructed | Ocd classes, ranks, stacking and which states annihilate which |
+| [rOcdStatusParamRes](rOcdStatusParamRes.md) | `.osp` | reconstructed | How each Ocd state behaves: endurance, times, cure |
+| [rOmParam](rOmParam.md) | `.omp` | reconstructed | Stage-object catalogue: resources and physics per object |
+| [rParentRegionStatusParam](rParentRegionStatusParam.md) | `.prs` | reconstructed | Body parts' HP, reaction gauges and break info |
+| [rPartnerReactParam](rPartnerReactParam.md) | `.ppr` | reconstructed | Partner reactions in the player's room |
+| [rPlayerExpTable](rPlayerExpTable.md) | `.exp` | reconstructed | Player experience and job points per level |
+| [rPrologueHmStatus](rPrologueHmStatus.md) | `.phs` | reconstructed | Prologue character stats and skills per job |
+| [rQuestSequenceList](rQuestSequenceList.md) | `.qsq` | reconstructed | Quest order: sequence number to quest id |
+| [rRageTable](rRageTable.md) | `.rag` | reconstructed | Enemy rage: HP band and mind status |
+| [rReaction](rReaction.md) | `.rac` | reconstructed | Enemy reactions: trigger, conditions, actions |
+| [rRoomWearParam](rRoomWearParam.md) | `.rwr` | reconstructed | Clothes worn in the player's room |
+| [rShlLimit](rShlLimit.md) | `.slm` | reconstructed | Limits on shells alive at once |
+| [rShopGoods](rShopGoods.md) | `.spg_tbl` | reconstructed | Shop goods: price, dates, stock |
+| [rShotReqInfo](rShotReqInfo.md) | `.sri` | reconstructed | Enemy shot origins: shot, joint, offset |
+| [rShotReqInfo2](rShotReqInfo2.md) | `.sri2` | reconstructed | Enemy shot origins, three requests per record |
+| [rShrinkBlowValue](rShrinkBlowValue.md) | `.sbv` | reconstructed | Knock-back speeds and gravity per damage type and level |
+| [rStatusCheck](rStatusCheck.md) | `.sck` | reconstructed | Per-enemy status checks and results |
+| [rStatusGainTable](rStatusGainTable.md) | `.sg_tbl` | reconstructed | Stat gains per dogma spent |
+| [rWeaponOffset](rWeaponOffset.md) | `.wpn_ofs` | reconstructed | Weapon attach joints and offsets per pose |
+| [rWeaponResTable](rWeaponResTable.md) | `.wrt` | reconstructed | Weapon resources: models, montages, effects, sounds |
+| [rWepCateResTbl](rWepCateResTbl.md) | `.wcrt` | reconstructed | Effects and sounds per weapon category |

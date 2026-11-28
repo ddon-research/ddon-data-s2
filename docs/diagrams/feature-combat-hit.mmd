@@ -1,0 +1,13 @@
+flowchart TD
+    hit["a hit: cHitInfoAfter<br/>attacker, defender, cAttackParam (rAttackParam)"]:::application --> prep["cpHpDamageCtrl::calcDamagePrepare<br/>job and pawn adjustments (rDmJobAdjParam)"]:::application
+    prep --> fin["calcFinalAttack, twice: weapon and enchant<br/>base and weapon attack, region adjust,<br/>enemy level (rDamageSaveEmLvParam), element"]:::application
+    fin --> calc["cpHpDamageCtrl::calcDamage<br/>(normal + enchant) x attackAdj x defenceAdj x pawnAdj<br/>x GP-course cut; at least mDamageMin2; clamped to the min and max"]:::application
+    calc --> hp["applyDamageToHp<br/>parent and child regions (rParentRegionStatusParam,<br/>rChildRegionStatusParamList)"]:::application
+    calc --> react["checkShrinkBlow: shrink, blow, down, shake<br/>(rShrinkBlowValue, region points)"]:::application
+    hit --> ocd["cpOcdCtrl::calcOcdDamage<br/>accumulates toward a condition's endurance<br/>(_status.osp, .oIp immunity)"]:::application
+    ocd --> cond["cOcdBase per OcdUID: poison, sleep, stone,<br/>erosion levels ... (OCD_BAD_TYPE)"]:::application
+    hit --> catch["cpCatchCtrl: catch and caught<br/>(.cip, .caip, rCaughtDamageRateTbl)"]:::application
+    hp -->|"enemy: region 0"| ekill["C2S_ENEMY_KILL_REQ"]:::external
+    hp -->|"player: HP 0"| dead["cPlDeadFlow: ALIVE -> INJURED -> LOST -> GAMEOVER"]:::application
+    dead --> rev["revive: C2S_CHARACTER_POINT / GOLDEN / PENALTY_REVIVE_REQ<br/>S2C_..._REVIVE_RES, S2C_CHARACTER_REVIVE_NOTICE"]:::external
+    rev --> pen["S2C_START_DEATH_PENALTY_NOTICE (m_unRemainTime)<br/>client applies Ocd 0x3006<br/>S2C_FINISH_DEATH_PENALTY_NOTICE"]:::external

@@ -58,3 +58,5 @@ An [rTbl2](../../formats/rtbl2.md) table with the default `loadCore`: the versio
 | --- | --- | --- |
 | `nativePC/rom/base/param/preset.lop` | 6,570 | `base/param` |
 | `base.arc:param\preset` | 1,400 packed, 6,570 unpacked | `nativePC/rom` |
+
+How enemies use this class: [Enemies and spawning](../../../explanation/features/enemies.md).

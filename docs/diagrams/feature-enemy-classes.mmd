@@ -1,0 +1,61 @@
+classDiagram
+    direction LR
+    class sEnemyManager:::application {
+        mpEmBaseInfoSv : rEmBaseInfoSv*
+        mpEnemyGroup : rEnemyGroup*
+        mprHumanEmPriset, mprHumanEmEquip
+        mprHumanEmCustomSkill
+        mpEnemyAdjustParam, mprShakeChanceAdj
+        createUnit(unique_id, enemyID)
+    }
+    class EM_BASIC_INFO:::data {
+        id : u32
+        hangType : EM_HANG_TYPE
+        classType : EM_CLASS_TYPE
+        enemyFlag : u32
+    }
+    class cLayoutSetEnemy:::application {
+        setLayoutUnitSever(pLayout, no, ...)
+        createUnitEnemy(psi, preset, pesi)
+        createControl(EmId, pUniqueId, pSetInfoEm, pContext)
+    }
+    class cGroupParam:::application {
+        mSetInfoList : EmSetInfo[]
+        mRandomSeed, mGroupQuestId
+        mKillAreaType
+    }
+    class EmSetInfo:::application {
+        mID : position index
+        mPresetInfo : CStageLayoutEnemyPresetEnemyInfoClient
+        mTblIndex : preset index
+        mSubGroupId, mLayerNo, mRepopTimer
+    }
+    class cSetInfoEnemy:::data {
+        mPresetKind, mGroup
+        mEmReactNo, mSubGroupNo
+    }
+    class cLayoutPreset:::data {
+        mKeyword : em%06x
+        mCtrlType : 32
+        mID : enemy id
+    }
+    class uControlEnemy:::application {
+        mLv, mSetScale, mThinkTbl_Select
+        mIsAreaBoss, mIsBigUI, mRaidBossID
+        mErosionMode, mNamedEnemyParam
+    }
+    class uEnemy:::application {
+        registResource(initSet)
+        122 RESOURCE_TYPE slots
+    }
+    class uHumanEnemy:::application
+    sEnemyManager ..> EM_BASIC_INFO : classType picks the unit class
+    sEnemyManager --> uEnemy : createUnit
+    uEnemy <|-- uHumanEnemy
+    cLayoutSetEnemy --> cGroupParam : mpGroupParam
+    cGroupParam *-- EmSetInfo
+    cLayoutSetEnemy ..> cSetInfoEnemy : the record at the position
+    EmSetInfo ..> cLayoutPreset : mTblIndex
+    cLayoutSetEnemy --> uControlEnemy : createControl
+    uControlEnemy ..> sEnemyManager : unit made through sSetManager
+    uControlEnemy --> uEnemy : setOwner

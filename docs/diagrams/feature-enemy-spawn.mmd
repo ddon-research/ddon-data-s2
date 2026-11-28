@@ -1,0 +1,16 @@
+flowchart TD
+    lot["rLayout _e file per split<br/>cSetInfoEnemy records: position, group,<br/>unit name em010100 (a placeholder)"]:::data --> req["C2S_GET_ENEMY_SET_LIST_REQ<br/>cNetGameServer::getEnemySetList"]:::external
+    req --> res["S2C_GET_ENEMY_SET_LIST_RES<br/>m_LayoutId, m_ucSubGroupId, m_unRandomSeed, m_unQuestId<br/>m_EnemyList : CDataLayoutEnemyData[]"]:::external
+    res --> grp["sSetManager::setEnemySetList<br/>finds the cGroupParam of m_unGroupID"]:::application
+    grp --> esi["cGroupParam::addEmSetInfo per entry<br/>mID = m_ucPositionIndex<br/>mTblIndex = getEnemySetTblIndex(m_unEnemyID)"]:::application
+    esi --> set["cLayoutSetEnemy::setLayoutUnitSever<br/>record no -> getEmSetInfo(record id)"]:::application
+    preset["base/param/preset.lop (rLayoutPreset)<br/>386 cLayoutPreset, CtrlType 32:<br/>keyword em%06x, enemy id"]:::data -.-> esi
+    set --> unit["createUnitEnemy: preset mID -> ENEMY_ID<br/>(search of EM_BASIC_INFO[386])"]:::application
+    unit --> ctrl["createControl -> uControlEnemy<br/>level, scale, think table, boss flags,<br/>erosion mode from m_ucInfectionType"]:::application
+    ctrl --> em["sEnemyManager::createUnit(unique_id, ENEMY_ID)<br/>unit class by EM_CLASS_TYPE"]:::application
+    em --> files["uEnemy::registResource<br/>archive EM%06X: 122 RES_ID_* slots"]:::data
+    em --> fight["combat: damage, conditions, catches"]:::application
+    fight -->|"region HP 0"| kill["C2S_ENEMY_KILL_REQ<br/>m_LayoutId, m_unSetId, drop position"]:::external
+    kill --> die["S2C_ENEMY_KILL_RES (m_unEnemyID, m_unKillNum)<br/>S2C_ENEMY_DIE_NTC to the others"]:::external
+    die --> after["S2C_ENEMY_GROUP_DESTROY_NTC (m_bIsAreaBoss)<br/>S2C_ENEMY_REPOP_NOTICE (m_EnemyData, m_unWaitSecond)<br/>S2C_ENEMY_SUB_GROUP_APPEAR_NOTICE"]:::external
+    after -.->|repop| esi

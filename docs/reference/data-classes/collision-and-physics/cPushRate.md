@@ -14,7 +14,7 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mRate` | `f32[6]` |  |  |
+| 0x8 | `mRate` | `f32[6]` |  | Six rates, how strongly characters push each other *(inferred: the class's name; the six slots' meaning is not in DWARF)*. |
 
 ## Where the code reads it
 

@@ -53,6 +53,8 @@ The game cannot write the table; the derived save is written by hand.
 
 ## Data model
 
+The weather info table defines the four weathers: each with its change time (200 frames), a water level rate and the effect and sound script commands it runs, which can be limited to some stages. See [Weather](../../../explanation/features/weather.md).
+
 <!-- data-model:generated begin -->
 The classes `rWeatherInfoTbl` holds its data in, from the DWARF layout records: 6 types with 12 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -66,8 +68,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cWeatherInfo`](../../data-classes/stage-and-map/cWeatherInfo.md) |  | `cWeatherObjectRes` | 6 |
-| `rWeatherInfoTbl::MyDTI` |  | `MtDTI` | 0 |
+| [`cWeatherInfo`](../../data-classes/stage-and-map/cWeatherInfo.md) | One weather: its id, change time, water level and the effect and sound scripts it runs. | `cWeatherObjectRes` | 6 |
+| `rWeatherInfoTbl::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
 
 ### Fields of `rWeatherInfoTbl`
 

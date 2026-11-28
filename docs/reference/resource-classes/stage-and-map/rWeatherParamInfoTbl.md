@@ -58,6 +58,8 @@ The first 8 of 9 members. † ddon-extractor's value: the dump does not print th
 
 ## Data model
 
+A weather parameter table says how each weather looks in a stage: one record per weather (1 to 3) with the sky and cloud parameters, the light's scales and colours, the weather's sound and volume, the star brightness, the fog ([rWeatherFogInfo](rWeatherFogInfo.md)) and the cloud models. 64 tables, 182 records. See [Weather](../../../explanation/features/weather.md).
+
 <!-- data-model:generated begin -->
 The classes `rWeatherParamInfoTbl` holds its data in, from the DWARF layout records: 5 types with 32 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -71,8 +73,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cWeatherParamInfo`](../../data-classes/stage-and-map/cWeatherParamInfo.md) |  | `cWeatherObjectRes` | 12 |
-| `rWeatherParamInfoTbl::MyDTI` |  | `MtDTI` | 0 |
+| [`cWeatherParamInfo`](../../data-classes/stage-and-map/cWeatherParamInfo.md) | One weather's look: sky, light, sound and clouds. | `cWeatherObjectRes` | 12 |
+| `rWeatherParamInfoTbl::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
 
 ### Fields of `rWeatherParamInfoTbl`
 

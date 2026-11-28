@@ -15,9 +15,9 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mParamNum` | `u32` |  |  |
-| 0x10 | `mpRoot` | `cTree<rGrass::cCluster>::cNode*` |  |  |
-| 0x18 | `mParams` | `MtArray` | 32 |  |
+| 0x8 | `mParamNum` | `u32` |  | How many clusters the tree holds. |
+| 0x10 | `mpRoot` | `cTree<rGrass::cCluster>::cNode*` |  | The tree's root. |
+| 0x18 | `mParams` | `MtArray` | 32 | The node parameters. |
 
 ## Where the code reads it
 

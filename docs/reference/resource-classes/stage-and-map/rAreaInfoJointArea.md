@@ -52,6 +52,8 @@ A table that pairs a joint-area id with an area id: which area each joint area b
 
 ## Data model
 
+Area info joint area pairs a joint-area id with an area. The names show this much; what a joint area is in the game is not established here.
+
 <!-- data-model:generated begin -->
 The classes `rAreaInfoJointArea` holds its data in, from the DWARF layout records: 3 types with 2 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -65,15 +67,15 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rAreaInfoJointArea::MyDTI` |  | `MtDTI` | 0 |
-| `rAreaInfoJointArea::cAreaInfoJointArea` |  | `MtObject` | 2 |
-| `rAreaInfoJointArea::cAreaInfoJointArea::MyDTI` |  | `MtDTI` | 0 |
+| `rAreaInfoJointArea::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
+| `rAreaInfoJointArea::cAreaInfoJointArea` | An area joined to a master-area id. | `MtObject` | 2 |
+| `rAreaInfoJointArea::cAreaInfoJointArea::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
 
 ### Fields of `rAreaInfoJointArea`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mAreaInfoJointArea` | `MtTypedArray<rAreaInfoJointArea::cAreaInfoJointArea>` | 32 |  |
+| 0x70 | `mAreaInfoJointArea` | `MtTypedArray<rAreaInfoJointArea::cAreaInfoJointArea>` | 32 | The pairs. |
 
 ### Nested types
 
@@ -89,8 +91,8 @@ A class of 16 bytes (0x10); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mMAJAId` | `u32` |  |  |
-| 0xc | `mAreaId` | `u32` |  |  |
+| 0x8 | `mMAJAId` | `u32` |  | A joint-area id *(inferred: Master Area Joint Area, from the area-master tables beside it; a lead)*. |
+| 0xc | `mAreaId` | `u32` |  | The area *(inferred: the name)*. |
 
 #### `rAreaInfoJointArea::cAreaInfoJointArea::MyDTI`
 

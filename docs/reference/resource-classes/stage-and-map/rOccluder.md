@@ -40,6 +40,8 @@ Occlusion quads for a room or field part: four corners each, with active and ena
 
 ## Data model
 
+An occluder is a set of quads, each four corners of a surface (a wall, a hill) that hides what is behind it, so the renderer can skip drawing it. The names show this much; no file of it is decoded here.
+
 <!-- data-model:generated begin -->
 The classes `rOccluder` holds its data in, from the DWARF layout records: 3 types with 3 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -53,16 +55,16 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rOccluder::MyDTI` |  | `MtDTI` | 0 |
-| `rOccluder::cQuad` |  | `MtObject` | 3 |
-| `rOccluder::cQuad::MyDTI` |  | `MtDTI` | 0 |
+| `rOccluder::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
+| `rOccluder::cQuad` | One occluder quad: four corners of a surface that hides what lies behind it from drawing. | `MtObject` | 3 |
+| `rOccluder::cQuad::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
 
 ### Fields of `rOccluder`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mOccluderCount` | `u32` |  |  |
-| 0x78 | `mpOccluder` | `rOccluder::cQuad*` |  |  |
+| 0x70 | `mOccluderCount` | `u32` |  | How many quads. |
+| 0x78 | `mpOccluder` | `rOccluder::cQuad*` |  | The quads. |
 
 ### Nested types
 
@@ -78,9 +80,9 @@ A class of 96 bytes (0x60); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x10 | `mQuad` | `MtVector3[4]` | 64 |  |
-| 0x50 | `mActive` | `bool` |  |  |
-| 0x51 | `mEnable` | `bool` |  |  |
+| 0x10 | `mQuad` | `MtVector3[4]` | 64 | The four corners. |
+| 0x50 | `mActive` | `bool` |  | The quad is active *(inferred: the name)*. |
+| 0x51 | `mEnable` | `bool` |  | The quad is enabled *(inferred: the name)*. |
 
 #### `rOccluder::cQuad::MyDTI`
 

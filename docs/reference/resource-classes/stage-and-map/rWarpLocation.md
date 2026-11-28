@@ -51,6 +51,8 @@ The first 8 of 9 members. ddon-extractor's JSON agrees on all 549 values compare
 
 ## Data model
 
+Warp locations are the destinations of the warp menu: 70 records, each with its spot (which ddon-extractor names from the GMD, such as Outside the Audience Chamber), the stage and start position it puts the player at, its area and the icon and position on the map screen. Most of them, 33, lead into Lestania (stage 100).
+
 <!-- data-model:generated begin -->
 The classes `rWarpLocation` holds its data in, from the DWARF layout records: 3 types with 9 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -64,8 +66,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cWarpLocation`](../../data-classes/stage-and-map/cWarpLocation.md) |  | `cUIResource` | 9 |
-| `rWarpLocation::MyDTI` |  | `MtDTI` | 0 |
+| [`cWarpLocation`](../../data-classes/stage-and-map/cWarpLocation.md) | One warp destination on the map: its spot, stage, start position and icon. | `cUIResource` | 9 |
+| `rWarpLocation::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
 
 ### Fields of `rWarpLocation`
 

@@ -15,7 +15,7 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x10 | `mCylinder` | `MtCylinder` | 48 |  |
+| 0x10 | `mCylinder` | `MtCylinder` | 48 | The cylinder: two end points and a radius. `AreaHitShape::load` first sets (0,0,0) to (0,100,0), radius 50, then the shape's own `loadBinary` reads it. |
 
 ## Where the code reads it
 

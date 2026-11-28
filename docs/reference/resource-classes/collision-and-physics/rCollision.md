@@ -42,6 +42,8 @@ The game cannot write these files; the derived save is written by hand.
 
 ## Data model
 
+A collision mesh is what characters stand on and bump into: triangles over shared vertices, grouped into parts, each part with its box and a space division (a bounding-volume hierarchy or a grid) so a test only reaches the triangles near it. Pairs of triangles that share an edge form leaves, each edge carries an adjacency code (flat, ridge or valley), and each triangle a material and an attribute word. A stage names up to three scenery meshes (the `_h` files) and three effect meshes (`_e`) in [rStageInfo](../stage-and-map/rStageInfo.md); objects have their own. [Zones and navigation](../../../explanation/resources/stage-zones-and-navigation.md) sets it beside the other ways a stage is divided.
+
 <!-- data-model:generated begin -->
 The classes `rCollision` holds its data in, from the DWARF layout records: 21 types with 115 fields, 4 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -55,25 +57,25 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cBVHCollision`](../../data-classes/collision-and-physics/cBVHCollision.md) |  | `MtObject` | 6 |
-| [`cGridCollision`](../../data-classes/shared/cGridCollision.md) |  | `MtObject` | 19 |
-| `rCollision::Header` |  |  | 12 |
-| `rCollision::MyDTI` |  | `MtDTI` | 0 |
+| [`cBVHCollision`](../../data-classes/collision-and-physics/cBVHCollision.md) | A bounding-volume hierarchy over a part's triangles, or over the parts. | `MtObject` | 6 |
+| [`cGridCollision`](../../data-classes/shared/cGridCollision.md) | A grid over a part's triangles, or over the parts (space division type 2). | `MtObject` | 19 |
+| `rCollision::Header` | The counts and the overall box at the head of the file. |  | 12 |
+| `rCollision::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
 
 ### Fields of `rCollision`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mHeader` | `rCollision::Header` | 80 |  |
-| 0xc0 | `mpBvh` | `cBVHCollision*` |  |  |
-| 0xc8 | `mpGrid` | `cGridCollision*` |  |  |
-| 0xd0 | `mpGridRegistInfo` | `cGridCollisionRegistInfo*` |  |  |
-| 0xd8 | `mpPartsInfo` | `rCollision::PartsInfo*` |  |  |
-| 0xe0 | `mpMaterialInfo` | `rCollision::MaterialInfo*` |  |  |
-| 0xe8 | `mpLeaf` | `rCollision::Leaf*` |  |  |
-| 0xf0 | `mpTriangle` | `rCollision::Triangle*` |  |  |
-| 0xf8 | `mpVertex` | `rCollision::Vertex*` |  |  |
-| 0x100 | `mpSbcModifyClassIDArray` | `u32*` |  |  |
+| 0x70 | `mHeader` | `rCollision::Header` | 80 | The header, read in one block. |
+| 0xc0 | `mpBvh` | `cBVHCollision*` |  | The BVH over the parts, when `SpaceDivisionTypeParts` is 0 or 1. |
+| 0xc8 | `mpGrid` | `cGridCollision*` |  | The grid over the parts, when it is 2. |
+| 0xd0 | `mpGridRegistInfo` | `cGridCollisionRegistInfo*` |  | One register record per part for that grid. |
+| 0xd8 | `mpPartsInfo` | `rCollision::PartsInfo*` |  | The parts, `PartsInfoNum` of them in one block. |
+| 0xe0 | `mpMaterialInfo` | `rCollision::MaterialInfo*` |  | The materials, `MaterialInfoNum` of them; a triangle's and a leaf's material index points here. |
+| 0xe8 | `mpLeaf` | `rCollision::Leaf*` |  | The leaves, `TotalLeafNum`: pairs of triangles that share an edge. |
+| 0xf0 | `mpTriangle` | `rCollision::Triangle*` |  | The triangles, `TotalTriangleNum`. |
+| 0xf8 | `mpVertex` | `rCollision::Vertex*` |  | The vertices, `TotalVertexNum`. |
+| 0x100 | `mpSbcModifyClassIDArray` | `u32*` |  | `TotalModifyNum` class ids *(inferred: the classes that may change the mesh, from the name)*. |
 
 ### Nested types
 
@@ -83,18 +85,18 @@ A struct of 80 bytes (0x50); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `Id` | `u8[4]` |  |  |
-| 0x4 | `Version` | `u32` |  |  |
-| 0x8 | `SpaceDivisionTypeParts` | `u32` |  |  |
-| 0xc | `SpaceDivisionTypeTriangle` | `u32` |  |  |
-| 0x10 | `PartsInfoNum` | `u16` |  |  |
-| 0x12 | `MaterialInfoNum` | `u16` |  |  |
-| 0x14 | `TotalLeafNum` | `u32` |  |  |
-| 0x18 | `TotalTriangleNum` | `u32` |  |  |
-| 0x1c | `TotalVertexNum` | `u32` |  |  |
-| 0x20 | `TotalModifyNum` | `u32` |  |  |
-| 0x24 | `_padding` | `u32[3]` |  |  |
-| 0x30 | `TotalAABB` | `MtAABB` | 32 |  |
+| 0x0 | `Id` | `u8[4]` |  | `SBC` and a zero byte: the file's magic. |
+| 0x4 | `Version` | `u32` |  | The format's version; less its last two digits it must be 2011120600 (a date, 6 December 2011). |
+| 0x8 | `SpaceDivisionTypeParts` | `u32` |  | How the parts are divided: 0 or 1 a `cBVHCollision`, 2 a `cGridCollision`. |
+| 0xc | `SpaceDivisionTypeTriangle` | `u32` |  | How each part's triangles are divided, the same codes. |
+| 0x10 | `PartsInfoNum` | `u16` |  | How many parts. |
+| 0x12 | `MaterialInfoNum` | `u16` |  | How many materials. |
+| 0x14 | `TotalLeafNum` | `u32` |  | How many leaves. |
+| 0x18 | `TotalTriangleNum` | `u32` |  | How many triangles. |
+| 0x1c | `TotalVertexNum` | `u32` |  | How many vertices. |
+| 0x20 | `TotalModifyNum` | `u32` |  | How many modify class ids. |
+| 0x24 | `_padding` | `u32[3]` |  | Padding to 16 bytes. |
+| 0x30 | `TotalAABB` | `MtAABB` | 32 | The box around everything. |
 
 #### `rCollision::Leaf`
 
@@ -102,10 +104,10 @@ A class of 10 bytes (0xa); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `TriangleIndex` | `u16[2]` |  |  |
-| 0x4 | `CommonUseVertexIndex` | `u8[2]` |  |  |
-| 0x6 | `NoCommonVertexIndex` | `u8[2]` |  |  |
-| 0x8 | `MaterialIndex` | `u16` |  |  |
+| 0x0 | `TriangleIndex` | `u16[2]` |  | `Leaf`: its two triangles; `PartsInfo`: the part's first triangle. |
+| 0x4 | `CommonUseVertexIndex` | `u8[2]` |  | The two vertices the leaf's triangles share, as corners of each *(inferred: the name)*. |
+| 0x6 | `NoCommonVertexIndex` | `u8[2]` |  | The vertex of each triangle that is not shared *(inferred: the name)*. |
+| 0x8 | `MaterialIndex` | `u16` |  | The leaf's material. |
 
 #### `rCollision::MaterialInfo`
 
@@ -125,17 +127,17 @@ A struct of 96 bytes (0x60); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `bv` | `MtAABB` | 32 |  |
-| 0x20 | `pBvh` | `cBVHCollision*` |  |  |
-| 0x28 | `pGrid` | `cGridCollision*` |  |  |
-| 0x30 | `pGridRegistInfo` | `cGridCollisionRegistInfo*` |  |  |
-| 0x38 | `LeafIndex` | `u32` |  |  |
-| 0x3c | `LeafNum` | `u16` |  |  |
-| 0x40 | `TriangleIndex` | `u32` |  |  |
-| 0x44 | `TriangleNum` | `u16` |  |  |
-| 0x48 | `VertexIndex` | `u32` |  |  |
-| 0x4c | `VertexNum` | `u16` |  |  |
-| 0x50 | `Id` | `u32` |  |  |
+| 0x0 | `bv` | `MtAABB` | 32 | The part's bounding box. |
+| 0x20 | `pBvh` | `cBVHCollision*` |  | The part's BVH; a 4-byte slot in the PC file, cleared after the read. |
+| 0x28 | `pGrid` | `cGridCollision*` |  | The part's grid; cleared after the read. |
+| 0x30 | `pGridRegistInfo` | `cGridCollisionRegistInfo*` |  | The part's grid records; cleared after the read. |
+| 0x38 | `LeafIndex` | `u32` |  | The part's first leaf. |
+| 0x3c | `LeafNum` | `u16` |  | How many leaves. |
+| 0x40 | `TriangleIndex` | `u32` |  | `Leaf`: its two triangles; `PartsInfo`: the part's first triangle. |
+| 0x44 | `TriangleNum` | `u16` |  | How many triangles. |
+| 0x48 | `VertexIndex` | `u32` |  | The part's first vertex. |
+| 0x4c | `VertexNum` | `u16` |  | How many vertices. |
+| 0x50 | `Id` | `u32` |  | The part's id *(inferred: the name)*. |
 
 #### `rCollision::Triangle`
 
@@ -143,13 +145,13 @@ A struct of 32 bytes (0x20); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `normal` | `MtFloat3` | 12 |  |
-| 0xc | `vert_index` | `u16[3]` |  |  |
-| 0x12 | `material_index` | `u16` |  |  |
-| 0x14 | `attribute` | `u32[1]` |  |  |
-| 0x18 | `adjustParam` | `u8[3]` |  |  |
-| 0x1b | `reserved` | `u8` |  |  |
-| 0x1c | `PhysicsReserved` | `u32` |  |  |
+| 0x0 | `normal` | `MtFloat3` | 12 | The triangle's face normal. |
+| 0xc | `vert_index` | `u16[3]` |  | Its three vertices. |
+| 0x12 | `material_index` | `u16` |  | Its material. |
+| 0x14 | `attribute` | `u32[1]` |  | The triangle's attribute word *(inferred: what the surface is, for footsteps and climbing)*. |
+| 0x18 | `adjustParam` | `u8[3]` |  | Three adjacency codes, one per edge, of `ADJACENT_TYPE` *(inferred: the enum and the count)*. |
+| 0x1b | `reserved` | `u8` |  | Unused. |
+| 0x1c | `PhysicsReserved` | `u32` |  | Reserved for the physics engine *(inferred: the name)*. |
 
 #### `rCollision::Vertex`
 
@@ -157,10 +159,10 @@ A struct of 16 bytes (0x10); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `x` | `f32` |  |  |
-| 0x4 | `y` | `f32` |  |  |
-| 0x8 | `z` | `f32` |  |  |
-| 0xc | `attribute` | `u32` |  |  |
+| 0x0 | `x` | `f32` |  | The vertex's X. |
+| 0x4 | `y` | `f32` |  | The vertex's Y. |
+| 0x8 | `z` | `f32` |  | The vertex's Z. |
+| 0xc | `attribute` | `u32` |  | The vertex's attribute word *(inferred: the name)*. |
 
 ### Types reached
 
@@ -187,10 +189,10 @@ A struct of 16 bytes (0x10); no base.
 
 | Enumerator | Value | Meaning |
 | --- | --- | --- |
-| `ADJACENT_TYPE_NONE` | 0 |  |
-| `ADJACENT_TYPE_ENABLE_FLAT` | 1 |  |
-| `ADJACENT_TYPE_ENABLE_CONVEX` | 2 |  |
-| `ADJACENT_TYPE_ENABLE_CONCAVE` | 4 |  |
+| `ADJACENT_TYPE_NONE` | 0 | The edge has no neighbour. |
+| `ADJACENT_TYPE_ENABLE_FLAT` | 1 | The neighbour across the edge lies flat with it. |
+| `ADJACENT_TYPE_ENABLE_CONVEX` | 2 | The edge is convex (a ridge). |
+| `ADJACENT_TYPE_ENABLE_CONCAVE` | 4 | The edge is concave (a valley). |
 
 ### Readers
 

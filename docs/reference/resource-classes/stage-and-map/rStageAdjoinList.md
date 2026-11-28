@@ -54,6 +54,8 @@ A stage's exits: for each exit, the stage it leads to, the next stage on the way
 
 ## Data model
 
+A stage's adjoin list is its route table: for every other stage, the next stage on the way there, and the jump positions where a player crossing in is put. 297 files, one per stage, with 67,623 routes; most of them pass through Lestania (stage 100). Together with [rFieldAreaAdjoinList](rFieldAreaAdjoinList.md) it is how the game knows the way from any stage to any other *(inferred: the names)*.
+
 <!-- data-model:generated begin -->
 The classes `rStageAdjoinList` holds its data in, from the DWARF layout records: 7 types with 8 fields, 7 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -67,21 +69,21 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rStageAdjoinList::MyDTI` |  | `MtDTI` | 0 |
-| `rStageAdjoinList::cAdjoinInfo` |  | `MtObject` | 4 |
-| `rStageAdjoinList::cAdjoinInfo::MyDTI` |  | `MtDTI` | 0 |
-| `rStageAdjoinList::cAdjoinInfo::cIndex` |  | `MtObject` | 1 |
-| `rStageAdjoinList::cAdjoinInfo::cIndex::MyDTI` |  | `MtDTI` | 0 |
-| `rStageAdjoinList::cJumpPosition` |  | `MtObject` | 3 |
-| `rStageAdjoinList::cJumpPosition::MyDTI` |  | `MtDTI` | 0 |
+| `rStageAdjoinList::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
+| `rStageAdjoinList::cAdjoinInfo` | A route out of this stage: the stage it reaches, the next stage on the way and the jump positions to use. | `MtObject` | 4 |
+| `rStageAdjoinList::cAdjoinInfo::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
+| `rStageAdjoinList::cAdjoinInfo::cIndex` | An index into `mJumpPosition`. | `MtObject` | 1 |
+| `rStageAdjoinList::cAdjoinInfo::cIndex::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
+| `rStageAdjoinList::cJumpPosition` | A place a player is put at when crossing into the stage, gated by a quest flag. | `MtObject` | 3 |
+| `rStageAdjoinList::cJumpPosition::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
 
 ### Fields of `rStageAdjoinList`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mAdjoinInfo` | `rStageAdjoinList::AdjoinInfoArray` | 32 |  |
-| 0x90 | `mJumpPosition` | `rStageAdjoinList::JumpPositionArray` | 32 |  |
-| 0xb0 | `mStageNo` | `u16` |  |  |
+| 0x70 | `mAdjoinInfo` | `rStageAdjoinList::AdjoinInfoArray` | 32 | The routes; 67,623 over 297 files, one per stage *(inferred: the guide's route search, from `Destination` and `Next`)*. |
+| 0x90 | `mJumpPosition` | `rStageAdjoinList::JumpPositionArray` | 32 | The jump positions, 731 over all files. |
+| 0xb0 | `mStageNo` | `u16` |  | The stage the file is for, 0 to 952. |
 
 ### Nested types
 
@@ -97,10 +99,10 @@ A class of 48 bytes (0x30); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mIndex` | `rStageAdjoinList::cAdjoinInfo::IndexArray` | 32 |  |
-| 0x28 | `mDestinationStageNo` | `u16` |  |  |
-| 0x2a | `mNextStageNo` | `u16` |  |  |
-| 0x2c | `mPriority` | `u8` |  |  |
+| 0x8 | `mIndex` | `rStageAdjoinList::cAdjoinInfo::IndexArray` | 32 | The jump positions of this route, indices into `mJumpPosition`. |
+| 0x28 | `mDestinationStageNo` | `u16` |  | The stage the route reaches. |
+| 0x2a | `mNextStageNo` | `u16` |  | The next stage on the way: 100 Lestania in 41,341 routes. |
+| 0x2c | `mPriority` | `u8` |  | Always 0. |
 
 #### `rStageAdjoinList::cAdjoinInfo::MyDTI`
 
@@ -114,7 +116,7 @@ A class of 16 bytes (0x10); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mIndex` | `u16` |  |  |
+| 0x8 | `mIndex` | `u16` |  | An index into `mJumpPosition`, a `u16`. |
 
 #### `rStageAdjoinList::cAdjoinInfo::cIndex::MyDTI`
 
@@ -128,9 +130,9 @@ A class of 48 bytes (0x30); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x10 | `mPos` | `MtVector3` | 16 |  |
-| 0x20 | `mQuestId` | `u32` |  |  |
-| 0x24 | `mFlagId` | `u32` |  |  |
+| 0x10 | `mPos` | `MtVector3` | 16 | The jump position, in world units. |
+| 0x20 | `mQuestId` | `u32` |  | The quest that opens it: 0, or 70020001 (2). |
+| 0x24 | `mFlagId` | `u32` |  | That quest's flag: 0, or 1523. |
 
 #### `rStageAdjoinList::cJumpPosition::MyDTI`
 

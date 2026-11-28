@@ -15,9 +15,9 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mDynamicBVH` | `cDynamicBVHCollision` | 112 |  |
-| 0x78 | `mDynamicBVHRequestNum` | `s32` |  |  |
-| 0x80 | `mDBVTUpdateArray` | `MtTypedArray<nZone::cLayoutElement>[6]` | 192 |  |
+| 0x8 | `mDynamicBVH` | `cDynamicBVHCollision` | 112 | The BVH of the moving elements. |
+| 0x78 | `mDynamicBVHRequestNum` | `s32` |  | Pending update requests *(inferred: the name)*. |
+| 0x80 | `mDBVTUpdateArray` | `MtTypedArray<nZone::cLayoutElement>[6]` | 192 | Six lists of elements waiting for a BVH update *(inferred: the name)*. |
 
 ## Where the code reads it
 

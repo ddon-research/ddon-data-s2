@@ -15,9 +15,9 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mpData` | `rGrass::cCluster*` |  |  |
-| 0x10 | `mAABB` | `MtAABB` | 32 |  |
-| 0x30 | `mMode` | `u8` |  |  |
+| 0x8 | `mpData` | `rGrass::cCluster*` |  | The cluster. |
+| 0x10 | `mAABB` | `MtAABB` | 32 | Its box. |
+| 0x30 | `mMode` | `u8` |  | The node's mode *(inferred: the name)*. |
 
 ## Where the code reads it
 

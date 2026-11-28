@@ -56,6 +56,8 @@ The first 8 of 10 members.
 
 ## Data model
 
+A navigation mesh is the ground the AI can walk on, as a graph: convex polygons (nodes) over shared vertices, with attributes per node and links from each node to its neighbours carrying a cost, a width and a height for path finding. A stage names its mesh in [rStageInfo](rStageInfo.md) (`…\etc\rm004_01_nav`), and a stage part in its parts record. [Zones and navigation](../../../explanation/resources/stage-zones-and-navigation.md) explains how the mesh and the zones divide a stage.
+
 <!-- data-model:generated begin -->
 The classes `rNavigationMesh` holds its data in, from the DWARF layout records: 18 types with 72 fields, 7 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -69,33 +71,33 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cAIQuadTree`](../../data-classes/stage-and-map/cAIQuadTree.md) |  | `cAITreeBase` | 4 |
-| [`cAITreeBase::Node`](../../data-classes/stage-and-map/cAITreeBase.Node.md) |  | `MtObject` | 2 |
-| `rNavigationMesh::MyDTI` |  | `MtDTI` | 0 |
-| `rNavigationMesh::nodeData` |  | `MtObject` | 12 |
-| `rNavigationMesh::nodeData::MyDTI` |  | `MtDTI` | 0 |
-| `rNavigationMesh::nodeInfo` |  | `MtObject` | 2 |
-| `rNavigationMesh::nodeInfo::MyDTI` |  | `MtDTI` | 0 |
+| [`cAIQuadTree`](../../data-classes/stage-and-map/cAIQuadTree.md) | The quad tree over the nodes' boxes that finds the node under a point *(inferred: the names)*. | `cAITreeBase` | 4 |
+| [`cAITreeBase::Node`](../../data-classes/stage-and-map/cAITreeBase.Node.md) | A cell of that tree with the objects (nodes) in it. | `MtObject` | 2 |
+| `rNavigationMesh::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
+| `rNavigationMesh::nodeData` | One node of the mesh: a convex polygon the AI can stand on, its attributes and its links to the neighbouring nodes. | `MtObject` | 12 |
+| `rNavigationMesh::nodeData::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
+| `rNavigationMesh::nodeInfo` | A node's offset with its bounding box, for the quad tree *(inferred: the members)*. | `MtObject` | 2 |
+| `rNavigationMesh::nodeInfo::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
 
 ### Fields of `rNavigationMesh`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x80 | `mCoreHeader` | `rNavigationMesh::HEADER` | 16 |  |
-| 0x90 | `mpQuadTree` | `cAIQuadTree*` |  |  |
-| 0x98 | `mName` | `MtString` | 8 |  |
-| 0xa0 | `mpPolygonVertex` | `MtVector3*` |  |  |
-| 0xa8 | `mpNearWall` | `bool*` |  |  |
-| 0xb0 | `mpWallDistance` | `u16*` |  |  |
-| 0xb8 | `mNumberOfVertex` | `u32` |  |  |
-| 0xc0 | `mpNode` | `rNavigationMesh::nodeData*` |  |  |
-| 0xc8 | `mNumberOfNode` | `u32` |  |  |
-| 0xd0 | `mpNodeInfo` | `rNavigationMesh::nodeInfo*` |  |  |
-| 0xd8 | `mNumberOfNodeInfo` | `u32` |  |  |
-| 0xdc | `mNumberOfTotalAttribute` | `u32` |  |  |
-| 0xe0 | `mNumberOfTotalLink` | `u32` |  |  |
-| 0xe4 | `mNumberOfTotalIndex` | `u32` |  |  |
-| 0xe8 | `mpNodeBuffer` | `u32*` |  |  |
+| 0x80 | `mCoreHeader` | `rNavigationMesh::HEADER` | 16 | The file header: magic `NAV\0`, version 33, type, and the size of the node buffer. |
+| 0x90 | `mpQuadTree` | `cAIQuadTree*` |  | The quad tree built over the nodes. |
+| 0x98 | `mName` | `MtString` | 8 | The mesh's name: a `u32` length and that many characters, the first read of `loadNavigation`. |
+| 0xa0 | `mpPolygonVertex` | `MtVector3*` |  | The mesh's vertices, three `f32` each, `mNumberOfVertex` of them. |
+| 0xa8 | `mpNearWall` | `bool*` |  | Per vertex: the vertex lies near a wall. Read (a `u8`, 1 for true) only when the byte after the counts is 1. |
+| 0xb0 | `mpWallDistance` | `u16*` |  | Per vertex: its distance to the wall, a `u16`, read with `mpNearWall`. |
+| 0xb8 | `mNumberOfVertex` | `u32` |  | How many vertices. |
+| 0xc0 | `mpNode` | `rNavigationMesh::nodeData*` |  | The nodes, `mNumberOfNode` of them. |
+| 0xc8 | `mNumberOfNode` | `u32` |  | How many nodes. |
+| 0xd0 | `mpNodeInfo` | `rNavigationMesh::nodeInfo*` |  | The node infos, `mNumberOfNodeInfo` of them. |
+| 0xd8 | `mNumberOfNodeInfo` | `u32` |  | How many node infos. |
+| 0xdc | `mNumberOfTotalAttribute` | `u32` |  | All nodes' attributes together *(inferred: the name; `save` sums them into `attributeBuffer`)*. |
+| 0xe0 | `mNumberOfTotalLink` | `u32` |  | All nodes' links together *(inferred: the name)*. |
+| 0xe4 | `mNumberOfTotalIndex` | `u32` |  | All nodes' polygon indices together *(inferred: the name)*. |
+| 0xe8 | `mpNodeBuffer` | `u32*` |  | One `u32` buffer of `attributeBuffer` words that holds every node's attributes, polygon indices and links; the nodes point into it. |
 
 ### Nested types
 
@@ -105,10 +107,10 @@ A struct of 16 bytes (0x10); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `magic` | `u32` |  |  |
-| 0x4 | `version` | `u32` |  |  |
-| 0x8 | `type` | `u32` |  |  |
-| 0xc | `attributeBuffer` | `u32` |  |  |
+| 0x0 | `magic` | `u32` |  | `NAV\0` (0x56414E); any other fails the load. |
+| 0x4 | `version` | `u32` |  | 33; any other fails the load. |
+| 0x8 | `type` | `u32` |  | The mesh's type *(inferred: the name)*. |
+| 0xc | `attributeBuffer` | `u32` |  | The words of `mpNodeBuffer`; `save` recomputes it from the nodes. |
 
 #### `rNavigationMesh::MyDTI`
 
@@ -122,18 +124,18 @@ A class of 112 bytes (0x70); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mIndex` | `s32` |  |  |
-| 0x10 | `mpAttribute` | `u32*` |  |  |
-| 0x18 | `mNumberOfAttribute` | `u32` |  |  |
-| 0x20 | `mDir` | `MtVector3` | 16 |  |
-| 0x30 | `mLength` | `f32` |  |  |
-| 0x38 | `mpCAttribute` | `u32*` |  |  |
-| 0x40 | `mNumberOfCAttribute` | `u32` |  |  |
-| 0x48 | `mPolygonArea` | `rNavigationMesh::nodeData::PolygonArea` | 16 |  |
-| 0x58 | `mpLinkInformation` | `rNavigationMesh::nodeData::LinkInfo*` |  |  |
-| 0x60 | `mNumberOfLink` | `u32` |  |  |
-| 0x64 | `mConnect` | `bool` |  |  |
-| 0x65 | `mNoMemFree` | `bool` |  |  |
+| 0x8 | `mIndex` | `s32` |  | The node's index, an `s32`, the node's first read. |
+| 0x10 | `mpAttribute` | `u32*` |  | The node's attributes, words in `mpNodeBuffer` *(inferred: the kinds of ground, from the name)*. |
+| 0x18 | `mNumberOfAttribute` | `u32` |  | How many, a `u32`. |
+| 0x20 | `mDir` | `MtVector3` | 16 | A direction of the node *(inferred: the name)*. |
+| 0x30 | `mLength` | `f32` |  | A length along `mDir` *(inferred: the name)*. |
+| 0x38 | `mpCAttribute` | `u32*` |  | A second attribute list, in `mpNodeBuffer` *(inferred: the name)*. |
+| 0x40 | `mNumberOfCAttribute` | `u32` |  | How many, a `u8`. |
+| 0x48 | `mPolygonArea` | `rNavigationMesh::nodeData::PolygonArea` | 16 | The node's polygon: indices into `mpPolygonVertex`. |
+| 0x58 | `mpLinkInformation` | `rNavigationMesh::nodeData::LinkInfo*` |  | The node's links, six words each in `mpNodeBuffer`. |
+| 0x60 | `mNumberOfLink` | `u32` |  | How many links, a `u32`. |
+| 0x64 | `mConnect` | `bool` |  | The node is connected, a `u8` (1 for true) after the attributes *(inferred: the name)*. |
+| 0x65 | `mNoMemFree` | `bool` |  | Not in the file: `loadNavigation` sets it, since the node's arrays live in `mpNodeBuffer`. |
 
 #### `rNavigationMesh::nodeData::LinkInfo`
 
@@ -141,12 +143,12 @@ A struct of 24 bytes (0x18); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `mLinkNodeIndex` | `s32` |  |  |
-| 0x4 | `mAttribute` | `u32` |  |  |
-| 0x8 | `mPortalNumber` | `u32` |  |  |
-| 0xc | `mLinkCost` | `f32` |  |  |
-| 0x10 | `mSize` | `f32` |  |  |
-| 0x14 | `mHeight` | `f32` |  |  |
+| 0x0 | `mLinkNodeIndex` | `s32` |  | The node the link leads to. |
+| 0x4 | `mAttribute` | `u32` |  | The link's attribute *(inferred: what may cross it, from the name)*. |
+| 0x8 | `mPortalNumber` | `u32` |  | The edge (portal) shared with that node *(inferred: the name)*. |
+| 0xc | `mLinkCost` | `f32` |  | The cost of crossing, for path finding *(inferred: the name)*. |
+| 0x10 | `mSize` | `f32` |  | The width of the passage *(inferred: the name)*. |
+| 0x14 | `mHeight` | `f32` |  | The height of the passage *(inferred: the name)*. |
 
 #### `rNavigationMesh::nodeData::MyDTI`
 
@@ -160,8 +162,8 @@ A struct of 16 bytes (0x10); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `mpVertexIndex` | `s32*` |  |  |
-| 0x8 | `mNumberOfIndex` | `u32` |  |  |
+| 0x0 | `mpVertexIndex` | `s32*` |  | The polygon's vertices, indices into `mpPolygonVertex`. |
+| 0x8 | `mNumberOfIndex` | `u32` |  | How many, a `u32`. |
 
 #### `rNavigationMesh::nodeInfo`
 
@@ -169,8 +171,8 @@ A class of 48 bytes (0x30); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mNodeOffset` | `u32` |  |  |
-| 0x10 | `mAABB` | `MtAABB` | 32 |  |
+| 0x8 | `mNodeOffset` | `u32` |  | The node's position in the node array *(inferred: the name)*. |
+| 0x10 | `mAABB` | `MtAABB` | 32 | The node's bounding box. |
 
 #### `rNavigationMesh::nodeInfo::MyDTI`
 

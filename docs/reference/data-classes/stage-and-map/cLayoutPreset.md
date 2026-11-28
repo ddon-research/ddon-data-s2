@@ -14,9 +14,9 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mKeyword` | `MtString` | 8 |  |
-| 0x10 | `mCtrlType` | `u32` |  |  |
-| 0x14 | `mID` | `u32` |  |  |
+| 0x8 | `mKeyword` | `MtString` | 8 | The preset's keyword *(inferred: the name)*. |
+| 0x10 | `mCtrlType` | `u32` |  | Its control type; 32 in all 386 records. |
+| 0x14 | `mID` | `u32` |  | Its id, 65,792 (0x10100) to 1,048,836, each once *(inferred: packed fields, from the hex values)*. |
 
 ## Where the code reads it
 

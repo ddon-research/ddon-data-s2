@@ -15,15 +15,15 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mName` | `MtString` | 8 |  |
-| 0x10 | `mCheckAngle` | `f32` |  |  |
-| 0x14 | `mCheckRange` | `f32` |  |  |
-| 0x18 | `mCheckToward` | `f32` |  |  |
-| 0x1c | `mAngleFlag` | `bool` |  |  |
-| 0x1d | `mTowardFlag` | `bool` |  |  |
-| 0x1e | `mIsDeleteZone` | `bool` |  |  |
-| 0x20 | `mpZone` | `ZShape*` |  |  |
-| 0x30 | `mZoneBoundingBox` | `MtAABB` | 32 |  |
+| 0x8 | `mName` | `MtString` | 8 | The shape's name, a length-prefixed string; first read of `AreaHitShape::load`. |
+| 0x10 | `mCheckAngle` | `f32` |  | The angle a target must face within to count as inside, tested when `mAngleFlag` is set *(read by `load`; the test from the name, inferred)*. |
+| 0x14 | `mCheckRange` | `f32` |  | The range of that angle test *(read by `load`; inferred: the name)*. |
+| 0x18 | `mCheckToward` | `f32` |  | The direction the target must move toward, tested when `mTowardFlag` is set *(read by `load`; inferred: the name)*. |
+| 0x1c | `mAngleFlag` | `bool` |  | Turns the angle test on *(read by `load`; inferred: the name)*. |
+| 0x1d | `mTowardFlag` | `bool` |  | Turns the toward test on *(read by `load`; inferred: the name)*. |
+| 0x1e | `mIsDeleteZone` | `bool` |  | Not in the file: `load` sets it true when it allocates the zone shape itself and false when the shape comes from the shared buffer (`NativeAllocInfo`), so the destructor frees only its own. |
+| 0x20 | `mpZone` | `ZShape*` |  | The zone shape. After the six fields above, `load` reads an `s32` `AREAHIT_SHAPE_TYPE_ENUM` and creates the matching kind: box → `nZone::ShapeInfoArea`, sphere, cylinder, cone, AABB or OBB; then the shape's own `loadBinary`. Type none leaves it null. |
+| 0x30 | `mZoneBoundingBox` | `MtAABB` | 32 | Not in the file: the shape's bounding box, `mpZone->getAABB()` after the load. |
 
 ## Where the code reads it
 

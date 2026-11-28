@@ -15,10 +15,10 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x9d | `mMultiple` | `bool` |  |  |
-| 0xa0 | `mPos` | `MtVector3` | 16 |  |
-| 0xb0 | `mXZ` | `MtVector3` | 16 |  |
-| 0xc0 | `mpTempRegion` | `MtAABB*` |  |  |
+| 0x9d | `mMultiple` | `bool` |  | An object may be in several cells *(inferred: the name)*. |
+| 0xa0 | `mPos` | `MtVector3` | 16 | The tree's origin *(inferred: the name)*. |
+| 0xb0 | `mXZ` | `MtVector3` | 16 | Its extent in X and Z *(inferred: the name)*. |
+| 0xc0 | `mpTempRegion` | `MtAABB*` |  | A work box while building *(inferred: the name)*. |
 
 ## Where the code reads it
 

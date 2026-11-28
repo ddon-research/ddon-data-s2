@@ -58,6 +58,8 @@ The first 8 of 31 members.
 
 ## Data model
 
+The extended parts file of a customizable stage, used by 154 stages. It keeps the base's parts and filters and adds lighting: each part is divided into areas bounded by zone shapes, and each area picks a lighting pattern, which combines one colour fog, one hemisphere light and one infinite light, each with a day and a night value. So walking from one area of a part into the next can change the fog and light *(inferred: the names and `mChangeFrame`)*.
+
 <!-- data-model:generated begin -->
 The classes `rStageCustomPartsEx` holds its data in, from the DWARF layout records: 23 types with 74 fields, 17 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -71,37 +73,37 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`rStageCustomParts::Filter`](rStageCustomParts.md) |  | `MtObject` | 1 |
-| [`rStageCustomParts::Info`](rStageCustomParts.md) |  | `MtObject` | 24 |
-| `rStageCustomPartsEx::AreaParam` |  | `MtObject` | 5 |
-| `rStageCustomPartsEx::AreaParam::MyDTI` |  | `MtDTI` | 0 |
-| `rStageCustomPartsEx::ColorFog` |  | `MtObject` | 3 |
-| `rStageCustomPartsEx::ColorFog::MyDTI` |  | `MtDTI` | 0 |
-| `rStageCustomPartsEx::FilterEx` |  | `rStageCustomParts::Filter` | 2 |
-| `rStageCustomPartsEx::FilterEx::MyDTI` |  | `MtDTI` | 0 |
-| `rStageCustomPartsEx::HemiSphLight` |  | `MtObject` | 5 |
-| `rStageCustomPartsEx::HemiSphLight::MyDTI` |  | `MtDTI` | 0 |
-| `rStageCustomPartsEx::InfiLight` |  | `MtObject` | 3 |
-| `rStageCustomPartsEx::InfiLight::MyDTI` |  | `MtDTI` | 0 |
-| `rStageCustomPartsEx::InfoEx` |  | `rStageCustomParts::Info` | 2 |
-| `rStageCustomPartsEx::InfoEx::MyDTI` |  | `MtDTI` | 0 |
-| `rStageCustomPartsEx::MyDTI` |  | `MtDTI` | 0 |
-| `rStageCustomPartsEx::Pattern` |  | `MtObject` | 4 |
-| `rStageCustomPartsEx::Pattern::MyDTI` |  | `MtDTI` | 0 |
+| [`rStageCustomParts::Filter`](rStageCustomParts.md) | The base's filter record, which `FilterEx` extends. | `MtObject` | 1 |
+| [`rStageCustomParts::Info`](rStageCustomParts.md) | The base's part record, which `InfoEx` extends. | `MtObject` | 24 |
+| `rStageCustomPartsEx::AreaParam` | An area of a part: the shapes that bound it, the filter it uses and its lighting pattern. | `MtObject` | 5 |
+| `rStageCustomPartsEx::AreaParam::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
+| `rStageCustomPartsEx::ColorFog` | A colour fog, for day and night. | `MtObject` | 3 |
+| `rStageCustomPartsEx::ColorFog::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
+| `rStageCustomPartsEx::FilterEx` | A filter, with a version and a comment. | `rStageCustomParts::Filter` | 2 |
+| `rStageCustomPartsEx::FilterEx::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
+| `rStageCustomPartsEx::HemiSphLight` | A hemisphere light (sky and ground colours), for day and night. | `MtObject` | 5 |
+| `rStageCustomPartsEx::HemiSphLight::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
+| `rStageCustomPartsEx::InfiLight` | An infinite (directional) light's colour, for day and night. | `MtObject` | 3 |
+| `rStageCustomPartsEx::InfiLight::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
+| `rStageCustomPartsEx::InfoEx` | A part, with its areas, each with its own filter and lighting pattern. | `rStageCustomParts::Info` | 2 |
+| `rStageCustomPartsEx::InfoEx::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
+| `rStageCustomPartsEx::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
+| `rStageCustomPartsEx::Pattern` | A lighting pattern: which fog, hemisphere light and infinite light it combines. | `MtObject` | 4 |
+| `rStageCustomPartsEx::Pattern::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
 
 ### Fields of `rStageCustomPartsEx`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x9c | `mChangeFrame` | `f32` |  |  |
-| 0xa0 | `mpArrayPattern` | `rStageCustomPartsEx::Pattern*` |  |  |
-| 0xa8 | `mArrayPatternNum` | `u32` |  |  |
-| 0xb0 | `mpArrayColorFog` | `rStageCustomPartsEx::ColorFog*` |  |  |
-| 0xb8 | `mArrayColorFogNum` | `u32` |  |  |
-| 0xc0 | `mpArrayHemiSphLight` | `rStageCustomPartsEx::HemiSphLight*` |  |  |
-| 0xc8 | `mArrayHemiSphLightNum` | `u32` |  |  |
-| 0xd0 | `mpArrayInfiLight` | `rStageCustomPartsEx::InfiLight*` |  |  |
-| 0xd8 | `mArrayInfiLightNum` | `u32` |  |  |
+| 0x9c | `mChangeFrame` | `f32` |  | The frames a change of pattern takes *(inferred: the name)*. |
+| 0xa0 | `mpArrayPattern` | `rStageCustomPartsEx::Pattern*` |  | The lighting patterns. |
+| 0xa8 | `mArrayPatternNum` | `u32` |  | Their count. |
+| 0xb0 | `mpArrayColorFog` | `rStageCustomPartsEx::ColorFog*` |  | The colour fogs. |
+| 0xb8 | `mArrayColorFogNum` | `u32` |  | Their count. |
+| 0xc0 | `mpArrayHemiSphLight` | `rStageCustomPartsEx::HemiSphLight*` |  | The hemisphere lights. |
+| 0xc8 | `mArrayHemiSphLightNum` | `u32` |  | Their count. |
+| 0xd0 | `mpArrayInfiLight` | `rStageCustomPartsEx::InfiLight*` |  | The infinite lights. |
+| 0xd8 | `mArrayInfiLightNum` | `u32` |  | Their count. |
 
 ### Nested types
 
@@ -111,11 +113,11 @@ A class of 64 bytes (0x40); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mUseAllFilter` | `bool` |  |  |
-| 0xc | `mFilterNo` | `s32` |  |  |
-| 0x10 | `mPatternNo` | `s32` |  |  |
-| 0x18 | `mAreaHitShapeList` | `MtTypedArray<AreaHitShape>` | 32 |  |
-| 0x38 | `mComment` | `MtString` | 8 |  |
+| 0x8 | `mUseAllFilter` | `bool` |  | The area uses every filter *(inferred: the name)*. |
+| 0xc | `mFilterNo` | `s32` |  | The filter it uses, an index into the filters. |
+| 0x10 | `mPatternNo` | `s32` |  | Its lighting pattern, an index into `mpArrayPattern`. |
+| 0x18 | `mAreaHitShapeList` | `MtTypedArray<AreaHitShape>` | 32 | The shapes that bound the area. |
+| 0x38 | `mComment` | `MtString` | 8 | The designer's comment. |
 
 #### `rStageCustomPartsEx::AreaParam::MyDTI`
 
@@ -129,9 +131,9 @@ A class of 256 bytes (0x100); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x10 | `mBase` | `cDayNightColorFogParam` | 112 |  |
-| 0x80 | `mNight` | `cDayNightColorFogParam` | 112 |  |
-| 0xf0 | `mComment` | `MtString` | 8 |  |
+| 0x10 | `mBase` | `cDayNightColorFogParam` | 112 | The fog by day. |
+| 0x80 | `mNight` | `cDayNightColorFogParam` | 112 | The fog by night. |
+| 0xf0 | `mComment` | `MtString` | 8 | The designer's comment. |
 
 #### `rStageCustomPartsEx::ColorFog::MyDTI`
 
@@ -145,8 +147,8 @@ A class of 88 bytes (0x58); bases [`rStageCustomParts::Filter`](rStageCustomPart
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x48 | `mAddVersion` | `u32` |  |  |
-| 0x50 | `mComment` | `MtString` | 8 |  |
+| 0x48 | `mAddVersion` | `u32` |  | The version of the extension's fields *(inferred: the name)*. |
+| 0x50 | `mComment` | `MtString` | 8 | The designer's comment. |
 
 #### `rStageCustomPartsEx::FilterEx::MyDTI`
 
@@ -160,11 +162,11 @@ A class of 96 bytes (0x60); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x10 | `mLightColor` | `MtVector3` | 16 |  |
-| 0x20 | `mRevColor` | `MtVector3` | 16 |  |
-| 0x30 | `mNightColor` | `MtVector3` | 16 |  |
-| 0x40 | `mNightRevColor` | `MtVector3` | 16 |  |
-| 0x50 | `mComment` | `MtString` | 8 |  |
+| 0x10 | `mLightColor` | `MtVector3` | 16 | The light's colour by day. |
+| 0x20 | `mRevColor` | `MtVector3` | 16 | The hemisphere's opposite (ground) colour by day *(inferred: `Rev`)*. |
+| 0x30 | `mNightColor` | `MtVector3` | 16 | The colour by night. |
+| 0x40 | `mNightRevColor` | `MtVector3` | 16 | The opposite colour by night. |
+| 0x50 | `mComment` | `MtString` | 8 | The designer's comment. |
 
 #### `rStageCustomPartsEx::HemiSphLight::MyDTI`
 
@@ -178,9 +180,9 @@ A class of 64 bytes (0x40); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x10 | `mLightColor` | `MtVector3` | 16 |  |
-| 0x20 | `mNightColor` | `MtVector3` | 16 |  |
-| 0x30 | `mComment` | `MtString` | 8 |  |
+| 0x10 | `mLightColor` | `MtVector3` | 16 | The light's colour by day. |
+| 0x20 | `mNightColor` | `MtVector3` | 16 | The colour by night. |
+| 0x30 | `mComment` | `MtString` | 8 | The designer's comment. |
 
 #### `rStageCustomPartsEx::InfiLight::MyDTI`
 
@@ -194,8 +196,8 @@ A class of 872 bytes (0x368); bases [`rStageCustomParts::Info`](rStageCustomPart
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x340 | `mAddVersion` | `u32` |  |  |
-| 0x348 | `mAreaParamList` | `MtTypedArray<rStageCustomPartsEx::AreaParam>` | 32 |  |
+| 0x340 | `mAddVersion` | `u32` |  | The version of the extension's fields *(inferred: the name)*. |
+| 0x348 | `mAreaParamList` | `MtTypedArray<rStageCustomPartsEx::AreaParam>` | 32 | The part's areas. |
 
 #### `rStageCustomPartsEx::InfoEx::MyDTI`
 
@@ -215,10 +217,10 @@ A class of 32 bytes (0x20); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mColorFogNo` | `s32` |  |  |
-| 0xc | `mHemiSphLightNo` | `s32` |  |  |
-| 0x10 | `mInfiLightNo` | `s32` |  |  |
-| 0x18 | `mComment` | `MtString` | 8 |  |
+| 0x8 | `mColorFogNo` | `s32` |  | The colour fog, an index into `mpArrayColorFog`. |
+| 0xc | `mHemiSphLightNo` | `s32` |  | The hemisphere light, an index into `mpArrayHemiSphLight`. |
+| 0x10 | `mInfiLightNo` | `s32` |  | The infinite light, an index into `mpArrayInfiLight`. |
+| 0x18 | `mComment` | `MtString` | 8 | The designer's comment. |
 
 #### `rStageCustomPartsEx::Pattern::MyDTI`
 

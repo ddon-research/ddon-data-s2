@@ -15,14 +15,14 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mpModel` | `res_ptr<rModel>` | 8 |  |
-| 0x10 | `mColorType` | `u32` |  |  |
-| 0x14 | `mSunColorScale` | `f32` |  |  |
-| 0x18 | `mSaturationScale` | `f32` |  |  |
-| 0x1c | `mIntensityScale` | `f32` |  |  |
-| 0x20 | `mFogMulRate` | `f32` |  |  |
-| 0x24 | `mFogAddRate` | `f32` |  |  |
-| 0x28 | `mViewType` | `u32` |  |  |
+| 0x8 | `mpModel` | `res_ptr<rModel>` | 8 | The cloud model. |
+| 0x10 | `mColorType` | `u32` |  | How it is coloured *(inferred: the name)*. |
+| 0x14 | `mSunColorScale` | `f32` |  | A scale on the sun's colour on it. |
+| 0x18 | `mSaturationScale` | `f32` |  | A scale on its saturation. |
+| 0x1c | `mIntensityScale` | `f32` |  | A scale on its intensity. |
+| 0x20 | `mFogMulRate` | `f32` |  | How much fog multiplies it. |
+| 0x24 | `mFogAddRate` | `f32` |  | How much fog adds to it. |
+| 0x28 | `mViewType` | `u32` |  | How it is drawn relative to the camera *(inferred: the name)*. |
 
 ## Where the code reads it
 

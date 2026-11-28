@@ -15,22 +15,22 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mpOwner` | `cZoneLayout*` |  |  |
-| 0x10 | `mPriority` | `s32` |  |  |
-| 0x18 | `mpShapeInfo` | `nZone::ShapeInfoBase*` |  |  |
-| 0x20 | `mContentsPoolID` | `s32` |  |  |
-| 0x24 | `mContentsPoolGroupID` | `s32` |  |  |
-| 0x28 | `mIsEnable` | `bool` |  |  |
-| 0x29 | `mIsDynamic` | `bool` |  |  |
-| 0x2a | `mFlgShallowCopyShape` | `bool` |  |  |
-| 0x2c | `mIndex` | `u32` |  |  |
-| 0x30 | `mLayoutGroupIndex` | `u32` |  |  |
-| 0x34 | `mIndexOfLayoutGroup` | `u32` |  |  |
-| 0x38 | `mpExtendObj` | `MtObject*` |  |  |
-| 0x40 | `mUniqueID` | `u32` |  |  |
-| 0x44 | `mGroupID` | `s32` |  |  |
-| 0x48 | `mpDynamicBVHNode` | `cDynamicBVHCollision::Node*` |  |  |
-| 0x50 | `mpContentsPool` | `nZone::cContentsPool*` |  |  |
+| 0x8 | `mpOwner` | `cZoneLayout*` |  | The zone layout that holds it at run time. |
+| 0x10 | `mPriority` | `s32` |  | Which element wins where two overlap *(inferred: the name)*. |
+| 0x18 | `mpShapeInfo` | `nZone::ShapeInfoBase*` |  | The element's shape, of the kind its `cLayoutInfo::mShapeType` names. |
+| 0x20 | `mContentsPoolID` | `s32` |  | The contents list it carries, an index into the zone's `cContentsPool`. |
+| 0x24 | `mContentsPoolGroupID` | `s32` |  | The group of those contents *(inferred: the name)*. |
+| 0x28 | `mIsEnable` | `bool` |  | The element is on. |
+| 0x29 | `mIsDynamic` | `bool` |  | The element moves, so it sits in a dynamic BVH *(inferred: `mpDynamicBVHNode`)*. |
+| 0x2a | `mFlgShallowCopyShape` | `bool` |  | The shape is shared with the resource, not copied *(inferred: the name)*. |
+| 0x2c | `mIndex` | `u32` |  | Its index in the zone. |
+| 0x30 | `mLayoutGroupIndex` | `u32` |  | The group it belongs to *(inferred: the name)*. |
+| 0x34 | `mIndexOfLayoutGroup` | `u32` |  | Its index within that group *(inferred: the name)*. |
+| 0x38 | `mpExtendObj` | `MtObject*` |  | An object a user attaches *(inferred: the name)*. |
+| 0x40 | `mUniqueID` | `u32` |  | Its unique id, from the zone's `mpUniqueIDTable` *(inferred: the names)*. |
+| 0x44 | `mGroupID` | `s32` |  | Its group's id. |
+| 0x48 | `mpDynamicBVHNode` | `cDynamicBVHCollision::Node*` |  | Its node in the dynamic BVH, when dynamic. |
+| 0x50 | `mpContentsPool` | `nZone::cContentsPool*` |  | The contents pool it reads from. |
 
 ## Where the code reads it
 

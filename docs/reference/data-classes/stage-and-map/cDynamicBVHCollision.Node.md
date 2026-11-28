@@ -15,12 +15,12 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mpParent` | `cDynamicBVHCollision::Node*` |  |  |
-| 0x10 | `(anonymous)` | `cDynamicBVHCollision::Node::anonymous_type` |  |  |
-| 0x10 | `(anonymous)` | `anonymous_type` |  |  |
-| 0x10 | `mpChild` | `cDynamicBVHCollision::Node* [2]` |  |  |
-| 0x10 | `mpLeaf` | `MtObject*` |  |  |
-| 0x20 | `mAABB` | `MtAABB` | 32 |  |
+| 0x8 | `mpParent` | `cDynamicBVHCollision::Node*` |  | The parent node. |
+| 0x10 | `(anonymous)` | `cDynamicBVHCollision::Node::anonymous_type` |  | A union: two children for an inner node, a leaf object for a leaf. |
+| 0x10 | `(anonymous)` | `anonymous_type` |  | A union: two children for an inner node, a leaf object for a leaf. |
+| 0x10 | `mpChild` | `cDynamicBVHCollision::Node* [2]` |  | The two children of an inner node. |
+| 0x10 | `mpLeaf` | `MtObject*` |  | The object of a leaf, a layout element. |
+| 0x20 | `mAABB` | `MtAABB` | 32 | The box around the node's subtree. |
 
 ## Where the code reads it
 

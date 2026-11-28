@@ -15,9 +15,9 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mEnablePerformanceManage` | `bool` |  |  |
-| 0xc | `mPerformanceIndicator` | `f32` |  |  |
-| 0x10 | `mOverloadManageType` | `u32` |  |  |
+| 0x8 | `mEnablePerformanceManage` | `bool` |  | The level's time is budgeted *(inferred: the name)*. |
+| 0xc | `mPerformanceIndicator` | `f32` |  | The level's load indicator *(inferred: the name)*. |
+| 0x10 | `mOverloadManageType` | `u32` |  | What the level does when over budget *(inferred: the name)*. |
 
 ## Where the code reads it
 

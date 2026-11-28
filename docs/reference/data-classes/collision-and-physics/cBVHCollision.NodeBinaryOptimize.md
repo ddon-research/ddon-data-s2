@@ -15,8 +15,8 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `ChildAABB` | `MtAABB[2]` | 64 |  |
-| 0x40 | `NodeCommon` | `cBVHCollision::NodeBinaryCommon` | 6 |  |
+| 0x0 | `ChildAABB` | `MtAABB[2]` | 64 | The two children's boxes, so a test reads one node for both. |
+| 0x40 | `NodeCommon` | `cBVHCollision::NodeBinaryCommon` | 6 | The child indices and status. |
 
 ## Where the code reads it
 

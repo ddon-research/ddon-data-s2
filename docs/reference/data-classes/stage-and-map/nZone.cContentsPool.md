@@ -15,8 +15,8 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mContentsListArray` | `MtTypedArray<nZone::cContentsPool::cContentsList>` | 32 |  |
-| 0x28 | `mFlgNativeData` | `bool` |  |  |
+| 0x8 | `mContentsListArray` | `MtTypedArray<nZone::cContentsPool::cContentsList>` | 32 | The contents lists: per list, the objects (sound, light or effect settings) the elements of one id carry *(inferred: the names and the zone users)*. |
+| 0x28 | `mFlgNativeData` | `bool` |  | The lists live in the resource's buffer. |
 
 ## Where the code reads it
 

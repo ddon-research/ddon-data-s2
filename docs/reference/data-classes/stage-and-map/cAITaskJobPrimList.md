@@ -15,8 +15,8 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mpList` | `cAITaskJobPrim*` |  |  |
-| 0x10 | `mpListBottom` | `cAITaskJobPrim*` |  |  |
+| 0x8 | `mpList` | `cAITaskJobPrim*` |  | The first job. |
+| 0x10 | `mpListBottom` | `cAITaskJobPrim*` |  | The last job. |
 
 ## Where the code reads it
 

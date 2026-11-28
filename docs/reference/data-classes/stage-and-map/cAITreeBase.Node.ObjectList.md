@@ -15,8 +15,8 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `mParam` | `u32` |  |  |
-| 0x8 | `mpObj` | `MtObject*` |  |  |
+| 0x0 | `mParam` | `u32` |  | A value kept with the object *(inferred: a navigation node's index)*. |
+| 0x8 | `mpObj` | `MtObject*` |  | The object. |
 
 ## Where the code reads it
 

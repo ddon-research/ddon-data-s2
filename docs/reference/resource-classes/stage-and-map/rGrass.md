@@ -42,6 +42,8 @@ A stage's grass: a vertex buffer of grass blades split into clusters with boundi
 
 ## Data model
 
+Grass holds a stage's grass: up to eight grass kinds (textures, colours, size and how blades bend in the wind) and clusters of compressed blade vertices, sorted into a tree of boxes so the renderer can skip clusters out of sight. Blades are drawn as quads or as bending chains (`GRASSTYPE`). [rStageInfo](rStageInfo.md) sets how far grass is drawn.
+
 <!-- data-model:generated begin -->
 The classes `rGrass` holds its data in, from the DWARF layout records: 13 types with 88 fields, 8 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -55,31 +57,31 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cDraw`](../../data-classes/stage-and-map/cDraw.md) |  | `MtObject` | 37 |
-| `rGrass::MyDTI` |  | `MtDTI` | 0 |
-| `rGrass::cChainGrass` |  | `MtObject` | 3 |
-| `rGrass::cChainGrass::MyDTI` |  | `MtDTI` | 0 |
-| `rGrass::cCluster` |  | `MtObject` | 9 |
-| `rGrass::cCluster::MyDTI` |  | `MtDTI` | 0 |
-| `rGrass::cSetting` |  | `MtObject` | 23 |
-| `rGrass::cSetting::MyDTI` |  | `MtDTI` | 0 |
+| [`cDraw`](../../data-classes/stage-and-map/cDraw.md) | The renderer the grass draws through; not file data. | `MtObject` | 37 |
+| `rGrass::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
+| `rGrass::cChainGrass` | A bend of the chain grass: power, angle and direction. | `MtObject` | 3 |
+| `rGrass::cChainGrass::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
+| `rGrass::cCluster` | A patch of grass blades: its vertices, its distance band and the wind on it. | `MtObject` | 9 |
+| `rGrass::cCluster::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
+| `rGrass::cSetting` | One grass kind's look: textures, colours, size and how it bends. | `MtObject` | 23 |
+| `rGrass::cSetting::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
 
 ### Fields of `rGrass`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mHeader` | `rGrass::HEADER` | 8 |  |
-| 0x78 | `mCluster` | `cTree<rGrass::cCluster>` | 56 |  |
-| 0xb0 | `mParams` | `MtArray` | 32 |  |
-| 0xd0 | `mClusters` | `MtArray` | 32 |  |
-| 0xf0 | `mpNativeClusters` | `rGrass::cCluster*` |  |  |
-| 0xf8 | `mUseComp` | `bool` |  |  |
-| 0xfc | `mVertexCount` | `u32` |  |  |
-| 0x100 | `mVertexStride` | `u32` |  |  |
-| 0x104 | `mGrassType` | `u32` |  |  |
-| 0x108 | `mMaxLength` | `f32` |  |  |
-| 0x110 | `mpVertexBuffer` | `nDraw::VertexBuffer*` |  |  |
-| 0x120 | `mSettingList` | `rGrass::cSetting[8]` | 10496 |  |
+| 0x70 | `mHeader` | `rGrass::HEADER` | 8 | The header: magic, version, padding. |
+| 0x78 | `mCluster` | `cTree<rGrass::cCluster>` | 56 | A tree over the clusters' boxes, for culling *(inferred: the types)*. |
+| 0xb0 | `mParams` | `MtArray` | 32 | The tree's node parameters. |
+| 0xd0 | `mClusters` | `MtArray` | 32 | The clusters. |
+| 0xf0 | `mpNativeClusters` | `rGrass::cCluster*` |  | The clusters as read from the file. |
+| 0xf8 | `mUseComp` | `bool` |  | The vertices are compressed (dequantised by the cluster's scale and offset) *(inferred: the names)*. |
+| 0xfc | `mVertexCount` | `u32` |  | `rGrass`: all vertices; a cluster: its own. |
+| 0x100 | `mVertexStride` | `u32` |  | The bytes per vertex. |
+| 0x104 | `mGrassType` | `u32` |  | A `GRASSTYPE`: quads or chains. |
+| 0x108 | `mMaxLength` | `f32` |  | The longest blade *(inferred: the name)*. |
+| 0x110 | `mpVertexBuffer` | `nDraw::VertexBuffer*` |  | The vertex buffer for drawing. |
+| 0x120 | `mSettingList` | `rGrass::cSetting[8]` | 10496 | Up to eight grass kinds. |
 
 ### Nested types
 
@@ -89,9 +91,9 @@ A struct of 8 bytes (0x8); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `magic` | `u32` |  |  |
-| 0x4 | `version` | `u16` |  |  |
-| 0x6 | `dummy` | `u16` |  |  |
+| 0x0 | `magic` | `u32` |  | The file's magic. |
+| 0x4 | `version` | `u16` |  | The format version. |
+| 0x6 | `dummy` | `u16` |  | Padding. |
 
 #### `rGrass::MyDTI`
 
@@ -105,9 +107,9 @@ A class of 32 bytes (0x20); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mPower` | `f32` |  |  |
-| 0xc | `mTheta` | `f32` |  |  |
-| 0x10 | `mDirection` | `MtVector3` | 16 |  |
+| 0x8 | `mPower` | `f32` |  | How strongly it bends. |
+| 0xc | `mTheta` | `f32` |  | The bend's angle. |
+| 0x10 | `mDirection` | `MtVector3` | 16 | The bend's direction. |
 
 #### `rGrass::cChainGrass::MyDTI`
 
@@ -121,15 +123,15 @@ A class of 336 bytes (0x150); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mIndexCount` | `u32` |  |  |
-| 0xc | `mVertexCount` | `u32` |  |  |
-| 0x10 | `mDistance` | `f32` |  |  |
-| 0x20 | `mDequantizationCoordScale` | `MtVector4` | 16 |  |
-| 0x30 | `mDequantizationCoordOffset` | `MtVector4` | 16 |  |
-| 0x40 | `mWindDirection` | `MtVector4[2][8]` | 256 |  |
-| 0x140 | `mGlobalRing` | `u8` |  |  |
-| 0x144 | `mVertexBase` | `s32` |  |  |
-| 0x148 | `mVertexStride` | `u32` |  |  |
+| 0x8 | `mIndexCount` | `u32` |  | The cluster's indices. |
+| 0xc | `mVertexCount` | `u32` |  | `rGrass`: all vertices; a cluster: its own. |
+| 0x10 | `mDistance` | `f32` |  | The distance band it belongs to *(inferred: the name)*. |
+| 0x20 | `mDequantizationCoordScale` | `MtVector4` | 16 | The scale that turns its compressed coordinates back into positions. |
+| 0x30 | `mDequantizationCoordOffset` | `MtVector4` | 16 | The offset of that conversion. |
+| 0x40 | `mWindDirection` | `MtVector4[2][8]` | 256 | The wind directions, two by eight *(inferred: per kind)*. |
+| 0x140 | `mGlobalRing` | `u8` |  | The ring of the global grid it sits in *(inferred: the name)*. |
+| 0x144 | `mVertexBase` | `s32` |  | Its first vertex in the buffer. |
+| 0x148 | `mVertexStride` | `u32` |  | The bytes per vertex. |
 
 #### `rGrass::cCluster::MyDTI`
 
@@ -143,29 +145,29 @@ A class of 1312 bytes (0x520); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mRatio` | `f32` |  |  |
-| 0xc | `mCurveBeginValue` | `f32` |  |  |
-| 0x10 | `mCurveEndValue` | `f32` |  |  |
-| 0x20 | `mChainGrassParams` | `rGrass::cChainGrass[2]` | 64 |  |
-| 0x60 | `mGlobalWindParam` | `MtVector4` | 16 |  |
-| 0x70 | `mColorOffset` | `MtVector4` | 16 |  |
-| 0x80 | `mColorScale` | `MtVector4` | 16 |  |
-| 0x90 | `mChain` | `rGrass::cSetting::CBGrassChain` | 1024 |  |
-| 0x490 | `mChainGrass` | `MtVector4*` |  |  |
-| 0x498 | `mChainGrassNormal` | `MtVector3*` |  |  |
-| 0x4a0 | `mChainGrassTangent` | `MtVector3*` |  |  |
-| 0x4a8 | `mWeightCurve` | `MtHermiteCurve` | 64 |  |
-| 0x4e8 | `mpAlbedoMap` | `rTexture*` |  |  |
-| 0x4f0 | `mpMaskMap` | `rTexture*` |  |  |
-| 0x4f8 | `mpNormalMap` | `rTexture*` |  |  |
-| 0x500 | `mSpecularPower` | `f32` |  |  |
-| 0x504 | `mTranslucent` | `f32` |  |  |
-| 0x508 | `mScale` | `f32` |  |  |
-| 0x50c | `mAspect` | `f32` |  |  |
-| 0x510 | `mBegin` | `f32` |  |  |
-| 0x514 | `mWidth` | `f32` |  |  |
-| 0x518 | `mColorOne` | `MtColor` | 4 |  |
-| 0x51c | `mColorTwo` | `MtColor` | 4 |  |
+| 0x8 | `mRatio` | `f32` |  | How much of this kind is drawn *(inferred: the name)*. |
+| 0xc | `mCurveBeginValue` | `f32` |  | The weight curve's start value. |
+| 0x10 | `mCurveEndValue` | `f32` |  | Its end value. |
+| 0x20 | `mChainGrassParams` | `rGrass::cChainGrass[2]` | 64 | Two bends of the chain grass. |
+| 0x60 | `mGlobalWindParam` | `MtVector4` | 16 | The wind parameters. |
+| 0x70 | `mColorOffset` | `MtVector4` | 16 | A colour offset. |
+| 0x80 | `mColorScale` | `MtVector4` | 16 | A colour scale. |
+| 0x90 | `mChain` | `rGrass::cSetting::CBGrassChain` | 1024 | The chain's shader constants: 16 points with normals, tangents and texture coordinates. |
+| 0x490 | `mChainGrass` | `MtVector4*` |  | The chain's points. |
+| 0x498 | `mChainGrassNormal` | `MtVector3*` |  | The chain's normals. |
+| 0x4a0 | `mChainGrassTangent` | `MtVector3*` |  | The chain's tangents. |
+| 0x4a8 | `mWeightCurve` | `MtHermiteCurve` | 64 | How the bend's weight runs along the blade. |
+| 0x4e8 | `mpAlbedoMap` | `rTexture*` |  | The blade's colour texture. |
+| 0x4f0 | `mpMaskMap` | `rTexture*` |  | Its mask texture. |
+| 0x4f8 | `mpNormalMap` | `rTexture*` |  | Its normal map. |
+| 0x500 | `mSpecularPower` | `f32` |  | Its specular power. |
+| 0x504 | `mTranslucent` | `f32` |  | How much light passes through it. |
+| 0x508 | `mScale` | `f32` |  | Its size. |
+| 0x50c | `mAspect` | `f32` |  | Its width to height. |
+| 0x510 | `mBegin` | `f32` |  | Where the blade starts *(inferred: the name)*. |
+| 0x514 | `mWidth` | `f32` |  | Its width. |
+| 0x518 | `mColorOne` | `MtColor` | 4 | The first colour. |
+| 0x51c | `mColorTwo` | `MtColor` | 4 | The second colour. |
 
 #### `rGrass::cSetting::CBGrassChain`
 
@@ -173,10 +175,10 @@ A struct of 1024 bytes (0x400); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `chain` | `MtVector4[16]` | 256 |  |
-| 0x100 | `normal` | `MtVector3[16]` | 256 |  |
-| 0x200 | `tangent` | `MtVector3[16]` | 256 |  |
-| 0x300 | `uv` | `MtVector4[16]` | 256 |  |
+| 0x0 | `chain` | `MtVector4[16]` | 256 | The 16 chain points. |
+| 0x100 | `normal` | `MtVector3[16]` | 256 | Their normals. |
+| 0x200 | `tangent` | `MtVector3[16]` | 256 | Their tangents. |
+| 0x300 | `uv` | `MtVector4[16]` | 256 | Their texture coordinates. |
 
 #### `rGrass::cSetting::MyDTI`
 
@@ -199,9 +201,9 @@ No data members.
 
 | Enumerator | Value | Meaning |
 | --- | --- | --- |
-| `GT_QUAD` | 0 |  |
-| `GT_CHAIN` | 1 |  |
-| `GT_MAX` | 2 |  |
+| `GT_QUAD` | 0 | Blades drawn as quads. |
+| `GT_CHAIN` | 1 | Blades drawn as bending chains. |
+| `GT_MAX` | 2 | The count of kinds. |
 
 ### Other resources it names
 

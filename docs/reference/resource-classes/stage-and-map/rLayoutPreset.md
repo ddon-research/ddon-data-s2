@@ -48,6 +48,8 @@ An [rTbl2](../../formats/rtbl2.md) table with the default `loadCore`: the versio
 
 ## Data model
 
+The layout preset table lists 386 presets, each a keyword with a control type (always 32) and an id. The names show this much; what uses a preset is not traced here.
+
 <!-- data-model:generated begin -->
 The classes `rLayoutPreset` holds its data in, from the DWARF layout records: 2 types with 3 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -61,8 +63,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cLayoutPreset`](../../data-classes/stage-and-map/cLayoutPreset.md) |  | `MtObject` | 3 |
-| `rLayoutPreset::MyDTI` |  | `MtDTI` | 0 |
+| [`cLayoutPreset`](../../data-classes/stage-and-map/cLayoutPreset.md) | A preset: a keyword with a control type and an id. | `MtObject` | 3 |
+| `rLayoutPreset::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
 
 ### Fields of `rLayoutPreset`
 

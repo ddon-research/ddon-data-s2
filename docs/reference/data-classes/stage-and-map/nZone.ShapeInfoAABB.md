@@ -15,10 +15,10 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x10 | `mAABB` | `MtAABB` | 32 |  |
-| 0x30 | `mDecayY` | `f32` |  |  |
-| 0x34 | `mDecayZ` | `f32` |  |  |
-| 0x38 | `mIsEnableExtendedDecay` | `bool` |  |  |
+| 0x10 | `mAABB` | `MtAABB` | 32 | The box, minimum and maximum corners in world units. |
+| 0x30 | `mDecayY` | `f32` |  | The fade distance along Y, with `mIsEnableExtendedDecay` *(inferred: the name)*. |
+| 0x34 | `mDecayZ` | `f32` |  | The fade distance along Z, with `mIsEnableExtendedDecay` *(inferred: the name)*. |
+| 0x38 | `mIsEnableExtendedDecay` | `bool` |  | Use a fade distance per axis instead of the one `mDecay` *(inferred: the name)*. |
 
 ## Where the code reads it
 

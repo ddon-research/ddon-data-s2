@@ -41,6 +41,8 @@ The parameters of a physically based sky: sun colour and scattering, atmosphere 
 
 ## Data model
 
+The sky resource is a physical model of the sky: the sun, the moon and the stars, with the atmosphere's Rayleigh and Mie scattering, the world's tilt and latitude and the moon's phase. The names show this much; no file of it is decoded here. [rWeatherStageInfo](rWeatherStageInfo.md) names it, and [Weather](../../../explanation/features/weather.md) describes the feature.
+
 <!-- data-model:generated begin -->
 The classes `rSky` holds its data in, from the DWARF layout records: 1 type with 0 fields, 1 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -54,44 +56,44 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rSky::MyDTI` |  | `MtDTI` | 0 |
+| `rSky::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
 
 ### Fields of `rSky`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mSunColor` | `MtVector3` | 16 |  |
-| 0x80 | `mStarryAmbientColor` | `MtVector3` | 16 |  |
-| 0x90 | `mRamda` | `MtVector3` | 16 |  |
-| 0xa0 | `mRayleighScatteringBase` | `f32` |  |  |
-| 0xa4 | `mObliquity` | `f32` |  |  |
-| 0xa8 | `mSpinDirection` | `u32` |  |  |
-| 0xac | `mEclipticLongitude` | `u32` |  |  |
-| 0xb0 | `mLatitude` | `f32` |  |  |
-| 0xb4 | `mSunMultiplier` | `f32` |  |  |
-| 0xb8 | `mEarthRadius` | `f32` |  |  |
-| 0xbc | `mAtmosphereHeight` | `f32` |  |  |
-| 0xc0 | `mAtmosphereAverageDensityHeight` | `f32` |  |  |
-| 0xc4 | `mAerosolHeight` | `f32` |  |  |
-| 0xc8 | `mAerosolAverageDensityHeight` | `f32` |  |  |
-| 0xcc | `mSecondaryScattering` | `f32` |  |  |
-| 0xd0 | `mpSunTexture` | `rTexture*` |  |  |
-| 0xd8 | `mSunBodySize` | `f32` |  |  |
-| 0xdc | `mSunRadius` | `f32` |  |  |
-| 0xe0 | `mSunDistance` | `f32` |  |  |
-| 0xf0 | `mStarrySkyColor` | `MtVector3[4]` | 64 |  |
-| 0x130 | `mStarrySkyColorT1` | `f32` |  |  |
-| 0x134 | `mStarrySkyColorT2` | `f32` |  |  |
-| 0x138 | `mMoonAge` | `f32` |  |  |
-| 0x13c | `mMoonFluctuationAmplitude` | `f32` |  |  |
-| 0x140 | `mMoonFluctuationPhase` | `f32` |  |  |
-| 0x144 | `mMoonBodySize` | `f32` |  |  |
-| 0x148 | `mMoonRadius` | `f32` |  |  |
-| 0x14c | `mMoonDistance` | `f32` |  |  |
-| 0x150 | `mMoonMultiplier` | `f32` |  |  |
-| 0x158 | `mpMoonTexture` | `rTexture*` |  |  |
-| 0x160 | `mMoonColor` | `MtVector3` | 16 |  |
-| 0x170 | `mEarthShine` | `f32` |  |  |
+| 0x70 | `mSunColor` | `MtVector3` | 16 | The sun's colour. |
+| 0x80 | `mStarryAmbientColor` | `MtVector3` | 16 | The ambient colour under the stars. |
+| 0x90 | `mRamda` | `MtVector3` | 16 | The wavelengths of red, green and blue for the scattering (the source's spelling of lambda). |
+| 0xa0 | `mRayleighScatteringBase` | `f32` |  | The base of the Rayleigh scattering, the sky's blue. |
+| 0xa4 | `mObliquity` | `f32` |  | The tilt of the world's axis, for the sun's path. |
+| 0xa8 | `mSpinDirection` | `u32` |  | Which way the sky turns *(inferred: the name)*. |
+| 0xac | `mEclipticLongitude` | `u32` |  | The sun's ecliptic longitude *(inferred: the season, from the name)*. |
+| 0xb0 | `mLatitude` | `f32` |  | The latitude the sky is seen from. |
+| 0xb4 | `mSunMultiplier` | `f32` |  | A factor on the sun's light. |
+| 0xb8 | `mEarthRadius` | `f32` |  | The planet's radius, for the atmosphere model. |
+| 0xbc | `mAtmosphereHeight` | `f32` |  | The atmosphere's height. |
+| 0xc0 | `mAtmosphereAverageDensityHeight` | `f32` |  | The height of the air's average density (the scale height). |
+| 0xc4 | `mAerosolHeight` | `f32` |  | The height of the aerosol layer. |
+| 0xc8 | `mAerosolAverageDensityHeight` | `f32` |  | The aerosols' scale height. |
+| 0xcc | `mSecondaryScattering` | `f32` |  | The share of scattering after the first bounce. |
+| 0xd0 | `mpSunTexture` | `rTexture*` |  | The sun's texture. |
+| 0xd8 | `mSunBodySize` | `f32` |  | The sun's drawn size. |
+| 0xdc | `mSunRadius` | `f32` |  | The sun's radius. |
+| 0xe0 | `mSunDistance` | `f32` |  | The sun's distance. |
+| 0xf0 | `mStarrySkyColor` | `MtVector3[4]` | 64 | Four colours of the starry sky. |
+| 0x130 | `mStarrySkyColorT1` | `f32` |  | The first blend point between them *(inferred: the name)*. |
+| 0x134 | `mStarrySkyColorT2` | `f32` |  | The second blend point *(inferred: the name)*. |
+| 0x138 | `mMoonAge` | `f32` |  | The moon's age, its phase. |
+| 0x13c | `mMoonFluctuationAmplitude` | `f32` |  | How far the moon's path wanders *(inferred: the name)*. |
+| 0x140 | `mMoonFluctuationPhase` | `f32` |  | The phase of that wandering *(inferred: the name)*. |
+| 0x144 | `mMoonBodySize` | `f32` |  | The moon's drawn size. |
+| 0x148 | `mMoonRadius` | `f32` |  | The moon's radius. |
+| 0x14c | `mMoonDistance` | `f32` |  | The moon's distance. |
+| 0x150 | `mMoonMultiplier` | `f32` |  | A factor on the moon's light. |
+| 0x158 | `mpMoonTexture` | `rTexture*` |  | The moon's texture. |
+| 0x160 | `mMoonColor` | `MtVector3` | 16 | The moon's colour. |
+| 0x170 | `mEarthShine` | `f32` |  | Earthshine, the light on the moon's dark part. |
 
 ### Nested types
 

@@ -52,6 +52,8 @@ The list of the world's areas, each with an id and a position on the world map *
 
 ## Data model
 
+Area info places each area on the area map: an area id and a position on the screen. The names show this much; the evidence stops there.
+
 <!-- data-model:generated begin -->
 The classes `rAreaInfo` holds its data in, from the DWARF layout records: 3 types with 3 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -65,15 +67,15 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rAreaInfo::MyDTI` |  | `MtDTI` | 0 |
-| `rAreaInfo::cAreaInfo` |  | `MtObject` | 3 |
-| `rAreaInfo::cAreaInfo::MyDTI` |  | `MtDTI` | 0 |
+| `rAreaInfo::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
+| `rAreaInfo::cAreaInfo` | An area and its place on the area map. | `MtObject` | 3 |
+| `rAreaInfo::cAreaInfo::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
 
 ### Fields of `rAreaInfo`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mAreaInfo` | `MtTypedArray<rAreaInfo::cAreaInfo>` | 32 |  |
+| 0x70 | `mAreaInfo` | `MtTypedArray<rAreaInfo::cAreaInfo>` | 32 | The areas. |
 
 ### Nested types
 
@@ -89,9 +91,9 @@ A class of 24 bytes (0x18); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mAreaId` | `u32` |  |  |
-| 0xc | `mPosX` | `s32` |  |  |
-| 0x10 | `mPosY` | `s32` |  |  |
+| 0x8 | `mAreaId` | `u32` |  | The area, an `rLandInfo` area id *(inferred: the name)*. |
+| 0xc | `mPosX` | `s32` |  | Its X on the map screen *(inferred: the name)*. |
+| 0x10 | `mPosY` | `s32` |  | Its Y on the map screen *(inferred: the name)*. |
 
 #### `rAreaInfo::cAreaInfo::MyDTI`
 

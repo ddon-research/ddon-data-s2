@@ -14,9 +14,9 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mbEnable` | `bool` |  |  |
-| 0xc | `mType` | `nZone::ShapeInfoBase::SHAPE_TYPE` |  |  |
-| 0x10 | `mpZShape` | `nZone::ShapeInfoBase*` |  |  |
+| 0x8 | `mbEnable` | `bool` |  | The shape is on. |
+| 0xc | `mType` | `nZone::ShapeInfoBase::SHAPE_TYPE` |  | Its `nZone::ShapeInfoBase::SHAPE_TYPE`. |
+| 0x10 | `mpZShape` | `nZone::ShapeInfoBase*` |  | The shape. |
 
 ## Where the code reads it
 

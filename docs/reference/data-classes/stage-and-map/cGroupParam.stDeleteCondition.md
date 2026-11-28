@@ -15,11 +15,11 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `(anonymous)` | `cGroupParam::stDeleteCondition::anonymous_type` |  |  |
-| 0x0 | `(anonymous)` | `anonymous_type` |  |  |
-| 0x0 | `mLotFlag` | `u32` |  |  |
-| 0x0 | `mLayoutFlag` | `u32` |  |  |
-| 0x0 | `mDeleteCondition` | `u32` |  |  |
+| 0x0 | `(anonymous)` | `cGroupParam::stDeleteCondition::anonymous_type` |  | The union of the bit-fields and their word `mDeleteCondition`. |
+| 0x0 | `(anonymous)` | `anonymous_type` |  | The union of the bit-fields and their word `mDeleteCondition`. |
+| 0x0 | `mLotFlag` | `u32` |  | Bit 0: the group is removed when its lot flag changes *(the bit from the load; inferred: the name)*. |
+| 0x0 | `mLayoutFlag` | `u32` |  | Bit 1: removed by the layout flag *(the bit from the load; inferred: the name)*. |
+| 0x0 | `mDeleteCondition` | `u32` |  | The whole word. |
 
 ## Where the code reads it
 

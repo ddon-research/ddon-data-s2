@@ -15,24 +15,24 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `pShapeBoxArray` | `nZone::ShapeInfoArea*` |  |  |
-| 0x8 | `ShapeBoxUseNum` | `u32` |  |  |
-| 0xc | `ShapeBoxMaxNum` | `u32` |  |  |
-| 0x10 | `pShapeSphereArray` | `nZone::ShapeInfoSphere*` |  |  |
-| 0x18 | `ShapeSphereUseNum` | `u32` |  |  |
-| 0x1c | `ShapeSphereMaxNum` | `u32` |  |  |
-| 0x20 | `pShapeCylinderArray` | `nZone::ShapeInfoCylinder*` |  |  |
-| 0x28 | `ShapeCylinderUseNum` | `u32` |  |  |
-| 0x2c | `ShapeCylinderMaxNum` | `u32` |  |  |
-| 0x30 | `pShapeConeArray` | `nZone::ShapeInfoCone*` |  |  |
-| 0x38 | `ShapeConeUseNum` | `u32` |  |  |
-| 0x3c | `ShapeConeMaxNum` | `u32` |  |  |
-| 0x40 | `pShapeAABBArray` | `nZone::ShapeInfoAABB*` |  |  |
-| 0x48 | `ShapeAABBUseNum` | `u32` |  |  |
-| 0x4c | `ShapeAABBMaxNum` | `u32` |  |  |
-| 0x50 | `pShapeOBBArray` | `nZone::ShapeInfoOBB*` |  |  |
-| 0x58 | `ShapeOBBUseNum` | `u32` |  |  |
-| 0x5c | `ShapeOBBMaxNum` | `u32` |  |  |
+| 0x0 | `pShapeBoxArray` | `nZone::ShapeInfoArea*` |  | Not in the file: the part of `rLayoutGroupParamList`'s one buffer that holds the `ShapeInfoArea` (box) shapes, sized from the file's `NeedAllocCountInfo`. |
+| 0x8 | `ShapeBoxUseNum` | `u32` |  | How many of those `AreaHitShape::load` has taken so far. |
+| 0xc | `ShapeBoxMaxNum` | `u32` |  | How many there are: the file's `ShapeInfoAreaTotalNum`. |
+| 0x10 | `pShapeSphereArray` | `nZone::ShapeInfoSphere*` |  | The buffer part for the sphere shapes. |
+| 0x18 | `ShapeSphereUseNum` | `u32` |  | Sphere shapes taken so far. |
+| 0x1c | `ShapeSphereMaxNum` | `u32` |  | Sphere shapes in the buffer: the file's `ShapeInfoSphereTotalNum`. |
+| 0x20 | `pShapeCylinderArray` | `nZone::ShapeInfoCylinder*` |  | The buffer part for the cylinder shapes. |
+| 0x28 | `ShapeCylinderUseNum` | `u32` |  | Cylinder shapes taken so far. |
+| 0x2c | `ShapeCylinderMaxNum` | `u32` |  | Cylinder shapes in the buffer: the file's `ShapeInfoCylinderTotalNum`. |
+| 0x30 | `pShapeConeArray` | `nZone::ShapeInfoCone*` |  | The buffer part for the cone shapes. |
+| 0x38 | `ShapeConeUseNum` | `u32` |  | Cone shapes taken so far. |
+| 0x3c | `ShapeConeMaxNum` | `u32` |  | Cone shapes in the buffer: the file's `ShapeInfoConeTotalNum`. |
+| 0x40 | `pShapeAABBArray` | `nZone::ShapeInfoAABB*` |  | The buffer part for the axis-aligned box shapes. |
+| 0x48 | `ShapeAABBUseNum` | `u32` |  | AABB shapes taken so far. |
+| 0x4c | `ShapeAABBMaxNum` | `u32` |  | AABB shapes in the buffer: the file's `ShapeInfoAABBTotalNum`. |
+| 0x50 | `pShapeOBBArray` | `nZone::ShapeInfoOBB*` |  | The buffer part for the oriented box shapes. |
+| 0x58 | `ShapeOBBUseNum` | `u32` |  | OBB shapes taken so far. |
+| 0x5c | `ShapeOBBMaxNum` | `u32` |  | OBB shapes in the buffer: the file's `ShapeInfoOBBTotalNum`. |
 
 ## Where the code reads it
 

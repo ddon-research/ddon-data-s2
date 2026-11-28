@@ -46,6 +46,8 @@ The places a player can enter a stage: per start position, a position, an angle 
 
 ## Data model
 
+Start positions are where players appear when they enter a stage: each record is a position and a facing, with seven more offsets for the rest of the party. A warp names its destination by a stage and a start position number (`cSetInfoOmWarp::mStartPosNo`, [rWarpLocation](rWarpLocation.md)'s `mPosNo`), and that number indexes this list.
+
 <!-- data-model:generated begin -->
 The classes `rStartPos` holds its data in, from the DWARF layout records: 3 types with 4 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -59,15 +61,15 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rStartPos::Info` |  | `MtObject` | 4 |
-| `rStartPos::Info::MyDTI` |  | `MtDTI` | 0 |
-| `rStartPos::MyDTI` |  | `MtDTI` | 0 |
+| `rStartPos::Info` | One start position with the slots of the party members around it. | `MtObject` | 4 |
+| `rStartPos::Info::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
+| `rStartPos::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
 
 ### Fields of `rStartPos`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mInfoList` | `MtArray` | 32 |  |
+| 0x70 | `mInfoList` | `MtArray` | 32 | The start positions; a warp's or a stage's start position number indexes it *(inferred: `cSetInfoOmWarp::mStartPosNo`)*. |
 
 ### Nested types
 
@@ -77,10 +79,10 @@ A class of 192 bytes (0xc0); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x10 | `mPos` | `MtVector3` | 16 |  |
-| 0x20 | `mAng` | `f32` |  |  |
-| 0x30 | `mOfsPos` | `MtVector3[7]` | 112 |  |
-| 0xa0 | `mOfsAng` | `f32[7]` |  |  |
+| 0x10 | `mPos` | `MtVector3` | 16 | Where the player appears, in world units. |
+| 0x20 | `mAng` | `f32` |  | The player's facing there *(inferred: the name)*. |
+| 0x30 | `mOfsPos` | `MtVector3[7]` | 112 | Seven offsets for the others who arrive with the player *(inferred: a party of eight, from the count)*. |
+| 0xa0 | `mOfsAng` | `f32[7]` |  | Their seven facings *(inferred: the name)*. |
 
 #### `rStartPos::Info::MyDTI`
 

@@ -14,18 +14,18 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x10 | `mWeatherParam` | `cWeatherParam` | 96 |  |
-| 0x70 | `mWeatherID` | `s32` |  |  |
-| 0x74 | `mWeatherSoundVolume` | `f32` |  |  |
-| 0x78 | `mWeatherStarIntensity` | `f32` |  |  |
-| 0x7c | `mLightMainIntensityScale` | `f32` |  |  |
-| 0x80 | `mLightMainSatuationScale` | `f32` |  |  |
-| 0x90 | `mLightSubDayColor` | `MtVector3` | 16 |  |
-| 0xa0 | `mLightHemiDayColor` | `MtVector3` | 16 |  |
-| 0xb0 | `mLightHemiDayRevColor` | `MtVector3` | 16 |  |
-| 0xc0 | `mpFogParam` | `res_ptr<rWeatherFogInfo>` | 8 |  |
-| 0xc8 | `mpSoundReq` | `res_ptr<rSoundRequest>` | 8 |  |
-| 0xd0 | `mClouds` | `MtTypedArray<cWeatherCloudModel>` | 32 |  |
+| 0x10 | `mWeatherParam` | `cWeatherParam` | 96 | The sky and cloud parameters. |
+| 0x70 | `mWeatherID` | `s32` |  | The weather: 1, 2 or 3; a table has one record per weather (182 over 64 files) *(ddon-extractor's names for the weathers are a lead: fair, cloudy, rain)*. |
+| 0x74 | `mWeatherSoundVolume` | `f32` |  | The weather sound's volume: 1 (weather 1), 0.5 or 0 *(the values)*. |
+| 0x78 | `mWeatherStarIntensity` | `f32` |  | The stars' brightness: 30 or 1 *(the values)*. |
+| 0x7c | `mLightMainIntensityScale` | `f32` |  | A scale on the main light: 1.26 to 3.6. |
+| 0x80 | `mLightMainSatuationScale` | `f32` |  | A scale on its saturation (the source's spelling); always 1. |
+| 0x90 | `mLightSubDayColor` | `MtVector3` | 16 | The sub light's colour by day *(inferred: the name)*. |
+| 0xa0 | `mLightHemiDayColor` | `MtVector3` | 16 | The hemisphere light's colour by day *(inferred: the name)*. |
+| 0xb0 | `mLightHemiDayRevColor` | `MtVector3` | 16 | Its opposite colour by day *(inferred: the name)*. |
+| 0xc0 | `mpFogParam` | `res_ptr<rWeatherFogInfo>` | 8 | The weather's fog (`rWeatherFogInfo`). |
+| 0xc8 | `mpSoundReq` | `res_ptr<rSoundRequest>` | 8 | The weather's sound (`rSoundRequest`). |
+| 0xd0 | `mClouds` | `MtTypedArray<cWeatherCloudModel>` | 32 | The cloud models. |
 
 ## Enums
 
@@ -33,7 +33,7 @@
 
 | Enumerator | Value | Meaning |
 | --- | --- | --- |
-| `DATA_VERSION` | 12 |  |
+| `DATA_VERSION` | 12 | The version the load requires, 12. |
 
 ## Where the code reads it
 

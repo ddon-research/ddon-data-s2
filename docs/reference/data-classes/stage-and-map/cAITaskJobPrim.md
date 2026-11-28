@@ -15,11 +15,11 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mType` | `u32` |  |  |
-| 0xc | `mJobId` | `u32` |  |  |
-| 0x10 | `mpOwner` | `cAITask*` |  |  |
-| 0x18 | `mJobFunc` | `cAITaskJobPrim::JOB_FUNC` |  |  |
-| 0x28 | `mpNext` | `cAITaskJobPrim*` |  |  |
+| 0x8 | `mType` | `u32` |  | A `TYPE`: a job or a stop. |
+| 0xc | `mJobId` | `u32` |  | The job's id. |
+| 0x10 | `mpOwner` | `cAITask*` |  | The task it belongs to. |
+| 0x18 | `mJobFunc` | `cAITaskJobPrim::JOB_FUNC` |  | The member function that does the job. |
+| 0x28 | `mpNext` | `cAITaskJobPrim*` |  | The next job in the list. |
 
 ## Enums
 
@@ -27,8 +27,8 @@
 
 | Enumerator | Value | Meaning |
 | --- | --- | --- |
-| `TYPE_JOB` | 0 |  |
-| `TYPE_STOP_JOB` | 1 |  |
+| `TYPE_JOB` | 0 | A job to run. |
+| `TYPE_STOP_JOB` | 1 | A stop: the loop waits here *(inferred: the name)*. |
 
 ## Where the code reads it
 

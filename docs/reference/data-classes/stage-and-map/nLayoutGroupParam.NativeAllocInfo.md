@@ -15,16 +15,16 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `pIdArray` | `cGroupParam::cID*` |  |  |
-| 0x8 | `IdUseNum` | `u32` |  |  |
-| 0xc | `IdMaxNum` | `u32` |  |  |
-| 0x10 | `pLifeAreaArray` | `cGroupParam::cLifeArea*` |  |  |
-| 0x18 | `LifeAreaUseNum` | `u32` |  |  |
-| 0x1c | `LifeAreaMaxNum` | `u32` |  |  |
-| 0x20 | `pAreaHitShapeArray` | `AreaHitShape*` |  |  |
-| 0x28 | `AreaHitShapeUseNum` | `u32` |  |  |
-| 0x2c | `AreaHitShapeMaxNum` | `u32` |  |  |
-| 0x30 | `ShapeAllocInfo` | `AreaHitShape::NativeAllocInfo` | 96 |  |
+| 0x0 | `pIdArray` | `cGroupParam::cID*` |  | Not in the file: the part of the load's one buffer that holds every group's `cGroupParam::cID` records. |
+| 0x8 | `IdUseNum` | `u32` |  | `cID` records taken so far; `cGroupParam::load` fails when a group would pass `IdMaxNum`. |
+| 0xc | `IdMaxNum` | `u32` |  | `cID` records in the buffer: the file's `IdTotalNum`. |
+| 0x10 | `pLifeAreaArray` | `cGroupParam::cLifeArea*` |  | The buffer part for the `cGroupParam::cLifeArea` records. |
+| 0x18 | `LifeAreaUseNum` | `u32` |  | Life areas taken so far. |
+| 0x1c | `LifeAreaMaxNum` | `u32` |  | Life areas in the buffer: the file's `LifeAreaTotalNum`. |
+| 0x20 | `pAreaHitShapeArray` | `AreaHitShape*` |  | The buffer part for every `AreaHitShape`: area-hit, life-area and kill-area shapes alike. |
+| 0x28 | `AreaHitShapeUseNum` | `u32` |  | Shapes taken so far. |
+| 0x2c | `AreaHitShapeMaxNum` | `u32` |  | Shapes in the buffer: the file's `AreaHitShapeTotalNum`. |
+| 0x30 | `ShapeAllocInfo` | `AreaHitShape::NativeAllocInfo` | 96 | The buffer parts for the zone shapes themselves, one per kind, handed to each `AreaHitShape::load`. |
 
 ## Where the code reads it
 

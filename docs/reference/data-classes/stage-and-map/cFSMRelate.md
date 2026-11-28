@@ -15,8 +15,8 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mFSMName` | `MtString` | 8 |  |
-| 0x10 | `mFSMType` | `u8` |  |  |
+| 0x8 | `mFSMName` | `MtString` | 8 | The FSM script's name *(inferred: the name)*. |
+| 0x10 | `mFSMType` | `u8` |  | The FSM's type *(inferred: the name)*. |
 
 ## Where the code reads it
 

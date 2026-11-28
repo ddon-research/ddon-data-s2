@@ -15,7 +15,7 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x10 | `mSphere` | `MtSphere` | 16 |  |
+| 0x10 | `mSphere` | `MtSphere` | 16 | The sphere: centre and radius, in world units. |
 
 ## Where the code reads it
 

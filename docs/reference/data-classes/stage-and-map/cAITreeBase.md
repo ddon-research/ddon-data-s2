@@ -14,11 +14,11 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x88 | `mNest` | `u8` |  |  |
-| 0x89 | `mAxisPartition` | `u8` |  |  |
-| 0x90 | `mpNode` | `cAITreeBase::Node*` |  |  |
-| 0x98 | `mNumberOfNode` | `u32` |  |  |
-| 0x9c | `mDelete` | `bool` |  |  |
+| 0x88 | `mNest` | `u8` |  | The tree's depth *(inferred: the name)*. |
+| 0x89 | `mAxisPartition` | `u8` |  | How many ways a cell splits per axis *(inferred: the name)*. |
+| 0x90 | `mpNode` | `cAITreeBase::Node*` |  | The cells. |
+| 0x98 | `mNumberOfNode` | `u32` |  | How many cells. |
+| 0x9c | `mDelete` | `bool` |  | The tree owns and frees its cells *(inferred: the name)*. |
 
 ## Where the code reads it
 

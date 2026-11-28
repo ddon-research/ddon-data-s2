@@ -46,6 +46,8 @@ A set of shapes laid out in space, grouped and indexed for fast lookup, that the
 
 ## Data model
 
+A zone file divides space into shapes that switch something by place: sound (the `occ_`, `seg_` and `tri_` files of a stage's sounds), light and fog, effects, indoor and outdoor, units. Each layout element is one shape (a box over four ground points, a sphere, a box and so on) with a priority and an id into the contents pool, which holds what the element carries; group managers let a set of elements be switched as one, and a grid makes finding them fast. The category name at the head of the file says what kind of contents it holds. [Zones and navigation](../../../explanation/resources/stage-zones-and-navigation.md) explains the shapes and their users.
+
 <!-- data-model:generated begin -->
 The classes `rZone` holds its data in, from the DWARF layout records: 22 types with 116 fields, 8 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -59,35 +61,35 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cGridCollision`](../../data-classes/shared/cGridCollision.md) |  | `MtObject` | 19 |
-| [`nZone::cLayoutElement`](../../data-classes/stage-and-map/nZone.cLayoutElement.md) |  | `MtObject` | 16 |
-| `rZone::MyDTI` |  | `MtDTI` | 0 |
-| `rZone::cGroupManager` |  | `MtObject` | 10 |
-| `rZone::cGroupManager::MyDTI` |  | `MtDTI` | 0 |
-| `rZone::cMemoryHeader` |  |  | 8 |
-| `rZone::cMemoryHeader::cGroupInfo` |  |  | 3 |
-| `rZone::cMemoryHeader::cLayoutInfo` |  |  | 1 |
+| [`cGridCollision`](../../data-classes/shared/cGridCollision.md) | The grid over the layout elements when `mBroadPhaseMode` is 2, with one register record per element. | `MtObject` | 19 |
+| [`nZone::cLayoutElement`](../../data-classes/stage-and-map/nZone.cLayoutElement.md) | One zone shape placed in the space, with its priority, its group and the contents it carries. | `MtObject` | 16 |
+| `rZone::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
+| `rZone::cGroupManager` | A group of layout elements, which a user can switch on and off as one *(inferred: `cZoneLayout::cInGameGroupManager::mFlgEnable`)*. | `MtObject` | 10 |
+| `rZone::cGroupManager::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
+| `rZone::cMemoryHeader` | The counts at the head of the file that size every array. |  | 8 |
+| `rZone::cMemoryHeader::cGroupInfo` | A group's counts. |  | 3 |
+| `rZone::cMemoryHeader::cLayoutInfo` | A layout element's shape kind, so the load can allocate it. |  | 1 |
 
 ### Fields of `rZone`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mCategoryVersion` | `u32` |  |  |
-| 0x74 | `mCategoryAttribute` | `u32` |  |  |
-| 0x78 | `mCategoryName` | `MtString` | 8 |  |
-| 0x80 | `mCategoryDtiID` | `u32` |  |  |
-| 0x88 | `mpLayoutElements` | `nZone::cLayoutElement*` |  |  |
-| 0x90 | `mLayoutElementsNum` | `u32` |  |  |
-| 0x94 | `mGlobalLayoutIndexArrayNum` | `u32` |  |  |
-| 0x98 | `mpGlobalLayoutIndexArray` | `u32*` |  |  |
-| 0xa0 | `mContentsPool` | `nZone::cContentsPool` | 48 |  |
-| 0xd0 | `mpUniqueIDTable` | `u32*` |  |  |
-| 0xd8 | `mUniqueIDTableNum` | `u32` |  |  |
-| 0xe0 | `mpGroupManagerArray` | `rZone::cGroupManager*` |  |  |
-| 0xe8 | `mGroupManagerArrayNum` | `u32` |  |  |
-| 0xec | `mBroadPhaseMode` | `u32` |  |  |
-| 0xf0 | `mpGrid` | `cGridCollision*` |  |  |
-| 0xf8 | `mpGridRegisterInfo` | `cGridCollisionRegistInfo*` |  |  |
+| 0x70 | `mCategoryVersion` | `u32` |  | The version of the category's contents *(inferred: the name)*. |
+| 0x74 | `mCategoryAttribute` | `u32` |  | The category's attribute word, read after `mCategoryDtiID`. |
+| 0x78 | `mCategoryName` | `MtString` | 8 | The category of zone: a `u32` length and its characters, the class the zone's contents are for (sound, light and fog, effect, unit control) *(inferred: the zone users that read it)*. |
+| 0x80 | `mCategoryDtiID` | `u32` |  | The DTI id of the contents' class; `rStageCustomPartsEx` files name 562 such ids. |
+| 0x88 | `mpLayoutElements` | `nZone::cLayoutElement*` |  | The layout elements, each read by `loadBinary`. |
+| 0x90 | `mLayoutElementsNum` | `u32` |  | How many, from the memory header. |
+| 0x94 | `mGlobalLayoutIndexArrayNum` | `u32` |  | How many elements have a global shape, tested everywhere *(inferred: `SHAPE_TYPE_GLOBAL`)*. |
+| 0x98 | `mpGlobalLayoutIndexArray` | `u32*` |  | Their indices, a block of `u32` near the end. |
+| 0xa0 | `mContentsPool` | `nZone::cContentsPool` | 48 | The contents the elements carry, read before the elements. |
+| 0xd0 | `mpUniqueIDTable` | `u32*` |  | One unique id per element, the last block of `u32` *(inferred: the name)*. |
+| 0xd8 | `mUniqueIDTableNum` | `u32` |  | How many. |
+| 0xe0 | `mpGroupManagerArray` | `rZone::cGroupManager*` |  | The groups, each read by `loadBinary` after the elements. |
+| 0xe8 | `mGroupManagerArrayNum` | `u32` |  | How many. |
+| 0xec | `mBroadPhaseMode` | `u32` |  | How the elements are found: 2 reads a grid (`mpGrid`); the first word after the version. |
+| 0xf0 | `mpGrid` | `cGridCollision*` |  | The grid, with mode 2. |
+| 0xf8 | `mpGridRegisterInfo` | `cGridCollisionRegistInfo*` |  | One grid register record per element, with mode 2. |
 
 ### Nested types
 
@@ -103,16 +105,16 @@ A class of 80 bytes (0x50); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mpOwner` | `rZone*` |  |  |
-| 0x10 | `mIndex` | `u32` |  |  |
-| 0x14 | `mGroupID` | `s32` |  |  |
-| 0x18 | `mLayoutIndexArrayNum` | `u32` |  |  |
-| 0x20 | `mpLayoutIndexArray` | `u32*` |  |  |
-| 0x28 | `mGlobalLayoutIndexArrayNum` | `u32` |  |  |
-| 0x30 | `mpGlobalLayoutIndexArray` | `u32*` |  |  |
-| 0x38 | `mBroadPhaseMode` | `u32` |  |  |
-| 0x40 | `mpGrid` | `cGridCollision*` |  |  |
-| 0x48 | `mpGridRegisterInfo` | `cGridCollisionRegistInfo*` |  |  |
+| 0x8 | `mpOwner` | `rZone*` |  | The zone it belongs to. |
+| 0x10 | `mIndex` | `u32` |  | Its index in the zone. |
+| 0x14 | `mGroupID` | `s32` |  | The group's id, which `nZone::cLayoutElement::mGroupID` names. |
+| 0x18 | `mLayoutIndexArrayNum` | `u32` |  | How many elements are in the group. |
+| 0x20 | `mpLayoutIndexArray` | `u32*` |  | Their indices. |
+| 0x28 | `mGlobalLayoutIndexArrayNum` | `u32` |  | How many of them are global. |
+| 0x30 | `mpGlobalLayoutIndexArray` | `u32*` |  | Their indices. |
+| 0x38 | `mBroadPhaseMode` | `u32` |  | How the group's elements are found, as the zone's. |
+| 0x40 | `mpGrid` | `cGridCollision*` |  | The group's own grid. |
+| 0x48 | `mpGridRegisterInfo` | `cGridCollisionRegistInfo*` |  | Its register records. |
 
 #### `rZone::cGroupManager::MyDTI`
 
@@ -126,14 +128,14 @@ A class of 48 bytes (0x30); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `mLayoutInfoNum` | `u32` |  |  |
-| 0x8 | `mpLayoutInfoArray` | `rZone::cMemoryHeader::cLayoutInfo*` |  |  |
-| 0x10 | `mGlobalLayoutIndexArrayNum` | `u32` |  |  |
-| 0x14 | `mGroupInfoNum` | `u32` |  |  |
-| 0x18 | `mpGroupInfoArray` | `rZone::cMemoryHeader::cGroupInfo*` |  |  |
-| 0x20 | `mContentsPoolInfo` | `rZone::cMemoryHeader::cContentsPoolInfo` | 4 |  |
-| 0x24 | `mUniqueIDTableNum` | `u32` |  |  |
-| 0x28 | `mAllGridInfo` | `rZone::cMemoryHeader::cGridInfo` | 8 |  |
+| 0x0 | `mLayoutInfoNum` | `u32` |  | How many layout elements. |
+| 0x8 | `mpLayoutInfoArray` | `rZone::cMemoryHeader::cLayoutInfo*` |  | Each element's shape kind. |
+| 0x10 | `mGlobalLayoutIndexArrayNum` | `u32` |  | How many global elements. |
+| 0x14 | `mGroupInfoNum` | `u32` |  | How many groups. |
+| 0x18 | `mpGroupInfoArray` | `rZone::cMemoryHeader::cGroupInfo*` |  | Each group's counts. |
+| 0x20 | `mContentsPoolInfo` | `rZone::cMemoryHeader::cContentsPoolInfo` | 4 | The contents pool's counts. |
+| 0x24 | `mUniqueIDTableNum` | `u32` |  | How many unique ids. |
+| 0x28 | `mAllGridInfo` | `rZone::cMemoryHeader::cGridInfo` | 8 | The zone grid's counts. |
 
 #### `rZone::cMemoryHeader::cContentsPoolInfo`
 
@@ -141,7 +143,7 @@ A class of 4 bytes (0x4); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `mContentsListNum` | `u32` |  |  |
+| 0x0 | `mContentsListNum` | `u32` |  | How many contents lists. |
 
 #### `rZone::cMemoryHeader::cGridInfo`
 
@@ -149,8 +151,8 @@ A class of 8 bytes (0x8); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `mGridRegisterNum` | `u32` |  |  |
-| 0x4 | `mGridCellNum` | `u32` |  |  |
+| 0x0 | `mGridRegisterNum` | `u32` |  | How many grid register records. |
+| 0x4 | `mGridCellNum` | `u32` |  | How many grid cells. |
 
 #### `rZone::cMemoryHeader::cGroupInfo`
 
@@ -158,9 +160,9 @@ A class of 16 bytes (0x10); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `mRegisterLayoutNum` | `u32` |  |  |
-| 0x4 | `mGlobalShapeNum` | `u32` |  |  |
-| 0x8 | `mGroupGridInfo` | `rZone::cMemoryHeader::cGridInfo` | 8 |  |
+| 0x0 | `mRegisterLayoutNum` | `u32` |  | How many elements the group registers. |
+| 0x4 | `mGlobalShapeNum` | `u32` |  | How many of its shapes are global. |
+| 0x8 | `mGroupGridInfo` | `rZone::cMemoryHeader::cGridInfo` | 8 | The group grid's counts. |
 
 #### `rZone::cMemoryHeader::cLayoutInfo`
 
@@ -168,7 +170,7 @@ A class of 4 bytes (0x4); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `mShapeType` | `u32` |  |  |
+| 0x0 | `mShapeType` | `u32` |  | The element's `nZone::ShapeInfoBase::SHAPE_TYPE`. |
 
 ### Types reached
 

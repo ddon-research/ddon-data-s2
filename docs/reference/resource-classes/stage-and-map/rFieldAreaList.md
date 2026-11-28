@@ -57,6 +57,8 @@ The first 8 of 9 members.
 
 ## Data model
 
+The field area list divides the world into its five field areas: Lestania, Mergoda Lower Level, Mergoda Royal Palace Level, Bloodbane Isle and Phindym. Each names its field stages (Phindym's are Farana Plains, Elan Water Grove, Kingal Canyon and Morrow Forest), the stages that belong to it, its land and its name in `field_area_name.gmd`. [How a stage is put together](../../../explanation/resources/stage-structure.md) shows how lands, field areas and stages nest.
+
 <!-- data-model:generated begin -->
 The classes `rFieldAreaList` holds its data in, from the DWARF layout records: 5 types with 8 fields, 5 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -70,18 +72,18 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rFieldAreaList::MyDTI` |  | `MtDTI` | 0 |
-| `rFieldAreaList::cFieldAreaInfo` |  | `MtObject` | 7 |
-| `rFieldAreaList::cFieldAreaInfo::MyDTI` |  | `MtDTI` | 0 |
-| `rFieldAreaList::cFieldAreaInfo::cStageNo` |  | `MtObject` | 1 |
-| `rFieldAreaList::cFieldAreaInfo::cStageNo::MyDTI` |  | `MtDTI` | 0 |
+| `rFieldAreaList::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
+| `rFieldAreaList::cFieldAreaInfo` | A field area: the field stages it has, the stages inside it, its land and its name. | `MtObject` | 7 |
+| `rFieldAreaList::cFieldAreaInfo::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
+| `rFieldAreaList::cFieldAreaInfo::cStageNo` | One stage number. | `MtObject` | 1 |
+| `rFieldAreaList::cFieldAreaInfo::cStageNo::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
 
 ### Fields of `rFieldAreaList`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mpArray` | `rFieldAreaList::cFieldAreaInfo*` |  |  |
-| 0x78 | `mArrayNum` | `u32` |  |  |
+| 0x70 | `mpArray` | `rFieldAreaList::cFieldAreaInfo*` |  | The field areas, 5 in `field_area_list.fal`. |
+| 0x78 | `mArrayNum` | `u32` |  | Their count. |
 
 ### Nested types
 
@@ -97,13 +99,13 @@ A class of 88 bytes (0x58); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mStageNoList` | `rFieldAreaList::cFieldAreaInfo::StageNoArray` | 32 |  |
-| 0x28 | `mBelongStageNoList` | `rFieldAreaList::cFieldAreaInfo::StageNoArray` | 32 |  |
-| 0x48 | `mFieldAreaId` | `u32` |  |  |
-| 0x4c | `mGmdIdx` | `u32` |  |  |
-| 0x50 | `mVersionId` | `u32` |  |  |
-| 0x54 | `mLandId` | `u16` |  |  |
-| 0x56 | `mAreaId` | `u16` |  |  |
+| 0x8 | `mStageNoList` | `rFieldAreaList::cFieldAreaInfo::StageNoArray` | 32 | The area's field stages: 100 for Lestania; 120 to 124 (Farana Plains, Elan Water Grove, Kingal Canyon, Morrow Forest) for Phindym. |
+| 0x28 | `mBelongStageNoList` | `rFieldAreaList::cFieldAreaInfo::StageNoArray` | 32 | The stages that belong to it: 602, 611, 621 and more (Specialist Trading Post, Mergodan Residence) for Mergoda Lower Level. |
+| 0x48 | `mFieldAreaId` | `u32` |  | The field area's id, 1 to 5: Lestania, Mergoda Lower Level, Mergoda Royal Palace Level, Bloodbane Isle, Phindym. |
+| 0x4c | `mGmdIdx` | `u32` |  | Its name's index in `field_area_name.gmd`, 0 to 4. |
+| 0x50 | `mVersionId` | `u32` |  | The content version *(inferred: the name)*. |
+| 0x54 | `mLandId` | `u16` |  | Its land (`rLandInfo`): 1 Lestania, 2 Bloodbane Isle, 3 Phindym. |
+| 0x56 | `mAreaId` | `u16` |  | An area id, 0 or 12 (Mergoda Ruins). |
 
 #### `rFieldAreaList::cFieldAreaInfo::MyDTI`
 
@@ -117,7 +119,7 @@ A class of 16 bytes (0x10); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mStageNo` | `s32` |  |  |
+| 0x8 | `mStageNo` | `s32` |  | A stage-list number. |
 
 #### `rFieldAreaList::cFieldAreaInfo::cStageNo::MyDTI`
 

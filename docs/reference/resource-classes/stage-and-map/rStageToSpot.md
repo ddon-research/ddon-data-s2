@@ -48,6 +48,8 @@ ddon-extractor's JSON agrees on all 573 values compared.
 
 ## Data model
 
+Stage-to-spot ties a stage to the spot on the world map where it is shown and gives its recommended level: 191 records, one for each of 158 stages (some stages appear at more than one spot). Spot ids are the same ones [rWarpLocation](rWarpLocation.md) uses and ddon-extractor resolves to spot names.
+
 <!-- data-model:generated begin -->
 The classes `rStageToSpot` holds its data in, from the DWARF layout records: 2 types with 3 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -61,8 +63,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cStageToSpot`](../../data-classes/stage-and-map/cStageToSpot.md) |  | `MtObject` | 3 |
-| `rStageToSpot::MyDTI` |  | `MtDTI` | 0 |
+| [`cStageToSpot`](../../data-classes/stage-and-map/cStageToSpot.md) | One stage's spot on the world map and its recommended level. | `MtObject` | 3 |
+| `rStageToSpot::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
 
 ### Fields of `rStageToSpot`
 

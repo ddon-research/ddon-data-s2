@@ -50,6 +50,8 @@ The list of lands, each with the areas it holds: the level above areas in the wo
 
 ## Data model
 
+Land info is the top of the world's geography: three lands, Lestania, Bloodbane Isle and Phindym, and the 17 areas that make them up, from Hidell Plains (1) to the later ones. The other tables name areas by these ids.
+
 <!-- data-model:generated begin -->
 The classes `rLandInfo` holds its data in, from the DWARF layout records: 5 types with 3 fields, 5 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -63,17 +65,17 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rLandInfo::MyDTI` |  | `MtDTI` | 0 |
-| `rLandInfo::cLandInfo` |  | `MtObject` | 2 |
-| `rLandInfo::cLandInfo::MyDTI` |  | `MtDTI` | 0 |
-| `rLandInfo::cLandInfo::cLandAreaInfo` |  | `MtObject` | 1 |
-| `rLandInfo::cLandInfo::cLandAreaInfo::MyDTI` |  | `MtDTI` | 0 |
+| `rLandInfo::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
+| `rLandInfo::cLandInfo` | A land (Lestania, Bloodbane Isle, Phindym) and its areas. | `MtObject` | 2 |
+| `rLandInfo::cLandInfo::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
+| `rLandInfo::cLandInfo::cLandAreaInfo` | One area of a land. | `MtObject` | 1 |
+| `rLandInfo::cLandInfo::cLandAreaInfo::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
 
 ### Fields of `rLandInfo`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mLandInfo` | `MtTypedArray<rLandInfo::cLandInfo>` | 32 |  |
+| 0x70 | `mLandInfo` | `MtTypedArray<rLandInfo::cLandInfo>` | 32 | The lands, 3. |
 
 ### Nested types
 
@@ -89,8 +91,8 @@ A class of 48 bytes (0x30); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mLandId` | `u32` |  |  |
-| 0x10 | `mAreaArray` | `MtTypedArray<rLandInfo::cLandInfo::cLandAreaInfo>` | 32 |  |
+| 0x8 | `mLandId` | `u32` |  | The land: 1 Lestania, 2 Bloodbane Isle, 3 Phindym (ddon-extractor's names from the GMD). |
+| 0x10 | `mAreaArray` | `MtTypedArray<rLandInfo::cLandInfo::cLandAreaInfo>` | 32 | The land's areas, 17 in all. |
 
 #### `rLandInfo::cLandInfo::MyDTI`
 
@@ -104,7 +106,7 @@ A class of 16 bytes (0x10); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mAreaId` | `u32` |  |  |
+| 0x8 | `mAreaId` | `u32` |  | An area, 1 to 17: 1 Hidell Plains, 2 Breya Coast, 3 Mysree Forest, 4 Volden Mines, 5 Dowe Valley. |
 
 #### `rLandInfo::cLandInfo::cLandAreaInfo::MyDTI`
 

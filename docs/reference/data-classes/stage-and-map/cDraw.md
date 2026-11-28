@@ -14,43 +14,43 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mObjectNum` | `u32` |  |  |
-| 0x10 | `mpObjects` | `const nDraw::OBJECT* *` |  |  |
-| 0x18 | `mObjectInfos` | `const nDraw::OBJECT_INFO*` |  |  |
-| 0x20 | `mDefaultStates` | `const nDraw::SHADER_STATE*` |  |  |
-| 0x28 | `mpBuffer` | `u8*` |  |  |
-| 0x30 | `mpBufferEnd` | `u8*` |  |  |
-| 0x38 | `mpVBuffer` | `u8*` |  |  |
-| 0x40 | `mpVBufferTop` | `u8*` |  |  |
-| 0x48 | `mpVBufferEnd` | `u8*` |  |  |
-| 0x50 | `mpIBuffer` | `u16*` |  |  |
-| 0x58 | `mpIBufferTop` | `u16*` |  |  |
-| 0x60 | `mpIBufferEnd` | `u16*` |  |  |
-| 0x68 | `mTags` | `cDraw::TAG*` |  |  |
-| 0x70 | `mTagNum` | `u32` |  |  |
-| 0x74 | `mMaxTag` | `u32` |  |  |
-| 0x78 | `mTagSize` | `u32` |  |  |
-| 0x80 | `mTempTags` | `cDraw::TAG*` |  |  |
-| 0x88 | `mJobThreadIndex` | `u32` |  |  |
-| 0x8c | `mES` | `u32` |  |  |
-| 0x90 | `mDrawTagPt` | `u32` |  |  |
-| 0x94 | `mMaterialTagPt` | `u32` |  |  |
-| 0x98 | `mMaterialPass` | `u32` |  |  |
-| 0x9c | `mStateCuePt` | `u32` |  |  |
-| 0xa0 | `mCacheTag` | `u32` |  |  |
-| 0xa4 | `mCachePt` | `u32` |  |  |
-| 0xa8 | `mpMaterial` | `nDraw::Material*` |  |  |
-| 0xb0 | `mGStateUP` | `cDraw::GEOM_STATE` | 72 |  |
-| 0xf8 | `mVertexStartUP` | `u32` |  |  |
-| 0x100 | `mpGStateUP` | `cDraw::GEOM_STATE*` |  |  |
-| 0x108 | `mContext` | `cDraw::CONTEXT` | 66080 |  |
-| 0x10328 | `mContextStack` | `cDraw::CONTEXT[5]` | 330400 |  |
-| 0x60dc8 | `mBranchStack` | `cDraw::BRANCH_STATE[5]` | 80 |  |
-| 0x60e18 | `mStackPt` | `u32` |  |  |
-| 0x60e20 | `mpBranches` | `cDraw::CMD_BRANCH* [1024]` |  |  |
-| 0x62e20 | `mBranchNum` | `u32` |  |  |
-| 0x62e28 | `mStateCue` | `cDraw::STATE_CUE[8192]` | 196608 |  |
-| 0x92e28 | `mTotalTagNum` | `u32` |  |  |
+| 0x8 | `mObjectNum` | `u32` |  | How many draw objects are registered. |
+| 0x10 | `mpObjects` | `const nDraw::OBJECT* *` |  | The draw objects. |
+| 0x18 | `mObjectInfos` | `const nDraw::OBJECT_INFO*` |  | Their descriptions. |
+| 0x20 | `mDefaultStates` | `const nDraw::SHADER_STATE*` |  | The default shader states. |
+| 0x28 | `mpBuffer` | `u8*` |  | The command buffer. |
+| 0x30 | `mpBufferEnd` | `u8*` |  | Its end. |
+| 0x38 | `mpVBuffer` | `u8*` |  | The vertex buffer for immediate geometry. |
+| 0x40 | `mpVBufferTop` | `u8*` |  | Its next free byte. |
+| 0x48 | `mpVBufferEnd` | `u8*` |  | Its end. |
+| 0x50 | `mpIBuffer` | `u16*` |  | The index buffer for immediate geometry. |
+| 0x58 | `mpIBufferTop` | `u16*` |  | Its next free index. |
+| 0x60 | `mpIBufferEnd` | `u16*` |  | Its end. |
+| 0x68 | `mTags` | `cDraw::TAG*` |  | The sort tags of the frame's draws. |
+| 0x70 | `mTagNum` | `u32` |  | How many tags are used. |
+| 0x74 | `mMaxTag` | `u32` |  | How many fit. |
+| 0x78 | `mTagSize` | `u32` |  | The size of a tag. |
+| 0x80 | `mTempTags` | `cDraw::TAG*` |  | Work space for sorting the tags. |
+| 0x88 | `mJobThreadIndex` | `u32` |  | The job thread that builds the commands. |
+| 0x8c | `mES` | `u32` |  | The entry state, an `ENTRY_STATE` mask. |
+| 0x90 | `mDrawTagPt` | `u32` |  | The current draw tag. |
+| 0x94 | `mMaterialTagPt` | `u32` |  | The current material tag. |
+| 0x98 | `mMaterialPass` | `u32` |  | The material pass being drawn. |
+| 0x9c | `mStateCuePt` | `u32` |  | The next free state cue. |
+| 0xa0 | `mCacheTag` | `u32` |  | The cached tag *(inferred: the name)*. |
+| 0xa4 | `mCachePt` | `u32` |  | The cache position *(inferred: the name)*. |
+| 0xa8 | `mpMaterial` | `nDraw::Material*` |  | The current material. |
+| 0xb0 | `mGStateUP` | `cDraw::GEOM_STATE` | 72 | The geometry state for user-pointer draws *(inferred: `UP`)*. |
+| 0xf8 | `mVertexStartUP` | `u32` |  | The first vertex of such a draw. |
+| 0x100 | `mpGStateUP` | `cDraw::GEOM_STATE*` |  | The geometry state in use. |
+| 0x108 | `mContext` | `cDraw::CONTEXT` | 66080 | The current draw context. |
+| 0x10328 | `mContextStack` | `cDraw::CONTEXT[5]` | 330400 | Five saved contexts. |
+| 0x60dc8 | `mBranchStack` | `cDraw::BRANCH_STATE[5]` | 80 | Five saved branch states. |
+| 0x60e18 | `mStackPt` | `u32` |  | The depth of those stacks. |
+| 0x60e20 | `mpBranches` | `cDraw::CMD_BRANCH* [1024]` |  | Up to 1,024 command branches. |
+| 0x62e20 | `mBranchNum` | `u32` |  | How many are used. |
+| 0x62e28 | `mStateCue` | `cDraw::STATE_CUE[8192]` | 196608 | Up to 8,192 queued state changes. |
+| 0x92e28 | `mTotalTagNum` | `u32` |  | All tags of the frame. |
 
 ## Enums
 
@@ -58,15 +58,15 @@
 
 | Enumerator | Value | Meaning |
 | --- | --- | --- |
-| `ES_CONSTANT_SET` | 2 |  |
-| `ES_IMMEDIATE_SET` | 4 |  |
-| `ES_DRAW` | 8 |  |
-| `ES_DRAW_CANCEL` | 16 |  |
-| `ES_MATERIAL` | 32 |  |
-| `ES_MATERIAL_CANCEL` | 64 |  |
-| `ES_MATERIAL_MULTIPASS` | 128 |  |
-| `ES_COMMAND_CACHE` | 256 |  |
-| `ES_STATE_DISABLE` | 30 |  |
+| `ES_CONSTANT_SET` | 2 | Shader constants are being set *(inferred: the name)*. |
+| `ES_IMMEDIATE_SET` | 4 | Immediate geometry is being set *(inferred: the name)*. |
+| `ES_DRAW` | 8 | A draw is open *(inferred: the name)*. |
+| `ES_DRAW_CANCEL` | 16 | The draw is cancelled *(inferred: the name)*. |
+| `ES_MATERIAL` | 32 | A material is set *(inferred: the name)*. |
+| `ES_MATERIAL_CANCEL` | 64 | The material is cancelled *(inferred: the name)*. |
+| `ES_MATERIAL_MULTIPASS` | 128 | The material draws in several passes *(inferred: the name)*. |
+| `ES_COMMAND_CACHE` | 256 | Commands go to the cache *(inferred: the name)*. |
+| `ES_STATE_DISABLE` | 30 | The mask of the states that turn drawing off (2, 4, 8, 16). |
 
 ## Where the code reads it
 

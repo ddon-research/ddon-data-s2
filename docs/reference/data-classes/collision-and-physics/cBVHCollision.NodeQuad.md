@@ -15,7 +15,7 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x10 | `NodeAABB` | `MtAABB4` | 96 |  |
+| 0x10 | `NodeAABB` | `MtAABB4` | 96 | The four children's boxes, in one `MtAABB4` for a four-wide test. |
 
 ## Where the code reads it
 

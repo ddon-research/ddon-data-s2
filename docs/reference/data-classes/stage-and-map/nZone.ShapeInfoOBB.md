@@ -15,10 +15,10 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x10 | `mOBB` | `MtOBB` | 80 |  |
-| 0x60 | `mDecayY` | `f32` |  |  |
-| 0x64 | `mDecayZ` | `f32` |  |  |
-| 0x68 | `mIsEnableExtendedDecay` | `bool` |  |  |
+| 0x10 | `mOBB` | `MtOBB` | 80 | The box: a transform and half extents. |
+| 0x60 | `mDecayY` | `f32` |  | The fade distance along the box's Y, with `mIsEnableExtendedDecay` *(inferred: the name)*. |
+| 0x64 | `mDecayZ` | `f32` |  | The fade distance along the box's Z, with `mIsEnableExtendedDecay` *(inferred: the name)*. |
+| 0x68 | `mIsEnableExtendedDecay` | `bool` |  | Use a fade distance per axis instead of the one `mDecay` *(inferred: the name)*. |
 
 ## Where the code reads it
 

@@ -14,9 +14,9 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mQuestId` | `u32` |  |  |
-| 0xc | `mImageId` | `u16` |  |  |
-| 0xe | `mSortId` | `u16` |  |  |
+| 0x8 | `mQuestId` | `u32` |  | The quest, whose name is the first message of `quest/q<id>/…/q<id>_00.gmd` (1 is "Resolutions and Omens"). *(inferred: the extractor's lookup)* |
+| 0xc | `mImageId` | `u16` |  | The history picture. *(inferred: the name)* |
+| 0xe | `mSortId` | `u16` |  | The quest's place in the history. *(inferred: the name)* |
 
 ## Where the code reads it
 

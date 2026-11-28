@@ -15,11 +15,11 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `id` | `u32` |  |  |
-| 0x8 | `pMessage` | `void*` |  |  |
-| 0x10 | `(anonymous)` | `nGUI::MESSAGE::anonymous_type` |  |  |
-| 0x10 | `pathOffset` | `u32` |  |  |
-| 0x10 | `path` | `MT_CTSTR` |  |  |
+| 0x0 | `id` | `u32` |  | The message package's id, which a `PARAM_TYPE_MESSAGE` parameter names (`rGUI::getMessageFromId`). |
+| 0x8 | `pMessage` | `void*` |  | The `rGUIMessage` (`.gmd`) that `setData` creates from the path, the language's file first. |
+| 0x10 | `(anonymous)` | `nGUI::MESSAGE::anonymous_type` |  | A union: the path's offset in the file, the pointer `setData` puts in its place. |
+| 0x10 | `pathOffset` | `u32` |  | The offset of the package's path in the string pool, 0xffffffff for none. |
+| 0x10 | `path` | `MT_CTSTR` |  | The message package's path. |
 
 ## Where the code reads it
 

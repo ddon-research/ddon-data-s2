@@ -48,6 +48,8 @@ A stage's waypoint graph: points with a radius, and routes that join up to four 
 
 ## Data model
 
+A network of waypoints that units walk along: each point is a position with a radius, and each point's route lists up to four next points with weights, so a walker picks its next point at random by weight. Quests use it through the FSM process `SetWaypoint(Quest)`. *(inferred: the names and the process name)*
+
 <!-- data-model:generated begin -->
 The classes `rWaypoint` holds its data in, from the DWARF layout records: 5 types with 4 fields, 5 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -61,18 +63,18 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rWaypoint::MyDTI` |  | `MtDTI` | 0 |
-| `rWaypoint::cPoint` |  | `MtObject` | 2 |
-| `rWaypoint::cPoint::MyDTI` |  | `MtDTI` | 0 |
-| `rWaypoint::cRoute` |  | `MtObject` | 2 |
-| `rWaypoint::cRoute::MyDTI` |  | `MtDTI` | 0 |
+| `rWaypoint::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
+| `rWaypoint::cPoint` | A waypoint: a position and a radius. *(inferred)* | `MtObject` | 2 |
+| `rWaypoint::cPoint::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
+| `rWaypoint::cRoute` | Up to four links from a point to others, with weights. *(inferred)* | `MtObject` | 2 |
+| `rWaypoint::cRoute::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
 
 ### Fields of `rWaypoint`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mPointList` | `MtTypedArray<rWaypoint::cPoint>` | 32 |  |
-| 0x90 | `mRouteList` | `MtTypedArray<rWaypoint::cRoute>` | 32 |  |
+| 0x70 | `mPointList` | `MtTypedArray<rWaypoint::cPoint>` | 32 | The waypoints. *(inferred: the name)* |
+| 0x90 | `mRouteList` | `MtTypedArray<rWaypoint::cRoute>` | 32 | The routes, one per point *(inferred: the name and the extractor's `WaypointRoute`)*. |
 
 ### Nested types
 
@@ -88,8 +90,8 @@ A class of 48 bytes (0x30); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x10 | `mPos` | `MtVector3` | 16 |  |
-| 0x20 | `mRadius` | `f32` |  |  |
+| 0x10 | `mPos` | `MtVector3` | 16 | The point's position in the stage. *(inferred: the name)* |
+| 0x20 | `mRadius` | `f32` |  | The radius within which a unit counts as at the point. *(inferred: the name)* |
 
 #### `rWaypoint::cPoint::MyDTI`
 
@@ -103,8 +105,8 @@ A class of 40 bytes (0x28); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mPointIdx` | `s32[4]` |  |  |
-| 0x18 | `mWeight` | `f32[4]` |  |  |
+| 0x8 | `mPointIdx` | `s32[4]` |  | Up to four indices into `mPointList`: the points a unit may go to next, -1 for none. *(inferred: the name)* |
+| 0x18 | `mWeight` | `f32[4]` |  | The weight of each of those choices. *(inferred: the name)* |
 
 #### `rWaypoint::cRoute::MyDTI`
 

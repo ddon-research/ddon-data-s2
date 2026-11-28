@@ -14,15 +14,15 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mName` | `MtString` | 8 |  |
-| 0x10 | `mUseFarParam` | `bool` |  |  |
-| 0x14 | `mNearFarParcent` | `f32` |  |  |
-| 0x18 | `mDefaultLength` | `f32` |  |  |
-| 0x20 | `mLimitRotateX` | `uCharacterEditCameraBase::cLimit` | 16 |  |
-| 0x30 | `mLimitRotateY` | `uCharacterEditCameraBase::cLimit` | 16 |  |
-| 0x40 | `mLimitLength` | `uCharacterEditCameraBase::cLimit` | 16 |  |
-| 0x50 | `mNear` | `cCharacterEditCameraParam::cCameraParam` | 64 |  |
-| 0x90 | `mFar` | `cCharacterEditCameraParam::cCameraParam` | 64 |  |
+| 0x8 | `mName` | `MtString` | 8 | The camera's name. *(inferred: the name)* |
+| 0x10 | `mUseFarParam` | `bool` |  | Whether the far placement is used. *(inferred: the name)* |
+| 0x14 | `mNearFarParcent` | `f32` |  | Where the camera sits between near and far, as a ratio (the spelling `Parcent` is the game's). *(inferred: the name)* |
+| 0x18 | `mDefaultLength` | `f32` |  | The default distance to the character. *(inferred: the name)* |
+| 0x20 | `mLimitRotateX` | `uCharacterEditCameraBase::cLimit` | 16 | How far the camera may turn about x. *(inferred: the name)* |
+| 0x30 | `mLimitRotateY` | `uCharacterEditCameraBase::cLimit` | 16 | How far it may turn about y. *(inferred: the name)* |
+| 0x40 | `mLimitLength` | `uCharacterEditCameraBase::cLimit` | 16 | How far it may zoom. *(inferred: the name)* |
+| 0x50 | `mNear` | `cCharacterEditCameraParam::cCameraParam` | 64 | The placement when near. *(inferred: the name)* |
+| 0x90 | `mFar` | `cCharacterEditCameraParam::cCameraParam` | 64 | The placement when far. *(inferred: the name)* |
 
 ## Where the code reads it
 

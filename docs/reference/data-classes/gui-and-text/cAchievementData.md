@@ -14,11 +14,11 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mID` | `u32` |  |  |
-| 0xc | `mTargetNum` | `u32` |  |  |
-| 0x10 | `mMessageIndex` | `u32` |  |  |
-| 0x14 | `mCategory` | `u8` |  |  |
-| 0x15 | `mTrophy` | `u8` |  |  |
+| 0x8 | `mID` | `u32` |  | The achievement's id (450 for "The Slumbering God", the first of 1,318 in `achievement.acv`). *(inferred: the name)* |
+| 0xc | `mTargetNum` | `u32` |  | How many times the condition must be met (1 for a quest clear). *(inferred: the name and the extractor's export)* |
+| 0x10 | `mMessageIndex` | `u32` |  | The achievement's texts: the same message index into `achievement_name.gmd` (its name) and `achievement_info.gmd` (its condition, such as "Clear quest …"), through the extractor's lookup. *(inferred)* |
+| 0x14 | `mCategory` | `u8` |  | The category, the `ACHIEVEMENT_CATEGORY_<n>` key of `achievement_category.gmd` (1 is "Adventure"). *(inferred: the extractor's lookup)* |
+| 0x15 | `mTrophy` | `u8` |  | The trophy grade (4 in the first rows). *(inferred: the name)* |
 
 ## Where the code reads it
 

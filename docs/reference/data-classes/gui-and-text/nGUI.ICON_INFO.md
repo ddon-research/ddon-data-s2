@@ -15,8 +15,8 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `iconName` | `MT_CTSTR` |  |  |
-| 0x8 | `code` | `u32` |  |  |
+| 0x0 | `iconName` | `MT_CTSTR` |  | The icon's name, a string in the file's name buffer (`rGUIIconInfo::mpNameBuffer`). *(inferred: the name)* |
+| 0x8 | `code` | `u32` |  | The character code that stands for the icon in a message. *(inferred: the name and `rGUIFont::CHAR::code`)* |
 
 ## Where the code reads it
 

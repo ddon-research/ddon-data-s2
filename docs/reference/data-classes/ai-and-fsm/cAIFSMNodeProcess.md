@@ -15,13 +15,13 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x18 | `mpParameter` | `cAICopiableParameter*` |  |  |
-| 0x20 | `mpUpdateProcess` | `cAIUserProcess*` |  |  |
-| 0x28 | `mpStateProcess` | `cAIUserProcess*` |  |  |
-| 0x30 | `mpExitProcess` | `cAIUserProcess*` |  |  |
-| 0x38 | `mpStatusChangeProcess` | `cAIUserProcess*` |  |  |
-| 0x40 | `mpExportProcess` | `cAIUserProcess*` |  |  |
-| 0x48 | `mpImportProcess` | `cAIUserProcess*` |  |  |
+| 0x18 | `mpParameter` | `cAICopiableParameter*` |  | The process's parameters: a `cAICopiableParameter` of the kind the container name selects (for example a `cFSMOrderParamSetEnemy` for `SetEnemy`), loaded by the XFS load. `cAIFSMNodeProcess::setup` opens its `nAI::EnumProp` members. |
+| 0x20 | `mpUpdateProcess` | `cAIUserProcess*` |  | The container's `update` process, which `cAIFSMNodeProcess::setup` finds with `searchProcess("update")`; run each frame while the node is current *(inferred: the name)*. |
+| 0x28 | `mpStateProcess` | `cAIUserProcess*` |  | The container's `state` process (`searchProcess("state")` in `setup`). |
+| 0x30 | `mpExitProcess` | `cAIUserProcess*` |  | The container's `exit` process, run when the node is left *(inferred: the name)* (`searchProcess("exit")` in `setup`). |
+| 0x38 | `mpStatusChangeProcess` | `cAIUserProcess*` |  | The container's `statuschange` process (`searchProcess("statuschange")` in `setup`). |
+| 0x40 | `mpExportProcess` | `cAIUserProcess*` |  | The container's `export` process (`searchProcess("export")` in `setup`). |
+| 0x48 | `mpImportProcess` | `cAIUserProcess*` |  | The container's `import` process (`searchProcess("import")` in `setup`). |
 
 ## Where the code reads it
 

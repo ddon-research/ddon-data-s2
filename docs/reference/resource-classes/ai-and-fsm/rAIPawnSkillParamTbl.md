@@ -48,6 +48,8 @@ An [rTbl2](../../formats/rtbl2.md) table. After the version, `loadCore` (0x640ae
 
 ## Data model
 
+How a pawn uses a skill: for each job and action, the core skill it is, the range box in which the pawn uses it, the button input it stands for and the conditions that call for it. The skill's name resolves through `normal_skill_name_<job>.gmd` (see [rGUIMessage](../gui-and-text/rGUIMessage.md#data-model)). *(inferred)*
+
 <!-- data-model:generated begin -->
 The classes `rAIPawnSkillParamTbl` holds its data in, from the DWARF layout records: 5 types with 13 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -61,8 +63,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cAIPawnSkillParamNode`](../../data-classes/ai-and-fsm/cAIPawnSkillParamNode.md) |  | `cAIResource` | 8 |
-| `rAIPawnSkillParamTbl::MyDTI` |  | `MtDTI` | 0 |
+| [`cAIPawnSkillParamNode`](../../data-classes/ai-and-fsm/cAIPawnSkillParamNode.md) | How a pawn uses one skill: job, action, range and input. *(inferred)* | `cAIResource` | 8 |
+| `rAIPawnSkillParamTbl::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
 
 ### Fields of `rAIPawnSkillParamTbl`
 

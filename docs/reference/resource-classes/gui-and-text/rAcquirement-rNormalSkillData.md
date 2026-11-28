@@ -49,6 +49,22 @@ A default [rTbl2](../../formats/rtbl2.md) table: version, record count, then the
 
 The first 8 of 9 members. ddon-extractor's JSON agrees on all 99 values compared.
 
+## Data model
+
+Each file lists one job's core skills. A record names the skill by `mMsgIndex` into `ui/gui_cmn/ui/00_message/skill/normal_skill_name_<job>.gmd`: for job 1 the first are "Onslaught", "Dire Onslaught" and "Guard Break". Upgrades cost job points and a job level, and name the skill they follow: the fourth record, "Strong Guard Break", costs 1,200 points at level 13 and has `mPreSkillIndex` 3, the `mIndex` of "Guard Break". DWARF has no layout record of `rAcquirement::rNormalSkillData`, so this section is written by hand from the member reads of `loadData`.
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `mNeedJp` | `u32` | The job points the skill costs, 0 for the base skills. *(inferred: the name and the values)* |
+| `mNeedLv` | `u16` | The job level needed. *(inferred: the name)* |
+| `mSkillNo` | `u16` | The skill's number. *(inferred: the name)* |
+| `mIconId` | `u16` | The icon shown. *(inferred: the name)* |
+| `mIndex` | `u8` | The record's index, which `mPreSkillIndex` names. *(inferred: the names and the values)* |
+| `mMsgIndex` | `u8` | The skill's name, a message index into `normal_skill_name_<job>.gmd`. |
+| `mCategory` | `u8` | The skill's category. *(inferred: the name)* |
+| `mPreSkillIndex` | `u8` | The skill that must be learnt first, by `mIndex`, 0 for none. *(inferred: the name and the example above)* |
+| `mSlotNo` | `u8` | The slot the skill takes. *(inferred: the name)* |
+
 ## References
 
 | Direction | Class | Kind |

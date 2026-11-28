@@ -48,6 +48,8 @@ A default [rTbl2](../../formats/rtbl2.md) table: version, record count (32), the
 
 ## Data model
 
+The colours a clan emblem can be painted in, by number. *(inferred: the names)*
+
 <!-- data-model:generated begin -->
 The classes `rEmblemColorTable` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -61,8 +63,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cEmblemColorTable`](../../data-classes/gui-and-text/cEmblemColorTable.md) |  | `MtObject` | 2 |
-| `rEmblemColorTable::MyDTI` |  | `MtDTI` | 0 |
+| [`cEmblemColorTable`](../../data-classes/gui-and-text/cEmblemColorTable.md) | One colour a clan emblem can take. *(inferred)* | `MtObject` | 2 |
+| `rEmblemColorTable::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
 
 ### Fields of `rEmblemColorTable`
 

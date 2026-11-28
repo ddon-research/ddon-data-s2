@@ -15,23 +15,23 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `id` | `u32` |  |  |
-| 0x4 | `isLoopValue` | `u32` |  |  |
-| 0x8 | `(anonymous)` | `nGUI::VARIABLE::anonymous_type` |  |  |
-| 0x8 | `nameOffset` | `u32` |  |  |
-| 0x8 | `pName` | `MT_CTSTR` |  |  |
-| 0x10 | `(anonymous)` | `nGUI::VARIABLE::anonymous_type` |  |  |
-| 0x10 | `dtiId` | `u32` |  |  |
-| 0x10 | `pDti` | `const MtDTI*` |  |  |
-| 0x18 | `(anonymous)` | `nGUI::VARIABLE::anonymous_type` |  |  |
-| 0x18 | `iInit` | `s32` |  |  |
-| 0x18 | `fInit` | `f32` |  |  |
-| 0x1c | `(anonymous)` | `nGUI::VARIABLE::anonymous_type` |  |  |
-| 0x1c | `iMin` | `s32` |  |  |
-| 0x1c | `fMin` | `f32` |  |  |
-| 0x20 | `(anonymous)` | `nGUI::VARIABLE::anonymous_type` |  |  |
-| 0x20 | `iMax` | `s32` |  |  |
-| 0x20 | `fMax` | `f32` |  |  |
+| 0x0 | `id` | `u32` |  | The variable's id. |
+| 0x4 | `isLoopValue` | `u32` |  | Whether the value wraps from the maximum to the minimum. *(inferred: the name)* |
+| 0x8 | `(anonymous)` | `nGUI::VARIABLE::anonymous_type` |  | A union: an offset or id in the file, the pointer `setData` puts in its place; or the value as an integer or a float. |
+| 0x8 | `nameOffset` | `u32` |  | The offset of the variable's name in the string pool. |
+| 0x8 | `pName` | `MT_CTSTR` |  | The variable's name. |
+| 0x10 | `(anonymous)` | `nGUI::VARIABLE::anonymous_type` |  | A union: an offset or id in the file, the pointer `setData` puts in its place; or the value as an integer or a float. |
+| 0x10 | `dtiId` | `u32` |  | The DTI id of the variable's class, `cGUIVarInt` or `cGUIVarFloat` (`setData` counts each). |
+| 0x10 | `pDti` | `const MtDTI*` |  | The variable's class. |
+| 0x18 | `(anonymous)` | `nGUI::VARIABLE::anonymous_type` |  | A union: an offset or id in the file, the pointer `setData` puts in its place; or the value as an integer or a float. |
+| 0x18 | `iInit` | `s32` |  | The initial value of an integer variable. *(inferred: the name)* |
+| 0x18 | `fInit` | `f32` |  | The initial value of a float variable. *(inferred: the name)* |
+| 0x1c | `(anonymous)` | `nGUI::VARIABLE::anonymous_type` |  | A union: an offset or id in the file, the pointer `setData` puts in its place; or the value as an integer or a float. |
+| 0x1c | `iMin` | `s32` |  | An integer variable's minimum. *(inferred: the name)* |
+| 0x1c | `fMin` | `f32` |  | A float variable's minimum. *(inferred: the name)* |
+| 0x20 | `(anonymous)` | `nGUI::VARIABLE::anonymous_type` |  | A union: an offset or id in the file, the pointer `setData` puts in its place; or the value as an integer or a float. |
+| 0x20 | `iMax` | `s32` |  | An integer variable's maximum. *(inferred: the name)* |
+| 0x20 | `fMax` | `f32` |  | A float variable's maximum. *(inferred: the name)* |
 
 ## Where the code reads it
 

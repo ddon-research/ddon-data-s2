@@ -46,6 +46,8 @@ When an NPC's or pawn's message groups apply: per group serial, the quest that s
 
 ## Data model
 
+When an NPC's talks are said: each entry names a talk of the NPC's `.mss` and the quests that open and close it, so an NPC says different things as the story moves on. 577 files, one per NPC talk set. *(inferred: the names)*
+
 <!-- data-model:generated begin -->
 The classes `rSituationMsgCtrl` holds its data in, from the DWARF layout records: 3 types with 5 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -59,15 +61,15 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rSituationMsgCtrl::MyDTI` |  | `MtDTI` | 0 |
-| `rSituationMsgCtrl::cSituationData` |  | `MtObject` | 5 |
-| `rSituationMsgCtrl::cSituationData::MyDTI` |  | `MtDTI` | 0 |
+| `rSituationMsgCtrl::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
+| `rSituationMsgCtrl::cSituationData` | When one talk may be said: the quests that open and close it. *(inferred)* | `MtObject` | 5 |
+| `rSituationMsgCtrl::cSituationData::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
 
 ### Fields of `rSituationMsgCtrl`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mArray` | `MtTypedArray<rSituationMsgCtrl::cSituationData>` | 32 |  |
+| 0x70 | `mArray` | `MtTypedArray<rSituationMsgCtrl::cSituationData>` | 32 | The talks' conditions. |
 
 ### Nested types
 
@@ -83,11 +85,11 @@ A class of 32 bytes (0x20); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mGroupSerial` | `u32` |  |  |
-| 0xc | `mStartQuestId` | `u32` |  |  |
-| 0x10 | `mIsStartQuestIdStart` | `bool` |  |  |
-| 0x14 | `mEndQuestId` | `u32` |  |  |
-| 0x18 | `mIsEndQuestIdStart` | `bool` |  |  |
+| 0x8 | `mGroupSerial` | `u32` |  | The talk, by `rMsgSet::cMsgGroup::mGroupSerial` in the `.mss` beside the file. *(inferred: the name and the paired file names)* |
+| 0xc | `mStartQuestId` | `u32` |  | The quest from which the talk is said, 0 for always; a quest id whose name is `q<id>_00.gmd`'s first message. *(inferred)* |
+| 0x10 | `mIsStartQuestIdStart` | `bool` |  | Whether the talk starts when that quest starts, rather than when it is cleared. *(inferred: the name)* |
+| 0x14 | `mEndQuestId` | `u32` |  | The quest after which the talk is no longer said, 0 for never. *(inferred)* |
+| 0x18 | `mIsEndQuestIdStart` | `bool` |  | Whether it ends when that quest starts, rather than when it is cleared. *(inferred: the name)* |
 
 #### `rSituationMsgCtrl::cSituationData::MyDTI`
 

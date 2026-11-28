@@ -37,6 +37,8 @@ An [rTbl2](../../formats/rtbl2.md) table. After the version, `loadCore` (0x6d07a
 
 ## Data model
 
+A pawn's priority thinking: a list of entries, each with a priority and the commands it runs, and the orders that switch it off. The pawn takes the highest entry that applies. *(inferred: the names)*
+
 <!-- data-model:generated begin -->
 The classes `rPriorityThink` holds its data in, from the DWARF layout records: 6 types with 8 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -50,8 +52,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cPrioThkCode`](../../data-classes/ai-and-fsm/cPrioThkCode.md) |  | `cAIResource` | 6 |
-| `rPriorityThink::MyDTI` |  | `MtDTI` | 0 |
+| [`cPrioThkCode`](../../data-classes/ai-and-fsm/cPrioThkCode.md) | One entry of a pawn's priority thinking: a priority, the commands it runs and the orders that turn it off. *(inferred)* | `cAIResource` | 6 |
+| `rPriorityThink::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
 
 ### Fields of `rPriorityThink`
 

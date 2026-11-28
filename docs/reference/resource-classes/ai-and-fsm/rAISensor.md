@@ -57,6 +57,8 @@ The first 8 of 9 members.
 
 ## Data model
 
+A character's senses: each sensor is a sphere and a cone on a joint that detects objects of given categories and groups. A file lists the sensors of one character. *(inferred: the names)*
+
 <!-- data-model:generated begin -->
 The classes `rAISensor` holds its data in, from the DWARF layout records: 4 types with 9 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -70,16 +72,16 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cAISensorNodeRes`](../../data-classes/ai-and-fsm/cAISensorNodeRes.md) |  | `cAIResource` | 8 |
-| `rAISensor::MyDTI` |  | `MtDTI` | 0 |
+| [`cAISensorNodeRes`](../../data-classes/ai-and-fsm/cAISensorNodeRes.md) | One sensor: a sphere and cone on a joint, and what it detects. *(inferred)* | `cAIResource` | 8 |
+| `rAISensor::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
 
 ### Fields of `rAISensor`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mMagic` | `u32` |  |  |
-| 0x74 | `mVersion` | `u32` |  |  |
-| 0x78 | `mNodes` | `MtTypedArray<cAISensorNodeRes>` | 32 |  |
+| 0x70 | `mMagic` | `u32` |  | The file's magic number. |
+| 0x74 | `mVersion` | `u32` |  | The file's version. |
+| 0x78 | `mNodes` | `MtTypedArray<cAISensorNodeRes>` | 32 | The sensors, one `cAISensorNodeRes` each. |
 
 ### Nested types
 

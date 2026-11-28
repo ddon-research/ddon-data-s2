@@ -15,17 +15,17 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `attr` | `u32` |  |  |
-| 0x0 | `initParamNum` | `u32` |  |  |
-| 0x0 | `paramNum` | `u32` |  |  |
-| 0x4 | `loopStart` | `u32` |  |  |
-| 0x4 | `frameCount` | `u32` |  |  |
-| 0x8 | `(anonymous)` | `nGUI::OBJ_SEQUENCE::anonymous_type` |  |  |
-| 0x8 | `initParamIndex` | `u32` |  |  |
-| 0x8 | `pInitParam` | `nGUI::INIT_PARAM*` |  |  |
-| 0x10 | `(anonymous)` | `nGUI::OBJ_SEQUENCE::anonymous_type` |  |  |
-| 0x10 | `paramIndex` | `u32` |  |  |
-| 0x10 | `pParam` | `nGUI::PARAM*` |  |  |
+| 0x0 | `attr` | `u32` |  | A bit-field: attributes. *(inferred: the name)* |
+| 0x0 | `initParamNum` | `u32` |  | A bit-field: the number of initial parameters for this object in this sequence. |
+| 0x0 | `paramNum` | `u32` |  | A bit-field: the number of animated parameters. |
+| 0x4 | `loopStart` | `u32` |  | A bit-field: the frame the loop restarts at. *(inferred: the name)* |
+| 0x4 | `frameCount` | `u32` |  | A bit-field: the sequence's length in frames for this object. *(inferred: the name)* |
+| 0x8 | `(anonymous)` | `nGUI::OBJ_SEQUENCE::anonymous_type` |  | A union: an index in the file, the pointer `setData` puts in its place. |
+| 0x8 | `initParamIndex` | `u32` |  | The index of the first initial parameter. |
+| 0x8 | `pInitParam` | `nGUI::INIT_PARAM*` |  | The first initial parameter (`setData`). |
+| 0x10 | `(anonymous)` | `nGUI::OBJ_SEQUENCE::anonymous_type` |  | A union: an index in the file, the pointer `setData` puts in its place. |
+| 0x10 | `paramIndex` | `u32` |  | The index of the first animated parameter. |
+| 0x10 | `pParam` | `nGUI::PARAM*` |  | The first animated parameter (`setData`). |
 
 ## Where the code reads it
 

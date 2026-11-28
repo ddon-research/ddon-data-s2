@@ -48,6 +48,10 @@ A message package: the game's text for one screen, quest, talk or list, as named
 
 ## Data model
 
+A `.gmd` package holds the game's text, and almost every other table that shows text holds only a *message index* into one. The index is the position of a message in the package: `rGUIMessage::getMessage(index)` returns `mpMessage[index]`. Each message also has a key, and `getIndexFromName(name)` finds a message by key through the hash table, so code can ask for `STAGE_NAME_1` instead of index 0.
+
+To read an id from a table, find the package that table pairs with, then the message. The package is fixed by the system that reads the table, not stored in the record: ability names are in `ui/gui_cmn/ui/00_message/skill/ability_name.gmd`, stage names in `ui/gui_cmn/ui/00_message/common/stage_list.gmd`, a quest's texts in its own `quest/q<id>/ui/00_message/quest_info/q<id>_00.gmd`, and an NPC talk file (`.mss`) beside the `.gmd` of the same name. For example, the first record of `ability_data.abd` has `mId` 27 and `mMsgNameIndex` 0; message 0 of `ability_name.gmd` has the key `ABILITY_NAME_27` and the text "Precision", and message 0 of `ability_info.gmd`, `ABILITY_INFO_27`, describes it. The keys often carry the record's own id, which confirms the pairing. Message 0 of `stage_list.gmd` is `STAGE_NAME_1`, "Lestania". ddon-extractor resolves ids in the same way: its lookup table lists the packages, and the pages of the tables in this category name the package each field uses. *(The package paths are ddon-extractor's; the game's code names them where it opens them.)* [GUI layouts and game text](../../../explanation/resources/gui-layouts.md#text-a-package-and-an-index) lists the pairings of this category's tables.
+
 <!-- data-model:generated begin -->
 The classes `rGUIMessage` holds its data in, from the DWARF layout records: 3 types with 13 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -61,26 +65,26 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rGUIMessage::INDEX` |  |  | 11 |
-| `rGUIMessage::MyDTI` |  | `MtDTI` | 0 |
+| `rGUIMessage::INDEX` | One named message: its key's hashes, its name and the index of its text. |  | 11 |
+| `rGUIMessage::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
 
 ### Fields of `rGUIMessage`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mVersion` | `u32` |  |  |
-| 0x74 | `mLanguageId` | `u32` |  |  |
-| 0x78 | `mUpdateTime` | `t64` |  |  |
-| 0x80 | `mIndexNum` | `u32` |  |  |
-| 0x88 | `mpIndex` | `rGUIMessage::INDEX*` |  |  |
-| 0x90 | `mIndexNameBufferSize` | `u32` |  |  |
-| 0x98 | `mIndexNameBuffer` | `MT_CTSTR` |  |  |
-| 0xa0 | `mMessageNum` | `u32` |  |  |
-| 0xa8 | `mPackageName` | `MT_CTSTR` |  |  |
-| 0xb0 | `mBufferSize` | `u32` |  |  |
-| 0xb8 | `mBufferTop` | `MT_STR` |  |  |
-| 0xc0 | `mpMessage` | `MT_STR*` |  |  |
-| 0xc8 | `mpHashTable` | `rGUIMessage::HASH_TABLE_NODE[256]` | 2048 |  |
+| 0x70 | `mVersion` | `u32` |  | The format version 0x10302, checked by `load`. |
+| 0x74 | `mLanguageId` | `u32` |  | The language of the package's text (`getLanguageId`); 0, `LANGUAGE_JAPANESE`, in the extractor's export of the season-2 PC files. |
+| 0x78 | `mUpdateTime` | `t64` |  | When the package was built (`getUpdateTime2`, `checkUpdateTime`). *(inferred: the name)* |
+| 0x80 | `mIndexNum` | `u32` |  | The number of named entries in `mpIndex` (`getIndexNum`). |
+| 0x88 | `mpIndex` | `rGUIMessage::INDEX*` |  | The named entries, in message order: `getIndex(u32)` returns `&mpIndex[index]`. |
+| 0x90 | `mIndexNameBufferSize` | `u32` |  | The size of the key name buffer. |
+| 0x98 | `mIndexNameBuffer` | `MT_CTSTR` |  | The keys, zero-terminated (`STAGE_NAME_1`, `ABILITY_NAME_27`); `INDEX::pName` points into it. |
+| 0xa0 | `mMessageNum` | `u32` |  | The number of messages (`getMessageNum`); `getMessage(index)` returns "" past it. |
+| 0xa8 | `mPackageName` | `MT_CTSTR` |  | The package's name (`getPackageName`); `TextWeb` in the files read. |
+| 0xb0 | `mBufferSize` | `u32` |  | The size of the message text buffer. |
+| 0xb8 | `mBufferTop` | `MT_STR` |  | The message text, zero-terminated strings with inline tags such as `<COL ffdc78>`. |
+| 0xc0 | `mpMessage` | `MT_STR*` |  | One pointer per message into `mBufferTop`: `getMessage(index)` returns `mpMessage[index]`. A table's message index is an index into this array. |
+| 0xc8 | `mpHashTable` | `rGUIMessage::HASH_TABLE_NODE[256]` | 2048 | 256 buckets that find a key's `INDEX` by its hashes (`searchINDEXFromHashTable`, used by `getIndex(name)` and `getIndexFromName`). |
 
 ### Nested types
 
@@ -90,8 +94,8 @@ A union of 8 bytes (0x8); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `offset` | `size_t` |  |  |
-| 0x0 | `pIndex` | `rGUIMessage::INDEX*` |  |  |
+| 0x0 | `offset` | `size_t` |  | In the file, the bucket's first entry as an index or offset; after the load, the pointer `pIndex`. *(inferred: the union)* |
+| 0x0 | `pIndex` | `rGUIMessage::INDEX*` |  | The first `INDEX` of the bucket. |
 
 #### `rGUIMessage::INDEX`
 
@@ -99,17 +103,17 @@ A struct of 32 bytes (0x20); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `index` | `u32` |  |  |
-| 0x0 | `isSameHashDiffName` | `u32` |  |  |
-| 0x4 | `hashA` | `u32` |  |  |
-| 0x8 | `hashB` | `u32` |  |  |
-| 0xc | `padding` | `u32` |  |  |
-| 0x10 | `(anonymous)` | `rGUIMessage::INDEX::anonymous_type` |  |  |
-| 0x10 | `offset` | `size_t` |  |  |
-| 0x10 | `pName` | `MT_CTSTR` |  |  |
-| 0x18 | `(anonymous)` | `rGUIMessage::INDEX::anonymous_type` |  |  |
-| 0x18 | `linkOffst` | `size_t` |  |  |
-| 0x18 | `pLink` | `rGUIMessage::INDEX*` |  |  |
+| 0x0 | `index` | `u32` |  | A bit-field: the entry's message index, which `getIndexFromName` returns (0xffffffff for an unknown name). |
+| 0x0 | `isSameHashDiffName` | `u32` |  | A bit-field: set when another key has the same hash, so the search compares names. *(inferred: the name)* |
+| 0x4 | `hashA` | `u32` |  | The key's first hash (`hashString` with one CRC base). *(inferred: the names; the extractor calls the two `KeyCrcHashDouble` and `KeyCrcHashTriple`)* |
+| 0x8 | `hashB` | `u32` |  | The key's second hash. *(inferred: the names)* |
+| 0xc | `padding` | `u32` |  | Padding. |
+| 0x10 | `(anonymous)` | `rGUIMessage::INDEX::anonymous_type` |  | A union: an offset in the file, the pointer the load puts in its place. |
+| 0x10 | `offset` | `size_t` |  | In the file, the offset of the key in `mIndexNameBuffer`, or of the next entry of the same bucket. |
+| 0x10 | `pName` | `MT_CTSTR` |  | The key, a string in `mIndexNameBuffer`. |
+| 0x18 | `(anonymous)` | `rGUIMessage::INDEX::anonymous_type` |  | A union: an offset in the file, the pointer the load puts in its place. |
+| 0x18 | `linkOffst` | `size_t` |  | In the file, the offset of the next entry in the same hash bucket (the spelling `Offst` is the game's). |
+| 0x18 | `pLink` | `rGUIMessage::INDEX*` |  | The next entry in the same hash bucket. |
 
 #### `rGUIMessage::MyDTI`
 

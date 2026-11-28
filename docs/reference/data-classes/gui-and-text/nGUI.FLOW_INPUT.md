@@ -15,10 +15,10 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `conditionNum` | `u32` |  |  |
-| 0x8 | `(anonymous)` | `nGUI::FLOW_INPUT::anonymous_type` |  |  |
-| 0x8 | `conditionIndex` | `u32` |  |  |
-| 0x8 | `conditionAdrs` | `nGUI::INPUT_CONDITION*` |  |  |
+| 0x0 | `conditionNum` | `u32` |  | The number of input conditions, from `conditionIndex` on. |
+| 0x8 | `(anonymous)` | `nGUI::FLOW_INPUT::anonymous_type` |  | A union: the condition index in the file, the pointer `setData` puts in its place. |
+| 0x8 | `conditionIndex` | `u32` |  | The index of the first `INPUT_CONDITION`. |
+| 0x8 | `conditionAdrs` | `nGUI::INPUT_CONDITION*` |  | The first input condition (`setData`). |
 
 ## Where the code reads it
 

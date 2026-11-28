@@ -56,6 +56,8 @@ The class has no `save`; the round trip uses the reconstruction's derived save.
 
 ## Data model
 
+A pawn reacts to what enemies do: this table maps an enemy action number to the pawn action it answers with, and flags of the switch's type. The names are the evidence; ddon-extractor reads the same three fields. *(inferred)*
+
 <!-- data-model:generated begin -->
 The classes `rAIPawnActNoSwitch` holds its data in, from the DWARF layout records: 3 types with 4 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -69,8 +71,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cAIPawnActNoSwitch`](../../data-classes/ai-and-fsm/cAIPawnActNoSwitch.md) |  | `MtObject` | 3 |
-| `rAIPawnActNoSwitch::MyDTI` |  | `MtDTI` | 0 |
+| [`cAIPawnActNoSwitch`](../../data-classes/ai-and-fsm/cAIPawnActNoSwitch.md) | One switch: when an enemy starts an action, the pawn action it maps to. *(inferred)* | `MtObject` | 3 |
+| `rAIPawnActNoSwitch::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
 
 ### Fields of `rAIPawnActNoSwitch`
 

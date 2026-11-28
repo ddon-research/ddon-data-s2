@@ -45,6 +45,8 @@ The texts a quest shows: a short list of entries, each a text type and the index
 
 ## Data model
 
+A quest's texts: each entry is a kind (the name, the order, and the other `QUEST_TEXT_TYPE` kinds) and a message index into the quest's own `.gmd`. For quest 1 the first two are the name "Resolutions and Omens" and the order "Gritten Fort is being raided by the Orc army …".
+
 <!-- data-model:generated begin -->
 The classes `rQuestTextData` holds its data in, from the DWARF layout records: 3 types with 2 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -58,15 +60,15 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rQuestTextData::MyDTI` |  | `MtDTI` | 0 |
-| `rQuestTextData::cTextData` |  | `MtObject` | 2 |
-| `rQuestTextData::cTextData::MyDTI` |  | `MtDTI` | 0 |
+| `rQuestTextData::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
+| `rQuestTextData::cTextData` | One text of a quest: its kind and its message. *(inferred)* | `MtObject` | 2 |
+| `rQuestTextData::cTextData::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
 
 ### Fields of `rQuestTextData`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mArray` | `MtTypedArray<rQuestTextData::cTextData>` | 32 |  |
+| 0x70 | `mArray` | `MtTypedArray<rQuestTextData::cTextData>` | 32 | The quest's texts. |
 
 ### Nested types
 
@@ -82,8 +84,8 @@ A class of 16 bytes (0x10); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mType` | `u32` |  |  |
-| 0xc | `mMsgGmdIdx` | `u32` |  |  |
+| 0x8 | `mType` | `u32` |  | The kind of text, a `QUEST_TEXT_TYPE` (DWARF's `nQuest`): 0 the name (`QUEST_TEXT_TYPE_NAME`), 1 the order (`QUEST_TEXT_TYPE_ORDER`) in the extractor's export of `q00000001_00.qtd`. |
+| 0xc | `mMsgGmdIdx` | `u32` |  | The text: a message index into the quest's `quest_info/q<id>_00.gmd`. *(inferred: the extractor's path rule)* |
 
 #### `rQuestTextData::cTextData::MyDTI`
 

@@ -14,11 +14,11 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mAutoWordSituationID` | `u32` |  |  |
-| 0xc | `mAutoCommonSituationID` | `u32` |  |  |
-| 0x10 | `mLinkAutoMotionType` | `u32` |  |  |
-| 0x14 | `mPersonalityMsgNos` | `cAIPawnAutoWordNode::cPersonalityMsgNos` |  |  |
-| 0x38 | `mPersonalitySndNos` | `cAIPawnAutoWordNode::cPersonalityMsgNos` |  |  |
+| 0x8 | `mAutoWordSituationID` | `u32` |  | The situation in which a pawn speaks unprompted (ddon-extractor's `AIPawnAutoWordSituationType`). *(inferred)* |
+| 0xc | `mAutoCommonSituationID` | `u32` |  | A shared situation id the word also answers to. *(inferred: the name)* |
+| 0x10 | `mLinkAutoMotionType` | `u32` |  | The gesture (`cAIPawnAutoMotionNode::mMotType`) played with the words. *(inferred: the name)* |
+| 0x14 | `mPersonalityMsgNos` | `cAIPawnAutoWordNode::cPersonalityMsgNos` |  | One message number per pawn personality: the line the pawn says, chosen by its personality. *(inferred: the name and the type `cPersonalityMsgNos`)* |
+| 0x38 | `mPersonalitySndNos` | `cAIPawnAutoWordNode::cPersonalityMsgNos` |  | One voice (sound) number per personality, beside the message numbers. *(inferred: the name)* |
 
 ## Where the code reads it
 

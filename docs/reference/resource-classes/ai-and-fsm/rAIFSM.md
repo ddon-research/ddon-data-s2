@@ -54,6 +54,10 @@ The class has no `save` of its own; the round trip uses the reconstruction's der
 
 ## Data model
 
+An `rAIFSM` is a small state machine that scripts how something behaves over time: an NPC who walks to a spot, turns to the player and speaks; an event that fades out, moves the camera and starts a quest; a lever that plays a camera cut. Most of the 1,826 files belong to events (1,520), the rest to quests (249) and stages (57), and the class whose variables the machine reads (`mOwnerObjectName`) is nearly always `cFSMUnit`, a unit in the world, or `cFSMEvent`.
+
+The data nests in three levels. A *cluster* holds the states (nodes) and names the one it starts in. A *node* lists what it does while it is the current state, its processes, and where it may go next, its links. A *process* names a process container such as `SetMotion`, `SetNeck` or `CallMessage` and carries that container's parameters, an object of one of the `cFSMOrderParam` kinds (27 of them have a DWARF layout, such as `cFSMOrderParamSetEnemy` or `cFSMOrderParamCallEvent`). A link waits on a condition from the embedded [rAIConditionTree](rAIConditionTree.md), for example "the motion has ended" (`cFSMUnit::IsEndSetMotion`) or "the message has been read" (`cFSMEvent::IsEndMessage`). A node can hold a whole sub-cluster, so a machine can run a smaller machine inside one of its states. [AI state machines](../../../explanation/resources/ai-state-machines.md) walks through a file.
+
 <!-- data-model:generated begin -->
 The classes `rAIFSM` holds its data in, from the DWARF layout records: 10 types with 41 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -67,17 +71,17 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cAIFSMCluster`](../../data-classes/ai-and-fsm/cAIFSMCluster.md) |  | `cAIResource` | 5 |
-| `rAIFSM::MyDTI` |  | `MtDTI` | 0 |
+| [`cAIFSMCluster`](../../data-classes/ai-and-fsm/cAIFSMCluster.md) | A state machine: its states (nodes), the transitions between them and what each state does; one root cluster per file, sub-clusters inside nodes. | `cAIResource` | 5 |
+| `rAIFSM::MyDTI` | The class's run-time type record; no data. | `MtDTI` | 0 |
 
 ### Fields of `rAIFSM`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mOwnerObjectName` | `MtString` | 8 |  |
-| 0x78 | `mpRootCluster` | `cAIFSMCluster*` |  |  |
-| 0x80 | `mpConditionTree` | `rAIConditionTree*` |  |  |
-| 0x88 | `mFSMAttribute` | `u32` |  |  |
+| 0x70 | `mOwnerObjectName` | `MtString` | 8 | The class whose variables the machine's conditions read and whose processes it runs: `cFSMUnit` (1,579 files), `cFSMEvent` (190), `cFSMOrder` (34), `cFSMCamEv` (22), `cFSMBase` (1) (over the 1,826 `.fsm` files). *(inferred: the name and the matching condition owners)* |
+| 0x78 | `mpRootCluster` | `cAIFSMCluster*` |  | The top-level state machine. |
+| 0x80 | `mpConditionTree` | `rAIConditionTree*` |  | The transition conditions: an embedded `rAIConditionTree` whose trees `cAIFSMLink::mConditionId` names. |
+| 0x88 | `mFSMAttribute` | `u32` |  | The machine's attribute word: 3 in 1,819 files, 0 in 7 (over the 1,826 `.fsm` files). *(inferred: the name)* |
 
 ### Nested types
 

@@ -40,6 +40,8 @@ The file holds no record.
 
 ## Data model
 
+The chat commands a player can type and their help texts. The one file of the season-2 client holds no records. *(inferred: the names)*
+
 <!-- data-model:generated begin -->
 The classes `rTbl2ChatMacro` holds its data in, from the DWARF layout records: 2 types with 3 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -53,8 +55,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cTbl2ChatMacro`](../../data-classes/gui-and-text/cTbl2ChatMacro.md) |  | `MtObject` | 3 |
-| `rTbl2ChatMacro::MyDTI` |  | `MtDTI` | 0 |
+| [`cTbl2ChatMacro`](../../data-classes/gui-and-text/cTbl2ChatMacro.md) | One chat command: its text, the command it runs and its help. *(inferred)* | `MtObject` | 3 |
+| `rTbl2ChatMacro::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
 
 ### Fields of `rTbl2ChatMacro`
 

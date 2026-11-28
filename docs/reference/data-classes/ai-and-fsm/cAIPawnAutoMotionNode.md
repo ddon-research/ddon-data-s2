@@ -15,14 +15,14 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mMotType` | `u32` |  |  |
-| 0xc | `mGroupNo` | `u32` |  |  |
-| 0x10 | `mGroupSelectType` | `u32` |  |  |
-| 0x14 | `mWaitMoveType` | `u32` |  |  |
-| 0x18 | `mBeginMinFrame` | `f32` |  |  |
-| 0x1c | `mBeginMaxFrame` | `f32` |  |  |
-| 0x20 | `mEnableSituation` | `cAIPawnTalkMotSituationFlag` | 4 |  |
-| 0x24 | `mEMotActionNo` | `u32` |  |  |
+| 0x8 | `mMotType` | `u32` |  | The kind of gesture: none, greet, joy, shout, pray (ddon-extractor's `AIPawnAutoMotionType`, values 0 to 7). *(inferred)* |
+| 0xc | `mGroupNo` | `u32` |  | The gesture group, one of ddon-extractor's `AIPawnAutoMotionGroupType` (greet, bow, salute, nod, cry, laugh and 26 more). *(inferred)* |
+| 0x10 | `mGroupSelectType` | `u32` |  | Which pawns the entry is for: default, man or woman (ddon-extractor's `AIPawnAutoMotionGroupSelectType`). *(inferred)* |
+| 0x14 | `mWaitMoveType` | `u32` |  | Whether the pawn waits or moves while it gestures. *(inferred: the name)* |
+| 0x18 | `mBeginMinFrame` | `f32` |  | The earliest frame at which the gesture may begin. *(inferred: the name)* |
+| 0x1c | `mBeginMaxFrame` | `f32` |  | The latest frame at which the gesture may begin. *(inferred: the name)* |
+| 0x20 | `mEnableSituation` | `cAIPawnTalkMotSituationFlag` | 4 | The situations that allow the gesture (`cAIPawnTalkMotSituationFlag`): party, quest success, rank-in, job level-up, quest failed, player dead, waiting in the lobby or stage, battle end (ddon-extractor's `AIPawnAutoMotionSituationType`). *(inferred)* |
+| 0x24 | `mEMotActionNo` | `u32` |  | The emote action number the pawn plays. *(inferred: the name)* |
 
 ## Where the code reads it
 

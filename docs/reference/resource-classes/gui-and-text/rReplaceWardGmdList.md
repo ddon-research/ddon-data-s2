@@ -40,6 +40,8 @@ Every member (1) is a type the dump does not print, and no extractor JSON names 
 
 ## Data model
 
+A list of message packages, by path, that take part in a word replacement (`same_letter_list.repgmdlist`, 117 packages). *(inferred: the names and the file name)*
+
 <!-- data-model:generated begin -->
 The classes `rReplaceWardGmdList` holds its data in, from the DWARF layout records: 2 types with 1 field, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -53,8 +55,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cReplaceWardGmdList`](../../data-classes/gui-and-text/cReplaceWardGmdList.md) |  | `MtObject` | 1 |
-| `rReplaceWardGmdList::MyDTI` |  | `MtDTI` | 0 |
+| [`cReplaceWardGmdList`](../../data-classes/gui-and-text/cReplaceWardGmdList.md) | One message package whose words are replaced. *(inferred)* | `MtObject` | 1 |
+| `rReplaceWardGmdList::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
 
 ### Fields of `rReplaceWardGmdList`
 

@@ -14,12 +14,12 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mCommands` | `MtTypedArray<cPrioThkCmd>` | 32 |  |
-| 0x28 | `mPrio` | `s32` |  |  |
-| 0x2c | `mID` | `u32` |  |  |
-| 0x30 | `mDisableOrder` | `cAIPawnOrderFlag` | 32 |  |
-| 0x50 | `mDisableTypeFlag` | `cAIPawnOrderTypeFlag` | 4 |  |
-| 0x54 | `mCodeFlag` | `u32` |  |  |
+| 0x8 | `mCommands` | `MtTypedArray<cPrioThkCmd>` | 32 | The commands the entry runs (`cPrioThkCmd`), in order. *(inferred: the name)* |
+| 0x28 | `mPrio` | `s32` |  | The entry's priority: the thinking picks the highest entry whose conditions hold. *(inferred: the name, priority think)* |
+| 0x2c | `mID` | `u32` |  | The entry's id. *(inferred: the name)* |
+| 0x30 | `mDisableOrder` | `cAIPawnOrderFlag` | 32 | The pawn orders that turn the entry off (`cAIPawnOrderFlag`, 256 bits). *(inferred: the name)* |
+| 0x50 | `mDisableTypeFlag` | `cAIPawnOrderTypeFlag` | 4 | The order types that turn it off (`cAIPawnOrderTypeFlag`). *(inferred: the name)* |
+| 0x54 | `mCodeFlag` | `u32` |  | Flags of the entry. *(inferred: the name)* |
 
 ## Where the code reads it
 

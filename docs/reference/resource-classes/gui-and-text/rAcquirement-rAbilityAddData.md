@@ -46,6 +46,18 @@ A default [rTbl2](../../formats/rtbl2.md) table: version, record count (452 in e
 
 † ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 904 values compared.
 
+## Data model
+
+Each record gives one augment's levels: for the augment `mId` (the ids of [rAbilityData](rAcquirement-rAbilityData.md)), `mLvArray` lists, level by level, the job level needed and the job points it costs (6 levels for the first records). DWARF has no layout record of `rAcquirement::rAbilityAddData`, so this section is written by hand from the member reads of `loadData`.
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `mId` | `u16` | The augment's id, as in `rAbilityData`. |
+| `mSortCategory` | `u8` | The category the augment is sorted under. *(inferred: the name)* |
+| `mLvArray` | `cAbilityLevelData` array | One entry per level of the augment. |
+| `cAbilityLevelData::mNeedLv` | `u16` | The job level needed for the level. *(inferred: the name)* |
+| `cAbilityLevelData::mNeedJp` | `u32` | The job points the level costs. *(inferred: the name)* |
+
 ## References
 
 | Direction | Class | Kind |

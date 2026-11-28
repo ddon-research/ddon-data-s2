@@ -46,6 +46,8 @@ One tutorial guide's dialog: the message indexes of its title and category, and 
 
 ## Data model
 
+A tutorial dialog: its title and category, and its pages, each a picture and a text from the tutorial's `.gmd`. 174 files, one per tutorial; see [Tutorials](../../../explanation/features/tutorials.md).
+
 <!-- data-model:generated begin -->
 The classes `rTutorialDialogMessage` holds its data in, from the DWARF layout records: 3 types with 2 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -59,17 +61,17 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rTutorialDialogMessage::MyDTI` |  | `MtDTI` | 0 |
-| `rTutorialDialogMessage::cDialogPage` |  | `MtObject` | 2 |
-| `rTutorialDialogMessage::cDialogPage::MyDTI` |  | `MtDTI` | 0 |
+| `rTutorialDialogMessage::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
+| `rTutorialDialogMessage::cDialogPage` | One page of a tutorial dialog: an image and a text. *(inferred)* | `MtObject` | 2 |
+| `rTutorialDialogMessage::cDialogPage::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
 
 ### Fields of `rTutorialDialogMessage`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mTitleGmdIdx` | `u32` |  |  |
-| 0x74 | `mCategoryGmdIdx` | `u32` |  |  |
-| 0x78 | `mPageInfo` | `MtTypedArray<rTutorialDialogMessage::cDialogPage>` | 32 |  |
+| 0x70 | `mTitleGmdIdx` | `u32` |  | The dialog's title: `TUTORIAL_<n>` of `tutorial_guide.gmd` (the extractor's `TutorialTitleName`). *(inferred)* |
+| 0x74 | `mCategoryGmdIdx` | `u32` |  | The dialog's category in `tutorial_guide_category.gmd`. *(inferred: the name and the lookup table)* |
+| 0x78 | `mPageInfo` | `MtTypedArray<rTutorialDialogMessage::cDialogPage>` | 32 | The dialog's pages, in order. |
 
 ### Nested types
 
@@ -85,8 +87,8 @@ A class of 16 bytes (0x10); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mTextGmdIdx` | `u32` |  |  |
-| 0xc | `mImageId` | `u32` |  |  |
+| 0x8 | `mTextGmdIdx` | `u32` |  | The page's text, a message index into the tutorial's own `.gmd` in the parallel `00_message` folder. *(inferred: the extractor's path rule)* |
+| 0xc | `mImageId` | `u32` |  | The picture shown on the page. *(inferred: the name)* |
 
 #### `rTutorialDialogMessage::cDialogPage::MyDTI`
 

@@ -48,6 +48,8 @@ ddon-extractor's JSON agrees on all 316 values compared.
 
 ## Data model
 
+The key configuration screen's rows: each assignable action, its description and the heading it is listed under, in display order.
+
 <!-- data-model:generated begin -->
 The classes `rKeyConfigTextTable` holds its data in, from the DWARF layout records: 3 types with 6 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -61,14 +63,14 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`nKeyConfigTextTable::cKeyText`](../../data-classes/gui-and-text/nKeyConfigTextTable.cKeyText.md) |  | `cUIObject` | 6 |
-| `rKeyConfigTextTable::MyDTI` |  | `MtDTI` | 0 |
+| [`nKeyConfigTextTable::cKeyText`](../../data-classes/gui-and-text/nKeyConfigTextTable.cKeyText.md) | One assignable action of the key configuration screen. *(inferred)* | `cUIObject` | 6 |
+| `rKeyConfigTextTable::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
 
 ### Fields of `rKeyConfigTextTable`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x80 | `mSortedArray` | `nKeyConfigTextTable::KeyTexts` |  |  |
+| 0x80 | `mSortedArray` | `nKeyConfigTextTable::KeyTexts` |  | The actions, sorted for the screen. *(inferred: the name)* |
 
 ### Nested types
 

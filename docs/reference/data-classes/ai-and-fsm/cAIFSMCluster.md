@@ -15,11 +15,11 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mId` | `u32` |  |  |
-| 0xc | `mOwnerNodeUniqueId` | `u32` |  |  |
-| 0x10 | `mInitialStateId` | `u32` |  |  |
-| 0x14 | `mNodeNum` | `u32` |  |  |
-| 0x18 | `mpNodeList` | `cAIFSMNode* *` |  |  |
+| 0x8 | `mId` | `u32` |  | The cluster's id inside its file; the root cluster is 0. *(inferred: the name; the extractor's `Id`)* |
+| 0xc | `mOwnerNodeUniqueId` | `u32` |  | The `mUniqueId` of the node that owns this cluster as its sub-cluster; 0 for the root cluster. *(inferred: the name and the extractor's export)* |
+| 0x10 | `mInitialStateId` | `u32` |  | The `mId` of the node the machine enters when the cluster starts (an `MtProperty` of the class, `cAIFSMCluster::createProperty`). |
+| 0x14 | `mNodeNum` | `u32` |  | The number of nodes in `mpNodeList`: 1 to 84 per file, 8 the median, counting sub-clusters (over the 1,826 `.fsm` files). |
+| 0x18 | `mpNodeList` | `cAIFSMNode* *` |  | The cluster's states: an array of `mNodeNum` node pointers, filled by the XFS load (`cAIFSMCluster::createNodeList`, `setNode`). |
 
 ## Where the code reads it
 

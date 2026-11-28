@@ -15,14 +15,14 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `type` | `u32` |  |  |
-| 0x4 | `operatorNum` | `u32` |  |  |
-| 0x8 | `(anonymous)` | `nGUI::SWITCH_CONDITION::anonymous_type` |  |  |
-| 0x8 | `nextIndex` | `u32` |  |  |
-| 0x8 | `nextAdrs` | `nGUI::FLOW*` |  |  |
-| 0x10 | `(anonymous)` | `nGUI::SWITCH_CONDITION::anonymous_type` |  |  |
-| 0x10 | `operatorIndex` | `u32` |  |  |
-| 0x10 | `operatorAdrs` | `nGUI::SWITCH_OPERATOR*` |  |  |
+| 0x0 | `type` | `u32` |  | The kind of comparison. *(inferred: the name)* |
+| 0x4 | `operatorNum` | `u32` |  | The number of operators, from `operatorIndex` on. |
+| 0x8 | `(anonymous)` | `nGUI::SWITCH_CONDITION::anonymous_type` |  | A union: an index in the file, the pointer `setData` puts in its place. |
+| 0x8 | `nextIndex` | `u32` |  | The flow node the switch goes to when the condition holds, 0xffffffff for none. |
+| 0x8 | `nextAdrs` | `nGUI::FLOW*` |  | That flow node (`setData`). |
+| 0x10 | `(anonymous)` | `nGUI::SWITCH_CONDITION::anonymous_type` |  | A union: an index in the file, the pointer `setData` puts in its place. |
+| 0x10 | `operatorIndex` | `u32` |  | The index of the first `SWITCH_OPERATOR`, 0xffffffff for none. |
+| 0x10 | `operatorAdrs` | `nGUI::SWITCH_OPERATOR*` |  | The first operator (`setData`). |
 
 ## Where the code reads it
 

@@ -58,6 +58,8 @@ The class has no `save`; the round trip uses the reconstruction's derived save.
 
 ## Data model
 
+The lines a pawn says without being asked, by situation: each entry names a situation, a gesture to play with the words, and one message and one voice number per pawn personality, so two pawns in the same situation can say different things. *(inferred: the names)*
+
 <!-- data-model:generated begin -->
 The classes `rAIPawnAutoWordTbl` holds its data in, from the DWARF layout records: 3 types with 5 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -71,8 +73,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cAIPawnAutoWordNode`](../../data-classes/ai-and-fsm/cAIPawnAutoWordNode.md) |  | `cAIResource` | 5 |
-| `rAIPawnAutoWordTbl::MyDTI` |  | `MtDTI` | 0 |
+| [`cAIPawnAutoWordNode`](../../data-classes/ai-and-fsm/cAIPawnAutoWordNode.md) | A line a pawn says on its own in a situation, one message per personality. *(inferred)* | `cAIResource` | 5 |
+| `rAIPawnAutoWordTbl::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
 
 ### Fields of `rAIPawnAutoWordTbl`
 

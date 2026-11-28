@@ -15,9 +15,9 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `(anonymous)` | `nGUI::INPUT_CONDITION::anonymous_type` |  |  |
-| 0x0 | `nextIndex` | `u32` |  |  |
-| 0x0 | `nextAdrs` | `nGUI::FLOW*` |  |  |
+| 0x0 | `(anonymous)` | `nGUI::INPUT_CONDITION::anonymous_type` |  | A union: a flow index in the file, the pointer `setData` puts in its place. |
+| 0x0 | `nextIndex` | `u32` |  | The index of the flow node the input leads to. |
+| 0x0 | `nextAdrs` | `nGUI::FLOW*` |  | That flow node (`setData`). |
 
 ## Where the code reads it
 

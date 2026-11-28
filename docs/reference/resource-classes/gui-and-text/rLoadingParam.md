@@ -36,6 +36,8 @@ The one property, from `rLoadingParam::createProperty`, is `mArray`: the `cDataL
 
 ## Data model
 
+The loading screens, by area: for each area number, a list of tips and pictures to show while a stage loads. *(inferred: the names)*
+
 <!-- data-model:generated begin -->
 The classes `rLoadingParam` holds its data in, from the DWARF layout records: 5 types with 4 fields, 5 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -49,17 +51,17 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rLoadingParam::MyDTI` |  | `MtDTI` | 0 |
-| `rLoadingParam::cData` |  | `MtObject` | 2 |
-| `rLoadingParam::cData::MyDTI` |  | `MtDTI` | 0 |
-| `rLoadingParam::cDataList` |  | `MtObject` | 2 |
-| `rLoadingParam::cDataList::MyDTI` |  | `MtDTI` | 0 |
+| `rLoadingParam::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
+| `rLoadingParam::cData` | One loading screen: a tip message and an image. *(inferred)* | `MtObject` | 2 |
+| `rLoadingParam::cData::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
+| `rLoadingParam::cDataList` | The loading screens of one area. *(inferred)* | `MtObject` | 2 |
+| `rLoadingParam::cDataList::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
 
 ### Fields of `rLoadingParam`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mArray` | `MtTypedArray<rLoadingParam::cDataList>` | 32 |  |
+| 0x70 | `mArray` | `MtTypedArray<rLoadingParam::cDataList>` | 32 | One list per area. |
 
 ### Nested types
 
@@ -75,8 +77,8 @@ A class of 16 bytes (0x10); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mMsgIdx` | `u32` |  |  |
-| 0xc | `mImgId` | `u32` |  |  |
+| 0x8 | `mMsgIdx` | `u32` |  | The tip's message index in the loading screen's `.gmd`. *(inferred: the name)* |
+| 0xc | `mImgId` | `u32` |  | The image shown. *(inferred: the name)* |
 
 #### `rLoadingParam::cData::MyDTI`
 
@@ -90,8 +92,8 @@ A class of 48 bytes (0x30); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mAreaNo` | `u32` |  |  |
-| 0x10 | `mList` | `MtTypedArray<rLoadingParam::cData>` | 32 |  |
+| 0x8 | `mAreaNo` | `u32` |  | The area the list is for, the area number `area_list.gmd` names as `AREA_NAME_<n>`. *(inferred: the name)* |
+| 0x10 | `mList` | `MtTypedArray<rLoadingParam::cData>` | 32 | The loading screens of the area. |
 
 #### `rLoadingParam::cDataList::MyDTI`
 

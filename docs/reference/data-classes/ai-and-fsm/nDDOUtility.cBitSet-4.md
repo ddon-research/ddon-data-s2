@@ -15,7 +15,7 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `mBit` | `u32[1]` |  |  |
+| 0x0 | `mBit` | `u32[1]` |  | The bits, 32 to a word; this set holds 4. |
 
 ## Where the code reads it
 

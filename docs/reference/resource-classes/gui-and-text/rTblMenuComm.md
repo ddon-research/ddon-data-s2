@@ -34,6 +34,8 @@ The entries of a communication menu (emotes, pawn commands, simple chat texts): 
 
 ## Data model
 
+The communication menu's entries (emotes and set phrases), in categories, each with a voice. *(inferred: the names)*
+
 <!-- data-model:generated begin -->
 The classes `rTblMenuComm` holds its data in, from the DWARF layout records: 5 types with 5 fields, 5 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -47,18 +49,18 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rTblMenuComm::MyDTI` |  | `MtDTI` | 0 |
-| `rTblMenuComm::cData` |  | `MtObject` | 3 |
-| `rTblMenuComm::cData::MyDTI` |  | `MtDTI` | 0 |
-| `rTblMenuComm::cDataList` |  | `MtObject` | 2 |
-| `rTblMenuComm::cDataList::MyDTI` |  | `MtDTI` | 0 |
+| `rTblMenuComm::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
+| `rTblMenuComm::cData` | One entry of a communication menu: two ids and a voice. *(inferred)* | `MtObject` | 3 |
+| `rTblMenuComm::cData::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
+| `rTblMenuComm::cDataList` | One category of the menu. *(inferred)* | `MtObject` | 2 |
+| `rTblMenuComm::cDataList::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
 
 ### Fields of `rTblMenuComm`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mResourceType` | `u32` |  |  |
-| 0x78 | `mArray` | `MtTypedArray<rTblMenuComm::cDataList>` | 32 |  |
+| 0x70 | `mResourceType` | `u32` |  | Which communication menu the file is for. *(inferred: the name)* |
+| 0x78 | `mArray` | `MtTypedArray<rTblMenuComm::cDataList>` | 32 | The categories. |
 
 ### Nested types
 
@@ -74,9 +76,9 @@ A class of 24 bytes (0x18); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mId` | `u32` |  |  |
-| 0xc | `mId2` | `u32` |  |  |
-| 0x10 | `mVoiceId` | `u32` |  |  |
+| 0x8 | `mId` | `u32` |  | The entry's id. *(inferred: the name)* |
+| 0xc | `mId2` | `u32` |  | A second id. *(inferred: the name)* |
+| 0x10 | `mVoiceId` | `u32` |  | The voice played with the entry. *(inferred: the name)* |
 
 #### `rTblMenuComm::cData::MyDTI`
 
@@ -90,8 +92,8 @@ A class of 48 bytes (0x30); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mCtgrId` | `u32` |  |  |
-| 0x10 | `mList` | `MtTypedArray<rTblMenuComm::cData>` | 32 |  |
+| 0x8 | `mCtgrId` | `u32` |  | The category's id. *(inferred: the name)* |
+| 0x10 | `mList` | `MtTypedArray<rTblMenuComm::cData>` | 32 | The category's entries. |
 
 #### `rTblMenuComm::cDataList::MyDTI`
 

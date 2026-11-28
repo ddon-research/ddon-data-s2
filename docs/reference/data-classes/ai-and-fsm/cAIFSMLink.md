@@ -15,9 +15,9 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mDestinationNodeId` | `u32` |  |  |
-| 0xc | `mExistCondition` | `bool` |  |  |
-| 0x10 | `mConditionId` | `u32` |  |  |
+| 0x8 | `mDestinationNodeId` | `u32` |  | The `mId` of the node this transition leads to (`cAIFSMLink::createProperty`, `copy`). |
+| 0xc | `mExistCondition` | `bool` |  | Whether the transition waits on a condition; true on all 19,053 links of the season-2 files (over the 1,826 `.fsm` files). |
+| 0x10 | `mConditionId` | `u32` |  | The condition that fires the transition: an index into the file's `rAIConditionTree` tree list (`mpConditionTree`), whose trees test FSM variables such as `cFSMUnit::IsEndSetMotion` or `cFSMEvent::IsEndMessage`. *(inferred: the name; the tree list's entries carry ids, `AIDEnum` in the extractor's export)* |
 
 ## Where the code reads it
 

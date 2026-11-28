@@ -15,8 +15,8 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mLifeFrame` | `f32` |  |  |
-| 0xc | `mDisableNotice` | `u32` |  |  |
+| 0x8 | `mLifeFrame` | `f32` |  | How many frames the interruption stays active. *(inferred: the name)* |
+| 0xc | `mDisableNotice` | `u32` |  | Notices that turn the interruption off. *(inferred: the name)* |
 
 ## Where the code reads it
 

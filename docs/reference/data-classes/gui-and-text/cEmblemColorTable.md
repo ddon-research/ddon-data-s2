@@ -14,8 +14,8 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mColorNo` | `u32` |  |  |
-| 0xc | `mColor` | `MtColor` | 4 |  |
+| 0x8 | `mColorNo` | `u32` |  | The colour's number. *(inferred: the name)* |
+| 0xc | `mColor` | `MtColor` | 4 | The colour (RGBA). *(inferred: the type)* |
 
 ## Where the code reads it
 

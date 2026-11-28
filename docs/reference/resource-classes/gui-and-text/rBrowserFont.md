@@ -34,6 +34,8 @@ A font for the launcher's built-in browser: a fixed header and one block of font
 
 ## Data model
 
+A font for the in-game web browser, held as raw bytes and a size. The names show only this much; the bytes are handed on whole. *(inferred)*
+
 <!-- data-model:generated begin -->
 The classes `rBrowserFont` holds its data in, from the DWARF layout records: 1 type with 0 fields, 1 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -47,14 +49,14 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rBrowserFont::MyDTI` |  | `MtDTI` | 0 |
+| `rBrowserFont::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
 
 ### Fields of `rBrowserFont`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mFontSize` | `u32` |  |  |
-| 0x78 | `mpFontData` | `void*` |  |  |
+| 0x70 | `mFontSize` | `u32` |  | The size in bytes of the font data. *(inferred: the name and `mpFontData`)* |
+| 0x78 | `mpFontData` | `void*` |  | The font file's bytes, handed to the in-game web browser whole. *(inferred: the names)* |
 
 ### Nested types
 

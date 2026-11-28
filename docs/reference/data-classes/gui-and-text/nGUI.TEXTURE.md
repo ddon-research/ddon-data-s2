@@ -15,22 +15,22 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `id` | `u32` |  |  |
-| 0x4 | `rtype` | `u32` |  |  |
-| 0x4 | `resize` | `u32` |  |  |
-| 0x8 | `l` | `s32` |  |  |
-| 0x8 | `t` | `s32` |  |  |
-| 0xc | `r` | `s32` |  |  |
-| 0xc | `b` | `s32` |  |  |
-| 0x10 | `clamp` | `f32[4]` |  |  |
-| 0x20 | `invSize` | `f32[2]` |  |  |
-| 0x28 | `pTexture` | `rTexture*` |  |  |
-| 0x30 | `(anonymous)` | `nGUI::TEXTURE::anonymous_type` |  |  |
-| 0x30 | `pathOffset` | `uintptr` |  |  |
-| 0x30 | `path` | `MT_CTSTR` |  |  |
-| 0x38 | `(anonymous)` | `nGUI::TEXTURE::anonymous_type` |  |  |
-| 0x38 | `nameOffset` | `uintptr` |  |  |
-| 0x38 | `pName` | `MT_CTSTR` |  |  |
+| 0x0 | `id` | `u32` |  | The texture's id, which a `PARAM_TYPE_TEXTURE` parameter names (`rGUI::getTextureFromId`). |
+| 0x4 | `rtype` | `u32` |  | A bit-field: the texture's kind, an `nGUI::TEXTURE::RTYPE`: a texture file or a render target (`setData` creates an `rRenderTargetTexture` for the second). |
+| 0x4 | `resize` | `u32` |  | A bit-field: whether the texture is resized. *(inferred: the name)* |
+| 0x8 | `l` | `s32` |  | A bit-field: the left edge of the used rectangle. *(inferred: the name)* |
+| 0x8 | `t` | `s32` |  | A bit-field: the top edge. *(inferred: the name)* |
+| 0xc | `r` | `s32` |  | A bit-field: the right edge. *(inferred: the name)* |
+| 0xc | `b` | `s32` |  | A bit-field: the bottom edge. *(inferred: the name)* |
+| 0x10 | `clamp` | `f32[4]` |  | The clamp rectangle in texture coordinates. *(inferred: the name)* |
+| 0x20 | `invSize` | `f32[2]` |  | 1 over the texture's width and height. *(inferred: the name)* |
+| 0x28 | `pTexture` | `rTexture*` |  | The `rTexture` (or `rRenderTargetTexture`) `setData` creates from the path. |
+| 0x30 | `(anonymous)` | `nGUI::TEXTURE::anonymous_type` |  | A union: an offset in the file, the pointer `setData` puts in its place. |
+| 0x30 | `pathOffset` | `uintptr` |  | The offset of the texture's path in the string pool, 0xffffffff for none. |
+| 0x30 | `path` | `MT_CTSTR` |  | The texture's path. |
+| 0x38 | `(anonymous)` | `nGUI::TEXTURE::anonymous_type` |  | A union: an offset in the file, the pointer `setData` puts in its place. |
+| 0x38 | `nameOffset` | `uintptr` |  | The offset of the texture's name in the string pool. |
+| 0x38 | `pName` | `MT_CTSTR` |  | The texture's name. |
 
 ## Enums
 

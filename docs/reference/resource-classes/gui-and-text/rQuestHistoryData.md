@@ -48,6 +48,8 @@ ddon-extractor's JSON agrees on all 162 values compared.
 
 ## Data model
 
+The story history: the main quests in order, each with its picture. The first is quest 1, "Resolutions and Omens".
+
 <!-- data-model:generated begin -->
 The classes `rQuestHistoryData` holds its data in, from the DWARF layout records: 3 types with 3 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -61,8 +63,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cQuestHistoryData`](../../data-classes/gui-and-text/cQuestHistoryData.md) |  | `cUIResource` | 3 |
-| `rQuestHistoryData::MyDTI` |  | `MtDTI` | 0 |
+| [`cQuestHistoryData`](../../data-classes/gui-and-text/cQuestHistoryData.md) | One quest of the story history: the quest, its picture and its place. *(inferred)* | `cUIResource` | 3 |
+| `rQuestHistoryData::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
 
 ### Fields of `rQuestHistoryData`
 

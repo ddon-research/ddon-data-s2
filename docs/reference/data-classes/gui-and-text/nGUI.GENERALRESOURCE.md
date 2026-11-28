@@ -15,12 +15,12 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `id` | `u32` |  |  |
-| 0x4 | `dtiId` | `u32` |  |  |
-| 0x8 | `pResource` | `void*` |  |  |
-| 0x10 | `(anonymous)` | `nGUI::GENERALRESOURCE::anonymous_type` |  |  |
-| 0x10 | `pathOffset` | `u32` |  |  |
-| 0x10 | `path` | `MT_CTSTR` |  |  |
+| 0x0 | `id` | `u32` |  | The resource's id (`rGUI::getGeneralResourceFromId`). |
+| 0x4 | `dtiId` | `u32` |  | The DTI id of the resource's class; `setData` creates the resource of that class. |
+| 0x8 | `pResource` | `void*` |  | The resource `setData` creates. |
+| 0x10 | `(anonymous)` | `nGUI::GENERALRESOURCE::anonymous_type` |  | A union: the path's offset in the file, the pointer `setData` puts in its place. |
+| 0x10 | `pathOffset` | `u32` |  | The offset of the resource's path in the string pool, 0xffffffff for none. |
+| 0x10 | `path` | `MT_CTSTR` |  | The resource's path. |
 
 ## Where the code reads it
 

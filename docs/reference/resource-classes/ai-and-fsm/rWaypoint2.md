@@ -48,6 +48,8 @@ The second form of [rWaypoint](rWaypoint.md): the same points, with routes that 
 
 ## Data model
 
+The second waypoint format: the same points as [rWaypoint](rWaypoint.md), with routes of up to eight next points. *(inferred: the names)*
+
 <!-- data-model:generated begin -->
 The classes `rWaypoint2` holds its data in, from the DWARF layout records: 4 types with 4 fields, 4 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -61,16 +63,16 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rWaypoint2::MyDTI` |  | `MtDTI` | 0 |
-| `rWaypoint2::cRoute2` |  | `MtObject` | 2 |
-| `rWaypoint2::cRoute2::MyDTI` |  | `MtDTI` | 0 |
-| [`rWaypoint::cPoint`](rWaypoint.md) |  | `MtObject` | 2 |
+| `rWaypoint2::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
+| `rWaypoint2::cRoute2` | Up to eight links from a point to others, with weights. *(inferred)* | `MtObject` | 2 |
+| `rWaypoint2::cRoute2::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
+| [`rWaypoint::cPoint`](rWaypoint.md) | A waypoint: a position and a radius (inherited from `rWaypoint`). *(inferred)* | `MtObject` | 2 |
 
 ### Fields of `rWaypoint2`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0xb0 | `mRouteList2` | `MtTypedArray<rWaypoint2::cRoute2>` | 32 |  |
+| 0xb0 | `mRouteList2` | `MtTypedArray<rWaypoint2::cRoute2>` | 32 | The eight-way routes that replace `rWaypoint`'s four-way ones. *(inferred: the name)* |
 
 ### Nested types
 
@@ -86,8 +88,8 @@ A class of 72 bytes (0x48); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mPointIdx` | `s32[8]` |  |  |
-| 0x28 | `mWeight` | `f32[8]` |  |  |
+| 0x8 | `mPointIdx` | `s32[8]` |  | Up to eight indices into the point list: the points a unit may go to next. *(inferred: the name)* |
+| 0x28 | `mWeight` | `f32[8]` |  | The weight of each choice. *(inferred: the name)* |
 
 #### `rWaypoint2::cRoute2::MyDTI`
 

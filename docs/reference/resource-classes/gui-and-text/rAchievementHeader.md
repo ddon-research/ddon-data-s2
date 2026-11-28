@@ -48,6 +48,8 @@ ddon-extractor's JSON agrees on all 5 values compared.
 
 ## Data model
 
+A short table of counts used by the achievement summary, one number per row (`AchievementTotalInfo.ach` holds five). *(inferred: the names and the file name)*
+
 <!-- data-model:generated begin -->
 The classes `rAchievementHeader` holds its data in, from the DWARF layout records: 3 types with 1 field, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -61,8 +63,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cAchievementHeaderData`](../../data-classes/gui-and-text/cAchievementHeaderData.md) |  | `cUIResource` | 1 |
-| `rAchievementHeader::MyDTI` |  | `MtDTI` | 0 |
+| [`cAchievementHeaderData`](../../data-classes/gui-and-text/cAchievementHeaderData.md) | One count of a summary table. *(inferred)* | `cUIResource` | 1 |
+| `rAchievementHeader::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
 
 ### Fields of `rAchievementHeader`
 

@@ -36,6 +36,8 @@ An enemy's thinking tables: lists of think records, each a table type, flags, di
 
 ## Data model
 
+An enemy's think tables: up to 128 tables of rows, each row a set of ranges (distance, angle, height to the target), up to three condition functions and the action it picks when they hold. The names show this much; the values over the 381 files are not decoded here. *(inferred)*
+
 <!-- data-model:generated begin -->
 The classes `rkThinkData` holds its data in, from the DWARF layout records: 2 types with 28 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -49,16 +51,16 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`kTHINKDATA`](../../data-classes/ai-and-fsm/kTHINKDATA.md) |  | `MtObject` | 28 |
-| `rkThinkData::MyDTI` |  | `MtDTI` | 0 |
+| [`kTHINKDATA`](../../data-classes/ai-and-fsm/kTHINKDATA.md) | One row of a think table: ranges of distance, angle and height, up to three condition functions and the action they pick. *(inferred)* | `MtObject` | 28 |
+| `rkThinkData::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
 
 ### Fields of `rkThinkData`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mpArray` | `kTHINKDATA* [128]` |  |  |
-| 0x470 | `mArrayNum` | `u32[128]` |  |  |
-| 0x670 | `mArrayListNum` | `u32` |  |  |
+| 0x70 | `mpArray` | `kTHINKDATA* [128]` |  | Up to 128 think tables, each an array of `kTHINKDATA` rows. *(inferred: the name and type)* |
+| 0x470 | `mArrayNum` | `u32[128]` |  | The number of rows in each of the 128 tables. *(inferred)* |
+| 0x670 | `mArrayListNum` | `u32` |  | How many of the 128 tables the file uses. *(inferred: the name)* |
 
 ### Nested types
 

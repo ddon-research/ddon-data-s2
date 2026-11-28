@@ -46,6 +46,20 @@ A default [rTbl2](../../formats/rtbl2.md) table: version, record count (452), th
 
 ddon-extractor's JSON agrees on all 3,164 values compared.
 
+## Data model
+
+Each record is one augment as the skill menus show it. Its texts are message indices: `mMsgNameIndex` into `ui/gui_cmn/ui/00_message/skill/ability_name.gmd` and `mMsgExpIndex` into `ui/uGUIJobMaster/ui/00_message/skill/ability_info.gmd`. For the first record, ability 27, both are 0: "Precision", which "keeps your arrows from flying off mark when you loose them whilst in motion". The keys of those messages, `ABILITY_NAME_27` and `ABILITY_INFO_27`, carry the record's `mId`, which confirms the pairing. DWARF has no layout record of `rAcquirement::rAbilityData`, so this section is written by hand from the member reads of `loadData`.
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `mId` | `u16` | The augment's id; [rAbilityAddData](rAcquirement-rAbilityAddData.md) uses the same ids. |
+| `mMsgNameIndex` | `u16` | The augment's name, a message index into `ability_name.gmd`. |
+| `mMsgExpIndex` | `u16` | Its description, a message index into `ability_info.gmd`. |
+| `mIconId` | `u16` | The icon shown. *(inferred: the name)* |
+| `mCost` | `u16` | The augment's cost when equipped, 2 to 5 in the first records. *(inferred: the name)* |
+| `mSortNo` | `u16` | Its place in the list. *(inferred: the name)* |
+| `mIsPawnDisable` | `bool` | Whether pawns may not use it. *(inferred: the name)* |
+
 ## References
 
 | Direction | Class | Kind |

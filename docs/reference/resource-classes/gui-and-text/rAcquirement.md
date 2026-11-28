@@ -41,6 +41,8 @@ The record classes and their level records (`cAbilityLevelData`, `cSkillLevelDat
 
 ## Data model
 
+`rAcquirement` holds what a character can learn, in four tables that share their ids. [rAbilityData](rAcquirement-rAbilityData.md) lists the augments (abilities), and [rAbilityAddData](rAcquirement-rAbilityAddData.md) lists, for the same ability ids, the level and job points each level of an augment costs: both files start with ability 27. [rNormalSkillData](rAcquirement-rNormalSkillData.md) lists each job's core skills and [rCustomSkillData](rAcquirement-rCustomSkillData.md) its custom skills, one file per job. None of the four records carries its own name: each points into a message package by index, as [rGUIMessage](rGUIMessage.md#data-model) explains. Ability 27's name, message 0 of `ability_name.gmd`, is "Precision" (key `ABILITY_NAME_27`). DWARF holds no layout record of the namespace itself, so the generated part below stays empty; the four tables' fields are on their pages.
+
 <!-- data-model:generated begin -->
 The bundle has no DWARF layout record of `rAcquirement`, so no data model is drawn.
 

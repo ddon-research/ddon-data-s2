@@ -48,6 +48,8 @@ ddon-extractor's JSON agrees on all 45 values compared.
 
 ## Data model
 
+An area master's ranks: for each rank, the area points needed, the bonus it unlocks (new strong enemies, support goods) and the talk the master gives. One file per area, 17 in all. *(inferred: the names and ddon-extractor's bonus names)*
+
 <!-- data-model:generated begin -->
 The classes `rAreaMasterRankData` holds its data in, from the DWARF layout records: 3 types with 3 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -61,8 +63,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cAreaMasterRankData`](../../data-classes/gui-and-text/cAreaMasterRankData.md) |  | `cUIResource` | 3 |
-| `rAreaMasterRankData::MyDTI` |  | `MtDTI` | 0 |
+| [`cAreaMasterRankData`](../../data-classes/gui-and-text/cAreaMasterRankData.md) | One rank of an area master: the points to reach it, its bonus and the master's words. *(inferred)* | `cUIResource` | 3 |
+| `rAreaMasterRankData::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
 
 ### Fields of `rAreaMasterRankData`
 

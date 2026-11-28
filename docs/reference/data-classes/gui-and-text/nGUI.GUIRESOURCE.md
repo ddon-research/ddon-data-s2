@@ -15,11 +15,11 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `id` | `u32` |  |  |
-| 0x8 | `pResource` | `void*` |  |  |
-| 0x10 | `(anonymous)` | `nGUI::GUIRESOURCE::anonymous_type` |  |  |
-| 0x10 | `pathOffset` | `u32` |  |  |
-| 0x10 | `path` | `MT_CTSTR` |  |  |
+| 0x0 | `id` | `u32` |  | The included screen's id, which `cGUIInstAnimation::setResourceId` names (`rGUI::getGUIResourceFromId`, `loadEnd`). |
+| 0x8 | `pResource` | `void*` |  | The included screen, an `rGUI` that `setData` loads at once (`MODE_BLOCKING`). |
+| 0x10 | `(anonymous)` | `nGUI::GUIRESOURCE::anonymous_type` |  | A union: the path's offset in the file, the pointer `setData` puts in its place. |
+| 0x10 | `pathOffset` | `u32` |  | The offset of the screen's path in the string pool, 0xffffffff for none. |
+| 0x10 | `path` | `MT_CTSTR` |  | The included screen's path. |
 
 ## Where the code reads it
 

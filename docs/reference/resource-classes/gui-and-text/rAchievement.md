@@ -48,6 +48,8 @@ ddon-extractor's JSON agrees on all 6,590 values compared.
 
 ## Data model
 
+The achievements: each has an id, the count to reach, a category, a trophy grade and one message index that names it in `achievement_name.gmd` and describes it in `achievement_info.gmd`. The first of the 1,318 records is "The Slumbering God", "Clear quest "The Slumbering God"", in the category "Adventure". See [Achievements](../../../explanation/features/achievements.md).
+
 <!-- data-model:generated begin -->
 The classes `rAchievement` holds its data in, from the DWARF layout records: 3 types with 5 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -61,8 +63,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cAchievementData`](../../data-classes/gui-and-text/cAchievementData.md) |  | `cUIResource` | 5 |
-| `rAchievement::MyDTI` |  | `MtDTI` | 0 |
+| [`cAchievementData`](../../data-classes/gui-and-text/cAchievementData.md) | One achievement: its target count, text, category and trophy grade. | `cUIResource` | 5 |
+| `rAchievement::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
 
 ### Fields of `rAchievement`
 

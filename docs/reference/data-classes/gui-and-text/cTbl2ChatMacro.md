@@ -14,9 +14,9 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mMacro` | `MtString` | 8 |  |
-| 0x10 | `mCmdId` | `u32` |  |  |
-| 0x14 | `mHelpMsgId` | `u32` |  |  |
+| 0x8 | `mMacro` | `MtString` | 8 | The command's text as typed in chat. *(inferred: the name)* |
+| 0x10 | `mCmdId` | `u32` |  | The command it runs (`sGUIExt::cChatMacro`). *(inferred: the name)* |
+| 0x14 | `mHelpMsgId` | `u32` |  | Its help text, a message index; `sGUIExt::cChatMacro::cmdHELP` reads a message count there. *(inferred: the name and the inlined `getMessageNum`)* |
 
 ## Where the code reads it
 

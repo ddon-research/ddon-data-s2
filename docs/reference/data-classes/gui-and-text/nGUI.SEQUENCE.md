@@ -15,11 +15,11 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `id` | `u32` |  |  |
-| 0x4 | `frameCount` | `u32` |  |  |
-| 0x8 | `(anonymous)` | `nGUI::SEQUENCE::anonymous_type` |  |  |
-| 0x8 | `nameOffset` | `u32` |  |  |
-| 0x8 | `pName` | `MT_CTSTR` |  |  |
+| 0x0 | `id` | `u32` |  | The sequence's id. |
+| 0x4 | `frameCount` | `u32` |  | The sequence's length in frames. *(inferred: the name)* |
+| 0x8 | `(anonymous)` | `nGUI::SEQUENCE::anonymous_type` |  | A union: the name's offset in the file, the pointer `setData` puts in its place. |
+| 0x8 | `nameOffset` | `u32` |  | The offset of the sequence's name in the string pool. |
+| 0x8 | `pName` | `MT_CTSTR` |  | The sequence's name. |
 
 ## Where the code reads it
 

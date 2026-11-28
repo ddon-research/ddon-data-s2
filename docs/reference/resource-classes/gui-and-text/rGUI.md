@@ -37,6 +37,8 @@ A GUI layout: one screen or widget, with its objects, animations and the resourc
 
 ## Data model
 
+An `rGUI` is one screen or screen part: its objects (texts, messages, textures, polygons), the animations that move them, the flow that reacts to input, and the textures, fonts, message packages and other screens it uses. The file is one block that `rGUI::load` reads whole; `rGUI::setData` then turns each table's offset into a pointer, finds each named property's setter, and loads the resources the tables name. The data nests: an *instance* plays *animations*; an animation is a run of *objects*, each with one *object sequence* per sequence of the animation; an object sequence holds the *parameters* that change over time as *keys*. The *flow* is a graph of start, process, input, switch and function nodes that runs the screen. [GUI layouts](../../../explanation/resources/gui-layouts.md) explains the parts with an example; [About the GUI](../../../explanation/architecture/gui.md) explains how the game opens screens.
+
 <!-- data-model:generated begin -->
 The classes `rGUI` holds its data in, from the DWARF layout records: 32 types with 393 fields, 5 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -50,47 +52,47 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cGUIFontFilter`](../../data-classes/gui-and-text/cGUIFontFilter.md) |  | `MtObject` | 2 |
-| `rGUI::AnimationSearch` |  |  | 3 |
-| `rGUI::InstanceNeedObjectInfo` |  |  | 12 |
-| `rGUI::MyDTI` |  | `MtDTI` | 0 |
-| `rGUI::ObjectSearch` |  |  | 3 |
+| [`cGUIFontFilter`](../../data-classes/gui-and-text/cGUIFontFilter.md) | A font filter the screen applies to its text, built from the file's font filter table by `createFontFilter`. | `MtObject` | 2 |
+| `rGUI::AnimationSearch` | A work record of `loadEnd`: an instance and the animation (or included screen) it plays, used to size the instance's buffers. |  | 3 |
+| `rGUI::InstanceNeedObjectInfo` | Per instance, how many objects of each kind its animations need, which `loadEnd` counts. |  | 12 |
+| `rGUI::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
+| `rGUI::ObjectSearch` | A work record of `loadEnd`: an animation of another screen (`pGUI`) that an instance includes. |  | 3 |
 
 ### Fields of `rGUI`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mpHeader` | `rGUI::HEADER*` |  |  |
-| 0x78 | `mAttr` | `u32` |  |  |
-| 0x7c | `mIsSetData` | `u32` |  |  |
-| 0x7c | `mBaseZ` | `u32` |  |  |
-| 0x7c | `mFramerateMode` | `u32` |  |  |
-| 0x7c | `mLanguageSettingNo` | `u32` |  |  |
-| 0x7c | `padding` | `u32` |  |  |
-| 0x80 | `mViewSize` | `MtSize` | 8 |  |
-| 0x88 | `mPreviewUnitName` | `MtString` | 8 |  |
-| 0x90 | `mpFontFilter` | `cGUIFontFilter* *` |  |  |
-| 0x98 | `mpVertexBuffer` | `nDraw::VertexBuffer*` |  |  |
-| 0xa0 | `mpInstanceNeedObjectInfo` | `rGUI::InstanceNeedObjectInfo*` |  |  |
-| 0xa8 | `mInstanceNullNeedNum` | `u32` |  |  |
-| 0xac | `mInstanceScissorMaskNeedNum` | `u32` |  |  |
-| 0xb0 | `mInstanceAnimationNeedNum` | `u32` |  |  |
-| 0xb4 | `mInstanceAnimVariableNeedNum` | `u32` |  |  |
-| 0xb8 | `mInstanceAnimControlNeedNum` | `u32` |  |  |
-| 0xbc | `mGUIObjTextNeedNum` | `u32` |  |  |
-| 0xc0 | `mGUIObjMessageNeedNum` | `u32` |  |  |
-| 0xc4 | `mGUIObjChildAnimationRootNeedNum` | `u32` |  |  |
-| 0xc8 | `mGUIObjNullNeedNum` | `u32` |  |  |
-| 0xcc | `mGUIObjTextureSetNeedNum` | `u32` |  |  |
-| 0xd0 | `mGUIObjTextureNeedNum` | `u32` |  |  |
-| 0xd4 | `mGUIObjPolygonNeedNum` | `u32` |  |  |
-| 0xd8 | `mGUIObjScissorMaskNeedNum` | `u32` |  |  |
-| 0xdc | `mGUIObjColorAdjustNeedNum` | `u32` |  |  |
-| 0xe0 | `mGUIObjRootNeedNum` | `u32` |  |  |
-| 0xe4 | `mGUIVarIntNeedNum` | `u32` |  |  |
-| 0xe8 | `mGUIVarFloatNeedNum` | `u32` |  |  |
-| 0xec | `mCreateAnimationBufferSize` | `u32` |  |  |
-| 0xf0 | `mObjRootNeedSetObjectBufferSize` | `u32` |  |  |
+| 0x70 | `mpHeader` | `rGUI::HEADER*` |  | The whole file, read into one block by `rGUI::load`: the header, then the tables its offsets point to. |
+| 0x78 | `mAttr` | `u32` |  | The file's attribute word, copied from `HEADER::attr` by `load`. |
+| 0x7c | `mIsSetData` | `u32` |  | A bit-field: 1 once `setData` has turned the file's offsets into pointers. |
+| 0x7c | `mBaseZ` | `u32` |  | A bit-field: the screen's base depth layer (`setBaseZ`). *(inferred: the name)* |
+| 0x7c | `mFramerateMode` | `u32` |  | A bit-field: the frame rate the screen's frame counts assume. *(inferred: the name)* |
+| 0x7c | `mLanguageSettingNo` | `u32` |  | A bit-field: the language setting the screen uses (`setLanguageSettingNo`). |
+| 0x7c | `padding` | `u32` |  | Unused bits of the bit-field word. |
+| 0x80 | `mViewSize` | `MtSize` | 8 | The screen's view size in pixels. *(inferred: the name)* |
+| 0x88 | `mPreviewUnitName` | `MtString` | 8 | A unit name for the editor's preview. *(inferred: the name)* |
+| 0x90 | `mpFontFilter` | `cGUIFontFilter* *` |  | The font filters built from the file (`getFontFilterFromId`). |
+| 0x98 | `mpVertexBuffer` | `nDraw::VertexBuffer*` |  | The vertex buffer `setData` creates from `HEADER::pVertex` when `vertexBufferSize` is not 0. |
+| 0xa0 | `mpInstanceNeedObjectInfo` | `rGUI::InstanceNeedObjectInfo*` |  | One `InstanceNeedObjectInfo` per instance, filled by `loadEnd`. |
+| 0xa8 | `mInstanceNullNeedNum` | `u32` |  | How many `cGUIInstNull` instances the file holds, counted by `setData`. |
+| 0xac | `mInstanceScissorMaskNeedNum` | `u32` |  | How many `cGUIInstScissorMask` instances, counted by `setData`. |
+| 0xb0 | `mInstanceAnimationNeedNum` | `u32` |  | How many `cGUIInstAnimation` instances, counted by `setData`. |
+| 0xb4 | `mInstanceAnimVariableNeedNum` | `u32` |  | How many `cGUIInstAnimVariable` instances, counted by `setData`. |
+| 0xb8 | `mInstanceAnimControlNeedNum` | `u32` |  | How many `cGUIInstAnimControl` instances, counted by `setData`. |
+| 0xbc | `mGUIObjTextNeedNum` | `u32` |  | How many `cGUIObjText` objects the instances' animations need, counted by `loadEnd`. |
+| 0xc0 | `mGUIObjMessageNeedNum` | `u32` |  | How many `cGUIObjMessage` objects, counted by `loadEnd`. |
+| 0xc4 | `mGUIObjChildAnimationRootNeedNum` | `u32` |  | How many `cGUIObjChildAnimationRoot` objects, counted by `loadEnd`. |
+| 0xc8 | `mGUIObjNullNeedNum` | `u32` |  | How many `cGUIObjNull` objects (and objects with no class), counted by `loadEnd`. |
+| 0xcc | `mGUIObjTextureSetNeedNum` | `u32` |  | How many `cGUIObjTextureSet` objects, counted by `loadEnd`. |
+| 0xd0 | `mGUIObjTextureNeedNum` | `u32` |  | How many `cGUIObjTexture` objects, counted by `loadEnd`. |
+| 0xd4 | `mGUIObjPolygonNeedNum` | `u32` |  | How many `cGUIObjPolygon` objects, counted by `loadEnd`. |
+| 0xd8 | `mGUIObjScissorMaskNeedNum` | `u32` |  | How many `cGUIObjScissorMask` objects, counted by `loadEnd`. |
+| 0xdc | `mGUIObjColorAdjustNeedNum` | `u32` |  | How many `cGUIObjColorAdjust` objects, counted by `loadEnd`. |
+| 0xe0 | `mGUIObjRootNeedNum` | `u32` |  | How many `cGUIObjRoot` objects, counted by `loadEnd`. |
+| 0xe4 | `mGUIVarIntNeedNum` | `u32` |  | How many `cGUIVarInt` variables, counted by `setData`. |
+| 0xe8 | `mGUIVarFloatNeedNum` | `u32` |  | How many `cGUIVarFloat` variables, counted by `setData`. |
+| 0xec | `mCreateAnimationBufferSize` | `u32` |  | The bytes all instances need to create their animations: the sum of the instances' `createAnimationBufferSize` (`loadEnd`). |
+| 0xf0 | `mObjRootNeedSetObjectBufferSize` | `u32` |  | The bytes all instances need for their root objects' object sets: the sum of the instances' `objRootNeedSetObjectBufferSize` (`loadEnd`). |
 
 ### Nested types
 
@@ -100,9 +102,9 @@ A struct of 12 bytes (0xc); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `InstanceIndex` | `u32` |  |  |
-| 0x4 | `ResourceID` | `u32` |  |  |
-| 0x8 | `AnimationID` | `u32` |  |  |
+| 0x0 | `InstanceIndex` | `u32` |  | The instance's index in the instance table; 0xffffffff while unset. |
+| 0x4 | `ResourceID` | `u32` |  | The `GUIRESOURCE` id of an included screen the instance plays, or 0xffffffff for an animation of this file (`cGUIInstAnimation::setResourceId`). |
+| 0x8 | `AnimationID` | `u32` |  | The animation's id (`cGUIInstAnimation::setAnimationId`, or a child animation root's extend data). |
 
 #### `rGUI::HEADER`
 
@@ -110,146 +112,146 @@ A struct of 424 bytes (0x1a8); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `magic` | `u32` |  |  |
-| 0x4 | `version` | `u32` |  |  |
-| 0x8 | `size` | `u32` |  |  |
-| 0xc | `attr` | `u32` |  |  |
-| 0x10 | `updateTime` | `t64` |  |  |
-| 0x18 | `instanceId` | `u32` |  |  |
-| 0x1c | `flowId` | `u32` |  |  |
-| 0x20 | `variableId` | `u32` |  |  |
-| 0x24 | `startInstanceIndex` | `u32` |  |  |
-| 0x28 | `animationNum` | `u32` |  |  |
-| 0x2c | `sequenceNum` | `u32` |  |  |
-| 0x30 | `objectNum` | `u32` |  |  |
-| 0x34 | `objSequenceNum` | `u32` |  |  |
-| 0x38 | `initParamNum` | `u32` |  |  |
-| 0x3c | `paramNum` | `u32` |  |  |
-| 0x40 | `keyNum` | `u32` |  |  |
-| 0x44 | `instanceNum` | `u32` |  |  |
-| 0x48 | `flowNum` | `u32` |  |  |
-| 0x4c | `flowProcessNum` | `u32` |  |  |
-| 0x50 | `flowInputNum` | `u32` |  |  |
-| 0x54 | `flowSwitchNum` | `u32` |  |  |
-| 0x58 | `flowFunctionNum` | `u32` |  |  |
-| 0x5c | `actionNum` | `u32` |  |  |
-| 0x60 | `inputConditionNum` | `u32` |  |  |
-| 0x64 | `switchConditionNum` | `u32` |  |  |
-| 0x68 | `switchOperatorNum` | `u32` |  |  |
-| 0x6c | `variableNum` | `u32` |  |  |
-| 0x70 | `textureNum` | `u32` |  |  |
-| 0x74 | `fontNum` | `u32` |  |  |
-| 0x78 | `fontFilterNum` | `u32` |  |  |
-| 0x7c | `messageNum` | `u32` |  |  |
-| 0x80 | `guiResourceNum` | `u32` |  |  |
-| 0x84 | `generalResourceNum` | `u32` |  |  |
-| 0x88 | `cameraSettingNum` | `u32` |  |  |
-| 0x8c | `instExeParamNum` | `u32` |  |  |
-| 0x90 | `vertexBufferSize` | `u32` |  |  |
-| 0x94 | `baseZ` | `u32` |  |  |
-| 0x94 | `framerateMode` | `u32` |  |  |
-| 0x94 | `languageSettingNo` | `u32` |  |  |
-| 0x94 | `padding` | `u32` |  |  |
-| 0x98 | `viewSize` | `MtSize` | 8 |  |
-| 0xa0 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  |  |
-| 0xa0 | `startFlowIndex` | `u32` |  |  |
-| 0xa0 | `startFlowAdrs` | `nGUI::FLOW*` |  |  |
-| 0xa8 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  |  |
-| 0xa8 | `animationOffset` | `u32` |  |  |
-| 0xa8 | `pAnimation` | `nGUI::ANIMATION*` |  |  |
-| 0xb0 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  |  |
-| 0xb0 | `sequenceOffset` | `u32` |  |  |
-| 0xb0 | `pSequence` | `nGUI::SEQUENCE*` |  |  |
-| 0xb8 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  |  |
-| 0xb8 | `objectOffset` | `u32` |  |  |
-| 0xb8 | `pObject` | `nGUI::OBJECT*` |  |  |
-| 0xc0 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  |  |
-| 0xc0 | `objSequenceOffset` | `u32` |  |  |
-| 0xc0 | `pObjSequence` | `nGUI::OBJ_SEQUENCE*` |  |  |
-| 0xc8 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  |  |
-| 0xc8 | `initParamOffset` | `u32` |  |  |
-| 0xc8 | `pInitParam` | `nGUI::INIT_PARAM*` |  |  |
-| 0xd0 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  |  |
-| 0xd0 | `paramOffset` | `u32` |  |  |
-| 0xd0 | `pParam` | `nGUI::PARAM*` |  |  |
-| 0xd8 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  |  |
-| 0xd8 | `instanceOffset` | `u32` |  |  |
-| 0xd8 | `pInstance` | `nGUI::INSTANCE*` |  |  |
-| 0xe0 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  |  |
-| 0xe0 | `flowOffset` | `u32` |  |  |
-| 0xe0 | `pFlow` | `nGUI::FLOW*` |  |  |
-| 0xe8 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  |  |
-| 0xe8 | `flowProcessOffset` | `u32` |  |  |
-| 0xe8 | `pFlowProcess` | `nGUI::FLOW_PROCESS*` |  |  |
-| 0xf0 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  |  |
-| 0xf0 | `flowInputOffset` | `u32` |  |  |
-| 0xf0 | `pFlowInput` | `nGUI::FLOW_INPUT*` |  |  |
-| 0xf8 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  |  |
-| 0xf8 | `flowSwitchOffset` | `u32` |  |  |
-| 0xf8 | `pFlowSwitch` | `nGUI::FLOW_SWITCH*` |  |  |
-| 0x100 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  |  |
-| 0x100 | `flowFunctionOffset` | `u32` |  |  |
-| 0x100 | `pFlowFunction` | `nGUI::FLOW_FUNCTION*` |  |  |
-| 0x108 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  |  |
-| 0x108 | `actionOffset` | `u32` |  |  |
-| 0x108 | `pAction` | `nGUI::ACTION*` |  |  |
-| 0x110 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  |  |
-| 0x110 | `inputConditionOffset` | `u32` |  |  |
-| 0x110 | `pInputCondition` | `nGUI::INPUT_CONDITION*` |  |  |
-| 0x118 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  |  |
-| 0x118 | `switchOperatorOffset` | `u32` |  |  |
-| 0x118 | `pSwitchOperator` | `nGUI::SWITCH_OPERATOR*` |  |  |
-| 0x120 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  |  |
-| 0x120 | `switchConditionOffset` | `u32` |  |  |
-| 0x120 | `pSwitchCondition` | `nGUI::SWITCH_CONDITION*` |  |  |
-| 0x128 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  |  |
-| 0x128 | `variableOffset` | `u32` |  |  |
-| 0x128 | `pVariable` | `nGUI::VARIABLE*` |  |  |
-| 0x130 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  |  |
-| 0x130 | `textureOffset` | `u32` |  |  |
-| 0x130 | `pTexture` | `nGUI::TEXTURE*` |  |  |
-| 0x138 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  |  |
-| 0x138 | `fontOffset` | `u32` |  |  |
-| 0x138 | `pFont` | `nGUI::FONT*` |  |  |
-| 0x140 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  |  |
-| 0x140 | `fontFilterOffset` | `u32` |  |  |
-| 0x140 | `pFontFilter` | `void*` |  |  |
-| 0x148 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  |  |
-| 0x148 | `messageOffset` | `u32` |  |  |
-| 0x148 | `pMessage` | `nGUI::MESSAGE*` |  |  |
-| 0x150 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  |  |
-| 0x150 | `guiResourceOffset` | `u32` |  |  |
-| 0x150 | `pGUIResource` | `nGUI::GUIRESOURCE*` |  |  |
-| 0x158 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  |  |
-| 0x158 | `generalResourceOffset` | `u32` |  |  |
-| 0x158 | `pGeneralResource` | `nGUI::GENERALRESOURCE*` |  |  |
-| 0x160 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  |  |
-| 0x160 | `cameraSettingOffset` | `u32` |  |  |
-| 0x160 | `pCameraSetting` | `nGUI::CAMERA_SETTING*` |  |  |
-| 0x168 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  |  |
-| 0x168 | `stringOffset` | `u32` |  |  |
-| 0x168 | `pString` | `MT_STR` |  |  |
-| 0x170 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  |  |
-| 0x170 | `keyOffset` | `u32` |  |  |
-| 0x170 | `pKey` | `nGUI::KEY*` |  |  |
-| 0x178 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  |  |
-| 0x178 | `keyValue8Offset` | `u32` |  |  |
-| 0x178 | `pKeyValue8` | `u8*` |  |  |
-| 0x180 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  |  |
-| 0x180 | `keyValue32Offset` | `u32` |  |  |
-| 0x180 | `pKeyValue32` | `u8*` |  |  |
-| 0x188 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  |  |
-| 0x188 | `keyValue128Offset` | `u32` |  |  |
-| 0x188 | `pKeyValue128` | `u8*` |  |  |
-| 0x190 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  |  |
-| 0x190 | `extendDataOffset` | `u32` |  |  |
-| 0x190 | `pExtendData` | `u8*` |  |  |
-| 0x198 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  |  |
-| 0x198 | `instExeParamOffset` | `u32` |  |  |
-| 0x198 | `pInstExeParam` | `nGUI::PARAM*` |  |  |
-| 0x1a0 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  |  |
-| 0x1a0 | `vertexOffset` | `u32` |  |  |
-| 0x1a0 | `pVertex` | `nGUI::VERTEX*` |  |  |
+| 0x0 | `magic` | `u32` |  | The magic 0x495547 (`GUI\0`), checked by `load`. |
+| 0x4 | `version` | `u32` |  | The format version 0x21f13, checked by `load`. |
+| 0x8 | `size` | `u32` |  | The file's size in bytes. *(inferred: the name)* |
+| 0xc | `attr` | `u32` |  | The file's attributes, copied to `rGUI::mAttr`. |
+| 0x10 | `updateTime` | `t64` |  | When the file was built (`getUpdateTime2`). *(inferred: the name)* |
+| 0x18 | `instanceId` | `u32` |  | The screen's instance id (`getInstanceId`). *(inferred: the name)* |
+| 0x1c | `flowId` | `u32` |  | The screen's flow id (`getFlowId`). *(inferred: the name)* |
+| 0x20 | `variableId` | `u32` |  | The screen's variable id (`getVariableId`). *(inferred: the name)* |
+| 0x24 | `startInstanceIndex` | `u32` |  | The instance the screen starts with. *(inferred: the name)* |
+| 0x28 | `animationNum` | `u32` |  | The number of `ANIMATION` records. |
+| 0x2c | `sequenceNum` | `u32` |  | The number of `SEQUENCE` records. |
+| 0x30 | `objectNum` | `u32` |  | The number of `OBJECT` records. |
+| 0x34 | `objSequenceNum` | `u32` |  | The number of `OBJ_SEQUENCE` records. |
+| 0x38 | `initParamNum` | `u32` |  | The number of `INIT_PARAM` records. |
+| 0x3c | `paramNum` | `u32` |  | The number of `PARAM` records. |
+| 0x40 | `keyNum` | `u32` |  | The number of `KEY` records. |
+| 0x44 | `instanceNum` | `u32` |  | The number of `INSTANCE` records. |
+| 0x48 | `flowNum` | `u32` |  | The number of `FLOW` records. |
+| 0x4c | `flowProcessNum` | `u32` |  | The number of `FLOW_PROCESS` records. |
+| 0x50 | `flowInputNum` | `u32` |  | The number of `FLOW_INPUT` records. |
+| 0x54 | `flowSwitchNum` | `u32` |  | The number of `FLOW_SWITCH` records. |
+| 0x58 | `flowFunctionNum` | `u32` |  | The number of `FLOW_FUNCTION` records. |
+| 0x5c | `actionNum` | `u32` |  | The number of `ACTION` records. |
+| 0x60 | `inputConditionNum` | `u32` |  | The number of `INPUT_CONDITION` records. |
+| 0x64 | `switchConditionNum` | `u32` |  | The number of `SWITCH_CONDITION` records. |
+| 0x68 | `switchOperatorNum` | `u32` |  | The number of `SWITCH_OPERATOR` records. *(inferred: the name; `setData` does not loop over them)* |
+| 0x6c | `variableNum` | `u32` |  | The number of `VARIABLE` records. |
+| 0x70 | `textureNum` | `u32` |  | The number of `TEXTURE` records. |
+| 0x74 | `fontNum` | `u32` |  | The number of `FONT` records. |
+| 0x78 | `fontFilterNum` | `u32` |  | The number of font filters (`getFontFilterNum`). |
+| 0x7c | `messageNum` | `u32` |  | The number of `MESSAGE` records. |
+| 0x80 | `guiResourceNum` | `u32` |  | The number of `GUIRESOURCE` records. |
+| 0x84 | `generalResourceNum` | `u32` |  | The number of `GENERALRESOURCE` records. |
+| 0x88 | `cameraSettingNum` | `u32` |  | The number of `CAMERA_SETTING` records. |
+| 0x8c | `instExeParamNum` | `u32` |  | The number of instance execution parameters at `pInstExeParam`. *(inferred: the name)* |
+| 0x90 | `vertexBufferSize` | `u32` |  | The size in bytes of the vertex data at `pVertex`, which `setData` copies into `rGUI::mpVertexBuffer`. |
+| 0x94 | `baseZ` | `u32` |  | A bit-field: the screen's base depth layer. *(inferred: the name)* |
+| 0x94 | `framerateMode` | `u32` |  | A bit-field: the frame rate the frame counts assume. *(inferred: the name)* |
+| 0x94 | `languageSettingNo` | `u32` |  | A bit-field: the language setting. *(inferred: the name)* |
+| 0x94 | `padding` | `u32` |  | Unused bits. |
+| 0x98 | `viewSize` | `MtSize` | 8 | The screen's view size in pixels. *(inferred: the name)* |
+| 0xa0 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  | A union: in the file, the offset of a table from the header's start (or, for the start flow and the instance execution parameters, an index); after `setData`, the pointer it puts in its place, null for offset 0. |
+| 0xa0 | `startFlowIndex` | `u32` |  | The index in the flow table of the flow the screen starts with. |
+| 0xa0 | `startFlowAdrs` | `nGUI::FLOW*` |  | The start flow, `&pFlow[startFlowIndex]` (`setData`). |
+| 0xa8 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  | A union: in the file, the offset of a table from the header's start (or, for the start flow and the instance execution parameters, an index); after `setData`, the pointer it puts in its place, null for offset 0. |
+| 0xa8 | `animationOffset` | `u32` |  | The offset of the `ANIMATION` table. |
+| 0xa8 | `pAnimation` | `nGUI::ANIMATION*` |  | The `ANIMATION` table (`setData`). |
+| 0xb0 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  | A union: in the file, the offset of a table from the header's start (or, for the start flow and the instance execution parameters, an index); after `setData`, the pointer it puts in its place, null for offset 0. |
+| 0xb0 | `sequenceOffset` | `u32` |  | The offset of the `SEQUENCE` table. |
+| 0xb0 | `pSequence` | `nGUI::SEQUENCE*` |  | The `SEQUENCE` table. |
+| 0xb8 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  | A union: in the file, the offset of a table from the header's start (or, for the start flow and the instance execution parameters, an index); after `setData`, the pointer it puts in its place, null for offset 0. |
+| 0xb8 | `objectOffset` | `u32` |  | The offset of the `OBJECT` table. |
+| 0xb8 | `pObject` | `nGUI::OBJECT*` |  | The `OBJECT` table. |
+| 0xc0 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  | A union: in the file, the offset of a table from the header's start (or, for the start flow and the instance execution parameters, an index); after `setData`, the pointer it puts in its place, null for offset 0. |
+| 0xc0 | `objSequenceOffset` | `u32` |  | The offset of the `OBJ_SEQUENCE` table. |
+| 0xc0 | `pObjSequence` | `nGUI::OBJ_SEQUENCE*` |  | The `OBJ_SEQUENCE` table. |
+| 0xc8 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  | A union: in the file, the offset of a table from the header's start (or, for the start flow and the instance execution parameters, an index); after `setData`, the pointer it puts in its place, null for offset 0. |
+| 0xc8 | `initParamOffset` | `u32` |  | The offset of the `INIT_PARAM` table. |
+| 0xc8 | `pInitParam` | `nGUI::INIT_PARAM*` |  | The `INIT_PARAM` table. |
+| 0xd0 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  | A union: in the file, the offset of a table from the header's start (or, for the start flow and the instance execution parameters, an index); after `setData`, the pointer it puts in its place, null for offset 0. |
+| 0xd0 | `paramOffset` | `u32` |  | The offset of the `PARAM` table. |
+| 0xd0 | `pParam` | `nGUI::PARAM*` |  | The `PARAM` table. |
+| 0xd8 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  | A union: in the file, the offset of a table from the header's start (or, for the start flow and the instance execution parameters, an index); after `setData`, the pointer it puts in its place, null for offset 0. |
+| 0xd8 | `instanceOffset` | `u32` |  | The offset of the `INSTANCE` table. |
+| 0xd8 | `pInstance` | `nGUI::INSTANCE*` |  | The `INSTANCE` table. |
+| 0xe0 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  | A union: in the file, the offset of a table from the header's start (or, for the start flow and the instance execution parameters, an index); after `setData`, the pointer it puts in its place, null for offset 0. |
+| 0xe0 | `flowOffset` | `u32` |  | The offset of the `FLOW` table. |
+| 0xe0 | `pFlow` | `nGUI::FLOW*` |  | The `FLOW` table. |
+| 0xe8 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  | A union: in the file, the offset of a table from the header's start (or, for the start flow and the instance execution parameters, an index); after `setData`, the pointer it puts in its place, null for offset 0. |
+| 0xe8 | `flowProcessOffset` | `u32` |  | The offset of the `FLOW_PROCESS` table. |
+| 0xe8 | `pFlowProcess` | `nGUI::FLOW_PROCESS*` |  | The `FLOW_PROCESS` table. |
+| 0xf0 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  | A union: in the file, the offset of a table from the header's start (or, for the start flow and the instance execution parameters, an index); after `setData`, the pointer it puts in its place, null for offset 0. |
+| 0xf0 | `flowInputOffset` | `u32` |  | The offset of the `FLOW_INPUT` table. |
+| 0xf0 | `pFlowInput` | `nGUI::FLOW_INPUT*` |  | The `FLOW_INPUT` table. |
+| 0xf8 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  | A union: in the file, the offset of a table from the header's start (or, for the start flow and the instance execution parameters, an index); after `setData`, the pointer it puts in its place, null for offset 0. |
+| 0xf8 | `flowSwitchOffset` | `u32` |  | The offset of the `FLOW_SWITCH` table. |
+| 0xf8 | `pFlowSwitch` | `nGUI::FLOW_SWITCH*` |  | The `FLOW_SWITCH` table. |
+| 0x100 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  | A union: in the file, the offset of a table from the header's start (or, for the start flow and the instance execution parameters, an index); after `setData`, the pointer it puts in its place, null for offset 0. |
+| 0x100 | `flowFunctionOffset` | `u32` |  | The offset of the `FLOW_FUNCTION` table. |
+| 0x100 | `pFlowFunction` | `nGUI::FLOW_FUNCTION*` |  | The `FLOW_FUNCTION` table. |
+| 0x108 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  | A union: in the file, the offset of a table from the header's start (or, for the start flow and the instance execution parameters, an index); after `setData`, the pointer it puts in its place, null for offset 0. |
+| 0x108 | `actionOffset` | `u32` |  | The offset of the `ACTION` table. |
+| 0x108 | `pAction` | `nGUI::ACTION*` |  | The `ACTION` table. |
+| 0x110 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  | A union: in the file, the offset of a table from the header's start (or, for the start flow and the instance execution parameters, an index); after `setData`, the pointer it puts in its place, null for offset 0. |
+| 0x110 | `inputConditionOffset` | `u32` |  | The offset of the `INPUT_CONDITION` table. |
+| 0x110 | `pInputCondition` | `nGUI::INPUT_CONDITION*` |  | The `INPUT_CONDITION` table. |
+| 0x118 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  | A union: in the file, the offset of a table from the header's start (or, for the start flow and the instance execution parameters, an index); after `setData`, the pointer it puts in its place, null for offset 0. |
+| 0x118 | `switchOperatorOffset` | `u32` |  | The offset of the `SWITCH_OPERATOR` table. |
+| 0x118 | `pSwitchOperator` | `nGUI::SWITCH_OPERATOR*` |  | The `SWITCH_OPERATOR` table. |
+| 0x120 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  | A union: in the file, the offset of a table from the header's start (or, for the start flow and the instance execution parameters, an index); after `setData`, the pointer it puts in its place, null for offset 0. |
+| 0x120 | `switchConditionOffset` | `u32` |  | The offset of the `SWITCH_CONDITION` table. |
+| 0x120 | `pSwitchCondition` | `nGUI::SWITCH_CONDITION*` |  | The `SWITCH_CONDITION` table. |
+| 0x128 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  | A union: in the file, the offset of a table from the header's start (or, for the start flow and the instance execution parameters, an index); after `setData`, the pointer it puts in its place, null for offset 0. |
+| 0x128 | `variableOffset` | `u32` |  | The offset of the `VARIABLE` table. |
+| 0x128 | `pVariable` | `nGUI::VARIABLE*` |  | The `VARIABLE` table. |
+| 0x130 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  | A union: in the file, the offset of a table from the header's start (or, for the start flow and the instance execution parameters, an index); after `setData`, the pointer it puts in its place, null for offset 0. |
+| 0x130 | `textureOffset` | `u32` |  | The offset of the `TEXTURE` table. |
+| 0x130 | `pTexture` | `nGUI::TEXTURE*` |  | The `TEXTURE` table. |
+| 0x138 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  | A union: in the file, the offset of a table from the header's start (or, for the start flow and the instance execution parameters, an index); after `setData`, the pointer it puts in its place, null for offset 0. |
+| 0x138 | `fontOffset` | `u32` |  | The offset of the `FONT` table. |
+| 0x138 | `pFont` | `nGUI::FONT*` |  | The `FONT` table. |
+| 0x140 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  | A union: in the file, the offset of a table from the header's start (or, for the start flow and the instance execution parameters, an index); after `setData`, the pointer it puts in its place, null for offset 0. |
+| 0x140 | `fontFilterOffset` | `u32` |  | The offset of the font filter table. |
+| 0x140 | `pFontFilter` | `void*` |  | The font filter table, read by `createFontFilter`. |
+| 0x148 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  | A union: in the file, the offset of a table from the header's start (or, for the start flow and the instance execution parameters, an index); after `setData`, the pointer it puts in its place, null for offset 0. |
+| 0x148 | `messageOffset` | `u32` |  | The offset of the `MESSAGE` table. |
+| 0x148 | `pMessage` | `nGUI::MESSAGE*` |  | The `MESSAGE` table. |
+| 0x150 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  | A union: in the file, the offset of a table from the header's start (or, for the start flow and the instance execution parameters, an index); after `setData`, the pointer it puts in its place, null for offset 0. |
+| 0x150 | `guiResourceOffset` | `u32` |  | The offset of the `GUIRESOURCE` table. |
+| 0x150 | `pGUIResource` | `nGUI::GUIRESOURCE*` |  | The `GUIRESOURCE` table. |
+| 0x158 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  | A union: in the file, the offset of a table from the header's start (or, for the start flow and the instance execution parameters, an index); after `setData`, the pointer it puts in its place, null for offset 0. |
+| 0x158 | `generalResourceOffset` | `u32` |  | The offset of the `GENERALRESOURCE` table. |
+| 0x158 | `pGeneralResource` | `nGUI::GENERALRESOURCE*` |  | The `GENERALRESOURCE` table. |
+| 0x160 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  | A union: in the file, the offset of a table from the header's start (or, for the start flow and the instance execution parameters, an index); after `setData`, the pointer it puts in its place, null for offset 0. |
+| 0x160 | `cameraSettingOffset` | `u32` |  | The offset of the `CAMERA_SETTING` table. |
+| 0x160 | `pCameraSetting` | `nGUI::CAMERA_SETTING*` |  | The `CAMERA_SETTING` table. |
+| 0x168 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  | A union: in the file, the offset of a table from the header's start (or, for the start flow and the instance execution parameters, an index); after `setData`, the pointer it puts in its place, null for offset 0. |
+| 0x168 | `stringOffset` | `u32` |  | The offset of the string pool: every name, property name and path in the file is an offset into it. |
+| 0x168 | `pString` | `MT_STR` |  | The string pool. |
+| 0x170 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  | A union: in the file, the offset of a table from the header's start (or, for the start flow and the instance execution parameters, an index); after `setData`, the pointer it puts in its place, null for offset 0. |
+| 0x170 | `keyOffset` | `u32` |  | The offset of the `KEY` table. |
+| 0x170 | `pKey` | `nGUI::KEY*` |  | The `KEY` table. |
+| 0x178 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  | A union: in the file, the offset of a table from the header's start (or, for the start flow and the instance execution parameters, an index); after `setData`, the pointer it puts in its place, null for offset 0. |
+| 0x178 | `keyValue8Offset` | `u32` |  | The offset of the 8-bit value pool, where `PARAM_TYPE_BOOL` values live. |
+| 0x178 | `pKeyValue8` | `u8*` |  | The 8-bit value pool. |
+| 0x180 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  | A union: in the file, the offset of a table from the header's start (or, for the start flow and the instance execution parameters, an index); after `setData`, the pointer it puts in its place, null for offset 0. |
+| 0x180 | `keyValue32Offset` | `u32` |  | The offset of the 32-bit value pool: integers, floats, ids and string offsets. |
+| 0x180 | `pKeyValue32` | `u8*` |  | The 32-bit value pool. |
+| 0x188 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  | A union: in the file, the offset of a table from the header's start (or, for the start flow and the instance execution parameters, an index); after `setData`, the pointer it puts in its place, null for offset 0. |
+| 0x188 | `keyValue128Offset` | `u32` |  | The offset of the 128-bit value pool, where `PARAM_TYPE_VECTOR` values live. |
+| 0x188 | `pKeyValue128` | `u8*` |  | The 128-bit value pool. |
+| 0x190 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  | A union: in the file, the offset of a table from the header's start (or, for the start flow and the instance execution parameters, an index); after `setData`, the pointer it puts in its place, null for offset 0. |
+| 0x190 | `extendDataOffset` | `u32` |  | The offset of the extend-data pool: Hermite curves and the objects' and instances' extra data. |
+| 0x190 | `pExtendData` | `u8*` |  | The extend-data pool. |
+| 0x198 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  | A union: in the file, the offset of a table from the header's start (or, for the start flow and the instance execution parameters, an index); after `setData`, the pointer it puts in its place, null for offset 0. |
+| 0x198 | `instExeParamOffset` | `u32` |  | An index into the `PARAM` table, not an offset: `pInstExeParam` is `&pParam[instExeParamOffset]` (`setData`). |
+| 0x198 | `pInstExeParam` | `nGUI::PARAM*` |  | The instance execution parameters. |
+| 0x1a0 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  | A union: in the file, the offset of a table from the header's start (or, for the start flow and the instance execution parameters, an index); after `setData`, the pointer it puts in its place, null for offset 0. |
+| 0x1a0 | `vertexOffset` | `u32` |  | The offset of the vertex data. |
+| 0x1a0 | `pVertex` | `nGUI::VERTEX*` |  | The vertex data, `VERTEX` records. |
 
 #### `rGUI::InstanceNeedObjectInfo`
 
@@ -257,18 +259,18 @@ A struct of 48 bytes (0x30); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `objTextNeedNum` | `u32` |  |  |
-| 0x4 | `objMessageNeedNum` | `u32` |  |  |
-| 0x8 | `objChildAnimationRootNeedNum` | `u32` |  |  |
-| 0xc | `objNullNeedNum` | `u32` |  |  |
-| 0x10 | `objTextureSetNeedNum` | `u32` |  |  |
-| 0x14 | `objTextureNeedNum` | `u32` |  |  |
-| 0x18 | `objPolygonNeedNum` | `u32` |  |  |
-| 0x1c | `objScissorMaskNeedNum` | `u32` |  |  |
-| 0x20 | `objColorAdjustNeedNum` | `u32` |  |  |
-| 0x24 | `objRootNeedNum` | `u32` |  |  |
-| 0x28 | `createAnimationBufferSize` | `u32` |  |  |
-| 0x2c | `objRootNeedSetObjectBufferSize` | `u32` |  |  |
+| 0x0 | `objTextNeedNum` | `u32` |  | The instance's `cGUIObjText` objects. |
+| 0x4 | `objMessageNeedNum` | `u32` |  | The instance's `cGUIObjMessage` objects. |
+| 0x8 | `objChildAnimationRootNeedNum` | `u32` |  | The instance's `cGUIObjChildAnimationRoot` objects. |
+| 0xc | `objNullNeedNum` | `u32` |  | The instance's `cGUIObjNull` objects. |
+| 0x10 | `objTextureSetNeedNum` | `u32` |  | The instance's `cGUIObjTextureSet` objects. |
+| 0x14 | `objTextureNeedNum` | `u32` |  | The instance's `cGUIObjTexture` objects. |
+| 0x18 | `objPolygonNeedNum` | `u32` |  | The instance's `cGUIObjPolygon` objects. |
+| 0x1c | `objScissorMaskNeedNum` | `u32` |  | The instance's `cGUIObjScissorMask` objects. |
+| 0x20 | `objColorAdjustNeedNum` | `u32` |  | The instance's `cGUIObjColorAdjust` objects. |
+| 0x24 | `objRootNeedNum` | `u32` |  | The instance's `cGUIObjRoot` objects. |
+| 0x28 | `createAnimationBufferSize` | `u32` |  | 8 bytes per object of each animation the instance plays (`loadEnd`). |
+| 0x2c | `objRootNeedSetObjectBufferSize` | `u32` |  | Per animation, 0x18 bytes per animated parameter, 0x20 per drawable object and 0x10 more (`loadEnd`). |
 
 #### `rGUI::MyDTI`
 
@@ -282,9 +284,9 @@ A struct of 24 bytes (0x18); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `InstanceIndex` | `u32` |  |  |
-| 0x8 | `pGUI` | `rGUI*` |  |  |
-| 0x10 | `AnimationID` | `u32` |  |  |
+| 0x0 | `InstanceIndex` | `u32` |  | The instance that includes the other screen's animation. |
+| 0x8 | `pGUI` | `rGUI*` |  | The included screen, a `GUIRESOURCE`'s `rGUI`. |
+| 0x10 | `AnimationID` | `u32` |  | The animation's id in the included screen. |
 
 ### Types reached
 

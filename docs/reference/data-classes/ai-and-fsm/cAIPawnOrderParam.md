@@ -14,16 +14,16 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mID` | `u32` |  |  |
-| 0xc | `mOrderType` | `u32` |  |  |
-| 0x10 | `mOrderGroup` | `u32` |  |  |
-| 0x14 | `mOrderCategory` | `u32` |  |  |
-| 0x18 | `mEnableFrame` | `f32` |  |  |
-| 0x1c | `mOrderSpID` | `u32` |  |  |
-| 0x20 | `mOrderAttrFlag` | `u32` |  |  |
-| 0x24 | `mOrderAttrActID` | `u32` |  |  |
-| 0x28 | `mOrderAttrActGroup` | `cAIPawnActionGroupFlag` | 16 |  |
-| 0x38 | `mActionCancelFlag` | `u32` |  |  |
+| 0x8 | `mID` | `u32` |  | The order's id. *(inferred: the name)* |
+| 0xc | `mOrderType` | `u32` |  | The kind of order a player gives a pawn (come, go, wait, help). *(inferred: the name; the four orders are the game's pawn commands)* |
+| 0x10 | `mOrderGroup` | `u32` |  | The order's group. *(inferred: the name)* |
+| 0x14 | `mOrderCategory` | `u32` |  | The order's category. *(inferred: the name)* |
+| 0x18 | `mEnableFrame` | `f32` |  | For how many frames the order stays in force. *(inferred: the name)* |
+| 0x1c | `mOrderSpID` | `u32` |  | A special order id (ddon-extractor's `AIPawnOrderSpType`). *(inferred)* |
+| 0x20 | `mOrderAttrFlag` | `u32` |  | The order's attribute flags. *(inferred: the name)* |
+| 0x24 | `mOrderAttrActID` | `u32` |  | An action id tied to the attribute. *(inferred: the name)* |
+| 0x28 | `mOrderAttrActGroup` | `cAIPawnActionGroupFlag` | 16 | The pawn action groups the order allows or calls (`cAIPawnActionGroupFlag`). *(inferred: the name)* |
+| 0x38 | `mActionCancelFlag` | `u32` |  | Which running actions the order cancels. *(inferred: the name)* |
 
 ## Where the code reads it
 

@@ -15,11 +15,11 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mName` | `MtString` | 8 |  |
-| 0x10 | `mpOwnerDTI` | `const MtDTI*` |  |  |
-| 0x18 | `mpParamDTI` | `const MtDTI*` |  |  |
-| 0x20 | `mpPrev` | `cAIUserProcess*` |  |  |
-| 0x28 | `mpNext` | `cAIUserProcess*` |  |  |
+| 0x8 | `mName` | `MtString` | 8 | The process's name inside its container, which `searchProcess` matches: `update`, `state`, `exit`, `statuschange`, `export` or `import` for an FSM node (`cAIFSMNodeProcess::setup`). |
+| 0x10 | `mpOwnerDTI` | `const MtDTI*` |  | The class that owns the process, the class whose method it calls. *(inferred: the name)* |
+| 0x18 | `mpParamDTI` | `const MtDTI*` |  | The class of the parameter the process takes, a `cAICopiableParameter` kind. *(inferred: the name)* |
+| 0x20 | `mpPrev` | `cAIUserProcess*` |  | The previous process in the container's list (`cAIUserProcessContainer::addProcess`). |
+| 0x28 | `mpNext` | `cAIUserProcess*` |  | The next process in the container's list (`cAIUserProcessContainer::addProcess`, `searchProcess`). |
 
 ## Enums
 

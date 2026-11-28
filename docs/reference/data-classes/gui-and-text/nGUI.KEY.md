@@ -15,11 +15,11 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `frame` | `u32` |  |  |
-| 0x0 | `mode` | `u32` |  |  |
-| 0x8 | `(anonymous)` | `nGUI::KEY::anonymous_type` |  |  |
-| 0x8 | `curveOffset` | `u32` |  |  |
-| 0x8 | `pCurve` | `MtHermiteCurve*` |  |  |
+| 0x0 | `frame` | `u32` |  | A bit-field: the key's frame. *(inferred: the name)* |
+| 0x0 | `mode` | `u32` |  | A bit-field: how the value moves to the next key, an `nGUI::KEY::MODE` (constant, offset, trigger, linear, Hermite). |
+| 0x8 | `(anonymous)` | `nGUI::KEY::anonymous_type` |  | A union: the curve's offset in the file, the pointer `setData` puts in its place. |
+| 0x8 | `curveOffset` | `u32` |  | For a Hermite key, the offset of its curve in the extend-data pool. |
+| 0x8 | `pCurve` | `MtHermiteCurve*` |  | The key's Hermite curve (`setData`, `MODE_HERMITE2`). |
 
 ## Enums
 

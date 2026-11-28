@@ -15,10 +15,10 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mEnemyGroupId` | `u32` |  |  |
-| 0xc | `mEnemyNamedId` | `u32` |  |  |
-| 0x10 | `mLevel` | `u16` |  |  |
-| 0x12 | `mRank` | `u8` |  |  |
+| 0x8 | `mEnemyGroupId` | `u32` |  | The enemy, an id of the enemy group list (1 is "Goblin"). *(inferred: the extractor's lookup)* |
+| 0xc | `mEnemyNamedId` | `u32` |  | A named variant, the `namedparam_<id>` key of `named_param.gmd`, 0 for none. *(inferred: the extractor's lookup)* |
+| 0x10 | `mLevel` | `u16` |  | The enemy's level. *(inferred: the name)* |
+| 0x12 | `mRank` | `u8` |  | The enemy's rank. *(inferred: the name)* |
 
 ## Where the code reads it
 

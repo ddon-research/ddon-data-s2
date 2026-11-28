@@ -37,6 +37,8 @@ An [rTbl2](../../formats/rtbl2.md) table with its own `loadCore` (0x6caec0): aft
 
 ## Data model
 
+The actions a pawn may choose in battle and the rules for choosing: each `cPawnAIAction` says how far the target may be, at what stamina the action is worth using (six weights from very low to very high stamina), for which jobs, which ally HP calls for a support action and what can interrupt it. *(inferred: the names; the readers are listed below)*
+
 <!-- data-model:generated begin -->
 The classes `rPawnAIAction` holds its data in, from the DWARF layout records: 11 types with 40 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -50,8 +52,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cPawnAIAction`](../../data-classes/ai-and-fsm/cPawnAIAction.md) |  | `cAIResource` | 30 |
-| `rPawnAIAction::MyDTI` |  | `MtDTI` | 0 |
+| [`cPawnAIAction`](../../data-classes/ai-and-fsm/cPawnAIAction.md) | One pawn action and the rules for picking it: range, stamina, HP of allies, jobs and interruptions. *(inferred)* | `cAIResource` | 30 |
+| `rPawnAIAction::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
 
 ### Fields of `rPawnAIAction`
 

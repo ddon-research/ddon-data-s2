@@ -15,9 +15,9 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `value` | `s32` |  |  |
-| 0x4 | `operatorType` | `u32` |  |  |
-| 0x8 | `objectIndex` | `u32` |  |  |
+| 0x0 | `value` | `s32` |  | The value compared with. *(inferred: the name)* |
+| 0x4 | `operatorType` | `u32` |  | The comparison operator. *(inferred: the name)* |
+| 0x8 | `objectIndex` | `u32` |  | The variable or object compared. *(inferred: the name)* |
 
 ## Where the code reads it
 

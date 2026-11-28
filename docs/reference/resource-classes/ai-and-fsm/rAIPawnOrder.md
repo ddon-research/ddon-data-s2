@@ -51,6 +51,8 @@ The first 8 of 10 members. ddon-extractor's JSON agrees on all 387 values compar
 
 ## Data model
 
+The orders a player gives a pawn and what each one does to the pawn's actions: how long it holds, which action groups it allows and which running actions it cancels. *(inferred: the names)*
+
 <!-- data-model:generated begin -->
 The classes `rAIPawnOrder` holds its data in, from the DWARF layout records: 4 types with 11 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -64,8 +66,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cAIPawnOrderParam`](../../data-classes/ai-and-fsm/cAIPawnOrderParam.md) |  | `cAIResource` | 10 |
-| `rAIPawnOrder::MyDTI` |  | `MtDTI` | 0 |
+| [`cAIPawnOrderParam`](../../data-classes/ai-and-fsm/cAIPawnOrderParam.md) | One pawn order and what it allows or cancels. *(inferred)* | `cAIResource` | 10 |
+| `rAIPawnOrder::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
 
 ### Fields of `rAIPawnOrder`
 

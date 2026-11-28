@@ -14,15 +14,15 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mIdx` | `u32` |  |  |
-| 0xc | `mEffectSyncBitNo` | `u32` |  |  |
-| 0x10 | `mEffectResNo` | `u32` |  |  |
-| 0x14 | `mEffectEndType` | `s32` |  |  |
-| 0x18 | `mEffectIndexNo` | `s32` |  |  |
-| 0x1c | `mEffectElementNo` | `s32` |  |  |
-| 0x20 | `mDieNoCall` | `bool` |  |  |
-| 0x24 | `mBoneNo` | `u32` |  |  |
-| 0x30 | `mOffsetPos` | `MtVector3` | 16 |  |
+| 0x8 | `mIdx` | `u32` |  | The record's index in the enemy's table. *(inferred: the name)* |
+| 0xc | `mEffectSyncBitNo` | `u32` |  | The sync bit that sets the effect. *(inferred: the name)* |
+| 0x10 | `mEffectResNo` | `u32` |  | Which of the enemy's effect providers holds the effect. *(inferred: the name)* |
+| 0x14 | `mEffectEndType` | `s32` |  | How the effect ends. *(inferred: the name)* |
+| 0x18 | `mEffectIndexNo` | `s32` |  | The effect group in the provider ([rEffectProvider](../../resource-classes/effect/rEffectProvider.md)'s `EffectIndex`). *(inferred: the name)* |
+| 0x1c | `mEffectElementNo` | `s32` |  | The element in that group. *(inferred: the name)* |
+| 0x20 | `mDieNoCall` | `bool` |  | Whether the effect is not shown once the enemy has died. *(inferred: the name, as `cEmSoundTable::mDieIsNoCall`)* |
+| 0x24 | `mBoneNo` | `u32` |  | The joint the effect is set on. *(inferred: the name)* |
+| 0x30 | `mOffsetPos` | `MtVector3` | 16 | An offset from that joint. *(inferred: the name)* |
 
 ## Where the code reads it
 

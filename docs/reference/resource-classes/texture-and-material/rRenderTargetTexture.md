@@ -30,7 +30,7 @@ A texture the game renders into at run time, such as the sky's cube map: the fil
 
 ## Inner workings
 
-`rRenderTargetTexture::load` (0x11ddb60, an [approximate body](../../glossary.md#body) that the [harness](../../glossary.md#harness) verifies) reads the 16-byte [rTexture](rTexture.md) `HEADER` and checks the magic, version 0x9e and the `render_target` bit. Then:
+`rRenderTargetTexture::load` (0x11ddb60, an [approximate body](../../glossary.md#approximate-body) that the [harness](../../glossary.md#harness) verifies) reads the 16-byte [rTexture](rTexture.md) `HEADER` and checks the magic, version 0x9e and the `render_target` bit. Then:
 
 - With `auto_resize`, the stored width and height are fractions of 4,096 of the screen size, and the load scales them to `sRender`'s screen.
 - Otherwise it keeps the stored size and halves it, one mip level at a time, until it fits the screen.

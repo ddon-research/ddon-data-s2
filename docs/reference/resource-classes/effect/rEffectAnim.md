@@ -13,7 +13,7 @@ A texture animation for effects: a parameter block of sequences that the effect 
 | Extension | `.ean` |
 | Version | 0x20120224 (`u32` at 0x4, after the magic `EAN\0`), a constant in the load |
 | [DTI](../../glossary.md#dti) id | `0x4e397417` |
-| Base chain | `rEffectAnim : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rEffectAnim : cResource : MtObject` |
 | Category | [Effect](index.md) |
 | Header | `recompilation/src/XFramework/rEffectAnim.h` |
 
@@ -30,7 +30,7 @@ A texture animation for effects: a parameter block of sequences that the effect 
 
 ## Inner workings
 
-`rEffectAnim::load` (0x11f29e0, an [approximate body](../../glossary.md#body)) reads the whole file into a temporary buffer and checks its 16-byte `EAN_HEADER`:
+`rEffectAnim::load` (0x11f29e0, an [approximate body](../../glossary.md#approximate-body)) reads the whole file into a temporary buffer and checks its 16-byte `EAN_HEADER`:
 
 1. `Magic` must be 0x4e4145 (`EAN\0`) and `Version` 0x20120224; a `ParamBuffSize` of 0 fails the load.
 2. It frees any previous parameter buffer, allocates and clears `ParamBuffSize` bytes and copies the data after the header into them (`mParamBuffSize`).
@@ -39,6 +39,8 @@ A texture animation for effects: a parameter block of sequences that the effect 
 The approximate body reaches the buffer pointer at 0x78 and the packed word at 0x74 by offset. `rEffectAnim::save` (0x11f2b70, an approximate body) writes the 16-byte header (magic, version, `ParamBuffSize`, `SeqNum`, `OptionFlag`) and the buffer, and succeeds when every byte is written.
 
 ## Data model
+
+An effect animation is a texture animation for particles: sequences of patterns, each pattern a frame of a texture, either listed one by one or laid out in a grid of columns. The parameter block starts with one `SEQ_INDEX` per sequence. Effect lists and 2D effects play them on their particles, and the timelines create them too ([rScheduler](../event-and-camera/rScheduler.md) creates 5,868). 11,125 files.
 
 <!-- data-model:generated begin -->
 The classes `rEffectAnim` holds its data in, from the DWARF layout records: 2 types with 9 fields, 1 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
@@ -53,18 +55,18 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rEffectAnim::MyDTI` |  | `MtDTI` | 0 |
+| `rEffectAnim::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rEffectAnim`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mParamBuffSize` | `u32` |  |  |
-| 0x74 | `mSeqNum` | `u32` |  |  |
-| 0x74 | `mOptionFlag` | `u32` |  |  |
-| 0x78 | `(anonymous)` | `rEffectAnim::anonymous_type` |  |  |
-| 0x78 | `mpParamBuff` | `u8*` |  |  |
-| 0x78 | `mSeqIndexArray` | `rEffectAnim::SEQ_INDEX*` |  |  |
+| 0x70 | `mParamBuffSize` | `u32` |  | The size of the parameter block, the header's `ParamBuffSize`; 0 fails the load. |
+| 0x74 | `mSeqNum` | `u32` |  | The number of sequences, 24 bits of the word. |
+| 0x74 | `mOptionFlag` | `u32` |  | A flag set when the header's `OptionFlag` is not 0, the word's top 8 bits. |
+| 0x78 | `(anonymous)` | `rEffectAnim::anonymous_type` |  | A union: the parameter block, read as bytes or as its sequence index. |
+| 0x78 | `mpParamBuff` | `u8*` |  | The parameter block after the header, copied whole. |
+| 0x78 | `mSeqIndexArray` | `rEffectAnim::SEQ_INDEX*` |  | The same block read as its first records, one `SEQ_INDEX` per sequence. *(inferred: the union and the names)* |
 
 ### Nested types
 
@@ -80,15 +82,15 @@ A struct of 32 bytes (0x20); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `SeqPatTopOffset` | `u32` |  |  |
-| 0x4 | `SeqPatNum` | `u32` |  |  |
-| 0x4 | `DefaultAnimFlag` | `u32` |  |  |
-| 0x8 | `DefaultPatCenter` | `MtPoint` | 8 |  |
-| 0x10 | `ConPatBasePoint` | `MtPoint` | 8 |  |
-| 0x18 | `ConPatColNum` | `u32` |  |  |
-| 0x18 | `ConPatTotalNum` | `u32` |  |  |
-| 0x1c | `ConPatSizeW` | `u32` |  |  |
-| 0x1c | `ConPatSizeH` | `u32` |  |  |
+| 0x0 | `SeqPatTopOffset` | `u32` |  | Where the sequence's patterns start in the block. *(inferred: the name)* |
+| 0x4 | `SeqPatNum` | `u32` |  | The number of patterns (frames) in the sequence, 16 bits. |
+| 0x4 | `DefaultAnimFlag` | `u32` |  | The sequence's default animation flags, 16 bits. *(inferred: the name)* |
+| 0x8 | `DefaultPatCenter` | `MtPoint` | 8 | The default centre of a pattern. *(inferred: the name)* |
+| 0x10 | `ConPatBasePoint` | `MtPoint` | 8 | The corner of the first pattern on the texture, for patterns laid out in a grid. *(inferred: the name)* |
+| 0x18 | `ConPatColNum` | `u32` |  | The number of columns of that grid. *(inferred: the name)* |
+| 0x18 | `ConPatTotalNum` | `u32` |  | The number of patterns in the grid. *(inferred: the name)* |
+| 0x1c | `ConPatSizeW` | `u32` |  | A pattern's width. *(inferred: the name)* |
+| 0x1c | `ConPatSizeH` | `u32` |  | A pattern's height. *(inferred: the name)* |
 
 ### Enums
 

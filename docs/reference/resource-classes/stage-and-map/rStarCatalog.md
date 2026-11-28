@@ -30,7 +30,7 @@ The star field of the sky: a list of stars, each with a right ascension, a decli
 
 ## Inner workings
 
-`rStarCatalog::load` (0x11e0fd0, a [recorded body](../../glossary.md#body)) reads a 12-byte `Header` in one block: `mMagic` (0x52415453, `STAR`), `mVersion` (0) and `mStarNum`. It then allocates `mStarNum` records of 16 bytes and reads them in one block into `mpStarCatalog`. Each `StarData` holds four `f32`: `mRightAscension`, `mDeclination`, `mTemperature`, `mIntensity`.
+`rStarCatalog::load` (0x11e0fd0, a [recorded body](../../glossary.md#recorded-body)) reads a 12-byte `Header` in one block: `mMagic` (0x52415453, `STAR`), `mVersion` (0) and `mStarNum`. It then allocates `mStarNum` records of 16 bytes and reads them in one block into `mpStarCatalog`. Each `StarData` holds four `f32`: `mRightAscension`, `mDeclination`, `mTemperature`, `mIntensity`.
 
 `rStarCatalog::save` (0x11e10d0, an approximate body) writes the header and the records the same way.
 

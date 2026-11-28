@@ -14,9 +14,9 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mMin` | `f32` |  |  |
-| 0xc | `mMiddle` | `f32` |  |  |
-| 0x10 | `mMax` | `f32` |  |  |
+| 0x8 | `mMin` | `f32` |  | The band's lowest value: -1, -1 and -0.25 in the three records. *(inferred: the name)* |
+| 0xc | `mMiddle` | `f32` |  | Its middle: 0, 0 and -0.5. *(inferred: the name)* |
+| 0x10 | `mMax` | `f32` |  | Its highest: 0.5, 0.5 and 0.25. *(inferred: the name)* |
 
 ## Where the code reads it
 

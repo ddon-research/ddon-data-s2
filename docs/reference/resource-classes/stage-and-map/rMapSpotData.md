@@ -30,7 +30,7 @@ The spots a [stage](../../glossary.md#stage)'s map screen labels: each a positio
 
 ## Inner workings
 
-`rMapSpotData::load` (0x6a4180, a [recorded body](../../glossary.md#body)) reads through an `MtDataReader`:
+`rMapSpotData::load` (0x6a4180, a [recorded body](../../glossary.md#recorded-body)) reads through an `MtDataReader`:
 
 1. `u32` magic, 0x64736d (`msd\0`).
 2. `u32` version, `DATA_VERSION`, 0.

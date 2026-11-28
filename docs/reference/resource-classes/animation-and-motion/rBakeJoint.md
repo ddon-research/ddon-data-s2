@@ -11,9 +11,9 @@ The player model's joint baking sets for cut scenes and in-game, at high and low
 | | |
 | --- | --- |
 | Extension | `.bjt` |
-| Version | 3 (`u32` at 0x0, the rTbl2 version) |
+| Version | 3 (`u32` at 0x0, the [rTbl2](../../glossary.md#rtbl2) version) |
 | [DTI](../../glossary.md#dti) id | `0x49726b60` |
-| Base chain | `rBakeJoint : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rBakeJoint : rTbl2Base : cResource : MtObject` |
 | Category | [Animation and motion](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rBakeJoint.h` |
 
@@ -30,11 +30,11 @@ The player model's joint baking sets for cut scenes and in-game, at high and low
 
 ## Inner workings
 
-An [rTbl2](../../formats/rtbl2.md) table of `cBakeJoint` records. `rBakeJoint::loadCore` (0x6481f0, a [recorded body](../../glossary.md#body)) reads the record count, replaces `mpData` with a new array of that many records and reads each with `rBakeJoint::loadData` (0x648180): `mBake`, then `mRefJnt` (`u8`).
+An [rTbl2](../../formats/rtbl2.md) table of `cBakeJoint` records. `rBakeJoint::loadCore` (0x6481f0, a [recorded body](../../glossary.md#recorded-body)) reads the record count, replaces `mpData` with a new array of that many records and reads each with `rBakeJoint::loadData` (0x648180): `mBake`, then `mRefJnt` (`u8`).
 
 ## Sample values
 
-`nativePC/rom/Human/obj/pl/pl000000/param/etc/bake_event_high.bjt` (520 bytes): 256 records of `cBakeJoint` (16 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/Human/obj/pl/pl000000/param/etc/bake_event_high.bjt` (520 bytes): 256 records of `cBakeJoint` (16 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mBake` | `mRefJnt` |
 | --- | --- |
@@ -44,9 +44,11 @@ An [rTbl2](../../formats/rtbl2.md) table of `cBakeJoint` records. `rBakeJoint::l
 | false | 255 |
 | false | 255 |
 
-ddon-extractor's JSON agrees on all 512 values compared.
+[ddon-extractor](../../glossary.md#ddon-extractor)'s JSON agrees on all 512 values compared.
 
 ## Data model
+
+A bake file lists, per joint of the player model, whether its pose is baked and the joint it is baked against: 256 entries per file, four files for cut scenes and play at high and low detail. The fields' use beyond their names is not in the evidence.
 
 <!-- data-model:generated begin -->
 The classes `rBakeJoint` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
@@ -61,8 +63,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cBakeJoint`](../../data-classes/animation-and-motion/cBakeJoint.md) |  | `MtObject` | 2 |
-| `rBakeJoint::MyDTI` |  | `MtDTI` | 0 |
+| [`cBakeJoint`](../../data-classes/animation-and-motion/cBakeJoint.md) | One joint of the player model: whether its pose is baked and the joint it is baked against; 256 per file. | `MtObject` | 2 |
+| `rBakeJoint::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rBakeJoint`
 

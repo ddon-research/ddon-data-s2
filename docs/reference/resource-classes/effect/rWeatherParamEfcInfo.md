@@ -4,16 +4,16 @@ status: reconstructed
 
 # rWeatherParamEfcInfo
 
-A stage's weather effects: per weather id, the weather effect parameters to load *(from the record field `mWeatherID` and the load, which creates an [rWeatherEffectParam](../effect/rWeatherEffectParam.md) per record)*.
+A [stage](../../glossary.md#stage)'s weather effects: per weather id, the weather effect parameters to load *(from the record field `mWeatherID` and the load, which creates an [rWeatherEffectParam](../effect/rWeatherEffectParam.md) per record)*.
 
 ## At a glance
 
 | | |
 | --- | --- |
 | Extension | `.wte` |
-| Version | 1 (`u32` at 0x0, the rTbl2 version) |
+| Version | 1 (`u32` at 0x0, the [rTbl2](../../glossary.md#rtbl2) version) |
 | [DTI](../../glossary.md#dti) id | `0x418ee289` |
-| Base chain | `rWeatherParamEfcInfo : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rWeatherParamEfcInfo : rTbl2Base : cResource : MtObject` |
 | Category | [Effect](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rWeatherInfo.h` (declared beside the weather classes) |
 
@@ -30,7 +30,7 @@ A stage's weather effects: per weather id, the weather effect parameters to load
 
 ## Inner workings
 
-An [rTbl2](../../formats/rtbl2.md) table of `cWeatherParamEfcInfo` records, read by `rTbl2<cWeatherParamEfcInfo>::load` (0x1abaa40) and `loadCore` (0x1abab50). `rWeatherParamEfcInfo::loadData` (0x714e60, a [recorded body](../../glossary.md#body)) reads per record:
+An [rTbl2](../../formats/rtbl2.md) table of `cWeatherParamEfcInfo` records, read by `rTbl2<cWeatherParamEfcInfo>::load` (0x1abaa40) and `loadCore` (0x1abab50). `rWeatherParamEfcInfo::loadData` (0x714e60, a [recorded body](../../glossary.md#recorded-body)) reads per record:
 
 1. `mWeatherID`.
 2. A 64-byte class name. When it is not empty, the class is looked up with `MtDTI::from(name, cResource::DTI)`, a 64-byte path follows, and `mpEfcParam` becomes the resource created from both through `sResource::create`: in every sampled file an [rWeatherEffectParam](rWeatherEffectParam.md).
@@ -39,7 +39,7 @@ Every sampled file holds 3 records (`u32` at 0x4 in 64 of 64).
 
 ## Sample values
 
-`nativePC/rom/stage/edit/character_edit_000/effect/wep/w_st0201.wte` (146 bytes): 3 records of `cWeatherParamEfcInfo` (24 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/stage/edit/character_edit_000/effect/wep/w_st0201.wte` (146 bytes): 3 records of `cWeatherParamEfcInfo` (24 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mWeatherID` |
 | --- |
@@ -50,6 +50,8 @@ Every sampled file holds 3 records (`u32` at 0x4 in 64 of 64).
 1 member the dump does not print and the extractor does not name is left out.
 
 ## Data model
+
+A stage's weather [effect file](../../glossary.md#effect-file) picks, for each weather, the colour corrections effects use: three records per file, for the weathers 1, 2 and 3 (fine, cloudy and rainy, as [Weather and time](../../../explanation/features/weather.md) reads them), each naming an [rWeatherEffectParam](rWeatherEffectParam.md). 65 files.
 
 <!-- data-model:generated begin -->
 The classes `rWeatherParamEfcInfo` holds its data in, from the DWARF layout records: 3 types with 2 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
@@ -64,8 +66,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cWeatherParamEfcInfo`](../../data-classes/effect/cWeatherParamEfcInfo.md) |  | `cWeatherObjectRes` | 2 |
-| `rWeatherParamEfcInfo::MyDTI` |  | `MtDTI` | 0 |
+| [`cWeatherParamEfcInfo`](../../data-classes/effect/cWeatherParamEfcInfo.md) | One weather's effect corrections: the weather id and its [rWeatherEffectParam](rWeatherEffectParam.md); 3 per file, for weathers 1, 2 and 3. | `cWeatherObjectRes` | 2 |
+| `rWeatherParamEfcInfo::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rWeatherParamEfcInfo`
 

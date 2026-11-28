@@ -30,7 +30,7 @@ The point lights that light characters per [stage](../../glossary.md#stage): eac
 
 ## Inner workings
 
-An `rTable`, not an `rTbl2`: `rActorLight::load` (0x1ac6690) wraps the stream in a 4,096-byte `MtDataReader` and calls `loadData(MtDataReader&)` (0x1ac6910, a [recorded body](../../glossary.md#body)):
+An `rTable`, not an `rTbl2`: `rActorLight::load` (0x1ac6690) wraps the stream in a 4,096-byte `MtDataReader` and calls `loadData(MtDataReader&)` (0x1ac6910, a [recorded body](../../glossary.md#recorded-body)):
 
 | Offset | Type | Field |
 | --- | --- | --- |

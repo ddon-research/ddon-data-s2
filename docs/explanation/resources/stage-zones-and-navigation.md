@@ -1,9 +1,9 @@
 # Zones and navigation
 
-How a stage divides its space: the shapes that switch light, sound and effects by place, the trigger shapes that bring enemies in, the mesh the AI walks on and the meshes everyone collides with. For readers who know [How a stage is put together](stage-structure.md); the fields are on the class pages linked below.
+How a [stage](../../reference/glossary.md#stage) divides its space: the shapes that switch light, sound and effects by place, the trigger shapes that bring enemies in, the mesh the AI walks on and the meshes everyone collides with. For readers who know [How a stage is put together](stage-structure.md); the fields are on the class pages linked below.
 
 !!! note "Evidence"
-    The classes, members and enumerators are DWARF's, and the load order is the game's load code (`AreaHitShape::load`, `cGroupParam::load`, `rZone::load`, `rNavigationMesh::loadNavigation`, `rCollision::loadCore`). Counts are over the PC client's files. What a shape is *for* in a given file rests on the file's name and the classes that read it, and the class pages mark such meanings *inferred*.
+    The classes, members and enumerators are [DWARF](../../reference/glossary.md#dwarf)'s, and the load order is the game's load code (`AreaHitShape::load`, `cGroupParam::load`, `rZone::load`, `rNavigationMesh::loadNavigation`, `rCollision::loadCore`). Counts are over the [PC client](../../reference/glossary.md#pc-client)'s files. What a shape is *for* in a given file rests on the file's name and the classes that read it, and the class pages mark such meanings *[inferred](../../reference/glossary.md#inferred)*.
 
 ## One family of shapes
 
@@ -34,7 +34,7 @@ A layout says where enemies stand; the [group parameter list](../../reference/re
 - **life areas**: the areas the group's units may live in;
 - **kill areas**: the shapes of a kill area of type `KILL_AREA_SHAPE`.
 
-Because a stage may hold hundreds of groups (Lestania's enemy file has 488), the file starts with the total number of each shape kind, and the load allocates one buffer for all groups and shapes at once; every shape then takes the next free slot of its kind. The map screen reuses the same class: a [map setting](../../reference/resource-classes/stage-and-map/rGUIMapSetting.md) picks the floor to show by an oriented-box `AreaHitShape` per floor, named `floor 0` to `floor 6`.
+Because a stage may hold hundreds of groups ([Lestania](../../reference/glossary.md#lestania)'s enemy file has 488), the file starts with the total number of each shape kind, and the load allocates one buffer for all groups and shapes at once; every shape then takes the next free slot of its kind. The map screen reuses the same class: a [map setting](../../reference/resource-classes/stage-and-map/rGUIMapSetting.md) picks the floor to show by an oriented-box `AreaHitShape` per floor, named `floor 0` to `floor 6`.
 
 ## The navigation mesh is where the AI walks
 

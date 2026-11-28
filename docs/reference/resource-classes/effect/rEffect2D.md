@@ -4,7 +4,7 @@ status: reconstructed
 
 # rEffect2D
 
-A screen-space (2D) effect drawn to render targets: a parameter block with a frame rate and a list of the resources it uses, textures, effect animations and models *(from the load and `setupResourceInfo`; the screen-space use is inferred from the class name and the files' folder `effect/rtt`)*.
+A screen-space (2D) effect drawn to render targets: a parameter block with a frame rate and a list of the resources it uses, textures, effect animations and models *(from the load and `setupResourceInfo`; the screen-space use is [inferred](../../glossary.md#inferred) from the class name and the files' folder `effect/rtt`)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ A screen-space (2D) effect drawn to render targets: a parameter block with a fra
 | Extension | `.e2d` |
 | Version | 0x20120306 (`u32` at 0x4, after the magic `E2D\0`), a constant in the load |
 | [DTI](../../glossary.md#dti) id | `0x276de8b7` |
-| Base chain | `rEffect2D : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rEffect2D : cResource : MtObject` |
 | Category | [Effect](index.md) |
 | Header | `recompilation/src/XFramework/rEffect2D.h` |
 
@@ -30,7 +30,7 @@ A screen-space (2D) effect drawn to render targets: a parameter block with a fra
 
 ## Inner workings
 
-`rEffect2D::load` (0x11f1d60, a [recorded body](../../glossary.md#body)) reads the whole file into a temporary buffer and checks its 32-byte `E2D_HEADER`:
+`rEffect2D::load` (0x11f1d60, a [recorded body](../../glossary.md#recorded-body)) reads the whole file into a temporary buffer and checks its 32-byte `E2D_HEADER`:
 
 1. `Magic` must be 0x443245 (`E2D\0`) and `Version` 0x20120306.
 2. `mBaseFps` and `mListNum` come from `BaseFps` and `ListNum`; a `ParamBuffSize` of 0 fails the load.
@@ -40,6 +40,8 @@ A screen-space (2D) effect drawn to render targets: a parameter block with a fra
 `rEffect2D::save` (0x11f2290) writes a 32-byte header (magic, version, `ParamBuffSize`, `ListNum`, `BaseFps`, three zero words) followed by `mpParamBuff`, and succeeds when every byte is written.
 
 ## Data model
+
+A 2D effect is drawn in screen space, into render targets, rather than placed in the world: a header with its frame rate and unit count, and one parameter block of units, each a textured primitive or a model with its colour, intensity, scale and key frames. The load creates the render targets, the textures, the texture animations and the models the units name. Effect providers show a 2D effect beside their effect lists ([rEffectProvider](rEffectProvider.md)). 92 files.
 
 <!-- data-model:generated begin -->
 The classes `rEffect2D` holds its data in, from the DWARF layout records: 7 types with 65 fields, 4 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
@@ -54,24 +56,24 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rEffect2D::E2D_PARTICLE_COMMON` |  |  | 21 |
-| `rEffect2D::E2D_PARTICLE_MODEL` |  | `rEffect2D::E2D_PARTICLE_COMMON` | 24 |
-| `rEffect2D::E2D_PARTICLE_PRIM_COMMON` |  | `rEffect2D::E2D_PARTICLE_PAT_COMMON` | 5 |
-| `rEffect2D::MyDTI` |  | `MtDTI` | 0 |
+| `rEffect2D::E2D_PARTICLE_COMMON` | The settings every 2D particle unit shares: its draw targets, colour, intensity and scale, with their key frame curves. *(inferred: the names)* |  | 21 |
+| `rEffect2D::E2D_PARTICLE_MODEL` | A 2D unit that draws a model: its path, scale, rotation, animation and parts. *(inferred: the names)* | `rEffect2D::E2D_PARTICLE_COMMON` | 24 |
+| `rEffect2D::E2D_PARTICLE_PRIM_COMMON` | A 2D unit that draws textured primitives: its textures, its texture animation and its pattern centre. *(inferred: the names)* | `rEffect2D::E2D_PARTICLE_PAT_COMMON` | 5 |
+| `rEffect2D::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rEffect2D`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mBaseFps` | `f32` |  |  |
-| 0x78 | `mpParamBuff` | `u8*` |  |  |
-| 0x80 | `mParamBuffSize` | `u32` |  |  |
-| 0x84 | `mListNum` | `u32` |  |  |
-| 0x88 | `mResourceInfo` | `rEffect2D::ResourceInfo*` |  |  |
-| 0x90 | `mResourceInfoNum` | `u32` |  |  |
-| 0x98 | `mpRTTexture` | `rRenderTargetTexture* [3]` |  |  |
-| 0xb0 | `mRTTextureNum` | `u32` |  |  |
-| 0xb8 | `mpBackTexture` | `rTexture* [3]` |  |  |
+| 0x70 | `mBaseFps` | `f32` |  | The frame rate the effect's frame counts are given in, from the header's `BaseFps`. |
+| 0x78 | `mpParamBuff` | `u8*` |  | The parameter block after the header, copied whole; the unit records above live in it. |
+| 0x80 | `mParamBuffSize` | `u32` |  | Its size, the header's `ParamBuffSize`; 0 fails the load. |
+| 0x84 | `mListNum` | `u32` |  | The number of units, the header's `ListNum`. |
+| 0x88 | `mResourceInfo` | `rEffect2D::ResourceInfo*` |  | One `ResourceInfo` per unit, the resources it uses. |
+| 0x90 | `mResourceInfoNum` | `u32` |  | Their number, `mListNum`. |
+| 0x98 | `mpRTTexture` | `rRenderTargetTexture* [3]` |  | Up to three render-target textures the effect draws into, created by `setupResourceInfo`. |
+| 0xb0 | `mRTTextureNum` | `u32` |  | Their number. |
+| 0xb8 | `mpBackTexture` | `rTexture* [3]` |  | Up to three textures drawn behind, created by `setupResourceInfo`. |
 
 ### Nested types
 
@@ -81,8 +83,8 @@ A struct of 8 bytes (0x8); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `ParticleOptionFlag` | `u32` |  |  |
-| 0x4 | `BlendState` | `u32` |  |  |
+| 0x0 | `ParticleOptionFlag` | `u32` |  | Option bits of the unit's particles on this draw target. *(inferred: the name)* |
+| 0x4 | `BlendState` | `u32` |  | The blend state to draw with. *(inferred: the name)* |
 
 #### `rEffect2D::E2D_PARTICLE_COMMON`
 
@@ -90,27 +92,27 @@ A struct of 80 bytes (0x50); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `DrawTargetParam` | `rEffect2D::E2D_PARAM_DRAW[3]` | 24 |  |
-| 0x18 | `ColorFlag` | `u32` |  |  |
-| 0x18 | `ColorCorrectType` | `u32` |  |  |
-| 0x18 | `ShaderType` | `u32` |  |  |
-| 0x18 | `KeyframePatSpeedParamFlag` | `u32` |  |  |
-| 0x18 | `ExtractLinePosFlag` | `u32` |  |  |
-| 0x18 | `PScaleAdaptedFlag` | `u32` |  |  |
-| 0x18 | `PCommon051a` | `u32` |  |  |
-| 0x18 | `PCommon081b` | `u32` |  |  |
-| 0x1c | `ScaleAddCoef` | `f32` |  |  |
-| 0x20 | `Color` | `MtColor[2]` | 8 |  |
-| 0x28 | `Intensity` | `MtRangeF` | 8 |  |
-| 0x30 | `Scale` | `MtRangeF` | 8 |  |
-| 0x38 | `ScaleAdd` | `MtRangeF` | 8 |  |
-| 0x40 | `KeyframeIntensityParamOffset` | `u32` |  |  |
-| 0x40 | `KeyframeColorParamOffset` | `u32` |  |  |
-| 0x44 | `KeyframeScaleParamOffset` | `u32` |  |  |
-| 0x44 | `KeyframePatNoParamOffset` | `u32` |  |  |
-| 0x48 | `LevelCorrectionParamOffset` | `u32` |  |  |
-| 0x48 | `PCommon164a` | `u32` |  |  |
-| 0x4c | `PCommon324c` | `u32` |  |  |
+| 0x0 | `DrawTargetParam` | `rEffect2D::E2D_PARAM_DRAW[3]` | 24 | The draw settings for each of the three render targets. |
+| 0x18 | `ColorFlag` | `u32` |  | A bit-field of the word at 0x18: colour options. *(inferred: the name)* |
+| 0x18 | `ColorCorrectType` | `u32` |  | How the colour is corrected. *(inferred: the name)* |
+| 0x18 | `ShaderType` | `u32` |  | The shader kind. *(inferred: the name)* |
+| 0x18 | `KeyframePatSpeedParamFlag` | `u32` |  | Whether a key frame curve drives the pattern speed. *(inferred: the name)* |
+| 0x18 | `ExtractLinePosFlag` | `u32` |  | An option of line positions. *(inferred: the name)* |
+| 0x18 | `PScaleAdaptedFlag` | `u32` |  | Whether the particle scale adapts to the unit's scale. *(inferred: the name)* |
+| 0x18 | `PCommon051a` | `u32` |  | Unnamed bits of the word; the name gives their width and position. *(inferred: the name)* |
+| 0x18 | `PCommon081b` | `u32` |  | Unnamed bits of the word; the name gives their width and position. *(inferred: the name)* |
+| 0x1c | `ScaleAddCoef` | `f32` |  | A coefficient of the scale's growth. *(inferred: the name)* |
+| 0x20 | `Color` | `MtColor[2]` | 8 | Two colours, the start and the end or the range. *(inferred: the name)* |
+| 0x28 | `Intensity` | `MtRangeF` | 8 | The brightness, a range. *(inferred: the name)* |
+| 0x30 | `Scale` | `MtRangeF` | 8 | The size, a range. *(inferred: the name)* |
+| 0x38 | `ScaleAdd` | `MtRangeF` | 8 | The size's growth per frame, a range. *(inferred: the name)* |
+| 0x40 | `KeyframeIntensityParamOffset` | `u32` |  | Where in the parameter block the intensity's key frames start. *(inferred: the name)* |
+| 0x40 | `KeyframeColorParamOffset` | `u32` |  | Where the colour's key frames start. *(inferred: the name)* |
+| 0x44 | `KeyframeScaleParamOffset` | `u32` |  | Where the scale's key frames start. *(inferred: the name)* |
+| 0x44 | `KeyframePatNoParamOffset` | `u32` |  | Where the pattern number's key frames start. *(inferred: the name)* |
+| 0x48 | `LevelCorrectionParamOffset` | `u32` |  | Where the level correction starts. *(inferred: the name)* |
+| 0x48 | `PCommon164a` | `u32` |  | Unnamed bits of the word; the name gives their width and position. *(inferred: the name)* |
+| 0x4c | `PCommon324c` | `u32` |  | An unnamed word; the name gives its width and position. *(inferred: the name)* |
 
 #### `rEffect2D::E2D_PARTICLE_MODEL`
 
@@ -118,30 +120,30 @@ A struct of 288 bytes (0x120); bases `rEffect2D::E2D_PARTICLE_COMMON`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x50 | `ModelPath` | `MT_CHAR[64]` |  |  |
-| 0x90 | `ModelScale` | `MtRangeF[3]` | 24 |  |
-| 0xa8 | `ModelScaleAdd` | `MtRangeF[3]` | 24 |  |
-| 0xc0 | `Rot` | `MtRangeF[3]` | 24 |  |
-| 0xd8 | `RotAdd` | `MtRangeF[3]` | 24 |  |
-| 0xf0 | `RotOrder` | `u32` |  |  |
-| 0xf0 | `ZClearFlag` | `u32` |  |  |
-| 0xf0 | `RotAddEnable` | `u32` |  |  |
-| 0xf0 | `RotAddRandomReverse` | `u32` |  |  |
-| 0xf0 | `PModel01f0` | `u32` |  |  |
-| 0xf0 | `PModel08f1` | `u32` |  |  |
-| 0xf0 | `AnimFlag` | `u32` |  |  |
-| 0xf4 | `AnimSpeed` | `f32` |  |  |
-| 0xf8 | `PartsNoMax` | `f32` |  |  |
-| 0xfc | `PartsNoMin` | `u32` |  |  |
-| 0xfc | `PartsNoRange` | `u32` |  |  |
-| 0x100 | `LightGroupFlag` | `u32` |  |  |
-| 0x104 | `EnvMapPower` | `f32` |  |  |
-| 0x108 | `KeyframeRotParamOffset` | `u32` |  |  |
-| 0x10c | `KeyframeModelScaleParamOffset` | `u32` |  |  |
-| 0x110 | `DrawRectSize` | `s32` |  |  |
-| 0x114 | `RotAddCoef` | `f32` |  |  |
-| 0x118 | `TexScrollParamOffset` | `u32` |  |  |
-| 0x11c | `PModel3211c` | `u32` |  |  |
+| 0x50 | `ModelPath` | `MT_CHAR[64]` |  | The model's path, which `ResourceInfo::checkCreate` creates as an [rModel](../model-and-mesh/rModel.md). |
+| 0x90 | `ModelScale` | `MtRangeF[3]` | 24 | The model's scale per axis, a range each. *(inferred: the name)* |
+| 0xa8 | `ModelScaleAdd` | `MtRangeF[3]` | 24 | The scale's growth per axis. *(inferred: the name)* |
+| 0xc0 | `Rot` | `MtRangeF[3]` | 24 | The rotation per axis, a range each. *(inferred: the name)* |
+| 0xd8 | `RotAdd` | `MtRangeF[3]` | 24 | The rotation per frame per axis. *(inferred: the name)* |
+| 0xf0 | `RotOrder` | `u32` |  | A bit-field of the word at 0xf0: the order the rotations apply in. *(inferred: the name)* |
+| 0xf0 | `ZClearFlag` | `u32` |  | Whether the depth is cleared before drawing. *(inferred: the name)* |
+| 0xf0 | `RotAddEnable` | `u32` |  | Whether the rotation per frame is on. *(inferred: the name)* |
+| 0xf0 | `RotAddRandomReverse` | `u32` |  | Whether that rotation's direction is random. *(inferred: the name)* |
+| 0xf0 | `PModel01f0` | `u32` |  | Unnamed bits of the word; the name gives their width and position. *(inferred: the name)* |
+| 0xf0 | `PModel08f1` | `u32` |  | Unnamed bits of the word; the name gives their width and position. *(inferred: the name)* |
+| 0xf0 | `AnimFlag` | `u32` |  | Animation options. *(inferred: the name)* |
+| 0xf4 | `AnimSpeed` | `f32` |  | The model animation's speed. *(inferred: the name)* |
+| 0xf8 | `PartsNoMax` | `f32` |  | The highest part number shown. *(inferred: the name)* |
+| 0xfc | `PartsNoMin` | `u32` |  | The lowest part number. *(inferred: the name)* |
+| 0xfc | `PartsNoRange` | `u32` |  | The range of part numbers. *(inferred: the name)* |
+| 0x100 | `LightGroupFlag` | `u32` |  | The light groups that light the model. *(inferred: the name)* |
+| 0x104 | `EnvMapPower` | `f32` |  | The strength of the environment map. *(inferred: the name)* |
+| 0x108 | `KeyframeRotParamOffset` | `u32` |  | Where the rotation's key frames start. *(inferred: the name)* |
+| 0x10c | `KeyframeModelScaleParamOffset` | `u32` |  | Where the model scale's key frames start. *(inferred: the name)* |
+| 0x110 | `DrawRectSize` | `s32` |  | The size of the drawn rectangle. *(inferred: the name)* |
+| 0x114 | `RotAddCoef` | `f32` |  | A coefficient of the rotation per frame. *(inferred: the name)* |
+| 0x118 | `TexScrollParamOffset` | `u32` |  | Where the texture scroll's settings start. *(inferred: the name)* |
+| 0x11c | `PModel3211c` | `u32` |  | An unnamed word; the name gives its width and position. *(inferred: the name)* |
 
 #### `rEffect2D::E2D_PARTICLE_PAT_COMMON`
 
@@ -149,14 +151,14 @@ A struct of 96 bytes (0x60); bases `rEffect2D::E2D_PARTICLE_COMMON`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x50 | `SeqNoMin` | `u32` |  |  |
-| 0x50 | `SeqNoRange` | `u32` |  |  |
-| 0x50 | `PatNoMin` | `u32` |  |  |
-| 0x50 | `PatNoRange` | `u32` |  |  |
-| 0x54 | `AnimFlag` | `u32` |  |  |
-| 0x54 | `PPatCommon1656` | `u32` |  |  |
-| 0x58 | `PatSpeed` | `f32` |  |  |
-| 0x5c | `PatNoMax` | `f32` |  |  |
+| 0x50 | `SeqNoMin` | `u32` |  | The lowest texture animation sequence. *(inferred: the name)* |
+| 0x50 | `SeqNoRange` | `u32` |  | The range of sequences picked from. *(inferred: the name)* |
+| 0x50 | `PatNoMin` | `u32` |  | The lowest pattern (frame of the sequence). *(inferred: the name)* |
+| 0x50 | `PatNoRange` | `u32` |  | The range of patterns. *(inferred: the name)* |
+| 0x54 | `AnimFlag` | `u32` |  | Animation options. *(inferred: the name)* |
+| 0x54 | `PPatCommon1656` | `u32` |  | Unnamed bits of the word; the name gives their width and position. *(inferred: the name)* |
+| 0x58 | `PatSpeed` | `f32` |  | The pattern animation's speed. *(inferred: the name)* |
+| 0x5c | `PatNoMax` | `f32` |  | The highest pattern. *(inferred: the name)* |
 
 #### `rEffect2D::E2D_PARTICLE_PRIM_COMMON`
 
@@ -164,11 +166,11 @@ A struct of 368 bytes (0x170); bases `rEffect2D::E2D_PARTICLE_PAT_COMMON`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x60 | `PatCenter` | `MtPoint` | 8 |  |
-| 0x68 | `PPrimCommon3268` | `f32` |  |  |
-| 0x6c | `PPrimCommon326c` | `f32` |  |  |
-| 0x70 | `TexturePath` | `MT_CHAR[3][64]` |  |  |
-| 0x130 | `AnimPath` | `MT_CHAR[64]` |  |  |
+| 0x60 | `PatCenter` | `MtPoint` | 8 | The pattern's centre point. *(inferred: the name)* |
+| 0x68 | `PPrimCommon3268` | `f32` |  | An unnamed value; the name gives its width and position. *(inferred: the name)* |
+| 0x6c | `PPrimCommon326c` | `f32` |  | An unnamed value; the name gives its width and position. *(inferred: the name)* |
+| 0x70 | `TexturePath` | `MT_CHAR[3][64]` |  | Up to three texture paths, which `setupResourceInfo` creates. |
+| 0x130 | `AnimPath` | `MT_CHAR[64]` |  | The texture animation's path, created as an [rEffectAnim](rEffectAnim.md) by `checkCreate`. |
 
 #### `rEffect2D::MyDTI`
 
@@ -182,11 +184,11 @@ A class of 48 bytes (0x30); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `mStatus` | `u32` |  |  |
-| 0x8 | `mpTexture` | `rTexture* [3]` |  |  |
-| 0x20 | `mpChar` | `cResource*` |  |  |
-| 0x28 | `mTextureInvW` | `f32` |  |  |
-| 0x2c | `mTextureInvH` | `f32` |  |  |
+| 0x0 | `mStatus` | `u32` |  | The unit's resource state. *(inferred: the name)* |
+| 0x8 | `mpTexture` | `rTexture* [3]` |  | The unit's textures. |
+| 0x20 | `mpChar` | `cResource*` |  | The unit's other resource, an [rEffectAnim](rEffectAnim.md) or an [rModel](../model-and-mesh/rModel.md). |
+| 0x28 | `mTextureInvW` | `f32` |  | One over the texture's width. *(inferred: the name)* |
+| 0x2c | `mTextureInvH` | `f32` |  | One over its height. *(inferred: the name)* |
 
 ### Enums
 

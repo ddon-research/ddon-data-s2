@@ -30,7 +30,7 @@ The chat macros: per macro its text, the chat command it runs and its help messa
 
 ## Inner workings
 
-A default [rTbl2](../../formats/rtbl2.md) table: version and record count; the one file is 8 bytes with a count of 0. `loadData` (0x709210, a [recorded body](../../glossary.md#body)) reads each `cTbl2ChatMacro`: a string of up to 63 characters into a 64-byte buffer, copied into `mMacro` (`MtString`), then `mCmdId` and `mHelpMsgId` (`u32`). The class has no `save`; the [round trip](../../glossary.md#round-trip) uses the reconstruction's derived save.
+A default [rTbl2](../../formats/rtbl2.md) table: version and record count; the one file is 8 bytes with a count of 0. `loadData` (0x709210, a [recorded body](../../glossary.md#recorded-body)) reads each `cTbl2ChatMacro`: a string of up to 63 characters into a 64-byte buffer, copied into `mMacro` (`MtString`), then `mCmdId` and `mHelpMsgId` (`u32`). The class has no `save`; the [round trip](../../glossary.md#round-trip) uses the reconstruction's derived save.
 
 ## Sample values
 

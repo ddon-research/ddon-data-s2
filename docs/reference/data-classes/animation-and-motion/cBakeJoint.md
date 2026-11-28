@@ -14,8 +14,8 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mBake` | `bool` |  |  |
-| 0x9 | `mRefJnt` | `u8` |  |  |
+| 0x8 | `mBake` | `bool` |  | Whether the joint's pose is baked; true on 261 of the 1,024 joints of the four files. *(inferred: the name)* |
+| 0x9 | `mRefJnt` | `u8` |  | The joint it is baked against, or 255 for none (763 records); 4, 8 and 12 are the commonest. *(inferred: the name)* |
 
 ## Where the code reads it
 

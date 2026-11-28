@@ -30,7 +30,7 @@ The catalogue of weapon resources: each record gives a tag, an archive tag, a se
 
 ## Inner workings
 
-The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cWeaponResTable>::load` (0x1ab8dc0), the default `loadCore` (0x1ab8ed0), then `rWeaponResTable::loadData` (0x7128b0, a [recorded body](../../glossary.md#body)) per record, which reads each field with `nDDOIO::readData` at its [DWARF](../../glossary.md#dwarf) width (`wepResTable.wrt`: 1,953 records, 147,478 bytes). A record is 64 bytes plus its archive tag:
+The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cWeaponResTable>::load` (0x1ab8dc0), the default `loadCore` (0x1ab8ed0), then `rWeaponResTable::loadData` (0x7128b0, a [recorded body](../../glossary.md#recorded-body)) per record, which reads each field with `nDDOIO::readData` at its [DWARF](../../glossary.md#dwarf) width (`wepResTable.wrt`: 1,953 records, 147,478 bytes). A record is 64 bytes plus its archive tag:
 
 | Order | Field | On disk | Offset in `cWeaponResTable` |
 | --- | --- | --- | --- |

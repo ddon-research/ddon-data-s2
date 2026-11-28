@@ -30,7 +30,7 @@ Where an enemy fires its shots from, three requests per record: each request say
 
 ## Inner workings
 
-The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cShotReqInfo2>::load` (0x1aa6210), the default `loadCore` (0x1aa6320), then `rShotReqInfo2::loadData` (0x6bbc70, a [recorded body](../../glossary.md#body)) per record. A record holds `mData` (0x10), an `nDDOUtility::cArray<cShotReqInfo2::stShotReq2Param, 3>`, and `loadData` loops `MAX_REQ_NUM` (3) times, reading each `stShotReq2Param` with `nDDOIO::readData` at each field's [DWARF](../../glossary.md#dwarf) width, 64 bytes on disk. A record is 192 bytes (`em010155.sri2`: 3 records, 584 bytes; `em015720.sri2`: 20 records, 3,848 bytes). The read order differs from the member order: the shot fields come before `mIsConst` and `mIsLockOnTarget`.
+The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cShotReqInfo2>::load` (0x1aa6210), the default `loadCore` (0x1aa6320), then `rShotReqInfo2::loadData` (0x6bbc70, a [recorded body](../../glossary.md#recorded-body)) per record. A record holds `mData` (0x10), an `nDDOUtility::cArray<cShotReqInfo2::stShotReq2Param, 3>`, and `loadData` loops `MAX_REQ_NUM` (3) times, reading each `stShotReq2Param` with `nDDOIO::readData` at each field's [DWARF](../../glossary.md#dwarf) width, 64 bytes on disk. A record is 192 bytes (`em010155.sri2`: 3 records, 584 bytes; `em015720.sri2`: 20 records, 3,848 bytes). The read order differs from the member order: the shot fields come before `mIsConst` and `mIsLockOnTarget`.
 
 | Order | Field of `stShotReq2Param` | On disk | Offset in the element |
 | --- | --- | --- | --- |

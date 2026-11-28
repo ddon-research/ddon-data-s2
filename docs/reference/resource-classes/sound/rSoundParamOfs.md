@@ -11,9 +11,9 @@ Offsets applied to sound-effect parameters: per entry a volume, pitch shift, pro
 | | |
 | --- | --- |
 | Extension | `.spo` |
-| Version | 2 (`u32` at 0x0, the rTbl2 version) |
+| Version | 2 (`u32` at 0x0, the [rTbl2](../../glossary.md#rtbl2) version) |
 | [DTI](../../glossary.md#dti) id | `0x58690ce8` |
-| Base chain | `rSoundParamOfs : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rSoundParamOfs : rTbl2Base : cResource : MtObject` |
 | Category | [Sound](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rSoundParamOfs.h` |
 
@@ -30,11 +30,11 @@ Offsets applied to sound-effect parameters: per entry a volume, pitch shift, pro
 
 ## Inner workings
 
-An [rTbl2](../../formats/rtbl2.md) table of `cSoundParamOfs` records, read by `rTbl2<cSoundParamOfs>::load` (0x1ab1b20) and `loadCore` (0x1ab1c30). `rSoundParamOfs::loadData` (0x6ef4c0, a [recorded body](../../glossary.md#body)) reads per record, in order: `mVolume`, `mPitchShift`, `mProgramNo`; `mPriority`, `mGlobal`, `mID1`, `mID2`, `mID3`, `mLimit`, `mCenterVol` (`s8` each); `mVolCurveId`, `mEffectCurveId`, `mLfeCurveId`, `mDirectionalCurveId`; and `mSubmixer` (`s8`). The file holds 5 records.
+An [rTbl2](../../formats/rtbl2.md) table of `cSoundParamOfs` records, read by `rTbl2<cSoundParamOfs>::load` (0x1ab1b20) and `loadCore` (0x1ab1c30). `rSoundParamOfs::loadData` (0x6ef4c0, a [recorded body](../../glossary.md#recorded-body)) reads per record, in order: `mVolume`, `mPitchShift`, `mProgramNo`; `mPriority`, `mGlobal`, `mID1`, `mID2`, `mID3`, `mLimit`, `mCenterVol` (`s8` each); `mVolCurveId`, `mEffectCurveId`, `mLfeCurveId`, `mDirectionalCurveId`; and `mSubmixer` (`s8`). The file holds 5 records.
 
 ## Sample values
 
-`nativePC/rom/sound/sound_game_common/sound/se/hm/hm_offset.spo` (138 bytes): 5 records of `cSoundParamOfs` (40 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/sound/sound_game_common/sound/se/hm/hm_offset.spo` (138 bytes): 5 records of `cSoundParamOfs` (40 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
 | --- | --- | --- | --- | --- | --- |
@@ -51,6 +51,8 @@ The first 8 of 15 members.
 
 ## Data model
 
+`hm_offset.spo` holds five sets of offsets for the sound requests of human characters *(inferred from the file name)*: each a priority, limit ids, curve ids and a sub-mixer send to apply, the volume, pitch and program offsets being 0 in every set.
+
 <!-- data-model:generated begin -->
 The classes `rSoundParamOfs` holds its data in, from the DWARF layout records: 2 types with 15 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -64,8 +66,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cSoundParamOfs`](../../data-classes/sound/cSoundParamOfs.md) |  | `MtObject` | 15 |
-| `rSoundParamOfs::MyDTI` |  | `MtDTI` | 0 |
+| [`cSoundParamOfs`](../../data-classes/sound/cSoundParamOfs.md) | One set of offsets added to a sound request's settings; 5 in the one file. | `MtObject` | 15 |
+| `rSoundParamOfs::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rSoundParamOfs`
 

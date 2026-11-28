@@ -30,7 +30,7 @@ A field area's connections: for each exit, the [stage](../../glossary.md#stage) 
 
 ## Inner workings
 
-`rFieldAreaAdjoinList::load` (0x675650, a [harness-verified body](../../glossary.md#body)) reads through an `MtDataReader`:
+`rFieldAreaAdjoinList::load` (0x675650, a [harness-verified body](../../glossary.md#harness-verified)) reads through an `MtDataReader`:
 
 1. `u32` magic, 0x414146 (`FAA\0`).
 2. `u32` version, 2.

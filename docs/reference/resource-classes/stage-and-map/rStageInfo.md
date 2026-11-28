@@ -30,7 +30,7 @@ The root description of one [stage](../../glossary.md#stage): its number, the re
 
 ## Inner workings
 
-`rStageInfo::load` (0x704590, an [approximate body](../../glossary.md#body) that the [harness](../../glossary.md#harness) verifies) reads through an `MtDataReader`, every field by `nDDOIO::readData`:
+`rStageInfo::load` (0x704590, an [approximate body](../../glossary.md#approximate-body) that the [harness](../../glossary.md#harness) verifies) reads through an `MtDataReader`, every field by `nDDOIO::readData`:
 
 1. `u32` magic, 0x697473 (`sti\0`), and `u32` version, 81.
 2. `mStageNo` (`s32`).

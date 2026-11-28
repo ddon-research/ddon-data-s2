@@ -11,9 +11,9 @@ Extra joint rules of a model: joints that follow a reference joint's rotation at
 | | |
 | --- | --- |
 | Extension | `.jex2` |
-| Version | 3 (`u32` at 0x0, the rTbl2 version) |
+| Version | 3 (`u32` at 0x0, the [rTbl2](../../glossary.md#rtbl2) version) |
 | [DTI](../../glossary.md#dti) id | `0x36c4af0b` |
-| Base chain | `rJointEx2 : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rJointEx2 : rTbl2Base : cResource : MtObject` |
 | Category | [Animation and motion](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rJointEx2.h` |
 
@@ -30,11 +30,11 @@ Extra joint rules of a model: joints that follow a reference joint's rotation at
 
 ## Inner workings
 
-An [rTbl2](../../formats/rtbl2.md) table of `cJointEx2` records; `rJointEx2::loadCore` (0x68f360) is the plain `rTbl2<cJointEx2>::loadCore`. `rJointEx2::loadData` (0x68f230, a [recorded body](../../glossary.md#body)) reads per record `mJntNo`, `mRefJntNo`, `mAxis`, `mLimitAxis`, `mRate`, `mTwistRate`, `mRotAdd` (three floats), `mLimitMin` and `mLimitMax`.
+An [rTbl2](../../formats/rtbl2.md) table of `cJointEx2` records; `rJointEx2::loadCore` (0x68f360) is the plain `rTbl2<cJointEx2>::loadCore`. `rJointEx2::loadData` (0x68f230, a [recorded body](../../glossary.md#recorded-body)) reads per record `mJntNo`, `mRefJntNo`, `mAxis`, `mLimitAxis`, `mRate`, `mTwistRate`, `mRotAdd` (three floats), `mLimitMin` and `mLimitMax`.
 
 ## Sample values
 
-`nativePC/rom/EM/EM010205/obj/em/em010204/model/em010204.jex2` (264 bytes): 8 records of `cJointEx2` (64 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/EM/EM010205/obj/em/em010204/model/em010204.jex2` (264 bytes): 8 records of `cJointEx2` (64 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mJntNo` | `mRefJntNo` | `mAxis` | `mLimitAxis` | `mRate` | `mTwistRate` | `mLimitMin` | `mLimitMax` |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -47,6 +47,8 @@ An [rTbl2](../../formats/rtbl2.md) table of `cJointEx2` records; `rJointEx2::loa
 1 member the dump does not print and the extractor does not name is left out.
 
 ## Data model
+
+A joint rule file lists a model's helper joints, the ones no animation moves directly: each `cJointEx2` names a joint, the joint it follows, which of its rotation axes it takes and at what rate (0.5 in nearly every record), with a share of the twist and optional limits. A twist joint of a forearm, which turns half as far as the wrist, is the kind of joint this describes *(inferred from the fields and the values)*. 120 files.
 
 <!-- data-model:generated begin -->
 The classes `rJointEx2` holds its data in, from the DWARF layout records: 2 types with 9 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
@@ -61,8 +63,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cJointEx2`](../../data-classes/animation-and-motion/cJointEx2.md) |  | `MtObject` | 9 |
-| `rJointEx2::MyDTI` |  | `MtDTI` | 0 |
+| [`cJointEx2`](../../data-classes/animation-and-motion/cJointEx2.md) | One helper joint that follows another joint's rotation, such as a twist joint of a forearm: 1,102 over 120 models. | `MtObject` | 9 |
+| `rJointEx2::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rJointEx2`
 

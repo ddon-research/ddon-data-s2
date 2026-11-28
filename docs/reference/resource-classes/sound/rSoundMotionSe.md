@@ -4,7 +4,7 @@ status: reconstructed
 
 # rSoundMotionSe
 
-The sound effects a character's or enemy's motions trigger, as an XFS object database indexed by id *([inferred](../../glossary.md#inferred) from the class name, the member `mMotionSe`, `createIDToIndexTbl` and the files' folders `sound/se/em` and `sound/se/hm`)*.
+The sound effects a character's or enemy's motions trigger, as an [XFS](../../glossary.md#xfs) object database indexed by id *([inferred](../../glossary.md#inferred) from the class name, the member `mMotionSe`, `createIDToIndexTbl` and the files' folders `sound/se/em` and `sound/se/hm`)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ The sound effects a character's or enemy's motions trigger, as an XFS object dat
 | Extension | `.mser` |
 | Version | 9, the XFS minor version (`u16` at 0x6); the load passes 9 as a literal |
 | [DTI](../../glossary.md#dti) id | `0x4ca26828` |
-| Base chain | `rSoundMotionSe : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rSoundMotionSe : cResource : MtObject` |
 | Category | [Sound](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rSoundMotionSe.h` |
 
@@ -34,6 +34,8 @@ The sound effects a character's or enemy's motions trigger, as an XFS object dat
 
 ## Data model
 
+A motion sound file lists the sounds a character's or enemy's motions trigger: each record has an id the motions name, the joint the sound plays at and an offset, up to three sound request numbers, and whether the sound depends on the ground under the joint, as a footstep does. It is stored as an XFS object, and the load builds a lookup by id. 483 files.
+
 <!-- data-model:generated begin -->
 The classes `rSoundMotionSe` holds its data in, from the DWARF layout records: 5 types with 15 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -47,18 +49,18 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rSoundMotionSe::MyDTI` |  | `MtDTI` | 0 |
-| `rSoundMotionSe::cSoundMotionSeData` |  | `MtObject` | 1 |
-| `rSoundMotionSe::cSoundMotionSeData::MyDTI` |  | `MtDTI` | 0 |
+| `rSoundMotionSe::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
+| `rSoundMotionSe::cSoundMotionSeData` | One sound a motion triggers: the joint it plays at, its offset, up to three sound requests and how it is requested, by its unique id. | `MtObject` | 1 |
+| `rSoundMotionSe::cSoundMotionSeData::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rSoundMotionSe`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mHeader` | `rSoundMotionSe::HEADER` | 8 |  |
-| 0x78 | `mMotionSe` | `MtTypedArray<rSoundMotionSe::cSoundMotionSeData>` | 32 |  |
-| 0x98 | `mpIDToIndexTbl` | `u16*` |  |  |
-| 0xa0 | `mIDToIndexTblNum` | `u16` |  |  |
+| 0x70 | `mHeader` | `rSoundMotionSe::HEADER` | 8 | The file's magic and version. |
+| 0x78 | `mMotionSe` | `MtTypedArray<rSoundMotionSe::cSoundMotionSeData>` | 32 | The records, deserialized from the XFS data into this member. |
+| 0x98 | `mpIDToIndexTbl` | `u16*` |  | The lookup from a record's `mUniqueID` to its index, built by `createIDToIndexTbl`. |
+| 0xa0 | `mIDToIndexTblNum` | `u16` |  | The size of that lookup. |
 
 ### Nested types
 
@@ -68,8 +70,8 @@ A struct of 8 bytes (0x8); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `Magic` | `u32` |  |  |
-| 0x4 | `Version` | `u8` |  |  |
+| 0x0 | `Magic` | `u32` |  | The file's magic. |
+| 0x4 | `Version` | `u8` |  | The format version, 9. |
 
 #### `rSoundMotionSe::MyDTI`
 
@@ -83,7 +85,7 @@ A class of 64 bytes (0x40); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x10 | `mData` | `rSoundMotionSe::cSoundMotionSeData::MOTION_SE_DATA` | 48 |  |
+| 0x10 | `mData` | `rSoundMotionSe::cSoundMotionSeData::MOTION_SE_DATA` | 48 | The record's settings, a `MOTION_SE_DATA`. |
 
 #### `rSoundMotionSe::cSoundMotionSeData::MOTION_SE_DATA`
 
@@ -91,18 +93,18 @@ A struct of 48 bytes (0x30); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `mSeJointID` | `s32` |  |  |
-| 0x4 | `mUpMarginY` | `f32` |  |  |
-| 0x8 | `mDownMarginY` | `f32` |  |  |
-| 0x10 | `mOffset` | `MtVector3` | 16 |  |
-| 0x20 | `mSeJointAttachFlag` | `bool` |  |  |
-| 0x21 | `mAttributeSeFlag` | `bool` |  |  |
-| 0x22 | `mUniqueID` | `s16` |  |  |
-| 0x24 | `mSeReqNo_1` | `s16` |  |  |
-| 0x26 | `mSeReqNo_2` | `s16` |  |  |
-| 0x28 | `mSeReqNo_3` | `s16` |  |  |
-| 0x2a | `mFreeArea` | `u8[2]` |  |  |
-| 0x2c | `mRequestType` | `u32` |  |  |
+| 0x0 | `mSeJointID` | `s32` |  | The joint the sound plays at. *(inferred: the name)* |
+| 0x4 | `mUpMarginY` | `f32` |  | A height above the joint within which the ground counts, for a footstep. *(inferred: the name)* |
+| 0x8 | `mDownMarginY` | `f32` |  | The height below it. *(inferred: the name)* |
+| 0x10 | `mOffset` | `MtVector3` | 16 | An offset from the joint. *(inferred: the name)* |
+| 0x20 | `mSeJointAttachFlag` | `bool` |  | Whether the sound follows the joint. *(inferred: the name)* |
+| 0x21 | `mAttributeSeFlag` | `bool` |  | Whether the sound depends on the ground's attribute ([rSoundAttributeSe](rSoundAttributeSe.md)). *(inferred: the name)* |
+| 0x22 | `mUniqueID` | `s16` |  | The record's id, which motions name. *(inferred: the name and `createIDToIndexTbl`)* |
+| 0x24 | `mSeReqNo_1` | `s16` |  | The first sound request number. *(inferred: the name)* |
+| 0x26 | `mSeReqNo_2` | `s16` |  | The second. *(inferred: the name)* |
+| 0x28 | `mSeReqNo_3` | `s16` |  | The third. *(inferred: the name)* |
+| 0x2a | `mFreeArea` | `u8[2]` |  | Two free bytes. *(inferred: the name)* |
+| 0x2c | `mRequestType` | `u32` |  | How the sound is requested. *(inferred: the name)* |
 
 #### `rSoundMotionSe::cSoundMotionSeData::MyDTI`
 

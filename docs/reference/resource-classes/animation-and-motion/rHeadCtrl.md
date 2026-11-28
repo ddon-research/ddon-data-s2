@@ -11,9 +11,9 @@ How a character or enemy turns its head toward a target: the base joint's turn s
 | | |
 | --- | --- |
 | Extension | `.head_ctrl` |
-| Version | 1 (`u32` at 0x0, the rTbl2 version) |
+| Version | 1 (`u32` at 0x0, the [rTbl2](../../glossary.md#rtbl2) version) |
 | [DTI](../../glossary.md#dti) id | `0x481bb632` |
-| Base chain | `rHeadCtrl : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rHeadCtrl : rTbl2Base : cResource : MtObject` |
 | Category | [Animation and motion](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rHeadCtrl.h` |
 
@@ -30,7 +30,7 @@ How a character or enemy turns its head toward a target: the base joint's turn s
 
 ## Inner workings
 
-An [rTbl2](../../formats/rtbl2.md) table with a header of its own. After the version, `rHeadCtrl::loadCore` (0x67e0f0, a harness-verified approximate body) reads the class's fields, then the records:
+An [rTbl2](../../formats/rtbl2.md) table with a header of its own. After the version, `rHeadCtrl::loadCore` (0x67e0f0, a [harness-verified](../../glossary.md#harness-verified) [approximate body](../../glossary.md#approximate-body)) reads the class's fields, then the records:
 
 1. `mBaseJntNo` (`s32`), `mBaseAngleSpeed`, `mBaseAngleLimit` (x, y), `mPitchSpeed`, `mBasePitchLimit` (x, y), `mSafeRange` (x, y), all `f32`.
 2. `mMotionSync`, `mSeqPage`, `mSeqNo` (`u32`).
@@ -40,7 +40,7 @@ An [rTbl2](../../formats/rtbl2.md) table with a header of its own. After the ver
 
 ## Sample values
 
-`nativePC/rom/EM/EM010100/obj/em/em010100/ik/em010100.head_ctrl` (122 bytes): 2 records of `cHeadCtrl` (48 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/EM/EM010100/obj/em/em010100/ik/em010100.head_ctrl` (122 bytes): 2 records of `cHeadCtrl` (48 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mJntNo` | `mAngleBlend` | `mLocal` | `mLocalAxis` | `mPitchBlend` |
 | --- | --- | --- | --- | --- |
@@ -50,6 +50,8 @@ An [rTbl2](../../formats/rtbl2.md) table with a header of its own. After the ver
 2 members the dump does not print and the extractor does not name are left out.
 
 ## Data model
+
+A head control file says how a character or enemy turns its head to look at something. The resource itself holds the whole turn's settings: the base joint, the speeds and limits of the turn sideways and up and down, and a safe range inside which a target is followed. Its `cHeadCtrl` records then share the turn out over the neck and head joints, each with its part of the turn and its own limits; 266 files hold 782 such joints. [Character animation](../../../explanation/resources/character-animation.md) places it among the body's control files.
 
 <!-- data-model:generated begin -->
 The classes `rHeadCtrl` holds its data in, from the DWARF layout records: 2 types with 7 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
@@ -64,22 +66,22 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cHeadCtrl`](../../data-classes/animation-and-motion/cHeadCtrl.md) |  | `MtObject` | 7 |
-| `rHeadCtrl::MyDTI` |  | `MtDTI` | 0 |
+| [`cHeadCtrl`](../../data-classes/animation-and-motion/cHeadCtrl.md) | One joint of the neck and head that turns towards a look-at target: its share of the turn and its limits; 782 over 266 files, mostly 2 to 4 per file. | `MtObject` | 7 |
+| `rHeadCtrl::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rHeadCtrl`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x7c | `mBaseJntNo` | `s32` |  |  |
-| 0x80 | `mBaseAngleSpeed` | `f32` |  |  |
-| 0x88 | `mBaseAngleLimit` | `MtVector2` | 8 |  |
-| 0x90 | `mPitchSpeed` | `f32` |  |  |
-| 0x98 | `mBasePitchLimit` | `MtVector2` | 8 |  |
-| 0xa0 | `mSafeRange` | `MtVector2` | 8 |  |
-| 0xa8 | `mMotionSync` | `u32` |  |  |
-| 0xac | `mSeqPage` | `u32` |  |  |
-| 0xb0 | `mSeqNo` | `u32` |  |  |
+| 0x7c | `mBaseJntNo` | `s32` |  | The joint the whole turn is measured from. *(inferred: the name)* |
+| 0x80 | `mBaseAngleSpeed` | `f32` |  | How fast the head turns sideways (yaw). *(inferred: the name)* |
+| 0x88 | `mBaseAngleLimit` | `MtVector2` | 8 | The yaw limits, lowest and highest. *(inferred: the name)* |
+| 0x90 | `mPitchSpeed` | `f32` |  | How fast the head turns up and down. *(inferred: the name)* |
+| 0x98 | `mBasePitchLimit` | `MtVector2` | 8 | The pitch limits. *(inferred: the name)* |
+| 0xa0 | `mSafeRange` | `MtVector2` | 8 | The angles inside which a target is followed without turning the body. *(inferred: the name)* |
+| 0xa8 | `mMotionSync` | `u32` |  | Whether the turn follows the animation's sequence data. *(inferred: the name)* |
+| 0xac | `mSeqPage` | `u32` |  | The animation's sequence page that switches the turn. *(inferred: the name, as `nMotion::SEQUENCE_INFO`)* |
+| 0xb0 | `mSeqNo` | `u32` |  | The sequence number on that page. *(inferred: the name)* |
 
 ### Nested types
 

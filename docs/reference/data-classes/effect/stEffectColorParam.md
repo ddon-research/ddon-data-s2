@@ -15,15 +15,15 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `Color` | `MtColor` | 4 |  |
-| 0x4 | `ColorBlend` | `f32` |  |  |
-| 0x8 | `Intensity` | `f32` |  |  |
-| 0xc | `IntensityBlend` | `f32` |  |  |
-| 0x10 | `EnvMapPowerScale` | `f32` |  |  |
-| 0x14 | `ShadowColor` | `MtColor` | 4 |  |
-| 0x18 | `ShadowColorBlend` | `f32` |  |  |
-| 0x1c | `ShadowIntensity` | `f32` |  |  |
-| 0x20 | `ShadowIntensityBlend` | `f32` |  |  |
+| 0x0 | `Color` | `MtColor` | 4 | The colour the effects are tinted towards. *(inferred: the name)* |
+| 0x4 | `ColorBlend` | `f32` |  | How much of that colour is used, 0 to 1; 0 on most keys. *(inferred: the name)* |
+| 0x8 | `Intensity` | `f32` |  | The effects' brightness. *(inferred: the name)* |
+| 0xc | `IntensityBlend` | `f32` |  | How much of that brightness is used. *(inferred: the name)* |
+| 0x10 | `EnvMapPowerScale` | `f32` |  | A scale of the environment map's strength. *(inferred: the name)* |
+| 0x14 | `ShadowColor` | `MtColor` | 4 | The colour of the effects' shadowed side. *(inferred: the name)* |
+| 0x18 | `ShadowColorBlend` | `f32` |  | How much of it is used. *(inferred: the name)* |
+| 0x1c | `ShadowIntensity` | `f32` |  | The shadowed side's brightness. *(inferred: the name)* |
+| 0x20 | `ShadowIntensityBlend` | `f32` |  | How much of it is used. *(inferred: the name)* |
 
 ## Where the code reads it
 

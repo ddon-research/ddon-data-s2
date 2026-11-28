@@ -3,7 +3,7 @@
 Every screen of the game, from the title to the game menu, is drawn by one GUI framework. A screen is a unit like any other, built from a layout file into trees of objects and instances, and its texts and fonts are resources of their own. This page explains how those parts work together, then how the game builds its menus on top and which code opens which screen. It assumes [units](game-logic.md#units-and-move-lines) and the [resource system](../resources/lifecycle.md).
 
 !!! warning "Partial"
-    The classes and their links are DWARF declarations. Of the GUI code's methods with code (the `sGUI`, `uGUI`, `rGUI`, `cGUI`, `nGUI`, menu, layout, dialog and font files), 6,732 of 10,892 have bodies. How a frame lays out and draws a screen rests mostly on structure.
+    The classes and their links are [DWARF](../../reference/glossary.md#dwarf) declarations. Of the GUI code's methods with code (the `sGUI`, `uGUI`, `rGUI`, `cGUI`, `nGUI`, menu, layout, dialog and font files), 6,732 of 10,892 have a [rendered body](../../reference/glossary.md#rendered-body), real code in place of an empty one. How a frame lays out and draws a screen rests mostly on structure.
 
 ## The pieces
 
@@ -31,7 +31,7 @@ The diagram shows how the GUI's parts refer to each other. An arrow points from 
 
 Legend: blue, objects in memory (XFramework classes); amber, resources loaded from files.
 
-The system, `sGUI`, owns what screens share: up to eight fonts (`mpFontArray[8]`), a layout, icon and ruby font, the icon table (`nGUI::ICON_INFO`), message-tag buffers (`nGUI::MTAG`), the class information for objects and instances (`nGUI::CLASS_INFO`), and the language ids (`nGUI::LANGUAGE`). The frame steps the GUI at `MOVE_PROFILE_290_MOVE_GUI`, finishes it at `550_END_GUI`, and updates the dynamic font at `570_UPDATEDYNAMICFONT_GUI` ([Main loop and threads](main-loop.md#the-order-of-a-frame)).
+The system, `sGUI`, owns what screens share: up to eight fonts (`mpFontArray[8]`), a layout, icon and ruby font, the icon table (`nGUI::ICON_INFO`), message-tag buffers (`nGUI::MTAG`), the class information for objects and instances (`nGUI::CLASS_INFO`), and the language ids (`nGUI::LANGUAGE`). The frame steps the GUI at `MOVE_PROFILE_290_MOVE_GUI`, finishes it at `550_END_GUI`, and updates the dynamic font at `570_UPDATEDYNAMICFONT_GUI` ([Main loop and threads](main-loop/frame.md)).
 
 ## The game's screens
 
@@ -39,7 +39,7 @@ The game puts its interface in `uGUIBase` subclasses (179 `uGUI*` classes in `DD
 
 ### Who opens a screen
 
-A screen opens when code creates it and puts it on a move line, or hands it to `sGUIExt`. The reconstruction's bodies show four ways: `sGUIExt::newSingletonMenu(&uGUIX::DTI)`, `sGUIExt::setSingletonMenu(uGUIX::DTI.newInstance())`, `cMenuBase::registerGUI(uGUIX::DTI, line, group)`, and `new uGUIX` followed by `sUnit::addBottom(line, unit, group)` or `mUnitWatcher.addUnit(unit, line, group)`. An opener counts as proven when its body is proven from the ELF or is a recorded body that is proven equivalent to the ELF's code again on every check: 33 such edges open 27 screens.
+A screen opens when code creates it and puts it on a move line, or hands it to `sGUIExt`. The reconstruction's bodies show four ways: `sGUIExt::newSingletonMenu(&uGUIX::DTI)`, `sGUIExt::setSingletonMenu(uGUIX::DTI.newInstance())`, `cMenuBase::registerGUI(uGUIX::DTI, line, group)`, and `new uGUIX` followed by `sUnit::addBottom(line, unit, group)` or `mUnitWatcher.addUnit(unit, line, group)`. An opener counts as proven when its body is proven from the [ELF](../../reference/glossary.md#elf) or is a [recorded body](../../reference/glossary.md#recorded-body), written by hand, that is proven equivalent to the ELF's code again on every check: 33 such edges open 27 screens.
 
 There is no state diagram of the screens. A screen joins a move line beside the one that opened it, several run at once, and no body shows a return or an exit edge, so states that exclude each other would be a claim without evidence.
 
@@ -55,7 +55,7 @@ Legend: green, the game's classes (`DD_ONLINE/prog`). Eight more handlers (the m
 
 ### The screen catalogue
 
-232 `uGUI*` classes have a DTI: the screens and their bases. Each one's header is DWARF's declaration file, under `DD_ONLINE/prog/` unless the path says otherwise. 40 have an opener in a rendered body: 27 proven, and 13 only *inferred* (an approximate body, or a factory that returns the screen to a caller not yet identified).
+232 `uGUI*` classes have a [DTI](../../reference/glossary.md#dti): the screens and their bases. Each one's header is DWARF's declaration file, under `DD_ONLINE/prog/` unless the path says otherwise. 40 have an opener in a rendered body: 27 proven, and 13 only *[inferred](../../reference/glossary.md#inferred)* (an [approximate body](../../reference/glossary.md#approximate-body), or a factory that returns the screen to a caller not yet identified).
 
 | Screen | Header | Opened by |
 | --- | --- | --- |
@@ -303,4 +303,4 @@ The openers and their verdicts are measured on the reconstruction's rendered bod
 
 ## Resources
 
-A screen's layout is an `rGUI` file; its texts come from `rGUIMessage` files; fonts are `rGUIFont`. The PC client's `rGUI` and indexed `rGUIMessage` files differ from the PS4 layout and are translated ([PS4 and PC layouts](../resources/ps4-and-pc.md)). The per-class pages will come with the [resource classes](../../reference/resource-classes/index.md).
+A screen's layout is an `rGUI` file; its texts come from `rGUIMessage` files; fonts are `rGUIFont`. The [PC client](../../reference/glossary.md#pc-client)'s `rGUI` and indexed `rGUIMessage` files differ from the PS4 layout and are translated ([PS4 and PC layouts](../resources/ps4-and-pc.md)). The per-class pages will come with the [resource classes](../../reference/resource-classes/index.md).

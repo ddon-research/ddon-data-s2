@@ -41,13 +41,40 @@ nav = [
   { "Explanation" = [
     { "Architecture overview" = "explanation/architecture/index.md" },
     { "Frameworks and their boundary" = "explanation/architecture/frameworks.md" },
-    { "Main loop and threads" = "explanation/architecture/main-loop.md" },
+    { "Main loop and threads" = [
+      { "About the main loop and threads" = "explanation/architecture/main-loop/index.md" },
+      { "The order of a frame" = "explanation/architecture/main-loop/frame.md" },
+      { "Threads and jobs" = "explanation/architecture/main-loop/threads-and-jobs.md" },
+    ] },
     { "Game logic" = "explanation/architecture/game-logic.md" },
-    { "Network" = "explanation/architecture/network.md" },
+    { "Network" = [
+      { "About the network" = "explanation/architecture/network/index.md" },
+      { "The connection" = "explanation/architecture/network/connection.md" },
+      { "Packets and requests" = "explanation/architecture/network/packets.md" },
+    ] },
     { "GUI" = "explanation/architecture/gui.md" },
-    { "Rendering" = "explanation/architecture/rendering.md" },
-    { "Sound" = "explanation/architecture/sound.md" },
-    { "Input, camera, physics, animation" = "explanation/architecture/input-camera-physics-animation.md" },
+    { "Rendering" = [
+      { "About rendering and 3D graphics" = "explanation/architecture/rendering/index.md" },
+      { "Shaders" = "explanation/architecture/rendering/shaders.md" },
+      { "Materials and textures" = "explanation/architecture/rendering/materials-and-textures.md" },
+      { "Models" = "explanation/architecture/rendering/models.md" },
+      { "Lighting and shadows" = "explanation/architecture/rendering/lighting-and-shadows.md" },
+      { "Post-processing and filters" = "explanation/architecture/rendering/post-processing.md" },
+      { "Effects" = "explanation/architecture/rendering/effects.md" },
+    ] },
+    { "Sound" = [
+      { "About sound" = "explanation/architecture/sound/index.md" },
+      { "Playback: from a request to a voice" = "explanation/architecture/sound/playback.md" },
+      { "Placement and the mix" = "explanation/architecture/sound/placement-and-mixing.md" },
+      { "Music" = "explanation/architecture/sound/music.md" },
+    ] },
+    { "Input, camera, physics, animation" = [
+      { "About input, the camera, physics and animation" = "explanation/architecture/input-camera-physics-animation/index.md" },
+      { "Input" = "explanation/architecture/input-camera-physics-animation/input.md" },
+      { "The camera" = "explanation/architecture/input-camera-physics-animation/camera.md" },
+      { "Physics and collision" = "explanation/architecture/input-camera-physics-animation/physics-and-collision.md" },
+      { "Animation" = "explanation/architecture/input-camera-physics-animation/animation.md" },
+    ] },
     { "Resources" = "explanation/architecture/resources.md" },
     { "Cross-cutting concepts" = "explanation/architecture/concepts.md" },
     { "Resource lifecycle" = "explanation/resources/lifecycle.md" },
@@ -71,6 +98,9 @@ nav = [
     { "Equipment parts" = "explanation/resources/equipment-parts.md" },
     { "Models, materials and textures" = "explanation/resources/models-and-materials.md" },
     { "Archives" = "explanation/resources/archives.md" },
+    { "Character animation" = "explanation/resources/character-animation.md" },
+    { "Visual effects" = "explanation/resources/effects.md" },
+    { "Sound" = "explanation/resources/sound.md" },
     { "Features" = [
       { "Features" = "explanation/features/index.md" },
       { "Quests" = "explanation/features/quests.md" },
@@ -696,6 +726,18 @@ nav = [
 # from the site, so a reader's browser fetches nothing from a third party.
 [project.plugins.privacy]
 cache_dir = "tools/docs/.cache/privacy"
+# Scripts the theme's bundle names for features no page uses: the video player (Plyr, Vimeo and
+# the ad SDKs Plyr's bundle names), the Python runner (Pyodide) and the code editor (Ace). They
+# stay external and are never fetched; a page that needs one takes its line out.
+assets_exclude = [
+  "cdn.plyr.io/*",
+  "player.vimeo.com/*",
+  "imasdk.googleapis.com/*",
+  "pagead2.googlesyndication.com/*",
+  "s0.2mdn.net/*",
+  "unpkg.com/pyodide@*",
+  "unpkg.com/ace-builds@*",
+]
 
 # The description meta tag of each page, from its first paragraph.
 [project.plugins.meta-descriptions]
@@ -709,6 +751,10 @@ cache_dir = "tools/docs/.cache/privacy"
 [project.plugins.git-revision-date-localized]
 fallback_to_build_date = true
 strict = false
+# No rename following: a page's last commit is the same without it (no creation date is shown),
+# and --follow's rename detection across the client/ dump's commits held 400-600 MB and tens of
+# CPU seconds per git process, which made the build take 15 to 20 minutes.
+enable_git_follow = false
 
 [project.validation]
 invalid_links = true

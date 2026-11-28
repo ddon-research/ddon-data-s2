@@ -11,9 +11,9 @@ The inverse-kinematics setup of a character or enemy: which IK constraint drives
 | | |
 | --- | --- |
 | Extension | `.ikctrl` |
-| Version | 2 (`u32` at 0x0, the rTbl2 version) |
+| Version | 2 (`u32` at 0x0, the [rTbl2](../../glossary.md#rtbl2) version) |
 | [DTI](../../glossary.md#dti) id | `0x1d44d227` |
-| Base chain | `rIKCtrl : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rIKCtrl : rTbl2Base : cResource : MtObject` |
 | Category | [Animation and motion](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rIKCtrl.h` |
 
@@ -30,7 +30,7 @@ The inverse-kinematics setup of a character or enemy: which IK constraint drives
 
 ## Inner workings
 
-An [rTbl2](../../formats/rtbl2.md) table with a header of its own. After the version, `rIKCtrl::loadCore` (0x67f7d0, a [recorded body](../../glossary.md#body)) reads:
+An [rTbl2](../../formats/rtbl2.md) table with a header of its own. After the version, `rIKCtrl::loadCore` (0x67f7d0, a [recorded body](../../glossary.md#recorded-body)) reads:
 
 1. Four `cResPath<rCnsIK>`, `mCnsIKResPath_RArm`, `_LArm`, `_RLeg`, `_LLeg`: each a DTI id and a path.
 2. `mFullbodyIKResPath`, a `cResPath<rFullbodyIKHuman2>`.
@@ -39,11 +39,13 @@ An [rTbl2](../../formats/rtbl2.md) table with a header of its own. After the ver
 
 ## Sample values
 
-`nativePC/rom/EM/EM010100/obj/em/em010100/ik/em010100.ikctrl` (64 bytes): 0 records of `cIKCtrl` (16 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/EM/EM010100/obj/em/em010100/ik/em010100.ikctrl` (64 bytes): 0 records of `cIKCtrl` (16 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 The file holds no record.
 
 ## Data model
+
+An IK control file says which inverse-kinematics (IK, the bending of a limb so that its end reaches a point) setups a body uses: one [rCnsIK](rCnsIK.md) constraint for each arm and leg, one [rFullbodyIKHuman2](rFullbodyIKHuman2.md) for the whole body, and a kind per limb. The resource's own members hold all of this; its record type `cIKCtrl` is a placeholder and the 260 files hold no record.
 
 <!-- data-model:generated begin -->
 The classes `rIKCtrl` holds its data in, from the DWARF layout records: 2 types with 1 field, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
@@ -58,22 +60,22 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cIKCtrl`](../../data-classes/animation-and-motion/cIKCtrl.md) |  | `MtObject` | 1 |
-| `rIKCtrl::MyDTI` |  | `MtDTI` | 0 |
+| [`cIKCtrl`](../../data-classes/animation-and-motion/cIKCtrl.md) | A placeholder record with one unused word; every file holds none. | `MtObject` | 1 |
+| `rIKCtrl::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rIKCtrl`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x80 | `mCnsIKResPath_RArm` | `cResPath<rCnsIK>` | 8 |  |
-| 0x88 | `mCnsIKResPath_LArm` | `cResPath<rCnsIK>` | 8 |  |
-| 0x90 | `mCnsIKResPath_RLeg` | `cResPath<rCnsIK>` | 8 |  |
-| 0x98 | `mCnsIKResPath_LLeg` | `cResPath<rCnsIK>` | 8 |  |
-| 0xa0 | `mFullbodyIKResPath` | `cResPath<rFullbodyIKHuman2>` | 8 |  |
-| 0xa8 | `mRArmType` | `u32` |  |  |
-| 0xac | `mLArmType` | `u32` |  |  |
-| 0xb0 | `mRLegType` | `u32` |  |  |
-| 0xb4 | `mLLegType` | `u32` |  |  |
+| 0x80 | `mCnsIKResPath_RArm` | `cResPath<rCnsIK>` | 8 | The right arm's IK constraint, an [rCnsIK](rCnsIK.md) named by class and path. |
+| 0x88 | `mCnsIKResPath_LArm` | `cResPath<rCnsIK>` | 8 | The left arm's IK constraint. |
+| 0x90 | `mCnsIKResPath_RLeg` | `cResPath<rCnsIK>` | 8 | The right leg's IK constraint. |
+| 0x98 | `mCnsIKResPath_LLeg` | `cResPath<rCnsIK>` | 8 | The left leg's IK constraint. |
+| 0xa0 | `mFullbodyIKResPath` | `cResPath<rFullbodyIKHuman2>` | 8 | The full-body IK, an [rFullbodyIKHuman2](rFullbodyIKHuman2.md). |
+| 0xa8 | `mRArmType` | `u32` |  | The right arm's IK kind. *(inferred: the name)* |
+| 0xac | `mLArmType` | `u32` |  | The left arm's IK kind. *(inferred: the name)* |
+| 0xb0 | `mRLegType` | `u32` |  | The right leg's IK kind. *(inferred: the name)* |
+| 0xb4 | `mLLegType` | `u32` |  | The left leg's IK kind. *(inferred: the name)* |
 
 ### Nested types
 

@@ -4,16 +4,16 @@ status: reconstructed
 
 # rSndPitchLimit
 
-The character editor's voice pitch limits: per voice type and sex, the upper and lower pitch bound, one file for player characters and one for pawns *([inferred](../../glossary.md#inferred) from the record fields `mVoiceType`, `mSex`, `mLimitUpper`, `mLimitDowner` and the file names `voice_pitch.spl`, `voice_pitch_pawn.spl`)*.
+The character editor's voice pitch limits: per voice type and sex, the upper and lower pitch bound, one file for player characters and one for [pawns](../../glossary.md#pawn) *([inferred](../../glossary.md#inferred) from the record fields `mVoiceType`, `mSex`, `mLimitUpper`, `mLimitDowner` and the file names `voice_pitch.spl`, `voice_pitch_pawn.spl`)*.
 
 ## At a glance
 
 | | |
 | --- | --- |
 | Extension | `.spl` |
-| Version | 1 (`u32` at 0x0, the rTbl2 version) |
+| Version | 1 (`u32` at 0x0, the [rTbl2](../../glossary.md#rtbl2) version) |
 | [DTI](../../glossary.md#dti) id | `0x77293528` |
-| Base chain | `rSndPitchLimit : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rSndPitchLimit : rTbl2Base : cResource : MtObject` |
 | Category | [Sound](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rSndPitchLimit.h` |
 
@@ -34,7 +34,7 @@ An [rTbl2](../../formats/rtbl2.md) table of `cSndPitchLimitData` records, read b
 
 ## Sample values
 
-`nativePC/rom/character_edit_select/sound/etc/voice_pitch.spl` (392 bytes): 24 records of `cSndPitchLimitData` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/character_edit_select/sound/etc/voice_pitch.spl` (392 bytes): 24 records of `cSndPitchLimitData` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mVoiceType` | `mSex` | `mLimitUpper` | `mLimitDowner` |
 | --- | --- | --- | --- |
@@ -45,6 +45,8 @@ An [rTbl2](../../formats/rtbl2.md) table of `cSndPitchLimitData` records, read b
 | 5 | 0 | 120 | -120 |
 
 ## Data model
+
+The pitch limit files bound the voice pitch the character editor offers: one record per voice type (1 to 12) and sex, each with an upper and a lower limit, 120 and -120 in every record; one file for player characters (24 records) and one for pawns (18).
 
 <!-- data-model:generated begin -->
 The classes `rSndPitchLimit` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
@@ -59,8 +61,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cSndPitchLimitData`](../../data-classes/sound/cSndPitchLimitData.md) |  | `MtObject` | 4 |
-| `rSndPitchLimit::MyDTI` |  | `MtDTI` | 0 |
+| [`cSndPitchLimitData`](../../data-classes/sound/cSndPitchLimitData.md) | The pitch range the character editor allows for one voice type and sex: 12 voice types by 2 sexes for player characters, fewer for pawns. | `MtObject` | 4 |
+| `rSndPitchLimit::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rSndPitchLimit`
 

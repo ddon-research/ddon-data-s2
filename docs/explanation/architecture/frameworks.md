@@ -1,9 +1,9 @@
 # About the frameworks and their boundary
 
-The client's code comes from three source trees: MT, XFramework and the game, `DD_ONLINE`. This page explains which tree owns which concern and how the game extends the frameworks below it. It is the arc42 building-block view one level down from the [overview](index.md#5-building-blocks-level-1); read that first.
+The client's code comes from three source trees: [MT](../../reference/glossary.md#mt), XFramework and the game, `DD_ONLINE`. This page explains which tree owns which concern and how the game extends the frameworks below it. It is the arc42 building-block view one level down from the [overview](index.md#5-building-blocks-level-1); read that first.
 
 !!! warning "Partial"
-    The trees, their compile units and the inheritance across them are DWARF facts. The reconstruction gives bodies to 1,800 of the 2,735 methods with code it holds for the core framework classes (`Mt*`, `cSystem`, `sMain`, `cUnit`, `sUnit` and their peers); the rest are stubs. What each tree *does* beyond its declarations is described only where a body shows it.
+    The trees, their compile units and the inheritance across them are [DWARF](../../reference/glossary.md#dwarf) facts. The reconstruction gives [rendered bodies](../../reference/glossary.md#rendered-body), real code, to 1,800 of the 2,735 methods with code it holds for the core framework classes (`Mt*`, `cSystem`, `sMain`, `cUnit`, `sUnit` and their peers); the rest are [stubs](../../reference/glossary.md#stub), bodies not recovered. What each tree *does* beyond its declarations is described only where a body shows it.
 
 ## Three trees
 
@@ -15,11 +15,11 @@ The DWARF compile units fall into three trees by their `DW_AT_comp_dir` and name
 | `capdev200\XFramework` | 512 | the framework the game is written against: `cSystem` and the systems (`s*`), `cUnit` and the units (`u*`), `cResource` and the resource classes (`r*`), and namespaces for drawing (`nDraw`), physics (`nPhysics`), collision (`nCollision`), networking (`nNetwork`), the GUI (`nGUI`), motion (`nMotion`), effects (`nEffect`), primitives (`nPrim`) and AI (`nAI`) |
 | `DD_ONLINE\prog` | 1,601 | the game: areas (`a*`), game systems (`s*`), units (`u*`), components (`cp*`), menus (`cMenu*`), enemies (`nEnemy*`), tools (`t*`), its resource classes (`r*`), the protocol (`Protocol/`) and the patcher (`HttpPatchDL/`) |
 
-`capdev200` holding MT and XFramework beside `DD_ONLINE` suggests a framework shared across Capcom titles and dropped into the game's tree *(inferred from the paths)*. MT has no class of its own outside `Mt*`, and none of MT's reconstructed headers names an XFramework or game type: the dependency runs one way.
+`capdev200` holding MT and XFramework beside `DD_ONLINE` suggests a framework shared across Capcom titles and dropped into the game's tree *([inferred](../../reference/glossary.md#inferred) from the paths)*. MT has no class of its own outside `Mt*`, and none of MT's reconstructed headers names an XFramework or game type: the dependency runs one way.
 
 ## Which tree includes which
 
-The table shows how much the trees' files include from each other. A cell counts the quoted `#include` lines of the reconstruction's export from the row's tree to the column's, with the number of files that have at least one such line in brackets. These are the export's includes, which the reconstructor writes for the declarations each file needs; the original source's includes are not in the ELF, so the table shows how the reconstructed declarations depend on each other, not how Capcom's files did.
+The table shows how much the trees' files include from each other. A cell counts the quoted `#include` lines of the reconstruction's export from the row's tree to the column's, with the number of files that have at least one such line in brackets. These are the export's includes, which the reconstructor writes for the declarations each file needs; the original source's includes are not in the [ELF](../../reference/glossary.md#elf), so the table shows how the reconstructed declarations depend on each other, not how Capcom's files did.
 
 | From \ to | MT | XFramework | Game |
 | --- | --- | --- | --- |
@@ -70,9 +70,9 @@ The game seldom replaces a framework system. It subclasses it and adds the game'
 
 Legend: violet, MT (`capdev200/MT`); blue, XFramework (`capdev200/XFramework`); green, the game (`DD_ONLINE/prog`).
 
-The same pattern covers `sAreaExt`, `sAIExt`, `sCameraExt`, `sCollisionExt`, `sEffectExt`, `sKeyboardExt`, `sMouseExt`, `sPadExt`, `sRenderExt`, `sSceneExt`, `sSoundExt`, `sToolExt`, `sUnitExt`, `sVibrationExt` and `sSavedataExt`, each in `DD_ONLINE/prog/` above its base in `XFramework/`. Units and areas follow it too (`cAreaExt : cArea`, `uEffectExt : uEffect`, `uGUIBaseExt : uGUIBase`). Two game systems take another base: `sPhysicsExt` derives from `nPhysics::System`, and `sLightExt` and `sQuestManagerExt` derive from `cSystem` directly.
+The diagram shows three such pairs, for the GUI, the network and the resources. Fifteen more systems follow the same pattern, each in `DD_ONLINE/prog/` above its base in `XFramework/`: the scenes, AI, camera and collision (`sAreaExt`, `sAIExt`, `sCameraExt`, `sCollisionExt`), the effects, rendering, scene and sound (`sEffectExt`, `sRenderExt`, `sSceneExt`, `sSoundExt`), the devices (`sKeyboardExt`, `sMouseExt`, `sPadExt`, `sVibrationExt`), and the tools, units and saved data (`sToolExt`, `sUnitExt`, `sSavedataExt`). Units and areas follow it too (`cAreaExt : cArea`, `uEffectExt : uEffect`, `uGUIBaseExt : uGUIBase`). Two game systems take another base: `sPhysicsExt` derives from `nPhysics::System`, and `sLightExt` and `sQuestManagerExt` derive from `cSystem` directly.
 
-Systems with no framework counterpart are the game's own: `sPlayerManager`, `sEnemyManager`, `sNpcManager`, `sOmManager` and `sShlManager` (all `sUnitManager`), `sQuestManagerExt`, `sItemManager`, `sCraftManager`, `sBazaarManager`, `sChat`, `sMyRoom`, `sReward`, `sWeatherManager` and others among the 95 systems `sDDOMain` holds ([Main loop and threads](main-loop.md#the-application-object)).
+Other systems have no framework counterpart and are the game's own, most of them the managers of what a player meets in the world: `sPlayerManager`, `sEnemyManager`, `sNpcManager`, `sOmManager` and `sShlManager` (all `sUnitManager`), `sQuestManagerExt`, `sItemManager`, `sCraftManager`, `sBazaarManager`, `sChat`, `sMyRoom`, `sReward`, `sWeatherManager` and others among the 95 systems `sDDOMain` holds ([Main loop and threads](main-loop/index.md#the-application-object)).
 
 ## Name prefixes
 
@@ -84,7 +84,7 @@ The trees use one-letter prefixes for kinds of class. Where DWARF's inheritance 
 | `s` | system, one instance | the `s*` classes in the reconstructed headers derive from `cSystem` (or from `sUnitManager` or `nPhysics::System`) |
 | `u` | unit, an object in the world | `uCoord`, `uCamera`, `uLight`, `uScheduler`, `uControl` derive from `cUnit` |
 | `r` | resource | the resource classes derive from `cResource`, directly or through `rTbl2Base` |
-| `c` | other class | none: a plain class, from `cUnit` to packet data |
+| `c` | other class | none: a plain class, from `cUnit` to [packet](../../reference/glossary.md#packet) data |
 | `cp` | a component attached to a unit *(inferred)* | `cpComponent : MtObject`, `cpJobBase : cpComponent` |
 | `a` | area, a scene of the application | `aBase`, `aGame`, `aStage`, `aTitle` derive from `cArea` |
 | `n` | namespace | `nDraw`, `nPhysics`, `nNetwork` are namespaces in DWARF |

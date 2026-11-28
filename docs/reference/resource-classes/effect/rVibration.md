@@ -13,7 +13,7 @@ Controller vibration patterns that effects and cut scenes play: a frame rate, a 
 | Extension | `.vib` |
 | Version | 0x20110824 (`u32` at 0x4, after the magic `VIB\0`), a constant in the load |
 | [DTI](../../glossary.md#dti) id | `0x358012e8` |
-| Base chain | `rVibration : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rVibration : cResource : MtObject` |
 | Category | [Effect](index.md) |
 | Header | `recompilation/src/XFramework/rVibration.h` |
 
@@ -30,7 +30,7 @@ Controller vibration patterns that effects and cut scenes play: a frame rate, a 
 
 ## Inner workings
 
-`rVibration::load` (0x1205b20, an [approximate body](../../glossary.md#body)) reads the whole file into a temporary buffer and checks its 16-byte `VIB_HEADER`:
+`rVibration::load` (0x1205b20, an [approximate body](../../glossary.md#approximate-body)) reads the whole file into a temporary buffer and checks its 16-byte `VIB_HEADER`:
 
 1. `Magic` must be 0x424956 (`VIB\0`) and `Version` 0x20110824.
 2. `mBaseFps` (stored as an integer, read as a float) and `mListNum` come from the header; a `ParamBuffSize` of 0 fails the load.
@@ -39,6 +39,8 @@ Controller vibration patterns that effects and cut scenes play: a frame rate, a 
 `rVibration::save` (0x1205ca0, an approximate body) writes the 16-byte header (magic, version, `ParamBuffSize`, `BaseFps` as an integer, `ListNum`) and the buffer, and succeeds when every byte is written.
 
 ## Data model
+
+A vibration file holds controller vibration patterns at a frame rate: a header with the frame rate and the number of patterns, then one parameter block. Effect lists play a pattern by number (`EFL_GENERATOR::VibListNo`), and events carry one for their cut scenes (`event\event.vib`). What a pattern holds inside the block is not in the evidence. 165 files.
 
 <!-- data-model:generated begin -->
 The classes `rVibration` holds its data in, from the DWARF layout records: 1 type with 0 fields, 1 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
@@ -53,16 +55,16 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rVibration::MyDTI` |  | `MtDTI` | 0 |
+| `rVibration::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rVibration`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mpParamBuff` | `u8*` |  |  |
-| 0x78 | `mParamBuffSize` | `u32` |  |  |
-| 0x7c | `mBaseFps` | `f32` |  |  |
-| 0x80 | `mListNum` | `u32` |  |  |
+| 0x70 | `mpParamBuff` | `u8*` |  | The parameter block after the header, copied whole: the vibration patterns. |
+| 0x78 | `mParamBuffSize` | `u32` |  | Its size; 0 fails the load. |
+| 0x7c | `mBaseFps` | `f32` |  | The frame rate of the patterns, stored as an integer in the header and read as a float. |
+| 0x80 | `mListNum` | `u32` |  | The number of patterns, which `VibListNo` and the schedulers pick from. *(the use is inferred from the names)* |
 
 ### Nested types
 

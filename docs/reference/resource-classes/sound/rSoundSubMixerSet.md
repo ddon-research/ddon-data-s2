@@ -4,16 +4,16 @@ status: reconstructed
 
 # rSoundSubMixerSet
 
-The game's one set of sound sub-mixers: lists of the sub-mixer resources the sound system switches between *(from the members `mSubMixerLists` and `BasicSubMixers::mpResource0`; the use is inferred from the file `snd_submixer_set.sms` and the 110 sub-mixer paths in it)*.
+The game's one set of sound sub-mixers: lists of the sub-mixer resources the sound system switches between *(from the members `mSubMixerLists` and `BasicSubMixers::mpResource0`; the use is [inferred](../../glossary.md#inferred) from the file `snd_submixer_set.sms` and the 110 sub-mixer paths in it)*.
 
 ## At a glance
 
 | | |
 | --- | --- |
 | Extension | `.sms` |
-| Version | `DATA_VERSION` 1, the XFS minor version (`u16` at 0x6) |
+| Version | `DATA_VERSION` 1, the [XFS](../../glossary.md#xfs) minor version (`u16` at 0x6) |
 | [DTI](../../glossary.md#dti) id | `0x39a0d1d6` |
-| Base chain | `rSoundSubMixerSet : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rSoundSubMixerSet : cResource : MtObject` |
 | Category | [Sound](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rSoundSubMixerSet.h` |
 
@@ -34,6 +34,8 @@ The game's one set of sound sub-mixers: lists of the sub-mixer resources the sou
 
 ## Data model
 
+The one sub-mixer set lists the game's mix states by id, each id with up to eight sub-mixer files ([rSoundSubMixer](rSoundSubMixer.md)); the file names 110 sub-mixers. An event switches the mix by such an id (`cEventParam::mSubMixerBefore`) *(the join is inferred from the names)*.
+
 <!-- data-model:generated begin -->
 The classes `rSoundSubMixerSet` holds its data in, from the DWARF layout records: 3 types with 9 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -47,15 +49,15 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rSoundSubMixerSet::BasicSubMixers` |  | `MtObject` | 9 |
-| `rSoundSubMixerSet::BasicSubMixers::MyDTI` |  | `MtDTI` | 0 |
-| `rSoundSubMixerSet::MyDTI` |  | `MtDTI` | 0 |
+| `rSoundSubMixerSet::BasicSubMixers` | One entry of the set: an id and up to eight sub-mixer files ([rSoundSubMixer](rSoundSubMixer.md)). | `MtObject` | 9 |
+| `rSoundSubMixerSet::BasicSubMixers::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
+| `rSoundSubMixerSet::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rSoundSubMixerSet`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mSubMixerLists` | `MtArray` | 32 |  |
+| 0x70 | `mSubMixerLists` | `MtArray` | 32 | The entries, an `MtArray` of `BasicSubMixers` deserialized from the XFS data; `load` makes the set own them. |
 
 ### Nested types
 
@@ -65,15 +67,15 @@ A class of 80 bytes (0x50); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mID` | `u32` |  |  |
-| 0x10 | `mpResource0` | `rSoundSubMixer*` |  |  |
-| 0x18 | `mpResource1` | `rSoundSubMixer*` |  |  |
-| 0x20 | `mpResource2` | `rSoundSubMixer*` |  |  |
-| 0x28 | `mpResource3` | `rSoundSubMixer*` |  |  |
-| 0x30 | `mpResource4` | `rSoundSubMixer*` |  |  |
-| 0x38 | `mpResource5` | `rSoundSubMixer*` |  |  |
-| 0x40 | `mpResource6` | `rSoundSubMixer*` |  |  |
-| 0x48 | `mpResource7` | `rSoundSubMixer*` |  |  |
+| 0x8 | `mID` | `u32` |  | The entry's id, which the game switches to, as `cEventParam::mSubMixerBefore` does. *(inferred: the names)* |
+| 0x10 | `mpResource0` | `rSoundSubMixer*` |  | The first sub-mixer of the entry. |
+| 0x18 | `mpResource1` | `rSoundSubMixer*` |  | The second. |
+| 0x20 | `mpResource2` | `rSoundSubMixer*` |  | The third. |
+| 0x28 | `mpResource3` | `rSoundSubMixer*` |  | The fourth. |
+| 0x30 | `mpResource4` | `rSoundSubMixer*` |  | The fifth. |
+| 0x38 | `mpResource5` | `rSoundSubMixer*` |  | The sixth. |
+| 0x40 | `mpResource6` | `rSoundSubMixer*` |  | The seventh. |
+| 0x48 | `mpResource7` | `rSoundSubMixer*` |  | The eighth. |
 
 #### `rSoundSubMixerSet::BasicSubMixers::MyDTI`
 

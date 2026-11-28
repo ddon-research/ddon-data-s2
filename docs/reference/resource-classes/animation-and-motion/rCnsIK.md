@@ -11,9 +11,9 @@ An inverse-kinematics constraint for one limb, an arm or a leg, shared by the pl
 | | |
 | --- | --- |
 | Extension | `.ik` |
-| Version | `DATA_VERSION` 4, the XFS minor version (`u16` at 0x6) |
+| Version | `DATA_VERSION` 4, the [XFS](../../glossary.md#xfs) minor version (`u16` at 0x6) |
 | [DTI](../../glossary.md#dti) id | `0x5a7fea62` |
-| Base chain | `rCnsIK : rConstraint : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rCnsIK : rConstraint : cResource : MtObject` |
 | Category | [Animation and motion](index.md) |
 | Header | `recompilation/src/XFramework/rCnsIK.h` |
 
@@ -34,6 +34,8 @@ An inverse-kinematics constraint for one limb, an arm or a leg, shared by the pl
 
 ## Data model
 
+An IK constraint describes one limb's chain, an arm or a leg: up to 16 joints with their bend limits, the axes the chain bends in, limits on where its end may reach, and how the end is fitted to the ground (heel offset and height, how far the ground is looked for). It is stored as an XFS object, and [rIKCtrl](rIKCtrl.md) names one per limb. The meanings rest on the member names.
+
 <!-- data-model:generated begin -->
 The classes `rCnsIK` holds its data in, from the DWARF layout records: 3 types with 6 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -47,56 +49,56 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rCnsIK::JointInfo` |  | `MtObject` | 6 |
-| `rCnsIK::JointInfo::MyDTI` |  | `MtDTI` | 0 |
-| `rCnsIK::MyDTI` |  | `MtDTI` | 0 |
+| `rCnsIK::JointInfo` | One joint of the limb's chain: its joint number, rotation limits, offsets and whether it bends the other way. | `MtObject` | 6 |
+| `rCnsIK::JointInfo::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
+| `rCnsIK::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rCnsIK`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x78 | `mJoint` | `rCnsIK::JointInfo[16]` | 512 |  |
-| 0x278 | `mJointNum` | `s32` |  |  |
-| 0x27c | `mDir` | `s32` |  |  |
-| 0x280 | `mUp` | `s32` |  |  |
-| 0x284 | `mFitDir` | `s32` |  |  |
-| 0x288 | `mFitUp` | `s32` |  |  |
-| 0x28c | `mEffectorLimitEnable` | `bool` |  |  |
-| 0x290 | `mEffPitchMin` | `f32` |  |  |
-| 0x294 | `mEffPitchMax` | `f32` |  |  |
-| 0x298 | `mEffRotMin` | `f32` |  |  |
-| 0x29c | `mEffRotMax` | `f32` |  |  |
-| 0x2a0 | `mEffDistMin` | `f32` |  |  |
-| 0x2a4 | `mEffDistMax` | `f32` |  |  |
-| 0x2a8 | `mJointLimitEnable` | `bool` |  |  |
-| 0x2a9 | `mCollisionEnable` | `bool` |  |  |
-| 0x2ac | `mHeelOffset` | `f32` |  |  |
-| 0x2b0 | `mHeelHeight` | `f32` |  |  |
-| 0x2b4 | `mFit` | `bool` |  |  |
-| 0x2b8 | `mCheckGroundLengthUpper` | `f32` |  |  |
-| 0x2bc | `mCheckGroundLengthLower` | `f32` |  |  |
-| 0x2c0 | `mGroundLevel` | `f32` |  |  |
-| 0x2c4 | `mCollisionMode` | `s32` |  |  |
-| 0x2c8 | `mGroundDistAdapt` | `bool` |  |  |
-| 0x2cc | `mEffLimitMode` | `s32` |  |  |
-| 0x2d0 | `mJointLimitMode` | `s32` |  |  |
-| 0x2d4 | `mEffectorBehavior` | `s32` |  |  |
-| 0x2d8 | `mMotionFitDist` | `f32` |  |  |
-| 0x2dc | `mMotionFitDisable` | `bool` |  |  |
-| 0x2e0 | `mLimitCoord` | `s32` |  |  |
-| 0x2f0 | `mLimitCoordOffset` | `MtVector3` | 16 |  |
-| 0x300 | `mEffectorTargetModel` | `bool` |  |  |
-| 0x304 | `mEffectorTargetJointNo` | `u32` |  |  |
-| 0x308 | `mEffectorTargetModelEnable` | `bool` |  |  |
-| 0x309 | `mUpVectorTargetModel` | `bool` |  |  |
-| 0x30c | `mUpVectorTargetJointNo` | `u32` |  |  |
-| 0x310 | `mUpVectorTargetModelEnable` | `bool` |  |  |
-| 0x314 | `mEffectorControl` | `u32` |  |  |
-| 0x320 | `mOffsetMat` | `MtMatrix` | 64 |  |
-| 0x360 | `mTransScale` | `MtFloat3` | 12 |  |
-| 0x36c | `mCenterPosOffset` | `MtFloat3` | 12 |  |
-| 0x378 | `mCenterRefJntNo` | `s32` |  |  |
-| 0x37c | `mUseScale` | `bool` |  |  |
+| 0x78 | `mJoint` | `rCnsIK::JointInfo[16]` | 512 | The chain's joints from the root of the limb to its end, up to 16 `JointInfo`; `mJointNum` of them are used. |
+| 0x278 | `mJointNum` | `s32` |  | The number of joints in the chain. *(inferred: the name)* |
+| 0x27c | `mDir` | `s32` |  | The axis of the chain's joints that points along the limb. *(inferred: the name)* |
+| 0x280 | `mUp` | `s32` |  | The axis that points to the side the limb bends towards. *(inferred: the name)* |
+| 0x284 | `mFitDir` | `s32` |  | The end joint's axis that is turned to the ground when it fits. *(inferred: the name)* |
+| 0x288 | `mFitUp` | `s32` |  | The end joint's up axis when it fits. *(inferred: the name)* |
+| 0x28c | `mEffectorLimitEnable` | `bool` |  | Whether the goal (the effector) is held inside the limits below. *(inferred: the name)* |
+| 0x290 | `mEffPitchMin` | `f32` |  | The lowest pitch of the goal around the limb's root. *(inferred: the name)* |
+| 0x294 | `mEffPitchMax` | `f32` |  | The highest pitch of the goal. *(inferred: the name)* |
+| 0x298 | `mEffRotMin` | `f32` |  | The smallest turn of the goal around the limb's root. *(inferred: the name)* |
+| 0x29c | `mEffRotMax` | `f32` |  | The largest turn of the goal. *(inferred: the name)* |
+| 0x2a0 | `mEffDistMin` | `f32` |  | The nearest the goal may come to the limb's root. *(inferred: the name)* |
+| 0x2a4 | `mEffDistMax` | `f32` |  | The farthest the goal may be. *(inferred: the name)* |
+| 0x2a8 | `mJointLimitEnable` | `bool` |  | Whether the joints' own `mRotMin` and `mRotMax` limits apply. *(inferred: the name)* |
+| 0x2a9 | `mCollisionEnable` | `bool` |  | Whether the limb's end is checked against the ground. *(inferred: the name)* |
+| 0x2ac | `mHeelOffset` | `f32` |  | The heel's offset from the end joint, for a foot. *(inferred: the name)* |
+| 0x2b0 | `mHeelHeight` | `f32` |  | The heel's height above the ground. *(inferred: the name)* |
+| 0x2b4 | `mFit` | `bool` |  | Whether the end joint is turned to fit the ground's slope. *(inferred: the name)* |
+| 0x2b8 | `mCheckGroundLengthUpper` | `f32` |  | How far above the end the ground is looked for. *(inferred: the name)* |
+| 0x2bc | `mCheckGroundLengthLower` | `f32` |  | How far below the end the ground is looked for. *(inferred: the name)* |
+| 0x2c0 | `mGroundLevel` | `f32` |  | The height taken as the ground when none is found. *(inferred: the name)* |
+| 0x2c4 | `mCollisionMode` | `s32` |  | How the ground is found. *(inferred: the name)* |
+| 0x2c8 | `mGroundDistAdapt` | `bool` |  | Whether the limb adapts to the distance to the ground. *(inferred: the name)* |
+| 0x2cc | `mEffLimitMode` | `s32` |  | How the goal's limits are applied. *(inferred: the name)* |
+| 0x2d0 | `mJointLimitMode` | `s32` |  | How the joints' limits are applied. *(inferred: the name)* |
+| 0x2d4 | `mEffectorBehavior` | `s32` |  | How the goal follows its target. *(inferred: the name)* |
+| 0x2d8 | `mMotionFitDist` | `f32` |  | The distance within which the animation's pose is fitted to the goal. *(inferred: the name)* |
+| 0x2dc | `mMotionFitDisable` | `bool` |  | Whether that fitting is off. *(inferred: the name)* |
+| 0x2e0 | `mLimitCoord` | `s32` |  | The coordinate frame the limits are given in. *(inferred: the name)* |
+| 0x2f0 | `mLimitCoordOffset` | `MtVector3` | 16 | An offset of that frame. *(inferred: the name)* |
+| 0x300 | `mEffectorTargetModel` | `bool` |  | Whether the goal is a joint of another model. *(inferred: the name)* |
+| 0x304 | `mEffectorTargetJointNo` | `u32` |  | That model's joint. *(inferred: the name)* |
+| 0x308 | `mEffectorTargetModelEnable` | `bool` |  | Whether the target model is used now. *(inferred: the name)* |
+| 0x309 | `mUpVectorTargetModel` | `bool` |  | Whether the bend direction comes from a joint of another model. *(inferred: the name)* |
+| 0x30c | `mUpVectorTargetJointNo` | `u32` |  | That model's joint. *(inferred: the name)* |
+| 0x310 | `mUpVectorTargetModelEnable` | `bool` |  | Whether that target is used now. *(inferred: the name)* |
+| 0x314 | `mEffectorControl` | `u32` |  | Bits of how the goal is controlled. *(inferred: the name)* |
+| 0x320 | `mOffsetMat` | `MtMatrix` | 64 | A matrix applied to the goal. *(inferred: the name)* |
+| 0x360 | `mTransScale` | `MtFloat3` | 12 | A scale of the goal's translation, per axis. *(inferred: the name)* |
+| 0x36c | `mCenterPosOffset` | `MtFloat3` | 12 | An offset of the centre position. *(inferred: the name)* |
+| 0x378 | `mCenterRefJntNo` | `s32` |  | The joint the centre follows. *(inferred: the name)* |
+| 0x37c | `mUseScale` | `bool` |  | Whether the model's scale is applied. *(inferred: the name)* |
 
 ### Nested types
 
@@ -106,12 +108,12 @@ A class of 32 bytes (0x20); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mJntNo` | `s32` |  |  |
-| 0xc | `mRotMin` | `f32` |  |  |
-| 0x10 | `mRotMax` | `f32` |  |  |
-| 0x14 | `mOffset` | `f32` |  |  |
-| 0x18 | `mScaleOffset` | `f32` |  |  |
-| 0x1c | `mReverse` | `bool` |  |  |
+| 0x8 | `mJntNo` | `s32` |  | The model's joint number. *(inferred: the name)* |
+| 0xc | `mRotMin` | `f32` |  | The joint's smallest bend. *(inferred: the name)* |
+| 0x10 | `mRotMax` | `f32` |  | The joint's largest bend. *(inferred: the name)* |
+| 0x14 | `mOffset` | `f32` |  | An offset of the joint's bend. *(inferred: the name)* |
+| 0x18 | `mScaleOffset` | `f32` |  | An offset of the joint's scale. *(inferred: the name)* |
+| 0x1c | `mReverse` | `bool` |  | Whether the joint bends the other way, as a knee does against an elbow. *(inferred: the name)* |
 
 #### `rCnsIK::JointInfo::MyDTI`
 

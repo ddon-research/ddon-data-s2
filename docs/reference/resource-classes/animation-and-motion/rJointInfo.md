@@ -11,9 +11,9 @@ Per-joint information of a character, enemy or object: a joint number, attribute
 | | |
 | --- | --- |
 | Extension | `.jnt_info` |
-| Version | 259 (`u32` at 0x0, the rTbl2 version) |
+| Version | 259 (`u32` at 0x0, the [rTbl2](../../glossary.md#rtbl2) version) |
 | [DTI](../../glossary.md#dti) id | `0x46c399c4` |
-| Base chain | `rJointInfo : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rJointInfo : rTbl2Base : cResource : MtObject` |
 | Category | [Animation and motion](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rJointInfo.h` |
 
@@ -34,16 +34,18 @@ An [rTbl2](../../formats/rtbl2.md) table of `cJointInfo` records, read by `rTbl2
 
 ## Sample values
 
-`nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100_jnt.jnt_info` (52 bytes): 2 records of `cJointInfo` (48 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100_jnt.jnt_info` (52 bytes): 2 records of `cJointInfo` (48 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mJntNo` | `mAttr` | `mRadius` | `mOfsPos` † | `mJointInfoID` |
 | --- | --- | --- | --- | --- |
 | 2 | 1 | 40 | {X: 0, Y: 0, Z: 0} | 0 |
 | 4 | 3 | 30 | {X: 0, Y: 0, Z: 0} | 1 |
 
-† ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 8 values compared.
+† [ddon-extractor](../../glossary.md#ddon-extractor)'s value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 8 values compared.
 
 ## Data model
+
+A joint information file marks the joints of a character, enemy or object that the game asks for by id: each `cJointInfo` gives a joint number, an id from 0 up, attribute bits, a radius and an offset. What the game does with a marked joint, such as aiming at it or checking a hit around it, is not in the evidence. 1,488 records over 326 files.
 
 <!-- data-model:generated begin -->
 The classes `rJointInfo` holds its data in, from the DWARF layout records: 2 types with 5 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
@@ -58,8 +60,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cJointInfo`](../../data-classes/animation-and-motion/cJointInfo.md) |  | `MtObject` | 5 |
-| `rJointInfo::MyDTI` |  | `MtDTI` | 0 |
+| [`cJointInfo`](../../data-classes/animation-and-motion/cJointInfo.md) | One joint of a model marked for the game's use, with a radius, an offset and an id; 1,488 over 326 files. | `MtObject` | 5 |
+| `rJointInfo::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rJointInfo`
 

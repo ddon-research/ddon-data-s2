@@ -1,9 +1,9 @@
 # Jobs, skills and abilities
 
-A character in Dragon's Dogma Online plays one of ten vocations, and each has its own moves, skills, abilities and dogma orb boards. The client knows what every job is and how it plays; the server knows which jobs a character has, at which level, and what has been learned. This page explains how the two fit together: where a character's job state lives in memory, what a job number names, how a job advances from the server's data to a skill being used, the files each job reads, and two jobs file by file. It assumes the [game logic](../architecture/game-logic.md) and the [network layers](../architecture/network.md).
+A character in Dragon's Dogma Online plays one of ten [vocations](../../reference/glossary.md#job), and each has its own moves, skills, abilities and dogma orb boards. The client knows what every job is and how it plays; the server knows which jobs a character has, at which level, and what has been learned. This page explains how the two fit together: where a character's job state lives in memory, what a job number names, how a job advances from the server's data to a skill being used, the files each job reads, and two jobs file by file. It assumes the [game logic](../architecture/game-logic.md) and the [network layers](../architecture/network/index.md).
 
 !!! warning "Partial"
-    The classes, members, enums and parameter names come from the ELF's debug information (DWARF), so they are facts. The job units of the reconstruction (every class whose unit names a job, a skill, an ability, an orb, magic, a chant or an acquirement, and `cNetGameServer`'s methods that do) hold 1,226 methods with code in 85 classes: 834 have a *rendered* body (code the reconstruction recovered) and 392 are *stubs* (a body not recovered) ([glossary](../../reference/glossary.md)). The action components are the bulk: `cpJob09` 99 (49 rendered), `cpJob04` 73 (43), `cpJob02` 57 (39), `cpJob06` 54 (37), `cpJob05` 50 (21), `cpJob03` 42 (20); the skill menu `uGUISkill` 127 (49); `cNetGameServer`'s job and skill methods 83 (61). The job change itself is a stub (`sItemManager::changeJob`, `changeJobFunc`); where this page tells what it does, it cites its parameters and the packets.
+    The classes, members, enums and parameter names come from the [ELF](../../reference/glossary.md#elf)'s debug information ([DWARF](../../reference/glossary.md#dwarf)), so they are facts. The job units of the reconstruction (every class whose unit names a job, a skill, an ability, an orb, magic, a chant or an acquirement, and `cNetGameServer`'s methods that do) hold 1,226 methods with code in 85 classes: 834 have a [*rendered*](../../reference/glossary.md#rendered-body) body (code the reconstruction recovered) and 392 are [*stubs*](../../reference/glossary.md#stub) (a body not recovered). The action components are the bulk: `cpJob09` 99 (49 rendered), `cpJob04` 73 (43), `cpJob02` 57 (39), `cpJob06` 54 (37), `cpJob05` 50 (21), `cpJob03` 42 (20); the skill menu `uGUISkill` 127 (49); `cNetGameServer`'s job and skill methods 83 (61). The job change itself is a stub (`sItemManager::changeJob`, `changeJobFunc`); where this page tells what it does, it cites its parameters and the [packets](../../reference/glossary.md#packet).
 
 ## At a glance
 
@@ -15,7 +15,7 @@ A character in Dragon's Dogma Online plays one of ten vocations, and each has it
 | What each skill and ability is: name, icon, cost, levels | [rAcquirement](../../reference/resource-classes/gui-and-text/rAcquirement.md)'s `.csd`, `.nsd`, `.abd`, `.aad`; [rAbilityList](../../reference/resource-classes/game-data-other/rAbilityList.md) | |
 | Which a character has learned and set | | `GET_LEARNED_*_LIST_RES`, `GET_SET_*_LIST_RES`, `CDataSetAcquirementParam`, `CDataLearnedAcquirementParam` |
 | The dogma orb boards | [rGUIDogmaOrb](../../reference/resource-classes/gui-and-text/rGUIDogmaOrb.md) (40 boards) | `GET_RELEASE_ORB_ELEMENT_LIST_RES`, `RELEASE_ORB_ELEMENT_RES`, `CDataJobOrbDevoteElement` |
-| How a job fights | the archive `job%02d`: shells, jumps, stamina, adjustment, chants | |
+| How a job fights | the archive `job%02d`: [shells](../../reference/glossary.md#shell), jumps, stamina, adjustment, chants | |
 
 So the client holds what each job, skill and ability is and how it plays; the server holds which a character has: the levels, points, learned and set skills and abilities, and the released orbs.
 
@@ -27,7 +27,7 @@ A job lives in two places. The character's data keeps its state, the levels, poi
 --8<-- "diagrams/feature-jobs-classes.mmd"
 ```
 
-Unlike quests or items, **the jobs have no manager**: no `s*` singleton holds them. A character's job state is part of its character data instead. `cCharacterData::stCharacterData` has one `nJobParam::cJobInfo` per job (`mJobInfo : nJobParam::cJobInfo[10]`), the values that do not depend on the job (`mBaseInfo : nJobParam::cHumanBaseInfo`), the current job (`mCurrentJob : u8`), the ability cost limit (`mMaxAbilityCost`), the orb cards (`mCardDogmaOrb`, `mCardJobOrbTree`) and `mJobMasterInfo`. A pawn's `stPawnData` adds its own skill levels (`mCustomSkillLv`, `mNormalSkillLv`), palettes and abilities (`mAbilityInfoList`).
+Unlike [quests](../../reference/glossary.md#quest) or items, **the jobs have no manager**: no `s*` singleton holds them. A character's job state is part of its character data instead. `cCharacterData::stCharacterData` has one `nJobParam::cJobInfo` per job (`mJobInfo : nJobParam::cJobInfo[10]`), the values that do not depend on the job (`mBaseInfo : nJobParam::cHumanBaseInfo`), the current job (`mCurrentJob : u8`), the ability cost limit (`mMaxAbilityCost`), the orb cards (`mCardDogmaOrb`, `mCardJobOrbTree`) and `mJobMasterInfo`. A [pawn](../../reference/glossary.md#pawn)'s `stPawnData` adds its own skill levels (`mCustomSkillLv`, `mNormalSkillLv`), palettes and abilities (`mAbilityInfoList`).
 
 The two parts of that state split what changes with the job from what does not. A **`nJobParam::cJobInfo : MtObject`** is one job's numbers: its level, experience and job points (`mLv_pri`, `mExp_pri`, `mJobPoint_pri`), its attack and defence (`mAtk_pri`, `mDef_pri`, `mMAtk_pri`, `mMDef_pri`), `mStrength_pri`, `mDownPower_pri`, `mShakePower_pri` and `mStanPower_pri`, its constitution and guts (`mConstitution_pri`, `mGuts_pri`), and the element and status resistances. `rJobBaseParam : rTbl2<nJobParam::cJobInfo>` is a file of them, one row per job: the starting values. A **`nJobParam::cHumanBaseInfo`** holds what stays when the job changes: HP, stamina, the lost (white) HP, the ability capacity (`mAbilityCapacity_pri`, `mAbilityCapaLv_pri`) and the gains (`mGainHp_pri`, `mGainAtk_pri`, ...).
 
@@ -39,7 +39,7 @@ The skills themselves come from files, which **`cAcquirement`** (`cAcquirementDa
 
 ## The job number
 
-A job is one number, `nHuman::JOB_ENUM`: `JOB_ID_01` 1 to `JOB_ID_10` 10 (`JOB_ID_NUM` 10, `JOB_ID_ERROR` 0, `JOB_ID_NONE` 255). DWARF names them by number only; the names come from the message package `job_name.gmd`, whose keys `JOB_NAME_1` to `JOB_NAME_10` carry them, and from [rJobMasterCtrl](../../reference/resource-classes/game-data-tables/rJobMasterCtrl.md), whose rows pair `mJobId` with the vocation's tutorial quests *(the key-to-number pairing is inferred from the keys' digits; the master table's `mJobId` agrees for all ten)*:
+A job is one number, `nHuman::JOB_ENUM`: `JOB_ID_01` 1 to `JOB_ID_10` 10 (`JOB_ID_NUM` 10, `JOB_ID_ERROR` 0, `JOB_ID_NONE` 255). DWARF names them by number only; the names come from the message package `job_name.gmd`, whose keys `JOB_NAME_1` to `JOB_NAME_10` carry them, and from [rJobMasterCtrl](../../reference/resource-classes/game-data-tables/rJobMasterCtrl.md), whose rows pair `mJobId` with the vocation's tutorial quests *(the key-to-number pairing is [inferred](../../reference/glossary.md#inferred) from the keys' digits; the master table's `mJobId` agrees for all ten)*:
 
 | Job | Name | Weapons (`nWeapon::WEAPON_CATEGORY`) | Its master's quest, area |
 | --- | --- | --- | --- |
@@ -75,7 +75,7 @@ This section follows a job from the data the server sends at login to a skill th
 
 ## The resources
 
-Each job has an archive of its own, and the skills, abilities and orb boards come from shared tables. The table gives every class the jobs read, with its path; the counts are files of the PC client, build 02030004.
+Each job has an archive of its own, and the skills, abilities and orb boards come from shared tables. The table gives every class the jobs read, with its path; the counts are files of the [PC client](../../reference/glossary.md#pc-client), build 02030004.
 
 | Class | Files | Path in the archive | Who loads it |
 | --- | --- | --- | --- |
@@ -141,5 +141,5 @@ Two jobs make the rest concrete, each through the files that define it.
 
 - The classes, members, enums and parameter names: the exported headers, `recompilation/src/DD_ONLINE/prog/` (`cCharacterData.h`, `nJobParam.h`, `cContextPlayerInfo.h`, `cpJobBase.h`, `cpJob01.h` to `cpjob10.h`, `cAcquirementData.h`, `rAcquirement.h`, `rGUIDogmaOrb.h`, `rJobMasterCtrl.h`, `rJobLevelUpTbl.h`, `sItemManager.h`, `Protocol/PacketData/JobMaster.h`, `JobOrbTree.h`, `Skill.h`, `Protocol/UserSession/S2C.h`), and `generated/shared/nHuman.h`.
 - The bodies and their counts: the reconstruction the [Home](../../index.md) page names.
-- The files: the PC client's files (build 02030004) through ddon-extractor's JSON. The names of jobs, skills and abilities are the dump's messages.
+- The files: the PC client's files (build 02030004) through [ddon-extractor](../../reference/glossary.md#ddon-extractor)'s JSON. The names of jobs, skills and abilities are the dump's messages.
 - The ELF's strings: the `RES_ID_` names and the formats `job%02d`, `custom_skill_data_%02d`, `normal_skill_data_%02d`, `job%02d_cs%02d`.

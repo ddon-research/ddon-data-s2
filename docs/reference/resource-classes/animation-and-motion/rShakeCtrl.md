@@ -11,9 +11,9 @@ How a character's or enemy's joints shake when it takes damage: a frame count, c
 | | |
 | --- | --- |
 | Extension | `.shake_ctrl` |
-| Version | 15 (`u32` at 0x0, the rTbl2 version) |
+| Version | 15 (`u32` at 0x0, the [rTbl2](../../glossary.md#rtbl2) version) |
 | [DTI](../../glossary.md#dti) id | `0x3b6c453c` |
-| Base chain | `rShakeCtrl : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rShakeCtrl : rTbl2Base : cResource : MtObject` |
 | Category | [Animation and motion](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rShakeCtrl.h` |
 
@@ -30,11 +30,11 @@ How a character's or enemy's joints shake when it takes damage: a frame count, c
 
 ## Inner workings
 
-An [rTbl2](../../formats/rtbl2.md) table with a header of its own. After the version, `rShakeCtrl::loadCore` (0x6bb160, a [recorded body](../../glossary.md#body)) reads `mFrame`, `mCycle` and `mRate`, then the record count and that many `cShakeCtrl` records. `rShakeCtrl::loadData` (0x6bb0c0) reads per record `mJntNo`, `mShakeRot`, `mShakeAxis`, `mShakeTrans`, `mJntNoChild`, `mChildRate`, `mAxis`, `mFlag` and `mIK`.
+An [rTbl2](../../formats/rtbl2.md) table with a header of its own. After the version, `rShakeCtrl::loadCore` (0x6bb160, a [recorded body](../../glossary.md#recorded-body)) reads `mFrame`, `mCycle` and `mRate`, then the record count and that many `cShakeCtrl` records. `rShakeCtrl::loadData` (0x6bb0c0) reads per record `mJntNo`, `mShakeRot`, `mShakeAxis`, `mShakeTrans`, `mJntNoChild`, `mChildRate`, `mAxis`, `mFlag` and `mIK`.
 
 ## Sample values
 
-`nativePC/rom/EM/EM010100/obj/em/em010100/ik/em010100_damage.shake_ctrl` (56 bytes): 1 record of `cShakeCtrl` (48 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/EM/EM010100/obj/em/em010100/ik/em010100_damage.shake_ctrl` (56 bytes): 1 record of `cShakeCtrl` (48 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | Field | Record 0 |
 | --- | --- |
@@ -51,6 +51,8 @@ The first 8 of 9 members.
 
 ## Data model
 
+A shake control file makes a body shudder when it is hit: the resource gives the shake's length, period and strength, and each `cShakeCtrl` record a joint with how far it turns and moves and the share that passes on to a child record. Most of the 405 files are the `_damage` shakes of characters and enemies, 1,793 joints in all.
+
 <!-- data-model:generated begin -->
 The classes `rShakeCtrl` holds its data in, from the DWARF layout records: 2 types with 9 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -64,16 +66,16 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cShakeCtrl`](../../data-classes/animation-and-motion/cShakeCtrl.md) |  | `MtObject` | 9 |
-| `rShakeCtrl::MyDTI` |  | `MtDTI` | 0 |
+| [`cShakeCtrl`](../../data-classes/animation-and-motion/cShakeCtrl.md) | One joint's shake: how far it turns and moves and how much passes to its child joint; 1,793 over 405 files. | `MtObject` | 9 |
+| `rShakeCtrl::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rShakeCtrl`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x7c | `mFrame` | `f32` |  |  |
-| 0x80 | `mCycle` | `f32` |  |  |
-| 0x84 | `mRate` | `f32` |  |  |
+| 0x7c | `mFrame` | `f32` |  | The shake's length, in frames. *(inferred: the name)* |
+| 0x80 | `mCycle` | `f32` |  | The shake's period. *(inferred: the name)* |
+| 0x84 | `mRate` | `f32` |  | The shake's strength. *(inferred: the name)* |
 
 ### Nested types
 

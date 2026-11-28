@@ -4,7 +4,7 @@ status: reconstructed
 
 # rEffectProvider
 
-The effects an enemy, object, stage or player model can show, and when: indexed groups of effect elements (each up to 8 effect lists and a 2D effect, with placement, colour and scale), the motions that trigger them and the events that set them *(from the load's `EffectIndex`, `EffectElement`, `EffectParam`, `EffectMotSyncParam` and `EffectEventParam` records)*.
+The effects an enemy, object, [stage](../../glossary.md#stage) or player model can show, and when: indexed groups of effect elements (each up to 8 effect lists and a 2D effect, with placement, colour and scale), the motions that trigger them and the events that set them *(from the load's `EffectIndex`, `EffectElement`, `EffectParam`, `EffectMotSyncParam` and `EffectEventParam` records)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ The effects an enemy, object, stage or player model can show, and when: indexed 
 | Extension | `.epv` |
 | Version | `EP_VERSION = 20` (`u32` at 0x4, after the magic `epv\0`); 20 in 64 of 64 sampled files |
 | [DTI](../../glossary.md#dti) id | `0x12191ba1` |
-| Base chain | `rEffectProvider : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rEffectProvider : cResource : MtObject` |
 | Category | [Effect](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rEffectProvider.h` |
 
@@ -30,7 +30,7 @@ The effects an enemy, object, stage or player model can show, and when: indexed 
 
 ## Inner workings
 
-`rEffectProvider::load` (0x663650, a [recorded body](../../glossary.md#body)) reads through an `MtDataReader` into `mInfo.mEffectInfo`:
+`rEffectProvider::load` (0x663650, a [recorded body](../../glossary.md#recorded-body)) reads through an `MtDataReader` into `mInfo.mEffectInfo`:
 
 1. `u32` magic 0x767065 (`epv\0`) and `u32` version `EP_VERSION`.
 2. A `u32` index count; per `EffectIndex`, a `u32` element count; per `EffectElement`:
@@ -45,6 +45,8 @@ The effects an enemy, object, stage or player model can show, and when: indexed 
 
 ## Data model
 
+An effect provider is the list of what an enemy, an object, a stage or the player's model can show and when. Its effects come in numbered groups (`EffectIndex`), and each group holds elements: an element is up to eight [rEffectList](rEffectList.md) effects and one [rEffect2D](rEffect2D.md) with one `EffectParam` that places and draws them, on which joint and at what offset, how they turn with the owner, their colour, opacity and scale, and the weathers and zones they appear in. Two trigger lists say when an element shows: motion triggers (a motion number and a frame range) and event triggers (an event work number). Other tables name an element by its group and number, as an enemy's effect table does ([rEmEffectTable](rEmEffectTable.md)). [Visual effects](../../../explanation/resources/effects.md) explains how the effect files build on one another. 1,882 files.
+
 <!-- data-model:generated begin -->
 The classes `rEffectProvider` holds its data in, from the DWARF layout records: 18 types with 69 fields, 17 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -58,29 +60,29 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rEffectProvider::EffectElement` |  | `MtObject` | 6 |
-| `rEffectProvider::EffectElement::MyDTI` |  | `MtDTI` | 0 |
-| `rEffectProvider::EffectEventParam` |  | `MtObject` | 3 |
-| `rEffectProvider::EffectEventParam::MyDTI` |  | `MtDTI` | 0 |
-| `rEffectProvider::EffectIndex` |  | `MtObject` | 2 |
-| `rEffectProvider::EffectIndex::MyDTI` |  | `MtDTI` | 0 |
-| `rEffectProvider::EffectMotSyncParam` |  | `MtObject` | 10 |
-| `rEffectProvider::EffectMotSyncParam::MyDTI` |  | `MtDTI` | 0 |
-| `rEffectProvider::EffectParam` |  | `MtObject` | 40 |
-| `rEffectProvider::EffectParam::MyDTI` |  | `MtDTI` | 0 |
-| `rEffectProvider::INFO_BASE` |  | `MtObject` | 0 |
-| `rEffectProvider::INFO_BASE::MyDTI` |  | `MtDTI` | 0 |
-| `rEffectProvider::INFO_EFFECT` |  | `rEffectProvider::INFO_BASE` | 6 |
-| `rEffectProvider::INFO_EFFECT::MyDTI` |  | `MtDTI` | 0 |
-| `rEffectProvider::INFO_PROV` |  | `MtObject` | 1 |
-| `rEffectProvider::INFO_PROV::MyDTI` |  | `MtDTI` | 0 |
-| `rEffectProvider::MyDTI` |  | `MtDTI` | 0 |
+| `rEffectProvider::EffectElement` | One effect a provider can show: up to eight effect lists and one 2D effect, with their placement, colour, scale and conditions. | `MtObject` | 6 |
+| `rEffectProvider::EffectElement::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
+| `rEffectProvider::EffectEventParam` | One event trigger: an event work number and the effect it sets. | `MtObject` | 3 |
+| `rEffectProvider::EffectEventParam::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
+| `rEffectProvider::EffectIndex` | One numbered group of effect elements. | `MtObject` | 2 |
+| `rEffectProvider::EffectIndex::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
+| `rEffectProvider::EffectMotSyncParam` | One motion trigger: a motion number, a frame range and the effect it shows then. | `MtObject` | 10 |
+| `rEffectProvider::EffectMotSyncParam::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
+| `rEffectProvider::EffectParam` | How an element is placed and drawn: where, on which joint, how it turns, its colour and scale, and when it ends. | `MtObject` | 40 |
+| `rEffectProvider::EffectParam::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
+| `rEffectProvider::INFO_BASE` | The base of the provider's information records; no data. | `MtObject` | 0 |
+| `rEffectProvider::INFO_BASE::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
+| `rEffectProvider::INFO_EFFECT` | The provider's three lists: effect groups, motion triggers and event triggers. | `rEffectProvider::INFO_BASE` | 6 |
+| `rEffectProvider::INFO_EFFECT::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
+| `rEffectProvider::INFO_PROV` | The provider's information, which holds the `INFO_EFFECT`. | `MtObject` | 1 |
+| `rEffectProvider::INFO_PROV::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
+| `rEffectProvider::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rEffectProvider`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mInfo` | `rEffectProvider::INFO_PROV` | 64 |  |
+| 0x70 | `mInfo` | `rEffectProvider::INFO_PROV` | 64 | The provider's information; `load` reads the file into `mInfo.mEffectInfo`. |
 
 ### Nested types
 
@@ -90,12 +92,12 @@ A class of 304 bytes (0x130); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mpEffectList` | `rEffectList* [8]` |  |  |
-| 0x48 | `mpEffect2D` | `rEffect2D* [1]` |  |  |
-| 0x50 | `mEffectReleaseVer` | `u32` |  |  |
-| 0x54 | `mResourceType` | `u32` |  |  |
-| 0x58 | `mEffectType` | `u32` |  |  |
-| 0x60 | `mEffectParam` | `rEffectProvider::EffectParam` | 208 |  |
+| 0x8 | `mpEffectList` | `rEffectList* [8]` |  | Up to eight [rEffectList](rEffectList.md) effects, each created from a 64-byte path when the release version allows. |
+| 0x48 | `mpEffect2D` | `rEffect2D* [1]` |  | One [rEffect2D](rEffect2D.md) created the same way. |
+| 0x50 | `mEffectReleaseVer` | `u32` |  | The release version of the element; the lists are created only when it is at most 0x2020. |
+| 0x54 | `mResourceType` | `u32` |  | The kind of resource the element shows. *(inferred: the name)* |
+| 0x58 | `mEffectType` | `u32` |  | The kind of effect. *(inferred: the name)* |
+| 0x60 | `mEffectParam` | `rEffectProvider::EffectParam` | 208 | The element's placement and drawing, an `EffectParam`. |
 
 #### `rEffectProvider::EffectElement::MyDTI`
 
@@ -109,9 +111,9 @@ A class of 24 bytes (0x18); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mEventWorkNo` | `u32` |  |  |
-| 0xc | `mEfcIndexNo` | `u32` |  |  |
-| 0x10 | `mEfcElementNo` | `u32` |  |  |
+| 0x8 | `mEventWorkNo` | `u32` |  | The event work number that sets the effect. *(inferred: the name)* |
+| 0xc | `mEfcIndexNo` | `u32` |  | The effect group, an index into the `EffectIndex` list. |
+| 0x10 | `mEfcElementNo` | `u32` |  | The element in that group. |
 
 #### `rEffectProvider::EffectEventParam::MyDTI`
 
@@ -125,8 +127,8 @@ A class of 24 bytes (0x18); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mpEffectElement` | `rEffectProvider::EffectElement*` |  |  |
-| 0x10 | `mEffectElementNum` | `u32` |  |  |
+| 0x8 | `mpEffectElement` | `rEffectProvider::EffectElement*` |  | The group's elements. |
+| 0x10 | `mEffectElementNum` | `u32` |  | Their number. |
 
 #### `rEffectProvider::EffectIndex::MyDTI`
 
@@ -140,16 +142,16 @@ A class of 40 bytes (0x28); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mMotionNo` | `u32` |  |  |
-| 0xc | `mBlendIndex` | `u32` |  |  |
-| 0x10 | `mStartFrame` | `f32` |  |  |
-| 0x14 | `mEndFrame` | `f32` |  |  |
-| 0x18 | `mInterval` | `f32` |  |  |
-| 0x1c | `mLeaveFlag` | `u32` |  |  |
-| 0x1c | `mSetOnceFlag` | `u32` |  |  |
-| 0x1c | `__Reserve__` | `u32` |  |  |
-| 0x20 | `mEfcIndexNo` | `u32` |  |  |
-| 0x24 | `mEfcElementNo` | `u32` |  |  |
+| 0x8 | `mMotionNo` | `u32` |  | The motion that shows the effect. *(inferred: the name)* |
+| 0xc | `mBlendIndex` | `u32` |  | The motion blend layer. *(inferred: the name)* |
+| 0x10 | `mStartFrame` | `f32` |  | The frame the effect starts at. *(inferred: the name)* |
+| 0x14 | `mEndFrame` | `f32` |  | The frame it ends at. *(inferred: the name)* |
+| 0x18 | `mInterval` | `f32` |  | The frames between repeats. *(inferred: the name)* |
+| 0x1c | `mLeaveFlag` | `u32` |  | Whether the effect stays when the motion ends, a bit. *(inferred: the name)* |
+| 0x1c | `mSetOnceFlag` | `u32` |  | Whether it is set only once, a bit. *(inferred: the name)* |
+| 0x1c | `__Reserve__` | `u32` |  | The word's other bits, unused. |
+| 0x20 | `mEfcIndexNo` | `u32` |  | The effect group, an index into the `EffectIndex` list. |
+| 0x24 | `mEfcElementNo` | `u32` |  | The element in that group. |
 
 #### `rEffectProvider::EffectMotSyncParam::MyDTI`
 
@@ -163,46 +165,46 @@ A class of 208 bytes (0xd0); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mSetType` | `u32` |  |  |
-| 0xc | `mEndType` | `u32` |  |  |
-| 0x10 | `mGroupFlag` | `u32` |  |  |
-| 0x20 | `mPosition` | `MtVector3` | 16 |  |
-| 0x30 | `mCamOfs` | `MtVector3` | 16 |  |
-| 0x40 | `mDirection` | `MtVector3` | 16 |  |
-| 0x50 | `mDirectionAmp` | `MtVector3` | 16 |  |
-| 0x60 | `mMaterialFlag` | `u32` |  |  |
-| 0x64 | `mAxisType` | `u32` |  |  |
-| 0x68 | `mOrder` | `u32` |  |  |
-| 0x6c | `mScale` | `f32` |  |  |
-| 0x70 | `mScaleAmp` | `f32` |  |  |
-| 0x74 | `mDeltaTimeCoef` | `f32` |  |  |
-| 0x78 | `mParentNo` | `u32` |  |  |
-| 0x7c | `mPosType` | `u32` |  |  |
-| 0x80 | `mRotType` | `u32` |  |  |
-| 0x84 | `mJointNo` | `s32` |  |  |
-| 0x88 | `mDefaultColor` | `MtColor` | 4 |  |
-| 0x8c | `mDefaultColorRate` | `f32` |  |  |
-| 0x90 | `mDefaultColorMode` | `u32` |  |  |
-| 0x94 | `mAlphaScale` | `f32` |  |  |
-| 0x98 | `mLightPriority` | `u32` |  |  |
-| 0x9c | `mIncidenceAngleEnable` | `u32` |  |  |
-| 0x9c | `mLandSetEnable` | `u32` |  |  |
-| 0x9c | `mLandDirEnable` | `u32` |  |  |
-| 0x9c | `mOMMaterialEnable` | `u32` |  |  |
-| 0x9c | `mZoneCorrectType` | `u32` |  |  |
-| 0x9c | `mLoopFrame` | `u32` |  |  |
-| 0x9c | `mE2DType` | `u32` |  |  |
-| 0x9c | `__Reserve__` | `u32` |  |  |
-| 0xa0 | `mLandLength` | `f32` |  |  |
-| 0xa4 | `mCustomFlag` | `u32` |  |  |
-| 0xa8 | `mParentRelationFlag` | `u32` |  |  |
-| 0xac | `mAdhesionDivideMax` | `u32` |  |  |
-| 0xac | `__Reserve02__` | `u32` |  |  |
-| 0xb0 | `mWeatherOnBit` | `cWeatherFlag` | 4 |  |
-| 0xb4 | `mZoneOnBit` | `u32` |  |  |
-| 0xb8 | `mQuakeType` | `u32` |  |  |
-| 0xbc | `mCreateCost` | `u32` |  |  |
-| 0xc0 | `mFinishFadeOutFrame` | `f32` |  |  |
+| 0x8 | `mSetType` | `u32` |  | How the effect is set, such as once or attached. *(inferred: the name)* |
+| 0xc | `mEndType` | `u32` |  | How it ends. *(inferred: the name)* |
+| 0x10 | `mGroupFlag` | `u32` |  | The effect lists' unit groups that are shown. *(inferred: the name, as `EFL_GENERATOR::GroupFlag`)* |
+| 0x20 | `mPosition` | `MtVector3` | 16 | Its position, from the owner or the joint. *(inferred: the name)* |
+| 0x30 | `mCamOfs` | `MtVector3` | 16 | An offset towards the camera. *(inferred: the name)* |
+| 0x40 | `mDirection` | `MtVector3` | 16 | Its direction. *(inferred: the name)* |
+| 0x50 | `mDirectionAmp` | `MtVector3` | 16 | A random spread of that direction. *(inferred: the name)* |
+| 0x60 | `mMaterialFlag` | `u32` |  | The materials it is shown on. *(inferred: the name)* |
+| 0x64 | `mAxisType` | `u32` |  | The axis it follows. *(inferred: the name)* |
+| 0x68 | `mOrder` | `u32` |  | Its draw order. *(inferred: the name)* |
+| 0x6c | `mScale` | `f32` |  | Its scale. *(inferred: the name)* |
+| 0x70 | `mScaleAmp` | `f32` |  | A random spread of the scale. *(inferred: the name)* |
+| 0x74 | `mDeltaTimeCoef` | `f32` |  | A factor of its playing speed. *(inferred: the name)* |
+| 0x78 | `mParentNo` | `u32` |  | The element it follows. *(inferred: the name)* |
+| 0x7c | `mPosType` | `u32` |  | How its position follows the owner. *(inferred: the name)* |
+| 0x80 | `mRotType` | `u32` |  | How its rotation follows the owner. *(inferred: the name)* |
+| 0x84 | `mJointNo` | `s32` |  | The owner's joint it is set on, or -1. *(inferred: the name)* |
+| 0x88 | `mDefaultColor` | `MtColor` | 4 | Its default colour. *(inferred: the name)* |
+| 0x8c | `mDefaultColorRate` | `f32` |  | The share of that colour. *(inferred: the name)* |
+| 0x90 | `mDefaultColorMode` | `u32` |  | How the colour is applied. *(inferred: the name)* |
+| 0x94 | `mAlphaScale` | `f32` |  | A scale of its opacity. *(inferred: the name)* |
+| 0x98 | `mLightPriority` | `u32` |  | Its light's priority. *(inferred: the name)* |
+| 0x9c | `mIncidenceAngleEnable` | `u32` |  | A bit-field of the word at 0x9c: whether the angle of incidence matters. *(inferred: the name)* |
+| 0x9c | `mLandSetEnable` | `u32` |  | Whether it is set on the ground. *(inferred: the name)* |
+| 0x9c | `mLandDirEnable` | `u32` |  | Whether it turns to the ground. *(inferred: the name)* |
+| 0x9c | `mOMMaterialEnable` | `u32` |  | Whether an object's material matters. *(inferred: the name)* |
+| 0x9c | `mZoneCorrectType` | `u32` |  | How the zone corrects it. *(inferred: the name)* |
+| 0x9c | `mLoopFrame` | `u32` |  | Whether, or where, it loops. *(inferred: the name)* |
+| 0x9c | `mE2DType` | `u32` |  | How the 2D effect is shown. *(inferred: the name)* |
+| 0x9c | `__Reserve__` | `u32` |  | The word's other bits, unused. |
+| 0xa0 | `mLandLength` | `f32` |  | How far the ground is looked for. *(inferred: the name)* |
+| 0xa4 | `mCustomFlag` | `u32` |  | Custom option bits. *(inferred: the name)* |
+| 0xa8 | `mParentRelationFlag` | `u32` |  | What it takes from its parent. *(inferred: the name)* |
+| 0xac | `mAdhesionDivideMax` | `u32` |  | A bit-field of the word at 0xac: the most pieces it sticks to. *(inferred: the name)* |
+| 0xac | `__Reserve02__` | `u32` |  | The word's other bits, unused. |
+| 0xb0 | `mWeatherOnBit` | `cWeatherFlag` | 4 | The weathers it is shown in, a `cWeatherFlag`. *(inferred: the name)* |
+| 0xb4 | `mZoneOnBit` | `u32` |  | The zones it is shown in. *(inferred: the name)* |
+| 0xb8 | `mQuakeType` | `u32` |  | The camera shake it plays. *(inferred: the name)* |
+| 0xbc | `mCreateCost` | `u32` |  | Its cost against the effect budget. *(inferred: the name)* |
+| 0xc0 | `mFinishFadeOutFrame` | `f32` |  | The frames of its fade-out when it ends. *(inferred: the name)* |
 
 #### `rEffectProvider::EffectParam::MyDTI`
 
@@ -228,12 +230,12 @@ A class of 56 bytes (0x38); bases `rEffectProvider::INFO_BASE`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mpEffectIndex` | `rEffectProvider::EffectIndex*` |  |  |
-| 0x10 | `mEffectIndexNum` | `u32` |  |  |
-| 0x18 | `mpMotSyncList` | `rEffectProvider::EffectMotSyncParam*` |  |  |
-| 0x20 | `mMotSyncListNum` | `u32` |  |  |
-| 0x28 | `mpEventList` | `rEffectProvider::EffectEventParam*` |  |  |
-| 0x30 | `mEventListNum` | `u32` |  |  |
+| 0x8 | `mpEffectIndex` | `rEffectProvider::EffectIndex*` |  | The effect groups, by number. |
+| 0x10 | `mEffectIndexNum` | `u32` |  | Their number. |
+| 0x18 | `mpMotSyncList` | `rEffectProvider::EffectMotSyncParam*` |  | The motion triggers. |
+| 0x20 | `mMotSyncListNum` | `u32` |  | Their number. |
+| 0x28 | `mpEventList` | `rEffectProvider::EffectEventParam*` |  | The event triggers. |
+| 0x30 | `mEventListNum` | `u32` |  | Their number. |
 
 #### `rEffectProvider::INFO_EFFECT::MyDTI`
 
@@ -247,7 +249,7 @@ A class of 64 bytes (0x40); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mEffectInfo` | `rEffectProvider::INFO_EFFECT` | 56 |  |
+| 0x8 | `mEffectInfo` | `rEffectProvider::INFO_EFFECT` | 56 | The provider's three lists. |
 
 #### `rEffectProvider::INFO_PROV::MyDTI`
 

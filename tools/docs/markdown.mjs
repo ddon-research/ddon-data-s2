@@ -6,7 +6,8 @@ import { fileURLToPath } from "node:url";
 
 export const toolDirectory = dirname(fileURLToPath(import.meta.url));
 export const repositoryDirectory = resolve(toolDirectory, "../..");
-export const dependencies = join(toolDirectory, "node_modules");
+// check.sh points DOCS_NODE_MODULES at the tools it installs once per lockfile for every worktree.
+export const dependencies = process.env.DOCS_NODE_MODULES || join(toolDirectory, "node_modules");
 
 export function findMarkdownFiles(directory) {
   return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {

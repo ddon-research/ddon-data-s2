@@ -30,7 +30,7 @@ The points the map screen shows for a field or a [stage](../../glossary.md#stage
 
 ## Inner workings
 
-`rFieldMapData::load` (0x678fd0, a [recorded body](../../glossary.md#body)) reads through an `MtDataReader`:
+`rFieldMapData::load` (0x678fd0, a [recorded body](../../glossary.md#recorded-body)) reads through an `MtDataReader`:
 
 1. `u32` magic, 0x646d66 (`fmd\0`).
 2. `u32` version, equal to `DATA_VERSION`, 18.

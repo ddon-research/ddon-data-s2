@@ -4,16 +4,16 @@ status: reconstructed
 
 # rCameraParamList
 
-A list of camera parameter sets for an enemy, an event or a stage, each set a `cCamExParam` object, with the camera list it plays *([inferred](../../glossary.md#inferred) from the members `mParamList`, `mCameraListPath` and from the files' folders `camera/cam` and `event/.../fsm`)*.
+A list of camera parameter sets for an enemy, an event or a [stage](../../glossary.md#stage), each set a `cCamExParam` object, with the camera list it plays *([inferred](../../glossary.md#inferred) from the members `mParamList`, `mCameraListPath` and from the files' folders `camera/cam` and `event/.../fsm`)*.
 
 ## At a glance
 
 | | |
 | --- | --- |
 | Extension | `.cpl` |
-| Version | `DATA_VERSION` 6, the XFS minor version (`u16` at 0x6) |
+| Version | `DATA_VERSION` 6, the [XFS](../../glossary.md#xfs) minor version (`u16` at 0x6) |
 | [DTI](../../glossary.md#dti) id | `0x12c3bfa7` |
-| Base chain | `rCameraParamList : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rCameraParamList : cResource : MtObject` |
 | Category | [Event and camera](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rCameraParamList.h` |
 
@@ -30,7 +30,7 @@ A list of camera parameter sets for an enemy, an event or a stage, each set a `c
 
 ## Inner workings
 
-`rCameraParamList::load` (0x64e660, a [recorded body](../../glossary.md#body)):
+`rCameraParamList::load` (0x64e660, a [recorded body](../../glossary.md#recorded-body)):
 
 1. An `MtSerializer` (64 KiB work buffer) deserializes the [XFS](../../formats/xfs.md) database into `this` with `DATA_VERSION` and `MODE_STATE`; a null result fails the load.
 2. It releases any previous `mprCameraList` and creates the [rCameraList](rCameraList.md) named by `mCameraListPath` through `sArchiveManager::createRes` (`ARC_LOAD_MODE_ONCE`).
@@ -39,6 +39,8 @@ A list of camera parameter sets for an enemy, an event or a stage, each set a `c
 `rCameraParamList::save` (0x64e780) serializes `this` as XFS version 6 with the class's DTI.
 
 ## Data model
+
+A camera parameter list is a set of game-camera settings for an enemy, an event or a stage: each `cCamExParam` says which kind of camera to use (third person, talk, lock-on, an animated cut and others), what it follows, its distance, height and field of view, its limits, how it blends in and out, and its depth of field. The settings are stored as an XFS object database, so each entry is an object of its concrete kind, such as `cCamExParamTps` or `cCamExParamAnim`; an animated setting plays a cut of the [rCameraList](rCameraList.md) the file names. The 326 files are the cameras of enemies (`camera/cam`) and of events' scripts.
 
 <!-- data-model:generated begin -->
 The classes `rCameraParamList` holds its data in, from the DWARF layout records: 2 types with 55 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
@@ -53,16 +55,16 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cCamExParam`](../../data-classes/event-and-camera/cCamExParam.md) |  | `MtObject` | 55 |
-| `rCameraParamList::MyDTI` |  | `MtDTI` | 0 |
+| [`cCamExParam`](../../data-classes/event-and-camera/cCamExParam.md) | One game-camera setting: the camera kind (`nCameraGame::CAMERA_TYPE`) with its target, distance, height, field of view, limits, blends in and out and depth of field; the base of the per-kind classes such as `cCamExParamTps` or `cCamExParamAnim`. | `MtObject` | 55 |
+| `rCameraParamList::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rCameraParamList`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mParamList` | `MtArray` | 32 |  |
-| 0x90 | `mCameraListPath` | `MtString` | 8 |  |
-| 0x98 | `mprCameraList` | `rCameraList*` |  |  |
+| 0x70 | `mParamList` | `MtArray` | 32 | The camera settings, an `MtArray` of `cCamExParam` objects of their concrete kinds, deserialized from the XFS data; `load` points each back at its list and index. |
+| 0x90 | `mCameraListPath` | `MtString` | 8 | The path of the [rCameraList](rCameraList.md) whose cuts the animated settings play; empty when the list has none. *(inferred: the name and the load)* |
+| 0x98 | `mprCameraList` | `rCameraList*` |  | The camera list `load` creates from `mCameraListPath` through `sArchiveManager::createRes`. |
 
 ### Nested types
 

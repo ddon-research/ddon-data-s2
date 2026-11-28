@@ -13,7 +13,7 @@ The effects attached to an enemy: per entry which effect index and element of it
 | Extension | `.eef` |
 | Version | `cEmEffectTable::DATA_VERSION` 258 (`u16` at 0x4, after the `rTable` magic `TBL\0`) |
 | [DTI](../../glossary.md#dti) id | `0x24a96715` |
-| Base chain | `rEmEffectTable : rTable : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rEmEffectTable : rTable : cResource : MtObject` |
 | Category | [Effect](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rEmEffectTable.h` |
 
@@ -30,16 +30,18 @@ The effects attached to an enemy: per entry which effect index and element of it
 
 ## Inner workings
 
-An `rTable` table, not an rTbl2 one. `rEmEffectTable::load` (0x1a86ae0) opens an `MtDataReader` and calls `loadData(MtDataReader&)` (0x1a86c80, a [recorded body](../../glossary.md#body)):
+An `rTable` table, not an [rTbl2](../../glossary.md#rtbl2) one. `rEmEffectTable::load` (0x1a86ae0) opens an `MtDataReader` and calls `loadData(MtDataReader&)` (0x1a86c80, a [recorded body](../../glossary.md#recorded-body)):
 
 1. `u32` magic, which must equal `rTable::mMagic`, and `u16` version, which must equal `cEmEffectTable::DATA_VERSION`; then a `u16` that is skipped.
 2. `u32` record count; per record a new `cEmEffectTable`, read by `loadData(in, pData)` (0x666db0) and added to `mArray`.
 
 Each record holds `mIdx`, `mEffectSyncBitNo`, `mEffectResNo` (`u32`), `mEffectEndType`, `mEffectIndexNo`, `mEffectElementNo` (`s32`), `mBoneNo` (`u32`), `mOffsetPos` (three floats) and `mDieNoCall` (one byte).
 
-`rEmEffectTable::save` (0x1a86b50, a recorded body) opens an `MtDataWriter` and calls `saveData`; the per-record `saveData` (0x666e80, an approximate body) writes the fields in the same order.
+`rEmEffectTable::save` (0x1a86b50, a recorded body) opens an `MtDataWriter` and calls `saveData`; the per-record `saveData` (0x666e80, an [approximate body](../../glossary.md#approximate-body)) writes the fields in the same order.
 
 ## Data model
+
+An enemy's effect table lists the effects attached to its body: each record a group and element of the enemy's effect provider ([rEffectProvider](rEffectProvider.md)), the bone and offset it shows at, the sync bit that sets it, how it ends and whether it stops once the enemy has died. Its sound counterpart is [rEmSoundTable](../sound/rEmSoundTable.md). 141 files.
 
 <!-- data-model:generated begin -->
 The classes `rEmEffectTable` holds its data in, from the DWARF layout records: 2 types with 9 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
@@ -54,8 +56,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cEmEffectTable`](../../data-classes/effect/cEmEffectTable.md) |  | `MtObject` | 9 |
-| `rEmEffectTable::MyDTI` |  | `MtDTI` | 0 |
+| [`cEmEffectTable`](../../data-classes/effect/cEmEffectTable.md) | One effect an enemy shows: which group and element of its effect provider, on which bone and offset, when it syncs and ends, and whether it shows after death. | `MtObject` | 9 |
+| `rEmEffectTable::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rEmEffectTable`
 

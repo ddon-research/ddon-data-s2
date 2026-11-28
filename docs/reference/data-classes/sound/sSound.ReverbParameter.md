@@ -15,20 +15,20 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `mRoom` | `s32` |  |  |
-| 0x4 | `mRoomHF` | `s32` |  |  |
-| 0x8 | `mDecayTime` | `f32` |  |  |
-| 0xc | `mDecayHFRatio` | `f32` |  |  |
-| 0x10 | `mReflections` | `s32` |  |  |
-| 0x14 | `mReflectionsDelay` | `f32` |  |  |
-| 0x18 | `mReverb` | `s32` |  |  |
-| 0x1c | `mReverbDelay` | `f32` |  |  |
-| 0x20 | `mDiffusion` | `f32` |  |  |
-| 0x24 | `mDensity` | `f32` |  |  |
-| 0x28 | `mHFReference` | `f32` |  |  |
-| 0x2c | `mEarlyReflectionScaler` | `f32` |  |  |
-| 0x30 | `mLFreference` | `f32` |  |  |
-| 0x34 | `mRoomLF` | `f32` |  |  |
+| 0x0 | `mRoom` | `s32` |  | The level of the room effect. *(inferred: the name, the I3DL2 reverb parameter of the same name)* |
+| 0x4 | `mRoomHF` | `s32` |  | The room effect's high-frequency level. *(inferred: the name)* |
+| 0x8 | `mDecayTime` | `f32` |  | The reverb's decay time, in seconds. *(inferred: the name)* |
+| 0xc | `mDecayHFRatio` | `f32` |  | The high frequencies' decay time against the low. *(inferred: the name)* |
+| 0x10 | `mReflections` | `s32` |  | The level of the early reflections. *(inferred: the name)* |
+| 0x14 | `mReflectionsDelay` | `f32` |  | Their delay. *(inferred: the name)* |
+| 0x18 | `mReverb` | `s32` |  | The level of the late reverb. *(inferred: the name)* |
+| 0x1c | `mReverbDelay` | `f32` |  | Its delay after the reflections. *(inferred: the name)* |
+| 0x20 | `mDiffusion` | `f32` |  | The echo density in time. *(inferred: the name)* |
+| 0x24 | `mDensity` | `f32` |  | The modal density. *(inferred: the name)* |
+| 0x28 | `mHFReference` | `f32` |  | The reference frequency of the high-frequency settings. *(inferred: the name)* |
+| 0x2c | `mEarlyReflectionScaler` | `f32` |  | A scale of the early reflections. *(inferred: the name)* |
+| 0x30 | `mLFreference` | `f32` |  | The reference frequency of the low-frequency setting. *(inferred: the name)* |
+| 0x34 | `mRoomLF` | `f32` |  | The room effect's low-frequency level. *(inferred: the name)* |
 
 ## Where the code reads it
 

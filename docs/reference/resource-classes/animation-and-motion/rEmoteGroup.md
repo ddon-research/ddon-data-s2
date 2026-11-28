@@ -13,7 +13,7 @@ The groups of emotes for the NPCs of the player's room: each group a list of emo
 | Extension | `.peg` |
 | Version | `DATA_VERSION` 1 (`u32` at 0x4, after the magic `peg\0`) |
 | [DTI](../../glossary.md#dti) id | `0x447f4b2c` |
-| Base chain | `rEmoteGroup : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rEmoteGroup : cResource : MtObject` |
 | Category | [Animation and motion](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rEmoteGroup.h` |
 
@@ -30,7 +30,7 @@ The groups of emotes for the NPCs of the player's room: each group a list of emo
 
 ## Inner workings
 
-`rEmoteGroup::load` (0x668290, a [recorded body](../../glossary.md#body)) reads through an `MtDataReader`:
+`rEmoteGroup::load` (0x668290, a [recorded body](../../glossary.md#recorded-body)) reads through an `MtDataReader`:
 
 1. `u32` magic 0x676570 (`peg\0`) and `u32` version `DATA_VERSION`; either mismatch fails the load.
 2. `u32` group count and `u32` size of the binary block, which it allocates in one piece.
@@ -40,6 +40,8 @@ The groups of emotes for the NPCs of the player's room: each group a list of emo
 `rEmoteGroup::save` (0x6684c0, a recorded body) writes the magic and version, the group count, the block size computed the same way, and per group its count and its `mEmo` values.
 
 ## Data model
+
+The player's room keeps its NPCs' emotes in groups: each `InfoBinary` is a group and its `MotDataBinary` entries are the emote numbers in it. The one file's data is one block of the groups followed by their lists; what picks a group is not in the evidence.
 
 <!-- data-model:generated begin -->
 The classes `rEmoteGroup` holds its data in, from the DWARF layout records: 5 types with 3 fields, 5 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
@@ -54,18 +56,18 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rEmoteGroup::InfoBinary` |  | `MtObject` | 2 |
-| `rEmoteGroup::InfoBinary::MotDataBinary` |  | `MtObject` | 1 |
-| `rEmoteGroup::InfoBinary::MotDataBinary::MyDTI` |  | `MtDTI` | 0 |
-| `rEmoteGroup::InfoBinary::MyDTI` |  | `MtDTI` | 0 |
-| `rEmoteGroup::MyDTI` |  | `MtDTI` | 0 |
+| `rEmoteGroup::InfoBinary` | One group of emotes: the list of emote numbers in it. | `MtObject` | 2 |
+| `rEmoteGroup::InfoBinary::MotDataBinary` | One emote of a group, by its number. | `MtObject` | 1 |
+| `rEmoteGroup::InfoBinary::MotDataBinary::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
+| `rEmoteGroup::InfoBinary::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
+| `rEmoteGroup::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rEmoteGroup`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mpArray` | `rEmoteGroup::InfoBinary*` |  |  |
-| 0x78 | `mArrayNum` | `u32` |  |  |
+| 0x70 | `mpArray` | `rEmoteGroup::InfoBinary*` |  | The groups, the start of the one block the load allocates. |
+| 0x78 | `mArrayNum` | `u32` |  | The number of groups. |
 
 ### Nested types
 
@@ -75,8 +77,8 @@ A class of 24 bytes (0x18); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mpMotList` | `rEmoteGroup::InfoBinary::MotDataBinary*` |  |  |
-| 0x10 | `mMotListNum` | `u32` |  |  |
+| 0x8 | `mpMotList` | `rEmoteGroup::InfoBinary::MotDataBinary*` |  | The group's emotes, in the same block after the group array. |
+| 0x10 | `mMotListNum` | `u32` |  | The number of emotes in the group. |
 
 #### `rEmoteGroup::InfoBinary::MotDataBinary`
 
@@ -84,7 +86,7 @@ A class of 16 bytes (0x10); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mEmo` | `s16` |  |  |
+| 0x8 | `mEmo` | `s16` |  | The emote's number. *(inferred: the name)* |
 
 #### `rEmoteGroup::InfoBinary::MotDataBinary::MyDTI`
 

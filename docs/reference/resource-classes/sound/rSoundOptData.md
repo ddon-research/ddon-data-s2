@@ -11,9 +11,9 @@ The sound options table: per option category and item, a value for each of 6 cha
 | | |
 | --- | --- |
 | Extension | `.sot` |
-| Version | 1 (`u32` at 0x0, the rTbl2 version) |
+| Version | 1 (`u32` at 0x0, the [rTbl2](../../glossary.md#rtbl2) version) |
 | [DTI](../../glossary.md#dti) id | `0x6b3ced04` |
-| Base chain | `rSoundOptData : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rSoundOptData : rTbl2Base : cResource : MtObject` |
 | Category | [Sound](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rSoundOptData.h` |
 
@@ -34,7 +34,7 @@ An [rTbl2](../../formats/rtbl2.md) table of `cSoundOptData` records, read by `rT
 
 ## Sample values
 
-`nativePC/rom/sound/sound_common/sound/set/option.sot` (488 bytes): 15 records of `cSoundOptData` (40 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/sound/sound_common/sound/set/option.sot` (488 bytes): 15 records of `cSoundOptData` (40 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mCategory` | `mItem` | `mChannel` † |
 | --- | --- | --- |
@@ -44,9 +44,11 @@ An [rTbl2](../../formats/rtbl2.md) table of `cSoundOptData` records, read by `rT
 | 1 | 4 | [20, 40, 78, -1, …] (6) |
 | 3 | 1 | [10, 30, 31, 70, …] (6) |
 
-† ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 30 values compared.
+† [ddon-extractor](../../glossary.md#ddon-extractor)'s value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 30 values compared.
 
 ## Data model
+
+`option.sot` maps the sound options to channels: each of its 15 records an option category (0 to 3) and item, and up to six channel numbers the item sets, the unused ones -1. Category 3 has five items and category 1 six; what the categories and the channel numbers name is not in the evidence.
 
 <!-- data-model:generated begin -->
 The classes `rSoundOptData` holds its data in, from the DWARF layout records: 2 types with 3 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
@@ -61,8 +63,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cSoundOptData`](../../data-classes/sound/cSoundOptData.md) |  | `MtObject` | 3 |
-| `rSoundOptData::MyDTI` |  | `MtDTI` | 0 |
+| [`cSoundOptData`](../../data-classes/sound/cSoundOptData.md) | One item of the sound options: its category and item number and the up to 6 channel numbers it sets; 15 in the one file. | `MtObject` | 3 |
+| `rSoundOptData::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rSoundOptData`
 

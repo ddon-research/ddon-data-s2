@@ -3,7 +3,7 @@
 Poison, sleep, petrification, a lowered defence, a magick shield: every buff and ailment a character can carry is one **object condition** in the client, written "Ocd" in its class and file names after the namespace that holds them, `nObjCondition`. Seven tables decide which conditions exist, how they interact, and how each character resists them. For readers who know the [resource lifecycle](lifecycle.md); the fields are on the [game-data table class pages](../../reference/data-classes/index.md).
 
 !!! note "Evidence"
-    The classes, fields and enumerators are DWARF's (`nObjCondition::OCD_BAD_TYPE`, `OCD_GOOD_NUM`, `OCD_BAD_NUM`); the counts are the PC client's files, decoded the way each table's load reads them. The group of an id is read from the values, which match the DWARF counts exactly. What a field is *for* rests mostly on its DWARF name, and the class pages mark each such meaning *inferred*.
+    The classes, fields and enumerators are [DWARF](../../reference/glossary.md#dwarf)'s (`nObjCondition::OCD_BAD_TYPE`, `OCD_GOOD_NUM`, `OCD_BAD_NUM`); the counts are the [PC client](../../reference/glossary.md#pc-client)'s files, decoded the way each table's load reads them. The group of an id is read from the values, which match the DWARF counts exactly. What a field is *for* rests mostly on its DWARF name, and the class pages mark each such meaning *[inferred](../../reference/glossary.md#inferred)*.
 
 ## A condition's id says its group
 
@@ -12,7 +12,7 @@ Each condition has an id whose high bits name its group and whose low bits count
 | Group | Ids | Count | Examples |
 | --- | --- | --- | --- |
 | good | 1 to 27 | 27 (`OCD_GOOD_NUM`) | not named in DWARF |
-| bad | 4097 to 4127 | 31 (`OCD_BAD_NUM`) | poison, slow, sleep, faint, wet, oil, seal, curse, stone, gold, freeze, electric, the defence and attack losses, four erosion levels, item seal |
+| bad | 4097 to 4127 | 31 (`OCD_BAD_NUM`) | poison, slow, sleep, faint, wet, oil, seal, curse, stone, gold, freeze, electric, the defence and attack losses, four [erosion](../../reference/glossary.md#erosion) levels, item seal |
 | enchant | 8193 to 8197 | 5 | not named |
 | human | 12289 to 12297 | 9 | not named |
 | enemy | 16385 to 16387 | 3 | not named |

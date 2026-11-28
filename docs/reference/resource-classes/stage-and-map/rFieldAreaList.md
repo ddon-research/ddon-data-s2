@@ -30,7 +30,7 @@ The list of field areas: each with its id, a message index, the land and area it
 
 ## Inner workings
 
-`rFieldAreaList::load` (0x676a30, a [harness-verified body](../../glossary.md#body)) reads through an `MtDataReader`:
+`rFieldAreaList::load` (0x676a30, a [harness-verified body](../../glossary.md#harness-verified)) reads through an `MtDataReader`:
 
 1. `u32` magic, 0x6c4146 (`FAl\0`).
 2. `u32` version, 2.

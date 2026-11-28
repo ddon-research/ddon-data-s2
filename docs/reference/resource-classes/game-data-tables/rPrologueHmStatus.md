@@ -30,7 +30,7 @@ Human ("Hm") character stats for the prologue: per job and level, physical and m
 
 ## Inner workings
 
-The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cPrologueHmStatus>::load` (0x1aa2a90), the default `loadCore` (0x1aa2ba0), then `rPrologueHmStatus::loadData` (0x6b6170, a [recorded body](../../glossary.md#body)) per record, which reads each field with `nDDOIO::readData` at its [DWARF](../../glossary.md#dwarf) width, 21 bytes on disk with no padding (`prologue_status.phs`: 4 records, 92 bytes). The skills are read as id and level pairs, not in member order:
+The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cPrologueHmStatus>::load` (0x1aa2a90), the default `loadCore` (0x1aa2ba0), then `rPrologueHmStatus::loadData` (0x6b6170, a [recorded body](../../glossary.md#recorded-body)) per record, which reads each field with `nDDOIO::readData` at its [DWARF](../../glossary.md#dwarf) width, 21 bytes on disk with no padding (`prologue_status.phs`: 4 records, 92 bytes). The skills are read as id and level pairs, not in member order:
 
 | Order | Field | Type | Offset in `cPrologueHmStatus` |
 | --- | --- | --- | --- |

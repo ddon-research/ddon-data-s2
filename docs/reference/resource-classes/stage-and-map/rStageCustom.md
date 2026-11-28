@@ -30,7 +30,7 @@ Which set of parts a customizable [stage](../../glossary.md#stage) uses, and the
 
 ## Inner workings
 
-`rStageCustom::load` (0x6f2960, a [harness-verified body](../../glossary.md#body)) reads through an `MtDataReader`:
+`rStageCustom::load` (0x6f2960, a [harness-verified body](../../glossary.md#harness-verified)) reads through an `MtDataReader`:
 
 1. `u32` magic, 0x616373 (`sca\0`), and `u32` version, 9.
 2. A string of up to 64 characters: the parts resource's class name. When it is not empty, the load finds its DTI with `MtDTI::from(name, cResource::DTI)`, reads a second string, the path, and creates the parts resource at once with `sResource::create(dti, path, MODE_BLOCKING)` into `mprParts`.

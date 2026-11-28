@@ -30,7 +30,7 @@ The rules between "Ocd" states: each record gives an Ocd id, its class and rank,
 
 ## Inner workings
 
-The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cOcdPriorityParam>::load` (0x1aaa420), the default `loadCore` (0x1aaa530), then `rOcdPriorityParam::loadData` (0x6c5ed0, a [recorded body](../../glossary.md#body)) per record, which reads each field with `nDDOIO::readData` at its DWARF width, 93 bytes on disk (`ocdPriority.opp`: 75 records, 6,983 bytes). The read order is not the member order: the two flags and the apply count come before the class and rank.
+The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cOcdPriorityParam>::load` (0x1aaa420), the default `loadCore` (0x1aaa530), then `rOcdPriorityParam::loadData` (0x6c5ed0, a [recorded body](../../glossary.md#recorded-body)) per record, which reads each field with `nDDOIO::readData` at its DWARF width, 93 bytes on disk (`ocdPriority.opp`: 75 records, 6,983 bytes). The read order is not the member order: the two flags and the apply count come before the class and rank.
 
 | Order | Field | Type | Offset in `cOcdPriorityParam` |
 | --- | --- | --- | --- |

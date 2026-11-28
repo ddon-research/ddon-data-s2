@@ -13,7 +13,7 @@ The hit sounds of a weapon or attack class, per surface it strikes: body, bone, 
 | Extension | `.shi` |
 | Version | `NativeVersion` 5 (`u32` at 0x4, after the magic `SHI\0`) |
 | [DTI](../../glossary.md#dti) id | `0x6c3842ed` |
-| Base chain | `rSoundHitInfo : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rSoundHitInfo : cResource : MtObject` |
 | Category | [Sound](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rSoundHitInfo.h` |
 
@@ -30,11 +30,13 @@ The hit sounds of a weapon or attack class, per surface it strikes: body, bone, 
 
 ## Inner workings
 
-`rSoundHitInfo::load` (0x6ee350, a harness-verified approximate body) reads through an `MtDataReader`: `u32` magic `NativeFileMagic` and `u32` `mVersion`, which must be `NativeVersion`; a `u32` count; and that many `cSoundHitInfo` records into one allocation (`mpArrayData`, `mArrayDataNum`). `cSoundHitInfo::load` (0x6edf00) reads per record `mBody`, `mBone`, `mIron`, `mStone`, `mWood`, `mWater`, `mSmoke`, `mAalche`, `mIce`, `mWeek1`, `mWeek2` and `mEtc00` to `mEtc06`.
+`rSoundHitInfo::load` (0x6ee350, a [harness-verified](../../glossary.md#harness-verified) [approximate body](../../glossary.md#approximate-body)) reads through an `MtDataReader`: `u32` magic `NativeFileMagic` and `u32` `mVersion`, which must be `NativeVersion`; a `u32` count; and that many `cSoundHitInfo` records into one allocation (`mpArrayData`, `mArrayDataNum`). `cSoundHitInfo::load` (0x6edf00) reads per record `mBody`, `mBone`, `mIron`, `mStone`, `mWood`, `mWater`, `mSmoke`, `mAalche`, `mIce`, `mWeek1`, `mWeek2` and `mEtc00` to `mEtc06`.
 
 `rSoundHitInfo::save` (0x6ee4f0) writes the magic 0x494853 (`SHI\0`), version 5 and the count, then each record by `cSoundHitInfo::save` (0x6ee000) in the same field order.
 
 ## Data model
+
+A hit sound file gives, for a kind of weapon or attack, the sound request to play for each surface it strikes: flesh, bone, iron, stone, wood, water, smoke, an alchemical body, ice, two weak points and seven others. 17 files, each a list of such records.
 
 <!-- data-model:generated begin -->
 The classes `rSoundHitInfo` holds its data in, from the DWARF layout records: 3 types with 18 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
@@ -49,17 +51,17 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rSoundHitInfo::MyDTI` |  | `MtDTI` | 0 |
-| `rSoundHitInfo::cSoundHitInfo` |  | `MtObject` | 18 |
-| `rSoundHitInfo::cSoundHitInfo::MyDTI` |  | `MtDTI` | 0 |
+| `rSoundHitInfo::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
+| `rSoundHitInfo::cSoundHitInfo` | The hit sound for each surface a blow can strike, for one kind of weapon or attack. | `MtObject` | 18 |
+| `rSoundHitInfo::cSoundHitInfo::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rSoundHitInfo`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mpArrayData` | `rSoundHitInfo::cSoundHitInfo*` |  |  |
-| 0x78 | `mArrayDataNum` | `u32` |  |  |
-| 0x7c | `mVersion` | `u32` |  |  |
+| 0x70 | `mpArrayData` | `rSoundHitInfo::cSoundHitInfo*` |  | The records, one allocation. |
+| 0x78 | `mArrayDataNum` | `u32` |  | The number of records. |
+| 0x7c | `mVersion` | `u32` |  | The file's version, which must be `NativeVersion`. |
 
 ### Nested types
 
@@ -75,24 +77,24 @@ A class of 80 bytes (0x50); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mBody` | `s32` |  |  |
-| 0xc | `mBone` | `s32` |  |  |
-| 0x10 | `mIron` | `s32` |  |  |
-| 0x14 | `mStone` | `s32` |  |  |
-| 0x18 | `mWood` | `s32` |  |  |
-| 0x1c | `mWater` | `s32` |  |  |
-| 0x20 | `mSmoke` | `s32` |  |  |
-| 0x24 | `mAalche` | `s32` |  |  |
-| 0x28 | `mIce` | `s32` |  |  |
-| 0x2c | `mWeek1` | `s32` |  |  |
-| 0x30 | `mWeek2` | `s32` |  |  |
-| 0x34 | `mEtc00` | `s32` |  |  |
-| 0x38 | `mEtc01` | `s32` |  |  |
-| 0x3c | `mEtc02` | `s32` |  |  |
-| 0x40 | `mEtc03` | `s32` |  |  |
-| 0x44 | `mEtc04` | `s32` |  |  |
-| 0x48 | `mEtc05` | `s32` |  |  |
-| 0x4c | `mEtc06` | `s32` |  |  |
+| 0x8 | `mBody` | `s32` |  | The sound request for a hit on flesh. *(inferred: the name)* |
+| 0xc | `mBone` | `s32` |  | On bone. *(inferred: the name)* |
+| 0x10 | `mIron` | `s32` |  | On iron. *(inferred: the name)* |
+| 0x14 | `mStone` | `s32` |  | On stone. *(inferred: the name)* |
+| 0x18 | `mWood` | `s32` |  | On wood. *(inferred: the name)* |
+| 0x1c | `mWater` | `s32` |  | On water. *(inferred: the name)* |
+| 0x20 | `mSmoke` | `s32` |  | On smoke or a ghostly body. *(inferred: the name)* |
+| 0x24 | `mAalche` | `s32` |  | On an alchemical body (the spelling is the game's). *(inferred: the name)* |
+| 0x28 | `mIce` | `s32` |  | On ice. *(inferred: the name)* |
+| 0x2c | `mWeek1` | `s32` |  | On the first weak point (the spelling `Week` is the game's). *(inferred: the name)* |
+| 0x30 | `mWeek2` | `s32` |  | On the second weak point. *(inferred: the name)* |
+| 0x34 | `mEtc00` | `s32` |  | On another surface, 0. *(inferred: the name)* |
+| 0x38 | `mEtc01` | `s32` |  | On another surface, 1. |
+| 0x3c | `mEtc02` | `s32` |  | On another surface, 2. |
+| 0x40 | `mEtc03` | `s32` |  | On another surface, 3. |
+| 0x44 | `mEtc04` | `s32` |  | On another surface, 4. |
+| 0x48 | `mEtc05` | `s32` |  | On another surface, 5. |
+| 0x4c | `mEtc06` | `s32` |  | On another surface, 6. |
 
 #### `rSoundHitInfo::cSoundHitInfo::MyDTI`
 

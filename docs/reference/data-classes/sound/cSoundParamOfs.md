@@ -14,21 +14,21 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mVolume` | `f32` |  |  |
-| 0xc | `mPitchShift` | `s16` |  |  |
-| 0x10 | `mProgramNo` | `s32` |  |  |
-| 0x14 | `mPriority` | `s8` |  |  |
-| 0x15 | `mGlobal` | `s8` |  |  |
-| 0x16 | `mID1` | `s8` |  |  |
-| 0x17 | `mID2` | `s8` |  |  |
-| 0x18 | `mID3` | `s8` |  |  |
-| 0x19 | `mLimit` | `s8` |  |  |
-| 0x1a | `mCenterVol` | `s8` |  |  |
-| 0x1c | `mVolCurveId` | `s16` |  |  |
-| 0x1e | `mEffectCurveId` | `s16` |  |  |
-| 0x20 | `mLfeCurveId` | `s16` |  |  |
-| 0x22 | `mDirectionalCurveId` | `s16` |  |  |
-| 0x24 | `mSubmixer` | `s8` |  |  |
+| 0x8 | `mVolume` | `f32` |  | A volume offset; 0 in every record. *(inferred: the name)* |
+| 0xc | `mPitchShift` | `s16` |  | A pitch offset; 0. *(inferred: the name)* |
+| 0x10 | `mProgramNo` | `s32` |  | A program number offset; 0. *(inferred: the name)* |
+| 0x14 | `mPriority` | `s8` |  | A priority offset, 0 to -20. *(inferred: the name)* |
+| 0x15 | `mGlobal` | `s8` |  | 0. *(inferred: the name, as `rSoundRequest::Element::mGlobal`)* |
+| 0x16 | `mID1` | `s8` |  | The first limit id, 0, 10 or 20. *(inferred: the name)* |
+| 0x17 | `mID2` | `s8` |  | The second limit id; 0. *(inferred: the name)* |
+| 0x18 | `mID3` | `s8` |  | The third; 0. *(inferred: the name)* |
+| 0x19 | `mLimit` | `s8` |  | A limit; 0. *(inferred: the name)* |
+| 0x1a | `mCenterVol` | `s8` |  | A centre-speaker volume; 0. *(inferred: the name)* |
+| 0x1c | `mVolCurveId` | `s16` |  | The volume curve to use, 1000, 2000 or 5000. *(inferred: the name)* |
+| 0x1e | `mEffectCurveId` | `s16` |  | The effect-send curve, the same values as the volume curve's in each record. *(inferred: the name)* |
+| 0x20 | `mLfeCurveId` | `s16` |  | The low-frequency curve; 0. *(inferred: the name)* |
+| 0x22 | `mDirectionalCurveId` | `s16` |  | The directional curve, 0 to 4. *(inferred: the name)* |
+| 0x24 | `mSubmixer` | `s8` |  | The sub-mixer send, 10, 20 or 50. *(inferred: the name)* |
 
 ## Enums
 

@@ -11,9 +11,9 @@ The sounds attached to an enemy: per entry which sound resource and number to pl
 | | |
 | --- | --- |
 | Extension | `.esn` |
-| Version | 261 (`u32` at 0x0, the rTbl2 version) |
+| Version | 261 (`u32` at 0x0, the [rTbl2](../../glossary.md#rtbl2) version) |
 | [DTI](../../glossary.md#dti) id | `0x15ccaa0c` |
-| Base chain | `rEmSoundTable : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rEmSoundTable : rTbl2Base : cResource : MtObject` |
 | Category | [Sound](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rEmSoundTable.h` |
 
@@ -34,16 +34,18 @@ An [rTbl2](../../formats/rtbl2.md) table of `cEmSoundTable` records, read by `rT
 
 ## Sample values
 
-`nativePC/rom/EM/EM010211/obj/em/em010211/params/em010211.esn` (76 bytes): 2 records of `cEmSoundTable` (64 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/EM/EM010211/obj/em/em010211/params/em010211.esn` (76 bytes): 2 records of `cEmSoundTable` (64 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mIdx` | `mDieIsNoCall` | `mSoundResNo` | `mSoundNo` | `mAttachFlag` | `mRequestType` | `mBoneNo` | `mOffsetPos` † |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | true | 0 | 360 | true | 0 | 2 | {X: 0, Y: 0, Z: 0} |
 | 2 | false | 0 | 370 | true | 0 | 2 | {X: 0, Y: 0, Z: 0} |
 
-† ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 14 values compared.
+† [ddon-extractor](../../glossary.md#ddon-extractor)'s value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 14 values compared.
 
 ## Data model
+
+An enemy's sound table lists the sounds attached to its body: each `cEmSoundTable` a sound number, the bone it plays at with an offset, whether it follows the bone and whether it stops once the enemy has died. 243 records over 126 enemies; the sound numbers (100 to 602, mostly 501) are request numbers of the enemy's sound requests *(inferred from the names)*. Its effect counterpart is [rEmEffectTable](../effect/rEmEffectTable.md).
 
 <!-- data-model:generated begin -->
 The classes `rEmSoundTable` holds its data in, from the DWARF layout records: 2 types with 8 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
@@ -58,8 +60,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cEmSoundTable`](../../data-classes/sound/cEmSoundTable.md) |  | `MtObject` | 8 |
-| `rEmSoundTable::MyDTI` |  | `MtDTI` | 0 |
+| [`cEmSoundTable`](../../data-classes/sound/cEmSoundTable.md) | One sound an enemy plays: which sound number, on which bone and offset, whether it follows the bone and whether it plays on death; 243 over 126 files. | `MtObject` | 8 |
+| `rEmSoundTable::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rEmSoundTable`
 

@@ -4,7 +4,7 @@ status: reconstructed
 
 # rMotionList
 
-A set of animations (motions) for a character, enemy, object or cut scene: per motion its curve parameters, sequence pages and key frames *(from the load's `nMotion::MOTION_INFO`, `MOTION_PARAM`, `SEQUENCE_INFO` and `KEYFRAME_INFO` records; the uses are inferred from the files' folders `motion` and `event/.../list/motion`)*.
+A set of animations (motions) for a character, enemy, object or cut scene: per motion its curve parameters, sequence pages and key frames *(from the load's `nMotion::MOTION_INFO`, `MOTION_PARAM`, `SEQUENCE_INFO` and `KEYFRAME_INFO` records; the uses are [inferred](../../glossary.md#inferred) from the files' folders `motion` and `event/.../list/motion`)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ A set of animations (motions) for a character, enemy, object or cut scene: per m
 | Extension | `.lmt` |
 | Version | `DATA_VERSION` 67 (`u16` at 0x4, after the magic `LMT\0`) |
 | [DTI](../../glossary.md#dti) id | `0x76820d81` |
-| Base chain | `rMotionList : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rMotionList : cResource : MtObject` |
 | Category | [Animation and motion](index.md) |
 | Header | `recompilation/src/XFramework/rMotionList.h` |
 
@@ -30,7 +30,7 @@ A set of animations (motions) for a character, enemy, object or cut scene: per m
 
 ## Inner workings
 
-`rMotionList::load` (0x11d8af0, a [recorded body](../../glossary.md#body)) clears the object, reads the whole stream into one block and relocates it:
+`rMotionList::load` (0x11d8af0, a [recorded body](../../glossary.md#recorded-body)) clears the object, reads the whole stream into one block and relocates it:
 
 1. An empty stream fails. The block becomes `mpHdr`, a `MOTION_LIST_HDR`; `magic` must be 0x544d4c (`LMT\0`) and `version` `DATA_VERSION`.
 2. For each of `motion_num` slots, a non-null `pmotion[i]` offset becomes a pointer to an `nMotion::MOTION_INFO`, and its `param` offset a pointer to its `MOTION_PARAM` array.
@@ -38,9 +38,11 @@ A set of animations (motions) for a character, enemy, object or cut scene: per m
 4. `seq_info` is relocated, and unless `D_SEQUENCE` each of the `MAX_SEQPAGE` pages' `seq` arrays.
 5. With `kf_num` key frames, `kf_info` is relocated, and unless `D_KEYFRAME` each key frame's `key`.
 
-`rMotionList::save` (0x11d8ce0) returns false; the round trip goes through a derived save that writes the block back with every pointer turned into its offset.
+`rMotionList::save` (0x11d8ce0) returns false; the [round trip](../../glossary.md#round-trip) goes through a derived save that writes the block back with every pointer turned into its offset.
 
 ## Data model
+
+A motion list is a character's, an enemy's or an object's set of animations, one file per body or cut scene. The file is one block that the load relocates in place: a header with a numbered slot per motion, then per motion an `nMotion::MOTION_INFO` with its length, loop frame and root pose, its curves (one `nMotion::MOTION_PARAM` per animated joint channel, a position, rotation or scale of one joint), its sequence pages (flags over frame ranges that time actions during the motion) and its key frame tracks. A motion can share its curves, pages or key frames with another (the `duplicate` bits), and an empty slot keeps the numbers of the motions after it. [Character animation](../../../explanation/resources/character-animation.md) explains how the motion files and the joint and IK files around them work together.
 
 <!-- data-model:generated begin -->
 The classes `rMotionList` holds its data in, from the DWARF layout records: 7 types with 60 fields, 1 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
@@ -55,13 +57,13 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rMotionList::MyDTI` |  | `MtDTI` | 0 |
+| `rMotionList::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rMotionList`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mpHdr` | `rMotionList::MOTION_LIST_HDR*` |  |  |
+| 0x70 | `mpHdr` | `rMotionList::MOTION_LIST_HDR*` |  | The whole file as one block, read and relocated in place by `load`: the header, then the motions it points at. |
 
 ### Nested types
 
@@ -71,10 +73,10 @@ A struct of 16 bytes (0x10); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `magic` | `u32` |  |  |
-| 0x4 | `version` | `u16` |  |  |
-| 0x6 | `motion_num` | `u16` |  |  |
-| 0x8 | `pmotion` | `nMotion::MOTION_INFO* [1]` |  |  |
+| 0x0 | `magic` | `u32` |  | The file's magic, 0x544d4c (`LMT\0`); `load` fails on any other. |
+| 0x4 | `version` | `u16` |  | The format version, which must equal `DATA_VERSION`. |
+| 0x6 | `motion_num` | `u16` |  | The number of motion slots in `pmotion`; a slot may be empty. |
+| 0x8 | `pmotion` | `nMotion::MOTION_INFO* [1]` |  | One file offset per motion slot, which `load` turns into a pointer to its `nMotion::MOTION_INFO`; a null offset is an empty slot, so motion numbers keep their place. |
 
 #### `rMotionList::MyDTI`
 

@@ -30,7 +30,7 @@ The list of every [stage](../../glossary.md#stage) in the game: per stage its nu
 
 ## Inner workings
 
-`rStageList::load` (0x6c2940, a [recorded body](../../glossary.md#body)) reads through an `MtDataReader`:
+`rStageList::load` (0x6c2940, a [recorded body](../../glossary.md#recorded-body)) reads through an `MtDataReader`:
 
 1. `u32` magic, 0x746c73 (`slt\0`), and `u32` version, 34.
 2. A `u32` count, then that many `Info` records by `Info::load`, into `mpArrayInfo` and `mArrayInfoNum`. An `Info` holds `mStageNo`, `mType` (`u32`), `mRecommendLevel` (`u8`), `mMessageId` and `mVersion` (`u32`).

@@ -15,8 +15,8 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mTime` | `u32` |  |  |
-| 0xc | `mEfcColorParam` | `stEffectColorParam` | 36 |  |
+| 0x8 | `mTime` | `u32` |  | The time of day of the key, in milliseconds after midnight (as `cGameTime::mMSec`): 0 to 86,340,000 (23:59) over the 412 files, the commonest 43,200,000 (noon). |
+| 0xc | `mEfcColorParam` | `stEffectColorParam` | 36 | The correction at that time, an `stEffectColorParam`. |
 
 ## Where the code reads it
 

@@ -30,7 +30,7 @@ What a [stage](../../glossary.md#stage) places, and where: enemies, NPCs, genera
 
 ## Inner workings
 
-`rLayout::load` (0x693e60, a [harness-verified body](../../glossary.md#body)) reads through an `MtDataReader`:
+`rLayout::load` (0x693e60, a [harness-verified body](../../glossary.md#harness-verified)) reads through an `MtDataReader`:
 
 1. `u32` magic, 0x746f6c (`lot\0`).
 2. `u32` version, 0x75.

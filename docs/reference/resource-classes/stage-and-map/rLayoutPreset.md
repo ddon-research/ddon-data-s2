@@ -30,7 +30,7 @@ A table of layout presets: a keyword, a control type and an id per entry *([infe
 
 ## Inner workings
 
-An [rTbl2](../../formats/rtbl2.md) table with the default `loadCore`: the version 5, a `u32` count, then the records. `rLayoutPreset::loadData` (0x69ca60, a [recorded body](../../glossary.md#body)) reads each `cLayoutPreset` through `nDDOIO::readData`: `mKeyword`, `mCtrlType`, `mID`. The template's `rTbl2<cLayoutPreset>::load` is at 0x1a9ac20 and its `loadCore` at 0x1a9ad30.
+An [rTbl2](../../formats/rtbl2.md) table with the default `loadCore`: the version 5, a `u32` count, then the records. `rLayoutPreset::loadData` (0x69ca60, a [recorded body](../../glossary.md#recorded-body)) reads each `cLayoutPreset` through `nDDOIO::readData`: `mKeyword`, `mCtrlType`, `mID`. The template's `rTbl2<cLayoutPreset>::load` is at 0x1a9ac20 and its `loadCore` at 0x1a9ad30.
 
 ## Sample values
 

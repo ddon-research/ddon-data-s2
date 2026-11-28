@@ -34,6 +34,23 @@ An [rTbl2](../../formats/rtbl2.md) table of `cEventParam` records. `rEventParam:
 
 `rEventParam::loadData` (0x673bb0, a harness-verified approximate body) reads per record, in order: `mType`, `mStage`, `mEvNo`, `mFlag`, `mFname`, `mQuestId`, `mLightCtrl`, `mStartFadeType`, `mEndFadeType`, `mSubMixerBefore`, `mSubMixerAfter`, `mOmAQCScale`; then a `u32` count and that many `cEventParam::cOmList` entries, each read by `cOmList::load` and added with `addOmList`.
 
+## Sample values
+
+`nativePC/rom/base/event/event_list.evp` (15,479 bytes): 235 records of `cEventParam` (80 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
+| --- | --- | --- | --- | --- | --- |
+| `mType` | 2 | 2 | 2 | 2 | 2 |
+| `mStage` | 100 | 100 | 100 | 100 | 100 |
+| `mEvNo` | 10 | 15 | 20 | 25 | 30 |
+| `mFlag` | 0 | 0 | 0 | 0 | 0 |
+| `mQuestId` | 0 | 0 | 0 | 0 | 0 |
+| `mLightCtrl` | 0 | 0 | 0 | 0 | 0 |
+| `mStartFadeType` | 0 | 0 | 0 | 0 | 0 |
+| `mEndFadeType` | 0 | 0 | 0 | 0 | 0 |
+
+The first 8 of 13 members. 1 member the dump does not print and the extractor does not name is left out. ddon-extractor's JSON agrees on all 2,585 values compared.
+
 ## References
 
 ```mermaid

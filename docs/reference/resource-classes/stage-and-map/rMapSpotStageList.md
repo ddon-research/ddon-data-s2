@@ -38,6 +38,20 @@ The list of stage numbers that have map-spot data ([rMapSpotData](rMapSpotData.m
 
 The game cannot write the file: the class inherits `cResource::save`.
 
+## Sample values
+
+`nativePC/rom/ui/gui_cmn/scr/msd/mapSpotStageList.msl` (64 bytes): 13 records of `rMapSpotStageList::Data` (16 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mStageNo` |
+| --- |
+| 200 |
+| 407 |
+| 408 |
+| 410 |
+| 412 |
+
+ddon-extractor's JSON agrees on all 13 values compared.
+
 ## References
 
 | Direction | Class | Kind |

@@ -45,6 +45,23 @@ An [rTbl2](../../formats/rtbl2.md) table with a header of its own. After the ver
 
 The class has no `save`; the round trip uses the reconstruction's derived save.
 
+## Sample values
+
+`nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100.pep` (364 bytes): 4 records of `cAIPawnEmNode` (80 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| Field | Record 0 | Record 1 | Record 2 | Record 3 |
+| --- | --- | --- | --- | --- |
+| `mEmStatusNo` | 1 | 1 | 1 | 1 |
+| `mWeakAttrFlag` † | [96, 0, 0, 0] | [0, 0, 0, 0] | [64, 0, 0, 0] | [8, 0, 0, 0] |
+| `mDisableAttrFlag` † | [0, 0, 0, 0] | [0, 0, 0, 0] | [0, 0, 0, 0] | [0, 0, 0, 0] |
+| `mTargetPosFlag` † | [2, 0] | [2, 0] | [0, 0] | [0, 0] |
+| `mActiveCoreRegionNo` | -1 | -1 | -1 | -1 |
+| `mAddPrio` | 4 | 3 | 3 | 2 |
+| `mAIPawnEmParamFlag` † | [0] | [0] | [0] | [0] |
+| `mFlgDefaultAttr` | false | false | false | false |
+
+The first 8 of 12 members. † ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 28 values compared.
+
 ## References
 
 | Direction | Class | Kind |

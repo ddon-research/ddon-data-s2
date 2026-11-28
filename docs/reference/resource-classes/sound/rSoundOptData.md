@@ -32,6 +32,20 @@ The sound options table: per option category and item, a value for each of 6 cha
 
 An [rTbl2](../../formats/rtbl2.md) table of `cSoundOptData` records, read by `rTbl2<cSoundOptData>::load` (0x1aa71a0) and `loadCore` (0x1aa72b0). `rSoundOptData::loadData` (0x6bd830) reads per record `mCategory`, `mItem` and `mChannel[0]` to `[5]`. The file holds 15 records.
 
+## Sample values
+
+`nativePC/rom/sound/sound_common/sound/set/option.sot` (488 bytes): 15 records of `cSoundOptData` (40 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mCategory` | `mItem` | `mChannel` † |
+| --- | --- | --- |
+| 2 | 0 | [2, -1, -1, -1, …] (6) |
+| 2 | 1 | [1, -1, -1, -1, …] (6) |
+| 3 | 0 | [80, 81, -1, -1, …] (6) |
+| 1 | 4 | [20, 40, 78, -1, …] (6) |
+| 3 | 1 | [10, 30, 31, 70, …] (6) |
+
+† ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 30 values compared.
+
 ## References
 
 | Direction | Class | Kind |

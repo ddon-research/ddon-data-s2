@@ -32,6 +32,16 @@ A quest's placements on one stage: per stage, groups of quest sets, each set a u
 
 `rQuestList::load` (0x6b7c60) is an [XFS](../../formats/xfs.md) object load, `deserializeBinary(in, DATA_VERSION, this, MODE_STATE)`; `rQuestList::save` (0x6b7cf0) is its mirror, `serializeBinary(out, DATA_VERSION, this, MODE_STATE, nullptr)`. The properties fill `mbNoDelete` (0x70) and `mQuestStage` (0x78): `cQuestStage` (`mStageNo`, `mQuestGrp`), `cQuestGroup` (`mQusetSet`, `mComment`, `mGroupNo`, `mCondition`, `mEraseCondition`) and `cQuestSet` (`mpUnit`, `mpSetInfo`, `mSetID`, `mKind`, `mUnitNo`, `mOmID`, `mComment`, `mQuestId`, `mLayoutId`, `mIsDisp`). The set information can name an FSM by path, which is how quest NPCs get their [rAIFSM](../ai-and-fsm/rAIFSM.md) *(inferred from the paths, `quest\<id>\npc\nNNNN`)*.
 
+## Sample values
+
+`nativePC/rom/quest/q00000001/quest/00000001/q00000001_st0101.qst` (2,144 bytes): 1 record in the extractor's `QuestStageList` list. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+
+| Field | Record 0 |
+| --- | --- |
+| `QuestGrp` | [2 entries] |
+| `StageName` | {En: "Battlefield outside Gritten Fort", Jp: "Battlefield outside Gritten Fort"} |
+| `StageNo` | 101 |
+
 ## References
 
 | Direction | Class | Kind |

@@ -32,6 +32,20 @@ A table of layout presets: a keyword, a control type and an id per entry *(infer
 
 An [rTbl2](../../formats/rtbl2.md) table with the default `loadCore`: the version 5, a `u32` count, then the records. `rLayoutPreset::loadData` (0x69ca60, a recorded body) reads each `cLayoutPreset` through `nDDOIO::readData`: `mKeyword`, `mCtrlType`, `mID`. The template's `rTbl2<cLayoutPreset>::load` is at 0x1a9ac20 and its `loadCore` at 0x1a9ad30.
 
+## Sample values
+
+`nativePC/rom/base/param/preset.lop` (6,570 bytes): 386 records of `cLayoutPreset` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mKeyword` † | `mCtrlType` | `mID` |
+| --- | --- | --- |
+| "em010100" | 32 | 65792 |
+| "em010101" | 32 | 65793 |
+| "em010102" | 32 | 65794 |
+| "em010103" | 32 | 65795 |
+| "em010104" | 32 | 65796 |
+
+† ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 386 values compared.
+
 ## References
 
 | Direction | Class | Kind |

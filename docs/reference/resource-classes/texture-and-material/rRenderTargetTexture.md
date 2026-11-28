@@ -37,6 +37,23 @@ A texture the game renders into at run time, such as the sky's cube map: the fil
 
 It ends in `createRenderTarget` with the type, the size, the level count, the format and the resize flag. `rRenderTargetTexture::save` (0x11dde30, approximate, harness-verified) writes the header back.
 
+## Sample values
+
+`nativePC/rom/EM/EM010100/scr/sky/DDCube0_CM.rtex` (16 bytes): 1 record in the extractor's `Header` list. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+
+| Field | Record 0 |
+| --- | --- |
+| `ArrayCount` | 6 |
+| `Attr` | 0 |
+| `AutoResize` | false |
+| `Depth` | 0 |
+| `Format` | 39 |
+| `FormatName` | "FORMAT_B8G8R8A8_UNORM" |
+| `HasSphericalHarmonicsFactors` | true |
+| `Height` | 32 |
+
+The first 8 of 17 members.
+
 ## References
 
 ```mermaid

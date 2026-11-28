@@ -32,6 +32,16 @@ The player model's one motion filter table: per entry a minimum, middle and maxi
 
 An [rTbl2](../../formats/rtbl2.md) table of `cMotionFilter` records, read by `rTbl2<cMotionFilter>::load` (0x1a9cc50) and `loadCore` (0x1a9cd60). `rMotionFilter::loadData` (0x6a4dd0) reads per record `mMin`, `mMiddle` and `mMax`.
 
+## Sample values
+
+`nativePC/rom/Human/obj/pl/pl000000/param/etc/motion_filter.mot_filter` (44 bytes): 3 records of `cMotionFilter` (24 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mMin` | `mMiddle` | `mMax` |
+| --- | --- | --- |
+| -1 | 0 | 0.5 |
+| -1 | -0.5 | 0.25 |
+| -0.25 | 0 | 0.5 |
+
 ## References
 
 | Direction | Class | Kind |

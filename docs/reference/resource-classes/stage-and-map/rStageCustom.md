@@ -39,6 +39,18 @@ Which set of parts a customizable stage uses, and the areas it has: a reference 
 
 `rStageCustom::save` (0x6f2c10, a harness-verified body) writes the magic, the version, the parts reference and the areas.
 
+## Sample values
+
+`nativePC/rom/stage/st0500/st0500/scr/st0500/etc/st0500.sca` (96 bytes): 6 records in the extractor's `ArrayArea` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+
+| `AreaName` | `AreaNo` | `FilterNo` | `GroupNo` |
+| --- | --- | --- | --- |
+| {En: "Farana Plains", Jp: "Farana Plains"} | 15 | 0 | -1 |
+| {En: "Mysree Grove", Jp: "Mysree Grove"} | 6 | 0 | -1 |
+| {En: "Deenan Woods", Jp: "Deenan Woods"} | 7 | 0 | -1 |
+| {En: "Volden Mines", Jp: "Volden Mines"} | 4 | 0 | -1 |
+| {En: "Betland Plains", Jp: "Betland Plains"} | 8 | 0 | -1 |
+
 ## References
 
 ```mermaid

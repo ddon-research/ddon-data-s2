@@ -32,6 +32,20 @@ A table from start positions to area ids for one stage *(inferred from the membe
 
 The [rTbl2](../../formats/rtbl2.md) table loads through `rTbl2<cStartPosArea>::load` (0x1aa9300, rendered) and `loadCore` (0x1aa9410), which call `rStartPosArea::loadData` (0x6c4bd0, rendered) once per record: `mStartPosNo`, then `mAreaId`. The game cannot write the table; the derived save inverts the load.
 
+## Sample values
+
+`nativePC/rom/ui/gui_cmn/scr/st0100/etc/st0100.sta` (800 bytes): 198 records of `cStartPosArea` (16 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mStartPosNo` | `mAreaId` |
+| --- | --- |
+| 0 | 1 |
+| 1 | 1 |
+| 2 | 1 |
+| 3 | 1 |
+| 4 | 1 |
+
+ddon-extractor's JSON agrees on all 396 values compared.
+
 ## References
 
 | Direction | Class | Kind |

@@ -40,6 +40,15 @@ A dungeon stage's warp points: for each group of positions, the stage and group 
 
 `rDungeonMarker::save` (0x65bb50, a recorded body) writes the same: the warp list through `nDDOIO::writeMtArray`, and the positions as one `writeV3` each.
 
+## Sample values
+
+`nativePC/rom/marker/st0830_marker/scr/st0830/etc/st0830_dungeon.dmi` (64 bytes): 2 records in the extractor's `PositionList` list. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+
+| `Pos` |
+| --- |
+| {X: 2572, Y: 800, Z: -606} |
+| {X: 3453, Y: 51, Z: -13503} |
+
 ## References
 
 | Direction | Class | Kind |

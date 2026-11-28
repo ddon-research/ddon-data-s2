@@ -39,6 +39,23 @@ How a large field stage is split into a grid of areas and which parts each area 
 
 The game cannot write these files: the class inherits `cResource::save`.
 
+## Sample values
+
+`nativePC/rom/stage/st0100/st0100/scr/st0100/etc/st0100.sja` (11,960 bytes): 24 records in the extractor's `ArrayInfo` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+
+| Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
+| --- | --- | --- | --- | --- | --- |
+| `Color` | {A: 255, B: 255, G: 0, R: 0} | {A: 255, B: 255, G: 0, R: 115} | {A: 255, B: 255, G: 0, R: 255} | {A: 255, B: 112, G: 0, R: 255} | {A: 255, B: 0, G: 112, R: 255} |
+| `Comment` | "" | "" | "" | "" | "" |
+| `EfcColorZoneResId` | 0 | 0 | 0 | 0 | 0 |
+| `EfcCtrlZoneResId` | 0 | 0 | 0 | 0 | 0 |
+| `EffSbc0` | "scr\fd\collision\ma000_00_e00" | "scr\fd\collision\ma001_00_e00" | "scr\fd\collision\ma002_00_e00" | "scr\fd\collision\ma003_00_e00" | "scr\fd\collision\ma004_00_e00" |
+| `EffSbc1` | "" | "" | "" | "" | "" |
+| `EffSbc2` | "" | "" | "" | "" | "" |
+| `Epv` | "effect\epv\st\st\st0100\p_ma000_00" | "effect\epv\st\st\st0100\p_ma001_00" | "effect\epv\st\st\st0100\p_ma002_00" | "effect\epv\st\st\st0100\p_ma003_00" | "effect\epv\st\st\st0100\p_ma004_00" |
+
+The first 8 of 25 members.
+
 ## References
 
 ```mermaid

@@ -32,6 +32,18 @@ Per-texture detail settings: a list of texture paths, each with a form, a type a
 
 `rTexDetailEdit::load` (0x70d660, rendered) is one call: `MtSerializer::deserializeBinary` with version 6 and `MODE_STATE`, into the object itself ([XFS](../../formats/xfs.md)). `rTexDetailEdit::save` (0x70d5d0, rendered) is `serializeBinary` with the same version and mode and the class's DTI.
 
+## Sample values
+
+`nativePC/rom/base/etc/ddo_texture_detail.tde` (1,475 bytes): 20 records in the extractor's `EditList` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+
+| `Form` | `Path` | `Type` | `TypeName` |
+| --- | --- | --- | --- |
+| 1 | "obj\em\em021000\model" | 0 | "DETAIL_TYPE_HIGHEST" |
+| 1 | "obj\em\em015030\model\em015030_body_00_…" | 0 | "DETAIL_TYPE_HIGHEST" |
+| 1 | "effect\tex\cm\t_cm00_00_BM" | 0 | "DETAIL_TYPE_HIGHEST" |
+| 1 | "effect\tex\cm\t_cm02_00_BM" | 0 | "DETAIL_TYPE_HIGHEST" |
+| 1 | "effect\tex\cm\t_cm02_04_BM" | 0 | "DETAIL_TYPE_HIGHEST" |
+
 ## References
 
 | Direction | Class | Kind |

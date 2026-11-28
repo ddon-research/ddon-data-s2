@@ -37,6 +37,18 @@ An index of archives and the resources in them: a list of tags, each with an arc
 
 The game cannot write these files; the derived save is written by hand.
 
+## Sample values
+
+`nativePC/rom/ala/ala/00.ala` (17,422 bytes): 123 records in the extractor's `Tag` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+
+| `ArcPath` | `ArcPathPointer` | `Group` | `NodeArray` | `NodeArrayPointer` | `NodeNum` | `TagId` | `Type` |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| "om\om502508" | 14560 | 0 | [3 entries] | 2968 | 3 | 52889600 | 0 |
+| "stage\st0123\lot\st0123_16m19n" | 14572 | 0 | [6 entries] | 3040 | 6 | 144075904 | 0 |
+| "event\st0572\st0572ev000" | 14603 | 0 | [12 entries] | 3184 | 12 | 151132928 | 0 |
+| "om\om502300" | 14628 | 0 | [1 entries] | 3472 | 1 | 158465152 | 0 |
+| "ui\02_map\map\rm002\rm002_m02_0101_0000" | 14640 | 0 | [1 entries] | 3496 | 1 | 316216704 | 0 |
+
 ## References
 
 | Direction | Class | Kind |

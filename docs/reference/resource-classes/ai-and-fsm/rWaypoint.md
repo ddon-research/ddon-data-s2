@@ -34,6 +34,18 @@ A stage's waypoint graph: points with a radius, and routes that join up to four 
 
 `rWaypoint::save` (0x710bd0) writes the same in the same order: magic, version, the point count and each point as a 3-float vector and a radius, the route count and each route's two counted arrays.
 
+## Sample values
+
+`nativePC/rom/stage/st0405/st0405/scr/st0405/etc/st0405_waypoint.wpt` (10,936 bytes): 195 records in the extractor's `PointList` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+
+| `Pos` | `Radius` |
+| --- | --- |
+| {X: 113.198, Y: 0, Z: 983.921} | 100 |
+| {X: 108.711, Y: 0, Z: -448.517} | 100 |
+| {X: -1287.04, Y: 0.109487, Z: -393.057} | 100 |
+| {X: -2442.75, Y: 0.109486, Z: -444.252} | 100 |
+| {X: -3374.06, Y: 0.109486, Z: -401.839} | 100 |
+
 ## References
 
 | Direction | Class | Kind |

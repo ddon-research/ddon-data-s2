@@ -39,6 +39,23 @@ The settings of the character editor's stage: weather and time of day per entry,
 
 `rEditStageParam::save` (0x661c70, a recorded body) writes the same, with `Info::save` and `List::save`.
 
+## Sample values
+
+`nativePC/rom/character_edit_select/scr/ce/edit_stage.esp` (1,171 bytes): 5 records in the extractor's `ArrayInfo` list. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+
+| Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
+| --- | --- | --- | --- | --- | --- |
+| `EpvIndexAlways` | 0 | 0 | 0 | 0 | 0 |
+| `EpvIndexDay` | 1 | 1 | 1 | 1 | 1 |
+| `EpvIndexNight` | 2 | 2 | 2 | 2 | 2 |
+| `FilterSdl` | "scr\ce\ce000\sdl\ce000_f00" | "scr\ce\ce002\sdl\ce002_f00" | "scr\ce\ce003\sdl\ce003_f00" | "scr\ce\ce001\sdl\ce001_f00" | "scr\ce\ce004\sdl\ce004_f00" |
+| `Flag` | 0 | 1 | 1 | 0 | 0 |
+| `LightSdl` | "scr\ce\ce000\sdl\ce000_l00" | "scr\ce\ce002\sdl\ce002_l00" | "scr\ce\ce003\sdl\ce003_l00" | "scr\ce\ce001\sdl\ce001_l01" | "scr\ce\ce004\sdl\ce004_l00" |
+| `ModelSdl` | "scr\lb\lb001\sdl\lb001_m00" | "scr\ce\ce002\sdl\ce002_m00" | "scr\ce\ce003\sdl\ce003_m00" | "scr\rm\rm000\sdl\rm000_m01" | "scr\ce\ce004\sdl\ce004_m00" |
+| `OmListSdl` | "scr\ce\ce000\sdl\ce000_o00" | "scr\ce\ce002\sdl\ce002_o00" | "scr\ce\ce003\sdl\ce003_o00" | "" | "scr\ce\ce004\sdl\ce004_o00" |
+
+The first 8 of 17 members.
+
 ## References
 
 ```mermaid

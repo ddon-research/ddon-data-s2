@@ -32,6 +32,20 @@ A character-editor face preset: per face joint, a translation, rotation and scal
 
 An [rTbl2](../../formats/rtbl2.md) table of `cFacialEditJointPreset` records, read by `rTbl2<cFacialEditJointPreset>::load` (0x1a8f970) and `loadCore` (0x1a8fa80). `rFacialEditJointPreset::loadData` (0x674b50) reads per record `mJntNo` (`s32`), then `mTrans`, `mRot` and `mScale` (three floats each).
 
+## Sample values
+
+`nativePC/rom/character_edit/obj/pl/pl000000/edit/preset/face/eye0.fedt_jntpreset` (728 bytes): 18 records of `cFacialEditJointPreset` (64 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mJntNo` |
+| --- |
+| 87 |
+| 88 |
+| 89 |
+| 90 |
+| 91 |
+
+3 members the dump does not print and the extractor does not name are left out.
+
 ## References
 
 | Direction | Class | Kind |

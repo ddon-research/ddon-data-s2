@@ -32,6 +32,18 @@ The keys of set objects (doors, chests and the like) and the items that open the
 
 `rOmKey::load` (0x6b2f50) is an [XFS](../../formats/xfs.md) object load, `deserializeBinary(in, 0, this, MODE_STATE)`; on success it marks the two arrays it filled, `mOmKey` and `mItem`, as owning their objects (`mAutoDelete = true`). `rOmKey::save` (0x6b2ff0) is its mirror, `serializeBinary(out, 0, this, MODE_STATE, nullptr)`, which passes no DTI (as [rQuestList](rQuestList.md)'s save does).
 
+## Sample values
+
+`nativePC/rom/om/om_game_common/obj/om/omkey.omk` (3,591 bytes): 53 records in the extractor's `OmKeyList` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+
+| `Horizontal` | `KeyType` | `OmId` | `Pos` |
+| --- | --- | --- | --- |
+| false | 3 | 511000 | {X: 0, Y: 125, Z: 120} |
+| false | 3 | 511001 | {X: 0, Y: 155, Z: -110} |
+| false | 3 | 511002 | {X: -10, Y: 220, Z: 355} |
+| false | 3 | 511050 | {X: 0, Y: 150, Z: 15} |
+| false | 3 | 511051 | {X: 0, Y: 220, Z: 35} |
+
 ## References
 
 | Direction | Class | Kind |

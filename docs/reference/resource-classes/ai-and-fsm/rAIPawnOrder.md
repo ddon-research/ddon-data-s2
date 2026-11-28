@@ -32,6 +32,23 @@ The orders a player can give pawns: each row an order id, type, group and catego
 
 An [rTbl2](../../formats/rtbl2.md) table; `loadCore` (0x6402a0) hands over to the default `rTbl2<T>::loadCore` (count 43 in the one file). `loadData` (0x640350) reads each `cAIPawnOrderParam` in this order: `mID`, `mOrderType`, `mOrderGroup`, `mOrderCategory` (`u32`), `mEnableFrame` (`f32`), `mOrderAttrFlag`, then `mOrderSpID` (the file order swaps these two against the member order), `mOrderAttrActID`, `mOrderAttrActGroup` (a word count and the words of a `cAIPawnActionGroupFlag`) and `mActionCancelFlag`. The class has no `save`; the round trip uses the reconstruction's derived save.
 
+## Sample values
+
+`nativePC/rom/game_common/pw/pw_odr.pao` (2,416 bytes): 43 records of `cAIPawnOrderParam` (64 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
+| --- | --- | --- | --- | --- | --- |
+| `mID` | 0 | 1 | 2 | 3 | 4 |
+| `mOrderType` | 0 | 1 | 1 | 1 | 1 |
+| `mOrderGroup` | 1 | 1 | 1 | 1 | 1 |
+| `mOrderCategory` | 5 | 1 | 1 | 1 | 1 |
+| `mEnableFrame` | 600 | 9000 | 27000 | 27000 | 27000 |
+| `mOrderSpID` | 0 | 0 | 0 | 0 | 0 |
+| `mOrderAttrFlag` | 0 | 35840 | 49160 | 163976 | 36864 |
+| `mOrderAttrActID` | 3452816845 | 3452816845 | 3452816845 | 3452816845 | 3452816845 |
+
+The first 8 of 10 members. ddon-extractor's JSON agrees on all 387 values compared.
+
 ## References
 
 | Direction | Class | Kind |

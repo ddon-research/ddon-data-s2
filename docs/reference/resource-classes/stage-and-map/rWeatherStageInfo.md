@@ -39,6 +39,23 @@ A stage's sky: the sky resources, the model scheduler, the star model, texture a
 
 `rWeatherStageInfo::save` (0x7160f0, a recorded body) writes the same; an absent reference is written as an empty name.
 
+## Sample values
+
+`nativePC/rom/stage/edit/character_edit_000/scr/sky/w_st_def.wsi` (215 bytes): one record. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+
+| Field | Record 0 |
+| --- | --- |
+| `EnvMapBaseColor` | [2 entries] |
+| `EnvMapBlendColorScale` | [0.8, 0.05] |
+| `ModelScheduler` | {Path: "scr\sky\st_model_sdl", Type: "rScheduler"} |
+| `RefSkyRes` | {Path: "scr\sky\st_all_sky_F", Type: "rSky"} |
+| `SkyRes` | {Path: "scr\sky\st_all_sky_F", Type: "rSky"} |
+| `StarCatalog` | {Path: "scr\sky\ddstar", Type: "rStarCatalog"} |
+| `StarModel` | {Path: "scr\sky\star_all", Type: "rModel"} |
+| `StarSize` | 4.5 |
+
+The first 8 of 11 members.
+
 ## References
 
 ```mermaid

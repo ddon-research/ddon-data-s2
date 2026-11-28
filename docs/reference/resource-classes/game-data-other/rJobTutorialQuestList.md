@@ -32,6 +32,18 @@ The job tutorial quests: a list of quest ids *(inferred from the member and the 
 
 `rJobTutorialQuestList::load` (0x68ecd0) reads the magic (`u32`) and the version (`u16`, must be 1), then `mJobTutorialList` with `nDDOIO::readMtArray`: a `u32` count and that many `cQuestId` (`mQuestId`, `u32`). The one file is 66 bytes: 4 + 2 + 4 + 14 × 4. `rJobTutorialQuestList::save` (0x68ebe0) writes the magic, the `u16` version, the count and each quest id.
 
+## Sample values
+
+`nativePC/rom/game_common/quest/jobTutorialQuestList.jtq` (66 bytes): 14 records in the extractor's `JobTutorialQuestList` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+
+| `QuestId` | `QuestName` |
+| --- | --- |
+| 60000001 | {En: "Fighter Tactics Trial: Break Attack", Jp: "Fighter Tactics Trial: Break Attack"} |
+| 60000003 | {En: "Fighter Tactics Trial: A Stubborn Shield", Jp: "Fighter Tactics Trial: A Stubborn Shield"} |
+| 60000004 | {En: "Priest Tactics Trial: Purification", Jp: "Priest Tactics Trial: Purification"} |
+| 60000005 | {En: "Seeker Tactics Trial: A Whirlwind", Jp: "Seeker Tactics Trial: A Whirlwind"} |
+| 60000006 | {En: "Shield Sage Tactics Trial: A Magick Shi…", Jp: "Shield Sage Tactics Trial: A Magick Shi…"} |
+
 ## References
 
 | Direction | Class | Kind |

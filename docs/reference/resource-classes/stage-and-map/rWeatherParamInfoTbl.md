@@ -39,6 +39,23 @@ The [rTbl2](../../formats/rtbl2.md) table loads through `rTbl2<cWeatherParamInfo
 
 The game cannot write the table; the derived save inverts the load.
 
+## Sample values
+
+`nativePC/rom/stage/st0211/st0211/scr/sky/w_param_def.wtl` (648 bytes): 3 records of `cWeatherParamInfo` (240 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| Field | Record 0 | Record 1 | Record 2 |
+| --- | --- | --- | --- |
+| `mWeatherID` | 1 | 2 | 3 |
+| `mWeatherSoundVolume` | 1 | 0.5 | 0 |
+| `mWeatherStarIntensity` | 30 | 30 | 1 |
+| `mLightMainIntensityScale` | 3 | 3.6 | 1.26 |
+| `mLightMainSatuationScale` | 1 | 1 | 1 |
+| `mLightSubDayColor` † | {X: 0.21, Y: 0.3036, Z: 0.39} | {X: 0.05, Y: 0.105, Z: 0.15} | {X: 0.0486, Y: 0.06114, Z: 0.0714} |
+| `mLightHemiDayColor` † | {X: 0.15, Y: 0.306, Z: 0.45} | {X: 0.21, Y: 0.336, Z: 0.39} | {X: 0.042, Y: 0.0744, Z: 0.078} |
+| `mLightHemiDayRevColor` † | {X: 0.105, Y: 0.1518, Z: 0.195} | {X: 0.042, Y: 0.0672, Z: 0.078} | {X: 0.028, Y: 0.0496, Z: 0.052} |
+
+The first 8 of 9 members. † ddon-extractor's value: the dump does not print this member's type. 3 members the dump does not print and the extractor does not name are left out. ddon-extractor's JSON agrees on all 15 values compared.
+
 ## References
 
 ```mermaid

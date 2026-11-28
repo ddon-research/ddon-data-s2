@@ -38,6 +38,23 @@ A stage's named locations: each a position with a radius, angle and range, a mes
 
 The game cannot write these files: the class inherits `cResource::save`.
 
+## Sample values
+
+`nativePC/rom/stage/st0100/st0100/scr/st0100/etc/st0100.lcd` (2,949 bytes): 89 records of `rLocationData::Data` (64 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
+| --- | --- | --- | --- | --- | --- |
+| `mPos` † | {X: -120083, Y: 2654.33, Z: -85421.1} | {X: -111819, Y: 4056.76, Z: -60776.9} | {X: -86905.1, Y: 4682.36, Z: -55375.1} | {X: -229493, Y: 2519.3, Z: -51228.4} | {X: -207025, Y: 1947.66, Z: -77436.4} |
+| `mRadius` | 50000 | 7000 | 3000 | 64500 | 5800 |
+| `mAngle` | -147.08841 | -95.224815 | 23.442015 | 4.572378 | -49.475143 |
+| `mRange` | 360 | 320 | 360 | 360 | 360 |
+| `mMessageNo` | 460 | 451 | 519 | 461 | 452 |
+| `mType` | 1 | 1 | 0 | 1 | 1 |
+| `mWarpPointId` | 0 | 2 | 0 | 0 | 3 |
+| `mSafeZone` | false | true | false | false | true |
+
+The first 8 of 9 members. † ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 623 values compared.
+
 ## References
 
 | Direction | Class | Kind |

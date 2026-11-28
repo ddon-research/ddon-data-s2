@@ -37,6 +37,12 @@ An [rTbl2](../../formats/rtbl2.md) table with a header of its own. After the ver
 3. `mRArmType`, `mLArmType`, `mRLegType`, `mLLegType`.
 4. The record count; it allocates that many `cIKCtrl` and reads each with `rIKCtrl::loadData` (0x67f7b0), which reads its one field `mDummy`.
 
+## Sample values
+
+`nativePC/rom/EM/EM010100/obj/em/em010100/ik/em010100.ikctrl` (64 bytes): 0 records of `cIKCtrl` (16 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+
+The file holds no record.
+
 ## References
 
 | Direction | Class | Kind |

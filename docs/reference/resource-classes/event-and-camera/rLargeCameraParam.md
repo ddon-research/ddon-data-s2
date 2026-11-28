@@ -32,6 +32,20 @@ The camera settings for large enemies: per enemy id two ranges, a camera and a g
 
 An [rTbl2](../../formats/rtbl2.md) table of `cLargeCameraParam` records, read by `rTbl2<cLargeCameraParam>::load` (0x1a995d0) and `loadCore` (0x1a996e0). `rLargeCameraParam::loadData` (0x693120) reads per record `mEmId`, `mRange1`, `mRange2`, `mCamera` and `mGroup`.
 
+## Sample values
+
+`nativePC/rom/camera/param/em_large_camera.lcp` (2,337 bytes): 137 records of `cLargeCameraParam` (32 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mEmId` | `mRange1` | `mRange2` | `mCamera` | `mGroup` |
+| --- | --- | --- | --- | --- |
+| 86016 | 1000 | 1400 | 1 | false |
+| 86017 | 1000 | 1400 | 1 | false |
+| 86018 | 1000 | 1400 | 1 | false |
+| 86019 | 1000 | 1400 | 1 | false |
+| 86048 | 1000 | 1400 | 1 | false |
+
+ddon-extractor's JSON agrees on all 685 values compared.
+
 ## References
 
 | Direction | Class | Kind |

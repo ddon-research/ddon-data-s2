@@ -39,6 +39,18 @@ Marker positions in a field area: each a position with its stage, group and uniq
 
 `rFieldAreaMarkerInfo::save` (0x677cf0, a recorded body) writes the magic, the version, the id and the count, then calls each marker's `save`.
 
+## Sample values
+
+`nativePC/rom/FieldArea/FieldArea001_marker/etc/FieldArea/FieldArea001_marker_ect.fmi` (11,848 bytes): 493 records in the extractor's `MarkerInfoArray` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+
+| `GroupNo` | `Pos` | `StageName` | `StageNo` | `UniqueId` |
+| --- | --- | --- | --- | --- |
+| 0 | {X: -143808, Y: 1137.41, Z: -111713} | {En: "Lestania", Jp: "Lestania"} | 100 | 0 |
+| 1 | {X: -139582, Y: 2008.04, Z: -105188} | {En: "Lestania", Jp: "Lestania"} | 100 | 0 |
+| 2 | {X: -132744, Y: 1346.81, Z: -99041.6} | {En: "Lestania", Jp: "Lestania"} | 100 | 0 |
+| 3 | {X: -142539, Y: 1688.23, Z: -102815} | {En: "Lestania", Jp: "Lestania"} | 100 | 0 |
+| 4 | {X: -125171, Y: 1273.85, Z: -91821.3} | {En: "Lestania", Jp: "Lestania"} | 100 | 0 |
+
 ## References
 
 | Direction | Class | Kind |

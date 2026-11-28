@@ -32,6 +32,23 @@ Offsets applied to sound-effect parameters: per entry a volume, pitch shift, pro
 
 An [rTbl2](../../formats/rtbl2.md) table of `cSoundParamOfs` records, read by `rTbl2<cSoundParamOfs>::load` (0x1ab1b20) and `loadCore` (0x1ab1c30). `rSoundParamOfs::loadData` (0x6ef4c0, a recorded body) reads per record, in order: `mVolume`, `mPitchShift`, `mProgramNo`; `mPriority`, `mGlobal`, `mID1`, `mID2`, `mID3`, `mLimit`, `mCenterVol` (`s8` each); `mVolCurveId`, `mEffectCurveId`, `mLfeCurveId`, `mDirectionalCurveId`; and `mSubmixer` (`s8`). The file holds 5 records.
 
+## Sample values
+
+`nativePC/rom/sound/sound_game_common/sound/se/hm/hm_offset.spo` (138 bytes): 5 records of `cSoundParamOfs` (40 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
+| --- | --- | --- | --- | --- | --- |
+| `mVolume` | 0 | 0 | 0 | 0 | 0 |
+| `mPitchShift` | 0 | 0 | 0 | 0 | 0 |
+| `mProgramNo` | 0 | 0 | 0 | 0 | 0 |
+| `mPriority` | 0 | -10 | -11 | -20 | -20 |
+| `mGlobal` | 0 | 0 | 0 | 0 | 0 |
+| `mID1` | 0 | 10 | 10 | 10 | 20 |
+| `mID2` | 0 | 0 | 0 | 0 | 0 |
+| `mID3` | 0 | 0 | 0 | 0 | 0 |
+
+The first 8 of 15 members.
+
 ## References
 
 | Direction | Class | Kind |

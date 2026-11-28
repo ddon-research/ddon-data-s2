@@ -43,6 +43,23 @@ The root description of one stage: its number, the resources it is built from (m
 
 `rStageInfo::save` (0x7055f0, approximate, harness-verified) writes the same fields in the same order.
 
+## Sample values
+
+`nativePC/rom/stage/st0100/st0100/scr/st0100/etc/st0100.sti` (595 bytes): one record. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+
+| Field | Record 0 |
+| --- | --- |
+| `Ang` | 0 |
+| `AnotherMapName` | "" |
+| `CameraParamListEvt` | {Path: "scr\st0100\etc\st0100_evt", Type: "rCameraParamList"} |
+| `DayNightFogChgFrame` | 20 |
+| `DayNightLightChgFrame` | 20 |
+| `EffectProvider` | {Path: "effect\epv\st\st\st0100\p_st0100_00", Type: "rEffectProvider"} |
+| `EpvIndexAlways` | 0 |
+| `EpvIndexDay` | 1 |
+
+The first 8 of 35 members.
+
 ## References
 
 rStageInfo has 40 resource neighbours, too many for one diagram; the category graph on [About how the resources connect](../../../explanation/resources/connectedness.md) shows the links between [the categories](../index.md#the-categories) instead.

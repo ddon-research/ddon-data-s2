@@ -38,6 +38,18 @@ A table that pairs a joint-area id with an area id: which area each joint area b
 
 `rAreaInfoJointArea::save` (0x644670, an approximate body) writes each entry's `mAreaId` (offset 0xc) before its `mMAJAId` (offset 0x8), so that is the order of the two fields in a file.
 
+## Sample values
+
+`nativePC/rom/game_common/scr/area_ja_list.arj` (204 bytes): 24 records in the extractor's `AreaInfoJointAreaList` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+
+| `AreaId` | `Majaid` | `AreaName` |
+| --- | --- | --- |
+| 0 | 1 | "" |
+| 11 | 1 | {En: "Eastern Zandora", Jp: "Eastern Zandora"} |
+| 23 | 1 | "" |
+| 12 | 1 | {En: "Mergoda Ruins", Jp: "Mergoda Ruins"} |
+| 1 | 2 | {En: "Hidell Plains", Jp: "Hidell Plains"} |
+
 ## References
 
 | Direction | Class | Kind |

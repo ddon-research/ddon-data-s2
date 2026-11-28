@@ -32,6 +32,17 @@ Which model parts an enemy shows in each state: per parts key, 16 display values
 
 An [rTbl2](../../formats/rtbl2.md) table of `cPartsCtrlTable` records, read by `rTbl2<cPartsCtrlTable>::load` (0x1aab050) and `loadCore` (0x1aab160). `rPartsCtrlTable::loadData` (0x6c9570) reads per record `mPartsKeyNo` (`s32`), then `mPartsDisp[0]` to `[15]` (`u32` each).
 
+## Sample values
+
+`nativePC/rom/EM/EM010300/obj/em/em010300/params/em010300.ptc` (76 bytes): 1 record of `cPartsCtrlTable` (80 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| Field | Record 0 |
+| --- | --- |
+| `mPartsKeyNo` | 0 |
+| `mPartsDisp` † | [4095, 0, 64, 0, …] (16) |
+
+† ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 1 values compared.
+
 ## References
 
 | Direction | Class | Kind |

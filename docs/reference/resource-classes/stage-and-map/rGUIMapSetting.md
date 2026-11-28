@@ -39,6 +39,17 @@ How the map screen lays out one map: its centre and rectangle, the floor base, h
 
 `rGUIMapSetting::save` (0x67cd50, a harness-verified body) writes the same, with version 6, and each entry through `cData::save`.
 
+## Sample values
+
+`nativePC/rom/ui/02_map/map/field000/field000_m00/ui/02_map/map/field000/field000_m00.gmp` (206 bytes): 1 record in the extractor's `Array` list. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+
+| Field | Record 0 |
+| --- | --- |
+| `FloorId` | 0 |
+| `Shape` | {AngleFlag: false, CheckAngle: 0, CheckRange: 0, CheckToward: 0, …} |
+| `ShapeName` | "AreaHitShape" |
+| `ShapeType` | 1 |
+
 ## References
 
 | Direction | Class | Kind |

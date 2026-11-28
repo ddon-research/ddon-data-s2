@@ -32,6 +32,17 @@ The sounds attached to an enemy: per entry which sound resource and number to pl
 
 An [rTbl2](../../formats/rtbl2.md) table of `cEmSoundTable` records, read by `rTbl2<cEmSoundTable>::load` (0x1a889c0) and `loadCore` (0x1a88ad0). `rEmSoundTable::loadData` (0x669d30) reads per record `mIdx`, `mSoundResNo`, `mSoundNo`, `mAttachFlag`, `mRequestType` (`u32`), `mBoneNo` (`s32`), `mOffsetPos` (three floats) and `mDieIsNoCall`. Its effect counterpart is [rEmEffectTable](../effect/rEmEffectTable.md).
 
+## Sample values
+
+`nativePC/rom/EM/EM010211/obj/em/em010211/params/em010211.esn` (76 bytes): 2 records of `cEmSoundTable` (64 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mIdx` | `mDieIsNoCall` | `mSoundResNo` | `mSoundNo` | `mAttachFlag` | `mRequestType` | `mBoneNo` | `mOffsetPos` † |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | true | 0 | 360 | true | 0 | 2 | {X: 0, Y: 0, Z: 0} |
+| 2 | false | 0 | 370 | true | 0 | 2 | {X: 0, Y: 0, Z: 0} |
+
+† ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 14 values compared.
+
 ## References
 
 | Direction | Class | Kind |

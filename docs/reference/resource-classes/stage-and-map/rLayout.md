@@ -40,6 +40,18 @@ What a stage places, and where: enemies, NPCs, general points and 18 kinds of ob
 
 The game cannot write these files: `rLayout` inherits `cResource::save`, which returns false.
 
+## Sample values
+
+`nativePC/rom/stage/pd000/pd000_00/scr/pd/pd000/etc/pd000_00m00n_s04.lot` (600 bytes): 5 records in the extractor's `Array` list. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+
+| `Id` | `Info` | `Type` | `TypeName` |
+| --- | --- | --- | --- |
+| 0 | {AreaMasterNo: 0, AreaReleaseNo: 0, AreaReleaseOFF: false, AreaReleaseON: false, …} | 0 | "SetInfoOm" |
+| 1 | {AreaMasterNo: 0, AreaReleaseNo: 0, AreaReleaseOFF: false, AreaReleaseON: false, …} | 0 | "SetInfoOm" |
+| 2 | {AreaMasterNo: 0, AreaReleaseNo: 0, AreaReleaseOFF: false, AreaReleaseON: false, …} | 0 | "SetInfoOm" |
+| 3 | {AreaMasterNo: 0, AreaReleaseNo: 0, AreaReleaseOFF: false, AreaReleaseON: false, …} | 0 | "SetInfoOm" |
+| 4 | {AreaMasterNo: 0, AreaReleaseNo: 0, AreaReleaseOFF: false, AreaReleaseON: false, …} | 0 | "SetInfoOm" |
+
 ## References
 
 | Direction | Class | Kind |

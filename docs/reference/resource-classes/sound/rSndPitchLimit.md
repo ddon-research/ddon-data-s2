@@ -32,6 +32,18 @@ The character editor's voice pitch limits: per voice type and sex, the upper and
 
 An [rTbl2](../../formats/rtbl2.md) table of `cSndPitchLimitData` records, read by `rTbl2<cSndPitchLimitData>::load` (0x1aa6cd0) and `loadCore` (0x1aa6de0). `rSndPitchLimit::loadData` (0x6bcf20) reads per record `mVoiceType`, `mSex`, `mLimitUpper` and `mLimitDowner`. The two files hold 24 and 18 records.
 
+## Sample values
+
+`nativePC/rom/character_edit_select/sound/etc/voice_pitch.spl` (392 bytes): 24 records of `cSndPitchLimitData` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mVoiceType` | `mSex` | `mLimitUpper` | `mLimitDowner` |
+| --- | --- | --- | --- |
+| 1 | 0 | 120 | -120 |
+| 2 | 0 | 120 | -120 |
+| 3 | 0 | 120 | -120 |
+| 4 | 0 | 120 | -120 |
+| 5 | 0 | 120 | -120 |
+
 ## References
 
 | Direction | Class | Kind |

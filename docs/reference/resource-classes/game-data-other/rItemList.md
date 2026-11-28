@@ -36,6 +36,23 @@ An `rParam` holds a kind type and a 6-byte union whose form the kind picks *(inf
 
 `rItemList::save` (0x68ce50) writes the same counts and records back.
 
+## Sample values
+
+`nativePC/rom/base/etc/itemlist.ipa` (1,257,310 bytes): 13,459 records in the extractor's `ItemParamList` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+
+| Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
+| --- | --- | --- | --- | --- | --- |
+| `AttackStatus` | 0 | 0 | 0 | 0 | 0 |
+| `Category` | 1 | 1 | 1 | 1 | 1 |
+| `CategoryName` | "USE_CATEGORY_NONE" | "USE_CATEGORY_NONE" | "USE_CATEGORY_NONE" | "USE_CATEGORY_NONE" | "USE_CATEGORY_NONE" |
+| `Flag` | 5 | 5 | 1 | 1 | 1 |
+| `FlagTypes` | ["FLAG_TYPE_SELL", "FLAG_TYPE_UNUSE_LOBBY"] | ["FLAG_TYPE_SELL", "FLAG_TYPE_UNUSE_LOBBY"] | ["FLAG_TYPE_SELL"] | ["FLAG_TYPE_SELL"] | ["FLAG_TYPE_SELL"] |
+| `Grade` | 0 | 0 | 0 | 0 | 0 |
+| `IconColNo` | 1 | 2 | 1 | 1 | 5 |
+| `IconNo` | 427 | 427 | 430 | 433 | 433 |
+
+The first 8 of 31 members.
+
 ## References
 
 | Direction | Class | Kind |

@@ -42,6 +42,20 @@ A default [rTbl2](../../formats/rtbl2.md) table: version, record count (106 in t
 
 The class has no `save`; the round trip uses the reconstruction's derived save.
 
+## Sample values
+
+`nativePC/rom/game_common/pw/talk_w.paw` (8,912 bytes): 106 records of `cAIPawnAutoWordNode` (96 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mAutoWordSituationID` | `mAutoCommonSituationID` | `mLinkAutoMotionType` | `mPersonalityMsgNos` † | `mPersonalitySndNos` † |
+| --- | --- | --- | --- | --- |
+| 1 | 1 | 1 | [0, 1, 1, 1, …] (9) | [0, 1, 1, 1, …] (9) |
+| 2 | 1 | 1 | [0, 2, 2, 2, …] (9) | [0, 2, 2, 2, …] (9) |
+| 3 | 1 | 2 | [0, 3, 3, 3, …] (9) | [0, 3, 3, 3, …] (9) |
+| 4 | 1 | 2 | [0, 4, 4, 4, …] (9) | [0, 4, 4, 4, …] (9) |
+| 5 | 1 | 4 | [0, 5, 5, 5, …] (9) | [0, 5, 5, 5, …] (9) |
+
+† ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 318 values compared.
+
 ## References
 
 | Direction | Class | Kind |

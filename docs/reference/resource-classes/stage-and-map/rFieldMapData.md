@@ -38,6 +38,23 @@ The points the map screen shows for a field or a stage: each with a type, messag
 
 The game cannot write these files: `rFieldMapData` inherits `cResource::save`, which returns false.
 
+## Sample values
+
+`nativePC/rom/scr/lm/landMarkField01/scr/lm/landMarkField01.fmd` (8,499 bytes): 207 records of `rFieldMapData::Data` (80 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
+| --- | --- | --- | --- | --- | --- |
+| `mType` | 7 | 7 | 7 | 7 | 7 |
+| `mMessId` | 460 | 461 | 462 | 530 | 463 |
+| `mSpotMessId` | 0 | 0 | 0 | 0 | 0 |
+| `mID` | 0 | 0 | 0 | 0 | 0 |
+| `mStageNo` | -1 | -1 | -1 | -1 | -1 |
+| `mPoint` † | {X: 18.4617, Y: 41.0114} | {X: 7.54099, Y: 41.4917} | {X: 22.0522, Y: 33.437} | {X: 26.8317, Y: 26.47} | {X: 28.865, Y: 46.0005} |
+| `mWorldPos` † | {X: -115383, Y: 3853.83, Z: -89885.7} | {X: -224590, Y: 0.007813, Z: -85082.9} | {X: -79477.8, Y: 5835.24, Z: -165630} | {X: -31683.2, Y: 14600.8, Z: -235300} | {X: -11350.2, Y: 11805.4, Z: -39994.7} |
+| `mDispWideMap` | true | true | true | false | true |
+
+The first 8 of 10 members. † ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 1,242 values compared.
+
 ## References
 
 | Direction | Class | Kind |

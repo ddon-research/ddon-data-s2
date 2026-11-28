@@ -43,6 +43,23 @@ A timeline: tracks of key frames that drive objects, properties and resources ov
 
 There is no own save; the round trip goes through a derived save that writes the block back with every pointer turned into its offset.
 
+## Sample values
+
+`nativePC/rom/base/fade/fade_in.sdl` (680 bytes): 11 records in the extractor's `Tracks` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+
+| Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
+| --- | --- | --- | --- | --- | --- |
+| `Dtiid` | 0 | 346344521 | 0 | 0 | 0 |
+| `KeyNum` | 0 | 0 | 2 | 1 | 1 |
+| `ParentIndex` | 0 | 26 | 1 | 1 | 1 |
+| `PropType` | 0 | 0 | 21 | 3 | 6 |
+| `PropTypeName` | "TYPE_UNDEFINED" | "TYPE_UNDEFINED" | "TYPE_VECTOR4" | "TYPE_BOOL" | "TYPE_U32" |
+| `TrackType` | 1 | 2 | 8 | 11 | 6 |
+| `TrackTypeName` | "TYPE_ROOT" | "TYPE_UNIT" | "TYPE_VECTOR" | "TYPE_BOOL" | "TYPE_INT" |
+| `UnitGroup` | 0 | 0 | 0 | 0 | 0 |
+
+The first 8 of 12 members.
+
 ## References
 
 rScheduler has 29 resource neighbours, too many for one diagram; the category graph on [About how the resources connect](../../../explanation/resources/connectedness.md) shows the links between [the categories](../index.md#the-categories) instead.

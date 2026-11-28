@@ -32,6 +32,23 @@ The cycle (recurring) content the quest board lists: per cycle and sub-cycle its
 
 `rCycleQuestInfo::load` (0x65a400) reads the magic and the version (either wrong returns false), then `mCycleQuestInfo` (0x70) with `nDDOIO::readMtArray`: a count and that many `cCycleQuestInfo`, each by its own `load`: `mCycleNo`, `mCycleSubNo`, `mContentNameIdx`, `mContentInfoIdx`, `mGatherInfoIdx`, `mSituationInfo` (a counted list of `cCycleQuestSituationInfo`: `mSituationNo` and its name, state and detail indexes), `mGatherNpcId`, `mGatherStageNo`, `mGatherStartPos`. `rCycleQuestInfo::save` (0x65a320) writes the magic, the version, the count and each entry's `save`.
 
+## Sample values
+
+`nativePC/rom/game_common/ui/00_param/cycle_quest/cycle_quest_info.cqi` (1,060 bytes): 10 records in the extractor's `CycleQuestInfoList` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+
+| Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
+| --- | --- | --- | --- | --- | --- |
+| `ContentInfoIdx` | 1 | 1 | 1 | 1 | 1 |
+| `ContentNameIdx` | 0 | 0 | 0 | 0 | 0 |
+| `CycleNo` | 1 | 1 | 3 | 3 | 3 |
+| `CycleSubNo` | 1001 | 1002 | 3002 | 3003 | 3004 |
+| `GatherInfoIdx` | 2 | 2 | 2 | 2 | 2 |
+| `GatherNpcId` | 1027 | 1035 | 1017 | 1020 | 1025 |
+| `GatherNpcName` | {En: "Alan", Jp: "Alan"} | {En: "Zerkin", Jp: "Zerkin"} | {En: "Logan", Jp: "Logan"} | {En: "Hancock", Jp: "Hancock"} | {En: "Cornelia", Jp: "Cornelia"} |
+| `GatherStageName` | {En: "The White Dragon Temple", Jp: "The White Dragon Temple"} | {En: "Cave Harbor", Jp: "Cave Harbor"} | {En: "The White Dragon Temple", Jp: "The White Dragon Temple"} | {En: "The White Dragon Temple", Jp: "The White Dragon Temple"} | {En: "The White Dragon Temple", Jp: "The White Dragon Temple"} |
+
+The first 8 of 11 members.
+
 ## References
 
 | Direction | Class | Kind |

@@ -32,6 +32,17 @@ Per-joint information of a character, enemy or object: a joint number, attribute
 
 An [rTbl2](../../formats/rtbl2.md) table of `cJointInfo` records, read by `rTbl2<cJointInfo>::load` (0x1a96c90) and `loadCore` (0x1a96da0). `rJointInfo::loadData` (0x68f9a0) reads per record `mJntNo` and `mAttr` (`u16`), `mRadius` (`f32`), `mOfsPos` (three floats) and `mJointInfoID`.
 
+## Sample values
+
+`nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100_jnt.jnt_info` (52 bytes): 2 records of `cJointInfo` (48 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mJntNo` | `mAttr` | `mRadius` | `mOfsPos` † | `mJointInfoID` |
+| --- | --- | --- | --- | --- |
+| 2 | 1 | 40 | {X: 0, Y: 0, Z: 0} | 0 |
+| 4 | 3 | 30 | {X: 0, Y: 0, Z: 0} | 1 |
+
+† ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 8 values compared.
+
 ## References
 
 | Direction | Class | Kind |

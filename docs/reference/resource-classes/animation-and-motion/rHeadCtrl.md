@@ -38,6 +38,17 @@ An [rTbl2](../../formats/rtbl2.md) table with a header of its own. After the ver
 
 `rHeadCtrl::loadData` (0x67e030) reads per record `mJntNo` (`s32`), `mAngleBlend`, `mAngleLimit` (x, y), `mLocal`, `mLocalAxis` (`u32`), `mPitchBlend` and `mPitchLimit` (x, y).
 
+## Sample values
+
+`nativePC/rom/EM/EM010100/obj/em/em010100/ik/em010100.head_ctrl` (122 bytes): 2 records of `cHeadCtrl` (48 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mJntNo` | `mAngleBlend` | `mLocal` | `mLocalAxis` | `mPitchBlend` |
+| --- | --- | --- | --- | --- |
+| 4 | 0 | false | 1 | 1 |
+| 2 | 0 | false | 1 | 0 |
+
+2 members the dump does not print and the extractor does not name are left out.
+
 ## References
 
 | Direction | Class | Kind |

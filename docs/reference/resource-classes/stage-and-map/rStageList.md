@@ -37,6 +37,18 @@ The list of every stage in the game: per stage its number, type, recommended lev
 
 `rStageList::save` (0x6c2b40, a recorded body) writes the same. `getInfo` and `getNum` give the records to the game.
 
+## Sample values
+
+`nativePC/rom/base/scr/stage_list.slt` (6,319 bytes): 371 records in the extractor's `StageListInfoList` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+
+| `MessageId` | `RecommendLevel` | `StageId` | `StageName` | `StageNo` | `Type` | `TypeName` | `Version` |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | 0 | 1 | {En: "Lestania", Jp: "Lestania"} | 100 | 2 | "STAGE_TYPE_FIELD" | 256 |
+| 1 | 0 | 2 | {En: "The White Dragon Temple", Jp: "The White Dragon Temple"} | 200 | 1 | "STAGE_TYPE_LOBBY" | 256 |
+| 2 | 0 | 3 | {En: "Audience Chamber", Jp: "Audience Chamber"} | 201 | 1 | "STAGE_TYPE_LOBBY" | 256 |
+| 3 | 0 | 4 | {En: "Craft Room", Jp: "Craft Room"} | 202 | 1 | "STAGE_TYPE_LOBBY" | 8224 |
+| 4 | 0 | 5 | {En: "Cave Harbor", Jp: "Cave Harbor"} | 203 | 1 | "STAGE_TYPE_LOBBY" | 256 |
+
 ## References
 
 | Direction | Class | Kind |

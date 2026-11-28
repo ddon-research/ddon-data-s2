@@ -40,6 +40,18 @@ A stage's exits: for each exit, the stage it leads to, the next stage on the way
 
 `rStageAdjoinList::save` (0x6f1620, a recorded body) writes the same, with version 4.
 
+## Sample values
+
+`nativePC/rom/marker/st0100_marker/scr/st0100/etc/st0100_adjoin.sal` (6,403 bytes): 277 records in the extractor's `AdjoinInfoArray` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+
+| `DestinationStageName` | `DestinationStageNo` | `IndexArray` | `NextStageName` | `NextStageNo` | `Priority` |
+| --- | --- | --- | --- | --- | --- |
+| {En: "The White Dragon Temple", Jp: "The White Dragon Temple"} | 200 | [1 entries] | {En: "The White Dragon Temple", Jp: "The White Dragon Temple"} | 200 | 0 |
+| {En: "Audience Chamber", Jp: "Audience Chamber"} | 201 | [1 entries] | {En: "The White Dragon Temple", Jp: "The White Dragon Temple"} | 200 | 0 |
+| {En: "Craft Room", Jp: "Craft Room"} | 202 | [1 entries] | {En: "The White Dragon Temple", Jp: "The White Dragon Temple"} | 200 | 0 |
+| {En: "Cave Harbor", Jp: "Cave Harbor"} | 203 | [1 entries] | {En: "The White Dragon Temple", Jp: "The White Dragon Temple"} | 200 | 0 |
+| {En: "House", Jp: "House"} | 300 | [1 entries] | {En: "House", Jp: "House"} | 300 | 0 |
+
 ## References
 
 | Direction | Class | Kind |

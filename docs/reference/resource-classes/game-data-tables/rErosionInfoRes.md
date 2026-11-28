@@ -39,6 +39,12 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cErosionInfoRes>::load` (0x1a
 
 No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/EM/EM015012/obj/em/em015012/params/em015012.reg_info` (136 bytes): 4 records of `cErosionInfoRes` (48 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+
+Every member (2) is a type the dump does not print, and no extractor JSON names them: no value to show.
+
 ## References
 
 | Direction | Class | Kind |

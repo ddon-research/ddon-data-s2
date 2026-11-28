@@ -39,6 +39,20 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cGatheringItem>::load` (0x1a9
 
 No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/game_common/param/gathering_item.gat` (200 bytes): 24 records of `cGatheringItem` (16 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mItemNo` | `mType` |
+| --- | --- |
+| 58 | 1 |
+| 9402 | 1 |
+| 9405 | 1 |
+| 9402 | 2 |
+| 9405 | 2 |
+
+ddon-extractor's JSON agrees on all 48 values compared.
+
 ## References
 
 | Direction | Class | Kind |

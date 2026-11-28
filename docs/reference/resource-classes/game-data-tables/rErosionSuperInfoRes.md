@@ -41,6 +41,17 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cErosionSuperInfoRes>::load` 
 
 No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/EM/EM015017/obj/em/em015017/params/em015017.eroSuper_info` (72 bytes): 4 records of `cErosionSuperInfoRes` (24 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mCorepointType` | `mAdjustDamageRate` | `mApearTime` | `mRegionCategory` |
+| --- | --- | --- | --- |
+| 6 | 0.05 | 30 | 1 |
+| 7 | 0.05 | 50 | 2 |
+| 8 | 0.05 | 70 | 3 |
+| 9 | 0.05 | 90 | 4 |
+
 ## References
 
 | Direction | Class | Kind |

@@ -51,7 +51,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 | {X: 3907.75, Y: -114.231, Z: -1084.55} | {X: -0, Y: -0.787052, Z: 0} |
 | {X: 3425.17, Y: -81.1031, Z: 244.211} | {X: -0, Y: -2.47517, Z: 0} |
 
-† from ddon-extractor's JSON: the field dump does not print this member's type (an array or a nested record). ddon-extractor's JSON for the file names none of the printed members, so the two decoders are not compared.
+† ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON names none of the printed members: not compared.
 
 ## References
 

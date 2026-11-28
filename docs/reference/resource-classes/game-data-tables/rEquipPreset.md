@@ -34,6 +34,20 @@ The [rTbl2 layout](../../formats/rtbl2.md), with the class's own `loadCore` (0x6
 
 No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/character_edit/obj/pl/pl000000/edit/preset/equip/coordinate01.equip_preset` (48 bytes): 10 records of `cEquipPreset` (16 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mItemId` |
+| --- |
+| 0 |
+| 0 |
+| 0 |
+| 0 |
+| 490 |
+
+ddon-extractor's JSON agrees on all 10 values compared.
+
 ## References
 
 | Direction | Class | Kind |

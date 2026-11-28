@@ -43,6 +43,20 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cJumpParam>::load` (0x1a97b70
 
 `mComment` (`MtString`, 0x28) is never read from the file. No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/Human/obj/pl/pl000000/param/jump/commonjmpparam.jmp` (1,008 bytes): 40 records of `cJumpParam` (48 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mSpeedY` | `mSpeedZ` | `mGravity` | `mDampingZ` | `mAddMoveSpeedXZ` | `mIsAwakening` | `mAwakeJumpAdd` |
+| --- | --- | --- | --- | --- | --- | --- |
+| 24.7 | 13.95 | -2.205 | 0.3 | 4.25 | true | 3.95 |
+| 24.7 | 22.9 | -2.205 | 0.3 | 4.25 | true | 3.95 |
+| 0 | 0 | -2.205 | 0.3 | 4.25 | false | 3.95 |
+| 7 | -5 | -2.205 | 0.3 | 0 | false | 3.95 |
+| 7 | 5 | -2.205 | 0.3 | 0 | false | 3.95 |
+
+1 member the dump does not print and the extractor does not name is left out. ddon-extractor's JSON agrees on all 280 values compared.
+
 ## References
 
 | Direction | Class | Kind |

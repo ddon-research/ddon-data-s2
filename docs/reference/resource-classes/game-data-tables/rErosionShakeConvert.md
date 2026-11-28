@@ -39,6 +39,18 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cErosionShakeConvert>::load` 
 
 No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/em_common/obj/em/emParams/erosionShakeConvert.ero_addTime` (80 bytes): 9 records of `cErosionShakeConvert` (16 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mKeyShakesRate` | `mAddCoreTime` |
+| --- | --- |
+| 0.5 | 60 |
+| 1 | 120 |
+| 1.5 | 180 |
+| 2 | 240 |
+| 2.5 | 300 |
+
 ## References
 
 | Direction | Class | Kind |

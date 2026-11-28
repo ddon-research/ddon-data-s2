@@ -40,6 +40,23 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cHumanEnemyCustomSkill>::load
 
 No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/game_common/param/hmem/customlist.hmcs` (2,024 bytes): 56 records of `cHumanEnemyCustomSkill` (48 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
+| --- | --- | --- | --- | --- | --- |
+| `mId` | 1 | 2 | 4 | 5 | 6 |
+| `mCustomSkill0` | 2 | 2 | 2 | 0 | 1 |
+| `mCustomSkill1` | 1 | 4 | 1 | 0 | 0 |
+| `mCustomSkill2` | 8 | 0 | 0 | 0 | 5 |
+| `mCustomSkill3` | 0 | 0 | 0 | 0 | 4 |
+| `mCustomLevel0` | 3 | 3 | 3 | 0 | 3 |
+| `mCustomLevel1` | 3 | 3 | 3 | 0 | 0 |
+| `mCustomLevel2` | 3 | 0 | 0 | 0 | 3 |
+
+The first 8 of 9 members. ddon-extractor's JSON agrees on all 504 values compared.
+
 ## References
 
 | Direction | Class | Kind |

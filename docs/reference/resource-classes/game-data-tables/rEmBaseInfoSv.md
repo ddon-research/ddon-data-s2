@@ -39,6 +39,20 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cEmBaseInfoSv>::load` (0x1a83
 
 No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/em_common/obj/em/emParams/emBaseInfo.ebi_sv` (3,112 bytes): 388 records of `cEmBaseInfoSv` (16 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mEnemyID` | `mEmCategory` |
+| --- | --- |
+| 65792 | 2 |
+| 65793 | 2 |
+| 65794 | 2 |
+| 65795 | 2 |
+| 65796 | 2 |
+
+ddon-extractor's JSON agrees on all 776 values compared. `mEnemyID` 65792 is 0x010100, the id the `EM/EM010100` folder is named for *(inferred from the folder names)*.
+
 ## References
 
 | Direction | Class | Kind |

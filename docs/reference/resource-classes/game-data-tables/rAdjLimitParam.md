@@ -44,7 +44,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/game_common/etc/dmAdjLimitParam.alp` (812 bytes): 1 record of `cAdjLimitParam` (816 bytes each). Decoded by the reconstruction's own load (the harness's field dump, golden t663), at DWARF's offsets and widths.
+`nativePC/rom/game_common/etc/dmAdjLimitParam.alp` (812 bytes): 1 record of `cAdjLimitParam` (816 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
 
 | Field | Record 0 |
 | --- | --- |
@@ -61,7 +61,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 | `mShrinkAtkAdjMax` † | [10, -10, 10, -10, …] (5) |
 | `mShrinkAtkAdjMin` † | [-10, 10, -10, 10, …] (5) |
 
-The first 12 of 42 members. † from ddon-extractor's JSON: the field dump does not print this member's type (an array or a nested record). ddon-extractor's JSON for the file agrees on all 4 scalar values compared.
+The first 12 of 42 members. † ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 4 values compared.
 
 ## References
 

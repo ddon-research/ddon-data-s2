@@ -38,6 +38,23 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cEmLvUpParam>::load` (0x1a86f
 
 No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/EM/EM010100/obj/em/EmLvUp/s_phy_b_ma_c.lup` (3,788 bytes): 21 records of `cEmLvUpParam` (192 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
+| --- | --- | --- | --- | --- | --- |
+| `mLv` | 1 | 5 | 10 | 20 | 30 |
+| `mHp_Cor` † | [1, 1, 1, 1, …] (10) | [1.5, 1.35, 1.35, 1, …] (10) | [2, 1.7, 1.7, 1, …] (10) | [3, 2.4, 2.4, 1, …] (10) | [4, 3.1, 3.1, 1, …] (10) |
+| `mShP_Cor` † | [1, 1, 1, 1, …] (10) | [1, 1, 1, 1, …] (10) | [1, 1, 1, 1, …] (10) | [1, 1, 1, 1, …] (10) | [1, 1, 1, 1, …] (10) |
+| `mBlP_Cor` † | [1, 1, 1, 1, …] (10) | [1, 1, 1, 1, …] (10) | [1, 1, 1, 1, …] (10) | [1, 1, 1, 1, …] (10) | [1, 1, 1, 1, …] (10) |
+| `mOcd_Cor` | 1 | 1 | 1 | 1 | 1 |
+| `mAttackWepPhys_Cor` | 1 | 1.4 | 1.92 | 3.1 | 4.44 |
+| `mAttackWepMagic_Cor` | 1 | 1.4 | 1.92 | 3.1 | 4.44 |
+| `mDefenceWepPhys_Cor` | 1 | 1 | 1 | 1 | 1 |
+
+The first 8 of 18 members. † ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 315 values compared.
+
 ## References
 
 | Direction | Class | Kind |

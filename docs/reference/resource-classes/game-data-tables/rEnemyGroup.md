@@ -40,6 +40,20 @@ So on disk a record is 12 bytes plus 4 per enemy. `loadData` returns false for a
 
 No `save` of its own; the reconstruction's derived save writes the two fields, the count and the ids back (the written route).
 
+## Sample values
+
+`nativePC/rom/game_common/param/enemy_group.emg` (4,980 bytes): 292 records of `cEnemyGroup` (48 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mEnemyGroupId` | `mMsgIndex` | `mEmList` † |
+| --- | --- | --- |
+| 1 | 0 | [65792] |
+| 2 | 1 | [65793, 544784, 544785, 544786, …] (11) |
+| 3 | 2 | [65794] |
+| 4 | 3 | [65795, 65797] |
+| 5 | 4 | [65796] |
+
+† ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 584 values compared. An `mEmList` entry such as 65792 (0x010100) is an enemy id, named like the `EM/EM010100` folder *(inferred from the folder names)*.
+
 ## References
 
 | Direction | Class | Kind |

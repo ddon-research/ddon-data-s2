@@ -40,6 +40,17 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cEmScaleTable>::load` (0x1a88
 
 No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/EM/EM010300/obj/em/em010300/params/em010300.esl` (48 bytes): 2 records of `cEmScaleTable` (32 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mBoneNo` | `mFrame` | `mScale` † |
+| --- | --- | --- |
+| 7 | 30 | {X: 1, Y: 1, Z: 1} |
+| 7 | 15 | {X: 1.5, Y: 1.5, Z: 1.5} |
+
+† ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 4 values compared.
+
 ## References
 
 | Direction | Class | Kind |

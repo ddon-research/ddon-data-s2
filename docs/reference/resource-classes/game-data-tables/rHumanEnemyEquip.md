@@ -42,6 +42,23 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cHumanEnemyEquip>::load` (0x1
 
 No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/game_common/param/hmem/equiplist.hmeq` (2,516 bytes): 57 records of `cHumanEnemyEquip` (56 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
+| --- | --- | --- | --- | --- | --- |
+| `mId` | 2 | 13 | 14 | 15 | 16 |
+| `mMainWeaponId` | 10012 | 10021 | 10023 | 10025 | 10017 |
+| `mSubWeaponId` | 10014 | 0 | 0 | 0 | 10019 |
+| `mWearTopId` | 10041 | 9924 | 9924 | 10041 | 10041 |
+| `mWearBottomId` | 9525 | 9930 | 9930 | 0 | 0 |
+| `mHeadId` | 0 | 10003 | 10003 | 10005 | 0 |
+| `mArmorId` | 9526 | 0 | 9903 | 0 | 0 |
+| `mHandId` | 9528 | 0 | 9865 | 9867 | 9868 |
+
+The first 8 of 11 members. ddon-extractor's JSON agrees on all 627 values compared.
+
 ## References
 
 | Direction | Class | Kind |

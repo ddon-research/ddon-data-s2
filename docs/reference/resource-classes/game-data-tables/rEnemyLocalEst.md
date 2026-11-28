@@ -46,6 +46,23 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cEnemyLocalEstTable>::load` (
 
 All but `mPlayAlways` go through `nDDOIO::readData`. No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100.ele` (116 bytes): 4 records of `cEnemyLocalEstTable` (40 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| Field | Record 0 | Record 1 | Record 2 | Record 3 |
+| --- | --- | --- | --- | --- |
+| `mIdx` | 1 | 2 | 3 | 1 |
+| `mSetUpOff` | false | false | false | false |
+| `mStatus` | 6 | 6 | 6 | 9 |
+| `mBitNo` | 0 | 1 | 2 | 0 |
+| `mCheckBit` | true | true | true | true |
+| `mPlayAlways` | true | true | true | true |
+| `mControlType` | 4 | 4 | 4 | 23 |
+| `mControlIndex` | 1 | 2 | 3 | 0 |
+
+The first 8 of 9 members. ddon-extractor's JSON agrees on all 36 values compared.
+
 ## References
 
 | Direction | Class | Kind |

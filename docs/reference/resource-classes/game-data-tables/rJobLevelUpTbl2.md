@@ -42,6 +42,20 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cIncreaseParam2>::load` (0x1a
 
 No `save` of its own; the reconstruction's derived save inverts `loadData`. The base stats the gains add to are in [rJobBaseParam](rJobBaseParam.md), in the same folder.
 
+## Sample values
+
+`nativePC/rom/base/obj/pl/pl000000/param/jobleveluptbl/job01.jlt2` (448 bytes): 22 records of `cIncreaseParam2` (32 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mLv` | `mAtk` | `mDef` | `mMAtk` | `mMDef` |
+| --- | --- | --- | --- | --- |
+| 0 | 0 | 0 | 0 | 0 |
+| 9 | 40 | 30 | 20 | 20 |
+| 19 | 80 | 70 | 40 | 30 |
+| 29 | 120 | 110 | 60 | 40 |
+| 39 | 160 | 150 | 80 | 50 |
+
+ddon-extractor's JSON agrees on all 110 values compared.
+
 ## References
 
 | Direction | Class | Kind |

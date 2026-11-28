@@ -41,6 +41,18 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cEmWeakSafe>::load` (0x1a8980
 
 No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/EM/EM010508/obj/em/em010508/params/em010508.wallmaria` (32 bytes): 1 record of `cEmWeakSafe` (48 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| Field | Record 0 |
+| --- | --- |
+| `mParentJntNo` | 4 |
+| `mKeepSphereRad` | 60 |
+| `mSafeJntNo` | 0 |
+
+1 member the dump does not print and the extractor does not name is left out.
+
 ## References
 
 | Direction | Class | Kind |

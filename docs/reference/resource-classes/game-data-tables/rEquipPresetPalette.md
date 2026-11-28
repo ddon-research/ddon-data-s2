@@ -41,6 +41,16 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cEquipPresetPalette>::load` (
 
 No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/character_edit/obj/pl/pl000000/edit/palette/common/pl_equipPresetPalette.epp` (80 bytes): 3 records of `cEquipPresetPalette` (32 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mPresetTagID` | `mPresetOption` | `mIconID` |
+| --- | --- | --- |
+| 1716648674 | 1 | 1 |
+| 2287967182 | 0 | 2 |
+| 372969069 | 0 | 3 |
+
 ## References
 
 | Direction | Class | Kind |

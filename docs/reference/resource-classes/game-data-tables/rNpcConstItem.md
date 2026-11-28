@@ -39,6 +39,20 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cNpcConstItem>::load` (0x1a9e
 
 No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/npc/npc_common/etc/npc/npcConstItem.nci` (216 bytes): 26 records of `cNpcConstItem` (16 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mMTag` | `mOffset` |
+| --- | --- |
+| 0 | 0 |
+| 594 | 1 |
+| 595 | 1 |
+| 596 | 7 |
+| 597 | 1 |
+
+ddon-extractor's JSON agrees on all 52 values compared.
+
 ## References
 
 | Direction | Class | Kind |

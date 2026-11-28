@@ -49,7 +49,7 @@ The [rTbl2 layout](../../formats/rtbl2.md), with the class's own `loadCore` (0x6
 
 ## Sample values
 
-`nativePC/rom/EM/EM010160/obj/em/em010160/collision/em010160_level0.atk` (833 bytes): 3 records of `cAttackParam` (288 bytes each). Decoded by the reconstruction's own load (the harness's field dump, golden t663), at DWARF's offsets and widths.
+`nativePC/rom/EM/EM010160/obj/em/em010160/collision/em010160_level0.atk` (833 bytes): 3 records of `cAttackParam` (288 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
 
 | Field | Record 0 | Record 1 | Record 2 |
 | --- | --- | --- | --- |

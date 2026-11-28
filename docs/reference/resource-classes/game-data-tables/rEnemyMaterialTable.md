@@ -43,6 +43,18 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cEnemyMaterialTable>::load` (
 
 No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100.ema` (71 bytes): 3 records of `cEnemyMaterialTable` (32 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mIdx` | `mMaterialType` | `mMaterialNo` | `mMaterialWeakPointNo` | `mMaterialAnimationType` | `mDieIsNoCall` |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 1 | 1 | 0 | 0 | false |
+| 2 | 1 | 2 | 0 | 0 | false |
+| 3 | 1 | 3 | 0 | 0 | false |
+
+ddon-extractor's JSON agrees on all 18 values compared.
+
 ## References
 
 | Direction | Class | Kind |

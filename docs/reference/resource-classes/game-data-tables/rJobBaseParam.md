@@ -43,6 +43,23 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<nJobParam::cJobInfo>::load` (
 
 No `save` of its own; the reconstruction's derived save inverts `loadData`. [rHumanEnemyParam](rHumanEnemyParam.md) derives its record from `cJobInfo` and reads part of it; the per-level gains are in [rJobLevelUpTbl2](rJobLevelUpTbl2.md), beside this file.
 
+## Sample values
+
+`nativePC/rom/base/obj/pl/pl000000/param/jobleveluptbl/base.jobbase` (863 bytes): 9 records of `nJobParam::cJobInfo` (112 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
+| --- | --- | --- | --- | --- | --- |
+| `mLv_pri` | 0 | 0 | 0 | 0 | 0 |
+| `mExp_pri` | 0 | 0 | 0 | 0 | 0 |
+| `mAtk_pri` | 27 | 27 | 30 | 0 | 18 |
+| `mDef_pri` | 6 | 3 | 6 | 3 | 27 |
+| `mMAtk_pri` | 0 | 0 | 0 | 24 | 18 |
+| `mMDef_pri` | 6 | 6 | 9 | 30 | 30 |
+| `mStrength_pri` | 27 | 30 | 30 | 18 | 27 |
+| `mDownPower_pri` | 30 | 30 | 30 | 30 | 30 |
+
+The first 8 of 45 members. ddon-extractor's JSON names none of the printed members: not compared.
+
 ## References
 
 | Direction | Class | Kind |

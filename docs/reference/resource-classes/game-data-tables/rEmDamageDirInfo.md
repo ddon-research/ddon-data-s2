@@ -42,6 +42,20 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cEmDamageDirInfo>::load` (0x1
 
 No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/em_common/obj/em/emParams/emDamageDirInfo.edv` (2,609 bytes): 153 records of `cEmDamageDirInfo` (32 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mEmCategory` | `mDmReactionType` | `mDirJudgeType` | `mIsAdjustDir` | `mIsWeightSpeedXZ` | `mIsWeightSpeedY` | `mIsWeightAccXZ` | `mIsWeightAccY` |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | 0 | 1 | true | true | true | true | true |
+| 0 | 1 | 1 | true | true | true | true | true |
+| 0 | 2 | 1 | true | true | true | true | true |
+| 0 | 3 | 0 | true | true | true | true | true |
+| 0 | 4 | 1 | true | true | true | true | true |
+
+ddon-extractor's JSON agrees on all 1,224 values compared.
+
 ## References
 
 | Direction | Class | Kind |

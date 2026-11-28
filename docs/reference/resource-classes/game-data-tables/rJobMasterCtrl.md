@@ -42,6 +42,23 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cJobMasterCtrl>::load` (0x1a9
 
 The class keeps its per-record writer: `rJobMasterCtrl::saveData` (0x68e6a0, vtable slot 22) writes the nine fields back through `nDDOIO::writeData` in the same order. The class has no `save` of its own, so the census counts no own round trip; the reconstruction's derived save writes the same layout.
 
+## Sample values
+
+`nativePC/rom/game_common/etc/jobMasterCtrl.jmc` (368 bytes): 10 records of `cJobMasterCtrl` (48 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
+| --- | --- | --- | --- | --- | --- |
+| `mJobId` | 1 | 2 | 3 | 4 | 5 |
+| `mStartJobLevel` | 18 | 18 | 18 | 18 | 18 |
+| `mFirstTalkGrpSerial` | 13960 | 13968 | 13967 | 13963 | 13964 |
+| `mTraningTalkGrpSerial` | 14055 | 14066 | 14060 | 14059 | 14057 |
+| `mFirstOrderTalkGrpSerial` | 0 | 14065 | 0 | 0 | 0 |
+| `mJobTutorialQuestId` | 60000003 | 60000005 | 60000007 | 60000004 | 60000006 |
+| `mJobMasterTutorialQuestId` | 60000050 | 60000054 | 60000052 | 60000051 | 60000053 |
+| `mAreaId` | 1 | 5 | 4 | 3 | 2 |
+
+The first 8 of 9 members. ddon-extractor's JSON agrees on all 90 values compared.
+
 ## References
 
 | Direction | Class | Kind |

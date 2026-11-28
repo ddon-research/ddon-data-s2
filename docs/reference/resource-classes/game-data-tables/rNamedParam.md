@@ -54,6 +54,23 @@ After the reads, `loadData` replaces an `mHpRate` of 0 with 1, so a record read 
 
 No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/game_common/param/named_param.ndp` (63,404 bytes): 1174 records of `cNamedParam` (64 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
+| --- | --- | --- | --- | --- | --- |
+| `mID` | 47 | 48 | 52 | 53 | 54 |
+| `mType` | 2 | 4 | 4 | 2 | 2 |
+| `mHpRate` | 250 | 40 | 50 | 105 | 108 |
+| `mExperience` | 0 | 0 | 100 | 100 | 100 |
+| `mAttackBasePhys` | 80 | 60 | 100 | 100 | 100 |
+| `mAttackWepPhys` | 100 | 100 | 100 | 100 | 100 |
+| `mDefenceBasePhys` | 100 | 50 | 100 | 100 | 100 |
+| `mDefenceWepPhys` | 100 | 100 | 100 | 100 | 100 |
+
+The first 8 of 24 members. ddon-extractor's JSON agrees on all 28,176 values compared.
+
 ## References
 
 | Direction | Class | Kind |

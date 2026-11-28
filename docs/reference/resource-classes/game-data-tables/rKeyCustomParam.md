@@ -47,6 +47,23 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cKeyCustomParam>::load` (0x1a
 
 No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/keycustom/key_custom/keycustom/key_custom_preset00.kcp` (3,258 bytes): 125 records of `cKeyCustomParam` (40 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
+| --- | --- | --- | --- | --- | --- |
+| `mKbc` | 28 | 29 | 30 | 31 | 1 |
+| `mOverlapGroup` | 1 | 1 | 1 | 1 | 2 |
+| `mGmdId` | 0 | 0 | 0 | 0 | 0 |
+| `mKbmFlags` | 513 | 513 | 513 | 513 | 1 |
+| `mKey` | 87 | 83 | 65 | 68 | 32 |
+| `mBtn` | 0 | 0 | 0 | 0 | 0 |
+| `mPadFlags` | 0 | 0 | 0 | 0 | 1 |
+| `mPadFlags2` | 0 | 0 | 0 | 0 | 0 |
+
+The first 8 of 10 members. `mKey` 87, 83, 65, 68 and 32 read as the characters W, S, A, D and the space bar *(inferred: ASCII and Windows virtual-key codes agree on them)*.
+
 ## References
 
 | Direction | Class | Kind |

@@ -50,7 +50,7 @@ The class has no `save`; the reconstruction writes the same layout back by inver
 | 90 |
 | 500 |
 
-ddon-extractor's JSON for the file agrees on all 172 scalar values compared.
+ddon-extractor's JSON agrees on all 172 values compared.
 
 ## References
 

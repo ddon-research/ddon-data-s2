@@ -44,6 +44,20 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cHumanEnemyPreset>::load` (0x
 
 The first five go through `nDDOIO::readData`. No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/game_common/param/hmem/preset.hmpre` (1,091 bytes): 57 records of `cHumanEnemyPreset` (32 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mId` | `mCustomSkillListId` | `mEquipListId` | `mEditType` | `mIsDisableMontageRandam` | `mIsDisableBeginBattleVoice` | `mIsOriginalCustomSkillArc` |
+| --- | --- | --- | --- | --- | --- | --- |
+| 45 | 1 | 2 | 1 | false | false | false |
+| 46 | 2 | 13 | 1 | false | false | false |
+| 47 | 4 | 14 | 1 | false | false | false |
+| 48 | 5 | 15 | 1 | false | false | false |
+| 49 | 6 | 16 | 1 | false | false | false |
+
+`mCustomSkillListId` and `mEquipListId` match the `mId` of [rHumanEnemyCustomSkill](rHumanEnemyCustomSkill.md) and [rHumanEnemyEquip](rHumanEnemyEquip.md) records (1, 2, 4, 5, 6 and 2, 13, 14, 15, 16) *(inferred from the names and the equal values)*.
+
 ## References
 
 | Direction | Class | Kind |

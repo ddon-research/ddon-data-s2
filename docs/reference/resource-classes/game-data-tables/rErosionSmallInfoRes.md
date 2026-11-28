@@ -42,6 +42,18 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cErosionSmallInfoRes>::load` 
 
 No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/EM/EM010160/obj/em/em010160/params/em010160.eroSmall_info` (28 bytes): 1 record of `cErosionSmallInfoRes` (32 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| Field | Record 0 |
+| --- | --- |
+| `mCancelTimer` | 480 |
+| `mCancelWaitTimer` | 480 |
+| `mScaleActiveRate` | 1.14 |
+| `mScaleInActiveMax` | 0.92 |
+| `mScaleInActiveMin` | 0.85 |
+
 ## References
 
 | Direction | Class | Kind |

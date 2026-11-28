@@ -39,6 +39,17 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cEmDmgTimerTbl>::load` (0x1a8
 
 No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100.dtt` (24 bytes): 2 records of `cEmDmgTimerTbl` (16 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mType` | `mTimer` |
+| --- | --- |
+| 1 | 60 |
+| 2 | 60 |
+
+ddon-extractor's JSON agrees on all 4 values compared.
+
 ## References
 
 | Direction | Class | Kind |

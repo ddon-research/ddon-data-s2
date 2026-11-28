@@ -44,6 +44,23 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cErosionRegionRes>::load` (0x
 
 No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/EM/EM015012/obj/em/em015012/params/em015012.reg_ersion` (164 bytes): 3 records of `cErosionRegionRes` (64 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| Field | Record 0 | Record 1 | Record 2 |
+| --- | --- | --- | --- |
+| `mRegionCategory` | 1 | 2 | 3 |
+| `mRegeneratePriority` | 0 | 0 | 0 |
+| `mJointNo` | 69 | 68 | 70 |
+| `mBreakShlIndex` | 0 | 0 | 0 |
+| `mGenerateShlIndex` | 0 | 0 | 0 |
+| `mJointNo2` | -1 | -1 | 71 |
+| `mBreakShlIndex2` | 0 | 0 | 0 |
+| `mGenerateShlIndex2` | 0 | 0 | 0 |
+
+The first 8 of 14 members.
+
 ## References
 
 | Direction | Class | Kind |

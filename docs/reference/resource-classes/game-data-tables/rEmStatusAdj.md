@@ -42,6 +42,18 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cEmStatusAdj>::load` (0x1a88e
 
 No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/EM/EM015000/obj/em/emStatus_rage/EM_CYCLOPS_phy.esa` (28 bytes): 1 record of `cEmStatusAdj` (32 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| Field | Record 0 |
+| --- | --- |
+| `mDamageAtkAdj` | 0.2 |
+| `mShrinkAtkAdj` | 0.2 |
+| `mBlowAtkAdj` | 0.2 |
+| `mStaminaDamageAtkAdj` | 0.5 |
+| `mOcdAtkAdj` | 0.3 |
+
 ## References
 
 | Direction | Class | Kind |

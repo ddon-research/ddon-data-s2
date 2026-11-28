@@ -40,6 +40,16 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cDmVecWeightParam>::load` (0x
 
 No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/game_common/etc/dmWeightParam.dvw` (68 bytes): 3 records of `cDmVecWeightParam` (32 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mWeight` | `mWeightAdjSpeedXZ` | `mWeightAdjSpeedY` | `mWeightAdjAccXZ` | `mWeightAdjAccY` |
+| --- | --- | --- | --- | --- |
+| 0 | 1 | 1 | 1 | 1 |
+| 40 | 1 | 1.02 | 1.1 | 1.1 |
+| 90 | 1 | 1.05 | 1.2 | 1.2 |
+
 ## References
 
 | Direction | Class | Kind |

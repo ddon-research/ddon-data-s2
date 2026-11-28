@@ -41,7 +41,7 @@ An empty table is 8 bytes (version and a zero count: `scaleBit.btb`). No `save` 
 
 ## Sample values
 
-`nativePC/rom/EM/EM010100/obj/em/em010100/params/collisionBit.btb` (68 bytes): 5 records of `cBitTable` (24 bytes each). Decoded by the reconstruction's own load (the harness's field dump, golden t663), at DWARF's offsets and widths.
+`nativePC/rom/EM/EM010100/obj/em/em010100/params/collisionBit.btb` (68 bytes): 5 records of `cBitTable` (24 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
 
 | `mBitData` | `mCommandType` |
 | --- | --- |
@@ -51,7 +51,7 @@ An empty table is 8 bytes (version and a zero count: `scaleBit.btb`). No `save` 
 | 9 | 0 |
 | 8 | 2 |
 
-ddon-extractor's JSON for the file agrees on all 10 scalar values compared.
+ddon-extractor's JSON agrees on all 10 values compared.
 
 ## References
 

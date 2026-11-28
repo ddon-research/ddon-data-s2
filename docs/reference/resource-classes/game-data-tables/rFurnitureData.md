@@ -42,6 +42,20 @@ The [rTbl2 layout](../../formats/rtbl2.md), read by the class's own `rFurnitureD
 
 The default `rTbl2<cFurnitureData>::loadCore` (0x1a91550) is also in the ELF. No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/MyRoom/scr/st0211/etc/st0211.fnd` (3,200 bytes): 114 records of `cFurnitureData` (48 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mOmId` |
+| --- |
+| 502930 |
+| 502931 |
+| 502932 |
+| 502933 |
+| 502934 |
+
+The 2 members the dump does not print (`mPos`, `mAngle`) are left out. ddon-extractor's JSON disagrees on all 114 `mOmId` values, and the reconstruction's load decides: the extractor reads each record one `u32` early, so its `OmId` is 0 and its `Pos.X` is 7.04755e-40, the `f32` whose bits are 502930, this load's `mOmId`. Its `Pos` and `Angle` are shifted the same way and are not shown.
+
 ## References
 
 | Direction | Class | Kind |

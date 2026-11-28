@@ -39,6 +39,17 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cEmWorkRateTable>::load` (0x1
 
 No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/EM/EM010211/obj/em/em010211/params/em010211.ewk` (24 bytes): 2 records of `cEmWorkRateTable` (16 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mWorkRate` | `mWorkRateStatus` |
+| --- | --- |
+| 0.97 | 2 |
+| 1.05 | 2 |
+
+ddon-extractor's JSON agrees on all 4 values compared.
+
 ## References
 
 | Direction | Class | Kind |

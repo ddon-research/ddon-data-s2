@@ -41,6 +41,18 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cHumanEnemyParam>::load` (0x1
 
 `cJobInfo`'s `mExp_pri`, `mDownPower_pri`, `mShakePower_pri`, `mGuts_pri` and `mJobPoint_pri` are not read: [rJobBaseParam](rJobBaseParam.md) reads the whole `cJobInfo`. No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/EM/EM011000/obj/hmem/em011000/params/em011000.hmeparam` (1,296 bytes): 14 records of `cHumanEnemyParam` (144 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mMaxHp` | `mGuardDef` | `mWepAtk` | `mWepMAtk` | `mGuardCounterCnt` | `mReturnTerritoryContTime` | `mBeardownEffective` |
+| --- | --- | --- | --- | --- | --- | --- |
+| 330 | 5000 | 120 | 120 | 0 | 5400 | 0 |
+| 495 | 5000 | 168 | 168 | 0 | 5400 | 0 |
+| 660 | 5000 | 231 | 231 | 0 | 5400 | 0 |
+| 990 | 5000 | 372 | 372 | 0 | 5400 | 0 |
+| 1320 | 5000 | 533 | 533 | 0 | 5400 | 0 |
+
 ## References
 
 | Direction | Class | Kind |

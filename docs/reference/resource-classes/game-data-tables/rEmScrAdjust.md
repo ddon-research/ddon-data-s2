@@ -41,6 +41,18 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cEmScrAdjust>::load` (0x1a884
 
 No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/em_common/obj/em/emParams/em.em_scr_adj` (120 bytes): 7 records of `cEmScrAdjust` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mRadius` | `mHeight` | `mFallLimit` | `mNormalCheckRange` |
+| --- | --- | --- | --- |
+| 30 | 50 | 50 | -1 |
+| 150 | 200 | 130 | 60 |
+| 300 | 0 | 150 | 60 |
+| 400 | 500 | 200 | 60 |
+| 90 | 100 | 50 | -1 |
+
 ## References
 
 | Direction | Class | Kind |

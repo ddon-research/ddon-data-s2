@@ -34,6 +34,12 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cMagicCommandWord>::load` (0x
 
 No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/job06/obj/pl/pl000000/param/chantcommand/magicword.mcw` (1,928 bytes): 15 records of `cMagicCommandWord` (136 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+
+Every member (1) is a type the dump does not print, and no extractor JSON names them: no value to show.
+
 ## References
 
 | Direction | Class | Kind |

@@ -39,6 +39,18 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cErosionRegionScaleChange>::l
 
 [rErosionRegion](rErosionRegion.md) has a `mScaleChangeType`; what it selects here is not traced. No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/em_common/obj/em/emParams/emErosionScaleChange.scl_change` (56 bytes): 3 records of `cErosionRegionScaleChange` (48 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mChangeFrame` |
+| --- |
+| 0 |
+| 10 |
+| 10 |
+
+1 member the dump does not print and the extractor does not name is left out.
+
 ## References
 
 | Direction | Class | Kind |

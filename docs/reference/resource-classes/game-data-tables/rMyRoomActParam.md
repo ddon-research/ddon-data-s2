@@ -49,6 +49,23 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cMyRoomActParam>::load` (0x1a
 
 All but the last two go through `nDDOIO::readData`. No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/MyRoom/etc/npc/myRoomAct.mra` (1,108 bytes): 20 records of `cMyRoomActParam` (80 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
+| --- | --- | --- | --- | --- | --- |
+| `mPos` † | {X: 1612.82, Y: -71.2054, Z: -1067.05} | {X: 1208.81, Y: -71.2054, Z: -619.87} | {X: 961.484, Y: -71.2054, Z: -446.921} | {X: 411.92, Y: -29.89, Z: -36.0035} | {X: 388.014, Y: -29.89, Z: -249.393} |
+| `mAngleY` | 180 | -64.427505 | 103.56658 | 180 | 0 |
+| `mWaypoint` | 10 | 9 | 8 | 5 | 0 |
+| `mNpcMotNo` | 13 | 2 | 2 | 2 | 2 |
+| `mStartIdx` | 1 | 1 | 1 | 1 | 1 |
+| `mNeedOM` | 0 | 0 | 0 | 0 | 0 |
+| `mMessage` | -1 | -1 | -1 | -1 | -1 |
+| `mCondition` | 0 | 0 | 0 | 0 | 0 |
+
+The first 8 of 18 members. † ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 340 values compared.
+
 ## References
 
 | Direction | Class | Kind |

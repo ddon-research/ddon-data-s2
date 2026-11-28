@@ -41,6 +41,17 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cEnemyLocalShelTable>::load` 
 
 No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/EM/EM011150/obj/em/em011150/params/em011150.esh` (21 bytes): 1 record of `cEnemyLocalShelTable` (24 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| Field | Record 0 |
+| --- | --- |
+| `mIdx` | 1 |
+| `mShellNo` | 22 |
+| `mSyncFlagMax32` | 0 |
+| `mDieIsNoCall` | true |
+
 ## References
 
 | Direction | Class | Kind |

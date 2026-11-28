@@ -40,6 +40,20 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cFatAdjust>::load` (0x1a8fe90
 
 No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/character_edit_common/obj/pl/pl000000/edit/preset/body/custom.fat_adjust` (316 bytes): 11 records of `cFatAdjust` (48 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mThreshold` |
+| --- |
+| 0.5 |
+| 0 |
+| 0 |
+| 0.5 |
+| 0.5 |
+
+2 members the dump does not print and the extractor does not name are left out.
+
 ## References
 
 | Direction | Class | Kind |

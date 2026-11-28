@@ -40,6 +40,20 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cFurnitureItem>::load` (0x1a9
 
 No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/MyRoom/param/furniture_item.fni` (1,088 bytes): 90 records of `cFurnitureItem` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mItemId` | `mLayoutId` | `mOmId` |
+| --- | --- | --- |
+| 11760 | 1 | 502930 |
+| 13225 | 2 | 502931 |
+| 13226 | 3 | 502932 |
+| 13227 | 4 | 502933 |
+| 13228 | 5 | 502934 |
+
+ddon-extractor's JSON agrees on all 270 values compared. `mOmId` holds the same ids as [rFurnitureData](rFurnitureData.md)'s `mOmId` in `st0211.fnd` *(inferred from the equal values)*.
+
 ## References
 
 | Direction | Class | Kind |

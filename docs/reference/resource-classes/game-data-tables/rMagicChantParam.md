@@ -46,6 +46,23 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cMagicChantParam>::load` (0x1
 
 No `save` of its own; the reconstruction's derived save writes the same fields back in this order (the written route). The chant command words a spell may use are in [rMagicCommandWord](rMagicCommandWord.md) *(inferred from `mIsUseChantCommand` and the file names)*.
 
+## Sample values
+
+`nativePC/rom/EM/EM011003/obj/hmem/magic_chant/job04.chant` (5,188 bytes): 14 records of `cMagicChantParam` (416 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
+| --- | --- | --- | --- | --- | --- |
+| `mChantMot` | 100 | 112 | 112 | 100 | 100 |
+| `mChantTime_Gi` | 120 | 90 | 90 | 90 | 90 |
+| `mEndType` | 1 | 3 | 3 | 1 | 1 |
+| `mIsChant2` | false | false | false | false | false |
+| `mChant2Mot` | 0 | 0 | 0 | 0 | 0 |
+| `mChant2Time_Gi` | 0 | 0 | 0 | 0 | 0 |
+| `mIsSetCustomChantTime` | false | false | false | false | false |
+| `mCustomChantTime_Gi` † | [0, 0, 0, 0, …] (10) | [0, 0, 0, 0, …] (10) | [0, 0, 0, 0, …] (10) | [0, 0, 0, 0, …] (10) | [0, 0, 0, 0, …] (10) |
+
+The first 8 of 46 members. † ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 574 values compared.
+
 ## References
 
 | Direction | Class | Kind |

@@ -46,6 +46,20 @@ So the `u32` at 0x4 is `mOverallConditionsType`, not a count. Then the rTbl2 cou
 
 No `save` of its own; the reconstruction's derived save inverts `loadCore` and `loadData`.
 
+## Sample values
+
+`nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100_at00.era` (211 bytes): 1 record of `cEnemyReactRes` (32 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| Field | Record 0 |
+| --- | --- |
+| `mCountStart` | 2 |
+| `mCountEnd` | 0 |
+| `mPercent` | 0 |
+| `mParam0` | 0 |
+| `mParam1` | 0 |
+
+ddon-extractor's JSON names none of the printed members: not compared.
+
 ## References
 
 | Direction | Class | Kind |

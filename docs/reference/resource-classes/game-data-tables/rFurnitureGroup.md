@@ -41,6 +41,20 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cFurnitureGroup>::load` (0x1a
 
 No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/MyRoom/param/furniture_group.fng` (125 bytes): 9 records of `cFurnitureGroup` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mID` | `mCameraNo` | `mGmdIdx` | `mSortNo` |
+| --- | --- | --- | --- |
+| 1 | 120 | 0 | 10 |
+| 2 | 121 | 1 | 20 |
+| 3 | 122 | 2 | 30 |
+| 4 | 123 | 3 | 40 |
+| 7 | 124 | 4 | 50 |
+
+ddon-extractor's JSON agrees on all 36 values compared.
+
 ## References
 
 | Direction | Class | Kind |

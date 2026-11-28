@@ -40,6 +40,18 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cEmWarpParam>::load` (0x1a893
 
 No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/EM/EM020403/obj/em/em020403/params/em020403.ewp` (25 bytes): 1 record of `cEmWarpParam` (32 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| Field | Record 0 |
+| --- | --- |
+| `mWarpDist` † | [3000, 100, 0] |
+| `mGroundCheckDist` | 0 |
+| `mIsGroundCheckExtend` | false |
+
+† ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 2 values compared.
+
 ## References
 
 | Direction | Class | Kind |

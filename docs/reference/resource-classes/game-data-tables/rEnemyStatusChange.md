@@ -46,6 +46,23 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cEnemyStatusChange>::load` (0
 
 No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100.est` (298 bytes): 5 records of `cEnemyStatusChange` (72 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
+| --- | --- | --- | --- | --- | --- |
+| `mGroupNo` | 0 | 0 | 1 | 1 | 1 |
+| `mGroupSubNo` | 0 | 0 | 0 | 0 | 0 |
+| `mNextGroupSubNo` | 0 | 0 | 0 | 0 | 0 |
+| `mNextGroupSubOneGo` | false | false | false | false | false |
+| `mType` | 11 | 13 | 18 | 18 | 18 |
+| `mTypeReverse` | false | false | false | false | false |
+| `mRepeatSetting` | 2 | 2 | 1 | 1 | 1 |
+| `mChangeStatus` | 10 | 3 | 8 | 8 | 8 |
+
+The first 8 of 13 members. ddon-extractor's JSON agrees on all 55 values compared.
+
 ## References
 
 | Direction | Class | Kind |

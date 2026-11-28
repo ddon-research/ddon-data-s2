@@ -42,6 +42,20 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cEvaluationTable>::load` (0x1
 
 No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/em_common/obj/em/emParams/evaluation.evl` (148 bytes): 7 records of `cEvaluationTable` (32 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mEvalutionCategory` | `mEvalutionCategoryMax` | `mEvalutionCategoryDecPer` | `mEvalutionCategoryHosei` | `mEvalutionCategoryEizokuHosei` |
+| --- | --- | --- | --- | --- |
+| 1 | 50 | 0.15 | 50 | 25 |
+| 12 | 100 | 0.15 | 100 | 50 |
+| 4 | 50 | 0 | 1 | 1 |
+| 6 | 150 | 0 | 1 | 1 |
+| 13 | 100 | 0 | 0.9 | 0.9 |
+
+ddon-extractor's JSON agrees on all 35 values compared.
+
 ## References
 
 | Direction | Class | Kind |

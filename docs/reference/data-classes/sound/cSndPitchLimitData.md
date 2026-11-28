@@ -14,10 +14,10 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mVoiceType` | `u32` |  |  |
-| 0xc | `mSex` | `u32` |  |  |
-| 0x10 | `mLimitUpper` | `s32` |  |  |
-| 0x14 | `mLimitDowner` | `s32` |  |  |
+| 0x8 | `mVoiceType` | `u32` |  | The voice type, 1 to 12, as the character editor numbers them. *(inferred: the name)* |
+| 0xc | `mSex` | `u32` |  | The sex, 0 or 1. *(inferred: the name)* |
+| 0x10 | `mLimitUpper` | `s32` |  | The highest pitch the editor allows, 120 in every record. *(inferred: the name)* |
+| 0x14 | `mLimitDowner` | `s32` |  | The lowest, -120 in every record. *(inferred: the name)* |
 
 ## Enums
 

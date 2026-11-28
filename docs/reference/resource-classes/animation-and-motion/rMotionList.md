@@ -42,6 +42,8 @@ A set of animations (motions) for a character, enemy, object or cut scene: per m
 
 ## Data model
 
+A motion list is a character's, an enemy's or an object's set of animations, one file per body or cut scene. The file is one block that the load relocates in place: a header with a numbered slot per motion, then per motion an `nMotion::MOTION_INFO` with its length, loop frame and root pose, its curves (one `nMotion::MOTION_PARAM` per animated joint channel, a position, rotation or scale of one joint), its sequence pages (flags over frame ranges that time actions during the motion) and its key frame tracks. A motion can share its curves, pages or key frames with another (the `duplicate` bits), and an empty slot keeps the numbers of the motions after it. [Character animation](../../../explanation/resources/character-animation.md) explains how the motion files and the joint and IK files around them work together.
+
 <!-- data-model:generated begin -->
 The classes `rMotionList` holds its data in, from the DWARF layout records: 7 types with 60 fields, 1 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -55,13 +57,13 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rMotionList::MyDTI` |  | `MtDTI` | 0 |
+| `rMotionList::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rMotionList`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mpHdr` | `rMotionList::MOTION_LIST_HDR*` |  |  |
+| 0x70 | `mpHdr` | `rMotionList::MOTION_LIST_HDR*` |  | The whole file as one block, read and relocated in place by `load`: the header, then the motions it points at. |
 
 ### Nested types
 
@@ -71,10 +73,10 @@ A struct of 16 bytes (0x10); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `magic` | `u32` |  |  |
-| 0x4 | `version` | `u16` |  |  |
-| 0x6 | `motion_num` | `u16` |  |  |
-| 0x8 | `pmotion` | `nMotion::MOTION_INFO* [1]` |  |  |
+| 0x0 | `magic` | `u32` |  | The file's magic, 0x544d4c (`LMT\0`); `load` fails on any other. |
+| 0x4 | `version` | `u16` |  | The format version, which must equal `DATA_VERSION`. |
+| 0x6 | `motion_num` | `u16` |  | The number of motion slots in `pmotion`; a slot may be empty. |
+| 0x8 | `pmotion` | `nMotion::MOTION_INFO* [1]` |  | One file offset per motion slot, which `load` turns into a pointer to its `nMotion::MOTION_INFO`; a null offset is an empty slot, so motion numbers keep their place. |
 
 #### `rMotionList::MyDTI`
 

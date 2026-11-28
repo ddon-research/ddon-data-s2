@@ -62,6 +62,8 @@ The first 8 of 12 members.
 
 ## Data model
 
+A scheduler is a timeline. Its file is one block that the load relocates in place: a header with the length in frames, then tracks, each a key-frame curve of one typed value (an integer, a float, a vector, a matrix, a string, a resource and more) that drives a property of a unit, a system or an object over time. Root and object tracks group the others, so a timeline nests as unit, then its properties, then their keys; the strings and resource paths sit in one `meta_data` area. Resource tracks make the load create what the timeline plays: over the 2,476 files it creates 7,633 textures, 5,868 effect animations, 5,329 models, 922 effect lists, 454 motion lists, 331 sound stream requests and more, and 37 files create a camera list ([rCameraList](rCameraList.md)). Events play schedulers as their cut scenes ([Events, cutscenes and the scenario](../../../explanation/features/events.md)); stages use them for their sky, light and animated scenery ([Weather and time](../../../explanation/features/weather.md)).
+
 <!-- data-model:generated begin -->
 The classes `rScheduler` holds its data in, from the DWARF layout records: 4 types with 28 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -75,15 +77,15 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rScheduler::KEY` |  |  | 2 |
-| `rScheduler::MyDTI` |  | `MtDTI` | 0 |
-| `rScheduler::TRACK` |  |  | 16 |
+| `rScheduler::KEY` | One key frame of a track: its frame and how the value is reached from the key before (held, offset, triggered, linear or Hermite). |  | 2 |
+| `rScheduler::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
+| `rScheduler::TRACK` | One track of the timeline: a unit, system, object or a typed property of one, with its key frames and their values. |  | 16 |
 
 ### Fields of `rScheduler`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mpHeader` | `rScheduler::HEADER*` |  |  |
+| 0x70 | `mpHeader` | `rScheduler::HEADER*` |  | The whole file as one block, read and relocated in place by `load`: the header, its tracks, the key arrays and the strings. |
 
 ### Nested types
 
@@ -93,16 +95,16 @@ A struct of 80 bytes (0x50); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `magic` | `u32` |  |  |
-| 0x4 | `version` | `u16` |  |  |
-| 0x6 | `track_num` | `u16` |  |  |
-| 0x8 | `crc` | `u32` |  |  |
-| 0xc | `frame_max` | `u32` |  |  |
-| 0xc | `floor_frame` | `u32` |  |  |
-| 0xc | `reserved` | `u32` |  |  |
-| 0x10 | `base_track` | `u32` |  |  |
-| 0x18 | `meta_data` | `u8*` |  |  |
-| 0x20 | `track` | `rScheduler::TRACK[1]` | 48 |  |
+| 0x0 | `magic` | `u32` |  | The file's magic, 0x4c4453 (`SDL\0`); `load` fails on any other. |
+| 0x4 | `version` | `u16` |  | The format version, which must equal `DATA_VERSION`. |
+| 0x6 | `track_num` | `u16` |  | The number of `TRACK` records that follow the header. |
+| 0x8 | `crc` | `u32` |  | A checksum of the timeline's content, not checked by `load`. *(inferred: the name)* |
+| 0xc | `frame_max` | `u32` |  | The timeline's length in frames, the low 24 bits of the word. *(inferred: the name)* |
+| 0xc | `floor_frame` | `u32` |  | One bit: whether the playing frame is rounded down to whole frames. *(inferred: the name)* |
+| 0xc | `reserved` | `u32` |  | The word's last 7 bits, unused. |
+| 0x10 | `base_track` | `u32` |  | The index of the track the others hang under. *(inferred: the name)* |
+| 0x18 | `meta_data` | `u8*` |  | An offset into the block that `load` turns into a pointer: the track and property names, the string values and the resource references (a DTI id and a path each). |
+| 0x20 | `track` | `rScheduler::TRACK[1]` | 48 | The first of the `track_num` `TRACK` records, which follow one another. |
 
 #### `rScheduler::KEY`
 
@@ -110,8 +112,8 @@ A struct of 4 bytes (0x4); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `frame` | `u32` |  |  |
-| 0x0 | `mode` | `u32` |  |  |
+| 0x0 | `frame` | `u32` |  | The key's frame on the timeline, the low 24 bits of the key word. *(inferred: the name)* |
+| 0x0 | `mode` | `u32` |  | The key's interpolation, the word's top 8 bits, a `rScheduler::KEY::MODE` (constant, offset, trigger, linear, float offset, Hermite). |
 
 #### `rScheduler::MyDTI`
 
@@ -125,22 +127,22 @@ A struct of 48 bytes (0x30); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `track_type` | `u32` |  |  |
-| 0x0 | `prop_type` | `u32` |  |  |
-| 0x0 | `key_num` | `u32` |  |  |
-| 0x4 | `(anonymous)` | `rScheduler::TRACK::anonymous_type` |  |  |
-| 0x4 | `parent_index` | `u32` |  |  |
-| 0x4 | `move_line` | `s32` |  |  |
-| 0x8 | `(anonymous)` | `rScheduler::TRACK::anonymous_type` |  |  |
-| 0x8 | `prop_name` | `MT_CTSTR` |  |  |
-| 0x8 | `track_name` | `MT_CTSTR` |  |  |
-| 0x10 | `(anonymous)` | `rScheduler::TRACK::anonymous_type` |  |  |
-| 0x10 | `prop_index` | `u32` |  |  |
-| 0x10 | `dti_id` | `u32` |  |  |
-| 0x10 | `pdti` | `const MtDTI*` |  |  |
-| 0x18 | `unit_group` | `u64` |  |  |
-| 0x20 | `key_frame` | `rScheduler::KEY*` |  |  |
-| 0x28 | `key_value` | `u8*` |  |  |
+| 0x0 | `track_type` | `u32` |  | The track's kind, a `rScheduler::TRACK::TYPE` in the word's low 8 bits; `load` treats root and object tracks, unit and system tracks and value tracks differently. |
+| 0x0 | `prop_type` | `u32` |  | The type of the property a value track drives, 8 bits. *(inferred: the name)* |
+| 0x0 | `key_num` | `u32` |  | The number of key frames of the track, 16 bits; for a resource track the number of resources `load` creates. |
+| 0x4 | `(anonymous)` | `rScheduler::TRACK::anonymous_type` |  | A union: the fields after it at the same offset are alternative readings of the same bytes, chosen by the track's kind. |
+| 0x4 | `parent_index` | `u32` |  | The index of the track this one belongs to, so that property tracks hang under their unit's track. *(inferred: the name)* |
+| 0x4 | `move_line` | `s32` |  | The movement line the unit follows, in the other reading of the word. *(inferred: the name)* |
+| 0x8 | `(anonymous)` | `rScheduler::TRACK::anonymous_type` |  | A union: the fields after it at the same offset are alternative readings of the same bytes, chosen by the track's kind. |
+| 0x8 | `prop_name` | `MT_CTSTR` |  | The name of the property a value track drives, in `meta_data`. |
+| 0x8 | `track_name` | `MT_CTSTR` |  | The name of a root, object, unit or system track, in `meta_data`. |
+| 0x10 | `(anonymous)` | `rScheduler::TRACK::anonymous_type` |  | A union: the fields after it at the same offset are alternative readings of the same bytes, chosen by the track's kind. |
+| 0x10 | `prop_index` | `u32` |  | The index of the driven property in its object's property list. *(inferred: the name)* |
+| 0x10 | `dti_id` | `u32` |  | The class id of a unit or system track's object, which `load` turns into `pdti` with `MtDTI::from`. |
+| 0x10 | `pdti` | `const MtDTI*` |  | The class record found from `dti_id`. |
+| 0x18 | `unit_group` | `u64` |  | The unit group the track's unit is looked up in. *(inferred: the name)* |
+| 0x20 | `key_frame` | `rScheduler::KEY*` |  | The track's `key_num` `KEY` records, relocated into the block by `load`. |
+| 0x28 | `key_value` | `u8*` |  | The track's values, one per key, of the track's type; relocated by `load`, and for a resource track each turned into a created resource, for a string track into a pointer into `meta_data`. |
 
 ### Enums
 

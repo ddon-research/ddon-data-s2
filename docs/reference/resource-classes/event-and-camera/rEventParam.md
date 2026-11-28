@@ -53,6 +53,8 @@ The first 8 of 13 members. 1 member the dump does not print and the extractor do
 
 ## Data model
 
+`event_list.evp` is the game's register of cut scenes: one `cEventParam` record per event, 235 in all, which the event manager looks up by stage and event number. A record says what kind of event it is (a cut-in, a pre-rendered movie or a scripted event run by a state machine, the last 188 of them), which stage it belongs to, which [rScheduler](rScheduler.md) timeline plays it, and how it treats the world around it: the lights, the fades in and out, the sound sub-mixer while it plays and after, and whether the party waits for every member. Each record ends with a list of `cEventParam::cOmList` entries, the stage objects the event hides, updates or loads for the cut scene, each named by its object id and its place in the stage's layout. The stage numbers resolve through the stage list: the Audience Chamber (stage 201) holds 48 events, Lestania (100) 25. [Events, cutscenes and the scenario](../../../explanation/features/events.md) follows an event from its request to its end.
+
 <!-- data-model:generated begin -->
 The classes `rEventParam` holds its data in, from the DWARF layout records: 3 types with 19 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -66,9 +68,9 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cEventParam`](../../data-classes/event-and-camera/cEventParam.md) |  | `MtObject` | 14 |
-| [`cEventParam::cOmList`](../../data-classes/event-and-camera/cEventParam.cOmList.md) |  | `MtObject` | 5 |
-| `rEventParam::MyDTI` |  | `MtDTI` | 0 |
+| [`cEventParam`](../../data-classes/event-and-camera/cEventParam.md) | One cut-scene event: its kind (cut-in, movie or script), its stage and number, its scheduler file, its light, fade and sound settings and the stage objects it controls; 235 events over 62 stages. | `MtObject` | 14 |
+| [`cEventParam::cOmList`](../../data-classes/event-and-camera/cEventParam.cOmList.md) | One stage object an event controls: its object id, what the event does with it (hide, leave unset, update or load) and where its layout puts it. | `MtObject` | 5 |
+| `rEventParam::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rEventParam`
 

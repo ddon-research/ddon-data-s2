@@ -14,8 +14,8 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mNum` | `u32` |  |  |
-| 0x10 | `mpJointTable` | `u8*` |  |  |
+| 0x8 | `mNum` | `u32` |  | The number of joints in the list, 0 to 196; `loadData` allocates that many bytes. |
+| 0x10 | `mpJointTable` | `u8*` |  | The list's joint numbers, one byte each. |
 
 ## Where the code reads it
 

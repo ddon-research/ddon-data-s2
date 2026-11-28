@@ -41,6 +41,8 @@ One sub-mixer state: whether it is active, its priority, equalizer and reverb pr
 
 ## Data model
 
+A sub-mixer is one state of the game's mix: while it is active, at its priority, its faders set the volume, equalizer and effect of the sends they name, each moving there over a transition time, holding and releasing. It also names the equalizer and reverb presets it uses. The 28 files are states such as the initial mix, the player's and the cut scenes' (`mix000_ini`, `mix307_pl`, `mix407_demo`). The members after the faders are the mixer's working state, not read from the file.
+
 <!-- data-model:generated begin -->
 The classes `rSoundSubMixer` holds its data in, from the DWARF layout records: 3 types with 11 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -54,50 +56,50 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rSoundSubMixer::Fader` |  | `MtObject` | 11 |
-| `rSoundSubMixer::Fader::MyDTI` |  | `MtDTI` | 0 |
-| `rSoundSubMixer::MyDTI` |  | `MtDTI` | 0 |
+| `rSoundSubMixer::Fader` | One fader of the mix: the send it sets, to which volume, equalizer and effect, and over which transition, sustain and release times. | `MtObject` | 11 |
+| `rSoundSubMixer::Fader::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
+| `rSoundSubMixer::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rSoundSubMixer`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mFaders` | `MtTypedArray<rSoundSubMixer::Fader>` | 32 |  |
-| 0x90 | `mOutputFaders` | `MtTypedArray<rSoundSubMixer::Fader>` | 32 |  |
-| 0xb0 | `mEQPreset` | `s32[9]` |  |  |
-| 0xd4 | `mReverbPreset` | `s32[4]` |  |  |
-| 0xe4 | `mActive` | `bool` |  |  |
-| 0xe5 | `mPriority` | `s8` |  |  |
-| 0xe6 | `mIDToIndexTblNum` | `u16` |  |  |
-| 0xe8 | `mpIDToIndexTbl` | `s16*` |  |  |
-| 0xf0 | `mCurveStyle` | `u32` |  |  |
-| 0xf8 | `mpSimpleCurve` | `rSoundSimpleCurve* [4]` |  |  |
-| 0x118 | `mSendNumAll` | `u32` |  |  |
-| 0x120 | `mpSendBuff` | `u8*` |  |  |
-| 0x128 | `mpCalcBuff` | `u8*` |  |  |
-| 0x130 | `mpCalc` | `bool*` |  |  |
-| 0x138 | `mpSendNum` | `u16*` |  |  |
-| 0x140 | `mpaSendIndex` | `s16* *` |  |  |
-| 0x148 | `mpaBypass` | `bool* *` |  |  |
-| 0x150 | `mpaVol` | `f32* *` |  |  |
-| 0x158 | `mpaEqNo` | `s8* *` |  |  |
-| 0x160 | `mpaEffectNo` | `s8* *` |  |  |
-| 0x168 | `mpaAbs` | `bool* *` |  |  |
-| 0x170 | `mpaTransitionFlag` | `bool* *` |  |  |
-| 0x178 | `mpaTransitionMode` | `u8* *` |  |  |
-| 0x180 | `mpaTransitionStatus` | `u8* *` |  |  |
-| 0x188 | `mpaCurve` | `s16* *` |  |  |
-| 0x190 | `mpaTransitionTime` | `u16* *` |  |  |
-| 0x198 | `mpaSustainTime` | `u16* *` |  |  |
-| 0x1a0 | `mpaReleaseTime` | `u16* *` |  |  |
-| 0x1a8 | `mpaStartVol` | `f32* *` |  |  |
-| 0x1b0 | `mpaTargetVol` | `f32* *` |  |  |
-| 0x1b8 | `mpaEndVol` | `f32* *` |  |  |
-| 0x1c0 | `mpaOrgEqNo` | `s8* *` |  |  |
-| 0x1c8 | `mpaOrgEffectNo` | `s8* *` |  |  |
-| 0x1d0 | `mpaOrgAbs` | `bool* *` |  |  |
-| 0x1d8 | `mpaOrgCurve` | `s16* *` |  |  |
-| 0x1e0 | `mpaElapsedTime` | `u16* *` |  |  |
+| 0x70 | `mFaders` | `MtTypedArray<rSoundSubMixer::Fader>` | 32 | The faders read from the file. |
+| 0x90 | `mOutputFaders` | `MtTypedArray<rSoundSubMixer::Fader>` | 32 | The faders as the mixer outputs them. *(inferred: the name)* |
+| 0xb0 | `mEQPreset` | `s32[9]` |  | Nine equalizer preset numbers ([rSoundEQ](rSoundEQ.md)), read as one block. *(inferred: the name)* |
+| 0xd4 | `mReverbPreset` | `s32[4]` |  | Four reverb preset numbers ([rSoundReverb](rSoundReverb.md)). *(inferred: the name)* |
+| 0xe4 | `mActive` | `bool` |  | Whether the sub-mixer is in effect. |
+| 0xe5 | `mPriority` | `s8` |  | The sub-mixer's priority against the others that are active. *(inferred: the name)* |
+| 0xe6 | `mIDToIndexTblNum` | `u16` |  | The size of the fader lookup. |
+| 0xe8 | `mpIDToIndexTbl` | `s16*` |  | The lookup from a fader id to its index, built by `createFaderIDToIndexTbl`. |
+| 0xf0 | `mCurveStyle` | `u32` |  | How the transition curves are shaped. *(inferred: the name)* |
+| 0xf8 | `mpSimpleCurve` | `rSoundSimpleCurve* [4]` |  | Up to four [rSoundSimpleCurve](rSoundSimpleCurve.md) curves for the transitions. *(inferred: the name)* |
+| 0x118 | `mSendNumAll` | `u32` |  | The number of sends over all faders, the size of the work buffers below. *(inferred: the name)* |
+| 0x120 | `mpSendBuff` | `u8*` |  | The work buffer of the sends, not from the file. *(inferred: the name)* |
+| 0x128 | `mpCalcBuff` | `u8*` |  | The work buffer of the calculation. *(inferred: the name)* |
+| 0x130 | `mpCalc` | `bool*` |  | Per send, whether it is being calculated. *(inferred: the name)* |
+| 0x138 | `mpSendNum` | `u16*` |  | Per fader, its number of sends. *(inferred: the name)* |
+| 0x140 | `mpaSendIndex` | `s16* *` |  | Per fader, its sends' indices. *(inferred: the name)* |
+| 0x148 | `mpaBypass` | `bool* *` |  | Per send, whether it is bypassed. *(inferred: the name)* |
+| 0x150 | `mpaVol` | `f32* *` |  | Per send, its volume. *(inferred: the name)* |
+| 0x158 | `mpaEqNo` | `s8* *` |  | Per send, its equalizer. *(inferred: the name)* |
+| 0x160 | `mpaEffectNo` | `s8* *` |  | Per send, its effect. *(inferred: the name)* |
+| 0x168 | `mpaAbs` | `bool* *` |  | Per send, whether its volume is absolute. *(inferred: the name)* |
+| 0x170 | `mpaTransitionFlag` | `bool* *` |  | Per send, whether it is in a transition. *(inferred: the name)* |
+| 0x178 | `mpaTransitionMode` | `u8* *` |  | Per send, the transition's mode. *(inferred: the name)* |
+| 0x180 | `mpaTransitionStatus` | `u8* *` |  | Per send, the transition's state. *(inferred: the name)* |
+| 0x188 | `mpaCurve` | `s16* *` |  | Per send, its curve. *(inferred: the name)* |
+| 0x190 | `mpaTransitionTime` | `u16* *` |  | Per send, its transition time. *(inferred: the name)* |
+| 0x198 | `mpaSustainTime` | `u16* *` |  | Per send, its sustain time. *(inferred: the name)* |
+| 0x1a0 | `mpaReleaseTime` | `u16* *` |  | Per send, its release time. *(inferred: the name)* |
+| 0x1a8 | `mpaStartVol` | `f32* *` |  | Per send, the volume the transition starts from. *(inferred: the name)* |
+| 0x1b0 | `mpaTargetVol` | `f32* *` |  | Per send, the volume it goes to. *(inferred: the name)* |
+| 0x1b8 | `mpaEndVol` | `f32* *` |  | Per send, the volume after the release. *(inferred: the name)* |
+| 0x1c0 | `mpaOrgEqNo` | `s8* *` |  | Per send, the equalizer before the mixer. *(inferred: the name)* |
+| 0x1c8 | `mpaOrgEffectNo` | `s8* *` |  | Per send, the effect before the mixer. *(inferred: the name)* |
+| 0x1d0 | `mpaOrgAbs` | `bool* *` |  | Per send, the absolute flag before the mixer. *(inferred: the name)* |
+| 0x1d8 | `mpaOrgCurve` | `s16* *` |  | Per send, the curve before the mixer. *(inferred: the name)* |
+| 0x1e0 | `mpaElapsedTime` | `u16* *` |  | Per send, the time elapsed in its transition. *(inferred: the name)* |
 
 ### Nested types
 
@@ -107,17 +109,17 @@ A class of 32 bytes (0x20); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mVol` | `f32` |  |  |
-| 0xc | `mSendID` | `s16` |  |  |
-| 0xe | `mTransitionTime` | `u16` |  |  |
-| 0x10 | `mCurve` | `s16` |  |  |
-| 0x12 | `mSustainTime` | `u16` |  |  |
-| 0x14 | `mReleaseTime` | `u16` |  |  |
-| 0x16 | `mFaderID` | `u8` |  |  |
-| 0x17 | `mEqNo` | `s8` |  |  |
-| 0x18 | `mEffectNo` | `s8` |  |  |
-| 0x19 | `mAbs` | `bool` |  |  |
-| 0x1a | `mSetFlag` | `bool` |  |  |
+| 0x8 | `mVol` | `f32` |  | The volume the fader sets. |
+| 0xc | `mSendID` | `s16` |  | The send (a sound category or bus) the fader sets. *(inferred: the name)* |
+| 0xe | `mTransitionTime` | `u16` |  | The time to reach the volume. |
+| 0x10 | `mCurve` | `s16` |  | The curve of the transition. |
+| 0x12 | `mSustainTime` | `u16` |  | The time the volume holds. |
+| 0x14 | `mReleaseTime` | `u16` |  | The time to return. |
+| 0x16 | `mFaderID` | `u8` |  | The fader's id, which the lookup keys. |
+| 0x17 | `mEqNo` | `s8` |  | The equalizer preset the fader sets. |
+| 0x18 | `mEffectNo` | `s8` |  | The effect the fader sets. |
+| 0x19 | `mAbs` | `bool` |  | Whether the volume is absolute rather than relative. *(inferred: the name)* |
+| 0x1a | `mSetFlag` | `bool` |  | Whether the fader has been set, not from the file. *(inferred: the name)* |
 
 #### `rSoundSubMixer::Fader::MyDTI`
 

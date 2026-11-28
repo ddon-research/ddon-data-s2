@@ -36,6 +36,8 @@ The table a game object plays its sound effects through: request elements that p
 
 ## Data model
 
+A sound request table is how a game object plays its sound effects: each `Element` is a request number the game asks for, the bank and program it plays, and how it is heard, with its category, volume, pan, pitch, priority and limits, the distance curves for volume and effect send, a directional curve, the equalizer and effect it goes through, and a speaker set. The load fixes up the file in place, creates every bank the requests name and builds the lookup from request number to element. [Sound](../../../explanation/resources/sound.md) follows a request from the game to the wave. 5,811 files.
+
 <!-- data-model:generated begin -->
 The classes `rSoundRequest` holds its data in, from the DWARF layout records: 2 types with 49 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -49,27 +51,27 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rSoundRequest::Element` |  |  | 49 |
-| `rSoundRequest::MyDTI` |  | `MtDTI` | 0 |
+| `rSoundRequest::Element` | One sound request: the number the game asks for, the bank program it plays, and its volume, pan, pitch, priority, limits, curves, sends and speaker set. |  | 49 |
+| `rSoundRequest::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rSoundRequest`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mpRawData` | `u8*` |  |  |
-| 0x78 | `mElementNum` | `u32` |  |  |
-| 0x80 | `mpElement` | `rSoundRequest::Element*` |  |  |
-| 0x88 | `mpSpeakerSets` | `void*` |  |  |
-| 0x90 | `mpSpeakers` | `void*` |  |  |
-| 0x98 | `mpDirectionalCurves` | `void*` |  |  |
-| 0xa0 | `mpDirectionalCurveElements` | `void*` |  |  |
-| 0xa8 | `mSpeakerSetNum` | `u32` |  |  |
-| 0xac | `mSpeakerNum` | `u32` |  |  |
-| 0xb0 | `mDirectionalCurveNum` | `u32` |  |  |
-| 0xb4 | `mDirectionalCurveElementNum` | `u32` |  |  |
-| 0xb8 | `mBankList` | `MtTypedArray<rSoundBank>` | 32 |  |
-| 0xd8 | `mpReqNoToIndexTbl` | `u16*` |  |  |
-| 0xe0 | `mReqNoToIndexTblNum` | `u16` |  |  |
+| 0x70 | `mpRawData` | `u8*` |  | The whole file as one block, fixed up in place by `setup`. |
+| 0x78 | `mElementNum` | `u32` |  | The number of requests. |
+| 0x80 | `mpElement` | `rSoundRequest::Element*` |  | The requests. |
+| 0x88 | `mpSpeakerSets` | `void*` |  | The speaker sets, which place a sound on several speakers. *(inferred: the name)* |
+| 0x90 | `mpSpeakers` | `void*` |  | The speakers of the sets. |
+| 0x98 | `mpDirectionalCurves` | `void*` |  | The directional curves of the file. |
+| 0xa0 | `mpDirectionalCurveElements` | `void*` |  | Their points. |
+| 0xa8 | `mSpeakerSetNum` | `u32` |  | The number of speaker sets. |
+| 0xac | `mSpeakerNum` | `u32` |  | The number of speakers. |
+| 0xb0 | `mDirectionalCurveNum` | `u32` |  | The number of directional curves. |
+| 0xb4 | `mDirectionalCurveElementNum` | `u32` |  | The number of their points. |
+| 0xb8 | `mBankList` | `MtTypedArray<rSoundBank>` | 32 | The sound banks ([rSoundBank](rSoundBank.md)) the requests play from, created by `setup`. |
+| 0xd8 | `mpReqNoToIndexTbl` | `u16*` |  | The lookup from a request number to its element, built by `createReqNoToIndexTbl`. |
+| 0xe0 | `mReqNoToIndexTblNum` | `u16` |  | The size of that lookup. |
 
 ### Nested types
 
@@ -79,55 +81,55 @@ A struct of 144 bytes (0x90); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `mReqNo` | `u16` |  |  |
-| 0x2 | `mKey` | `u8` |  |  |
-| 0x3 | `mVelocity` | `u8` |  |  |
-| 0x4 | `mCategory` | `u32` |  |  |
-| 0x8 | `mCommand` | `u32` |  |  |
-| 0xc | `mGlobal` | `u8` |  |  |
-| 0xd | `pad_01` | `u8` |  |  |
-| 0xe | `mID_1` | `s16` |  |  |
-| 0x10 | `mID_2` | `s16` |  |  |
-| 0x12 | `mID_3` | `s16` |  |  |
-| 0x14 | `mPriority` | `u8` |  |  |
-| 0x15 | `mPrioMode` | `u8` |  |  |
-| 0x16 | `pad_02` | `s16` |  |  |
-| 0x18 | `mLimit` | `u32` |  |  |
-| 0x1c | `mLink` | `s16` |  |  |
-| 0x1e | `mProgramNo` | `s16` |  |  |
-| 0x20 | `mPan` | `s16` |  |  |
-| 0x22 | `pad_04` | `s16` |  |  |
-| 0x24 | `mVol` | `f32` |  |  |
-| 0x28 | `mEffectSend` | `f32` |  |  |
-| 0x2c | `mPitchShift` | `s32` |  |  |
-| 0x30 | `mDelayTimer` | `u32` |  |  |
-| 0x34 | `mBookingTimer` | `u32` |  |  |
-| 0x38 | `mVolumeCurveID` | `s32` |  |  |
-| 0x3c | `mEffectCurveID` | `s32` |  |  |
-| 0x40 | `mDirectionalCurveID` | `s32` |  |  |
-| 0x44 | `mFreeArea00_07` | `u32` |  |  |
-| 0x48 | `mFreeArea08` | `u8` |  |  |
-| 0x49 | `mFreeArea09` | `u8` |  |  |
-| 0x4a | `mFreeArea10` | `u8` |  |  |
-| 0x4b | `mFreeArea11` | `u8` |  |  |
-| 0x4c | `mFreeArea12` | `s16` |  |  |
-| 0x4e | `mFreeArea13` | `s16` |  |  |
-| 0x50 | `mFreeArea14` | `s16` |  |  |
-| 0x52 | `mFreeArea15` | `s16` |  |  |
-| 0x54 | `mBankFileNameTableIndex` | `s32` |  |  |
-| 0x58 | `mpBank` | `rSoundBank*` |  |  |
-| 0x60 | `mpPackage` | `cResource*` |  |  |
-| 0x68 | `mLFESend` | `f32` |  |  |
-| 0x6c | `mLFECurveID` | `s32` |  |  |
-| 0x70 | `mCenterVolume` | `u32` |  |  |
-| 0x74 | `mEqNo` | `s16` |  |  |
-| 0x76 | `mEqEffectNo` | `s16` |  |  |
-| 0x78 | `mEffectNo` | `s16` |  |  |
-| 0x7a | `pad_03` | `s16` |  |  |
-| 0x7c | `mInteriorDistance` | `f32` |  |  |
-| 0x80 | `mDopplerScaler` | `f32` |  |  |
-| 0x84 | `mSpeakerSetIndex` | `s32` |  |  |
-| 0x88 | `mpSpeakerSet` | `void*` |  |  |
+| 0x0 | `mReqNo` | `u16` |  | The request's number, which the game asks for (as `cEmSoundTable::mSoundNo`); `createReqNoToIndexTbl` keys it. *(the join is inferred from the names)* |
+| 0x2 | `mKey` | `u8` |  | The key (note) to play. *(inferred: the name)* |
+| 0x3 | `mVelocity` | `u8` |  | The velocity to play with. *(inferred: the name)* |
+| 0x4 | `mCategory` | `u32` |  | The sound's category, such as effect, voice or ambience. *(inferred: the name)* |
+| 0x8 | `mCommand` | `u32` |  | The command to the sound system. *(inferred: the name)* |
+| 0xc | `mGlobal` | `u8` |  | Whether the sound plays without a position. *(inferred: the name)* |
+| 0xd | `pad_01` | `u8` |  | Padding. |
+| 0xe | `mID_1` | `s16` |  | The first id that groups sounds for the limit. *(inferred: the name)* |
+| 0x10 | `mID_2` | `s16` |  | The second. *(inferred: the name)* |
+| 0x12 | `mID_3` | `s16` |  | The third. *(inferred: the name)* |
+| 0x14 | `mPriority` | `u8` |  | The priority against other sounds. *(inferred: the name)* |
+| 0x15 | `mPrioMode` | `u8` |  | How the priority is applied. *(inferred: the name)* |
+| 0x16 | `pad_02` | `s16` |  | Padding. |
+| 0x18 | `mLimit` | `u32` |  | The most of these sounds that play at once. *(inferred: the name)* |
+| 0x1c | `mLink` | `s16` |  | A request played with this one. *(inferred: the name)* |
+| 0x1e | `mProgramNo` | `s16` |  | The bank program to play. *(inferred: the name, as `rSoundBank::Program::mProgramNumber`)* |
+| 0x20 | `mPan` | `s16` |  | The stereo position. *(inferred: the name)* |
+| 0x22 | `pad_04` | `s16` |  | Padding. |
+| 0x24 | `mVol` | `f32` |  | The volume. *(inferred: the name)* |
+| 0x28 | `mEffectSend` | `f32` |  | The send to the effects (reverb). *(inferred: the name)* |
+| 0x2c | `mPitchShift` | `s32` |  | The pitch shift. *(inferred: the name)* |
+| 0x30 | `mDelayTimer` | `u32` |  | The delay before the sound starts. *(inferred: the name)* |
+| 0x34 | `mBookingTimer` | `u32` |  | How long a request waits to be played. *(inferred: the name)* |
+| 0x38 | `mVolumeCurveID` | `s32` |  | The volume curve over distance, a list of [rSoundCurveSet](rSoundCurveSet.md). *(inferred: the name)* |
+| 0x3c | `mEffectCurveID` | `s32` |  | The effect-send curve over distance. *(inferred: the name)* |
+| 0x40 | `mDirectionalCurveID` | `s32` |  | The directional curve, by its id. *(inferred: the name)* |
+| 0x44 | `mFreeArea00_07` | `u32` |  | Eight free bits. *(inferred: the name)* |
+| 0x48 | `mFreeArea08` | `u8` |  | A free byte. *(inferred: the name)* |
+| 0x49 | `mFreeArea09` | `u8` |  | A free byte. |
+| 0x4a | `mFreeArea10` | `u8` |  | A free byte. |
+| 0x4b | `mFreeArea11` | `u8` |  | A free byte. |
+| 0x4c | `mFreeArea12` | `s16` |  | A free value. *(inferred: the name)* |
+| 0x4e | `mFreeArea13` | `s16` |  | A free value. |
+| 0x50 | `mFreeArea14` | `s16` |  | A free value. |
+| 0x52 | `mFreeArea15` | `s16` |  | A free value. |
+| 0x54 | `mBankFileNameTableIndex` | `s32` |  | The bank the request plays from, an index into the file's bank paths. |
+| 0x58 | `mpBank` | `rSoundBank*` |  | That bank, set by `setup`. |
+| 0x60 | `mpPackage` | `cResource*` |  | A package resource the bank comes from. *(inferred: the name)* |
+| 0x68 | `mLFESend` | `f32` |  | The send to the low-frequency channel. *(inferred: the name)* |
+| 0x6c | `mLFECurveID` | `s32` |  | The low-frequency curve over distance. *(inferred: the name)* |
+| 0x70 | `mCenterVolume` | `u32` |  | The volume on the centre speaker. *(inferred: the name)* |
+| 0x74 | `mEqNo` | `s16` |  | The equalizer preset ([rSoundEQ](rSoundEQ.md)). *(inferred: the name)* |
+| 0x76 | `mEqEffectNo` | `s16` |  | The equalizer effect. *(inferred: the name)* |
+| 0x78 | `mEffectNo` | `s16` |  | The effect, such as a reverb ([rSoundReverb](rSoundReverb.md)). *(inferred: the name)* |
+| 0x7a | `pad_03` | `s16` |  | Padding. |
+| 0x7c | `mInteriorDistance` | `f32` |  | The distance within which the sound is heard as all around the listener. *(inferred: the name)* |
+| 0x80 | `mDopplerScaler` | `f32` |  | The strength of the Doppler effect. *(inferred: the name)* |
+| 0x84 | `mSpeakerSetIndex` | `s32` |  | The speaker set, an index into the file's sets, or -1. |
+| 0x88 | `mpSpeakerSet` | `void*` |  | That set, set by `setup`. |
 
 #### `rSoundRequest::MyDTI`
 

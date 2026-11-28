@@ -14,10 +14,10 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mInterFrame` | `f32` |  |  |
-| 0xc | `mIsContinue` | `bool` |  |  |
-| 0x10 | `mIKFlag` | `u32` |  |  |
-| 0x14 | `mIKFlagFSM` | `u32` |  |  |
+| 0x8 | `mInterFrame` | `f32` |  | The frames of the blend into the motion, or -1 for the default (299,655 of the 302,847 records); 0 to 20 otherwise. *(inferred: the name)* |
+| 0xc | `mIsContinue` | `bool` |  | Whether the motion continues from the one before instead of restarting; true on 16,300 records. *(inferred: the name)* |
+| 0x10 | `mIKFlag` | `u32` |  | Bits of which IK the motion uses: 4 on nearly every record, 12 on 1,999. *(inferred: the name)* |
+| 0x14 | `mIKFlagFSM` | `u32` |  | The same bits when a script plays the motion; 4 on nearly every record. *(inferred: the name)* |
 
 ## Where the code reads it
 

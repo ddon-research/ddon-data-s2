@@ -48,6 +48,8 @@ An [rTbl2](../../formats/rtbl2.md) table of `cJointEx2` records; `rJointEx2::loa
 
 ## Data model
 
+A joint rule file lists a model's helper joints, the ones no animation moves directly: each `cJointEx2` names a joint, the joint it follows, which of its rotation axes it takes and at what rate (0.5 in nearly every record), with a share of the twist and optional limits. A twist joint of a forearm, which turns half as far as the wrist, is the kind of joint this describes *(inferred from the fields and the values)*. 120 files.
+
 <!-- data-model:generated begin -->
 The classes `rJointEx2` holds its data in, from the DWARF layout records: 2 types with 9 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -61,8 +63,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cJointEx2`](../../data-classes/animation-and-motion/cJointEx2.md) |  | `MtObject` | 9 |
-| `rJointEx2::MyDTI` |  | `MtDTI` | 0 |
+| [`cJointEx2`](../../data-classes/animation-and-motion/cJointEx2.md) | One helper joint that follows another joint's rotation, such as a twist joint of a forearm: 1,102 over 120 models. | `MtObject` | 9 |
+| `rJointEx2::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rJointEx2`
 

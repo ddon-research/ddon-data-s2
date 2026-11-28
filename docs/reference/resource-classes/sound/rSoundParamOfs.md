@@ -51,6 +51,8 @@ The first 8 of 15 members.
 
 ## Data model
 
+`hm_offset.spo` holds five sets of offsets for the sound requests of human characters *(inferred from the file name)*: each a priority, limit ids, curve ids and a sub-mixer send to apply, the volume, pitch and program offsets being 0 in every set.
+
 <!-- data-model:generated begin -->
 The classes `rSoundParamOfs` holds its data in, from the DWARF layout records: 2 types with 15 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -64,8 +66,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cSoundParamOfs`](../../data-classes/sound/cSoundParamOfs.md) |  | `MtObject` | 15 |
-| `rSoundParamOfs::MyDTI` |  | `MtDTI` | 0 |
+| [`cSoundParamOfs`](../../data-classes/sound/cSoundParamOfs.md) | One set of offsets added to a sound request's settings; 5 in the one file. | `MtObject` | 15 |
+| `rSoundParamOfs::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rSoundParamOfs`
 

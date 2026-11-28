@@ -34,6 +34,8 @@ A sequenced ambient sound of a stage area, such as distant birds, waves or night
 
 ## Data model
 
+A sequenced sound plays an ambient sound of a stage area, such as distant birds, waves or night sounds: each sequence a request number of the [rSoundRequest](rSoundRequest.md) the file names, and a list of commands with two values each. It is stored as an XFS object; what each command does is not in the evidence. 670 files.
+
 <!-- data-model:generated begin -->
 The classes `rSoundSequenceSe` holds its data in, from the DWARF layout records: 6 types with 8 fields, 5 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -47,20 +49,20 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rSoundSequenceSe::MyDTI` |  | `MtDTI` | 0 |
-| `rSoundSequenceSe::SequenceSe` |  | `MtObject` | 4 |
-| `rSoundSequenceSe::SequenceSe::Command` |  | `MtObject` | 2 |
-| `rSoundSequenceSe::SequenceSe::Command::MyDTI` |  | `MtDTI` | 0 |
-| `rSoundSequenceSe::SequenceSe::MyDTI` |  | `MtDTI` | 0 |
+| `rSoundSequenceSe::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
+| `rSoundSequenceSe::SequenceSe` | One sequenced sound: the request number it plays and its list of commands. | `MtObject` | 4 |
+| `rSoundSequenceSe::SequenceSe::Command` | One command of a sequence with two values, such as a wait or a volume. *(inferred: the names)* | `MtObject` | 2 |
+| `rSoundSequenceSe::SequenceSe::Command::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
+| `rSoundSequenceSe::SequenceSe::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rSoundSequenceSe`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mpRequest` | `rSoundRequest*` |  |  |
-| 0x78 | `mPauseStatus` | `s32` |  |  |
-| 0x7c | `mHeader` | `rSoundSequenceSe::HEADER` | 8 |  |
-| 0x88 | `mSeqSe` | `MtTypedArray<rSoundSequenceSe::SequenceSe>` | 32 |  |
+| 0x70 | `mpRequest` | `rSoundRequest*` |  | The [rSoundRequest](rSoundRequest.md) whose requests the sequences play; an intermediate one is replaced by its native one on load. |
+| 0x78 | `mPauseStatus` | `s32` |  | Whether the sequence is paused, set while it plays. *(inferred: the name)* |
+| 0x7c | `mHeader` | `rSoundSequenceSe::HEADER` | 8 | The file's magic and version. |
+| 0x88 | `mSeqSe` | `MtTypedArray<rSoundSequenceSe::SequenceSe>` | 32 | The sequences, deserialized from the XFS data. |
 
 ### Nested types
 
@@ -70,8 +72,8 @@ A struct of 8 bytes (0x8); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `Magic` | `u32` |  |  |
-| 0x4 | `Version` | `u8` |  |  |
+| 0x0 | `Magic` | `u32` |  | The file's magic. |
+| 0x4 | `Version` | `u8` |  | The format version. |
 
 #### `rSoundSequenceSe::MyDTI`
 
@@ -85,10 +87,10 @@ A class of 56 bytes (0x38); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mpToolAdrs` | `MtObject*` |  |  |
-| 0x10 | `mRequestNo` | `u16` |  |  |
-| 0x12 | `mIndex` | `u16` |  |  |
-| 0x18 | `mCommand` | `MtTypedArray<rSoundSequenceSe::SequenceSe::Command>` | 32 |  |
+| 0x8 | `mpToolAdrs` | `MtObject*` |  | A pointer for the editing tool, not used by the game. *(inferred: the name)* |
+| 0x10 | `mRequestNo` | `u16` |  | The request number to play. *(inferred: the name)* |
+| 0x12 | `mIndex` | `u16` |  | The sequence's index. *(inferred: the name)* |
+| 0x18 | `mCommand` | `MtTypedArray<rSoundSequenceSe::SequenceSe::Command>` | 32 | The sequence's commands. |
 
 #### `rSoundSequenceSe::SequenceSe::Command`
 
@@ -96,8 +98,8 @@ A class of 24 bytes (0x18); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mCommand` | `u8` |  |  |
-| 0xc | `mValue` | `f32[2]` |  |  |
+| 0x8 | `mCommand` | `u8` |  | The command's kind. *(inferred: the name)* |
+| 0xc | `mValue` | `f32[2]` |  | The command's two values. *(inferred: the name)* |
 
 #### `rSoundSequenceSe::SequenceSe::Command::MyDTI`
 

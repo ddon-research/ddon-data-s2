@@ -48,6 +48,8 @@ An [rTbl2](../../formats/rtbl2.md) table of `cFacialEditJointPreset` records, re
 
 ## Data model
 
+A face preset of the character editor moves the face's joints: each `cFacialEditJointPreset` names a joint and the translation, rotation and scale to apply to it. The 625 presets, one per shape of an eye, a mouth or another facial part, hold 8,710 joint records over 65 face joints (numbers 80 to 223).
+
 <!-- data-model:generated begin -->
 The classes `rFacialEditJointPreset` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -61,8 +63,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cFacialEditJointPreset`](../../data-classes/animation-and-motion/cFacialEditJointPreset.md) |  | `MtObject` | 4 |
-| `rFacialEditJointPreset::MyDTI` |  | `MtDTI` | 0 |
+| [`cFacialEditJointPreset`](../../data-classes/animation-and-motion/cFacialEditJointPreset.md) | One face joint's adjustment in a preset: its joint, translation, rotation and scale; 8,710 records over 625 presets. | `MtObject` | 4 |
+| `rFacialEditJointPreset::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rFacialEditJointPreset`
 

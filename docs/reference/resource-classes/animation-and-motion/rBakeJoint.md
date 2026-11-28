@@ -48,6 +48,8 @@ ddon-extractor's JSON agrees on all 512 values compared.
 
 ## Data model
 
+A bake file lists, per joint of the player model, whether its pose is baked and the joint it is baked against: 256 entries per file, four files for cut scenes and play at high and low detail. The fields' use beyond their names is not in the evidence.
+
 <!-- data-model:generated begin -->
 The classes `rBakeJoint` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -61,8 +63,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cBakeJoint`](../../data-classes/animation-and-motion/cBakeJoint.md) |  | `MtObject` | 2 |
-| `rBakeJoint::MyDTI` |  | `MtDTI` | 0 |
+| [`cBakeJoint`](../../data-classes/animation-and-motion/cBakeJoint.md) | One joint of the player model: whether its pose is baked and the joint it is baked against; 256 per file. | `MtObject` | 2 |
+| `rBakeJoint::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rBakeJoint`
 

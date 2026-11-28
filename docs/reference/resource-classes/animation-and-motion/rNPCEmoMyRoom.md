@@ -36,6 +36,8 @@ The same block layout as [rEmoteGroup](rEmoteGroup.md). `rNPCEmoMyRoom::load` (0
 
 ## Data model
 
+The emotes NPCs perform in the player's room: each entry an id and a list of motions, each motion with its number for male and for female NPCs, a finger pose and a loop setting. The one file's data is one block of entries followed by their motion lists. [My room data](../../../explanation/resources/my-room-data.md) covers the room's other files.
+
 <!-- data-model:generated begin -->
 The classes `rNPCEmoMyRoom` holds its data in, from the DWARF layout records: 5 types with 8 fields, 5 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -49,18 +51,18 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rNPCEmoMyRoom::InfoBinary` |  | `MtObject` | 4 |
-| `rNPCEmoMyRoom::InfoBinary::MotDataBinary` |  | `MtObject` | 4 |
-| `rNPCEmoMyRoom::InfoBinary::MotDataBinary::MyDTI` |  | `MtDTI` | 0 |
-| `rNPCEmoMyRoom::InfoBinary::MyDTI` |  | `MtDTI` | 0 |
-| `rNPCEmoMyRoom::MyDTI` |  | `MtDTI` | 0 |
+| `rNPCEmoMyRoom::InfoBinary` | One emote: its id and the motions it plays. | `MtObject` | 4 |
+| `rNPCEmoMyRoom::InfoBinary::MotDataBinary` | One motion of an emote, for male and female NPCs, with its finger pose and loop. | `MtObject` | 4 |
+| `rNPCEmoMyRoom::InfoBinary::MotDataBinary::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
+| `rNPCEmoMyRoom::InfoBinary::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
+| `rNPCEmoMyRoom::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rNPCEmoMyRoom`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mpArray` | `rNPCEmoMyRoom::InfoBinary*` |  |  |
-| 0x78 | `mArrayNum` | `u32` |  |  |
+| 0x70 | `mpArray` | `rNPCEmoMyRoom::InfoBinary*` |  | The emotes, the start of the one block the load allocates. |
+| 0x78 | `mArrayNum` | `u32` |  | The number of emotes. |
 
 ### Nested types
 
@@ -70,10 +72,10 @@ A class of 32 bytes (0x20); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mpMotList` | `rNPCEmoMyRoom::InfoBinary::MotDataBinary*` |  |  |
-| 0x10 | `mMotListNum` | `u32` |  |  |
-| 0x14 | `mTransOff` | `bool` |  |  |
-| 0x18 | `mUID` | `u32` |  |  |
+| 0x8 | `mpMotList` | `rNPCEmoMyRoom::InfoBinary::MotDataBinary*` |  | The emote's motions, in the same block after the entries. |
+| 0x10 | `mMotListNum` | `u32` |  | The number of motions. |
+| 0x14 | `mTransOff` | `bool` |  | Whether the motion's movement (its translation) is ignored, so the NPC stays in place; read as true when the byte is 1. *(inferred: the name)* |
+| 0x18 | `mUID` | `u32` |  | The emote's id. *(inferred: the name)* |
 
 #### `rNPCEmoMyRoom::InfoBinary::MotDataBinary`
 
@@ -81,10 +83,10 @@ A class of 16 bytes (0x10); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mMotNoM` | `s16` |  |  |
-| 0xa | `mMotNoW` | `s16` |  |  |
-| 0xc | `mFinger` | `s16` |  |  |
-| 0xe | `mLoop` | `s16` |  |  |
+| 0x8 | `mMotNoM` | `s16` |  | The motion number for a male NPC. *(inferred: the name)* |
+| 0xa | `mMotNoW` | `s16` |  | The motion number for a female NPC. *(inferred: the name)* |
+| 0xc | `mFinger` | `s16` |  | The hands' finger pose. *(inferred: the name)* |
+| 0xe | `mLoop` | `s16` |  | Whether, or how often, the motion loops. *(inferred: the name)* |
 
 #### `rNPCEmoMyRoom::InfoBinary::MotDataBinary::MyDTI`
 

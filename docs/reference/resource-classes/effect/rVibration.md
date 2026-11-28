@@ -40,6 +40,8 @@ Controller vibration patterns that effects and cut scenes play: a frame rate, a 
 
 ## Data model
 
+A vibration file holds controller vibration patterns at a frame rate: a header with the frame rate and the number of patterns, then one parameter block. Effect lists play a pattern by number (`EFL_GENERATOR::VibListNo`), and events carry one for their cut scenes (`event\event.vib`). What a pattern holds inside the block is not in the evidence. 165 files.
+
 <!-- data-model:generated begin -->
 The classes `rVibration` holds its data in, from the DWARF layout records: 1 type with 0 fields, 1 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -53,16 +55,16 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rVibration::MyDTI` |  | `MtDTI` | 0 |
+| `rVibration::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rVibration`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mpParamBuff` | `u8*` |  |  |
-| 0x78 | `mParamBuffSize` | `u32` |  |  |
-| 0x7c | `mBaseFps` | `f32` |  |  |
-| 0x80 | `mListNum` | `u32` |  |  |
+| 0x70 | `mpParamBuff` | `u8*` |  | The parameter block after the header, copied whole: the vibration patterns. |
+| 0x78 | `mParamBuffSize` | `u32` |  | Its size; 0 fails the load. |
+| 0x7c | `mBaseFps` | `f32` |  | The frame rate of the patterns, stored as an integer in the header and read as a float. |
+| 0x80 | `mListNum` | `u32` |  | The number of patterns, which `VibListNo` and the schedulers pick from. *(the use is inferred from the names)* |
 
 ### Nested types
 

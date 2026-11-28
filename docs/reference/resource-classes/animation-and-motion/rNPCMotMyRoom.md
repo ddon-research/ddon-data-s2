@@ -36,6 +36,8 @@ The same block layout as [rEmoteGroup](rEmoteGroup.md). `rNPCMotMyRoom::load` (0
 
 ## Data model
 
+The idle routines of NPCs in the player's room: each entry a list of steps, each step a motion (by bank and by male and female number) with its wait and random wait, its chance of playing, the step that follows, a held item and a message. The one file's data is one block of entries followed by their steps. [My room data](../../../explanation/resources/my-room-data.md) covers the room's other files.
+
 <!-- data-model:generated begin -->
 The classes `rNPCMotMyRoom` holds its data in, from the DWARF layout records: 5 types with 15 fields, 5 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -49,18 +51,18 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rNPCMotMyRoom::InfoBinary` |  | `MtObject` | 3 |
-| `rNPCMotMyRoom::InfoBinary::MotDataBinary` |  | `MtObject` | 12 |
-| `rNPCMotMyRoom::InfoBinary::MotDataBinary::MyDTI` |  | `MtDTI` | 0 |
-| `rNPCMotMyRoom::InfoBinary::MyDTI` |  | `MtDTI` | 0 |
-| `rNPCMotMyRoom::MyDTI` |  | `MtDTI` | 0 |
+| `rNPCMotMyRoom::InfoBinary` | One routine: a list of motions an NPC plays in turn. | `MtObject` | 3 |
+| `rNPCMotMyRoom::InfoBinary::MotDataBinary` | One step of a routine: the motion, the wait, the chance of playing, the next step, a held item and a message. | `MtObject` | 12 |
+| `rNPCMotMyRoom::InfoBinary::MotDataBinary::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
+| `rNPCMotMyRoom::InfoBinary::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
+| `rNPCMotMyRoom::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rNPCMotMyRoom`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mpArray` | `rNPCMotMyRoom::InfoBinary*` |  |  |
-| 0x78 | `mArrayNum` | `u32` |  |  |
+| 0x70 | `mpArray` | `rNPCMotMyRoom::InfoBinary*` |  | The routines, the start of the one block the load allocates. |
+| 0x78 | `mArrayNum` | `u32` |  | The number of routines. |
 
 ### Nested types
 
@@ -70,9 +72,9 @@ A class of 24 bytes (0x18); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mpMotList` | `rNPCMotMyRoom::InfoBinary::MotDataBinary*` |  |  |
-| 0x10 | `mMotListNum` | `u32` |  |  |
-| 0x14 | `mTransOff` | `bool` |  |  |
+| 0x8 | `mpMotList` | `rNPCMotMyRoom::InfoBinary::MotDataBinary*` |  | The routine's steps, in the same block after the entries. |
+| 0x10 | `mMotListNum` | `u32` |  | The number of steps. |
+| 0x14 | `mTransOff` | `bool` |  | Whether the motions' movement is ignored; true when the byte is 1. *(inferred: the name)* |
 
 #### `rNPCMotMyRoom::InfoBinary::MotDataBinary`
 
@@ -80,18 +82,18 @@ A class of 32 bytes (0x20); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mMotNoM` | `s16` |  |  |
-| 0xa | `mMotNoW` | `s16` |  |  |
-| 0xc | `mWait` | `s16` |  |  |
-| 0xe | `mRandWait` | `s16` |  |  |
-| 0x10 | `mBankNo` | `u8` |  |  |
-| 0x11 | `mProbability` | `u8` |  |  |
-| 0x12 | `mNext` | `s8` |  |  |
-| 0x13 | `mCancel` | `s8` |  |  |
-| 0x14 | `mFrame` | `s8` |  |  |
-| 0x16 | `mHaveItem` | `u16` |  |  |
-| 0x18 | `mItemMotNo` | `s16` |  |  |
-| 0x1a | `mMessage` | `s16` |  |  |
+| 0x8 | `mMotNoM` | `s16` |  | The motion number for a male NPC. *(inferred: the name)* |
+| 0xa | `mMotNoW` | `s16` |  | The motion number for a female NPC. *(inferred: the name)* |
+| 0xc | `mWait` | `s16` |  | The wait after the motion, in frames. *(inferred: the name)* |
+| 0xe | `mRandWait` | `s16` |  | A random part added to the wait. *(inferred: the name)* |
+| 0x10 | `mBankNo` | `u8` |  | The motion bank the motion comes from. *(inferred: the name)* |
+| 0x11 | `mProbability` | `u8` |  | The chance the step plays. *(inferred: the name)* |
+| 0x12 | `mNext` | `s8` |  | The step that follows, or -1. *(inferred: the name)* |
+| 0x13 | `mCancel` | `s8` |  | The step taken when the motion is cut short. *(inferred: the name)* |
+| 0x14 | `mFrame` | `s8` |  | The frame the motion starts or blends at. *(inferred: the name)* |
+| 0x16 | `mHaveItem` | `u16` |  | The item the NPC holds during the step. *(inferred: the name)* |
+| 0x18 | `mItemMotNo` | `s16` |  | The item's own motion. *(inferred: the name)* |
+| 0x1a | `mMessage` | `s16` |  | A message the NPC says. *(inferred: the name)* |
 
 #### `rNPCMotMyRoom::InfoBinary::MotDataBinary::MyDTI`
 

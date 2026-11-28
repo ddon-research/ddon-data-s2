@@ -51,6 +51,8 @@ Every sampled file holds 3 records (`u32` at 0x4 in 64 of 64).
 
 ## Data model
 
+A stage's weather effect file picks, for each weather, the colour corrections effects use: three records per file, for the weathers 1, 2 and 3 (fine, cloudy and rainy, as [Weather and time](../../../explanation/features/weather.md) reads them), each naming an [rWeatherEffectParam](rWeatherEffectParam.md). 65 files.
+
 <!-- data-model:generated begin -->
 The classes `rWeatherParamEfcInfo` holds its data in, from the DWARF layout records: 3 types with 2 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -64,8 +66,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cWeatherParamEfcInfo`](../../data-classes/effect/cWeatherParamEfcInfo.md) |  | `cWeatherObjectRes` | 2 |
-| `rWeatherParamEfcInfo::MyDTI` |  | `MtDTI` | 0 |
+| [`cWeatherParamEfcInfo`](../../data-classes/effect/cWeatherParamEfcInfo.md) | One weather's effect corrections: the weather id and its [rWeatherEffectParam](rWeatherEffectParam.md); 3 per file, for weathers 1, 2 and 3. | `cWeatherObjectRes` | 2 |
+| `rWeatherParamEfcInfo::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rWeatherParamEfcInfo`
 

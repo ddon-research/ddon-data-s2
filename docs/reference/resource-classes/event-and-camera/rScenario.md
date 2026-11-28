@@ -45,6 +45,8 @@ A stage's scripted scenario objects, such as its doors and its state machines, s
 
 ## Data model
 
+A scenario file holds a stage's trigger areas, as an XFS object database of `cScenarioData` records: each an area shape, its parameters and an argument, such as a door's jump to another stage and start position or the state machines a script area boots. The scenario system copies each record into a live area when the stage loads. [Events, cutscenes and the scenario](../../../explanation/features/events.md) explains how a scenario area starts an event.
+
 <!-- data-model:generated begin -->
 The classes `rScenario` holds its data in, from the DWARF layout records: 1 type with 0 fields, 1 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -58,13 +60,13 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rScenario::MyDTI` |  | `MtDTI` | 0 |
+| `rScenario::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rScenario`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mArray` | `MtArray` | 32 |  |
+| 0x70 | `mArray` | `MtArray` | 32 | The stage's scenario records, an `MtArray` of `cScenarioData` objects (a parameter block, an area shape, an argument such as an area jump or a script to boot, and an index), deserialized from the XFS data; `sScenario::addData` copies each into a `cScenario`. |
 
 ### Nested types
 

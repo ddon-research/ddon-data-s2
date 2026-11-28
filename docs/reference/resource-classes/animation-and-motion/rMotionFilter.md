@@ -44,6 +44,8 @@ An [rTbl2](../../formats/rtbl2.md) table of `cMotionFilter` records, read by `rT
 
 ## Data model
 
+The player model's one motion filter holds three bands, each a lowest, middle and highest value (-1, 0 and 0.5 in two of them, -0.25, -0.5 and 0.25 in the third). What is filtered is not in the evidence.
+
 <!-- data-model:generated begin -->
 The classes `rMotionFilter` holds its data in, from the DWARF layout records: 2 types with 3 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -57,8 +59,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cMotionFilter`](../../data-classes/animation-and-motion/cMotionFilter.md) |  | `MtObject` | 3 |
-| `rMotionFilter::MyDTI` |  | `MtDTI` | 0 |
+| [`cMotionFilter`](../../data-classes/animation-and-motion/cMotionFilter.md) | One band of a value, with its lowest, middle and highest point; 3 in the one file. | `MtObject` | 3 |
+| `rMotionFilter::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rMotionFilter`
 

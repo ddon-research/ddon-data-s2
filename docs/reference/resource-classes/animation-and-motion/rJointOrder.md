@@ -48,6 +48,8 @@ An [rTbl2](../../formats/rtbl2.md) table of `cJointOrder` records. `rJointOrder:
 
 ## Data model
 
+A joint order file holds ordered lists of joint numbers for one model, seven in nearly every file (1,705 over 243 files), each list a count and that many one-byte joint numbers. The evidence stops at the shape: no reader examined here says what each list orders.
+
 <!-- data-model:generated begin -->
 The classes `rJointOrder` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -61,8 +63,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cJointOrder`](../../data-classes/animation-and-motion/cJointOrder.md) |  | `MtObject` | 2 |
-| `rJointOrder::MyDTI` |  | `MtDTI` | 0 |
+| [`cJointOrder`](../../data-classes/animation-and-motion/cJointOrder.md) | One ordered list of joint numbers; 1,705 lists over 243 files. | `MtObject` | 2 |
+| `rJointOrder::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rJointOrder`
 

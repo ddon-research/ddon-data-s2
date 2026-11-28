@@ -40,6 +40,8 @@ The game's set of sound curves: lists that refer to curves, each curve a series 
 
 ## Data model
 
+The curve set holds the curves that shape a sound over distance: each list an id that requests name, with a curve for the volume, one for the effect send and one for the low-frequency send; each curve a series of points up to its maximum distance.
+
 <!-- data-model:generated begin -->
 The classes `rSoundCurveSet` holds its data in, from the DWARF layout records: 3 types with 8 fields, 1 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -53,19 +55,19 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rSoundCurveSet::MyDTI` |  | `MtDTI` | 0 |
+| `rSoundCurveSet::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rSoundCurveSet`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mListNum` | `u32` |  |  |
-| 0x74 | `mCurveNum` | `u32` |  |  |
-| 0x78 | `mpLists` | `rSoundCurveSet::List*` |  |  |
-| 0x80 | `mpCurves` | `rSoundCurveSet::Curve*` |  |  |
-| 0x88 | `mpCurveRefs` | `rSoundCurveSet::Curve* *` |  |  |
-| 0x90 | `mpRawData` | `void*` |  |  |
-| 0x98 | `mCurveDataSize` | `u32` |  |  |
+| 0x70 | `mListNum` | `u32` |  | The number of lists. |
+| 0x74 | `mCurveNum` | `u32` |  | The number of curves. |
+| 0x78 | `mpLists` | `rSoundCurveSet::List*` |  | The lists, after the file's header. |
+| 0x80 | `mpCurves` | `rSoundCurveSet::Curve*` |  | The curves, after the references. |
+| 0x88 | `mpCurveRefs` | `rSoundCurveSet::Curve* *` |  | One pointer per curve, relocated from the file's offsets. |
+| 0x90 | `mpRawData` | `void*` |  | The whole file as one block. |
+| 0x98 | `mCurveDataSize` | `u32` |  | The size of the curve data. *(inferred: the name)* |
 
 ### Nested types
 
@@ -75,10 +77,10 @@ A struct of 16 bytes (0x10); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `mElementNum` | `u32` |  |  |
-| 0x4 | `mMaxDistance` | `f32` |  |  |
-| 0x8 | `mZeroDistValue` | `f32` |  |  |
-| 0xc | `mMaxDistValue` | `f32` |  |  |
+| 0x0 | `mElementNum` | `u32` |  | The number of value pairs after the curve. |
+| 0x4 | `mMaxDistance` | `f32` |  | The distance the curve ends at. *(inferred: the name)* |
+| 0x8 | `mZeroDistValue` | `f32` |  | The value at distance 0. *(inferred: the name)* |
+| 0xc | `mMaxDistValue` | `f32` |  | The value at the end distance. *(inferred: the name)* |
 
 #### `rSoundCurveSet::List`
 
@@ -86,10 +88,10 @@ A struct of 8 bytes (0x8); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `mID` | `s16` |  |  |
-| 0x2 | `mVolumeCurve` | `s16` |  |  |
-| 0x4 | `mEffectSendCurve` | `s16` |  |  |
-| 0x6 | `mLFECurve` | `s16` |  |  |
+| 0x0 | `mID` | `s16` |  | The list's id, which a request's curve ids name. *(inferred: the name, as `rSoundRequest::Element::mVolumeCurveID`)* |
+| 0x2 | `mVolumeCurve` | `s16` |  | The curve for the volume over distance. *(inferred: the name)* |
+| 0x4 | `mEffectSendCurve` | `s16` |  | The curve for the effect send. *(inferred: the name)* |
+| 0x6 | `mLFECurve` | `s16` |  | The curve for the low-frequency send. *(inferred: the name)* |
 
 #### `rSoundCurveSet::MyDTI`
 

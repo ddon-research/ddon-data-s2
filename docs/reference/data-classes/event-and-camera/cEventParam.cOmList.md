@@ -15,11 +15,11 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mOmId` | `u32` |  |  |
-| 0xc | `mCtrlType` | `u16` |  |  |
-| 0xe | `mLotType` | `u16` |  |  |
-| 0x10 | `mGroupNo` | `s16` |  |  |
-| 0x12 | `mSetId` | `s16` |  |  |
+| 0x8 | `mOmId` | `u32` |  | The object's id, the `mUnitID` its layout record gives it ([rLayout](../../resource-classes/stage-and-map/rLayout.md)); `sOmManager::startCutscene` collects the ids of the objects to load. *(the join to the layout is inferred from the names)* |
+| 0xc | `mCtrlType` | `u16` |  | What the event does with the object, a `cEventParam::OM_CTRL_TYPE`: normal, hidden, not placed, updated, or loaded for the cut scene (`OM_CTRL_ARC_LOAD`, 4, the case `startCutscene` collects, up to 64 objects). |
+| 0xe | `mLotType` | `u16` |  | The layout file type the object comes from, as `rLayout`'s `mLotType` (scenery, plan and so on). *(inferred: the name)* |
+| 0x10 | `mGroupNo` | `s16` |  | The layout group the object belongs to. *(inferred: the name)* |
+| 0x12 | `mSetId` | `s16` |  | The object's record id in that layout. *(inferred: the name)* |
 
 ## Where the code reads it
 

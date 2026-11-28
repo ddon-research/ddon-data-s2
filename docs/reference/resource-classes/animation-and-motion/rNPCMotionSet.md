@@ -41,6 +41,8 @@ A block layout like [rEmoteGroup](rEmoteGroup.md)'s, repeated for 8 types. `rNPC
 
 ## Data model
 
+The motion sets of the NPCs in the world, in 8 kinds: each set has the motion played when the player talks to the NPC, a head control setting and a turn kind, and a list of steps, each a motion with its waits, start frame, chance, next step and flags for showing an item, playing music and blocking a cancel. Each kind is one block of sets followed by their steps.
+
 <!-- data-model:generated begin -->
 The classes `rNPCMotionSet` holds its data in, from the DWARF layout records: 5 types with 18 fields, 5 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -54,18 +56,18 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rNPCMotionSet::InfoBinary` |  | `MtObject` | 7 |
-| `rNPCMotionSet::InfoBinary::MotDataBinary` |  | `MtObject` | 11 |
-| `rNPCMotionSet::InfoBinary::MotDataBinary::MyDTI` |  | `MtDTI` | 0 |
-| `rNPCMotionSet::InfoBinary::MyDTI` |  | `MtDTI` | 0 |
-| `rNPCMotionSet::MyDTI` |  | `MtDTI` | 0 |
+| `rNPCMotionSet::InfoBinary` | One motion set of an NPC: its talk motion, head control, turn kind and its steps. | `MtObject` | 7 |
+| `rNPCMotionSet::InfoBinary::MotDataBinary` | One step of a set: the motion, the waits, the start frame, the chance, the next step and three flags. | `MtObject` | 11 |
+| `rNPCMotionSet::InfoBinary::MotDataBinary::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
+| `rNPCMotionSet::InfoBinary::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
+| `rNPCMotionSet::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rNPCMotionSet`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mpArray` | `rNPCMotionSet::InfoBinary* [8]` |  |  |
-| 0xb0 | `mArrayNum` | `u32[8]` |  |  |
+| 0x70 | `mpArray` | `rNPCMotionSet::InfoBinary* [8]` |  | The sets of each of the 8 kinds, one block per kind. |
+| 0xb0 | `mArrayNum` | `u32[8]` |  | The number of sets of each kind. |
 
 ### Nested types
 
@@ -75,13 +77,13 @@ A class of 32 bytes (0x20); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mpMotList` | `rNPCMotionSet::InfoBinary::MotDataBinary*` |  |  |
-| 0x10 | `mMotListNum` | `u32` |  |  |
-| 0x14 | `mTransOff` | `bool` |  |  |
-| 0x15 | `mRandomOn` | `bool` |  |  |
-| 0x16 | `mTalkMot` | `s16` |  |  |
-| 0x18 | `mHeadCtrl` | `s16` |  |  |
-| 0x1a | `mTurnType` | `u8` |  |  |
+| 0x8 | `mpMotList` | `rNPCMotionSet::InfoBinary::MotDataBinary*` |  | The set's steps, in the same block after the entries. |
+| 0x10 | `mMotListNum` | `u32` |  | The number of steps. |
+| 0x14 | `mTransOff` | `bool` |  | Whether the motions' movement is ignored; true when the byte is 1. *(inferred: the name)* |
+| 0x15 | `mRandomOn` | `bool` |  | Whether the steps are picked at random. *(inferred: the name)* |
+| 0x16 | `mTalkMot` | `s16` |  | The motion played when the player talks to the NPC. *(inferred: the name)* |
+| 0x18 | `mHeadCtrl` | `s16` |  | The head control setting of the set, as [rHeadCtrl](rHeadCtrl.md) gives it. *(inferred: the name)* |
+| 0x1a | `mTurnType` | `u8` |  | How the NPC turns to the player. *(inferred: the name)* |
 
 #### `rNPCMotionSet::InfoBinary::MotDataBinary`
 
@@ -89,17 +91,17 @@ A class of 24 bytes (0x18); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mMotionNo` | `s16` |  |  |
-| 0xa | `mWait` | `s16` |  |  |
-| 0xc | `mRandWait` | `s16` |  |  |
-| 0xe | `mStartFrame` | `s16` |  |  |
-| 0x10 | `mBankNo` | `u8` |  |  |
-| 0x11 | `mProbability` | `u8` |  |  |
-| 0x12 | `mNext` | `s8` |  |  |
-| 0x13 | `mFrame` | `s8` |  |  |
-| 0x14 | `mDispItem` | `bool` |  |  |
-| 0x15 | `mPlayMusic` | `bool` |  |  |
-| 0x16 | `mDisableCancel` | `bool` |  |  |
+| 0x8 | `mMotionNo` | `s16` |  | The motion number. *(inferred: the name)* |
+| 0xa | `mWait` | `s16` |  | The wait after the motion, in frames. *(inferred: the name)* |
+| 0xc | `mRandWait` | `s16` |  | A random part added to the wait. *(inferred: the name)* |
+| 0xe | `mStartFrame` | `s16` |  | The frame the motion starts at. *(inferred: the name)* |
+| 0x10 | `mBankNo` | `u8` |  | The motion bank. *(inferred: the name)* |
+| 0x11 | `mProbability` | `u8` |  | The chance the step plays. *(inferred: the name)* |
+| 0x12 | `mNext` | `s8` |  | The step that follows, or -1. *(inferred: the name)* |
+| 0x13 | `mFrame` | `s8` |  | The blend frame. *(inferred: the name)* |
+| 0x14 | `mDispItem` | `bool` |  | Whether the NPC's item is shown; true when the byte is not 0. *(inferred: the name)* |
+| 0x15 | `mPlayMusic` | `bool` |  | Whether the step plays music, as an NPC with an instrument does. *(inferred: the name)* |
+| 0x16 | `mDisableCancel` | `bool` |  | Whether the motion may not be cut short. *(inferred: the name)* |
 
 #### `rNPCMotionSet::InfoBinary::MotDataBinary::MyDTI`
 

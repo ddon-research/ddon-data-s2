@@ -15,14 +15,14 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `(anonymous)` | `nMotion::KEYFRAME_INFO::anonymous_type` |  |  |
-| 0x0 | `info` | `u32` |  |  |
-| 0x0 | `(anonymous)` | `anonymous_type` |  |  |
-| 0x0 | `type` | `u32` |  |  |
-| 0x0 | `work` | `u32` |  |  |
-| 0x0 | `attr` | `u32` |  |  |
-| 0x4 | `key_num` | `u32` |  |  |
-| 0x8 | `key` | `nMotion::KEYINFO_U32*` |  |  |
+| 0x0 | `(anonymous)` | `nMotion::KEYFRAME_INFO::anonymous_type` |  | The union of the word at 0x0: the whole `info`, or its bit-fields `type`, `work` and `attr`. |
+| 0x0 | `info` | `u32` |  | The three bit-fields as one word. |
+| 0x0 | `(anonymous)` | `anonymous_type` |  | The union of the word at 0x0: the whole `info`, or its bit-fields `type`, `work` and `attr`. |
+| 0x0 | `type` | `u32` |  | The key frame track's kind, 8 bits. *(inferred: the name)* |
+| 0x0 | `work` | `u32` |  | A 16-bit value for the game's use. *(inferred: the name)* |
+| 0x0 | `attr` | `u32` |  | Attribute bits, 8 bits. *(inferred: the name)* |
+| 0x4 | `key_num` | `u32` |  | The number of keys at `key`. *(inferred: the name)* |
+| 0x8 | `key` | `nMotion::KEYINFO_U32*` |  | The keys, a file offset that `rMotionList::load` relocates unless the motion shares them (`D_KEYFRAME`). |
 
 ## Where the code reads it
 

@@ -14,8 +14,8 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mPartsKeyNo` | `s32` |  |  |
-| 0xc | `mPartsDisp` | `u32[16]` |  |  |
+| 0x8 | `mPartsKeyNo` | `s32` |  | The parts key the record is for, 0 in the one loose file. *(inferred: the name)* |
+| 0xc | `mPartsDisp` | `u32[16]` |  | The display value of each of 16 parts. *(inferred: the name)* |
 
 ## Where the code reads it
 

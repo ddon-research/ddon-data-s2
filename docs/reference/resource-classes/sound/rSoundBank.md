@@ -45,6 +45,8 @@ A bank of sound effects: programs that select elements, elements that each name 
 
 ## Data model
 
+A sound bank is the instrument behind a set of sound effects. Its programs are what a request plays: each program chooses among a run of elements, in turn or at random. Each element is one wave, a sound source the load creates from the element's path, with how to play it: its level, pan and pitch with random spreads, its volume and pitch envelopes, a filter, the key and velocity ranges it answers and a delay. The buses are the bank's outputs. A request table ([rSoundRequest](rSoundRequest.md)) names the bank and a program number. [Sound](../../../explanation/resources/sound.md) explains how requests, banks and sources fit together. 7,175 files.
+
 <!-- data-model:generated begin -->
 The classes `rSoundBank` holds its data in, from the DWARF layout records: 4 types with 65 fields, 4 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -58,21 +60,21 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rSoundBank::Bus` |  |  | 4 |
-| `rSoundBank::Element` |  |  | 53 |
-| `rSoundBank::MyDTI` |  | `MtDTI` | 0 |
-| `rSoundBank::Program` |  |  | 8 |
+| `rSoundBank::Bus` | One output bus of the bank: its level and pitch. |  | 4 |
+| `rSoundBank::Element` | One playable sound: its wave (a sound source) and how it is played, with its level, pan, pitch, envelopes, filter and key range, each with a random spread. |  | 53 |
+| `rSoundBank::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
+| `rSoundBank::Program` | One program, the unit a request plays: the elements it chooses from and how it chooses. |  | 8 |
 
 ### Fields of `rSoundBank`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mProgramNum` | `u32` |  |  |
-| 0x78 | `mpProgramArray` | `rSoundBank::Program*` |  |  |
-| 0x80 | `mElementNum` | `u32` |  |  |
-| 0x88 | `mpElementArray` | `rSoundBank::Element*` |  |  |
-| 0x90 | `mBusNum` | `u32` |  |  |
-| 0x98 | `mpBusArray` | `rSoundBank::Bus*` |  |  |
+| 0x70 | `mProgramNum` | `u32` |  | The number of programs. |
+| 0x78 | `mpProgramArray` | `rSoundBank::Program*` |  | The programs, the first part of the one allocation the load makes. |
+| 0x80 | `mElementNum` | `u32` |  | The number of elements. |
+| 0x88 | `mpElementArray` | `rSoundBank::Element*` |  | The elements, after the programs. |
+| 0x90 | `mBusNum` | `u32` |  | The number of buses. |
+| 0x98 | `mpBusArray` | `rSoundBank::Bus*` |  | The buses, after the elements. |
 
 ### Nested types
 
@@ -82,10 +84,10 @@ A struct of 8 bytes (0x8); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `mLevel` | `f32` |  |  |
-| 0x4 | `mBusNo` | `u8` |  |  |
-| 0x5 | `mPadding` | `u8` |  |  |
-| 0x6 | `mPitch` | `s16` |  |  |
+| 0x0 | `mLevel` | `f32` |  | The bus's level. *(inferred: the name)* |
+| 0x4 | `mBusNo` | `u8` |  | The bus's number. *(inferred: the name)* |
+| 0x5 | `mPadding` | `u8` |  | Padding. |
+| 0x6 | `mPitch` | `s16` |  | The bus's pitch shift. *(inferred: the name)* |
 
 #### `rSoundBank::Element`
 
@@ -93,59 +95,59 @@ A struct of 88 bytes (0x58); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `mpSource` | `rSoundSource*` |  |  |
-| 0x8 | `mDTIID` | `u32` |  |  |
-| 0xc | `mOscillator` | `u8` |  |  |
-| 0xd | `mAttribute` | `u8` |  |  |
-| 0xe | `mAttribute2` | `u8` |  |  |
-| 0xf | `mAlternateGroup` | `u8` |  |  |
-| 0x10 | `mRandomTrigger` | `u8` |  |  |
-| 0x11 | `mLevel` | `u8` |  |  |
-| 0x12 | `mRandomLevelLow` | `u8` |  |  |
-| 0x13 | `mRandomLevelHigh` | `u8` |  |  |
-| 0x14 | `mPan` | `s8` |  |  |
-| 0x15 | `mRandomPanLeft` | `s8` |  |  |
-| 0x16 | `mRandomPanRight` | `s8` |  |  |
-| 0x17 | `mLinkGroup` | `u8` |  |  |
-| 0x18 | `mPitch` | `s16` |  |  |
-| 0x1a | `mRandomPitchLow` | `s16` |  |  |
-| 0x1c | `mRandomPitchHigh` | `s16` |  |  |
-| 0x1e | `mDelayTime` | `u16` |  |  |
-| 0x20 | `mVelocityLowRange` | `u8` |  |  |
-| 0x21 | `mVelocityHighRange` | `u8` |  |  |
-| 0x22 | `mVelocityLowLevel` | `u8` |  |  |
-| 0x23 | `mVelocityHighLevel` | `u8` |  |  |
-| 0x24 | `mVelocityCurve` | `MtEaseCurve` | 8 |  |
-| 0x2c | `mAEGAttackTime` | `u16` |  |  |
-| 0x2e | `mAEGDecayTime` | `u16` |  |  |
-| 0x30 | `mAEGSustainRate` | `s16` |  |  |
-| 0x32 | `mAEGReleaseTime` | `u16` |  |  |
-| 0x34 | `mPEGAttackTime` | `u16` |  |  |
-| 0x36 | `mPEGDecayTime` | `u16` |  |  |
-| 0x38 | `mPEGSustainRate` | `s16` |  |  |
-| 0x3a | `mPEGReleaseTime` | `u16` |  |  |
-| 0x3c | `mAEGSustainLevel` | `u8` |  |  |
-| 0x3d | `mAEGRateScaling` | `s8` |  |  |
-| 0x3e | `mAEGRateVelocitySens` | `s8` |  |  |
-| 0x3f | `mPEGInitialLevel` | `s8` |  |  |
-| 0x40 | `mPEGAttackLevel` | `s8` |  |  |
-| 0x41 | `mPEGSustainLevel` | `s8` |  |  |
-| 0x42 | `mPEGReleaseLevel` | `s8` |  |  |
-| 0x43 | `mPEGRateScaling` | `s8` |  |  |
-| 0x44 | `mPEGRateVelocitySens` | `s8` |  |  |
-| 0x45 | `mPEGRange` | `s8` |  |  |
-| 0x46 | `mRandomValueLow` | `u16` |  |  |
-| 0x48 | `mRandomValueHigh` | `u16` |  |  |
-| 0x4a | `mFilterType` | `u8` |  |  |
-| 0x4b | `mFilterQ` | `u8` |  |  |
-| 0x4c | `mFilterGain` | `s16` |  |  |
-| 0x4e | `mFilterFreq` | `u16` |  |  |
-| 0x50 | `mRandomFilterFreqRange` | `u16` |  |  |
-| 0x52 | `mFilterFreqVelocitySens` | `s8` |  |  |
-| 0x53 | `mOriginalKey` | `u8` |  |  |
-| 0x54 | `mLowKey` | `u8` |  |  |
-| 0x55 | `mHighKey` | `u8` |  |  |
-| 0x56 | `mFlangingTime` | `u16` |  |  |
+| 0x0 | `mpSource` | `rSoundSource*` |  | The wave the element plays, the sound source `load` creates from the element's path and `mDTIID`; null without a path. |
+| 0x8 | `mDTIID` | `u32` |  | The class id of the source (on the PS4 an AT9 source class, on the PC `rSoundSourceMSADPCM`). |
+| 0xc | `mOscillator` | `u8` |  | The oscillator kind, a wave or a generated tone. *(inferred: the name)* |
+| 0xd | `mAttribute` | `u8` |  | Attribute bits of the element. *(inferred: the name)* |
+| 0xe | `mAttribute2` | `u8` |  | More attribute bits. *(inferred: the name)* |
+| 0xf | `mAlternateGroup` | `u8` |  | The group of elements among which one plays in turn. *(inferred: the name)* |
+| 0x10 | `mRandomTrigger` | `u8` |  | The chance or trigger for random choice. *(inferred: the name)* |
+| 0x11 | `mLevel` | `u8` |  | The volume. *(inferred: the name)* |
+| 0x12 | `mRandomLevelLow` | `u8` |  | The random volume spread below. *(inferred: the name)* |
+| 0x13 | `mRandomLevelHigh` | `u8` |  | The random volume spread above. *(inferred: the name)* |
+| 0x14 | `mPan` | `s8` |  | The stereo position. *(inferred: the name)* |
+| 0x15 | `mRandomPanLeft` | `s8` |  | The random pan spread to the left. *(inferred: the name)* |
+| 0x16 | `mRandomPanRight` | `s8` |  | The random pan spread to the right. *(inferred: the name)* |
+| 0x17 | `mLinkGroup` | `u8` |  | A group of elements that play together. *(inferred: the name)* |
+| 0x18 | `mPitch` | `s16` |  | The pitch shift. *(inferred: the name)* |
+| 0x1a | `mRandomPitchLow` | `s16` |  | The random pitch spread below. *(inferred: the name)* |
+| 0x1c | `mRandomPitchHigh` | `s16` |  | The random pitch spread above. *(inferred: the name)* |
+| 0x1e | `mDelayTime` | `u16` |  | The delay before the element starts. *(inferred: the name)* |
+| 0x20 | `mVelocityLowRange` | `u8` |  | The lowest request velocity the element answers. *(inferred: the name)* |
+| 0x21 | `mVelocityHighRange` | `u8` |  | The highest. *(inferred: the name)* |
+| 0x22 | `mVelocityLowLevel` | `u8` |  | The level at the lowest velocity. *(inferred: the name)* |
+| 0x23 | `mVelocityHighLevel` | `u8` |  | The level at the highest. *(inferred: the name)* |
+| 0x24 | `mVelocityCurve` | `MtEaseCurve` | 8 | The curve between them. *(inferred: the name)* |
+| 0x2c | `mAEGAttackTime` | `u16` |  | The volume envelope's attack time. *(inferred: the name, AEG the amplitude envelope)* |
+| 0x2e | `mAEGDecayTime` | `u16` |  | The volume envelope's decay time. *(inferred: the name)* |
+| 0x30 | `mAEGSustainRate` | `s16` |  | The volume envelope's sustain rate. *(inferred: the name)* |
+| 0x32 | `mAEGReleaseTime` | `u16` |  | The volume envelope's release time. *(inferred: the name)* |
+| 0x34 | `mPEGAttackTime` | `u16` |  | The pitch envelope's attack time. *(inferred: the name, PEG the pitch envelope)* |
+| 0x36 | `mPEGDecayTime` | `u16` |  | The pitch envelope's decay time. *(inferred: the name)* |
+| 0x38 | `mPEGSustainRate` | `s16` |  | The pitch envelope's sustain rate. *(inferred: the name)* |
+| 0x3a | `mPEGReleaseTime` | `u16` |  | The pitch envelope's release time. *(inferred: the name)* |
+| 0x3c | `mAEGSustainLevel` | `u8` |  | The volume envelope's sustain level. *(inferred: the name)* |
+| 0x3d | `mAEGRateScaling` | `s8` |  | How the volume envelope's times scale with the key. *(inferred: the name)* |
+| 0x3e | `mAEGRateVelocitySens` | `s8` |  | How they scale with the velocity. *(inferred: the name)* |
+| 0x3f | `mPEGInitialLevel` | `s8` |  | The pitch envelope's start level. *(inferred: the name)* |
+| 0x40 | `mPEGAttackLevel` | `s8` |  | Its attack level. *(inferred: the name)* |
+| 0x41 | `mPEGSustainLevel` | `s8` |  | Its sustain level. *(inferred: the name)* |
+| 0x42 | `mPEGReleaseLevel` | `s8` |  | Its release level. *(inferred: the name)* |
+| 0x43 | `mPEGRateScaling` | `s8` |  | How its times scale with the key. *(inferred: the name)* |
+| 0x44 | `mPEGRateVelocitySens` | `s8` |  | How they scale with the velocity. *(inferred: the name)* |
+| 0x45 | `mPEGRange` | `s8` |  | Its pitch range. *(inferred: the name)* |
+| 0x46 | `mRandomValueLow` | `u16` |  | The low end of a random value. *(inferred: the name)* |
+| 0x48 | `mRandomValueHigh` | `u16` |  | The high end. *(inferred: the name)* |
+| 0x4a | `mFilterType` | `u8` |  | The filter kind. *(inferred: the name)* |
+| 0x4b | `mFilterQ` | `u8` |  | The filter's resonance. *(inferred: the name)* |
+| 0x4c | `mFilterGain` | `s16` |  | The filter's gain. *(inferred: the name)* |
+| 0x4e | `mFilterFreq` | `u16` |  | The filter's frequency. *(inferred: the name)* |
+| 0x50 | `mRandomFilterFreqRange` | `u16` |  | The random spread of that frequency. *(inferred: the name)* |
+| 0x52 | `mFilterFreqVelocitySens` | `s8` |  | How the frequency follows the velocity. *(inferred: the name)* |
+| 0x53 | `mOriginalKey` | `u8` |  | The key the wave was recorded at. *(inferred: the name)* |
+| 0x54 | `mLowKey` | `u8` |  | The lowest key the element answers. *(inferred: the name)* |
+| 0x55 | `mHighKey` | `u8` |  | The highest. *(inferred: the name)* |
+| 0x56 | `mFlangingTime` | `u16` |  | The flanging effect's time. *(inferred: the name)* |
 
 #### `rSoundBank::MyDTI`
 
@@ -159,14 +161,14 @@ A struct of 24 bytes (0x18); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `mProgramNumber` | `u32` |  |  |
-| 0x0 | `mMonophonic` | `u32` |  |  |
-| 0x0 | `mElementNum` | `u32` |  |  |
-| 0x0 | `mHistoricalRandom` | `u32` |  |  |
-| 0x0 | `mPadding` | `u32` |  |  |
-| 0x8 | `mpElements` | `rSoundBank::Element*` |  |  |
-| 0x10 | `mRandomAmount` | `u32` |  |  |
-| 0x10 | `mOutputBus` | `u32` |  |  |
+| 0x0 | `mProgramNumber` | `u32` |  | The program's number, which requests name, 16 bits. *(inferred: the name)* |
+| 0x0 | `mMonophonic` | `u32` |  | Whether a new play stops the one before, 1 bit. *(inferred: the name)* |
+| 0x0 | `mElementNum` | `u32` |  | The number of elements from `mpElements`, 10 bits. |
+| 0x0 | `mHistoricalRandom` | `u32` |  | Whether the random choice avoids the last ones played, 1 bit. *(inferred: the name)* |
+| 0x0 | `mPadding` | `u32` |  | 4 unused bits. |
+| 0x8 | `mpElements` | `rSoundBank::Element*` |  | The program's first element, an index in the file that `load` turns into a pointer into the element array. |
+| 0x10 | `mRandomAmount` | `u32` |  | How much of the choice is random. *(inferred: the name)* |
+| 0x10 | `mOutputBus` | `u32` |  | The bus the program plays to. *(inferred: the name)* |
 
 ### Enums
 

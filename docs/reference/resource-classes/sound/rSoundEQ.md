@@ -34,6 +34,8 @@ The game's list of sound equalizer settings: per entry an id, a category and an 
 
 ## Data model
 
+The equalizer list holds the game's equalizer presets, each an id, a category and the settings of four bands (`sSound::EQParameter`: each band's frequency, gain and width, and the shapes of the outer two). Requests and sub-mixers name a preset by its id.
+
 <!-- data-model:generated begin -->
 The classes `rSoundEQ` holds its data in, from the DWARF layout records: 5 types with 22 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -47,18 +49,18 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rSoundEQ::MyDTI` |  | `MtDTI` | 0 |
-| `rSoundEQ::cEQData` |  | `MtObject` | 3 |
-| `rSoundEQ::cEQData::MyDTI` |  | `MtDTI` | 0 |
+| `rSoundEQ::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
+| `rSoundEQ::cEQData` | One equalizer preset: its id, category and the band settings. | `MtObject` | 3 |
+| `rSoundEQ::cEQData::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rSoundEQ`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mHeader` | `rSoundEQ::HEADER` | 12 |  |
-| 0x80 | `mSoundEQ` | `MtTypedArray<rSoundEQ::cEQData>` | 32 |  |
-| 0xa0 | `mpIdToIndexTbl` | `u16*` |  |  |
-| 0xa8 | `mIdToIndexTblNum` | `u16` |  |  |
+| 0x70 | `mHeader` | `rSoundEQ::HEADER` | 12 | A copy of the file's header. |
+| 0x80 | `mSoundEQ` | `MtTypedArray<rSoundEQ::cEQData>` | 32 | The presets, one `cEQData` per entry. |
+| 0xa0 | `mpIdToIndexTbl` | `u16*` |  | The lookup from a preset's id to its index. |
+| 0xa8 | `mIdToIndexTblNum` | `u16` |  | The size of that lookup. |
 
 ### Nested types
 
@@ -68,10 +70,10 @@ A struct of 12 bytes (0xc); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `Magic` | `u32` |  |  |
-| 0x4 | `Version` | `u8` |  |  |
-| 0x6 | `ArrayNum` | `u16` |  |  |
-| 0x8 | `OneSize` | `u16` |  |  |
+| 0x0 | `Magic` | `u32` |  | The file's magic, checked by `load`. |
+| 0x4 | `Version` | `u8` |  | The format version, checked by `load`. |
+| 0x6 | `ArrayNum` | `u16` |  | The number of presets. |
+| 0x8 | `OneSize` | `u16` |  | The size of one preset in the file. *(inferred: the name)* |
 
 #### `rSoundEQ::MyDTI`
 
@@ -85,9 +87,9 @@ A class of 80 bytes (0x50); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mId` | `u32` |  |  |
-| 0xc | `mCategory` | `u32` |  |  |
-| 0x10 | `mEQData` | `sSound::EQParameter` | 60 |  |
+| 0x8 | `mId` | `u32` |  | The preset's id, which sub-mixers and requests name (`mEQPreset`, `mEqNo`). *(inferred: the names)* |
+| 0xc | `mCategory` | `u32` |  | The preset's category. *(inferred: the name)* |
+| 0x10 | `mEQData` | `sSound::EQParameter` | 60 | The band settings, an `sSound::EQParameter`. |
 
 #### `rSoundEQ::cEQData::MyDTI`
 

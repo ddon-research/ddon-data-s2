@@ -48,6 +48,8 @@ Which battle music plays against which enemy: per entry an enemy id, a music num
 
 ## Data model
 
+`sound_boss_bgm.sbb` picks the battle music for an enemy: each of its 172 records an enemy id, a music number and the stream request that holds the music. 114 of the ids resolve through the enemy names, the Cyclops and its armoured kind among them (music 60) and the Troll (68); 53 records give music 0.
+
 <!-- data-model:generated begin -->
 The classes `rSoundBossBgm` holds its data in, from the DWARF layout records: 3 types with 3 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -61,16 +63,16 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rSoundBossBgm::MyDTI` |  | `MtDTI` | 0 |
-| `rSoundBossBgm::cSoundBossBgm` |  | `MtObject` | 3 |
-| `rSoundBossBgm::cSoundBossBgm::MyDTI` |  | `MtDTI` | 0 |
+| `rSoundBossBgm::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
+| `rSoundBossBgm::cSoundBossBgm` | The battle music for one enemy: the enemy id, the music number and the stream request; 172 enemies, 114 of whose ids the enemy names resolve. | `MtObject` | 3 |
+| `rSoundBossBgm::cSoundBossBgm::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rSoundBossBgm`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mpArrayData` | `rSoundBossBgm::cSoundBossBgm*` |  |  |
-| 0x78 | `mArrayDataNum` | `u32` |  |  |
+| 0x70 | `mpArrayData` | `rSoundBossBgm::cSoundBossBgm*` |  | The records, one allocation. |
+| 0x78 | `mArrayDataNum` | `u32` |  | The number of records, 172 in the one file. |
 
 ### Nested types
 
@@ -86,9 +88,9 @@ A class of 24 bytes (0x18); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mEnemyId` | `u32` |  |  |
-| 0xc | `mBgmNo` | `u32` |  |  |
-| 0x10 | `mSrqrId` | `u64` |  |  |
+| 0x8 | `mEnemyId` | `u32` |  | The enemy id, such as 0x015000 (the Cyclops) or 0x015040 (the Troll). |
+| 0xc | `mBgmNo` | `u32` |  | The battle music's number, 60 to 76 or 160 to 162 (60 for the Cyclops, 68 for the Troll); 0 on 53 records. *(inferred: the name)* |
+| 0x10 | `mSrqrId` | `u64` |  | The stream request that holds the music, as a 64-bit id: one value on most records, 0 on the others. *(inferred: the name)* |
 
 #### `rSoundBossBgm::cSoundBossBgm::MyDTI`
 

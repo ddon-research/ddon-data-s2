@@ -46,6 +46,8 @@ An [rTbl2](../../formats/rtbl2.md) table of `cMotionParam` records, read by `rTb
 
 ## Data model
 
+A motion parameter file goes with a motion list: one `cMotionParam` per motion number, 256 per file, giving the frames of the blend into the motion, whether it continues from the one before and which IK stays on while it plays. Over the 1,183 files nearly every record keeps the defaults (a blend of -1 frames, IK bits 4), so a file mostly marks the few motions that differ. [Character animation](../../../explanation/resources/character-animation.md) puts it beside the other files of a body.
+
 <!-- data-model:generated begin -->
 The classes `rMotionParam` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -59,8 +61,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cMotionParam`](../../data-classes/animation-and-motion/cMotionParam.md) |  | `MtObject` | 4 |
-| `rMotionParam::MyDTI` |  | `MtDTI` | 0 |
+| [`cMotionParam`](../../data-classes/animation-and-motion/cMotionParam.md) | One motion's blend and IK settings, by its motion number; 256 per file. | `MtObject` | 4 |
+| `rMotionParam::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rMotionParam`
 

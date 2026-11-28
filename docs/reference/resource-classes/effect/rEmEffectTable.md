@@ -41,6 +41,8 @@ Each record holds `mIdx`, `mEffectSyncBitNo`, `mEffectResNo` (`u32`), `mEffectEn
 
 ## Data model
 
+An enemy's effect table lists the effects attached to its body: each record a group and element of the enemy's effect provider ([rEffectProvider](rEffectProvider.md)), the bone and offset it shows at, the sync bit that sets it, how it ends and whether it stops once the enemy has died. Its sound counterpart is [rEmSoundTable](../sound/rEmSoundTable.md). 141 files.
+
 <!-- data-model:generated begin -->
 The classes `rEmEffectTable` holds its data in, from the DWARF layout records: 2 types with 9 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -54,8 +56,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cEmEffectTable`](../../data-classes/effect/cEmEffectTable.md) |  | `MtObject` | 9 |
-| `rEmEffectTable::MyDTI` |  | `MtDTI` | 0 |
+| [`cEmEffectTable`](../../data-classes/effect/cEmEffectTable.md) | One effect an enemy shows: which group and element of its effect provider, on which bone and offset, when it syncs and ends, and whether it shows after death. | `MtObject` | 9 |
+| `rEmEffectTable::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rEmEffectTable`
 

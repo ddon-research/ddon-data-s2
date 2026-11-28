@@ -7,8 +7,6 @@ resource classes' load and save graph, with the types they reach.
 - `src/`: the sources, in the original source tree's folders as DWARF
   records them (`DD_ONLINE/`, `MT/`, `XFramework/`, `Middleware/`);
   `src/generated/` holds the files DWARF gives no folder.
-- `docs/README.md`: what is reconstructed and what is a stub, the
-  prerequisites, and how to build.
 - `scripts/`: one build script per platform.
 - `tests/`: the layout test.
 - `library/`: the load/save library, which loads and saves the game's
@@ -27,23 +25,27 @@ resource classes' load and save graph, with the types they reach.
 
 How much of the binary this reconstruction holds, counted when the export was made.
 
-- **Methods:** 54,573 of the 72,426 methods the sources define are rendered, with a body (75%); the binary has 81,692 functions with code. Rendered is the sum of the first five counts:
-  - proven: 26,918, equal to the binary by recompiling them with the game's own compiler release;
-  - approximate: 6,379, rendered from the binary but not proven equal to it;
-  - recorded: 1,098, written by hand and checked against the binary or by loading their resources' files;
+- **Methods:** 54,974 of the 72,468 methods the sources define are rendered, with a body (76%); the binary has 81,692 functions with code. Rendered is the sum of the first five counts:
+  - proven: 26,964, equal to the binary by recompiling them with the game's own compiler release;
+  - approximate: 6,415, rendered from the binary but not proven equal to it;
+  - recorded: 1,375, written by hand and checked against the binary or by loading their resources' files;
   - empty: 2,415, where the binary's is a single return;
-  - no code in the binary: 17,763 (inline bodies checked where they are inlined, and saves derived from a load);
-  - without a body: 17,853, of them 17,298 stubs and 555 not written.
-- **Classes:** of the 10,697 classes with methods in the sources, 5,851 are complete (every method has a body, 54%), 2,902 partial and 1,944 left; the binary defines 19,734 classes.
-- **Resources:** 92 of the 93 resource classes tested load every file of theirs (98%), of the 291 the sources hold; 60,626 of their 60,638 files load whole (99%). 20,551 files save back byte for byte through their class's own save, and 41,847 through a save derived from its load.
+  - no code in the binary: 17,805 (17,658 inline bodies checked where they are inlined, and 147 saves derived from a load);
+  - without a body: 17,494, of them 16,941 stubs and 553 not written.
+- **Classes:** of the 10,697 classes with methods in the sources, 5,887 are complete (every method has a body, 55%), 2,899 partial and 1,911 left; the binary defines 19,734 classes.
+- **Resources:** 128 of the 129 resource classes tested load every file of theirs (99%), of the 291 the sources hold; 197,652 of their 198,051 files load whole (99.8%). 32,273 files save back byte for byte through their class's own save, and 171,074 through a save derived from its load.
 
 ## Building
 
 Each script runs from a POSIX shell in this folder (`cd` to it first), and
-writes a static library and, on Linux and Windows, runs the layout test.
+writes a static library and, on Linux and Windows, runs the tests. This export was built on all five
+routes below: Linux (clang 23), Windows (MSYS2's clang 23), WSL (clang 22), the PS4 with the
+Orbis SDK 12.000 and the PS4 with OpenOrbis. On Linux and Windows the tests passed, and so did the
+sample below on `base/scr/stage_list.slt`.
 
 - **Linux**, from a Linux shell. Needs cmake 3.25 or newer, ninja and clang
-  17 or newer (`sudo apt install cmake ninja-build clang` on Ubuntu).
+  with C++17 (`sudo apt install cmake ninja-build clang` on Ubuntu); the script
+  takes the newest `clang++` it finds, or `DDON_CXX`.
 
   ```sh
   cd <export root> && scripts/build-linux.sh
@@ -180,6 +182,8 @@ the load reached a function the reconstruction lacks.
 
 - `--data <rom>`: the game's `rom` folder. The file's game path and its
   inner files come from it.
+- `--game-path <path>`: the resource's game path (`cResource::mPath`), when
+  it is not the file's path under `--data`.
 - `--inner in-place|placeholder|isolate`: how inner resources load
   (default `isolate`, the library's own, on Linux; `in-place` on Windows,
   which cannot isolate).
@@ -195,8 +199,8 @@ round-trips (`load_resource_round_trip`) a file of yours when
 
 ## VSCode
 
-Open this folder in VSCode with the recommended extensions (CMake Tools and
-clangd, `.vscode/extensions.json`). CMake Tools lists the presets
+Open this folder in VSCode with the CMake Tools and clangd extensions.
+CMake Tools lists the presets
 `linux-clang`, `windows-clang`, `ps4-orbis` and `ps4-openorbis`; pick one,
 then Build, and run the layout test with CTest (Linux and Windows; a PS4
 build compiles the test's static asserts, with nothing to run). The presets

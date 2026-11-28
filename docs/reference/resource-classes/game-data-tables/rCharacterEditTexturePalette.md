@@ -13,7 +13,7 @@ The character editor's texture palettes (eyebrows, scars, and so on, for players
 | Extension | `.edt_tex_pal` |
 | Version | `u32` at 0x0 = 34 (`getDataVersion()`, `cCharacterEditTexturePalette::DATA_VERSION`) |
 | [DTI](../../glossary.md#dti) id | `0x02c13f1d` |
-| Base chain | `rCharacterEditTexturePalette : rTbl2<cCharacterEditTexturePalette> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rCharacterEditTexturePalette : rTbl2<cCharacterEditTexturePalette> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rCharacterEditTexturePalette.h` |
 
@@ -21,11 +21,11 @@ The character editor's texture palettes (eyebrows, scars, and so on, for players
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in the format census |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 7 loose files; 7 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 7 of 7 files (all-roots run t649) |
-| Save | own 0; derived 7 of 7 round trips |
+| Save | own 0; derived 7 of 7 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -43,7 +43,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`. The 
 
 ## Sample values
 
-`nativePC/rom/character_edit_common/obj/pl/pl000000/edit/palette/common/eyebrow.edt_tex_pal` (792 bytes): 28 records of `cCharacterEditTexturePalette` (40 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/character_edit_common/obj/pl/pl000000/edit/palette/common/eyebrow.edt_tex_pal` (792 bytes): 28 records of `cCharacterEditTexturePalette` (40 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mUID` | `mRandom` |
 | --- | --- |
@@ -53,7 +53,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`. The 
 | 3 | 0 |
 | 4 | 0 |
 
-1 member the dump does not print and the extractor does not name is left out. ddon-extractor's JSON agrees on all 56 values compared.
+1 member the dump does not print and the extractor does not name is left out. [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON agrees on all 56 values compared.
 
 ## Data model
 
@@ -127,12 +127,12 @@ No data members.
 | Direction | Class | Kind |
 | --- | --- | --- |
 | loads or holds | [rTexture](../texture-and-material/rTexture.md) | DTI in files: 186 hits in 7 of 7 files (`mPath`) |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 7 entries in ARCC tables |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 7 entries in [ARCC](../../glossary.md#arcc) tables |
 | loaded or held by | [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | DTI in files: 7 hits in `lng_jpn.lrc` |
 
 ## Algorithms
 
-The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
 
 ## Sample files
 

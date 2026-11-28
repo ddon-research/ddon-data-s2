@@ -4,16 +4,16 @@ status: reconstructed
 
 # rBowActParamList
 
-The bow actions' parameters for one job, as a serialized list: per action its camera, shot, charge, stamina and lock-on settings, which movements it allows, its motions and its effects; one file per bow job (`job03_bow_param`, `job08_bow_param`) *(the grouping is inferred from the property names)*.
+The bow actions' parameters for one job, as a serialized list: per action its camera, shot, charge, stamina and lock-on settings, which movements it allows, its motions and its effects; one file per bow job (`job03_bow_param`, `job08_bow_param`) *(the grouping is [inferred](../../glossary.md#inferred) from the property names)*.
 
 ## At a glance
 
 | | |
 | --- | --- |
 | Extension | `.bap` |
-| Version | XFS 15, minor version 20 (`DATA_VERSION = 20`); `u16` at 0x6 is 20 in 2 of 2 files |
+| Version | [XFS](../../glossary.md#xfs) 15, minor version 20 (`DATA_VERSION = 20`); `u16` at 0x6 is 20 in 2 of 2 files |
 | [DTI](../../glossary.md#dti) id | `0x5b334013` |
-| Base chain | `rBowActParamList : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rBowActParamList : cResource : MtObject` |
 | Category | [Game data (other)](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rBowActParamList.h` |
 
@@ -119,7 +119,7 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | inner: archive entries, 2 loaded by the harness |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | inner: archive entries, 2 loaded by the [harness](../../glossary.md#harness) |
 
 ## Algorithms
 

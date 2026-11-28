@@ -4,7 +4,7 @@ status: reconstructed
 
 # rJobTutorialQuestList
 
-The job tutorial quests: a list of quest ids *([inferred](../../glossary.md#inferred) from the member and the file name `jobTutorialQuestList`)*.
+The job tutorial [quests](../../glossary.md#quest): a list of quest ids *([inferred](../../glossary.md#inferred) from the member and the file name `jobTutorialQuestList`)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ The job tutorial quests: a list of quest ids *([inferred](../../glossary.md#infe
 | Extension | `.jtq` |
 | Version | 1: `u16` at 0x4 after the magic `JTQ\0` (0x51544a); the `u32` at 0x4 is 917,505 (0xe0001: version 1 and the low half of the count) in the one file |
 | [DTI](../../glossary.md#dti) id | `0x39c5f515` |
-| Base chain | `rJobTutorialQuestList : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rJobTutorialQuestList : cResource : MtObject` |
 | Category | [Game data (other)](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rJobTutorialQuestList.h` |
 
@@ -34,7 +34,7 @@ The job tutorial quests: a list of quest ids *([inferred](../../glossary.md#infe
 
 ## Sample values
 
-`nativePC/rom/game_common/quest/jobTutorialQuestList.jtq` (66 bytes): 14 records in the extractor's `JobTutorialQuestList` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+`nativePC/rom/game_common/quest/jobTutorialQuestList.jtq` (66 bytes): 14 records in the extractor's `JobTutorialQuestList` list, the first 5 shown. Decoded by [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON export: the [harness](../../glossary.md#harness)'s field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
 
 | `QuestId` | `QuestName` |
 | --- | --- |

@@ -8,7 +8,7 @@ The game's parameter tables, most of them `rTbl2` tables of one record type ([rT
 
 | Class | Extension | Status | Purpose |
 | --- | --- | --- | --- |
-| [rActorLight](rActorLight.md) | `.ali` | reconstructed | Character point lights per stage (an `rTable`) |
+| [rActorLight](rActorLight.md) | `.ali` | reconstructed | Character point lights per [stage](../../glossary.md#stage) (an `rTable`) |
 | [rAdjLimitParam](rAdjLimitParam.md) | `.alp` | reconstructed | Bounds of the damage formula's adjustments |
 | [rAdjustParam](rAdjustParam.md) | `.ajp` | reconstructed | Player adjustment factors, one `f32` per record |
 | [rAnimalData](rAnimalData.md) | `.aml` | reconstructed | Animal positions and angles in the player's room |
@@ -39,7 +39,7 @@ The game's parameter tables, most of them `rTbl2` tables of one record type ([rT
 | [rDamageSaveEmLvParam](rDamageSaveEmLvParam.md) | `.damage_save` | reconstructed | Damage-save parameters per enemy level |
 | [rDamageSpecialAdj](rDamageSpecialAdj.md) | `.damage_spAdj` | reconstructed | Special damage rates for enemies |
 | [rDmJobAdjParam](rDmJobAdjParam.md) | `.dja` | reconstructed | Damage adjustments per player job |
-| [rDmJobPawnAdjParam](rDmJobPawnAdjParam.md) | `.dja_pawn` | reconstructed | Damage adjustments per pawn job |
+| [rDmJobPawnAdjParam](rDmJobPawnAdjParam.md) | `.dja_pawn` | reconstructed | Damage adjustments per [pawn](../../glossary.md#pawn) job |
 | [rDmLvPawnAdjParam](rDmLvPawnAdjParam.md) | `.cdl_pawn` | reconstructed | Pawn damage adjustment per level |
 | [rDmVecWeightParam](rDmVecWeightParam.md) | `.dvw` | reconstructed | Knock-back weight classes |
 | [rEmBaseInfoSv](rEmBaseInfoSv.md) | `.ebi_sv` | reconstructed | Enemy id to enemy category |
@@ -80,7 +80,7 @@ The game's parameter tables, most of them `rTbl2` tables of one record type ([rT
 | [rHumanEnemyPreset](rHumanEnemyPreset.md) | `.hmpre` | reconstructed | Human-enemy presets: skill list, equipment, flags |
 | [rJobBaseParam](rJobBaseParam.md) | `.jobbase` | reconstructed | Base stats of the player's jobs |
 | [rJobLevelUpTbl2](rJobLevelUpTbl2.md) | `.jlt2` | reconstructed | A job's attack and defence gains per level |
-| [rJobMasterCtrl](rJobMasterCtrl.md) | `.jmc` | reconstructed | Job masters: talks, tutorial quests, area |
+| [rJobMasterCtrl](rJobMasterCtrl.md) | `.jmc` | reconstructed | Job masters: talks, tutorial [quests](../../glossary.md#quest), area |
 | [rJumpParamTbl](rJumpParamTbl.md) | `.jmp` | reconstructed | The player's jump speeds and gravity |
 | [rKeyCustomParam](rKeyCustomParam.md) | `.kcp` | reconstructed | Key and pad binding presets |
 | [rMagicChantParam](rMagicChantParam.md) | `.chant` | reconstructed | How each spell of a magic job is chanted and cast |

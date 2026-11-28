@@ -4,7 +4,7 @@ status: reconstructed
 
 # rFurnitureData
 
-Where the furniture of the player's room stands: each record places one object (`mOmId`) at a position with an angle. One file, `st0211.fnd`, for the room stage `st0211` *([inferred](../../glossary.md#inferred) from the member and file names)*.
+Where the furniture of the player's room stands: each record places one object (`mOmId`) at a position with an angle. One file, `st0211.fnd`, for the room [stage](../../glossary.md#stage) `st0211` *([inferred](../../glossary.md#inferred) from the member and file names)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ Where the furniture of the player's room stands: each record places one object (
 | Extension | `.fnd` |
 | Version | `u32` at 0x0 = 4 (`getDataVersion()`, `cFurnitureData::DATA_VERSION`) |
 | [DTI](../../glossary.md#dti) id | `0x3093161c` |
-| Base chain | `rFurnitureData : rTbl2<cFurnitureData> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rFurnitureData : rTbl2<cFurnitureData> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rFurnitureData.h` |
 
@@ -21,11 +21,11 @@ Where the furniture of the player's room stands: each record places one object (
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in the format census |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1 of 1 file (all-roots run t649) |
-| Save | own 0; derived 1 of 1 round trip |
+| Save | own 0; derived 1 of 1 [round trip](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -40,11 +40,11 @@ The [rTbl2 layout](../../formats/rtbl2.md), read by the class's own `rFurnitureD
 | `mPos` | `MtVector3` (`readV3`, 12 bytes) | 0x10 |
 | `mAngle` | `MtVector3` (`readV3`, 12 bytes) | 0x20 |
 
-The default `rTbl2<cFurnitureData>::loadCore` (0x1a91550) is also in the ELF. No `save` of its own; the reconstruction's derived save inverts `loadData`.
+The default `rTbl2<cFurnitureData>::loadCore` (0x1a91550) is also in the [ELF](../../glossary.md#elf). No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/MyRoom/scr/st0211/etc/st0211.fnd` (3,200 bytes): 114 records of `cFurnitureData` (48 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/MyRoom/scr/st0211/etc/st0211.fnd` (3,200 bytes): 114 records of `cFurnitureData` (48 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mOmId` |
 | --- |
@@ -54,7 +54,7 @@ The default `rTbl2<cFurnitureData>::loadCore` (0x1a91550) is also in the ELF. No
 | 502933 |
 | 502934 |
 
-The 2 members the dump does not print (`mPos`, `mAngle`) are left out. ddon-extractor's JSON disagrees on all 114 `mOmId` values, and the reconstruction's load decides: the extractor reads each record one `u32` early, so its `OmId` is 0 and its `Pos.X` is 7.04755e-40, the `f32` whose bits are 502930, this load's `mOmId`. Its `Pos` and `Angle` are shifted the same way and are not shown.
+The 2 members the dump does not print (`mPos`, `mAngle`) are left out. [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON disagrees on all 114 `mOmId` values, and the reconstruction's load decides: the extractor reads each record one `u32` early, so its `OmId` is 0 and its `Pos.X` is 7.04755e-40, the `f32` whose bits are 502930, this load's `mOmId`. Its `Pos` and `Angle` are shifted the same way and are not shown.
 
 ## Data model
 
@@ -120,13 +120,13 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1 entry in an ARCC table |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1 entry in an [ARCC](../../glossary.md#arcc) table |
 
 The room's other tables: [rFurnitureGroup](rFurnitureGroup.md), [rFurnitureItem](rFurnitureItem.md), [rFurnitureLayout](rFurnitureLayout.md) and [rAnimalData](rAnimalData.md) (no edge in the graph links them).
 
 ## Algorithms
 
-The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
 
 ## Sample files
 

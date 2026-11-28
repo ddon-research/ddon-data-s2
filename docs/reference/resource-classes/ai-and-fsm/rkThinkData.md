@@ -13,7 +13,7 @@ An enemy's thinking tables: lists of think records, each a table type, flags, di
 | Extension | `.pen` |
 | Version | 20 (`DATA_VERSION`): `u32` at 0x4 after the magic `pen\0` (0x6e6570); 20 in 64 of 64 sampled files |
 | [DTI](../../glossary.md#dti) id | `0x593653d3` |
-| Base chain | `rkThinkData : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rkThinkData : cResource : MtObject` |
 | Category | [AI and FSM](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rkThinkData.h` |
 
@@ -101,13 +101,13 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | inner: archive entries, 381 loaded by the harness |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | inner: archive entries, 381 loaded by the [harness](../../glossary.md#harness) |
 | loaded or held by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md) | DTI in files: 37 in 12 of 24 sampled `.ala` |
 | loaded or held by | [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | DTI in files: 29 in `lng_jpn.lrc` |
 
 ## Layout differences
 
-The byte size before each list is the size of the PC's 32-bit records; the PS4 build's `kTHINKDATA` differs in size *(inferred from the census's verdict)*. The host rewrites the sizes and records to the PS4 layout at staging with `pc32` ([PS4 and PC layouts](../../../explanation/resources/ps4-and-pc.md)).
+The byte size before each list is the size of the PC's 32-bit records; the PS4 build's `kTHINKDATA` differs in size *(inferred from the [census](../../glossary.md#census)'s verdict)*. The host rewrites the sizes and records to the PS4 layout at staging with `pc32` ([PS4 and PC layouts](../../../explanation/resources/ps4-and-pc.md)).
 
 ## Sample files
 

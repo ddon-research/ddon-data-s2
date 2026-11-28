@@ -13,7 +13,7 @@ How an enemy category turns when it takes a damage reaction: per category and re
 | Extension | `.edv` |
 | Version | `u32` at 0x0 = 2 (`getDataVersion()`, `cEmDamageDirInfo::DATA_VERSION`) |
 | [DTI](../../glossary.md#dti) id | `0x1424c8ef` |
-| Base chain | `rEmDamageDirInfo : rTbl2<cEmDamageDirInfo> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rEmDamageDirInfo : rTbl2<cEmDamageDirInfo> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rEmDamageDirInfo.h` |
 
@@ -21,11 +21,11 @@ How an enemy category turns when it takes a damage reaction: per category and re
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in the format census |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 2 loose files; 2 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 2 of 2 files (all-roots run t649) |
-| Save | own 0; derived 2 of 2 round trips |
+| Save | own 0; derived 2 of 2 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -44,7 +44,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/em_common/obj/em/emParams/emDamageDirInfo.edv` (2,609 bytes): 153 records of `cEmDamageDirInfo` (32 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/em_common/obj/em/emParams/emDamageDirInfo.edv` (2,609 bytes): 153 records of `cEmDamageDirInfo` (32 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mEmCategory` | `mDmReactionType` | `mDirJudgeType` | `mIsAdjustDir` | `mIsWeightSpeedXZ` | `mIsWeightSpeedY` | `mIsWeightAccXZ` | `mIsWeightAccY` |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -54,7 +54,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 | 0 | 3 | 0 | true | true | true | true | true |
 | 0 | 4 | 1 | true | true | true | true | true |
 
-ddon-extractor's JSON agrees on all 1,224 values compared.
+[ddon-extractor](../../glossary.md#ddon-extractor)'s JSON agrees on all 1,224 values compared.
 
 ## Data model
 
@@ -121,11 +121,11 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 2 entries in ARCC tables |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 2 entries in [ARCC](../../glossary.md#arcc) tables |
 
 ## Algorithms
 
-The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
 
 ## Sample files
 

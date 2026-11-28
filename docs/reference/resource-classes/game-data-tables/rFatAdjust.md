@@ -13,7 +13,7 @@ Body-fat corrections for the character editor: each record gives a fat threshold
 | Extension | `.fat_adjust` |
 | Version | `u32` at 0x0 = 4 (`getDataVersion()`, `cFatAdjust::DATA_VERSION`) |
 | [DTI](../../glossary.md#dti) id | `0x3a4ac634` |
-| Base chain | `rFatAdjust : rTbl2<cFatAdjust> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rFatAdjust : rTbl2<cFatAdjust> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rFatAdjust.h` |
 
@@ -21,11 +21,11 @@ Body-fat corrections for the character editor: each record gives a fat threshold
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in the format census |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 3 loose files; 3 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 3 of 3 files (all-roots run t649) |
-| Save | own 0; derived 3 of 3 round trips |
+| Save | own 0; derived 3 of 3 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole; every load method proven |
 
 ## Inner workings
@@ -42,7 +42,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/character_edit_common/obj/pl/pl000000/edit/preset/body/custom.fat_adjust` (316 bytes): 11 records of `cFatAdjust` (48 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/character_edit_common/obj/pl/pl000000/edit/preset/body/custom.fat_adjust` (316 bytes): 11 records of `cFatAdjust` (48 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mThreshold` |
 | --- |
@@ -120,12 +120,12 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 3 entries in ARCC tables |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 3 entries in [ARCC](../../glossary.md#arcc) tables |
 | loaded or held by | [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | DTI in files: 3 hits in `lng_jpn.lrc` |
 
 ## Algorithms
 
-The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
 
 ## Sample files
 

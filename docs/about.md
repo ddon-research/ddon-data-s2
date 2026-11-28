@@ -9,7 +9,7 @@ A page serves one need. Diátaxis's compass sorts them: does the page inform act
 | Folder | Kind | Holds here | Never holds |
 | --- | --- | --- | --- |
 | `explanation/` | understanding, read away from the work | the arc42 architecture of the client: why the frameworks split as they do, how a frame runs, how resources live and die, why PC and PS4 files differ | field tables, step lists |
-| `reference/` | facts looked up during the work | file layouts (ARC, ARCC, ARCS, XFS, rTbl2), the source tree, versions and extensions, the resource classes, the glossary | argument, steps |
+| `reference/` | facts looked up during the work | file layouts (ARC, [ARCC](reference/glossary.md#arcc), ARCS, [XFS](reference/glossary.md#xfs), [rTbl2](reference/glossary.md#rtbl2)), the source tree, versions and [extensions](reference/glossary.md#extension), the resource classes, the glossary | argument, steps |
 | `how-to/` | steps toward one goal for a reader who knows the basics | find a class and its bodies, read an rTbl2 table, list an archive's entries | background a step does not need |
 | `tutorials/` | none | | |
 
@@ -22,10 +22,10 @@ The architecture is arc42 9.1, adapted to a client that is reverse-engineered ra
 | arc42 section | Here | Why |
 | --- | --- | --- |
 | 1 Introduction and goals | [overview](explanation/architecture/index.md#1-introduction-and-goals), purpose and readers only | The original team's quality goals and stakeholders are unknown. No document of theirs survives in the binary, so none is invented. |
-| 2 Constraints | [overview](explanation/architecture/index.md#2-constraints) | The platform, compiler and SDK are recorded in the ELF. |
+| 2 Constraints | [overview](explanation/architecture/index.md#2-constraints) | The platform, compiler and SDK are recorded in the [ELF](reference/glossary.md#elf). |
 | 3 Context and scope | [overview](explanation/architecture/index.md#3-context-and-scope) | The servers and services the client talks to show in its classes. |
 | 4 Solution strategy | [overview](explanation/architecture/index.md#4-solution-strategy) | Stated as what the code shows (a framework split, singleton systems, a fixed frame order), never as a reason the original team gave. |
-| 5 Building blocks | the overview's level 1, then one page per subsystem | The source tree in DWARF gives the decomposition directly. |
+| 5 Building blocks | the overview's level 1, then one page per subsystem | The source tree in [DWARF](reference/glossary.md#dwarf) gives the decomposition directly. |
 | 6 Runtime view | [Main loop and threads](explanation/architecture/main-loop.md), [Resource lifecycle](explanation/resources/lifecycle.md), the sequence diagrams on the subsystem pages | |
 | 7 Deployment | [overview](explanation/architecture/index.md#7-deployment) | One process on the console and its servers; short. |
 | 8 Cross-cutting concepts | [Cross-cutting concepts](explanation/architecture/concepts.md) | The type registry, object model, allocators and properties every block uses. |
@@ -43,7 +43,7 @@ The reconstruction is not complete, so a page or section whose subsystem is only
     What is reconstructed, with its count; what is not; and whether the section rests on bodies or only on names and structure.
 ```
 
-- **One reconstruction.** Every count on these pages comes from the same reconstruction of the client, made on 2026-11-28 and exported to `recompilation/src/`. This page and the [Home](index.md) page name that date once; no other page repeats it. The totals are the reconstruction's own; a subsystem's count is taken over its reconstructed sources, where a method with code carries an `// Address:` line and a stub carries `DDON_STUB`. The grouping into subsystems is the docs' own, by file name.
+- **One reconstruction.** Every count on these pages comes from the same reconstruction of the client, made on 2026-11-28 and exported to `recompilation/src/`. This page and the [Home](index.md) page name that date once; no other page repeats it. The totals are the reconstruction's own; a subsystem's count is taken over its reconstructed sources, where a method with code carries an `// Address:` line and a [stub](reference/glossary.md#stub) carries `DDON_STUB`. The grouping into subsystems is the docs' own, by file name.
 - **The reconstruction's scope.** It starts from the 291 resource classes, its *roots*, and holds their type closure: every class their headers need, which reaches most frameworks, but not every class of the executable. A subsystem outside that closure appears only through the compile units and symbols.
 - **Names and structure.** A section whose bodies are mostly stubs says that it rests on declarations (classes, members, enumerators, vtable slots) and not on code.
 
@@ -51,8 +51,8 @@ The reconstruction is not complete, so a page or section whose subsystem is only
 
 - Every statement rests on something named: a DWARF compile unit or source path, a class or member from DWARF, a reconstructed body, a symbol, or a file on disk.
 - The authority is the PS4 ELF's DWARF, build 02020005, and the bodies rendered from its code. The reconstructed headers and sources under `recompilation/src/` carry those DWARF facts, grouped by the DWARF source path (`MT/`, `XFramework/`, `DD_ONLINE/prog/`).
-- IDA's output, the packet list in `packets/` and the recompilation's host code corroborate only.
-- A claim that rests on a name alone, or on IDA, is marked *inferred* in the text. The prefix conventions (`s` for a system, `u` for a unit, `r` for a resource) are such inferences wherever DWARF's inheritance does not confirm them.
+- IDA's output, the [packet](reference/glossary.md#packet) list in `packets/` and the recompilation's host code corroborate only.
+- A claim that rests on a name alone, or on IDA, is marked *[inferred](reference/glossary.md#inferred)* in the text. The prefix conventions (`s` for a system, `u` for a unit, `r` for a resource) are such inferences wherever DWARF's inheritance does not confirm them.
 - Source paths are written as text: `XFramework/sResource.h` names the reconstructed header of that DWARF path.
 
 ## Writing

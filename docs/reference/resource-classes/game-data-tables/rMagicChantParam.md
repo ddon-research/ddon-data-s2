@@ -4,7 +4,7 @@ status: reconstructed
 
 # rMagicChantParam
 
-How each spell of a magic job is chanted and cast: per spell, the chant motion and time (and a second chant stage), where the shot comes from and where it aims without a lock-on, the shot and end motions and cameras, the shell it fires, whether the caster can move, the chant command, auto-aim, effects and sounds. One file per job (`job04.chant`, `job05.chant`), also under human enemies' `obj/hmem/magic_chant` *([inferred](../../glossary.md#inferred) from the member and file names; `Magoc` and `AutoRock` are DWARF's spellings)*.
+How each spell of a magic job is chanted and cast: per spell, the chant motion and time (and a second chant [stage](../../glossary.md#stage)), where the shot comes from and where it aims without a lock-on, the shot and end motions and cameras, the shell it fires, whether the caster can move, the chant command, auto-aim, effects and sounds. One file per job (`job04.chant`, `job05.chant`), also under human enemies' `obj/hmem/magic_chant` *([inferred](../../glossary.md#inferred) from the member and file names; `Magoc` and `AutoRock` are [DWARF](../../glossary.md#dwarf)'s spellings)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ How each spell of a magic job is chanted and cast: per spell, the chant motion a
 | Extension | `.chant` |
 | Version | `u32` at 0x0 = 17 (`getDataVersion()`, `cMagicChantParam::DATA_VERSION`) |
 | [DTI](../../glossary.md#dti) id | `0x05bcdc9d` |
-| Base chain | `rMagicChantParam : rTbl2<cMagicChantParam> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rMagicChantParam : rTbl2<cMagicChantParam> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rMagicChantParam.h` |
 
@@ -21,11 +21,11 @@ How each spell of a magic job is chanted and cast: per spell, the chant motion a
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in the format census |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 23 loose files; 23 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 23 of 23 files (all-roots run t649; golden t661 the same) |
-| Save | own 0; derived 23 of 23 round trips (written route) |
+| Save | own 0; derived 23 of 23 [round trips](../../glossary.md#round-trip) (written route) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -48,7 +48,7 @@ No `save` of its own; the reconstruction's derived save writes the same fields b
 
 ## Sample values
 
-`nativePC/rom/EM/EM011003/obj/hmem/magic_chant/job04.chant` (5,188 bytes): 14 records of `cMagicChantParam` (416 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/EM/EM011003/obj/hmem/magic_chant/job04.chant` (5,188 bytes): 14 records of `cMagicChantParam` (416 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
 | --- | --- | --- | --- | --- | --- |
@@ -61,7 +61,7 @@ No `save` of its own; the reconstruction's derived save writes the same fields b
 | `mIsSetCustomChantTime` | false | false | false | false | false |
 | `mCustomChantTime_Gi` † | [0, 0, 0, 0, …] (10) | [0, 0, 0, 0, …] (10) | [0, 0, 0, 0, …] (10) | [0, 0, 0, 0, …] (10) | [0, 0, 0, 0, …] (10) |
 
-The first 8 of 46 members. † ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 574 values compared.
+The first 8 of 46 members. † [ddon-extractor](../../glossary.md#ddon-extractor)'s value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 574 values compared.
 
 ## Data model
 
@@ -128,12 +128,12 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 23 entries in ARCC tables |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 23 entries in [ARCC](../../glossary.md#arcc) tables |
 | loaded or held by | [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | DTI in files: 7 hits in `lng_jpn.lrc` |
 
 ## Algorithms
 
-The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
 
 ## Sample files
 

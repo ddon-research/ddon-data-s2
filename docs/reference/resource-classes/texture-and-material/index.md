@@ -11,6 +11,6 @@ Textures ([rTexture](../texture-and-material/rTexture.md), the largest class on 
 | [rMaterial](rMaterial.md) | `.mrl` | Reconstructed | A model's materials, their states and textures |
 | [rRenderTargetTexture](rRenderTargetTexture.md) | `.rtex` | Reconstructed | A texture the game renders into, sized from the screen |
 | [rTexDetailEdit](rTexDetailEdit.md) | `.tde` | Reconstructed | Detail settings per texture path |
-| [rTexture](rTexture.md) | `.tex` | Reconstructed | A texture in MT's own container, block-compressed pixels |
+| [rTexture](rTexture.md) | `.tex` | Reconstructed | A texture in [MT](../../glossary.md#mt)'s own container, block-compressed pixels |
 
 Purposes rest on member names unless the page says otherwise.

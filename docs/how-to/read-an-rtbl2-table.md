@@ -1,6 +1,6 @@
 # Read an rTbl2 table's head
 
-Check that a table file matches its class's version and read its record count, for a class that keeps the default `loadCore` ([rTbl2](../reference/formats/rtbl2.md)). The example is `rAchievement`, extension `.acv`. You need the PC client's files, Python 3 and `rg`.
+Check that a table file matches its class's version and read its record count, for a class that keeps the default `loadCore` ([rTbl2](../reference/formats/rtbl2.md)). The example is `rAchievement`, [extension](../reference/glossary.md#extension) `.acv`. You need the [PC client](../reference/glossary.md#pc-client)'s files, Python 3 and `rg`.
 
 1. **Find the class's extension and version.** Both are one-line bodies in the class's `.cpp`:
 

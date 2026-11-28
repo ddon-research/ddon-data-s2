@@ -4,7 +4,7 @@ status: reconstructed
 
 # rNavigationMesh
 
-A stage part's navigation mesh for the AI's path finding: vertices, polygon nodes with their attributes, and the links between nodes with costs, sizes and heights *(the framework's class; inferred from the members `mpPolygonVertex`, `nodeData`, `mLinkCost`, `mPortalNumber`)*.
+A [stage](../../glossary.md#stage) part's navigation mesh for the AI's path finding: vertices, polygon nodes with their attributes, and the links between nodes with costs, sizes and heights *(the framework's class; [inferred](../../glossary.md#inferred) from the members `mpPolygonVertex`, `nodeData`, `mLinkCost`, `mPortalNumber`)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ A stage part's navigation mesh for the AI's path finding: vertices, polygon node
 | Extension | `.nav` |
 | Version | `DATA_VERSION` 33 (`u32` at 0x4, after the magic `NAV\0`) |
 | [DTI](../../glossary.md#dti) id | `0x4ef19843` |
-| Base chain | `rNavigationMesh : rAIPathBase : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rNavigationMesh : rAIPathBase : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/XFramework/rNavigationMesh.h` |
 
@@ -25,7 +25,7 @@ A stage part's navigation mesh for the AI's path finding: vertices, polygon node
 | Files | 438 loose files; 438 archive entries |
 | [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 438 of 438 files |
-| Save | 438 of 438 round-trip through its own save |
+| Save | 438 of 438 [round-trip](../../glossary.md#round-trip) through its own save |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -39,7 +39,7 @@ A stage part's navigation mesh for the AI's path finding: vertices, polygon node
 
 ## Sample values
 
-`nativePC/rom/stage/pd000/pd000_00/scr/pd/pd000/etc/pd000_00_nav.nav` (159,152 bytes): 544 records in the extractor's `Node` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+`nativePC/rom/stage/pd000/pd000_00/scr/pd/pd000/etc/pd000_00_nav.nav` (159,152 bytes): 544 records in the extractor's `Node` list, the first 5 shown. Decoded by [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON export: the [harness](../../glossary.md#harness)'s field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
 
 | Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
 | --- | --- | --- | --- | --- | --- |

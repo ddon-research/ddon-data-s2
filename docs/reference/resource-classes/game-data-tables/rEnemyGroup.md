@@ -13,7 +13,7 @@ The game's enemy groups: each record gives a group id, the index of its name mes
 | Extension | `.emg` |
 | Version | `u32` at 0x0 = 1 (`getDataVersion()`, `cEnemyGroup::DATA_VERSION`) |
 | [DTI](../../glossary.md#dti) id | `0x6a6070dc` |
-| Base chain | `rEnemyGroup : rTbl2<cEnemyGroup> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rEnemyGroup : rTbl2<cEnemyGroup> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rEnemyGroup.h` |
 
@@ -21,11 +21,11 @@ The game's enemy groups: each record gives a group id, the index of its name mes
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in the format census |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1 of 1 file (all-roots run t649; golden t661 the same) |
-| Save | own 0; derived 1 of 1 round trip (written route) |
+| Save | own 0; derived 1 of 1 [round trip](../../glossary.md#round-trip) (written route) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -42,7 +42,7 @@ No `save` of its own; the reconstruction's derived save writes the two fields, t
 
 ## Sample values
 
-`nativePC/rom/game_common/param/enemy_group.emg` (4,980 bytes): 292 records of `cEnemyGroup` (48 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/game_common/param/enemy_group.emg` (4,980 bytes): 292 records of `cEnemyGroup` (48 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mEnemyGroupId` | `mMsgIndex` | `mEmList` † |
 | --- | --- | --- |
@@ -52,7 +52,7 @@ No `save` of its own; the reconstruction's derived save writes the two fields, t
 | 4 | 3 | [65795, 65797] |
 | 5 | 4 | [65796] |
 
-† ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 584 values compared. An `mEmList` entry such as 65792 (0x010100) is an enemy id, named like the `EM/EM010100` folder *(inferred from the folder names)*.
+† [ddon-extractor](../../glossary.md#ddon-extractor)'s value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 584 values compared. An `mEmList` entry such as 65792 (0x010100) is an enemy id, named like the `EM/EM010100` folder *(inferred from the folder names)*.
 
 ## Data model
 
@@ -122,11 +122,11 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1 entry in an ARCC table |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1 entry in an [ARCC](../../glossary.md#arcc) table |
 
 ## Algorithms
 
-The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
 
 ## Sample files
 

@@ -4,7 +4,7 @@ status: reconstructed
 
 # rStageList
 
-The list of every stage in the game: per stage its number, type, recommended level, name message and a version *([inferred](../../glossary.md#inferred) from the members of `rStageList::Info`)*. One file, `base/scr/stage_list.slt`.
+The list of every [stage](../../glossary.md#stage) in the game: per stage its number, type, recommended level, name message and a version *([inferred](../../glossary.md#inferred) from the members of `rStageList::Info`)*. One file, `base/scr/stage_list.slt`.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ The list of every stage in the game: per stage its number, type, recommended lev
 | Extension | `.slt` |
 | Version | `DATA_VERSION` 34 (at 0x4, after the magic `slt\0`) |
 | [DTI](../../glossary.md#dti) id | `0x21502841` |
-| Base chain | `rStageList : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rStageList : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rStageList.h` |
 
@@ -25,7 +25,7 @@ The list of every stage in the game: per stage its number, type, recommended lev
 | Files | 1 loose file; 1 archive entry |
 | [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 1 of 1 file |
-| Save | 1 of 1 round-trips through its own save |
+| Save | 1 of 1 [round-trips](../../glossary.md#round-trip) through its own save |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -39,7 +39,7 @@ The list of every stage in the game: per stage its number, type, recommended lev
 
 ## Sample values
 
-`nativePC/rom/base/scr/stage_list.slt` (6,319 bytes): 371 records in the extractor's `StageListInfoList` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+`nativePC/rom/base/scr/stage_list.slt` (6,319 bytes): 371 records in the extractor's `StageListInfoList` list, the first 5 shown. Decoded by [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON export: the [harness](../../glossary.md#harness)'s field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
 
 | `MessageId` | `RecommendLevel` | `StageId` | `StageName` | `StageNo` | `Type` | `TypeName` | `Version` |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -51,7 +51,7 @@ The list of every stage in the game: per stage its number, type, recommended lev
 
 ## Data model
 
-The stage list is the table every other stage table keys into: 371 stages, each with its number (100, 200, … 9001), a type, a recommended level, a version and the index of its name in `stage_list.gmd`. That index is how the game names a stage: stage 100 is Lestania, 200 The White Dragon Temple, 201 the Audience Chamber. ddon-extractor names the types (a lead): most stages, 292, are dungeons, 55 are safe areas, 11 are fields and 10 are lobbies. See [How a stage is put together](../../../explanation/resources/stage-structure.md).
+The stage list is the table every other stage table keys into: 371 stages, each with its number (100, 200, … 9001), a type, a recommended level, a version and the index of its name in `stage_list.gmd`. That index is how the game names a stage: stage 100 is [Lestania](../../glossary.md#lestania), 200 The White Dragon Temple, 201 the Audience Chamber. ddon-extractor names the types (a lead): most stages, 292, are dungeons, 55 are safe areas, 11 are fields and 10 are [lobbies](../../glossary.md#lobby). See [How a stage is put together](../../../explanation/resources/stage-structure.md).
 
 <!-- data-model:generated begin -->
 The classes `rStageList` holds its data in, from the DWARF layout records: 3 types with 5 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.

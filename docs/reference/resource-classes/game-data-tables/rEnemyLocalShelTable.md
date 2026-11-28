@@ -13,7 +13,7 @@ An enemy's local shells: each record names a shell number to fire, a sync-flag b
 | Extension | `.esh` |
 | Version | `u32` at 0x0 = 260 (`getDataVersion()`, `cEnemyLocalShelTable::DATA_VERSION`) |
 | [DTI](../../glossary.md#dti) id | `0x670d0cda` |
-| Base chain | `rEnemyLocalShelTable : rTbl2<cEnemyLocalShelTable> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rEnemyLocalShelTable : rTbl2<cEnemyLocalShelTable> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rEnemyLocalShelTable.h` |
 
@@ -21,11 +21,11 @@ An enemy's local shells: each record names a shell number to fire, a sync-flag b
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in the format census |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1 of 1 file (all-roots run t649) |
-| Save | own 0; derived 1 of 1 round trip |
+| Save | own 0; derived 1 of 1 [round trip](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -43,7 +43,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/EM/EM011150/obj/em/em011150/params/em011150.esh` (21 bytes): 1 record of `cEnemyLocalShelTable` (24 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/EM/EM011150/obj/em/em011150/params/em011150.esh` (21 bytes): 1 record of `cEnemyLocalShelTable` (24 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | Field | Record 0 |
 | --- | --- |
@@ -116,11 +116,11 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1 entry in an ARCC table |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1 entry in an [ARCC](../../glossary.md#arcc) table |
 
 ## Algorithms
 
-The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
 
 ## Sample files
 

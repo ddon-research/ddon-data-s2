@@ -1,11 +1,11 @@
 # Area, land and spot names
 
 !!! note "Where the text comes from"
-    *Name (JP)* is the game's own Japanese text, read from the message files of an unpatched client (build 02030010 for the common lists, build 01010004 for the NPC and quest names). *Name (EN)* is the text the documented client, build 02030004, carries in the same message file under the same key: a translation patch wrote it there (the community's riftcrystal DDON-Translation data, which has no licence file), so it is that client's text as it stands, not the game's. How the names resolve: [Names](index.md).
+    *Name (JP)* is the game's own Japanese text, read from the message files of an unpatched client (build 02030010 for the common lists, build 01010004 for the NPC and [quest](../glossary.md#quest) names). *Name (EN)* is the text the documented client, build 02030004, carries in the same message file under the same key: a translation patch wrote it there (the community's riftcrystal DDON-Translation data, which has no licence file), so it is that client's text as it stands, not the game's. How the names resolve: [Names](index.md).
 
 ## Area names
 
-The 17 areas of `ui/gui_cmn/ui/00_message/common/area_list.gmd`, by the key `AREA_NAME_<area id>`, the id of the area master and the area stage list. 17 ids; 17 with a name, 17 with the Japanese.
+The 17 areas of `ui/gui_cmn/ui/00_message/common/area_list.gmd`, by the key `AREA_NAME_<area id>`, the id of the [area master](../glossary.md#area-master) and the area [stage](../glossary.md#stage) list. 17 ids; 17 with a name, 17 with the Japanese.
 
 | Area id | Key | Name (EN) | Name (JP) |
 | --- | --- | --- | --- |
@@ -29,7 +29,7 @@ The 17 areas of `ui/gui_cmn/ui/00_message/common/area_list.gmd`, by the key `ARE
 
 ## Land names
 
-The lands of `ui/gui_cmn/ui/00_message/common/land_name.gmd`: land id `n` is message `n - 1` (ddon-extractor's `getLandName`). 3 ids; 3 with a name, 3 with the Japanese.
+The lands of `ui/gui_cmn/ui/00_message/common/land_name.gmd`: land id `n` is message `n - 1` ([ddon-extractor](../glossary.md#ddon-extractor)'s `getLandName`). 3 ids; 3 with a name, 3 with the Japanese.
 
 | Land id | Key | Name (EN) | Name (JP) |
 | --- | --- | --- | --- |

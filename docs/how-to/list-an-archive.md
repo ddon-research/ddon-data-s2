@@ -1,6 +1,6 @@
 # List an archive's header
 
-Read an `.arc` file's kind, version and entry count, and list an ARCS file's resource ids ([Archive](../reference/formats/archive.md)). You need the PC client's files and Python 3.
+Read an `.arc` file's kind, version and entry count, and list an [ARCS](../reference/glossary.md#arcc) file's resource ids ([Archive](../reference/formats/archive.md)). You need the [PC client](../reference/glossary.md#pc-client)'s files and Python 3.
 
 1. **Read the header.** It is 8 bytes: a 4-byte magic, a `u16` version and a `u16` count, little-endian:
 

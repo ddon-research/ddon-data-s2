@@ -13,7 +13,7 @@ The wind sway of an object's model: per primitive the quantization scale and off
 | Extension | `.swm` |
 | Version | `DATA_VERSION` 3805 (`u16` at 0x4, after `HEADER_MAGIC = 0x4d5753`, `SWM\0`) |
 | [DTI](../../glossary.md#dti) id | `0x257d2f7c` |
-| Base chain | `rSwingModel : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rSwingModel : cResource : MtObject` |
 | Category | [Model and mesh](index.md) |
 | Header | `recompilation/src/XFramework/rSwingModel.h` |
 
@@ -25,7 +25,7 @@ The wind sway of an object's model: per primitive the quantization scale and off
 | Files | 206 loose files; 206 archive entries |
 | [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 206 of 206 files |
-| Save | 206 of 206 round-trip through a derived save |
+| Save | 206 of 206 [round-trip](../../glossary.md#round-trip) through a derived save |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -36,7 +36,7 @@ The wind sway of an object's model: per primitive the quantization scale and off
 2. A `u32` primitive count, then that many `PRIMITIVE_QUANT_INFO` records in one block into `mpPrimQuantInfo`: `quant_scale`, `vertex_base`, `quant_offset`, and a word of bit fields (`vertex_num`, `vertex_stride`, `no_wind`, the three billboard flags).
 3. A `u32` vertex buffer size and, when it is not zero, that many bytes into a new `nDraw::VertexBuffer` (`mpVertexBuffer`).
 
-`rSwingModel::save` (0x11e1910, rendered) returns false without writing, so the census round-trips it through a derived save.
+`rSwingModel::save` (0x11e1910, rendered) returns false without writing, so the [census](../../glossary.md#census) round-trips it through a derived save.
 
 ## Data model
 
@@ -127,7 +127,7 @@ A struct of 64 bytes (0x40); no base.
 | Direction | Class | Kind |
 | --- | --- | --- |
 | named by | [rOmParam](../game-data-tables/rOmParam.md) | 94 DTI ids in 2 of 2 files |
-| loaded by | [rScheduler](../event-and-camera/rScheduler.md) | on the harness: 25 loaded through schedulers |
+| loaded by | [rScheduler](../event-and-camera/rScheduler.md) | on the [harness](../../glossary.md#harness): 25 loaded through schedulers |
 | held by | [rArchive](../archive-and-container/rArchive.md) | the `om/*.arc` and `stage/edit/*.arc` archives |
 
 ## Sample files

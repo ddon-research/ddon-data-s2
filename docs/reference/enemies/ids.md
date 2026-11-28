@@ -1,6 +1,6 @@
 # Enemy ids
 
-Every entry of the ELF's `nEnemy::EM_BASIC_INFO[386]`, the table indexed by `nEnemy::ENEMY_ID` ([Enemies](../../explanation/features/enemies.md#enemy-ids)). Per row: the index and its enumerator (DWARF's, `nEnemyID.h`), the id the packets and presets use, the archive `EM%06X` of that id in the PC build 02030004 with its entry count, the class (`EM_CLASS_TYPE`, and *climbed* for `HANG_TYPE_CLIMBED`), the flags (`EM_FLAG`), whether `base/param/preset.lop` has a preset of the id, the `rEnemyGroup` group holding it, and the English name ddon-extractor reads from the message files for the base information or the preset.
+Every entry of the [ELF](../glossary.md#elf)'s `nEnemy::EM_BASIC_INFO[386]`, the table indexed by `nEnemy::ENEMY_ID` ([Enemies](../../explanation/features/enemies.md#enemy-ids)). Per row: the index and its enumerator ([DWARF](../glossary.md#dwarf)'s, `nEnemyID.h`), the id the [packets](../glossary.md#packet) and presets use, the archive `EM%06X` of that id in the PC build 02030004 with its entry count, the class (`EM_CLASS_TYPE`, and *climbed* for `HANG_TYPE_CLIMBED`), the flags (`EM_FLAG`), whether `base/param/preset.lop` has a preset of the id, the `rEnemyGroup` group holding it, and the English name [ddon-extractor](../glossary.md#ddon-extractor) reads from the message files for the base information or the preset.
 
 ## Families
 

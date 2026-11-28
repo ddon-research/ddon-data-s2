@@ -4,7 +4,7 @@ status: reconstructed
 
 # rMsgSet
 
-A conversation script: groups of messages, each group naming its speaker (NPC) and each message pointing into a message package by index, with its display type and time, motion, voice and face; used for quests, pawn talk and NPC dialogue *([inferred](../../glossary.md#inferred) from the members and the folders)*.
+A conversation script: groups of messages, each group naming its speaker (NPC) and each message pointing into a message package by index, with its display type and time, motion, voice and face; used for [quests](../../glossary.md#quest), [pawn](../../glossary.md#pawn) talk and NPC dialogue *([inferred](../../glossary.md#inferred) from the members and the folders)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ A conversation script: groups of messages, each group naming its speaker (NPC) a
 | Extension | `.mss` |
 | Version | 3 (`DATA_VERSION`): `u16` at 0x4 after the magic `mgst` (`MAGIC`); 3 in 64 of 64 sampled files |
 | [DTI](../../glossary.md#dti) id | `0x133917ba` |
-| Base chain | `rMsgSet : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rMsgSet : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rMsgSet.h` |
 
@@ -36,7 +36,7 @@ A conversation script: groups of messages, each group naming its speaker (NPC) a
 
 ## Sample values
 
-`nativePC/rom/clankyoten/ui/00_message/pawn/clan/ppm001.mss` (1,022 bytes): 18 records in the extractor's `NativeMsgGroupArray` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+`nativePC/rom/clankyoten/ui/00_message/pawn/clan/ppm001.mss` (1,022 bytes): 18 records in the extractor's `NativeMsgGroupArray` list, the first 5 shown. Decoded by [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON export: the [harness](../../glossary.md#harness)'s field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
 
 | `GroupNameSerial` | `GroupSerial` | `GroupType` | `MsgData` | `NameDispOff` | `NpcId` | `NpcName` | `GroupTypeName` |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -48,7 +48,7 @@ A conversation script: groups of messages, each group naming its speaker (NPC) a
 
 ## Data model
 
-An NPC's lines, grouped into talks. A talk (`cMsgGroup`) names the NPC who speaks and holds its lines in order; a line (`cMsgData`) names its text by a message index into the `.gmd` beside the file, and adds how it is shown, a motion, a voice and a facial expression. Other tables start a talk by its serial number: [rSituationMsgCtrl](rSituationMsgCtrl.md) says in which part of the story a talk is said, and [rAreaMasterRankData](rAreaMasterRankData.md) which talk an area master gives at each rank.
+An NPC's lines, grouped into talks. A talk (`cMsgGroup`) names the NPC who speaks and holds its lines in order; a line (`cMsgData`) names its text by a message index into the `.gmd` beside the file, and adds how it is shown, a motion, a voice and a facial expression. Other tables start a talk by its serial number: [rSituationMsgCtrl](rSituationMsgCtrl.md) says in which part of the story a talk is said, and [rAreaMasterRankData](rAreaMasterRankData.md) which talk an [area master](../../glossary.md#area-master) gives at each rank.
 
 <!-- data-model:generated begin -->
 The classes `rMsgSet` holds its data in, from the DWARF layout records: 5 types with 15 fields, 5 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.

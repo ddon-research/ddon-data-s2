@@ -13,7 +13,7 @@ How a character catches or grabs: the catch type, the catch-action table to use,
 | Extension | `.cip` |
 | Version | `u32` at 0x0 = 18 (`getDataVersion()`, `cCatchInfoParam::DATA_VERSION`) |
 | [DTI](../../glossary.md#dti) id | `0x418c2ff7` |
-| Base chain | `rCatchInfoParam : rTbl2<cCatchInfoParam> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rCatchInfoParam : rTbl2<cCatchInfoParam> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rCatchInfoParam.h` |
 
@@ -21,11 +21,11 @@ How a character catches or grabs: the catch type, the catch-action table to use,
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in the format census |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 80 loose files; 80 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 80 of 80 files (all-roots run t649) |
-| Save | own 0; derived 80 of 80 round trips |
+| Save | own 0; derived 80 of 80 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -49,7 +49,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/EM/EM010310/obj/catchparam/em010310.cip` (36 bytes): 1 record of `cCatchInfoParam` (40 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/EM/EM010310/obj/catchparam/em010310.cip` (36 bytes): 1 record of `cCatchInfoParam` (40 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | Field | Record 0 |
 | --- | --- |
@@ -62,7 +62,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 | `mCheckSlaveDist` | 200 |
 | `mConstJointNo` | 255 |
 
-The first 8 of 10 members. ddon-extractor's JSON agrees on all 9 values compared.
+The first 8 of 10 members. [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON agrees on all 9 values compared.
 
 ## Data model
 
@@ -126,13 +126,13 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 80 entries in ARCC tables |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 80 entries in [ARCC](../../glossary.md#arcc) tables |
 | loaded or held by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md) | DTI in files: 12 hits in 6 of 24 sampled `.ala` |
 | loaded or held by | [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | DTI in files: 13 hits in `lng_jpn.lrc` |
 
 ## Algorithms
 
-The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
 
 ## Sample files
 

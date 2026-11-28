@@ -13,7 +13,7 @@ The cost-reduction rates of the crafting skills: per skill total, four cost rate
 | Extension | `.ckc` |
 | Version | `u32` at 0x0 = 2 (`getDataVersion()`, `cCraftSkillCostData::DATA_VERSION`) |
 | [DTI](../../glossary.md#dti) id | `0x7766ace5` |
-| Base chain | `rCraftSkillCost : rTbl2<cCraftSkillCostData> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rCraftSkillCost : rTbl2<cCraftSkillCostData> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rCraftSkillCost.h` |
 
@@ -21,11 +21,11 @@ The cost-reduction rates of the crafting skills: per skill total, four cost rate
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in the format census |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 3 loose files; 3 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 3 of 3 files (all-roots run t649) |
-| Save | own 0; derived 3 of 3 round trips |
+| Save | own 0; derived 3 of 3 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -41,7 +41,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/craft_common/craft/craftskill_cost.ckc` (3,648 bytes): 182 records of `cCraftSkillCostData` (32 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/craft_common/craft/craftskill_cost.ckc` (3,648 bytes): 182 records of `cCraftSkillCostData` (32 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mTotal` | `mCostRate1` | `mCostRate2` | `mCostRate3` | `mCostRate4` |
 | --- | --- | --- | --- | --- |
@@ -51,11 +51,11 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 | 3 | 94 | 93.5 | 84.1 | 83.4 |
 | 4 | 93.2 | 93 | 83.8 | 83.1 |
 
-ddon-extractor's JSON agrees on all 910 values compared.
+[ddon-extractor](../../glossary.md#ddon-extractor)'s JSON agrees on all 910 values compared.
 
 ## Data model
 
-An `rCraftSkillCost` (`craftskill_cost.ckc`) holds, for each total of a pawn's craft skill points (0 to 181), four cost rates in percent, falling from 100 to about 6 *(inferred from the names)*.
+An `rCraftSkillCost` (`craftskill_cost.ckc`) holds, for each total of a [pawn](../../glossary.md#pawn)'s craft skill points (0 to 181), four cost rates in percent, falling from 100 to about 6 *(inferred from the names)*.
 
 <!-- data-model:generated begin -->
 The classes `rCraftSkillCost` holds its data in, from the DWARF layout records: 2 types with 5 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
@@ -116,11 +116,11 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 3 entries in ARCC tables |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 3 entries in [ARCC](../../glossary.md#arcc) tables |
 
 ## Algorithms
 
-The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
 
 ## Sample files
 

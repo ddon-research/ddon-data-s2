@@ -13,7 +13,7 @@ A texture the game renders into at run time, such as the sky's cube map: the fil
 | Extension | `.rtex` |
 | Version | 0x9e, 158 (the header's version field, after the magic 0x585452, `RTX\0`) |
 | [DTI](../../glossary.md#dti) id | `0x7808ea10` |
-| Base chain | `rRenderTargetTexture : rTexture : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rRenderTargetTexture : rTexture : cResource : MtObject` |
 | Category | [Texture and material](index.md) |
 | Header | `recompilation/src/XFramework/rRenderTargetTexture.h` |
 
@@ -25,21 +25,21 @@ A texture the game renders into at run time, such as the sky's cube map: the fil
 | Files | 1,773 loose files; 1,773 archive entries |
 | [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 1,773 of 1,773 files |
-| Save | 1,772 round-trip through its own save; 1,773 of 1,773 through the derived save |
+| Save | 1,772 [round-trip](../../glossary.md#round-trip) through its own save; 1,773 of 1,773 through the derived save |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-`rRenderTargetTexture::load` (0x11ddb60, an [approximate body](../../glossary.md#body) that the harness verifies) reads the 16-byte [rTexture](rTexture.md) `HEADER` and checks the magic, version 0x9e and the `render_target` bit. Then:
+`rRenderTargetTexture::load` (0x11ddb60, an [approximate body](../../glossary.md#body) that the [harness](../../glossary.md#harness) verifies) reads the 16-byte [rTexture](rTexture.md) `HEADER` and checks the magic, version 0x9e and the `render_target` bit. Then:
 
 - With `auto_resize`, the stored width and height are fractions of 4,096 of the screen size, and the load scales them to `sRender`'s screen.
 - Otherwise it keeps the stored size and halves it, one mip level at a time, until it fits the screen.
 
-It ends in `createRenderTarget` with the type, the size, the level count, the format and the resize flag. `rRenderTargetTexture::save` (0x11dde30, approximate, harness-verified) writes the header back.
+It ends in `createRenderTarget` with the type, the size, the level count, the format and the resize flag. `rRenderTargetTexture::save` (0x11dde30, approximate, [harness-verified](../../glossary.md#harness-verified)) writes the header back.
 
 ## Sample values
 
-`nativePC/rom/EM/EM010100/scr/sky/DDCube0_CM.rtex` (16 bytes): 1 record in the extractor's `Header` list. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+`nativePC/rom/EM/EM010100/scr/sky/DDCube0_CM.rtex` (16 bytes): 1 record in the extractor's `Header` list. Decoded by [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
 
 | Field | Record 0 |
 | --- | --- |
@@ -119,7 +119,7 @@ Blue: framework classes (`XFramework` headers); green: game classes (`DD_ONLINE`
 | loaded by | [rEffect2D](../effect/rEffect2D.md) | member `rEffect2D::mpRTTexture[3]` @0x98, created in `setupResourceInfo` |
 | loaded by | [rEffectList](../effect/rEffectList.md) | created in `ResourceInfo::createTexture` |
 | loaded by | [rGUI](../gui-and-text/rGUI.md) | created in `rGUI::setData` |
-| held by | [rArchive](../archive-and-container/rArchive.md) | `MyRoom.arc`, `character_edit.arc`, the `EM`, `armor`, `om` and stage archives |
+| held by | [rArchive](../archive-and-container/rArchive.md) | `MyRoom.arc`, `character_edit.arc`, the `EM`, `armor`, `om` and [stage](../../glossary.md#stage) archives |
 
 ## Sample files
 

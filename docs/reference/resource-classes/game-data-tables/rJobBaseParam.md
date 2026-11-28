@@ -13,7 +13,7 @@ The base stats of the player's jobs: each record is a whole `nJobParam::cJobInfo
 | Extension | `.jobbase` |
 | Version | `u32` at 0x0 = 263 (`getDataVersion()`) |
 | [DTI](../../glossary.md#dti) id | `0x2ccce2fb` |
-| Base chain | `rJobBaseParam : rTbl2<nJobParam::cJobInfo> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rJobBaseParam : rTbl2<nJobParam::cJobInfo> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/cContextPlayerInfo.h` (the class); `nJobParam::cJobInfo` in `nJobParam.h` |
 
@@ -21,11 +21,11 @@ The base stats of the player's jobs: each record is a whole `nJobParam::cJobInfo
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in the format census |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1 of 1 file (all-roots run t649) |
-| Save | own 0; derived 1 of 1 round trip |
+| Save | own 0; derived 1 of 1 [round trip](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -45,7 +45,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`. [rHu
 
 ## Sample values
 
-`nativePC/rom/base/obj/pl/pl000000/param/jobleveluptbl/base.jobbase` (863 bytes): 9 records of `nJobParam::cJobInfo` (112 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/base/obj/pl/pl000000/param/jobleveluptbl/base.jobbase` (863 bytes): 9 records of `nJobParam::cJobInfo` (112 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
 | --- | --- | --- | --- | --- | --- |
@@ -58,7 +58,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`. [rHu
 | `mStrength_pri` | 27 | 30 | 30 | 18 | 27 |
 | `mDownPower_pri` | 30 | 30 | 30 | 30 | 30 |
 
-The first 8 of 45 members. ddon-extractor's JSON names none of the printed members: not compared.
+The first 8 of 45 members. [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON names none of the printed members: not compared.
 
 ## Data model
 
@@ -129,11 +129,11 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1 entry in an ARCC table |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1 entry in an [ARCC](../../glossary.md#arcc) table |
 
 ## Algorithms
 
-The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
 
 ## Sample files
 

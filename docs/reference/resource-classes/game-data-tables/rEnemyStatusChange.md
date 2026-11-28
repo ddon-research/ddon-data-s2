@@ -13,7 +13,7 @@ An enemy's status changes, as groups of steps: each record belongs to a group an
 | Extension | `.est` |
 | Version | `u32` at 0x0 = 9 (`getDataVersion()`, `cEnemyStatusChange::DATA_VERSION`) |
 | [DTI](../../glossary.md#dti) id | `0x4af114b6` |
-| Base chain | `rEnemyStatusChange : rTbl2<cEnemyStatusChange> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rEnemyStatusChange : rTbl2<cEnemyStatusChange> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rEnemyStatusChange.h` |
 
@@ -21,11 +21,11 @@ An enemy's status changes, as groups of steps: each record belongs to a group an
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in the format census |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 295 loose files; 295 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 295 of 295 files (all-roots run t649) |
-| Save | own 0; derived 295 of 295 round trips |
+| Save | own 0; derived 295 of 295 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -48,7 +48,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100.est` (298 bytes): 5 records of `cEnemyStatusChange` (72 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100.est` (298 bytes): 5 records of `cEnemyStatusChange` (72 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
 | --- | --- | --- | --- | --- | --- |
@@ -61,7 +61,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 | `mRepeatSetting` | 2 | 2 | 1 | 1 | 1 |
 | `mChangeStatus` | 10 | 3 | 8 | 8 | 8 |
 
-The first 8 of 13 members. ddon-extractor's JSON agrees on all 55 values compared.
+The first 8 of 13 members. [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON agrees on all 55 values compared.
 
 ## Data model
 
@@ -126,13 +126,13 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 295 entries in ARCC tables |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 295 entries in [ARCC](../../glossary.md#arcc) tables |
 | loaded or held by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md) | DTI in files: 31 hits in 12 of 24 sampled `.ala` |
 | loaded or held by | [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | DTI in files: 172 hits in `lng_jpn.lrc` |
 
 ## Algorithms
 
-The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
 
 ## Sample files
 

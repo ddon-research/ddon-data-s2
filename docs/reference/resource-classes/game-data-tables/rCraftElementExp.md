@@ -13,7 +13,7 @@ Crafting experience curves: per level, the experience total and the price, in se
 | Extension | `.cee` |
 | Version | `u32` at 0x0 = 1 (`getDataVersion()`, `cCraftElementExpData::DATA_VERSION`) |
 | [DTI](../../glossary.md#dti) id | `0x2a8e3f37` |
-| Base chain | `rCraftElementExp : rTbl2<cCraftElementExpData> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rCraftElementExp : rTbl2<cCraftElementExpData> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rCraftElementExp.h` |
 
@@ -21,11 +21,11 @@ Crafting experience curves: per level, the experience total and the price, in se
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in the format census |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 9 loose files; 9 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 9 of 9 files (all-roots run t649; golden t661 the same) |
-| Save | own 0; derived 9 of 9 round trips |
+| Save | own 0; derived 9 of 9 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -41,7 +41,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/craft_common/craft/craft_color_exp.cee` (908 bytes): 75 records of `cCraftElementExpData` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/craft_common/craft/craft_color_exp.cee` (908 bytes): 75 records of `cCraftElementExpData` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mExp` | `mPrice` |
 | --- | --- |
@@ -51,11 +51,11 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 | 90 | 800 |
 | 110 | 1500 |
 
-ddon-extractor's JSON agrees on all 150 values compared.
+[ddon-extractor](../../glossary.md#ddon-extractor)'s JSON agrees on all 150 values compared.
 
 ## Data model
 
-An `rCraftElementExp` (`.cee`) is a rank curve: row `rank` holds the experience for the next rank and a price. Three files use the class: `craft_exp` (the pawns' craft rank, 50 rows up to 186,457), `craft_element_exp` (crests, 80 rows) and `craft_color_exp` (colours, 75 rows); `sCraftManager` holds them as `mpCraftExp`, `mpCraftElementExp` and `mpCraftColorExp`.
+An `rCraftElementExp` (`.cee`) is a rank curve: row `rank` holds the experience for the next rank and a price. Three files use the class: `craft_exp` (the [pawns](../../glossary.md#pawn)' craft rank, 50 rows up to 186,457), `craft_element_exp` (crests, 80 rows) and `craft_color_exp` (colours, 75 rows); `sCraftManager` holds them as `mpCraftExp`, `mpCraftElementExp` and `mpCraftColorExp`.
 
 <!-- data-model:generated begin -->
 The classes `rCraftElementExp` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
@@ -117,12 +117,12 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 9 entries in ARCC tables |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 9 entries in [ARCC](../../glossary.md#arcc) tables |
 | loaded or held by | [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | DTI in files: 3 hits in `lng_jpn.lrc` |
 
 ## Algorithms
 
-The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
 
 ## Sample files
 

@@ -1,6 +1,6 @@
 # Names
 
-The game names its stages, items, enemies, NPCs, quests and jobs in message files, never in the tables that hold them: a table row carries a number, and the number leads to a message. This page says how each kind of id finds its name, which files and fields carry the join, and how many ids each join resolves. The tables are one page per id space:
+The game names its [stages](../glossary.md#stage), items, enemies, NPCs, [quests](../glossary.md#quest) and jobs in message files, never in the tables that hold them: a table row carries a number, and the number leads to a message. This page says how each kind of id finds its name, which files and fields carry the join, and how many ids each join resolves. The tables are one page per id space:
 
 | Id space | Page | Ids | With a name | With the Japanese |
 | --- | --- | --- | --- | --- |
@@ -16,9 +16,9 @@ Every table is also in [`names.tsv`](names.tsv) (space, id, key, file, EN, JP, t
 
 ## How a name resolves
 
-A message file is an [rGUIMessage](../resource-classes/gui-and-text/rGUIMessage.md) (`.gmd`). DWARF gives its layout: `mIndexNum` index records (`INDEX`: the message's index, two hashes of the key), the key names (`mIndexNameBuffer`, such as `STAGE_NAME_1`) and `mMessageNum` UTF-8 messages (`mBufferTop`). A table names a message in one of two ways: by its **index** (the n-th message of the file) or by its **key** (a name the file's index records give it). The key often carries the id itself (`AREA_NAME_<area id>`); the index never does, so an index join needs the table row that holds it.
+A message file is an [rGUIMessage](../resource-classes/gui-and-text/rGUIMessage.md) (`.gmd`). [DWARF](../glossary.md#dwarf) gives its layout: `mIndexNum` index records (`INDEX`: the message's index, two hashes of the key), the key names (`mIndexNameBuffer`, such as `STAGE_NAME_1`) and `mMessageNum` UTF-8 messages (`mBufferTop`). A table names a message in one of two ways: by its **index** (the n-th message of the file) or by its **key** (a name the file's index records give it). The key often carries the id itself (`AREA_NAME_<area id>`); the index never does, so an index join needs the table row that holds it.
 
-The joins, as ddon-extractor makes them (its `ResourceMetadataLookupUtil` and the deserializers that call it), read again here from the raw files:
+The joins, as [ddon-extractor](../glossary.md#ddon-extractor) makes them (its `ResourceMetadataLookupUtil` and the deserializers that call it), read again here from the raw files:
 
 | Id space | Table (class), file | Field that names the message | Message file | By |
 | --- | --- | --- | --- | --- |
@@ -35,7 +35,7 @@ The joins, as ddon-extractor makes them (its `ResourceMetadataLookupUtil` and th
 | NPC function | the ledger's `cInstitution::mInstitutionId` | the function id | `game_common/ui/00_message/npc/func_select_name.gmd` | key `FUNC_SELECT_NAME_<id>` (not tabled here) |
 | Quest | the quest number, `q%08d` | (the file) | `quest/q<8>/ui/00_message/quest_info/q<8>_00.gmd` | message 0 |
 
-The extractor joins more of the same kind (skills by `normal_skill_name_%02d.gmd` and `custom_skill_name_%02d.gmd` with the keys `NORMAL_SKILL_NAME_<job>_<n>`, abilities by `ABILITY_NAME_<n>`, achievements, furniture, tutorial guides, the area master's spot texts `area<n>_spot_info.gmd`), and uses these to name the ids other files carry: a layout's or a quest set's `NpcId`, `StageNo` and `QuestId`, an event's stage and quest, a warp's destination stage.
+The extractor joins more of the same kind (skills by `normal_skill_name_%02d.gmd` and `custom_skill_name_%02d.gmd` with the keys `NORMAL_SKILL_NAME_<job>_<n>`, abilities by `ABILITY_NAME_<n>`, achievements, furniture, tutorial guides, the [area master](../glossary.md#area-master)'s spot texts `area<n>_spot_info.gmd`), and uses these to name the ids other files carry: a layout's or a quest set's `NpcId`, `StageNo` and `QuestId`, an event's stage and quest, a warp's destination stage.
 
 Two things the joins teach:
 
@@ -46,14 +46,14 @@ Two things the joins teach:
 
 DDON was published in Japanese only. The documented client, build 02030004, carries English text in its message files: a translation patch wrote it there, from the community's [riftcrystal DDON-Translation](https://github.com/riftcrystal/DDO-Translation) data (its `ui/00_message/**/*.toml` give each key's `old`, the game's Japanese, and `new`, the English). That repository has no licence file, so these pages take no text from it: *Name (EN)* is the text the 02030004 client's files hold, as they stand, and *Name (JP)* is read from unpatched clients:
 
-- **build 02030010**, season 2 like the documented build, has only `ui/gui_cmn` unpacked: it gives the Japanese of the stage, area, spot, land, job, item and enemy names;
+- **build 02030010**, [season](../glossary.md#season) 2 like the documented build, has only `ui/gui_cmn` unpacked: it gives the Japanese of the stage, area, spot, land, job, item and enemy names;
 - **build 01010004**, season 1, gives the Japanese of the NPC and quest names, so the NPCs and quests season 2 added have none; where that build already holds a patch's English (a text with no kana or kanji), the cell is empty.
 
 A JP text is joined to its EN text by the file's path and the message's key, never by position alone. A name the patch left untranslated shows the Japanese in both columns; the patch also marks some names with the message's number (`〈232〉`).
 
 ## What the names settle
 
-Several meanings the other pages had *inferred* are names in the files: `st0100` is the stage list's stage 100, `STAGE_NAME_1` "Lestania" (レスタニア), a `FIELD` stage in area 1 (Hidell Plains): the map of Lestania, which is why it has the most splits and is the commonest warp destination ([stage layouts](../../explanation/resources/stage-layouts.md)). Stage 210 is "Clan Hall" (クラン拠点); the chant tables `job04` to `job06` are the Priest's, the Shield Sage's and the Sorcerer's (`job_name.gmd`); the enemy archives that share `em010100.pep` are Goblins (Sling Goblin, Goblin Leader, Goblin Bomber, Goblin Fighter).
+Several meanings the other pages had *[inferred](../glossary.md#inferred)* are names in the files: `st0100` is the stage list's stage 100, `STAGE_NAME_1` "Lestania" (レスタニア), a `FIELD` stage in area 1 (Hidell Plains): the map of [Lestania](../glossary.md#lestania), which is why it has the most splits and is the commonest warp destination ([stage layouts](../../explanation/resources/stage-layouts.md)). Stage 210 is "Clan Hall" (クラン拠点); the chant tables `job04` to `job06` are the Priest's, the Shield Sage's and the Sorcerer's (`job_name.gmd`); the enemy archives that share `em010100.pep` are Goblins (Sling Goblin, Goblin Leader, Goblin Bomber, Goblin Fighter).
 
 ## Sources
 

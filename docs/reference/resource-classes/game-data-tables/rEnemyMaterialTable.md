@@ -13,7 +13,7 @@ An enemy's material changes: each record sets a material type and number on a we
 | Extension | `.ema` |
 | Version | `u32` at 0x0 = 260 (`getDataVersion()`, `cEnemyMaterialTable::DATA_VERSION`) |
 | [DTI](../../glossary.md#dti) id | `0x7e85b428` |
-| Base chain | `rEnemyMaterialTable : rTbl2<cEnemyMaterialTable> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rEnemyMaterialTable : rTbl2<cEnemyMaterialTable> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rEnemyMaterialTable.h` |
 
@@ -21,11 +21,11 @@ An enemy's material changes: each record sets a material type and number on a we
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in the format census |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 203 loose files; 203 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 203 of 203 files (all-roots run t649) |
-| Save | own 0; derived 203 of 203 round trips |
+| Save | own 0; derived 203 of 203 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -45,7 +45,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100.ema` (71 bytes): 3 records of `cEnemyMaterialTable` (32 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100.ema` (71 bytes): 3 records of `cEnemyMaterialTable` (32 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mIdx` | `mMaterialType` | `mMaterialNo` | `mMaterialWeakPointNo` | `mMaterialAnimationType` | `mDieIsNoCall` |
 | --- | --- | --- | --- | --- | --- |
@@ -53,7 +53,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 | 2 | 1 | 2 | 0 | 0 | false |
 | 3 | 1 | 3 | 0 | 0 | false |
 
-ddon-extractor's JSON agrees on all 18 values compared.
+[ddon-extractor](../../glossary.md#ddon-extractor)'s JSON agrees on all 18 values compared.
 
 ## Data model
 
@@ -117,13 +117,13 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 203 entries in ARCC tables |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 203 entries in [ARCC](../../glossary.md#arcc) tables |
 | loaded or held by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md) | DTI in files: 22 hits in 11 of 24 sampled `.ala` |
 | loaded or held by | [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | DTI in files: 126 hits in `lng_jpn.lrc` |
 
 ## Algorithms
 
-The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
 
 ## Sample files
 

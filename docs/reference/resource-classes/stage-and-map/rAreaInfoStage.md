@@ -4,7 +4,7 @@ status: reconstructed
 
 # rAreaInfoStage
 
-A table that assigns each stage number to an area id: which area a stage lies in *([inferred](../../glossary.md#inferred) from the member names `mStageNo` and `mAreaId`)*.
+A table that assigns each [stage](../../glossary.md#stage) number to an area id: which area a stage lies in *([inferred](../../glossary.md#inferred) from the member names `mStageNo` and `mAreaId`)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ A table that assigns each stage number to an area id: which area a stage lies in
 | Extension | `.ars` |
 | Version | 2 (`u32` at 0x4, after the magic `ARS\0`) |
 | [DTI](../../glossary.md#dti) id | `0x71827b54` |
-| Base chain | `rAreaInfoStage : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rAreaInfoStage : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rAreaInfoStage.h` |
 
@@ -25,7 +25,7 @@ A table that assigns each stage number to an area id: which area a stage lies in
 | Files | 1 loose file; 1 archive entry |
 | [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 1 of 1 files |
-| Save | 1 of 1 round-trip through its own save |
+| Save | 1 of 1 [round-trip](../../glossary.md#round-trip) through its own save |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -40,7 +40,7 @@ A table that assigns each stage number to an area id: which area a stage lies in
 
 ## Sample values
 
-`nativePC/rom/game_common/scr/area_stage_list.ars` (2,356 bytes): 293 records in the extractor's `AreaInfoStageList` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+`nativePC/rom/game_common/scr/area_stage_list.ars` (2,356 bytes): 293 records in the extractor's `AreaInfoStageList` list, the first 5 shown. Decoded by [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON export: the [harness](../../glossary.md#harness)'s field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
 
 | `AreaId` | `AreaName` | `StageName` | `StageNo` |
 | --- | --- | --- | --- |

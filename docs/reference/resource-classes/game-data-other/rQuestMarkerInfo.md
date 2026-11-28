@@ -4,7 +4,7 @@ status: reconstructed
 
 # rQuestMarkerInfo
 
-Where quest markers go on a stage: the stage number and a list of markers, each a group number, a unique id and a position; per stage for set objects, NPCs and others (`_marker_om`, `_marker_npc`, `_marker_ect`) and per quest *([inferred](../../glossary.md#inferred) from the members and the file names)*.
+Where [quest](../../glossary.md#quest) markers go on a [stage](../../glossary.md#stage): the stage number and a list of markers, each a group number, a unique id and a position; per stage for set objects, NPCs and others (`_marker_om`, `_marker_npc`, `_marker_ect`) and per quest *([inferred](../../glossary.md#inferred) from the members and the file names)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ Where quest markers go on a stage: the stage number and a list of markers, each 
 | Extension | `.qmi` |
 | Version | 1: `u32` at 0x4 after the magic `QMI\0` (0x494d51); 1 in 64 of 64 sampled files |
 | [DTI](../../glossary.md#dti) id | `0x4a93202c` |
-| Base chain | `rQuestMarkerInfo : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rQuestMarkerInfo : cResource : MtObject` |
 | Category | [Game data (other)](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rQuestMarkerInfo.h` |
 
@@ -34,7 +34,7 @@ Where quest markers go on a stage: the stage number and a list of markers, each 
 
 ## Sample values
 
-`nativePC/rom/marker/st0100_marker/scr/st0100/etc/st0100_marker_ect.qmi` (9,876 bytes): 493 records in the extractor's `InfoList` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+`nativePC/rom/marker/st0100_marker/scr/st0100/etc/st0100_marker_ect.qmi` (9,876 bytes): 493 records in the extractor's `InfoList` list, the first 5 shown. Decoded by [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON export: the [harness](../../glossary.md#harness)'s field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
 
 | `GroupNo` | `Pos` | `UniqueId` |
 | --- | --- | --- |
@@ -46,7 +46,7 @@ Where quest markers go on a stage: the stage number and a list of markers, each 
 
 ## Data model
 
-The points a stage's quest markers can stand on *(inferred: the class name and the positions)*: one file per stage and marker set (1,086 files), each point a number and a world position. `st0100_marker_ect.qmi` holds 493 points of stage 100, Lestania, the field (the name resolves through the stage list).
+The points a stage's quest markers can stand on *(inferred: the class name and the positions)*: one file per stage and marker set (1,086 files), each point a number and a world position. `st0100_marker_ect.qmi` holds 493 points of stage 100, [Lestania](../../glossary.md#lestania), the field (the name resolves through the stage list).
 
 <!-- data-model:generated begin -->
 The classes `rQuestMarkerInfo` holds its data in, from the DWARF layout records: 3 types with 3 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.

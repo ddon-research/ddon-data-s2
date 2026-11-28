@@ -1,8 +1,8 @@
 # Item enums
 
-Every named enum of the item, equipment and crafting classes' headers (`recompilation/src/DD_ONLINE/prog/`: `rItemList.h`, `sItemManager.h`, `sCraftManager.h`, `nCharacterData.h`, `cCraftRecipe.h`, `rCraftRecipe.h`, `nGUIItem.h`, `Protocol/PacketData/Item.h` and `Craft.h`), with its enumerators and values as DWARF gives them, and the code that names each value. The meanings are in the enumerators' names; where a page draws more from them it says so ([Items, equipment and crafting](../../explanation/features/items.md#types-and-categories)).
+Every named enum of the item, equipment and crafting classes' headers (`recompilation/src/DD_ONLINE/prog/`: `rItemList.h`, `sItemManager.h`, `sCraftManager.h`, `nCharacterData.h`, `cCraftRecipe.h`, `rCraftRecipe.h`, `nGUIItem.h`, `Protocol/PacketData/Item.h` and `Craft.h`), with its enumerators and values as [DWARF](../glossary.md#dwarf) gives them, and the code that names each value. The meanings are in the enumerators' names; where a page draws more from them it says so ([Items, equipment and crafting](../../explanation/features/items.md#types-and-categories)).
 
-The column *Rendered bodies naming it* counts the functions of the reconstruction whose [rendered body](../glossary.md#rendered-body) names the enumerator, qualified or not. A stub names nothing, a value the code compares by number is not counted (the item record keeps its category as a `u8`, and `isWeapon` tests `mCategory == 3`), and an identifier two enums share counts for both, so a count is a floor of the code that reads the value.
+The column *Rendered bodies naming it* counts the functions of the reconstruction whose [rendered body](../glossary.md#rendered-body) names the enumerator, qualified or not. A [stub](../glossary.md#stub) names nothing, a value the code compares by number is not counted (the item record keeps its category as a `u8`, and `isWeapon` tests `mCategory == 3`), and an identifier two enums share counts for both, so a count is a floor of the code that reads the value.
 
 Which files carry a value:
 
@@ -13,7 +13,7 @@ Which files carry a value:
 | `rItemList::KIND_TYPE` | every `rEquipParamS8`'s `mKindType` |
 | `rItemList::rParam::PARAM_KIND`, `ELEMENT_PARAM_KIND` | every `rParam`'s `mKindType` ([counts](ids.md#parameters-and-flags)) |
 | `rItemList::rItemParam::FLAG_TYPE` | the bits of `mFlag` |
-| `nItem::E_STORAGE_TYPE` | the packets' `m_ucStorageType` (`CDataItemList`, `CDataMoveItemUIDFromTo`, `CDataStorageItemUIDList`) |
+| `nItem::E_STORAGE_TYPE` | the [packets](../glossary.md#packet)' `m_ucStorageType` (`CDataItemList`, `CDataMoveItemUIDFromTo`, `CDataStorageItemUIDList`) |
 
 Generated from the client's files; do not edit by hand.
 

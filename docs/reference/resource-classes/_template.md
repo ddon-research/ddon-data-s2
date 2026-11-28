@@ -22,23 +22,23 @@ section from the evidence; leave out a section with no evidence instead of paddi
 
 # rExample
 
-One sentence on what the files are for, from the members, the load and the files themselves *(inferred where it rests on names)*.
+One sentence on what the files are for, from the members, the load and the files themselves *([inferred](../glossary.md#inferred) where it rests on names)*.
 
 ## At a glance
 
 | | |
 | --- | --- |
 | Extension | `.ext` |
-| Version | the constant and where it sits (`u32` at 0x0 for rTbl2), or "none; client build 02020005" |
-| DTI id | `0x00000000` |
-| Base chain | `rExample : cResource : MtObject` |
+| Version | the constant and where it sits (`u32` at 0x0 for [rTbl2](../glossary.md#rtbl2)), or "none; client build 02020005" |
+| [DTI](../glossary.md#dti) id | `0x00000000` |
+| [Base chain](../glossary.md#base-chain) | `rExample : cResource : MtObject` |
 | Category | [Category](index.md) |
 | Header | `recompilation/src/<tree>/rExample.h` |
 
 ## Status
 
 !!! warning "Partial"
-    What is missing: the files that do not load, the round trips that fail, or the scope rule that leaves the class out. Only when the class is not whole.
+    What is missing: the files that do not load, the [round trips](../glossary.md#round-trip) that fail, or the scope rule that leaves the class out. Only when the class is not whole.
 
 | | |
 | --- | --- |
@@ -47,7 +47,7 @@ One sentence on what the files are for, from the members, the load and the files
 | Load and save code | load: out-of-line, inlined or absent; save: the same |
 | Load | files ok of files |
 | Save | own and derived round trips |
-| Status | the census status and its reason |
+| Status | the [census](../glossary.md#census) status and its reason |
 
 ## Inner workings
 

@@ -13,7 +13,7 @@ A table that pairs a joint-area id with an area id: which area each joint area b
 | Extension | `.arj` |
 | Version | 2 (`u32` at 0x4, after the magic `ARJ\0`) |
 | [DTI](../../glossary.md#dti) id | `0x61f41287` |
-| Base chain | `rAreaInfoJointArea : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rAreaInfoJointArea : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rAreaInfoJointArea.h` |
 
@@ -25,7 +25,7 @@ A table that pairs a joint-area id with an area id: which area each joint area b
 | Files | 1 loose file; 1 archive entry |
 | [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 1 of 1 files |
-| Save | 1 of 1 round-trip through its own save |
+| Save | 1 of 1 [round-trip](../../glossary.md#round-trip) through its own save |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -40,7 +40,7 @@ A table that pairs a joint-area id with an area id: which area each joint area b
 
 ## Sample values
 
-`nativePC/rom/game_common/scr/area_ja_list.arj` (204 bytes): 24 records in the extractor's `AreaInfoJointAreaList` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+`nativePC/rom/game_common/scr/area_ja_list.arj` (204 bytes): 24 records in the extractor's `AreaInfoJointAreaList` list, the first 5 shown. Decoded by [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON export: the [harness](../../glossary.md#harness)'s field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
 
 | `AreaId` | `Majaid` | `AreaName` |
 | --- | --- | --- |

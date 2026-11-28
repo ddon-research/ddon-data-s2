@@ -4,7 +4,7 @@ These pages are read by people who want to understand Dragon's Dogma Online's cl
 
 ## An explanation page tells a story
 
-A page under *Explanation* answers one question about the game, such as how a quest advances or how a stage decides what stands in it. Each section opens with what the reader will learn there and why it matters in the game. It then explains, in connected sentences, how the parts work together: what happens, in which order, and which part reads what another part wrote.
+A page under *Explanation* answers one question about the game, such as how a [quest](../reference/glossary.md#quest) advances or how a [stage](../reference/glossary.md#stage) decides what stands in it. Each section opens with what the reader will learn there and why it matters in the game. It then explains, in connected sentences, how the parts work together: what happens, in which order, and which part reads what another part wrote.
 
 A fact belongs in a sentence that says why it matters. "The server sends the quest's steps, and the client only checks the conditions it is given" tells the reader something; "`CDataQuestProcessState`, `CDataQuestCommand`, `m_usProcessNo`" does not, until a sentence connects them.
 
@@ -26,13 +26,13 @@ The [Home](../index.md) page and [About these docs](../about.md) say once which 
 
 ## Words a reader cannot know
 
-A term from the reconstruction, rather than from the game or C++, is explained where it is first used on a page, with a short clause and a link to the [glossary](../reference/glossary.md). Examples are a *root* (one of the resource classes the reconstruction starts from), a *stub* (a method whose body is not recovered) and a *rendered* body (a method the reconstruction gives real code).
+A term from the reconstruction, rather than from the game or C++, is explained where it is first used on a page, with a short clause and a link to the [glossary](../reference/glossary.md). Examples are a *root* (one of the resource classes the reconstruction starts from), a *[stub](../reference/glossary.md#stub)* (a method whose body is not recovered) and a *rendered* body (a method the reconstruction gives real code).
 
 "Slot" has a game meaning, an equipment or storage position, and two technical ones. The pages use plain "slot" only for the game's own sense. A virtual function is "vtable slot 21" at least at first use, with its gloss: the 22nd entry, counting from 0, of the class's table of virtual functions, the entry a call through a base-class pointer uses. An array element is an element or an entry.
 
 ## Inferred stays marked
 
-A statement drawn from names or structure rather than from a declaration or a proven body is marked *inferred*, with its source in the reader's terms: "*inferred from the field names*", "*inferred from the file paths*". A mark is never dropped in a rewrite.
+A statement drawn from names or structure rather than from a declaration or a proven body is marked *[inferred](../reference/glossary.md#inferred)*, with its source in the reader's terms: "*inferred from the field names*", "*inferred from the file paths*". A mark is never dropped in a rewrite.
 
 ## Form
 

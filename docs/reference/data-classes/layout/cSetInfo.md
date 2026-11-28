@@ -6,8 +6,8 @@ The abstract root of every set-info: what one record of a layout places in the w
 
 | | |
 | --- | --- |
-| Base chain | `cSetInfo : MtObject` |
-| Size | 8 bytes (0x8), the size its DTI records |
+| [Base chain](../../glossary.md#base-chain) | `cSetInfo : MtObject` |
+| Size | 8 bytes (0x8), the size its [DTI](../../glossary.md#dti) records |
 | Header | `recompilation/src/DD_ONLINE/prog/cSetInfo.h` |
 | Held by | [rLayout](../../resource-classes/stage-and-map/rLayout.md), each record's `rLayout::SetInfo::mpInfo`; [rQuestList](../../resource-classes/game-data-other/rQuestList.md), `cQuestSet::mpSetInfo` (a `cSetInfo*` of any kind) |
 
@@ -19,5 +19,5 @@ Nothing of its own: the record's bytes are its kind's reads.
 
 - Derived: [cSetInfoCoord](cSetInfoCoord.md)
 - The resource: [rLayout](../../resource-classes/stage-and-map/rLayout.md), and its [data model](../../resource-classes/stage-and-map/rLayout.md#data-model)
-- How a stage uses it: [Stage layouts](../../../explanation/resources/stage-layouts.md)
+- How a [stage](../../glossary.md#stage) uses it: [Stage layouts](../../../explanation/resources/stage-layouts.md)
 - All layout classes: [index](index.md)

@@ -1,42 +1,114 @@
 # Glossary
 
-Terms these pages use, in alphabetical order. A page links a term here at its first use.
+The words these pages use that a reader of the game's data cannot assume: the game's own terms, the engine's, those of its files, its network and its graphics, and the reconstruction's. A page links a term here at its first use. Each entry is short and links the page that explains it in depth; a meaning drawn from names alone is marked *inferred*. For the game's terms, the English and Japanese names are the client's own text, from the [name tables](names/index.md).
 
-| Term | Meaning |
-| --- | --- |
-| ARCC, ARCS | the encrypted archive and the id-list archive ([Archive](formats/archive.md)) |
-| Area | an `sArea` scene: the title, the lobby, a field; the game's top-level mode |
-| <a id="body"></a>Body | the code of one function. A *reconstructed* body is C++ written back from the ELF's machine code; an *approximate* body is rendered from the machine code but not proven equal to it; a *recorded* body is one written by hand and checked against the ELF or by loading the files; a *proven* body compiles to code equivalent to the ELF's |
-| <a id="bundle"></a>Bundle | the reconstructor's output for one run: the `.h` and `.cpp` files with their sidecars; `recompilation/src/` is exported from one |
-| <a id="census"></a>Census | the resource census: for each of the 291 [roots](#root), its files in the PC client, how many load, and how many [round-trip](#round-trip) |
-| <a id="closure"></a>Closure | the type closure of the [roots](#root): the roots and every class their declarations need, transitively. The reconstruction covers this closure, not the whole executable |
-| CU | a compile unit: one `.cpp` file as DWARF records it |
-| <a id="dti"></a>DTI | `MtDTI`, MT's run-time type record; its 32-bit id names a class in files ([Concepts](../explanation/architecture/concepts.md#the-type-registry-mtdti)) |
-| DWARF | the debug information in the PS4 ELF: the evidence for every class, member and offset |
-| Ext class | a game class that extends a framework system, named with `Ext` (`sSoundExt` extends `sSound`) |
-| Extension | the file type a resource class returns from `getExt` |
-| <a id="harness"></a>Harness | the reconstructor's host program that runs the reconstructed `load` and `save` over the game's files; its results test the reconstruction, not the game |
-| Harness-verified | a reconstructed [body](#body) that loads and round-trips the game's files on the harness but is not proven equivalent to the ELF's code |
-| <a id="host"></a>Host | the part of the [harness](#harness) that stands in for the rest of the client: it opens the files, answers the calls a `load` makes outside its class, and translates the PC files' 32-bit layouts to the PS4's 64-bit ones where they differ |
-| <a id="inferred"></a>Inferred | a statement drawn from names or structure, not from a declaration or a proven body; these pages mark each one *(inferred …)* |
-| <a id="load-and-save"></a>Load, save | a resource class's virtual functions that read its file into the object (`load`, often through `loadCore`) and write the object back to a file (`save`) |
-| Move line | one of `sUnit`'s 64 lists of units, stepped in order each frame |
-| MT | Capcom's base library (`capdev200\MT`): objects, types, memory, streams, maths |
-| PC client | Dragon's Dogma Online for Windows, build 02030004: the source of the files on disk |
-| <a id="placeholder"></a>Placeholder | an empty resource the [harness](#harness) hands to a `load` that asks for a file the PC client does not have |
-| Property | a field an `MtObject` lists through `createProperty`, which the serializer and the debug UI use |
-| PS4 client | Dragon's Dogma Online for PS4, build 02020005: the ELF these pages describe |
-| <a id="reader"></a>Reader | the function that reads a format's bytes: a class's `load` or `loadCore`, or ddon-extractor's parser for the same file |
-| <a id="rendered-body"></a>Rendered body | a [body](#body) the reconstruction wrote out as C++, as opposed to a [stub](#stub) |
-| Resource | an object of a `cResource` subclass: one loaded file |
-| <a id="resource-graph"></a>Resource graph | the [roots](#root) grouped into categories, with the links between them: the classes a class's members name in DWARF, and the files a file names |
-| <a id="root"></a>Root | one of the 291 resource classes the reconstruction starts from: the classes that load the client's files |
-| <a id="round-trip"></a>Round trip | a file loaded and saved again that comes out byte for byte the same |
-| rTbl2 | the game's table resource template ([rTbl2](formats/rtbl2.md)) |
-| <a id="stub"></a>Stub | a reconstructed method whose body is not recovered: it marks its place and does nothing |
-| System | a `cSystem` singleton (`s*` classes) |
-| Unit | a `cUnit` object on a move line (`u*` classes) |
-| <a id="vtable-slot"></a>Vtable slot | an entry of a class's virtual function table, counted from 0: "vtable slot 21" is the 22nd entry, the function a call through a base-class pointer reaches. Plain "slot" on these pages is the game's own sense (an equipment or item position) |
-| <a id="whole"></a>Whole | a class status: every file of the class loads, and saves back byte for byte ([round trip](#round-trip)); *partial* is any other state |
-| XFramework | Capcom's application framework (`capdev200\XFramework`) on top of MT |
-| XFS | MT's binary serialized-object format ([XFS](formats/xfs.md)) |
+## The game
+
+| Term | Meaning | EN, JP (the client's text) | Lives in | In depth |
+| --- | --- | --- | --- | --- |
+| <a id="area-master"></a>Area master | the master of an [area](#area) who ranks the player's standing in it: 15 ranks per area, each unlocking something, and the area's map [spots](#spot) with their enemies and items. The files hold the ranks; the player's rank and points are the server's | | [rAreaMasterRankData](resource-classes/gui-and-text/rAreaMasterRankData.md) (`.amr`), `am_rank_01` to `am_rank_17` | [The area master](../explanation/features/world.md#the-area-master) |
+| <a id="area"></a>Area | one of the 17 regions of the map, from Hidell Plains (area 1) to Kingal Canyon (area 17), each with its own [area master](#area-master) and [stages](#stage). Not the engine's area, a scene of the application ([Area, scene](#area-scene)) | Hidell Plains, ハイデル平原 (area 1); Kingal Canyon, キンガル峡谷 (area 17) | `area_list.gmd`, keys `AREA_NAME_<id>` | [Area, land and spot names](names/world-map.md) |
+| <a id="arisen"></a>Arisen | the player's character, whom the [pawns](#pawn) serve; the game's text uses the word in place and furniture names | Arisen's Room, 覚者の自室 (stage 211) | `uGUIArisenCardPop` and other screens | [Pawns](../explanation/features/pawns.md) |
+| <a id="caplink"></a>Caplink | a separate web service the client talks to outside the game server, with its own profile, friends and chat | | `sCaplinkManager` | [The Caplink](../explanation/features/social.md#the-caplink) |
+| <a id="clan"></a>Clan | a players' guild: a master, members with ranks and permissions, an emblem, and a clan base (*kyoten* in the code) with its shop, concierge and partner pawns | Clan Hall, クラン拠点 (stage 210) | `Protocol/PacketData/Clan.h`, `sClanKyoten` | [Clans](../explanation/features/clans.md) |
+| <a id="craft"></a>Craft | making and upgrading items, run by the main [pawn](#pawn) and three support pawns from recipes the server sends | | `sCraftManager`, `cCraftPawnCtrl`, the six craft tables | [Crafting tables](../explanation/resources/crafting-tables.md) |
+| <a id="crest"></a>Crest | an element attached to a piece of equipment at the [craft](#craft) (`startCraftAttachElementReq`), such as more power or more damage against one kind of enemy; a crest's parameters are an `ELEMENT_PARAM_KIND`, where a consumable's are a `PARAM_KIND` | Crest of Power, 力のクレスト (item 9195) | [rItemList](resource-classes/game-data-other/rItemList.md) | [Item ids](items/ids.md) |
+| <a id="dogma-orb"></a>Dogma orb | the points a character spends on the elements of a [job's](#job) orb boards; the 40 boards are the player's and the pawns', in tiers of a trunk and four branches *(inferred from the counts and the names)* | | `rGUIDogmaOrb`, `dgmorbres_*` | [Dogma orbs](../explanation/features/jobs.md#dogma-orbs) |
+| <a id="entry-board"></a>Entry board | the board where a leader posts a recruitment for a content, such as a raid, and players search and join; the quick party is its automatic match | | `cMenuEntryBoard.h`, `Protocol/PacketData/EntryBoard.h` | [Entry board, quick party and raids](../explanation/features/entry-board.md) |
+| <a id="erosion"></a>Erosion, infected | the code's word for the *Infected* and *Severely Infected* enemies: a larger, corrupted form of a monster, with regions on its body that break and grow back. The Japanese name says erosion too (侵食) | Infected Hobgoblin, 侵食ホブゴブリン (enemy group 182) | the six erosion tables | [Erosion](../explanation/resources/erosion.md) |
+| <a id="gp"></a>GP | the currency bought with real money and spent in the GP shop on items, pawns and courses; a course grants effects for a time | | `CDataGPDetail`, `CDataGPCourseInfo` | [Shops, the bazaar, the gacha and GP](../explanation/features/shops.md) |
+| <a id="job"></a>Job, vocation | the character's class, one number from 1 to 10 (`nHuman::JOB_ENUM`): Fighter, Seeker, Hunter, Priest, Shield Sage, Sorcerer, Warrior, Element Archer, Alchemist and Spirit Lancer. The game's text says *vocation*, the code *job*. Each job has its own level, experience and points, its [skills and augments](#skill). Not the main loop's jobs, which are queued work ([Jobs](../explanation/architecture/main-loop.md#jobs)) | Fighter, ファイター (job 1) | `job_name.gmd`, [rJobMasterCtrl](resource-classes/game-data-tables/rJobMasterCtrl.md), `cpJob01` to `cpJob10` | [The job number](../explanation/features/jobs.md#the-job-number), [Job names](names/jobs.md) |
+| <a id="land"></a>Land | the largest division of the world: three lands, Lestania, Bloodbane Isle and Phindym, which hold the [areas](#area) | Bloodbane Isle, 魔赤島 (land 2) | `land_name.gmd` | [Area, land and spot names](names/world-map.md) |
+| <a id="lestania"></a>Lestania | the continent the game is set on: land 1, and stage 100, one open field cut into cells that holds its towns, which the player reaches by start position | Lestania, レスタニア (land 1, stage 100) | stage 100 | [Stages, travel and the area master](../explanation/features/world.md) |
+| <a id="lobby"></a>Lobby | a stage that runs the `aLobby` scene, such as the White Dragon Temple: the player sets out from it to a stage, and a party is made there for a game session. The stage list's type 1 marks it | The White Dragon Temple, 白竜神殿レーゼ (stage 200) | `aLobby`, [rStageList](resource-classes/stage-and-map/rStageList.md) | [Login, characters, servers and the lobby](../explanation/features/session.md) |
+| <a id="my-room"></a>My Room | the player's own room, which they furnish and share with their partner pawn | | `sMyRoom` | [My Room](../explanation/features/my-room.md) |
+| <a id="pawn"></a>Pawn | a companion character that fights beside the [Arisen](#arisen) under the AI. A player has a *main* pawn of their own (`PAWN_TYPE_MAIN`), hires other players' as *support* pawns (`PAWN_TYPE_SUPPORT`), and keeps a *partner* pawn. The server holds which pawns exist and what each is; the client holds how they behave and what they say | Pawn Cathedral, ポーン郷 (stage 412) | `cContextInstHm`, `cpPawnThink`, the `pw*` files | [Pawns](../explanation/features/pawns.md) |
+| <a id="quest"></a>Quest | a task the server hands out step by step. The client's quest types (`nQuest::QUEST_TYPE`) are main, set, light, tutorial, time-limited and world setting, then the cycle contents and the pawn quests; the server numbers the same types differently (`SV_QUEST_TYPE`) | Resolutions and Omens (quest 00000001) | `cQuestTask`, [rQuestList](resource-classes/game-data-other/rQuestList.md), `q%08d` | [Quests](../explanation/features/quests.md#types-and-categories), [Quest numbers](quests/numbers.md) |
+| <a id="rift"></a>Rift, rim | the game's currency for hiring pawns and travelling by the warp menu; the code calls it *rim* (`m_unTotalRim`), as the Japanese name of the Rift Crystal does *(inferred from the item's names)*. The Rift is also a place, stages 560 and 562 | Rift Crystal, リム結晶 (item 7792); The Rift, 異界の狭間 (stage 560) | `S2C_RENT_REGISTERED_PAWN_RES` | [Warps](../explanation/features/world.md#warps) |
+| <a id="season"></a>Season | one of the game's content updates: the PS4 client these pages describe, build 02020005, is a season 2 build, and the quest and NPC numbers are grouped by the season that added them | | the build number | [Quest numbers](quests/numbers.md) |
+| <a id="skill"></a>Skill, augment | a [job's](#job) moves and passives: the core skills (`normal_skill_name`), the custom skills (`custom_skill_name`), and the abilities, which the game calls augments (452 in the ability data) | | [rAbilityList](resource-classes/game-data-other/rAbilityList.md), [rAcquirement](resource-classes/gui-and-text/rAcquirement.md) | [Jobs, skills and abilities](../explanation/features/jobs.md) |
+| <a id="spot"></a>Spot | a named place on the map; the [area master](#area-master) sorts its area's spots as general, settlements and structures, monster caution spots and adventure spots | Clan Hall, クラン拠点 (spot 688) | `spot_name.gmd`, keys `SPOT_NAME_<id>` | [Area, land and spot names](names/world-map.md) |
+| <a id="stage"></a>Stage | one loadable place, such as an open field, a lobby or a dungeon, by its stage number (371 of them). The server names a stage by another id, which the client converts | Lestania, レスタニア (stage 100) | [rStageList](resource-classes/stage-and-map/rStageList.md), [rStageInfo](resource-classes/stage-and-map/rStageInfo.md), `aStage` | [Stages](world/stages.md), [How a stage is put together](../explanation/resources/stage-structure.md) |
+| <a id="white-dragon-temple"></a>White Dragon Temple | a [lobby](#lobby), stage 200; the White Dragon is also an enemy group | The White Dragon Temple, 白竜神殿レーゼ (stage 200) | stage 200 | [Stages, travel and the area master](../explanation/features/world.md) |
+
+## The engine
+
+| Term | Meaning | Lives in | In depth |
+| --- | --- | --- | --- |
+| <a id="area-scene"></a>Area, scene | an `sArea` scene, the application's top-level mode: the title, a lobby, a stage (`aTitle`, `aLobby`, `aStage`, all `cArea`). Not the map's [area](#area) | `XFramework/sArea.h` | [Areas: the application's scenes](../explanation/architecture/game-logic.md#areas-the-applications-scenes) |
+| <a id="class-prefix"></a>Class prefix | the letters that start a class's name and say its kind: `r` a [resource](#resource), `c` any other class, `cp` a component of a unit *(inferred)*, `s` a [system](#system), `u` a [unit](#unit), `a` an [area scene](#area-scene), `n` a namespace, `Mt` an MT class, `t` a development tool *(inferred)*; `st` starts a nested structure and `CData` a packet's shared data *(inferred from the names)*. DWARF's inheritance confirms the kind for `r`, `s`, `u` and `a` | every header | [Name prefixes](../explanation/architecture/frameworks.md#name-prefixes) |
+| <a id="data-class"></a>Data class | a class that a resource holds, below the resource class, which carries the game's knowledge: where an enemy spawns, what a door needs | the `c…` classes | [Data classes](data-classes/index.md) |
+| <a id="dd-online"></a>DD_ONLINE | the game's own source tree (`DD_ONLINE/prog`), above MT and XFramework; a header path on these pages names the tree it comes from | `recompilation/src/DD_ONLINE/` | [About the frameworks](../explanation/architecture/frameworks.md) |
+| <a id="dti"></a>DTI | `MtDTI`, MT's run-time type record: a class's name, parent and size, and a 32-bit id, the [JAMCRC](#jamcrc) of the name, that names the class in files | `MT/MtDTI.h` | [The type registry](../explanation/architecture/concepts.md#the-type-registry-mtdti) |
+| <a id="ext-class"></a>Ext class | a game class that extends a framework class under the same name with `Ext`: `sSoundExt` extends `sSound` | `DD_ONLINE/prog/` | [How the game extends the framework](../explanation/architecture/frameworks.md#how-the-game-extends-the-framework) |
+| <a id="extension"></a>Extension | the file type a resource class returns from `getExt` ([vtable slot](#vtable-slot) 7), without a dot; `sResource` adds it to a path to name the file, and maps it back to the class | `cResource::getExt` | [Versions and extensions](versions-and-extensions.md) |
+| <a id="fsm"></a>FSM | a state machine script: an AI or event script of states and the nodes that move between them, loaded from an `.fsm` file | [rAIFSM](resource-classes/ai-and-fsm/rAIFSM.md) | [AI state machines and pawn behaviour](../explanation/resources/ai-state-machines.md) |
+| <a id="move-line"></a>Move line | one of `sUnit`'s 64 lists of [units](#unit), stepped in order each frame | `XFramework/sUnit.h` | [Units and move lines](../explanation/architecture/game-logic.md#units-and-move-lines) |
+| <a id="mt"></a>MT | Capcom's base library (`capdev200\MT`): objects, types, memory, streams, maths | `recompilation/src/MT/` | [About the frameworks](../explanation/architecture/frameworks.md) |
+| <a id="mtobject"></a>MtObject | the root of nearly every class, with a [DTI](#dti) and [properties](#property) | `MT/MtObject.h` | [MtObject](../explanation/architecture/concepts.md#mtobject) |
+| <a id="mtstream"></a>MtStream | the interface a resource reads and writes through; a cipher stream, a zlib stream and a buffered reader stack on a file | `MT/MtStream.h` | [Streams](../explanation/resources/lifecycle.md#streams) |
+| <a id="property"></a>Property | a field an `MtObject` lists through `createProperty`, which the serializer and the debug UI use | `MtObject::createProperty` | [Properties](../explanation/architecture/concepts.md#properties) |
+| <a id="resource"></a>Resource | an object of a `cResource` subclass (an `r…` class): one loaded file | `XFramework/cResource.h` | [Resource classes](resource-classes/index.md), [Resource lifecycle](../explanation/resources/lifecycle.md) |
+| <a id="system"></a>System | a `cSystem` singleton (the `s…` classes); `sDDOMain` holds the game's 95 | `XFramework/cSystem.h` | [Systems](../explanation/architecture/concepts.md#systems) |
+| <a id="unit"></a>Unit | a `cUnit` object (the `u…` classes) on a [move line](#move-line): everything in the world, and much that only takes part in the frame | `XFramework/cUnit.h` | [Units and move lines](../explanation/architecture/game-logic.md#units-and-move-lines) |
+| <a id="vtable-slot"></a>Vtable slot | an entry of a class's virtual function table, counted from 0: "vtable slot 21" is the 22nd entry, the function a call through a base-class pointer reaches. Plain "slot" on these pages is the game's own sense (an equipment or item position) | every class with virtual functions | [MtObject](../explanation/architecture/concepts.md#mtobject) |
+| <a id="xframework"></a>XFramework | Capcom's application framework (`capdev200\XFramework`) on top of MT | `recompilation/src/XFramework/` | [About the frameworks](../explanation/architecture/frameworks.md) |
+
+## Files and formats
+
+| Term | Meaning | Lives in | In depth |
+| --- | --- | --- | --- |
+| <a id="archive"></a>Archive (`.arc`) | a file that holds many resource files: an entry table and each entry's bytes as a zlib stream | [rArchive](resource-classes/archive-and-container/rArchive.md) | [Archive](formats/archive.md), [Archives](../explanation/resources/archives.md) |
+| <a id="arcc"></a>ARCC, ARCS | the encrypted archive, whose table and data are read through a Blowfish cipher, and the id-list archive, a list of 64-bit [resource ids](#resource-id) with no data | `rArchive` | [Archive](formats/archive.md) |
+| <a id="gmd"></a>GMD | a message file (`.gmd`): the game's text, UTF-8 messages by index, each with a key name such as `STAGE_NAME_1`. A table names a message by its index or its key | [rGUIMessage](resource-classes/gui-and-text/rGUIMessage.md) | [How a name resolves](names/index.md#how-a-name-resolves) |
+| <a id="jamcrc"></a>JAMCRC | the CRC-32 variant whose result is not inverted at the end; a [DTI](#dti) id is the JAMCRC of the class name | `MT/MtDTI.h` | [The id: JAMCRC of the name](../explanation/architecture/concepts.md#the-id-jamcrc-of-the-name) |
+| <a id="pc-client"></a>PC client | Dragon's Dogma Online for Windows, build 02030004: the source of the files on disk | | [About the PS4 and PC layouts](../explanation/resources/ps4-and-pc.md) |
+| <a id="ps4-client"></a>PS4 client | Dragon's Dogma Online for PS4, build 02020005: the ELF these pages describe | `DDOORBIS.elf` | [About the PS4 and PC layouts](../explanation/resources/ps4-and-pc.md) |
+| <a id="resource-id"></a>Resource id | a resource's 64-bit id, formed from its class and path by `sResource::makeID`; the id-list archive and the archive list name files by it | `sResource::makeID` | [cArchiveListNode](data-classes/archive-and-container/cArchiveListNode.md) |
+| <a id="rtbl2"></a>rTbl2 | the game's table resource template, behind 160 of the resource classes | `rTbl2<T>`, `rTbl2Base` | [rTbl2](formats/rtbl2.md) |
+| <a id="xfs"></a>XFS | MT's binary serialized-object format, which `MtSerializer` reads and writes | `MT/MtSerializer.h` | [XFS](formats/xfs.md) |
+
+## Network
+
+| Term | Meaning | Lives in | In depth |
+| --- | --- | --- | --- |
+| <a id="packet-direction"></a>C2S, S2C, C2L, L2C | a packet's direction and server, the start of its name: client to game server (C2S), game server to client (S2C), and the same for the login server (C2L, L2C) | `Protocol/UserSession/`, `Protocol/LoginSession/` | [Packets](../explanation/architecture/network.md#packets) |
+| <a id="cdata"></a>CData | a structure that several packets share, such as a party member or a quest's state | `Protocol/PacketData/` | [Packets](../explanation/architecture/network.md#packets) |
+| <a id="packet"></a>Packet | one message between the client and a server, a class named as the packet list names it (`CPacket_C2S_AREA_WARP_REQ`). Its suffix gives its kind: `_REQ` a request, `_RES` its response, `_NTC` or `_NOTICE` a notice. On the wire a header of three `u16` (size, type, error) comes first *(inferred from the names)*, and the connection encrypts with Camellia | `Protocol/`, `cSeedServerConnection` | [About the network](../explanation/architecture/network.md) |
+
+## Graphics
+
+| Term | Meaning | Lives in | In depth |
+| --- | --- | --- | --- |
+| <a id="material"></a>Material | a file of materials and the textures they sample: each material is a shader with its blend, depth and rasterizer states and its switches | [rMaterial](resource-classes/texture-and-material/rMaterial.md) (`.mrl`) | [Models, materials and textures](../explanation/resources/models-and-materials.md) |
+| <a id="mip"></a>Mip level | one of a [texture's](#texture) copies, each half the size of the one before; the load can skip up to five of the largest for the scene's texture detail | `rTexture::HEADER` | [Models, materials and textures](../explanation/resources/models-and-materials.md) |
+| <a id="model"></a>Model | a file of geometry: primitives, each a draw call that names its part and its [material](#material) by number | [rModel](resource-classes/model-and-mesh/rModel.md) (`.mod`) | [Three files make a drawn model](../explanation/resources/models-and-materials.md#three-files-make-a-drawn-model) |
+| <a id="texture"></a>Texture | an image file (`.tex`) in MT's own container: a 16-byte header of bit fields (kind, size, format, [mip levels](#mip)) around the pixel blocks a DDS file would hold | [rTexture](resource-classes/texture-and-material/rTexture.md) | [About the wrapper formats](../explanation/resources/wrappers.md) |
+
+## The reconstruction
+
+| Term | Meaning | In depth |
+| --- | --- | --- |
+| <a id="base-chain"></a>Base chain | a class's bases from itself to the root, as DWARF's inheritance gives them: `rAIPathConsecutive : cResource : MtObject` | [Resource classes](resource-classes/index.md) |
+| <a id="body"></a>Body | the code of one function. A *reconstructed* body is C++ written back from the ELF's machine code; an *approximate* body is rendered from the machine code but not proven equal to it; a *recorded* body is one written by hand and checked against the ELF or by loading the files; a *proven* body compiles to code equivalent to the ELF's | [Rendered body](#rendered-body) |
+| <a id="bundle"></a>Bundle | the reconstructor's output for one run: the `.h` and `.cpp` files with their sidecars; `recompilation/src/` is exported from one | |
+| <a id="census"></a>Census | the resource census: for each of the 291 [roots](#root), its files in the PC client, how many load, and how many [round-trip](#round-trip) | [Resource classes](resource-classes/index.md) |
+| <a id="closure"></a>Closure | the type closure of the [roots](#root): the roots and every class their declarations need, transitively. The reconstruction covers this closure, not the whole executable | |
+| <a id="cu"></a>CU | a compile unit: one `.cpp` file as DWARF records it | [Source tree](source-tree.md) |
+| <a id="ddon-extractor"></a>ddon-extractor | a community tool that parses the client's files and names their fields and values; these pages use its names and its JSON as leads, marked *inferred* | |
+| <a id="dwarf"></a>DWARF | the debug information in the PS4 ELF: the evidence for every class, member and offset | [About these docs](../about.md#the-evidence-rule) |
+| <a id="elf"></a>ELF | the PS4 executable, `DDOORBIS.elf`, build 02020005, which carries the code and the DWARF | |
+| <a id="harness"></a>Harness | the reconstructor's host program that runs the reconstructed `load` and `save` over the game's files; its results test the reconstruction, not the game | |
+| <a id="harness-verified"></a>Harness-verified | a reconstructed [body](#body) that loads and round-trips the game's files on the harness but is not proven equivalent to the ELF's code | |
+| <a id="host"></a>Host | the part of the [harness](#harness) that stands in for the rest of the client: it opens the files, answers the calls a `load` makes outside its class, and translates the PC files' 32-bit layouts to the PS4's 64-bit ones where they differ | [Why the host translates](../explanation/resources/ps4-and-pc.md#why-the-host-translates) |
+| <a id="ida"></a>IDA | a disassembler and decompiler; its database of the ELF corroborates names and addresses on these pages and is never their evidence | [About these docs](../about.md#the-evidence-rule) |
+| <a id="inferred"></a>Inferred | a statement drawn from names or structure, not from a declaration or a proven body; these pages mark each one *(inferred …)* | |
+| <a id="load-and-save"></a>Load, save | a resource class's virtual functions that read its file into the object (`load`, often through `loadCore`) and write the object back to a file (`save`) | [Resource lifecycle](../explanation/resources/lifecycle.md) |
+| <a id="placeholder"></a>Placeholder | an empty resource the [harness](#harness) hands to a `load` that asks for a file the PC client does not have | |
+| <a id="reader"></a>Reader | the function that reads a format's bytes: a class's `load` or `loadCore`, or ddon-extractor's parser for the same file | |
+| <a id="rendered-body"></a>Rendered body | a [body](#body) the reconstruction wrote out as C++, as opposed to a [stub](#stub) | |
+| <a id="resource-graph"></a>Resource graph | the [roots](#root) grouped into categories, with the links between them: the classes a class's members name in DWARF, and the files a file names | [About how the resources connect](../explanation/resources/connectedness.md) |
+| <a id="root"></a>Root | one of the 291 resource classes the reconstruction starts from: the classes that load the client's files | [Resource classes](resource-classes/index.md) |
+| <a id="round-trip"></a>Round trip | a file loaded and saved again that comes out byte for byte the same | |
+| <a id="stub"></a>Stub | a reconstructed method whose body is not recovered: it marks its place and does nothing | |
+| <a id="whole"></a>Whole | a class status: every file of the class loads, and saves back byte for byte ([round trip](#round-trip)); *partial* is any other state | [Resource classes](resource-classes/index.md) |

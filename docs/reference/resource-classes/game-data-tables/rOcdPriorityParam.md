@@ -4,7 +4,7 @@ status: reconstructed
 
 # rOcdPriorityParam
 
-The rules between "Ocd" states: each record gives an Ocd id, its class and rank, whether and how often it can apply more than once, and which good, bad, enchant, human and enemy Ocd states it annihilates *(the purpose is inferred from the member names; what "Ocd" stands for is not in DWARF)*.
+The rules between "Ocd" states: each record gives an Ocd id, its class and rank, whether and how often it can apply more than once, and which good, bad, enchant, human and enemy Ocd states it annihilates *(the purpose is [inferred](../../glossary.md#inferred) from the member names; what "Ocd" stands for is not in [DWARF](../../glossary.md#dwarf))*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ The rules between "Ocd" states: each record gives an Ocd id, its class and rank,
 | Extension | `.opp` |
 | Version | `u32` at 0x0 = 23 (`getDataVersion()`) |
 | [DTI](../../glossary.md#dti) id | `0x2c526da6` |
-| Base chain | `rOcdPriorityParam : rTbl2<cOcdPriorityParam> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rOcdPriorityParam : rTbl2<cOcdPriorityParam> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rOcdPriority.h` |
 
@@ -21,11 +21,11 @@ The rules between "Ocd" states: each record gives an Ocd id, its class and rank,
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in the format census |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1 of 1 files (all-roots run t649; golden t661 the same) |
-| Save | own 0; derived 1 of 1 round trips |
+| Save | own 0; derived 1 of 1 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -50,7 +50,7 @@ Each array is read element by element in its own loop. `mOcdLank` is DWARF's spe
 
 ## Sample values
 
-`nativePC/rom/game_common/etc/ocdPriority.opp` (6,983 bytes): 75 records of `cOcdPriorityParam` (104 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/game_common/etc/ocdPriority.opp` (6,983 bytes): 75 records of `cOcdPriorityParam` (104 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mOcdUID` | `mOcdClass` | `mOcdLank` | `mIsMultiApply` | `mIsMultiNumLimit` | `mMultiApplyNum` |
 | --- | --- | --- | --- | --- | --- |
@@ -126,11 +126,11 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1 entry in ARCC tables |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1 entry in [ARCC](../../glossary.md#arcc) tables |
 
 ## Algorithms
 
-The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
 
 ## Sample files
 

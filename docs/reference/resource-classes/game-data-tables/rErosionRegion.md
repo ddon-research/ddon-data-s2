@@ -4,7 +4,7 @@ status: reconstructed
 
 # rErosionRegion
 
-The erosion regions of an enemy: each record gives a region category and up to three joints, each with the shell index fired when the region breaks and when it regrows, plus the joints and type of a scale change *([inferred](../../glossary.md#inferred) from the member names; "ersion" is the file's own spelling)*.
+The [erosion](../../glossary.md#erosion) regions of an enemy: each record gives a region category and up to three joints, each with the shell index fired when the region breaks and when it regrows, plus the joints and type of a scale change *([inferred](../../glossary.md#inferred) from the member names; "ersion" is the file's own spelling)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ The erosion regions of an enemy: each record gives a region category and up to t
 | Extension | `.reg_ersion` |
 | Version | `u32` at 0x0 = 6 (`getDataVersion()`, `cErosionRegionRes::DATA_VERSION`) |
 | [DTI](../../glossary.md#dti) id | `0x084a77d5` |
-| Base chain | `rErosionRegion : rTbl2<cErosionRegionRes> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rErosionRegion : rTbl2<cErosionRegionRes> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rErosionRegion.h` |
 
@@ -21,11 +21,11 @@ The erosion regions of an enemy: each record gives a region category and up to t
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in the format census |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 8 loose files; 8 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 8 of 8 files (all-roots run t649) |
-| Save | own 0; derived 8 of 8 round trips |
+| Save | own 0; derived 8 of 8 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole; every load method proven |
 
 ## Inner workings
@@ -46,7 +46,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/EM/EM015012/obj/em/em015012/params/em015012.reg_ersion` (164 bytes): 3 records of `cErosionRegionRes` (64 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/EM/EM015012/obj/em/em015012/params/em015012.reg_ersion` (164 bytes): 3 records of `cErosionRegionRes` (64 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | Field | Record 0 | Record 1 | Record 2 |
 | --- | --- | --- | --- |
@@ -125,13 +125,13 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 8 entries in ARCC tables |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 8 entries in [ARCC](../../glossary.md#arcc) tables |
 
 The other erosion tables, by name only (no edge links them): [rErosionInfoRes](rErosionInfoRes.md) in the same folder, [rErosionSmallInfoRes](rErosionSmallInfoRes.md), [rErosionSuperInfoRes](rErosionSuperInfoRes.md), and the game-wide [rErosionRegionScaleChange](rErosionRegionScaleChange.md) and [rErosionShakeConvert](rErosionShakeConvert.md).
 
 ## Algorithms
 
-The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
 
 ## Sample files
 

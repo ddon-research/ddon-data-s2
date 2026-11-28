@@ -4,7 +4,7 @@ status: reconstructed
 
 # rAIPawnAutoWordTbl
 
-What a pawn says on its own: each row a situation, the message and sound numbers for each of nine personalities, and the automatic motion that goes with it *([inferred](../../glossary.md#inferred) from the members and the file name `talk_w`)*.
+What a [pawn](../../glossary.md#pawn) says on its own: each row a situation, the message and sound numbers for each of nine personalities, and the automatic motion that goes with it *([inferred](../../glossary.md#inferred) from the members and the file name `talk_w`)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ What a pawn says on its own: each row a situation, the message and sound numbers
 | Extension | `.paw` |
 | Version | 4: `u32` at 0x0, compared with `getDataVersion()` by `rTbl2<T>::loadRoot`; 4 in the one file |
 | [DTI](../../glossary.md#dti) id | `0x17cc6507` |
-| Base chain | `rAIPawnAutoWordTbl : rTbl2<cAIPawnAutoWordNode> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rAIPawnAutoWordTbl : rTbl2<cAIPawnAutoWordNode> : rTbl2Base : cResource : MtObject` |
 | Category | [AI and FSM](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rAIPawnAutoWordTbl.h` |
 
@@ -40,11 +40,11 @@ A default [rTbl2](../../formats/rtbl2.md) table: version, record count (106 in t
 | 4 | `mPersonalityMsgNos.elems[0..8]` | 0x14 | 9 × `u32` |
 | 5 | `mPersonalitySndNos.elems[0..8]` | 0x38 | 9 × `u32` |
 
-The class has no `save`; the round trip uses the reconstruction's derived save.
+The class has no `save`; the [round trip](../../glossary.md#round-trip) uses the reconstruction's derived save.
 
 ## Sample values
 
-`nativePC/rom/game_common/pw/talk_w.paw` (8,912 bytes): 106 records of `cAIPawnAutoWordNode` (96 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/game_common/pw/talk_w.paw` (8,912 bytes): 106 records of `cAIPawnAutoWordNode` (96 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mAutoWordSituationID` | `mAutoCommonSituationID` | `mLinkAutoMotionType` | `mPersonalityMsgNos` † | `mPersonalitySndNos` † |
 | --- | --- | --- | --- | --- |
@@ -54,7 +54,7 @@ The class has no `save`; the round trip uses the reconstruction's derived save.
 | 4 | 1 | 2 | [0, 4, 4, 4, …] (9) | [0, 4, 4, 4, …] (9) |
 | 5 | 1 | 4 | [0, 5, 5, 5, …] (9) | [0, 5, 5, 5, …] (9) |
 
-† ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 318 values compared.
+† [ddon-extractor](../../glossary.md#ddon-extractor)'s value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 318 values compared.
 
 ## Data model
 
@@ -129,7 +129,7 @@ The motion table beside it is [rAIPawnAutoMotionTbl](rAIPawnAutoMotionTbl.md).
 
 ## Algorithms
 
-The rTbl2 family ([rTbl2](../../formats/rtbl2.md)).
+The [rTbl2](../../glossary.md#rtbl2) family ([rTbl2](../../formats/rtbl2.md)).
 
 ## Sample files
 

@@ -4,7 +4,7 @@ status: reconstructed
 
 # rEditStageParam
 
-The settings of the character editor's stage: weather and time of day per entry, and the schedulers and weather tables the stage uses *([inferred](../../glossary.md#inferred) from the member names `mWeatherID`, `mHour`, `mMinite` and from the paths in its file)*.
+The settings of the character editor's [stage](../../glossary.md#stage): weather and time of day per entry, and the schedulers and weather tables the stage uses *([inferred](../../glossary.md#inferred) from the member names `mWeatherID`, `mHour`, `mMinite` and from the paths in its file)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ The settings of the character editor's stage: weather and time of day per entry,
 | Extension | `.esp` |
 | Version | `DATA_VERSION` 12 (`u32` at 0x4, after the magic `esp\0`) |
 | [DTI](../../glossary.md#dti) id | `0x20ba8e3c` |
-| Base chain | `rEditStageParam : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rEditStageParam : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rEditStageParam.h` |
 
@@ -25,7 +25,7 @@ The settings of the character editor's stage: weather and time of day per entry,
 | Files | 1 loose file; 1 archive entry |
 | [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 1 of 1 files |
-| Save | 1 of 1 round-trip through its own save |
+| Save | 1 of 1 [round-trip](../../glossary.md#round-trip) through its own save |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -41,7 +41,7 @@ The settings of the character editor's stage: weather and time of day per entry,
 
 ## Sample values
 
-`nativePC/rom/character_edit_select/scr/ce/edit_stage.esp` (1,171 bytes): 5 records in the extractor's `ArrayInfo` list. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+`nativePC/rom/character_edit_select/scr/ce/edit_stage.esp` (1,171 bytes): 5 records in the extractor's `ArrayInfo` list. Decoded by [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON export: the [harness](../../glossary.md#harness)'s field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
 
 | Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
 | --- | --- | --- | --- | --- | --- |

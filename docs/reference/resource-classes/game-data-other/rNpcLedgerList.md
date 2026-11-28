@@ -13,7 +13,7 @@ The NPC ledger: every NPC with its id, class name and name messages, unit type, 
 | Extension | `.nll` |
 | Version | 6: `u32` at 0x4 after the magic `nll\0` (0x6c6c6e); 6 in the one file |
 | [DTI](../../glossary.md#dti) id | `0x19054795` |
-| Base chain | `rNpcLedgerList : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rNpcLedgerList : cResource : MtObject` |
 | Category | [Game data (other)](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rNpcLedgerList.h` |
 
@@ -34,7 +34,7 @@ The NPC ledger: every NPC with its id, class name and name messages, unit type, 
 
 ## Sample values
 
-`nativePC/rom/npc/npc_common/etc/npc/npc.nll` (20,496 bytes): 704 records in the extractor's `NpcLedgerList` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+`nativePC/rom/npc/npc_common/etc/npc/npc.nll` (20,496 bytes): 704 records in the extractor's `NpcLedgerList` list, the first 5 shown. Decoded by [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON export: the [harness](../../glossary.md#harness)'s field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
 
 | Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
 | --- | --- | --- | --- | --- | --- |
@@ -51,7 +51,7 @@ The first 8 of 16 members.
 
 ## Data model
 
-The NPC ledger: who each of the 704 NPCs is. An entry, `cItem`, gives the NPC id that stage layouts and quests place, the name and title through their message numbers, sex, job, voice and the kind of unit; and the services it offers (`cInstitution`), each with the flags that open it. NPC 1 is the White Dragon, whose services include "Dragon Force Augmentation"; NPC 2 is Mysial, a Priest. Treating weakness, arts support, party organisation and the inn are the most common services. [NPCs and dialogue](../../../explanation/features/npcs.md) explains the ledger's use.
+The NPC ledger: who each of the 704 NPCs is. An entry, `cItem`, gives the NPC id that [stage](../../glossary.md#stage) layouts and [quests](../../glossary.md#quest) place, the name and title through their message numbers, sex, job, voice and the kind of unit; and the services it offers (`cInstitution`), each with the flags that open it. NPC 1 is the White Dragon, whose services include "Dragon Force Augmentation"; NPC 2 is Mysial, a Priest. Treating weakness, arts support, party organisation and the inn are the most common services. [NPCs and dialogue](../../../explanation/features/npcs.md) explains the ledger's use.
 
 <!-- data-model:generated begin -->
 The classes `rNpcLedgerList` holds its data in, from the DWARF layout records: 7 types with 15 fields, 7 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.

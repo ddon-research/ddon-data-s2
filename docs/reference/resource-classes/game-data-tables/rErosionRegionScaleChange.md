@@ -4,7 +4,7 @@ status: reconstructed
 
 # rErosionRegionScaleChange
 
-How an erosion region's scale changes: each record gives the scale to start from and the number of frames the change takes. One file for every enemy, under `em_common/obj/em/emParams` *([inferred](../../glossary.md#inferred) from the member and file names)*.
+How an [erosion](../../glossary.md#erosion) region's scale changes: each record gives the scale to start from and the number of frames the change takes. One file for every enemy, under `em_common/obj/em/emParams` *([inferred](../../glossary.md#inferred) from the member and file names)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ How an erosion region's scale changes: each record gives the scale to start from
 | Extension | `.scl_change` |
 | Version | `u32` at 0x0 = 1 (`getDataVersion()`, `cErosionRegionScaleChange::DATA_VERSION`) |
 | [DTI](../../glossary.md#dti) id | `0x4aa35586` |
-| Base chain | `rErosionRegionScaleChange : rTbl2<cErosionRegionScaleChange> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rErosionRegionScaleChange : rTbl2<cErosionRegionScaleChange> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rErosionRegionScaleChange.h` |
 
@@ -21,11 +21,11 @@ How an erosion region's scale changes: each record gives the scale to start from
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in the format census |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1 of 1 file (all-roots run t649; golden t661 the same) |
-| Save | own 0; derived 1 of 1 round trip |
+| Save | own 0; derived 1 of 1 [round trip](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -41,7 +41,7 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cErosionRegionScaleChange>::l
 
 ## Sample values
 
-`nativePC/rom/em_common/obj/em/emParams/emErosionScaleChange.scl_change` (56 bytes): 3 records of `cErosionRegionScaleChange` (48 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/em_common/obj/em/emParams/emErosionScaleChange.scl_change` (56 bytes): 3 records of `cErosionRegionScaleChange` (48 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mChangeFrame` |
 | --- |
@@ -113,11 +113,11 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1 entry in an ARCC table |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1 entry in an [ARCC](../../glossary.md#arcc) table |
 
 ## Algorithms
 
-The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
 
 ## Sample files
 

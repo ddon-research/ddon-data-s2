@@ -4,7 +4,7 @@ status: reconstructed
 
 # rWaypoint
 
-A stage's waypoint graph: points with a radius, and routes that join up to four points with a weight each, for characters to move along *([inferred](../../glossary.md#inferred) from the members and the file name `st0405_waypoint`)*.
+A [stage](../../glossary.md#stage)'s waypoint graph: points with a radius, and routes that join up to four points with a weight each, for characters to move along *([inferred](../../glossary.md#inferred) from the members and the file name `st0405_waypoint`)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ A stage's waypoint graph: points with a radius, and routes that join up to four 
 | Extension | `.wpt` |
 | Version | 2 (`DATA_VERSION`): `u32` at 0x4 after the magic `WPT\0` (0x545057); 2 in the one file |
 | [DTI](../../glossary.md#dti) id | `0x682be5bc` |
-| Base chain | `rWaypoint : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rWaypoint : cResource : MtObject` |
 | Category | [AI and FSM](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rWaypoint.h` |
 
@@ -36,7 +36,7 @@ A stage's waypoint graph: points with a radius, and routes that join up to four 
 
 ## Sample values
 
-`nativePC/rom/stage/st0405/st0405/scr/st0405/etc/st0405_waypoint.wpt` (10,936 bytes): 195 records in the extractor's `PointList` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+`nativePC/rom/stage/st0405/st0405/scr/st0405/etc/st0405_waypoint.wpt` (10,936 bytes): 195 records in the extractor's `PointList` list, the first 5 shown. Decoded by [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON export: the [harness](../../glossary.md#harness)'s field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
 
 | `Pos` | `Radius` |
 | --- | --- |

@@ -4,16 +4,16 @@ status: reconstructed
 
 # rLayoutGroupParamList
 
-Parameters per layout group of a stage: up to 512 groups, each with its area-hit shapes and zone shapes, so that a group of placed objects can be switched or tested by region *([inferred](../../glossary.md#inferred) from the members `mGroupList`, `cGroupParam`, `AreaHitShape` and `nZone::ShapeInfo*`)*.
+Parameters per layout group of a [stage](../../glossary.md#stage): up to 512 groups, each with its area-hit shapes and zone shapes, so that a group of placed objects can be switched or tested by region *([inferred](../../glossary.md#inferred) from the members `mGroupList`, `cGroupParam`, `AreaHitShape` and `nZone::ShapeInfo*`)*.
 
 ## At a glance
 
 | | |
 | --- | --- |
 | Extension | `.gpl` |
-| Version | 64 (`u32` at 0x4, after the magic `gpl\0`); the census did not find it, because the comparison is in `rLayoutGroupParam.cpp` |
+| Version | 64 (`u32` at 0x4, after the magic `gpl\0`); the [census](../../glossary.md#census) did not find it, because the comparison is in `rLayoutGroupParam.cpp` |
 | [DTI](../../glossary.md#dti) id | `0x2a37242d` |
-| Base chain | `rLayoutGroupParamList : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rLayoutGroupParamList : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.h` |
 
@@ -25,7 +25,7 @@ Parameters per layout group of a stage: up to 512 groups, each with its area-hit
 | Files | 2,054 loose files; 2,054 archive entries |
 | [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 2,054 of 2,054 files |
-| Save | 2,054 of 2,054 round-trip through a derived save; its own save round-trips none |
+| Save | 2,054 of 2,054 [round-trip](../../glossary.md#round-trip) through a derived save; its own save round-trips none |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -39,11 +39,11 @@ Parameters per layout group of a stage: up to 512 groups, each with its area-hit
 5. `nLayoutGroupParam::NeedAllocCountInfo`: the total numbers of area-hit shapes and of each zone shape kind, from which the load allocates one buffer for the `cGroupParam` records and all their shapes (`mAllocInfo`).
 6. The groups and their shapes, into that buffer.
 
-`rLayoutGroupParamList::save` (0x69c3e0) exists, but on the harness its output does not round-trip; the derived save does.
+`rLayoutGroupParamList::save` (0x69c3e0) exists, but on the [harness](../../glossary.md#harness) its output does not round-trip; the derived save does.
 
 ## Sample values
 
-`nativePC/rom/stage/st0100/st0100/scr/st0100/etc/st0100_e.gpl` (177,648 bytes): 488 records in the extractor's `GroupParamBuff` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+`nativePC/rom/stage/st0100/st0100/scr/st0100/etc/st0100_e.gpl` (177,648 bytes): 488 records in the extractor's `GroupParamBuff` list, the first 5 shown. Decoded by [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
 
 | Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
 | --- | --- | --- | --- | --- | --- |
@@ -60,7 +60,7 @@ The first 8 of 19 members.
 
 ## Data model
 
-Where [rLayout](rLayout.md) places a stage's enemies, NPCs and objects, the group parameter list says when each group of them appears. A file holds one `cGroupParam` per layout group of a stage (`st0100_e.gpl` holds Lestania's enemy groups): the layouts it covers, by stage, group and split; when it loads (gated by a lot flag, a quest's layout flag, a random choice or a stage); when its units are set (when a player enters one of its area-hit shapes, or by a simple event, up to a maximum); and when it is removed. The shapes are the zone shapes of [Zones and navigation](../../../explanation/resources/stage-zones-and-navigation.md): boxes over four ground points, spheres, cylinders, cones and boxes, all loaded into one buffer the file's counts size. Most of `cGroupParam`'s 56 members are not in the file at all: they are the group's state at run time, its live units, the drops and named-enemy parameters the server sends.
+Where [rLayout](rLayout.md) places a stage's enemies, NPCs and objects, the group parameter list says when each group of them appears. A file holds one `cGroupParam` per layout group of a stage (`st0100_e.gpl` holds [Lestania](../../glossary.md#lestania)'s enemy groups): the layouts it covers, by stage, group and split; when it loads (gated by a lot flag, a [quest](../../glossary.md#quest)'s layout flag, a random choice or a stage); when its units are set (when a player enters one of its area-hit shapes, or by a simple event, up to a maximum); and when it is removed. The shapes are the zone shapes of [Zones and navigation](../../../explanation/resources/stage-zones-and-navigation.md): boxes over four ground points, spheres, cylinders, cones and boxes, all loaded into one buffer the file's counts size. Most of `cGroupParam`'s 56 members are not in the file at all: they are the group's state at run time, its live units, the drops and named-enemy parameters the server sends.
 
 <!-- data-model:generated begin -->
 The classes `rLayoutGroupParamList` holds its data in, from the DWARF layout records: 23 types with 192 fields, 11 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.

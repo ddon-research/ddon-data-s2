@@ -4,7 +4,7 @@ status: reconstructed
 
 # rPlantTree
 
-Where a field stage places its trees: per tree object id, a list of points with position, angle and scale *([inferred](../../glossary.md#inferred) from the members `mOmId` and `Tree::Point`)*.
+Where a field [stage](../../glossary.md#stage) places its trees: per tree object id, a list of points with position, angle and scale *([inferred](../../glossary.md#inferred) from the members `mOmId` and `Tree::Point`)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ Where a field stage places its trees: per tree object id, a list of points with 
 | Extension | `.plt` |
 | Version | `DATA_VERSION` 2 (`u32` at 0x4, after the magic `plt\0`) |
 | [DTI](../../glossary.md#dti) id | `0x3efa7724` |
-| Base chain | `rPlantTree : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rPlantTree : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rPlantTree.h` |
 
@@ -25,7 +25,7 @@ Where a field stage places its trees: per tree object id, a list of points with 
 | Files | 34 loose files; 34 archive entries |
 | [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 34 of 34 files, after translation |
-| Save | 34 of 34 round-trip through its own save |
+| Save | 34 of 34 [round-trip](../../glossary.md#round-trip) through its own save |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings

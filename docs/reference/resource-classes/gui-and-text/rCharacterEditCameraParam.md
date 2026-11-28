@@ -13,7 +13,7 @@ The camera presets of the character editor: per preset a name, its near and far 
 | Extension | `.cecp` |
 | Version | 4: `u32` at 0x0, compared with `getDataVersion()` by `rTbl2<T>::loadRoot`; 4 in the one file |
 | [DTI](../../glossary.md#dti) id | `0x37dbf969` |
-| Base chain | `rCharacterEditCameraParam : rTbl2<cCharacterEditCameraParam> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rCharacterEditCameraParam : rTbl2<cCharacterEditCameraParam> : rTbl2Base : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rCharacterEditCameraParam.h` |
 
@@ -30,11 +30,11 @@ The camera presets of the character editor: per preset a name, its near and far 
 
 ## Inner workings
 
-A default [rTbl2](../../formats/rtbl2.md) table: version, record count (20), then the records. `loadData` (0x6527f0, a [recorded body](../../glossary.md#body)) reads each `cCharacterEditCameraParam`: `mName`, `mUseFarParam`, `mNearFarParcent` and `mDefaultLength` with `nDDOIO::readData`; the limits `mLimitRotateX`, `mLimitRotateY` and `mLimitLength` by their own `load`; and the two camera settings `mNear` and `mFar` with `nDDOIO::readClass`. The class has no `save`; the round trip uses the reconstruction's derived save.
+A default [rTbl2](../../formats/rtbl2.md) table: version, record count (20), then the records. `loadData` (0x6527f0, a [recorded body](../../glossary.md#body)) reads each `cCharacterEditCameraParam`: `mName`, `mUseFarParam`, `mNearFarParcent` and `mDefaultLength` with `nDDOIO::readData`; the limits `mLimitRotateX`, `mLimitRotateY` and `mLimitLength` by their own `load`; and the two camera settings `mNear` and `mFar` with `nDDOIO::readClass`. The class has no `save`; the [round trip](../../glossary.md#round-trip) uses the reconstruction's derived save.
 
 ## Sample values
 
-`nativePC/rom/character_edit_select/ui/05_edit/camera_param.cecp` (2,403 bytes): 20 records of `cCharacterEditCameraParam` (208 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/character_edit_select/ui/05_edit/camera_param.cecp` (2,403 bytes): 20 records of `cCharacterEditCameraParam` (208 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mUseFarParam` | `mNearFarParcent` | `mDefaultLength` |
 | --- | --- | --- |

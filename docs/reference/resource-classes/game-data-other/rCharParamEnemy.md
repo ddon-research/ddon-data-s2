@@ -13,7 +13,7 @@ An enemy's character parameters: base and weapon attack and defence (physical an
 | Extension | `.cpe` |
 | Version | 10 (`DATA_VERSION`): `u32` at 0x4 after the magic `cpe\0` (0x657063); 10 in 64 of 64 sampled files |
 | [DTI](../../glossary.md#dti) id | `0x03c9db4e` |
-| Base chain | `rCharParamEnemy : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rCharParamEnemy : cResource : MtObject` |
 | Category | [Game data (other)](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rCharParamEnemy.h` |
 
@@ -36,7 +36,7 @@ An enemy's character parameters: base and weapon attack and defence (physical an
 
 ## Sample values
 
-`nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100.cpe` (289 bytes): one record. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+`nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100.cpe` (289 bytes): one record. Decoded by [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON export: the [harness](../../glossary.md#harness)'s field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
 
 | Field | Record 0 |
 | --- | --- |

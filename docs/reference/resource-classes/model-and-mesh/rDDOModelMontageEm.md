@@ -13,7 +13,7 @@ The enemy form of [rDDOModelMontage](rDDOModelMontage.md): which parts of an ene
 | Extension | `.dme` |
 | Version | `DATA_VERSION` 2 (at 0x4, after the magic 0x454d44, `DME\0`) |
 | [DTI](../../glossary.md#dti) id | `0x1f789eec` |
-| Base chain | `rDDOModelMontageEm : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rDDOModelMontageEm : cResource : MtObject` |
 | Category | [Model and mesh](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rDDOModelMontageEm.h` |
 
@@ -25,7 +25,7 @@ The enemy form of [rDDOModelMontage](rDDOModelMontage.md): which parts of an ene
 | Files | 336 loose files; 336 archive entries |
 | [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent |
 | Load | 336 of 336 files, after translation |
-| Save | 336 of 336 round-trip through a derived save |
+| Save | 336 of 336 [round-trip](../../glossary.md#round-trip) through a derived save |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -146,7 +146,7 @@ A struct of 12 bytes (0xc); no base.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded by | [rScheduler](../event-and-camera/rScheduler.md) | on the harness: 20 loaded through event schedulers |
+| loaded by | [rScheduler](../event-and-camera/rScheduler.md) | on the [harness](../../glossary.md#harness): 20 loaded through event schedulers |
 | held by | [rArchive](../archive-and-container/rArchive.md) | the `EM/*.arc` and `event/*.arc` archives |
 
 ## Layout differences

@@ -4,7 +4,7 @@ status: reconstructed
 
 # rFreeF32Tbl
 
-A free-form table of tagged float values, kept as one block in memory: pawn information and the weather's settings use it *([inferred](../../glossary.md#inferred) from the layout and the file names `pw_info` and `weather_info`)*.
+A free-form table of tagged float values, kept as one block in memory: [pawn](../../glossary.md#pawn) information and the weather's settings use it *([inferred](../../glossary.md#inferred) from the layout and the file names `pw_info` and `weather_info`)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ A free-form table of tagged float values, kept as one block in memory: pawn info
 | Extension | `.f2p` |
 | Version | 2 (`DATA_VERSION`): `u32` at 0x0 (`stHeader::Version`); 2 in 2 of 2 files |
 | [DTI](../../glossary.md#dti) id | `0x239a4d3f` |
-| Base chain | `rFreeF32Tbl : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rFreeF32Tbl : cResource : MtObject` |
 | Category | [AI and FSM](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rFreeF32Tbl.h` |
 
@@ -30,7 +30,7 @@ A free-form table of tagged float values, kept as one block in memory: pawn info
 
 ## Inner workings
 
-`rFreeF32Tbl::load` (0x679780) allocates one block of the stream's length and points `mpHeader` (0x70) at it. It reads the 8-byte `stHeader` (`HEADER_SIZE`): `Version` (must be 2, or the block is freed) and `TagNum`. It then reads the rest of the file straight after it as `TagNum` `stTag` records (`Tag`, `Type`, and `pVal`, an offset in the file) followed by the values, and turns each `pVal` into a pointer by adding the block's base address. The class has no `save`; the round trip uses the reconstruction's derived save.
+`rFreeF32Tbl::load` (0x679780) allocates one block of the stream's length and points `mpHeader` (0x70) at it. It reads the 8-byte `stHeader` (`HEADER_SIZE`): `Version` (must be 2, or the block is freed) and `TagNum`. It then reads the rest of the file straight after it as `TagNum` `stTag` records (`Tag`, `Type`, and `pVal`, an offset in the file) followed by the values, and turns each `pVal` into a pointer by adding the block's base address. The class has no `save`; the [round trip](../../glossary.md#round-trip) uses the reconstruction's derived save.
 
 ## Data model
 
@@ -102,7 +102,7 @@ A struct of 16 bytes (0x10); no base.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | inner: archive entries, 2 loaded by the harness |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | inner: archive entries, 2 loaded by the [harness](../../glossary.md#harness) |
 
 ## Sample files
 

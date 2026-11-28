@@ -11,9 +11,9 @@ The keys of set objects (doors, chests and the like) and the items that open the
 | | |
 | --- | --- |
 | Extension | `.omk` |
-| Version | XFS 15, minor version 0 (`DATA_VERSION = 0`); `u16` at 0x6 is 0 in the one file |
+| Version | [XFS](../../glossary.md#xfs) 15, minor version 0 (`DATA_VERSION = 0`); `u16` at 0x6 is 0 in the one file |
 | [DTI](../../glossary.md#dti) id | `0x56a4268b` |
-| Base chain | `rOmKey : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rOmKey : cResource : MtObject` |
 | Category | [Game data (other)](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rOmKey.h` |
 
@@ -34,7 +34,7 @@ The keys of set objects (doors, chests and the like) and the items that open the
 
 ## Sample values
 
-`nativePC/rom/om/om_game_common/obj/om/omkey.omk` (3,591 bytes): 53 records in the extractor's `OmKeyList` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+`nativePC/rom/om/om_game_common/obj/om/omkey.omk` (3,591 bytes): 53 records in the extractor's `OmKeyList` list, the first 5 shown. Decoded by [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON export: the [harness](../../glossary.md#harness)'s field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
 
 | `Horizontal` | `KeyType` | `OmId` | `Pos` |
 | --- | --- | --- | --- |

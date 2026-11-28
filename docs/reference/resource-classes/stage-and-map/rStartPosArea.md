@@ -4,7 +4,7 @@ status: reconstructed
 
 # rStartPosArea
 
-A table from start positions to area ids for one stage *([inferred](../../glossary.md#inferred) from the members `mStartPosNo` and `mAreaId` of `cStartPosArea`)*. The client has one, for stage st0100.
+A table from start positions to area ids for one [stage](../../glossary.md#stage) *([inferred](../../glossary.md#inferred) from the members `mStartPosNo` and `mAreaId` of `cStartPosArea`)*. The client has one, for stage st0100.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ A table from start positions to area ids for one stage *([inferred](../../glossa
 | Extension | `.sta` |
 | Version | 0 (`u32` at 0x0, compared by `rTbl2<T>::loadRoot` with `getDataVersion()`) |
 | [DTI](../../glossary.md#dti) id | `0x55b04125` |
-| Base chain | `rStartPosArea : rTbl2<cStartPosArea> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rStartPosArea : rTbl2<cStartPosArea> : rTbl2Base : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rStartPosArea.h` |
 
@@ -25,7 +25,7 @@ A table from start positions to area ids for one stage *([inferred](../../glossa
 | Files | 1 loose file; 1 archive entry |
 | [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent |
 | Load | 1 of 1 file |
-| Save | 1 of 1 round-trips through a derived save |
+| Save | 1 of 1 [round-trips](../../glossary.md#round-trip) through a derived save |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -34,7 +34,7 @@ The [rTbl2](../../formats/rtbl2.md) table loads through `rTbl2<cStartPosArea>::l
 
 ## Sample values
 
-`nativePC/rom/ui/gui_cmn/scr/st0100/etc/st0100.sta` (800 bytes): 198 records of `cStartPosArea` (16 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/ui/gui_cmn/scr/st0100/etc/st0100.sta` (800 bytes): 198 records of `cStartPosArea` (16 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mStartPosNo` | `mAreaId` |
 | --- | --- |
@@ -44,7 +44,7 @@ The [rTbl2](../../formats/rtbl2.md) table loads through `rTbl2<cStartPosArea>::l
 | 3 | 1 |
 | 4 | 1 |
 
-ddon-extractor's JSON agrees on all 396 values compared.
+[ddon-extractor](../../glossary.md#ddon-extractor)'s JSON agrees on all 396 values compared.
 
 ## Data model
 

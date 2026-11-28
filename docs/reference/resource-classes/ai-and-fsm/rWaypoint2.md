@@ -13,7 +13,7 @@ The second form of [rWaypoint](rWaypoint.md): the same points, with routes that 
 | Extension | `.wp2` |
 | Version | 1 (`DATA_VERSION`): `u32` at 0x4 after the magic `WP2\0` (0x325057); 1 in the one file |
 | [DTI](../../glossary.md#dti) id | `0x0ae885c2` |
-| Base chain | `rWaypoint2 : rWaypoint : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rWaypoint2 : rWaypoint : cResource : MtObject` |
 | Category | [AI and FSM](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rWaypoint2.h` |
 
@@ -36,7 +36,7 @@ The second form of [rWaypoint](rWaypoint.md): the same points, with routes that 
 
 ## Sample values
 
-`nativePC/rom/stage/st0211/st0211/scr/st0211/etc/st0211_waypoint2.wp2` (1,864 bytes): 21 records in the extractor's `PointList` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+`nativePC/rom/stage/st0211/st0211/scr/st0211/etc/st0211_waypoint2.wp2` (1,864 bytes): 21 records in the extractor's `PointList` list, the first 5 shown. Decoded by [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON export: the [harness](../../glossary.md#harness)'s field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
 
 | `Pos` | `Radius` |
 | --- | --- |

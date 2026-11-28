@@ -13,7 +13,7 @@ The achievement totals the Arisen card shows: a short list of counts *([inferred
 | Extension | `.ach` |
 | Version | 3: `u32` at 0x0, compared with `getDataVersion()` by `rTbl2<T>::loadRoot`; 3 in 2 of 2 files |
 | [DTI](../../glossary.md#dti) id | `0x7f92d75b` |
-| Base chain | `rAchievementHeader : rTbl2<cAchievementHeaderData> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rAchievementHeader : rTbl2<cAchievementHeaderData> : rTbl2Base : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rAchievement.h` |
 
@@ -30,11 +30,11 @@ The achievement totals the Arisen card shows: a short list of counts *([inferred
 
 ## Inner workings
 
-A default [rTbl2](../../formats/rtbl2.md) table: version, record count (5 in both files), then the records. `loadData` (0x63d4e0) reads one `u32` per record into `cAchievementHeaderData::mNum` (0x8). The class has no `save`; the round trip uses the reconstruction's derived save.
+A default [rTbl2](../../formats/rtbl2.md) table: version, record count (5 in both files), then the records. `loadData` (0x63d4e0) reads one `u32` per record into `cAchievementHeaderData::mNum` (0x8). The class has no `save`; the [round trip](../../glossary.md#round-trip) uses the reconstruction's derived save.
 
 ## Sample values
 
-`nativePC/rom/ui/uGUIArisenCard/ui/00_param/AchievementTotalInfo.ach` (28 bytes): 5 records of `cAchievementHeaderData` (16 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/ui/uGUIArisenCard/ui/00_param/AchievementTotalInfo.ach` (28 bytes): 5 records of `cAchievementHeaderData` (16 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mNum` |
 | --- |
@@ -44,7 +44,7 @@ A default [rTbl2](../../formats/rtbl2.md) table: version, record count (5 in bot
 | 70 |
 | 35 |
 
-ddon-extractor's JSON agrees on all 5 values compared.
+[ddon-extractor](../../glossary.md#ddon-extractor)'s JSON agrees on all 5 values compared.
 
 ## Data model
 
@@ -117,7 +117,7 @@ The achievements themselves are in [rAchievement](rAchievement.md).
 
 ## Algorithms
 
-The rTbl2 family ([rTbl2](../../formats/rtbl2.md)).
+The [rTbl2](../../glossary.md#rtbl2) family ([rTbl2](../../formats/rtbl2.md)).
 
 ## Sample files
 

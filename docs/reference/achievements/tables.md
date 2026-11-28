@@ -1,6 +1,6 @@
 # Achievement packets and tables
 
-The packets of the achievements, the stamp bonus and the rankings, as the export's DWARF classes give them, chosen by the rule of the [shop packets](../shops/packets.md); then the achievement table and its headers over every record of the client dump (build 02030004). The [achievements page](../../explanation/features/achievements.md) explains them.
+The [packets](../glossary.md#packet) of the achievements, the stamp bonus and the rankings, as the export's [DWARF](../glossary.md#dwarf) classes give them, chosen by the rule of the [shop packets](../shops/packets.md); then the achievement table and its headers over every record of the client dump (build 02030004). The [achievements page](../../explanation/features/achievements.md) explains them.
 
 ## Packets
 

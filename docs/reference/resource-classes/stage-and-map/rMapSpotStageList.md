@@ -4,7 +4,7 @@ status: reconstructed
 
 # rMapSpotStageList
 
-The list of stage numbers that have map-spot data ([rMapSpotData](rMapSpotData.md)) *([inferred](../../glossary.md#inferred) from the name and its one member, `mStageNo`)*.
+The list of [stage](../../glossary.md#stage) numbers that have map-spot data ([rMapSpotData](rMapSpotData.md)) *([inferred](../../glossary.md#inferred) from the name and its one member, `mStageNo`)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ The list of stage numbers that have map-spot data ([rMapSpotData](rMapSpotData.m
 | Extension | `.msl` |
 | Version | `DATA_VERSION` 0 (`u32` at 0x4, after the magic `msl\0`) |
 | [DTI](../../glossary.md#dti) id | `0x531bbe21` |
-| Base chain | `rMapSpotStageList : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rMapSpotStageList : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rMapSpotStageList.h` |
 
@@ -25,7 +25,7 @@ The list of stage numbers that have map-spot data ([rMapSpotData](rMapSpotData.m
 | Files | 1 loose file; 1 archive entry |
 | [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent |
 | Load | 1 of 1 files |
-| Save | 1 of 1 round-trips through a derived save |
+| Save | 1 of 1 [round-trips](../../glossary.md#round-trip) through a derived save |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -40,7 +40,7 @@ The game cannot write the file: the class inherits `cResource::save`.
 
 ## Sample values
 
-`nativePC/rom/ui/gui_cmn/scr/msd/mapSpotStageList.msl` (64 bytes): 13 records of `rMapSpotStageList::Data` (16 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/ui/gui_cmn/scr/msd/mapSpotStageList.msl` (64 bytes): 13 records of `rMapSpotStageList::Data` (16 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mStageNo` |
 | --- |
@@ -50,7 +50,7 @@ The game cannot write the file: the class inherits `cResource::save`.
 | 410 |
 | 412 |
 
-ddon-extractor's JSON agrees on all 13 values compared.
+[ddon-extractor](../../glossary.md#ddon-extractor)'s JSON agrees on all 13 values compared.
 
 ## Data model
 

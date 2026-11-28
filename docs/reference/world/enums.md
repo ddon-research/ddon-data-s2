@@ -1,10 +1,10 @@
 # World and weather enums
 
-The named enums of the stage, travel, marker and weather classes, with their enumerators and values as DWARF gives them (the export's headers under `recompilation/src/DD_ONLINE/prog/`), and the code that names each value. The meanings are in the names; the explanation is [Stages, travel and the area master](../../explanation/features/world.md) and [Weather and time](../../explanation/features/weather.md).
+The named enums of the [stage](../glossary.md#stage), travel, marker and weather classes, with their enumerators and values as [DWARF](../glossary.md#dwarf) gives them (the export's headers under `recompilation/src/DD_ONLINE/prog/`), and the code that names each value. The meanings are in the names; the explanation is [Stages, travel and the area master](../../explanation/features/world.md) and [Weather and time](../../explanation/features/weather.md).
 
-The column *Rendered bodies naming it* counts the functions of the reconstruction whose [rendered body](../glossary.md#rendered-body) names the enumerator. A stub names nothing, and most of this code compares by number (`rStageList::isLobby` tests `mType == 1`, `isField` `mType == 2`), so the count is a floor.
+The column *Rendered bodies naming it* counts the functions of the reconstruction whose [rendered body](../glossary.md#rendered-body) names the enumerator. A [stub](../glossary.md#stub) names nothing, and most of this code compares by number (`rStageList::isLobby` tests `mType == 1`, `isField` `mType == 2`), so the count is a floor.
 
-The stage list's own type (`rStageList::Info::mType`: 0 none, 1 lobby, 2 field, 3 safe area, 4 dungeon) has no enum in DWARF; its names are ddon-extractor's ([stages](stages.md)). `sAreaExt::STAGE_TYPE` below is another type, the stage's variant (normal, darkness, extension).
+The stage list's own type (`rStageList::Info::mType`: 0 none, 1 [lobby](../glossary.md#lobby), 2 field, 3 safe area, 4 dungeon) has no enum in DWARF; its names are [ddon-extractor](../glossary.md#ddon-extractor)'s ([stages](stages.md)). `sAreaExt::STAGE_TYPE` below is another type, the stage's variant (normal, darkness, [extension](../glossary.md#extension)).
 
 ### `eJumpType` (sAreaExt)
 

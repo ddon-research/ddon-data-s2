@@ -4,7 +4,7 @@ status: reconstructed
 
 # rMapSpotData
 
-The spots a stage's map screen labels: each a position with a message id, a floor and a group, and whether the floor is checked *([inferred](../../glossary.md#inferred) from the members of `rMapSpotData::Data`)*. One file per stage, in `scr/msd`.
+The spots a [stage](../../glossary.md#stage)'s map screen labels: each a position with a message id, a floor and a group, and whether the floor is checked *([inferred](../../glossary.md#inferred) from the members of `rMapSpotData::Data`)*. One file per stage, in `scr/msd`.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ The spots a stage's map screen labels: each a position with a message id, a floo
 | Extension | `.msd` |
 | Version | `DATA_VERSION` 0 (`u32` at 0x4, after the magic `msd\0`) |
 | [DTI](../../glossary.md#dti) id | `0x71b58247` |
-| Base chain | `rMapSpotData : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rMapSpotData : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rMapSpotData.h` |
 
@@ -25,7 +25,7 @@ The spots a stage's map screen labels: each a position with a message id, a floo
 | Files | 13 loose files; 13 archive entries |
 | [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent |
 | Load | 13 of 13 files |
-| Save | 13 of 13 round-trip through a derived save |
+| Save | 13 of 13 [round-trip](../../glossary.md#round-trip) through a derived save |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -40,7 +40,7 @@ The game cannot write these files: the class inherits `cResource::save`.
 
 ## Sample values
 
-`nativePC/rom/scr/msd/st0200/scr/msd/st0200.msd` (212 bytes): 8 records of `rMapSpotData::Data` (48 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/scr/msd/st0200/scr/msd/st0200.msd` (212 bytes): 8 records of `rMapSpotData::Data` (48 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mPos` † | `mMessId` | `mFloorNo` | `mGroupNo` | `mFloorCheck` |
 | --- | --- | --- | --- | --- |
@@ -50,7 +50,7 @@ The game cannot write these files: the class inherits `cResource::save`.
 | {X: 2550, Y: 12398.2, Z: 3} | 537 | -9999 | -9999 | false |
 | {X: -120, Y: 12398.2, Z: -13900} | 538 | -9999 | -9999 | false |
 
-† ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 32 values compared.
+† [ddon-extractor](../../glossary.md#ddon-extractor)'s value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 32 values compared.
 
 ## Data model
 

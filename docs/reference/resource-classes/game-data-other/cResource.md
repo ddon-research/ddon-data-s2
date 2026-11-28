@@ -12,14 +12,14 @@ The base class of every resource: it holds the path, the reference count, the at
 | --- | --- |
 | Extension | none: each subclass's `getExt` gives its own |
 | [DTI](../../glossary.md#dti) id | `0x5cdd1f19` (the JAMCRC of `cResource`); as a load target the DTI is read from the file |
-| Base chain | `cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `cResource : MtObject` |
 | Category | [Game data (other)](index.md), placed here for the graph's `any (dynamic DTI)` row |
 | Header | `recompilation/src/XFramework/cResource.h` |
 
 ## Status
 
 !!! warning "Partial"
-    Not one of the census's 291 roots, and not loaded from a file of its own: the graph lists it only as the target of loads whose class comes from the data. Each subclass's page gives that class's status.
+    Not one of the [census](../../glossary.md#census)'s 291 [roots](../../glossary.md#root), and not loaded from a file of its own: the graph lists it only as the target of loads whose class comes from the data. Each subclass's page gives that class's status.
 
 | | |
 | --- | --- |
@@ -67,4 +67,4 @@ The loads whose class comes from the data, each a call to `load` on a `cResource
 
 ## Algorithms
 
-Paths inside resource files are game paths without extension, backslash-separated, relative to the rom root, and usually stored beside a `u32` DTI id that picks the class.
+Paths inside resource files are game paths without [extension](../../glossary.md#extension), backslash-separated, relative to the rom root, and usually stored beside a `u32` DTI id that picks the class.

@@ -4,7 +4,7 @@ status: reconstructed
 
 # rTexture
 
-A texture in MT Framework's own container: a 16-byte header of bit fields, spherical-harmonics factors for cube maps, a table of subresource offsets and the mip chains, with pixels block-compressed as in DDS. It is not a DDS file. With 81,927 files it is the most common class of the client.
+A texture in [MT](../../glossary.md#mt) Framework's own container: a 16-byte header of bit fields, spherical-harmonics factors for cube maps, a table of subresource offsets and the mip chains, with pixels block-compressed as in DDS. It is not a DDS file. With 81,927 files it is the most common class of the client.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ A texture in MT Framework's own container: a 16-byte header of bit fields, spher
 | Extension | `.tex` |
 | Version | `DATA_VERSION` 157, in a 16-bit field of the header with an sRGB flag: 0x2000 \| 157 with sRGB, 0xa000 \| 157 without (`getDataVersion`) |
 | [DTI](../../glossary.md#dti) id | `0x241f5deb` |
-| Base chain | `rTexture : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rTexture : cResource : MtObject` |
 | Category | [Texture and material](index.md) |
 | Header | `recompilation/src/XFramework/rTexture.h` |
 
@@ -25,12 +25,12 @@ A texture in MT Framework's own container: a 16-byte header of bit fields, spher
 | Files | 81,927 loose files; 81,927 archive entries |
 | [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent |
 | Load | 81,927 of 81,927 files, after translation |
-| Save | 81,927 of 81,927 round-trip through a derived save |
+| Save | 81,927 of 81,927 [round-trip](../../glossary.md#round-trip) through a derived save |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-`rTexture::load` (0x11e1ee0, an [approximate body](../../glossary.md#body) that the harness verifies) sizes its reader from `sResource::getRTextureDataReaderBufferSizeByte` and reads:
+`rTexture::load` (0x11e1ee0, an [approximate body](../../glossary.md#body) that the [harness](../../glossary.md#harness) verifies) sizes its reader from `sResource::getRTextureDataReaderBufferSizeByte` and reads:
 
 1. The `HEADER` in one block, its magic 0x584554 (`TEX\0`) and its version compared with `getDataVersion()`. The width, height and depth are stored shifted right by `prebias`.
 2. For a cube map (`TT_CUBE`), the `SHFACTOR`: 0x6c bytes, nine RGB spherical-harmonics coefficients.
@@ -50,7 +50,7 @@ A sample of 4,000 of the PC `.tex` files: magic `TEX\0` and version 0x209d in al
 
 ## Sample values
 
-`nativePC/rom/EM/EM010100/effect/mod/cm/m_cm01_00/m_cm01_00_00_BM.tex` (2,776 bytes): one record. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+`nativePC/rom/EM/EM010100/effect/mod/cm/m_cm01_00/m_cm01_00_00_BM.tex` (2,776 bytes): one record. Decoded by [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
 
 | Field | Record 0 |
 | --- | --- |

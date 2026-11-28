@@ -4,7 +4,7 @@ status: reconstructed
 
 # rCollision
 
-Static collision geometry: triangles and vertices in parts, each part with its bounding box and its own space division (a bounding-volume hierarchy or a grid), plus a space division over the parts *([inferred](../../glossary.md#inferred) from the members of `rCollision::Header` and `PartsInfo`)*. Stages, stage parts and objects use it; with 3,350 files it is the largest class in this category.
+Static collision geometry: triangles and vertices in parts, each part with its bounding box and its own space division (a bounding-volume hierarchy or a grid), plus a space division over the parts *([inferred](../../glossary.md#inferred) from the members of `rCollision::Header` and `PartsInfo`)*. Stages, [stage](../../glossary.md#stage) parts and objects use it; with 3,350 files it is the largest class in this category.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ Static collision geometry: triangles and vertices in parts, each part with its b
 | Extension | `.sbc` |
 | Version | 2011120600 plus a sub-version below 100 (`u32` at 0x4, after the id `SBC`) |
 | [DTI](../../glossary.md#dti) id | `0x51fc779f` |
-| Base chain | `rCollision : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rCollision : cResource : MtObject` |
 | Category | [Collision and physics](index.md) |
 | Header | `recompilation/src/XFramework/rCollision.h` |
 
@@ -25,7 +25,7 @@ Static collision geometry: triangles and vertices in parts, each part with its b
 | Files | 3,350 loose files; 3,350 archive entries |
 | [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent |
 | Load | 3,350 of 3,350 files, after translation |
-| Save | 3,350 of 3,350 round-trip through a derived save |
+| Save | 3,350 of 3,350 [round-trip](../../glossary.md#round-trip) through a derived save |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -240,7 +240,7 @@ Blue: framework classes (`XFramework` headers); green: game classes (`DD_ONLINE`
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded by | [rStageInfo](../stage-and-map/rStageInfo.md) | members `rStageInfo::mprScrSbc[3]` @0x88 and `mprEffSbc`; 23 paths in 10 of 24 sampled files; 262 on the harness |
+| loaded by | [rStageInfo](../stage-and-map/rStageInfo.md) | members `rStageInfo::mprScrSbc[3]` @0x88 and `mprEffSbc`; 23 paths in 10 of 24 sampled files; 262 on the [harness](../../glossary.md#harness) |
 | named by | [rStageCustomPartsEx](../stage-and-map/rStageCustomPartsEx.md) | 1,230 paths in 24 of 24 files |
 | named by | [rStageJoint](../stage-and-map/rStageJoint.md) | 814 paths in 8 of 8 files |
 | named by | [rStageCustomParts](../stage-and-map/rStageCustomParts.md) | 40 paths in 5 of 5 files |

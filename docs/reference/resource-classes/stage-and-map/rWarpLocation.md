@@ -4,7 +4,7 @@ status: reconstructed
 
 # rWarpLocation
 
-The warp destinations a player can choose: per destination an id, a sort order, the area, spot, stage and position number it leads to, where it sits on the map and its icon *([inferred](../../glossary.md#inferred) from the members of `cWarpLocation`)*. Two tables: the field list and the lobby list.
+The warp destinations a player can choose: per destination an id, a sort order, the area, spot, [stage](../../glossary.md#stage) and position number it leads to, where it sits on the map and its icon *([inferred](../../glossary.md#inferred) from the members of `cWarpLocation`)*. Two tables: the field list and the [lobby](../../glossary.md#lobby) list.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ The warp destinations a player can choose: per destination an id, a sort order, 
 | Extension | `.wal` |
 | Version | 352 (`u32` at 0x0, compared by `rTbl2<T>::loadRoot` with `getDataVersion()`) |
 | [DTI](../../glossary.md#dti) id | `0x334f284d` |
-| Base chain | `rWarpLocation : rTbl2<cWarpLocation> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rWarpLocation : rTbl2<cWarpLocation> : rTbl2Base : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rWarpLocation.h` |
 
@@ -25,7 +25,7 @@ The warp destinations a player can choose: per destination an id, a sort order, 
 | Files | 2 loose files; 2 archive entries |
 | [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent |
 | Load | 2 of 2 files |
-| Save | 2 of 2 round-trip through a derived save |
+| Save | 2 of 2 [round-trip](../../glossary.md#round-trip) through a derived save |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -34,7 +34,7 @@ The [rTbl2](../../formats/rtbl2.md) table loads through `rTbl2<cWarpLocation>::l
 
 ## Sample values
 
-`nativePC/rom/ui/gui_cmn/ui/03_warp/warpLocationList.wal` (1,777 bytes): 61 records of `cWarpLocation` (40 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/ui/gui_cmn/ui/03_warp/warpLocationList.wal` (1,777 bytes): 61 records of `cWarpLocation` (40 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
 | --- | --- | --- | --- | --- | --- |
@@ -47,11 +47,11 @@ The [rTbl2](../../formats/rtbl2.md) table loads through `rTbl2<cWarpLocation>::l
 | `mMapPosX` | 134 | 161 | 108 | 141 | 158 |
 | `mMapPosY` | 226 | 258 | 250 | 293 | 311 |
 
-The first 8 of 9 members. ddon-extractor's JSON agrees on all 549 values compared.
+The first 8 of 9 members. [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON agrees on all 549 values compared.
 
 ## Data model
 
-Warp locations are the destinations of the warp menu: 70 records, each with its spot (which ddon-extractor names from the GMD, such as Outside the Audience Chamber), the stage and start position it puts the player at, its area and the icon and position on the map screen. Most of them, 33, lead into Lestania (stage 100).
+Warp locations are the destinations of the warp menu: 70 records, each with its spot (which ddon-extractor names from the [GMD](../../glossary.md#gmd), such as Outside the Audience Chamber), the stage and start position it puts the player at, its area and the icon and position on the map screen. Most of them, 33, lead into [Lestania](../../glossary.md#lestania) (stage 100).
 
 <!-- data-model:generated begin -->
 The classes `rWarpLocation` holds its data in, from the DWARF layout records: 3 types with 9 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.

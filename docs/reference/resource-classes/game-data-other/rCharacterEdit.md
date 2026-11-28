@@ -13,7 +13,7 @@ A character's look as the character editor stores it: one edit parameter block p
 | Extension | `.edt` |
 | Version | 23: `u32` at 0x4 after the magic `EDT\0` (0x544445); 23 in 64 of 64 sampled files |
 | [DTI](../../glossary.md#dti) id | `0x3e894fe7` |
-| Base chain | `rCharacterEdit : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rCharacterEdit : cResource : MtObject` |
 | Category | [Game data (other)](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rCharacterEdit.h` |
 
@@ -113,7 +113,7 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rScheduler](../event-and-camera/rScheduler.md) | inner: 163 loaded by the harness; paths in 1 of 24 sampled `.sdl` |
+| loaded or held by | [rScheduler](../event-and-camera/rScheduler.md) | inner: 163 loaded by the [harness](../../glossary.md#harness); paths in 1 of 24 sampled `.sdl` |
 | loaded or held by | [rArchive](../archive-and-container/rArchive.md) | inner: archive entries, 610 loaded by the harness |
 | loaded or held by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md) | DTI in files: 41 in 12 of 24 sampled `.ala` |
 | loaded or held by | [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | DTI in files: 323 in `lng_jpn.lrc` |

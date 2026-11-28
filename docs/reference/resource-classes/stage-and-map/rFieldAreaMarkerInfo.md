@@ -4,7 +4,7 @@ status: reconstructed
 
 # rFieldAreaMarkerInfo
 
-Marker positions in a field area: each a position with its stage, group and unique id. The field areas and the quests both use them, for objects, NPCs and other kinds of markers *([inferred](../../glossary.md#inferred) from the members and from the file names, such as `_marker_om` and `_marker_npc`)*.
+Marker positions in a field area: each a position with its [stage](../../glossary.md#stage), group and unique id. The field areas and the [quests](../../glossary.md#quest) both use them, for objects, NPCs and other kinds of markers *([inferred](../../glossary.md#inferred) from the members and from the file names, such as `_marker_om` and `_marker_npc`)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ Marker positions in a field area: each a position with its stage, group and uniq
 | Extension | `.fmi` |
 | Version | 1 (`u32` at 0x4, after the magic `FMI\0`) |
 | [DTI](../../glossary.md#dti) id | `0x1aa9cd93` |
-| Base chain | `rFieldAreaMarkerInfo : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rFieldAreaMarkerInfo : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rFieldAreaMarkerInfo.h` |
 
@@ -25,7 +25,7 @@ Marker positions in a field area: each a position with its stage, group and uniq
 | Files | 191 loose files; 191 archive entries |
 | [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 191 of 191 files |
-| Save | 191 of 191 round-trip through its own save |
+| Save | 191 of 191 [round-trip](../../glossary.md#round-trip) through its own save |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -41,7 +41,7 @@ Marker positions in a field area: each a position with its stage, group and uniq
 
 ## Sample values
 
-`nativePC/rom/FieldArea/FieldArea001_marker/etc/FieldArea/FieldArea001_marker_ect.fmi` (11,848 bytes): 493 records in the extractor's `MarkerInfoArray` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+`nativePC/rom/FieldArea/FieldArea001_marker/etc/FieldArea/FieldArea001_marker_ect.fmi` (11,848 bytes): 493 records in the extractor's `MarkerInfoArray` list, the first 5 shown. Decoded by [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON export: the [harness](../../glossary.md#harness)'s field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
 
 | `GroupNo` | `Pos` | `StageName` | `StageNo` | `UniqueId` |
 | --- | --- | --- | --- | --- |

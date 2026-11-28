@@ -4,7 +4,7 @@ status: reconstructed
 
 # rEmDmgTimerTbl
 
-Per-enemy damage timers: for each type, a time in seconds or frames, one small file per enemy under `obj/em/<id>/params` *([inferred](../../glossary.md#inferred) from the member names; the unit of `mTimer` is not in DWARF)*.
+Per-enemy damage timers: for each type, a time in seconds or frames, one small file per enemy under `obj/em/<id>/params` *([inferred](../../glossary.md#inferred) from the member names; the unit of `mTimer` is not in [DWARF](../../glossary.md#dwarf))*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ Per-enemy damage timers: for each type, a time in seconds or frames, one small f
 | Extension | `.dtt` |
 | Version | `u32` at 0x0 = 2 (`getDataVersion()`, `cEmDmgTimerTbl::DATA_VERSION`) |
 | [DTI](../../glossary.md#dti) id | `0x5a266dd0` |
-| Base chain | `rEmDmgTimerTbl : rTbl2<cEmDmgTimerTbl> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rEmDmgTimerTbl : rTbl2<cEmDmgTimerTbl> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rEmDmgTimerTbl.h` |
 
@@ -21,11 +21,11 @@ Per-enemy damage timers: for each type, a time in seconds or frames, one small f
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in the format census |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 302 loose files; 302 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 302 of 302 files (all-roots run t649) |
-| Save | own 0; derived 302 of 302 round trips |
+| Save | own 0; derived 302 of 302 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -41,14 +41,14 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100.dtt` (24 bytes): 2 records of `cEmDmgTimerTbl` (16 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100.dtt` (24 bytes): 2 records of `cEmDmgTimerTbl` (16 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mType` | `mTimer` |
 | --- | --- |
 | 1 | 60 |
 | 2 | 60 |
 
-ddon-extractor's JSON agrees on all 4 values compared.
+[ddon-extractor](../../glossary.md#ddon-extractor)'s JSON agrees on all 4 values compared.
 
 ## Data model
 
@@ -111,13 +111,13 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 302 entries in ARCC tables |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 302 entries in [ARCC](../../glossary.md#arcc) tables |
 | loaded or held by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md) | DTI in files: 32 hits in 12 of 24 sampled `.ala` |
 | loaded or held by | [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | DTI in files: 81 hits in `lng_jpn.lrc` |
 
 ## Algorithms
 
-The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
 
 ## Sample files
 

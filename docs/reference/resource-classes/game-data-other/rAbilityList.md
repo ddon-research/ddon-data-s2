@@ -13,7 +13,7 @@ What each ability does: per ability a list of parameters, each a parameter type,
 | Extension | `.abl` |
 | Version | 8 (`DATA_VERSION`): `u32` at 0x4 after the magic `abl0` (0x306c6261); 8 in the one file |
 | [DTI](../../glossary.md#dti) id | `0x46eafaf7` |
-| Base chain | `rAbilityList : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rAbilityList : cResource : MtObject` |
 | Category | [Game data (other)](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rAbilityList.h` |
 
@@ -36,7 +36,7 @@ What each ability does: per ability a list of parameters, each a parameter type,
 
 ## Sample values
 
-`nativePC/rom/base/obj/pl/pl000000/param/etc/abilityinfo.abl` (37,220 bytes): 461 records in the extractor's `DataList` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+`nativePC/rom/base/obj/pl/pl000000/param/etc/abilityinfo.abl` (37,220 bytes): 461 records in the extractor's `DataList` list, the first 5 shown. Decoded by [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON export: the [harness](../../glossary.md#harness)'s field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
 
 | `AbilityId` | `ParamArray` | `ParamArrayNum` |
 | --- | --- | --- |
@@ -114,7 +114,7 @@ No data members.
 
 ## Layout differences
 
-The declared buffer size is the PC's: its records hold 32-bit pointers, so the PS4 needs a larger buffer. The host rewrites the size at staging with `pc32` ([PS4 and PC layouts](../../../explanation/resources/ps4-and-pc.md)) *(inferred from the census's verdict, 32-bit declared sizes)*.
+The declared buffer size is the PC's: its records hold 32-bit pointers, so the PS4 needs a larger buffer. The host rewrites the size at staging with `pc32` ([PS4 and PC layouts](../../../explanation/resources/ps4-and-pc.md)) *(inferred from the [census](../../glossary.md#census)'s verdict, 32-bit declared sizes)*.
 
 ## Sample files
 

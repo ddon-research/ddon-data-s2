@@ -4,7 +4,7 @@ status: reconstructed
 
 # rJobMasterCtrl
 
-The job masters, one per job: each record names the job, the job level they start at, the talk groups of the first meeting, training and first order, the job's tutorial quest and the job master's tutorial quest, and the area and area rank they require *([inferred](../../glossary.md#inferred) from the member names; `Traning` is DWARF's spelling)*. One file, `game_common/etc/jobMasterCtrl.jmc`.
+The job masters, one per job: each record names the job, the job level they start at, the talk groups of the first meeting, training and first order, the job's tutorial [quest](../../glossary.md#quest) and the job master's tutorial quest, and the area and area rank they require *([inferred](../../glossary.md#inferred) from the member names; `Traning` is [DWARF](../../glossary.md#dwarf)'s spelling)*. One file, `game_common/etc/jobMasterCtrl.jmc`.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ The job masters, one per job: each record names the job, the job level they star
 | Extension | `.jmc` (`getExt()`, 0x1a95f90) |
 | Version | `u32` at 0x0 = 256 (`getDataVersion()`, `rJobMasterCtrl::DATA_VERSION`) |
 | [DTI](../../glossary.md#dti) id | `0x32328d7f` |
-| Base chain | `rJobMasterCtrl : rTbl2<cJobMasterCtrl> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rJobMasterCtrl : rTbl2<cJobMasterCtrl> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rJobMasterCtrl.h` |
 
@@ -21,11 +21,11 @@ The job masters, one per job: each record names the job, the job level they star
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in the format census |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line (`saveData`) |
 | Load | 1 of 1 file (all-roots run t649) |
-| Save | own 0; derived 1 of 1 round trip |
+| Save | own 0; derived 1 of 1 [round trip](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -44,7 +44,7 @@ The class keeps its per-record writer: `rJobMasterCtrl::saveData` (0x68e6a0, [vt
 
 ## Sample values
 
-`nativePC/rom/game_common/etc/jobMasterCtrl.jmc` (368 bytes): 10 records of `cJobMasterCtrl` (48 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/game_common/etc/jobMasterCtrl.jmc` (368 bytes): 10 records of `cJobMasterCtrl` (48 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
 | --- | --- | --- | --- | --- | --- |
@@ -57,7 +57,7 @@ The class keeps its per-record writer: `rJobMasterCtrl::saveData` (0x68e6a0, [vt
 | `mJobMasterTutorialQuestId` | 60000050 | 60000054 | 60000052 | 60000051 | 60000053 |
 | `mAreaId` | 1 | 5 | 4 | 3 | 2 |
 
-The first 8 of 9 members. ddon-extractor's JSON agrees on all 90 values compared.
+The first 8 of 9 members. [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON agrees on all 90 values compared.
 
 ## Data model
 
@@ -123,11 +123,11 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1 entry in an ARCC table |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1 entry in an [ARCC](../../glossary.md#arcc) table |
 
 ## Algorithms
 
-The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
 
 ## Sample files
 

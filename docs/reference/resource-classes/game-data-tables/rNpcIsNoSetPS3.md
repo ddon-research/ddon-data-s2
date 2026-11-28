@@ -4,7 +4,7 @@ status: reconstructed
 
 # rNpcIsNoSetPS3
 
-A list of NPC placements, each a stage, a set group, a unit and a quest, that the class name says are not set on the PS3 client *(the purpose is inferred from the class and member names)*.
+A list of NPC placements, each a [stage](../../glossary.md#stage), a set group, a unit and a [quest](../../glossary.md#quest), that the class name says are not set on the PS3 client *(the purpose is [inferred](../../glossary.md#inferred) from the class and member names)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ A list of NPC placements, each a stage, a set group, a unit and a quest, that th
 | Extension | `.nsp` |
 | Version | `u32` at 0x0 = 1 (`getDataVersion()`, `cNpcIsNoSetPS3::DATA_VERSION`) |
 | [DTI](../../glossary.md#dti) id | `0x1855d631` |
-| Base chain | `rNpcIsNoSetPS3 : rTbl2<cNpcIsNoSetPS3> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rNpcIsNoSetPS3 : rTbl2<cNpcIsNoSetPS3> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rNpcIsNoSetPS3.h` |
 
@@ -21,11 +21,11 @@ A list of NPC placements, each a stage, a set group, a unit and a quest, that th
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in the format census |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1 of 1 files (all-roots run t649) |
-| Save | own 0; derived 1 of 1 round trips |
+| Save | own 0; derived 1 of 1 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -43,7 +43,7 @@ The record has the same fields as [rNpcIsUseJobParamEx](rNpcIsUseJobParamEx.md)'
 
 ## Sample values
 
-`nativePC/rom/npc/npc_common/etc/npc/NPCIsNoSetPS3.nsp` (44 bytes): 4 records of `cNpcIsNoSetPS3` (24 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/npc/npc_common/etc/npc/NPCIsNoSetPS3.nsp` (44 bytes): 4 records of `cNpcIsNoSetPS3` (24 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mStageNo` | `mGroupNo` | `mUnitNo` | `mQuestId` |
 | --- | --- | --- | --- |
@@ -52,7 +52,7 @@ The record has the same fields as [rNpcIsUseJobParamEx](rNpcIsUseJobParamEx.md)'
 | 120 | 5 | 8 | 0 |
 | 120 | 5 | 7 | 0 |
 
-ddon-extractor's JSON agrees on all 16 values compared.
+[ddon-extractor](../../glossary.md#ddon-extractor)'s JSON agrees on all 16 values compared.
 
 ## Data model
 
@@ -115,11 +115,11 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1 entry in ARCC tables |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1 entry in [ARCC](../../glossary.md#arcc) tables |
 
 ## Algorithms
 
-The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
 
 ## Sample files
 

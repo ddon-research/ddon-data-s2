@@ -4,7 +4,7 @@ status: reconstructed
 
 # rShotReqInfo2
 
-Where an enemy fires its shots from, three requests per record: each request says whether it is used, carries shot flags, a shot group and index, a target mode, a joint, an offset position and direction, and adds a live-region number, an enchant element, an absolute-position switch and two HP-rate limits *(the purpose is inferred from the member names)*. The one-request table is [rShotReqInfo](rShotReqInfo.md).
+Where an enemy fires its shots from, three requests per record: each request says whether it is used, carries shot flags, a shot group and index, a target mode, a joint, an offset position and direction, and adds a live-region number, an enchant element, an absolute-position switch and two HP-rate limits *(the purpose is [inferred](../../glossary.md#inferred) from the member names)*. The one-request table is [rShotReqInfo](rShotReqInfo.md).
 
 ## At a glance
 
@@ -13,7 +13,7 @@ Where an enemy fires its shots from, three requests per record: each request say
 | Extension | `.sri2` |
 | Version | `u32` at 0x0 = 9 (`getDataVersion()`; `cShotReqInfo2::DATA_VERSION` is a `u16` 9) |
 | [DTI](../../glossary.md#dti) id | `0x607320f8` |
-| Base chain | `rShotReqInfo2 : rTbl2<cShotReqInfo2> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rShotReqInfo2 : rTbl2<cShotReqInfo2> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rShotReqInfo2.h` |
 
@@ -21,16 +21,16 @@ Where an enemy fires its shots from, three requests per record: each request say
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in the format census |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 27 loose files; 27 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 27 of 27 files (all-roots run t649; golden t661 the same) |
-| Save | own 0; derived 27 of 27 round trips |
+| Save | own 0; derived 27 of 27 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cShotReqInfo2>::load` (0x1aa6210), the default `loadCore` (0x1aa6320), then `rShotReqInfo2::loadData` (0x6bbc70, a [recorded body](../../glossary.md#body)) per record. A record holds `mData` (0x10), an `nDDOUtility::cArray<cShotReqInfo2::stShotReq2Param, 3>`, and `loadData` loops `MAX_REQ_NUM` (3) times, reading each `stShotReq2Param` with `nDDOIO::readData` at each field's DWARF width, 64 bytes on disk. A record is 192 bytes (`em010155.sri2`: 3 records, 584 bytes; `em015720.sri2`: 20 records, 3,848 bytes). The read order differs from the member order: the shot fields come before `mIsConst` and `mIsLockOnTarget`.
+The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cShotReqInfo2>::load` (0x1aa6210), the default `loadCore` (0x1aa6320), then `rShotReqInfo2::loadData` (0x6bbc70, a [recorded body](../../glossary.md#body)) per record. A record holds `mData` (0x10), an `nDDOUtility::cArray<cShotReqInfo2::stShotReq2Param, 3>`, and `loadData` loops `MAX_REQ_NUM` (3) times, reading each `stShotReq2Param` with `nDDOIO::readData` at each field's [DWARF](../../glossary.md#dwarf) width, 64 bytes on disk. A record is 192 bytes (`em010155.sri2`: 3 records, 584 bytes; `em015720.sri2`: 20 records, 3,848 bytes). The read order differs from the member order: the shot fields come before `mIsConst` and `mIsLockOnTarget`.
 
 | Order | Field of `stShotReq2Param` | On disk | Offset in the element |
 | --- | --- | --- | --- |
@@ -48,13 +48,13 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/EM/EM010155/obj/em/em010155/params/em010155.sri2` (584 bytes): 3 records of `cShotReqInfo2` (304 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/EM/EM010155/obj/em/em010155/params/em010155.sri2` (584 bytes): 3 records of `cShotReqInfo2` (304 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 Every member (1) is a type the dump does not print, and no extractor JSON names them: no value to show.
 
 ## Data model
 
-The same with three requests per shot and conditions on each: [`cShotReqInfo2`](../../data-classes/game-data-tables/cShotReqInfo2.md)'s `SHOT_REQ_TYPE_*` flags fire a request only when enraged, at an erosion stage, with a part alive, or within HP limits. 27 enemies carry a file. See [Enemy behaviour tables](../../../explanation/resources/enemy-behaviour-tables.md).
+The same with three requests per shot and conditions on each: [`cShotReqInfo2`](../../data-classes/game-data-tables/cShotReqInfo2.md)'s `SHOT_REQ_TYPE_*` flags fire a request only when enraged, at an [erosion](../../glossary.md#erosion) [stage](../../glossary.md#stage), with a part alive, or within HP limits. 27 enemies carry a file. See [Enemy behaviour tables](../../../explanation/resources/enemy-behaviour-tables.md).
 
 <!-- data-model:generated begin -->
 The classes `rShotReqInfo2` holds its data in, from the DWARF layout records: 2 types with 1 field, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
@@ -114,11 +114,11 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 27 entries in ARCC tables |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 27 entries in [ARCC](../../glossary.md#arcc) tables |
 
 ## Algorithms
 
-The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
 
 ## Sample files
 

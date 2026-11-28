@@ -4,7 +4,7 @@ status: reconstructed
 
 # rEmBaseInfoSv
 
-The enemy catalogue's category column: for each enemy id, its enemy category (388 enemies in the one file) *([inferred](../../glossary.md#inferred) from the member names; the `Sv` suffix suggests data shared with the server, which DWARF does not state)*.
+The enemy catalogue's category column: for each enemy id, its enemy category (388 enemies in the one file) *([inferred](../../glossary.md#inferred) from the member names; the `Sv` suffix suggests data shared with the server, which [DWARF](../../glossary.md#dwarf) does not state)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ The enemy catalogue's category column: for each enemy id, its enemy category (38
 | Extension | `.ebi_sv` |
 | Version | `u32` at 0x0 = 8 (`getDataVersion()`, `cEmBaseInfoSv::DATA_VERSION`) |
 | [DTI](../../glossary.md#dti) id | `0x48c6b0f2` |
-| Base chain | `rEmBaseInfoSv : rTbl2<cEmBaseInfoSv> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rEmBaseInfoSv : rTbl2<cEmBaseInfoSv> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rEmBaseInfoSv.h` |
 
@@ -21,11 +21,11 @@ The enemy catalogue's category column: for each enemy id, its enemy category (38
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in the format census |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 1 archive entry with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1 of 1 file (all-roots run t649) |
-| Save | own 0; derived 1 of 1 round trip |
+| Save | own 0; derived 1 of 1 [round trip](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -41,7 +41,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/em_common/obj/em/emParams/emBaseInfo.ebi_sv` (3,112 bytes): 388 records of `cEmBaseInfoSv` (16 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/em_common/obj/em/emParams/emBaseInfo.ebi_sv` (3,112 bytes): 388 records of `cEmBaseInfoSv` (16 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mEnemyID` | `mEmCategory` |
 | --- | --- |
@@ -51,11 +51,11 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 | 65795 | 2 |
 | 65796 | 2 |
 
-ddon-extractor's JSON agrees on all 776 values compared. `mEnemyID` 65792 is 0x010100, the id the `EM/EM010100` folder is named for *(inferred from the folder names)*.
+[ddon-extractor](../../glossary.md#ddon-extractor)'s JSON agrees on all 776 values compared. `mEnemyID` 65792 is 0x010100, the id the `EM/EM010100` folder is named for *(inferred from the folder names)*.
 
 ## Data model
 
-An `rEmBaseInfoSv` (`em_common/obj/em/emParams/emBaseInfo.ebi_sv`) lists the 388 enemy ids with their category bits (`1 << nEnemy::EM_CATEGORY`): 65792 "Goblin" is demi-human, beasts, dragons, the undead kinds, the erosion and so on. The names resolve through `enemy_group.emg` ([rEnemyGroup](rEnemyGroup.md)).
+An `rEmBaseInfoSv` (`em_common/obj/em/emParams/emBaseInfo.ebi_sv`) lists the 388 enemy ids with their category bits (`1 << nEnemy::EM_CATEGORY`): 65792 "Goblin" is demi-human, beasts, dragons, the undead kinds, the [erosion](../../glossary.md#erosion) and so on. The names resolve through `enemy_group.emg` ([rEnemyGroup](rEnemyGroup.md)).
 
 <!-- data-model:generated begin -->
 The classes `rEmBaseInfoSv` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
@@ -114,11 +114,11 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1 entry in ARCC tables |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1 entry in [ARCC](../../glossary.md#arcc) tables |
 
 ## Algorithms
 
-The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
 
 ## Sample files
 

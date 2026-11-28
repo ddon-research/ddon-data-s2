@@ -1,13 +1,13 @@
 # cSetInfoOmDoor
 
-A door, optionally tied to a quest and to a text it shows. *(inferred: the field names)*
+A door, optionally tied to a [quest](../../glossary.md#quest) and to a text it shows. *([inferred](../../glossary.md#inferred): the field names)*
 
 ## At a glance
 
 | | |
 | --- | --- |
-| Base chain | `cSetInfoOmDoor : cSetInfoOm : cSetInfoCoord : cSetInfo : MtObject` |
-| Size | 160 bytes (0xa0), the size its DTI records |
+| [Base chain](../../glossary.md#base-chain) | `cSetInfoOmDoor : cSetInfoOm : cSetInfoCoord : cSetInfo : MtObject` |
+| Size | 160 bytes (0xa0), the size its [DTI](../../glossary.md#dti) records |
 | Kind id | 17: its index in `nLayout::SetInfoDtiTable`, the `s32` after each record's `mID` |
 | Buffer | slot 7 of `rLayout::SET_INFO_ALLOC`: `rLayout::load` allocates `mSetInfoNeedNums[7]` of them in one buffer |
 | Records | 391 in 166 of the 13,648 `.lot` files; by file type `_p` (391) |
@@ -16,7 +16,7 @@ A door, optionally tied to a quest and to a text it shows. *(inferred: the field
 
 ## Fields
 
-Offset, type and size are DWARF's. *Read* is the field's place among this class's own reads in its `load` and the bytes it takes in the file; *Values* count every record over the 13,648 files.
+Offset, type and size are [DWARF](../../glossary.md#dwarf)'s. *Read* is the field's place among this class's own reads in its `load` and the bytes it takes in the file; *Values* count every record over the 13,648 files.
 
 | Offset | Field | Type | Size | Read | Meaning | Values |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -51,5 +51,5 @@ A record is `rLayout::SetInfo`'s `s32 mID` and `s32` kind id 17, then its own re
 
 - Base: [cSetInfoOm](cSetInfoOm.md)
 - The resource: [rLayout](../../resource-classes/stage-and-map/rLayout.md), and its [data model](../../resource-classes/stage-and-map/rLayout.md#data-model)
-- How a stage uses it: [Stage layouts](../../../explanation/resources/stage-layouts.md)
+- How a [stage](../../glossary.md#stage) uses it: [Stage layouts](../../../explanation/resources/stage-layouts.md)
 - All layout classes: [index](index.md)

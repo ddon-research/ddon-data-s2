@@ -1,6 +1,6 @@
 # Shop packets
 
-The packets of the shops, the bazaar, the gacha and the GP course, as the export's DWARF classes give them (`Protocol/UserSession/S2C.h`, `C2S.h`, `Protocol/LoginSession/L2C.h`). A packet is kept when its name matches the feature's strict tokens or its members carry a `CData` of the feature's packet-data headers (`Shop.h`, `Bazaar.h`, `Gacha.h`, `BoxGacha.h`, `GP.h`, `DLCLineup.h`); the candidates the broader name tokens over-matched are listed at the end. `m_usError` and `m_bIsReceived`, on every packet, are left out; a C2S class the export defines has only the members the client keeps. The [shops page](../../explanation/features/shops.md) explains them.
+The [packets](../glossary.md#packet) of the shops, the bazaar, the gacha and the GP course, as the export's [DWARF](../glossary.md#dwarf) classes give them (`Protocol/UserSession/S2C.h`, `C2S.h`, `Protocol/LoginSession/L2C.h`). A packet is kept when its name matches the feature's strict tokens or its members carry a `CData` of the feature's packet-data headers (`Shop.h`, `Bazaar.h`, `Gacha.h`, `BoxGacha.h`, `GP.h`, `DLCLineup.h`); the candidates the broader name tokens over-matched are listed at the end. `m_usError` and `m_bIsReceived`, on every packet, are left out; a C2S class the export defines has only the members the client keeps. The [shops page](../../explanation/features/shops.md) explains them.
 
 <!-- generated: 56 packets kept (4 C2S, 1 L2C, 51 S2C), 11 candidates dropped -->
 

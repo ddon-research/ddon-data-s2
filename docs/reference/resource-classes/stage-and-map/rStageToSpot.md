@@ -4,7 +4,7 @@ status: reconstructed
 
 # rStageToSpot
 
-A table from stage numbers to map spots, with a recommended level per entry *([inferred](../../glossary.md#inferred) from the members `mStageNo`, `mSpotId` and `mRecommendLevel` of `cStageToSpot`)*. One table, `game_common/param/stage_to_spot.sts`.
+A table from [stage](../../glossary.md#stage) numbers to map spots, with a recommended level per entry *([inferred](../../glossary.md#inferred) from the members `mStageNo`, `mSpotId` and `mRecommendLevel` of `cStageToSpot`)*. One table, `game_common/param/stage_to_spot.sts`.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ A table from stage numbers to map spots, with a recommended level per entry *([i
 | Extension | `.sts` |
 | Version | 0 (`u32` at 0x0, compared by `rTbl2<T>::loadRoot` with `getDataVersion()`) |
 | [DTI](../../glossary.md#dti) id | `0x2e244717` |
-| Base chain | `rStageToSpot : rTbl2<cStageToSpot> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rStageToSpot : rTbl2<cStageToSpot> : rTbl2Base : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rStageToSpot.h` |
 
@@ -25,7 +25,7 @@ A table from stage numbers to map spots, with a recommended level per entry *([i
 | Files | 1 loose file; 1 archive entry |
 | [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent |
 | Load | 1 of 1 file |
-| Save | 1 of 1 round-trips through a derived save |
+| Save | 1 of 1 [round-trips](../../glossary.md#round-trip) through a derived save |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -34,7 +34,7 @@ The [rTbl2](../../formats/rtbl2.md) table loads through `rTbl2<cStageToSpot>::lo
 
 ## Sample values
 
-`nativePC/rom/game_common/param/stage_to_spot.sts` (1,727 bytes): 191 records of `cStageToSpot` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/game_common/param/stage_to_spot.sts` (1,727 bytes): 191 records of `cStageToSpot` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mStageNo` | `mSpotId` | `mRecommendLevel` |
 | --- | --- | --- |
@@ -44,7 +44,7 @@ The [rTbl2](../../formats/rtbl2.md) table loads through `rTbl2<cStageToSpot>::lo
 | 110 | 736 | 62 |
 | 111 | 684 | 60 |
 
-ddon-extractor's JSON agrees on all 573 values compared.
+[ddon-extractor](../../glossary.md#ddon-extractor)'s JSON agrees on all 573 values compared.
 
 ## Data model
 

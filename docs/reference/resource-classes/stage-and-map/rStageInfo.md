@@ -4,7 +4,7 @@ status: reconstructed
 
 # rStageInfo
 
-The root description of one stage: its number, the resources it is built from (model scheduler, collisions, navigation mesh, way points, occluder, start positions, cameras, weather, lighting, zones, sounds, location), its spawn position and the grass and performance settings *([inferred](../../glossary.md#inferred) from the members `mprModel`, `mprScrSbc[3]`, `mprNaviMesh`, `mpWeatherStageInfo` and the others it reads)*. One file per stage, `stage/st*/st*/scr/st*/etc/st*.sti`.
+The root description of one [stage](../../glossary.md#stage): its number, the resources it is built from (model scheduler, collisions, navigation mesh, way points, occluder, start positions, cameras, weather, lighting, zones, sounds, location), its spawn position and the grass and performance settings *([inferred](../../glossary.md#inferred) from the members `mprModel`, `mprScrSbc[3]`, `mprNaviMesh`, `mpWeatherStageInfo` and the others it reads)*. One file per stage, `stage/st*/st*/scr/st*/etc/st*.sti`.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ The root description of one stage: its number, the resources it is built from (m
 | Extension | `.sti` |
 | Version | `DATA_VERSION` 81 (at 0x4, after the magic `sti\0`) |
 | [DTI](../../glossary.md#dti) id | `0x2e11e10e` |
-| Base chain | `rStageInfo : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rStageInfo : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rStageInfo.h` |
 
@@ -25,12 +25,12 @@ The root description of one stage: its number, the resources it is built from (m
 | Files | 293 loose files; 293 archive entries |
 | [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 293 of 293 files |
-| Save | 293 of 293 round-trip through its own save |
+| Save | 293 of 293 [round-trip](../../glossary.md#round-trip) through its own save |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-`rStageInfo::load` (0x704590, an [approximate body](../../glossary.md#body) that the harness verifies) reads through an `MtDataReader`, every field by `nDDOIO::readData`:
+`rStageInfo::load` (0x704590, an [approximate body](../../glossary.md#body) that the [harness](../../glossary.md#harness) verifies) reads through an `MtDataReader`, every field by `nDDOIO::readData`:
 
 1. `u32` magic, 0x697473 (`sti\0`), and `u32` version, 81.
 2. `mStageNo` (`s32`).
@@ -41,11 +41,11 @@ The root description of one stage: its number, the resources it is built from (m
 7. `mEqLength[4]`, `mprSoundInfo`, `mprEffectSchdl`, `mprLanternSchdl`, `mIsCraftStage`, `mprLocation`.
 8. Grass and performance: `mGrassVisiblePercentMulValue`, `mGrassFadeBeginDistance`, `mGrassFadeEndDistance`, `mPerformanceFlag`, and `mAnotherMapName` (16 characters).
 
-`rStageInfo::save` (0x7055f0, approximate, harness-verified) writes the same fields in the same order.
+`rStageInfo::save` (0x7055f0, approximate, [harness-verified](../../glossary.md#harness-verified)) writes the same fields in the same order.
 
 ## Sample values
 
-`nativePC/rom/stage/st0100/st0100/scr/st0100/etc/st0100.sti` (595 bytes): one record. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+`nativePC/rom/stage/st0100/st0100/scr/st0100/etc/st0100.sti` (595 bytes): one record. Decoded by [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
 
 | Field | Record 0 |
 | --- | --- |
@@ -62,7 +62,7 @@ The first 8 of 35 members.
 
 ## Data model
 
-A stage info is the hub every stage loads first: one record per stage, keyed by the stage number of the stage list (`st0100.sti` is stage 100, which the stage list's `stage_list.gmd` names Lestania). Almost every member is a reference to another resource, and together they are the stage: the model scheduler and its scenery, up to three scenery and three effect collision meshes, the navigation mesh the AI walks, the start positions, the cameras, the sky and weather set-up, the effect, light and sound zones, the sound areas and the named locations. Beside the references it holds a handful of settings that apply to the whole stage, such as the stage flags (the same bits the map screen's `cStageMap` uses), how long a day-night change of light and fog takes, and how far grass is drawn. [How a stage is put together](../../../explanation/resources/stage-structure.md) follows these references; [The world](../../../explanation/features/world.md) and [Weather](../../../explanation/features/weather.md) describe the features they serve.
+A stage info is the hub every stage loads first: one record per stage, keyed by the stage number of the stage list (`st0100.sti` is stage 100, which the stage list's `stage_list.gmd` names [Lestania](../../glossary.md#lestania)). Almost every member is a reference to another resource, and together they are the stage: the model scheduler and its scenery, up to three scenery and three effect collision meshes, the navigation mesh the AI walks, the start positions, the cameras, the sky and weather set-up, the effect, light and sound zones, the sound areas and the named locations. Beside the references it holds a handful of settings that apply to the whole stage, such as the stage flags (the same bits the map screen's `cStageMap` uses), how long a day-night change of light and fog takes, and how far grass is drawn. [How a stage is put together](../../../explanation/resources/stage-structure.md) follows these references; [The world](../../../explanation/features/world.md) and [Weather](../../../explanation/features/weather.md) describe the features they serve.
 
 <!-- data-model:generated begin -->
 The classes `rStageInfo` holds its data in, from the DWARF layout records: 1 type with 0 fields, 1 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
@@ -179,7 +179,7 @@ No data members.
 
 rStageInfo has 40 resource neighbours, too many for one diagram; the category graph on [About how the resources connect](../../../explanation/resources/connectedness.md) shows the links between [the categories](../index.md#the-categories) instead.
 
-The stage's resources, as members of `rStageInfo` (the edge table's DWARF rows) and as paths in its files:
+The stage's resources, as members of `rStageInfo` (the edge table's [DWARF](../../glossary.md#dwarf) rows) and as paths in its files:
 
 | Direction | Class | Kind |
 | --- | --- | --- |

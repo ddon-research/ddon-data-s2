@@ -13,7 +13,7 @@ Converts how hard a player shakes an eroded enemy's core into extra core time: e
 | Extension | `.ero_addTime` |
 | Version | `u32` at 0x0 = 1 (`getDataVersion()`, `cErosionShakeConvert::DATA_VERSION`) |
 | [DTI](../../glossary.md#dti) id | `0x2a4169e6` |
-| Base chain | `rErosionShakeConvert : rTbl2<cErosionShakeConvert> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rErosionShakeConvert : rTbl2<cErosionShakeConvert> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rCalcDamage.h` (shared with the damage tables) |
 
@@ -21,11 +21,11 @@ Converts how hard a player shakes an eroded enemy's core into extra core time: e
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in the format census |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1 of 1 file (all-roots run t649) |
-| Save | own 0; derived 1 of 1 round trip |
+| Save | own 0; derived 1 of 1 [round trip](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -41,7 +41,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/em_common/obj/em/emParams/erosionShakeConvert.ero_addTime` (80 bytes): 9 records of `cErosionShakeConvert` (16 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/em_common/obj/em/emParams/erosionShakeConvert.ero_addTime` (80 bytes): 9 records of `cErosionShakeConvert` (16 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mKeyShakesRate` | `mAddCoreTime` |
 | --- | --- |
@@ -114,11 +114,11 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1 entry in an ARCC table |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1 entry in an [ARCC](../../glossary.md#arcc) table |
 
 ## Algorithms
 
-The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
 
 ## Sample files
 

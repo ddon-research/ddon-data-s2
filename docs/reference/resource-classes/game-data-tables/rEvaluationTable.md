@@ -4,7 +4,7 @@ status: reconstructed
 
 # rEvaluationTable
 
-How enemies weigh their evaluation categories: each record gives a category, its maximum, the percentage it decays by, a correction and a lasting correction. One file for every enemy, `evaluation.evl` under `em_common` *([inferred](../../glossary.md#inferred) from the member names; `Hosei` and `Eizoku` read as the Japanese for "correction" and "lasting", and `Evalution` is DWARF's spelling)*.
+How enemies weigh their evaluation categories: each record gives a category, its maximum, the percentage it decays by, a correction and a lasting correction. One file for every enemy, `evaluation.evl` under `em_common` *([inferred](../../glossary.md#inferred) from the member names; `Hosei` and `Eizoku` read as the Japanese for "correction" and "lasting", and `Evalution` is [DWARF](../../glossary.md#dwarf)'s spelling)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ How enemies weigh their evaluation categories: each record gives a category, its
 | Extension | `.evl` |
 | Version | `u32` at 0x0 = 4 (`getDataVersion()`, `cEvaluationTable::DATA_VERSION`) |
 | [DTI](../../glossary.md#dti) id | `0x331f8048` |
-| Base chain | `rEvaluationTable : rTbl2<cEvaluationTable> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rEvaluationTable : rTbl2<cEvaluationTable> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rEvaluationTable.h` |
 
@@ -21,11 +21,11 @@ How enemies weigh their evaluation categories: each record gives a category, its
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in the format census |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1 of 1 file (all-roots run t649) |
-| Save | own 0; derived 1 of 1 round trip |
+| Save | own 0; derived 1 of 1 [round trip](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -44,7 +44,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/em_common/obj/em/emParams/evaluation.evl` (148 bytes): 7 records of `cEvaluationTable` (32 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/em_common/obj/em/emParams/evaluation.evl` (148 bytes): 7 records of `cEvaluationTable` (32 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mEvalutionCategory` | `mEvalutionCategoryMax` | `mEvalutionCategoryDecPer` | `mEvalutionCategoryHosei` | `mEvalutionCategoryEizokuHosei` |
 | --- | --- | --- | --- | --- |
@@ -54,7 +54,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 | 6 | 150 | 0 | 1 | 1 |
 | 13 | 100 | 0 | 0.9 | 0.9 |
 
-ddon-extractor's JSON agrees on all 35 values compared.
+[ddon-extractor](../../glossary.md#ddon-extractor)'s JSON agrees on all 35 values compared.
 
 ## Data model
 
@@ -120,11 +120,11 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1 entry in an ARCC table |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1 entry in an [ARCC](../../glossary.md#arcc) table |
 
 ## Algorithms
 
-The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
 
 ## Sample files
 

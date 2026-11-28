@@ -13,7 +13,7 @@ One reaction rule of an enemy: when it applies (overall conditions, where on the
 | Extension | `.era` |
 | Version | `u32` at 0x0 = 6 (`getDataVersion()`, `cEnemyReactRes::DATA_VERSION`) |
 | [DTI](../../glossary.md#dti) id | `0x0303719b` |
-| Base chain | `rEnemyReactResEx : rTbl2<cEnemyReactRes> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rEnemyReactResEx : rTbl2<cEnemyReactRes> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rEnemyReactResEx.h` |
 
@@ -21,11 +21,11 @@ One reaction rule of an enemy: when it applies (overall conditions, where on the
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in the format census |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 69 loose files; 69 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 69 of 69 files (all-roots run t649; golden t661 the same) |
-| Save | own 0; derived 69 of 69 round trips |
+| Save | own 0; derived 69 of 69 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -42,13 +42,13 @@ An [rTbl2](../../formats/rtbl2.md) with a header of its own between the version 
 8. the results: `mResultThinkTable` (`bool`, 0x138), `mResultThinkTableNo` (`s32`, 0x13c), `mResultThinkTableActionGet` and `mResultAction` (`bool`, 0x140, 0x141), `mResultActionNo` (`u32`, 0x144);
 9. last, `mOverallConditionsBit` (`u64`, 0x88).
 
-So the `u32` at 0x4 is `mOverallConditionsType`, not a count. Then the rTbl2 count and records: `rEnemyReactResEx::loadData` (0x66d7c0) reads each `cEnemyReactRes` as 20 bytes, `mCountStart`, `mCountEnd` (`u32`, 0x8, 0xc), `mPercent` (`f32`, 0x10), `mParam0`, `mParam1` (`s32`, 0x14, 0x18). Every sample is 211 bytes: 4 (version) + 183 (header) + 4 (count) + 1 record of 20.
+So the `u32` at 0x4 is `mOverallConditionsType`, not a count. Then the [rTbl2](../../glossary.md#rtbl2) count and records: `rEnemyReactResEx::loadData` (0x66d7c0) reads each `cEnemyReactRes` as 20 bytes, `mCountStart`, `mCountEnd` (`u32`, 0x8, 0xc), `mPercent` (`f32`, 0x10), `mParam0`, `mParam1` (`s32`, 0x14, 0x18). Every sample is 211 bytes: 4 (version) + 183 (header) + 4 (count) + 1 record of 20.
 
 No `save` of its own; the reconstruction's derived save inverts `loadCore` and `loadData`.
 
 ## Sample values
 
-`nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100_at00.era` (211 bytes): 1 record of `cEnemyReactRes` (32 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100_at00.era` (211 bytes): 1 record of `cEnemyReactRes` (32 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | Field | Record 0 |
 | --- | --- |
@@ -58,7 +58,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadCore` and `
 | `mParam0` | 0 |
 | `mParam1` | 0 |
 
-ddon-extractor's JSON names none of the printed members: not compared.
+[ddon-extractor](../../glossary.md#ddon-extractor)'s JSON names none of the printed members: not compared.
 
 ## Data model
 
@@ -162,7 +162,7 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 69 entries in ARCC tables |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 69 entries in [ARCC](../../glossary.md#arcc) tables |
 | loaded or held by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md) | DTI in files: 6 hits in 6 of 24 sampled `.ala` |
 
 ## Algorithms

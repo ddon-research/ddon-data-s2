@@ -4,16 +4,16 @@ status: reconstructed
 
 # rStartPos
 
-The places a player can enter a stage: per start position, a position, an angle and seven offset positions and angles *([inferred](../../glossary.md#inferred) from the members of `rStartPos::Info`; seven offsets would suit a party of up to eight, also inferred)*. One file per stage, beside its [rStageInfo](rStageInfo.md).
+The places a player can enter a [stage](../../glossary.md#stage): per start position, a position, an angle and seven offset positions and angles *([inferred](../../glossary.md#inferred) from the members of `rStartPos::Info`; seven offsets would suit a party of up to eight, also inferred)*. One file per stage, beside its [rStageInfo](rStageInfo.md).
 
 ## At a glance
 
 | | |
 | --- | --- |
 | Extension | `.stp` |
-| Version | `DATA_VERSION` 2, as the [XFS](../../formats/xfs.md) minor version (`u16` at 0x6); the PC files are XFS 15.2 |
+| Version | `DATA_VERSION` 2, as the [XFS](../../formats/xfs.md) minor version (`u16` at 0x6); the PC files are [XFS](../../glossary.md#xfs) 15.2 |
 | [DTI](../../glossary.md#dti) id | `0x671f21da` |
-| Base chain | `rStartPos : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rStartPos : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rStartPos.h` |
 
@@ -25,7 +25,7 @@ The places a player can enter a stage: per start position, a position, an angle 
 | Files | 289 loose files; 289 archive entries |
 | [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 289 of 289 files, after translation |
-| Save | 289 of 289 round-trip through its own save |
+| Save | 289 of 289 [round-trip](../../glossary.md#round-trip) through its own save |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -34,7 +34,7 @@ The places a player can enter a stage: per start position, a position, an angle 
 
 ## Sample values
 
-`nativePC/rom/stage/st0100/st0100/scr/st0100/etc/st0100.stp` (36,781 bytes): 198 records in the extractor's `InfoList` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+`nativePC/rom/stage/st0100/st0100/scr/st0100/etc/st0100.stp` (36,781 bytes): 198 records in the extractor's `InfoList` list, the first 5 shown. Decoded by [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON export: the [harness](../../glossary.md#harness)'s field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
 
 | `Ang` | `OfAng` | `OfPos` | `Pos` |
 | --- | --- | --- | --- |

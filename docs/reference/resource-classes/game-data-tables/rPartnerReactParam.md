@@ -4,7 +4,7 @@ status: reconstructed
 
 # rPartnerReactParam
 
-How a partner reacts in the player's room: each record gives whether an action is a normal one, the action number and up to four NPC motion numbers to play *(the purpose is inferred from the member names and the file's place, `MyRoom/etc/npc`)*.
+How a partner reacts in the player's room: each record gives whether an action is a normal one, the action number and up to four NPC motion numbers to play *(the purpose is [inferred](../../glossary.md#inferred) from the member names and the file's place, `MyRoom/etc/npc`)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ How a partner reacts in the player's room: each record gives whether an action i
 | Extension | `.ppr` |
 | Version | `u32` at 0x0 = 4 (`getDataVersion()`, `cPartnerReactParam::DATA_VERSION`) |
 | [DTI](../../glossary.md#dti) id | `0x0875d1c5` |
-| Base chain | `rPartnerReactParam : rTbl2<cPartnerReactParam> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rPartnerReactParam : rTbl2<cPartnerReactParam> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rPartnerReactParam.h` |
 
@@ -21,16 +21,16 @@ How a partner reacts in the player's room: each record gives whether an action i
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in the format census |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1 of 1 files (all-roots run t649) |
-| Save | own 0; derived 1 of 1 round trips |
+| Save | own 0; derived 1 of 1 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cPartnerReactParam>::load` (0x1aa1e50), the default `loadCore` (0x1aa1f60), then `rPartnerReactParam::loadData` (0x6b4dc0) per record, which reads each field with `nDDOIO::readData` at its DWARF width in member order, 13 bytes on disk with no padding (`partnerReact.ppr`: 70 records, 918 bytes):
+The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cPartnerReactParam>::load` (0x1aa1e50), the default `loadCore` (0x1aa1f60), then `rPartnerReactParam::loadData` (0x6b4dc0) per record, which reads each field with `nDDOIO::readData` at its [DWARF](../../glossary.md#dwarf) width in member order, 13 bytes on disk with no padding (`partnerReact.ppr`: 70 records, 918 bytes):
 
 | Field | Type | Offset in `cPartnerReactParam` |
 | --- | --- | --- |
@@ -42,7 +42,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/MyRoom/etc/npc/partnerReact.ppr` (918 bytes): 70 records of `cPartnerReactParam` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/MyRoom/etc/npc/partnerReact.ppr` (918 bytes): 70 records of `cPartnerReactParam` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mIsNmlAct` | `mActNo` | `mNpcMotNo` | `mNpcMotNo2` | `mNpcMotNo3` | `mNpcMotNo4` |
 | --- | --- | --- | --- | --- | --- |
@@ -52,11 +52,11 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 | false | 2 | 2 | 1 | 5 | 5 |
 | false | 3 | 2 | 1 | 8 | 8 |
 
-ddon-extractor's JSON agrees on all 420 values compared.
+[ddon-extractor](../../glossary.md#ddon-extractor)'s JSON agrees on all 420 values compared.
 
 ## Data model
 
-How the partner pawn reacts in the player's room: 70 [`cPartnerReactParam`](../../data-classes/game-data-tables/cPartnerReactParam.md) actions, each with up to four NPC motions. See [My room data](../../../explanation/resources/my-room-data.md).
+How the partner [pawn](../../glossary.md#pawn) reacts in the player's room: 70 [`cPartnerReactParam`](../../data-classes/game-data-tables/cPartnerReactParam.md) actions, each with up to four NPC motions. See [My room data](../../../explanation/resources/my-room-data.md).
 
 <!-- data-model:generated begin -->
 The classes `rPartnerReactParam` holds its data in, from the DWARF layout records: 2 types with 6 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
@@ -115,11 +115,11 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1 entry in ARCC tables |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1 entry in [ARCC](../../glossary.md#arcc) tables |
 
 ## Algorithms
 
-The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
 
 ## Sample files
 

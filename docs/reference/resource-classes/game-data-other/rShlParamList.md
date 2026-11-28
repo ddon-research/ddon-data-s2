@@ -11,16 +11,16 @@ The parameters of shells (projectiles and attack bodies) for one enemy or job: g
 | | |
 | --- | --- |
 | Extension | `.shl` |
-| Version | XFS 15, minor version 31 (`DATA_VERSION = 31`); `u16` at 0x6 is 31 in 64 of 64 sampled files |
+| Version | [XFS](../../glossary.md#xfs) 15, minor version 31 (`DATA_VERSION = 31`); `u16` at 0x6 is 31 in 64 of 64 sampled files |
 | [DTI](../../glossary.md#dti) id | `0x325aaca5` |
-| Base chain | `rShlParamList : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rShlParamList : cResource : MtObject` |
 | Category | [Game data (other)](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rShlParamList.h` |
 
 ## Status
 
 !!! warning "Partial"
-    325 of 329 files load and round-trip. The other four name an XFS class (`0x604354b7`) that the ELF does not have, and the game refuses them.
+    325 of 329 files load and [round-trip](../../glossary.md#round-trip). The other four name an XFS class (`0x604354b7`) that the [ELF](../../glossary.md#elf) does not have, and the game refuses them.
 
 | | |
 | --- | --- |
@@ -297,13 +297,13 @@ Blue: framework classes (`XFramework` headers); green: game classes (`DD_ONLINE`
 | loads or holds | [rSoundBank](../sound/rSoundBank.md) (sound) | path: 161 references in 22 of 24 sampled files |
 | loads or holds | [rSoundRequest](../sound/rSoundRequest.md) (sound) | path: 163 references in 23 of 24 sampled files |
 | loads or holds | [rModel](../model-and-mesh/rModel.md) or [rMaterial](../texture-and-material/rMaterial.md) (model) | path: 9 references in 1 of 24 sampled files (`SHL/SHL_common_GR5/param/common.shl`); the path names a model folder, so the class is one of the two |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | inner: archive entries, 325 loaded by the harness; 4 refused |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | inner: archive entries, 325 loaded by the [harness](../../glossary.md#harness); 4 refused |
 | loaded or held by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md) | DTI in files: 56 in 12 of 24 sampled `.ala` |
 | loaded or held by | [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | DTI in files: 141 in `lng_jpn.lrc` |
 
 ## Algorithms
 
-The XFS family ([XFS](../../formats/xfs.md)); the paths inside are game paths without extension.
+The XFS family ([XFS](../../formats/xfs.md)); the paths inside are game paths without [extension](../../glossary.md#extension).
 
 ## Layout differences
 

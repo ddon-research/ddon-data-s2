@@ -4,7 +4,7 @@ status: reconstructed
 
 # rCycleQuestInfo
 
-The cycle (recurring) content the quest board lists: per cycle and sub-cycle its name and info messages, the gathering NPC, stage and start position, and a list of situations with their name, state and detail messages *([inferred](../../glossary.md#inferred) from the members and the folder `cycle_quest`)*.
+The cycle (recurring) content the [quest](../../glossary.md#quest) board lists: per cycle and sub-cycle its name and info messages, the gathering NPC, [stage](../../glossary.md#stage) and start position, and a list of situations with their name, state and detail messages *([inferred](../../glossary.md#inferred) from the members and the folder `cycle_quest`)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ The cycle (recurring) content the quest board lists: per cycle and sub-cycle its
 | Extension | `.cqi` |
 | Version | 2: `u32` at 0x4 after the magic `CQI\0` (0x495143); 2 in the one file |
 | [DTI](../../glossary.md#dti) id | `0x278f97c6` |
-| Base chain | `rCycleQuestInfo : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rCycleQuestInfo : cResource : MtObject` |
 | Category | [Game data (other)](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rCycleQuestInfo.h` |
 
@@ -34,7 +34,7 @@ The cycle (recurring) content the quest board lists: per cycle and sub-cycle its
 
 ## Sample values
 
-`nativePC/rom/game_common/ui/00_param/cycle_quest/cycle_quest_info.cqi` (1,060 bytes): 10 records in the extractor's `CycleQuestInfoList` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+`nativePC/rom/game_common/ui/00_param/cycle_quest/cycle_quest_info.cqi` (1,060 bytes): 10 records in the extractor's `CycleQuestInfoList` list, the first 5 shown. Decoded by [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON export: the [harness](../../glossary.md#harness)'s field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
 
 | Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
 | --- | --- | --- | --- | --- | --- |

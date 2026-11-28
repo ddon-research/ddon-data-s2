@@ -4,16 +4,16 @@ status: reconstructed
 
 # rQuestList
 
-A quest's placements on one stage: per stage, groups of quest sets, each set a unit, its set information, kind, object id, the quest and layout it belongs to and whether it is shown, with conditions for appearing and being erased; one file per quest and stage (`qNNNNNNNN_stNNNN`) *([inferred](../../glossary.md#inferred) from the members and the file names)*.
+A [quest](../../glossary.md#quest)'s placements on one [stage](../../glossary.md#stage): per stage, groups of quest sets, each set a unit, its set information, kind, object id, the quest and layout it belongs to and whether it is shown, with conditions for appearing and being erased; one file per quest and stage (`qNNNNNNNN_stNNNN`) *([inferred](../../glossary.md#inferred) from the members and the file names)*.
 
 ## At a glance
 
 | | |
 | --- | --- |
 | Extension | `.qst` |
-| Version | XFS 15, minor version 117 (`DATA_VERSION`, whose value DWARF does not give); `u16` at 0x6 is 117 in 64 of 64 sampled files |
+| Version | [XFS](../../glossary.md#xfs) 15, minor version 117 (`DATA_VERSION`, whose value [DWARF](../../glossary.md#dwarf) does not give); `u16` at 0x6 is 117 in 64 of 64 sampled files |
 | [DTI](../../glossary.md#dti) id | `0x7284daf5` |
-| Base chain | `rQuestList : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rQuestList : cResource : MtObject` |
 | Category | [Game data (other)](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rQuestList.h` |
 
@@ -34,7 +34,7 @@ A quest's placements on one stage: per stage, groups of quest sets, each set a u
 
 ## Sample values
 
-`nativePC/rom/quest/q00000001/quest/00000001/q00000001_st0101.qst` (2,144 bytes): 1 record in the extractor's `QuestStageList` list. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+`nativePC/rom/quest/q00000001/quest/00000001/q00000001_st0101.qst` (2,144 bytes): 1 record in the extractor's `QuestStageList` list. Decoded by [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON export: the [harness](../../glossary.md#harness)'s field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
 
 | Field | Record 0 |
 | --- | --- |
@@ -133,7 +133,7 @@ No data members.
 
 ## Algorithms
 
-The XFS family ([XFS](../../formats/xfs.md)); paths inside are game paths without extension, backslash-separated.
+The XFS family ([XFS](../../formats/xfs.md)); paths inside are game paths without [extension](../../glossary.md#extension), backslash-separated.
 
 ## Layout differences
 

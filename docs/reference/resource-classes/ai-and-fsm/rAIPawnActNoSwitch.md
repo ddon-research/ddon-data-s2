@@ -4,7 +4,7 @@ status: reconstructed
 
 # rAIPawnActNoSwitch
 
-A table that maps an enemy's action number to the pawn action that answers it, with a type flag per row; one file per pawn behaviour set *([inferred](../../glossary.md#inferred) from the record's members and the file names `pw_act_sw_NN`)*.
+A table that maps an enemy's action number to the [pawn](../../glossary.md#pawn) action that answers it, with a type flag per row; one file per pawn behaviour set *([inferred](../../glossary.md#inferred) from the record's members and the file names `pw_act_sw_NN`)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ A table that maps an enemy's action number to the pawn action that answers it, w
 | Extension | `.pas` |
 | Version | 5: `u32` at 0x0, compared with `getDataVersion()` by `rTbl2<T>::loadRoot`; 5 in 11 of 11 files |
 | [DTI](../../glossary.md#dti) id | `0x7c253e96` |
-| Base chain | `rAIPawnActNoSwitch : rTbl2<cAIPawnActNoSwitch> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rAIPawnActNoSwitch : rTbl2<cAIPawnActNoSwitch> : rTbl2Base : cResource : MtObject` |
 | Category | [AI and FSM](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rAIPawnActNoSwitch.h` |
 
@@ -30,7 +30,7 @@ A table that maps an enemy's action number to the pawn action that answers it, w
 
 ## Inner workings
 
-An [rTbl2](../../formats/rtbl2.md) table. After the version, the class's own `loadCore` (0x63ec10) reads one more `u32` (named `magic` in DWARF) and then hands over to the default `rTbl2<T>::loadCore`: a record count, then the records. Each record is read by `loadData` (0x63ee70) into a `cAIPawnActNoSwitch`:
+An [rTbl2](../../formats/rtbl2.md) table. After the version, the class's own `loadCore` (0x63ec10) reads one more `u32` (named `magic` in [DWARF](../../glossary.md#dwarf)) and then hands over to the default `rTbl2<T>::loadCore`: a record count, then the records. Each record is read by `loadData` (0x63ee70) into a `cAIPawnActNoSwitch`:
 
 | Order | Member | Offset | Read |
 | --- | --- | --- | --- |
@@ -38,11 +38,11 @@ An [rTbl2](../../formats/rtbl2.md) table. After the version, the class's own `lo
 | 2 | `mPwActNo` | 0xc | `u32` |
 | 3 | `mTypeFlag` | 0x10 | a `u32` word count, then that many words (`cPwActSwTypeFlag`) |
 
-The class has no `save`; the round trip uses the reconstruction's derived save.
+The class has no `save`; the [round trip](../../glossary.md#round-trip) uses the reconstruction's derived save.
 
 ## Sample values
 
-`nativePC/rom/pawn/pw/pw_act_sw_00.pas` (252 bytes): 15 records of `cAIPawnActNoSwitch` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/pawn/pw/pw_act_sw_00.pas` (252 bytes): 15 records of `cAIPawnActNoSwitch` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mEmActNo` | `mPwActNo` |
 | --- | --- |
@@ -52,7 +52,7 @@ The class has no `save`; the round trip uses the reconstruction's derived save.
 | 12 | 3028586926 |
 | 14 | 3028586926 |
 
-1 member the dump does not print and the extractor does not name is left out. ddon-extractor's JSON agrees on all 30 values compared.
+1 member the dump does not print and the extractor does not name is left out. [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON agrees on all 30 values compared.
 
 ## Data model
 
@@ -125,7 +125,7 @@ No data members.
 
 ## Algorithms
 
-The rTbl2 family: `u32` version, `u32` record count, then the records field by field ([rTbl2](../../formats/rtbl2.md)).
+The [rTbl2](../../glossary.md#rtbl2) family: `u32` version, `u32` record count, then the records field by field ([rTbl2](../../formats/rtbl2.md)).
 
 ## Sample files
 

@@ -13,7 +13,7 @@ The rigid bodies of a breakable object: per body a joint, collision and part mas
 | Extension | `.rbd` |
 | Version | 0x77de39d8, 2011052504 (`u32` at 0x4, after the magic 0x444252, `RBD\0`) |
 | [DTI](../../glossary.md#dti) id | `0x2a4f96a8` |
-| Base chain | `rRigidBody : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rRigidBody : cResource : MtObject` |
 | Category | [Collision and physics](index.md) |
 | Header | `recompilation/src/XFramework/rRigidBody.h` |
 
@@ -25,12 +25,12 @@ The rigid bodies of a breakable object: per body a joint, collision and part mas
 | Files | 83 loose files; 83 archive entries |
 | [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 83 of 83 files, after translation |
-| Save | 83 of 83 round-trip through its own save |
+| Save | 83 of 83 [round-trip](../../glossary.md#round-trip) through its own save |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-`rRigidBody::load` (0x1206d40, rendered) clears the object and, when the stream is not empty, calls `loadCore` (0x1206dd0, an [approximate body](../../glossary.md#body) that the harness verifies) with a 4,096-byte reader:
+`rRigidBody::load` (0x1206d40, rendered) clears the object and, when the stream is not empty, calls `loadCore` (0x1206dd0, an [approximate body](../../glossary.md#body) that the [harness](../../glossary.md#harness) verifies) with a 4,096-byte reader:
 
 1. The `HEADER` in one block: `Magic`, `Version`, `NumLevel` (8 bits) and `NumRigidBody` (24 bits), `NumGeometry`, `ModelScale`, `NumParameter`, `StartShowBit[4]`.
 2. One buffer of `NumRigidBody` `RIGID_BODY` records, `NumGeometry` `GEOMETRY` records and `NumParameter` floats, read in one block.

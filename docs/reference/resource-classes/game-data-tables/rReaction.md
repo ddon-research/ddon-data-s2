@@ -4,7 +4,7 @@ status: reconstructed
 
 # rReaction
 
-An enemy's scripted reactions: each record gives a trigger, up to four conditions (all or any of them), up to four weighted actions, each with a land, air and down action number, and a forced-reaction and option flag *(the purpose is inferred from the member names)*.
+An enemy's scripted reactions: each record gives a trigger, up to four conditions (all or any of them), up to four weighted actions, each with a land, air and down action number, and a forced-reaction and option flag *(the purpose is [inferred](../../glossary.md#inferred) from the member names)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ An enemy's scripted reactions: each record gives a trigger, up to four condition
 | Extension | `.rac` |
 | Version | `u32` at 0x0 = 13 (`getDataVersion()`; `cReaction::DATA_VERSION` is a `u16` 13) |
 | [DTI](../../glossary.md#dti) id | `0x7f20baca` |
-| Base chain | `rReaction : rTbl2<cReaction> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rReaction : rTbl2<cReaction> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rReaction.h` |
 
@@ -21,11 +21,11 @@ An enemy's scripted reactions: each record gives a trigger, up to four condition
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in the format census |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 25 loose files; 25 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 25 of 25 files (all-roots run t649) |
-| Save | own 0; derived 25 of 25 round trips |
+| Save | own 0; derived 25 of 25 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -47,7 +47,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/EM/EM015310/obj/em/em015310/params/em015310.rac` (953 bytes): 5 records of `cReaction` (312 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/EM/EM015310/obj/em/em015310/params/em015310.rac` (953 bytes): 5 records of `cReaction` (312 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mReactCondition` † | `mAllCondition` | `mReactTrigger` † | `mReactAction` † | `mForceReaction` | `mActPrio` | `mOptionFlg` |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -57,7 +57,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 | [4 entries] | true | {Count: 0, Param: 2, Param1: 0, Trigger: 16, …} | [4 entries] | 2 | 1 | 0 |
 | [4 entries] | true | {Count: 0, Param: 3, Param1: 0, Trigger: 16, …} | [4 entries] | 2 | 1 | 0 |
 
-† ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 15 values compared.
+† [ddon-extractor](../../glossary.md#ddon-extractor)'s value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 15 values compared.
 
 ## Data model
 
@@ -133,11 +133,11 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 25 entries in ARCC tables |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 25 entries in [ARCC](../../glossary.md#arcc) tables |
 
 ## Algorithms
 
-The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
 
 ## Sample files
 

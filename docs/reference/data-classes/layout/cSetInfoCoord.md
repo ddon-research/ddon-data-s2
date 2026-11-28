@@ -6,19 +6,19 @@ The placement every set-info shares: the unit's name, where it stands (position,
 
 | | |
 | --- | --- |
-| Base chain | `cSetInfoCoord : cSetInfo : MtObject` |
-| Size | 72 bytes (0x48), the size its DTI records |
+| [Base chain](../../glossary.md#base-chain) | `cSetInfoCoord : cSetInfo : MtObject` |
+| Size | 72 bytes (0x48), the size its [DTI](../../glossary.md#dti) records |
 | Header | `recompilation/src/DD_ONLINE/prog/cSetInfoCoord.h` |
 | Held by | [rLayout](../../resource-classes/stage-and-map/rLayout.md), each record's `rLayout::SetInfo::mpInfo`; [rQuestList](../../resource-classes/game-data-other/rQuestList.md), `cQuestSet::mpSetInfo` (a `cSetInfo*` of any kind) |
 
 ## Fields
 
-Offset, type and size are DWARF's. *Read* is the field's place among this class's own reads in its `load` and the bytes it takes in the file; *Values* count every record over the 13,648 files.
+Offset, type and size are [DWARF](../../glossary.md#dwarf)'s. *Read* is the field's place among this class's own reads in its `load` and the bytes it takes in the file; *Values* count every record over the 13,648 files.
 
 | Offset | Field | Type | Size | Read | Meaning | Values |
 | --- | --- | --- | --- | --- | --- | --- |
-| 0x8 | `mName` | `MtString` | 8 | 1: string to a zero byte | The unit to place: an object model `om<number>`, the enemy unit `em010100`, `Npc` or `cGeneralPointLifeArea`. *(inferred: the values over all files)* | 1,282 values; common: `om507392` ×1,522, `om502251` ×1,261, `om502010` ×1,075, `om507394` ×1,071 |
-| 0x10 | `mPosition` | `MtFloat3` | 12 | 3: 3 × f32 | Where the unit stands, x, y and z in the stage's coordinates. *(inferred: the field name and the values)* | 56,955 values; common: (0, 0, 0) ×61, (13672.4, 5464.55, -21048.3) ×6, (10370.6, 5465.06, -21151.6) ×6, (10648.9, 5451.12, -21682.5) ×6 |
+| 0x8 | `mName` | `MtString` | 8 | 1: string to a zero byte | The unit to place: an object model `om<number>`, the enemy unit `em010100`, `Npc` or `cGeneralPointLifeArea`. *([inferred](../../glossary.md#inferred): the values over all files)* | 1,282 values; common: `om507392` ×1,522, `om502251` ×1,261, `om502010` ×1,075, `om507394` ×1,071 |
+| 0x10 | `mPosition` | `MtFloat3` | 12 | 3: 3 × f32 | Where the unit stands, x, y and z in the [stage](../../glossary.md#stage)'s coordinates. *(inferred: the field name and the values)* | 56,955 values; common: (0, 0, 0) ×61, (13672.4, 5464.55, -21048.3) ×6, (10370.6, 5465.06, -21151.6) ×6, (10648.9, 5451.12, -21682.5) ×6 |
 | 0x1c | `mAngle` | `MtFloat3` | 12 | 4: 3 × f32 | The unit's rotation in radians, almost always about y alone (1.571 is a quarter turn). *(inferred: the values)* | 21,118 values; common: (0, 0, 0) ×15,488, (0, 1.571, 0) ×1,446, (0, -1.571, 0) ×887, (0, -3.142, 0) ×545 |
 | 0x28 | `mScale` | `MtFloat3` | 12 | 5: 3 × f32 | The unit's scale on each axis; 1 for every enemy, NPC and general point. *(inferred: the values)* | 319 values; common: (1, 1, 1) ×62,263, (1.5, 1.5, 1.5) ×422, (1.2, 1.2, 1.2) ×254, (1.3, 1.3, 1.3) ×202 |
 | 0x34 | `mUnitID` | `s32` | 4 | 2: s32 | The number in `mName`: decimal for `om` names (in every object record), the digits read as hexadecimal for `em` names (`em010100` is 0x10100, every enemy record); 0 for NPCs and one constant, 0x78c5fb98, for general points. *(inferred: the values over all files)* | 500000 to 610001; 1,282 values; common: 507392 ×1,522, 502251 ×1,261, 502010 ×1,075, 507394 ×1,071 |

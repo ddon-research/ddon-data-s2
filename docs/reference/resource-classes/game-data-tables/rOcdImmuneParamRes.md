@@ -4,7 +4,7 @@ status: reconstructed
 
 # rOcdImmuneParamRes
 
-Per-enemy immunity to each "Ocd" state: each record gives an Ocd id, an immunity rate and a count *(the purpose is inferred from the member names; what "Ocd" stands for and what `mImmuneNum` counts are not in DWARF)*.
+Per-enemy immunity to each "Ocd" state: each record gives an Ocd id, an immunity rate and a count *(the purpose is [inferred](../../glossary.md#inferred) from the member names; what "Ocd" stands for and what `mImmuneNum` counts are not in [DWARF](../../glossary.md#dwarf))*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ Per-enemy immunity to each "Ocd" state: each record gives an Ocd id, an immunity
 | Extension | `.oIp` |
 | Version | `u32` at 0x0 = 23 (`getDataVersion()`) |
 | [DTI](../../glossary.md#dti) id | `0x3c987d87` |
-| Base chain | `rOcdImmuneParamRes : rTbl2<cOcdImmuneParamRes> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rOcdImmuneParamRes : rTbl2<cOcdImmuneParamRes> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rOcdParam.h` |
 
@@ -21,11 +21,11 @@ Per-enemy immunity to each "Ocd" state: each record gives an Ocd id, an immunity
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in the format census |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 315 loose files; 315 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 315 of 315 files (all-roots run t649) |
-| Save | own 0; derived 315 of 315 round trips |
+| Save | own 0; derived 315 of 315 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -42,7 +42,7 @@ The class shares `rOcdParam.h` with [rOcdStatusParamRes](rOcdStatusParamRes.md).
 
 ## Sample values
 
-`nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100.oIp` (896 bytes): 74 records of `cOcdImmuneParamRes` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100.oIp` (896 bytes): 74 records of `cOcdImmuneParamRes` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mOcdUID` | `mImmuneRate` | `mImmuneNum` |
 | --- | --- | --- |
@@ -52,7 +52,7 @@ The class shares `rOcdParam.h` with [rOcdStatusParamRes](rOcdStatusParamRes.md).
 | 4 | 1 | 0 |
 | 5 | 1 | 0 |
 
-ddon-extractor's JSON agrees on all 222 values compared.
+[ddon-extractor](../../glossary.md#ddon-extractor)'s JSON agrees on all 222 values compared.
 
 ## Data model
 
@@ -118,13 +118,13 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 315 entries in ARCC tables |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 315 entries in [ARCC](../../glossary.md#arcc) tables |
 | loaded or held by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md) | DTI in files: 33 hits in 12 of 24 sampled `.ala` |
 | loaded or held by | [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | DTI in files: 108 hits in `lng_jpn.lrc` |
 
 ## Algorithms
 
-The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
 
 ## Sample files
 

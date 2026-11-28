@@ -13,7 +13,7 @@ The game's list of weathers: per weather an id, a blend time, a water rate, attr
 | Extension | `.wta` |
 | Version | 16 (`u32` at 0x0, compared by `rTbl2<T>::loadRoot` with `getDataVersion()`) |
 | [DTI](../../glossary.md#dti) id | `0x7e7111a3` |
-| Base chain | `rWeatherInfoTbl : rTbl2<cWeatherInfo> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rWeatherInfoTbl : rTbl2<cWeatherInfo> : rTbl2Base : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rWeatherInfo.h` |
 
@@ -25,7 +25,7 @@ The game's list of weathers: per weather an id, a blend time, a water rate, attr
 | Files | 1 loose file; 1 archive entry |
 | [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent |
 | Load | 1 of 1 file |
-| Save | 1 of 1 round-trips through a derived save |
+| Save | 1 of 1 [round-trips](../../glossary.md#round-trip) through a derived save |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -40,7 +40,7 @@ The game cannot write the table; the derived save is written by hand.
 
 ## Sample values
 
-`nativePC/rom/weather/scr/sky/weathertbl.wta` (6,312 bytes): 4 records of `cWeatherInfo` (304 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/weather/scr/sky/weathertbl.wta` (6,312 bytes): 4 records of `cWeatherInfo` (304 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mID` | `mToFrame` | `mWaterLRate` |
 | --- | --- | --- |
@@ -53,7 +53,7 @@ The game cannot write the table; the derived save is written by hand.
 
 ## Data model
 
-The weather info table defines the four weathers: each with its change time (200 frames), a water level rate and the effect and sound script commands it runs, which can be limited to some stages. See [Weather](../../../explanation/features/weather.md).
+The weather info table defines the four weathers: each with its change time (200 frames), a water level rate and the effect and sound script commands it runs, which can be limited to some [stages](../../glossary.md#stage). See [Weather](../../../explanation/features/weather.md).
 
 <!-- data-model:generated begin -->
 The classes `rWeatherInfoTbl` holds its data in, from the DWARF layout records: 6 types with 12 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.

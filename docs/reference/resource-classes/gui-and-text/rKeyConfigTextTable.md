@@ -13,7 +13,7 @@ The rows of the key configuration screen: per key assignment its id, the message
 | Extension | `.kctt` |
 | Version | 1: `u32` at 0x0, compared with `getDataVersion()` by `rTbl2<T>::loadRoot`; 1 in the one file |
 | [DTI](../../glossary.md#dti) id | `0x48dd2e14` |
-| Base chain | `rKeyConfigTextTable : rTbl2<nKeyConfigTextTable::cKeyText> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rKeyConfigTextTable : rTbl2<nKeyConfigTextTable::cKeyText> : rTbl2Base : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rKeyConfigTextTable.h` |
 
@@ -30,11 +30,11 @@ The rows of the key configuration screen: per key assignment its id, the message
 
 ## Inner workings
 
-A default [rTbl2](../../formats/rtbl2.md) table: version, record count (79), then the records. `loadData` (0x690df0) reads four `u32` values into each `cKeyText`: `mKeyCustom`, `mDetailMsgId`, `mSortNo`, `mGroupMsgId`. The class has no `save`; the round trip uses the reconstruction's derived save.
+A default [rTbl2](../../formats/rtbl2.md) table: version, record count (79), then the records. `loadData` (0x690df0) reads four `u32` values into each `cKeyText`: `mKeyCustom`, `mDetailMsgId`, `mSortNo`, `mGroupMsgId`. The class has no `save`; the [round trip](../../glossary.md#round-trip) uses the reconstruction's derived save.
 
 ## Sample values
 
-`nativePC/rom/ui/uGUIKeyConfig/ui/00_param/KeyConfigTextTable.kctt` (1,272 bytes): 79 records of `nKeyConfigTextTable::cKeyText` (32 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/ui/uGUIKeyConfig/ui/00_param/KeyConfigTextTable.kctt` (1,272 bytes): 79 records of `nKeyConfigTextTable::cKeyText` (32 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mKeyCustom` | `mDetailMsgId` | `mSortNo` | `mGroupMsgId` | `mSerialNumber` | `mCustomSortNo` |
 | --- | --- | --- | --- | --- | --- |
@@ -44,7 +44,7 @@ A default [rTbl2](../../formats/rtbl2.md) table: version, record count (79), the
 | 31 | 3 | 1003 | 0 | 0 | 0 |
 | 32 | 4 | 1040 | 0 | 0 | 0 |
 
-ddon-extractor's JSON agrees on all 316 values compared.
+[ddon-extractor](../../glossary.md#ddon-extractor)'s JSON agrees on all 316 values compared.
 
 ## Data model
 

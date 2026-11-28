@@ -4,7 +4,7 @@ status: reconstructed
 
 # rWeatherParamInfoTbl
 
-How each weather looks on one stage: per weather its light parameters, the sound volume, the star intensity, light scales and colours, a fog curve ([rWeatherFogInfo](rWeatherFogInfo.md)), a weather sound and its clouds *([inferred](../../glossary.md#inferred) from the members of `cWeatherParamInfo`)*.
+How each weather looks on one [stage](../../glossary.md#stage): per weather its light parameters, the sound volume, the star intensity, light scales and colours, a fog curve ([rWeatherFogInfo](rWeatherFogInfo.md)), a weather sound and its clouds *([inferred](../../glossary.md#inferred) from the members of `cWeatherParamInfo`)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ How each weather looks on one stage: per weather its light parameters, the sound
 | Extension | `.wtl` |
 | Version | 12 (`u32` at 0x0, compared by `rTbl2<T>::loadRoot` with `getDataVersion()`) |
 | [DTI](../../glossary.md#dti) id | `0x735d81fa` |
-| Base chain | `rWeatherParamInfoTbl : rTbl2<cWeatherParamInfo> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rWeatherParamInfoTbl : rTbl2<cWeatherParamInfo> : rTbl2Base : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rWeatherInfo.h` |
 
@@ -25,7 +25,7 @@ How each weather looks on one stage: per weather its light parameters, the sound
 | Files | 64 loose files; 64 archive entries |
 | [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent |
 | Load | 64 of 64 files |
-| Save | 64 of 64 round-trip through a derived save |
+| Save | 64 of 64 [round-trip](../../glossary.md#round-trip) through a derived save |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -41,7 +41,7 @@ The game cannot write the table; the derived save inverts the load.
 
 ## Sample values
 
-`nativePC/rom/stage/st0211/st0211/scr/sky/w_param_def.wtl` (648 bytes): 3 records of `cWeatherParamInfo` (240 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/stage/st0211/st0211/scr/sky/w_param_def.wtl` (648 bytes): 3 records of `cWeatherParamInfo` (240 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | Field | Record 0 | Record 1 | Record 2 |
 | --- | --- | --- | --- |
@@ -54,7 +54,7 @@ The game cannot write the table; the derived save inverts the load.
 | `mLightHemiDayColor` † | {X: 0.15, Y: 0.306, Z: 0.45} | {X: 0.21, Y: 0.336, Z: 0.39} | {X: 0.042, Y: 0.0744, Z: 0.078} |
 | `mLightHemiDayRevColor` † | {X: 0.105, Y: 0.1518, Z: 0.195} | {X: 0.042, Y: 0.0672, Z: 0.078} | {X: 0.028, Y: 0.0496, Z: 0.052} |
 
-The first 8 of 9 members. † ddon-extractor's value: the dump does not print this member's type. 3 members the dump does not print and the extractor does not name are left out. ddon-extractor's JSON agrees on all 15 values compared.
+The first 8 of 9 members. † [ddon-extractor](../../glossary.md#ddon-extractor)'s value: the dump does not print this member's type. 3 members the dump does not print and the extractor does not name are left out. ddon-extractor's JSON agrees on all 15 values compared.
 
 ## Data model
 

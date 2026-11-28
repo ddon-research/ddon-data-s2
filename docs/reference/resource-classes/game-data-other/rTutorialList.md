@@ -4,7 +4,7 @@ status: reconstructed
 
 # rTutorialList
 
-The list of tutorial guides: per guide its id, sort order, title message index, category and the quest that opens it *([inferred](../../glossary.md#inferred) from the members and the file name `tutorial_guide_list`)*.
+The list of tutorial guides: per guide its id, sort order, title message index, category and the [quest](../../glossary.md#quest) that opens it *([inferred](../../glossary.md#inferred) from the members and the file name `tutorial_guide_list`)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ The list of tutorial guides: per guide its id, sort order, title message index, 
 | Extension | `.tlt` |
 | Version | 5: `u32` at 0x4 after the magic `TLT\0` (0x544c54); 5 in the one file |
 | [DTI](../../glossary.md#dti) id | `0x4cdcd5b5` |
-| Base chain | `rTutorialList : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rTutorialList : cResource : MtObject` |
 | Category | [Game data (other)](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rTutorialList.h` |
 
@@ -30,11 +30,11 @@ The list of tutorial guides: per guide its id, sort order, title message index, 
 
 ## Inner workings
 
-`rTutorialList::load` (0x70e7e0, a rendered body) reads the magic and the version (either wrong returns false), then `mArray` (0x70) with `nDDOIO::readMtArray`: a count and that many `cTutorialNode`, five `u32` each: `mId` (0x8), `mSortNo` (0xc), `mTitleGmdIdx` (0x10), `mCategory` (0x14) and `mOpenQuestId` (0x18). `rTutorialList::save` (0x70e6b0, an [approximate body](../../glossary.md#body)) writes the magic, 5, the count and the five fields of each node.
+`rTutorialList::load` (0x70e7e0, a [rendered body](../../glossary.md#rendered-body)) reads the magic and the version (either wrong returns false), then `mArray` (0x70) with `nDDOIO::readMtArray`: a count and that many `cTutorialNode`, five `u32` each: `mId` (0x8), `mSortNo` (0xc), `mTitleGmdIdx` (0x10), `mCategory` (0x14) and `mOpenQuestId` (0x18). `rTutorialList::save` (0x70e6b0, an [approximate body](../../glossary.md#body)) writes the magic, 5, the count and the five fields of each node.
 
 ## Sample values
 
-`nativePC/rom/tutorial_guide/ui/00_param/tutorial_guide/tutorial_guide_list.tlt` (3,492 bytes): 174 records in the extractor's `TutorialList` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+`nativePC/rom/tutorial_guide/ui/00_param/tutorial_guide/tutorial_guide_list.tlt` (3,492 bytes): 174 records in the extractor's `TutorialList` list, the first 5 shown. Decoded by [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON export: the [harness](../../glossary.md#harness)'s field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
 
 | `Category` | `CategoryName` | `Id` | `OpenQuestId` | `OpenQuestName` | `SortNo` | `TitleGmdIdx` | `TutorialTitleName` |
 | --- | --- | --- | --- | --- | --- | --- | --- |

@@ -13,7 +13,7 @@ The button icons text can embed: a list of icon names, each with the character c
 | Extension | `.gii` |
 | Version | 0x10000 (65,536, `VERSION`): `u32` at 0x4 after the magic `GII\0` (0x494947); the same in 3 of 3 files |
 | [DTI](../../glossary.md#dti) id | `0x07f768af` |
-| Base chain | `rGUIIconInfo : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rGUIIconInfo : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
 | Header | `recompilation/src/XFramework/rGUIIconInfo.h` |
 
@@ -93,7 +93,7 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | inner: archive entries, 3 loaded by the harness |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | inner: archive entries, 3 loaded by the [harness](../../glossary.md#harness) |
 
 ## Sample files
 

@@ -4,7 +4,7 @@ status: reconstructed
 
 # rAttackParam
 
-The attack parameters of a character's or enemy's hit collisions: physical and magic power, element, shrink, blow, down and wind reactions, status ailments, guard, effects and sounds per attack, held by [rObjCollision](../collision-and-physics/rObjCollision.md) (`mpAttackParam`) beside the collision files *(the purpose is inferred from the member names and the owner)*.
+The attack parameters of a character's or enemy's hit collisions: physical and magic power, element, shrink, blow, down and wind reactions, status ailments, guard, effects and sounds per attack, held by [rObjCollision](../collision-and-physics/rObjCollision.md) (`mpAttackParam`) beside the collision files *(the purpose is [inferred](../../glossary.md#inferred) from the member names and the owner)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ The attack parameters of a character's or enemy's hit collisions: physical and m
 | Extension | `.atk` |
 | Version | `u32` at 0x0 = 110 (`getDataVersion()`, `cAttackParam::DATA_VERSION`; the class also declares `DATA_VERSION_OLD_PARAM = 108`) |
 | [DTI](../../glossary.md#dti) id | `0x6e45fabb` |
-| Base chain | `rAttackParam : rTbl2<cAttackParam> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rAttackParam : rTbl2<cAttackParam> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rAttackParam.h` |
 
@@ -21,18 +21,18 @@ The attack parameters of a character's or enemy's hit collisions: physical and m
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in the format census |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1,305 loose files; 1,305 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1,305 of 1,305 files (all-roots run t649; golden t661 the same) |
-| Save | own 0; derived 1,305 of 1,305 round trips (written route) |
+| Save | own 0; derived 1,305 of 1,305 [round trips](../../glossary.md#round-trip) (written route) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
 The [rTbl2 layout](../../formats/rtbl2.md), with the class's own `loadCore` (0x647680, recorded): it reads the `u32` count with `rTbl2Base::readDataValue`, reallocates `mpData` as `new (16u) cAttackParam[count]` and calls `loadData` once per record, stopping at the first false. It is the default `loadCore` written out in the class's unit.
 
-`rAttackParam::loadData` (0x646c30, recorded) reads each field with `nDDOIO::readData` at its DWARF width, in this order, which is not the member order:
+`rAttackParam::loadData` (0x646c30, recorded) reads each field with `nDDOIO::readData` at its [DWARF](../../glossary.md#dwarf) width, in this order, which is not the member order:
 
 1. `mIndex` (`u16`), `mPhysAttack2` (`u16`), `mPhysAttackRate` (`f32`), `mAttackType2` (`u8`), `mWeaponBadStatusRate` (`f32`), `mIsPhysAttackOnly` (`bool`), `mMgcAttack2` (`u16`), `mMgcAttackRate` (`f32`), `mElementType2` (`u8`), `mElement` (`f32`);
 2. shrink, blow, down and shake: `mShrinkRate`, `mShrinkType2`, `mBlowRate`, `mBlowType2`, `mDownRate`, `mShakesRate`;
@@ -49,7 +49,7 @@ The [rTbl2 layout](../../formats/rtbl2.md), with the class's own `loadCore` (0x6
 
 ## Sample values
 
-`nativePC/rom/EM/EM010160/obj/em/em010160/collision/em010160_level0.atk` (833 bytes): 3 records of `cAttackParam` (288 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/EM/EM010160/obj/em/em010160/collision/em010160_level0.atk` (833 bytes): 3 records of `cAttackParam` (288 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | Field | Record 0 | Record 1 | Record 2 |
 | --- | --- | --- | --- |
@@ -150,13 +150,13 @@ No data members.
 | Direction | Class | Kind |
 | --- | --- | --- |
 | loaded or held by | [rObjCollision](../collision-and-physics/rObjCollision.md) | member: `mpAttackParam` at 0x80 |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1,305 entries in ARCC tables |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1,305 entries in [ARCC](../../glossary.md#arcc) tables |
 | loaded or held by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md) | DTI in files: 142 hits in 8 of 24 sampled `.ala` |
 | loaded or held by | [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | DTI in files: 840 hits in `lng_jpn.lrc` |
 
 ## Algorithms
 
-The rTbl2 family row: `u32` version, `u32` record count, then the records ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+The [rTbl2](../../glossary.md#rtbl2) family row: `u32` version, `u32` record count, then the records ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
 
 ## Sample files
 

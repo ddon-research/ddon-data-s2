@@ -4,7 +4,7 @@ status: reconstructed
 
 # rErosionSuperInfoRes
 
-The core points of a large eroded enemy: each record gives a core-point type, the damage rate it adjusts, when it appears, and the erosion region category it belongs to *([inferred](../../glossary.md#inferred) from the member names; `mApearTime` is DWARF's spelling)*.
+The core points of a large eroded enemy: each record gives a core-point type, the damage rate it adjusts, when it appears, and the [erosion](../../glossary.md#erosion) region category it belongs to *([inferred](../../glossary.md#inferred) from the member names; `mApearTime` is [DWARF](../../glossary.md#dwarf)'s spelling)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ The core points of a large eroded enemy: each record gives a core-point type, th
 | Extension | `.eroSuper_info` |
 | Version | `u32` at 0x0 = 4 (`getDataVersion()`, `cErosionSuperInfoRes::DATA_VERSION`) |
 | [DTI](../../glossary.md#dti) id | `0x717dd443` |
-| Base chain | `rErosionSuperInfoRes : rTbl2<cErosionSuperInfoRes> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rErosionSuperInfoRes : rTbl2<cErosionSuperInfoRes> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rErosionRegion.h` (shared with the other erosion tables) |
 
@@ -21,11 +21,11 @@ The core points of a large eroded enemy: each record gives a core-point type, th
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in the format census |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 3 loose files; 3 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 3 of 3 files (all-roots run t649) |
-| Save | own 0; derived 3 of 3 round trips |
+| Save | own 0; derived 3 of 3 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -43,7 +43,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/EM/EM015017/obj/em/em015017/params/em015017.eroSuper_info` (72 bytes): 4 records of `cErosionSuperInfoRes` (24 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/EM/EM015017/obj/em/em015017/params/em015017.eroSuper_info` (72 bytes): 4 records of `cErosionSuperInfoRes` (24 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mCorepointType` | `mAdjustDamageRate` | `mApearTime` | `mRegionCategory` |
 | --- | --- | --- | --- |
@@ -114,13 +114,13 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 3 entries in ARCC tables |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 3 entries in [ARCC](../../glossary.md#arcc) tables |
 
 `mRegionCategory` names the same field as in [rErosionRegion](rErosionRegion.md); no edge in the graph links the two.
 
 ## Algorithms
 
-The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
 
 ## Sample files
 

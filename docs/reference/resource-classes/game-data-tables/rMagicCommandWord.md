@@ -13,7 +13,7 @@ The command words of chanted magic: each record is a fixed array of 32 integers,
 | Extension | `.mcw` |
 | Version | `u32` at 0x0 = 1 (`getDataVersion()`, `cMagicCommandWord::DATA_VERSION`) |
 | [DTI](../../glossary.md#dti) id | `0x5d5d3fb6` |
-| Base chain | `rMagicCommandWord : rTbl2<cMagicCommandWord> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rMagicCommandWord : rTbl2<cMagicCommandWord> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rMagicCommandWord.h` |
 
@@ -21,11 +21,11 @@ The command words of chanted magic: each record is a fixed array of 32 integers,
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in the format census |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1 of 1 file (all-roots run t649) |
-| Save | own 0; derived 1 of 1 round trip |
+| Save | own 0; derived 1 of 1 [round trip](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -36,13 +36,13 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/job06/obj/pl/pl000000/param/chantcommand/magicword.mcw` (1,928 bytes): 15 records of `cMagicCommandWord` (136 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/job06/obj/pl/pl000000/param/chantcommand/magicword.mcw` (1,928 bytes): 15 records of `cMagicCommandWord` (136 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 Every member (1) is a type the dump does not print, and no extractor JSON names them: no value to show.
 
 ## Data model
 
-The command words of chanted magic: 15 [`cMagicCommandWord`](../../data-classes/game-data-tables/cMagicCommandWord.md) records of 32 integers, which ddon-extractor names (RAGEDAGNI, JUPITERSPAIN, ABHORRENTFOG, ...). A spell of [rMagicChantParam](rMagicChantParam.md) points at one by `mMagocCommandNo`. How the integers spell a word is not traced.
+The command words of chanted magic: 15 [`cMagicCommandWord`](../../data-classes/game-data-tables/cMagicCommandWord.md) records of 32 integers, which [ddon-extractor](../../glossary.md#ddon-extractor) names (RAGEDAGNI, JUPITERSPAIN, ABHORRENTFOG, ...). A spell of [rMagicChantParam](rMagicChantParam.md) points at one by `mMagocCommandNo`. How the integers spell a word is not traced.
 
 <!-- data-model:generated begin -->
 The classes `rMagicCommandWord` holds its data in, from the DWARF layout records: 2 types with 1 field, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
@@ -102,11 +102,11 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1 entry in an ARCC table |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1 entry in an [ARCC](../../glossary.md#arcc) table |
 
 ## Algorithms
 
-The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
 
 ## Sample files
 

@@ -4,7 +4,7 @@ status: reconstructed
 
 # rAIPawnOrder
 
-The orders a player can give pawns: each row an order id, type, group and category, the frames it stays enabled, and the action it triggers or cancels *([inferred](../../glossary.md#inferred) from the members and the file name `pw_odr`)*.
+The orders a player can give [pawns](../../glossary.md#pawn): each row an order id, type, group and category, the frames it stays enabled, and the action it triggers or cancels *([inferred](../../glossary.md#inferred) from the members and the file name `pw_odr`)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ The orders a player can give pawns: each row an order id, type, group and catego
 | Extension | `.pao` |
 | Version | 15: `u32` at 0x0, compared with `getDataVersion()` by `rTbl2<T>::loadRoot`; 15 in the one file |
 | [DTI](../../glossary.md#dti) id | `0x3edae6e3` |
-| Base chain | `rAIPawnOrder : rTbl2<cAIPawnOrderParam> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rAIPawnOrder : rTbl2<cAIPawnOrderParam> : rTbl2Base : cResource : MtObject` |
 | Category | [AI and FSM](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rAIPawnOrder.h` |
 
@@ -30,11 +30,11 @@ The orders a player can give pawns: each row an order id, type, group and catego
 
 ## Inner workings
 
-An [rTbl2](../../formats/rtbl2.md) table; `loadCore` (0x6402a0) hands over to the default `rTbl2<T>::loadCore` (count 43 in the one file). `loadData` (0x640350) reads each `cAIPawnOrderParam` in this order: `mID`, `mOrderType`, `mOrderGroup`, `mOrderCategory` (`u32`), `mEnableFrame` (`f32`), `mOrderAttrFlag`, then `mOrderSpID` (the file order swaps these two against the member order), `mOrderAttrActID`, `mOrderAttrActGroup` (a word count and the words of a `cAIPawnActionGroupFlag`) and `mActionCancelFlag`. The class has no `save`; the round trip uses the reconstruction's derived save.
+An [rTbl2](../../formats/rtbl2.md) table; `loadCore` (0x6402a0) hands over to the default `rTbl2<T>::loadCore` (count 43 in the one file). `loadData` (0x640350) reads each `cAIPawnOrderParam` in this order: `mID`, `mOrderType`, `mOrderGroup`, `mOrderCategory` (`u32`), `mEnableFrame` (`f32`), `mOrderAttrFlag`, then `mOrderSpID` (the file order swaps these two against the member order), `mOrderAttrActID`, `mOrderAttrActGroup` (a word count and the words of a `cAIPawnActionGroupFlag`) and `mActionCancelFlag`. The class has no `save`; the [round trip](../../glossary.md#round-trip) uses the reconstruction's derived save.
 
 ## Sample values
 
-`nativePC/rom/game_common/pw/pw_odr.pao` (2,416 bytes): 43 records of `cAIPawnOrderParam` (64 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/game_common/pw/pw_odr.pao` (2,416 bytes): 43 records of `cAIPawnOrderParam` (64 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
 | --- | --- | --- | --- | --- | --- |
@@ -47,7 +47,7 @@ An [rTbl2](../../formats/rtbl2.md) table; `loadCore` (0x6402a0) hands over to th
 | `mOrderAttrFlag` | 0 | 35840 | 49160 | 163976 | 36864 |
 | `mOrderAttrActID` | 3452816845 | 3452816845 | 3452816845 | 3452816845 | 3452816845 |
 
-The first 8 of 10 members. ddon-extractor's JSON agrees on all 387 values compared.
+The first 8 of 10 members. [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON agrees on all 387 values compared.
 
 ## Data model
 
@@ -122,7 +122,7 @@ No data members.
 
 ## Algorithms
 
-The rTbl2 family ([rTbl2](../../formats/rtbl2.md)).
+The [rTbl2](../../glossary.md#rtbl2) family ([rTbl2](../../formats/rtbl2.md)).
 
 ## Sample files
 

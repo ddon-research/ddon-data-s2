@@ -13,7 +13,7 @@ How the map screen lays out one map: its centre and rectangle, the floor base, h
 | Extension | `.gmp` |
 | Version | 6 (`u32` at 0x4, after `DATA_MAGIC`); the header's `DATA_VERSION` is 4, but the load compares with 6, and the files hold 6 |
 | [DTI](../../glossary.md#dti) id | `0x2dcfba48` |
-| Base chain | `rGUIMapSetting : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rGUIMapSetting : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rGUIMapSetting.h` |
 
@@ -25,7 +25,7 @@ How the map screen lays out one map: its centre and rectangle, the floor base, h
 | Files | 232 loose files; 232 archive entries |
 | [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 232 of 232 files |
-| Save | 232 of 232 round-trip through its own save |
+| Save | 232 of 232 [round-trip](../../glossary.md#round-trip) through its own save |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -37,11 +37,11 @@ How the map screen lays out one map: its centre and rectangle, the floor base, h
 3. `mCenter` (two floats), `mFloorBaseId`, `mFloorBaseSizeId`, `mTextureNumX`, `mTextureNumY`, `mRect`, `mFoundationScale`, `mOffsetPosX`, `mOffsetPosY` and `mUseIdTex`.
 4. `mArray` through `nDDOIO::readMtArray`: a count, then `cData` entries, each read by `cData::load` ([vtable slot](../../glossary.md#vtable-slot) 6, the entry, counted from 0, of the class's virtual function table that a call through a base-class pointer reaches): a shape (`mpShape`, an `AreaHitShape`, of `mShapeType`), `mFloorId` and `mVisible`.
 
-`rGUIMapSetting::save` (0x67cd50, a harness-verified body) writes the same, with version 6, and each entry through `cData::save`.
+`rGUIMapSetting::save` (0x67cd50, a [harness-verified](../../glossary.md#harness-verified) body) writes the same, with version 6, and each entry through `cData::save`.
 
 ## Sample values
 
-`nativePC/rom/ui/02_map/map/field000/field000_m00/ui/02_map/map/field000/field000_m00.gmp` (206 bytes): 1 record in the extractor's `Array` list. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+`nativePC/rom/ui/02_map/map/field000/field000_m00/ui/02_map/map/field000/field000_m00.gmp` (206 bytes): 1 record in the extractor's `Array` list. Decoded by [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON export: the [harness](../../glossary.md#harness)'s field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
 
 | Field | Record 0 |
 | --- | --- |

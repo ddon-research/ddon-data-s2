@@ -4,7 +4,7 @@ status: reconstructed
 
 # rStageAdjoinList
 
-A stage's exits: for each exit, the stage it leads to, the next stage on the way, the exit's position indices and a priority, plus the jump positions with their quests *([inferred](../../glossary.md#inferred) from the members of `cAdjoinInfo` and `cJumpPosition`)*. One file per stage, in `marker/st*_marker`.
+A [stage](../../glossary.md#stage)'s exits: for each exit, the stage it leads to, the next stage on the way, the exit's position indices and a priority, plus the jump positions with their [quests](../../glossary.md#quest) *([inferred](../../glossary.md#inferred) from the members of `cAdjoinInfo` and `cJumpPosition`)*. One file per stage, in `marker/st*_marker`.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ A stage's exits: for each exit, the stage it leads to, the next stage on the way
 | Extension | `.sal` |
 | Version | 4 (`u32` at 0x4, after the magic `SAL\0`) |
 | [DTI](../../glossary.md#dti) id | `0x09ec0f2e` |
-| Base chain | `rStageAdjoinList : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rStageAdjoinList : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rStageAdjoinList.h` |
 
@@ -25,7 +25,7 @@ A stage's exits: for each exit, the stage it leads to, the next stage on the way
 | Files | 297 loose files; 297 archive entries |
 | [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 297 of 297 files |
-| Save | 297 of 297 round-trip through its own save |
+| Save | 297 of 297 [round-trip](../../glossary.md#round-trip) through its own save |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -42,7 +42,7 @@ A stage's exits: for each exit, the stage it leads to, the next stage on the way
 
 ## Sample values
 
-`nativePC/rom/marker/st0100_marker/scr/st0100/etc/st0100_adjoin.sal` (6,403 bytes): 277 records in the extractor's `AdjoinInfoArray` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+`nativePC/rom/marker/st0100_marker/scr/st0100/etc/st0100_adjoin.sal` (6,403 bytes): 277 records in the extractor's `AdjoinInfoArray` list, the first 5 shown. Decoded by [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON export: the [harness](../../glossary.md#harness)'s field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
 
 | `DestinationStageName` | `DestinationStageNo` | `IndexArray` | `NextStageName` | `NextStageNo` | `Priority` |
 | --- | --- | --- | --- | --- | --- |
@@ -54,7 +54,7 @@ A stage's exits: for each exit, the stage it leads to, the next stage on the way
 
 ## Data model
 
-A stage's adjoin list is its route table: for every other stage, the next stage on the way there, and the jump positions where a player crossing in is put. 297 files, one per stage, with 67,623 routes; most of them pass through Lestania (stage 100). Together with [rFieldAreaAdjoinList](rFieldAreaAdjoinList.md) it is how the game knows the way from any stage to any other *(inferred: the names)*.
+A stage's adjoin list is its route table: for every other stage, the next stage on the way there, and the jump positions where a player crossing in is put. 297 files, one per stage, with 67,623 routes; most of them pass through [Lestania](../../glossary.md#lestania) (stage 100). Together with [rFieldAreaAdjoinList](rFieldAreaAdjoinList.md) it is how the game knows the way from any stage to any other *(inferred: the names)*.
 
 <!-- data-model:generated begin -->
 The classes `rStageAdjoinList` holds its data in, from the DWARF layout records: 7 types with 8 fields, 7 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.

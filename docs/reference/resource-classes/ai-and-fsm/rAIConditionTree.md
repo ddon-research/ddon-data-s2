@@ -4,7 +4,7 @@ status: partial
 
 # rAIConditionTree
 
-The conditions an [rAIFSM](rAIFSM.md)'s links test: a list of trees whose nodes compare variables and constants (integer, 64-bit, float, double, enum) *([inferred](../../glossary.md#inferred) from the node classes' names and members)*. It is not one of the census's 291 roots: it lives inside `.fsm` files.
+The conditions an [rAIFSM](rAIFSM.md)'s links test: a list of trees whose nodes compare variables and constants (integer, 64-bit, float, double, enum) *([inferred](../../glossary.md#inferred) from the node classes' names and members)*. It is not one of the [census](../../glossary.md#census)'s 291 [roots](../../glossary.md#root): it lives inside `.fsm` files.
 
 ## At a glance
 
@@ -13,14 +13,14 @@ The conditions an [rAIFSM](rAIFSM.md)'s links test: a list of trees whose nodes 
 | Extension | `.cdt` (`rAIConditionTree::getExt`) |
 | Version | none recorded; client build 02020005 |
 | [DTI](../../glossary.md#dti) id | `0x785e6622` (found in 23 of 24 sampled `.fsm`; it matches the DTI rule below) |
-| Base chain | `rAIConditionTree : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rAIConditionTree : cResource : MtObject` |
 | Category | [AI and FSM](index.md) |
 | Header | `recompilation/src/XFramework/rAIConditionTree.h` |
 
 ## Status
 
 !!! warning "Partial"
-    Not a census root: no `.cdt` file stands on its own, so the census counts no files, load or round trip for it. Its data loads and round-trips as part of [rAIFSM](rAIFSM.md).
+    Not a census root: no `.cdt` file stands on its own, so the census counts no files, load or [round trip](../../glossary.md#round-trip) for it. Its data loads and round-trips as part of [rAIFSM](rAIFSM.md).
 
 | | |
 | --- | --- |

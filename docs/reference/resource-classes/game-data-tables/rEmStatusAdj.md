@@ -13,7 +13,7 @@ An enemy's attack adjustments in a raised state: damage, shrink, blow, stamina-d
 | Extension | `.esa` |
 | Version | `u32` at 0x0 = 1 (`getDataVersion()`, `cEmStatusAdj::DATA_VERSION`) |
 | [DTI](../../glossary.md#dti) id | `0x04fc5716` |
-| Base chain | `rEmStatusAdj : rTbl2<cEmStatusAdj> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rEmStatusAdj : rTbl2<cEmStatusAdj> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rEmStatusAdj.h` |
 
@@ -21,11 +21,11 @@ An enemy's attack adjustments in a raised state: damage, shrink, blow, stamina-d
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in the format census |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 96 loose files; 96 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 96 of 96 files (all-roots run t649) |
-| Save | own 0; derived 96 of 96 round trips |
+| Save | own 0; derived 96 of 96 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -44,7 +44,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/EM/EM015000/obj/em/emStatus_rage/EM_CYCLOPS_phy.esa` (28 bytes): 1 record of `cEmStatusAdj` (32 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/EM/EM015000/obj/em/emStatus_rage/EM_CYCLOPS_phy.esa` (28 bytes): 1 record of `cEmStatusAdj` (32 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | Field | Record 0 |
 | --- | --- |
@@ -118,12 +118,12 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 96 entries in ARCC tables |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 96 entries in [ARCC](../../glossary.md#arcc) tables |
 | loaded or held by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md) | DTI in files: 12 hits in 7 of 24 sampled `.ala` |
 
 ## Algorithms
 
-The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
 
 ## Sample files
 

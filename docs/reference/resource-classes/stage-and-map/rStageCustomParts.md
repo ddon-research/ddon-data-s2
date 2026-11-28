@@ -4,7 +4,7 @@ status: reconstructed
 
 # rStageCustomParts
 
-The parts a customizable stage is built from: per part, the names of its model, scroll and effect collisions, light, navigation mesh, effect provider and occluder, its area number, type, size and offsets, and the zone resources it uses, plus a list of filters *([inferred](../../glossary.md#inferred) from the members of `rStageCustomParts::Info`, such as `mModel`, `mScrSbc[3]`, `mNaviMesh`, `mEpv`)*.
+The parts a customizable [stage](../../glossary.md#stage) is built from: per part, the names of its model, scroll and effect collisions, light, navigation mesh, effect provider and occluder, its area number, type, size and offsets, and the zone resources it uses, plus a list of filters *([inferred](../../glossary.md#inferred) from the members of `rStageCustomParts::Info`, such as `mModel`, `mScrSbc[3]`, `mNaviMesh`, `mEpv`)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ The parts a customizable stage is built from: per part, the names of its model, 
 | Extension | `.scp` |
 | Version | `DATA_VERSION` 17 (`u32` at 0x4, after the magic `scp\0`) |
 | [DTI](../../glossary.md#dti) id | `0x204334c9` |
-| Base chain | `rStageCustomParts : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rStageCustomParts : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rStageCustomParts.h` |
 
@@ -25,7 +25,7 @@ The parts a customizable stage is built from: per part, the names of its model, 
 | Files | 5 loose files; 5 archive entries |
 | [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 5 of 5 files |
-| Save | 5 of 5 round-trip through its own save |
+| Save | 5 of 5 [round-trip](../../glossary.md#round-trip) through its own save |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -41,7 +41,7 @@ The parts a customizable stage is built from: per part, the names of its model, 
 
 ## Sample values
 
-`nativePC/rom/stage/st0550/st0550/scr/pd/pd005/etc/pd005.scp` (1,307 bytes): 4 records in the extractor's `ArrayInfo` list. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+`nativePC/rom/stage/st0550/st0550/scr/pd/pd005/etc/pd005.scp` (1,307 bytes): 4 records in the extractor's `ArrayInfo` list. Decoded by [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON export: the [harness](../../glossary.md#harness)'s field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
 
 | Field | Record 0 | Record 1 | Record 2 | Record 3 |
 | --- | --- | --- | --- | --- |

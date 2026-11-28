@@ -4,7 +4,7 @@ status: reconstructed
 
 # rOccluderEx
 
-The game's list of occluder areas for a stage: an XFS object graph whose entries name the [rOccluder](rOccluder.md) files to use per area *([inferred](../../glossary.md#inferred) from the member `mAreaList` and the 46 `.occ` paths in its files)*.
+The game's list of occluder areas for a [stage](../../glossary.md#stage): an [XFS](../../glossary.md#xfs) object graph whose entries name the [rOccluder](rOccluder.md) files to use per area *([inferred](../../glossary.md#inferred) from the member `mAreaList` and the 46 `.occ` paths in its files)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ The game's list of occluder areas for a stage: an XFS object graph whose entries
 | Extension | `.oce` |
 | Version | `DATA_VERSION` 1, as the [XFS](../../formats/xfs.md) minor version (`u16` at 0x6); the PC files are XFS 15.1 |
 | [DTI](../../glossary.md#dti) id | `0x151b711a` |
-| Base chain | `rOccluderEx : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rOccluderEx : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rOccluderExt.h` |
 
@@ -25,7 +25,7 @@ The game's list of occluder areas for a stage: an XFS object graph whose entries
 | Files | 17 loose files; 17 archive entries |
 | [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 17 of 17 files, after translation |
-| Save | 17 of 17 round-trip through its own save |
+| Save | 17 of 17 [round-trip](../../glossary.md#round-trip) through its own save |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -119,7 +119,7 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| names | [rOccluder](rOccluder.md) | 46 paths in 17 of 17 files; inner resource (46 on the harness) |
+| names | [rOccluder](rOccluder.md) | 46 paths in 17 of 17 files; inner resource (46 on the [harness](../../glossary.md#harness)) |
 | held by | [rStageInfo](rStageInfo.md) | member `rStageInfo::mprOCC`; inner resource (17 on the harness) |
 | held by | [rArchive](../archive-and-container/rArchive.md) | entries of the `stage/*.arc` archives |
 

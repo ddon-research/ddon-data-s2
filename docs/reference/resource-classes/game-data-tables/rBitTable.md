@@ -13,7 +13,7 @@ Small per-enemy bit sets keyed by a command type (`collisionBit`, `scaleBit`, `m
 | Extension | `.btb` |
 | Version | `u32` at 0x0 = 2 (`getDataVersion()`, `cBitTable::DATA_VERSION`) |
 | [DTI](../../glossary.md#dti) id | `0x534cd42c` |
-| Base chain | `rBitTable : rTbl2<cBitTable> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rBitTable : rTbl2<cBitTable> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rBitTable.h` |
 
@@ -21,11 +21,11 @@ Small per-enemy bit sets keyed by a command type (`collisionBit`, `scaleBit`, `m
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in the format census |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1,237 loose files; 1,237 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1,237 of 1,237 files (all-roots run t649; golden t661 the same) |
-| Save | own 0; derived 1,237 of 1,237 round trips |
+| Save | own 0; derived 1,237 of 1,237 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -41,7 +41,7 @@ An empty table is 8 bytes (version and a zero count: `scaleBit.btb`). No `save` 
 
 ## Sample values
 
-`nativePC/rom/EM/EM010100/obj/em/em010100/params/collisionBit.btb` (68 bytes): 5 records of `cBitTable` (24 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/EM/EM010100/obj/em/em010100/params/collisionBit.btb` (68 bytes): 5 records of `cBitTable` (24 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mBitData` | `mCommandType` |
 | --- | --- |
@@ -51,7 +51,7 @@ An empty table is 8 bytes (version and a zero count: `scaleBit.btb`). No `save` 
 | 9 | 0 |
 | 8 | 2 |
 
-ddon-extractor's JSON agrees on all 10 values compared.
+[ddon-extractor](../../glossary.md#ddon-extractor)'s JSON agrees on all 10 values compared.
 
 ## Data model
 
@@ -122,13 +122,13 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1,237 entries in ARCC tables |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1,237 entries in [ARCC](../../glossary.md#arcc) tables |
 | loaded or held by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md) | DTI in files: 140 hits in 12 of 24 sampled `.ala` |
 | loaded or held by | [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | DTI in files: 852 hits in `lng_jpn.lrc` |
 
 ## Algorithms
 
-The rTbl2 family row: `u32` version, `u32` record count, then the records ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+The [rTbl2](../../glossary.md#rtbl2) family row: `u32` version, `u32` record count, then the records ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
 
 ## Sample files
 

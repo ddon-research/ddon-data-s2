@@ -4,7 +4,7 @@ status: reconstructed
 
 # rStageCustom
 
-Which set of parts a customizable stage uses, and the areas it has: a reference to one parts resource ([rStageCustomParts](rStageCustomParts.md) or [rStageCustomPartsEx](rStageCustomPartsEx.md)) and a list of areas with an area number, a filter and a group *([inferred](../../glossary.md#inferred) from the members `mprParts` and `rStageCustom::Area`)*.
+Which set of parts a customizable [stage](../../glossary.md#stage) uses, and the areas it has: a reference to one parts resource ([rStageCustomParts](rStageCustomParts.md) or [rStageCustomPartsEx](rStageCustomPartsEx.md)) and a list of areas with an area number, a filter and a group *([inferred](../../glossary.md#inferred) from the members `mprParts` and `rStageCustom::Area`)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ Which set of parts a customizable stage uses, and the areas it has: a reference 
 | Extension | `.sca` |
 | Version | `DATA_VERSION` 9 (`u32` at 0x4, after the magic `sca\0`) |
 | [DTI](../../glossary.md#dti) id | `0x59f75535` |
-| Base chain | `rStageCustom : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rStageCustom : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rStageCustom.h` |
 
@@ -25,7 +25,7 @@ Which set of parts a customizable stage uses, and the areas it has: a reference 
 | Files | 159 loose files; 159 archive entries |
 | [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 159 of 159 files |
-| Save | 159 of 159 round-trip through its own save |
+| Save | 159 of 159 [round-trip](../../glossary.md#round-trip) through its own save |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -37,11 +37,11 @@ Which set of parts a customizable stage uses, and the areas it has: a reference 
 3. A `u32` count, then that many `Area` records, each by `Area::load`: `mAreaNo` (`s8`), `mFilterNo` (`u8`), `mGroupNo` (`s32`).
 4. `setPartsResNumber` sets `mPartsDataNo`.
 
-`rStageCustom::save` (0x6f2c10, a harness-verified body) writes the magic, the version, the parts reference and the areas.
+`rStageCustom::save` (0x6f2c10, a [harness-verified](../../glossary.md#harness-verified) body) writes the magic, the version, the parts reference and the areas.
 
 ## Sample values
 
-`nativePC/rom/stage/st0500/st0500/scr/st0500/etc/st0500.sca` (96 bytes): 6 records in the extractor's `ArrayArea` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+`nativePC/rom/stage/st0500/st0500/scr/st0500/etc/st0500.sca` (96 bytes): 6 records in the extractor's `ArrayArea` list, the first 5 shown. Decoded by [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON export: the [harness](../../glossary.md#harness)'s field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
 
 | `AreaName` | `AreaNo` | `FilterNo` | `GroupNo` |
 | --- | --- | --- | --- |

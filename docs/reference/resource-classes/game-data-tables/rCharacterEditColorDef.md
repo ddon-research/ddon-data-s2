@@ -13,7 +13,7 @@ The colour palettes of the character editor: one file each for hair, make-up and
 | Extension | `.edt_color_def` |
 | Version | `u32` at 0x0 = 34 (`getDataVersion()`, `cCharacterEditColorDef::DATA_VERSION`) |
 | [DTI](../../glossary.md#dti) id | `0x19581ab6` |
-| Base chain | `rCharacterEditColorDef : rTbl2<cCharacterEditColorDef> : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rCharacterEditColorDef : rTbl2<cCharacterEditColorDef> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rCharacterEditColorDef.h` |
 
@@ -21,11 +21,11 @@ The colour palettes of the character editor: one file each for hair, make-up and
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in the format census |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 3 loose files; 3 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 3 of 3 files (all-roots run t649; golden t661 the same) |
-| Save | own 0; derived 3 of 3 round trips (written route) |
+| Save | own 0; derived 3 of 3 [round trips](../../glossary.md#round-trip) (written route) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -43,7 +43,7 @@ No `save` of its own; the reconstruction's derived save writes the same fields b
 
 ## Sample values
 
-`nativePC/rom/character_edit_common/obj/pl/pl000000/edit/palette/common/color_hair.edt_color_def` (5,858 bytes): 130 records of `cCharacterEditColorDef` (64 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/character_edit_common/obj/pl/pl000000/edit/palette/common/color_hair.edt_color_def` (5,858 bytes): 130 records of `cCharacterEditColorDef` (64 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mUse` | `mUIColor` † |
 | --- | --- |
@@ -53,7 +53,7 @@ No `save` of its own; the reconstruction's derived save writes the same fields b
 | true | {A: 255, B: 192, G: 229, R: 255} |
 | true | {A: 255, B: 189, G: 238, R: 255} |
 
-† ddon-extractor's value: the dump does not print this member's type. 1 member the dump does not print and the extractor does not name is left out. ddon-extractor's JSON agrees on all 130 values compared.
+† [ddon-extractor](../../glossary.md#ddon-extractor)'s value: the dump does not print this member's type. 1 member the dump does not print and the extractor does not name is left out. ddon-extractor's JSON agrees on all 130 values compared.
 
 ## Data model
 
@@ -124,12 +124,12 @@ No data members.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 3 entries in ARCC tables |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 3 entries in [ARCC](../../glossary.md#arcc) tables |
 | loaded or held by | [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | DTI in files: 3 hits in `lng_jpn.lrc` |
 
 ## Algorithms
 
-The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
 
 ## Sample files
 

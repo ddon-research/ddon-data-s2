@@ -1,0 +1,25 @@
+classDiagram
+    direction BT
+    class MtObject:::foundation
+    class cSystem:::framework
+    class sMain:::framework
+    class sDDOMain:::application
+    class sGUI:::framework
+    class sGUIExt:::application
+    class sNetwork:::framework
+    class sNetworkExt:::application
+    class sResource:::framework
+    class sResourceExt:::application
+    class sUnitManager:::application
+    class sPlayerManager:::application
+    cSystem --|> MtObject
+    sMain --|> cSystem
+    sDDOMain --|> sMain
+    sGUI --|> cSystem
+    sGUIExt --|> sGUI
+    sNetwork --|> cSystem
+    sNetworkExt --|> sNetwork
+    sResource --|> cSystem
+    sResourceExt --|> sResource
+    sUnitManager --|> cSystem
+    sPlayerManager --|> sUnitManager

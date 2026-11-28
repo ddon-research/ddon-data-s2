@@ -24,26 +24,27 @@ How the client plays sound: one sound system on the platform's audio library, ba
 The question the diagram answers: which resources does a sound pass through before it plays? An arrow points from a resource or object to what it feeds *(inferred from the class names and members; playback's bodies are not examined here)*.
 
 ```mermaid
-flowchart LR
-    req@{ shape: doc, label: "rSoundRequest<br>or a game SE table" }
-    bank@{ shape: doc, label: "rSoundBank<br>programs" }
-    src@{ shape: doc, label: "rSoundSource<br>or AT9 stream" }
-    voice@{ shape: rect, label: "sSound voice<br>volume, pan, 8 channels" }
-    fx@{ shape: procs, label: "effects<br>EQ, compressor, reverb" }
-    out@{ shape: stadium, label: "NGS2 output" }
-    class req,bank,src res
-    class voice,fx fw
-    class out ext
-    classDef res fill:#fef3c7,stroke:#b45309,color:#451a03
-    classDef fw fill:#dbeafe,stroke:#1d4ed8,color:#0c1a3d
-    classDef ext fill:#f1f5f9,stroke:#64748b,color:#0f172a,stroke-dasharray:5 3
-    req --> bank --> src --> voice --> fx --> out
+--8<-- "diagrams/architecture-sound-path.mmd"
 ```
 
-Legend: amber, resources loaded from files; blue, the sound system's objects in memory; grey with a dashed border, the platform's audio library.
+Legend: amber, resources loaded from files; blue, the sound system's objects in memory; grey, the platform's audio library.
 
 A voice's state in `sSound` is per channel and per listener: eight effect sends (`mEffectSendLevel[8]`), LFE and centre volumes, surround volumes and panner gains over eight channels, distances and speaker positions for four listeners, a Doppler scaler, filter frequency, gain and Q, and extra volume, pitch and pan. The frame steps sound at `MOVE_PROFILE_420_MOVE_SOUND`, after the camera and physics ([Main loop and threads](main-loop.md#the-order-of-a-frame)).
 
 ## Files
 
-The PC client's sound banks hold 12-byte programs and its requests 32-bit offsets; both are translated for the PS4 code ([PS4 and PC layouts](../resources/ps4-and-pc.md)). The PC archives also hold 90,483 entries of a type id that no class in the PS4 ELF has: the id is the name hash of `rSoundSourceMSADPCM`, the PC's sound format (resource census, 2026-11-28).
+The PC client's sound banks hold 12-byte programs and its requests 32-bit offsets; both are translated for the PS4 code ([PS4 and PC layouts](../resources/ps4-and-pc.md)). The PC archives also hold 90,483 entries of a type id that no class in the PS4 ELF has: the id is the name hash of `rSoundSourceMSADPCM`, the PC's sound format (resource census, 2026-11-28; [the id's hash](concepts.md#the-id-jamcrc-of-the-name)).
+
+### The codecs: MS-ADPCM on the PC, ATRAC9 on the PS4
+
+The two builds store their sound samples in different codecs, and the class that reads them differs with the codec:
+
+| | PC client (build 02030004) | PS4 client (build 02020005) |
+| --- | --- | --- |
+| Source classes | `rSoundSourceMSADPCM` (`.xsew`): no class, no `MtDTI` and no symbol of that name in the PS4 ELF | `rSoundSourceAT9`, `rSoundSourceSeAT9`, `rSoundSourceStreamAT9` (`getExt` symbols in the ELF) |
+| Container | RIFF WAVE: a `RIFF` header, `WAVE`, an `fmt ` chunk of 50 bytes | not examined here |
+| Codec | Microsoft ADPCM: `wFormatTag` 2 (`WAVE_FORMAT_ADPCM`), 4 bits per sample, 128 samples per block, the seven standard coefficient pairs (256, 0; 512, −256; 0, 0; 192, 64; 240, 0; 460, −208; 392, −232) | ATRAC9, Sony's codec, decoded through the platform's audio library *(inferred from the class names)* |
+| Standard | Microsoft's *Multimedia Standards Update* (1994), `ADPCMWAVEFORMAT` in `mmreg.h`; the RIFF WAVE `fmt ` chunk | Sony's SDK documentation; no public specification |
+| Evidence | the header of a sampled `.xsew` (`job01_cs13_wsh.xsew`: `fmt ` size 0x32, tag 2, one channel, block align 70); 90,483 `.xsew` files, the same number as the archive entries of type 0x724df879 | the AT9 classes' declarations and `getExt` symbols |
+
+A bank names its sources by type id: `rSoundBank` (`SBKR`, version 4) creates each element's source with `MtDTI::from(mDTIID)` (`rSoundBank::load`, 0xe45a70), so a PC bank carries the MSADPCM id where a PS4 bank would carry an AT9 one *(inferred: no PS4 data file is part of the evidence)*. The reconstruction's host keeps the PC entries under a host class of its own; the PS4 code has no reader for them.

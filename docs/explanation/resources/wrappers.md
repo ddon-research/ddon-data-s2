@@ -32,6 +32,29 @@ A class joins by calling the serializer from its `load` with its own root object
 
 A class outside the three families reads its file directly: a header with a magic and a version, then data the class understands. The framework's media types work this way (`rTexture`, `rModel`, `rMotionList`, `rCollision`, `rSoundBank`). Many of these files are memory images of the class's own structs, with offsets that become pointers after loading *(inferred from the 32-bit translation the host needs for them)*, which is why their PC files differ from the PS4's ([PS4 and PC layouts](ps4-and-pc.md)).
 
+### Textures: MT's container around DXGI blocks
+
+An `rTexture` file (`.tex`; `rRenderTargetTexture`, `.rtex`, reads the same header) is not a DDS file. It has MT's own 16-byte header of bit fields (`rTexture::HEADER`, DWARF `XFramework/rTexture.h`), and only its pixel blocks are the ones a DDS file holds:
+
+| Offset | Fields, low bits first |
+| --- | --- |
+| 0x0 | `magic`, `TEX\0` |
+| 0x4 | `version`:16, `attr`:8, `prebias`:4, `type`:4 |
+| 0x8 | `level_count`:6, `width`:13, `height`:13 |
+| 0xC | `array_count`:8, `format`:8, `depth`:13, `auto_resize`:1, `render_target`:1, `use_vtf`:1 |
+
+A cube map adds a 0x6c-byte `SHFACTOR` (nine RGB spherical-harmonics coefficients). Then come `level_count` × `array_count` subresource offsets, and the mip chains they point to.
+
+| | |
+| --- | --- |
+| Compared with DDS | no `DDS ` magic, no 124-byte `DDS_HEADER` with its `DDS_PIXELFORMAT` and FourCC (Microsoft's *Programming Guide for DDS*): the header above takes their place |
+| Block formats | `format` is an `nDraw::FORMAT_TYPE`, 55 values named after `DXGI_FORMAT` (`BC1_UNORM` 19, `BC1_UNORM_SRGB` 20, `BC3_UNORM_SRGB` 24, `BC7_UNORM` 48 among them), whose BC1, BC2, BC3, BC5 and BC7 blocks are those of Direct3D 11's *Texture Block Compression*, plus MT's own `BCX_*` variants: `BCX_GRAYSCALE` 25, the normal maps `BCX_NM1` and `BCX_NM2` 30 and 31, `BCX_NH` 37, `BCX_RGBNL` 41, `BCX_YCCA` 42 and 43, and `BCX_RGBI` and `BCX_RGBY`. Whether the `BCX_*` blocks can be written as a plain DDS file is not known. |
+| Version | `getDataVersion()` returns 0x2000 \| 157 with the sRGB flag and 0xa000 \| 157 without |
+| Evidence | `rTexture::load` (0x11e1ee0, `rTexture.cpp:78`); `nDraw::Texture::getGPUFormatType` (0x1163760), whose table from `FORMAT_TYPE` to the PS4's `sce::Gnm::DataFormat` is named `d3dfmt[55]` |
+| On the PC's disk | in 4,000 of the 81,927 `.tex` files: magic `TEX\0` and version 0x209d in all of them, no DDS magic; 3,922 two-dimensional and 78 cube maps; the formats `BC3_UNORM_SRGB` 1,168, `BC1_UNORM_SRGB` 1,167, `BCX_NM2` 958, `BCX_GRAYSCALE` 530, `BC1_UNORM` 112, `BCX_NH` 26, and 39 files in 4 other formats |
+
+The PC's subresource offsets are 32-bit and the PS4 reads pointer-sized ones, so the reconstruction's host widens the table ([PS4 and PC layouts](ps4-and-pc.md)). The PS4 build uploads the blocks through Gnm, with its own tiling (`computeSurfaceTileMode`, `initAs2dArray`).
+
 ## Where this connects
 
 - [Versions and extensions](../../reference/versions-and-extensions.md): how each family checks its version.

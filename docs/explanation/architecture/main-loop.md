@@ -13,20 +13,9 @@ The game's application is `sDDOMain : sMain` (`DD_ONLINE/prog/sDDOMain.h`). It a
 
 ## The order of a frame
 
-`sDDOMain::MOVE_PROFILE` names 68 profiling phases, numbered in steps of ten. `beginProfile(MOVE_PROFILE)` and `endProfile()` bracket each, so the enumeration reads as the frame's step list. The question the diagram answers: in what order does a frame step the systems? Each box is a group of consecutive phases, in enumeration order; an arrow is "then" *(inferred, see the admonition)*.
+`sDDOMain::MOVE_PROFILE` names 68 profiling phases, numbered in steps of ten. `beginProfile(MOVE_PROFILE)` and `endProfile()` bracket each, so the enumeration reads as the frame's step list. The question the diagram answers: in what order does a frame step the systems, and which systems keep work open across phases? The top row is the 68 phases in eight groups, left to right in enumeration order; each bar below runs from a system's begin phase to its end phase. Everything is dashed because the order is *inferred* (see the admonition).
 
-```mermaid
-flowchart TB
-    a@{ shape: rounded, label: "000-020: sMain, setup, networks, begin" }
-    b@{ shape: rect, label: "030-070: input devices, area, game, dialog, menu" }
-    c@{ shape: rect, label: "080-230: shader, AI, chat, quests, talk, work rate,<br>object collision and conditions, craft, zones, joint order, light" }
-    d@{ shape: rect, label: "240-340: units move, pawn AI, collision, lock-on, GUI;<br>sync lock-on and units; units and AI move-after" }
-    e@{ shape: rect, label: "350-450: effects, GPU particles, camera, physics,<br>area hits, zone, browser, sound, weather, items, grass" }
-    f@{ shape: rect, label: "460-530: scene, shadow, tool, primitives, coprocessor,<br>sync collision, context manager, render" }
-    g@{ shape: rect, label: "540-600: end render, GUI, GPU particles, fonts, primitives, physics, coprocessor" }
-    h@{ shape: rounded, label: "610-660: archive manager, environment map, capture,<br>exception check, unit pointers, memory check" }
-    a --> b --> c --> d --> e --> f --> g --> h
-```
+![A frame as a timeline: eight dashed groups of MOVE_PROFILE phases from 000-020 (sMain, setup, networks) to 610-660 (archive manager, memory check); below them six bars from begin to end phase: GUI 290 to 550, GPU particles 360 to 560, physics 380 to 590, primitives 490 to 580, coprocessor 500 to 600, and the render thread 530 to 540, all ending in the 540-600 group.](../../diagrams/architecture-frame-timeline.svg)
 
 What the order shows:
 

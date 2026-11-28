@@ -1,0 +1,26 @@
+flowchart LR
+    sti[rStageInfo<br>.sti]:::data
+    sched[rScheduler]:::data
+    model[rModel]:::data
+    mrl[rMaterial]:::data
+    tex[rTexture]:::data
+    coll[rCollision]:::data
+    navi[rNavigationMesh]:::data
+    epv[rEffectProvider]:::data
+    efl[rEffectList]:::data
+    wsi[rWeatherStageInfo]:::data
+    sky[rSky]:::data
+    snd[rSoundAreaInfo]:::data
+    sti -->|mprModel| sched
+    sched -.->|harness load| model
+    model -->|initMaterial, same path| mrl
+    mrl -->|DTI and path from the .mrl| tex
+    sti -->|mprScrSbc 3| coll
+    sti -->|mprNaviMesh| navi
+    sti -->|mprEpv| epv
+    epv -->|load| efl
+    efl -->|createTexture| tex
+    sti -->|mpWeatherStageInfo| wsi
+    wsi -->|load| sky
+    sky -->|load| tex
+    sti -->|mprSoundInfo| snd

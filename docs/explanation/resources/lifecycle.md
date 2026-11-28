@@ -20,24 +20,7 @@ A resource is found by id: `makeID` combines the type and the path, and `findTab
 `create` takes a mode, a set of `sResource::MODE` flags: `MODE_BLOCKING` or `MODE_ASYNC`, `MODE_USECACHE`, `MODE_BACKGROUND`, `MODE_CREATE`, `MODE_NOLOAD`, `MODE_STREAM`, `MODE_PRELOAD` and four quality flags. The question the diagram answers: what happens between a request and a usable resource? Arrows are calls in order; the steps through stubs are *inferred* from the names.
 
 ```mermaid
-sequenceDiagram
-    participant C as Caller
-    participant S as sResource
-    participant L as Loader thread
-    participant R as cResource subclass
-    C->>S: create(dti, path, mode)
-    S->>S: makeID, findTable
-    alt registered
-        S-->>C: existing resource, addRef
-    else new
-        S->>R: precreate: DTI newInstance, set path
-        S->>S: registTable
-        S->>L: queue on mpLoadList (async) or load now (blocking)
-        L->>S: getFullPath: root, path and getExt
-        L->>R: load(MtStream&)
-        L->>R: loadEnd()
-        S-->>C: resource (check isUsage, isFailed)
-    end
+--8<-- "diagrams/resources-create-and-load.mmd"
 ```
 
 What the reconstructed bodies show:
@@ -70,6 +53,10 @@ An archive is a resource whose `load` creates other resources. `rArchive::load` 
 - **In line.** Otherwise it opens a `DecompressStream` over each entry in turn and calls `sResource::create(stream, dti, path, quality)`.
 
 The entries are full resources, registered in the table under their own ids; the archive keeps pointers to them (`mpResource`, `getResource(i)`), and another archive can name them again by id. The census finds 319,556 entries in the PC client's 16,923 ARCC archives and 15,686 ids in its 1,995 ARCS files.
+
+The question the diagram answers: where do an archive's entries end up, and how does an ARCS file reach them? An arrow goes from a record to the table's resource it becomes or finds; the dashed route is the one whose last step runs through a stub.
+
+![sResource's table of resources found by id, holding the ARCC archive itself, the resources made from its entries 0 and 1, and every other loaded resource; the ARCC archive's entry records, each creating its resource in the table by type id and path, and its mpResource pointers; an ARCS file's u64 ids finding the same resources with create(u64 id); below, the two routes of rArchive::load: the decode threads (setupDecode, entryDecode, executeDecode, dashed) and in line (a DecompressStream per entry, then sResource::create).](../../diagrams/resources-inner-archives.svg)
 
 ## Saving
 

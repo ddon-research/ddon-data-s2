@@ -1,0 +1,108 @@
+<mxfile>
+  <diagram id="subsystems-core" name="Subsystems: core">
+    <mxGraphModel grid="1" gridSize="10" page="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <!-- frameworks.md "Who owns what", the first seven concerns: a column per concern, a band per tree; a game class sits over the framework class it extends. -->
+        <mxCell id="h-object" value="&lt;b&gt;Object model, types, properties&lt;/b&gt;" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=bottom;" vertex="1" parent="1">
+          <mxGeometry x="50" y="0" width="115" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="h-memory" value="&lt;b&gt;Memory&lt;/b&gt;" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=bottom;" vertex="1" parent="1">
+          <mxGeometry x="175" y="0" width="115" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="h-threads" value="&lt;b&gt;Threads and jobs&lt;/b&gt;" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=bottom;" vertex="1" parent="1">
+          <mxGeometry x="300" y="0" width="115" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="h-app" value="&lt;b&gt;Application and frame&lt;/b&gt;" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=bottom;" vertex="1" parent="1">
+          <mxGeometry x="425" y="0" width="115" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="h-world" value="&lt;b&gt;World objects&lt;/b&gt;" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=bottom;" vertex="1" parent="1">
+          <mxGeometry x="550" y="0" width="115" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="h-scenes" value="&lt;b&gt;Scenes&lt;/b&gt;" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=bottom;" vertex="1" parent="1">
+          <mxGeometry x="675" y="0" width="115" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="h-resources" value="&lt;b&gt;Resources&lt;/b&gt;" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=bottom;" vertex="1" parent="1">
+          <mxGeometry x="800" y="0" width="115" height="40" as="geometry"/>
+        </mxCell>
+        <!-- The game band. -->
+        <mxCell id="game" value="Game" style="swimlane;horizontal=0;startSize=40;shadow=1;html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="0" y="50" width="925" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="g-memory" value="DDOAllocator.cpp" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;fillColor=light-dark(#dcfce7, #052e16);strokeColor=light-dark(#15803d, #4ade80);fontColor=light-dark(#052e16, #dcfce7);" vertex="1" parent="game">
+          <mxGeometry x="175" y="10" width="115" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="g-threads" value="sDDOMain's asynchronous chain" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;fillColor=light-dark(#dcfce7, #052e16);strokeColor=light-dark(#15803d, #4ade80);fontColor=light-dark(#052e16, #dcfce7);" vertex="1" parent="game">
+          <mxGeometry x="300" y="10" width="115" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="g-app" value="sDDOMain" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;fillColor=light-dark(#dcfce7, #052e16);strokeColor=light-dark(#15803d, #4ade80);fontColor=light-dark(#052e16, #dcfce7);" vertex="1" parent="game">
+          <mxGeometry x="425" y="10" width="115" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="g-world" value="uCharacter, uHuman, uEnemy, sUnitExt, the unit managers" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;fillColor=light-dark(#dcfce7, #052e16);strokeColor=light-dark(#15803d, #4ade80);fontColor=light-dark(#052e16, #dcfce7);" vertex="1" parent="game">
+          <mxGeometry x="550" y="10" width="115" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="g-scenes" value="aInit, aTitle, aLobby, aStage, aGame" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;fillColor=light-dark(#dcfce7, #052e16);strokeColor=light-dark(#15803d, #4ade80);fontColor=light-dark(#052e16, #dcfce7);" vertex="1" parent="game">
+          <mxGeometry x="675" y="10" width="115" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="g-resources" value="sResourceExt, sArchiveManager, rTbl2; 269 resource units" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;fillColor=light-dark(#dcfce7, #052e16);strokeColor=light-dark(#15803d, #4ade80);fontColor=light-dark(#052e16, #dcfce7);" vertex="1" parent="game">
+          <mxGeometry x="800" y="10" width="115" height="90" as="geometry"/>
+        </mxCell>
+        <!-- The XFramework band. -->
+        <mxCell id="xf" value="XFramework" style="swimlane;horizontal=0;startSize=40;shadow=1;html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="0" y="170" width="925" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="x-memory" value="per-class allocators through getAllocator()" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;fillColor=light-dark(#dbeafe, #172554);strokeColor=light-dark(#1d4ed8, #60a5fa);fontColor=light-dark(#0c1a3d, #dbeafe);" vertex="1" parent="xf">
+          <mxGeometry x="175" y="10" width="115" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="x-threads" value="sMain's job threads" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;fillColor=light-dark(#dbeafe, #172554);strokeColor=light-dark(#1d4ed8, #60a5fa);fontColor=light-dark(#0c1a3d, #dbeafe);" vertex="1" parent="xf">
+          <mxGeometry x="300" y="10" width="115" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="x-app" value="sMain, sApp" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;fillColor=light-dark(#dbeafe, #172554);strokeColor=light-dark(#1d4ed8, #60a5fa);fontColor=light-dark(#0c1a3d, #dbeafe);" vertex="1" parent="xf">
+          <mxGeometry x="425" y="10" width="115" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="x-world" value="cUnit, uCoord, uModel, sUnit" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;fillColor=light-dark(#dbeafe, #172554);strokeColor=light-dark(#1d4ed8, #60a5fa);fontColor=light-dark(#0c1a3d, #dbeafe);" vertex="1" parent="xf">
+          <mxGeometry x="550" y="10" width="115" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="x-scenes" value="cArea, sArea" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;fillColor=light-dark(#dbeafe, #172554);strokeColor=light-dark(#1d4ed8, #60a5fa);fontColor=light-dark(#0c1a3d, #dbeafe);" vertex="1" parent="xf">
+          <mxGeometry x="675" y="10" width="115" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="x-resources" value="cResource, sResource, rArchive; 85 resource units" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;fillColor=light-dark(#dbeafe, #172554);strokeColor=light-dark(#1d4ed8, #60a5fa);fontColor=light-dark(#0c1a3d, #dbeafe);" vertex="1" parent="xf">
+          <mxGeometry x="800" y="10" width="115" height="90" as="geometry"/>
+        </mxCell>
+        <!-- The MT band. -->
+        <mxCell id="mt" value="MT" style="swimlane;horizontal=0;startSize=40;shadow=1;html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="0" y="290" width="925" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="m-object" value="MtObject, MtDTI, MtProperty" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;fillColor=light-dark(#ede9fe, #2e1065);strokeColor=light-dark(#6d28d9, #a78bfa);fontColor=light-dark(#1e1b4b, #ede9fe);" vertex="1" parent="mt">
+          <mxGeometry x="50" y="10" width="115" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="m-memory" value="MtAllocator, MtMemoryAllocator, MtScalableAllocator" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;fillColor=light-dark(#ede9fe, #2e1065);strokeColor=light-dark(#6d28d9, #a78bfa);fontColor=light-dark(#1e1b4b, #ede9fe);" vertex="1" parent="mt">
+          <mxGeometry x="175" y="10" width="115" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="m-threads" value="MtThread, MtCriticalSection, MtSemaphore" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;fillColor=light-dark(#ede9fe, #2e1065);strokeColor=light-dark(#6d28d9, #a78bfa);fontColor=light-dark(#1e1b4b, #ede9fe);" vertex="1" parent="mt">
+          <mxGeometry x="300" y="10" width="115" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="m-resources" value="MtStream, MtSerializer, MtDataReader" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;fillColor=light-dark(#ede9fe, #2e1065);strokeColor=light-dark(#6d28d9, #a78bfa);fontColor=light-dark(#1e1b4b, #ede9fe);" vertex="1" parent="mt">
+          <mxGeometry x="800" y="10" width="115" height="90" as="geometry"/>
+        </mxCell>
+        <!-- The legend. -->
+        <mxCell id="legend" value="Legend" style="swimlane;whiteSpace=wrap;html=1;startSize=30;" vertex="1" parent="1">
+          <mxGeometry x="0" y="420" width="925" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-application" value="the game's classes (DD_ONLINE/prog)" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;fillColor=light-dark(#dcfce7, #052e16);strokeColor=light-dark(#15803d, #4ade80);fontColor=light-dark(#052e16, #dcfce7);" vertex="1" parent="legend">
+          <mxGeometry x="10" y="38" width="160" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-framework" value="XFramework's classes (capdev200/XFramework)" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;fillColor=light-dark(#dbeafe, #172554);strokeColor=light-dark(#1d4ed8, #60a5fa);fontColor=light-dark(#0c1a3d, #dbeafe);" vertex="1" parent="legend">
+          <mxGeometry x="180" y="38" width="160" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-foundation" value="MT's classes (capdev200/MT)" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;fillColor=light-dark(#ede9fe, #2e1065);strokeColor=light-dark(#6d28d9, #a78bfa);fontColor=light-dark(#1e1b4b, #ede9fe);" vertex="1" parent="legend">
+          <mxGeometry x="350" y="38" width="160" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-empty" value="An empty place: the tree names no class of its own for that concern. A game class sits over the framework class it extends or uses." style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="legend">
+          <mxGeometry x="525" y="34" width="390" height="40" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

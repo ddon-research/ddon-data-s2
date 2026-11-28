@@ -1,0 +1,112 @@
+<mxfile>
+  <diagram id="inner-archives" name="Inner resources: archives">
+    <mxGraphModel grid="1" gridSize="10" page="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <!-- lifecycle.md "Inner resources: archives": sResource's table, an ARCC archive whose entries become resources under their own ids, an ARCS file naming ids again, and the two routes of rArchive::load. -->
+        <mxCell id="sres" value="sResource" style="swimlane;startSize=30;shadow=1;html=1;whiteSpace=wrap;fillColor=light-dark(#dbeafe, #172554);strokeColor=light-dark(#1d4ed8, #60a5fa);fontColor=light-dark(#0c1a3d, #dbeafe);swimlaneFillColor=default;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="270" height="340" as="geometry"/>
+        </mxCell>
+        <mxCell id="t-table" value="mpTable[16384]: cResource*, found by id (makeID of type and path)" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=10;" vertex="1" parent="sres">
+          <mxGeometry x="15" y="32" width="240" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="s-arc" value="the ARCC archive itself" style="whiteSpace=wrap;html=1;fontSize=10;align=left;spacingLeft=6;fillColor=light-dark(#dbeafe, #172554);strokeColor=light-dark(#1d4ed8, #60a5fa);fontColor=light-dark(#0c1a3d, #dbeafe);" vertex="1" parent="sres">
+          <mxGeometry x="15" y="70" width="240" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="s-e0" value="entry 0's resource, e.g. an rTexture" style="whiteSpace=wrap;html=1;fontSize=10;align=left;spacingLeft=6;fillColor=light-dark(#dbeafe, #172554);strokeColor=light-dark(#1d4ed8, #60a5fa);fontColor=light-dark(#0c1a3d, #dbeafe);" vertex="1" parent="sres">
+          <mxGeometry x="15" y="106" width="240" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="s-e1" value="entry 1's resource, e.g. an rModel" style="whiteSpace=wrap;html=1;fontSize=10;align=left;spacingLeft=6;fillColor=light-dark(#dbeafe, #172554);strokeColor=light-dark(#1d4ed8, #60a5fa);fontColor=light-dark(#0c1a3d, #dbeafe);" vertex="1" parent="sres">
+          <mxGeometry x="15" y="142" width="240" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="s-more" value="… every other loaded resource" style="whiteSpace=wrap;html=1;fontSize=10;align=left;spacingLeft=6;fillColor=light-dark(#dbeafe, #172554);strokeColor=light-dark(#1d4ed8, #60a5fa);fontColor=light-dark(#0c1a3d, #dbeafe);" vertex="1" parent="sres">
+          <mxGeometry x="15" y="178" width="240" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="s-decode" value="mDecodeThread[4] and a ring of RESOURCEWORK records" style="whiteSpace=wrap;html=1;fontSize=10;align=left;spacingLeft=6;fillColor=light-dark(#dbeafe, #172554);strokeColor=light-dark(#1d4ed8, #60a5fa);fontColor=light-dark(#0c1a3d, #dbeafe);" vertex="1" parent="sres">
+          <mxGeometry x="15" y="280" width="240" height="44" as="geometry"/>
+        </mxCell>
+        <!-- The ARCC archive. -->
+        <mxCell id="arcc" value="rArchive loaded from an ARCC file" style="swimlane;startSize=30;shadow=1;html=1;whiteSpace=wrap;fillColor=light-dark(#dbeafe, #172554);strokeColor=light-dark(#1d4ed8, #60a5fa);fontColor=light-dark(#0c1a3d, #dbeafe);swimlaneFillColor=default;" vertex="1" parent="1">
+          <mxGeometry x="380" y="0" width="500" height="180" as="geometry"/>
+        </mxCell>
+        <mxCell id="a-e0" value="entry 0: path, type id, sizes, offset" style="whiteSpace=wrap;html=1;fontSize=10;align=left;spacingLeft=6;fillColor=light-dark(#fef3c7, #451a03);strokeColor=light-dark(#b45309, #fbbf24);fontColor=light-dark(#451a03, #fef3c7);" vertex="1" parent="arcc">
+          <mxGeometry x="15" y="40" width="300" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="a-e1" value="entry 1: path, type id, sizes, offset" style="whiteSpace=wrap;html=1;fontSize=10;align=left;spacingLeft=6;fillColor=light-dark(#fef3c7, #451a03);strokeColor=light-dark(#b45309, #fbbf24);fontColor=light-dark(#451a03, #fef3c7);" vertex="1" parent="arcc">
+          <mxGeometry x="15" y="80" width="300" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="a-ptrs" value="mpResource: a pointer to each entry's resource (getResource(i))" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=10;" vertex="1" parent="arcc">
+          <mxGeometry x="15" y="122" width="470" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="a-filter" value="each entry passes the path filter (invokePathFilter) and gets the archive's quality plus its own" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=10;" vertex="1" parent="arcc">
+          <mxGeometry x="325" y="40" width="165" height="72" as="geometry"/>
+        </mxCell>
+        <!-- The ARCS file. -->
+        <mxCell id="arcs" value="rArchive loaded from an ARCS file" style="swimlane;startSize=30;shadow=1;html=1;whiteSpace=wrap;fillColor=light-dark(#dbeafe, #172554);strokeColor=light-dark(#1d4ed8, #60a5fa);fontColor=light-dark(#0c1a3d, #dbeafe);swimlaneFillColor=default;" vertex="1" parent="1">
+          <mxGeometry x="380" y="210" width="500" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="i-0" value="u64 id 0" style="whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#fef3c7, #451a03);strokeColor=light-dark(#b45309, #fbbf24);fontColor=light-dark(#451a03, #fef3c7);" vertex="1" parent="arcs">
+          <mxGeometry x="15" y="40" width="120" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="i-1" value="u64 id 1" style="whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#fef3c7, #451a03);strokeColor=light-dark(#b45309, #fbbf24);fontColor=light-dark(#451a03, #fef3c7);" vertex="1" parent="arcs">
+          <mxGeometry x="15" y="80" width="120" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="i-note" value="no data of its own: each id names a resource already in the table, which the archive then holds a pointer to; one the path filter refuses is released" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=10;" vertex="1" parent="arcs">
+          <mxGeometry x="150" y="40" width="340" height="72" as="geometry"/>
+        </mxCell>
+        <!-- The links into the table. -->
+        <mxCell id="l-self" value="registered like any resource" style="endArrow=block;endFill=1;html=1;fontSize=10;labelBackgroundColor=default;exitX=1;exitY=0.5;entryX=0;entryY=0.1;" edge="1" parent="1" source="s-arc" target="arcc">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="l-e0" value="created by type id, path" style="endArrow=block;endFill=1;html=1;fontSize=10;labelBackgroundColor=default;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="a-e0" target="s-e0">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="l-e1" value="" style="endArrow=block;endFill=1;html=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="a-e1" target="s-e1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="l-i0" value="create(u64 id)" style="endArrow=block;endFill=1;html=1;fontSize=10;labelBackgroundColor=default;exitX=0;exitY=0.5;entryX=1;entryY=0.75;" edge="1" parent="1" source="i-0" target="s-e0">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="l-i1" value="" style="endArrow=block;endFill=1;html=1;exitX=0;exitY=0.5;entryX=1;entryY=0.75;" edge="1" parent="1" source="i-1" target="s-e1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <!-- The two routes. -->
+        <mxCell id="t-routes" value="&lt;b&gt;rArchive::load creates the entries by one of two routes&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="0" y="360" width="500" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="r-decode" value="&lt;b&gt;Decode threads&lt;/b&gt;, when the stream reads asynchronously and the archive is no background load: setupDecode; entryDecode per entry, which precreates the resource and fills a RESOURCEWORK (offset, packed and unpacked size); executeDecode hands the work to the decode threads" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fontSize=10;align=left;spacingLeft=8;spacingRight=8;dashed=1;fillColor=light-dark(#dbeafe, #172554);strokeColor=light-dark(#1d4ed8, #60a5fa);fontColor=light-dark(#0c1a3d, #dbeafe);" vertex="1" parent="1">
+          <mxGeometry x="0" y="385" width="430" height="84" as="geometry"/>
+        </mxCell>
+        <mxCell id="r-inline" value="&lt;b&gt;In line&lt;/b&gt;, otherwise: a DecompressStream over each entry in turn, then sResource::create(stream, dti, path, quality)" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fontSize=10;align=left;spacingLeft=8;spacingRight=8;fillColor=light-dark(#dbeafe, #172554);strokeColor=light-dark(#1d4ed8, #60a5fa);fontColor=light-dark(#0c1a3d, #dbeafe);" vertex="1" parent="1">
+          <mxGeometry x="450" y="385" width="430" height="84" as="geometry"/>
+        </mxCell>
+        <mxCell id="l-decode" value="" style="endArrow=block;endFill=1;html=1;dashed=1;exitX=0.3;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="r-decode" target="s-decode">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <!-- The legend. -->
+        <mxCell id="legend" value="Legend" style="swimlane;whiteSpace=wrap;html=1;startSize=30;" vertex="1" parent="1">
+          <mxGeometry x="0" y="485" width="880" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-framework" value="objects in memory" style="whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#dbeafe, #172554);strokeColor=light-dark(#1d4ed8, #60a5fa);fontColor=light-dark(#0c1a3d, #dbeafe);" vertex="1" parent="legend">
+          <mxGeometry x="10" y="38" width="130" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-data" value="records read from the file" style="whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#fef3c7, #451a03);strokeColor=light-dark(#b45309, #fbbf24);fontColor=light-dark(#451a03, #fef3c7);" vertex="1" parent="legend">
+          <mxGeometry x="150" y="38" width="160" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-inferred" value="inferred: the decode threads' body is a stub" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;fontSize=10;dashed=1;fillColor=light-dark(#dbeafe, #172554);strokeColor=light-dark(#1d4ed8, #60a5fa);fontColor=light-dark(#0c1a3d, #dbeafe);" vertex="1" parent="legend">
+          <mxGeometry x="320" y="38" width="240" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-arrow-line" value="" style="endArrow=block;endFill=1;html=1;" edge="1" parent="legend">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="575" y="54" as="sourcePoint"/>
+            <mxPoint x="615" y="54" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend-arrow" value="becomes or finds the table's resource" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;" vertex="1" parent="legend">
+          <mxGeometry x="620" y="42" width="250" height="24" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

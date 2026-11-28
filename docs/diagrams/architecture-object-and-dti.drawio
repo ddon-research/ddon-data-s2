@@ -1,0 +1,144 @@
+<mxfile>
+  <diagram id="object-and-dti" name="MtObject and MtDTI">
+    <mxGraphModel grid="1" gridSize="10" page="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <!-- concepts.md: MtObject's fixed vtable slots, an MtDTI record to offset (MT/MtDTI.h), its packed word as bits, and the type tree its pointers form. -->
+        <mxCell id="t-vt" value="&lt;b&gt;MtObject's vtable&lt;/b&gt;, the same in every subclass" style="text;html=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="290" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="vt-0" value="slots 0, 1: ~MtObject(), the complete and the deleting destructor" style="whiteSpace=wrap;html=1;fontSize=10;align=left;spacingLeft=6;fillColor=light-dark(#ede9fe, #2e1065);strokeColor=light-dark(#6d28d9, #a78bfa);fontColor=light-dark(#1e1b4b, #ede9fe);" vertex="1" parent="1">
+          <mxGeometry x="0" y="25" width="250" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="vt-2" value="slot 2: createUI(MtProperty&amp;amp;)" style="whiteSpace=wrap;html=1;fontSize=10;align=left;spacingLeft=6;fillColor=light-dark(#ede9fe, #2e1065);strokeColor=light-dark(#6d28d9, #a78bfa);fontColor=light-dark(#1e1b4b, #ede9fe);" vertex="1" parent="1">
+          <mxGeometry x="0" y="59" width="250" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="vt-3" value="slot 3: isEnableInstance()" style="whiteSpace=wrap;html=1;fontSize=10;align=left;spacingLeft=6;fillColor=light-dark(#ede9fe, #2e1065);strokeColor=light-dark(#6d28d9, #a78bfa);fontColor=light-dark(#1e1b4b, #ede9fe);" vertex="1" parent="1">
+          <mxGeometry x="0" y="87" width="250" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="vt-4" value="slot 4: createProperty(MtPropertyList&amp;amp;)" style="whiteSpace=wrap;html=1;fontSize=10;align=left;spacingLeft=6;fillColor=light-dark(#ede9fe, #2e1065);strokeColor=light-dark(#6d28d9, #a78bfa);fontColor=light-dark(#1e1b4b, #ede9fe);" vertex="1" parent="1">
+          <mxGeometry x="0" y="115" width="250" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="vt-5" value="slot 5: getDTI(), the class's static DTI" style="whiteSpace=wrap;html=1;fontSize=10;align=left;spacingLeft=6;fillColor=light-dark(#ede9fe, #2e1065);strokeColor=light-dark(#6d28d9, #a78bfa);fontColor=light-dark(#1e1b4b, #ede9fe);" vertex="1" parent="1">
+          <mxGeometry x="0" y="143" width="250" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="vt-6" value="slot 6 on: a subclass's own virtuals" style="whiteSpace=wrap;html=1;fontSize=10;align=left;spacingLeft=6;fillColor=light-dark(#dbeafe, #172554);strokeColor=light-dark(#1d4ed8, #60a5fa);fontColor=light-dark(#0c1a3d, #dbeafe);" vertex="1" parent="1">
+          <mxGeometry x="0" y="171" width="250" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="vt-ex" value="for example cUnit::move() at slot 9, cResource::load(MtStream&amp;amp;) at slot 11" style="whiteSpace=wrap;html=1;fontSize=10;align=left;spacingLeft=6;fillColor=light-dark(#dbeafe, #172554);strokeColor=light-dark(#1d4ed8, #60a5fa);fontColor=light-dark(#0c1a3d, #dbeafe);" vertex="1" parent="1">
+          <mxGeometry x="0" y="199" width="250" height="34" as="geometry"/>
+        </mxCell>
+        <!-- The record. -->
+        <mxCell id="t-dti" value="&lt;b&gt;An MtDTI record&lt;/b&gt;, 0x38 bytes" style="text;html=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="330" y="0" width="290" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="d-00" value="0x00  its vtable pointer" style="whiteSpace=wrap;html=1;fontSize=10;align=left;spacingLeft=6;fillColor=light-dark(#ede9fe, #2e1065);strokeColor=light-dark(#6d28d9, #a78bfa);fontColor=light-dark(#1e1b4b, #ede9fe);" vertex="1" parent="1">
+          <mxGeometry x="330" y="25" width="290" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="d-08" value="0x08  mName: the class's name" style="whiteSpace=wrap;html=1;fontSize=10;align=left;spacingLeft=6;fillColor=light-dark(#ede9fe, #2e1065);strokeColor=light-dark(#6d28d9, #a78bfa);fontColor=light-dark(#1e1b4b, #ede9fe);" vertex="1" parent="1">
+          <mxGeometry x="330" y="51" width="290" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="d-10" value="0x10  mpNext: the next sibling type" style="whiteSpace=wrap;html=1;fontSize=10;align=left;spacingLeft=6;fillColor=light-dark(#ede9fe, #2e1065);strokeColor=light-dark(#6d28d9, #a78bfa);fontColor=light-dark(#1e1b4b, #ede9fe);" vertex="1" parent="1">
+          <mxGeometry x="330" y="77" width="290" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="d-18" value="0x18  mpChild: a child type" style="whiteSpace=wrap;html=1;fontSize=10;align=left;spacingLeft=6;fillColor=light-dark(#ede9fe, #2e1065);strokeColor=light-dark(#6d28d9, #a78bfa);fontColor=light-dark(#1e1b4b, #ede9fe);" vertex="1" parent="1">
+          <mxGeometry x="330" y="103" width="290" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="d-20" value="0x20  mpParent: the base class's type" style="whiteSpace=wrap;html=1;fontSize=10;align=left;spacingLeft=6;fillColor=light-dark(#ede9fe, #2e1065);strokeColor=light-dark(#6d28d9, #a78bfa);fontColor=light-dark(#1e1b4b, #ede9fe);" vertex="1" parent="1">
+          <mxGeometry x="330" y="129" width="290" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="d-28" value="0x28  mpLink: the next type in its hash bucket (inferred from mpHashTable[256])" style="whiteSpace=wrap;html=1;fontSize=10;align=left;spacingLeft=6;dashed=1;fillColor=light-dark(#ede9fe, #2e1065);strokeColor=light-dark(#6d28d9, #a78bfa);fontColor=light-dark(#1e1b4b, #ede9fe);" vertex="1" parent="1">
+          <mxGeometry x="330" y="155" width="290" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="d-30" value="0x30  one u32: mSize, mAllocatorIndex, mAttr (below)" style="whiteSpace=wrap;html=1;fontSize=10;align=left;spacingLeft=6;fillColor=light-dark(#ede9fe, #2e1065);strokeColor=light-dark(#6d28d9, #a78bfa);fontColor=light-dark(#1e1b4b, #ede9fe);" vertex="1" parent="1">
+          <mxGeometry x="330" y="189" width="290" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="d-34" value="0x34  mID: the JAMCRC of the name, 31 bits" style="whiteSpace=wrap;html=1;fontSize=10;align=left;spacingLeft=6;fillColor=light-dark(#ede9fe, #2e1065);strokeColor=light-dark(#6d28d9, #a78bfa);fontColor=light-dark(#1e1b4b, #ede9fe);" vertex="1" parent="1">
+          <mxGeometry x="330" y="215" width="290" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-getdti" value="returns" style="endArrow=block;endFill=1;html=1;fontSize=10;labelBackgroundColor=default;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="vt-5" target="d-00">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <!-- The packed word, 12 px a bit, bit 0 at the left. -->
+        <mxCell id="t-bits" value="&lt;b&gt;The word at 0x30&lt;/b&gt;, bit 0 at the left" style="text;html=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="330" y="260" width="290" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="b-size" value="mSize, bits 0-22: the size in 4-byte units (getSize shifts it left by 2)" style="whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#ede9fe, #2e1065);strokeColor=light-dark(#6d28d9, #a78bfa);fontColor=light-dark(#1e1b4b, #ede9fe);" vertex="1" parent="1">
+          <mxGeometry x="330" y="285" width="276" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="b-alloc" value="mAllocator-&lt;br&gt;Index, 23-28" style="whiteSpace=wrap;html=1;fontSize=9;fillColor=light-dark(#ede9fe, #2e1065);strokeColor=light-dark(#6d28d9, #a78bfa);fontColor=light-dark(#1e1b4b, #ede9fe);" vertex="1" parent="1">
+          <mxGeometry x="606" y="285" width="72" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="b-attr" value="mAttr&lt;br&gt;29-31" style="whiteSpace=wrap;html=1;fontSize=8;fillColor=light-dark(#ede9fe, #2e1065);strokeColor=light-dark(#6d28d9, #a78bfa);fontColor=light-dark(#1e1b4b, #ede9fe);" vertex="1" parent="1">
+          <mxGeometry x="678" y="285" width="40" height="40" as="geometry"/>
+        </mxCell>
+        <!-- The tree. -->
+        <mxCell id="t-tree" value="&lt;b&gt;The type tree&lt;/b&gt;: the same pointers across records" style="text;html=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="0" y="350" width="400" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-obj" value="MtObject::DTI" style="whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#ede9fe, #2e1065);strokeColor=light-dark(#6d28d9, #a78bfa);fontColor=light-dark(#1e1b4b, #ede9fe);" vertex="1" parent="1">
+          <mxGeometry x="270" y="385" width="160" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-res" value="cResource::DTI" style="whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#dbeafe, #172554);strokeColor=light-dark(#1d4ed8, #60a5fa);fontColor=light-dark(#0c1a3d, #dbeafe);" vertex="1" parent="1">
+          <mxGeometry x="40" y="515" width="160" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-unit" value="cUnit::DTI" style="whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#dbeafe, #172554);strokeColor=light-dark(#1d4ed8, #60a5fa);fontColor=light-dark(#0c1a3d, #dbeafe);" vertex="1" parent="1">
+          <mxGeometry x="300" y="515" width="160" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="n-more" value="MtObject's other direct subclasses" style="whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#dbeafe, #172554);strokeColor=light-dark(#1d4ed8, #60a5fa);fontColor=light-dark(#0c1a3d, #dbeafe);" vertex="1" parent="1">
+          <mxGeometry x="560" y="515" width="160" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-child" value="mpChild" style="endArrow=block;endFill=1;html=1;fontSize=10;labelBackgroundColor=default;exitX=0;exitY=0.5;entryX=0.5;entryY=0;" edge="1" parent="1" source="n-obj" target="n-res">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="120" y="405"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-next1" value="mpNext" style="endArrow=block;endFill=1;html=1;fontSize=10;labelBackgroundColor=default;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="n-res" target="n-unit">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-next2" value="mpNext" style="endArrow=block;endFill=1;html=1;fontSize=10;labelBackgroundColor=default;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="n-unit" target="n-more">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-par1" value="mpParent" style="endArrow=block;endFill=1;html=1;fontSize=10;labelBackgroundColor=default;exitX=0.8;exitY=0;entryX=0.2;entryY=1;" edge="1" parent="1" source="n-res" target="n-obj">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-par2" value="mpParent" style="endArrow=block;endFill=1;html=1;fontSize=10;labelBackgroundColor=default;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="n-unit" target="n-obj">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="10" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-par3" value="mpParent" style="endArrow=block;endFill=1;html=1;fontSize=10;labelBackgroundColor=default;exitX=0.2;exitY=0;entryX=0.8;entryY=1;" edge="1" parent="1" source="n-more" target="n-obj">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="t-order" value="The order of the children is not drawn from the records: the three are examples of MtObject's direct subclasses." style="text;html=1;align=left;verticalAlign=middle;fontSize=10;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="40" y="565" width="680" height="24" as="geometry"/>
+        </mxCell>
+        <!-- The legend. -->
+        <mxCell id="legend" value="Legend" style="swimlane;whiteSpace=wrap;html=1;startSize=30;" vertex="1" parent="1">
+          <mxGeometry x="0" y="610" width="760" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-foundation" value="MT: MtObject and MtDTI" style="whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#ede9fe, #2e1065);strokeColor=light-dark(#6d28d9, #a78bfa);fontColor=light-dark(#1e1b4b, #ede9fe);" vertex="1" parent="legend">
+          <mxGeometry x="10" y="38" width="140" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-framework" value="XFramework classes on that base" style="whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#dbeafe, #172554);strokeColor=light-dark(#1d4ed8, #60a5fa);fontColor=light-dark(#0c1a3d, #dbeafe);" vertex="1" parent="legend">
+          <mxGeometry x="160" y="38" width="160" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-inferred" value="inferred: no body shows its use" style="whiteSpace=wrap;html=1;fontSize=10;dashed=1;fillColor=light-dark(#ede9fe, #2e1065);strokeColor=light-dark(#6d28d9, #a78bfa);fontColor=light-dark(#1e1b4b, #ede9fe);" vertex="1" parent="legend">
+          <mxGeometry x="330" y="38" width="170" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-arrow-line" value="" style="endArrow=block;endFill=1;html=1;" edge="1" parent="legend">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="515" y="54" as="sourcePoint"/>
+            <mxPoint x="555" y="54" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend-arrow" value="a pointer member, or what a call returns" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;" vertex="1" parent="legend">
+          <mxGeometry x="560" y="42" width="195" height="24" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

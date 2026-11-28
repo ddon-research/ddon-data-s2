@@ -1,0 +1,68 @@
+# The client docs: check, build and publish to GitHub Pages.
+# Written from Zensical's "Publish your site" and GitHub's "Using custom workflows with GitHub
+# Pages" (the local copies). Every action is pinned to a commit; the comment names its release.
+name: docs
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/**"
+      - "zensical.toml"
+      - "includes/**"
+      - "tools/docs/**"
+      - ".github/workflows/docs.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # git-revision-date-localized reads each page's history.
+          fetch-depth: 0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "26"
+          cache: npm
+          cache-dependency-path: tools/docs/package-lock.json
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
+        with:
+          python-version: "3.15"
+          enable-cache: true
+          cache-dependency-glob: tools/docs/uv.lock
+      # mmdc renders through puppeteer's Chrome, whose sandbox needs unprivileged user
+      # namespaces, which Ubuntu 24.04's AppArmor restricts by default.
+      - name: Allow Chrome's sandbox
+        run: echo 0 | sudo tee /proc/sys/kernel/apparmor_restrict_unprivileged_userns
+      - name: Install the locked Mermaid tools
+        run: npm ci --prefix tools/docs --no-audit --no-fund
+      # The check runs first and ends with the strict build into tools/docs/site, from the
+      # locked uv environment (tools/docs/uv.lock).
+      - name: Check and build the docs
+        run: bash tools/docs/check.sh
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: tools/docs/site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@cd2ce8fcbc39b97be8ca5fce6e763baed58fa128 # v5

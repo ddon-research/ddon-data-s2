@@ -13,6 +13,8 @@ The layout `rTbl2<T>::load` reads (`DD_ONLINE/prog/rTbl2.h`, `rTbl2.cpp`): the b
 | 0x4 | `u32` | record count | the default `loadCore`, which then allocates the records |
 | 0x8 | records | `count` records of the class's type `T` | `loadData(r, &mpData[i])`, once per record |
 
+The format follows no outside standard and has no compression or cipher of its own: it is the version check, a count and the records, each field written as the class's `loadData` reads it. A table that travels in an archive is compressed and encrypted as an archive entry ([Archive](archive.md#the-algorithms)).
+
 Values are read through `MtDataReader` (a 4,096-byte buffer over the stream); `rTbl2Base::readDataValue` reads a `u32` with `nDDOIO::readData`.
 
 ## In memory

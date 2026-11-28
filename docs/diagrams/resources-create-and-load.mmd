@@ -1,0 +1,18 @@
+sequenceDiagram
+    participant C as Caller
+    participant S as sResource
+    participant L as Loader thread
+    participant R as cResource subclass
+    C->>S: create(dti, path, mode)
+    S->>S: makeID, findTable
+    alt registered
+        S-->>C: existing resource, addRef
+    else new
+        S->>R: precreate: DTI newInstance, set path
+        S->>S: registTable
+        S->>L: queue on mpLoadList (async) or load now (blocking)
+        L->>S: getFullPath: root, path and getExt
+        L->>R: load(MtStream&)
+        L->>R: loadEnd()
+        S-->>C: resource (check isUsage, isFailed)
+    end

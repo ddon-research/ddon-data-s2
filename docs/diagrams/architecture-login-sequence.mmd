@@ -1,0 +1,20 @@
+sequenceDiagram
+    box The client
+        participant C as Client
+    end
+    box Servers, outside the client
+        participant L as Login server
+        participant G as Game server
+    end
+    C->>L: C2L_CLIENT_CHALLENGE_REQ
+    L-->>C: L2C_CLIENT_CHALLENGE_RES
+    C->>L: C2L_LOGIN_REQ
+    L-->>C: L2C_LOGIN_RES
+    C->>L: C2L_GET_CHARACTER_LIST_REQ
+    L-->>C: L2C_GET_CHARACTER_LIST_RES
+    C->>L: C2L_DECIDE_CHARACTER_ID_REQ
+    L-->>C: L2C_DECIDE_CHARACTER_ID_RES
+    C->>L: C2L_GET_GAME_SESSION_KEY_REQ
+    L-->>C: L2C_GET_GAME_SESSION_KEY_RES
+    C->>G: C2S_LOGIN_REQ
+    G-->>C: S2C_LOGIN_RES

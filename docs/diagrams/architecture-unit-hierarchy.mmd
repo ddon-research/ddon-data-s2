@@ -1,0 +1,25 @@
+classDiagram
+    direction BT
+    class cUnit:::framework
+    class uCoord:::framework
+    class uBaseModel:::framework
+    class uModel:::framework
+    class uDDOModel:::application
+    class uCharacter:::application
+    class uHuman:::application
+    class uPlayer:::application
+    class uNpc:::application
+    class uEnemy:::application
+    class uShlBase:::application
+    class uOmModel:::application
+    uCoord --|> cUnit
+    uBaseModel --|> uCoord
+    uModel --|> uBaseModel
+    uDDOModel --|> uModel
+    uCharacter --|> uDDOModel
+    uHuman --|> uCharacter
+    uPlayer --|> uHuman
+    uNpc --|> uHuman
+    uEnemy --|> uCharacter
+    uShlBase --|> uDDOModel
+    uOmModel --|> uDDOModel

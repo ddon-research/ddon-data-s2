@@ -1,6 +1,9 @@
 [project]
 site_name = "DDON client (season 2)"
 site_description = "The architecture of the Dragon's Dogma Online PS4 client, build 02020005, and its resource machinery, as reconstructed from the ELF's DWARF."
+# The GitHub Pages address (.github/workflows/docs.yml publishes there); meta-descriptions and
+# the canonical links need it.
+site_url = "https://ddon-research.github.io/ddon-data-s2/"
 repo_url = "https://github.com/ddon-research/ddon-data-s2"
 repo_name = "ddon-research/ddon-data-s2"
 docs_dir = "docs"
@@ -30,6 +33,7 @@ nav = [
     { "Resources" = "explanation/architecture/resources.md" },
     { "Cross-cutting concepts" = "explanation/architecture/concepts.md" },
     { "Resource lifecycle" = "explanation/resources/lifecycle.md" },
+    { "How the resources connect" = "explanation/resources/connectedness.md" },
     { "Wrapper formats" = "explanation/resources/wrappers.md" },
     { "PS4 and PC layouts" = "explanation/resources/ps4-and-pc.md" },
   ] },
@@ -63,6 +67,22 @@ nav = [
     { "List an archive's entries" = "how-to/list-an-archive.md" },
   ] },
 ]
+
+# Search stays on without being listed. Zensical ignores a plugin it does not support without a
+# word, so each one here is one its plugins page lists (docs/compatibility/mkdocs/plugins.md).
+# privacy: the pinned Mermaid script and any web font are downloaded at build time and served
+# from the site, so a reader's browser fetches nothing from a third party.
+[project.plugins.privacy]
+cache_dir = "tools/docs/.cache/privacy"
+
+# The description meta tag of each page, from its first paragraph.
+[project.plugins.meta-descriptions]
+
+# "Last updated" from Git. The Pages workflow checks out the full history; a page that is not
+# committed yet (a local check) falls back to the build date with a note instead of a warning.
+[project.plugins.git-revision-date-localized]
+fallback_to_build_date = true
+strict = false
 
 [project.validation]
 invalid_links = true

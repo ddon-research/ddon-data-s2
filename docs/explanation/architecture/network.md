@@ -15,26 +15,16 @@ How the client talks to its servers: the two server connections, their packet fr
 
 `sNetwork` holds the framework layer: an `MtNetCore`, four `nNetwork::Context`s and four `nNetwork::Session`s, ranking, voice chat, shared memory, achievements and storage. `sNetworkExt` adds the game layer: `mpLoginServer` (`cNetLoginServer`), `mpGameServer` (`cNetGameServer`), a session manager and two `cNetStorage`s for world and character information. The frame steps the network first, at `MOVE_PROFILE_010_MOVE_NETWORKS` ([Main loop and threads](main-loop.md#the-order-of-a-frame)).
 
+The question the picture answers: which object holds which, down to the two server connections, and what does a packet start with? A band is a tree; an arrow is a pointer member, named on it; the dashed parts are *inferred* from names, since the transport's bodies are stubs ([Framing](#framing)).
+
+![Three bands. Game: sNetworkExt, holding cNetLoginServer by mpLoginServer and cNetGameServer by mpGameServer, each holding its connection by mpConnection, cSeedLoginSvConnection and cSeedGameSvConnection, both cSeedServerConnection, exchanging packets, dashed, with the login server and the game server outside the client. XFramework: sNetwork, the base of sNetworkExt, with four nNetwork contexts and sessions; the nNetwork classes and sRemoteProcedure; cHttpClient, cWebsocketClient and 71 cCaplink requests, exchanging requests, dashed, with Capcom's web services. MT: MtNetCore, which sNetwork holds by mpCore; the sockets, sessions, P2P and resolver; the PS4 PSN context and socket. Below, one packet: stPacketHeader's size, type and error, a u16 each at 0x0, 0x2 and 0x4, then, dashed, the body: one Protocol packet class's fields, Camellia-encrypted unless isNoCipher exempts the command.](../../diagrams/architecture-network-layers.svg)
+
 ## The server connections
 
 `cNetLoginServer` and `cNetGameServer` each own one connection (`mpConnection`): a `cSeedLoginSvConnection` or a `cSeedGameSvConnection`, both `cSeedServerConnection : MtObject` (`DD_ONLINE/prog/cSeedServerConnection.h`). A connection is a state machine with one virtual step per state. The question the diagram answers: which states does a connection pass through? An arrow is a transition the state names imply *(inferred: the move functions are stubs)*.
 
 ```mermaid
-stateDiagram-v2
-    [*] --> CONN_NONE
-    CONN_NONE --> CONN_RESOLVING: connect(address, port)
-    CONN_RESOLVING --> CONN_CONNECTING: onResolved
-    CONN_CONNECTING --> CONN_HANDSHAKING: onConnected
-    CONN_HANDSHAKING --> CONN_CONNECTED: onHandshakeDone
-    CONN_CONNECTED --> CONN_DISCONNECTING: disconnect
-    CONN_DISCONNECTING --> CONN_DISCONNECTED
-    CONN_RESOLVING --> CONN_ERROR
-    CONN_CONNECTING --> CONN_ERROR
-    CONN_HANDSHAKING --> CONN_ERROR
-    CONN_CONNECTED --> CONN_ERROR: onSocketError
-    CONN_DISCONNECTED --> [*]
-    classDef failure fill:#fee2e2,stroke:#b91c1c,color:#450a0a
-    class CONN_ERROR failure
+--8<-- "diagrams/architecture-connection-states.mmd"
 ```
 
 Legend: red, the failure state; the others are the normal path.
@@ -71,26 +61,7 @@ A connection's received packets go to `callOnPacketFunc(u32 index, CPacket*)`, a
 The login session's packet names give its order. The question: how does a client get from start to the game server? Each arrow is a packet from the list; the order is *inferred* from the names, since the flows' bodies are stubs.
 
 ```mermaid
-sequenceDiagram
-    box rgba(37, 99, 235, 0.14) The client
-        participant C as Client
-    end
-    box rgba(100, 116, 139, 0.16) Servers, outside the client
-        participant L as Login server
-        participant G as Game server
-    end
-    C->>L: C2L_CLIENT_CHALLENGE_REQ
-    L-->>C: L2C_CLIENT_CHALLENGE_RES
-    C->>L: C2L_LOGIN_REQ
-    L-->>C: L2C_LOGIN_RES
-    C->>L: C2L_GET_CHARACTER_LIST_REQ
-    L-->>C: L2C_GET_CHARACTER_LIST_RES
-    C->>L: C2L_DECIDE_CHARACTER_ID_REQ
-    L-->>C: L2C_DECIDE_CHARACTER_ID_RES
-    C->>L: C2L_GET_GAME_SESSION_KEY_REQ
-    L-->>C: L2C_GET_GAME_SESSION_KEY_RES
-    C->>G: C2S_LOGIN_REQ
-    G-->>C: S2C_LOGIN_RES
+--8<-- "diagrams/architecture-login-sequence.mmd"
 ```
 
 The list also has `L2C_LOGIN_WAIT_NUM_NTC` (a queue position, by its name) and `L2C_NEXT_CONNECT_SERVER_NTC`, which the server sends unasked.

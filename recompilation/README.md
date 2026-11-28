@@ -137,6 +137,23 @@ process first, so a stub or a trap inside it stays there and the root gets
 the placeholder. It needs `fork`: the Windows build
 answers `unsupported option`.
 
+What a load runs, from the file to its inner resources (an arrow is a step
+in order; the three routes are `LoadOptions::inner`'s):
+
+```mermaid
+flowchart TB
+    file["a resource file"] --> stream["opened as an MtStream"]
+    stream --> dti["the class created through its MtDTI, its game path set"]
+    dti --> load["the class's own load(MtStream&)"]
+    load --> inner{"an inner resource it names"}
+    inner -->|in_place| own["its class's own load, in this process"]
+    inner -->|placeholder| ph["constructed, path set, not loaded"]
+    inner -->|isolate, the default| child["its load first in a child process"]
+    child -->|a stub or a trap there| ph
+    child -->|none| own
+    load --> status["a Status: ok when load returned true, every byte read, no stub reached"]
+```
+
 ## Load a resource file
 
 `samples/load-resource/` is a small program over the library. The Linux and

@@ -49,3 +49,13 @@ The game's parameter tables, most of them `rTbl2` tables of one record type ([rT
 | [rEmScaleTable](rEmScaleTable.md) | `.esl` | reconstructed | Per-enemy bone scales over time |
 | [rEmScrAdjust](rEmScrAdjust.md) | `.em_scr_adj` | reconstructed | Enemy terrain-collision sizes |
 | [rEmStatusAdj](rEmStatusAdj.md) | `.esa` | reconstructed | Enemy attack multipliers in a raised state |
+| [rEmWarpParam](rEmWarpParam.md) | `.ewp` | reconstructed | Warp distances of a teleporting enemy |
+| [rEmWeakSafe](rEmWeakSafe.md) | `.wallmaria` | reconstructed | Protected weak-point spheres per enemy |
+| [rEmWorkRateTable](rEmWorkRateTable.md) | `.ewk` | reconstructed | Enemy work rates per status |
+| [rEnemyBloodStain](rEnemyBloodStain.md) | `.ebs` | reconstructed | Blood-stain levels by HP rate and body region |
+| [rEnemyGroup](rEnemyGroup.md) | `.emg` | reconstructed | The game's enemy groups and their enemy ids |
+| [rEnemyLocalEst](rEnemyLocalEst.md) | `.ele` | reconstructed | Enemy local event bits and controls |
+| [rEnemyLocalShelTable](rEnemyLocalShelTable.md) | `.esh` | reconstructed | Enemy local shells and their sync flags |
+| [rEnemyMaterialTable](rEnemyMaterialTable.md) | `.ema` | reconstructed | Enemy material changes per weak point |
+| [rEnemyReactResEx](rEnemyReactResEx.md) | `.era` | reconstructed | One enemy reaction rule: conditions, counts, result |
+| [rEnemyStatusChange](rEnemyStatusChange.md) | `.est` | reconstructed | Enemy status changes as grouped steps |

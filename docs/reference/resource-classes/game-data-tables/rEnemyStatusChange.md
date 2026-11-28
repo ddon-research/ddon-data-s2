@@ -1,0 +1,67 @@
+---
+status: reconstructed
+---
+
+# rEnemyStatusChange
+
+An enemy's status changes, as groups of steps: each record belongs to a group and sub-step, names the next sub-step, a trigger type with its parameters, a repeat setting, and the status it changes to *(inferred from the member names)*.
+
+## At a glance
+
+| | |
+| --- | --- |
+| Extension | `.est` |
+| Version | `u32` at 0x0 = 9 (`getDataVersion()`, `cEnemyStatusChange::DATA_VERSION`) |
+| DTI id | `0x4af114b6` |
+| Base chain | `rEnemyStatusChange : rTbl2<cEnemyStatusChange> : rTbl2Base : cResource : MtObject` |
+| Category | [Game data tables](index.md) |
+| Header | `recompilation/src/DD_ONLINE/prog/rEnemyStatusChange.h` |
+
+## Status
+
+| | |
+| --- | --- |
+| In scope | yes: no whole-root line in the format census |
+| Files | 295 loose files; 295 archive entries, each with a loose twin |
+| Load and save code | load: out-of-line; save: absent |
+| Load | 295 of 295 files (all-roots run t649) |
+| Save | own 0; derived 295 of 295 round trips |
+| Status | whole |
+
+## Inner workings
+
+The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cEnemyStatusChange>::load` (0x1a8c0c0), the default `loadCore` (0x1a8c1d0), then `rEnemyStatusChange::loadData` (0x66ee70) per record, 58 bytes on disk (`em010100.est`: 5 records, 298 bytes; `em010904.est`: 3 records, 182 bytes; `em015830.est`: 9 records, 530 bytes). The read order differs from the member order:
+
+| Order | Field | Type | Offset in `cEnemyStatusChange` |
+| --- | --- | --- | --- |
+| 1 | `mGroupNo`, `mGroupSubNo`, `mNextGroupSubNo` | `u32` x 3 (`nDDOIO::readData`) | 0x8, 0xc, 0x10 |
+| 2 | `mNextGroupSubOneGo` | `bool`, one byte | 0x14 |
+| 3 | `mSelectNo` | `u32` (`readU32`) | 0x28 |
+| 4 | `mType`, `mRepeatSetting`, `mChangeStatus` | `u32` x 3 (`readU32`) | 0x18, 0x20, 0x24 |
+| 5 | `mSystemParamWait` | `f32` (`readF32`) | 0x40 |
+| 6 | `mParam[0..1]` | `f32` x 2 | 0x2c |
+| 7 | `mSystemParam[0..2]` | `f32` x 3 | 0x34 |
+| 8 | `mBitContrlCommand` | `u32` (`nDDOIO::readData`) | 0x44 |
+| 9 | `mTypeReverse` | `bool`, one byte | 0x1c |
+
+No `save` of its own; the reconstruction's derived save inverts `loadData`.
+
+## References
+
+| Direction | Class | Kind |
+| --- | --- | --- |
+| loaded or held by | [rArchive](../archive-and-container/index.md) | contains: 295 entries in ARCC tables |
+| loaded or held by | [rArchiveListArray](../archive-and-container/index.md) | DTI in files: 31 hits in 12 of 24 sampled `.ala` |
+| loaded or held by | [rLanguageResIDConverter](../archive-and-container/index.md) | DTI in files: 172 hits in `lng_jpn.lrc` |
+
+## Algorithms
+
+The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+
+## Sample files
+
+| File | Bytes | Folder |
+| --- | --- | --- |
+| `nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100.est` | 298 | `EM/EM010100/obj/em/em010100/params` |
+| `nativePC/rom/EM/EM015830/obj/em/em015830/params/em015830.est` | 530 | `EM/EM015830/obj/em/em015830/params` |
+| `EM/EM010100.arc:obj\em\em010100\params\em010100` | 72 packed, 298 unpacked | `EM` |

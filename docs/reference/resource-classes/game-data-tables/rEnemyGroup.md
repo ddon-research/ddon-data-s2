@@ -1,0 +1,58 @@
+---
+status: reconstructed
+---
+
+# rEnemyGroup
+
+The game's enemy groups: each record gives a group id, the index of its name message, and the list of enemy ids in the group. One file for the whole game, `game_common/param/enemy_group.emg` *(inferred from the member and file names)*.
+
+## At a glance
+
+| | |
+| --- | --- |
+| Extension | `.emg` |
+| Version | `u32` at 0x0 = 1 (`getDataVersion()`, `cEnemyGroup::DATA_VERSION`) |
+| DTI id | `0x6a6070dc` |
+| Base chain | `rEnemyGroup : rTbl2<cEnemyGroup> : rTbl2Base : cResource : MtObject` |
+| Category | [Game data tables](index.md) |
+| Header | `recompilation/src/DD_ONLINE/prog/rEnemyGroup.h` |
+
+## Status
+
+| | |
+| --- | --- |
+| In scope | yes: no whole-root line in the format census |
+| Files | 1 loose file; 1 archive entry, with a loose twin |
+| Load and save code | load: out-of-line; save: absent |
+| Load | 1 of 1 file (all-roots run t649; golden t661 the same) |
+| Save | own 0; derived 1 of 1 round trip (written route) |
+| Status | whole |
+
+## Inner workings
+
+The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cEnemyGroup>::load` (0x1a8a780), the default `loadCore` (0x1a8a890), then `rEnemyGroup::loadData` (0x66b4f0, recorded) per record. A record has a variable length:
+
+1. `mEnemyGroupId` (`u32`, 0x8) and `mMsgIndex` (`u32`, 0xc);
+2. a `u32` count of enemies;
+3. that many `cEnemyGroup::cEmList` objects (16 bytes in memory), each allocated, read by its inlined `cEmList::load` (one `u32`, `mEmId` at 0x8) and appended to `mEmList` (`MtTypedArray<cEmList>` at 0x10) through `addEmList`.
+
+So on disk a record is 12 bytes plus 4 per enemy. `loadData` returns false for a null record. The one file holds 292 groups in 4,980 bytes, which by that layout is 367 enemy ids.
+
+No `save` of its own; the reconstruction's derived save writes the two fields, the count and the ids back (the written route).
+
+## References
+
+| Direction | Class | Kind |
+| --- | --- | --- |
+| loaded or held by | [rArchive](../archive-and-container/index.md) | contains: 1 entry in an ARCC table |
+
+## Algorithms
+
+The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+
+## Sample files
+
+| File | Bytes | Folder |
+| --- | --- | --- |
+| `nativePC/rom/game_common/param/enemy_group.emg` | 4,980 | `game_common/param` |
+| `game_common.arc:param\enemy_group` | 2,120 packed, 4,980 unpacked | `.` |

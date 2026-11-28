@@ -1,0 +1,61 @@
+---
+status: reconstructed
+---
+
+# rEmWeakSafe
+
+Protected weak points of an enemy: each record keeps a sphere of a radius around a parent joint, offset by a vector, and names the joint it keeps safe *(inferred from the member names; the extension `.wallmaria` gives no more)*.
+
+## At a glance
+
+| | |
+| --- | --- |
+| Extension | `.wallmaria` |
+| Version | `u32` at 0x0 = 1 (`getDataVersion()`, `cEmWeakSafe::DATA_VERSION`) |
+| DTI id | `0x527c54a5` |
+| Base chain | `rEmWeakSafe : rTbl2<cEmWeakSafe> : rTbl2Base : cResource : MtObject` |
+| Category | [Game data tables](index.md) |
+| Header | `recompilation/src/DD_ONLINE/prog/rEmWeakSafe.h` |
+
+## Status
+
+| | |
+| --- | --- |
+| In scope | yes: no whole-root line in the format census |
+| Files | 127 loose files; 127 archive entries, each with a loose twin |
+| Load and save code | load: out-of-line; save: absent |
+| Load | 127 of 127 files (all-roots run t649) |
+| Save | own 0; derived 127 of 127 round trips |
+| Status | whole |
+
+## Inner workings
+
+The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cEmWeakSafe>::load` (0x1a89800), the default `loadCore` (0x1a89910), then `rEmWeakSafe::loadData` (0x66a6c0) per record, 24 bytes on disk (every one of the 64 sampled files holds 1 record, 32 bytes). The read order differs from the member order: the offset comes before the safe joint.
+
+| Order | Field | Type | Offset in `cEmWeakSafe` |
+| --- | --- | --- | --- |
+| 1 | `mParentJntNo` | `s32` | 0x8 |
+| 2 | `mKeepSphereRad` | `f32` | 0xc |
+| 3 | `mOffset.x`, `.y`, `.z` | `f32` x 3 | 0x20 (`MtVector3`) |
+| 4 | `mSafeJntNo` | `s32` | 0x10 |
+
+No `save` of its own; the reconstruction's derived save inverts `loadData`.
+
+## References
+
+| Direction | Class | Kind |
+| --- | --- | --- |
+| loaded or held by | [rArchive](../archive-and-container/index.md) | contains: 127 entries in ARCC tables |
+| loaded or held by | [rArchiveListArray](../archive-and-container/index.md) | DTI in files: 16 hits in 9 of 24 sampled `.ala` |
+
+## Algorithms
+
+The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+
+## Sample files
+
+| File | Bytes | Folder |
+| --- | --- | --- |
+| `nativePC/rom/EM/EM010508/obj/em/em010508/params/em010508.wallmaria` | 32 | `EM/EM010508/obj/em/em010508/params` |
+| `nativePC/rom/EM/EM015604/obj/em/em015600/params/em015600.wallmaria` | 32 | `EM/EM015604/obj/em/em015600/params` |
+| `EM/EM010508.arc:obj\em\em010508\params\em010508` | 24 packed, 32 unpacked | `EM` |

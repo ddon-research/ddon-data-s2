@@ -1,0 +1,56 @@
+classDiagram
+    direction LR
+    class cNetGameServer:::application {
+        mMyClanParam : CClanParam
+        mClanParam : CClanParam
+        mMyClanMemberList
+        mClanDirectInvitedList
+        mClanFilterParam : CClanSearchParam
+        mpConnection->mpClan*Packet
+        getMyClan(), getClanBaseInfo(), quitClan()
+    }
+    class CDataClanParam:::external {
+        m_ClanUserParam : CDataClanUserParam
+        m_ClanServerParam : CDataClanServerParam
+    }
+    class CDataClanUserParam:::external {
+        m_wstrName, m_wstrShortName
+        m_ucEmblemMarkType, m_ucEmblemBaseType
+        m_ucEmblemBaseMainColor, m_ucEmblemBaseSubColor
+        m_unMotto, m_unActiveDays, m_unActiveTime
+        m_unCharacteristic, m_bIsPublish
+        m_wstrComment, m_wstrBoardMessage
+    }
+    class CDataClanServerParam:::external {
+        m_unID, m_usLv, m_usMemberNum
+        m_MasterInfo : CDataClanMemberInfo
+        m_unTotalClanPoint, m_unMoneyClanPoint
+        m_unNextClanPoint
+        m_bIsClanBaseRelease, m_bCanClanBaseRelease
+    }
+    class CDataClanMemberInfo:::external {
+        m_unRank, m_unPermission
+        m_llCreated, m_llLastLoginTime
+        m_CharacterListElement
+    }
+    class sClanKyoten:::application {
+        mbClanK
+        mbOpenLot[6]
+        mPawnExpeditionTalkData[9]
+        mPawnClanBaseTalkData[9]
+        initKyoten(isClanK), isEnableReleaseTalk()
+    }
+    class rEmblemColorTable:::data {
+        32 rows of mColor
+    }
+    class uGUIClanEmblem:::application
+    class uGUIBase:::application
+    cNetGameServer *-- CDataClanParam : mMyClanParam
+    CDataClanParam *-- CDataClanUserParam
+    CDataClanParam *-- CDataClanServerParam
+    CDataClanServerParam *-- CDataClanMemberInfo : m_MasterInfo
+    cNetGameServer *-- CDataClanMemberInfo : mMyClanMemberList
+    sClanKyoten ..> cNetGameServer : the base's functions
+    sClanKyoten --> uGUIClanEmblem : creates
+    uGUIClanEmblem --|> uGUIBase
+    uGUIBase --> rEmblemColorTable : mpEmblemColorTable

@@ -42,6 +42,10 @@ nav = [
       { "Quests" = "explanation/features/quests.md" },
       { "Stages, travel and the area master" = "explanation/features/world.md" },
       { "Weather and time" = "explanation/features/weather.md" },
+      { "Parties" = "explanation/features/parties.md" },
+      { "Entry board, quick party and raids" = "explanation/features/entry-board.md" },
+      { "Clans" = "explanation/features/clans.md" },
+      { "Friends, mail, chat and the Caplink" = "explanation/features/social.md" },
     ] },
   ] },
   { "Reference" = [
@@ -53,6 +57,22 @@ nav = [
     { "World" = [
       { "Stages, areas and warp points" = "reference/world/stages.md" },
       { "World and weather enums" = "reference/world/enums.md" },
+    ] },
+    { "Parties" = [
+      { "Party packets" = "reference/parties/packets.md" },
+      { "Party enums" = "reference/parties/enums.md" },
+    ] },
+    { "Entry board" = [
+      { "Entry board packets" = "reference/entry-board/packets.md" },
+      { "Entry board enums" = "reference/entry-board/enums.md" },
+    ] },
+    { "Clans" = [
+      { "Clan packets" = "reference/clans/packets.md" },
+      { "Clan enums" = "reference/clans/enums.md" },
+    ] },
+    { "Social" = [
+      { "Social packets" = "reference/social/packets.md" },
+      { "Social enums" = "reference/social/enums.md" },
     ] },
     { "Archive (ARC, ARCC, ARCS)" = "reference/formats/archive.md" },
     { "XFS" = "reference/formats/xfs.md" },

@@ -1,0 +1,53 @@
+classDiagram
+    direction LR
+    class sChat:::application {
+        mMsgArray[300] : stMsgQueue
+        mpFilterGroupTop[24]
+        mOutputText_utf8[6144]
+        mChatArea, mDispFilterGroup
+        mNoSendSecond, mShoutIntervalTime
+        mTellCharacter, mTellCharacterPool[8]
+        sendMessage(message)
+        addMessage(msg, filterGroup, ...)
+    }
+    class cNetSessionManager:::application {
+        sendChatLobby(str, type)
+        sendChatParty(str)
+        sendChatClan, sendChatGroup
+        sendChatTell, sendChatEntryBoard
+    }
+    class cNetGameServer:::application {
+        mChatLog : MtTypedArray~cChatLog~
+        mTellChatCharacterId
+        mFriendList : FriendInfoVec
+        mApplyingFriendList, mApprovingFriendList
+        mOnlineStatusID
+        sendChatMessage(type, str, characterId)
+        getFriendList(), applyFriend(), getMailListData()
+    }
+    class CDataFriendInfo:::external {
+        m_CharacterListElement
+        m_ucPendingStatus
+        m_unFriendNo, m_bFavorite
+    }
+    class CDataMailInfo:::external {
+        m_ullId, m_ucState, m_ucItemState
+        m_BaseInfo, m_wstrSenderName
+        m_wstrMailText, m_llSenderDate
+    }
+    class sCaplinkManager:::application {
+        cProfile, cFriendData, cGroupChatData
+        cChatInfo, cContentData, cTagData
+        cCaplinkWebsocketListener
+        cChatMessageParser : MtJsonReader::Handler
+        reqMyProf(), reqFriendListUpdate()
+        reqChatListUpdate(), reqGroupChatListUpdate()
+    }
+    class rTbl2ChatMacro:::data {
+        mMacro, mCmdId, mHelpMsgId
+    }
+    sChat --> cNetSessionManager : by chat area
+    cNetSessionManager --> cNetGameServer : C2S_LOBBY_CHAT_MSG_REQ
+    cNetGameServer *-- CDataFriendInfo : mFriendList
+    cNetGameServer ..> CDataMailInfo : S2C_MAIL_GET_LIST_DATA_RES
+    sChat ..> rTbl2ChatMacro : sGUIExt cChatMacro, inferred

@@ -1,0 +1,54 @@
+classDiagram
+    direction LR
+    class cNetGameServer:::application {
+        mStatus[563] : NET_STAT
+        mErrorCode[563], mComTimer[563]
+        mPartyMemberInfoVec
+        mPartyListInfoVec
+        mPartyContentNumber
+        mInvitePartyId, mJoinPartyId
+        mLeaderCharacterId, mSelfMemberIndex
+        mPartyFilterParam : CPartySearchParameter
+        createParty(), inviteParty(), finalPartyFlow()
+        getStatus(comId)
+    }
+    class cSeedGameSvConnection:::application {
+        Send_C2S_PARTY_*()
+        OnPacket_S2C_PARTY_*(CPacket*)
+    }
+    class cPartyMemberInfo:::data {
+        m_CharacterListElement
+        m_unPawnId, m_nMemberIndex
+        m_ucMemberType, m_ucJoinState
+        m_bIsLeader, m_bIsPawn
+        mIsSync[8] : PARTY_SYNC_FLAG
+    }
+    class CDataPartyMember:::external {
+        m_CharacterListElement
+        m_ucMemberType, m_nMemberIndex
+        m_unPawnId, m_bIsLeader, m_bIsPawn
+        m_ucJoinState, m_ucSessionStatus
+    }
+    class CDataPartyListInfo:::external {
+        m_unServerId, m_unPartyId
+        m_MemberList, m_unSequence
+        m_ullContentNumber
+    }
+    class cMenuPartyManager:::application {
+        PARTY_MANAGER_TAB
+    }
+    class uGUIPartyList:::application {
+        MODE, TAB_ID
+    }
+    class cNetSessionManager:::application {
+        clearPartyReqInfo(i)
+        sendInviteCancel(), finalFlow()
+    }
+    cNetGameServer *-- cSeedGameSvConnection : mpConnection
+    cNetGameServer *-- cPartyMemberInfo : mPartyMemberInfoVec
+    cSeedGameSvConnection ..> CDataPartyMember : reads S2C_PARTY_JOIN_NTC
+    CDataPartyListInfo *-- CDataPartyMember : m_MemberList
+    cNetGameServer ..> CDataPartyListInfo : S2C_PARTY_SEARCH_RES
+    cMenuPartyManager --> uGUIPartyList
+    cMenuPartyManager --> cNetGameServer : requests
+    cNetSessionManager --> cNetGameServer : requests

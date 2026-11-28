@@ -1,0 +1,13 @@
+classDiagram
+    direction BT
+    class n0["rEnemyMaterialTable"]
+    class n1["cEnemyMaterialTable"]
+    class n2["rEnemyMaterialTable::MyDTI"]
+    class n3["MtDTI"]
+    class n4["MtObject"]
+    n0 ..> n1 : creates
+    n0 ..> n2 : creates
+    n1 --|> n4
+    n2 --|> n3
+    cssClass "n0,n1,n2" application
+    cssClass "n3,n4" framework

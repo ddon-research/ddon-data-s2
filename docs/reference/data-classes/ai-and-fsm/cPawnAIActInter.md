@@ -1,0 +1,33 @@
+# `cPawnAIActInter`
+
+<!-- data-model:generated begin -->
+## At a glance
+
+| | |
+| --- | --- |
+| Base chain | `cPawnAIActInter : cAIResource : MtObject` |
+| Size | 24 bytes (0x18), a class |
+| Header | `recompilation/src/DD_ONLINE/prog/rPawnAI.h` |
+| Held by | `cPawnAIAction::mpActInters` |
+| Reached from | [`rPawnAIAction`](../../resource-classes/ai-and-fsm/rPawnAIAction.md) |
+
+## Fields
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mNameID` | `u32` |  |  |
+| 0x10 | `mpCmdInter` | `nDDOUtility::cScopedPtr<cPawnActInterBase>` | 8 |  |
+
+## Where the code reads it
+
+- `cPawnAIActInter::MyDTI::newInstance` (`shared/rPawnAI.cpp`)
+- `cPawnAIAction::getPawnAIActInter` (`shared/rPawnAI.cpp`)
+- `nDDOIO::readMtArray` (`shared/rPawnAI.cpp`)
+- `~MtTypedArray` (`shared/rPawnAI.cpp`)
+
+## Related
+
+- Base: [`cAIResource`](cAIResource.md)
+- The resource: [`rPawnAIAction`](../../resource-classes/ai-and-fsm/rPawnAIAction.md)
+
+<!-- data-model:generated end -->

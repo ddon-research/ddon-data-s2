@@ -54,6 +54,64 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ddon-extractor's JSON agrees on all 39 values compared.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rNpcMeetingPlace` holds its data in, from the DWARF layout records: 2 types with 3 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rNpcMeetingPlace.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cNpcMeetingPlace`](../../data-classes/game-data-tables/cNpcMeetingPlace.md) |  | `MtObject` | 3 |
+| `rNpcMeetingPlace::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rNpcMeetingPlace`
+
+No data members.
+
+### Nested types
+
+#### `rNpcMeetingPlace::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cNpcMeetingPlace` | 3 | 24 | [`cNpcMeetingPlace`](../../data-classes/game-data-tables/cNpcMeetingPlace.md) |
+
+### Readers
+
+- `allocData` (`shared/rTbl2.cpp`)
+- `cNpcMeetingPlace::MyDTI::newInstance` (`rNpcMeetingPlace/rNpcMeetingPlace.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`rNpcMeetingPlace/rNpcMeetingPlace.cpp`)
+- `getDataNum` (`rNpcMeetingPlace/rNpcMeetingPlace.cpp`)
+- `load` (`rNpcMeetingPlace/rNpcMeetingPlace.cpp`)
+- `loadCore` (`rNpcMeetingPlace/rNpcMeetingPlace.cpp`)
+- `sNpcManager::getMeetingPlace` (`rLayout/sNpcManager.cpp`)
+- `sQuestManagerExt::getEndContentEntryStage` (`shared/sQuestManagerExt.cpp`)
+- `sQuestManagerExt::getEndContentEntryStartPos` (`shared/sQuestManagerExt.cpp`)
+- `save` (`derived/rNpcMeetingPlace.save.cpp`)
+- `~rTbl2` (`rNpcMeetingPlace/rNpcMeetingPlace.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

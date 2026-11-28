@@ -49,6 +49,75 @@ The game cannot write these files; the derived save is written by hand.
 | "om\om502300" | 14628 | 0 | [1 entries] | 3472 | 1 | 158465152 | 0 |
 | "ui\02_map\map\rm002\rm002_m02_0101_0000" | 14640 | 0 | [1 entries] | 3496 | 1 | 316216704 | 0 |
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rArchiveListArray` holds its data in, from the DWARF layout records: 5 types with 18 fields, 1 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rArchiveListArray.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rArchiveListArray::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rArchiveListArray`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mpHeader` | `rArchiveListArray::stHeader*` |  |  |
+| 0x78 | `mpDbgResDat` | `cArchiveListNode::stDbgResData*` |  |  |
+
+### Nested types
+
+#### `rArchiveListArray::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rArchiveListArray::stHeader`
+
+A struct of 48 bytes (0x30); no base.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x0 | `Version` | `u32` |  |  |
+| 0x4 | `MagicNo` | `u32` |  |  |
+| 0x8 | `ConvHash` | `u32` |  |  |
+| 0xc | `TagNum` | `u16` |  |  |
+| 0xe | `TargetTagNo` | `u16` |  |  |
+| 0x10 | `Tag` | `cArchiveListTag[1]` | 32 |  |
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cArchiveListNode` | 4 | 24 | [`cArchiveListNode`](../../data-classes/archive-and-container/cArchiveListNode.md) |
+| `cArchiveListNode::stDbgResData` | 2 | 16 | [`cArchiveListNode::stDbgResData`](../../data-classes/archive-and-container/cArchiveListNode.stDbgResData.md) |
+| `cArchiveListTag` | 6 | 32 | [`cArchiveListTag`](../../data-classes/archive-and-container/cArchiveListTag.md) |
+
+### Readers
+
+- `sArchiveManager::createRes` (`shared/sArchiveManager.cpp`)
+- `sArchiveManager::getArchiveListNodeOnTag` (`shared/sArchiveManager.cpp`)
+- `sArchiveManager::getArchivePath` (`shared/sArchiveManager.cpp`)
+- `sArchiveManager::isEnableArcRes` (`shared/sArchiveManager.cpp`)
+- `sArchiveManager::isEnableArcTag` (`shared/sArchiveManager.cpp`)
+- `save` (`derived/rArchiveListArray.save.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

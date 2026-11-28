@@ -58,6 +58,113 @@ Parameters per layout group of a stage: up to 512 groups, each with its area-hit
 
 The first 8 of 19 members.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rLayoutGroupParamList` holds its data in, from the DWARF layout records: 23 types with 192 fields, 11 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rLayoutGroupParamList.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`AreaHitShape`](../../data-classes/stage-and-map/AreaHitShape.md) |  | `MtObject` | 9 |
+| [`cGroupParam`](../../data-classes/stage-and-map/cGroupParam.md) |  | `MtObject` | 56 |
+| [`cGroupParam::cID`](../../data-classes/stage-and-map/cGroupParam.cID.md) |  | `MtObject` | 2 |
+| [`cGroupParam::cLifeArea`](../../data-classes/stage-and-map/cGroupParam.cLifeArea.md) |  | `MtObject` | 1 |
+| [`nZone::ShapeInfoAABB`](../../data-classes/stage-and-map/nZone.ShapeInfoAABB.md) |  | `nZone::ShapeInfoBase` | 4 |
+| [`nZone::ShapeInfoArea`](../../data-classes/stage-and-map/nZone.ShapeInfoArea.md) |  | `nZone::ShapeInfoBase` | 6 |
+| [`nZone::ShapeInfoCone`](../../data-classes/stage-and-map/nZone.ShapeInfoCone.md) |  | `nZone::ShapeInfoBase` | 4 |
+| [`nZone::ShapeInfoCylinder`](../../data-classes/stage-and-map/nZone.ShapeInfoCylinder.md) |  | `nZone::ShapeInfoBase` | 1 |
+| [`nZone::ShapeInfoOBB`](../../data-classes/stage-and-map/nZone.ShapeInfoOBB.md) |  | `nZone::ShapeInfoBase` | 4 |
+| [`nZone::ShapeInfoSphere`](../../data-classes/stage-and-map/nZone.ShapeInfoSphere.md) |  | `nZone::ShapeInfoBase` | 1 |
+| `rLayoutGroupParamList::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rLayoutGroupParamList`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mGroupList` | `u32[512]` |  |  |
+| 0x870 | `mGroupNum` | `u32` |  |  |
+| 0x878 | `mpGroupParamBuff` | `cGroupParam*` |  |  |
+| 0x880 | `mAllocInfo` | `nLayoutGroupParam::NativeAllocInfo` | 144 |  |
+
+### Nested types
+
+#### `rLayoutGroupParamList::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `AreaHitShape` | 9 | 80 | [`AreaHitShape`](../../data-classes/stage-and-map/AreaHitShape.md) |
+| `AreaHitShape::NativeAllocInfo` | 18 | 96 | [`AreaHitShape::NativeAllocInfo`](../../data-classes/stage-and-map/AreaHitShape.NativeAllocInfo.md) |
+| `CDataNamedEnemyParamClient` | 24 | 64 | [`CDataNamedEnemyParamClient`](../../data-classes/stage-and-map/CDataNamedEnemyParamClient.md) |
+| `CPacketDataBase` | 0 | 8 | [`CPacketDataBase`](../../data-classes/stage-and-map/CPacketDataBase.md) |
+| `cAreaHit` | 18 | 160 | [`cAreaHit`](../../data-classes/stage-and-map/cAreaHit.md) |
+| `cGroupParam` | 56 | 800 | [`cGroupParam`](../../data-classes/stage-and-map/cGroupParam.md) |
+| `cGroupParam::GuardData` | 2 | 8 | [`cGroupParam::GuardData`](../../data-classes/stage-and-map/cGroupParam.GuardData.md) |
+| `cGroupParam::cID` | 2 | 16 | [`cGroupParam::cID`](../../data-classes/stage-and-map/cGroupParam.cID.md) |
+| `cGroupParam::cLifeArea` | 1 | 40 | [`cGroupParam::cLifeArea`](../../data-classes/stage-and-map/cGroupParam.cLifeArea.md) |
+| `cGroupParam::stDeleteCondition` | 5 | 4 | [`cGroupParam::stDeleteCondition`](../../data-classes/stage-and-map/cGroupParam.stDeleteCondition.md) |
+| `cGroupParam::stLoadCondition` | 9 | 4 | [`cGroupParam::stLoadCondition`](../../data-classes/stage-and-map/cGroupParam.stLoadCondition.md) |
+| `cGroupParam::stSetCondition` | 6 | 4 | [`cGroupParam::stSetCondition`](../../data-classes/stage-and-map/cGroupParam.stSetCondition.md) |
+| `nLayout::stLayoutID` | 5 | 4 | [`nLayout::stLayoutID`](../../data-classes/shared/nLayout.stLayoutID.md) |
+| `nLayout::stSplitID` | 5 | 4 | [`nLayout::stSplitID`](../../data-classes/stage-and-map/nLayout.stSplitID.md) |
+| `nLayoutGroupParam::NativeAllocInfo` | 10 | 144 | [`nLayoutGroupParam::NativeAllocInfo`](../../data-classes/stage-and-map/nLayoutGroupParam.NativeAllocInfo.md) |
+| `nZone::ShapeInfoAABB` | 4 | 64 | [`nZone::ShapeInfoAABB`](../../data-classes/stage-and-map/nZone.ShapeInfoAABB.md) |
+| `nZone::ShapeInfoArea` | 6 | 112 | [`nZone::ShapeInfoArea`](../../data-classes/stage-and-map/nZone.ShapeInfoArea.md) |
+| `nZone::ShapeInfoBase` | 2 | 16 | [`nZone::ShapeInfoBase`](../../data-classes/stage-and-map/nZone.ShapeInfoBase.md) |
+| `nZone::ShapeInfoCone` | 4 | 64 | [`nZone::ShapeInfoCone`](../../data-classes/stage-and-map/nZone.ShapeInfoCone.md) |
+| `nZone::ShapeInfoCylinder` | 1 | 64 | [`nZone::ShapeInfoCylinder`](../../data-classes/stage-and-map/nZone.ShapeInfoCylinder.md) |
+| `nZone::ShapeInfoOBB` | 4 | 112 | [`nZone::ShapeInfoOBB`](../../data-classes/stage-and-map/nZone.ShapeInfoOBB.md) |
+| `nZone::ShapeInfoSphere` | 1 | 32 | [`nZone::ShapeInfoSphere`](../../data-classes/stage-and-map/nZone.ShapeInfoSphere.md) |
+
+### Readers
+
+- `AHShapeBox::calcIntersectionLine` (`rGUIMapSetting/cAreaHitElement.cpp`)
+- `AHShapeBox::operator=` (`rGUIMapSetting/cAreaHitElement.cpp`)
+- `AHShapeBoxRotate::operator=` (`rGUIMapSetting/cAreaHitElement.cpp`)
+- `AHShapeCone::operator=` (`rGUIMapSetting/cAreaHitElement.cpp`)
+- `AHShapeCylinder::operator=` (`rGUIMapSetting/cAreaHitElement.cpp`)
+- `AHShapePolygon::operator=` (`rGUIMapSetting/cAreaHitElement.cpp`)
+- `AHShapeSphere::operator=` (`rGUIMapSetting/cAreaHitElement.cpp`)
+- `AHShapeTriangle::operator=` (`rGUIMapSetting/cAreaHitElement.cpp`)
+- `AreaHitShape::MyDTI::newInstance` (`shared/cAreaHit.cpp`)
+- `CDataItemSort::MyDTI::newInstance` (`shared/ItemSort.cpp`)
+- `CDataNamedEnemyParamClient::MyDTI::newInstance` (`shared/Enemy.cpp`)
+- `CPacketDataBase::MyDTI::newInstance` (`shared/cPacket.cpp`)
+- `cAreaHit::MyDTI::newInstance` (`shared/cAreaHit.cpp`)
+- `cGroupParam::cLifeArea::MyDTI::newInstance` (`shared/rLayoutGroupParam.cpp`)
+- `cLayoutSetEnemy::addOmControlToDrop` (`shared/cLayoutSetEnemy.cpp`)
+- `cLayoutSetEnemy::moveSetUnitSubGroupSever` (`shared/cLayoutSetEnemy.cpp`)
+- `cScenario::copyData` (`shared/cScenario.cpp`)
+- `cScenario::createArea` (`shared/cScenario.cpp`)
+- `cScenario::getAreaShape` (`shared/cScenario.cpp`)
+- `cScenario::setAreaShape` (`shared/cScenario.cpp`)
+- `cSoundLayoutInfo::getOriginalShape` (`shared/uSoundZoneBase.cpp`)
+- `cZoneMultiStack::isContactShape` (`shared/cZoneListenerMulti.cpp`)
+- `cpOmGather::setGatherStatus` (`rLayoutGroupParamList/cpOmGather.cpp`)
+- `nDDOIO::readMtArray` (`shared/rStageCustomPartsEx.cpp`)
+- `nSoundZone::getShapeFromZoneLayout` (`shared/nSoundZone.cpp`)
+- and 61 more
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

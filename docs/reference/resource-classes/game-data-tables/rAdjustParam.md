@@ -52,6 +52,78 @@ The class has no `save`; the reconstruction writes the same layout back by inver
 
 ddon-extractor's JSON agrees on all 172 values compared.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rAdjustParam` holds its data in, from the DWARF layout records: 2 types with 1 field, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rAdjustParam.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cAdjustParam`](../../data-classes/game-data-tables/cAdjustParam.md) |  | `MtObject` | 1 |
+| `rAdjustParam::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rAdjustParam`
+
+No data members.
+
+### Nested types
+
+#### `rAdjustParam::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cAdjustParam` | 1 | 16 | [`cAdjustParam`](../../data-classes/game-data-tables/cAdjustParam.md) |
+
+### Readers
+
+- `allocData` (`shared/rTbl2.cpp`)
+- `cAdjustParam::MyDTI::newInstance` (`rAdjustParam/rAdjustParam.cpp`)
+- `cpJobBase::setJobParam` (`shared/cpJobBase.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`rAdjustParam/rAdjustParam.cpp`)
+- `getDataNum` (`rAdjustParam/rAdjustParam.cpp`)
+- `load` (`rAdjustParam/rAdjustParam.cpp`)
+- `loadCore` (`rAdjustParam/rAdjustParam.cpp`)
+- `sEnemyManager::getEmAdjustParam` (`shared/sEnemyManager.cpp`)
+- `sEnemyManager::getShakeChanceAdjust` (`shared/sEnemyManager.cpp`)
+- `sGame::createHumanParam` (`shared/sGame.cpp`)
+- `sGame::getBaseParam` (`shared/sGame.cpp`)
+- `sObjCollision::createResource` (`shared/sObjCollision.cpp`)
+- `sObjCollision::getPawnConstantParam` (`shared/sObjCollision.cpp`)
+- `sObjCollision::getSystemParam` (`shared/sObjCollision.cpp`)
+- `sPlayerManager::getHpAbilityHighBorder` (`shared/sPlayerManager.cpp`)
+- `sPlayerManager::getHumanAdjustParam` (`shared/sPlayerManager.cpp`)
+- `sPlayerManager::getStaminaAbilityHighBorder` (`shared/sPlayerManager.cpp`)
+- `sPlayerManager::getWeightMax` (`shared/sPlayerManager.cpp`)
+- `sPlayerManager::loadResource` (`shared/sPlayerManager.cpp`)
+- `save` (`derived/rAdjustParam.save.cpp`)
+- `uHuman::callbackDamageAfter` (`shared/uHuman.cpp`)
+- `uHuman::getComAdjustParam` (`shared/uHuman.cpp`)
+- `uHuman::getJobAdjustParam` (`shared/uHuman.cpp`)
+- `uHuman::setJobParam` (`shared/uHuman.cpp`)
+- and 1 more
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

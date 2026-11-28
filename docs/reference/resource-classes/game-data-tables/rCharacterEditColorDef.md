@@ -55,6 +55,69 @@ No `save` of its own; the reconstruction's derived save writes the same fields b
 
 † ddon-extractor's value: the dump does not print this member's type. 1 member the dump does not print and the extractor does not name is left out. ddon-extractor's JSON agrees on all 130 values compared.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rCharacterEditColorDef` holds its data in, from the DWARF layout records: 3 types with 6 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rCharacterEditColorDef.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cCharacterEditColorDef`](../../data-classes/game-data-tables/cCharacterEditColorDef.md) |  | `cCharacterEditPaletteBase` | 3 |
+| `rCharacterEditColorDef::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rCharacterEditColorDef`
+
+No data members.
+
+### Nested types
+
+#### `rCharacterEditColorDef::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cCharacterEditColorDef` | 3 | 64 | [`cCharacterEditColorDef`](../../data-classes/game-data-tables/cCharacterEditColorDef.md) |
+| `cCharacterEditPaletteBase` | 3 | 24 | [`cCharacterEditPaletteBase`](../../data-classes/game-data-tables/cCharacterEditPaletteBase.md) |
+
+### Readers
+
+- `allocData` (`shared/rTbl2.cpp`)
+- `cCharacterEditColorDef::MyDTI::newInstance` (`rCharacterEditColorDef/rCharacterEditColorDef.cpp`)
+- `cpCharacterEdit::setColorDef` (`shared/cpCharacterEdit.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`rCharacterEditColorDef/rCharacterEditColorDef.cpp`)
+- `getDataNum` (`rCharacterEditColorDef/rCharacterEditColorDef.cpp`)
+- `load` (`rCharacterEditColorDef/rCharacterEditColorDef.cpp`)
+- `loadCore` (`rCharacterEditColorDef/rCharacterEditColorDef.cpp`)
+- `save` (`derived/rCharacterEditColorDef.save.cpp`)
+- `save` (`derived/rCharacterEditModelPalette.save.cpp`)
+- `save` (`derived/rCharacterEditPresetPalette.save.cpp`)
+- `save` (`derived/rCharacterEditTexturePalette.save.cpp`)
+- `save` (`derived/rCharacterEditVoicePalette.save.cpp`)
+- `save` (`derived/rEquipPresetPalette.save.cpp`)
+- `uGUICharacterEdit::createPartsColorCore` (`rCharacterEditCameraParam/uGUICharacterEdit.cpp`)
+- `~rTbl2` (`rCharacterEditColorDef/rCharacterEditColorDef.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

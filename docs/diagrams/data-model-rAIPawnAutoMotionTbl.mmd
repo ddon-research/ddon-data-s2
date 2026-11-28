@@ -1,0 +1,17 @@
+classDiagram
+    direction BT
+    class n0["rAIPawnAutoMotionTbl"]
+    class n1["cAIPawnAutoMotionNode"]
+    class n2["cAIResource"]
+    class n3["nDDOUtility::cBitSet#lt;10#gt;"]
+    class n4["rAIPawnAutoMotionTbl::MyDTI"]
+    class n5["MtDTI"]
+    class n6["MtObject"]
+    n0 *-- n1 : mArray
+    n0 ..> n4 : creates
+    n1 --|> n2
+    n1 *-- n3 : mEnableSituation
+    n2 --|> n6
+    n4 --|> n5
+    cssClass "n0,n1,n2,n3,n4" application
+    cssClass "n5,n6" framework

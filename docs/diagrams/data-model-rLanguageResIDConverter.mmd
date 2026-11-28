@@ -1,0 +1,13 @@
+classDiagram
+    direction BT
+    class n0["rLanguageResIDConverter"]
+    class n1["rLanguageResIDConverter::MyDTI"]
+    class n2["rLanguageResIDConverter::stHeader"]
+    class n3["rLanguageResIDConverter::stResList"]
+    class n4["MtDTI"]
+    n0 ..> n1 : creates
+    n0 --> n2 : mpHeader
+    n1 --|> n4
+    n2 *-- n3 : dat
+    cssClass "n0,n1,n2,n3" application
+    cssClass "n4" framework

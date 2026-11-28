@@ -1,0 +1,19 @@
+classDiagram
+    direction BT
+    class n0["rSoundBank"]
+    class n1["rSoundBank::Bus"]
+    class n2["rSoundBank::Element"]
+    class n3["rSoundBank::MyDTI"]
+    class n4["rSoundBank::Program"]
+    class n5["MtDTI"]
+    class n6["rSoundSource"]
+    n0 --> n1 : mpBusArray
+    n0 --> n2 : mpElementArray
+    n0 ..> n3 : creates
+    n0 --> n4 : mpProgramArray
+    n2 --> n6 : mpSource
+    n3 --|> n5
+    n4 --> n2 : mpElements
+    cssClass "n0,n1,n2,n3,n4" application
+    cssClass "n5" framework
+    cssClass "n6" data

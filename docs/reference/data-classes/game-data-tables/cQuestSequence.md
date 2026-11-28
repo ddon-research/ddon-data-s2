@@ -1,0 +1,39 @@
+# `cQuestSequence`
+
+<!-- data-model:generated begin -->
+## At a glance
+
+| | |
+| --- | --- |
+| Base chain | `cQuestSequence : MtObject` |
+| Size | 16 bytes (0x10), a class |
+| Header | `recompilation/src/DD_ONLINE/prog/rQuestSequenceList.h` |
+| Reached from | [`rQuestSequenceList`](../../resource-classes/game-data-tables/rQuestSequenceList.md) |
+
+## Fields
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mSeqNo` | `u32` |  |  |
+| 0xc | `mQstId` | `u32` |  |  |
+
+## Where the code reads it
+
+- `allocData` (`shared/rTbl2.cpp`)
+- `cQuestSequence::MyDTI::newInstance` (`rQuestSequenceList/rQuestSequenceList.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`rQuestSequenceList/rQuestSequenceList.cpp`)
+- `getDataNum` (`rQuestSequenceList/rQuestSequenceList.cpp`)
+- `load` (`rQuestSequenceList/rQuestSequenceList.cpp`)
+- `loadCore` (`rQuestSequenceList/rQuestSequenceList.cpp`)
+- `rQuestSequenceList::loadData` (`rQuestSequenceList/rQuestSequenceList.cpp`)
+- `rQuestSequenceList::saveData` (`rQuestSequenceList/rQuestSequenceList.cpp`)
+- `save` (`derived/rQuestSequenceList.save.cpp`)
+- `~rTbl2` (`rQuestSequenceList/rQuestSequenceList.cpp`)
+
+## Related
+
+- Base: `MtObject`
+- The resource: [`rQuestSequenceList`](../../resource-classes/game-data-tables/rQuestSequenceList.md)
+
+<!-- data-model:generated end -->

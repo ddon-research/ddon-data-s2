@@ -34,6 +34,85 @@ The bow actions' parameters for one job, as a serialized list: per action its ca
 
 The parameter objects are `nHumanBow::cBowActParam`. Its `createProperty` registers 130 properties through four helpers: `createPropertyCmn` (camera numbers and shots, `shootType`, critical distances, charge frames and levels, arrow counts, stamina ids, lock-on type and count, accuracy while walking, running, jumping and falling, the magic charge rates), `createPropertyAct` (flags for what the action allows: `isWalk`, `isRun`, `isMovingShot`, `isAirShot` and more), `createPropertyMotion` (`motBgn_Up` through `motChange_Low`) and `createPropertyEffect` (`epvIndex`, `epvNoCharge` and the other effect numbers). `shootCtrlList` (0xe0, an `MtArray`) holds the shot-control objects; the sample's class table names `nHumanBow::cShootCtrlParam`'s properties for them (`waitFrame`, `chargeLv`, `shlGroup`, `shlNo`, the shot angles and their random spread, `recoilPowX` and more). The first sample's class table names the same properties.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rBowActParamList` holds its data in, from the DWARF layout records: 2 types with 131 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rBowActParamList.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`nHumanBow::cBowActParam`](../../data-classes/game-data-other/nHumanBow.cBowActParam.md) |  | `MtObject` | 131 |
+| `rBowActParamList::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rBowActParamList`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mParamList` | `MtArray` | 32 |  |
+
+### Nested types
+
+#### `rBowActParamList::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `nHumanBow::cBowActParam` | 131 | 424 | [`nHumanBow::cBowActParam`](../../data-classes/game-data-other/nHumanBow.cBowActParam.md) |
+
+### Enums
+
+#### `nDDOGame::ELEMENT_TYPE`
+
+| Enumerator | Value | Meaning |
+| --- | --- | --- |
+| `ELEMENT_TYPE_INVALID` | 0 |  |
+| `ELEMENT_TYPE_INIT` | 1 |  |
+| `ELEMENT_TYPE_START_ELEMENT` | 2 |  |
+| `ELEMENT_TYPE_NONE` | 1 |  |
+| `ELEMENT_TYPE_FIRE` | 2 |  |
+| `ELEMENT_TYPE_ICE` | 3 |  |
+| `ELEMENT_TYPE_THUNDER` | 4 |  |
+| `ELEMENT_TYPE_HOLY` | 5 |  |
+| `ELEMENT_TYPE_DARK` | 6 |  |
+| `ELEMENT_TYPE_NUM` | 7 |  |
+| `ELEMENT_TYPE_ELEMENT_NUM` | 5 |  |
+
+#### `nDDOModel::LOCKON_TARGET_TYPE`
+
+| Enumerator | Value | Meaning |
+| --- | --- | --- |
+| `TYPE_COMMON` | 0 |  |
+| `TYPE_ATTACK` | 1 |  |
+| `TYPE_SUPPORT` | 2 |  |
+| `TYPE_NO_EFF` | 3 |  |
+
+### Readers
+
+- `cPlActWpnBow::searchBowActParam` (`shared/cHumanActBow.cpp`)
+- `cPlActWpnBow::setUpperShotMotion` (`shared/cHumanActBow.cpp`)
+- `nHumanBow::cBowActParam::MyDTI::newInstance` (`shared/nHumanBow.cpp`)
+- `sPlayerManager::getBowActParam` (`shared/sPlayerManager.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

@@ -46,6 +46,67 @@ Which battle music plays against which enemy: per entry an enemy id, a music num
 | 60 | 86019 | {En: "Armored Cyclops", Jp: "Armored Cyclops"} | {PathCRC: 1815401762, ResourceID: 1620658146629702946, Type: 377338879, TypeName: "rSoundStreamRequest", …} |
 | 60 | 86048 | {En: "Colossus", Jp: "Colossus"} | {PathCRC: 1815401762, ResourceID: 1620658146629702946, Type: 377338879, TypeName: "rSoundStreamRequest", …} |
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rSoundBossBgm` holds its data in, from the DWARF layout records: 3 types with 3 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rSoundBossBgm.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rSoundBossBgm::MyDTI` |  | `MtDTI` | 0 |
+| `rSoundBossBgm::cSoundBossBgm` |  | `MtObject` | 3 |
+| `rSoundBossBgm::cSoundBossBgm::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rSoundBossBgm`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mpArrayData` | `rSoundBossBgm::cSoundBossBgm*` |  |  |
+| 0x78 | `mArrayDataNum` | `u32` |  |  |
+
+### Nested types
+
+#### `rSoundBossBgm::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rSoundBossBgm::cSoundBossBgm`
+
+A class of 24 bytes (0x18); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mEnemyId` | `u32` |  |  |
+| 0xc | `mBgmNo` | `u32` |  |  |
+| 0x10 | `mSrqrId` | `u64` |  |  |
+
+#### `rSoundBossBgm::cSoundBossBgm::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Readers
+
+No function outside these classes' own methods names them.
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

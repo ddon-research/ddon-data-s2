@@ -32,6 +32,70 @@ A free-form table of tagged float values, kept as one block in memory: pawn info
 
 `rFreeF32Tbl::load` (0x679780) allocates one block of the stream's length and points `mpHeader` (0x70) at it. It reads the 8-byte `stHeader` (`HEADER_SIZE`): `Version` (must be 2, or the block is freed) and `TagNum`. It then reads the rest of the file straight after it as `TagNum` `stTag` records (`Tag`, `Type`, and `pVal`, an offset in the file) followed by the values, and turns each `pVal` into a pointer by adding the block's base address. The class has no `save`; the round trip uses the reconstruction's derived save.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rFreeF32Tbl` holds its data in, from the DWARF layout records: 3 types with 6 fields, 1 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rFreeF32Tbl.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rFreeF32Tbl::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rFreeF32Tbl`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mpHeader` | `rFreeF32Tbl::stHeader*` |  |  |
+
+### Nested types
+
+#### `rFreeF32Tbl::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rFreeF32Tbl::stHeader`
+
+A struct of 24 bytes (0x18); no base.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x0 | `Version` | `u32` |  |  |
+| 0x4 | `TagNum` | `u32` |  |  |
+| 0x8 | `Tags` | `rFreeF32Tbl::stTag[1]` | 16 |  |
+
+#### `rFreeF32Tbl::stTag`
+
+A struct of 16 bytes (0x10); no base.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x0 | `Tag` | `u32` |  |  |
+| 0x4 | `Type` | `u32` |  |  |
+| 0x8 | `pVal` | `f32*` |  |  |
+
+### Readers
+
+- `sAIPawnSys::getPawnPrmF32` (`shared/sAIPawnSys.cpp`)
+- `sAIPawnSys::getPawnPrmVec3` (`shared/sAIPawnSys.cpp`)
+- `save` (`derived/rFreeF32Tbl.save.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

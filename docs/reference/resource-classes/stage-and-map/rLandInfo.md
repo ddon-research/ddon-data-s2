@@ -48,6 +48,83 @@ The list of lands, each with the areas it holds: the level above areas in the wo
 | [1 entries] | 2 | {En: "Bloodbane Isle", Jp: "Bloodbane Isle"} |
 | [4 entries] | 3 | {En: "Phindym", Jp: "Phindym"} |
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rLandInfo` holds its data in, from the DWARF layout records: 5 types with 3 fields, 5 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rLandInfo.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rLandInfo::MyDTI` |  | `MtDTI` | 0 |
+| `rLandInfo::cLandInfo` |  | `MtObject` | 2 |
+| `rLandInfo::cLandInfo::MyDTI` |  | `MtDTI` | 0 |
+| `rLandInfo::cLandInfo::cLandAreaInfo` |  | `MtObject` | 1 |
+| `rLandInfo::cLandInfo::cLandAreaInfo::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rLandInfo`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mLandInfo` | `MtTypedArray<rLandInfo::cLandInfo>` | 32 |  |
+
+### Nested types
+
+#### `rLandInfo::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rLandInfo::cLandInfo`
+
+A class of 48 bytes (0x30); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mLandId` | `u32` |  |  |
+| 0x10 | `mAreaArray` | `MtTypedArray<rLandInfo::cLandInfo::cLandAreaInfo>` | 32 |  |
+
+#### `rLandInfo::cLandInfo::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rLandInfo::cLandInfo::cLandAreaInfo`
+
+A class of 16 bytes (0x10); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mAreaId` | `u32` |  |  |
+
+#### `rLandInfo::cLandInfo::cLandAreaInfo::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Readers
+
+- `nDDOIO::readMtArray` (`rLandInfo/rLandInfo.cpp`)
+- `sGame::getLandIdFromIdx` (`shared/sGame.cpp`)
+- `~MtTypedArray` (`rLandInfo/rLandInfo.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

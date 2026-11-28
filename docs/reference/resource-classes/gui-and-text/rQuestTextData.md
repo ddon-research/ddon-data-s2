@@ -43,6 +43,66 @@ The texts a quest shows: a short list of entries, each a text type and the index
 | {En: "Make your way to Gritten Fort with Leo …", Jp: "Make your way to Gritten Fort with Leo …"} | 2 | 2 | "QUEST_TEXT_TYPE_PURPOSE" |
 | {En: "Defeat all Orcs in the fort", Jp: "Defeat all Orcs in the fort"} | 3 | 2 | "QUEST_TEXT_TYPE_PURPOSE" |
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rQuestTextData` holds its data in, from the DWARF layout records: 3 types with 2 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rQuestTextData.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rQuestTextData::MyDTI` |  | `MtDTI` | 0 |
+| `rQuestTextData::cTextData` |  | `MtObject` | 2 |
+| `rQuestTextData::cTextData::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rQuestTextData`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mArray` | `MtTypedArray<rQuestTextData::cTextData>` | 32 |  |
+
+### Nested types
+
+#### `rQuestTextData::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rQuestTextData::cTextData`
+
+A class of 16 bytes (0x10); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mType` | `u32` |  |  |
+| 0xc | `mMsgGmdIdx` | `u32` |  |  |
+
+#### `rQuestTextData::cTextData::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Readers
+
+- `nDDOIO::readMtArray` (`rQuestTextData/rQuestTextData.cpp`)
+- `~MtTypedArray` (`rQuestTextData/rQuestTextData.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

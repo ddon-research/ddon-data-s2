@@ -1,0 +1,13 @@
+classDiagram
+    direction BT
+    class n0["rSoundCurveSet"]
+    class n1["rSoundCurveSet::Curve"]
+    class n2["rSoundCurveSet::List"]
+    class n3["rSoundCurveSet::MyDTI"]
+    class n4["MtDTI"]
+    n0 --> n1 : mpCurves, mpCurveRefs
+    n0 --> n2 : mpLists
+    n0 ..> n3 : creates
+    n3 --|> n4
+    cssClass "n0,n1,n2,n3" application
+    cssClass "n4" framework

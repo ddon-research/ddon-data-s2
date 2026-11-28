@@ -54,6 +54,64 @@ The class shares `rOcdParam.h` with [rOcdStatusParamRes](rOcdStatusParamRes.md).
 
 ddon-extractor's JSON agrees on all 222 values compared.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rOcdImmuneParamRes` holds its data in, from the DWARF layout records: 2 types with 3 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rOcdImmuneParamRes.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cOcdImmuneParamRes`](../../data-classes/game-data-tables/cOcdImmuneParamRes.md) |  | `MtObject` | 3 |
+| `rOcdImmuneParamRes::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rOcdImmuneParamRes`
+
+No data members.
+
+### Nested types
+
+#### `rOcdImmuneParamRes::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cOcdImmuneParamRes` | 3 | 24 | [`cOcdImmuneParamRes`](../../data-classes/game-data-tables/cOcdImmuneParamRes.md) |
+
+### Readers
+
+- `allocData` (`shared/rTbl2.cpp`)
+- `cOcdBase::setImuuneParamRes` (`shared/cOcdBase.cpp`)
+- `cOcdImmuneParamRes::MyDTI::newInstance` (`shared/cOcdParamRes.cpp`)
+- `cOcdInfo::setImuuneParamRes` (`shared/cOcdInfo.cpp`)
+- `cpOcdCtrl::setImmuneParamRes` (`shared/cpOcdCtrl.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`shared/rOcdParam.cpp`)
+- `getDataNum` (`shared/rOcdParam.cpp`)
+- `load` (`shared/rOcdParam.cpp`)
+- `loadCore` (`shared/rOcdParam.cpp`)
+- `save` (`derived/rOcdImmuneParamRes.save.cpp`)
+- `~rTbl2` (`shared/rOcdParam.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

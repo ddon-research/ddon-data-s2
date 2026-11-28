@@ -51,6 +51,82 @@ Marker positions in a field area: each a position with its stage, group and uniq
 | 3 | {X: -142539, Y: 1688.23, Z: -102815} | {En: "Lestania", Jp: "Lestania"} | 100 | 0 |
 | 4 | {X: -125171, Y: 1273.85, Z: -91821.3} | {En: "Lestania", Jp: "Lestania"} | 100 | 0 |
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rFieldAreaMarkerInfo` holds its data in, from the DWARF layout records: 3 types with 4 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rFieldAreaMarkerInfo.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rFieldAreaMarkerInfo::MyDTI` |  | `MtDTI` | 0 |
+| `rFieldAreaMarkerInfo::cMarkerInfo` |  | `MtObject` | 4 |
+| `rFieldAreaMarkerInfo::cMarkerInfo::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rFieldAreaMarkerInfo`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mMarkerInfoList` | `rFieldAreaMarkerInfo::MarkerInfoArray` | 32 |  |
+| 0x90 | `mFieldAreaId` | `u32` |  |  |
+
+### Nested types
+
+#### `rFieldAreaMarkerInfo::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rFieldAreaMarkerInfo::cMarkerInfo`
+
+A class of 48 bytes (0x30); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x10 | `mPos` | `MtVector3` | 16 |  |
+| 0x20 | `mStageNo` | `s32` |  |  |
+| 0x24 | `mGroupNo` | `u32` |  |  |
+| 0x28 | `mUniqueId` | `u32` |  |  |
+
+#### `rFieldAreaMarkerInfo::cMarkerInfo::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Enums
+
+#### `rFieldAreaMarkerInfo::RES_TYPE`
+
+| Enumerator | Value | Meaning |
+| --- | --- | --- |
+| `RES_TYPE_NPC` | 0 |  |
+| `RES_TYPE_SCE_HIT` | 1 |  |
+| `RES_TYPE_RETURNAREA` | 2 |  |
+| `RES_TYPE_OM` | 3 |  |
+| `RES_TYPE_NUM` | 4 |  |
+
+### Readers
+
+- `nDDOIO::readMtArray` (`rFieldAreaMarkerInfo/rFieldAreaMarkerInfo.cpp`)
+- `sMarker::getFieldAreaMarkerInfo` (`rCharacterEditCameraParam/sMarker.cpp`)
+- `~MtTypedArray` (`rFieldAreaMarkerInfo/rFieldAreaMarkerInfo.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

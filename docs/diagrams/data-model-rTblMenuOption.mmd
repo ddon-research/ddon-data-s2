@@ -1,0 +1,44 @@
+classDiagram
+    direction BT
+    class n0["rTblMenuOption"]
+    class n1["rTblMenuOption::MyDTI"]
+    class n2["rTblMenuOption::cCaption"]
+    class n3["rTblMenuOption::cCaption::MyDTI"]
+    class n4["rTblMenuOption::cCtgr"]
+    class n5["rTblMenuOption::cCtgr::MyDTI"]
+    class n6["rTblMenuOption::cData"]
+    class n7["rTblMenuOption::cData::MyDTI"]
+    class n8["rTblMenuOption::cPulldown"]
+    class n9["rTblMenuOption::cPulldown::MyDTI"]
+    class n10["rTblMenuOption::cTab"]
+    class n11["rTblMenuOption::cTab::MyDTI"]
+    class n12["MtDTI"]
+    class n13["MtObject"]
+    n0 ..> n1 : creates
+    n0 ..> n2 : creates
+    n0 ..> n3 : creates
+    n0 *-- n4 : mCtgr
+    n0 ..> n5 : creates
+    n0 ..> n6 : creates
+    n0 ..> n7 : creates
+    n0 ..> n8 : creates
+    n0 ..> n9 : creates
+    n0 ..> n10 : creates
+    n0 ..> n11 : creates
+    n1 --|> n12
+    n2 *-- n6 : mData
+    n2 --|> n13
+    n3 --|> n12
+    n4 *-- n10 : mTab
+    n4 --|> n13
+    n5 --|> n12
+    n6 *-- n8 : mPulldown
+    n6 --|> n13
+    n7 --|> n12
+    n8 --|> n13
+    n9 --|> n12
+    n10 *-- n2 : mCaption
+    n10 --|> n13
+    n11 --|> n12
+    cssClass "n0,n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11" application
+    cssClass "n12,n13" framework

@@ -1,0 +1,23 @@
+classDiagram
+    direction BT
+    class n0["rCycleQuestInfo"]
+    class n1["rCycleQuestInfo::MyDTI"]
+    class n2["rCycleQuestInfo::cCycleQuestInfo"]
+    class n3["rCycleQuestInfo::cCycleQuestInfo::MyDTI"]
+    class n4["rCycleQuestInfo::cCycleQuestSituationInfo"]
+    class n5["rCycleQuestInfo::cCycleQuestSituationInfo::MyDTI"]
+    class n6["MtDTI"]
+    class n7["MtObject"]
+    n0 ..> n1 : creates
+    n0 *-- n2 : mCycleQuestInfo
+    n0 ..> n3 : creates
+    n0 ..> n4 : creates
+    n0 ..> n5 : creates
+    n1 --|> n6
+    n2 *-- n4 : mSituationInfo
+    n2 --|> n7
+    n3 --|> n6
+    n4 --|> n7
+    n5 --|> n6
+    cssClass "n0,n1,n2,n3,n4,n5" application
+    cssClass "n6,n7" framework

@@ -1,0 +1,30 @@
+classDiagram
+    direction BT
+    class n0["rNpcLedgerList"]
+    class n1["rNpcLedgerList::MyDTI"]
+    class n2["rNpcLedgerList::cItem"]
+    class n3["rNpcLedgerList::cItem::MyDTI"]
+    class n4["rNpcLedgerList::cItem::cInstitution"]
+    class n5["rNpcLedgerList::cItem::cInstitution::MyDTI"]
+    class n6["rNpcLedgerList::cItem::cInstitutionOpenData"]
+    class n7["rNpcLedgerList::cItem::cInstitutionOpenData::MyDTI"]
+    class n8["MtDTI"]
+    class n9["MtObject"]
+    n0 ..> n1 : creates
+    n0 *-- n2 : mArray
+    n0 ..> n3 : creates
+    n0 ..> n4 : creates
+    n0 ..> n5 : creates
+    n0 ..> n6 : creates
+    n0 ..> n7 : creates
+    n1 --|> n8
+    n2 *-- n4 : mInstitutionList
+    n2 --|> n9
+    n3 --|> n8
+    n4 *-- n6 : mInstitutionOpenList
+    n4 --|> n9
+    n5 --|> n8
+    n6 --|> n9
+    n7 --|> n8
+    cssClass "n0,n1,n2,n3,n4,n5,n6,n7" application
+    cssClass "n8,n9" framework

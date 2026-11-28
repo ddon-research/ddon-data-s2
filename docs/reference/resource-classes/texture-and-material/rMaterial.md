@@ -47,6 +47,135 @@ The material list of a model: per material its render states, shading flags (fog
 | --- | --- | --- |
 | The `.mrl` material list: magic `MRL\0`, version 0x22, then material records naming texture paths with a DTI per path | MT's own | `rMaterial::load` (`rMaterial.cpp:145`) |
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rMaterial` holds its data in, from the DWARF layout records: 5 types with 50 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rMaterial.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rMaterial::LUT_INFO` |  |  | 10 |
+| `rMaterial::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rMaterial`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mpHeader` | `rMaterial::HEADER*` |  |  |
+| 0x78 | `mpMaterials` | `nDraw::Material* *` |  |  |
+
+### Nested types
+
+#### `rMaterial::HEADER`
+
+A struct of 40 bytes (0x28); no base.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x0 | `magic` | `u32` |  |  |
+| 0x4 | `version` | `u32` |  |  |
+| 0x8 | `material_num` | `u32` |  |  |
+| 0xc | `texture_num` | `u32` |  |  |
+| 0x10 | `shader_version` | `u32` |  |  |
+| 0x14 | `padding1` | `u32` |  |  |
+| 0x18 | `textures` | `rMaterial::TEXTURE_INFO*` |  |  |
+| 0x20 | `materials` | `rMaterial::MATERIAL_INFO*` |  |  |
+
+#### `rMaterial::LUT_INFO`
+
+A struct of 64 bytes (0x40); no base.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x0 | `type` | `u32` |  |  |
+| 0x4 | `format` | `u32` |  |  |
+| 0x8 | `width` | `u32` |  |  |
+| 0xc | `height` | `u32` |  |  |
+| 0x10 | `min_value` | `f32` |  |  |
+| 0x14 | `max_value` | `f32` |  |  |
+| 0x18 | `param1` | `f32` |  |  |
+| 0x1c | `param2` | `f32` |  |  |
+| 0x20 | `hermite_x` | `u16[8]` |  |  |
+| 0x30 | `hermite_y` | `u16[8]` |  |  |
+
+#### `rMaterial::MATERIAL_INFO`
+
+A struct of 72 bytes (0x48); no base.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x0 | `dti` | `u32` |  |  |
+| 0x4 | `padding` | `u32` |  |  |
+| 0x8 | `name` | `u32` |  |  |
+| 0xc | `state_bufsize` | `u32` |  |  |
+| 0x10 | `bsstate` | `SO_HANDLE` |  |  |
+| 0x14 | `dsstate` | `SO_HANDLE` |  |  |
+| 0x18 | `rsstate` | `SO_HANDLE` |  |  |
+| 0x1c | `state_num` | `u32` |  |  |
+| 0x1c | `reserved1` | `u32` |  |  |
+| 0x1c | `id` | `u32` |  |  |
+| 0x1c | `fog` | `u32` |  |  |
+| 0x1c | `tangent` | `u32` |  |  |
+| 0x1c | `half_lambert` | `u32` |  |  |
+| 0x20 | `stencil_ref` | `u32` |  |  |
+| 0x20 | `alphatest_ref` | `u32` |  |  |
+| 0x20 | `polygon_offset` | `u32` |  |  |
+| 0x20 | `alphatest` | `u32` |  |  |
+| 0x20 | `alphatest_func` | `u32` |  |  |
+| 0x20 | `draw_pass` | `u32` |  |  |
+| 0x20 | `layer_id` | `u32` |  |  |
+| 0x20 | `deferred_lighting` | `u32` |  |  |
+| 0x24 | `blend_factor` | `MtFloat4` | 16 |  |
+| 0x34 | `animation_bufsize` | `u32` |  |  |
+| 0x38 | `states` | `nDraw::Material::STATE*` |  |  |
+| 0x40 | `animation_list` | `nDraw::Animation::ANIMATION_LIST*` |  |  |
+
+#### `rMaterial::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rMaterial::TEXTURE_INFO`
+
+A struct of 88 bytes (0x58); no base.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x0 | `dti` | `u32` |  |  |
+| 0x4 | `padding` | `u32` |  |  |
+| 0x8 | `ptex` | `rTexture*` |  |  |
+| 0x10 | `plut` | `nDraw::Texture*` |  |  |
+| 0x18 | `(anonymous)` | `rMaterial::TEXTURE_INFO::anonymous_type` |  |  |
+| 0x18 | `rpath` | `MT_CHAR[64]` |  |  |
+| 0x18 | `lutinfo` | `rMaterial::LUT_INFO` | 64 |  |
+
+### Other resources it names
+
+- [`rTexture`](rTexture.md)
+
+### Readers
+
+- `rModel::getMaterialResource` (`shared/rModel.cpp`)
+- `rModel::initMaterial` (`shared/rModel.cpp`)
+- `save` (`derived/rMaterial.save.cpp`)
+- `uBaseModel::setMaterialData` (`shared/uBaseModel.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 ```mermaid

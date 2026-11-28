@@ -1,0 +1,59 @@
+classDiagram
+    direction BT
+    class n0["rNavigationMesh"]
+    class n1["cAIObject"]
+    class n2["cAIQuadTree"]
+    class n3["cAITask"]
+    class n4["cAITaskJobPrim"]
+    class n5["cAITaskJobPrimList"]
+    class n6["cAITreeBase"]
+    class n7["cAITreeBase::Node"]
+    class n8["cAITreeBase::Node::ObjectList"]
+    class n9["nAI::TaskPerformanceInfo"]
+    class n10["nAI::TaskPerformanceInfo::LOD"]
+    class n11["rNavigationMesh::HEADER"]
+    class n12["rNavigationMesh::MyDTI"]
+    class n13["rNavigationMesh::nodeData"]
+    class n14["rNavigationMesh::nodeData::LinkInfo"]
+    class n15["rNavigationMesh::nodeData::MyDTI"]
+    class n16["rNavigationMesh::nodeData::PolygonArea"]
+    class n17["rNavigationMesh::nodeInfo"]
+    class n18["rNavigationMesh::nodeInfo::MyDTI"]
+    class n19["MtDTI"]
+    class n20["MtObject"]
+    n0 --> n2 : mpQuadTree
+    n0 ..> n7 : creates
+    n0 *-- n11 : mCoreHeader
+    n0 ..> n12 : creates
+    n0 --> n13 : mpNode
+    n0 ..> n15 : creates
+    n0 --> n17 : mpNodeInfo
+    n0 ..> n18 : creates
+    n1 --|> n20
+    n2 --|> n6
+    n3 --|> n1
+    n3 --> n3 : mpBackgroundPrevTask, mpBackgroundNextTask
+    n3 --> n4 : mpCurrentJobPrimitive
+    n3 *-- n5 : mJobList
+    n3 --> n9 : mpPerformanceInfo
+    n4 --|> n1
+    n4 --> n3 : mpOwner
+    n4 --> n4 : mpNext
+    n5 --|> n1
+    n5 --> n4 : mpList, mpListBottom
+    n6 --|> n3
+    n6 --> n7 : mpNode
+    n7 --> n8 : mpObjectList
+    n7 --|> n20
+    n9 --> n10 : mLODList
+    n9 --|> n20
+    n10 --|> n20
+    n12 --|> n19
+    n13 --> n14 : mpLinkInformation
+    n13 *-- n16 : mPolygonArea
+    n13 --|> n20
+    n15 --|> n19
+    n17 --|> n20
+    n18 --|> n19
+    cssClass "n0,n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14,n15,n16,n17,n18" application
+    cssClass "n19,n20" framework

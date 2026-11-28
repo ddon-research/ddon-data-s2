@@ -56,6 +56,64 @@ The default `rTbl2<cFurnitureData>::loadCore` (0x1a91550) is also in the ELF. No
 
 The 2 members the dump does not print (`mPos`, `mAngle`) are left out. ddon-extractor's JSON disagrees on all 114 `mOmId` values, and the reconstruction's load decides: the extractor reads each record one `u32` early, so its `OmId` is 0 and its `Pos.X` is 7.04755e-40, the `f32` whose bits are 502930, this load's `mOmId`. Its `Pos` and `Angle` are shifted the same way and are not shown.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rFurnitureData` holds its data in, from the DWARF layout records: 2 types with 3 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rFurnitureData.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cFurnitureData`](../../data-classes/game-data-tables/cFurnitureData.md) |  | `MtObject` | 3 |
+| `rFurnitureData::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rFurnitureData`
+
+No data members.
+
+### Nested types
+
+#### `rFurnitureData::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cFurnitureData` | 3 | 48 | [`cFurnitureData`](../../data-classes/game-data-tables/cFurnitureData.md) |
+
+### Readers
+
+- `allocData` (`rFurnitureData/rFurnitureData.cpp`)
+- `allocData` (`shared/rTbl2.cpp`)
+- `cFurnitureData::MyDTI::newInstance` (`rFurnitureData/rFurnitureData.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`rFurnitureData/rFurnitureData.cpp`)
+- `getDataNum` (`rFurnitureData/rFurnitureData.cpp`)
+- `load` (`rFurnitureData/rFurnitureData.cpp`)
+- `loadCore` (`rFurnitureData/rFurnitureData.cpp`)
+- `save` (`derived/rFurnitureData.save.cpp`)
+- `uStageMyRoom::initFurniture` (`shared/uStageMyRoom.cpp`)
+- `uStageMyRoom::uStageMyRoom` (`shared/uStageMyRoom.cpp`)
+- `~rTbl2` (`rFurnitureData/rFurnitureData.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

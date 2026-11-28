@@ -1,0 +1,13 @@
+classDiagram
+    direction BT
+    class n0["rFreeF32Tbl"]
+    class n1["rFreeF32Tbl::MyDTI"]
+    class n2["rFreeF32Tbl::stHeader"]
+    class n3["rFreeF32Tbl::stTag"]
+    class n4["MtDTI"]
+    n0 ..> n1 : creates
+    n0 --> n2 : mpHeader
+    n1 --|> n4
+    n2 *-- n3 : Tags
+    cssClass "n0,n1,n2,n3" application
+    cssClass "n4" framework

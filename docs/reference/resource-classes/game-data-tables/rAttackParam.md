@@ -68,6 +68,81 @@ The [rTbl2 layout](../../formats/rtbl2.md), with the class's own `loadCore` (0x6
 
 The first 12 of 95 members.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rAttackParam` holds its data in, from the DWARF layout records: 2 types with 95 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rAttackParam.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cAttackParam`](../../data-classes/game-data-tables/cAttackParam.md) |  | `MtObject` | 95 |
+| `rAttackParam::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rAttackParam`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x7c | `mUParam32` | `u32[4]` |  |  |
+| 0x90 | `mUParam64` | `u64[2]` |  |  |
+
+### Nested types
+
+#### `rAttackParam::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cAttackParam` | 95 | 288 | [`cAttackParam`](../../data-classes/game-data-tables/cAttackParam.md) |
+
+### Readers
+
+- `allocData` (`shared/rAttackParam.cpp`)
+- `allocData` (`shared/rTbl2.cpp`)
+- `cAttackParam::MyDTI::newInstance` (`shared/rAttackParam.cpp`)
+- `cBlowShrinkDmInfo::calcBaseBlowAttack` (`shared/cBlowShrinkDmInfo.cpp`)
+- `cBlowShrinkDmInfo::calcBaseShrinkAttack` (`shared/cBlowShrinkDmInfo.cpp`)
+- `cHitInfo::getAttackParam` (`shared/cpObjCollision.cpp`)
+- `cHitInfo::getDefendParam` (`shared/cpObjCollision.cpp`)
+- `cHitInfo::setAttackParam` (`shared/cpObjCollision.cpp`)
+- `cHitNode::cHitNode` (`shared/cHitNode.cpp`)
+- `cHitNode::getAttackParamFromAttackNo` (`shared/cHitNode.cpp`)
+- `cHitNode::setAttackParam` (`shared/cHitNode.cpp`)
+- `cHitNode::setAttackParamFromAttackNo` (`shared/cHitNode.cpp`)
+- `cHitNode::setAttackParamRes` (`shared/cHitNode.cpp`)
+- `cpCatchCtrl::catchHitGroupOther` (`shared/cpCatchCtrl.cpp`)
+- `cpCatchCtrl::catchHitGroupPlayer` (`shared/cpCatchCtrl.cpp`)
+- `cpEnemyReact::checkCountConditions` (`shared/cpEnemyReact.cpp`)
+- `cpErosionEnemyBase::setErosionAttackParam` (`shared/cpErosionEnemyBase.cpp`)
+- `cpHpDamageCtrl::makeDamageAdj` (`shared/cpHpDamageCtrl.cpp`)
+- `cpJob02::callbackAttackTest` (`shared/cpJob02.cpp`)
+- `cpJob02::callbackCatch_Shl` (`shared/cpJob02.cpp`)
+- `cpJob02::callbackCatch_sub` (`shared/cpJob02.cpp`)
+- `cpJob07::replaceHitInfo_CUSTOM_14` (`shared/cpJob07.cpp`)
+- `cpObjCollisionBase::createNodeCore` (`shared/cpObjCollision.cpp`)
+- `cpObjCollisionBase::createNodeFromIndex` (`shared/cpObjCollision.cpp`)
+- `cpObjCollisionBase::setAttackParam` (`shared/cpObjCollision.cpp`)
+- and 33 more
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

@@ -39,6 +39,84 @@ The parameters of a physically based sky: sun colour and scattering, atmosphere 
 
 `rSky::save` (0x11e0ab0) writes the same, with the sun texture's path.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rSky` holds its data in, from the DWARF layout records: 1 type with 0 fields, 1 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rSky.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rSky::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rSky`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mSunColor` | `MtVector3` | 16 |  |
+| 0x80 | `mStarryAmbientColor` | `MtVector3` | 16 |  |
+| 0x90 | `mRamda` | `MtVector3` | 16 |  |
+| 0xa0 | `mRayleighScatteringBase` | `f32` |  |  |
+| 0xa4 | `mObliquity` | `f32` |  |  |
+| 0xa8 | `mSpinDirection` | `u32` |  |  |
+| 0xac | `mEclipticLongitude` | `u32` |  |  |
+| 0xb0 | `mLatitude` | `f32` |  |  |
+| 0xb4 | `mSunMultiplier` | `f32` |  |  |
+| 0xb8 | `mEarthRadius` | `f32` |  |  |
+| 0xbc | `mAtmosphereHeight` | `f32` |  |  |
+| 0xc0 | `mAtmosphereAverageDensityHeight` | `f32` |  |  |
+| 0xc4 | `mAerosolHeight` | `f32` |  |  |
+| 0xc8 | `mAerosolAverageDensityHeight` | `f32` |  |  |
+| 0xcc | `mSecondaryScattering` | `f32` |  |  |
+| 0xd0 | `mpSunTexture` | `rTexture*` |  |  |
+| 0xd8 | `mSunBodySize` | `f32` |  |  |
+| 0xdc | `mSunRadius` | `f32` |  |  |
+| 0xe0 | `mSunDistance` | `f32` |  |  |
+| 0xf0 | `mStarrySkyColor` | `MtVector3[4]` | 64 |  |
+| 0x130 | `mStarrySkyColorT1` | `f32` |  |  |
+| 0x134 | `mStarrySkyColorT2` | `f32` |  |  |
+| 0x138 | `mMoonAge` | `f32` |  |  |
+| 0x13c | `mMoonFluctuationAmplitude` | `f32` |  |  |
+| 0x140 | `mMoonFluctuationPhase` | `f32` |  |  |
+| 0x144 | `mMoonBodySize` | `f32` |  |  |
+| 0x148 | `mMoonRadius` | `f32` |  |  |
+| 0x14c | `mMoonDistance` | `f32` |  |  |
+| 0x150 | `mMoonMultiplier` | `f32` |  |  |
+| 0x158 | `mpMoonTexture` | `rTexture*` |  |  |
+| 0x160 | `mMoonColor` | `MtVector3` | 16 |  |
+| 0x170 | `mEarthShine` | `f32` |  |  |
+
+### Nested types
+
+#### `rSky::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Other resources it names
+
+- [`rTexture`](../texture-and-material/rTexture.md)
+
+### Readers
+
+- `rWeatherStageInfo::load` (`shared/rWeatherInfo.cpp`)
+- `uSky::setResource` (`rLayout/uSky.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 ```mermaid

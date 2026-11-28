@@ -46,6 +46,69 @@ An [rTbl2](../../formats/rtbl2.md) table. After the version, `loadCore` (0x640ae
 
 † ddon-extractor's value: the dump does not print this member's type. 1 member the dump does not print and the extractor does not name is left out. ddon-extractor's JSON agrees on all 1,150 values compared.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rAIPawnSkillParamTbl` holds its data in, from the DWARF layout records: 5 types with 13 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rAIPawnSkillParamTbl.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cAIPawnSkillParamNode`](../../data-classes/ai-and-fsm/cAIPawnSkillParamNode.md) |  | `cAIResource` | 8 |
+| `rAIPawnSkillParamTbl::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rAIPawnSkillParamTbl`
+
+No data members.
+
+### Nested types
+
+#### `rAIPawnSkillParamTbl::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cAIPawnSkillParamNode` | 8 | 112 | [`cAIPawnSkillParamNode`](../../data-classes/ai-and-fsm/cAIPawnSkillParamNode.md) |
+| `cAIResource` | 0 | 8 | [`cAIResource`](../../data-classes/ai-and-fsm/cAIResource.md) |
+| `nDDOUtility::cBitSet<14>` | 1 | 4 | [`nDDOUtility::cBitSet<14>`](../../data-classes/ai-and-fsm/nDDOUtility.cBitSet-14.md) |
+| `stSkillRangeXZY` | 4 | 16 | [`stSkillRangeXZY`](../../data-classes/ai-and-fsm/stSkillRangeXZY.md) |
+
+### Readers
+
+- `allocData` (`shared/rAIPawnSkillParam.cpp`)
+- `allocData` (`shared/rTbl2.cpp`)
+- `cAIFSM::Core::ClearTransitionFromAllOnceParam::MyDTI::newInstance` (`rAIFSM/cAIFSM.cpp`)
+- `cAIPawnSkillParamNode::MyDTI::newInstance` (`shared/rAIPawnSkillParam.cpp`)
+- `cAIResource::MyDTI::newInstance` (`shared/cAIObject.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`shared/rAIPawnSkillParam.cpp`)
+- `getDataNum` (`shared/rAIPawnSkillParam.cpp`)
+- `load` (`shared/rAIPawnSkillParam.cpp`)
+- `loadCore` (`shared/rAIPawnSkillParam.cpp`)
+- `sAIPawnSys::findAIPawnSkillParamNode` (`shared/sAIPawnSys.cpp`)
+- `save` (`derived/rAIPawnSkillParamTbl.save.cpp`)
+- `table_rAIPawnSkillParamTbl` (`derived/rAIPawnSkillParamTbl.save.cpp`)
+- `~rTbl2` (`shared/rAIPawnSkillParam.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

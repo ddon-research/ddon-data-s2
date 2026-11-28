@@ -38,6 +38,77 @@ Controller vibration patterns that effects and cut scenes play: a frame rate, a 
 
 `rVibration::save` (0x1205ca0, an approximate body) writes the 16-byte header (magic, version, `ParamBuffSize`, `BaseFps` as an integer, `ListNum`) and the buffer, and succeeds when every byte is written.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rVibration` holds its data in, from the DWARF layout records: 1 type with 0 fields, 1 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rVibration.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rVibration::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rVibration`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mpParamBuff` | `u8*` |  |  |
+| 0x78 | `mParamBuffSize` | `u32` |  |  |
+| 0x7c | `mBaseFps` | `f32` |  |  |
+| 0x80 | `mListNum` | `u32` |  |  |
+
+### Nested types
+
+#### `rVibration::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Enums
+
+#### `rVibration::VIB_OPTION_FLAG`
+
+| Enumerator | Value | Meaning |
+| --- | --- | --- |
+| `VIB_OPTION_FLAG_RESERVED0` | 1 |  |
+| `VIB_OPTION_FLAG_RESERVED1` | 2 |  |
+| `VIB_OPTION_FLAG_RESERVED2` | 4 |  |
+| `VIB_OPTION_FLAG_RESERVED3` | 8 |  |
+| `VIB_OPTION_FLAG_FADE` | -2147483648 |  |
+
+#### `rVibration::VIB_TYPE`
+
+| Enumerator | Value | Meaning |
+| --- | --- | --- |
+| `VIB_TYPE_NONE` | 0 |  |
+| `VIB_TYPE_SINGLE` | 1 |  |
+| `VIB_TYPE_NUM` | 2 |  |
+
+### Readers
+
+- `cpVibration::setVibration` (`shared/cpVibration.cpp`)
+- `rEffectList::ResourceInfo::createGeneratorResources` (`shared/rEffectList.cpp`)
+- `sEventManager::loadCmnResource` (`shared/sEventManager.cpp`)
+- `sVibration::VibControl::start` (`shared/sVibration.cpp`)
+- `sVibration::reqVib` (`shared/sVibration.cpp`)
+- `sVibration::setVibration` (`shared/sVibration.cpp`)
+- `sVibrationExt::reqVibration` (`shared/sVibrationExt.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

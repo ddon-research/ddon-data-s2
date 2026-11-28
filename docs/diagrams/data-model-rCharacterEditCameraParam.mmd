@@ -1,0 +1,19 @@
+classDiagram
+    direction BT
+    class n0["rCharacterEditCameraParam"]
+    class n1["cCharacterEditCameraParam"]
+    class n2["cCharacterEditCameraParam::cCameraParam"]
+    class n3["rCharacterEditCameraParam::MyDTI"]
+    class n4["uCharacterEditCameraBase::cLimit"]
+    class n5["MtDTI"]
+    class n6["MtObject"]
+    n0 ..> n1 : creates
+    n0 ..> n3 : creates
+    n1 *-- n2 : mNear, mFar
+    n1 *-- n4 : mLimitRotateX, mLimitRotateY, mLimitLength
+    n1 --|> n6
+    n2 --|> n6
+    n3 --|> n5
+    n4 --|> n6
+    cssClass "n0,n1,n2,n3,n4" application
+    cssClass "n5,n6" framework

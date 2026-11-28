@@ -1,0 +1,29 @@
+classDiagram
+    direction BT
+    class n0["rEffect2D"]
+    class n1["rEffect2D::E2D_PARAM_DRAW"]
+    class n2["rEffect2D::E2D_PARTICLE_COMMON"]
+    class n3["rEffect2D::E2D_PARTICLE_MODEL"]
+    class n4["rEffect2D::E2D_PARTICLE_PAT_COMMON"]
+    class n5["rEffect2D::E2D_PARTICLE_PRIM_COMMON"]
+    class n6["rEffect2D::MyDTI"]
+    class n7["rEffect2D::ResourceInfo"]
+    class n8["MtDTI"]
+    class n9["rRenderTargetTexture"]
+    class n10["rTexture"]
+    n0 ..> n2 : creates
+    n0 ..> n3 : creates
+    n0 ..> n5 : creates
+    n0 ..> n6 : creates
+    n0 --> n7 : mResourceInfo
+    n0 --> n9 : mpRTTexture
+    n0 --> n10 : mpBackTexture
+    n2 *-- n1 : DrawTargetParam
+    n3 --|> n2
+    n4 --|> n2
+    n5 --|> n4
+    n6 --|> n8
+    n7 --> n10 : mpTexture
+    cssClass "n0,n1,n2,n3,n4,n5,n6,n7" application
+    cssClass "n8" framework
+    cssClass "n9,n10" data

@@ -34,6 +34,83 @@ What the loading screens show per area: for each area number a list of screens, 
 
 The one property, from `rLoadingParam::createProperty`, is `mArray`: the `cDataList` objects, each with `mAreaNo` (0x8, `u32`) and `mList` (0x10, `MtTypedArray<cData>`); each `cData` holds `mMsgIdx` (0x8) and `mImgId` (0xc), both `u32`. The sample file's class table names exactly these properties (`mArray`, `mAreaNo`, `mList`, `mMsgIdx`, `mImgId`, with the array's `mAutoDelete` and `mpArray`).
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rLoadingParam` holds its data in, from the DWARF layout records: 5 types with 4 fields, 5 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rLoadingParam.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rLoadingParam::MyDTI` |  | `MtDTI` | 0 |
+| `rLoadingParam::cData` |  | `MtObject` | 2 |
+| `rLoadingParam::cData::MyDTI` |  | `MtDTI` | 0 |
+| `rLoadingParam::cDataList` |  | `MtObject` | 2 |
+| `rLoadingParam::cDataList::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rLoadingParam`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mArray` | `MtTypedArray<rLoadingParam::cDataList>` | 32 |  |
+
+### Nested types
+
+#### `rLoadingParam::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rLoadingParam::cData`
+
+A class of 16 bytes (0x10); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mMsgIdx` | `u32` |  |  |
+| 0xc | `mImgId` | `u32` |  |  |
+
+#### `rLoadingParam::cData::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rLoadingParam::cDataList`
+
+A class of 48 bytes (0x30); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mAreaNo` | `u32` |  |  |
+| 0x10 | `mList` | `MtTypedArray<rLoadingParam::cData>` | 32 |  |
+
+#### `rLoadingParam::cDataList::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Readers
+
+- `uGUILoading::loadResource` (`shared/uGUILoading.cpp`)
+- `~MtTypedArray` (`rLoadingParam/rLoadingParam.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

@@ -1,0 +1,20 @@
+classDiagram
+    direction BT
+    class n0["rWeatherStageInfo"]
+    class n1["rWeatherStageInfo::MyDTI"]
+    class n2["MtDTI"]
+    class n3["rModel"]
+    class n4["rScheduler"]
+    class n5["rSky"]
+    class n6["rStarCatalog"]
+    class n7["rTexture"]
+    n0 ..> n1 : creates
+    n0 *-- n3 : mpStarModel
+    n0 *-- n4 : mpModelScheduler
+    n0 *-- n5 : mpSkyRes, mpRefSkyRes
+    n0 *-- n6 : mpStarCatalog
+    n0 *-- n7 : mpStarTex
+    n1 --|> n2
+    cssClass "n0,n1" application
+    cssClass "n2" framework
+    cssClass "n3,n4,n5,n6,n7" data

@@ -49,6 +49,63 @@ A default [rTbl2](../../formats/rtbl2.md) table. `loadData` (0x645b10, a recorde
 
 The first 8 of 12 members. ddon-extractor's JSON agrees on all 252 values compared.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rAreaMasterSpotData` holds its data in, from the DWARF layout records: 3 types with 12 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rAreaMasterSpotData.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cAreaMasterSpotData`](../../data-classes/gui-and-text/cAreaMasterSpotData.md) |  | `cUIResource` | 12 |
+| `rAreaMasterSpotData::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rAreaMasterSpotData`
+
+No data members.
+
+### Nested types
+
+#### `rAreaMasterSpotData::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cAreaMasterSpotData` | 12 | 48 | [`cAreaMasterSpotData`](../../data-classes/gui-and-text/cAreaMasterSpotData.md) |
+| `cUIResource` | 0 | 8 | [`cUIResource`](../../data-classes/shared/cUIResource.md) |
+
+### Readers
+
+- `allocData` (`shared/rTbl2.cpp`)
+- `cAreaMasterSpotData::MyDTI::newInstance` (`shared/rAreaMasterSpotData.cpp`)
+- `cUIResource::MyDTI::newInstance` (`shared/cUIObject.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`shared/rAreaMasterSpotData.cpp`)
+- `getDataNum` (`shared/rAreaMasterSpotData.cpp`)
+- `load` (`shared/rAreaMasterSpotData.cpp`)
+- `loadCore` (`shared/rAreaMasterSpotData.cpp`)
+- `save` (`derived/rAreaMasterSpotData.save.cpp`)
+- `~rTbl2` (`shared/rAreaMasterSpotData.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

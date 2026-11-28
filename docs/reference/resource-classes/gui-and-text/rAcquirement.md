@@ -38,3 +38,16 @@ Not a resource class: in DWARF, `rAcquirement` is a namespace that holds the fou
 | [rAcquirement::rNormalSkillData](rAcquirement-rNormalSkillData.md) | `.nsd` | `cNormalSkillData`: core skills |
 
 The record classes and their level records (`cAbilityLevelData`, `cSkillLevelData`) live in the same namespace and header.
+
+## Data model
+
+<!-- data-model:generated begin -->
+The bundle has no DWARF layout record of `rAcquirement`, so no data model is drawn.
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+

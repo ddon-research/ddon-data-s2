@@ -43,6 +43,78 @@ An [rTbl2](../../formats/rtbl2.md) table with a header of its own. After the ver
 
 The file holds no record.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rIKCtrl` holds its data in, from the DWARF layout records: 2 types with 1 field, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rIKCtrl.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cIKCtrl`](../../data-classes/animation-and-motion/cIKCtrl.md) |  | `MtObject` | 1 |
+| `rIKCtrl::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rIKCtrl`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x80 | `mCnsIKResPath_RArm` | `cResPath<rCnsIK>` | 8 |  |
+| 0x88 | `mCnsIKResPath_LArm` | `cResPath<rCnsIK>` | 8 |  |
+| 0x90 | `mCnsIKResPath_RLeg` | `cResPath<rCnsIK>` | 8 |  |
+| 0x98 | `mCnsIKResPath_LLeg` | `cResPath<rCnsIK>` | 8 |  |
+| 0xa0 | `mFullbodyIKResPath` | `cResPath<rFullbodyIKHuman2>` | 8 |  |
+| 0xa8 | `mRArmType` | `u32` |  |  |
+| 0xac | `mLArmType` | `u32` |  |  |
+| 0xb0 | `mRLegType` | `u32` |  |  |
+| 0xb4 | `mLLegType` | `u32` |  |  |
+
+### Nested types
+
+#### `rIKCtrl::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cIKCtrl` | 1 | 16 | [`cIKCtrl`](../../data-classes/animation-and-motion/cIKCtrl.md) |
+
+### Other resources it names
+
+- [`rCnsIK`](rCnsIK.md)
+- [`rFullbodyIKHuman2`](rFullbodyIKHuman2.md)
+
+### Readers
+
+- `allocData` (`rIKCtrl/rIKCtrl.cpp`)
+- `allocData` (`shared/rTbl2.cpp`)
+- `cIKCtrl::MyDTI::newInstance` (`rIKCtrl/rIKCtrl.cpp`)
+- `cpIKCtrl::setResource` (`shared/cpIKCtrl.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`rIKCtrl/rIKCtrl.cpp`)
+- `getDataNum` (`rIKCtrl/rIKCtrl.cpp`)
+- `load` (`rIKCtrl/rIKCtrl.cpp`)
+- `loadCore` (`rIKCtrl/rIKCtrl.cpp`)
+- `save` (`derived/rIKCtrl.save.cpp`)
+- `~rTbl2` (`rIKCtrl/rIKCtrl.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

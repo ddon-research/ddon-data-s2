@@ -1,0 +1,22 @@
+classDiagram
+    direction BT
+    class n0["rOccluderEx"]
+    class n1["nZone::ShapeInfoBase"]
+    class n2["rOccluderEx::MyDTI"]
+    class n3["sOccluderEx::Area"]
+    class n4["sOccluderEx::Shape"]
+    class n5["MtDTI"]
+    class n6["MtObject"]
+    class n7["rOccluder"]
+    n0 ..> n2 : creates
+    n0 ..> n3 : creates
+    n0 ..> n4 : creates
+    n1 --|> n6
+    n2 --|> n5
+    n3 --|> n6
+    n3 --> n7 : mprOCC
+    n4 --> n1 : mpZShape
+    n4 --|> n6
+    cssClass "n0,n1,n2,n3,n4" application
+    cssClass "n5,n6" framework
+    cssClass "n7" data

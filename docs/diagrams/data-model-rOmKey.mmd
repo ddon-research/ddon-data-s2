@@ -1,0 +1,22 @@
+classDiagram
+    direction BT
+    class n0["rOmKey"]
+    class n1["rOmKey::MyDTI"]
+    class n2["rOmKey::cItem"]
+    class n3["rOmKey::cItem::MyDTI"]
+    class n4["rOmKey::cOmKey"]
+    class n5["rOmKey::cOmKey::MyDTI"]
+    class n6["MtDTI"]
+    class n7["MtObject"]
+    n0 ..> n1 : creates
+    n0 *-- n2 : mItem
+    n0 ..> n3 : creates
+    n0 *-- n4 : mOmKey
+    n0 ..> n5 : creates
+    n1 --|> n6
+    n2 --|> n7
+    n3 --|> n6
+    n4 --|> n7
+    n5 --|> n6
+    cssClass "n0,n1,n2,n3,n4,n5" application
+    cssClass "n6,n7" framework

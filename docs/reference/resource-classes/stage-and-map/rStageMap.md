@@ -53,6 +53,66 @@ The game cannot write the table; the derived save inverts the load.
 
 † ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 543 values compared.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rStageMap` holds its data in, from the DWARF layout records: 3 types with 9 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rStageMap.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cStageMap`](../../data-classes/stage-and-map/cStageMap.md) |  | `MtObject` | 5 |
+| [`cStageMap::cParam`](../../data-classes/stage-and-map/cStageMap.cParam.md) |  | `MtObject` | 4 |
+| `rStageMap::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rStageMap`
+
+No data members.
+
+### Nested types
+
+#### `rStageMap::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cStageMap` | 5 | 56 | [`cStageMap`](../../data-classes/stage-and-map/cStageMap.md) |
+| `cStageMap::cParam` | 4 | 48 | [`cStageMap::cParam`](../../data-classes/stage-and-map/cStageMap.cParam.md) |
+
+### Readers
+
+- `allocData` (`shared/rTbl2.cpp`)
+- `cStageMap::MyDTI::newInstance` (`rStageMap/rStageMap.cpp`)
+- `cStageMap::cParam::MyDTI::newInstance` (`rStageMap/rStageMap.cpp`)
+- `deleteData` (`rStageMap/rStageMap.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`rStageMap/rStageMap.cpp`)
+- `getDataNum` (`rStageMap/rStageMap.cpp`)
+- `load` (`rStageMap/rStageMap.cpp`)
+- `loadCore` (`rStageMap/rStageMap.cpp`)
+- `save` (`derived/rStageMap.save.cpp`)
+- `~MtTypedArray` (`rStageMap/rStageMap.cpp`)
+- `~rTbl2` (`rStageMap/rStageMap.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

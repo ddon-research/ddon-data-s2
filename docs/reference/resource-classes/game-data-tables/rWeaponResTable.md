@@ -59,6 +59,83 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cWeaponResTable>::load` (0x1a
 
 † ddon-extractor's value: the dump does not print this member's type. 8 members the dump does not print and the extractor does not name are left out. ddon-extractor's JSON agrees on all 3,906 values compared.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rWeaponResTable` holds its data in, from the DWARF layout records: 2 types with 13 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rWeaponResTable.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cWeaponResTable`](../../data-classes/shared/cWeaponResTable.md) |  | `MtObject` | 13 |
+| `rWeaponResTable::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rWeaponResTable`
+
+No data members.
+
+### Nested types
+
+#### `rWeaponResTable::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cWeaponResTable` | 13 | 96 | [`cWeaponResTable`](../../data-classes/shared/cWeaponResTable.md) |
+
+### Other resources it names
+
+- [`rDDOModelMontage`](../model-and-mesh/rDDOModelMontage.md)
+- [`rDeformWeightMap`](../model-and-mesh/rDeformWeightMap.md)
+- [`rEffectProvider`](../effect/rEffectProvider.md)
+- [`rModel`](../model-and-mesh/rModel.md)
+- [`rSoundRequest`](../sound/rSoundRequest.md)
+
+### Readers
+
+- `allocData` (`shared/rTbl2.cpp`)
+- `cPlayerLoadManager::createProtectorEx` (`shared/cPlayerLoadManager.cpp`)
+- `cPlayerLoadManager::createWeaponEx` (`shared/cPlayerLoadManager.cpp`)
+- `cPlayerLoadManager::getWeaponArcTagEx` (`shared/cPlayerLoadManager.cpp`)
+- `cWeaponResTable::MyDTI::newInstance` (`rWeaponResTable/rWeaponResTable.cpp`)
+- `cpEquip::changeWeapon` (`shared/cpEquip.cpp`)
+- `deleteData` (`rWeaponResTable/rWeaponResTable.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`rWeaponResTable/rWeaponResTable.cpp`)
+- `getDataNum` (`rWeaponResTable/rWeaponResTable.cpp`)
+- `load` (`rWeaponResTable/rWeaponResTable.cpp`)
+- `loadCore` (`rWeaponResTable/rWeaponResTable.cpp`)
+- `sGame::createWepArcParam` (`shared/sGame.cpp`)
+- `sGame::getWepResData` (`shared/sGame.cpp`)
+- `sGame::getWepResTable` (`shared/sGame.cpp`)
+- `sSoundExt::getSndWepResource` (`shared/sSoundExt.cpp`)
+- `save` (`derived/rWeaponResTable.save.cpp`)
+- `uArmor::createArmorModel` (`shared/uArmor.cpp`)
+- `uArmor::createArmorModelHumanEnemy` (`shared/uArmor.cpp`)
+- `uWeapon::createWeaponModel` (`shared/uWeapon.cpp`)
+- `uWeapon::createWeaponModelCore` (`shared/uWeapon.cpp`)
+- `uWeapon::getNpcItemArcTag` (`shared/uWeapon.cpp`)
+- `~rTbl2` (`rWeaponResTable/rWeaponResTable.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 ```mermaid

@@ -46,6 +46,70 @@ A default [rTbl2](../../formats/rtbl2.md) table. `loadData` (0x645cd0) reads eac
 
 † ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 17 values compared.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rAreaMasterSpotDetailData` holds its data in, from the DWARF layout records: 5 types with 10 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rAreaMasterSpotDetailData.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cAreaMasterSpotDetailData`](../../data-classes/gui-and-text/cAreaMasterSpotDetailData.md) |  | `cUIResource` | 3 |
+| `rAreaMasterSpotDetailData::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rAreaMasterSpotDetailData`
+
+No data members.
+
+### Nested types
+
+#### `rAreaMasterSpotDetailData::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cAreaMasterSpotDetailData` | 3 | 80 | [`cAreaMasterSpotDetailData`](../../data-classes/gui-and-text/cAreaMasterSpotDetailData.md) |
+| `cSpotEnemyData` | 4 | 24 | [`cSpotEnemyData`](../../data-classes/gui-and-text/cSpotEnemyData.md) |
+| `cSpotItemData` | 3 | 16 | [`cSpotItemData`](../../data-classes/gui-and-text/cSpotItemData.md) |
+| `cUIResource` | 0 | 8 | [`cUIResource`](../../data-classes/shared/cUIResource.md) |
+
+### Readers
+
+- `allocData` (`shared/rAreaMasterSpotData.cpp`)
+- `allocData` (`shared/rTbl2.cpp`)
+- `cAreaMasterSpotDetailData::MyDTI::newInstance` (`shared/rAreaMasterSpotData.cpp`)
+- `cSpotEnemyData::MyDTI::newInstance` (`shared/rAreaMasterSpotData.cpp`)
+- `cSpotItemData::MyDTI::newInstance` (`shared/rAreaMasterSpotData.cpp`)
+- `cUIResource::MyDTI::newInstance` (`shared/cUIObject.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`shared/rAreaMasterSpotData.cpp`)
+- `getDataNum` (`shared/rAreaMasterSpotData.cpp`)
+- `load` (`shared/rAreaMasterSpotData.cpp`)
+- `loadCore` (`shared/rAreaMasterSpotData.cpp`)
+- `nDDOIO::readMtArray` (`shared/rAreaMasterSpotData.cpp`)
+- `save` (`derived/rAreaMasterSpotDetailData.save.cpp`)
+- `~MtTypedArray` (`shared/rAreaMasterSpotData.cpp`)
+- `~rTbl2` (`shared/rAreaMasterSpotData.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

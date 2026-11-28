@@ -1,0 +1,18 @@
+classDiagram
+    direction BT
+    class n0["rCharacterEditModelPalette"]
+    class n1["cCharacterEditModelPalette"]
+    class n2["cCharacterEditPaletteBase"]
+    class n3["rCharacterEditModelPalette::MyDTI"]
+    class n4["MtDTI"]
+    class n5["MtObject"]
+    class n6["rModel"]
+    n0 ..> n1 : creates
+    n0 ..> n3 : creates
+    n1 --|> n2
+    n1 *-- n6 : mPath
+    n2 --|> n5
+    n3 --|> n4
+    cssClass "n0,n1,n2,n3" application
+    cssClass "n4,n5" framework
+    cssClass "n6" data

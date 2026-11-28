@@ -44,6 +44,59 @@ The chant commands of one magic job: per spell, three lists of stick directions 
 | [3 entries] | [7 entries] | [5 entries] |
 | [3 entries] | [7 entries] | [5 entries] |
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rMagicCommandList` holds its data in, from the DWARF layout records: 3 types with 4 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rMagicCommandList.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cMagicCommandList`](../../data-classes/game-data-other/cMagicCommandList.md) |  | `MtObject` | 3 |
+| `rMagicCommandList::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rMagicCommandList`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mMagicCommandList` | `MtTypedArray<cMagicCommandList>` | 32 |  |
+
+### Nested types
+
+#### `rMagicCommandList::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cMagicCommand` | 1 | 16 | [`cMagicCommand`](../../data-classes/game-data-other/cMagicCommand.md) |
+| `cMagicCommandList` | 3 | 104 | [`cMagicCommandList`](../../data-classes/game-data-other/cMagicCommandList.md) |
+
+### Readers
+
+- `cMagicCommand::MyDTI::newInstance` (`rMagicCommandList/rMagicCommand.cpp`)
+- `cMagicCommandList::MyDTI::newInstance` (`rMagicCommandList/rMagicCommand.cpp`)
+- `cpChantCommand::setChantData` (`shared/cpChantCommand.cpp`)
+- `~MtTypedArray` (`rMagicCommandList/rMagicCommand.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

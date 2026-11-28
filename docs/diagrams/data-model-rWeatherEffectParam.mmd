@@ -1,0 +1,15 @@
+classDiagram
+    direction BT
+    class n0["rWeatherEffectParam"]
+    class n1["cEffectCorrectParam"]
+    class n2["rWeatherEffectParam::MyDTI"]
+    class n3["stEffectColorParam"]
+    class n4["MtDTI"]
+    class n5["MtObject"]
+    n0 *-- n1 : mpParamList
+    n0 ..> n2 : creates
+    n1 *-- n3 : mEfcColorParam
+    n1 --|> n5
+    n2 --|> n4
+    cssClass "n0,n1,n2,n3" application
+    cssClass "n4,n5" framework

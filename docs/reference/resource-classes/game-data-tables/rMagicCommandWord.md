@@ -40,6 +40,62 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 Every member (1) is a type the dump does not print, and no extractor JSON names them: no value to show.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rMagicCommandWord` holds its data in, from the DWARF layout records: 2 types with 1 field, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rMagicCommandWord.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cMagicCommandWord`](../../data-classes/game-data-tables/cMagicCommandWord.md) |  | `MtObject` | 1 |
+| `rMagicCommandWord::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rMagicCommandWord`
+
+No data members.
+
+### Nested types
+
+#### `rMagicCommandWord::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cMagicCommandWord` | 1 | 136 | [`cMagicCommandWord`](../../data-classes/game-data-tables/cMagicCommandWord.md) |
+
+### Readers
+
+- `allocData` (`shared/rTbl2.cpp`)
+- `cMagicCommandWord::MyDTI::newInstance` (`rMagicCommandWord/rMagicCommandWord.cpp`)
+- `cpChantCommand::setChantData` (`shared/cpChantCommand.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`rMagicCommandWord/rMagicCommandWord.cpp`)
+- `getDataNum` (`rMagicCommandWord/rMagicCommandWord.cpp`)
+- `load` (`rMagicCommandWord/rMagicCommandWord.cpp`)
+- `loadCore` (`rMagicCommandWord/rMagicCommandWord.cpp`)
+- `save` (`derived/rMagicCommandWord.save.cpp`)
+- `~rTbl2` (`rMagicCommandWord/rMagicCommandWord.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

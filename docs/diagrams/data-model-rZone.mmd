@@ -1,0 +1,80 @@
+classDiagram
+    direction BT
+    class n0["rZone"]
+    class n1["cDynamicBVHCollision"]
+    class n2["cDynamicBVHCollision::Node"]
+    class n3["cGridCollision"]
+    class n4["cGridCollision::StaticGridInfo"]
+    class n5["cGridCollision::cCellRegisterArrayBase"]
+    class n6["cGridCollisionRegistInfo"]
+    class n7["cZoneLayout"]
+    class n8["cZoneLayout::cDynamicBVHMaster"]
+    class n9["cZoneLayout::cInGameGroupManager"]
+    class n10["nCollision::cAllocaterIntermediate"]
+    class n11["nZone::ShapeInfoBase"]
+    class n12["nZone::cContentsPool"]
+    class n13["nZone::cContentsPool::cContentsList"]
+    class n14["nZone::cLayoutElement"]
+    class n15["rZone::MyDTI"]
+    class n16["rZone::cGroupManager"]
+    class n17["rZone::cGroupManager::MyDTI"]
+    class n18["rZone::cMemoryHeader"]
+    class n19["rZone::cMemoryHeader::cContentsPoolInfo"]
+    class n20["rZone::cMemoryHeader::cGridInfo"]
+    class n21["rZone::cMemoryHeader::cGroupInfo"]
+    class n22["rZone::cMemoryHeader::cLayoutInfo"]
+    class n23["MtDTI"]
+    class n24["MtObject"]
+    n0 --> n3 : mpGrid
+    n0 --> n6 : mpGridRegisterInfo
+    n0 *-- n12 : mContentsPool
+    n0 --> n14 : mpLayoutElements
+    n0 ..> n15 : creates
+    n0 --> n16 : mpGroupManagerArray
+    n0 ..> n17 : creates
+    n0 ..> n18 : creates
+    n0 ..> n21 : creates
+    n0 ..> n22 : creates
+    n1 --> n2 : mpRoot, mpReservedNodeArray, mppReservedNodeNoUseArray
+    n1 --|> n10
+    n2 --> n2 : mpParent, mpChild
+    n2 --|> n24
+    n3 --> n4 : mpStaticGridInfo
+    n3 --> n5 : mpGridInfo
+    n3 --|> n24
+    n7 --> n0 : mpNativeResource
+    n7 --> n8 : mpDynamicBvhMaster
+    n7 *-- n9 : mGroupManagerArray
+    n7 --> n12 : mpContentsPool
+    n7 --> n14 : mpLayoutElementArray
+    n7 --|> n24
+    n8 *-- n1 : mDynamicBVH
+    n8 *-- n14 : mDBVTUpdateArray
+    n8 --|> n24
+    n9 --> n7 : mpSystemOwner
+    n9 --> n8 : mpDynamicBvhMaster
+    n9 --> n16 : mpResourceGroupManager
+    n9 --|> n24
+    n10 --|> n24
+    n11 --|> n24
+    n12 *-- n13 : mContentsListArray
+    n12 --|> n24
+    n13 --|> n24
+    n14 --> n2 : mpDynamicBVHNode
+    n14 --> n7 : mpOwner
+    n14 --> n11 : mpShapeInfo
+    n14 --> n12 : mpContentsPool
+    n14 --|> n24
+    n15 --|> n23
+    n16 --> n0 : mpOwner
+    n16 --> n3 : mpGrid
+    n16 --> n6 : mpGridRegisterInfo
+    n16 --|> n24
+    n17 --|> n23
+    n18 *-- n19 : mContentsPoolInfo
+    n18 *-- n20 : mAllGridInfo
+    n18 --> n21 : mpGroupInfoArray
+    n18 --> n22 : mpLayoutInfoArray
+    n21 *-- n20 : mGroupGridInfo
+    cssClass "n0,n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14,n15,n16,n17,n18,n19,n20,n21,n22" application
+    cssClass "n23,n24" framework

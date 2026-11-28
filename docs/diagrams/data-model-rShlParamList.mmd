@@ -1,0 +1,16 @@
+classDiagram
+    direction BT
+    class n0["rShlParamList"]
+    class n1["cShlGroupParam"]
+    class n2["cShlParamBase"]
+    class n3["rShlParamList::MyDTI"]
+    class n4["MtDTI"]
+    class n5["MtObject"]
+    n0 ..> n2 : creates
+    n0 ..> n3 : creates
+    n1 --|> n5
+    n2 --> n1 : pGroupParam
+    n2 --|> n5
+    n3 --|> n4
+    cssClass "n0,n1,n2,n3" application
+    cssClass "n4,n5" framework

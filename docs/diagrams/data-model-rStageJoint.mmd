@@ -1,0 +1,27 @@
+classDiagram
+    direction BT
+    class n0["rStageJoint"]
+    class n1["cResPathBase"]
+    class n2["cResPathEx"]
+    class n3["rStageJoint::Info"]
+    class n4["rStageJoint::Info::MyDTI"]
+    class n5["rStageJoint::MyDTI"]
+    class n6["rStageJoint::Param"]
+    class n7["rStageJoint::Param::MyDTI"]
+    class n8["MtDTI"]
+    class n9["MtObject"]
+    n0 *-- n3 : mPersistentInfo
+    n0 --> n3 : mpArrayInfo
+    n0 ..> n4 : creates
+    n0 ..> n5 : creates
+    n0 *-- n6 : mParam
+    n0 ..> n7 : creates
+    n2 --|> n1
+    n3 *-- n2 : mEfcColorZone, mEfcCtrlZone, mIndoorZoneScr +4
+    n3 --|> n9
+    n4 --|> n8
+    n5 --|> n8
+    n6 --|> n9
+    n7 --|> n8
+    cssClass "n0,n1,n2,n3,n4,n5,n6,n7" application
+    cssClass "n8,n9" framework

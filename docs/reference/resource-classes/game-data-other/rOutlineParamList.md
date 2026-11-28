@@ -32,6 +32,58 @@ The outline effects drawn around characters: per entry its priority, length and 
 
 `rOutlineParamList::load` (0x6c9020) is an [XFS](../../formats/xfs.md) object load, `deserializeBinary(in, 1, this, MODE_STATE)`, which fills `mParamList` (0x70, `MtArray`) with `cOutlineParam` objects; `rOutlineParamList::save` (0x6c90b0) is its mirror, `serializeBinary(out, 1, this, MODE_STATE, &DTI)`. A `cOutlineParam` holds `mPriority`, `mFrame`, `mIsLoop`, `mIsOWAgain`, `mEndFrame`, `mWeatherRate`, `mOutlineBlendType`, `mOutlineColorType`, the key-framed `mOutlineOColor` and `mOutlineIColor` (`cKeyFrameValueColor`) and `mOutlineBalanceOffset`, `mOutlineBalanceScale`, `mOutlineBalance` (`cKeyFrameValueF32`), and `mIsUseShaderParam`, `mShaderMode`, `mShaderBlendRate`, `mShaderBasePower`.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rOutlineParamList` holds its data in, from the DWARF layout records: 2 types with 17 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rOutlineParamList.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cOutlineParam`](../../data-classes/game-data-other/cOutlineParam.md) |  | `MtObject` | 17 |
+| `rOutlineParamList::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rOutlineParamList`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mParamList` | `MtArray` | 32 |  |
+
+### Nested types
+
+#### `rOutlineParamList::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cOutlineParam` | 17 | 928 | [`cOutlineParam`](../../data-classes/game-data-other/cOutlineParam.md) |
+
+### Readers
+
+- `cOutlineCtrl::request` (`shared/rOutlineParamList.cpp`)
+- `cOutlineParam::MyDTI::newInstance` (`shared/rOutlineParamList.cpp`)
+- `cpOcdCtrl::setupOcdCycleEffect` (`shared/cpOcdCtrl.cpp`)
+- `sEffectExt::getOutlineParam` (`shared/sEffectExt.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

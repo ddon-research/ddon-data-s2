@@ -54,6 +54,61 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ddon-extractor's JSON agrees on all 420 values compared.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rPartnerReactParam` holds its data in, from the DWARF layout records: 2 types with 6 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rPartnerReactParam.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cPartnerReactParam`](../../data-classes/game-data-tables/cPartnerReactParam.md) |  | `MtObject` | 6 |
+| `rPartnerReactParam::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rPartnerReactParam`
+
+No data members.
+
+### Nested types
+
+#### `rPartnerReactParam::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cPartnerReactParam` | 6 | 24 | [`cPartnerReactParam`](../../data-classes/game-data-tables/cPartnerReactParam.md) |
+
+### Readers
+
+- `allocData` (`shared/rTbl2.cpp`)
+- `cPartnerReactParam::MyDTI::newInstance` (`rPartnerReactParam/rPartnerReactParam.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`rPartnerReactParam/rPartnerReactParam.cpp`)
+- `getDataNum` (`rPartnerReactParam/rPartnerReactParam.cpp`)
+- `load` (`rPartnerReactParam/rPartnerReactParam.cpp`)
+- `loadCore` (`rPartnerReactParam/rPartnerReactParam.cpp`)
+- `save` (`derived/rPartnerReactParam.save.cpp`)
+- `~rTbl2` (`rPartnerReactParam/rPartnerReactParam.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

@@ -1,0 +1,17 @@
+classDiagram
+    direction BT
+    class n0["rAISensor"]
+    class n1["cAIResource"]
+    class n2["cAISensorNodeRes"]
+    class n3["nDDOUtility::cBitSet#lt;32#gt;"]
+    class n4["rAISensor::MyDTI"]
+    class n5["MtDTI"]
+    class n6["MtObject"]
+    n0 *-- n2 : mNodes
+    n0 ..> n4 : creates
+    n1 --|> n6
+    n2 --|> n1
+    n2 *-- n3 : mCategoryFlag
+    n4 --|> n5
+    cssClass "n0,n1,n2,n3,n4" application
+    cssClass "n5,n6" framework

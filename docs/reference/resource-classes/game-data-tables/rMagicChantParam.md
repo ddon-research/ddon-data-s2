@@ -63,6 +63,65 @@ No `save` of its own; the reconstruction's derived save writes the same fields b
 
 The first 8 of 46 members. † ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 574 values compared.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rMagicChantParam` holds its data in, from the DWARF layout records: 2 types with 46 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rMagicChantParam.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cMagicChantParam`](../../data-classes/game-data-tables/cMagicChantParam.md) |  | `MtObject` | 46 |
+| `rMagicChantParam::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rMagicChantParam`
+
+No data members.
+
+### Nested types
+
+#### `rMagicChantParam::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cMagicChantParam` | 46 | 416 | [`cMagicChantParam`](../../data-classes/game-data-tables/cMagicChantParam.md) |
+
+### Readers
+
+- `allocData` (`shared/rTbl2.cpp`)
+- `cMagicChantParam::MyDTI::newInstance` (`rMagicChantParam/rMagicChantParam.cpp`)
+- `cpJobBase::setMagicChantParam` (`shared/cpJobBase.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`rMagicChantParam/rMagicChantParam.cpp`)
+- `getDataNum` (`rMagicChantParam/rMagicChantParam.cpp`)
+- `load` (`rMagicChantParam/rMagicChantParam.cpp`)
+- `loadCore` (`rMagicChantParam/rMagicChantParam.cpp`)
+- `save` (`derived/rMagicChantParam.save.cpp`)
+- `table_rMagicChantParam` (`derived/rMagicChantParam.save.cpp`)
+- `uHuman::getMagicChantParam` (`shared/uHuman.cpp`)
+- `uHuman::setMagicChantParam` (`shared/uHuman.cpp`)
+- `~rTbl2` (`rMagicChantParam/rMagicChantParam.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

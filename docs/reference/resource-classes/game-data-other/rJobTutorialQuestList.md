@@ -44,6 +44,96 @@ The job tutorial quests: a list of quest ids *(inferred from the member and the 
 | 60000005 | {En: "Seeker Tactics Trial: A Whirlwind", Jp: "Seeker Tactics Trial: A Whirlwind"} |
 | 60000006 | {En: "Shield Sage Tactics Trial: A Magick Shi…", Jp: "Shield Sage Tactics Trial: A Magick Shi…"} |
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rJobTutorialQuestList` holds its data in, from the DWARF layout records: 4 types with 2 fields, 4 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rJobTutorialQuestList.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`nQuest::QUEST_ID`](../../data-classes/game-data-other/nQuest.QUEST_ID.md) |  | `MtObject` | 1 |
+| `rJobTutorialQuestList::MyDTI` |  | `MtDTI` | 0 |
+| `rJobTutorialQuestList::cQuestId` |  | `MtObject` | 1 |
+| `rJobTutorialQuestList::cQuestId::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rJobTutorialQuestList`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mJobTutorialList` | `rJobTutorialQuestList::QuestIdArray` | 32 |  |
+
+### Nested types
+
+#### `rJobTutorialQuestList::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rJobTutorialQuestList::cQuestId`
+
+A class of 16 bytes (0x10); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mQuestId` | `u32` |  |  |
+
+#### `rJobTutorialQuestList::cQuestId::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `nQuest::QUEST_ID` | 1 | 16 | [`nQuest::QUEST_ID`](../../data-classes/game-data-other/nQuest.QUEST_ID.md) |
+
+### Readers
+
+- `cCycleQuestManagerBase::getCycleContentsPeriodFromQuestId` (`shared/cCycleQuestManagerBase.cpp`)
+- `cCycleQuestManagerBase::getMainTaskQuestId` (`shared/cCycleQuestManagerBase.cpp`)
+- `cCycleQuestManagerBase::getQuestId` (`shared/cCycleQuestManagerBase.cpp`)
+- `cCycleQuestManagerBase::getQuestTask` (`shared/cCycleQuestManagerBase.cpp`)
+- `cCycleQuestManagerBase::registMainTask` (`shared/cCycleQuestManagerBase.cpp`)
+- `cCycleQuestSubCategoryManager::getQuestId` (`shared/cCycleQuestSubCategoryManager.cpp`)
+- `cCycleQuestSubCategoryManager::registMainTask` (`shared/cCycleQuestSubCategoryManager.cpp`)
+- `cEndContentsManager::getDistEndContentsQuestId` (`shared/cEndContentsManager.cpp`)
+- `cEndContentsManager::getMainTaskQuestId` (`shared/cEndContentsManager.cpp`)
+- `cEndContentsManager::registMainTask` (`shared/cEndContentsManager.cpp`)
+- `cEndContentsManager::setPlayStartQuestId` (`shared/cEndContentsManager.cpp`)
+- `cFSMBase::stateUpdateMainQuestFlagOn` (`rAIFSM/cFSMBase.cpp`)
+- `cGroupParam::isQuestLayoutFlag` (`shared/rLayoutGroupParam.cpp`)
+- `cLightQuestManager::addLightQuestInfo` (`shared/cLightQuestManager.cpp`)
+- `cLightQuestManager::getLightQuestInfo` (`shared/cLightQuestManager.cpp`)
+- `cQuestManagerBase::getQuestTask` (`shared/cQuestManagerBase.cpp`)
+- `cQuestManagerBase::newInstanceTask` (`shared/cQuestManagerBase.cpp`)
+- `cQuestManagerBase::registTask` (`shared/cQuestManagerBase.cpp`)
+- `cQuestMarkerManager::cMarkerTask::getTargetQuestId` (`shared/cQuestMarkerManager.cpp`)
+- `cQuestMarkerManager::hasMarkerNpc` (`shared/cQuestMarkerManager.cpp`)
+- `cQuestMarkerManager::loadQuestSetMarker` (`shared/cQuestMarkerManager.cpp`)
+- `cQuestMarkerManager::releaseQuestSetMarker` (`shared/cQuestMarkerManager.cpp`)
+- `cQuestResourceLoadManager::addQuestId` (`rCharacterEditCameraParam/cQuestResourceLoadManager.cpp`)
+- `cQuestResourceLoadManager::cLoadTask::addQuestId` (`rCharacterEditCameraParam/cQuestResourceLoadManager.cpp`)
+- `cQuestResourceManager::cQuestResource::init` (`shared/cQuestResourceManager.cpp`)
+- and 84 more
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

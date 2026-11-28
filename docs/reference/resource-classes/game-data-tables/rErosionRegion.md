@@ -61,6 +61,64 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 The first 8 of 14 members.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rErosionRegion` holds its data in, from the DWARF layout records: 2 types with 14 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rErosionRegion.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cErosionRegionRes`](../../data-classes/game-data-tables/cErosionRegionRes.md) |  | `MtObject` | 14 |
+| `rErosionRegion::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rErosionRegion`
+
+No data members.
+
+### Nested types
+
+#### `rErosionRegion::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cErosionRegionRes` | 14 | 64 | [`cErosionRegionRes`](../../data-classes/game-data-tables/cErosionRegionRes.md) |
+
+### Readers
+
+- `allocData` (`shared/rErosionRegion.cpp`)
+- `allocData` (`shared/rTbl2.cpp`)
+- `cErosionRegion::setErosionRes` (`shared/cErosionRegion.cpp`)
+- `cErosionRegionRes::MyDTI::newInstance` (`shared/rErosionRegion.cpp`)
+- `cpErosionEnemy::setErosionRegionRes` (`shared/cpErosionEnemy.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`shared/rErosionRegion.cpp`)
+- `getDataNum` (`shared/rErosionRegion.cpp`)
+- `load` (`shared/rErosionRegion.cpp`)
+- `loadCore` (`shared/rErosionRegion.cpp`)
+- `save` (`derived/rErosionRegion.save.cpp`)
+- `~rTbl2` (`shared/rErosionRegion.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

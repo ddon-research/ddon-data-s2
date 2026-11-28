@@ -53,6 +53,69 @@ An empty table is 8 bytes (version and a zero count: `scaleBit.btb`). No `save` 
 
 ddon-extractor's JSON agrees on all 10 values compared.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rBitTable` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rBitTable.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cBitTable`](../../data-classes/game-data-tables/cBitTable.md) |  | `MtObject` | 2 |
+| `rBitTable::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rBitTable`
+
+No data members.
+
+### Nested types
+
+#### `rBitTable::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cBitTable` | 2 | 24 | [`cBitTable`](../../data-classes/game-data-tables/cBitTable.md) |
+
+### Readers
+
+- `allocData` (`shared/rTbl2.cpp`)
+- `cBitCtrl::setResource` (`shared/cBitCtrl.cpp`)
+- `cBitTable::MyDTI::newInstance` (`rBitTable/rBitTable.cpp`)
+- `cpObjCollisionBase::setBitTableRes` (`shared/cpObjCollision.cpp`)
+- `cpPartsCtrl::setBitTableRes` (`shared/cpPartsCtrl.cpp`)
+- `cpStatusChange::setEmMotageBit` (`shared/cpStatusChange.cpp`)
+- `cpStatusChange::setLocalBit` (`shared/cpStatusChange.cpp`)
+- `cpStatusChange::setLocalBit2` (`shared/cpStatusChange.cpp`)
+- `cpStatusChange::setScaleBit` (`shared/cpStatusChange.cpp`)
+- `cpStatusChange::setSyncBit` (`shared/cpStatusChange.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`rBitTable/rBitTable.cpp`)
+- `getDataNum` (`rBitTable/rBitTable.cpp`)
+- `load` (`rBitTable/rBitTable.cpp`)
+- `loadCore` (`rBitTable/rBitTable.cpp`)
+- `save` (`derived/rBitTable.save.cpp`)
+- `~rTbl2` (`rBitTable/rBitTable.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

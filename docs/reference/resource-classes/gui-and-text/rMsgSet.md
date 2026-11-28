@@ -46,6 +46,111 @@ A conversation script: groups of messages, each group naming its speaker (NPC) a
 | 0 | 19914 | 71 | [1 entry] | false | 5118 | {En: "クラン自分ポーン_ノーマル〈1003〉", Jp: "クラン自分ポーン_ノーマル〈1003〉"} | "" |
 | 0 | 19915 | 72 | [1 entry] | false | 5118 | {En: "クラン自分ポーン_ノーマル〈1003〉", Jp: "クラン自分ポーン_ノーマル〈1003〉"} | "" |
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rMsgSet` holds its data in, from the DWARF layout records: 5 types with 15 fields, 5 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rMsgSet.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rMsgSet::MyDTI` |  | `MtDTI` | 0 |
+| `rMsgSet::cMsgData` |  | `MtObject` | 9 |
+| `rMsgSet::cMsgData::MyDTI` |  | `MtDTI` | 0 |
+| `rMsgSet::cMsgGroup` |  | `MtObject` | 6 |
+| `rMsgSet::cMsgGroup::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rMsgSet`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mArray` | `MtTypedArray<rMsgSet::cMsgGroup>` | 32 |  |
+| 0x90 | `mpNativeMsgGroupArray` | `rMsgSet::cMsgGroup*` |  |  |
+| 0x98 | `mNativeMsgGroupArrayNum` | `u32` |  |  |
+| 0xa0 | `mpNativeMsgDataArray` | `rMsgSet::cMsgData*` |  |  |
+| 0xa8 | `mNativeMsgDataArrayNum` | `u32` |  |  |
+
+### Nested types
+
+#### `rMsgSet::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rMsgSet::cMsgData`
+
+A class of 48 bytes (0x30); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mMsgSerial` | `u32` |  |  |
+| 0xc | `mGmdIndex` | `u32` |  |  |
+| 0x10 | `mMsgType` | `u32` |  |  |
+| 0x14 | `mJumpGroupSerial` | `u32` |  |  |
+| 0x18 | `mDispType` | `u32` |  |  |
+| 0x1c | `mDispTime` | `u32` |  |  |
+| 0x20 | `mSetMotion` | `u32` |  |  |
+| 0x24 | `mVoiceReqNo` | `s32` |  |  |
+| 0x28 | `mTalkFaceType` | `u8` |  |  |
+
+#### `rMsgSet::cMsgData::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rMsgSet::cMsgGroup`
+
+A class of 64 bytes (0x40); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mGroupSerial` | `u32` |  |  |
+| 0xc | `mGroupType` | `u32` |  |  |
+| 0x10 | `mNpcId` | `u32` |  |  |
+| 0x14 | `mGroupNameSerial` | `u32` |  |  |
+| 0x18 | `mNameDispOff` | `bool` |  |  |
+| 0x20 | `mMsgData` | `MtTypedArray<rMsgSet::cMsgData>` | 32 |  |
+
+#### `rMsgSet::cMsgGroup::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Readers
+
+- `cTalkMsgData::addDispPageNo` (`shared/cTalkMsgData.cpp`)
+- `cTalkMsgData::getDispGrpType` (`shared/cTalkMsgData.cpp`)
+- `cTalkMsgData::getDispMsgType` (`shared/cTalkMsgData.cpp`)
+- `cTalkMsgData::getDispPageNum` (`shared/cTalkMsgData.cpp`)
+- `cTalkMsgData::getMessage` (`shared/cTalkMsgData.cpp`)
+- `cTalkMsgData::getSetMotionNo` (`shared/cTalkMsgData.cpp`)
+- `cTalkMsgData::getTalkNpcId` (`shared/cTalkMsgData.cpp`)
+- `cTalkMsgData::getVoiceReqNo` (`shared/cTalkMsgData.cpp`)
+- `cTalkMsgData::isDispNpcName` (`shared/cTalkMsgData.cpp`)
+- `cTalkMsgData::isExistGrpType` (`shared/cTalkMsgData.cpp`)
+- `cTalkMsgData::setDispGrpSerialNo` (`shared/cTalkMsgData.cpp`)
+- `cTalkMsgData::setMsgSetData` (`shared/cTalkMsgData.cpp`)
+- `sAIPawnTalkMgr::cAIPawnTalkInfo::loadPawnTalkMsgData` (`shared/sAIPawnTalkMgr.cpp`)
+- `sGame::loadCommonData` (`shared/sGame.cpp`)
+- `~MtTypedArray` (`shared/rMsgSet.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

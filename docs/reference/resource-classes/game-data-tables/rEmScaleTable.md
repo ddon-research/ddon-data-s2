@@ -51,6 +51,62 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 † ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 4 values compared.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rEmScaleTable` holds its data in, from the DWARF layout records: 2 types with 3 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rEmScaleTable.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cEmScaleTable`](../../data-classes/game-data-tables/cEmScaleTable.md) |  | `MtObject` | 3 |
+| `rEmScaleTable::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rEmScaleTable`
+
+No data members.
+
+### Nested types
+
+#### `rEmScaleTable::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cEmScaleTable` | 3 | 32 | [`cEmScaleTable`](../../data-classes/game-data-tables/cEmScaleTable.md) |
+
+### Readers
+
+- `allocData` (`shared/rTbl2.cpp`)
+- `cEmScaleTable::MyDTI::newInstance` (`rEmScaleTable/rEmScaleTable.cpp`)
+- `cpStatusChange::setScaleTable` (`shared/cpStatusChange.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`rEmScaleTable/rEmScaleTable.cpp`)
+- `getDataNum` (`rEmScaleTable/rEmScaleTable.cpp`)
+- `load` (`rEmScaleTable/rEmScaleTable.cpp`)
+- `loadCore` (`rEmScaleTable/rEmScaleTable.cpp`)
+- `save` (`derived/rEmScaleTable.save.cpp`)
+- `~rTbl2` (`rEmScaleTable/rEmScaleTable.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

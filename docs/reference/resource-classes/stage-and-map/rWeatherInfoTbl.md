@@ -51,6 +51,69 @@ The game cannot write the table; the derived save is written by hand.
 
 3 members the dump does not print and the extractor does not name are left out.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rWeatherInfoTbl` holds its data in, from the DWARF layout records: 6 types with 12 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rWeatherInfoTbl.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cWeatherInfo`](../../data-classes/stage-and-map/cWeatherInfo.md) |  | `cWeatherObjectRes` | 6 |
+| `rWeatherInfoTbl::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rWeatherInfoTbl`
+
+No data members.
+
+### Nested types
+
+#### `rWeatherInfoTbl::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cWeatherInfo` | 6 | 304 | [`cWeatherInfo`](../../data-classes/stage-and-map/cWeatherInfo.md) |
+| `cWeatherObjectRes` | 0 | 8 | [`cWeatherObjectRes`](../../data-classes/shared/cWeatherObjectRes.md) |
+| `cWeatherScriptCmd` | 4 | 80 | [`cWeatherScriptCmd`](../../data-classes/stage-and-map/cWeatherScriptCmd.md) |
+| `cWeatherScriptCmds` | 1 | 136 | [`cWeatherScriptCmds`](../../data-classes/stage-and-map/cWeatherScriptCmds.md) |
+| `nDDOUtility::cBitSet<32>` | 1 | 4 | [`nDDOUtility::cBitSet<32>`](../../data-classes/shared/nDDOUtility.cBitSet-32.md) |
+
+### Readers
+
+- `allocData` (`shared/rTbl2.cpp`)
+- `allocData` (`shared/rWeatherInfo.cpp`)
+- `cWeatherObjectRes::MyDTI::newInstance` (`shared/nWeather.cpp`)
+- `cWeatherScriptCmd::MyDTI::newInstance` (`shared/rWeatherScript.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`shared/rWeatherInfo.cpp`)
+- `getDataNum` (`shared/rWeatherInfo.cpp`)
+- `load` (`shared/rWeatherInfo.cpp`)
+- `loadCore` (`shared/rWeatherInfo.cpp`)
+- `nDDOIO::readMtArrayEx` (`shared/rWeatherScript.cpp`)
+- `save` (`derived/rWeatherInfoTbl.save.cpp`)
+- `~MtTypedArray` (`shared/rWeatherScript.cpp`)
+- `~rTbl2` (`shared/rWeatherInfo.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

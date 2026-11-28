@@ -1,0 +1,16 @@
+classDiagram
+    direction BT
+    class n0["rMagicCommandList"]
+    class n1["cMagicCommand"]
+    class n2["cMagicCommandList"]
+    class n3["rMagicCommandList::MyDTI"]
+    class n4["MtDTI"]
+    class n5["MtObject"]
+    n0 *-- n2 : mMagicCommandList
+    n0 ..> n3 : creates
+    n1 --|> n5
+    n2 *-- n1 : mMagicCommandListEasy, mMagicCommandListNormal, mMagicCommandListHard
+    n2 --|> n5
+    n3 --|> n4
+    cssClass "n0,n1,n2,n3" application
+    cssClass "n4,n5" framework

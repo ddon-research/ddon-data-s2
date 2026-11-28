@@ -42,6 +42,84 @@ A quest's placements on one stage: per stage, groups of quest sets, each set a u
 | `StageName` | {En: "Battlefield outside Gritten Fort", Jp: "Battlefield outside Gritten Fort"} |
 | `StageNo` | 101 |
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rQuestList` holds its data in, from the DWARF layout records: 6 types with 22 fields, 1 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rQuestList.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rQuestList::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rQuestList`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mbNoDelete` | `bool` |  |  |
+| 0x78 | `mQuestStage` | `MtTypedArray<cQuestStage>` | 32 |  |
+
+### Nested types
+
+#### `rQuestList::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cQuestGroup` | 5 | 64 | [`cQuestGroup`](../../data-classes/game-data-other/cQuestGroup.md) |
+| `cQuestSet` | 10 | 64 | [`cQuestSet`](../../data-classes/game-data-other/cQuestSet.md) |
+| `cQuestStage` | 2 | 48 | [`cQuestStage`](../../data-classes/game-data-other/cQuestStage.md) |
+| `cSetInfo` | 0 | 8 | [`cSetInfo`](../../data-classes/layout/cSetInfo.md) |
+| `nLayout::stLayoutID` | 5 | 4 | [`nLayout::stLayoutID`](../../data-classes/shared/nLayout.stLayoutID.md) |
+
+### Readers
+
+- `cGroupParam::searchLayoutID` (`shared/rLayoutGroupParam.cpp`)
+- `cQuestGroup::MyDTI::newInstance` (`rQuestList/rQuestList.cpp`)
+- `cQuestSet::MyDTI::newInstance` (`rQuestList/rQuestList.cpp`)
+- `cQuestStage::MyDTI::newInstance` (`rQuestList/rQuestList.cpp`)
+- `cQuestTask::cLayoutFlagInfo::cSetInfo::~cSetInfo` (`shared/cQuestTask.cpp`)
+- `cQuestUnitGroup::createNpc` (`shared/cQuestUnitManager.cpp`)
+- `cQuestUnitGroup::createOm` (`shared/cQuestUnitManager.cpp`)
+- `cQuestUnitGroup::updateNpc` (`shared/cQuestUnitManager.cpp`)
+- `cQuestUnitGroup::updateOm` (`shared/cQuestUnitManager.cpp`)
+- `cQuestUnitManager::cQuestUnitManager` (`shared/cQuestUnitManager.cpp`)
+- `cQuestUnitManager::init` (`shared/cQuestUnitManager.cpp`)
+- `cSetInfoCharacter::copy` (`rLayout/cSetInfoCharacter.cpp`)
+- `cSetInfoCoord::copy` (`shared/cSetInfoCoord.cpp`)
+- `cSetInfoEnemy::copy` (`rLayout/cSetInfoEnemy.cpp`)
+- `cSetInfoGeneralPoint::copy` (`rLayout/cSetInfoGeneralPoint.cpp`)
+- `cSetInfoNpc::copy` (`rLayout/cSetInfoNpc.cpp`)
+- `cSetInfoOm::copy` (`shared/cSetInfoOm.cpp`)
+- `cSetInfoOmBadStatus::copy` (`shared/cSetInfoOm.cpp`)
+- `cSetInfoOmBlock::copy` (`shared/cSetInfoOm.cpp`)
+- `cSetInfoOmBoard::copy` (`shared/cSetInfoOm.cpp`)
+- `cSetInfoOmBowlOfLife::copy` (`shared/cSetInfoOm.cpp`)
+- `cSetInfoOmBreakTarget::copy` (`shared/cSetInfoOm.cpp`)
+- `cSetInfoOmCtrl::copy` (`shared/cSetInfoOm.cpp`)
+- `cSetInfoOmDoor::copy` (`shared/cSetInfoOm.cpp`)
+- `cSetInfoOmElfSW::copy` (`shared/cSetInfoOm.cpp`)
+- and 31 more
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

@@ -1,0 +1,17 @@
+classDiagram
+    direction BT
+    class n0["rScheduler"]
+    class n1["rScheduler::HEADER"]
+    class n2["rScheduler::KEY"]
+    class n3["rScheduler::MyDTI"]
+    class n4["rScheduler::TRACK"]
+    class n5["MtDTI"]
+    n0 --> n1 : mpHeader
+    n0 ..> n2 : creates
+    n0 ..> n3 : creates
+    n0 ..> n4 : creates
+    n1 *-- n4 : track
+    n3 --|> n5
+    n4 --> n2 : key_frame
+    cssClass "n0,n1,n2,n3,n4" application
+    cssClass "n5" framework

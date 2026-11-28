@@ -1,0 +1,48 @@
+# `cAIUserProcess`
+
+<!-- data-model:generated begin -->
+## At a glance
+
+| | |
+| --- | --- |
+| Base chain | `cAIUserProcess : cAIObject : MtObject` |
+| Size | 48 bytes (0x30), a class |
+| Header | `recompilation/src/XFramework/cAIUserProcess.h` |
+| Held by | `cAIFSMNodeProcess::mpExitProcess`, `cAIFSMNodeProcess::mpExportProcess`, `cAIFSMNodeProcess::mpImportProcess`, `cAIFSMNodeProcess::mpStateProcess`, `cAIFSMNodeProcess::mpStatusChangeProcess`, `cAIFSMNodeProcess::mpUpdateProcess`, `cAIUserProcess::mpNext`, `cAIUserProcess::mpPrev` |
+| Reached from | [`rAIFSM`](../../resource-classes/ai-and-fsm/rAIFSM.md) |
+
+## Fields
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mName` | `MtString` | 8 |  |
+| 0x10 | `mpOwnerDTI` | `const MtDTI*` |  |  |
+| 0x18 | `mpParamDTI` | `const MtDTI*` |  |  |
+| 0x20 | `mpPrev` | `cAIUserProcess*` |  |  |
+| 0x28 | `mpNext` | `cAIUserProcess*` |  |  |
+
+## Enums
+
+### `cAIUserProcess::EXAMINE_RESULT`
+
+| Enumerator | Value | Meaning |
+| --- | --- | --- |
+| `EXR_FAIL` | 0 |  |
+| `EXR_PASS` | 1 |  |
+| `EXR_PASS_CALLER` | 2 |  |
+
+## Where the code reads it
+
+- `cAIUserProcessContainer::addProcess` (`shared/cAIUserProcess.cpp`)
+- `cAIUserProcessContainer::eraseProcessAll` (`shared/cAIUserProcess.cpp`)
+- `cAIUserProcessContainer::getProcess` (`shared/cAIUserProcess.cpp`)
+- `cAIUserProcessContainer::getProcessNum` (`shared/cAIUserProcess.cpp`)
+- `cAIUserProcessContainer::searchProcess` (`shared/cAIUserProcess.cpp`)
+- `cAIUserProcessContainer::setProcess` (`shared/cAIUserProcess.cpp`)
+
+## Related
+
+- Base: [`cAIObject`](../shared/cAIObject.md)
+- The resource: [`rAIFSM`](../../resource-classes/ai-and-fsm/rAIFSM.md)
+
+<!-- data-model:generated end -->

@@ -51,6 +51,88 @@ A field area's connections: for each exit, the stage it leads to, the next stage
 | {En: "Cave Harbor", Jp: "Cave Harbor"} | 203 | {En: "The White Dragon Temple", Jp: "The White Dragon Temple"} | 200 | [1 entries] | 0 |
 | {En: "House", Jp: "House"} | 300 | {En: "House", Jp: "House"} | 300 | [1 entries] | 0 |
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rFieldAreaAdjoinList` holds its data in, from the DWARF layout records: 5 types with 7 fields, 5 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rFieldAreaAdjoinList.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rFieldAreaAdjoinList::MyDTI` |  | `MtDTI` | 0 |
+| `rFieldAreaAdjoinList::cAdjoinInfo` |  | `MtObject` | 4 |
+| `rFieldAreaAdjoinList::cAdjoinInfo::MyDTI` |  | `MtDTI` | 0 |
+| `rFieldAreaAdjoinList::cAdjoinInfo::cVector3` |  | `MtObject` | 3 |
+| `rFieldAreaAdjoinList::cAdjoinInfo::cVector3::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rFieldAreaAdjoinList`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mpArray` | `rFieldAreaAdjoinList::cAdjoinInfo*` |  |  |
+| 0x78 | `mArrayNum` | `u32` |  |  |
+| 0x7c | `mFieldAreaId` | `s16` |  |  |
+
+### Nested types
+
+#### `rFieldAreaAdjoinList::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rFieldAreaAdjoinList::cAdjoinInfo`
+
+A class of 48 bytes (0x30); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mPositions` | `MtTypedArray<rFieldAreaAdjoinList::cAdjoinInfo::cVector3>` | 32 |  |
+| 0x28 | `mDestinationStageNo` | `s16` |  |  |
+| 0x2a | `mNextStageNo` | `s16` |  |  |
+| 0x2c | `mPriority` | `u8` |  |  |
+
+#### `rFieldAreaAdjoinList::cAdjoinInfo::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rFieldAreaAdjoinList::cAdjoinInfo::cVector3`
+
+A class of 48 bytes (0x30); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x10 | `mPos` | `MtVector3` | 16 |  |
+| 0x20 | `mQuestId` | `u32` |  |  |
+| 0x24 | `mFlagId` | `u32` |  |  |
+
+#### `rFieldAreaAdjoinList::cAdjoinInfo::cVector3::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Readers
+
+- `nDDOIO::readMtArray` (`rFieldAreaAdjoinList/rFieldAreaAdjoinList.cpp`)
+- `~MtTypedArray` (`rFieldAreaAdjoinList/rFieldAreaAdjoinList.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

@@ -1,0 +1,13 @@
+classDiagram
+    direction BT
+    class n0["rDeformWeightMap"]
+    class n1["rDeformWeightMap::HEADER"]
+    class n2["rDeformWeightMap::LOD"]
+    class n3["rDeformWeightMap::MyDTI"]
+    class n4["MtDTI"]
+    n0 *-- n1 : mHeader
+    n0 --> n2 : mpLOD
+    n0 ..> n3 : creates
+    n3 --|> n4
+    cssClass "n0,n1,n2,n3" application
+    cssClass "n4" framework

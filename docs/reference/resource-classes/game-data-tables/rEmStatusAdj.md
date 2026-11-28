@@ -54,6 +54,64 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 | `mStaminaDamageAtkAdj` | 0.5 |
 | `mOcdAtkAdj` | 0.3 |
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rEmStatusAdj` holds its data in, from the DWARF layout records: 2 types with 5 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rEmStatusAdj.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cEmStatusAdj`](../../data-classes/game-data-tables/cEmStatusAdj.md) |  | `MtObject` | 5 |
+| `rEmStatusAdj::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rEmStatusAdj`
+
+No data members.
+
+### Nested types
+
+#### `rEmStatusAdj::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cEmStatusAdj` | 5 | 32 | [`cEmStatusAdj`](../../data-classes/game-data-tables/cEmStatusAdj.md) |
+
+### Readers
+
+- `allocData` (`shared/rTbl2.cpp`)
+- `cEmStatusAdj::MyDTI::newInstance` (`rEmStatusAdj/rEmStatusAdj.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`rEmStatusAdj/rEmStatusAdj.cpp`)
+- `getDataNum` (`rEmStatusAdj/rEmStatusAdj.cpp`)
+- `load` (`rEmStatusAdj/rEmStatusAdj.cpp`)
+- `loadCore` (`rEmStatusAdj/rEmStatusAdj.cpp`)
+- `save` (`derived/rEmStatusAdj.save.cpp`)
+- `uEnemy::callbackGuard_make` (`shared/uEnemy.cpp`)
+- `uEnemy::makeDamageStatusAdj` (`shared/uEnemy.cpp`)
+- `uEnemy::makeGuardAttackInfo` (`shared/uEnemy.cpp`)
+- `~rTbl2` (`rEmStatusAdj/rEmStatusAdj.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

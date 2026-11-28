@@ -49,6 +49,96 @@ The cycle (recurring) content the quest board lists: per cycle and sub-cycle its
 
 The first 8 of 11 members.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rCycleQuestInfo` holds its data in, from the DWARF layout records: 5 types with 13 fields, 5 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rCycleQuestInfo.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rCycleQuestInfo::MyDTI` |  | `MtDTI` | 0 |
+| `rCycleQuestInfo::cCycleQuestInfo` |  | `MtObject` | 9 |
+| `rCycleQuestInfo::cCycleQuestInfo::MyDTI` |  | `MtDTI` | 0 |
+| `rCycleQuestInfo::cCycleQuestSituationInfo` |  | `MtObject` | 4 |
+| `rCycleQuestInfo::cCycleQuestSituationInfo::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rCycleQuestInfo`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mCycleQuestInfo` | `MtTypedArray<rCycleQuestInfo::cCycleQuestInfo>` | 32 |  |
+
+### Nested types
+
+#### `rCycleQuestInfo::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rCycleQuestInfo::cCycleQuestInfo`
+
+A class of 80 bytes (0x50); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mCycleNo` | `u32` |  |  |
+| 0xc | `mCycleSubNo` | `u32` |  |  |
+| 0x10 | `mContentNameIdx` | `u32` |  |  |
+| 0x14 | `mContentInfoIdx` | `u32` |  |  |
+| 0x18 | `mGatherInfoIdx` | `u32` |  |  |
+| 0x20 | `mSituationInfo` | `MtTypedArray<rCycleQuestInfo::cCycleQuestSituationInfo>` | 32 |  |
+| 0x40 | `mGatherNpcId` | `u32` |  |  |
+| 0x44 | `mGatherStageNo` | `u32` |  |  |
+| 0x48 | `mGatherStartPos` | `u32` |  |  |
+
+#### `rCycleQuestInfo::cCycleQuestInfo::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rCycleQuestInfo::cCycleQuestSituationInfo`
+
+A class of 24 bytes (0x18); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mSituationNo` | `u32` |  |  |
+| 0xc | `mSituationNameIdx` | `u32` |  |  |
+| 0x10 | `mSituationStateIdx` | `u32` |  |  |
+| 0x14 | `mSituationDetailIdx` | `u32` |  |  |
+
+#### `rCycleQuestInfo::cCycleQuestSituationInfo::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Readers
+
+- `cQuestResourceManager::getCycleContentsInfo` (`shared/cQuestResourceManager.cpp`)
+- `cQuestResourceManager::getCycleContentsName` (`shared/cQuestResourceManager.cpp`)
+- `cQuestResourceManager::getCycleContentsOrderPlace` (`shared/cQuestResourceManager.cpp`)
+- `cQuestResourceManager::initGame` (`shared/cQuestResourceManager.cpp`)
+- `nDDOIO::readMtArray` (`shared/rCycleQuestInfo.cpp`)
+- `~MtTypedArray` (`shared/rCycleQuestInfo.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

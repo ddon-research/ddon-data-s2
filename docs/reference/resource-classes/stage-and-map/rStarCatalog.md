@@ -34,6 +34,64 @@ The star field of the sky: a list of stars, each with a right ascension, a decli
 
 `rStarCatalog::save` (0x11e10d0, an approximate body) writes the header and the records the same way.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rStarCatalog` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rStarCatalog.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rStarCatalog::MyDTI` |  | `MtDTI` | 0 |
+| `rStarCatalog::StarData` |  |  | 4 |
+
+### Fields of `rStarCatalog`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mStarNum` | `u32` |  |  |
+| 0x78 | `mpStarCatalog` | `rStarCatalog::StarData*` |  |  |
+
+### Nested types
+
+#### `rStarCatalog::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rStarCatalog::StarData`
+
+A struct of 16 bytes (0x10); no base.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x0 | `mRightAscension` | `f32` |  |  |
+| 0x4 | `mDeclination` | `f32` |  |  |
+| 0x8 | `mTemperature` | `f32` |  |  |
+| 0xc | `mIntensity` | `f32` |  |  |
+
+### Readers
+
+- `rWeatherStageInfo::load` (`shared/rWeatherInfo.cpp`)
+- `sWeatherManager::loadResStageWeatherSkyStar` (`rLayout/sWeatherManager.cpp`)
+- `uSky::getStarCatalog` (`rLayout/uSky.cpp`)
+- `uSky::setStarCatalog` (`rLayout/uSky.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

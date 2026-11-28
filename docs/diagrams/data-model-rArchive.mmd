@@ -1,0 +1,24 @@
+classDiagram
+    direction BT
+    class n0["rArchive"]
+    class n1["rArchive::ARCHIVE_HDR"]
+    class n2["rArchive::CipherStream"]
+    class n3["rArchive::DecompressStream"]
+    class n4["rArchive::DecompressStream::MyDTI"]
+    class n5["rArchive::MyDTI"]
+    class n6["z_stream_s"]
+    class n7["MtDTI"]
+    class n8["MtStream"]
+    n0 *-- n1 : mStreamUseHdr
+    n0 ..> n2 : creates
+    n0 ..> n3 : creates
+    n0 ..> n4 : creates
+    n0 ..> n5 : creates
+    n2 --|> n8
+    n3 --> n0 : mpArc
+    n3 *-- n6 : mZStream
+    n3 --|> n8
+    n4 --|> n7
+    n5 --|> n7
+    cssClass "n0,n1,n2,n3,n4,n5,n6" application
+    cssClass "n7,n8" framework

@@ -1,0 +1,16 @@
+classDiagram
+    direction BT
+    class n0["rShopGoods"]
+    class n1["cShopGoods"]
+    class n2["cShopGoods::rDate"]
+    class n3["rShopGoods::MyDTI"]
+    class n4["MtDTI"]
+    class n5["MtObject"]
+    n0 ..> n1 : creates
+    n0 ..> n3 : creates
+    n1 *-- n2 : mStartDate, mEndDate, mRealDate
+    n1 --|> n5
+    n2 --|> n5
+    n3 --|> n4
+    cssClass "n0,n1,n2,n3" application
+    cssClass "n4,n5" framework

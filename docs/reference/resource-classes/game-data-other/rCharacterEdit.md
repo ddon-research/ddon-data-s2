@@ -32,6 +32,81 @@ A character's look as the character editor stores it: one edit parameter block p
 
 `rCharacterEdit::load` (0x651fc0) reads the magic and the version and, when both match and `mpEditParam` (0x70, `cEditParam*`) is set, hands the reader to `cEditParam::load`, whose result it returns. `rCharacterEdit::save` (0x6520a0) writes the magic and 23 and calls `cEditParam::save`. Every file in the sample is 983 bytes, so the block has a fixed size *(inferred from the sizes)*.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rCharacterEdit` holds its data in, from the DWARF layout records: 3 types with 95 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rCharacterEdit.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cEditParam`](../../data-classes/game-data-other/cEditParam.md) |  | `MtObject` | 89 |
+| `rCharacterEdit::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rCharacterEdit`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mpEditParam` | `cEditParam*` |  |  |
+
+### Nested types
+
+#### `rCharacterEdit::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cEditParam` | 89 | 2128 | [`cEditParam`](../../data-classes/game-data-other/cEditParam.md) |
+| `cEditValue` | 6 | 32 | [`cEditValue`](../../data-classes/game-data-other/cEditValue.md) |
+
+### Readers
+
+- `cContextInterface::getCharacterEdit` (`shared/cContextInterface.cpp`)
+- `cEditParam::MyDTI::newInstance` (`shared/cEditParam.cpp`)
+- `cEditValue::MyDTI::newInstance` (`shared/cEditParam.cpp`)
+- `cNetGameServer::copyEditInfo` (`shared/cNetGameServer.cpp`)
+- `cNetGameServer::updateCharacterEditInfo` (`shared/cNetGameServer.cpp`)
+- `cNetGameServer::updatePawnEditInfo` (`shared/cNetGameServer.cpp`)
+- `cPlayerLoadManager::loadRequest` (`shared/cPlayerLoadManager.cpp`)
+- `cpCharacterEdit::createBodyPresetResource` (`shared/cpCharacterEdit.cpp`)
+- `cpCharacterEdit::setResource` (`shared/cpCharacterEdit.cpp`)
+- `sPlayerManager::playerSyncLoadCoreSub` (`shared/sPlayerManager.cpp`)
+- `sSavedataExt::saveEditData` (`shared/sSavedataExt.cpp`)
+- `uCharacterEdit::applyRedoUndo` (`shared/uCharacterEdit.cpp`)
+- `uCharacterEdit::checkDiffEditParam` (`shared/uCharacterEdit.cpp`)
+- `uCharacterEdit::checkGoldStoneSaveMove` (`shared/uCharacterEdit.cpp`)
+- `uCharacterEdit::getEditParam` (`shared/uCharacterEdit.cpp`)
+- `uCharacterEdit::getEditParameter` (`shared/uCharacterEdit.cpp`)
+- `uCharacterEdit::getEditValue` (`shared/uCharacterEdit.cpp`)
+- `uCharacterEdit::getEditValueParameter` (`shared/uCharacterEdit.cpp`)
+- `uCharacterEdit::getPropertyEditParameter` (`shared/uCharacterEdit.cpp`)
+- `uCharacterEdit::randamFace` (`shared/uCharacterEdit.cpp`)
+- `uCharacterEdit::searchDiffEditParam` (`shared/uCharacterEdit.cpp`)
+- `uCharacterEdit::setParlorEditParam` (`shared/uCharacterEdit.cpp`)
+- `uEditSaveLoadFlow::setEditParam` (`rCharacterEditCameraParam/uEditSaveLoadFlow.cpp`)
+- `uGUICharaEditPartsWrap::cPartsColorEye::evInputPartsOpen` (`rCharacterEditCameraParam/uGUICharaEditPartsWrap.cpp`)
+- `uGUICharacterEdit::evInputEditDefault` (`rCharacterEditCameraParam/uGUICharacterEdit.cpp`)
+- and 4 more
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

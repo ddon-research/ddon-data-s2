@@ -38,6 +38,93 @@ A texture animation for effects: a parameter block of sequences that the effect 
 
 The approximate body reaches the buffer pointer at 0x78 and the packed word at 0x74 by offset. `rEffectAnim::save` (0x11f2b70, an approximate body) writes the 16-byte header (magic, version, `ParamBuffSize`, `SeqNum`, `OptionFlag`) and the buffer, and succeeds when every byte is written.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rEffectAnim` holds its data in, from the DWARF layout records: 2 types with 9 fields, 1 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rEffectAnim.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rEffectAnim::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rEffectAnim`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mParamBuffSize` | `u32` |  |  |
+| 0x74 | `mSeqNum` | `u32` |  |  |
+| 0x74 | `mOptionFlag` | `u32` |  |  |
+| 0x78 | `(anonymous)` | `rEffectAnim::anonymous_type` |  |  |
+| 0x78 | `mpParamBuff` | `u8*` |  |  |
+| 0x78 | `mSeqIndexArray` | `rEffectAnim::SEQ_INDEX*` |  |  |
+
+### Nested types
+
+#### `rEffectAnim::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rEffectAnim::SEQ_INDEX`
+
+A struct of 32 bytes (0x20); no base.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x0 | `SeqPatTopOffset` | `u32` |  |  |
+| 0x4 | `SeqPatNum` | `u32` |  |  |
+| 0x4 | `DefaultAnimFlag` | `u32` |  |  |
+| 0x8 | `DefaultPatCenter` | `MtPoint` | 8 |  |
+| 0x10 | `ConPatBasePoint` | `MtPoint` | 8 |  |
+| 0x18 | `ConPatColNum` | `u32` |  |  |
+| 0x18 | `ConPatTotalNum` | `u32` |  |  |
+| 0x1c | `ConPatSizeW` | `u32` |  |  |
+| 0x1c | `ConPatSizeH` | `u32` |  |  |
+
+### Enums
+
+#### `rEffectAnim::ANIM_FLAG`
+
+| Enumerator | Value | Meaning |
+| --- | --- | --- |
+| `ANIM_FLAG_MOVE` | 1 |  |
+| `ANIM_FLAG_LOOP` | 2 |  |
+| `ANIM_FLAG_REVERSE` | 4 |  |
+| `ANIM_FLAG_FINISH` | 8 |  |
+| `ANIM_FLAG_BASE` | 15 |  |
+| `ANIM_FLAG_REVERSE_RAND` | 16 |  |
+| `ANIM_FLAG_HFLIP` | 256 |  |
+| `ANIM_FLAG_VFLIP` | 512 |  |
+| `ANIM_FLAG_HFLIP_RAND` | 1024 |  |
+| `ANIM_FLAG_VFLIP_RAND` | 2048 |  |
+| `ANIM_FLAG_ROT` | 4096 |  |
+| `ANIM_FLAG_NO_INP` | 8192 |  |
+| `ANIM_FLAG_EXTEND` | 16144 |  |
+| `ANIM_FLAG_MODEL_EXCL` | 7952 |  |
+| `ANIM_FLAG_KEYFRAME` | 32768 |  |
+
+### Readers
+
+- `cPolygon::initAnim` (`shared/cParticle.cpp`)
+- `rEffect2D::ResourceInfo::getAnim` (`shared/rEffect2D.cpp`)
+- `rEffectList::ResourceInfo::createParticleResources` (`shared/rEffectList.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 ```mermaid

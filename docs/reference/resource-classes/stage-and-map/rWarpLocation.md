@@ -49,6 +49,66 @@ The [rTbl2](../../formats/rtbl2.md) table loads through `rTbl2<cWarpLocation>::l
 
 The first 8 of 9 members. ddon-extractor's JSON agrees on all 549 values compared.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rWarpLocation` holds its data in, from the DWARF layout records: 3 types with 9 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rWarpLocation.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cWarpLocation`](../../data-classes/stage-and-map/cWarpLocation.md) |  | `cUIResource` | 9 |
+| `rWarpLocation::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rWarpLocation`
+
+No data members.
+
+### Nested types
+
+#### `rWarpLocation::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cUIResource` | 0 | 8 | [`cUIResource`](../../data-classes/shared/cUIResource.md) |
+| `cWarpLocation` | 9 | 40 | [`cWarpLocation`](../../data-classes/stage-and-map/cWarpLocation.md) |
+
+### Readers
+
+- `allocData` (`shared/rTbl2.cpp`)
+- `cUIResource::MyDTI::newInstance` (`shared/cUIObject.cpp`)
+- `cWarpLocation::MyDTI::newInstance` (`rWarpLocation/rWarpLocation.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`rWarpLocation/rWarpLocation.cpp`)
+- `getDataNum` (`rWarpLocation/rWarpLocation.cpp`)
+- `load` (`rWarpLocation/rWarpLocation.cpp`)
+- `loadCore` (`rWarpLocation/rWarpLocation.cpp`)
+- `sGUIExt::getWarpInfo` (`shared/sGUIExt.cpp`)
+- `save` (`derived/rWarpLocation.save.cpp`)
+- `uGUINewspaper::questwarpCallBack` (`shared/uGUINewspaper.cpp`)
+- `uGUIRimWarp::loadResource` (`shared/uGUIRimWarp.cpp`)
+- `~rTbl2` (`rWarpLocation/rWarpLocation.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

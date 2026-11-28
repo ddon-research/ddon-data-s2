@@ -46,6 +46,86 @@ A stage's waypoint graph: points with a radius, and routes that join up to four 
 | {X: -2442.75, Y: 0.109486, Z: -444.252} | 100 |
 | {X: -3374.06, Y: 0.109486, Z: -401.839} | 100 |
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rWaypoint` holds its data in, from the DWARF layout records: 5 types with 4 fields, 5 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rWaypoint.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rWaypoint::MyDTI` |  | `MtDTI` | 0 |
+| `rWaypoint::cPoint` |  | `MtObject` | 2 |
+| `rWaypoint::cPoint::MyDTI` |  | `MtDTI` | 0 |
+| `rWaypoint::cRoute` |  | `MtObject` | 2 |
+| `rWaypoint::cRoute::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rWaypoint`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mPointList` | `MtTypedArray<rWaypoint::cPoint>` | 32 |  |
+| 0x90 | `mRouteList` | `MtTypedArray<rWaypoint::cRoute>` | 32 |  |
+
+### Nested types
+
+#### `rWaypoint::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rWaypoint::cPoint`
+
+A class of 48 bytes (0x30); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x10 | `mPos` | `MtVector3` | 16 |  |
+| 0x20 | `mRadius` | `f32` |  |  |
+
+#### `rWaypoint::cPoint::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rWaypoint::cRoute`
+
+A class of 40 bytes (0x28); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mPointIdx` | `s32[4]` |  |  |
+| 0x18 | `mWeight` | `f32[4]` |  |  |
+
+#### `rWaypoint::cRoute::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Readers
+
+- `cpWaypoint::getNextPoint` (`rLayout/cpWaypoint.cpp`)
+- `nDDOIO::readMtArray` (`shared/rWaypoint.cpp`)
+- `rWaypoint2::save` (`rWaypoint2/rWaypoint2.cpp`)
+- `~MtTypedArray` (`shared/rWaypoint.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

@@ -64,6 +64,65 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 The first 8 of 10 members. `mKey` 87, 83, 65, 68 and 32 read as the characters W, S, A, D and the space bar *(inferred: ASCII and Windows virtual-key codes agree on them)*.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rKeyCustomParam` holds its data in, from the DWARF layout records: 2 types with 10 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rKeyCustomParam.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cKeyCustomParam`](../../data-classes/game-data-tables/cKeyCustomParam.md) |  | `MtObject` | 10 |
+| `rKeyCustomParam::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rKeyCustomParam`
+
+No data members.
+
+### Nested types
+
+#### `rKeyCustomParam::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cKeyCustomParam` | 10 | 40 | [`cKeyCustomParam`](../../data-classes/game-data-tables/cKeyCustomParam.md) |
+
+### Readers
+
+- `allocData` (`shared/rTbl2.cpp`)
+- `cKeyCustom::MyDTI::newInstance` (`shared/cKeyCustom.cpp`)
+- `cKeyCustom::cKeyCustom` (`shared/cKeyCustom.cpp`)
+- `cKeyCustomManager::setResourceKeyCustomParam` (`shared/cKeyCustom.cpp`)
+- `cKeyCustomParam::MyDTI::newInstance` (`rKeyCustomParam/rKeyCustomParam.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`rKeyCustomParam/rKeyCustomParam.cpp`)
+- `getDataNum` (`rKeyCustomParam/rKeyCustomParam.cpp`)
+- `load` (`rKeyCustomParam/rKeyCustomParam.cpp`)
+- `loadCore` (`rKeyCustomParam/rKeyCustomParam.cpp`)
+- `sInputManager::loadResource` (`shared/sInputManager.cpp`)
+- `save` (`derived/rKeyCustomParam.save.cpp`)
+- `~rTbl2` (`rKeyCustomParam/rKeyCustomParam.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

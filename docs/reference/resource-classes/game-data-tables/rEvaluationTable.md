@@ -56,6 +56,64 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ddon-extractor's JSON agrees on all 35 values compared.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rEvaluationTable` holds its data in, from the DWARF layout records: 2 types with 5 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rEvaluationTable.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cEvaluationTable`](../../data-classes/game-data-tables/cEvaluationTable.md) |  | `MtObject` | 5 |
+| `rEvaluationTable::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rEvaluationTable`
+
+No data members.
+
+### Nested types
+
+#### `rEvaluationTable::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cEvaluationTable` | 5 | 32 | [`cEvaluationTable`](../../data-classes/game-data-tables/cEvaluationTable.md) |
+
+### Readers
+
+- `allocData` (`shared/rTbl2.cpp`)
+- `cEvaluationName::cEvaluation::getCategoryData` (`shared/cEvaluation.cpp`)
+- `cEvaluationName::cEvaluation::getCategoryMax` (`shared/cEvaluation.cpp`)
+- `cEvaluationName::cEvaluation::setResource` (`shared/cEvaluation.cpp`)
+- `cEvaluationTable::MyDTI::newInstance` (`rEvaluationTable/rEvaluationTable.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`rEvaluationTable/rEvaluationTable.cpp`)
+- `getDataNum` (`rEvaluationTable/rEvaluationTable.cpp`)
+- `load` (`rEvaluationTable/rEvaluationTable.cpp`)
+- `loadCore` (`rEvaluationTable/rEvaluationTable.cpp`)
+- `save` (`derived/rEvaluationTable.save.cpp`)
+- `~rTbl2` (`rEvaluationTable/rEvaluationTable.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

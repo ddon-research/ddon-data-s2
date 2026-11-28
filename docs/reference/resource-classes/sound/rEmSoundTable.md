@@ -43,6 +43,64 @@ An [rTbl2](../../formats/rtbl2.md) table of `cEmSoundTable` records, read by `rT
 
 † ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 14 values compared.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rEmSoundTable` holds its data in, from the DWARF layout records: 2 types with 8 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rEmSoundTable.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cEmSoundTable`](../../data-classes/sound/cEmSoundTable.md) |  | `MtObject` | 8 |
+| `rEmSoundTable::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rEmSoundTable`
+
+No data members.
+
+### Nested types
+
+#### `rEmSoundTable::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cEmSoundTable` | 8 | 64 | [`cEmSoundTable`](../../data-classes/sound/cEmSoundTable.md) |
+
+### Readers
+
+- `allocData` (`shared/rTbl2.cpp`)
+- `cEmSoundTable::MyDTI::newInstance` (`rEmSoundTable/rEmSoundTable.cpp`)
+- `cpEnemySound::playSound` (`shared/cpEnemySound.cpp`)
+- `cpEnemySound::playSoundIdx` (`shared/cpEnemySound.cpp`)
+- `cpEnemySound::setResource` (`shared/cpEnemySound.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`rEmSoundTable/rEmSoundTable.cpp`)
+- `getDataNum` (`rEmSoundTable/rEmSoundTable.cpp`)
+- `load` (`rEmSoundTable/rEmSoundTable.cpp`)
+- `loadCore` (`rEmSoundTable/rEmSoundTable.cpp`)
+- `save` (`derived/rEmSoundTable.save.cpp`)
+- `~rTbl2` (`rEmSoundTable/rEmSoundTable.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

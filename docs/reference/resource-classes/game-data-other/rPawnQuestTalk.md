@@ -44,6 +44,97 @@ What pawns say about a quest: per message group, its message type, response type
 | 2674 | 5 | "MSGTYPE_DELIVER_ORDER" | 1 | "AIPAWN_PERSONALITY_NORMAL" | 0 | "RESTYPE_PAWN_STAGE" |
 | 2675 | 6 | "MSGTYPE_DELIVER_NO_ORDER" | 1 | "AIPAWN_PERSONALITY_NORMAL" | 0 | "RESTYPE_PAWN_STAGE" |
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rPawnQuestTalk` holds its data in, from the DWARF layout records: 3 types with 4 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rPawnQuestTalk.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rPawnQuestTalk::MyDTI` |  | `MtDTI` | 0 |
+| `rPawnQuestTalk::cTalkData` |  | `MtObject` | 4 |
+| `rPawnQuestTalk::cTalkData::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rPawnQuestTalk`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mTalkDataList` | `rPawnQuestTalk::TalkDataArray` | 32 |  |
+
+### Nested types
+
+#### `rPawnQuestTalk::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rPawnQuestTalk::cTalkData`
+
+A class of 16 bytes (0x10); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mGroupSerial` | `u32` |  |  |
+| 0xc | `mMsgType` | `u8` |  |  |
+| 0xd | `mResType` | `u8` |  |  |
+| 0xe | `mParsonality` | `u8` |  |  |
+
+#### `rPawnQuestTalk::cTalkData::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Enums
+
+#### `rPawnQuestTalk::MSGTYPE`
+
+| Enumerator | Value | Meaning |
+| --- | --- | --- |
+| `MSGTYPE_BATTLE_ORDER_UI` | 0 |  |
+| `MSGTYPE_BATTLE_ORDER` | 1 |  |
+| `MSGTYPE_BATTLE_NO_ORDER` | 2 |  |
+| `MSGTYPE_BATTLE_TALK` | 3 |  |
+| `MSGTYPE_DELIVER_ORDER_UI` | 4 |  |
+| `MSGTYPE_DELIVER_ORDER` | 5 |  |
+| `MSGTYPE_DELIVER_NO_ORDER` | 6 |  |
+| `MSGTYPE_DELIVER_DELIVER` | 7 |  |
+| `MSGTYPE_DELIVER_NO_DELIVER` | 8 |  |
+| `MSGTYPE_PHOTO_ORDER_UI` | 9 |  |
+| `MSGTYPE_PHOTO_ORDER` | 10 |  |
+| `MSGTYPE_PHOTO_NO_ORDER` | 11 |  |
+| `MSGTYPE_PHOTO_TALK` | 12 |  |
+| `MSGTYPE_PHOTO_CLEAR` | 13 |  |
+
+#### `rPawnQuestTalk::RESTYPE`
+
+| Enumerator | Value | Meaning |
+| --- | --- | --- |
+| `RESTYPE_PAWN_STAGE` | 0 |  |
+| `RESTYPE_QUEST` | 1 |  |
+
+### Readers
+
+- `cQuestResourceManager::getPawnQuestTalk` (`shared/cQuestResourceManager.cpp`)
+- `nDDOIO::readMtArray` (`rPawnQuestTalk/rPawnQuestTalk.cpp`)
+- `~MtTypedArray` (`rPawnQuestTalk/rPawnQuestTalk.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

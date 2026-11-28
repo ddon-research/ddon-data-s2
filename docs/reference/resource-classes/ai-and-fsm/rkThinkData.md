@@ -34,6 +34,67 @@ An enemy's thinking tables: lists of think records, each a table type, flags, di
 
 `rkThinkData::save` (0x691ba0) writes the magic, the version and the list count, then per list the count, the byte size rounded up to 16 (`(n × sizeof(kTHINKDATA) + 15) & ~15`) and each record by `kTHINKDATA::save`.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rkThinkData` holds its data in, from the DWARF layout records: 2 types with 28 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rkThinkData.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`kTHINKDATA`](../../data-classes/ai-and-fsm/kTHINKDATA.md) |  | `MtObject` | 28 |
+| `rkThinkData::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rkThinkData`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mpArray` | `kTHINKDATA* [128]` |  |  |
+| 0x470 | `mArrayNum` | `u32[128]` |  |  |
+| 0x670 | `mArrayListNum` | `u32` |  |  |
+
+### Nested types
+
+#### `rkThinkData::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `kTHINKDATA` | 28 | 168 | [`kTHINKDATA`](../../data-classes/ai-and-fsm/kTHINKDATA.md) |
+
+### Readers
+
+- `cThinkMgrName::cThinkMgr::thinkCheck` (`shared/cThinkMgr.cpp`)
+- `cThinkMgrName::cThinkMgr::thinkScriptFlgCheck_Sub` (`shared/cThinkMgr.cpp`)
+- `cThinkMgrName::cThinkMgr::thinkScriptSet` (`shared/cThinkMgr.cpp`)
+- `cThinkMgrName::cThinkMgr::usrThinkCheck` (`shared/cThinkMgr.cpp`)
+- `cThinkMgrName::cThinkTblList::setThinkTblList` (`shared/cThinkMgr.cpp`)
+- `cpEnemyThink::setTargetThinkMgr` (`shared/cpEnemyThink.cpp`)
+- `cpPawnThink::setModeHumanEnemy` (`rPawnAIAction/cpPawnThink.cpp`)
+- `cpPawnThink::setModePartyNpc` (`rPawnAIAction/cpPawnThink.cpp`)
+- `cpPawnThink::setTargetThinkMgr` (`rPawnAIAction/cpPawnThink.cpp`)
+- `kTHINKDATA::MyDTI::newInstance` (`rkThinkData/rkThinkData.cpp`)
+- `sNpcManager::getThinkData` (`rLayout/sNpcManager.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

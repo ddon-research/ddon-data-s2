@@ -46,6 +46,63 @@ The [rTbl2](../../formats/rtbl2.md) table loads through `rTbl2<cStageToSpot>::lo
 
 ddon-extractor's JSON agrees on all 573 values compared.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rStageToSpot` holds its data in, from the DWARF layout records: 2 types with 3 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rStageToSpot.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cStageToSpot`](../../data-classes/stage-and-map/cStageToSpot.md) |  | `MtObject` | 3 |
+| `rStageToSpot::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rStageToSpot`
+
+No data members.
+
+### Nested types
+
+#### `rStageToSpot::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cStageToSpot` | 3 | 24 | [`cStageToSpot`](../../data-classes/stage-and-map/cStageToSpot.md) |
+
+### Readers
+
+- `allocData` (`shared/rTbl2.cpp`)
+- `cStageToSpot::MyDTI::newInstance` (`rStageToSpot/rStageToSpot.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`rStageToSpot/rStageToSpot.cpp`)
+- `getDataNum` (`rStageToSpot/rStageToSpot.cpp`)
+- `load` (`rStageToSpot/rStageToSpot.cpp`)
+- `loadCore` (`rStageToSpot/rStageToSpot.cpp`)
+- `sGame::getStageToSpot` (`shared/sGame.cpp`)
+- `sGame::loadCommonData` (`shared/sGame.cpp`)
+- `save` (`derived/rStageToSpot.save.cpp`)
+- `~rTbl2` (`rStageToSpot/rStageToSpot.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

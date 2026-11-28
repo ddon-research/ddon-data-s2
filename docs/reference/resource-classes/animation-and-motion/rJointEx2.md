@@ -46,6 +46,63 @@ An [rTbl2](../../formats/rtbl2.md) table of `cJointEx2` records; `rJointEx2::loa
 
 1 member the dump does not print and the extractor does not name is left out.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rJointEx2` holds its data in, from the DWARF layout records: 2 types with 9 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rJointEx2.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cJointEx2`](../../data-classes/animation-and-motion/cJointEx2.md) |  | `MtObject` | 9 |
+| `rJointEx2::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rJointEx2`
+
+No data members.
+
+### Nested types
+
+#### `rJointEx2::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cJointEx2` | 9 | 64 | [`cJointEx2`](../../data-classes/animation-and-motion/cJointEx2.md) |
+
+### Readers
+
+- `allocData` (`rJointEx2/rJointEx2.cpp`)
+- `allocData` (`shared/rTbl2.cpp`)
+- `cJointEx2::MyDTI::newInstance` (`rJointEx2/rJointEx2.cpp`)
+- `cpJointEx2::setResource` (`shared/cpJointEx2.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`rJointEx2/rJointEx2.cpp`)
+- `getDataNum` (`rJointEx2/rJointEx2.cpp`)
+- `load` (`rJointEx2/rJointEx2.cpp`)
+- `loadCore` (`rJointEx2/rJointEx2.cpp`)
+- `save` (`derived/rJointEx2.save.cpp`)
+- `~rTbl2` (`rJointEx2/rJointEx2.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

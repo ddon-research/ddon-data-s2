@@ -1,0 +1,25 @@
+classDiagram
+    direction BT
+    class n0["rStageConnect"]
+    class n1["nMarker::cMarkerInfo"]
+    class n2["rStageConnect::Connect"]
+    class n3["rStageConnect::Connect::MyDTI"]
+    class n4["rStageConnect::Data"]
+    class n5["rStageConnect::Data::MyDTI"]
+    class n6["rStageConnect::MyDTI"]
+    class n7["MtDTI"]
+    class n8["MtObject"]
+    n0 ..> n1 : creates
+    n0 --> n2 : mpConnectionArray
+    n0 ..> n3 : creates
+    n0 --> n4 : mpConnectorArray
+    n0 ..> n5 : creates
+    n0 ..> n6 : creates
+    n1 --|> n8
+    n2 --|> n8
+    n3 --|> n7
+    n4 --|> n8
+    n5 --|> n7
+    n6 --|> n7
+    cssClass "n0,n1,n2,n3,n4,n5,n6" application
+    cssClass "n7,n8" framework

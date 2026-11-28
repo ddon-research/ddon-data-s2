@@ -49,6 +49,74 @@ An [rTbl2](../../formats/rtbl2.md) table with a header of its own. After the ver
 
 2 members the dump does not print and the extractor does not name are left out.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rHeadCtrl` holds its data in, from the DWARF layout records: 2 types with 7 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rHeadCtrl.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cHeadCtrl`](../../data-classes/animation-and-motion/cHeadCtrl.md) |  | `MtObject` | 7 |
+| `rHeadCtrl::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rHeadCtrl`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x7c | `mBaseJntNo` | `s32` |  |  |
+| 0x80 | `mBaseAngleSpeed` | `f32` |  |  |
+| 0x88 | `mBaseAngleLimit` | `MtVector2` | 8 |  |
+| 0x90 | `mPitchSpeed` | `f32` |  |  |
+| 0x98 | `mBasePitchLimit` | `MtVector2` | 8 |  |
+| 0xa0 | `mSafeRange` | `MtVector2` | 8 |  |
+| 0xa8 | `mMotionSync` | `u32` |  |  |
+| 0xac | `mSeqPage` | `u32` |  |  |
+| 0xb0 | `mSeqNo` | `u32` |  |  |
+
+### Nested types
+
+#### `rHeadCtrl::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cHeadCtrl` | 7 | 48 | [`cHeadCtrl`](../../data-classes/animation-and-motion/cHeadCtrl.md) |
+
+### Readers
+
+- `allocData` (`rHeadCtrl/rHeadCtrl.cpp`)
+- `allocData` (`shared/rTbl2.cpp`)
+- `cHeadCtrl::MyDTI::newInstance` (`rHeadCtrl/rHeadCtrl.cpp`)
+- `cpHeadCtrl::setResource` (`shared/cpHeadCtrl.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`rHeadCtrl/rHeadCtrl.cpp`)
+- `getDataNum` (`rHeadCtrl/rHeadCtrl.cpp`)
+- `load` (`rHeadCtrl/rHeadCtrl.cpp`)
+- `loadCore` (`rHeadCtrl/rHeadCtrl.cpp`)
+- `save` (`derived/rHeadCtrl.save.cpp`)
+- `uHuman::initHeadCtrl` (`shared/uHuman.cpp`)
+- `~rTbl2` (`rHeadCtrl/rHeadCtrl.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

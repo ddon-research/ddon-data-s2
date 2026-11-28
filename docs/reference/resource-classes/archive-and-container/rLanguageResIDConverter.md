@@ -37,6 +37,70 @@ A lookup from a resource to its language-specific version: a 256-bucket hash tab
 
 The game cannot write the file; the derived save is written by hand.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rLanguageResIDConverter` holds its data in, from the DWARF layout records: 3 types with 8 fields, 1 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rLanguageResIDConverter.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rLanguageResIDConverter::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rLanguageResIDConverter`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mpHeader` | `rLanguageResIDConverter::stHeader*` |  |  |
+
+### Nested types
+
+#### `rLanguageResIDConverter::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rLanguageResIDConverter::stHeader`
+
+A struct of 1044 bytes (0x414); no base.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x0 | `version` | `u32` |  |  |
+| 0x4 | `num` | `u32` |  |  |
+| 0x8 | `topOfs` | `u16[256]` |  |  |
+| 0x208 | `nodeNum` | `u16[256]` |  |  |
+| 0x408 | `dat` | `rLanguageResIDConverter::stResList[1]` | 12 |  |
+
+#### `rLanguageResIDConverter::stResList`
+
+A struct of 12 bytes (0xc); no base.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x0 | `dtiId` | `u32` |  |  |
+| 0x4 | `hashBase` | `u32` |  |  |
+| 0x8 | `hashLng` | `u32` |  |  |
+
+### Readers
+
+- `save` (`derived/rLanguageResIDConverter.save.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

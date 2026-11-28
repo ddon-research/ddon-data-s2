@@ -1,0 +1,16 @@
+classDiagram
+    direction BT
+    class n0["rTutorialList"]
+    class n1["rTutorialList::MyDTI"]
+    class n2["rTutorialList::cTutorialNode"]
+    class n3["rTutorialList::cTutorialNode::MyDTI"]
+    class n4["MtDTI"]
+    class n5["MtObject"]
+    n0 ..> n1 : creates
+    n0 *-- n2 : mArray
+    n0 ..> n3 : creates
+    n1 --|> n4
+    n2 --|> n5
+    n3 --|> n4
+    cssClass "n0,n1,n2,n3" application
+    cssClass "n4,n5" framework

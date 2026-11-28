@@ -1,0 +1,33 @@
+# `cDDMaterialCtrl::cShaderDataMaterialEnchant`
+
+<!-- data-model:generated begin -->
+## At a glance
+
+| | |
+| --- | --- |
+| Base chain | `cDDMaterialCtrl::cShaderDataMaterialEnchant : cDDMaterialCtrl::cShaderDataMaterial : cDDMaterialCtrl::cShaderData : MtObject` |
+| Size | 128 bytes (0x80), a class |
+| Header | `recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.h` |
+| Reached from | [`rEquipPartsInfo`](../../resource-classes/game-data-other/rEquipPartsInfo.md), [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md) |
+
+## Fields
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x30 | `mFoundationAlbedoBlendColor` | `MtVector4` | 16 |  |
+| 0x40 | `mFoundationSpecularColor` | `MtVector3` | 16 |  |
+| 0x50 | `mFoundationReflectiveColor` | `MtVector3` | 16 |  |
+| 0x60 | `mFoundationEmissionColor` | `MtVector3` | 16 |  |
+| 0x70 | `mPassageFrame` | `f32` |  |  |
+
+## Where the code reads it
+
+No function outside these classes' own methods names them.
+
+## Related
+
+- Base: [`cDDMaterialCtrl::cShaderDataMaterial`](cDDMaterialCtrl.cShaderDataMaterial.md)
+- The resource: [`rEquipPartsInfo`](../../resource-classes/game-data-other/rEquipPartsInfo.md)
+- The resource: [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md)
+
+<!-- data-model:generated end -->

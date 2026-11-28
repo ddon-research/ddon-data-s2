@@ -1,0 +1,30 @@
+# `cFSMRelate`
+
+<!-- data-model:generated begin -->
+## At a glance
+
+| | |
+| --- | --- |
+| Base chain | `cFSMRelate : MtObject` |
+| Size | 24 bytes (0x18), a class |
+| Header | `recompilation/src/DD_ONLINE/prog/cFSMRelate.h` |
+| Held by | `cSetInfoNpc::mFsmResource` |
+| Reached from | [`rLayout`](../../resource-classes/stage-and-map/rLayout.md) |
+
+## Fields
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mFSMName` | `MtString` | 8 |  |
+| 0x10 | `mFSMType` | `u8` |  |  |
+
+## Where the code reads it
+
+- `cFSMRelate::MyDTI::newInstance` (`shared/cFSMRelate.cpp`)
+
+## Related
+
+- Base: `MtObject`
+- The resource: [`rLayout`](../../resource-classes/stage-and-map/rLayout.md)
+
+<!-- data-model:generated end -->

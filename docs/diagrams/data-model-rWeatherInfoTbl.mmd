@@ -1,0 +1,23 @@
+classDiagram
+    direction BT
+    class n0["rWeatherInfoTbl"]
+    class n1["cWeatherInfo"]
+    class n2["cWeatherObjectRes"]
+    class n3["cWeatherScriptCmd"]
+    class n4["cWeatherScriptCmds"]
+    class n5["nDDOUtility::cBitSet#lt;32#gt;"]
+    class n6["rWeatherInfoTbl::MyDTI"]
+    class n7["MtDTI"]
+    class n8["MtObject"]
+    n0 ..> n1 : creates
+    n0 ..> n6 : creates
+    n1 --|> n2
+    n1 *-- n4 : mScriptsEfc, mScriptsSound
+    n1 *-- n5 : mWeatherAttrFlag
+    n2 --|> n8
+    n3 --|> n2
+    n4 --|> n2
+    n4 *-- n3 : mScripts
+    n6 --|> n7
+    cssClass "n0,n1,n2,n3,n4,n5,n6" application
+    cssClass "n7,n8" framework

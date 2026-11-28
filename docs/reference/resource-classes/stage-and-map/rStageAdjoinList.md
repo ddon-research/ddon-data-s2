@@ -52,6 +52,105 @@ A stage's exits: for each exit, the stage it leads to, the next stage on the way
 | {En: "Cave Harbor", Jp: "Cave Harbor"} | 203 | [1 entries] | {En: "The White Dragon Temple", Jp: "The White Dragon Temple"} | 200 | 0 |
 | {En: "House", Jp: "House"} | 300 | [1 entries] | {En: "House", Jp: "House"} | 300 | 0 |
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rStageAdjoinList` holds its data in, from the DWARF layout records: 7 types with 8 fields, 7 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rStageAdjoinList.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rStageAdjoinList::MyDTI` |  | `MtDTI` | 0 |
+| `rStageAdjoinList::cAdjoinInfo` |  | `MtObject` | 4 |
+| `rStageAdjoinList::cAdjoinInfo::MyDTI` |  | `MtDTI` | 0 |
+| `rStageAdjoinList::cAdjoinInfo::cIndex` |  | `MtObject` | 1 |
+| `rStageAdjoinList::cAdjoinInfo::cIndex::MyDTI` |  | `MtDTI` | 0 |
+| `rStageAdjoinList::cJumpPosition` |  | `MtObject` | 3 |
+| `rStageAdjoinList::cJumpPosition::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rStageAdjoinList`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mAdjoinInfo` | `rStageAdjoinList::AdjoinInfoArray` | 32 |  |
+| 0x90 | `mJumpPosition` | `rStageAdjoinList::JumpPositionArray` | 32 |  |
+| 0xb0 | `mStageNo` | `u16` |  |  |
+
+### Nested types
+
+#### `rStageAdjoinList::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rStageAdjoinList::cAdjoinInfo`
+
+A class of 48 bytes (0x30); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mIndex` | `rStageAdjoinList::cAdjoinInfo::IndexArray` | 32 |  |
+| 0x28 | `mDestinationStageNo` | `u16` |  |  |
+| 0x2a | `mNextStageNo` | `u16` |  |  |
+| 0x2c | `mPriority` | `u8` |  |  |
+
+#### `rStageAdjoinList::cAdjoinInfo::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rStageAdjoinList::cAdjoinInfo::cIndex`
+
+A class of 16 bytes (0x10); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mIndex` | `u16` |  |  |
+
+#### `rStageAdjoinList::cAdjoinInfo::cIndex::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rStageAdjoinList::cJumpPosition`
+
+A class of 48 bytes (0x30); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x10 | `mPos` | `MtVector3` | 16 |  |
+| 0x20 | `mQuestId` | `u32` |  |  |
+| 0x24 | `mFlagId` | `u32` |  |  |
+
+#### `rStageAdjoinList::cJumpPosition::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Readers
+
+- `nDDOIO::readMtArray` (`rStageAdjoinList/rStageAdjoinList.cpp`)
+- `nDDOIO::writeMtArray` (`rStageAdjoinList/rStageAdjoinList.cpp`)
+- `~MtTypedArray` (`rStageAdjoinList/rStageAdjoinList.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

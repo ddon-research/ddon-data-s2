@@ -1,0 +1,39 @@
+# `cWeatherParamEfcInfo`
+
+<!-- data-model:generated begin -->
+## At a glance
+
+| | |
+| --- | --- |
+| Base chain | `cWeatherParamEfcInfo : cWeatherObjectRes : MtObject` |
+| Size | 24 bytes (0x18), a class |
+| Header | `recompilation/src/DD_ONLINE/prog/rWeatherInfo.h` |
+| Reached from | [`rWeatherParamEfcInfo`](../../resource-classes/effect/rWeatherParamEfcInfo.md) |
+
+## Fields
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mWeatherID` | `s32` |  |  |
+| 0x10 | `mpEfcParam` | `res_ptr<rWeatherEffectParam>` | 8 |  |
+
+## Where the code reads it
+
+- `allocData` (`shared/rTbl2.cpp`)
+- `allocData` (`shared/rWeatherInfo.cpp`)
+- `cWeatherParamEfcInfo::MyDTI::newInstance` (`shared/rWeatherInfo.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`shared/rWeatherInfo.cpp`)
+- `getDataNum` (`shared/rWeatherInfo.cpp`)
+- `load` (`shared/rWeatherInfo.cpp`)
+- `loadCore` (`shared/rWeatherInfo.cpp`)
+- `rWeatherParamEfcInfo::loadData` (`shared/rWeatherInfo.cpp`)
+- `save` (`derived/rWeatherParamEfcInfo.save.cpp`)
+- `~rTbl2` (`shared/rWeatherInfo.cpp`)
+
+## Related
+
+- Base: [`cWeatherObjectRes`](../shared/cWeatherObjectRes.md)
+- The resource: [`rWeatherParamEfcInfo`](../../resource-classes/effect/rWeatherParamEfcInfo.md)
+
+<!-- data-model:generated end -->

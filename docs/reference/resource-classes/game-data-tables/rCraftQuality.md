@@ -55,6 +55,64 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ddon-extractor's JSON agrees on all 24 values compared.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rCraftQuality` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rCraftQuality.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cCraftQualityData`](../../data-classes/game-data-tables/cCraftQualityData.md) |  | `MtObject` | 4 |
+| `rCraftQuality::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rCraftQuality`
+
+No data members.
+
+### Nested types
+
+#### `rCraftQuality::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cCraftQualityData` | 4 | 24 | [`cCraftQualityData`](../../data-classes/game-data-tables/cCraftQualityData.md) |
+
+### Readers
+
+- `allocData` (`shared/rTbl2.cpp`)
+- `cCraftPlusItem::getQualityResource` (`shared/cCraftPlusItem.cpp`)
+- `cCraftPlusItem::setQualityResource` (`shared/cCraftPlusItem.cpp`)
+- `cCraftQualityData::MyDTI::newInstance` (`rCraftQuality/rCraftQuality.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`rCraftQuality/rCraftQuality.cpp`)
+- `getDataNum` (`rCraftQuality/rCraftQuality.cpp`)
+- `load` (`rCraftQuality/rCraftQuality.cpp`)
+- `loadCore` (`rCraftQuality/rCraftQuality.cpp`)
+- `sCraftManager::loadCommonCraftResource` (`shared/sCraftManager.cpp`)
+- `save` (`derived/rCraftQuality.save.cpp`)
+- `~rTbl2` (`rCraftQuality/rCraftQuality.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

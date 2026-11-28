@@ -1,0 +1,40 @@
+classDiagram
+    direction BT
+    class n0["rOmParam"]
+    class n1["cOmParam"]
+    class n2["rOmParam::MyDTI"]
+    class n3["MtDTI"]
+    class n4["MtObject"]
+    class n5["rCaughtInfoParam"]
+    class n6["rCollision"]
+    class n7["rDeformWeightMap"]
+    class n8["rEffectProvider"]
+    class n9["rJointInfo"]
+    class n10["rModel"]
+    class n11["rMotionList"]
+    class n12["rObjCollision"]
+    class n13["rRigidBody"]
+    class n14["rSoundMotionSe"]
+    class n15["rSoundRequest"]
+    class n16["rSwingModel"]
+    class n17["rZone"]
+    n0 ..> n1 : creates
+    n0 ..> n2 : creates
+    n1 --|> n4
+    n1 *-- n5 : mrCaught
+    n1 *-- n6 : mrCollision
+    n1 *-- n7 : mrSoftBody, mrBrSoftBody
+    n1 *-- n8 : mrEffectProvider
+    n1 *-- n9 : mrJointInfo
+    n1 *-- n10 : mrModel, mrBrModel
+    n1 *-- n11 : mrMotionList
+    n1 *-- n12 : mrObjCollision
+    n1 *-- n13 : mrRigidBody, mrBrRigidBody
+    n1 *-- n14 : mrSoundMotionSe
+    n1 *-- n15 : mrSoundRequest
+    n1 *-- n16 : mrSwingModel
+    n1 *-- n17 : mrZone, mrOmZone
+    n2 --|> n3
+    cssClass "n0,n1,n2" application
+    cssClass "n3,n4" framework
+    cssClass "n5,n6,n7,n8,n9,n10,n11,n12,n13,n14,n15,n16,n17" data

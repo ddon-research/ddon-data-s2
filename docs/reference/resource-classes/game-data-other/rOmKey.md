@@ -44,6 +44,85 @@ The keys of set objects (doors, chests and the like) and the items that open the
 | false | 3 | 511050 | {X: 0, Y: 150, Z: 15} |
 | false | 3 | 511051 | {X: 0, Y: 220, Z: 35} |
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rOmKey` holds its data in, from the DWARF layout records: 5 types with 6 fields, 5 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rOmKey.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rOmKey::MyDTI` |  | `MtDTI` | 0 |
+| `rOmKey::cItem` |  | `MtObject` | 2 |
+| `rOmKey::cItem::MyDTI` |  | `MtDTI` | 0 |
+| `rOmKey::cOmKey` |  | `MtObject` | 4 |
+| `rOmKey::cOmKey::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rOmKey`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mOmKey` | `MtTypedArray<rOmKey::cOmKey>` | 32 |  |
+| 0x90 | `mItem` | `MtTypedArray<rOmKey::cItem>` | 32 |  |
+
+### Nested types
+
+#### `rOmKey::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rOmKey::cItem`
+
+A class of 16 bytes (0x10); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mItemIndex` | `s32` |  |  |
+| 0xc | `mColor` | `u32` |  |  |
+
+#### `rOmKey::cItem::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rOmKey::cOmKey`
+
+A class of 48 bytes (0x30); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mOmID` | `s32` |  |  |
+| 0xc | `mKeyType` | `u32` |  |  |
+| 0x10 | `mPos` | `MtVector3` | 16 |  |
+| 0x20 | `mbHorizontal` | `bool` |  |  |
+
+#### `rOmKey::cOmKey::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Readers
+
+- `~MtTypedArray` (`rOmKey/rOmKey.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

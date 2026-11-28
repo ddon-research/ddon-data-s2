@@ -62,6 +62,75 @@ The class has no `save`; the round trip uses the reconstruction's derived save.
 
 The first 8 of 12 members. † ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 28 values compared.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rAIPawnEmParam` holds its data in, from the DWARF layout records: 6 types with 15 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rAIPawnEmParam.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cAIPawnEmNode`](../../data-classes/ai-and-fsm/cAIPawnEmNode.md) |  | `cAIResource` | 12 |
+| `rAIPawnEmParam::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rAIPawnEmParam`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x7c | `mDistance` | `f32` |  |  |
+| 0x80 | `mRangeSize` | `f32` |  |  |
+| 0x84 | `mRootPoint` | `u32` |  |  |
+
+### Nested types
+
+#### `rAIPawnEmParam::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cAIPawnEmNode` | 12 | 80 | [`cAIPawnEmNode`](../../data-classes/ai-and-fsm/cAIPawnEmNode.md) |
+| `cAIResource` | 0 | 8 | [`cAIResource`](../../data-classes/ai-and-fsm/cAIResource.md) |
+| `nDDOUtility::cBitSet<128>` | 1 | 16 | [`nDDOUtility::cBitSet<128>`](../../data-classes/ai-and-fsm/nDDOUtility.cBitSet-128.md) |
+| `nDDOUtility::cBitSet<64>` | 1 | 8 | [`nDDOUtility::cBitSet<64>`](../../data-classes/ai-and-fsm/nDDOUtility.cBitSet-64.md) |
+| `nDDOUtility::cBitSet<6>` | 1 | 4 | [`nDDOUtility::cBitSet<6>`](../../data-classes/ai-and-fsm/nDDOUtility.cBitSet-6.md) |
+
+### Readers
+
+- `allocData` (`shared/rAIPawnEmParam.cpp`)
+- `allocData` (`shared/rTbl2.cpp`)
+- `cAIFSM::Core::ClearTransitionFromAllOnceParam::MyDTI::newInstance` (`rAIFSM/cAIFSM.cpp`)
+- `cAIPawnEmNode::MyDTI::newInstance` (`shared/rAIPawnEmParam.cpp`)
+- `cAIResource::MyDTI::newInstance` (`shared/cAIObject.cpp`)
+- `cpAIPawnEmChecker::getActiveAIPawnEmPrmNode` (`rPriorityThink/cpAIPawnEmChecker.cpp`)
+- `cpAIPawnEmChecker::getActivePrmNode` (`rPriorityThink/cpAIPawnEmChecker.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`shared/rAIPawnEmParam.cpp`)
+- `getDataNum` (`shared/rAIPawnEmParam.cpp`)
+- `load` (`shared/rAIPawnEmParam.cpp`)
+- `loadCore` (`shared/rAIPawnEmParam.cpp`)
+- `save` (`derived/rAIPawnEmParam.save.cpp`)
+- `~MtTypedArray` (`rPriorityThink/cpAIPawnEmChecker.cpp`)
+- `~rTbl2` (`shared/rAIPawnEmParam.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

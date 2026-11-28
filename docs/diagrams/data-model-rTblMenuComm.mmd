@@ -1,0 +1,23 @@
+classDiagram
+    direction BT
+    class n0["rTblMenuComm"]
+    class n1["rTblMenuComm::MyDTI"]
+    class n2["rTblMenuComm::cData"]
+    class n3["rTblMenuComm::cData::MyDTI"]
+    class n4["rTblMenuComm::cDataList"]
+    class n5["rTblMenuComm::cDataList::MyDTI"]
+    class n6["MtDTI"]
+    class n7["MtObject"]
+    n0 ..> n1 : creates
+    n0 ..> n2 : creates
+    n0 ..> n3 : creates
+    n0 *-- n4 : mArray
+    n0 ..> n5 : creates
+    n1 --|> n6
+    n2 --|> n7
+    n3 --|> n6
+    n4 *-- n2 : mList
+    n4 --|> n7
+    n5 --|> n6
+    cssClass "n0,n1,n2,n3,n4,n5" application
+    cssClass "n6,n7" framework

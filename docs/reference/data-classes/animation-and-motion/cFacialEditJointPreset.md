@@ -1,0 +1,41 @@
+# `cFacialEditJointPreset`
+
+<!-- data-model:generated begin -->
+## At a glance
+
+| | |
+| --- | --- |
+| Base chain | `cFacialEditJointPreset : MtObject` |
+| Size | 64 bytes (0x40), a class |
+| Header | `recompilation/src/DD_ONLINE/prog/rFacialEditJointPreset.h` |
+| Reached from | [`rFacialEditJointPreset`](../../resource-classes/animation-and-motion/rFacialEditJointPreset.md) |
+
+## Fields
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mJntNo` | `s32` |  |  |
+| 0x10 | `mTrans` | `MtVector3` | 16 |  |
+| 0x20 | `mRot` | `MtVector3` | 16 |  |
+| 0x30 | `mScale` | `MtVector3` | 16 |  |
+
+## Where the code reads it
+
+- `allocData` (`shared/rFacialEditJointPreset.cpp`)
+- `allocData` (`shared/rTbl2.cpp`)
+- `cFacialEditJointPreset::MyDTI::newInstance` (`shared/rFacialEditJointPreset.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`shared/rFacialEditJointPreset.cpp`)
+- `getDataNum` (`shared/rFacialEditJointPreset.cpp`)
+- `load` (`shared/rFacialEditJointPreset.cpp`)
+- `loadCore` (`shared/rFacialEditJointPreset.cpp`)
+- `rFacialEditJointPreset::loadData` (`shared/rFacialEditJointPreset.cpp`)
+- `save` (`derived/rFacialEditJointPreset.save.cpp`)
+- `~rTbl2` (`shared/rFacialEditJointPreset.cpp`)
+
+## Related
+
+- Base: `MtObject`
+- The resource: [`rFacialEditJointPreset`](../../resource-classes/animation-and-motion/rFacialEditJointPreset.md)
+
+<!-- data-model:generated end -->

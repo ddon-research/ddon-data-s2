@@ -32,6 +32,139 @@ The layout of an options menu: categories, tabs, captions and the settings under
 
 `rTblMenuOption::load` (0x70b560) is an [XFS](../../formats/xfs.md) object load, `deserializeBinary(in, 4, this, MODE_STATE)`; `rTblMenuOption::save` (0x70b5f0) is its mirror. The properties fill a tree: `mCtgr` (0x70) of `cCtgr` (`mSortId`, `mCtgrId`, `mTab`), each tab `cTab` (`mSortId`, `mTabId`, `mCaption`), each caption `cCaption` (`mSortId`, `mCaptionId`, `mData`), each setting `cData` (`mSortId`, `mDataId`, `mCtrlType`, `mPulldown`), each choice `cPulldown` (`mSortId`, `mPulldownId`).
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rTblMenuOption` holds its data in, from the DWARF layout records: 11 types with 15 fields, 11 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rTblMenuOption.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rTblMenuOption::MyDTI` |  | `MtDTI` | 0 |
+| `rTblMenuOption::cCaption` |  | `MtObject` | 3 |
+| `rTblMenuOption::cCaption::MyDTI` |  | `MtDTI` | 0 |
+| `rTblMenuOption::cCtgr` |  | `MtObject` | 3 |
+| `rTblMenuOption::cCtgr::MyDTI` |  | `MtDTI` | 0 |
+| `rTblMenuOption::cData` |  | `MtObject` | 4 |
+| `rTblMenuOption::cData::MyDTI` |  | `MtDTI` | 0 |
+| `rTblMenuOption::cPulldown` |  | `MtObject` | 2 |
+| `rTblMenuOption::cPulldown::MyDTI` |  | `MtDTI` | 0 |
+| `rTblMenuOption::cTab` |  | `MtObject` | 3 |
+| `rTblMenuOption::cTab::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rTblMenuOption`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mCtgr` | `MtTypedArray<rTblMenuOption::cCtgr>` | 32 |  |
+
+### Nested types
+
+#### `rTblMenuOption::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rTblMenuOption::cCaption`
+
+A class of 48 bytes (0x30); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mSortId` | `u32` |  |  |
+| 0xc | `mCaptionId` | `u32` |  |  |
+| 0x10 | `mData` | `MtTypedArray<rTblMenuOption::cData>` | 32 |  |
+
+#### `rTblMenuOption::cCaption::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rTblMenuOption::cCtgr`
+
+A class of 48 bytes (0x30); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mSortId` | `u32` |  |  |
+| 0xc | `mCtgrId` | `u32` |  |  |
+| 0x10 | `mTab` | `MtTypedArray<rTblMenuOption::cTab>` | 32 |  |
+
+#### `rTblMenuOption::cCtgr::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rTblMenuOption::cData`
+
+A class of 56 bytes (0x38); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mSortId` | `u32` |  |  |
+| 0xc | `mDataId` | `u32` |  |  |
+| 0x10 | `mCtrlType` | `u32` |  |  |
+| 0x18 | `mPulldown` | `MtTypedArray<rTblMenuOption::cPulldown>` | 32 |  |
+
+#### `rTblMenuOption::cData::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rTblMenuOption::cPulldown`
+
+A class of 16 bytes (0x10); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mSortId` | `u32` |  |  |
+| 0xc | `mPulldownId` | `u32` |  |  |
+
+#### `rTblMenuOption::cPulldown::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rTblMenuOption::cTab`
+
+A class of 48 bytes (0x30); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mSortId` | `u32` |  |  |
+| 0xc | `mTabId` | `u32` |  |  |
+| 0x10 | `mCaption` | `MtTypedArray<rTblMenuOption::cCaption>` | 32 |  |
+
+#### `rTblMenuOption::cTab::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Readers
+
+- `uGUIOption::loadResource` (`shared/uGUIOption.cpp`)
+- `~MtTypedArray` (`rTblMenuOption/rTblMenuOption.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

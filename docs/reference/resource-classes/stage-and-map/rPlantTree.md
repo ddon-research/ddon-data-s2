@@ -39,6 +39,86 @@ Where a field stage places its trees: per tree object id, a list of points with 
 
 `rPlantTree::save` (0x6cbc80, a recorded body) writes the same, computing the size as trees × `sizeof(Tree)` plus points × `sizeof(Tree::Point)`.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rPlantTree` holds its data in, from the DWARF layout records: 5 types with 6 fields, 5 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rPlantTree.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rPlantTree::MyDTI` |  | `MtDTI` | 0 |
+| `rPlantTree::Tree` |  | `MtObject` | 3 |
+| `rPlantTree::Tree::MyDTI` |  | `MtDTI` | 0 |
+| `rPlantTree::Tree::Point` |  | `MtObject` | 3 |
+| `rPlantTree::Tree::Point::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rPlantTree`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mpArray` | `rPlantTree::Tree*` |  |  |
+| 0x78 | `mArrayNum` | `u32` |  |  |
+
+### Nested types
+
+#### `rPlantTree::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rPlantTree::Tree`
+
+A class of 32 bytes (0x20); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mOmId` | `u32` |  |  |
+| 0x10 | `mpPointList` | `rPlantTree::Tree::Point*` |  |  |
+| 0x18 | `mPointListNum` | `u32` |  |  |
+
+#### `rPlantTree::Tree::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rPlantTree::Tree::Point`
+
+A class of 64 bytes (0x40); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x10 | `mPosition` | `MtVector3` | 16 |  |
+| 0x20 | `mAngle` | `MtVector3` | 16 |  |
+| 0x30 | `mScale` | `MtVector3` | 16 |  |
+
+#### `rPlantTree::Tree::Point::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Readers
+
+- `aStage::initPlantTree` (`shared/aStage.cpp`)
+- `uStageJointMdl::initPlantTree` (`shared/uStageJoint.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

@@ -1,0 +1,42 @@
+classDiagram
+    direction BT
+    class n0["rStageInfo"]
+    class n1["rStageInfo::MyDTI"]
+    class n2["MtDTI"]
+    class n3["rAIPathConsecutive"]
+    class n4["rCameraParamList"]
+    class n5["rCollision"]
+    class n6["rEffectProvider"]
+    class n7["rLocationData"]
+    class n8["rNavigationMesh"]
+    class n9["rOccluderEx"]
+    class n10["rScheduler"]
+    class n11["rSoundAreaInfo"]
+    class n12["rStartPos"]
+    class n13["rWeatherEffectParam"]
+    class n14["rWeatherParamEfcInfo"]
+    class n15["rWeatherParamInfoTbl"]
+    class n16["rWeatherStageInfo"]
+    class n17["rZone"]
+    n0 ..> n1 : creates
+    n0 --> n3 : mprWayPoint
+    n0 --> n4 : mprCmrPrmLstFld, mprCmrPrmLstEvt
+    n0 --> n5 : mprScrSbc, mprEffSbc
+    n0 *-- n6 : mprEpv
+    n0 *-- n7 : mprLocation
+    n0 --> n8 : mprNaviMesh
+    n0 --> n9 : mprOCC
+    n0 *-- n10 : mprEffectSchdl, mprLanternSchdl, mpStageLightSchdl
+    n0 --> n10 : mprModel, mprFilter
+    n0 *-- n11 : mprSoundInfo
+    n0 --> n12 : mprStartPos
+    n0 *-- n13 : mpWep
+    n0 *-- n14 : mpWeatherParamEfcInfo
+    n0 *-- n15 : mpWeatherParamInfoTbl
+    n0 *-- n16 : mpWeatherStageInfo
+    n0 *-- n17 : mpZoneList, mpZoneIndoorScr, mpZoneIndoorEfc +2
+    n0 --> n17 : mprSoundZone
+    n1 --|> n2
+    cssClass "n0,n1" application
+    cssClass "n2" framework
+    cssClass "n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14,n15,n16,n17" data

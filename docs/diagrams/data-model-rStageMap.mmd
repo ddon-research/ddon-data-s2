@@ -1,0 +1,17 @@
+classDiagram
+    direction BT
+    class n0["rStageMap"]
+    class n1["cStageMap"]
+    class n2["cStageMap::cParam"]
+    class n3["rStageMap::MyDTI"]
+    class n4["MtDTI"]
+    class n5["MtObject"]
+    n0 ..> n1 : creates
+    n0 ..> n2 : creates
+    n0 ..> n3 : creates
+    n1 *-- n2 : mParamList
+    n1 --|> n5
+    n2 --|> n5
+    n3 --|> n4
+    cssClass "n0,n1,n2,n3" application
+    cssClass "n4,n5" framework

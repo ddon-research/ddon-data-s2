@@ -32,6 +32,77 @@ The game's one set of sound sub-mixers: lists of the sub-mixer resources the sou
 
 `rSoundSubMixerSet::load` (0x6f03d0) deserializes the [XFS](../../formats/xfs.md) database into `this` with an `MtSerializer` (64 KiB), version 1, `MODE_STATE`, then sets `mSubMixerLists.mAutoDelete`, so that the set owns its list entries. `rSoundSubMixerSet::save` (0x6f0470) serializes `this` as version 1 with the class's DTI.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rSoundSubMixerSet` holds its data in, from the DWARF layout records: 3 types with 9 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rSoundSubMixerSet.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rSoundSubMixerSet::BasicSubMixers` |  | `MtObject` | 9 |
+| `rSoundSubMixerSet::BasicSubMixers::MyDTI` |  | `MtDTI` | 0 |
+| `rSoundSubMixerSet::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rSoundSubMixerSet`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mSubMixerLists` | `MtArray` | 32 |  |
+
+### Nested types
+
+#### `rSoundSubMixerSet::BasicSubMixers`
+
+A class of 80 bytes (0x50); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mID` | `u32` |  |  |
+| 0x10 | `mpResource0` | `rSoundSubMixer*` |  |  |
+| 0x18 | `mpResource1` | `rSoundSubMixer*` |  |  |
+| 0x20 | `mpResource2` | `rSoundSubMixer*` |  |  |
+| 0x28 | `mpResource3` | `rSoundSubMixer*` |  |  |
+| 0x30 | `mpResource4` | `rSoundSubMixer*` |  |  |
+| 0x38 | `mpResource5` | `rSoundSubMixer*` |  |  |
+| 0x40 | `mpResource6` | `rSoundSubMixer*` |  |  |
+| 0x48 | `mpResource7` | `rSoundSubMixer*` |  |  |
+
+#### `rSoundSubMixerSet::BasicSubMixers::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rSoundSubMixerSet::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Other resources it names
+
+- [`rSoundSubMixer`](rSoundSubMixer.md)
+
+### Readers
+
+- `sSoundExt::changeSubMixer` (`shared/sSoundExt.cpp`)
+- `save` (`derived/rSoundSubMixerSet.save.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

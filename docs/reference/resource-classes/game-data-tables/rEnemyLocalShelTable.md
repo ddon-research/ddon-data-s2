@@ -52,6 +52,64 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 | `mSyncFlagMax32` | 0 |
 | `mDieIsNoCall` | true |
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rEnemyLocalShelTable` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rEnemyLocalShelTable.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cEnemyLocalShelTable`](../../data-classes/game-data-tables/cEnemyLocalShelTable.md) |  | `MtObject` | 4 |
+| `rEnemyLocalShelTable::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rEnemyLocalShelTable`
+
+No data members.
+
+### Nested types
+
+#### `rEnemyLocalShelTable::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cEnemyLocalShelTable` | 4 | 24 | [`cEnemyLocalShelTable`](../../data-classes/game-data-tables/cEnemyLocalShelTable.md) |
+
+### Readers
+
+- `allocData` (`shared/rTbl2.cpp`)
+- `cEnemyLocalShelTable::MyDTI::newInstance` (`rEnemyLocalShelTable/rEnemyLocalShelTable.cpp`)
+- `cpEnemyLocalShel::play` (`shared/cpEnemyLocalShel.cpp`)
+- `cpEnemyLocalShel::playResTableIdx` (`shared/cpEnemyLocalShel.cpp`)
+- `cpEnemyLocalShel::setResource` (`shared/cpEnemyLocalShel.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`rEnemyLocalShelTable/rEnemyLocalShelTable.cpp`)
+- `getDataNum` (`rEnemyLocalShelTable/rEnemyLocalShelTable.cpp`)
+- `load` (`rEnemyLocalShelTable/rEnemyLocalShelTable.cpp`)
+- `loadCore` (`rEnemyLocalShelTable/rEnemyLocalShelTable.cpp`)
+- `save` (`derived/rEnemyLocalShelTable.save.cpp`)
+- `~rTbl2` (`rEnemyLocalShelTable/rEnemyLocalShelTable.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

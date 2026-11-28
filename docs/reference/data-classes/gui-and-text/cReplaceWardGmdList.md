@@ -1,0 +1,38 @@
+# `cReplaceWardGmdList`
+
+<!-- data-model:generated begin -->
+## At a glance
+
+| | |
+| --- | --- |
+| Base chain | `cReplaceWardGmdList : MtObject` |
+| Size | 16 bytes (0x10), a class |
+| Header | `recompilation/src/DD_ONLINE/prog/rReplaceWardGmdList.h` |
+| Reached from | [`rReplaceWardGmdList`](../../resource-classes/gui-and-text/rReplaceWardGmdList.md) |
+
+## Fields
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mGmdResPath` | `cResPath<rGUIMessage>` | 8 |  |
+
+## Where the code reads it
+
+- `allocData` (`shared/rTbl2.cpp`)
+- `cReplaceWardGmdList::MyDTI::newInstance` (`rReplaceWardGmdList/rReplaceWardGmdList.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`rReplaceWardGmdList/rReplaceWardGmdList.cpp`)
+- `getDataNum` (`rReplaceWardGmdList/rReplaceWardGmdList.cpp`)
+- `load` (`rReplaceWardGmdList/rReplaceWardGmdList.cpp`)
+- `loadCore` (`rReplaceWardGmdList/rReplaceWardGmdList.cpp`)
+- `rReplaceWardGmdList::loadData` (`rReplaceWardGmdList/rReplaceWardGmdList.cpp`)
+- `sGUIExt::setSameWordMap` (`shared/sGUIExt.cpp`)
+- `save` (`derived/rReplaceWardGmdList.save.cpp`)
+- `~rTbl2` (`rReplaceWardGmdList/rReplaceWardGmdList.cpp`)
+
+## Related
+
+- Base: `MtObject`
+- The resource: [`rReplaceWardGmdList`](../../resource-classes/gui-and-text/rReplaceWardGmdList.md)
+
+<!-- data-model:generated end -->

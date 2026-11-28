@@ -34,6 +34,48 @@ The game's one table of camera shakes: named shakes, each with its head, main an
 
 The one property, from `rCameraQuakeList::createProperty`, is `mQuakeList` (0x70, an `MtArray`). The sample's class table names, for its entries, exactly the members of `cQuakeParam` in the same header: `mName` (0x8, `MtString`), `mHeadTime`, `mMainTime`, `mTailTime` (0x10 to 0x18), `mMagnitude` and `mPos` (`MtVector3`, 0x20 and 0x30), `mRadius`, `mSpread`, `mDamping`, `mPeriod`, `mRoll`, `mBalance` (0x40 to 0x54), `mbAsync` (0x58), `mCamera1QuakeTime`, `mTarget1QuakeTime`, `mRoll1QuakeTime`, `mRandDrop` (0x5c to 0x68), `mHeadCurve` and `mTailCurve` (0x6c, 0x70). The names stored in the one file include `EverFall`, `Dragon_0` and `sample_0`.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rCameraQuakeList` holds its data in, from the DWARF layout records: 1 type with 0 fields, 1 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rCameraQuakeList.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rCameraQuakeList::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rCameraQuakeList`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mQuakeList` | `MtArray` | 32 |  |
+
+### Nested types
+
+#### `rCameraQuakeList::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Readers
+
+- `sCameraExt::createQuakeList` (`shared/sCameraExt.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

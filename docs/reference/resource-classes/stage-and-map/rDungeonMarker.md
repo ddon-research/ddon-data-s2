@@ -49,6 +49,103 @@ A dungeon stage's warp points: for each group of positions, the stage and group 
 | {X: 2572, Y: 800, Z: -606} |
 | {X: 3453, Y: 51, Z: -13503} |
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rDungeonMarker` holds its data in, from the DWARF layout records: 7 types with 6 fields, 7 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rDungeonMarker.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rDungeonMarker::MyDTI` |  | `MtDTI` | 0 |
+| `rDungeonMarker::cPosition` |  | `MtObject` | 1 |
+| `rDungeonMarker::cPosition::MyDTI` |  | `MtDTI` | 0 |
+| `rDungeonMarker::cWarpInfo` |  | `MtObject` | 4 |
+| `rDungeonMarker::cWarpInfo::MyDTI` |  | `MtDTI` | 0 |
+| `rDungeonMarker::cWarpInfo::cIndex` |  | `MtObject` | 1 |
+| `rDungeonMarker::cWarpInfo::cIndex::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rDungeonMarker`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mWarpInfoList` | `rDungeonMarker::WarpInfoArray` | 32 |  |
+| 0x90 | `mPositionList` | `rDungeonMarker::PositionArray` | 32 |  |
+| 0xb0 | `mWarpStageNo` | `u16` |  |  |
+
+### Nested types
+
+#### `rDungeonMarker::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rDungeonMarker::cPosition`
+
+A class of 32 bytes (0x20); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x10 | `mPos` | `MtVector3` | 16 |  |
+
+#### `rDungeonMarker::cPosition::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rDungeonMarker::cWarpInfo`
+
+A class of 48 bytes (0x30); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mPosIndex` | `rDungeonMarker::cWarpInfo::IndexArray` | 32 |  |
+| 0x28 | `mGroupNo` | `s16` |  |  |
+| 0x2a | `mTargetStageNo` | `u16` |  |  |
+| 0x2c | `mTargetGroupNo` | `s16` |  |  |
+
+#### `rDungeonMarker::cWarpInfo::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rDungeonMarker::cWarpInfo::cIndex`
+
+A class of 16 bytes (0x10); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mIndex` | `u8` |  |  |
+
+#### `rDungeonMarker::cWarpInfo::cIndex::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Readers
+
+- `nDDOIO::readMtArray` (`rDungeonMarker/rDungeonMarker.cpp`)
+- `nDDOIO::writeMtArray` (`rDungeonMarker/rDungeonMarker.cpp`)
+- `~MtTypedArray` (`rDungeonMarker/rDungeonMarker.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

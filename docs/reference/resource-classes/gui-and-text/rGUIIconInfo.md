@@ -34,6 +34,59 @@ The button icons text can embed: a list of icon names, each with the character c
 
 `rGUIIconInfo::save` (0x1377d20) writes the magic, the version, the count, each code, the name buffer's size and the buffer.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rGUIIconInfo` holds its data in, from the DWARF layout records: 2 types with 2 fields, 1 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rGUIIconInfo.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rGUIIconInfo::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rGUIIconInfo`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mVersion` | `u32` |  |  |
+| 0x78 | `mpIconInfo` | `nGUI::ICON_INFO*` |  |  |
+| 0x80 | `mpNameBuffer` | `MT_CHAR*` |  |  |
+
+### Nested types
+
+#### `rGUIIconInfo::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `nGUI::ICON_INFO` | 2 | 16 | [`nGUI::ICON_INFO`](../../data-classes/gui-and-text/nGUI.ICON_INFO.md) |
+
+### Readers
+
+- `sGUI::analyzeTagIcon` (`shared/sGUI.cpp`)
+- `sGUI::setIconInfo` (`shared/sGUI.cpp`)
+- `sGUIExt::analyzeTagIcon` (`shared/sGUIExt.cpp`)
+- `sGUIExt::setupIconFont` (`shared/sGUIExt.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

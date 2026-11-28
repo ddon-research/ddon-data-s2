@@ -1,0 +1,24 @@
+classDiagram
+    direction BT
+    class n0["rGrassWind"]
+    class n1["rGrassWind::MyDTI"]
+    class n2["rGrassWind::cParamSet"]
+    class n3["rGrassWind::cParamSet::MyDTI"]
+    class n4["rGrassWind::cParamSetSync"]
+    class n5["rGrassWind::cParamSetSync::syncParams"]
+    class n6["rGrassWind::cParams"]
+    class n7["MtDTI"]
+    class n8["MtObject"]
+    n0 ..> n1 : creates
+    n0 ..> n2 : creates
+    n0 ..> n3 : creates
+    n0 ..> n4 : creates
+    n1 --|> n7
+    n2 --> n6 : mpParams
+    n2 --|> n8
+    n3 --|> n7
+    n4 --> n0 : mpResource
+    n4 *-- n5 : mProps
+    n5 --> n2 : mpParams
+    cssClass "n0,n1,n2,n3,n4,n5,n6" application
+    cssClass "n7,n8" framework

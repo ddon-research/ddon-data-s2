@@ -34,6 +34,92 @@ The same block layout as [rEmoteGroup](rEmoteGroup.md). `rNPCEmoMyRoom::load` (0
 
 `rNPCEmoMyRoom::save` (0x6ab070, a recorded body) writes the same fields, with the block size computed from the records.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rNPCEmoMyRoom` holds its data in, from the DWARF layout records: 5 types with 8 fields, 5 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rNPCEmoMyRoom.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rNPCEmoMyRoom::InfoBinary` |  | `MtObject` | 4 |
+| `rNPCEmoMyRoom::InfoBinary::MotDataBinary` |  | `MtObject` | 4 |
+| `rNPCEmoMyRoom::InfoBinary::MotDataBinary::MyDTI` |  | `MtDTI` | 0 |
+| `rNPCEmoMyRoom::InfoBinary::MyDTI` |  | `MtDTI` | 0 |
+| `rNPCEmoMyRoom::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rNPCEmoMyRoom`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mpArray` | `rNPCEmoMyRoom::InfoBinary*` |  |  |
+| 0x78 | `mArrayNum` | `u32` |  |  |
+
+### Nested types
+
+#### `rNPCEmoMyRoom::InfoBinary`
+
+A class of 32 bytes (0x20); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mpMotList` | `rNPCEmoMyRoom::InfoBinary::MotDataBinary*` |  |  |
+| 0x10 | `mMotListNum` | `u32` |  |  |
+| 0x14 | `mTransOff` | `bool` |  |  |
+| 0x18 | `mUID` | `u32` |  |  |
+
+#### `rNPCEmoMyRoom::InfoBinary::MotDataBinary`
+
+A class of 16 bytes (0x10); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mMotNoM` | `s16` |  |  |
+| 0xa | `mMotNoW` | `s16` |  |  |
+| 0xc | `mFinger` | `s16` |  |  |
+| 0xe | `mLoop` | `s16` |  |  |
+
+#### `rNPCEmoMyRoom::InfoBinary::MotDataBinary::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rNPCEmoMyRoom::InfoBinary::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rNPCEmoMyRoom::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Readers
+
+- `sNpcManager::getIndexFromUIDEmoMyRoom` (`rLayout/sNpcManager.cpp`)
+- `sNpcManager::getNPCEmoMyRoom` (`rLayout/sNpcManager.cpp`)
+- `sNpcManager::isMotionCancelEmoMyRoom` (`rLayout/sNpcManager.cpp`)
+- `sNpcManager::isMotionFinishEmoMyRoom` (`rLayout/sNpcManager.cpp`)
+- `sNpcManager::isTransOffEmoMyRoom` (`rLayout/sNpcManager.cpp`)
+- `sNpcManager::setNPCEmoMyRoomRes` (`rLayout/sNpcManager.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

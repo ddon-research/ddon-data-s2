@@ -1,0 +1,21 @@
+classDiagram
+    direction BT
+    class n0["rMotionList"]
+    class n1["nMotion::KEYFRAME_INFO"]
+    class n2["nMotion::KEYINFO_U32"]
+    class n3["nMotion::MOTION_INFO"]
+    class n4["nMotion::MOTION_PARAM"]
+    class n5["nMotion::SEQUENCE_INFO"]
+    class n6["rMotionList::MOTION_LIST_HDR"]
+    class n7["rMotionList::MyDTI"]
+    class n8["MtDTI"]
+    n0 --> n6 : mpHdr
+    n0 ..> n7 : creates
+    n1 --> n2 : key
+    n3 --> n1 : kf_info
+    n3 --> n4 : param
+    n3 --> n5 : seq_info
+    n6 --> n3 : pmotion
+    n7 --|> n8
+    cssClass "n0,n1,n2,n3,n4,n5,n6,n7" application
+    cssClass "n8" framework

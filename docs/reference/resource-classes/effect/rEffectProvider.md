@@ -43,6 +43,616 @@ The effects an enemy, object, stage or player model can show, and when: indexed 
 
 `rEffectProvider::save` (0x6647e0, a recorded body) writes the same, each effect list and 2D effect as its path (an empty string when absent).
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rEffectProvider` holds its data in, from the DWARF layout records: 18 types with 69 fields, 17 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rEffectProvider.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rEffectProvider::EffectElement` |  | `MtObject` | 6 |
+| `rEffectProvider::EffectElement::MyDTI` |  | `MtDTI` | 0 |
+| `rEffectProvider::EffectEventParam` |  | `MtObject` | 3 |
+| `rEffectProvider::EffectEventParam::MyDTI` |  | `MtDTI` | 0 |
+| `rEffectProvider::EffectIndex` |  | `MtObject` | 2 |
+| `rEffectProvider::EffectIndex::MyDTI` |  | `MtDTI` | 0 |
+| `rEffectProvider::EffectMotSyncParam` |  | `MtObject` | 10 |
+| `rEffectProvider::EffectMotSyncParam::MyDTI` |  | `MtDTI` | 0 |
+| `rEffectProvider::EffectParam` |  | `MtObject` | 40 |
+| `rEffectProvider::EffectParam::MyDTI` |  | `MtDTI` | 0 |
+| `rEffectProvider::INFO_BASE` |  | `MtObject` | 0 |
+| `rEffectProvider::INFO_BASE::MyDTI` |  | `MtDTI` | 0 |
+| `rEffectProvider::INFO_EFFECT` |  | `rEffectProvider::INFO_BASE` | 6 |
+| `rEffectProvider::INFO_EFFECT::MyDTI` |  | `MtDTI` | 0 |
+| `rEffectProvider::INFO_PROV` |  | `MtObject` | 1 |
+| `rEffectProvider::INFO_PROV::MyDTI` |  | `MtDTI` | 0 |
+| `rEffectProvider::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rEffectProvider`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mInfo` | `rEffectProvider::INFO_PROV` | 64 |  |
+
+### Nested types
+
+#### `rEffectProvider::EffectElement`
+
+A class of 304 bytes (0x130); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mpEffectList` | `rEffectList* [8]` |  |  |
+| 0x48 | `mpEffect2D` | `rEffect2D* [1]` |  |  |
+| 0x50 | `mEffectReleaseVer` | `u32` |  |  |
+| 0x54 | `mResourceType` | `u32` |  |  |
+| 0x58 | `mEffectType` | `u32` |  |  |
+| 0x60 | `mEffectParam` | `rEffectProvider::EffectParam` | 208 |  |
+
+#### `rEffectProvider::EffectElement::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rEffectProvider::EffectEventParam`
+
+A class of 24 bytes (0x18); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mEventWorkNo` | `u32` |  |  |
+| 0xc | `mEfcIndexNo` | `u32` |  |  |
+| 0x10 | `mEfcElementNo` | `u32` |  |  |
+
+#### `rEffectProvider::EffectEventParam::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rEffectProvider::EffectIndex`
+
+A class of 24 bytes (0x18); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mpEffectElement` | `rEffectProvider::EffectElement*` |  |  |
+| 0x10 | `mEffectElementNum` | `u32` |  |  |
+
+#### `rEffectProvider::EffectIndex::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rEffectProvider::EffectMotSyncParam`
+
+A class of 40 bytes (0x28); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mMotionNo` | `u32` |  |  |
+| 0xc | `mBlendIndex` | `u32` |  |  |
+| 0x10 | `mStartFrame` | `f32` |  |  |
+| 0x14 | `mEndFrame` | `f32` |  |  |
+| 0x18 | `mInterval` | `f32` |  |  |
+| 0x1c | `mLeaveFlag` | `u32` |  |  |
+| 0x1c | `mSetOnceFlag` | `u32` |  |  |
+| 0x1c | `__Reserve__` | `u32` |  |  |
+| 0x20 | `mEfcIndexNo` | `u32` |  |  |
+| 0x24 | `mEfcElementNo` | `u32` |  |  |
+
+#### `rEffectProvider::EffectMotSyncParam::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rEffectProvider::EffectParam`
+
+A class of 208 bytes (0xd0); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mSetType` | `u32` |  |  |
+| 0xc | `mEndType` | `u32` |  |  |
+| 0x10 | `mGroupFlag` | `u32` |  |  |
+| 0x20 | `mPosition` | `MtVector3` | 16 |  |
+| 0x30 | `mCamOfs` | `MtVector3` | 16 |  |
+| 0x40 | `mDirection` | `MtVector3` | 16 |  |
+| 0x50 | `mDirectionAmp` | `MtVector3` | 16 |  |
+| 0x60 | `mMaterialFlag` | `u32` |  |  |
+| 0x64 | `mAxisType` | `u32` |  |  |
+| 0x68 | `mOrder` | `u32` |  |  |
+| 0x6c | `mScale` | `f32` |  |  |
+| 0x70 | `mScaleAmp` | `f32` |  |  |
+| 0x74 | `mDeltaTimeCoef` | `f32` |  |  |
+| 0x78 | `mParentNo` | `u32` |  |  |
+| 0x7c | `mPosType` | `u32` |  |  |
+| 0x80 | `mRotType` | `u32` |  |  |
+| 0x84 | `mJointNo` | `s32` |  |  |
+| 0x88 | `mDefaultColor` | `MtColor` | 4 |  |
+| 0x8c | `mDefaultColorRate` | `f32` |  |  |
+| 0x90 | `mDefaultColorMode` | `u32` |  |  |
+| 0x94 | `mAlphaScale` | `f32` |  |  |
+| 0x98 | `mLightPriority` | `u32` |  |  |
+| 0x9c | `mIncidenceAngleEnable` | `u32` |  |  |
+| 0x9c | `mLandSetEnable` | `u32` |  |  |
+| 0x9c | `mLandDirEnable` | `u32` |  |  |
+| 0x9c | `mOMMaterialEnable` | `u32` |  |  |
+| 0x9c | `mZoneCorrectType` | `u32` |  |  |
+| 0x9c | `mLoopFrame` | `u32` |  |  |
+| 0x9c | `mE2DType` | `u32` |  |  |
+| 0x9c | `__Reserve__` | `u32` |  |  |
+| 0xa0 | `mLandLength` | `f32` |  |  |
+| 0xa4 | `mCustomFlag` | `u32` |  |  |
+| 0xa8 | `mParentRelationFlag` | `u32` |  |  |
+| 0xac | `mAdhesionDivideMax` | `u32` |  |  |
+| 0xac | `__Reserve02__` | `u32` |  |  |
+| 0xb0 | `mWeatherOnBit` | `cWeatherFlag` | 4 |  |
+| 0xb4 | `mZoneOnBit` | `u32` |  |  |
+| 0xb8 | `mQuakeType` | `u32` |  |  |
+| 0xbc | `mCreateCost` | `u32` |  |  |
+| 0xc0 | `mFinishFadeOutFrame` | `f32` |  |  |
+
+#### `rEffectProvider::EffectParam::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rEffectProvider::INFO_BASE`
+
+A class of 8 bytes (0x8); bases `MtObject`.
+
+No data members.
+
+#### `rEffectProvider::INFO_BASE::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rEffectProvider::INFO_EFFECT`
+
+A class of 56 bytes (0x38); bases `rEffectProvider::INFO_BASE`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mpEffectIndex` | `rEffectProvider::EffectIndex*` |  |  |
+| 0x10 | `mEffectIndexNum` | `u32` |  |  |
+| 0x18 | `mpMotSyncList` | `rEffectProvider::EffectMotSyncParam*` |  |  |
+| 0x20 | `mMotSyncListNum` | `u32` |  |  |
+| 0x28 | `mpEventList` | `rEffectProvider::EffectEventParam*` |  |  |
+| 0x30 | `mEventListNum` | `u32` |  |  |
+
+#### `rEffectProvider::INFO_EFFECT::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rEffectProvider::INFO_PROV`
+
+A class of 64 bytes (0x40); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mEffectInfo` | `rEffectProvider::INFO_EFFECT` | 56 |  |
+
+#### `rEffectProvider::INFO_PROV::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rEffectProvider::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `nDDOUtility::cBitSet<32>` | 1 | 4 | [`nDDOUtility::cBitSet<32>`](../../data-classes/shared/nDDOUtility.cBitSet-32.md) |
+
+### Enums
+
+#### `rEffectProvider::DEFAULT_COLOR_MODE`
+
+| Enumerator | Value | Meaning |
+| --- | --- | --- |
+| `DC_MODE_OVERRIDE` | 0 |  |
+| `DC_MODE_ADD` | 1 |  |
+| `DC_MODE_MAX` | 2 |  |
+
+#### `rEffectProvider::E2D_TYPE`
+
+| Enumerator | Value | Meaning |
+| --- | --- | --- |
+| `E2D_TYPE_NONE` | 0 |  |
+| `E2D_TYPE_HITOMI_BODY` | 1 |  |
+| `E2D_TYPE_HITOMI_EYE` | 2 |  |
+| `E2D_TYPE_PL_BLIND` | 3 |  |
+| `E2D_TYPE_ULDRAGON` | 4 |  |
+| `E2D_TYPE_NUM` | 5 |  |
+
+#### `rEffectProvider::EFC_2D_NO`
+
+| Enumerator | Value | Meaning |
+| --- | --- | --- |
+| `EFC_2D_00` | 0 |  |
+| `EFC_2D_MAX` | 1 |  |
+
+#### `rEffectProvider::EFC_CAM_CUSTOM_FLAG`
+
+| Enumerator | Value | Meaning |
+| --- | --- | --- |
+| `EFC_CAM_CUSTOM_REPEAT` | 1 |  |
+| `EFC_CAM_CUSTOM_Y_ANGLE` | 2 |  |
+| `EFC_CAM_CUSTOM_ZONE_GENERATOR_POS` | 16 |  |
+| `EFC_CAM_CUSTOM_COLOR_UPDATE` | 32 |  |
+| `EFC_CAM_CUSTOM_ZONE_UNIT_COLOR` | 64 |  |
+| `EFC_CAM_CUSTOM_LANTERN_CANCEL` | 512 |  |
+| `EFC_CAM_CUSTOM_EVENT_OFF` | 1024 |  |
+| `EFC_CAM_CUSTOM_COLOR_UPDATE_DISTANCE_CANCEL` | 2048 |  |
+| `EFC_CAM_CUSTOM_SIMPLE_EVENT_OFF` | 4096 |  |
+| `EFC_CAM_CUSTOM_NO_PAUSE` | 65536 |  |
+| `EFC_CAM_CUSTOM_CAMERA_EVENT_OFF` | 131072 |  |
+| `EFC_CAM_CUSTOM_PS3_OFF` | 4194304 |  |
+| `EFC_CAM_CUSTOM_PS4_OFF` | 8388608 |  |
+
+#### `rEffectProvider::EFC_CUSTOM_FLAG`
+
+| Enumerator | Value | Meaning |
+| --- | --- | --- |
+| `EFC_CUSTOM_FOLLOW_SUN` | 2 |  |
+| `EFC_CUSTOM_ZONE_GENERATOR_POS` | 16 |  |
+| `EFC_CUSTOM_COLOR_UPDATE` | 32 |  |
+| `EFC_CUSTOM_ZONE_UNIT_COLOR` | 64 |  |
+| `EFC_CUSTOM_ME_ONLY` | 256 |  |
+| `EFC_CUSTOM_LANTERN_CANCEL` | 512 |  |
+| `EFC_CUSTOM_EVENT_OFF` | 1024 |  |
+| `EFC_CUSTOM_COLOR_UPDATE_DISTANCE_CANCEL` | 2048 |  |
+| `EFC_CUSTOM_SIMPLE_EVENT_OFF` | 4096 |  |
+| `EFC_CUSTOM_NO_PAUSE` | 65536 |  |
+| `EFC_CUSTOM_CAMERA_EVENT_OFF` | 131072 |  |
+| `EFC_CUSTOM_DAY_OFF` | 262144 |  |
+| `EFC_CUSTOM_NIGHT_OFF` | 524288 |  |
+| `EFC_CUSTOM_FOLLOW_MOON` | 1048576 |  |
+| `EFC_CUSTOM_PS3_OFF` | 4194304 |  |
+| `EFC_CUSTOM_PS4_OFF` | 8388608 |  |
+| `EFC_CUSTOM_OTHERS_TRANS_OFF` | 16777216 |  |
+| `EFC_CUSTOM_` | -2147483648 |  |
+
+#### `rEffectProvider::EFC_E2D_CUSTOM_FLAG`
+
+| Enumerator | Value | Meaning |
+| --- | --- | --- |
+| `EFC_E2D_CUSTOM_WORLD_POS_MODE` | 1 |  |
+| `EFC_E2D_CUSTOM_COLOR_UPDATE` | 32 |  |
+| `EFC_E2D_CUSTOM_EVENT_OFF` | 1024 |  |
+| `EFC_E2D_CUSTOM_SIMPLE_EVENT_OFF` | 4096 |  |
+| `EFC_E2D_CUSTOM_NO_PAUSE` | 65536 |  |
+| `EFC_E2D_CUSTOM_CAMERA_EVENT_OFF` | 131072 |  |
+| `EFC_E2D_CUSTOM_PS3_OFF` | 4194304 |  |
+| `EFC_E2D_CUSTOM_PS4_OFF` | 8388608 |  |
+
+#### `rEffectProvider::EFC_END_TYPE`
+
+| Enumerator | Value | Meaning |
+| --- | --- | --- |
+| `EFC_END_TYPE_LEAVE` | 0 |  |
+| `EFC_END_TYPE_FINISH` | 1 |  |
+| `EFC_END_TYPE_KILL` | 2 |  |
+| `EFC_END_TYPE_MAX` | 3 |  |
+
+#### `rEffectProvider::EFC_GROUP_FLAG`
+
+| Enumerator | Value | Meaning |
+| --- | --- | --- |
+| `EFC_GROUP_FLAG_0` | 1 |  |
+| `EFC_GROUP_FLAG_1` | 2 |  |
+| `EFC_GROUP_FLAG_2` | 4 |  |
+| `EFC_GROUP_FLAG_3` | 8 |  |
+| `EFC_GROUP_FLAG_4` | 16 |  |
+| `EFC_GROUP_FLAG_5` | 32 |  |
+| `EFC_GROUP_FLAG_6` | 64 |  |
+| `EFC_GROUP_FLAG_7` | 128 |  |
+| `EFC_GROUP_FLAG_8` | 256 |  |
+| `EFC_GROUP_FLAG_9` | 512 |  |
+| `EFC_GROUP_FLAG_10` | 1024 |  |
+| `EFC_GROUP_FLAG_11` | 2048 |  |
+| `EFC_GROUP_FLAG_12` | 4096 |  |
+| `EFC_GROUP_FLAG_13` | 8192 |  |
+| `EFC_GROUP_FLAG_14` | 16384 |  |
+| `EFC_GROUP_FLAG_15` | 32768 |  |
+| `EFC_GROUP_FLAG_16` | 65536 |  |
+| `EFC_GROUP_FLAG_17` | 131072 |  |
+| `EFC_GROUP_FLAG_18` | 262144 |  |
+| `EFC_GROUP_FLAG_19` | 524288 |  |
+| `EFC_GROUP_FLAG_20` | 1048576 |  |
+| `EFC_GROUP_FLAG_21` | 2097152 |  |
+| `EFC_GROUP_FLAG_22` | 4194304 |  |
+| `EFC_GROUP_FLAG_23` | 8388608 |  |
+| `EFC_GROUP_FLAG_24` | 16777216 |  |
+| `EFC_GROUP_FLAG_25` | 33554432 |  |
+| `EFC_GROUP_FLAG_26` | 67108864 |  |
+| `EFC_GROUP_FLAG_27` | 134217728 |  |
+| `EFC_GROUP_FLAG_PS3_ON` | 268435456 |  |
+| `EFC_GROUP_FLAG_PS4_ON` | 536870912 |  |
+| `EFC_GROUP_FLAG_SYS_ISMYPLAYER` | 1073741824 |  |
+| `EFC_GROUP_FLAG_SYS_YOBI` | -2147483648 |  |
+
+#### `rEffectProvider::EFC_GROUP_ID`
+
+| Enumerator | Value | Meaning |
+| --- | --- | --- |
+| `EFC_GROUP_ID_PS3_ON` | 28 |  |
+| `EFC_GROUP_ID_PS4_ON` | 29 |  |
+| `EFC_GROUP_ID_SYS_ISMYPLAYER` | 30 |  |
+| `EFC_GROUP_ID_SYS_YOBI` | 31 |  |
+
+#### `rEffectProvider::EFC_LIST_NO`
+
+| Enumerator | Value | Meaning |
+| --- | --- | --- |
+| `EFC_LIST_00` | 0 |  |
+| `EFC_LIST_01` | 1 |  |
+| `EFC_LIST_02` | 2 |  |
+| `EFC_LIST_03` | 3 |  |
+| `EFC_LIST_04` | 4 |  |
+| `EFC_LIST_05` | 5 |  |
+| `EFC_LIST_06` | 6 |  |
+| `EFC_LIST_07` | 7 |  |
+| `EFC_LIST_MAX` | 8 |  |
+
+#### `rEffectProvider::EFC_MATERIAL_GROUP`
+
+| Enumerator | Value | Meaning |
+| --- | --- | --- |
+| `EFC_MATERIAL_GROUP_DEFAULT` | 1 |  |
+| `EFC_MATERIAL_GROUP_WATER` | 2 |  |
+| `EFC_MATERIAL_GROUP_AIR` | 524288 |  |
+| `EFC_MATERIAL_GROUP_EN_NONE` | 1048576 |  |
+| `EFC_MATERIAL_GROUP_EN_FIRE` | 2097152 |  |
+| `EFC_MATERIAL_GROUP_EN_ICE` | 4194304 |  |
+| `EFC_MATERIAL_GROUP_EN_THUNDER` | 8388608 |  |
+| `EFC_MATERIAL_GROUP_EN_HOLY` | 16777216 |  |
+| `EFC_MATERIAL_GROUP_EN_DARK` | 33554432 |  |
+
+#### `rEffectProvider::EFC_PARENT_RELATION_FLAG`
+
+| Enumerator | Value | Meaning |
+| --- | --- | --- |
+| `EFC_PRF_POS` | 1 |  |
+| `EFC_PRF_SCALE` | 2 |  |
+| `EFC_PRF_ROT` | 4 |  |
+| `EFC_PRF_OFFSET` | 8 |  |
+| `EFC_PRF_SPEED` | 16 |  |
+| `EFC_PRF_ALPHA` | 32 |  |
+| `EFC_PRF_DRAW_DEFAULT` | 64 |  |
+| `EFC_PRF_END` | -2147483648 |  |
+
+#### `rEffectProvider::EFC_QUAKE_TYPE`
+
+| Enumerator | Value | Meaning |
+| --- | --- | --- |
+| `EFC_QUAKE_NONE` | 0 |  |
+| `EFC_QUAKE_LARGE` | 1 |  |
+| `EFC_QUAKE_MIDDLE` | 2 |  |
+| `EFC_QUAKE_SMALL` | 3 |  |
+| `EFC_QUAKE_MAX` | 4 |  |
+
+#### `rEffectProvider::EFC_RESOURCE_TYPE`
+
+| Enumerator | Value | Meaning |
+| --- | --- | --- |
+| `EFC_RESOURCE_TYPE_EFL` | 0 |  |
+| `EFC_RESOURCE_TYPE_E2D` | 1 |  |
+| `EFC_RESOURCE_TYPE_MAX` | 2 |  |
+
+#### `rEffectProvider::EFC_SET_TYPE`
+
+| Enumerator | Value | Meaning |
+| --- | --- | --- |
+| `EFC_SET_TYPE_CONST` | 0 |  |
+| `EFC_SET_TYPE_STAY` | 1 |  |
+| `EFC_SET_TYPE_WORLD` | 2 |  |
+| `EFC_SET_TYPE_CAMERA` | 3 |  |
+| `EFC_SET_TYPE_MAX` | 4 |  |
+
+#### `rEffectProvider::EFC_TYPE`
+
+| Enumerator | Value | Meaning |
+| --- | --- | --- |
+| `EFC_TYPE_DEFAULT` | 0 |  |
+| `EFC_TYPE_MOTION` | 1 |  |
+| `EFC_TYPE_DAMAGE_NIKU_SLASH` | 2 |  |
+| `EFC_TYPE_DAMAGE_NIKU_BLOW` | 3 |  |
+| `EFC_TYPE_DAMAGE_NIKU_SHOT` | 4 |  |
+| `EFC_TYPE_DAMAGE_HAHEN_SLASH` | 5 |  |
+| `EFC_TYPE_DAMAGE_HAHEN_BLOW` | 6 |  |
+| `EFC_TYPE_DAMAGE_HAHEN_SHOT` | 7 |  |
+| `EFC_TYPE_WEAK_DAMAGE_1st_SLASH` | 8 |  |
+| `EFC_TYPE_WEAK_DAMAGE_1st_BLOW` | 9 |  |
+| `EFC_TYPE_WEAK_DAMAGE_1st_SHOT` | 10 |  |
+| `EFC_TYPE_WEAK_DAMAGE_2nd_SLASH` | 11 |  |
+| `EFC_TYPE_WEAK_DAMAGE_2nd_BLOW` | 12 |  |
+| `EFC_TYPE_WEAK_DAMAGE_2nd_SHOT` | 13 |  |
+| `EFC_TYPE_DEAD` | 14 |  |
+| `EFC_TYPE_FOOT_SMOKE_FR` | 15 |  |
+| `EFC_TYPE_ALWAYS` | 16 |  |
+| `EFC_TYPE_BREAK` | 17 |  |
+| `EFC_TYPE_WEAPON_WATER_SPLASH` | 18 |  |
+| `EFC_TYPE_WATER_SPLASH` | 19 |  |
+| `EFC_TYPE_SCR` | 20 |  |
+| `EFC_TYPE_TOUCHDOWN` | 21 |  |
+| `EFC_TYPE_RIPPLE_WALK` | 22 |  |
+| `EFC_TYPE_RIPPLE_RUN` | 23 |  |
+| `EFC_TYPE_FOOT_SMOKE_FL` | 24 |  |
+| `EFC_TYPE_FOOT_SMOKE_BR` | 25 |  |
+| `EFC_TYPE_FOOT_SMOKE_BL` | 26 |  |
+| `EFC_TYPE_EVENT` | 27 |  |
+| `EFC_TYPE_DAMAGE_WATER_SLASH` | 28 |  |
+| `EFC_TYPE_DAMAGE_WATER_BLOW` | 29 |  |
+| `EFC_TYPE_DAMAGE_WATER_SHOT` | 30 |  |
+| `EFC_TYPE_DAMAGE_ALCHEMY_SLASH` | 31 |  |
+| `EFC_TYPE_DAMAGE_ALCHEMY_BLOW` | 32 |  |
+| `EFC_TYPE_DAMAGE_ALCHEMY_SHOT` | 33 |  |
+| `EFC_TYPE_DAMAGE_ELEMENT` | 34 |  |
+| `EFC_TYPE_ST_AILMENT_ELEM_START` | 35 |  |
+| `EFC_TYPE_DAMAGE_DOWN` | 36 |  |
+| `EFC_TYPE_WEAK_DAMAGE_3rd_SLASH` | 37 |  |
+| `EFC_TYPE_WEAK_DAMAGE_3rd_BLOW` | 38 |  |
+| `EFC_TYPE_WEAK_DAMAGE_3rd_SHOT` | 39 |  |
+| `EFC_TYPE_ST_AILMENT_ELEM_END` | 40 |  |
+| `EFC_TYPE_ST_AILMENT_FAINT_START` | 41 |  |
+| `EFC_TYPE_ST_AILMENT_FAINT_END` | 42 |  |
+| `EFC_TYPE_ST_AILMENT_SLEEP_START` | 43 |  |
+| `EFC_TYPE_ST_AILMENT_SLEEP_END` | 44 |  |
+| `EFC_TYPE_ST_AILMENT_STONE_START` | 45 |  |
+| `EFC_TYPE_ST_AILMENT_STONE_END` | 46 |  |
+| `EFC_TYPE_ST_AILMENT_GOLD_START` | 47 |  |
+| `EFC_TYPE_ST_AILMENT_GOLD_END` | 48 |  |
+| `EFC_TYPE_DAMAGE_VAPOUR_SLASH` | 49 |  |
+| `EFC_TYPE_DAMAGE_VAPOUR_BLOW` | 50 |  |
+| `EFC_TYPE_DAMAGE_VAPOUR_SHOT` | 51 |  |
+| `EFC_TYPE_SEQUENCE7_GENELAL1` | 52 |  |
+| `EFC_TYPE_SEQUENCE8_GENELAL2` | 53 |  |
+| `EFC_TYPE_DAMAGE_FREEZE` | 54 |  |
+| `EFC_TYPE_DAMAGE_EROSION_SLASH` | 55 |  |
+| `EFC_TYPE_DAMAGE_EROSION_BLOW` | 56 |  |
+| `EFC_TYPE_DAMAGE_EROSION_SHOT` | 57 |  |
+| `EFC_TYPE_ST_AILMENT_EROSION_1lv_START` | 58 |  |
+| `EFC_TYPE_ST_AILMENT_EROSION_1lv_END` | 59 |  |
+| `EFC_TYPE_ST_AILMENT_EROSION_2lv_START` | 60 |  |
+| `EFC_TYPE_ST_AILMENT_EROSION_2lv_END` | 61 |  |
+| `EFC_TYPE_ST_AILMENT_EROSION_3lv_START` | 62 |  |
+| `EFC_TYPE_ST_AILMENT_EROSION_3lv_END` | 63 |  |
+| `EFC_TYPE_ST_AILMENT_EROSION_4lv_START` | 64 |  |
+| `EFC_TYPE_ST_AILMENT_EROSION_4lv_END` | 65 |  |
+| `EFC_TYPE_BREAK_EROSION_1` | 66 |  |
+| `EFC_TYPE_BREAK_EROSION_2` | 67 |  |
+| `EFC_TYPE_BREAK_EROSION_3` | 68 |  |
+| `EFC_TYPE_BREAK_EROSION_4` | 69 |  |
+| `EFC_TYPE_REGENERATE_EROSION_1` | 70 |  |
+| `EFC_TYPE_REGENERATE_EROSION_2` | 71 |  |
+| `EFC_TYPE_REGENERATE_EROSION_3` | 72 |  |
+| `EFC_TYPE_REGENERATE_EROSION_4` | 73 |  |
+| `EFC_TYPE_SCALES_EROSION` | 74 |  |
+| `EFC_TYPE_PARTS_BREAK1` | 75 |  |
+| `EFC_TYPE_PARTS_BREAK2` | 76 |  |
+| `EFC_TYPE_PARTS_BREAK3` | 77 |  |
+| `EFC_TYPE_PARTS_BREAK4` | 78 |  |
+| `EFC_TYPE_PARTS_BREAK5` | 79 |  |
+| `EFC_TYPE_PARTS_BREAK6` | 80 |  |
+| `EFC_TYPE_PARTS_BREAK7` | 81 |  |
+| `EFC_TYPE_PARTS_BREAK8` | 82 |  |
+| `EFC_TYPE_PARTS_BREAK9` | 83 |  |
+| `EFC_TYPE_PARTS_REVIVAL1` | 84 |  |
+| `EFC_TYPE_PARTS_REVIVAL2` | 85 |  |
+| `EFC_TYPE_PARTS_REVIVAL3` | 86 |  |
+| `EFC_TYPE_PARTS_REVIVAL4` | 87 |  |
+| `EFC_TYPE_PARTS_REVIVAL5` | 88 |  |
+| `EFC_TYPE_PARTS_REVIVAL6` | 89 |  |
+| `EFC_TYPE_PARTS_REVIVAL7` | 90 |  |
+| `EFC_TYPE_PARTS_REVIVAL8` | 91 |  |
+| `EFC_TYPE_PARTS_REVIVAL9` | 92 |  |
+| `EFC_TYPE_SUPER_EROSION_CAM` | 93 |  |
+| `EFC_TYPE_SUPER_EROSION_PARTS1_DEFAULT` | 94 |  |
+| `EFC_TYPE_SUPER_EROSION_PARTS2_DEFAULT` | 95 |  |
+| `EFC_TYPE_SUPER_EROSION_PARTS3_DEFAULT` | 96 |  |
+| `EFC_TYPE_SUPER_EROSION_PARTS4_DEFAULT` | 97 |  |
+| `EFC_TYPE_SUPER_EROSION_PARTS1_LEVEL` | 98 |  |
+| `EFC_TYPE_SUPER_EROSION_PARTS2_LEVEL` | 99 |  |
+| `EFC_TYPE_SUPER_EROSION_PARTS3_LEVEL` | 100 |  |
+| `EFC_TYPE_SUPER_EROSION_PARTS4_LEVEL` | 101 |  |
+| `EFC_TYPE_SUPER_EROSION_PARTS1_COREPOINT` | 102 |  |
+| `EFC_TYPE_SUPER_EROSION_PARTS2_COREPOINT` | 103 |  |
+| `EFC_TYPE_SUPER_EROSION_PARTS3_COREPOINT` | 104 |  |
+| `EFC_TYPE_SUPER_EROSION_PARTS4_COREPOINT` | 105 |  |
+| `EFC_TYPE_SUPER_EROSION_PARTS1_HORN` | 106 |  |
+| `EFC_TYPE_SUPER_EROSION_PARTS2_HORN` | 107 |  |
+| `EFC_TYPE_SUPER_EROSION_PARTS3_HORN` | 108 |  |
+| `EFC_TYPE_SUPER_EROSION_PARTS4_HORN` | 109 |  |
+| `EFC_TYPE_MAX` | 110 |  |
+
+#### `rEffectProvider::PARENT_NO`
+
+| Enumerator | Value | Meaning |
+| --- | --- | --- |
+| `PARENT00` | 0 |  |
+| `PARENT_MAX` | 1 |  |
+
+#### `rEffectProvider::POS_TYPE`
+
+| Enumerator | Value | Meaning |
+| --- | --- | --- |
+| `POS_TYPE_JOINT` | 0 |  |
+| `POS_TYPE_NULL` | 1 |  |
+| `POS_TYPE_MAX` | 2 |  |
+
+#### `rEffectProvider::ROT_TYPE`
+
+| Enumerator | Value | Meaning |
+| --- | --- | --- |
+| `ROT_TYPE_JOINT` | 0 |  |
+| `ROT_TYPE_NULL` | 1 |  |
+| `ROT_TYPE_MAX` | 2 |  |
+
+### Other resources it names
+
+- [`rEffect2D`](rEffect2D.md)
+- [`rEffectList`](rEffectList.md)
+
+### Readers
+
+- `cEfcMotSync::setupFromProv` (`shared/cEfcMotSync.cpp`)
+- `cOmComponent::initEffectProvider` (`shared/cOmComponent.cpp`)
+- `cPlActWpnBow::setEffect` (`shared/cHumanActBow.cpp`)
+- `cPlayerLoadManager::setWeaponEPV` (`shared/cPlayerLoadManager.cpp`)
+- `cStageEpvCtrl::setEffectProvider` (`shared/cStageEpvCtrl.cpp`)
+- `cpEffectProvider::getResource` (`shared/cpEffectProvider.cpp`)
+- `cpEffectProvider::setResource` (`shared/cpEffectProvider.cpp`)
+- `cpEffectStatusManager::setSynchronizeEffect` (`shared/cpEffectStatusManager.cpp`)
+- `cpErosionEnemyBase::setupBeforeContext` (`shared/cpErosionEnemyBase.cpp`)
+- `cpJobBase::setEpvData` (`shared/cpJobBase.cpp`)
+- `sEffectExt::addZoneEffectProvider` (`shared/sEffectExt.cpp`)
+- `sEffectExt::getCancelEfcAtrBit` (`shared/sEffectExt.cpp`)
+- `sEffectExt::getEpvResourceFromWeaponCategory` (`shared/sEffectExt.cpp`)
+- `sEffectExt::getErosionScalesEpvIndex` (`shared/sEffectExt.cpp`)
+- `sEffectExt::getErosionSuperCameraEpvIndex` (`shared/sEffectExt.cpp`)
+- `sEffectExt::getOfsDir_setEffect` (`shared/sEffectExt.cpp`)
+- `sEffectExt::getScale_setEffect` (`shared/sEffectExt.cpp`)
+- `sEffectExt::setE2DEffect` (`shared/sEffectExt.cpp`)
+- `sEffectExt::setE2dEffectEPV` (`shared/sEffectExt.cpp`)
+- `sEffectExt::setEffect` (`shared/sEffectExt.cpp`)
+- `sEffectExt::setEffectParamAfter_setEffect` (`shared/sEffectExt.cpp`)
+- `sEffectExt::setEflEffectEPV` (`shared/sEffectExt.cpp`)
+- `sEffectExt::setScrEffect` (`shared/sEffectExt.cpp`)
+- `sEffectExt::setTypeEffect` (`shared/sEffectExt.cpp`)
+- `sEventManager::getEfcOm` (`shared/sEventManager.cpp`)
+- and 3 more
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 rEffectProvider has 17 resource neighbours, too many for one diagram; the category graph on [About how the resources connect](../../../explanation/resources/connectedness.md) shows the links between [the categories](../index.md#the-categories) instead.

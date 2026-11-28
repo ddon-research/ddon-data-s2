@@ -1,0 +1,24 @@
+classDiagram
+    direction BT
+    class n0["rMsgSet"]
+    class n1["rMsgSet::MyDTI"]
+    class n2["rMsgSet::cMsgData"]
+    class n3["rMsgSet::cMsgData::MyDTI"]
+    class n4["rMsgSet::cMsgGroup"]
+    class n5["rMsgSet::cMsgGroup::MyDTI"]
+    class n6["MtDTI"]
+    class n7["MtObject"]
+    n0 ..> n1 : creates
+    n0 --> n2 : mpNativeMsgDataArray
+    n0 ..> n3 : creates
+    n0 *-- n4 : mArray
+    n0 --> n4 : mpNativeMsgGroupArray
+    n0 ..> n5 : creates
+    n1 --|> n6
+    n2 --|> n7
+    n3 --|> n6
+    n4 *-- n2 : mMsgData
+    n4 --|> n7
+    n5 --|> n6
+    cssClass "n0,n1,n2,n3,n4,n5" application
+    cssClass "n6,n7" framework

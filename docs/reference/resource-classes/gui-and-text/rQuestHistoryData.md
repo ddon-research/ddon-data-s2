@@ -46,6 +46,63 @@ A default [rTbl2](../../formats/rtbl2.md) table: version, record count (54), the
 
 ddon-extractor's JSON agrees on all 162 values compared.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rQuestHistoryData` holds its data in, from the DWARF layout records: 3 types with 3 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rQuestHistoryData.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cQuestHistoryData`](../../data-classes/gui-and-text/cQuestHistoryData.md) |  | `cUIResource` | 3 |
+| `rQuestHistoryData::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rQuestHistoryData`
+
+No data members.
+
+### Nested types
+
+#### `rQuestHistoryData::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cQuestHistoryData` | 3 | 16 | [`cQuestHistoryData`](../../data-classes/gui-and-text/cQuestHistoryData.md) |
+| `cUIResource` | 0 | 8 | [`cUIResource`](../../data-classes/shared/cUIResource.md) |
+
+### Readers
+
+- `allocData` (`shared/rTbl2.cpp`)
+- `cQuestHistoryData::MyDTI::newInstance` (`rQuestHistoryData/rQuestHistoryData.cpp`)
+- `cUIResource::MyDTI::newInstance` (`shared/cUIObject.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`rQuestHistoryData/rQuestHistoryData.cpp`)
+- `getDataNum` (`rQuestHistoryData/rQuestHistoryData.cpp`)
+- `load` (`rQuestHistoryData/rQuestHistoryData.cpp`)
+- `loadCore` (`rQuestHistoryData/rQuestHistoryData.cpp`)
+- `save` (`derived/rQuestHistoryData.save.cpp`)
+- `~rTbl2` (`rQuestHistoryData/rQuestHistoryData.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

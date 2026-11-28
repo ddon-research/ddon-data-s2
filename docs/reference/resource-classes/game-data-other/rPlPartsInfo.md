@@ -41,6 +41,192 @@ A list of the player model's part numbers, kept as one block; the same 242-byte 
 | `Header` | {PartsNum: 21, PartsOffset: 16} |
 | `Parts` | [21 entries] |
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rPlPartsInfo` holds its data in, from the DWARF layout records: 65 types with 352 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rPlPartsInfo.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cpEquip`](../../data-classes/game-data-other/cpEquip.md) |  | `cpComponent` | 21 |
+| `rPlPartsInfo::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rPlPartsInfo`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mpHeader` | `rPlPartsInfo::HEADER*` |  |  |
+
+### Nested types
+
+#### `rPlPartsInfo::HEADER`
+
+A struct of 24 bytes (0x18); no base.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x0 | `magic` | `u32` |  |  |
+| 0x4 | `version` | `u32` |  |  |
+| 0x8 | `parts_num` | `u32` |  |  |
+| 0x10 | `parts` | `s16*` |  |  |
+
+#### `rPlPartsInfo::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cArcLoaderBase` | 11 | 48 | [`cArcLoaderBase`](../../data-classes/game-data-other/cArcLoaderBase.md) |
+| `cBakeModel` | 20 | 2992 | [`cBakeModel`](../../data-classes/shared/cBakeModel.md) |
+| `cDDMaterialCtrl` | 69 | 4784 | [`cDDMaterialCtrl`](../../data-classes/game-data-other/cDDMaterialCtrl.md) |
+| `cDDMaterialCtrl::cShaderData` | 4 | 40 | [`cDDMaterialCtrl::cShaderData`](../../data-classes/game-data-other/cDDMaterialCtrl.cShaderData.md) |
+| `cDDMaterialCtrl::cShaderDataAnimation` | 1 | 72 | [`cDDMaterialCtrl::cShaderDataAnimation`](../../data-classes/game-data-other/cDDMaterialCtrl.cShaderDataAnimation.md) |
+| `cDDMaterialCtrl::cShaderDataAnimation::cAnimData` | 4 | 280 | [`cDDMaterialCtrl::cShaderDataAnimation::cAnimData`](../../data-classes/game-data-other/cDDMaterialCtrl.cShaderDataAnimation.cAnimData.md) |
+| `cDDMaterialCtrl::cShaderDataAnimationToDefault` | 0 | 72 | [`cDDMaterialCtrl::cShaderDataAnimationToDefault`](../../data-classes/game-data-other/cDDMaterialCtrl.cShaderDataAnimationToDefault.md) |
+| `cDDMaterialCtrl::cShaderDataBloodStain` | 1 | 64 | [`cDDMaterialCtrl::cShaderDataBloodStain`](../../data-classes/game-data-other/cDDMaterialCtrl.cShaderDataBloodStain.md) |
+| `cDDMaterialCtrl::cShaderDataConstantMaterialColor` | 0 | 96 | [`cDDMaterialCtrl::cShaderDataConstantMaterialColor`](../../data-classes/game-data-other/cDDMaterialCtrl.cShaderDataConstantMaterialColor.md) |
+| `cDDMaterialCtrl::cShaderDataDamage` | 5 | 56 | [`cDDMaterialCtrl::cShaderDataDamage`](../../data-classes/game-data-other/cDDMaterialCtrl.cShaderDataDamage.md) |
+| `cDDMaterialCtrl::cShaderDataDamageDrawOn` | 0 | 56 | [`cDDMaterialCtrl::cShaderDataDamageDrawOn`](../../data-classes/game-data-other/cDDMaterialCtrl.cShaderDataDamageDrawOn.md) |
+| `cDDMaterialCtrl::cShaderDataDead` | 2 | 64 | [`cDDMaterialCtrl::cShaderDataDead`](../../data-classes/game-data-other/cDDMaterialCtrl.cShaderDataDead.md) |
+| `cDDMaterialCtrl::cShaderDataEmission` | 7 | 128 | [`cDDMaterialCtrl::cShaderDataEmission`](../../data-classes/game-data-other/cDDMaterialCtrl.cShaderDataEmission.md) |
+| `cDDMaterialCtrl::cShaderDataEmissionEye` | 0 | 128 | [`cDDMaterialCtrl::cShaderDataEmissionEye`](../../data-classes/game-data-other/cDDMaterialCtrl.cShaderDataEmissionEye.md) |
+| `cDDMaterialCtrl::cShaderDataErosion` | 6 | 128 | [`cDDMaterialCtrl::cShaderDataErosion`](../../data-classes/game-data-other/cDDMaterialCtrl.cShaderDataErosion.md) |
+| `cDDMaterialCtrl::cShaderDataFire` | 2 | 88 | [`cDDMaterialCtrl::cShaderDataFire`](../../data-classes/game-data-other/cDDMaterialCtrl.cShaderDataFire.md) |
+| `cDDMaterialCtrl::cShaderDataFireDamage` | 0 | 56 | [`cDDMaterialCtrl::cShaderDataFireDamage`](../../data-classes/game-data-other/cDDMaterialCtrl.cShaderDataFireDamage.md) |
+| `cDDMaterialCtrl::cShaderDataFreeze` | 0 | 80 | [`cDDMaterialCtrl::cShaderDataFreeze`](../../data-classes/game-data-other/cDDMaterialCtrl.cShaderDataFreeze.md) |
+| `cDDMaterialCtrl::cShaderDataGeneral` | 1 | 88 | [`cDDMaterialCtrl::cShaderDataGeneral`](../../data-classes/game-data-other/cDDMaterialCtrl.cShaderDataGeneral.md) |
+| `cDDMaterialCtrl::cShaderDataGold` | 2 | 96 | [`cDDMaterialCtrl::cShaderDataGold`](../../data-classes/game-data-other/cDDMaterialCtrl.cShaderDataGold.md) |
+| `cDDMaterialCtrl::cShaderDataHakuryuStone` | 0 | 64 | [`cDDMaterialCtrl::cShaderDataHakuryuStone`](../../data-classes/game-data-other/cDDMaterialCtrl.cShaderDataHakuryuStone.md) |
+| `cDDMaterialCtrl::cShaderDataMaterial` | 1 | 40 | [`cDDMaterialCtrl::cShaderDataMaterial`](../../data-classes/game-data-other/cDDMaterialCtrl.cShaderDataMaterial.md) |
+| `cDDMaterialCtrl::cShaderDataMaterialAlchemyShell` | 12 | 160 | [`cDDMaterialCtrl::cShaderDataMaterialAlchemyShell`](../../data-classes/game-data-other/cDDMaterialCtrl.cShaderDataMaterialAlchemyShell.md) |
+| `cDDMaterialCtrl::cShaderDataMaterialColor` | 5 | 96 | [`cDDMaterialCtrl::cShaderDataMaterialColor`](../../data-classes/game-data-other/cDDMaterialCtrl.cShaderDataMaterialColor.md) |
+| `cDDMaterialCtrl::cShaderDataMaterialDead` | 1 | 64 | [`cDDMaterialCtrl::cShaderDataMaterialDead`](../../data-classes/game-data-other/cDDMaterialCtrl.cShaderDataMaterialDead.md) |
+| `cDDMaterialCtrl::cShaderDataMaterialElementEnemy` | 6 | 96 | [`cDDMaterialCtrl::cShaderDataMaterialElementEnemy`](../../data-classes/game-data-other/cDDMaterialCtrl.cShaderDataMaterialElementEnemy.md) |
+| `cDDMaterialCtrl::cShaderDataMaterialElementEnemyDark` | 0 | 96 | [`cDDMaterialCtrl::cShaderDataMaterialElementEnemyDark`](../../data-classes/game-data-other/cDDMaterialCtrl.cShaderDataMaterialElementEnemyDark.md) |
+| `cDDMaterialCtrl::cShaderDataMaterialElementEnemyFire` | 0 | 96 | [`cDDMaterialCtrl::cShaderDataMaterialElementEnemyFire`](../../data-classes/game-data-other/cDDMaterialCtrl.cShaderDataMaterialElementEnemyFire.md) |
+| `cDDMaterialCtrl::cShaderDataMaterialElementEnemyHoly` | 0 | 96 | [`cDDMaterialCtrl::cShaderDataMaterialElementEnemyHoly`](../../data-classes/game-data-other/cDDMaterialCtrl.cShaderDataMaterialElementEnemyHoly.md) |
+| `cDDMaterialCtrl::cShaderDataMaterialElementEnemyIce` | 0 | 96 | [`cDDMaterialCtrl::cShaderDataMaterialElementEnemyIce`](../../data-classes/game-data-other/cDDMaterialCtrl.cShaderDataMaterialElementEnemyIce.md) |
+| `cDDMaterialCtrl::cShaderDataMaterialElementEnemyThunder` | 0 | 96 | [`cDDMaterialCtrl::cShaderDataMaterialElementEnemyThunder`](../../data-classes/game-data-other/cDDMaterialCtrl.cShaderDataMaterialElementEnemyThunder.md) |
+| `cDDMaterialCtrl::cShaderDataMaterialEnchant` | 5 | 128 | [`cDDMaterialCtrl::cShaderDataMaterialEnchant`](../../data-classes/game-data-other/cDDMaterialCtrl.cShaderDataMaterialEnchant.md) |
+| `cDDMaterialCtrl::cShaderDataMaterialEnchantCraft` | 7 | 112 | [`cDDMaterialCtrl::cShaderDataMaterialEnchantCraft`](../../data-classes/game-data-other/cDDMaterialCtrl.cShaderDataMaterialEnchantCraft.md) |
+| `cDDMaterialCtrl::cShaderDataMaterialEnchantCraftDark` | 6 | 160 | [`cDDMaterialCtrl::cShaderDataMaterialEnchantCraftDark`](../../data-classes/game-data-other/cDDMaterialCtrl.cShaderDataMaterialEnchantCraftDark.md) |
+| `cDDMaterialCtrl::cShaderDataMaterialEnchantCraftFire` | 0 | 112 | [`cDDMaterialCtrl::cShaderDataMaterialEnchantCraftFire`](../../data-classes/game-data-other/cDDMaterialCtrl.cShaderDataMaterialEnchantCraftFire.md) |
+| `cDDMaterialCtrl::cShaderDataMaterialEnchantCraftHoly` | 0 | 112 | [`cDDMaterialCtrl::cShaderDataMaterialEnchantCraftHoly`](../../data-classes/game-data-other/cDDMaterialCtrl.cShaderDataMaterialEnchantCraftHoly.md) |
+| `cDDMaterialCtrl::cShaderDataMaterialEnchantCraftIce` | 0 | 112 | [`cDDMaterialCtrl::cShaderDataMaterialEnchantCraftIce`](../../data-classes/game-data-other/cDDMaterialCtrl.cShaderDataMaterialEnchantCraftIce.md) |
+| `cDDMaterialCtrl::cShaderDataMaterialEnchantCraftThunder` | 0 | 112 | [`cDDMaterialCtrl::cShaderDataMaterialEnchantCraftThunder`](../../data-classes/game-data-other/cDDMaterialCtrl.cShaderDataMaterialEnchantCraftThunder.md) |
+| `cDDMaterialCtrl::cShaderDataMaterialEnchantDark` | 1 | 144 | [`cDDMaterialCtrl::cShaderDataMaterialEnchantDark`](../../data-classes/game-data-other/cDDMaterialCtrl.cShaderDataMaterialEnchantDark.md) |
+| `cDDMaterialCtrl::cShaderDataMaterialEnchantFire` | 0 | 128 | [`cDDMaterialCtrl::cShaderDataMaterialEnchantFire`](../../data-classes/game-data-other/cDDMaterialCtrl.cShaderDataMaterialEnchantFire.md) |
+| `cDDMaterialCtrl::cShaderDataMaterialEnchantHoly` | 0 | 128 | [`cDDMaterialCtrl::cShaderDataMaterialEnchantHoly`](../../data-classes/game-data-other/cDDMaterialCtrl.cShaderDataMaterialEnchantHoly.md) |
+| `cDDMaterialCtrl::cShaderDataMaterialEnchantIce` | 0 | 128 | [`cDDMaterialCtrl::cShaderDataMaterialEnchantIce`](../../data-classes/game-data-other/cDDMaterialCtrl.cShaderDataMaterialEnchantIce.md) |
+| `cDDMaterialCtrl::cShaderDataMaterialEnchantThunder` | 0 | 128 | [`cDDMaterialCtrl::cShaderDataMaterialEnchantThunder`](../../data-classes/game-data-other/cDDMaterialCtrl.cShaderDataMaterialEnchantThunder.md) |
+| `cDDMaterialCtrl::cShaderDataMaterialOldData` | 1 | 48 | [`cDDMaterialCtrl::cShaderDataMaterialOldData`](../../data-classes/game-data-other/cDDMaterialCtrl.cShaderDataMaterialOldData.md) |
+| `cDDMaterialCtrl::cShaderDataMaterialOmBlink` | 3 | 48 | [`cDDMaterialCtrl::cShaderDataMaterialOmBlink`](../../data-classes/game-data-other/cDDMaterialCtrl.cShaderDataMaterialOmBlink.md) |
+| `cDDMaterialCtrl::cShaderDataMaterialToDefaultColor` | 10 | 104 | [`cDDMaterialCtrl::cShaderDataMaterialToDefaultColor`](../../data-classes/game-data-other/cDDMaterialCtrl.cShaderDataMaterialToDefaultColor.md) |
+| `cDDMaterialCtrl::cShaderDataOutline` | 7 | 96 | [`cDDMaterialCtrl::cShaderDataOutline`](../../data-classes/game-data-other/cDDMaterialCtrl.cShaderDataOutline.md) |
+| `cDDMaterialCtrl::cShaderDataOutlineOn` | 0 | 96 | [`cDDMaterialCtrl::cShaderDataOutlineOn`](../../data-classes/game-data-other/cDDMaterialCtrl.cShaderDataOutlineOn.md) |
+| `cDDMaterialCtrl::cShaderDataSdl` | 4 | 72 | [`cDDMaterialCtrl::cShaderDataSdl`](../../data-classes/game-data-other/cDDMaterialCtrl.cShaderDataSdl.md) |
+| `cDDMaterialCtrl::cShaderDataSdlData` | 26 | 224 | [`cDDMaterialCtrl::cShaderDataSdlData`](../../data-classes/game-data-other/cDDMaterialCtrl.cShaderDataSdlData.md) |
+| `cDDMaterialCtrl::cShaderDataStatusAilments` | 8 | 80 | [`cDDMaterialCtrl::cShaderDataStatusAilments`](../../data-classes/game-data-other/cDDMaterialCtrl.cShaderDataStatusAilments.md) |
+| `cDDMaterialCtrl::cShaderDataStone` | 2 | 88 | [`cDDMaterialCtrl::cShaderDataStone`](../../data-classes/game-data-other/cDDMaterialCtrl.cShaderDataStone.md) |
+| `cDDMaterialCtrl::cShaderDataWaterColor` | 3 | 64 | [`cDDMaterialCtrl::cShaderDataWaterColor`](../../data-classes/game-data-other/cDDMaterialCtrl.cShaderDataWaterColor.md) |
+| `cDDMaterialCtrl::cShaderDataWetOil` | 3 | 96 | [`cDDMaterialCtrl::cShaderDataWetOil`](../../data-classes/game-data-other/cDDMaterialCtrl.cShaderDataWetOil.md) |
+| `cWeaponResTable` | 13 | 96 | [`cWeaponResTable`](../../data-classes/shared/cWeaponResTable.md) |
+| `cpComponent` | 9 | 80 | [`cpComponent`](../../data-classes/game-data-other/cpComponent.md) |
+| `cpEquip` | 21 | 2536 | [`cpEquip`](../../data-classes/game-data-other/cpEquip.md) |
+| `cpEquip::cEquipInfo` | 17 | 96 | [`cpEquip::cEquipInfo`](../../data-classes/game-data-other/cpEquip.cEquipInfo.md) |
+| `cpEquip::stItemData` | 2 | 8 | [`cpEquip::stItemData`](../../data-classes/game-data-other/cpEquip.stItemData.md) |
+| `cpEquip::stRequestArc` | 6 | 40 | [`cpEquip::stRequestArc`](../../data-classes/game-data-other/cpEquip.stRequestArc.md) |
+| `rModel::BOUNDARY_INFO` | 5 | 144 | [`rModel::BOUNDARY_INFO`](../model-and-mesh/rModel.md) |
+| `rModel::PRIMITIVE_INFO` | 26 | 56 | [`rModel::PRIMITIVE_INFO`](../model-and-mesh/rModel.md) |
+| `sEffectExt::cStatusAilmentsTexture` | 3 | 24 | [`sEffectExt::cStatusAilmentsTexture`](../../data-classes/game-data-other/sEffectExt.cStatusAilmentsTexture.md) |
+
+### Enums
+
+#### `nWeapon::WEAPON_CATEGORY`
+
+| Enumerator | Value | Meaning |
+| --- | --- | --- |
+| `HAND` | 0 |  |
+| `WEPON_CATEGORY_TOP` | 1 |  |
+| `SWORD` | 1 |  |
+| `SHIELD` | 2 |  |
+| `GSWORD` | 3 |  |
+| `SHIELD_L` | 4 |  |
+| `MACE` | 5 |  |
+| `DAGGER` | 6 |  |
+| `BOW` | 7 |  |
+| `GUN` | 8 |  |
+| `BOW_MG` | 9 |  |
+| `QUIVER` | 10 |  |
+| `WAND` | 11 |  |
+| `WAND_DX` | 12 |  |
+| `LANCE` | 13 |  |
+| `WIRE` | 14 |  |
+| `WEAPON_CATEGORY_NUM` | 15 |  |
+
+### Other resources it names
+
+- [`rArchive`](../archive-and-container/rArchive.md)
+- [`rDDOModelMontage`](../model-and-mesh/rDDOModelMontage.md)
+- [`rDeformWeightMap`](../model-and-mesh/rDeformWeightMap.md)
+- [`rEffectProvider`](../effect/rEffectProvider.md)
+- [`rEquipPartsInfo`](rEquipPartsInfo.md)
+- [`rEquipPreset`](../game-data-tables/rEquipPreset.md)
+- [`rItemList`](rItemList.md)
+- [`rModel`](../model-and-mesh/rModel.md)
+- `rPlPartsInfo`
+- [`rSoundRequest`](../sound/rSoundRequest.md)
+- [`rTexture`](../texture-and-material/rTexture.md)
+- [`rWeaponResTable`](../game-data-tables/rWeaponResTable.md)
+
+### Readers
+
+- `aBase::final` (`shared/aBase.cpp`)
+- `aInit::final` (`shared/aInit.cpp`)
+- `aLobby::final` (`shared/aLobby.cpp`)
+- `allocData` (`shared/rTbl2.cpp`)
+- `cAcquirement::cSkillDataBase::release` (`shared/cAcquirementData.cpp`)
+- `cAcquirement::cSkillDataBase::updateLoad` (`shared/cAcquirementData.cpp`)
+- `cArcLoaderBase::MyDTI::newInstance` (`shared/cArcLoader.cpp`)
+- `cAsyncArc::cancelArc` (`shared/cArcLoader.cpp`)
+- `cBakeModel::MyDTI::newInstance` (`shared/cBakeModel.cpp`)
+- `cBakeModelEx::drawIndexedPolymorphic` (`shared/cBakeModel.cpp`)
+- `cBakeModelEx::setTransparencySortPolymorphic` (`shared/cBakeModel.cpp`)
+- `cComponentManager::find` (`shared/cComponentManager.cpp`)
+- `cComponentManager::getComponent` (`shared/cComponentManager.cpp`)
+- `cComponentManager::setComponent` (`shared/cComponentManager.cpp`)
+- `cDDMaterialCtrl::cShaderData::MyDTI::newInstance` (`shared/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataAnimation::cAnimData::MyDTI::newInstance` (`shared/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataBloodStain::MyDTI::newInstance` (`shared/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataDamage::MyDTI::newInstance` (`shared/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataDamageDrawOn::MyDTI::newInstance` (`shared/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataDead::MyDTI::newInstance` (`shared/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataEmission::MyDTI::newInstance` (`shared/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataEmissionEye::MyDTI::newInstance` (`shared/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataErosion::MyDTI::newInstance` (`shared/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataFireDamage::MyDTI::newInstance` (`shared/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataHakuryuStone::MyDTI::newInstance` (`shared/cDDMaterialCtrl.cpp`)
+- and 118 more
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

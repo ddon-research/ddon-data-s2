@@ -44,6 +44,69 @@ An enemy's character parameters: base and weapon attack and defence (physical an
 | `FlgEnemyFly` | false |
 | `ScaleDispGui` | 1 |
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rCharParamEnemy` holds its data in, from the DWARF layout records: 6 types with 61 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rCharParamEnemy.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cCharParamEnemy`](../../data-classes/game-data-other/cCharParamEnemy.md) |  | `cCharParam` | 48 |
+| [`cCharParamEnemyFly`](../../data-classes/game-data-other/cCharParamEnemyFly.md) |  | `cCharParamEnemy` | 6 |
+| `rCharParamEnemy::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rCharParamEnemy`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mFlgEnemyFly` | `bool` |  |  |
+| 0x78 | `mpCharParamEnemy` | `cCharParamEnemy*` |  |  |
+
+### Nested types
+
+#### `rCharParamEnemy::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cCharParam` | 1 | 16 | [`cCharParam`](../../data-classes/game-data-other/cCharParam.md) |
+| `cCharParamEnemy` | 48 | 480 | [`cCharParamEnemy`](../../data-classes/game-data-other/cCharParamEnemy.md) |
+| `cCharParamEnemy::cGuardCounter` | 2 | 16 | [`cCharParamEnemy::cGuardCounter`](../../data-classes/game-data-other/cCharParamEnemy.cGuardCounter.md) |
+| `cCharParamEnemy::cJumpAttackSpeed` | 4 | 24 | [`cCharParamEnemy::cJumpAttackSpeed`](../../data-classes/game-data-other/cCharParamEnemy.cJumpAttackSpeed.md) |
+| `cCharParamEnemyFly` | 6 | 520 | [`cCharParamEnemyFly`](../../data-classes/game-data-other/cCharParamEnemyFly.md) |
+
+### Readers
+
+- `cCharParam::MyDTI::newInstance` (`rCharParamEnemy/cCharParam.cpp`)
+- `cCharParamEnemy::cGuardCounter::MyDTI::newInstance` (`rCharParamEnemy/cCharParamEnemy.cpp`)
+- `cCharParamEnemy::cJumpAttackSpeed::MyDTI::newInstance` (`rCharParamEnemy/cCharParamEnemy.cpp`)
+- `cCharParamEnemyFly::MyDTI::newInstance` (`rCharParamEnemy/cCharParamEnemyFly.cpp`)
+- `cpAltitudeFallCtrl::setCharParamEnemy` (`shared/cpAltitudeFallCtrl.cpp`)
+- `cpEmParamCtrl::update` (`shared/cpEmParamCtrl.cpp`)
+- `uEnemy::callbackAttackBefore` (`shared/uEnemy.cpp`)
+- `uEnemy::getCharaParamEnemyObj` (`shared/uEnemy.cpp`)
+- `uEnemy::setEmParamFromResToContext` (`shared/uEnemy.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

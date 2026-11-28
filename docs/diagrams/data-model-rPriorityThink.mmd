@@ -1,0 +1,22 @@
+classDiagram
+    direction BT
+    class n0["rPriorityThink"]
+    class n1["cAIResource"]
+    class n2["cPrioThkCmd"]
+    class n3["cPrioThkCode"]
+    class n4["nDDOUtility::cBitSet#lt;256#gt;"]
+    class n5["nDDOUtility::cBitSet#lt;4#gt;"]
+    class n6["rPriorityThink::MyDTI"]
+    class n7["MtDTI"]
+    class n8["MtObject"]
+    n0 ..> n3 : creates
+    n0 ..> n6 : creates
+    n1 --|> n8
+    n2 --|> n1
+    n3 --|> n1
+    n3 *-- n2 : mCommands
+    n3 *-- n4 : mDisableOrder
+    n3 *-- n5 : mDisableTypeFlag
+    n6 --|> n7
+    cssClass "n0,n1,n2,n3,n4,n5,n6" application
+    cssClass "n7,n8" framework

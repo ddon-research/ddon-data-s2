@@ -49,6 +49,116 @@ The NPC ledger: every NPC with its id, class name and name messages, unit type, 
 
 The first 8 of 16 members.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rNpcLedgerList` holds its data in, from the DWARF layout records: 7 types with 15 fields, 7 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rNpcLedgerList.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rNpcLedgerList::MyDTI` |  | `MtDTI` | 0 |
+| `rNpcLedgerList::cItem` |  | `MtObject` | 10 |
+| `rNpcLedgerList::cItem::MyDTI` |  | `MtDTI` | 0 |
+| `rNpcLedgerList::cItem::cInstitution` |  | `MtObject` | 3 |
+| `rNpcLedgerList::cItem::cInstitution::MyDTI` |  | `MtDTI` | 0 |
+| `rNpcLedgerList::cItem::cInstitutionOpenData` |  | `MtObject` | 2 |
+| `rNpcLedgerList::cItem::cInstitutionOpenData::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rNpcLedgerList`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mArray` | `MtTypedArray<rNpcLedgerList::cItem>` | 32 |  |
+
+### Nested types
+
+#### `rNpcLedgerList::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rNpcLedgerList::cItem`
+
+A class of 64 bytes (0x40); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mInstitutionList` | `MtTypedArray<rNpcLedgerList::cItem::cInstitution>` | 32 |  |
+| 0x28 | `mNpcId` | `u32` |  |  |
+| 0x2c | `mClassNameId` | `u32` |  |  |
+| 0x30 | `mNameId` | `u32` |  |  |
+| 0x34 | `mUnitTypeParam` | `u32` |  |  |
+| 0x38 | `mSex` | `u8` |  |  |
+| 0x39 | `mJobId` | `u8` |  |  |
+| 0x3a | `mFinger` | `u8` |  |  |
+| 0x3b | `mVoiceType` | `u8` |  |  |
+| 0x3c | `mUnitType` | `u8` |  |  |
+
+#### `rNpcLedgerList::cItem::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rNpcLedgerList::cItem::cInstitution`
+
+A class of 48 bytes (0x30); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mInstitutionOpenList` | `MtTypedArray<rNpcLedgerList::cItem::cInstitutionOpenData>` | 32 |  |
+| 0x28 | `mInstitutionId` | `u32` |  |  |
+| 0x2c | `mInstitutionParam` | `u32` |  |  |
+
+#### `rNpcLedgerList::cItem::cInstitution::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rNpcLedgerList::cItem::cInstitutionOpenData`
+
+A class of 16 bytes (0x10); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mType` | `u32` |  |  |
+| 0xc | `mFlagNo` | `u32` |  |  |
+
+#### `rNpcLedgerList::cItem::cInstitutionOpenData::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Readers
+
+- `nDDOIO::readMtArray` (`shared/rNpcLedgerList.cpp`)
+- `sNpcManager::createNpcLedgerList` (`rLayout/sNpcManager.cpp`)
+- `sNpcManager::getFunctionId` (`rLayout/sNpcManager.cpp`)
+- `sNpcManager::getFunctionOpenData` (`rLayout/sNpcManager.cpp`)
+- `sNpcManager::getNpcClassName` (`rLayout/sNpcManager.cpp`)
+- `sNpcManager::getNpcUnitType` (`rLayout/sNpcManager.cpp`)
+- `sNpcManager::getNpcVoiceType` (`rLayout/sNpcManager.cpp`)
+- `sNpcManager::isHaveFunction` (`rLayout/sNpcManager.cpp`)
+- `~MtTypedArray` (`shared/rNpcLedgerList.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

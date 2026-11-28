@@ -1,0 +1,29 @@
+classDiagram
+    direction BT
+    class n0["rGUIMapSetting"]
+    class n1["AreaHitShape"]
+    class n2["nZone::ShapeInfoArea"]
+    class n3["nZone::ShapeInfoBase"]
+    class n4["nZone::ShapeInfoOBB"]
+    class n5["rGUIMapSetting::MyDTI"]
+    class n6["rGUIMapSetting::cData"]
+    class n7["rGUIMapSetting::cData::MyDTI"]
+    class n8["MtDTI"]
+    class n9["MtObject"]
+    n0 ..> n1 : creates
+    n0 ..> n2 : creates
+    n0 ..> n4 : creates
+    n0 ..> n5 : creates
+    n0 *-- n6 : mArray
+    n0 ..> n7 : creates
+    n1 --> n3 : mpZone
+    n1 --|> n9
+    n2 --|> n3
+    n3 --|> n9
+    n4 --|> n3
+    n5 --|> n8
+    n6 --> n1 : mpShape
+    n6 --|> n9
+    n7 --|> n8
+    cssClass "n0,n1,n2,n3,n4,n5,n6,n7" application
+    cssClass "n8,n9" framework

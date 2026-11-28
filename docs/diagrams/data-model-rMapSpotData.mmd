@@ -1,0 +1,16 @@
+classDiagram
+    direction BT
+    class n0["rMapSpotData"]
+    class n1["rMapSpotData::Data"]
+    class n2["rMapSpotData::Data::MyDTI"]
+    class n3["rMapSpotData::MyDTI"]
+    class n4["MtDTI"]
+    class n5["MtObject"]
+    n0 --> n1 : mpArray
+    n0 ..> n2 : creates
+    n0 ..> n3 : creates
+    n1 --|> n5
+    n2 --|> n4
+    n3 --|> n4
+    cssClass "n0,n1,n2,n3" application
+    cssClass "n4,n5" framework

@@ -1,0 +1,21 @@
+classDiagram
+    direction BT
+    class n0["rAIPawnEmParam"]
+    class n1["cAIPawnEmNode"]
+    class n2["cAIResource"]
+    class n3["nDDOUtility::cBitSet#lt;128#gt;"]
+    class n4["nDDOUtility::cBitSet#lt;64#gt;"]
+    class n5["nDDOUtility::cBitSet#lt;6#gt;"]
+    class n6["rAIPawnEmParam::MyDTI"]
+    class n7["MtDTI"]
+    class n8["MtObject"]
+    n0 ..> n1 : creates
+    n0 ..> n6 : creates
+    n1 --|> n2
+    n1 *-- n3 : mWeakAttrFlag, mDisableAttrFlag
+    n1 *-- n4 : mTargetPosFlag
+    n1 *-- n5 : mAIPawnEmParamFlag
+    n2 --|> n8
+    n6 --|> n7
+    cssClass "n0,n1,n2,n3,n4,n5,n6" application
+    cssClass "n7,n8" framework

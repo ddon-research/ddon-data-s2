@@ -1,0 +1,41 @@
+# `cCharacterEditVoicePalette`
+
+<!-- data-model:generated begin -->
+## At a glance
+
+| | |
+| --- | --- |
+| Base chain | `cCharacterEditVoicePalette : cCharacterEditPaletteBase : MtObject` |
+| Size | 32 bytes (0x20), a class |
+| Header | `recompilation/src/DD_ONLINE/prog/rCharacterEditVoicePalette.h` |
+| Reached from | [`rCharacterEditVoicePalette`](../../resource-classes/game-data-tables/rCharacterEditVoicePalette.md) |
+
+## Fields
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x14 | `mUID` | `u32` |  |  |
+| 0x18 | `mVoiceFlag` | `u32` |  |  |
+| 0x1c | `mNameIndex` | `u16` |  |  |
+
+## Where the code reads it
+
+- `allocData` (`rCharacterEditVoicePalette/rCharacterEditVoicePalette.cpp`)
+- `allocData` (`shared/rTbl2.cpp`)
+- `cCharacterEditVoicePalette::MyDTI::newInstance` (`rCharacterEditVoicePalette/rCharacterEditVoicePalette.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`rCharacterEditVoicePalette/rCharacterEditVoicePalette.cpp`)
+- `getDataNum` (`rCharacterEditVoicePalette/rCharacterEditVoicePalette.cpp`)
+- `load` (`rCharacterEditVoicePalette/rCharacterEditVoicePalette.cpp`)
+- `loadCore` (`rCharacterEditVoicePalette/rCharacterEditVoicePalette.cpp`)
+- `rCharacterEditVoicePalette::loadCore` (`rCharacterEditVoicePalette/rCharacterEditVoicePalette.cpp`)
+- `rCharacterEditVoicePalette::loadData` (`rCharacterEditVoicePalette/rCharacterEditVoicePalette.cpp`)
+- `save` (`derived/rCharacterEditVoicePalette.save.cpp`)
+- `~rTbl2` (`rCharacterEditVoicePalette/rCharacterEditVoicePalette.cpp`)
+
+## Related
+
+- Base: [`cCharacterEditPaletteBase`](cCharacterEditPaletteBase.md)
+- The resource: [`rCharacterEditVoicePalette`](../../resource-classes/game-data-tables/rCharacterEditVoicePalette.md)
+
+<!-- data-model:generated end -->

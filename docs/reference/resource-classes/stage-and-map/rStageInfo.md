@@ -60,6 +60,119 @@ The root description of one stage: its number, the resources it is built from (m
 
 The first 8 of 35 members.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rStageInfo` holds its data in, from the DWARF layout records: 1 type with 0 fields, 1 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rStageInfo.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rStageInfo::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rStageInfo`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mStageNo` | `s32` |  |  |
+| 0x78 | `mprModel` | `rScheduler*` |  |  |
+| 0x80 | `mprFilter` | `rScheduler*` |  |  |
+| 0x88 | `mprScrSbc` | `rCollision* [3]` |  |  |
+| 0xa0 | `mprEffSbc` | `rCollision* [3]` |  |  |
+| 0xb8 | `mprNaviMesh` | `rNavigationMesh*` |  |  |
+| 0xc0 | `mprWayPoint` | `rAIPathConsecutive*` |  |  |
+| 0xc8 | `mprOCC` | `rOccluderEx*` |  |  |
+| 0xd0 | `mprStartPos` | `rStartPos*` |  |  |
+| 0xd8 | `mprCmrPrmLstFld` | `rCameraParamList*` |  |  |
+| 0xe0 | `mprCmrPrmLstEvt` | `rCameraParamList*` |  |  |
+| 0xf0 | `mPos` | `MtVector3` | 16 |  |
+| 0x100 | `mAng` | `f32` |  |  |
+| 0x104 | `mFlag` | `u32` |  |  |
+| 0x108 | `mDayNightLightChgFrame` | `f32` |  |  |
+| 0x10c | `mDayNightFogChgFrame` | `f32` |  |  |
+| 0x110 | `mSceLoadFlag` | `u32` |  |  |
+| 0x114 | `mGrassVisiblePercentMulValue` | `f32` |  |  |
+| 0x118 | `mGrassFadeBeginDistance` | `f32` |  |  |
+| 0x11c | `mGrassFadeEndDistance` | `f32` |  |  |
+| 0x120 | `mprSoundZone` | `rZone* [3]` |  |  |
+| 0x138 | `mEqLength` | `f32[4]` |  |  |
+| 0x148 | `mprSoundInfo` | `res_ptr<rSoundAreaInfo>` | 8 |  |
+| 0x150 | `mIsCraftStage` | `bool` |  |  |
+| 0x151 | `mAnotherMapName` | `MT_CHAR[16]` |  |  |
+| 0x162 | `mPerformanceFlag` | `u16` |  |  |
+| 0x168 | `mprEffectSchdl` | `res_ptr<rScheduler>` | 8 |  |
+| 0x170 | `mprLanternSchdl` | `res_ptr<rScheduler>` | 8 |  |
+| 0x178 | `mprLocation` | `res_ptr<rLocationData>` | 8 |  |
+| 0x180 | `mpWeatherStageInfo` | `res_ptr<rWeatherStageInfo>` | 8 |  |
+| 0x188 | `mpWeatherParamInfoTbl` | `res_ptr<rWeatherParamInfoTbl>` | 8 |  |
+| 0x190 | `mpStageLightSchdl` | `res_ptr<rScheduler>` | 8 |  |
+| 0x198 | `mpZoneList` | `res_ptr<rZone>[4]` | 32 |  |
+| 0x1b8 | `mpZoneIndoorScr` | `res_ptr<rZone>` | 8 |  |
+| 0x1c0 | `mpZoneIndoorEfc` | `res_ptr<rZone>` | 8 |  |
+| 0x1c8 | `mpWeatherParamEfcInfo` | `res_ptr<rWeatherParamEfcInfo>` | 8 |  |
+| 0x1d0 | `mpWep` | `res_ptr<rWeatherEffectParam>` | 8 |  |
+| 0x1d8 | `mprEpv` | `res_ptr<rEffectProvider>` | 8 |  |
+| 0x1e0 | `mEpvIndexAlways` | `s32` |  |  |
+| 0x1e4 | `mEpvIndexDay` | `s32` |  |  |
+| 0x1e8 | `mEpvIndexNight` | `s32` |  |  |
+| 0x1ec | `mSkyInfiniteLightGroupType` | `s32` |  |  |
+| 0x1f0 | `mpZoneUnitCtrl` | `res_ptr<rZone>[3]` | 24 |  |
+| 0x208 | `mpZoneStatus` | `res_ptr<rZone>` | 8 |  |
+
+### Nested types
+
+#### `rStageInfo::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Enums
+
+#### `rStageInfo::LOAD_FLAG`
+
+| Enumerator | Value | Meaning |
+| --- | --- | --- |
+| `LOAD_FLAG_SCE_DOOR` | 1 |  |
+| `LOAD_FLAG_SCE_FSM` | 2 |  |
+| `LOAD_FLAG_TREE` | 4 |  |
+
+### Other resources it names
+
+- [`rAIPathConsecutive`](../ai-and-fsm/rAIPathConsecutive.md)
+- [`rCameraParamList`](../event-and-camera/rCameraParamList.md)
+- [`rCollision`](../collision-and-physics/rCollision.md)
+- [`rEffectProvider`](../effect/rEffectProvider.md)
+- [`rLocationData`](rLocationData.md)
+- [`rNavigationMesh`](rNavigationMesh.md)
+- [`rOccluderEx`](rOccluderEx.md)
+- [`rScheduler`](../event-and-camera/rScheduler.md)
+- [`rSoundAreaInfo`](../sound/rSoundAreaInfo.md)
+- [`rStartPos`](rStartPos.md)
+- [`rWeatherEffectParam`](../effect/rWeatherEffectParam.md)
+- [`rWeatherParamEfcInfo`](../effect/rWeatherParamEfcInfo.md)
+- [`rWeatherParamInfoTbl`](rWeatherParamInfoTbl.md)
+- [`rWeatherStageInfo`](rWeatherStageInfo.md)
+- [`rZone`](rZone.md)
+
+### Readers
+
+- `aStage::loadResUnitCtrl` (`shared/aStage.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 rStageInfo has 40 resource neighbours, too many for one diagram; the category graph on [About how the resources connect](../../../explanation/resources/connectedness.md) shows the links between [the categories](../index.md#the-categories) instead.

@@ -54,6 +54,68 @@ No `save` of its own; the reconstruction's derived save writes the two fields, t
 
 † ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 584 values compared. An `mEmList` entry such as 65792 (0x010100) is an enemy id, named like the `EM/EM010100` folder *(inferred from the folder names)*.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rEnemyGroup` holds its data in, from the DWARF layout records: 3 types with 4 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rEnemyGroup.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cEnemyGroup`](../../data-classes/game-data-tables/cEnemyGroup.md) |  | `MtObject` | 3 |
+| [`cEnemyGroup::cEmList`](../../data-classes/game-data-tables/cEnemyGroup.cEmList.md) |  | `MtObject` | 1 |
+| `rEnemyGroup::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rEnemyGroup`
+
+No data members.
+
+### Nested types
+
+#### `rEnemyGroup::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cEnemyGroup` | 3 | 48 | [`cEnemyGroup`](../../data-classes/game-data-tables/cEnemyGroup.md) |
+| `cEnemyGroup::cEmList` | 1 | 16 | [`cEnemyGroup::cEmList`](../../data-classes/game-data-tables/cEnemyGroup.cEmList.md) |
+
+### Readers
+
+- `allocData` (`shared/rTbl2.cpp`)
+- `cEnemyGroup::MyDTI::newInstance` (`rEnemyGroup/rEnemyGroup.cpp`)
+- `cEnemyGroup::cEmList::MyDTI::newInstance` (`rEnemyGroup/rEnemyGroup.cpp`)
+- `deleteData` (`rEnemyGroup/rEnemyGroup.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`rEnemyGroup/rEnemyGroup.cpp`)
+- `getDataNum` (`rEnemyGroup/rEnemyGroup.cpp`)
+- `load` (`rEnemyGroup/rEnemyGroup.cpp`)
+- `loadCore` (`rEnemyGroup/rEnemyGroup.cpp`)
+- `sEnemyManager::getEnemyGroupId` (`shared/sEnemyManager.cpp`)
+- `sEnemyManager::getMsgIndexFromEnemyId` (`shared/sEnemyManager.cpp`)
+- `save` (`derived/rEnemyGroup.save.cpp`)
+- `~MtTypedArray` (`rEnemyGroup/rEnemyGroup.cpp`)
+- `~rTbl2` (`rEnemyGroup/rEnemyGroup.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

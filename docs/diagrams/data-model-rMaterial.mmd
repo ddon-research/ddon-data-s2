@@ -1,0 +1,21 @@
+classDiagram
+    direction BT
+    class n0["rMaterial"]
+    class n1["rMaterial::HEADER"]
+    class n2["rMaterial::LUT_INFO"]
+    class n3["rMaterial::MATERIAL_INFO"]
+    class n4["rMaterial::MyDTI"]
+    class n5["rMaterial::TEXTURE_INFO"]
+    class n6["MtDTI"]
+    class n7["rTexture"]
+    n0 --> n1 : mpHeader
+    n0 ..> n2 : creates
+    n0 ..> n4 : creates
+    n1 --> n3 : materials
+    n1 --> n5 : textures
+    n4 --|> n6
+    n5 *-- n2 : lutinfo
+    n5 --> n7 : ptex
+    cssClass "n0,n1,n2,n3,n4,n5" application
+    cssClass "n6" framework
+    cssClass "n7" data

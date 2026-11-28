@@ -1,0 +1,15 @@
+classDiagram
+    direction BT
+    class n0["rHumanEnemyParam"]
+    class n1["cHumanEnemyParam"]
+    class n2["nJobParam::cJobInfo"]
+    class n3["rHumanEnemyParam::MyDTI"]
+    class n4["MtDTI"]
+    class n5["MtObject"]
+    n0 ..> n1 : creates
+    n0 ..> n3 : creates
+    n1 --|> n2
+    n2 --|> n5
+    n3 --|> n4
+    cssClass "n0,n1,n2,n3" application
+    cssClass "n4,n5" framework

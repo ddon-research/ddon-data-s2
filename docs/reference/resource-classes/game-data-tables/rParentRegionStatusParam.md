@@ -71,6 +71,71 @@ No `save` of its own; the reconstruction writes a derived save for this class, n
 
 The first 8 of 21 members. 1 member the dump does not print and the extractor does not name is left out. ddon-extractor's JSON agrees on all 18 values compared.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rParentRegionStatusParam` holds its data in, from the DWARF layout records: 2 types with 22 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rParentRegionStatusParam.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cParentRegionStatusParam`](../../data-classes/game-data-tables/cParentRegionStatusParam.md) |  | `MtObject` | 22 |
+| `rParentRegionStatusParam::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rParentRegionStatusParam`
+
+No data members.
+
+### Nested types
+
+#### `rParentRegionStatusParam::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cParentRegionStatusParam` | 22 | 128 | [`cParentRegionStatusParam`](../../data-classes/game-data-tables/cParentRegionStatusParam.md) |
+
+### Other resources it names
+
+- `rRegionBreakInfo`
+
+### Readers
+
+- `allocData` (`shared/rRegionStatusParam.cpp`)
+- `allocData` (`shared/rTbl2.cpp`)
+- `cParentRegionStatus::setParamFromRes` (`shared/cParentRegionStatus.cpp`)
+- `cParentRegionStatusParam::MyDTI::newInstance` (`shared/rRegionStatusParam.cpp`)
+- `cpHpDamageCtrl::initParentRegion` (`shared/cpHpDamageCtrl.cpp`)
+- `cpHpDamageCtrl::setResParentRegion` (`shared/cpHpDamageCtrl.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`shared/rRegionStatusParam.cpp`)
+- `getDataNum` (`shared/rRegionStatusParam.cpp`)
+- `load` (`shared/rRegionStatusParam.cpp`)
+- `loadCore` (`shared/rRegionStatusParam.cpp`)
+- `save` (`derived/rParentRegionStatusParam.save.cpp`)
+- `table_rParentRegionStatusParam` (`derived/rParentRegionStatusParam.save.cpp`)
+- `uHuman::setupBeforeContext` (`shared/uHuman.cpp`)
+- `~rTbl2` (`shared/rRegionStatusParam.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

@@ -38,6 +38,69 @@ Occlusion quads for a room or field part: four corners each, with active and ena
 
 `rOccluder::save` (0x11dd350, a recorded body) writes the same.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rOccluder` holds its data in, from the DWARF layout records: 3 types with 3 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rOccluder.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rOccluder::MyDTI` |  | `MtDTI` | 0 |
+| `rOccluder::cQuad` |  | `MtObject` | 3 |
+| `rOccluder::cQuad::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rOccluder`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mOccluderCount` | `u32` |  |  |
+| 0x78 | `mpOccluder` | `rOccluder::cQuad*` |  |  |
+
+### Nested types
+
+#### `rOccluder::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rOccluder::cQuad`
+
+A class of 96 bytes (0x60); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x10 | `mQuad` | `MtVector3[4]` | 64 |  |
+| 0x50 | `mActive` | `bool` |  |  |
+| 0x51 | `mEnable` | `bool` |  |  |
+
+#### `rOccluder::cQuad::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Readers
+
+- `sOccluder::setResource` (`shared/sOccluder.cpp`)
+- `sOccluderEx::partsFinal` (`shared/sOccluderExt.cpp`)
+- `sOccluderEx::stageFinal` (`shared/sOccluderExt.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

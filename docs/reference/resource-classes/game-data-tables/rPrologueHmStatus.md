@@ -61,6 +61,62 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 The first 8 of 17 members. ddon-extractor's JSON agrees on all 24 values compared.
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rPrologueHmStatus` holds its data in, from the DWARF layout records: 2 types with 17 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rPrologueHmStatus.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| [`cPrologueHmStatus`](../../data-classes/game-data-tables/cPrologueHmStatus.md) |  | `MtObject` | 17 |
+| `rPrologueHmStatus::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rPrologueHmStatus`
+
+No data members.
+
+### Nested types
+
+#### `rPrologueHmStatus::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Types reached
+
+| Type | Fields | Size | Page |
+| --- | --- | --- | --- |
+| `cPrologueHmStatus` | 17 | 32 | [`cPrologueHmStatus`](../../data-classes/game-data-tables/cPrologueHmStatus.md) |
+
+### Readers
+
+- `allocData` (`shared/rTbl2.cpp`)
+- `cPrologueHmStatus::MyDTI::newInstance` (`rPrologueHmStatus/rPrologueHmStatus.cpp`)
+- `deleteData` (`shared/rTbl2.cpp`)
+- `getData` (`rPrologueHmStatus/rPrologueHmStatus.cpp`)
+- `getDataNum` (`rPrologueHmStatus/rPrologueHmStatus.cpp`)
+- `load` (`rPrologueHmStatus/rPrologueHmStatus.cpp`)
+- `loadCore` (`rPrologueHmStatus/rPrologueHmStatus.cpp`)
+- `sPlayerManager::createPrologueHmStatus` (`shared/sPlayerManager.cpp`)
+- `save` (`derived/rPrologueHmStatus.save.cpp`)
+- `~rTbl2` (`rPrologueHmStatus/rPrologueHmStatus.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

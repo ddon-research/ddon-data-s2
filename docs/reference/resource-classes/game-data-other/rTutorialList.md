@@ -44,6 +44,70 @@ The list of tutorial guides: per guide its id, sort order, title message index, 
 | 5 | {En: "Menu Functions", Jp: "Menu Functions"} | 29 | 25 | {En: "The Crimson Crystal", Jp: "The Crimson Crystal"} | 57 | 3 | {En: "Shortcut Bar", Jp: "Shortcut Bar"} |
 | 1 | {En: "Adventuring Basics", Jp: "Adventuring Basics"} | 31 | 60020003 | {En: "Breya Coast Request: Troubled Shores 2", Jp: "Breya Coast Request: Troubled Shores 2"} | 258 | 4 | {En: "Hazardous Locations", Jp: "Hazardous Locations"} |
 
+## Data model
+
+<!-- data-model:generated begin -->
+The classes `rTutorialList` holds its data in, from the DWARF layout records: 3 types with 5 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+
+```mermaid
+--8<-- "diagrams/data-model-rTutorialList.mmd"
+```
+
+Green: game classes, the resource class and the classes its data is held in; blue: the MT framework; amber: the other resources a member names. A hollow arrow points from a class to its base; a filled diamond marks a member the class holds by value, a plain arrow a pointer member (the members' names on the arrow); a dashed arrow a kind the class's own code creates.
+
+### The kinds of data
+
+| Kind | Places | Bases | Fields |
+| --- | --- | --- | --- |
+| `rTutorialList::MyDTI` |  | `MtDTI` | 0 |
+| `rTutorialList::cTutorialNode` |  | `MtObject` | 5 |
+| `rTutorialList::cTutorialNode::MyDTI` |  | `MtDTI` | 0 |
+
+### Fields of `rTutorialList`
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x70 | `mArray` | `MtTypedArray<rTutorialList::cTutorialNode>` | 32 |  |
+
+### Nested types
+
+#### `rTutorialList::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+#### `rTutorialList::cTutorialNode`
+
+A class of 32 bytes (0x20); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mId` | `u32` |  |  |
+| 0xc | `mSortNo` | `u32` |  |  |
+| 0x10 | `mTitleGmdIdx` | `u32` |  |  |
+| 0x14 | `mCategory` | `u32` |  |  |
+| 0x18 | `mOpenQuestId` | `u32` |  |  |
+
+#### `rTutorialList::cTutorialNode::MyDTI`
+
+A class of 56 bytes (0x38); bases `MtDTI`.
+
+No data members.
+
+### Readers
+
+- `nDDOIO::readMtArray` (`shared/rTutorialList.cpp`)
+- `sTutorialGuide::createResouce` (`shared/sTutorialGuide.cpp`)
+- `~MtTypedArray` (`shared/rTutorialList.cpp`)
+
+<!-- data-model:generated end -->
+
+### Statistics
+
+<!-- data-model:statistics begin -->
+<!-- data-model:statistics end -->
+
 ## References
 
 | Direction | Class | Kind |

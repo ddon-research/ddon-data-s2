@@ -1,0 +1,35 @@
+# `nZone::cContentsPool::cContentsList`
+
+<!-- data-model:generated begin -->
+## At a glance
+
+| | |
+| --- | --- |
+| Base chain | `nZone::cContentsPool::cContentsList : MtObject` |
+| Size | 128 bytes (0x80), a class |
+| Header | `recompilation/src/XFramework/nZone.h` |
+| Held by | `nZone::cContentsPool::mContentsListArray` |
+| Reached from | [`rZone`](../../resource-classes/stage-and-map/rZone.md) |
+
+## Fields
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mZoneContentsArray` | `MtArray` | 32 |  |
+| 0x28 | `mGroupID` | `s32` |  |  |
+| 0x2c | `mRunCounter` | `u32[19]` |  |  |
+| 0x78 | `mFlgNativeData` | `bool` |  |  |
+
+## Where the code reads it
+
+- `nZone::cContentsPool::cContentsList::MyDTI::newInstance` (`shared/nZone.cpp`)
+- `nZone::cContentsPool::loadBeforeAllocateAlign4` (`shared/nZone.cpp`)
+- `nZone::cLayoutElement::getContentsList` (`shared/nZone.cpp`)
+- `~MtTypedArray` (`shared/nZone.cpp`)
+
+## Related
+
+- Base: `MtObject`
+- The resource: [`rZone`](../../resource-classes/stage-and-map/rZone.md)
+
+<!-- data-model:generated end -->

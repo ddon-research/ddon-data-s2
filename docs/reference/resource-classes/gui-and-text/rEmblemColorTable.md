@@ -61,8 +61,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cEmblemColorTable`](../../data-classes/gui-and-text/cEmblemColorTable.md) |  | `MtObject` | 2 |
-| `rEmblemColorTable::MyDTI` |  | `MtDTI` | 0 |
+| [`cEmblemColorTable`](../../data-classes/gui-and-text/cEmblemColorTable.md) | One colour a clan emblem can take. *(inferred)* | `MtObject` | 2 |
+| `rEmblemColorTable::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
 
 ### Fields of `rEmblemColorTable`
 

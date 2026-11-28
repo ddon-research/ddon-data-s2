@@ -15,16 +15,16 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `paramType` | `u32` |  |  |
-| 0x8 | `pFunc` | `const nGUI::PROP_SETTER*` |  |  |
-| 0x10 | `(anonymous)` | `nGUI::INIT_PARAM::anonymous_type` |  |  |
-| 0x10 | `propNameOffset` | `u32` |  |  |
-| 0x10 | `propName` | `MT_CTSTR` |  |  |
-| 0x18 | `(anonymous)` | `nGUI::INIT_PARAM::anonymous_type` |  |  |
-| 0x18 | `valueOffset` | `u32` |  |  |
-| 0x18 | `pValue` | `u8*` |  |  |
-| 0x18 | `bValue` | `bool` |  |  |
-| 0x18 | `iValue` | `s32` |  |  |
+| 0x0 | `paramType` | `u32` |  | The value's type, an `nGUI::PARAM_TYPE`: it decides which pool `pValue` points into (`setData`). |
+| 0x8 | `pFunc` | `const nGUI::PROP_SETTER*` |  | The property setter the value is applied with, found by name in the owner's class (`sGUI::getPropSetter`). |
+| 0x10 | `(anonymous)` | `nGUI::INIT_PARAM::anonymous_type` |  | A union: an offset in the file, the pointer `setData` puts in its place. |
+| 0x10 | `propNameOffset` | `u32` |  | The offset of the property's name in the string pool. |
+| 0x10 | `propName` | `MT_CTSTR` |  | The property the value sets (for example `setResourceId` and `setAnimationId` of `cGUIInstAnimation`, `loadEnd`). |
+| 0x18 | `(anonymous)` | `nGUI::INIT_PARAM::anonymous_type` |  | A union: an offset in the file, the pointer `setData` puts in its place. |
+| 0x18 | `valueOffset` | `u32` |  | The offset of the value in its pool: 8-bit for `BOOL`, 128-bit for `VECTOR`, 32-bit for the rest. |
+| 0x18 | `pValue` | `u8*` |  | The value; for `PARAM_TYPE_STRING`, the string in the pool (`setData`). |
+| 0x18 | `bValue` | `bool` |  | The value read as a `bool`. |
+| 0x18 | `iValue` | `s32` |  | The value read as an `s32`. |
 
 ## Where the code reads it
 

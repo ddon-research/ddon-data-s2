@@ -47,14 +47,14 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rBrowserFont::MyDTI` |  | `MtDTI` | 0 |
+| `rBrowserFont::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
 
 ### Fields of `rBrowserFont`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mFontSize` | `u32` |  |  |
-| 0x78 | `mpFontData` | `void*` |  |  |
+| 0x70 | `mFontSize` | `u32` |  | The size in bytes of the font data. *(inferred: the name and `mpFontData`)* |
+| 0x78 | `mpFontData` | `void*` |  | The font file's bytes, handed to the in-game web browser whole. *(inferred: the names)* |
 
 ### Nested types
 

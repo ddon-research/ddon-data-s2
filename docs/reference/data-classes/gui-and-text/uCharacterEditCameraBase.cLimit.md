@@ -15,8 +15,8 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `max` | `f32` |  |  |
-| 0xc | `min` | `f32` |  |  |
+| 0x8 | `max` | `f32` |  | The upper limit. |
+| 0xc | `min` | `f32` |  | The lower limit. |
 
 ## Where the code reads it
 

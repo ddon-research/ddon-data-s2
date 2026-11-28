@@ -64,8 +64,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cAIPawnOrderParam`](../../data-classes/ai-and-fsm/cAIPawnOrderParam.md) |  | `cAIResource` | 10 |
-| `rAIPawnOrder::MyDTI` |  | `MtDTI` | 0 |
+| [`cAIPawnOrderParam`](../../data-classes/ai-and-fsm/cAIPawnOrderParam.md) | One pawn order and what it allows or cancels. *(inferred)* | `cAIResource` | 10 |
+| `rAIPawnOrder::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
 
 ### Fields of `rAIPawnOrder`
 

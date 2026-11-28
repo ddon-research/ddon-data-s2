@@ -15,19 +15,19 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `paramType` | `u32` |  |  |
-| 0x0 | `keyNum` | `u32` |  |  |
-| 0x8 | `pFunc` | `const nGUI::PROP_SETTER*` |  |  |
-| 0x10 | `parentId` | `u32` |  |  |
-| 0x18 | `(anonymous)` | `nGUI::PARAM::anonymous_type` |  |  |
-| 0x18 | `propNameOffset` | `u32` |  |  |
-| 0x18 | `propName` | `MT_CTSTR` |  |  |
-| 0x20 | `(anonymous)` | `nGUI::PARAM::anonymous_type` |  |  |
-| 0x20 | `frameOffset` | `u32` |  |  |
-| 0x20 | `keyFrame` | `nGUI::KEY*` |  |  |
-| 0x28 | `(anonymous)` | `nGUI::PARAM::anonymous_type` |  |  |
-| 0x28 | `valueOffset` | `u32` |  |  |
-| 0x28 | `keyValue` | `u8*` |  |  |
+| 0x0 | `paramType` | `u32` |  | A bit-field: the value's type, an `nGUI::PARAM_TYPE`, which picks the value pool. |
+| 0x0 | `keyNum` | `u32` |  | A bit-field: the number of keys. |
+| 0x8 | `pFunc` | `const nGUI::PROP_SETTER*` |  | The property setter the value is applied with (`sGUI::getPropSetter`). |
+| 0x10 | `parentId` | `u32` |  | The id of the parameter's parent. *(inferred: the name)* |
+| 0x18 | `(anonymous)` | `nGUI::PARAM::anonymous_type` |  | A union: an offset in the file, the pointer `setData` puts in its place. |
+| 0x18 | `propNameOffset` | `u32` |  | The offset of the property's name in the string pool. |
+| 0x18 | `propName` | `MT_CTSTR` |  | The property the parameter animates. |
+| 0x20 | `(anonymous)` | `nGUI::PARAM::anonymous_type` |  | A union: an offset in the file, the pointer `setData` puts in its place. |
+| 0x20 | `frameOffset` | `u32` |  | The index of its first key in the `KEY` table. |
+| 0x20 | `keyFrame` | `nGUI::KEY*` |  | Its first key, `&pKey[frameOffset]` (`setData`). |
+| 0x28 | `(anonymous)` | `nGUI::PARAM::anonymous_type` |  | A union: an offset in the file, the pointer `setData` puts in its place. |
+| 0x28 | `valueOffset` | `u32` |  | The offset of its key values in their pool. |
+| 0x28 | `keyValue` | `u8*` |  | Its key values, one per key; for strings, pointers into the string pool (`setData`). |
 
 ## Where the code reads it
 

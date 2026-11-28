@@ -15,14 +15,14 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `type` | `u32` |  |  |
-| 0x4 | `objectIndex` | `u32` |  |  |
-| 0x8 | `(anonymous)` | `nGUI::ACTION::anonymous_type` |  |  |
-| 0x8 | `substitutionIndex` | `u32` |  |  |
-| 0x8 | `value` | `s32` |  |  |
-| 0x10 | `(anonymous)` | `nGUI::ACTION::anonymous_type` |  |  |
-| 0x10 | `propNameOffset` | `u32` |  |  |
-| 0x10 | `propName` | `MT_CTSTR` |  |  |
+| 0x0 | `type` | `u32` |  | The kind of action a flow process runs at its end. *(inferred: the name)* |
+| 0x4 | `objectIndex` | `u32` |  | The object (or instance) the action acts on. *(inferred: the name)* |
+| 0x8 | `(anonymous)` | `nGUI::ACTION::anonymous_type` |  | A union: the action's operand, or the offset of its property name that `setData` turns into a pointer. |
+| 0x8 | `substitutionIndex` | `u32` |  | The index of a value to substitute. *(inferred: the name)* |
+| 0x8 | `value` | `s32` |  | The action's value. *(inferred: the name)* |
+| 0x10 | `(anonymous)` | `nGUI::ACTION::anonymous_type` |  | A union: the action's operand, or the offset of its property name that `setData` turns into a pointer. |
+| 0x10 | `propNameOffset` | `u32` |  | The offset of the property name in the string pool. |
+| 0x10 | `propName` | `MT_CTSTR` |  | The property the action sets, `pString + propNameOffset` (`setData`). |
 
 ## Where the code reads it
 

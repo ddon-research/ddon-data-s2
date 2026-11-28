@@ -53,8 +53,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cTbl2ChatMacro`](../../data-classes/gui-and-text/cTbl2ChatMacro.md) |  | `MtObject` | 3 |
-| `rTbl2ChatMacro::MyDTI` |  | `MtDTI` | 0 |
+| [`cTbl2ChatMacro`](../../data-classes/gui-and-text/cTbl2ChatMacro.md) | One chat command: its text, the command it runs and its help. *(inferred)* | `MtObject` | 3 |
+| `rTbl2ChatMacro::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
 
 ### Fields of `rTbl2ChatMacro`
 

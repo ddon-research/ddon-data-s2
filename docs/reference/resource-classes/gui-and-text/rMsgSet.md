@@ -61,21 +61,21 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rMsgSet::MyDTI` |  | `MtDTI` | 0 |
-| `rMsgSet::cMsgData` |  | `MtObject` | 9 |
-| `rMsgSet::cMsgData::MyDTI` |  | `MtDTI` | 0 |
-| `rMsgSet::cMsgGroup` |  | `MtObject` | 6 |
-| `rMsgSet::cMsgGroup::MyDTI` |  | `MtDTI` | 0 |
+| `rMsgSet::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
+| `rMsgSet::cMsgData` | One line of a talk: the message, its type, motion, voice and face. *(inferred)* | `MtObject` | 9 |
+| `rMsgSet::cMsgData::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
+| `rMsgSet::cMsgGroup` | One talk of an NPC: its lines, in order. *(inferred)* | `MtObject` | 6 |
+| `rMsgSet::cMsgGroup::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
 
 ### Fields of `rMsgSet`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mArray` | `MtTypedArray<rMsgSet::cMsgGroup>` | 32 |  |
-| 0x90 | `mpNativeMsgGroupArray` | `rMsgSet::cMsgGroup*` |  |  |
-| 0x98 | `mNativeMsgGroupArrayNum` | `u32` |  |  |
-| 0xa0 | `mpNativeMsgDataArray` | `rMsgSet::cMsgData*` |  |  |
-| 0xa8 | `mNativeMsgDataArrayNum` | `u32` |  |  |
+| 0x70 | `mArray` | `MtTypedArray<rMsgSet::cMsgGroup>` | 32 | The talks of the file. |
+| 0x90 | `mpNativeMsgGroupArray` | `rMsgSet::cMsgGroup*` |  | The talks as one native array. *(inferred: the name)* |
+| 0x98 | `mNativeMsgGroupArrayNum` | `u32` |  | Their number. *(inferred: the name)* |
+| 0xa0 | `mpNativeMsgDataArray` | `rMsgSet::cMsgData*` |  | All lines as one native array. *(inferred: the name)* |
+| 0xa8 | `mNativeMsgDataArrayNum` | `u32` |  | Their number. *(inferred: the name)* |
 
 ### Nested types
 
@@ -91,15 +91,15 @@ A class of 48 bytes (0x30); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mMsgSerial` | `u32` |  |  |
-| 0xc | `mGmdIndex` | `u32` |  |  |
-| 0x10 | `mMsgType` | `u32` |  |  |
-| 0x14 | `mJumpGroupSerial` | `u32` |  |  |
-| 0x18 | `mDispType` | `u32` |  |  |
-| 0x1c | `mDispTime` | `u32` |  |  |
-| 0x20 | `mSetMotion` | `u32` |  |  |
-| 0x24 | `mVoiceReqNo` | `s32` |  |  |
-| 0x28 | `mTalkFaceType` | `u8` |  |  |
+| 0x8 | `mMsgSerial` | `u32` |  | The line's serial number, unique across files (524104 and up in `ppm001.mss`); other tables name a line by it. *(inferred: the name and the extractor's `findMessageById`)* |
+| 0xc | `mGmdIndex` | `u32` |  | The line's text: a message index into the `.gmd` beside the `.mss` file, of the same name. *(inferred: the extractor pairs the two by name)* |
+| 0x10 | `mMsgType` | `u32` |  | The kind of line. *(inferred: the name)* |
+| 0x14 | `mJumpGroupSerial` | `u32` |  | A talk to continue with, by `mGroupSerial`, 0 for none. *(inferred: the name)* |
+| 0x18 | `mDispType` | `u32` |  | How the line is shown. *(inferred: the name)* |
+| 0x1c | `mDispTime` | `u32` |  | How long the line is shown, 0 for until dismissed. *(inferred: the name)* |
+| 0x20 | `mSetMotion` | `u32` |  | The motion the speaker plays. *(inferred: the name)* |
+| 0x24 | `mVoiceReqNo` | `s32` |  | The voice to play, -1 for none. *(inferred: the name)* |
+| 0x28 | `mTalkFaceType` | `u8` |  | The speaker's facial expression. *(inferred: the name)* |
 
 #### `rMsgSet::cMsgData::MyDTI`
 
@@ -113,12 +113,12 @@ A class of 64 bytes (0x40); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mGroupSerial` | `u32` |  |  |
-| 0xc | `mGroupType` | `u32` |  |  |
-| 0x10 | `mNpcId` | `u32` |  |  |
-| 0x14 | `mGroupNameSerial` | `u32` |  |  |
-| 0x18 | `mNameDispOff` | `bool` |  |  |
-| 0x20 | `mMsgData` | `MtTypedArray<rMsgSet::cMsgData>` | 32 |  |
+| 0x8 | `mGroupSerial` | `u32` |  | The talk's serial number, which other tables name (`rSituationMsgCtrl`, `rAreaMasterRankData`). *(inferred: the names)* |
+| 0xc | `mGroupType` | `u32` |  | The kind of talk. *(inferred: the name)* |
+| 0x10 | `mNpcId` | `u32` |  | The NPC who speaks, the id of the NPC ledger (`npc_name.gmd`'s names through the extractor's `getNpcName`). *(inferred)* |
+| 0x14 | `mGroupNameSerial` | `u32` |  | A name shown for the talk, 0 for none. *(inferred: the name)* |
+| 0x18 | `mNameDispOff` | `bool` |  | Whether the speaker's name is hidden. *(inferred: the name)* |
+| 0x20 | `mMsgData` | `MtTypedArray<rMsgSet::cMsgData>` | 32 | The talk's lines, in order. |
 
 #### `rMsgSet::cMsgGroup::MyDTI`
 

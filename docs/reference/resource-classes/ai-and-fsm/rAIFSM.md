@@ -67,17 +67,17 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cAIFSMCluster`](../../data-classes/ai-and-fsm/cAIFSMCluster.md) |  | `cAIResource` | 5 |
-| `rAIFSM::MyDTI` |  | `MtDTI` | 0 |
+| [`cAIFSMCluster`](../../data-classes/ai-and-fsm/cAIFSMCluster.md) | A state machine: its states (nodes), the transitions between them and what each state does; one root cluster per file, sub-clusters inside nodes. | `cAIResource` | 5 |
+| `rAIFSM::MyDTI` | The class's run-time type record; no data. | `MtDTI` | 0 |
 
 ### Fields of `rAIFSM`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mOwnerObjectName` | `MtString` | 8 |  |
-| 0x78 | `mpRootCluster` | `cAIFSMCluster*` |  |  |
-| 0x80 | `mpConditionTree` | `rAIConditionTree*` |  |  |
-| 0x88 | `mFSMAttribute` | `u32` |  |  |
+| 0x70 | `mOwnerObjectName` | `MtString` | 8 | The class whose variables the machine's conditions read and whose processes it runs: `cFSMUnit` (1,579 files), `cFSMEvent` (190), `cFSMOrder` (34), `cFSMCamEv` (22), `cFSMBase` (1) (over the 1,826 `.fsm` files). *(inferred: the name and the matching condition owners)* |
+| 0x78 | `mpRootCluster` | `cAIFSMCluster*` |  | The top-level state machine. |
+| 0x80 | `mpConditionTree` | `rAIConditionTree*` |  | The transition conditions: an embedded `rAIConditionTree` whose trees `cAIFSMLink::mConditionId` names. |
+| 0x88 | `mFSMAttribute` | `u32` |  | The machine's attribute word: 3 in 1,819 files, 0 in 7 (over the 1,826 `.fsm` files). *(inferred: the name)* |
 
 ### Nested types
 

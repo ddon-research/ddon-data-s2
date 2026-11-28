@@ -61,8 +61,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cAchievementHeaderData`](../../data-classes/gui-and-text/cAchievementHeaderData.md) |  | `cUIResource` | 1 |
-| `rAchievementHeader::MyDTI` |  | `MtDTI` | 0 |
+| [`cAchievementHeaderData`](../../data-classes/gui-and-text/cAchievementHeaderData.md) | One count of a summary table. *(inferred)* | `cUIResource` | 1 |
+| `rAchievementHeader::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
 
 ### Fields of `rAchievementHeader`
 

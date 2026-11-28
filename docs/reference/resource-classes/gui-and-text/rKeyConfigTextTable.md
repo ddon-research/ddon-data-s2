@@ -61,14 +61,14 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`nKeyConfigTextTable::cKeyText`](../../data-classes/gui-and-text/nKeyConfigTextTable.cKeyText.md) |  | `cUIObject` | 6 |
-| `rKeyConfigTextTable::MyDTI` |  | `MtDTI` | 0 |
+| [`nKeyConfigTextTable::cKeyText`](../../data-classes/gui-and-text/nKeyConfigTextTable.cKeyText.md) | One assignable action of the key configuration screen. *(inferred)* | `cUIObject` | 6 |
+| `rKeyConfigTextTable::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
 
 ### Fields of `rKeyConfigTextTable`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x80 | `mSortedArray` | `nKeyConfigTextTable::KeyTexts` |  |  |
+| 0x80 | `mSortedArray` | `nKeyConfigTextTable::KeyTexts` |  | The actions, sorted for the screen. *(inferred: the name)* |
 
 ### Nested types
 

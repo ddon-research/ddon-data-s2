@@ -64,14 +64,14 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cAIPawnAutoMotionNode`](../../data-classes/ai-and-fsm/cAIPawnAutoMotionNode.md) |  | `cAIResource` | 8 |
-| `rAIPawnAutoMotionTbl::MyDTI` |  | `MtDTI` | 0 |
+| [`cAIPawnAutoMotionNode`](../../data-classes/ai-and-fsm/cAIPawnAutoMotionNode.md) | A gesture a pawn makes on its own, with the situations that allow it. *(inferred)* | `cAIResource` | 8 |
+| `rAIPawnAutoMotionTbl::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
 
 ### Fields of `rAIPawnAutoMotionTbl`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mArray` | `MtTypedArray<cAIPawnAutoMotionNode>` | 32 |  |
+| 0x70 | `mArray` | `MtTypedArray<cAIPawnAutoMotionNode>` | 32 | The gestures, one `cAIPawnAutoMotionNode` each. |
 
 ### Nested types
 

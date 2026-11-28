@@ -69,8 +69,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cAIPawnActNoSwitch`](../../data-classes/ai-and-fsm/cAIPawnActNoSwitch.md) |  | `MtObject` | 3 |
-| `rAIPawnActNoSwitch::MyDTI` |  | `MtDTI` | 0 |
+| [`cAIPawnActNoSwitch`](../../data-classes/ai-and-fsm/cAIPawnActNoSwitch.md) | One switch: when an enemy starts an action, the pawn action it maps to. *(inferred)* | `MtObject` | 3 |
+| `rAIPawnActNoSwitch::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
 
 ### Fields of `rAIPawnActNoSwitch`
 

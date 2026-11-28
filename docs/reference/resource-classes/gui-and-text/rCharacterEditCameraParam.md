@@ -61,8 +61,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cCharacterEditCameraParam`](../../data-classes/gui-and-text/cCharacterEditCameraParam.md) |  | `MtObject` | 9 |
-| `rCharacterEditCameraParam::MyDTI` |  | `MtDTI` | 0 |
+| [`cCharacterEditCameraParam`](../../data-classes/gui-and-text/cCharacterEditCameraParam.md) | One camera of the character editor: its limits and its near and far placements. *(inferred)* | `MtObject` | 9 |
+| `rCharacterEditCameraParam::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
 
 ### Fields of `rCharacterEditCameraParam`
 

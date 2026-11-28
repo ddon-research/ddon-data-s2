@@ -15,7 +15,7 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `mpInst` | `cPawnActInterBase*` |  |  |
+| 0x0 | `mpInst` | `cPawnActInterBase*` |  | The owned object; the scoped pointer deletes it with itself. *(inferred: the name)* |
 
 ## Where the code reads it
 

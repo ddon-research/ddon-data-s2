@@ -15,10 +15,10 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `type` | `u32` |  |  |
-| 0x0 | `callNo` | `u32` |  |  |
-| 0x8 | `name` | `MT_CTSTR` |  |  |
-| 0x10 | `func` | `MT_MFUNC` |  |  |
+| 0x0 | `type` | `u32` |  | A bit-field: the property's type. *(inferred: the name)* |
+| 0x0 | `callNo` | `u32` |  | A bit-field: the call's number. *(inferred: the name)* |
+| 0x8 | `name` | `MT_CTSTR` |  | The property's name, matched against `propName` (`sGUI::getPropSetter`). |
+| 0x10 | `func` | `MT_MFUNC` |  | The member function that sets the property, compared in `loadEnd` with `cGUIInstAnimation::setResourceId` and `setAnimationId`. |
 
 ## Where the code reads it
 

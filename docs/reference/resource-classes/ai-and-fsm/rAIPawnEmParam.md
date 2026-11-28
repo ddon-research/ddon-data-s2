@@ -77,16 +77,16 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cAIPawnEmNode`](../../data-classes/ai-and-fsm/cAIPawnEmNode.md) |  | `cAIResource` | 12 |
-| `rAIPawnEmParam::MyDTI` |  | `MtDTI` | 0 |
+| [`cAIPawnEmNode`](../../data-classes/ai-and-fsm/cAIPawnEmNode.md) | What a pawn knows about one enemy status: its weak and useless action groups, the parts to aim at and its core. *(inferred)* | `cAIResource` | 12 |
+| `rAIPawnEmParam::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
 
 ### Fields of `rAIPawnEmParam`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x7c | `mDistance` | `f32` |  |  |
-| 0x80 | `mRangeSize` | `f32` |  |  |
-| 0x84 | `mRootPoint` | `u32` |  |  |
+| 0x7c | `mDistance` | `f32` |  | A distance the pawn keeps to the enemy. *(inferred: the name)* |
+| 0x80 | `mRangeSize` | `f32` |  | The size of the enemy's range. *(inferred: the name)* |
+| 0x84 | `mRootPoint` | `u32` |  | The enemy's root point (joint). *(inferred: the name)* |
 
 ### Nested types
 

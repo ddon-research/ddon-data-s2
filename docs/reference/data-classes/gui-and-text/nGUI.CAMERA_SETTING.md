@@ -15,15 +15,15 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `id` | `nGUI::CAMERA_SETTING_ID` |  |  |
-| 0x4 | `nearPlane` | `f32` |  |  |
-| 0x8 | `farPlane` | `f32` |  |  |
-| 0xc | `cameraPos` | `MtFloat3` | 12 |  |
-| 0x18 | `targetPos` | `MtFloat3` | 12 |  |
-| 0x24 | `cameraUp` | `MtFloat3` | 12 |  |
-| 0x30 | `(anonymous)` | `nGUI::CAMERA_SETTING::anonymous_type` |  |  |
-| 0x30 | `nameOffset` | `u32` |  |  |
-| 0x30 | `pName` | `MT_CTSTR` |  |  |
+| 0x0 | `id` | `nGUI::CAMERA_SETTING_ID` |  | The camera setting's id (`nGUI::CAMERA_SETTING_ID`). |
+| 0x4 | `nearPlane` | `f32` |  | The near clip plane. *(inferred: the name)* |
+| 0x8 | `farPlane` | `f32` |  | The far clip plane. *(inferred: the name)* |
+| 0xc | `cameraPos` | `MtFloat3` | 12 | The camera's position. *(inferred: the name)* |
+| 0x18 | `targetPos` | `MtFloat3` | 12 | The point the camera looks at. *(inferred: the name)* |
+| 0x24 | `cameraUp` | `MtFloat3` | 12 | The camera's up vector. *(inferred: the name)* |
+| 0x30 | `(anonymous)` | `nGUI::CAMERA_SETTING::anonymous_type` |  | A union: the name's offset in the file, the pointer `setData` puts in its place. |
+| 0x30 | `nameOffset` | `u32` |  | The offset of the setting's name in the string pool, 0xffffffff for none. |
+| 0x30 | `pName` | `MT_CTSTR` |  | The setting's name, or null (`setData`). |
 
 ## Where the code reads it
 

@@ -61,8 +61,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cGUIDogmaOrbRes`](../../data-classes/gui-and-text/cGUIDogmaOrbRes.md) |  | `MtObject` | 6 |
-| `rGUIDogmaOrb::MyDTI` |  | `MtDTI` | 0 |
+| [`cGUIDogmaOrbRes`](../../data-classes/gui-and-text/cGUIDogmaOrbRes.md) | One element of the dogma orb board: what it gives and the orbs it costs. *(inferred)* | `MtObject` | 6 |
+| `rGUIDogmaOrb::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
 
 ### Fields of `rGUIDogmaOrb`
 

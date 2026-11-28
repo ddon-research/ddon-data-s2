@@ -15,23 +15,23 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `id` | `u32` |  |  |
-| 0x4 | `attr` | `u32` |  |  |
-| 0x8 | `nextIndex` | `u32` |  |  |
-| 0xc | `childIndex` | `u32` |  |  |
-| 0x10 | `initParamNum` | `u32` |  |  |
-| 0x18 | `(anonymous)` | `nGUI::INSTANCE::anonymous_type` |  |  |
-| 0x18 | `nameOffset` | `u32` |  |  |
-| 0x18 | `pName` | `MT_CTSTR` |  |  |
-| 0x20 | `(anonymous)` | `nGUI::INSTANCE::anonymous_type` |  |  |
-| 0x20 | `dtiId` | `u32` |  |  |
-| 0x20 | `pDti` | `const MtDTI*` |  |  |
-| 0x28 | `(anonymous)` | `nGUI::INSTANCE::anonymous_type` |  |  |
-| 0x28 | `initParamIndex` | `u32` |  |  |
-| 0x28 | `pInitParam` | `nGUI::INIT_PARAM*` |  |  |
-| 0x30 | `(anonymous)` | `nGUI::INSTANCE::anonymous_type` |  |  |
-| 0x30 | `extendDataOffset` | `u32` |  |  |
-| 0x30 | `pExtendData` | `void*` |  |  |
+| 0x0 | `id` | `u32` |  | The instance's id. |
+| 0x4 | `attr` | `u32` |  | The instance's attributes. *(inferred: the name)* |
+| 0x8 | `nextIndex` | `u32` |  | The index of the next sibling instance. *(inferred: the name)* |
+| 0xc | `childIndex` | `u32` |  | The index of the first child instance. *(inferred: the name)* |
+| 0x10 | `initParamNum` | `u32` |  | The number of initial parameters, from `initParamIndex` on. |
+| 0x18 | `(anonymous)` | `nGUI::INSTANCE::anonymous_type` |  | A union: an offset, index or id in the file, the pointer `setData` puts in its place. |
+| 0x18 | `nameOffset` | `u32` |  | The offset of the instance's name in the string pool. |
+| 0x18 | `pName` | `MT_CTSTR` |  | The instance's name. |
+| 0x20 | `(anonymous)` | `nGUI::INSTANCE::anonymous_type` |  | A union: an offset, index or id in the file, the pointer `setData` puts in its place. |
+| 0x20 | `dtiId` | `u32` |  | The DTI id of the instance's class: `cGUIInstNull`, `cGUIInstScissorMask`, `cGUIInstAnimation`, `cGUIInstAnimVariable` or `cGUIInstAnimControl` (`setData` counts each). |
+| 0x20 | `pDti` | `const MtDTI*` |  | The instance's class (`MtDTI::from(dtiId)`). |
+| 0x28 | `(anonymous)` | `nGUI::INSTANCE::anonymous_type` |  | A union: an offset, index or id in the file, the pointer `setData` puts in its place. |
+| 0x28 | `initParamIndex` | `u32` |  | The index of its first initial parameter. |
+| 0x28 | `pInitParam` | `nGUI::INIT_PARAM*` |  | Its first initial parameter. |
+| 0x30 | `(anonymous)` | `nGUI::INSTANCE::anonymous_type` |  | A union: an offset, index or id in the file, the pointer `setData` puts in its place. |
+| 0x30 | `extendDataOffset` | `u32` |  | The offset of its extra data in the extend-data pool, 0xffffffff for none. |
+| 0x30 | `pExtendData` | `void*` |  | Its extra data, or null. |
 
 ## Where the code reads it
 

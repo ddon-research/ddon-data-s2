@@ -14,9 +14,9 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mEmActNo` | `u32` |  |  |
-| 0xc | `mPwActNo` | `u32` |  |  |
-| 0x10 | `mTypeFlag` | `cPwActSwTypeFlag` | 4 |  |
+| 0x8 | `mEmActNo` | `u32` |  | An enemy action number, the action a pawn sees an enemy start. *(inferred: the name; ddon-extractor's `AIPawnActNoSwitch`)* |
+| 0xc | `mPwActNo` | `u32` |  | The pawn action number that the enemy action switches to. *(inferred: the name)* |
+| 0x10 | `mTypeFlag` | `cPwActSwTypeFlag` | 4 | Flags of the switch's type (`cPwActSwTypeFlag`, a bit set); the extractor's `AIPawnActionSwitchType` names them. *(inferred)* |
 
 ## Where the code reads it
 

@@ -14,7 +14,7 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mNum` | `u32` |  |  |
+| 0x8 | `mNum` | `u32` |  | A number of achievements, one row per group (45, 280, … in `AchievementTotalInfo.ach`). *(inferred: the name and the file name)* |
 
 ## Where the code reads it
 

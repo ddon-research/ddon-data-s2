@@ -15,10 +15,10 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mAttachJoint` | `s32` |  |  |
-| 0x10 | `mGlobalOffset` | `MtVector3` | 16 |  |
-| 0x20 | `mCameraOffset` | `MtVector3` | 16 |  |
-| 0x30 | `mTargetOffset` | `MtVector3` | 16 |  |
+| 0x8 | `mAttachJoint` | `s32` |  | The joint the camera follows. *(inferred: the name)* |
+| 0x10 | `mGlobalOffset` | `MtVector3` | 16 | An offset in world space. *(inferred: the name)* |
+| 0x20 | `mCameraOffset` | `MtVector3` | 16 | The camera's offset from the joint. *(inferred: the name)* |
+| 0x30 | `mTargetOffset` | `MtVector3` | 16 | The look-at point's offset from the joint. *(inferred: the name)* |
 
 ## Where the code reads it
 

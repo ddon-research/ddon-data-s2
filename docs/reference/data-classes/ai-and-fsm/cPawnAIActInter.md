@@ -15,8 +15,8 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mNameID` | `u32` |  |  |
-| 0x10 | `mpCmdInter` | `nDDOUtility::cScopedPtr<cPawnActInterBase>` | 8 |  |
+| 0x8 | `mNameID` | `u32` |  | The id of the interruption command's name. *(inferred: the name)* |
+| 0x10 | `mpCmdInter` | `nDDOUtility::cScopedPtr<cPawnActInterBase>` | 8 | The interruption command itself, a `cPawnActInterBase` kind owned by the scoped pointer. *(inferred)* |
 
 ## Where the code reads it
 

@@ -14,12 +14,12 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mKeyCustom` | `u32` |  |  |
-| 0xc | `mDetailMsgId` | `u32` |  |  |
-| 0x10 | `mSortNo` | `u32` |  |  |
-| 0x14 | `mGroupMsgId` | `u32` |  |  |
-| 0x18 | `mSerialNumber` | `u32` |  |  |
-| 0x1c | `mCustomSortNo` | `u32` |  |  |
+| 0x8 | `mKeyCustom` | `u32` |  | The action that can be assigned a key, 28 for the first of the 79 rows. *(inferred: the name)* |
+| 0xc | `mDetailMsgId` | `u32` |  | The action's description, a message index into the key config screen's `.gmd`. *(inferred: the name)* |
+| 0x10 | `mSortNo` | `u32` |  | The row's place in the list (1000, 1001, …). *(inferred: the name and the values)* |
+| 0x14 | `mGroupMsgId` | `u32` |  | The heading the row is listed under, a message index. *(inferred: the name)* |
+| 0x18 | `mSerialNumber` | `u32` |  | The row's serial number. *(inferred: the name)* |
+| 0x1c | `mCustomSortNo` | `u32` |  | The row's place in the custom list. *(inferred: the name)* |
 
 ## Where the code reads it
 

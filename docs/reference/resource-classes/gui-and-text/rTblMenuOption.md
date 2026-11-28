@@ -47,23 +47,23 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rTblMenuOption::MyDTI` |  | `MtDTI` | 0 |
-| `rTblMenuOption::cCaption` |  | `MtObject` | 3 |
-| `rTblMenuOption::cCaption::MyDTI` |  | `MtDTI` | 0 |
-| `rTblMenuOption::cCtgr` |  | `MtObject` | 3 |
-| `rTblMenuOption::cCtgr::MyDTI` |  | `MtDTI` | 0 |
-| `rTblMenuOption::cData` |  | `MtObject` | 4 |
-| `rTblMenuOption::cData::MyDTI` |  | `MtDTI` | 0 |
-| `rTblMenuOption::cPulldown` |  | `MtObject` | 2 |
-| `rTblMenuOption::cPulldown::MyDTI` |  | `MtDTI` | 0 |
-| `rTblMenuOption::cTab` |  | `MtObject` | 3 |
-| `rTblMenuOption::cTab::MyDTI` |  | `MtDTI` | 0 |
+| `rTblMenuOption::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
+| `rTblMenuOption::cCaption` | A caption that heads a group of settings. *(inferred)* | `MtObject` | 3 |
+| `rTblMenuOption::cCaption::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
+| `rTblMenuOption::cCtgr` | A category of the options menu. *(inferred)* | `MtObject` | 3 |
+| `rTblMenuOption::cCtgr::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
+| `rTblMenuOption::cData` | One setting and its control. *(inferred)* | `MtObject` | 4 |
+| `rTblMenuOption::cData::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
+| `rTblMenuOption::cPulldown` | One choice of a pull-down setting. *(inferred)* | `MtObject` | 2 |
+| `rTblMenuOption::cPulldown::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
+| `rTblMenuOption::cTab` | A tab inside a category. *(inferred)* | `MtObject` | 3 |
+| `rTblMenuOption::cTab::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
 
 ### Fields of `rTblMenuOption`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mCtgr` | `MtTypedArray<rTblMenuOption::cCtgr>` | 32 |  |
+| 0x70 | `mCtgr` | `MtTypedArray<rTblMenuOption::cCtgr>` | 32 | The menu's categories: category, tab, caption, setting, choice. |
 
 ### Nested types
 
@@ -79,9 +79,9 @@ A class of 48 bytes (0x30); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mSortId` | `u32` |  |  |
-| 0xc | `mCaptionId` | `u32` |  |  |
-| 0x10 | `mData` | `MtTypedArray<rTblMenuOption::cData>` | 32 |  |
+| 0x8 | `mSortId` | `u32` |  | The caption's place in its tab. |
+| 0xc | `mCaptionId` | `u32` |  | The caption's id (its text). *(inferred: the name)* |
+| 0x10 | `mData` | `MtTypedArray<rTblMenuOption::cData>` | 32 | The settings under the caption. |
 
 #### `rTblMenuOption::cCaption::MyDTI`
 
@@ -95,9 +95,9 @@ A class of 48 bytes (0x30); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mSortId` | `u32` |  |  |
-| 0xc | `mCtgrId` | `u32` |  |  |
-| 0x10 | `mTab` | `MtTypedArray<rTblMenuOption::cTab>` | 32 |  |
+| 0x8 | `mSortId` | `u32` |  | The category's place in the menu. |
+| 0xc | `mCtgrId` | `u32` |  | The category's id. *(inferred: the name)* |
+| 0x10 | `mTab` | `MtTypedArray<rTblMenuOption::cTab>` | 32 | The category's tabs. |
 
 #### `rTblMenuOption::cCtgr::MyDTI`
 
@@ -111,10 +111,10 @@ A class of 56 bytes (0x38); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mSortId` | `u32` |  |  |
-| 0xc | `mDataId` | `u32` |  |  |
-| 0x10 | `mCtrlType` | `u32` |  |  |
-| 0x18 | `mPulldown` | `MtTypedArray<rTblMenuOption::cPulldown>` | 32 |  |
+| 0x8 | `mSortId` | `u32` |  | The setting's place under its caption. |
+| 0xc | `mDataId` | `u32` |  | The setting's id. *(inferred: the name)* |
+| 0x10 | `mCtrlType` | `u32` |  | The kind of control: slider, switch or pull-down. *(inferred: the name and `mPulldown`)* |
+| 0x18 | `mPulldown` | `MtTypedArray<rTblMenuOption::cPulldown>` | 32 | The choices of a pull-down setting. |
 
 #### `rTblMenuOption::cData::MyDTI`
 
@@ -128,8 +128,8 @@ A class of 16 bytes (0x10); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mSortId` | `u32` |  |  |
-| 0xc | `mPulldownId` | `u32` |  |  |
+| 0x8 | `mSortId` | `u32` |  | The choice's place in the list. |
+| 0xc | `mPulldownId` | `u32` |  | The choice's id. *(inferred: the name)* |
 
 #### `rTblMenuOption::cPulldown::MyDTI`
 
@@ -143,9 +143,9 @@ A class of 48 bytes (0x30); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mSortId` | `u32` |  |  |
-| 0xc | `mTabId` | `u32` |  |  |
-| 0x10 | `mCaption` | `MtTypedArray<rTblMenuOption::cCaption>` | 32 |  |
+| 0x8 | `mSortId` | `u32` |  | The tab's place in its category. |
+| 0xc | `mTabId` | `u32` |  | The tab's id. *(inferred: the name)* |
+| 0x10 | `mCaption` | `MtTypedArray<rTblMenuOption::cCaption>` | 32 | The tab's captions. |
 
 #### `rTblMenuOption::cTab::MyDTI`
 

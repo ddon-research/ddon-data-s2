@@ -49,45 +49,45 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rGUIFont::CHAR` |  |  | 13 |
-| `rGUIFont::MyDTI` |  | `MtDTI` | 0 |
+| `rGUIFont::CHAR` | One character of the font: its code, where it sits on which texture and its size. |  | 13 |
+| `rGUIFont::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
 
 ### Fields of `rGUIFont`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mDynamicCharTW` | `u32` |  |  |
-| 0x70 | `mDynamicCharTH` | `u32` |  |  |
-| 0x70 | `mDynamicTextureNum` | `u32` |  |  |
-| 0x70 | `mDynamicTextureSize` | `u32` |  |  |
-| 0x74 | `mDynamicLineNum` | `u32` |  |  |
-| 0x74 | `mRequestStartIndex` | `u32` |  |  |
-| 0x74 | `padding` | `u32` |  |  |
-| 0x78 | `mDynamicTextureFormat` | `nDraw::FORMAT_TYPE` |  |  |
-| 0x7c | `mDynamicTextureMisc` | `u32` |  |  |
-| 0x80 | `mpSourceChar` | `rGUIFont::SRC_CHAR*` |  |  |
-| 0x88 | `mpDynamicTexture` | `nDraw::Texture* *` |  |  |
-| 0x90 | `mpRequestLayoutCharList` | `rGUIFont::SRC_CHAR* *` |  |  |
-| 0x98 | `mpLayoutCharList` | `rGUIFont::SRC_CHAR* *` |  |  |
-| 0xa0 | `mLayoutCharCount` | `u32` |  |  |
-| 0xa4 | `mLayoutStatus` | `u32` |  |  |
-| 0xa8 | `mLayoutingTextureIndex` | `u32` |  |  |
-| 0xb0 | `mpLayoutTexture` | `rTexture*` |  |  |
-| 0xb8 | `mVersion` | `u32` |  |  |
-| 0xbc | `mTextureNum` | `u32` |  |  |
-| 0xc0 | `mCharNum` | `u32` |  |  |
-| 0xc4 | `mDescentNum` | `u32` |  |  |
-| 0xc8 | `mpDescent` | `f32*` |  |  |
-| 0xd0 | `mpChar` | `rGUIFont::CHAR*` |  |  |
-| 0xd8 | `mpTexturePath` | `MT_CTSTR` |  |  |
-| 0xe0 | `mpTexture` | `rTexture* *` |  |  |
-| 0xe8 | `mpLayoutNext` | `rGUIFont*` |  |  |
-| 0xf0 | `mFontType` | `u32` |  |  |
-| 0xf0 | `mFontSize` | `u32` |  |  |
-| 0xf0 | `mSuffix` | `u32` |  |  |
-| 0xf4 | `mAttr` | `u32` |  |  |
-| 0xf8 | `mMaxAscent` | `f32` |  |  |
-| 0xfc | `mMaxDescent` | `f32` |  |  |
+| 0x70 | `mDynamicCharTW` | `u32` |  | A bit-field: the width of a cell for characters drawn at run time. *(inferred: the name)* |
+| 0x70 | `mDynamicCharTH` | `u32` |  | A bit-field: the height of that cell. *(inferred: the name)* |
+| 0x70 | `mDynamicTextureNum` | `u32` |  | A bit-field: the number of run-time textures. *(inferred: the name)* |
+| 0x70 | `mDynamicTextureSize` | `u32` |  | A bit-field: their size, an `rGUIFont::TEXTURE_SIZE`. *(inferred: the name)* |
+| 0x74 | `mDynamicLineNum` | `u32` |  | A bit-field: lines per run-time texture. *(inferred: the name)* |
+| 0x74 | `mRequestStartIndex` | `u32` |  | A bit-field: where the next layout request starts. *(inferred: the name)* |
+| 0x74 | `padding` | `u32` |  | Unused bits. |
+| 0x78 | `mDynamicTextureFormat` | `nDraw::FORMAT_TYPE` |  | The format of the run-time textures. *(inferred: the name)* |
+| 0x7c | `mDynamicTextureMisc` | `u32` |  | Other settings of the run-time textures. *(inferred: the name)* |
+| 0x80 | `mpSourceChar` | `rGUIFont::SRC_CHAR*` |  | The characters waiting to be laid out on a run-time texture. *(inferred: the name)* |
+| 0x88 | `mpDynamicTexture` | `nDraw::Texture* *` |  | The run-time textures. *(inferred: the name)* |
+| 0x90 | `mpRequestLayoutCharList` | `rGUIFont::SRC_CHAR* *` |  | Characters asked for since the last layout. *(inferred: the name)* |
+| 0x98 | `mpLayoutCharList` | `rGUIFont::SRC_CHAR* *` |  | Characters laid out. *(inferred: the name)* |
+| 0xa0 | `mLayoutCharCount` | `u32` |  | How many are laid out. *(inferred: the name)* |
+| 0xa4 | `mLayoutStatus` | `u32` |  | Where the layout stands, an `rGUIFont::LAYOUT_STATUS`. *(inferred: the name)* |
+| 0xa8 | `mLayoutingTextureIndex` | `u32` |  | The run-time texture being filled. *(inferred: the name)* |
+| 0xb0 | `mpLayoutTexture` | `rTexture*` |  | The texture the layout draws into. *(inferred: the name)* |
+| 0xb8 | `mVersion` | `u32` |  | The file's format version. |
+| 0xbc | `mTextureNum` | `u32` |  | The number of texture pages in `mpTexturePath`. *(inferred: the name)* |
+| 0xc0 | `mCharNum` | `u32` |  | The number of characters in `mpChar`. *(inferred: the name)* |
+| 0xc4 | `mDescentNum` | `u32` |  | The number of descent values in `mpDescent`. *(inferred: the name)* |
+| 0xc8 | `mpDescent` | `f32*` |  | The descent values a character's `descentIndex` picks. *(inferred: the names)* |
+| 0xd0 | `mpChar` | `rGUIFont::CHAR*` |  | The font's characters, one `CHAR` each. |
+| 0xd8 | `mpTexturePath` | `MT_CTSTR` |  | The paths of the font's texture pages. *(inferred: the name)* |
+| 0xe0 | `mpTexture` | `rTexture* *` |  | The texture pages. *(inferred: the name)* |
+| 0xe8 | `mpLayoutNext` | `rGUIFont*` |  | The next font in the layout list. *(inferred: the name)* |
+| 0xf0 | `mFontType` | `u32` |  | A bit-field: the kind of font, an `rGUIFont::FONT_TYPE`. *(inferred: the name)* |
+| 0xf0 | `mFontSize` | `u32` |  | A bit-field: the font's size in pixels. *(inferred: the name)* |
+| 0xf0 | `mSuffix` | `u32` |  | A bit-field: the file suffix, an `rGUIFont::SUFFIX`. *(inferred: the name)* |
+| 0xf4 | `mAttr` | `u32` |  | The font's attributes. *(inferred: the name)* |
+| 0xf8 | `mMaxAscent` | `f32` |  | The largest ascent of a character. *(inferred: the name)* |
+| 0xfc | `mMaxDescent` | `f32` |  | The largest descent. *(inferred: the name)* |
 
 ### Nested types
 
@@ -97,19 +97,19 @@ A struct of 16 bytes (0x10); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `code` | `u32` |  |  |
-| 0x4 | `textureIndex` | `u32` |  |  |
-| 0x4 | `u` | `u32` |  |  |
-| 0x4 | `v` | `u32` |  |  |
-| 0x8 | `offset` | `u32` |  |  |
-| 0x8 | `tw` | `u32` |  |  |
-| 0x8 | `th` | `u32` |  |  |
-| 0xc | `w` | `u32` |  |  |
-| 0xc | `descentIndex` | `u32` |  |  |
-| 0xc | `isValid` | `u32` |  |  |
-| 0xc | `requestLayout` | `u32` |  |  |
-| 0xc | `invisible` | `u32` |  |  |
-| 0xc | `padding` | `u32` |  |  |
+| 0x0 | `code` | `u32` |  | The character's code; an icon's `nGUI::ICON_INFO::code` is one too. *(inferred: the name)* |
+| 0x4 | `textureIndex` | `u32` |  | A bit-field: the texture page the glyph is on. *(inferred: the name)* |
+| 0x4 | `u` | `u32` |  | A bit-field: the glyph's x on the page. *(inferred: the name)* |
+| 0x4 | `v` | `u32` |  | A bit-field: the glyph's y on the page. *(inferred: the name)* |
+| 0x8 | `offset` | `u32` |  | A bit-field: the horizontal offset when drawn. *(inferred: the name)* |
+| 0x8 | `tw` | `u32` |  | A bit-field: the glyph's width on the page. *(inferred: the name)* |
+| 0x8 | `th` | `u32` |  | A bit-field: the glyph's height on the page. *(inferred: the name)* |
+| 0xc | `w` | `u32` |  | A bit-field: the advance width. *(inferred: the name)* |
+| 0xc | `descentIndex` | `u32` |  | A bit-field: an index into `mpDescent`. *(inferred: the name)* |
+| 0xc | `isValid` | `u32` |  | A bit-field: whether the glyph exists. *(inferred: the name)* |
+| 0xc | `requestLayout` | `u32` |  | A bit-field: whether the glyph waits for a run-time layout. *(inferred: the name)* |
+| 0xc | `invisible` | `u32` |  | A bit-field: whether the character draws nothing (a space). *(inferred: the name)* |
+| 0xc | `padding` | `u32` |  | Unused bits. |
 
 #### `rGUIFont::MyDTI`
 
@@ -123,13 +123,13 @@ A struct of 12 bytes (0xc); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `textureIndex` | `u32` |  |  |
-| 0x0 | `u` | `u32` |  |  |
-| 0x0 | `v` | `u32` |  |  |
-| 0x4 | `index` | `u32` |  |  |
-| 0x4 | `padding` | `u32` |  |  |
-| 0x8 | `layoutNext` | `u32` |  |  |
-| 0x8 | `requestNext` | `u32` |  |  |
+| 0x0 | `textureIndex` | `u32` |  | A bit-field: the run-time texture the glyph goes to. *(inferred: the name)* |
+| 0x0 | `u` | `u32` |  | A bit-field: its x. *(inferred: the name)* |
+| 0x0 | `v` | `u32` |  | A bit-field: its y. *(inferred: the name)* |
+| 0x4 | `index` | `u32` |  | A bit-field: the character's index in `mpChar`. *(inferred: the name)* |
+| 0x4 | `padding` | `u32` |  | Unused bits. |
+| 0x8 | `layoutNext` | `u32` |  | The next character in the layout list. *(inferred: the name)* |
+| 0x8 | `requestNext` | `u32` |  | The next character in the request list. *(inferred: the name)* |
 
 ### Enums
 

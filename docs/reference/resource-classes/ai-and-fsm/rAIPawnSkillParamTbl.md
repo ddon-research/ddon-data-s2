@@ -61,8 +61,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cAIPawnSkillParamNode`](../../data-classes/ai-and-fsm/cAIPawnSkillParamNode.md) |  | `cAIResource` | 8 |
-| `rAIPawnSkillParamTbl::MyDTI` |  | `MtDTI` | 0 |
+| [`cAIPawnSkillParamNode`](../../data-classes/ai-and-fsm/cAIPawnSkillParamNode.md) | How a pawn uses one skill: job, action, range and input. *(inferred)* | `cAIResource` | 8 |
+| `rAIPawnSkillParamTbl::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
 
 ### Fields of `rAIPawnSkillParamTbl`
 

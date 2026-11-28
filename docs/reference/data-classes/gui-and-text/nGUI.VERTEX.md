@@ -15,12 +15,12 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `x` | `f32` |  |  |
-| 0x4 | `y` | `f32` |  |  |
-| 0x8 | `z` | `f32` |  |  |
-| 0xc | `color` | `u32` |  |  |
-| 0x10 | `u` | `f32` |  |  |
-| 0x14 | `v` | `f32` |  |  |
+| 0x0 | `x` | `f32` |  | The vertex's x position. *(inferred: the name)* |
+| 0x4 | `y` | `f32` |  | The vertex's y position. *(inferred: the name)* |
+| 0x8 | `z` | `f32` |  | The vertex's z position. *(inferred: the name)* |
+| 0xc | `color` | `u32` |  | The vertex colour. *(inferred: the name)* |
+| 0x10 | `u` | `f32` |  | The texture coordinate u. *(inferred: the name)* |
+| 0x14 | `v` | `f32` |  | The texture coordinate v. *(inferred: the name)* |
 
 ## Where the code reads it
 

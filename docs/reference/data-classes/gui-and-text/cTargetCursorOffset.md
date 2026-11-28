@@ -14,9 +14,9 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mId` | `u32` |  |  |
-| 0xc | `mJointNo` | `s32` |  |  |
-| 0x10 | `mOffsetFromJoint` | `MtVector3` | 16 |  |
+| 0x8 | `mId` | `u32` |  | The enemy, its id read as hexadecimal (10100 is `em010100`, "Goblin", through the enemy table). *(inferred: the extractor's lookup)* |
+| 0xc | `mJointNo` | `s32` |  | The joint the cursor follows (4 for a goblin). *(inferred: the name)* |
+| 0x10 | `mOffsetFromJoint` | `MtVector3` | 16 | The cursor's offset from the joint (0, 60, 0 for a goblin). *(inferred: the name)* |
 
 ## Where the code reads it
 

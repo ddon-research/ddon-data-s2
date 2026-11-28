@@ -15,12 +15,12 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `(anonymous)` | `nGUI::FLOW_FUNCTION::anonymous_type` |  |  |
-| 0x0 | `startIndex` | `u32` |  |  |
-| 0x0 | `startAdrs` | `nGUI::FLOW*` |  |  |
-| 0x8 | `(anonymous)` | `nGUI::FLOW_FUNCTION::anonymous_type` |  |  |
-| 0x8 | `nextIndex` | `u32` |  |  |
-| 0x8 | `nextAdrs` | `nGUI::FLOW*` |  |  |
+| 0x0 | `(anonymous)` | `nGUI::FLOW_FUNCTION::anonymous_type` |  | A union: a flow index in the file, the flow pointer `setData` puts in its place. |
+| 0x0 | `startIndex` | `u32` |  | The index of the flow node the function starts at, 0xffffffff for none. |
+| 0x0 | `startAdrs` | `nGUI::FLOW*` |  | That flow node (`setData`). |
+| 0x8 | `(anonymous)` | `nGUI::FLOW_FUNCTION::anonymous_type` |  | A union: a flow index in the file, the flow pointer `setData` puts in its place. |
+| 0x8 | `nextIndex` | `u32` |  | The index of the flow node to go to after the function returns, 0xffffffff for none. |
+| 0x8 | `nextAdrs` | `nGUI::FLOW*` |  | That flow node (`setData`). |
 
 ## Where the code reads it
 

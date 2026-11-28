@@ -61,8 +61,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cTargetCursorOffset`](../../data-classes/gui-and-text/cTargetCursorOffset.md) |  | `cUIResource` | 3 |
-| `rTargetCursorOffset::MyDTI` |  | `MtDTI` | 0 |
+| [`cTargetCursorOffset`](../../data-classes/gui-and-text/cTargetCursorOffset.md) | Where the lock-on cursor sits on one enemy. *(inferred)* | `cUIResource` | 3 |
+| `rTargetCursorOffset::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
 
 ### Fields of `rTargetCursorOffset`
 

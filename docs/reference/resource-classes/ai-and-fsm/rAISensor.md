@@ -70,16 +70,16 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cAISensorNodeRes`](../../data-classes/ai-and-fsm/cAISensorNodeRes.md) |  | `cAIResource` | 8 |
-| `rAISensor::MyDTI` |  | `MtDTI` | 0 |
+| [`cAISensorNodeRes`](../../data-classes/ai-and-fsm/cAISensorNodeRes.md) | One sensor: a sphere and cone on a joint, and what it detects. *(inferred)* | `cAIResource` | 8 |
+| `rAISensor::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
 
 ### Fields of `rAISensor`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mMagic` | `u32` |  |  |
-| 0x74 | `mVersion` | `u32` |  |  |
-| 0x78 | `mNodes` | `MtTypedArray<cAISensorNodeRes>` | 32 |  |
+| 0x70 | `mMagic` | `u32` |  | The file's magic number. |
+| 0x74 | `mVersion` | `u32` |  | The file's version. |
+| 0x78 | `mNodes` | `MtTypedArray<cAISensorNodeRes>` | 32 | The sensors, one `cAISensorNodeRes` each. |
 
 ### Nested types
 

@@ -61,8 +61,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cQuestHistoryData`](../../data-classes/gui-and-text/cQuestHistoryData.md) |  | `cUIResource` | 3 |
-| `rQuestHistoryData::MyDTI` |  | `MtDTI` | 0 |
+| [`cQuestHistoryData`](../../data-classes/gui-and-text/cQuestHistoryData.md) | One quest of the story history: the quest, its picture and its place. *(inferred)* | `cUIResource` | 3 |
+| `rQuestHistoryData::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
 
 ### Fields of `rQuestHistoryData`
 

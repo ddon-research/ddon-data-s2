@@ -47,13 +47,13 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rFreeF32Tbl::MyDTI` |  | `MtDTI` | 0 |
+| `rFreeF32Tbl::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
 
 ### Fields of `rFreeF32Tbl`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mpHeader` | `rFreeF32Tbl::stHeader*` |  |  |
+| 0x70 | `mpHeader` | `rFreeF32Tbl::stHeader*` |  | The file as loaded: a header and its tagged values. *(inferred: the type)* |
 
 ### Nested types
 
@@ -69,9 +69,9 @@ A struct of 24 bytes (0x18); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `Version` | `u32` |  |  |
-| 0x4 | `TagNum` | `u32` |  |  |
-| 0x8 | `Tags` | `rFreeF32Tbl::stTag[1]` | 16 |  |
+| 0x0 | `Version` | `u32` |  | The format version. |
+| 0x4 | `TagNum` | `u32` |  | The number of tags in `Tags`. |
+| 0x8 | `Tags` | `rFreeF32Tbl::stTag[1]` | 16 | The tagged values; DWARF gives the array one element, and the file holds `TagNum`. *(inferred: the count field)* |
 
 #### `rFreeF32Tbl::stTag`
 
@@ -79,9 +79,9 @@ A struct of 16 bytes (0x10); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `Tag` | `u32` |  |  |
-| 0x4 | `Type` | `u32` |  |  |
-| 0x8 | `pVal` | `f32*` |  |  |
+| 0x0 | `Tag` | `u32` |  | The tag that names the value (a hash or id). *(inferred: the name)* |
+| 0x4 | `Type` | `u32` |  | The value's type. *(inferred: the name)* |
+| 0x8 | `pVal` | `f32*` |  | The float values of the tag. *(inferred: the name and type `f32*`)* |
 
 ### Readers
 

@@ -50,8 +50,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cPawnAIAction`](../../data-classes/ai-and-fsm/cPawnAIAction.md) |  | `cAIResource` | 30 |
-| `rPawnAIAction::MyDTI` |  | `MtDTI` | 0 |
+| [`cPawnAIAction`](../../data-classes/ai-and-fsm/cPawnAIAction.md) | One pawn action and the rules for picking it: range, stamina, HP of allies, jobs and interruptions. *(inferred)* | `cAIResource` | 30 |
+| `rPawnAIAction::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
 
 ### Fields of `rPawnAIAction`
 

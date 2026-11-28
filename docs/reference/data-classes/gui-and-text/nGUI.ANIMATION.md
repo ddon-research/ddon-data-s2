@@ -15,18 +15,18 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `id` | `u32` |  |  |
-| 0x4 | `objectNum` | `u32` |  |  |
-| 0x4 | `sequenceNum` | `u32` |  |  |
-| 0x8 | `drawableObjectNum` | `u32` |  |  |
-| 0x8 | `animateParamNum` | `u32` |  |  |
-| 0xc | `objectIndex` | `u32` |  |  |
-| 0x10 | `(anonymous)` | `nGUI::ANIMATION::anonymous_type` |  |  |
-| 0x10 | `nameOffset` | `u32` |  |  |
-| 0x10 | `pName` | `MT_CTSTR` |  |  |
-| 0x18 | `(anonymous)` | `nGUI::ANIMATION::anonymous_type` |  |  |
-| 0x18 | `sequenceIndex` | `u32` |  |  |
-| 0x18 | `pSequence` | `nGUI::SEQUENCE*` |  |  |
+| 0x0 | `id` | `u32` |  | The animation's id, by which an instance plays it (`rGUI::getAnimation`, `loadEnd`). |
+| 0x4 | `objectNum` | `u32` |  | A bit-field: the number of objects the animation uses, from `objectIndex` on. |
+| 0x4 | `sequenceNum` | `u32` |  | A bit-field: the number of sequences, from `sequenceIndex` on; each object has one `OBJ_SEQUENCE` per sequence (`setData`). |
+| 0x8 | `drawableObjectNum` | `u32` |  | A bit-field: the drawable objects among them, sizing the root's object set (`loadEnd`). |
+| 0x8 | `animateParamNum` | `u32` |  | A bit-field: the animated parameters, sizing the root's object set (`loadEnd`). |
+| 0xc | `objectIndex` | `u32` |  | The index of its first object in the `OBJECT` table. |
+| 0x10 | `(anonymous)` | `nGUI::ANIMATION::anonymous_type` |  | A union: an offset or index in the file, the pointer `setData` puts in its place. |
+| 0x10 | `nameOffset` | `u32` |  | The offset of the animation's name in the string pool. |
+| 0x10 | `pName` | `MT_CTSTR` |  | The animation's name. |
+| 0x18 | `(anonymous)` | `nGUI::ANIMATION::anonymous_type` |  | A union: an offset or index in the file, the pointer `setData` puts in its place. |
+| 0x18 | `sequenceIndex` | `u32` |  | The index of its first sequence in the `SEQUENCE` table. |
+| 0x18 | `pSequence` | `nGUI::SEQUENCE*` |  | Its first sequence, `&pSequence[sequenceIndex]` (`setData`). |
 
 ## Where the code reads it
 

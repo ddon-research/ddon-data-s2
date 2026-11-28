@@ -14,36 +14,36 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mPawnActID` | `u32` |  |  |
-| 0xc | `mGroup` | `cAIPawnActionGroupFlag` | 16 |  |
-| 0x1c | `mLifeFrame` | `f32` |  |  |
-| 0x20 | `mStandOffFrame` | `f32` |  |  |
-| 0x28 | `mpActInters` | `MtTypedArray<cPawnAIActInter>` | 32 |  |
-| 0x48 | `mPawnAIActComCtrlFlag` | `cPawnAIActComCtrlFlag` | 4 |  |
-| 0x4c | `mPawnAIActComCtrlOrderID` | `u32` |  |  |
-| 0x50 | `mPawnAIActCancelFlag` | `cPawnAIActCancelFlag` | 4 |  |
-| 0x54 | `mEnableJobFlag` | `u32` |  |  |
-| 0x58 | `mPawnAIActComEnableFlag` | `cPawnAIActComCheckFlag` | 4 |  |
-| 0x5c | `mPawnAIActComDisableFlag` | `cPawnAIActComCheckFlag` | 4 |  |
-| 0x60 | `mUseRate` | `s32` |  |  |
-| 0x64 | `mUseRangeMin` | `f32` |  |  |
-| 0x68 | `mUseRangeMax` | `f32` |  |  |
-| 0x6c | `mEnableJobCharge` | `u32` |  |  |
-| 0x70 | `mProperTargetType` | `u32` |  |  |
-| 0x74 | `mStaminaRateMin` | `f32` |  |  |
-| 0x78 | `mStaminaRateMax` | `f32` |  |  |
-| 0x7c | `mUseRateFromStaminaVeryLow` | `f32` |  |  |
-| 0x80 | `mUseRateFromStaminaLow` | `f32` |  |  |
-| 0x84 | `mUseRateFromStaminaMiddleLow` | `f32` |  |  |
-| 0x88 | `mUseRateFromStaminaMiddleHigh` | `f32` |  |  |
-| 0x8c | `mUseRateFromStaminaHigh` | `f32` |  |  |
-| 0x90 | `mUseRateFromStaminaVeryHigh` | `f32` |  |  |
-| 0x94 | `mSupportHpRateMin` | `f32` |  |  |
-| 0x98 | `mSupportHpRateMax` | `f32` |  |  |
-| 0x9c | `mSupportPawnActFlag` | `cAIPawnActSupportFlag` | 8 |  |
-| 0xa4 | `mAIPawnGroupThinkID` | `u32` |  |  |
-| 0xa8 | `mJustRangeActNo` | `s32` |  |  |
-| 0xac | `mJustRangeJob` | `s32` |  |  |
+| 0x8 | `mPawnActID` | `u32` |  | The pawn action's id. *(inferred: the name)* |
+| 0xc | `mGroup` | `cAIPawnActionGroupFlag` | 16 | The action groups the action belongs to (`cAIPawnActionGroupFlag`). *(inferred: the name)* |
+| 0x1c | `mLifeFrame` | `f32` |  | How many frames the action lasts at most. *(inferred: the name)* |
+| 0x20 | `mStandOffFrame` | `f32` |  | How many frames the pawn waits before it may use the action again. *(inferred: the name)* |
+| 0x28 | `mpActInters` | `MtTypedArray<cPawnAIActInter>` | 32 | The interruptions that can break into the action (`cPawnAIActInter`). *(inferred: the name)* |
+| 0x48 | `mPawnAIActComCtrlFlag` | `cPawnAIActComCtrlFlag` | 4 | Command control flags (`cPawnAIActComCtrlFlag`). *(inferred)* |
+| 0x4c | `mPawnAIActComCtrlOrderID` | `u32` |  | The order id the command control answers to. *(inferred: the name)* |
+| 0x50 | `mPawnAIActCancelFlag` | `cPawnAIActCancelFlag` | 4 | What cancels the action (`cPawnAIActCancelFlag`). *(inferred)* |
+| 0x54 | `mEnableJobFlag` | `u32` |  | The jobs that may use the action, one bit per job. *(inferred: the name)* |
+| 0x58 | `mPawnAIActComEnableFlag` | `cPawnAIActComCheckFlag` | 4 | Conditions that must hold for the action (`cPawnAIActComCheckFlag`). *(inferred)* |
+| 0x5c | `mPawnAIActComDisableFlag` | `cPawnAIActComCheckFlag` | 4 | Conditions that forbid it (`cPawnAIActComCheckFlag`). *(inferred)* |
+| 0x60 | `mUseRate` | `s32` |  | The weight with which the action is picked. *(inferred: the name)* |
+| 0x64 | `mUseRangeMin` | `f32` |  | The smallest target distance for the action. *(inferred: the name)* |
+| 0x68 | `mUseRangeMax` | `f32` |  | The largest target distance. *(inferred: the name)* |
+| 0x6c | `mEnableJobCharge` | `u32` |  | The jobs for which the action is a charged action. *(inferred: the name)* |
+| 0x70 | `mProperTargetType` | `u32` |  | The kind of target the action suits. *(inferred: the name)* |
+| 0x74 | `mStaminaRateMin` | `f32` |  | The smallest stamina ratio at which the action is used. *(inferred: the name)* |
+| 0x78 | `mStaminaRateMax` | `f32` |  | The largest stamina ratio. *(inferred: the name)* |
+| 0x7c | `mUseRateFromStaminaVeryLow` | `f32` |  | The weight at very low stamina. *(inferred: the name)* |
+| 0x80 | `mUseRateFromStaminaLow` | `f32` |  | The weight at low stamina. *(inferred: the name)* |
+| 0x84 | `mUseRateFromStaminaMiddleLow` | `f32` |  | The weight at middle-low stamina. *(inferred: the name)* |
+| 0x88 | `mUseRateFromStaminaMiddleHigh` | `f32` |  | The weight at middle-high stamina. *(inferred: the name)* |
+| 0x8c | `mUseRateFromStaminaHigh` | `f32` |  | The weight at high stamina. *(inferred: the name)* |
+| 0x90 | `mUseRateFromStaminaVeryHigh` | `f32` |  | The weight at very high stamina. *(inferred: the name)* |
+| 0x94 | `mSupportHpRateMin` | `f32` |  | For a support action, the smallest HP ratio of the ally at which it is used. *(inferred: the name)* |
+| 0x98 | `mSupportHpRateMax` | `f32` |  | The largest HP ratio. *(inferred: the name)* |
+| 0x9c | `mSupportPawnActFlag` | `cAIPawnActSupportFlag` | 8 | The support kinds the action gives (`cAIPawnActSupportFlag`). *(inferred)* |
+| 0xa4 | `mAIPawnGroupThinkID` | `u32` |  | The group-think id the action belongs to. *(inferred: the name)* |
+| 0xa8 | `mJustRangeActNo` | `s32` |  | The action used when the target is at just the right range. *(inferred: the name)* |
+| 0xac | `mJustRangeJob` | `s32` |  | The job that just-range action is for. *(inferred: the name)* |
 
 ## Where the code reads it
 

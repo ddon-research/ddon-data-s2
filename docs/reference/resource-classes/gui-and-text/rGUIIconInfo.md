@@ -49,15 +49,15 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rGUIIconInfo::MyDTI` |  | `MtDTI` | 0 |
+| `rGUIIconInfo::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
 
 ### Fields of `rGUIIconInfo`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mVersion` | `u32` |  |  |
-| 0x78 | `mpIconInfo` | `nGUI::ICON_INFO*` |  |  |
-| 0x80 | `mpNameBuffer` | `MT_CHAR*` |  |  |
+| 0x70 | `mVersion` | `u32` |  | The file's format version. |
+| 0x78 | `mpIconInfo` | `nGUI::ICON_INFO*` |  | The icons, each a name and the character code that draws it. *(inferred: the type `nGUI::ICON_INFO`)* |
+| 0x80 | `mpNameBuffer` | `MT_CHAR*` |  | The icon names, zero-terminated. *(inferred: the name)* |
 
 ### Nested types
 

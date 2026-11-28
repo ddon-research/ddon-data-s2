@@ -14,9 +14,9 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mMsgGroupSerial` | `u32` |  |  |
-| 0xc | `mPoint` | `u32` |  |  |
-| 0x10 | `mBonusType` | `u8` |  |  |
+| 0x8 | `mMsgGroupSerial` | `u32` |  | The area master's talk when the rank is reached, a `cMsgGroup::mGroupSerial` of the master NPC's `.mss` (the extractor's lookup through the area's NPC). *(inferred)* |
+| 0xc | `mPoint` | `u32` |  | The area points needed for the rank (100 for the first rank of `am_rank_01.amr`). *(inferred: the name)* |
+| 0x10 | `mBonusType` | `u8` |  | The bonus the rank gives (ddon-extractor's names: 1 `NEW_POWERFUL_ENEMY`, 3 `SUPPORT_GOODS`). *(inferred)* |
 
 ## Where the code reads it
 

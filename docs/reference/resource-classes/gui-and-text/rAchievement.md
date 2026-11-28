@@ -61,8 +61,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cAchievementData`](../../data-classes/gui-and-text/cAchievementData.md) |  | `cUIResource` | 5 |
-| `rAchievement::MyDTI` |  | `MtDTI` | 0 |
+| [`cAchievementData`](../../data-classes/gui-and-text/cAchievementData.md) | One achievement: its target count, text, category and trophy grade. | `cUIResource` | 5 |
+| `rAchievement::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
 
 ### Fields of `rAchievement`
 

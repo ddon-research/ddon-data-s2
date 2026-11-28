@@ -61,8 +61,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cAreaMasterSpotDetailData`](../../data-classes/gui-and-text/cAreaMasterSpotDetailData.md) |  | `cUIResource` | 3 |
-| `rAreaMasterSpotDetailData::MyDTI` |  | `MtDTI` | 0 |
+| [`cAreaMasterSpotDetailData`](../../data-classes/gui-and-text/cAreaMasterSpotDetailData.md) | What a spot holds: the items found and the enemies met there. *(inferred)* | `cUIResource` | 3 |
+| `rAreaMasterSpotDetailData::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
 
 ### Fields of `rAreaMasterSpotDetailData`
 

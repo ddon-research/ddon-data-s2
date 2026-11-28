@@ -14,7 +14,7 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mGmdResPath` | `cResPath<rGUIMessage>` | 8 |  |
+| 0x8 | `mGmdResPath` | `cResPath<rGUIMessage>` | 8 | A `.gmd` message package, by path (`cResPath<rGUIMessage>`); 117 of them in `same_letter_list.repgmdlist`. The file name and `sGUIExt::setSameWordMap` suggest packages whose words are swapped for look-alike spellings. *(inferred)* |
 
 ## Where the code reads it
 

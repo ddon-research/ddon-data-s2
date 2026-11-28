@@ -53,8 +53,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cReplaceWardGmdList`](../../data-classes/gui-and-text/cReplaceWardGmdList.md) |  | `MtObject` | 1 |
-| `rReplaceWardGmdList::MyDTI` |  | `MtDTI` | 0 |
+| [`cReplaceWardGmdList`](../../data-classes/gui-and-text/cReplaceWardGmdList.md) | One message package whose words are replaced. *(inferred)* | `MtObject` | 1 |
+| `rReplaceWardGmdList::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
 
 ### Fields of `rReplaceWardGmdList`
 

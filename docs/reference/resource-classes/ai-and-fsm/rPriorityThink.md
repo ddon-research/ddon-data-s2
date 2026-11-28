@@ -50,8 +50,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cPrioThkCode`](../../data-classes/ai-and-fsm/cPrioThkCode.md) |  | `cAIResource` | 6 |
-| `rPriorityThink::MyDTI` |  | `MtDTI` | 0 |
+| [`cPrioThkCode`](../../data-classes/ai-and-fsm/cPrioThkCode.md) | One entry of a pawn's priority thinking: a priority, the commands it runs and the orders that turn it off. *(inferred)* | `cAIResource` | 6 |
+| `rPriorityThink::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
 
 ### Fields of `rPriorityThink`
 

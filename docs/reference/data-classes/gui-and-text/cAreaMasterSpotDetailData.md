@@ -14,9 +14,9 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mSpotId` | `u32` |  |  |
-| 0x10 | `mItemArray` | `MtTypedArray<cSpotItemData>` | 32 |  |
-| 0x30 | `mEnemyArray` | `MtTypedArray<cSpotEnemyData>` | 32 |  |
+| 0x8 | `mSpotId` | `u32` |  | The spot, by `cAreaMasterSpotData::mSpotId` (460 is "Hidell Plains" in `spot_name.gmd`). *(inferred)* |
+| 0x10 | `mItemArray` | `MtTypedArray<cSpotItemData>` | 32 | The items found at the spot. |
+| 0x30 | `mEnemyArray` | `MtTypedArray<cSpotEnemyData>` | 32 | The enemies met at the spot. |
 
 ## Where the code reads it
 

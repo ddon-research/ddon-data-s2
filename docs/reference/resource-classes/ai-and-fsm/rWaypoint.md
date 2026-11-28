@@ -61,18 +61,18 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rWaypoint::MyDTI` |  | `MtDTI` | 0 |
-| `rWaypoint::cPoint` |  | `MtObject` | 2 |
-| `rWaypoint::cPoint::MyDTI` |  | `MtDTI` | 0 |
-| `rWaypoint::cRoute` |  | `MtObject` | 2 |
-| `rWaypoint::cRoute::MyDTI` |  | `MtDTI` | 0 |
+| `rWaypoint::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
+| `rWaypoint::cPoint` | A waypoint: a position and a radius. *(inferred)* | `MtObject` | 2 |
+| `rWaypoint::cPoint::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
+| `rWaypoint::cRoute` | Up to four links from a point to others, with weights. *(inferred)* | `MtObject` | 2 |
+| `rWaypoint::cRoute::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
 
 ### Fields of `rWaypoint`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mPointList` | `MtTypedArray<rWaypoint::cPoint>` | 32 |  |
-| 0x90 | `mRouteList` | `MtTypedArray<rWaypoint::cRoute>` | 32 |  |
+| 0x70 | `mPointList` | `MtTypedArray<rWaypoint::cPoint>` | 32 | The waypoints. *(inferred: the name)* |
+| 0x90 | `mRouteList` | `MtTypedArray<rWaypoint::cRoute>` | 32 | The routes, one per point *(inferred: the name and the extractor's `WaypointRoute`)*. |
 
 ### Nested types
 
@@ -88,8 +88,8 @@ A class of 48 bytes (0x30); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x10 | `mPos` | `MtVector3` | 16 |  |
-| 0x20 | `mRadius` | `f32` |  |  |
+| 0x10 | `mPos` | `MtVector3` | 16 | The point's position in the stage. *(inferred: the name)* |
+| 0x20 | `mRadius` | `f32` |  | The radius within which a unit counts as at the point. *(inferred: the name)* |
 
 #### `rWaypoint::cPoint::MyDTI`
 
@@ -103,8 +103,8 @@ A class of 40 bytes (0x28); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mPointIdx` | `s32[4]` |  |  |
-| 0x18 | `mWeight` | `f32[4]` |  |  |
+| 0x8 | `mPointIdx` | `s32[4]` |  | Up to four indices into `mPointList`: the points a unit may go to next, -1 for none. *(inferred: the name)* |
+| 0x18 | `mWeight` | `f32[4]` |  | The weight of each of those choices. *(inferred: the name)* |
 
 #### `rWaypoint::cRoute::MyDTI`
 

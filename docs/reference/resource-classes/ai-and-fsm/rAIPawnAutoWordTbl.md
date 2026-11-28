@@ -71,8 +71,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cAIPawnAutoWordNode`](../../data-classes/ai-and-fsm/cAIPawnAutoWordNode.md) |  | `cAIResource` | 5 |
-| `rAIPawnAutoWordTbl::MyDTI` |  | `MtDTI` | 0 |
+| [`cAIPawnAutoWordNode`](../../data-classes/ai-and-fsm/cAIPawnAutoWordNode.md) | A line a pawn says on its own in a situation, one message per personality. *(inferred)* | `cAIResource` | 5 |
+| `rAIPawnAutoWordTbl::MyDTI` | The run-time type record; no data. | `MtDTI` | 0 |
 
 ### Fields of `rAIPawnAutoWordTbl`
 

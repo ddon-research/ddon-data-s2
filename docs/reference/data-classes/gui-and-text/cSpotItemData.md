@@ -15,9 +15,9 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mItemId` | `u32` |  |  |
-| 0xc | `mIsFeature` | `bool` |  |  |
-| 0xd | `mIsCannotPawnTake` | `bool` |  |  |
+| 0x8 | `mItemId` | `u32` |  | The item, an id of the item list (7824 is "Clear Water" through the extractor's lookup). *(inferred)* |
+| 0xc | `mIsFeature` | `bool` |  | Whether the item is a feature of the spot, shown first. *(inferred: the name)* |
+| 0xd | `mIsCannotPawnTake` | `bool` |  | Whether pawns cannot gather it. *(inferred: the name)* |
 
 ## Where the code reads it
 

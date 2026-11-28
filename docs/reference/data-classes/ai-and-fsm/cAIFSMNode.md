@@ -15,25 +15,25 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mId` | `u32` |  |  |
-| 0xc | `mUniqueId` | `u32` |  |  |
-| 0x10 | `mOwnerId` | `u32` |  |  |
-| 0x14 | `mLinkNum` | `u32` |  |  |
-| 0x18 | `mpLinkList` | `cAIFSMLink* *` |  |  |
-| 0x20 | `mpSubCluster` | `cAIFSMCluster*` |  |  |
-| 0x28 | `mProcessNum` | `u32` |  |  |
-| 0x30 | `mpProcessList` | `cAIFSMNodeProcess* *` |  |  |
-| 0x38 | `mSetting` | `u32` |  |  |
-| 0x3c | `mUserAttribute` | `u32` |  |  |
-| 0x40 | `(anonymous)` | `cAIFSMNode::anonymous_type` |  |  |
-| 0x40 | `mUIPos` | `u32` |  |  |
-| 0x40 | `(anonymous)` | `anonymous_type` |  |  |
-| 0x40 | `mUIPosX` | `u32` |  |  |
-| 0x40 | `mUIPosY` | `u32` |  |  |
-| 0x44 | `mColorType` | `u8` |  |  |
-| 0x45 | `mPad` | `u8[3]` |  |  |
-| 0x48 | `mExistConditionTrainsitionFromAll` | `bool` |  |  |
-| 0x4c | `mConditionTrainsitionFromAllId` | `u32` |  |  |
+| 0x8 | `mId` | `u32` |  | The node's id inside its cluster, the value `mInitialStateId` and `cAIFSMLink::mDestinationNodeId` name. |
+| 0xc | `mUniqueId` | `u32` |  | The node's id across the whole file, which a sub-cluster's `mOwnerNodeUniqueId` names. *(inferred: the names)* |
+| 0x10 | `mOwnerId` | `u32` |  | The `mId` of the cluster that holds the node. *(inferred: the name)* |
+| 0x14 | `mLinkNum` | `u32` |  | The number of outgoing transitions in `mpLinkList`; 19,053 links over 21,115 nodes (over the 1,826 `.fsm` files). |
+| 0x18 | `mpLinkList` | `cAIFSMLink* *` |  | The node's outgoing transitions, each a `cAIFSMLink`. |
+| 0x20 | `mpSubCluster` | `cAIFSMCluster*` |  | A nested state machine the node runs while it is active, or none; 604 sub-clusters in the 1,826 files (over the 1,826 `.fsm` files). `cAIFSMNode::setup` sets it up after the node. |
+| 0x28 | `mProcessNum` | `u32` |  | The number of processes in `mpProcessList`; 30,186 over 21,115 nodes (over the 1,826 `.fsm` files). |
+| 0x30 | `mpProcessList` | `cAIFSMNodeProcess* *` |  | What the node does while it is the current state: `cAIFSMNodeProcess` entries, each naming a process container such as `SetMotion`, `SetNeck` or `CallMessage` (58 container names over the 1,826 `.fsm` files). |
+| 0x38 | `mSetting` | `u32` |  | The node's `cAIFSMNode::SETTING` flags: `DEFAULT_SETTING` (1, `SET_AFTER_TRANSITION_CHECK`) on 20,878 nodes, 9 (that plus `SET_TRANSITION_FROM_ALL_ONCE`) on 231, 0 on 4, 3 on 2 (over the 1,826 `.fsm` files). An `MtProperty` of the class. |
+| 0x3c | `mUserAttribute` | `u32` |  | A user attribute word; 0 on every node of the season-2 files (over the 1,826 `.fsm` files). *(inferred: the name)* |
+| 0x40 | `(anonymous)` | `cAIFSMNode::anonymous_type` |  | The union of `mUIPos` with its bit-fields `mUIPosX` and `mUIPosY`. |
+| 0x40 | `mUIPos` | `u32` |  | The node's position in the editor's graph view, as one word. *(inferred: the name)* |
+| 0x40 | `(anonymous)` | `anonymous_type` |  | The union of `mUIPos` with its bit-fields `mUIPosX` and `mUIPosY`. |
+| 0x40 | `mUIPosX` | `u32` |  | The node's x position in the editor's graph view. *(inferred: the name; the extractor reads two `u16`)* |
+| 0x40 | `mUIPosY` | `u32` |  | The node's y position in the editor's graph view. *(inferred: the name)* |
+| 0x44 | `mColorType` | `u8` |  | The node's colour in the editor's graph view, 0 to 7; 0 on 18,053 of 21,115 nodes (over the 1,826 `.fsm` files). *(inferred: the name)* |
+| 0x45 | `mPad` | `u8[3]` |  | Padding. |
+| 0x48 | `mExistConditionTrainsitionFromAll` | `bool` |  | Whether the node can be entered from any state when a condition holds (the spelling `Trainsition` is the game's); true on 260 nodes (over the 1,826 `.fsm` files). *(inferred: the name)* |
+| 0x4c | `mConditionTrainsitionFromAllId` | `u32` |  | The condition tree index for that from-any-state transition. *(inferred: the name)* |
 
 ## Enums
 

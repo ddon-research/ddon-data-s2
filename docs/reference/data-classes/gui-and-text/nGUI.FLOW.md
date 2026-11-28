@@ -15,22 +15,22 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `id` | `u32` |  |  |
-| 0x4 | `type` | `u32` |  |  |
-| 0x8 | `attr` | `u32` |  |  |
-| 0x10 | `(anonymous)` | `nGUI::FLOW::anonymous_type` |  |  |
-| 0x10 | `nameOffset` | `u32` |  |  |
-| 0x10 | `pName` | `MT_CTSTR` |  |  |
-| 0x18 | `(anonymous)` | `nGUI::FLOW::anonymous_type` |  |  |
-| 0x18 | `nextIndex` | `u32` |  |  |
-| 0x18 | `nextAdrs` | `nGUI::FLOW*` |  |  |
-| 0x18 | `processIndex` | `u32` |  |  |
-| 0x18 | `inputIndex` | `u32` |  |  |
-| 0x18 | `inputAdrs` | `nGUI::FLOW_INPUT*` |  |  |
-| 0x18 | `switchIndex` | `u32` |  |  |
-| 0x18 | `switchAdrs` | `nGUI::FLOW_SWITCH*` |  |  |
-| 0x18 | `functionIndex` | `u32` |  |  |
-| 0x18 | `functionAdrs` | `nGUI::FLOW_FUNCTION*` |  |  |
+| 0x0 | `id` | `u32` |  | The flow node's id. |
+| 0x4 | `type` | `u32` |  | The node's kind, an `nGUI::FLOW_TYPE`: start, process, input, switch, function or end; it picks which union member `setData` resolves. |
+| 0x8 | `attr` | `u32` |  | The node's attributes. *(inferred: the name)* |
+| 0x10 | `(anonymous)` | `nGUI::FLOW::anonymous_type` |  | A union: an offset or index in the file, the pointer `setData` puts in its place. |
+| 0x10 | `nameOffset` | `u32` |  | The offset of the node's name in the string pool. |
+| 0x10 | `pName` | `MT_CTSTR` |  | The node's name. |
+| 0x18 | `(anonymous)` | `nGUI::FLOW::anonymous_type` |  | A union: an offset or index in the file, the pointer `setData` puts in its place. |
+| 0x18 | `nextIndex` | `u32` |  | For a start node, the index of the next flow node, 0xffffffff for none. |
+| 0x18 | `nextAdrs` | `nGUI::FLOW*` |  | The next flow node (`FLOW_TYPE_START`). |
+| 0x18 | `processIndex` | `u32` |  | For a process node, the index of its `FLOW_PROCESS`. *(inferred: the name)* |
+| 0x18 | `inputIndex` | `u32` |  | For an input node, the index of its `FLOW_INPUT`, 0xffffffff for none. |
+| 0x18 | `inputAdrs` | `nGUI::FLOW_INPUT*` |  | Its `FLOW_INPUT` (`FLOW_TYPE_INPUT`). |
+| 0x18 | `switchIndex` | `u32` |  | For a switch node, the index of its `FLOW_SWITCH`, 0xffffffff for none. |
+| 0x18 | `switchAdrs` | `nGUI::FLOW_SWITCH*` |  | Its `FLOW_SWITCH` (`FLOW_TYPE_SWITCH`). |
+| 0x18 | `functionIndex` | `u32` |  | For a function node, the index of its `FLOW_FUNCTION`, 0xffffffff for none. |
+| 0x18 | `functionAdrs` | `nGUI::FLOW_FUNCTION*` |  | Its `FLOW_FUNCTION` (`FLOW_TYPE_FUNCTION`). |
 
 ## Where the code reads it
 

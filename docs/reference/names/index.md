@@ -1,13 +1,13 @@
 # Names
 
-The game names its [stages](../glossary.md#stage), items, enemies, NPCs, [quests](../glossary.md#quest) and jobs in message files, never in the tables that hold them: a table row carries a number, and the number leads to a message. This page says how each kind of id finds its name, which files and fields carry the join, and how many ids each join resolves. The tables are one page per id space:
+The game names its [stages](../glossary.md#stage), items, enemies, NPCs, [quests](../glossary.md#quest) and jobs in message files, never in the tables that hold them: a table row carries a number, and the number leads to a message. This page says how each kind of id finds its name, which files and fields carry the join, and how many ids each join resolves. The tables are one page per id space, the items one page per item category:
 
 | Id space | Page | Ids | With a name | With the Japanese |
 | --- | --- | --- | --- | --- |
 | Stage numbers | [Stage names](stages.md) | 371 | 371 | 371 |
 | Areas, lands, map spots | [Area, land and spot names](world-map.md) | 17, 3, 497 | all | all |
 | Jobs | [Job names](jobs.md) | 11 | 11 | 11 |
-| Items | [Item names](items.md) | 13,459 | 13,459 | 13,459 |
+| Items | [Item names](items/index.md) | 13,459 | 13,459 | 13,459 |
 | Enemy ids and enemy groups | [Enemy names](enemies.md) | 367 ids, 292 groups | all | 366, 291 |
 | NPCs | [NPC names](npcs.md) | 704 | 700 | 519 |
 | Quests | [Quest names](quests.md) | 1,355 | 1,355 | 406 |

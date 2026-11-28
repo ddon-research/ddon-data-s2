@@ -2,10 +2,11 @@
 // Diagrams live in docs/diagrams/<area>-<name>.mmd; a page embeds one as a mermaid fence whose only
 // line is --8<-- "diagrams/<name>.mmd" (pymdownx.snippets inserts it before the fence is parsed).
 // Adapted from the reconstructor repository's tools/documentation/validate-mermaid.mjs.
-import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { availableParallelism } from "node:os";
 import { join } from "node:path";
-import { spawnSync } from "node:child_process";
+import { pathToFileURL } from "node:url";
 import { dependencies, extractFences, markdownPaths, relativeName, repositoryDirectory } from "./markdown.mjs";
 
 // Every page embeds .mmd files only: no diagram text inside a page.
@@ -60,37 +61,68 @@ for (const file of diagramFiles) {
   inputs.push({ label, content });
 }
 
-const directory = mkdtempSync(join(tmpdir(), "ddon-data-s2-mermaid-"));
-const config = {};
-if (process.env.PUPPETEER_EXECUTABLE_PATH) config.executablePath = process.env.PUPPETEER_EXECUTABLE_PATH;
-const configPath = join(directory, "puppeteer.json");
-writeFileSync(configPath, JSON.stringify(config));
+// One headless browser renders every diagram, DOCS_MERMAID_JOBS pages at a time, through
+// mermaid-cli's own renderMermaid with mmdc's defaults (headless shell, white background, the
+// default theme). A process and a browser per diagram took about 2.5 s each, 13 minutes for 361;
+// one browser takes about 100 s, and more than 8 pages at a time gains nothing.
+// DOCS_MERMAID_CACHE (check.sh sets it, shared by every worktree) keeps one empty file per diagram
+// that rendered, named for the hash of its text and the mermaid and mermaid-cli versions: the
+// same text through the same versions renders the same, so only a new or changed diagram renders.
+const mermaidVersion = JSON.parse(readFileSync(join(dependencies, "mermaid/package.json"), "utf8")).version;
+const cliVersion = JSON.parse(readFileSync(join(dependencies, "@mermaid-js/mermaid-cli/package.json"), "utf8")).version;
+const passCache = process.env.DOCS_MERMAID_CACHE;
+const passKey = (content) => createHash("sha256").update(`${cliVersion}\0${mermaidVersion}\0${content}`).digest("hex");
+const passed = (content) => passCache && existsSync(join(passCache, passKey(content)));
+const recordPass = (content) => {
+  if (!passCache) return;
+  mkdirSync(passCache, { recursive: true });
+  const temporary = join(passCache, `${passKey(content)}.${process.pid}`);
+  writeFileSync(temporary, "");
+  renameSync(temporary, join(passCache, passKey(content)));
+};
+const jobs = Math.max(1, Number(process.env.DOCS_MERMAID_JOBS) || Math.min(8, availableParallelism()));
+const timeoutMs = 60_000;
 const kinds = new Map();
 let failures = 0;
-try {
-  inputs.forEach(({ label, content }, index) => {
-    const kind = content.trim().split(/\s+/)[0];
-    kinds.set(kind, (kinds.get(kind) || 0) + 1);
-    const input = join(directory, `${index}.mmd`);
-    writeFileSync(input, content);
-    const result = spawnSync(process.execPath, [
-      join(dependencies, "@mermaid-js/mermaid-cli/src/cli.js"),
-      "--input", input, "--output", input + ".svg", "--quiet",
-      "--puppeteerConfigFile", configPath,
-    ], { encoding: "utf8", timeout: 60_000, maxBuffer: 1_048_576 });
-    if (result.error || result.status !== 0) {
-      console.error(`${label}: ${(result.error?.message || result.stderr || result.stdout || "Mermaid failed").trim()}`);
-      failures += 1;
-    }
-  });
-} finally {
-  rmSync(directory, { recursive: true, force: true });
+for (const { content } of inputs) {
+  const kind = content.trim().split(/\s+/)[0];
+  kinds.set(kind, (kinds.get(kind) || 0) + 1);
+}
+const pending = inputs.filter(({ content }) => !passed(content));
+if (pending.length) {
+  const mermaidCli = await import(pathToFileURL(join(dependencies, "@mermaid-js/mermaid-cli/src/index.js")).href);
+  const { default: puppeteer } = await import(pathToFileURL(join(dependencies, "puppeteer/lib/puppeteer/puppeteer.js")).href);
+  const launch = { headless: "shell" };
+  if (process.env.PUPPETEER_EXECUTABLE_PATH) launch.executablePath = process.env.PUPPETEER_EXECUTABLE_PATH;
+  const browser = await puppeteer.launch(launch);
+  try {
+    let next = 0;
+    const worker = async () => {
+      while (next < pending.length) {
+        const { label, content } = pending[next++];
+        let timer;
+        const timeout = new Promise((_, reject) => {
+          timer = setTimeout(() => reject(new Error(`no result in ${timeoutMs / 1000} s`)), timeoutMs);
+        });
+        try {
+          await Promise.race([mermaidCli.renderMermaid(browser, content, "svg", { backgroundColor: "white", mermaidConfig: {} }), timeout]);
+          recordPass(content);
+        } catch (error) {
+          console.error(`${label}: ${String(error?.message || error || "Mermaid failed").trim()}`);
+          failures += 1;
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+    };
+    await Promise.all(Array.from({ length: Math.min(jobs, pending.length) }, worker));
+  } finally {
+    await browser.close();
+  }
 }
 if (!inputs.length) throw new Error("No Mermaid diagrams found under docs/");
 for (const problem of problems) console.error(problem);
-const mermaidVersion = JSON.parse(readFileSync(join(dependencies, "mermaid/package.json"), "utf8")).version;
-const cliVersion = JSON.parse(readFileSync(join(dependencies, "@mermaid-js/mermaid-cli/package.json"), "utf8")).version;
-console.log(`Rendered ${inputs.length} Mermaid diagrams (${diagramFiles.length} .mmd files) with mermaid-cli ${cliVersion} (mermaid ${mermaidVersion}); ${failures} failed, ${problems.length} problems.`);
+console.log(`Checked ${inputs.length} Mermaid diagrams (${diagramFiles.length} .mmd files) with mermaid-cli ${cliVersion} (mermaid ${mermaidVersion}): ${pending.length} rendered, ${inputs.length - pending.length} unchanged since they last rendered; ${failures} failed, ${problems.length} problems.`);
 console.log(`Diagram types: ${[...kinds].map(([k, n]) => `${k} ${n}`).join(", ")}`);
 // The site loads the Mermaid that zensical.toml pins; it must be the one mmdc checked with.
 const toml = readFileSync(join(repositoryDirectory, "zensical.toml"), "utf8");

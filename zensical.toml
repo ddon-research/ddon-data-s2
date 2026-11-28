@@ -679,6 +679,18 @@ nav = [
 # from the site, so a reader's browser fetches nothing from a third party.
 [project.plugins.privacy]
 cache_dir = "tools/docs/.cache/privacy"
+# Scripts the theme's bundle names for features no page uses: the video player (Plyr, Vimeo and
+# the ad SDKs Plyr's bundle names), the Python runner (Pyodide) and the code editor (Ace). They
+# stay external and are never fetched; a page that needs one takes its line out.
+assets_exclude = [
+  "cdn.plyr.io/*",
+  "player.vimeo.com/*",
+  "imasdk.googleapis.com/*",
+  "pagead2.googlesyndication.com/*",
+  "s0.2mdn.net/*",
+  "unpkg.com/pyodide@*",
+  "unpkg.com/ace-builds@*",
+]
 
 # The description meta tag of each page, from its first paragraph.
 [project.plugins.meta-descriptions]
@@ -692,6 +704,10 @@ cache_dir = "tools/docs/.cache/privacy"
 [project.plugins.git-revision-date-localized]
 fallback_to_build_date = true
 strict = false
+# No rename following: a page's last commit is the same without it (no creation date is shown),
+# and --follow's rename detection across the client/ dump's commits held 400-600 MB and tens of
+# CPU seconds per git process, which made the build take 15 to 20 minutes.
+enable_git_follow = false
 
 [project.validation]
 invalid_links = true

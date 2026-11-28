@@ -1,0 +1,6 @@
+flowchart LR
+    scp[rStageCustomParts]:::application -->|file path| nav[rNavigationMesh]:::framework
+    scpx[rStageCustomPartsEx]:::application -->|file path| nav
+    stage[rStageInfo]:::application -->|inner, member, file path| nav
+    sja[rStageJoint]:::application -->|file path| nav
+    file[(.nav file)]:::data --> nav

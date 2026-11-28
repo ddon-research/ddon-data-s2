@@ -1,0 +1,5 @@
+flowchart LR
+    stage[rStageInfo]:::application -->|inner| sky[rSky]:::framework
+    wsi[rWeatherStageInfo]:::application -->|inner, load-call, member, file path| sky
+    sky -->|inner, load-call, member, file path| tex[rTexture]:::framework
+    file[(.sky file)]:::data --> sky

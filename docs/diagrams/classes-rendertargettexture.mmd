@@ -1,0 +1,9 @@
+flowchart LR
+    e2d[rEffect2D]:::framework -->|load-call, member| rtex[rRenderTargetTexture]:::framework
+    efl[rEffectList]:::framework -->|inner, load-call| rtex
+    epv[rEffectProvider]:::application -->|inner| rtex
+    gui[rGUI]:::framework -->|inner, load-call| rtex
+    mrl[rMaterial]:::framework -->|inner, file path| rtex
+    sched[rScheduler]:::framework -->|inner| rtex
+    stage[rStageInfo]:::application -->|inner| rtex
+    file[(.rtex file)]:::data --> rtex

@@ -1,0 +1,8 @@
+flowchart LR
+    sai[rSoundAreaInfo]:::application -->|inner| ssq[rSoundSequenceSe]:::application
+    ssq -->|inner, file path| sbk[rSoundBank]:::framework
+    ssq -->|inner, member, file path| srq[rSoundRequest]:::framework
+    ssq -->|inner| adpcm[rSoundSourceMSADPCM]:::external
+    stage[rStageInfo]:::application -->|inner| ssq
+    zone[rZone]:::framework -->|inner, file path| ssq
+    file[(.ssqr file)]:::data --> ssq

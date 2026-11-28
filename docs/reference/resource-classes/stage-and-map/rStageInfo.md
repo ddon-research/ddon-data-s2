@@ -45,6 +45,8 @@ The root description of one stage: its number, the resources it is built from (m
 
 ## References
 
+rStageInfo has 40 resource neighbours, too many for one diagram; the category graph on *About how the resources connect* shows the links between [the categories](../index.md#the-categories) instead.
+
 The stage's resources, as members of `rStageInfo` (the edge table's DWARF rows) and as paths in its files:
 
 | Direction | Class | Kind |

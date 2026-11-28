@@ -1,0 +1,7 @@
+flowchart LR
+    om[rOmParam]:::application -->|DTI in files| col[rCollision]:::framework
+    scp[rStageCustomParts]:::application -->|file path| col
+    scpx[rStageCustomPartsEx]:::application -->|file path| col
+    stage[rStageInfo]:::application -->|inner, member, file path| col
+    sja[rStageJoint]:::application -->|file path| col
+    file[(.sbc file)]:::data --> col

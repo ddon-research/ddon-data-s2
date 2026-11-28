@@ -1,0 +1,9 @@
+flowchart LR
+    sca[rStageCustom]:::application -->|inner, load-call, member, file path| scp[rStageCustomParts]:::application
+    scp -->|file path| col[rCollision]:::framework
+    scp -->|file path| epv[rEffectProvider]:::application
+    scp -->|file path| nav[rNavigationMesh]:::framework
+    scp -->|file path| sched[rScheduler]:::framework
+    scp -->|DTI in files| sai[rSoundAreaInfo]:::application
+    scp -->|DTI in files| zone[rZone]:::framework
+    file[(.scp file)]:::data --> scp

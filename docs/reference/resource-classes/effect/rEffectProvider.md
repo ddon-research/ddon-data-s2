@@ -45,6 +45,8 @@ The effects an enemy, object, stage or player model can show, and when: indexed 
 
 ## References
 
+rEffectProvider has 17 resource neighbours, too many for one diagram; the category graph on *About how the resources connect* shows the links between [the categories](../index.md#the-categories) instead.
+
 | Direction | Class | Kind |
 | --- | --- | --- |
 | loads | [rEffectList](rEffectList.md) | member `EffectElement::mpEffectList[8]` at 0x8; load-call in its load; 442 paths in 24 of 24 sampled files |

@@ -1,0 +1,9 @@
+flowchart LR
+    stage[rStageInfo]:::application -->|file path| sja[rStageJoint]:::application
+    sja -->|file path| col[rCollision]:::framework
+    sja -->|file path| epv[rEffectProvider]:::application
+    sja -->|file path| nav[rNavigationMesh]:::framework
+    sja -->|file path| tree[rPlantTree]:::application
+    sja -->|file path| sched[rScheduler]:::framework
+    sja -->|file path| sai[rSoundAreaInfo]:::application
+    file[(.sja file)]:::data --> sja

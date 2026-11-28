@@ -1,0 +1,11 @@
+flowchart LR
+    gui[rGUI]:::framework -->|load-call| res[cResource]:::framework
+    gui -->|inner, load-call, member, file path| font[rGUIFont]:::framework
+    gui -->|load-call| gmd[rGUIMessage]:::framework
+    gui -->|inner, load-call| rtex[rRenderTargetTexture]:::framework
+    sched[rScheduler]:::framework -->|inner| gui
+    gui -->|inner| sbk[rSoundBank]:::framework
+    gui -->|inner| srq[rSoundRequest]:::framework
+    gui -->|inner| adpcm[rSoundSourceMSADPCM]:::external
+    gui -->|inner, load-call, member, file path| tex[rTexture]:::framework
+    file[(.gui file)]:::data --> gui

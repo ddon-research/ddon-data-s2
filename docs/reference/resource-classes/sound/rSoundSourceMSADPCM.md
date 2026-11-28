@@ -35,6 +35,12 @@ The file is a RIFF WAVE file. Its `fmt ` chunk is 50 bytes (0x32): `wFormatTag` 
 
 ## References
 
+```mermaid
+--8<-- "diagrams/classes-soundsourcemsadpcm.mmd"
+```
+
+Grey: this class, which has no DWARF; blue: framework classes (`XFramework` headers); green: game classes (`DD_ONLINE` headers); amber: the file. An arrow points from a holder to what it holds or reads, labelled with its edge kinds (member, inner, load-call, file path, DTI in files). The archive and index classes are left out.
+
 | Direction | Class | Kind |
 | --- | --- | --- |
 | named by | [rSoundBank](rSoundBank.md) | 444 paths and 130 DTI ids in 24 of 24 sampled files; inner resource |

@@ -1,0 +1,10 @@
+flowchart LR
+    esp[rEditStageParam]:::application -->|file path| wsi[rWeatherStageInfo]:::application
+    wsi -->|inner, file path| mrl[rMaterial]:::framework
+    wsi -->|inner, load-call, member, file path| mod[rModel]:::framework
+    wsi -->|inner, load-call, member, file path| sched[rScheduler]:::framework
+    wsi -->|inner, load-call, member, file path| sky[rSky]:::framework
+    stage[rStageInfo]:::application -->|inner, member, file path| wsi
+    wsi -->|inner, load-call, member, file path| star[rStarCatalog]:::framework
+    wsi -->|inner, load-call, member, file path| tex[rTexture]:::framework
+    file[(.wsi file)]:::data --> wsi

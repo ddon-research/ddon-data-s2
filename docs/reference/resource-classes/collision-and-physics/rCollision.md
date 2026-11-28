@@ -42,6 +42,12 @@ The game cannot write these files; the derived save is written by hand.
 
 ## References
 
+```mermaid
+--8<-- "diagrams/classes-collision.mmd"
+```
+
+Blue: framework classes (`XFramework` headers); green: game classes (`DD_ONLINE` headers); amber: the file. An arrow points from a holder to what it holds or reads, labelled with its edge kinds (member, inner, load-call, file path, DTI in files). The archive and index classes are left out.
+
 | Direction | Class | Kind |
 | --- | --- | --- |
 | loaded by | [rStageInfo](../stage-and-map/rStageInfo.md) | members `rStageInfo::mprScrSbc[3]` @0x88 and `mprEffSbc`; 23 paths in 10 of 24 sampled files; 262 on the harness |

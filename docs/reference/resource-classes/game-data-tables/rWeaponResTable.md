@@ -47,6 +47,12 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cWeaponResTable>::load` (0x1a
 
 ## References
 
+```mermaid
+--8<-- "diagrams/classes-weaponrestable.mmd"
+```
+
+Blue: framework classes (`XFramework` headers); green: game classes (`DD_ONLINE` headers); amber: the file. An arrow points from a holder to what it holds or reads, labelled with its edge kinds (member, inner, load-call, file path, DTI in files). The archive and index classes are left out.
+
 The resource paths are DTI ids inside both files:
 
 | Direction | Class | Kind |

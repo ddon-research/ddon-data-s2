@@ -50,6 +50,8 @@ A sample of 4,000 of the PC `.tex` files: magic `TEX\0` and version 0x209d in al
 
 ## References
 
+rTexture has 13 resource neighbours, too many for one diagram; the category graph on *About how the resources connect* shows the links between [the categories](../index.md#the-categories) instead.
+
 | Direction | Class | Kind |
 | --- | --- | --- |
 | loaded by | [rMaterial](rMaterial.md) | member `rMaterial::TEXTURE_INFO::ptex` @0x8, created in `rMaterial::load` (`shared/rMaterial.cpp:145`); 170 paths and 170 DTI ids in 24 of 24 sampled files; 94,931 on the harness |

@@ -41,6 +41,12 @@ A stage's sky: the sky resources, the model scheduler, the star model, texture a
 
 ## References
 
+```mermaid
+--8<-- "diagrams/classes-weatherstageinfo.mmd"
+```
+
+Blue: framework classes (`XFramework` headers); green: game classes (`DD_ONLINE` headers); amber: the file. An arrow points from a holder to what it holds or reads, labelled with its edge kinds (member, inner, load-call, file path, DTI in files). The archive and index classes are left out.
+
 | Direction | Class | Kind |
 | --- | --- | --- |
 | loads | [rSky](rSky.md) | members `mpSkyRes` @0x70 and `mpRefSkyRes`, created in `load` (`shared/rWeatherInfo.cpp:1211`); 6 paths in 3 of 24 sampled files |

@@ -41,6 +41,12 @@ Which set of parts a customizable stage uses, and the areas it has: a reference 
 
 ## References
 
+```mermaid
+--8<-- "diagrams/classes-stagecustom.mmd"
+```
+
+Green: game classes (`DD_ONLINE` headers); amber: the file. An arrow points from a holder to what it holds or reads, labelled with its edge kinds (member, inner, load-call, file path, DTI in files). The archive and index classes are left out.
+
 | Direction | Class | Kind |
 | --- | --- | --- |
 | loads | [rStageCustomPartsEx](rStageCustomPartsEx.md) | 23 paths in 23 of 24 sampled files; inner resource (154 on the harness) |

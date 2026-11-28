@@ -1,0 +1,6 @@
+flowchart LR
+    sched[rScheduler]:::framework -->|inner| pkg[rSoundStreamSourcePackage]:::framework
+    sai[rSoundAreaInfo]:::application -->|inner| pkg
+    stq[rSoundStreamRequest]:::framework -->|inner, load-call, member| pkg
+    stage[rStageInfo]:::application -->|inner| pkg
+    zone[rZone]:::framework -->|inner| pkg

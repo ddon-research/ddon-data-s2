@@ -1,0 +1,9 @@
+flowchart LR
+    sca[rStageCustom]:::application -->|inner, file path| scpx[rStageCustomPartsEx]:::application
+    scpx -->|file path| col[rCollision]:::framework
+    scpx -->|file path| epv[rEffectProvider]:::application
+    scpx -->|file path| nav[rNavigationMesh]:::framework
+    scpx -->|file path| sched[rScheduler]:::framework
+    scpx -->|DTI in files| sai[rSoundAreaInfo]:::application
+    scpx -->|DTI in files| zone[rZone]:::framework
+    file[(.scpx file)]:::data --> scpx

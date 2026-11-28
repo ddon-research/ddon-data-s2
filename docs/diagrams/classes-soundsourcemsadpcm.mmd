@@ -1,0 +1,9 @@
+flowchart LR
+    gui[rGUI]:::framework -->|inner| adpcm[rSoundSourceMSADPCM]:::external
+    sai[rSoundAreaInfo]:::application -->|inner| adpcm
+    sbk[rSoundBank]:::framework -->|inner, file path| adpcm
+    srq[rSoundRequest]:::framework -->|inner| adpcm
+    ssq[rSoundSequenceSe]:::application -->|inner| adpcm
+    stage[rStageInfo]:::application -->|inner| adpcm
+    zone[rZone]:::framework -->|inner| adpcm
+    file[(.xsew file)]:::data --> adpcm

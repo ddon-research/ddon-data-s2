@@ -40,6 +40,12 @@ A strip (ribbon) effect's geometry: parts, joints, vertices and indices in one p
 
 ## References
 
+```mermaid
+--8<-- "diagrams/classes-effectstrip.mmd"
+```
+
+Blue: framework classes (`XFramework` headers); green: game classes (`DD_ONLINE` headers); amber: the file. An arrow points from a holder to what it holds or reads, labelled with its edge kinds (member, inner, load-call, file path, DTI in files). The archive and index classes are left out.
+
 | Direction | Class | Kind |
 | --- | --- | --- |
 | held by | [rEffectList](rEffectList.md) | member `ResourceInfo::mpRangeStrip` at 0x30; created in `createGeneratorResources` (0x11f2e90); 97 inner loads |

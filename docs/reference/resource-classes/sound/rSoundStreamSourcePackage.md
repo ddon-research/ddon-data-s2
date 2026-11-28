@@ -34,6 +34,12 @@ A package holding the stream sources of one stream request, opened under the req
 
 ## References
 
+```mermaid
+--8<-- "diagrams/classes-soundstreamsourcepackage.mmd"
+```
+
+Blue: framework classes (`XFramework` headers); green: game classes (`DD_ONLINE` headers). No file node: the class has no extension recorded. An arrow points from a holder to what it holds or reads, labelled with its edge kinds (member, inner, load-call, file path, DTI in files). The archive and index classes are left out.
+
 | Direction | Class | Kind |
 | --- | --- | --- |
 | base | [rSoundSource](rSoundSource.md) | its base class |

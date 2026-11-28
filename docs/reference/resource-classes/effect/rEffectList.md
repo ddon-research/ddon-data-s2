@@ -41,6 +41,8 @@ One visual effect: a parameter block of units with their generators, movers and 
 
 ## References
 
+rEffectList has 12 resource neighbours, too many for one diagram; the category graph on *About how the resources connect* shows the links between [the categories](../index.md#the-categories) instead.
+
 | Direction | Class | Kind |
 | --- | --- | --- |
 | loads | [rEffectAnim](rEffectAnim.md) | member `ResourceInfo::mpAnim` at 0x20; 161 paths in 23 of 24 sampled files |

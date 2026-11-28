@@ -1,0 +1,6 @@
+flowchart LR
+    fsm[rAIFSM]:::framework -->|member, DTI in files| cond[rAIConditionTree]:::framework
+    evp[rEventParam]:::application -->|file path| fsm
+    lay[rLayout]:::application -->|member| fsm
+    qst[rQuestList]:::application -->|file path| fsm
+    file[(.fsm file)]:::data --> fsm

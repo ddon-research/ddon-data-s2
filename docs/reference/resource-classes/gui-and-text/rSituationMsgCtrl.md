@@ -46,6 +46,8 @@ When an NPC's or pawn's message groups apply: per group serial, the quest that s
 
 ## Data model
 
+When an NPC's talks are said: each entry names a talk of the NPC's `.mss` and the quests that open and close it, so an NPC says different things as the story moves on. 577 files, one per NPC talk set. *(inferred: the names)*
+
 <!-- data-model:generated begin -->
 The classes `rSituationMsgCtrl` holds its data in, from the DWARF layout records: 3 types with 5 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 

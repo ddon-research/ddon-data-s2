@@ -48,6 +48,8 @@ ddon-extractor's JSON agrees on all 316 values compared.
 
 ## Data model
 
+The key configuration screen's rows: each assignable action, its description and the heading it is listed under, in display order.
+
 <!-- data-model:generated begin -->
 The classes `rKeyConfigTextTable` holds its data in, from the DWARF layout records: 3 types with 6 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 

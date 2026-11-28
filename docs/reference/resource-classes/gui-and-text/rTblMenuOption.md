@@ -34,6 +34,8 @@ The layout of an options menu: categories, tabs, captions and the settings under
 
 ## Data model
 
+The options menu's layout, five levels deep: categories hold tabs, tabs hold captions, captions hold settings, and a pull-down setting holds its choices; each level has its sort order. *(inferred: the names)*
+
 <!-- data-model:generated begin -->
 The classes `rTblMenuOption` holds its data in, from the DWARF layout records: 11 types with 15 fields, 11 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 

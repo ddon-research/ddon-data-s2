@@ -37,6 +37,8 @@ An [rTbl2](../../formats/rtbl2.md) table with its own `loadCore` (0x6caec0): aft
 
 ## Data model
 
+The actions a pawn may choose in battle and the rules for choosing: each `cPawnAIAction` says how far the target may be, at what stamina the action is worth using (six weights from very low to very high stamina), for which jobs, which ally HP calls for a support action and what can interrupt it. *(inferred: the names; the readers are listed below)*
+
 <!-- data-model:generated begin -->
 The classes `rPawnAIAction` holds its data in, from the DWARF layout records: 11 types with 40 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 

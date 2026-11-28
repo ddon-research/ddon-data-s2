@@ -48,6 +48,8 @@ The second form of [rWaypoint](rWaypoint.md): the same points, with routes that 
 
 ## Data model
 
+The second waypoint format: the same points as [rWaypoint](rWaypoint.md), with routes of up to eight next points. *(inferred: the names)*
+
 <!-- data-model:generated begin -->
 The classes `rWaypoint2` holds its data in, from the DWARF layout records: 4 types with 4 fields, 4 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 

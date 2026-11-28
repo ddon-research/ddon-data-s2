@@ -48,6 +48,8 @@ A default [rTbl2](../../formats/rtbl2.md) table. `loadData` (0x645cd0) reads eac
 
 ## Data model
 
+What each spot holds: the items found there and the enemies met, by item and enemy group id. In area 1, spot 460 "Hidell Plains" lists Clear Water and Thin Wood, Goblins and Goblin Fighters.
+
 <!-- data-model:generated begin -->
 The classes `rAreaMasterSpotDetailData` holds its data in, from the DWARF layout records: 5 types with 10 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 

@@ -48,6 +48,10 @@ A message package: the game's text for one screen, quest, talk or list, as named
 
 ## Data model
 
+A `.gmd` package holds the game's text, and almost every other table that shows text holds only a *message index* into one. The index is the position of a message in the package: `rGUIMessage::getMessage(index)` returns `mpMessage[index]`. Each message also has a key, and `getIndexFromName(name)` finds a message by key through the hash table, so code can ask for `STAGE_NAME_1` instead of index 0.
+
+To read an id from a table, find the package that table pairs with, then the message. The package is fixed by the system that reads the table, not stored in the record: ability names are in `ui/gui_cmn/ui/00_message/skill/ability_name.gmd`, stage names in `ui/gui_cmn/ui/00_message/common/stage_list.gmd`, a quest's texts in its own `quest/q<id>/ui/00_message/quest_info/q<id>_00.gmd`, and an NPC talk file (`.mss`) beside the `.gmd` of the same name. For example, the first record of `ability_data.abd` has `mId` 27 and `mMsgNameIndex` 0; message 0 of `ability_name.gmd` has the key `ABILITY_NAME_27` and the text "Precision", and message 0 of `ability_info.gmd`, `ABILITY_INFO_27`, describes it. The keys often carry the record's own id, which confirms the pairing. Message 0 of `stage_list.gmd` is `STAGE_NAME_1`, "Lestania". ddon-extractor resolves ids in the same way: its lookup table lists the packages, and the pages of the tables in this category name the package each field uses. *(The package paths are ddon-extractor's; the game's code names them where it opens them.)* [GUI layouts and game text](../../../explanation/resources/gui-layouts.md#text-a-package-and-an-index) lists the pairings of this category's tables.
+
 <!-- data-model:generated begin -->
 The classes `rGUIMessage` holds its data in, from the DWARF layout records: 3 types with 13 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 

@@ -48,6 +48,8 @@ ddon-extractor's JSON agrees on all 48 values compared.
 
 ## Data model
 
+The dogma orb board, one file per board and page (40 files, for players and pawns): each element costs orbs and gives a reward, a stat raise or an ability. *(inferred: the names and the file names)*
+
 <!-- data-model:generated begin -->
 The classes `rGUIDogmaOrb` holds its data in, from the DWARF layout records: 2 types with 6 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 

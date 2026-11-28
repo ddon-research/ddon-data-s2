@@ -64,6 +64,8 @@ The first 8 of 12 members. † ddon-extractor's value: the dump does not print t
 
 ## Data model
 
+What pawns know about enemies: per enemy status, the action groups that work well, the ones that do not work at all, the parts worth aiming at and the enemy's core (weak point). This is how a pawn "learns" to fight a monster; the file also sets the distance pawns keep. *(inferred: the names)*
+
 <!-- data-model:generated begin -->
 The classes `rAIPawnEmParam` holds its data in, from the DWARF layout records: 6 types with 15 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 

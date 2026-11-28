@@ -48,6 +48,8 @@ ddon-extractor's JSON agrees on all 5 values compared.
 
 ## Data model
 
+A short table of counts used by the achievement summary, one number per row (`AchievementTotalInfo.ach` holds five). *(inferred: the names and the file name)*
+
 <!-- data-model:generated begin -->
 The classes `rAchievementHeader` holds its data in, from the DWARF layout records: 3 types with 1 field, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 

@@ -45,6 +45,8 @@ The texts a quest shows: a short list of entries, each a text type and the index
 
 ## Data model
 
+A quest's texts: each entry is a kind (the name, the order, and the other `QUEST_TEXT_TYPE` kinds) and a message index into the quest's own `.gmd`. For quest 1 the first two are the name "Resolutions and Omens" and the order "Gritten Fort is being raided by the Orc army …".
+
 <!-- data-model:generated begin -->
 The classes `rQuestTextData` holds its data in, from the DWARF layout records: 3 types with 2 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 

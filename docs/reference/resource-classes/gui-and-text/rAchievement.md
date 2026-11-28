@@ -48,6 +48,8 @@ ddon-extractor's JSON agrees on all 6,590 values compared.
 
 ## Data model
 
+The achievements: each has an id, the count to reach, a category, a trophy grade and one message index that names it in `achievement_name.gmd` and describes it in `achievement_info.gmd`. The first of the 1,318 records is "The Slumbering God", "Clear quest "The Slumbering God"", in the category "Adventure". See [Achievements](../../../explanation/features/achievements.md).
+
 <!-- data-model:generated begin -->
 The classes `rAchievement` holds its data in, from the DWARF layout records: 3 types with 5 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 

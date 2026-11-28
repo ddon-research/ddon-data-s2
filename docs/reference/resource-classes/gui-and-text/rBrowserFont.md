@@ -34,6 +34,8 @@ A font for the launcher's built-in browser: a fixed header and one block of font
 
 ## Data model
 
+A font for the in-game web browser, held as raw bytes and a size. The names show only this much; the bytes are handed on whole. *(inferred)*
+
 <!-- data-model:generated begin -->
 The classes `rBrowserFont` holds its data in, from the DWARF layout records: 1 type with 0 fields, 1 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 

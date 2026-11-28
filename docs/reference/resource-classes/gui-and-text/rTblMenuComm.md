@@ -34,6 +34,8 @@ The entries of a communication menu (emotes, pawn commands, simple chat texts): 
 
 ## Data model
 
+The communication menu's entries (emotes and set phrases), in categories, each with a voice. *(inferred: the names)*
+
 <!-- data-model:generated begin -->
 The classes `rTblMenuComm` holds its data in, from the DWARF layout records: 5 types with 5 fields, 5 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 

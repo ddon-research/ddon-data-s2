@@ -46,6 +46,20 @@ A default [rTbl2](../../formats/rtbl2.md) table: version, record count (14 in 8 
 
 † ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 42 values compared.
 
+## Data model
+
+Each file lists one job's custom skills (the job number is in the file name, `costom_skill_data_01.csd` for job 1, the Fighter in `job_name.gmd`). Each record names its skill by a message index into `ui/gui_cmn/ui/00_message/skill/custom_skill_name_<job>.gmd`, and its levels in `mLvArray`, each with its own description. For job 1, message 0 is "Blink Strike". DWARF has no layout record of `rAcquirement::rCustomSkillData`, so this section is written by hand from the member reads of `loadData`.
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `mId` | `u16` | The skill's number in its job. *(inferred: the name)* |
+| `mMsgNameIndex` | `u16` | The skill's name, a message index into `custom_skill_name_<job>.gmd`. |
+| `mIconId` | `u16` | The icon shown. *(inferred: the name)* |
+| `mLvArray` | `cSkillLevelData` array | One entry per level of the skill (10 for the first records). |
+| `cSkillLevelData::mMsgExpIndex` | `u16` | The level's description, a message index. *(inferred: the name)* |
+| `cSkillLevelData::mNeedLv` | `u16` | The job level needed. *(inferred: the name)* |
+| `cSkillLevelData::mNeedJp` | `u32` | The job points the level costs. *(inferred: the name)* |
+
 ## References
 
 | Direction | Class | Kind |

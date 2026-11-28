@@ -48,6 +48,8 @@ A stage's waypoint graph: points with a radius, and routes that join up to four 
 
 ## Data model
 
+A network of waypoints that units walk along: each point is a position with a radius, and each point's route lists up to four next points with weights, so a walker picks its next point at random by weight. Quests use it through the FSM process `SetWaypoint(Quest)`. *(inferred: the names and the process name)*
+
 <!-- data-model:generated begin -->
 The classes `rWaypoint` holds its data in, from the DWARF layout records: 5 types with 4 fields, 5 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 

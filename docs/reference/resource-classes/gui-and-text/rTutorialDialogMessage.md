@@ -46,6 +46,8 @@ One tutorial guide's dialog: the message indexes of its title and category, and 
 
 ## Data model
 
+A tutorial dialog: its title and category, and its pages, each a picture and a text from the tutorial's `.gmd`. 174 files, one per tutorial; see [Tutorials](../../../explanation/features/tutorials.md).
+
 <!-- data-model:generated begin -->
 The classes `rTutorialDialogMessage` holds its data in, from the DWARF layout records: 3 types with 2 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 

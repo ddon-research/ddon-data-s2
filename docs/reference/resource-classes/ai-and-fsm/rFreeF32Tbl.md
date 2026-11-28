@@ -34,6 +34,8 @@ A free-form table of tagged float values, kept as one block in memory: pawn info
 
 ## Data model
 
+A table of named float values: each tag names a value and its type. The names show this much; what the tags stand for is not decoded here.
+
 <!-- data-model:generated begin -->
 The classes `rFreeF32Tbl` holds its data in, from the DWARF layout records: 3 types with 6 fields, 1 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 

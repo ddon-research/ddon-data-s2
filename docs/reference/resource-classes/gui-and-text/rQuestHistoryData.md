@@ -48,6 +48,8 @@ ddon-extractor's JSON agrees on all 162 values compared.
 
 ## Data model
 
+The story history: the main quests in order, each with its picture. The first is quest 1, "Resolutions and Omens".
+
 <!-- data-model:generated begin -->
 The classes `rQuestHistoryData` holds its data in, from the DWARF layout records: 3 types with 3 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 

@@ -40,6 +40,8 @@ The file holds no record.
 
 ## Data model
 
+The chat commands a player can type and their help texts. The one file of the season-2 client holds no records. *(inferred: the names)*
+
 <!-- data-model:generated begin -->
 The classes `rTbl2ChatMacro` holds its data in, from the DWARF layout records: 2 types with 3 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 

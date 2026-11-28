@@ -36,6 +36,8 @@ A bitmap font for the GUI: its metrics, the glyph table (character code, texture
 
 ## Data model
 
+A bitmap font: its characters, each a code with a place on one of the font's texture pages, and its metrics. Fonts with many characters (Japanese) also lay characters out on textures at run time, which the dynamic fields manage. *(inferred: the names)*
+
 <!-- data-model:generated begin -->
 The classes `rGUIFont` holds its data in, from the DWARF layout records: 3 types with 20 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 

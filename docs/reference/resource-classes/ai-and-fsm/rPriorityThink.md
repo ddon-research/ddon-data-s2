@@ -37,6 +37,8 @@ An [rTbl2](../../formats/rtbl2.md) table. After the version, `loadCore` (0x6d07a
 
 ## Data model
 
+A pawn's priority thinking: a list of entries, each with a priority and the commands it runs, and the orders that switch it off. The pawn takes the highest entry that applies. *(inferred: the names)*
+
 <!-- data-model:generated begin -->
 The classes `rPriorityThink` holds its data in, from the DWARF layout records: 6 types with 8 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 

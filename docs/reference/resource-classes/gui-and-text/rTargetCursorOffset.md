@@ -48,6 +48,8 @@ A default [rTbl2](../../formats/rtbl2.md) table: version, record count (379), th
 
 ## Data model
 
+Where the lock-on cursor appears on each enemy: a joint and an offset from it, for 379 enemies. The id is the enemy's number written in decimal digits that read as the hex model name: 10100 is `em010100`, a Goblin.
+
 <!-- data-model:generated begin -->
 The classes `rTargetCursorOffset` holds its data in, from the DWARF layout records: 3 types with 3 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 

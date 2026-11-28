@@ -48,6 +48,8 @@ ddon-extractor's JSON agrees on all 45 values compared.
 
 ## Data model
 
+An area master's ranks: for each rank, the area points needed, the bonus it unlocks (new strong enemies, support goods) and the talk the master gives. One file per area, 17 in all. *(inferred: the names and ddon-extractor's bonus names)*
+
 <!-- data-model:generated begin -->
 The classes `rAreaMasterRankData` holds its data in, from the DWARF layout records: 3 types with 3 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 

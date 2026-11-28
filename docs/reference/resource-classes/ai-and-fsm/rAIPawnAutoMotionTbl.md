@@ -51,6 +51,8 @@ The first 8 of 12 members.
 
 ## Data model
 
+Pawns gesture on their own: they greet, bow, cheer or sulk when a quest succeeds, a job levels up or the party waits in the lobby. Each entry of this table is one such gesture, the group it belongs to, whether it is for male or female pawns, and the window of frames in which it may start. The situation and gesture names come from ddon-extractor; DWARF gives the field names only. *(inferred)*
+
 <!-- data-model:generated begin -->
 The classes `rAIPawnAutoMotionTbl` holds its data in, from the DWARF layout records: 4 types with 9 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 

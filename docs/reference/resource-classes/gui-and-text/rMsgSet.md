@@ -48,6 +48,8 @@ A conversation script: groups of messages, each group naming its speaker (NPC) a
 
 ## Data model
 
+An NPC's lines, grouped into talks. A talk (`cMsgGroup`) names the NPC who speaks and holds its lines in order; a line (`cMsgData`) names its text by a message index into the `.gmd` beside the file, and adds how it is shown, a motion, a voice and a facial expression. Other tables start a talk by its serial number: [rSituationMsgCtrl](rSituationMsgCtrl.md) says in which part of the story a talk is said, and [rAreaMasterRankData](rAreaMasterRankData.md) which talk an area master gives at each rank.
+
 <!-- data-model:generated begin -->
 The classes `rMsgSet` holds its data in, from the DWARF layout records: 5 types with 15 fields, 5 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 

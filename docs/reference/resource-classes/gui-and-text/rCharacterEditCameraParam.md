@@ -48,6 +48,8 @@ A default [rTbl2](../../formats/rtbl2.md) table: version, record count (20), the
 
 ## Data model
 
+The character editor's cameras: each one's limits for turning and zooming and its near and far placements relative to a joint of the character. *(inferred: the names)*
+
 <!-- data-model:generated begin -->
 The classes `rCharacterEditCameraParam` holds its data in, from the DWARF layout records: 4 types with 15 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 

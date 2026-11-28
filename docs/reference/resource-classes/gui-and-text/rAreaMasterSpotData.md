@@ -51,6 +51,8 @@ The first 8 of 12 members. ddon-extractor's JSON agrees on all 252 values compar
 
 ## Data model
 
+The spots an area master's map shows: each spot's id and name, category, stage and position, picture, recommended level and description. One file per area. *(inferred: the names and ddon-extractor's lookups)*
+
 <!-- data-model:generated begin -->
 The classes `rAreaMasterSpotData` holds its data in, from the DWARF layout records: 3 types with 12 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 

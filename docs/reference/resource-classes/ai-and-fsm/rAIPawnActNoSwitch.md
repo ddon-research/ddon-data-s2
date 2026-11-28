@@ -56,6 +56,8 @@ The class has no `save`; the round trip uses the reconstruction's derived save.
 
 ## Data model
 
+A pawn reacts to what enemies do: this table maps an enemy action number to the pawn action it answers with, and flags of the switch's type. The names are the evidence; ddon-extractor reads the same three fields. *(inferred)*
+
 <!-- data-model:generated begin -->
 The classes `rAIPawnActNoSwitch` holds its data in, from the DWARF layout records: 3 types with 4 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 

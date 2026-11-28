@@ -36,6 +36,8 @@ An enemy's thinking tables: lists of think records, each a table type, flags, di
 
 ## Data model
 
+An enemy's think tables: up to 128 tables of rows, each row a set of ranges (distance, angle, height to the target), up to three condition functions and the action it picks when they hold. The names show this much; the values over the 381 files are not decoded here. *(inferred)*
+
 <!-- data-model:generated begin -->
 The classes `rkThinkData` holds its data in, from the DWARF layout records: 2 types with 28 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 

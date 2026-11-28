@@ -37,6 +37,8 @@ A GUI layout: one screen or widget, with its objects, animations and the resourc
 
 ## Data model
 
+An `rGUI` is one screen or screen part: its objects (texts, messages, textures, polygons), the animations that move them, the flow that reacts to input, and the textures, fonts, message packages and other screens it uses. The file is one block that `rGUI::load` reads whole; `rGUI::setData` then turns each table's offset into a pointer, finds each named property's setter, and loads the resources the tables name. The data nests: an *instance* plays *animations*; an animation is a run of *objects*, each with one *object sequence* per sequence of the animation; an object sequence holds the *parameters* that change over time as *keys*. The *flow* is a graph of start, process, input, switch and function nodes that runs the screen. [GUI layouts](../../../explanation/resources/gui-layouts.md) explains the parts with an example; [About the GUI](../../../explanation/architecture/gui.md) explains how the game opens screens.
+
 <!-- data-model:generated begin -->
 The classes `rGUI` holds its data in, from the DWARF layout records: 32 types with 393 fields, 5 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 

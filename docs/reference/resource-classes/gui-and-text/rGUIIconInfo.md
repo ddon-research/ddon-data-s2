@@ -36,6 +36,8 @@ The button icons text can embed: a list of icon names, each with the character c
 
 ## Data model
 
+The icons that can appear inside text: each icon's name and the character code that draws it, so a message can show a button or item icon as if it were a letter. *(inferred: the names)*
+
 <!-- data-model:generated begin -->
 The classes `rGUIIconInfo` holds its data in, from the DWARF layout records: 2 types with 2 fields, 1 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 

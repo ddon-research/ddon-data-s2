@@ -36,6 +36,8 @@ The one property, from `rLoadingParam::createProperty`, is `mArray`: the `cDataL
 
 ## Data model
 
+The loading screens, by area: for each area number, a list of tips and pictures to show while a stage loads. *(inferred: the names)*
+
 <!-- data-model:generated begin -->
 The classes `rLoadingParam` holds its data in, from the DWARF layout records: 5 types with 4 fields, 5 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 

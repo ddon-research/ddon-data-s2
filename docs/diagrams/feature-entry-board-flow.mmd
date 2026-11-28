@@ -1,0 +1,16 @@
+flowchart TD
+    open["cMenuContentsExecutor::initContentsExecutor(contentsType, openType, contentsScheduleId)<br/>NPC_OPEN, MENU_OPEN, NEWS_PAPER_OPEN, INVITATION_OPEN"]:::application --> kind{"the content"}:::application
+    kind -->|"CYCLE_CONTENTS_TYPE"| cyc["CONTENT_TYPE_CYCLE (3)<br/>sQuestManagerExt::setCycleContentEntryNpcId"]:::application
+    kind -->|"END_CONTENTS_TYPE"| end_["CONTENT_TYPE_END (4)"]:::application
+    cyc --> list["cMenuEntryBoardItemList(boardId)<br/>getEntryBoardItemList(BoardID, Offset, Num), slot 396"]:::application
+    end_ --> list
+    list --> lres["S2C_ENTRY_BOARD_ITEM_LIST_RES<br/>m_ullID, m_EntryItemList: CDataEntryItem"]:::external
+    lres --> choose{"create or join"}:::application
+    choose -->|create| create["cMenuCreateEntryBoardItem(boardId, solo)<br/>C2S_ENTRY_BOARD_ITEM_CREATE_REQ(in_BoardID, in_strPassword, in_Param), slot 394"]:::application
+    choose -->|join| join["cMenuJoinEntryBoardItem<br/>C2S_ENTRY_BOARD_ITEM_ENTRY_REQ(in_BoardID, in_EntryID, in_strPassword)"]:::application
+    create --> board["the recruitment stands: CDataEntryItem<br/>m_Param (levels, item rank, min/max entries, jobs), m_EntryMemberList, m_usTimeOut"]:::external
+    join --> board
+    board -->|"members come and go"| chg["S2C_ENTRY_BOARD_ITEM_CHANGE_MEMBER_NOTICE,<br/>S2C_ENTRY_BOARD_ITEM_LEAVE_NOTICE, ..._TIMEOUT_TIMER_NOTICE"]:::external
+    board -->|"full, or the leader starts (slot 401)"| ready["S2C_ENTRY_BOARD_ITEM_READY_NOTICE<br/>m_unMaxMember, m_usTimeOut"]:::external
+    ready --> rdy["cMenuReadyEntryBoardItem: readyEntryBoardItem(), slot 400<br/>polls mStatus[400]; on success mEntryBoardReady"]:::application
+    rdy --> party["S2C_ENTRY_BOARD_ITEM_PARTY_NOTICE: the party forms<br/>(the party's own packets follow)"]:::external

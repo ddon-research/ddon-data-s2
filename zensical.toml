@@ -68,6 +68,10 @@ nav = [
       { "Tutorials and guides" = "explanation/features/tutorials.md" },
       { "My Room" = "explanation/features/my-room.md" },
       { "Character creation" = "explanation/features/character-creation.md" },
+      { "Parties" = "explanation/features/parties.md" },
+      { "Entry board, quick party and raids" = "explanation/features/entry-board.md" },
+      { "Clans" = "explanation/features/clans.md" },
+      { "Friends, mail, chat and the Caplink" = "explanation/features/social.md" },
     ] },
   ] },
   { "Reference" = [
@@ -121,6 +125,22 @@ nav = [
     { "Character creation" = [
       { "Character creation files" = "reference/character-creation/files.md" },
       { "Character creation enums" = "reference/character-creation/enums.md" },
+    ] },
+    { "Parties" = [
+      { "Party packets" = "reference/parties/packets.md" },
+      { "Party enums" = "reference/parties/enums.md" },
+    ] },
+    { "Entry board" = [
+      { "Entry board packets" = "reference/entry-board/packets.md" },
+      { "Entry board enums" = "reference/entry-board/enums.md" },
+    ] },
+    { "Clans" = [
+      { "Clan packets" = "reference/clans/packets.md" },
+      { "Clan enums" = "reference/clans/enums.md" },
+    ] },
+    { "Social" = [
+      { "Social packets" = "reference/social/packets.md" },
+      { "Social enums" = "reference/social/enums.md" },
     ] },
     { "Archive (ARC, ARCC, ARCS)" = "reference/formats/archive.md" },
     { "XFS" = "reference/formats/xfs.md" },

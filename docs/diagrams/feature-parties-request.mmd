@@ -1,0 +1,16 @@
+flowchart TD
+    menu["a menu or the session manager<br/>(cMenuBreakupParty, cNetSessionManager, uGUIRimWarp ...)"]:::application --> wrap["cNetGameServer::createParty() and the other wrappers<br/>mStatus[slot] = NET_STAT_ERROR, mErrorCode[slot] = CLIENT_REQ_ERROR"]:::application
+    wrap --> conn{"mpConnection connected<br/>and logged in?"}:::application
+    conn -->|no| fail["returns false; the reserved error dialog stays"]:::application
+    conn -->|yes| send["cSeedGameSvConnection::Send_C2S_PARTY_CREATE_REQ()<br/>writes the header and the parameters, Send()"]:::application
+    send --> req["mStatus[slot] = NET_STAT_REQ, mComTimer[slot] = 0"]:::application
+    req --> srv["Server: decides, answers"]:::external
+    srv --> res["S2C_PARTY_CREATE_RES<br/>m_usError, m_nResult, m_unPartyId, m_ullContentNumber"]:::external
+    res --> reader["cSeedGameSvConnection::OnPacket_S2C_PARTY_CREATE_RES<br/>reads the fields; mErrorCode[slot] = error or result"]:::application
+    reader -->|"0"| ok["mStatus[slot] = NET_STAT_SUCCESS"]:::application
+    reader -->|"not 0"| ng["mStatus[slot] = NET_STAT_ERROR,<br/>sNetworkExt::requestNetworkErrorDialog"]:::application
+    ok --> handler["cNetGameServer::OnPacket_S2C_PARTY_CREATE_RES<br/>mJoinPartyId, mPartyContentNumber, mIsJoinParty = true,<br/>sGame::callbackEntryParty"]:::application
+    ng --> handler
+    handler --> poll["the menu reads getStatus(slot) on its next frame"]:::application
+    srv -.->|"to every member"| ntc["S2C_PARTY_JOIN_NTC: leader, host, m_PartyMember"]:::external
+    ntc --> list["cNetGameServer::setPartyMemberInfoList<br/>mPartyMemberInfoVec"]:::application

@@ -58,6 +58,8 @@ The 2 members the dump does not print (`mPos`, `mAngle`) are left out. ddon-extr
 
 ## Data model
 
+What stands in the player's room: each [`cFurnitureData`](../../data-classes/game-data-tables/cFurnitureData.md) places one object at a position and angle in the room stage `st0211`, 114 in all. The furniture system's other tables are in [My room data](../../../explanation/resources/my-room-data.md).
+
 <!-- data-model:generated begin -->
 The classes `rFurnitureData` holds its data in, from the DWARF layout records: 2 types with 3 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -71,8 +73,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cFurnitureData`](../../data-classes/game-data-tables/cFurnitureData.md) |  | `MtObject` | 3 |
-| `rFurnitureData::MyDTI` |  | `MtDTI` | 0 |
+| [`cFurnitureData`](../../data-classes/game-data-tables/cFurnitureData.md) | The pieces standing in the room stage `st0211`. | `MtObject` | 3 |
+| `rFurnitureData::MyDTI` | None: the class's run-time type record (MT framework). | `MtDTI` | 0 |
 
 ### Fields of `rFurnitureData`
 

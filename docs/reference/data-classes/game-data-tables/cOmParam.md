@@ -14,61 +14,61 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mOmID` | `s32` |  |  |
-| 0xc | `mUnitDTIID` | `u32` |  |  |
-| 0x10 | `mUseComponent` | `u32` |  |  |
-| 0x14 | `mOmSetType` | `u32` |  |  |
-| 0x18 | `mDetailBehavior` | `u32` |  |  |
-| 0x1c | `mReqSeFlag` | `u32` |  |  |
-| 0x20 | `mOmComment` | `MtString` | 8 |  |
-| 0x28 | `mColliOffFrame` | `u32` |  |  |
-| 0x2c | `mJointNum` | `s32` |  |  |
-| 0x30 | `mTargetJntNo` | `s32` |  |  |
-| 0x34 | `padding0` | `u32` |  |  |
-| 0x40 | `mTargetOfs` | `MtVector3` | 16 |  |
-| 0x50 | `mMapIcon` | `u32` |  |  |
-| 0x54 | `mKillLength` | `f32` |  |  |
-| 0x58 | `mVersion` | `u32` |  |  |
-| 0x5c | `mbUseNightColor` | `bool` |  |  |
-| 0x60 | `mNightColor` | `MtVector3` | 16 |  |
-| 0x70 | `mRigidTime` | `f32` |  |  |
-| 0x74 | `mRigidForce` | `f32` |  |  |
-| 0x78 | `mRigidOfsY` | `f32` |  |  |
-| 0x7c | `mRigidVelocity` | `f32` |  |  |
-| 0x80 | `mThrowVelocity` | `f32` |  |  |
-| 0x84 | `mThrowVectorY` | `f32` |  |  |
-| 0x88 | `mRigidWorldOfsY` | `f32` |  |  |
-| 0x8c | `mRigid1Frame` | `f32` |  |  |
-| 0x90 | `mBlinkType` | `u32` |  |  |
-| 0x94 | `mArcTagID` | `u32` |  |  |
-| 0x98 | `mOffSeLength` | `f32` |  |  |
-| 0x9c | `padding1` | `u32` |  |  |
-| 0xa0 | `mKeyOfs` | `MtVector3` | 16 |  |
-| 0xb0 | `mbAtk` | `bool` |  |  |
-| 0xb4 | `mShotGroup` | `u32` |  |  |
-| 0xb8 | `mWepType` | `s32` |  |  |
-| 0xbc | `mbNav` | `bool` |  |  |
-| 0xc0 | `mNavOBBPos` | `MtVector3` | 16 |  |
-| 0xd0 | `mNavOBBExtent` | `MtVector3` | 16 |  |
-| 0xe0 | `mrModel` | `cResPath<rModel>` | 8 |  |
-| 0xe8 | `mrObjCollision` | `cResPath<rObjCollision>` | 8 |  |
-| 0xf0 | `mrMotionList` | `cResPath<rMotionList>` | 8 |  |
-| 0xf8 | `mrSoundMotionSe` | `cResPath<rSoundMotionSe>` | 8 |  |
-| 0x100 | `mrSoundRequest` | `cResPath<rSoundRequest>` | 8 |  |
-| 0x108 | `mrEffectProvider` | `cResPath<rEffectProvider>` | 8 |  |
-| 0x110 | `mrSwingModel` | `cResPath<rSwingModel>` | 8 |  |
-| 0x118 | `mrSoftBody` | `cResPath<rDeformWeightMap>` | 8 |  |
-| 0x120 | `mrRigidBody` | `cResPath<rRigidBody>` | 8 |  |
-| 0x128 | `mrBrModel` | `cResPath<rModel>` | 8 |  |
-| 0x130 | `mrBrRigidBody` | `cResPath<rRigidBody>` | 8 |  |
-| 0x138 | `mrBrSoftBody` | `cResPath<rDeformWeightMap>` | 8 |  |
-| 0x140 | `mrCollision` | `cResPath<rCollision>[2][2]` | 32 |  |
-| 0x160 | `mrCaught` | `cResPath<rCaughtInfoParam>` | 8 |  |
-| 0x168 | `mrZone` | `cResPath<rZone>` | 8 |  |
-| 0x170 | `mrOmZone` | `cResPath<rZone>` | 8 |  |
-| 0x178 | `mrJointInfo` | `cResPath<rJointInfo>` | 8 |  |
-| 0x180 | `mFxIndex` | `s32[4]` |  |  |
-| 0x190 | `mSeIndex` | `s32[4]` |  |  |
+| 0x8 | `mOmID` | `s32` |  | The object's id, the `Om` number a layout's [`cSetInfoOm`](../layout/cSetInfoOm.md) places: 1,943 ids. *(inferred: the shared name)* |
+| 0xc | `mUnitDTIID` | `u32` |  | The unit class built, as a DTI id: `uOmModel` (3,524) or `uOmSwingModel` (362). *(names: ddon-extractor resolves the DTI)* |
+| 0x10 | `mUseComponent` | `u32` |  | The components the object uses, a bit mask. *(inferred: the field name)* |
+| 0x14 | `mOmSetType` | `u32` |  | How the layout sets it, `OM_LOT_SET_TYPE_NONE`, `_OM`, `_SM`, `_HM` (0 to 3); SM in 2,472. *(names: the enum through ddon-extractor)* |
+| 0x18 | `mDetailBehavior` | `u32` |  | Behaviour bits of the object. *(inferred: the field name)* |
+| 0x1c | `mReqSeFlag` | `u32` |  | Which sounds it requests, a bit mask. *(inferred: the field name)* |
+| 0x20 | `mOmComment` | `MtString` | 8 | A designer's comment. *(inferred: the field name)* |
+| 0x28 | `mColliOffFrame` | `u32` |  | The frames after which its collision turns off: 0, 30 to 110. *(inferred: the field name)* |
+| 0x2c | `mJointNum` | `s32` |  | The joint count; -1 in every record. *(inferred: the field name)* |
+| 0x30 | `mTargetJntNo` | `s32` |  | The joint to aim at (the same bit pattern in every record). *(inferred: the field name)* |
+| 0x34 | `padding0` | `u32` |  | Padding. *(DWARF name)* |
+| 0x40 | `mTargetOfs` | `MtVector3` | 16 | The aim point's offset; zero in every record. *(inferred: the field name)* |
+| 0x50 | `mMapIcon` | `u32` |  | The icon shown on the map; 0 none. *(inferred: the field name)* |
+| 0x54 | `mKillLength` | `f32` |  | The distance at which it is removed: 100 the most common. *(inferred: the field name)* |
+| 0x58 | `mVersion` | `u32` |  | The record's version (1, 256, 512, 513, ...). *(inferred: the field name)* |
+| 0x5c | `mbUseNightColor` | `bool` |  | Whether it takes a night colour: true in eight. *(inferred: the field name)* |
+| 0x60 | `mNightColor` | `MtVector3` | 16 | The colour at night. *(inferred: the field name)* |
+| 0x70 | `mRigidTime` | `f32` |  | Rigid-body time; 0 in every record. *(inferred: the field name)* |
+| 0x74 | `mRigidForce` | `f32` |  | Rigid-body force; 0 in every record. *(inferred: the field name)* |
+| 0x78 | `mRigidOfsY` | `f32` |  | The rigid body's height offset. *(inferred: the field name)* |
+| 0x7c | `mRigidVelocity` | `f32` |  | The rigid body's speed: 400 the most common. *(inferred: the field name)* |
+| 0x80 | `mThrowVelocity` | `f32` |  | The speed when thrown: 50 in every record. *(inferred: the field name)* |
+| 0x84 | `mThrowVectorY` | `f32` |  | The upward part of a throw; 0 in every record. *(inferred: the field name)* |
+| 0x88 | `mRigidWorldOfsY` | `f32` |  | The rigid body's world height offset. *(inferred: the field name)* |
+| 0x8c | `mRigid1Frame` | `f32` |  | A rigid-body per-frame value. *(inferred: the field name)* |
+| 0x90 | `mBlinkType` | `u32` |  | `OM_BLINK_NONE` or `OM_BLINK_NORMAL` (122). *(names: the enum through ddon-extractor)* |
+| 0x94 | `mArcTagID` | `u32` |  | The archive tag id (the same value in every record). *(inferred: the field name)* |
+| 0x98 | `mOffSeLength` | `f32` |  | The distance at which its sound stops; 0 in every record. *(inferred: the field name)* |
+| 0x9c | `padding1` | `u32` |  | Padding. *(DWARF name)* |
+| 0xa0 | `mKeyOfs` | `MtVector3` | 16 | The offset of its interaction point. *(inferred: the field name)* |
+| 0xb0 | `mbAtk` | `bool` |  | Whether it attacks: true in 58. *(inferred: the field name)* |
+| 0xb4 | `mShotGroup` | `u32` |  | The shell group it fires. *(inferred: the field name)* |
+| 0xb8 | `mWepType` | `s32` |  | The weapon type; 0 in every record. *(inferred: the field name)* |
+| 0xbc | `mbNav` | `bool` |  | Whether it blocks navigation: true in 132. *(inferred: the field name)* |
+| 0xc0 | `mNavOBBPos` | `MtVector3` | 16 | The navigation box's position. *(inferred: the field name)* |
+| 0xd0 | `mNavOBBExtent` | `MtVector3` | 16 | The navigation box's half sizes. *(inferred: the field name)* |
+| 0xe0 | `mrModel` | `cResPath<rModel>` | 8 | The model. *(DWARF type)* |
+| 0xe8 | `mrObjCollision` | `cResPath<rObjCollision>` | 8 | The object collision. *(DWARF type)* |
+| 0xf0 | `mrMotionList` | `cResPath<rMotionList>` | 8 | The motion list. *(DWARF type)* |
+| 0xf8 | `mrSoundMotionSe` | `cResPath<rSoundMotionSe>` | 8 | The motion sounds. *(DWARF type)* |
+| 0x100 | `mrSoundRequest` | `cResPath<rSoundRequest>` | 8 | The sound request. *(DWARF type)* |
+| 0x108 | `mrEffectProvider` | `cResPath<rEffectProvider>` | 8 | The effect provider. *(DWARF type)* |
+| 0x110 | `mrSwingModel` | `cResPath<rSwingModel>` | 8 | The swing model of a `uOmSwingModel`. *(DWARF type)* |
+| 0x118 | `mrSoftBody` | `cResPath<rDeformWeightMap>` | 8 | The soft body, a deform weight map. *(DWARF type)* |
+| 0x120 | `mrRigidBody` | `cResPath<rRigidBody>` | 8 | The rigid body. *(DWARF type)* |
+| 0x128 | `mrBrModel` | `cResPath<rModel>` | 8 | The broken model. *(inferred: `Br` as broken)* |
+| 0x130 | `mrBrRigidBody` | `cResPath<rRigidBody>` | 8 | The broken rigid body. *(inferred: `Br` as broken)* |
+| 0x138 | `mrBrSoftBody` | `cResPath<rDeformWeightMap>` | 8 | The broken soft body. *(inferred: `Br` as broken)* |
+| 0x140 | `mrCollision` | `cResPath<rCollision>[2][2]` | 32 | Four collisions, two by two. *(DWARF type)* |
+| 0x160 | `mrCaught` | `cResPath<rCaughtInfoParam>` | 8 | The caught-info parameters (how it is grabbed). *(DWARF type)* |
+| 0x168 | `mrZone` | `cResPath<rZone>` | 8 | Its zone. *(DWARF type)* |
+| 0x170 | `mrOmZone` | `cResPath<rZone>` | 8 | Its object zone. *(DWARF type)* |
+| 0x178 | `mrJointInfo` | `cResPath<rJointInfo>` | 8 | Its joint info. *(DWARF type)* |
+| 0x180 | `mFxIndex` | `s32[4]` |  | Four effect indices; -1 none. *(inferred: the field name)* |
+| 0x190 | `mSeIndex` | `s32[4]` |  | Four sound indices; -1 none. *(inferred: the field name)* |
 
 ## Where the code reads it
 

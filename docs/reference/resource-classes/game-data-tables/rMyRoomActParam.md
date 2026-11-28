@@ -68,6 +68,8 @@ The first 8 of 18 members. † ddon-extractor's value: the dump does not print t
 
 ## Data model
 
+What the pawns do in the player's room: 20 [`cMyRoomActParam`](../../data-classes/game-data-tables/cMyRoomActParam.md) actions, each at a position and facing, with a waypoint, a motion, the room objects it needs (ids of the furniture objects), a message and a linked action. See [My room data](../../../explanation/resources/my-room-data.md).
+
 <!-- data-model:generated begin -->
 The classes `rMyRoomActParam` holds its data in, from the DWARF layout records: 2 types with 18 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -81,8 +83,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cMyRoomActParam`](../../data-classes/game-data-tables/cMyRoomActParam.md) |  | `MtObject` | 18 |
-| `rMyRoomActParam::MyDTI` |  | `MtDTI` | 0 |
+| [`cMyRoomActParam`](../../data-classes/game-data-tables/cMyRoomActParam.md) | The 20 actions of the room's NPCs. | `MtObject` | 18 |
+| `rMyRoomActParam::MyDTI` | None: the class's run-time type record (MT framework). | `MtDTI` | 0 |
 
 ### Fields of `rMyRoomActParam`
 

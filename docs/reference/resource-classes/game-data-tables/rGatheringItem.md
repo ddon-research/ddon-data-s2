@@ -55,6 +55,8 @@ ddon-extractor's JSON agrees on all 48 values compared.
 
 ## Data model
 
+Which tool opens which gathering point: [`cGatheringItem`](../../data-classes/game-data-tables/cGatheringItem.md) records pair a tool of the item list with a gathering type, the pickaxes (57, 9401, 9404), lumber knives (58, 9402, 9405) and lockpicks (9403, 9406) of the whole game.
+
 <!-- data-model:generated begin -->
 The classes `rGatheringItem` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -68,8 +70,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cGatheringItem`](../../data-classes/game-data-tables/cGatheringItem.md) |  | `MtObject` | 2 |
-| `rGatheringItem::MyDTI` |  | `MtDTI` | 0 |
+| [`cGatheringItem`](../../data-classes/game-data-tables/cGatheringItem.md) | The gathering tools of the whole game. | `MtObject` | 2 |
+| `rGatheringItem::MyDTI` | None: the class's run-time type record (MT framework). | `MtDTI` | 0 |
 
 ### Fields of `rGatheringItem`
 

@@ -14,15 +14,15 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mId` | `u32` |  |  |
-| 0xc | `mCustomSkill0` | `u32` |  |  |
-| 0x10 | `mCustomSkill1` | `u32` |  |  |
-| 0x14 | `mCustomSkill2` | `u32` |  |  |
-| 0x18 | `mCustomSkill3` | `u32` |  |  |
-| 0x1c | `mCustomLevel0` | `u32` |  |  |
-| 0x20 | `mCustomLevel1` | `u32` |  |  |
-| 0x24 | `mCustomLevel2` | `u32` |  |  |
-| 0x28 | `mCustomLevel3` | `u32` |  |  |
+| 0x8 | `mId` | `u32` |  | The list's id, which a [`cHumanEnemyPreset`](cHumanEnemyPreset.md)`::mCustomSkillListId` names. *(inferred: the field names)* |
+| 0xc | `mCustomSkill0` | `u32` |  | The first custom skill, a skill number of the job (0: none). *(inferred: the field name)* |
+| 0x10 | `mCustomSkill1` | `u32` |  | The second custom skill. *(inferred: the field name)* |
+| 0x14 | `mCustomSkill2` | `u32` |  | The third custom skill; 0 in 21 of 56. *(inferred: the field name)* |
+| 0x18 | `mCustomSkill3` | `u32` |  | The fourth custom skill; 0 in 34 of 56. *(inferred: the field name)* |
+| 0x1c | `mCustomLevel0` | `u32` |  | The first skill's level: 0, 3, 5, 7 or 10. *(inferred: the field name)* |
+| 0x20 | `mCustomLevel1` | `u32` |  | The second skill's level. *(inferred: the field name)* |
+| 0x24 | `mCustomLevel2` | `u32` |  | The third skill's level. *(inferred: the field name)* |
+| 0x28 | `mCustomLevel3` | `u32` |  | The fourth skill's level. *(inferred: the field name)* |
 
 ## Where the code reads it
 

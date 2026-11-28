@@ -55,6 +55,8 @@ ddon-extractor's JSON agrees on all 331 values compared.
 
 ## Data model
 
+The order of the quests: 331 [`cQuestSequence`](../../data-classes/game-data-tables/cQuestSequence.md) pairs of a sequence number and a quest ("Resolutions and Omens", "The Slumbering God", ...). See [Quests](../../../explanation/features/quests.md).
+
 <!-- data-model:generated begin -->
 The classes `rQuestSequenceList` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -68,8 +70,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cQuestSequence`](../../data-classes/game-data-tables/cQuestSequence.md) |  | `MtObject` | 2 |
-| `rQuestSequenceList::MyDTI` |  | `MtDTI` | 0 |
+| [`cQuestSequence`](../../data-classes/game-data-tables/cQuestSequence.md) | The order of 331 quests. | `MtObject` | 2 |
+| `rQuestSequenceList::MyDTI` | None: the class's run-time type record (MT framework). | `MtDTI` | 0 |
 
 ### Fields of `rQuestSequenceList`
 

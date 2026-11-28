@@ -61,6 +61,8 @@ The first 8 of 9 members. ddon-extractor's JSON agrees on all 90 values compared
 
 ## Data model
 
+The job masters: ten [`cJobMasterCtrl`](../../data-classes/game-data-tables/cJobMasterCtrl.md) records, one per job (Fighter, Seeker, Hunter, Priest, Shield Sage, Sorcerer, Warrior, Element Archer, ...), each with the level it opens at (18), the talk groups, the job's tactics trial ("Fighter Tactics Trial: A Stubborn Shield"), the quest that leads to the master ("Seeking the Master: Fighter") and the area it waits in (Hidell Plains, Mysree Forest, ...). The game's names come from its quest and area tables through ddon-extractor. See [Jobs](../../../explanation/features/jobs.md).
+
 <!-- data-model:generated begin -->
 The classes `rJobMasterCtrl` holds its data in, from the DWARF layout records: 2 types with 9 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -74,8 +76,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cJobMasterCtrl`](../../data-classes/game-data-tables/cJobMasterCtrl.md) |  | `MtObject` | 9 |
-| `rJobMasterCtrl::MyDTI` |  | `MtDTI` | 0 |
+| [`cJobMasterCtrl`](../../data-classes/game-data-tables/cJobMasterCtrl.md) | The ten job masters. | `MtObject` | 9 |
+| `rJobMasterCtrl::MyDTI` | None: the class's run-time type record (MT framework). | `MtDTI` | 0 |
 
 ### Fields of `rJobMasterCtrl`
 

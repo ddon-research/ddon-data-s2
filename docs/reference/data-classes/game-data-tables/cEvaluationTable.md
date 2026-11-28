@@ -14,11 +14,11 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mEvalutionCategory` | `u32` |  |  |
-| 0xc | `mEvalutionCategoryMax` | `u32` |  |  |
-| 0x10 | `mEvalutionCategoryDecPer` | `f32` |  |  |
-| 0x14 | `mEvalutionCategoryHosei` | `f32` |  |  |
-| 0x18 | `mEvalutionCategoryEizokuHosei` | `f32` |  |  |
+| 0x8 | `mEvalutionCategory` | `u32` |  | The evaluation category: 1, 4, 5, 6, 12, 13 and 14 in the one file. *(inferred: the field name; what each category scores is not traced)* |
+| 0xc | `mEvalutionCategoryMax` | `u32` |  | The category's maximum: 50 to 500. *(inferred: the field name)* |
+| 0x10 | `mEvalutionCategoryDecPer` | `f32` |  | The share it decays by: 0 or 0.15. *(inferred: the field name, "decrease per")* |
+| 0x14 | `mEvalutionCategoryHosei` | `f32` |  | A correction factor (*hosei*, Japanese for correction): 0.9 to 100. *(inferred: the field name)* |
+| 0x18 | `mEvalutionCategoryEizokuHosei` | `f32` |  | A lasting correction (*eizoku*, continuing): 0.9 to 50. *(inferred: the field name)* |
 
 ## Where the code reads it
 

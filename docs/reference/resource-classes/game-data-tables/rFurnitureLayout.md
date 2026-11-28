@@ -58,6 +58,8 @@ ddon-extractor's JSON agrees on all 175 values compared.
 
 ## Data model
 
+The room's furniture slots: 35 [`cFurnitureLayout`](../../data-classes/game-data-tables/cFurnitureLayout.md) records (Table Type, Balcony, Cabinet Type, Carpet Type, ...), each in a [group](rFurnitureGroup.md), removable or fixed, with a sort number and a GMD name. Items ([rFurnitureItem](rFurnitureItem.md)) go in a slot. See [My room data](../../../explanation/resources/my-room-data.md).
+
 <!-- data-model:generated begin -->
 The classes `rFurnitureLayout` holds its data in, from the DWARF layout records: 2 types with 5 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -71,8 +73,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cFurnitureLayout`](../../data-classes/game-data-tables/cFurnitureLayout.md) |  | `MtObject` | 5 |
-| `rFurnitureLayout::MyDTI` |  | `MtDTI` | 0 |
+| [`cFurnitureLayout`](../../data-classes/game-data-tables/cFurnitureLayout.md) | The 35 slots of the room. | `MtObject` | 5 |
+| `rFurnitureLayout::MyDTI` | None: the class's run-time type record (MT framework). | `MtDTI` | 0 |
 
 ### Fields of `rFurnitureLayout`
 

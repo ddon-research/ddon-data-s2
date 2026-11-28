@@ -50,6 +50,8 @@ ddon-extractor's JSON agrees on the 1 value compared.
 
 ## Data model
 
+The joints an enemy shows the electric condition (`OCD_BAD_ELECTRIC`) on: one or two [`cOcdElectricParam`](../../data-classes/game-data-tables/cOcdElectricParam.md) joint numbers per enemy, 191 files. "Ocd" is the object-condition system (`nObjCondition`); see [Object conditions](../../../explanation/resources/object-conditions.md).
+
 <!-- data-model:generated begin -->
 The classes `rOcdElectricParam` holds its data in, from the DWARF layout records: 2 types with 1 field, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -63,8 +65,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cOcdElectricParam`](../../data-classes/game-data-tables/cOcdElectricParam.md) |  | `MtObject` | 1 |
-| `rOcdElectricParam::MyDTI` |  | `MtDTI` | 0 |
+| [`cOcdElectricParam`](../../data-classes/game-data-tables/cOcdElectricParam.md) | The electric joints of one enemy, 191 files. | `MtObject` | 1 |
+| `rOcdElectricParam::MyDTI` | None: the class's run-time type record (MT framework). | `MtDTI` | 0 |
 
 ### Fields of `rOcdElectricParam`
 

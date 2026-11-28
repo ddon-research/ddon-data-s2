@@ -66,6 +66,8 @@ The first 8 of 10 members. `mKey` 87, 83, 65, 68 and 32 read as the characters W
 
 ## Data model
 
+The PC client's key bindings: each [`cKeyCustomParam`](../../data-classes/game-data-tables/cKeyCustomParam.md) binds one command to a key, a mouse button and pad buttons, with the `KBM_FLAG_BIT_*` and `PAD_FLAG_BIT_*` flags (modifiers, long press, rebindable or not). One full preset and one preset per job. The key codes are not resolved.
+
 <!-- data-model:generated begin -->
 The classes `rKeyCustomParam` holds its data in, from the DWARF layout records: 2 types with 10 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -79,8 +81,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cKeyCustomParam`](../../data-classes/game-data-tables/cKeyCustomParam.md) |  | `MtObject` | 10 |
-| `rKeyCustomParam::MyDTI` |  | `MtDTI` | 0 |
+| [`cKeyCustomParam`](../../data-classes/game-data-tables/cKeyCustomParam.md) | The bindings of one preset, one file per preset and job. | `MtObject` | 10 |
+| `rKeyCustomParam::MyDTI` | None: the class's run-time type record (MT framework). | `MtDTI` | 0 |
 
 ### Fields of `rKeyCustomParam`
 

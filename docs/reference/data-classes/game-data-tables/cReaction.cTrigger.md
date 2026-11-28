@@ -15,10 +15,10 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mTrigger` | `u32` |  |  |
-| 0xc | `mParam` | `u32` |  |  |
-| 0x10 | `mParam1` | `u32` |  |  |
-| 0x14 | `mCount` | `u32` |  |  |
+| 0x8 | `mTrigger` | `u32` |  | The kind of trigger: 8, 16 and 34 the most common. *(inferred: the field name)* |
+| 0xc | `mParam` | `u32` |  | Its parameter. *(inferred: the field name)* |
+| 0x10 | `mParam1` | `u32` |  | Its second parameter. *(inferred: the field name)* |
+| 0x14 | `mCount` | `u32` |  | How many times the trigger must fire: 0, 2, 8 or 12. *(inferred: the field name)* |
 
 ## Where the code reads it
 

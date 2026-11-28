@@ -57,6 +57,8 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cWepCateResTbl>::load` (0x1ab
 
 ## Data model
 
+What a weapon category shares: 14 [`cWepCateResTbl`](../../data-classes/game-data-tables/cWepCateResTbl.md) records, one per category (`SWORD`, `SHIELD`, `GREATSWORD`, `GREATSHIELD`, `ROD`, `DAGGER`, `BOW`, `MAGICK_GAUNTLET`, ...), with its archive tag (`wep300` to `wep313`), effect provider and sound request.
+
 <!-- data-model:generated begin -->
 The classes `rWepCateResTbl` holds its data in, from the DWARF layout records: 2 types with 5 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -70,8 +72,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cWepCateResTbl`](../../data-classes/game-data-tables/cWepCateResTbl.md) |  | `MtObject` | 5 |
-| `rWepCateResTbl::MyDTI` |  | `MtDTI` | 0 |
+| [`cWepCateResTbl`](../../data-classes/game-data-tables/cWepCateResTbl.md) | The 14 weapon categories. | `MtObject` | 5 |
+| `rWepCateResTbl::MyDTI` | None: the class's run-time type record (MT framework). | `MtDTI` | 0 |
 
 ### Fields of `rWepCateResTbl`
 

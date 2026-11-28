@@ -59,6 +59,8 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cJumpParam>::load` (0x1a97b70
 
 ## Data model
 
+How the player jumps: [`cJumpParam`](../../data-classes/game-data-tables/cJumpParam.md) records of speed, gravity and damping, a common table and one per job. See [Human enemies and jobs](../../../explanation/resources/human-enemies-and-jobs.md).
+
 <!-- data-model:generated begin -->
 The classes `rJumpParamTbl` holds its data in, from the DWARF layout records: 2 types with 8 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -72,8 +74,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cJumpParam`](../../data-classes/game-data-tables/cJumpParam.md) |  | `MtObject` | 8 |
-| `rJumpParamTbl::MyDTI` |  | `MtDTI` | 0 |
+| [`cJumpParam`](../../data-classes/game-data-tables/cJumpParam.md) | The jumps of the common table and of each job. | `MtObject` | 8 |
+| `rJumpParamTbl::MyDTI` | None: the class's run-time type record (MT framework). | `MtDTI` | 0 |
 
 ### Fields of `rJumpParamTbl`
 

@@ -54,6 +54,8 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Data model
 
+The core points of the three *Severely Infected* large enemies (em015017 Gorecyclops, em015310 Griffin, em015717 Behemoth): four [`cErosionSuperInfoRes`](../../data-classes/game-data-tables/cErosionSuperInfoRes.md) records each, one per region category 1 to 4, with the core-point type, the damage rate it adjusts (0.05) and when it appears (30, 50, 70, 90). See [Erosion](../../../explanation/resources/erosion.md).
+
 <!-- data-model:generated begin -->
 The classes `rErosionSuperInfoRes` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -67,8 +69,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cErosionSuperInfoRes`](../../data-classes/game-data-tables/cErosionSuperInfoRes.md) |  | `MtObject` | 4 |
-| `rErosionSuperInfoRes::MyDTI` |  | `MtDTI` | 0 |
+| [`cErosionSuperInfoRes`](../../data-classes/game-data-tables/cErosionSuperInfoRes.md) | Four core points per large eroded enemy, 3 files. | `MtObject` | 4 |
+| `rErosionSuperInfoRes::MyDTI` | None: the class's run-time type record (MT framework). | `MtDTI` | 0 |
 
 ### Fields of `rErosionSuperInfoRes`
 

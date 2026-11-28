@@ -61,6 +61,8 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Data model
 
+An enemy's scripted reactions: each [`cReaction`](../../data-classes/game-data-tables/cReaction.md) is a [trigger](../../data-classes/game-data-tables/cReaction.cTrigger.md), up to four [conditions](../../data-classes/game-data-tables/cReaction.cCondition.md) (all or any) and up to four weighted [actions](../../data-classes/game-data-tables/cReaction.cAction.md), each with a ground, air and down form. 25 enemies carry a file. See [Enemy behaviour tables](../../../explanation/resources/enemy-behaviour-tables.md).
+
 <!-- data-model:generated begin -->
 The classes `rReaction` holds its data in, from the DWARF layout records: 5 types with 20 fields, 4 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -74,10 +76,10 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cReaction`](../../data-classes/game-data-tables/cReaction.md) |  | `MtObject` | 7 |
-| [`cReaction::cAction`](../../data-classes/game-data-tables/cReaction.cAction.md) |  | `MtObject` | 4 |
-| [`cReaction::cCondition`](../../data-classes/game-data-tables/cReaction.cCondition.md) |  | `MtObject` | 5 |
-| `rReaction::MyDTI` |  | `MtDTI` | 0 |
+| [`cReaction`](../../data-classes/game-data-tables/cReaction.md) | The scripted reactions of one enemy, 25 files. | `MtObject` | 7 |
+| [`cReaction::cAction`](../../data-classes/game-data-tables/cReaction.cAction.md) | Four per reaction. | `MtObject` | 4 |
+| [`cReaction::cCondition`](../../data-classes/game-data-tables/cReaction.cCondition.md) | Four per reaction. | `MtObject` | 5 |
+| `rReaction::MyDTI` | None: the class's run-time type record (MT framework). | `MtDTI` | 0 |
 
 ### Fields of `rReaction`
 

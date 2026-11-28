@@ -15,10 +15,10 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mPercent` | `u32` |  |  |
-| 0xc | `mActNoLand` | `u32` |  |  |
-| 0x10 | `mActNoAir` | `u32` |  |  |
-| 0x14 | `mActNoDown` | `u32` |  |  |
+| 0x8 | `mPercent` | `u32` |  | The chance of this action, in percent: 100 or 80 when used, 0 unused. *(inferred: the field name and values)* |
+| 0xc | `mActNoLand` | `u32` |  | The action on the ground; 0xFFFFFFFF none. *(inferred: the field name)* |
+| 0x10 | `mActNoAir` | `u32` |  | The action in the air. *(inferred: the field name)* |
+| 0x14 | `mActNoDown` | `u32` |  | The action while down. *(inferred: the field name)* |
 
 ## Where the code reads it
 

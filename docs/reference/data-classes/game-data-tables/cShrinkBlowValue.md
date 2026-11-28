@@ -14,12 +14,12 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mDamageType` | `u32` |  |  |
-| 0xc | `mLv` | `u32` |  |  |
-| 0x10 | `mSpeedXZ` | `f32` |  |  |
-| 0x14 | `mAccelerateXZ` | `f32` |  |  |
-| 0x18 | `mSpeedY` | `f32` |  |  |
-| 0x1c | `mGravityY` | `f32` |  |  |
+| 0x8 | `mDamageType` | `u32` |  | The damage type, `SHRINK_BLOW_TYPE_*`: blow, launch, slam, collapse and their air forms (2 to 5, 258 to 261, ...). *(names: the enum through ddon-extractor)* |
+| 0xc | `mLv` | `u32` |  | The level, `BLOW_SHRINK_LV_LOW` 1, `_MIDDLE` 2, `_HIGH` 3, `_VERY_HIGH` 4. *(names: the enum through ddon-extractor)* |
+| 0x10 | `mSpeedXZ` | `f32` |  | The horizontal speed of the knock-back: 0 to 47.75. *(inferred: the field name)* |
+| 0x14 | `mAccelerateXZ` | `f32` |  | Its horizontal acceleration: -0.1, 0 or -3.25. *(inferred: the field name)* |
+| 0x18 | `mSpeedY` | `f32` |  | The vertical speed: 0 to 46.25. *(inferred: the field name)* |
+| 0x1c | `mGravityY` | `f32` |  | The gravity: -3.25 or -4. *(inferred: the field name)* |
 
 ## Enums
 
@@ -27,7 +27,7 @@
 
 | Enumerator | Value | Meaning |
 | --- | --- | --- |
-| `DATA_VERSION` | 2 |  |
+| `DATA_VERSION` | 2 | The format version the load expects; the file carries it first. *(the enumerator; the r* page's At a glance)* |
 
 ## Where the code reads it
 

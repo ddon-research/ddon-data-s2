@@ -59,6 +59,8 @@ The first 8 of 9 members. ddon-extractor's JSON agrees on all 504 values compare
 
 ## Data model
 
+The custom skills human enemies fight with: 56 [`cHumanEnemyCustomSkill`](../../data-classes/game-data-tables/cHumanEnemyCustomSkill.md) lists of four skills and their levels, which a [preset](rHumanEnemyPreset.md) names. How a human enemy is assembled: [Human enemies and jobs](../../../explanation/resources/human-enemies-and-jobs.md).
+
 <!-- data-model:generated begin -->
 The classes `rHumanEnemyCustomSkill` holds its data in, from the DWARF layout records: 2 types with 9 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -72,8 +74,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cHumanEnemyCustomSkill`](../../data-classes/game-data-tables/cHumanEnemyCustomSkill.md) |  | `MtObject` | 9 |
-| `rHumanEnemyCustomSkill::MyDTI` |  | `MtDTI` | 0 |
+| [`cHumanEnemyCustomSkill`](../../data-classes/game-data-tables/cHumanEnemyCustomSkill.md) | 56 skill lists that presets name. | `MtObject` | 9 |
+| `rHumanEnemyCustomSkill::MyDTI` | None: the class's run-time type record (MT framework). | `MtDTI` | 0 |
 
 ### Fields of `rHumanEnemyCustomSkill`
 

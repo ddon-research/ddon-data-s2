@@ -14,8 +14,8 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mRequiedDogma` | `u32` |  |  |
-| 0xc | `mUpStatusValue` | `u32` |  |  |
+| 0x8 | `mRequiedDogma` | `u32` |  | The dogma (a currency) needed: 3 to 250. *(inferred: the field name; `Requied` is DWARF's spelling)* |
+| 0xc | `mUpStatusValue` | `u32` |  | How much the status rises: 1, 30, 80 or 150, one value per file. *(inferred: the field name and values)* |
 
 ## Where the code reads it
 

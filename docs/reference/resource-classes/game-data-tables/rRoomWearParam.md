@@ -60,6 +60,8 @@ The first 8 of 16 members. ddon-extractor's JSON agrees on all 210 values compar
 
 ## Data model
 
+What the player and pawns wear in the room, the bath and bed: 14 [`cRoomWearParam`](../../data-classes/game-data-tables/cRoomWearParam.md) outfits, each a room-wear item ("Arisen's Loungewear (Type 1)", "Servant's Sleepwear (Type 1)") and the equipment it shows on a male and a female body, slot by slot, as item ids. The slot codes are the item list's equipment categories (`AB` body armour, `WB` clothing top, `AL` leg armour, ...). See [My room data](../../../explanation/resources/my-room-data.md).
+
 <!-- data-model:generated begin -->
 The classes `rRoomWearParam` holds its data in, from the DWARF layout records: 2 types with 16 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -73,8 +75,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cRoomWearParam`](../../data-classes/game-data-tables/cRoomWearParam.md) |  | `MtObject` | 16 |
-| `rRoomWearParam::MyDTI` |  | `MtDTI` | 0 |
+| [`cRoomWearParam`](../../data-classes/game-data-tables/cRoomWearParam.md) | 14 room outfits. | `MtObject` | 16 |
+| `rRoomWearParam::MyDTI` | None: the class's run-time type record (MT framework). | `MtDTI` | 0 |
 
 ### Fields of `rRoomWearParam`
 

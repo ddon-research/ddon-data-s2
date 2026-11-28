@@ -14,10 +14,10 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mStageNo` | `u16` |  |  |
-| 0xa | `mGroupNo` | `u16` |  |  |
-| 0xc | `mUnitNo` | `u8` |  |  |
-| 0x10 | `mQuestId` | `u32` |  |  |
+| 0x8 | `mStageNo` | `u16` |  | The stage: 120, Farana Plains, in all four records. *(names: the stage list)* |
+| 0xa | `mGroupNo` | `u16` |  | The set group in that stage's layout: 5. *(inferred: the field name)* |
+| 0xc | `mUnitNo` | `u8` |  | The unit (the NPC's place in the group): 7, 8, 11 and 13. *(inferred: the field name)* |
+| 0x10 | `mQuestId` | `u32` |  | The quest the placement belongs to; 0 none. *(inferred: the field name)* |
 
 ## Where the code reads it
 

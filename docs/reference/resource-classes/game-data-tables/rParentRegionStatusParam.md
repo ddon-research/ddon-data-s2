@@ -73,6 +73,8 @@ The first 8 of 21 members. 1 member the dump does not print and the extractor do
 
 ## Data model
 
+The large body parts of an enemy: each [`cParentRegionStatusParam`](../../data-classes/game-data-tables/cParentRegionStatusParam.md) is a part with its HP (written as five Japanese-unit digits), its flinch, knock-back, down and shake gauges, whether it regrows and passes damage to the body, and its break table. 374 files, 942 parts; the finer hit regions are [rChildRegionStatusParam](rChildRegionStatusParam.md)'s. See [Enemy behaviour tables](../../../explanation/resources/enemy-behaviour-tables.md).
+
 <!-- data-model:generated begin -->
 The classes `rParentRegionStatusParam` holds its data in, from the DWARF layout records: 2 types with 22 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -86,8 +88,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cParentRegionStatusParam`](../../data-classes/game-data-tables/cParentRegionStatusParam.md) |  | `MtObject` | 22 |
-| `rParentRegionStatusParam::MyDTI` |  | `MtDTI` | 0 |
+| [`cParentRegionStatusParam`](../../data-classes/game-data-tables/cParentRegionStatusParam.md) | The body parts of one enemy or human, 374 files. | `MtObject` | 22 |
+| `rParentRegionStatusParam::MyDTI` | None: the class's run-time type record (MT framework). | `MtDTI` | 0 |
 
 ### Fields of `rParentRegionStatusParam`
 

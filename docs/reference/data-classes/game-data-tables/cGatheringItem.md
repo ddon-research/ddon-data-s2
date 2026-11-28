@@ -14,8 +14,8 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mItemNo` | `u32` |  |  |
-| 0xc | `mType` | `u32` |  |  |
+| 0x8 | `mItemNo` | `u32` |  | The tool item, an item id of the item list: 57 Pickaxe, 58 Lumber Knife, 9401 Enhanced Pickaxe, 9402 Enhanced Lumber Knife, 9403 Enhanced Lockpick, 9404 Artisan's Pickaxe, 9405 Artisan's Lumber Knife, 9406 All-Purpose Lockpick. *(names: the item list)* |
+| 0xc | `mType` | `u32` |  | The kind of gathering point the tool works on, 1 to 13. *(inferred: the field name and the tools named; the gathering-point kinds are not resolved)* |
 
 ## Where the code reads it
 

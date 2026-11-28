@@ -14,8 +14,8 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mRegenerateTimer` | `f32[4]` |  |  |
-| 0x18 | `mCancelTimer` | `f32[5]` |  |  |
+| 0x8 | `mRegenerateTimer` | `f32[4]` |  | Four regeneration timers of the erosion, one per stage of its regrowth; all four read per record. *(inferred: the field name; the unit is not traced)* |
+| 0x18 | `mCancelTimer` | `f32[5]` |  | Five timers after which the erosion is cancelled. *(inferred: the field name; the unit is not traced)* |
 
 ## Where the code reads it
 

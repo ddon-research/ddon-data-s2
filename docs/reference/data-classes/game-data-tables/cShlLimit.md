@@ -14,9 +14,9 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mShlMaxNum` | `u32` |  |  |
-| 0xc | `mLimitType` | `u32` |  |  |
-| 0x10 | `mCustomShlLimitId` | `s32` |  |  |
+| 0x8 | `mShlMaxNum` | `u32` |  | The most shells of the kind alive at once: 1 in 24 of 34. *(inferred: the field name)* |
+| 0xc | `mLimitType` | `u32` |  | The kind of limit, 0 or 1. *(inferred: the field name)* |
+| 0x10 | `mCustomShlLimitId` | `s32` |  | The custom limit in `rCustimShlLimit`; -1 none, 0 in six. *(inferred: the field name)* |
 
 ## Where the code reads it
 

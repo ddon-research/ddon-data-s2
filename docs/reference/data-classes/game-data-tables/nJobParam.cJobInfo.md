@@ -14,51 +14,51 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mLv_pri` | `u16` |  |  |
-| 0x10 | `mExp_pri` | `u64` |  |  |
-| 0x18 | `mAtk_pri` | `u32` |  |  |
-| 0x1c | `mDef_pri` | `u32` |  |  |
-| 0x20 | `mMAtk_pri` | `u32` |  |  |
-| 0x24 | `mMDef_pri` | `u32` |  |  |
-| 0x28 | `mStrength_pri` | `u32` |  |  |
-| 0x2c | `mDownPower_pri` | `u32` |  |  |
-| 0x30 | `mShakePower_pri` | `u32` |  |  |
-| 0x34 | `mStanPower_pri` | `u32` |  |  |
-| 0x38 | `mConstitution_pri` | `u32` |  |  |
-| 0x3c | `mGuts_pri` | `u32` |  |  |
-| 0x40 | `mJobPoint_pri` | `u64` |  |  |
-| 0x48 | `mFireResist_pri` | `s16` |  |  |
-| 0x4a | `mIceResist_pri` | `s16` |  |  |
-| 0x4c | `mThunderResist_pri` | `s16` |  |  |
-| 0x4e | `mHolyResist_pri` | `s16` |  |  |
-| 0x50 | `mDarkResist_pri` | `s16` |  |  |
-| 0x52 | `mSpreadResist_pri` | `u8` |  |  |
-| 0x53 | `mFreezeResist_pri` | `u8` |  |  |
-| 0x54 | `mShockResist_pri` | `u8` |  |  |
-| 0x55 | `mAbsorbResist_pri` | `u8` |  |  |
-| 0x56 | `mDarkElmResist_pri` | `u8` |  |  |
-| 0x57 | `mPoisonResist_pri` | `u8` |  |  |
-| 0x58 | `mSlowResist_pri` | `u8` |  |  |
-| 0x59 | `mSleepResist_pri` | `u8` |  |  |
-| 0x5a | `mStunResist_pri` | `u8` |  |  |
-| 0x5b | `mWetResist_pri` | `u8` |  |  |
-| 0x5c | `mOilResist_pri` | `u8` |  |  |
-| 0x5d | `mSealResist_pri` | `u8` |  |  |
-| 0x5e | `mCurseResist_pri` | `u8` |  |  |
-| 0x5f | `mSoftResist_pri` | `u8` |  |  |
-| 0x60 | `mStoneResist_pri` | `u8` |  |  |
-| 0x61 | `mGoldResist_pri` | `u8` |  |  |
-| 0x62 | `mFireReduceResist_pri` | `u8` |  |  |
-| 0x63 | `mIceReduceResist_pri` | `u8` |  |  |
-| 0x64 | `mThunderReduceResist_pri` | `u8` |  |  |
-| 0x65 | `mHolyReduceResist_pri` | `u8` |  |  |
-| 0x66 | `mDarkReduceResist_pri` | `u8` |  |  |
-| 0x67 | `mAtkDownResist_pri` | `u8` |  |  |
-| 0x68 | `mDefDownResist_pri` | `u8` |  |  |
-| 0x69 | `mMAtkDownResist_pri` | `u8` |  |  |
-| 0x6a | `mMDefDownResist_pri` | `u8` |  |  |
-| 0x6b | `mErosionResist_pri` | `u8` |  |  |
-| 0x6c | `mItemSealResist_pri` | `u8` |  |  |
+| 0x8 | `mLv_pri` | `u16` |  | The level; 0 in every base record. *(inferred: the field name)* |
+| 0x10 | `mExp_pri` | `u64` |  | The experience. *(inferred: the field name)* |
+| 0x18 | `mAtk_pri` | `u32` |  | Physical attack. *(inferred: the field name)* |
+| 0x1c | `mDef_pri` | `u32` |  | Physical defence. *(inferred: the field name)* |
+| 0x20 | `mMAtk_pri` | `u32` |  | Magic attack. *(inferred: the field name)* |
+| 0x24 | `mMDef_pri` | `u32` |  | Magic defence. *(inferred: the field name)* |
+| 0x28 | `mStrength_pri` | `u32` |  | Strength. *(inferred: the field name)* |
+| 0x2c | `mDownPower_pri` | `u32` |  | The power to knock down: 30 for every job. *(inferred: the field name)* |
+| 0x30 | `mShakePower_pri` | `u32` |  | The power to shake off: 30 for every job. *(inferred: the field name)* |
+| 0x34 | `mStanPower_pri` | `u32` |  | The stun power: 1, 9 or 10. *(inferred: the field name; `Stan` is DWARF's spelling)* |
+| 0x38 | `mConstitution_pri` | `u32` |  | Constitution. *(inferred: the field name)* |
+| 0x3c | `mGuts_pri` | `u32` |  | Guts: 50 for every job. *(inferred: the field name)* |
+| 0x40 | `mJobPoint_pri` | `u64` |  | Job points. *(inferred: the field name)* |
+| 0x48 | `mFireResist_pri` | `s16` |  | Fire resistance. *(inferred: the field name)* |
+| 0x4a | `mIceResist_pri` | `s16` |  | Ice resistance. *(inferred: the field name)* |
+| 0x4c | `mThunderResist_pri` | `s16` |  | Thunder resistance. *(inferred: the field name)* |
+| 0x4e | `mHolyResist_pri` | `s16` |  | Holy (light) resistance. *(inferred: the field name)* |
+| 0x50 | `mDarkResist_pri` | `s16` |  | Dark resistance. *(inferred: the field name)* |
+| 0x52 | `mSpreadResist_pri` | `u8` |  | Resistance to the spread condition (`OCD_BAD_SPREAD`). *(inferred: the field name and the enumerator)* |
+| 0x53 | `mFreezeResist_pri` | `u8` |  | Resistance to freezing (`OCD_BAD_FREEZE`). *(inferred: the field name and the enumerator)* |
+| 0x54 | `mShockResist_pri` | `u8` |  | Resistance to shock (`OCD_BAD_ELECTRIC`). *(inferred: the field name)* |
+| 0x55 | `mAbsorbResist_pri` | `u8` |  | Resistance to holy absorption (`OCD_BAD_HOLY_ABSORP`). *(inferred: the field name)* |
+| 0x56 | `mDarkElmResist_pri` | `u8` |  | Resistance to the dark element's condition. *(inferred: the field name)* |
+| 0x57 | `mPoisonResist_pri` | `u8` |  | Resistance to poison (`OCD_BAD_POISON`). *(inferred: the field name and the enumerator)* |
+| 0x58 | `mSlowResist_pri` | `u8` |  | Resistance to slow (`OCD_BAD_SLOW`). *(inferred: the field name and the enumerator)* |
+| 0x59 | `mSleepResist_pri` | `u8` |  | Resistance to sleep (`OCD_BAD_SLEEP`). *(inferred: the field name and the enumerator)* |
+| 0x5a | `mStunResist_pri` | `u8` |  | Resistance to stun (`OCD_BAD_FAINT`): 3, 5 or 10. *(inferred: the field name)* |
+| 0x5b | `mWetResist_pri` | `u8` |  | Resistance to drenching (`OCD_BAD_WET`). *(inferred: the field name and the enumerator)* |
+| 0x5c | `mOilResist_pri` | `u8` |  | Resistance to tar (`OCD_BAD_OIL`). *(inferred: the field name and the enumerator)* |
+| 0x5d | `mSealResist_pri` | `u8` |  | Resistance to skill seal (`OCD_BAD_SEAL`). *(inferred: the field name and the enumerator)* |
+| 0x5e | `mCurseResist_pri` | `u8` |  | Resistance to curse (`OCD_BAD_CURSE`). *(inferred: the field name and the enumerator)* |
+| 0x5f | `mSoftResist_pri` | `u8` |  | Resistance to softening (`OCD_BAD_SOFT_BODY`). *(inferred: the field name and the enumerator)* |
+| 0x60 | `mStoneResist_pri` | `u8` |  | Resistance to petrification (`OCD_BAD_STONE`). *(inferred: the field name and the enumerator)* |
+| 0x61 | `mGoldResist_pri` | `u8` |  | Resistance to gilding (`OCD_BAD_GOLD`). *(inferred: the field name and the enumerator)* |
+| 0x62 | `mFireReduceResist_pri` | `u8` |  | Resistance to fire-defence loss (`OCD_BAD_FIRE_DEF`). *(inferred: the field name and the enumerator)* |
+| 0x63 | `mIceReduceResist_pri` | `u8` |  | Resistance to ice-defence loss (`OCD_BAD_ICE_DEF`). *(inferred: the field name and the enumerator)* |
+| 0x64 | `mThunderReduceResist_pri` | `u8` |  | Resistance to thunder-defence loss. *(inferred: the field name and the enumerator)* |
+| 0x65 | `mHolyReduceResist_pri` | `u8` |  | Resistance to holy-defence loss. *(inferred: the field name and the enumerator)* |
+| 0x66 | `mDarkReduceResist_pri` | `u8` |  | Resistance to dark-defence loss. *(inferred: the field name and the enumerator)* |
+| 0x67 | `mAtkDownResist_pri` | `u8` |  | Resistance to attack loss (`OCD_BAD_PHYS_ATK`). *(inferred: the field name and the enumerator)* |
+| 0x68 | `mDefDownResist_pri` | `u8` |  | Resistance to defence loss (`OCD_BAD_PHYS_DEF`). *(inferred: the field name and the enumerator)* |
+| 0x69 | `mMAtkDownResist_pri` | `u8` |  | Resistance to magic-attack loss (`OCD_BAD_MGC_ATK`). *(inferred: the field name and the enumerator)* |
+| 0x6a | `mMDefDownResist_pri` | `u8` |  | Resistance to magic-defence loss (`OCD_BAD_MGC_DEF`). *(inferred: the field name and the enumerator)* |
+| 0x6b | `mErosionResist_pri` | `u8` |  | Resistance to erosion (`OCD_BAD_EROSION_LV*`). *(inferred: the field name and the enumerator)* |
+| 0x6c | `mItemSealResist_pri` | `u8` |  | Resistance to item seal (`OCD_BAD_ITEM_SEAL`). *(inferred: the field name and the enumerator)* |
 
 ## Where the code reads it
 

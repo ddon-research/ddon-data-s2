@@ -56,6 +56,8 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Data model
 
+The character editor's body-fat correction: [`cFatAdjust`](../../data-classes/game-data-tables/cFatAdjust.md) records of a threshold and the rotation and translation applied above it, one file each for custom, event and job bodies. What the correction moves (a joint, a part) is not traced.
+
 <!-- data-model:generated begin -->
 The classes `rFatAdjust` holds its data in, from the DWARF layout records: 2 types with 3 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -69,8 +71,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cFatAdjust`](../../data-classes/game-data-tables/cFatAdjust.md) |  | `MtObject` | 3 |
-| `rFatAdjust::MyDTI` |  | `MtDTI` | 0 |
+| [`cFatAdjust`](../../data-classes/game-data-tables/cFatAdjust.md) | Corrections per body, one file each for custom, event and job bodies. | `MtObject` | 3 |
+| `rFatAdjust::MyDTI` | None: the class's run-time type record (MT framework). | `MtDTI` | 0 |
 
 ### Fields of `rFatAdjust`
 

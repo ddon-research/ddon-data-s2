@@ -14,10 +14,10 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mCorepointType` | `s32` |  |  |
-| 0xc | `mAdjustDamageRate` | `f32` |  |  |
-| 0x10 | `mApearTime` | `f32` |  |  |
-| 0x14 | `mRegionCategory` | `s32` |  |  |
+| 0x8 | `mCorepointType` | `s32` |  | The kind of core point: 6 to 9, one record each per file. *(inferred: the field name)* |
+| 0xc | `mAdjustDamageRate` | `f32` |  | The damage rate the core point adjusts: 0.05 in every record. *(inferred: the field name)* |
+| 0x10 | `mApearTime` | `f32` |  | When the core point appears: 30, 50, 70 or 90. *(inferred: the field name; `Apear` is DWARF's spelling; the unit is not traced)* |
+| 0x14 | `mRegionCategory` | `s32` |  | The erosion region category the core point belongs to, 1 to 4, as [`cErosionRegionRes`](cErosionRegionRes.md)`::mRegionCategory`. *(inferred: the field name)* |
 
 ## Where the code reads it
 

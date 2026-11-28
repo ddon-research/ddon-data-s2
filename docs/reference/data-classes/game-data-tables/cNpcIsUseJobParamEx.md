@@ -14,10 +14,10 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mStageNo` | `u16` |  |  |
-| 0xa | `mGroupNo` | `u16` |  |  |
-| 0xc | `mUnitNo` | `u8` |  |  |
-| 0x10 | `mQuestId` | `u32` |  |  |
+| 0x8 | `mStageNo` | `u16` |  | The stage (500 Hidell Catacombs, 508 Shrine of Resentment, ...): 44 dungeons. *(names: the stage list)* |
+| 0xa | `mGroupNo` | `u16` |  | The set group: 1 in 40 of 44. *(inferred: the field name)* |
+| 0xc | `mUnitNo` | `u8` |  | The unit in the group. *(inferred: the field name)* |
+| 0x10 | `mQuestId` | `u32` |  | The quest (60200100: "Skill Augmentation: Fighter Trial 1", and the other trials). *(names: the quest list through ddon-extractor)* |
 
 ## Where the code reads it
 

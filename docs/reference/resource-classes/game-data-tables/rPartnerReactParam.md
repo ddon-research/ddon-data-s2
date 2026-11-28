@@ -56,6 +56,8 @@ ddon-extractor's JSON agrees on all 420 values compared.
 
 ## Data model
 
+How the partner pawn reacts in the player's room: 70 [`cPartnerReactParam`](../../data-classes/game-data-tables/cPartnerReactParam.md) actions, each with up to four NPC motions. See [My room data](../../../explanation/resources/my-room-data.md).
+
 <!-- data-model:generated begin -->
 The classes `rPartnerReactParam` holds its data in, from the DWARF layout records: 2 types with 6 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -69,8 +71,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cPartnerReactParam`](../../data-classes/game-data-tables/cPartnerReactParam.md) |  | `MtObject` | 6 |
-| `rPartnerReactParam::MyDTI` |  | `MtDTI` | 0 |
+| [`cPartnerReactParam`](../../data-classes/game-data-tables/cPartnerReactParam.md) | 70 partner actions of the room. | `MtObject` | 6 |
+| `rPartnerReactParam::MyDTI` | None: the class's run-time type record (MT framework). | `MtDTI` | 0 |
 
 ### Fields of `rPartnerReactParam`
 

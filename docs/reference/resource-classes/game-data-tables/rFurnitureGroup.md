@@ -57,6 +57,8 @@ ddon-extractor's JSON agrees on all 36 values compared.
 
 ## Data model
 
+The room's furniture menu by group: nine [`cFurnitureGroup`](../../data-classes/game-data-tables/cFurnitureGroup.md) records, Study, Kitchen, Bed, Table, Bath, Interior Decoration, Furniture, Loungewear and one more, each with the camera that shows it and its name's GMD index. Slots ([rFurnitureLayout](rFurnitureLayout.md)) belong to a group. See [My room data](../../../explanation/resources/my-room-data.md).
+
 <!-- data-model:generated begin -->
 The classes `rFurnitureGroup` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -70,8 +72,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cFurnitureGroup`](../../data-classes/game-data-tables/cFurnitureGroup.md) |  | `MtObject` | 4 |
-| `rFurnitureGroup::MyDTI` |  | `MtDTI` | 0 |
+| [`cFurnitureGroup`](../../data-classes/game-data-tables/cFurnitureGroup.md) | The nine furniture groups of the room's menu. | `MtObject` | 4 |
+| `rFurnitureGroup::MyDTI` | None: the class's run-time type record (MT framework). | `MtDTI` | 0 |
 
 ### Fields of `rFurnitureGroup`
 

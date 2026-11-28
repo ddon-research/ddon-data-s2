@@ -55,6 +55,8 @@ ddon-extractor's JSON agrees on all 52 values compared.
 
 ## Data model
 
+26 [`cNpcConstItem`](../../data-classes/game-data-tables/cNpcConstItem.md) pairs of a weapon model tag and an offset, in the shared NPC data. The tags fall in the range of [rWeaponResTable](rWeaponResTable.md)'s `mMTag`; what the offset selects is not traced.
+
 <!-- data-model:generated begin -->
 The classes `rNpcConstItem` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -68,8 +70,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cNpcConstItem`](../../data-classes/game-data-tables/cNpcConstItem.md) |  | `MtObject` | 2 |
-| `rNpcConstItem::MyDTI` |  | `MtDTI` | 0 |
+| [`cNpcConstItem`](../../data-classes/game-data-tables/cNpcConstItem.md) | 26 pairs in the shared NPC data. | `MtObject` | 2 |
+| `rNpcConstItem::MyDTI` | None: the class's run-time type record (MT framework). | `MtDTI` | 0 |
 
 ### Fields of `rNpcConstItem`
 

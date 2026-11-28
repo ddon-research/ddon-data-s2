@@ -65,6 +65,8 @@ The first 8 of 46 members. † ddon-extractor's value: the dump does not print t
 
 ## Data model
 
+How a magic job's spells are chanted and released: each [`cMagicChantParam`](../../data-classes/game-data-tables/cMagicChantParam.md) is one spell, with the chant's motion and time, an optional second stage, the shot's joint, offset and aim without lock-on, the shell it fires, the cameras, the auto-aim and the command word ([rMagicCommandWord](rMagicCommandWord.md)). One file per job and per magic-using human enemy, 23 files, 305 spells. See [Human enemies and jobs](../../../explanation/resources/human-enemies-and-jobs.md).
+
 <!-- data-model:generated begin -->
 The classes `rMagicChantParam` holds its data in, from the DWARF layout records: 2 types with 46 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -78,8 +80,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cMagicChantParam`](../../data-classes/game-data-tables/cMagicChantParam.md) |  | `MtObject` | 46 |
-| `rMagicChantParam::MyDTI` |  | `MtDTI` | 0 |
+| [`cMagicChantParam`](../../data-classes/game-data-tables/cMagicChantParam.md) | One record per spell of a magic job or human enemy. | `MtObject` | 46 |
+| `rMagicChantParam::MyDTI` | None: the class's run-time type record (MT framework). | `MtDTI` | 0 |
 
 ### Fields of `rMagicChantParam`
 

@@ -53,6 +53,8 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cErosionRegionScaleChange>::l
 
 ## Data model
 
+How an eroded region's size changes: three [`cErosionRegionScaleChange`](../../data-classes/game-data-tables/cErosionRegionScaleChange.md) records, a starting scale and the frames the change takes, in one file all enemies share (`em_common/obj/em/emParams/emErosionScaleChange.scl_change`). See [Erosion](../../../explanation/resources/erosion.md).
+
 <!-- data-model:generated begin -->
 The classes `rErosionRegionScaleChange` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -66,8 +68,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cErosionRegionScaleChange`](../../data-classes/game-data-tables/cErosionRegionScaleChange.md) |  | `MtObject` | 2 |
-| `rErosionRegionScaleChange::MyDTI` |  | `MtDTI` | 0 |
+| [`cErosionRegionScaleChange`](../../data-classes/game-data-tables/cErosionRegionScaleChange.md) | Three scale changes shared by every enemy. | `MtObject` | 2 |
+| `rErosionRegionScaleChange::MyDTI` | None: the class's run-time type record (MT framework). | `MtDTI` | 0 |
 
 ### Fields of `rErosionRegionScaleChange`
 

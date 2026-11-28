@@ -61,6 +61,8 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Data model
 
+Where an enemy fires each shot from: [`cShotReqInfo`](../../data-classes/game-data-tables/cShotReqInfo.md) records of a shot (group and index), a joint and offsets. 138 enemies carry a file. See [Enemy behaviour tables](../../../explanation/resources/enemy-behaviour-tables.md).
+
 <!-- data-model:generated begin -->
 The classes `rShotReqInfo` holds its data in, from the DWARF layout records: 2 types with 8 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -74,8 +76,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cShotReqInfo`](../../data-classes/game-data-tables/cShotReqInfo.md) |  | `MtObject` | 8 |
-| `rShotReqInfo::MyDTI` |  | `MtDTI` | 0 |
+| [`cShotReqInfo`](../../data-classes/game-data-tables/cShotReqInfo.md) | The shots of one enemy, 138 files. | `MtObject` | 8 |
+| `rShotReqInfo::MyDTI` | None: the class's run-time type record (MT framework). | `MtDTI` | 0 |
 
 ### Fields of `rShotReqInfo`
 

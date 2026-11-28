@@ -14,11 +14,11 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mCancelTimer` | `f32` |  |  |
-| 0xc | `mCancelWaitTimer` | `f32` |  |  |
-| 0x10 | `mScaleActiveRate` | `f32` |  |  |
-| 0x14 | `mScaleInActiveMax` | `f32` |  |  |
-| 0x18 | `mScaleInActiveMin` | `f32` |  |  |
+| 0x8 | `mCancelTimer` | `f32` |  | When a small enemy's erosion is cancelled: 360, 480 or 600. *(inferred: the field name; 6, 8 or 10 seconds if frames, not traced)* |
+| 0xc | `mCancelWaitTimer` | `f32` |  | The wait before the cancel; equal to `mCancelTimer` in all 14 files. *(inferred: the field name)* |
+| 0x10 | `mScaleActiveRate` | `f32` |  | The enemy's scale while eroded: 1.14 to 1.3, so eroded enemies grow by 14% to 30%. *(inferred: the field name and values)* |
+| 0x14 | `mScaleInActiveMax` | `f32` |  | The upper bound of the scale while the erosion is inactive: 0.88 to 1.07. *(inferred: the field name)* |
+| 0x18 | `mScaleInActiveMin` | `f32` |  | The lower bound of that scale: 0.77 to 1. *(inferred: the field name)* |
 
 ## Where the code reads it
 

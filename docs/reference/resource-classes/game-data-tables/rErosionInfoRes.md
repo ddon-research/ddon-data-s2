@@ -47,6 +47,8 @@ Every member (2) is a type the dump does not print, and no extractor JSON names 
 
 ## Data model
 
+The erosion timers of the enemies the game calls *Infected* and *Severely Infected*: one [`cErosionInfoRes`](../../data-classes/game-data-tables/cErosionInfoRes.md) record with four regrow timers and five cancel timers, in the enemy's own folder beside its [rErosionRegion](rErosionRegion.md). Eight enemies carry one, the large infected kinds such as em015012, the Infected Gorecyclops, and the Scourge (em020601); the [Erosion](../../../explanation/resources/erosion.md) page lists them all. The timers' units are not traced.
+
 <!-- data-model:generated begin -->
 The classes `rErosionInfoRes` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -60,8 +62,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cErosionInfoRes`](../../data-classes/game-data-tables/cErosionInfoRes.md) |  | `MtObject` | 2 |
-| `rErosionInfoRes::MyDTI` |  | `MtDTI` | 0 |
+| [`cErosionInfoRes`](../../data-classes/game-data-tables/cErosionInfoRes.md) | One record per eroded enemy, in the enemy's folder beside its erosion regions. | `MtObject` | 2 |
+| `rErosionInfoRes::MyDTI` | None: the class's run-time type record (MT framework). | `MtDTI` | 0 |
 
 ### Fields of `rErosionInfoRes`
 

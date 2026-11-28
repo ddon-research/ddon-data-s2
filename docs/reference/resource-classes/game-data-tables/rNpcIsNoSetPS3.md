@@ -56,6 +56,8 @@ ddon-extractor's JSON agrees on all 16 values compared.
 
 ## Data model
 
+Four NPC placements the PS3 client leaves out: each [`cNpcIsNoSetPS3`](../../data-classes/game-data-tables/cNpcIsNoSetPS3.md) names a stage (120, Farana Plains), a layout set group and a unit. The stage names come from the stage list.
+
 <!-- data-model:generated begin -->
 The classes `rNpcIsNoSetPS3` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -69,8 +71,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cNpcIsNoSetPS3`](../../data-classes/game-data-tables/cNpcIsNoSetPS3.md) |  | `MtObject` | 4 |
-| `rNpcIsNoSetPS3::MyDTI` |  | `MtDTI` | 0 |
+| [`cNpcIsNoSetPS3`](../../data-classes/game-data-tables/cNpcIsNoSetPS3.md) | Four NPC placements in Farana Plains. | `MtObject` | 4 |
+| `rNpcIsNoSetPS3::MyDTI` | None: the class's run-time type record (MT framework). | `MtDTI` | 0 |
 
 ### Fields of `rNpcIsNoSetPS3`
 

@@ -15,11 +15,11 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mCondition` | `u32` |  |  |
-| 0x10 | `mParam0` | `u64` |  |  |
-| 0x18 | `mParam1` | `u64` |  |  |
-| 0x20 | `mCkAndOR` | `u32` |  |  |
-| 0x24 | `mReverse` | `bool` |  |  |
+| 0x8 | `mCondition` | `u32` |  | The kind of condition, 0 to 10. *(inferred: the field name)* |
+| 0x10 | `mParam0` | `u64` |  | Its first parameter. *(inferred: the field name)* |
+| 0x18 | `mParam1` | `u64` |  | Its second parameter (120 to 360 in some). *(inferred: the field name)* |
+| 0x20 | `mCkAndOR` | `u32` |  | How it joins the others: 0 or 1. *(inferred: the field name)* |
+| 0x24 | `mReverse` | `bool` |  | Whether the condition is negated: true in 24 of 428. *(inferred: the field name)* |
 
 ## Where the code reads it
 

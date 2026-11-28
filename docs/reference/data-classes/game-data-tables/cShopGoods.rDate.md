@@ -15,9 +15,9 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mYear` | `u16` |  |  |
-| 0xa | `mMonth` | `u8` |  |  |
-| 0xb | `mDay` | `u8` |  |  |
+| 0x8 | `mYear` | `u16` |  | The year. *(the field name)* |
+| 0xa | `mMonth` | `u8` |  | The month, 1 to 12; 0 unset. *(the field name; values)* |
+| 0xb | `mDay` | `u8` |  | The day of the month; 0 unset. *(the field name; values)* |
 
 ## Where the code reads it
 

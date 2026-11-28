@@ -14,8 +14,8 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x10 | `mInitScale` | `MtVector3` | 16 |  |
-| 0x20 | `mChangeFrame` | `f32` |  |  |
+| 0x10 | `mInitScale` | `MtVector3` | 16 | The scale the change starts from, a vector per axis. *(inferred: the field name)* |
+| 0x20 | `mChangeFrame` | `f32` |  | How many frames the change takes: 10, 10 and 0 in the three records. *(inferred: the field name)* |
 
 ## Where the code reads it
 

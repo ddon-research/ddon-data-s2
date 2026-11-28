@@ -73,6 +73,8 @@ The first 8 of 24 members. ddon-extractor's JSON agrees on all 28,176 values com
 
 ## Data model
 
+The named variants of enemies ("Bounty", "Training", "Final Training", "Treasure Guard", "Mutated", "Dangerous"): each [`cNamedParam`](../../data-classes/game-data-tables/cNamedParam.md) gives the name, how it joins the enemy's own (`NAMED_TYPE`: prefix, suffix, replace) and the variant's stats as percentages of the enemy's, 100 being unchanged. `sSetManager::getNamedData` finds a record by its id. See [Enemy behaviour tables](../../../explanation/resources/enemy-behaviour-tables.md).
+
 <!-- data-model:generated begin -->
 The classes `rNamedParam` holds its data in, from the DWARF layout records: 2 types with 24 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -86,8 +88,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cNamedParam`](../../data-classes/game-data-tables/cNamedParam.md) |  | `MtObject` | 24 |
-| `rNamedParam::MyDTI` |  | `MtDTI` | 0 |
+| [`cNamedParam`](../../data-classes/game-data-tables/cNamedParam.md) | The 1,174 named variants every enemy may take. | `MtObject` | 24 |
+| `rNamedParam::MyDTI` | None: the class's run-time type record (MT framework). | `MtDTI` | 0 |
 
 ### Fields of `rNamedParam`
 

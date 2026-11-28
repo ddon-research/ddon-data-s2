@@ -21,7 +21,7 @@ How the client plays sound: one sound system on the platform's audio library, ba
 
 ## From a request to a voice
 
-The question the diagram answers: which resources does a sound pass through before it plays? An arrow points from a resource or object to what it feeds *(inferred from the class names and members; playback's bodies are not examined here)*.
+The diagram shows the resources a sound passes through before it plays. An arrow points from a resource or object to what it feeds *(inferred from the class names and members; playback's bodies are not examined here)*.
 
 ```mermaid
 --8<-- "diagrams/architecture-sound-path.mmd"

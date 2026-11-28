@@ -13,7 +13,7 @@ The game's application is `sDDOMain : sMain` (`DD_ONLINE/prog/sDDOMain.h`). It a
 
 ## The order of a frame
 
-`sDDOMain::MOVE_PROFILE` names 68 profiling phases, numbered in steps of ten. `beginProfile(MOVE_PROFILE)` and `endProfile()` bracket each, so the enumeration reads as the frame's step list. The question the diagram answers: in what order does a frame step the systems, and which systems keep work open across phases? The top row is the 68 phases in eight groups, left to right in enumeration order; each bar below runs from a system's begin phase to its end phase. Everything is dashed because the order is *inferred* (see the admonition).
+`sDDOMain::MOVE_PROFILE` names 68 profiling phases, numbered in steps of ten. `beginProfile(MOVE_PROFILE)` and `endProfile()` bracket each, so the enumeration reads as the frame's step list. The diagram shows in what order a frame steps the systems, and which systems keep work open across phases. The top row is the 68 phases in eight groups, left to right in enumeration order; each bar below runs from a system's begin phase to its end phase. Everything is dashed because the order is *inferred* (see the admonition).
 
 ![A frame as a timeline: eight dashed groups of MOVE_PROFILE phases from 000-020 (sMain, setup, networks) to 610-660 (archive manager, memory check); below them six bars from begin to end phase: GUI 290 to 550, GPU particles 360 to 560, physics 380 to 590, primitives 490 to 580, coprocessor 500 to 600, and the render thread 530 to 540, all ending in the 540-600 group.](../../diagrams/architecture-frame-timeline.svg)
 

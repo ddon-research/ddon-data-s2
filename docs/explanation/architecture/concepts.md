@@ -15,7 +15,7 @@ Every `MtObject` class has a static `DTI` of a nested `MyDTI : MtDTI` class and 
 
 `MtDTI::from(u32 id)` and `from(name, root)` find a type. This is how files name classes: an archive entry, an XFS object and a serialized property all carry a DTI id, and the loader turns it into an object with `newInstance` ([Resource lifecycle](../resources/lifecycle.md)). The id is a hash of the class name.
 
-The question the picture answers: how does an object reach its type, and how do the types form a tree? `getDTI()` in the fixed part of every vtable returns the class's record; the record is drawn to offset with its packed word as bits, and its three type pointers link the records into the class tree. The dashed field is *inferred*.
+The picture shows how an object reaches its type and how the types form a tree. `getDTI()` in the fixed part of every vtable returns the class's record; the record is drawn to offset with its packed word as bits, and its three type pointers link the records into the class tree. The dashed field is *inferred*.
 
 ![MtObject's vtable: slots 0 and 1 the destructors, 2 createUI, 3 isEnableInstance, 4 createProperty, 5 getDTI, then from slot 6 a subclass's own virtuals, for example cUnit::move at 9 and cResource::load at 11; getDTI returns an MtDTI record of 0x38 bytes: the vtable pointer, mName, mpNext, mpChild, mpParent, mpLink dashed as the next in its hash bucket, the packed word at 0x30 and mID at 0x34; the packed word as bits: mSize 0 to 22 in 4-byte units, mAllocatorIndex 23 to 28, mAttr 29 to 31; the type tree: MtObject::DTI's mpChild points to cResource::DTI, which points by mpNext to cUnit::DTI and on to MtObject's other direct subclasses, each pointing back by mpParent.](../../diagrams/architecture-object-and-dti.svg)
 

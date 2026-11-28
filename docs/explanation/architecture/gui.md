@@ -1,6 +1,6 @@
 # About the GUI
 
-How the client draws its interface: the GUI system, the GUI unit and the object and instance trees it builds from an `rGUI` resource, the fonts and messages, and the game's menus on top. For readers who know [units](game-logic.md#units-and-move-lines) and the [resource system](../resources/lifecycle.md).
+Every screen of the game, from the title to the game menu, is drawn by one GUI framework. A screen is a unit like any other, built from a layout file into trees of objects and instances, and its texts and fonts are resources of their own. This page explains how those parts work together, then how the game builds its menus on top and which code opens which screen. It assumes [units](game-logic.md#units-and-move-lines) and the [resource system](../resources/lifecycle.md).
 
 !!! warning "Partial"
     The classes and their links are DWARF declarations. Of the GUI code's methods with code (the `sGUI`, `uGUI`, `rGUI`, `cGUI`, `nGUI`, menu, layout, dialog and font files), 6,732 of 10,892 have bodies. How a frame lays out and draws a screen rests mostly on structure.
@@ -23,7 +23,7 @@ How the client draws its interface: the GUI system, the GUI unit and the object 
 
 A `uGUI` derives from `uCoord`, so a screen lives on a move line and is stepped and drawn like any other unit. It holds its resource (`mpResource`, an `rGUI`, set by the virtual `setResource`), an instance tree (`mpInstanceRoot` and one list per instance kind) and the objects (one list per object kind, from `mpObjTextList` to `mpObjRootList`). One block of memory holds them all (`mpBatchMemAlloc`), and a screen can be duplicated from another (`pDuplicateInstance`, `mpDuplicateMemAllocBuffer`).
 
-The question the diagram answers: how do the GUI's parts refer to each other? An arrow points from a holder to what it holds or reads.
+The diagram shows how the GUI's parts refer to each other. An arrow points from a holder to what it holds or reads.
 
 ```mermaid
 --8<-- "diagrams/architecture-gui-parts.mmd"
@@ -39,13 +39,13 @@ The game puts its interface in `uGUIBase` subclasses (179 `uGUI*` classes in `DD
 
 ### Who opens a screen
 
-A screen opens when code creates it and puts it on a move line, or hands it to `sGUIExt`. The reconstruction's bodies show four ways: `sGUIExt::newSingletonMenu(&uGUIX::DTI)`, `sGUIExt::setSingletonMenu(uGUIX::DTI.newInstance())`, `cMenuBase::registerGUI(uGUIX::DTI, line, group)`, and `new uGUIX` followed by `sUnit::addBottom(line, unit, group)` or `mUnitWatcher.addUnit(unit, line, group)`. An opener counts as proven when its body is proven from the ELF or is a recorded body the body oracle proves again: 33 such edges open 27 screens.
+A screen opens when code creates it and puts it on a move line, or hands it to `sGUIExt`. The reconstruction's bodies show four ways: `sGUIExt::newSingletonMenu(&uGUIX::DTI)`, `sGUIExt::setSingletonMenu(uGUIX::DTI.newInstance())`, `cMenuBase::registerGUI(uGUIX::DTI, line, group)`, and `new uGUIX` followed by `sUnit::addBottom(line, unit, group)` or `mUnitWatcher.addUnit(unit, line, group)`. An opener counts as proven when its body is proven from the ELF or is a recorded body that is proven equivalent to the ELF's code again on every check: 33 such edges open 27 screens.
 
 There is no state diagram of the screens. A screen joins a move line beside the one that opened it, several run at once, and no body shows a return or an exit edge, so states that exclude each other would be a claim without evidence.
 
 The game menu is the largest hub. `sGUIExt::createGameMenu` makes `uGUIGameMenu` the singleton menu, and each of its `evSelect*` handlers adds one screen with `mUnitWatcher.addUnit(new …, 18u, sUnitExt::GPT_UI_SUB)`: on move line 18, in the sub-screen group, beside the menu itself.
 
-The question the diagram answers: which screens does the game menu open? An arrow points from the opener to the screen it creates, labelled with the method that does it.
+The diagram shows the screens the game menu opens. An arrow points from the opener to the screen it creates, labelled with the method that does it.
 
 ```mermaid
 --8<-- "diagrams/architecture-gui-game-menu.mmd"

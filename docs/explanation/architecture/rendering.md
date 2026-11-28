@@ -19,7 +19,7 @@ How the client turns its units into a frame: units record draw commands into `cD
 | Effects | `sEffect`, `uEffect`, `uBaseEffect`, `cEffect`, `cParticleManager`, 19 `cParticleGenerator*` units (billboard, trail, polyline, lens flare, light shaft, model and others), `rEffectList`, `rEffectAnim`, `rEffectStrip`, `rEffect2D`, `sGpuParticle` | `XFramework/` |
 | Primitives | `sPrimitive`, `cPrim`, `cPrimBuffer`, `nPrim` | `XFramework/` |
 
-The question the picture answers: how do the layers reach each other? An arrow is a member or a declared parameter, named on it; the dashed one is *inferred*. Below the layers, a `cDraw::TAG` as bits and fields.
+The picture shows how the layers reach each other. An arrow is a member or a declared parameter, named on it; the dashed one is *inferred*. Below the layers, a `cDraw::TAG` as bits and fields.
 
 ![The layers as boxes: drawn units, effects and primitives at the top; drawn units record into the draw commands (cDraw) through cUnit::draw(cDraw*) and reach the resources through uModel::setModel(rModel*); the render system holds the draw commands (mDraw, mpDrawTags[2]) and, dashed, submits to the device layer, the nDraw namespace; the resources reach the device layer through rTexture::mpTexture, an nDraw::Texture pointer; scene and shaders beside. Below, cDraw::TAG: cmdpri at 0x0 with pri in bits 0 to 26 and pass in 27 to 31, padding at 0x4, and pcmd at 0x8 pointing to a cDraw::CMD.](../../diagrams/architecture-render-layers.svg)
 
@@ -31,7 +31,7 @@ A unit draws by recording, not by calling the device: `cUnit::draw(cDraw*)` is i
 
 `sRender` has its own thread (`mThreadHandle`, `mThreadID`) and two semaphores (`mRenderEvent`, `mSyncEvent`), flags for parallel transfer and parallel rendering (`mParallelTrans`, `mParallelRendering`), the device, device context and core from `nDraw` (`mpDevice`, `mpDeviceContext`, `mpCore`), the screen and display sizes, the gamma, and per-frame switches for 20 filters and 2 fogs (`mIsDrawFilterArray[20]`, `mIsDrawFogArray[2]`). `sRender::ParallelExecuteContext` pairs a thread with a `RenderContext` (an `nDraw::DeviceContext` with its command and resource buffers) and a slice of the tag array (`mpTag`, `mTagNum`): the tags are split across threads, each recording its own command buffer *(inferred from the members; the bodies are not examined here)*.
 
-The question the diagram answers: how does a frame's drawing cross from the main thread to the render thread? Arrows are calls or signals, in the frame's order.
+The diagram shows how a frame's drawing crosses from the main thread to the render thread. Arrows are calls or signals, in the frame's order.
 
 ```mermaid
 --8<-- "diagrams/architecture-render-thread.mmd"

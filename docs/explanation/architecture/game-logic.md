@@ -24,13 +24,13 @@ Everything that exists in the world, and much that only takes part in the frame,
 
 A unit sits in a doubly linked list (`mpNextUnit`, `mpPrevUnit`) on one move line, a 7-bit field (`mMoveLine`). `sUnit` (`XFramework/sUnit.h`) holds the lines: `MOVE_LINE` runs from `LINE_0` to `LINE_63` (`MAX_MOVELINE = 64`, `NOT_CHAINED = 127`), and each `sUnit::MoveLine` has its own delta time, pause and draw flags and a parallel flag (`mParallel`, set by default in its reconstructed constructor). Units also belong to 64-bit unit groups (`mUnitGroup`, `getDefaultUnitGroup`), which `sUnit` can stop moving or drawing as a set (`isGroupMove`, `isGroupDraw`).
 
-The question the diagram answers: how does `sUnit` hold the units, and which virtual does each pass call? Each `sUnit::MoveLine` points to its first and last unit (`mpTop`, `mpBottom`), the units link to each other both ways, and each pass walks every line; an arrow is a pointer member, named on it.
+The diagram shows how `sUnit` holds the units and which virtual each pass calls. Each `sUnit::MoveLine` points to its first and last unit (`mpTop`, `mpBottom`), the units link to each other both ways, and each pass walks every line; an arrow is a pointer member, named on it.
 
 ![sUnit holding its 64 move lines; MoveLine 0 with mpTop pointing to the first of three units and mpBottom to the last, the units linked by mpNextUnit and mpPrevUnit; MoveLine 1 with two units; a note that a unit names its line in a 7-bit field; beside it the four passes with their vtable slots: move() slot 9 at 240, sync() slot 11 at 320, moveAfter() slot 10 at 330, draw(cDraw*) slot 12; below, the 64-bit unit groups.](../../diagrams/architecture-move-lines.svg)
 
 ## The character hierarchy
 
-The question: how do the game's world objects derive from the framework's unit? An arrow points from a class to its base; every edge is DWARF inheritance, and the framework's classes are the four at the top.
+The game's world objects all derive from the framework's unit, and the next diagram shows how. An arrow points from a class to its base; every edge is DWARF inheritance, and the framework's classes are the four at the top.
 
 ```mermaid
 --8<-- "diagrams/architecture-unit-hierarchy.mmd"

@@ -15,13 +15,13 @@ How the client talks to its servers: the two server connections, their packet fr
 
 `sNetwork` holds the framework layer: an `MtNetCore`, four `nNetwork::Context`s and four `nNetwork::Session`s, ranking, voice chat, shared memory, achievements and storage. `sNetworkExt` adds the game layer: `mpLoginServer` (`cNetLoginServer`), `mpGameServer` (`cNetGameServer`), a session manager and two `cNetStorage`s for world and character information. The frame steps the network first, at `MOVE_PROFILE_010_MOVE_NETWORKS` ([Main loop and threads](main-loop.md#the-order-of-a-frame)).
 
-The question the picture answers: which object holds which, down to the two server connections, and what does a packet start with? A band is a tree; an arrow is a pointer member, named on it; the dashed parts are *inferred* from names, since the transport's bodies are stubs ([Framing](#framing)).
+The picture shows which object holds which, down to the two server connections, and what a packet starts with. A band is a tree; an arrow is a pointer member, named on it; the dashed parts are *inferred* from names, since the transport's bodies are stubs ([Framing](#framing)).
 
 ![Three bands. Game: sNetworkExt, holding cNetLoginServer by mpLoginServer and cNetGameServer by mpGameServer, each holding its connection by mpConnection, cSeedLoginSvConnection and cSeedGameSvConnection, both cSeedServerConnection, exchanging packets, dashed, with the login server and the game server outside the client. XFramework: sNetwork, the base of sNetworkExt, with four nNetwork contexts and sessions; the nNetwork classes and sRemoteProcedure; cHttpClient, cWebsocketClient and 71 cCaplink requests, exchanging requests, dashed, with Capcom's web services. MT: MtNetCore, which sNetwork holds by mpCore; the sockets, sessions, P2P and resolver; the PS4 PSN context and socket. Below, one packet: stPacketHeader's size, type and error, a u16 each at 0x0, 0x2 and 0x4, then, dashed, the body: one Protocol packet class's fields, Camellia-encrypted unless isNoCipher exempts the command.](../../diagrams/architecture-network-layers.svg)
 
 ## The server connections
 
-`cNetLoginServer` and `cNetGameServer` each own one connection (`mpConnection`): a `cSeedLoginSvConnection` or a `cSeedGameSvConnection`, both `cSeedServerConnection : MtObject` (`DD_ONLINE/prog/cSeedServerConnection.h`). A connection is a state machine with one virtual step per state. The question the diagram answers: which states does a connection pass through? An arrow is a transition the state names imply *(inferred: the move functions are stubs)*.
+`cNetLoginServer` and `cNetGameServer` each own one connection (`mpConnection`): a `cSeedLoginSvConnection` or a `cSeedGameSvConnection`, both `cSeedServerConnection : MtObject` (`DD_ONLINE/prog/cSeedServerConnection.h`). A connection is a state machine with one virtual step per state. A connection passes through a fixed set of states, which the diagram shows. An arrow is a transition the state names imply *(inferred: the move functions are stubs)*.
 
 ```mermaid
 --8<-- "diagrams/architecture-connection-states.mmd"
@@ -58,7 +58,7 @@ A connection's received packets go to `callOnPacketFunc(u32 index, CPacket*)`, a
 
 ## Logging in
 
-The login session's packet names give its order. The question: how does a client get from start to the game server? Each arrow is a packet from the list; the order is *inferred* from the names, since the flows' bodies are stubs.
+The login session's packet names give its order. The diagram follows a client from its start to the game server. Each arrow is a packet from the list; the order is *inferred* from the names, since the flows' bodies are stubs.
 
 ```mermaid
 --8<-- "diagrams/architecture-login-sequence.mmd"

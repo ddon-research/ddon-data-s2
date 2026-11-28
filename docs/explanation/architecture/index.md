@@ -57,7 +57,7 @@ What the code shows, each point with the page that covers it:
 
 ## 5 Building blocks, level 1
 
-The question: which layers is the client built from, and which way do they depend? An arrow points from a layer to one it builds on; the evidence is inheritance across trees (a `DD_ONLINE` class deriving from an `XFramework` class, an `XFramework` class from an `MT` one). Units per tree are DWARF compile units.
+The client is built from layers, and the diagram shows which way they depend on each other. An arrow points from a layer to one it builds on; the evidence is inheritance across trees (a `DD_ONLINE` class deriving from an `XFramework` class, an `XFramework` class from an `MT` one). Units per tree are DWARF compile units.
 
 ```mermaid
 --8<-- "diagrams/architecture-layers.mmd"

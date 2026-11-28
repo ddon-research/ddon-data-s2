@@ -17,7 +17,7 @@ Two classes that link count once per pair, however many members or calls join th
 
 ## The categories and their links
 
-The question the diagram answers: which categories of resource load which others, and how strongly? Each box is a category with its class count and the links inside it; an arrow points from the category that holds or loads to the one it loads, and its number and width are the class links between them. Only pairs with 3 or more links are drawn; the line style is the strongest evidence among them, as the legend says.
+The diagram shows which categories of resource load which others, and how strongly. Each box is a category with its class count and the links inside it; an arrow points from the category that holds or loads to the one it loads, and its number and width are the class links between them. Only pairs with 3 or more links are drawn; the line style is the strongest evidence among them, as the legend says.
 
 ![The 13 resource categories as boxes: stage and map in the centre with arrows to sound (20 links), effect (10), texture and material (8), event and camera (7), collision and physics (4) and model and mesh (3); effect to texture and material (9) and to model and mesh (3); event and camera to effect, model and texture by harness loads only; GUI and text to sound and to texture; game data tables to model, sound, animation and collision by file bytes only; AI and FSM and game data (other) with no link of 3 or more; archive and container as a box of its own; a legend for the box and the three line styles.](../../diagrams/resources-category-graph.svg)
 
@@ -33,7 +33,7 @@ The links under 3 are in `out-category-graph.tsv`. Among them: stage and map →
 
 ## What a map is drawn from
 
-A map is not a model with its textures. Its file, `rStageInfo` (`.sti`, 293 files such as `stage/st0100/st0100/scr/st0100/etc/st0100.sti`), holds pointers to the stage's parts, and the geometry comes through a scheduler and a material list. The question the diagram answers: which resources does a stage file lead to, down to its textures? An arrow points from a class to one it holds or loads, labelled with the member or call; a solid arrow is code (a DWARF member or a reconstructed `create`), the dotted one a load only the harness ran.
+A map is not a model with its textures. Its file, `rStageInfo` (`.sti`, 293 files such as `stage/st0100/st0100/scr/st0100/etc/st0100.sti`), holds pointers to the stage's parts, and the geometry comes through a scheduler and a material list. The diagram shows which resources a stage file leads to, down to its textures. An arrow points from a class to one it holds or loads, labelled with the member or call; a solid arrow is code (a DWARF member or a reconstructed `create`), the dotted one a load only the harness ran.
 
 ```mermaid
 --8<-- "diagrams/resources-stage-chain.mmd"

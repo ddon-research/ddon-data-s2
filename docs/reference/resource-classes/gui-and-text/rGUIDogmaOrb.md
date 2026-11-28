@@ -32,6 +32,20 @@ One page of the Dogma Orb board: per element its parameter type, id and value, t
 
 A default [rTbl2](../../formats/rtbl2.md) table: version, record count (8 in 32 of 40 files), then the records. `loadData` (0x67be60) reads each `cGUIDogmaOrbRes` with `nDDOIO::readData`: `mElementId`, `mParamType`, `mParamId`, `mParamValue`, `mRequireOrb`, `mIconNo`. The class has no `save`; the round trip uses the reconstruction's derived save.
 
+## Sample values
+
+`nativePC/rom/ui/uGUIDogmaOrb/ui/00_param/orb_devote/dgmorbres_pawn_1_br1.dgm` (200 bytes): 8 records of `cGUIDogmaOrbRes` (32 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mElementId` | `mParamType` | `mParamId` | `mParamValue` | `mRequireOrb` | `mIconNo` |
+| --- | --- | --- | --- | --- | --- |
+| 169 | 1 | 0 | 30 | 10 | 0 |
+| 170 | 9 | 232 | 2 | 30 | 1 |
+| 171 | 2 | 0 | 20 | 10 | 2 |
+| 172 | 1 | 0 | 50 | 25 | 3 |
+| 173 | 1 | 0 | 60 | 40 | 4 |
+
+ddon-extractor's JSON agrees on all 48 values compared.
+
 ## References
 
 | Direction | Class | Kind |

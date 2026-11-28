@@ -32,6 +32,20 @@ The augments (abilities) the menus list: per ability its id, name and descriptio
 
 A default [rTbl2](../../formats/rtbl2.md) table: version, record count (452), then the records. `loadData` (0x63e040) reads each `cAbilityData` with `nDDOIO::readData`, member by member: `mId`, `mMsgNameIndex`, `mMsgExpIndex`, `mIconId`, `mCost`, `mSortNo` (`u16` each, 0x8 to 0x12) and `mIsPawnDisable` (0x14, `bool`). The class has no `save`; the round trip uses the reconstruction's derived save.
 
+## Sample values
+
+`nativePC/rom/ui/gui_cmn/ui/00_param/skill_ability/ability_data.abd` (5,884 bytes): 452 records of `rAcquirement::cAbilityData` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mId` | `mMsgNameIndex` | `mMsgExpIndex` | `mIconId` | `mCost` | `mSortNo` | `mIsPawnDisable` |
+| --- | --- | --- | --- | --- | --- | --- |
+| 27 | 0 | 0 | 0 | 4 | 0 | false |
+| 62 | 1 | 1 | 4 | 3 | 0 | false |
+| 82 | 2 | 2 | 0 | 4 | 0 | false |
+| 111 | 3 | 3 | 5 | 5 | 0 | false |
+| 126 | 4 | 4 | 2 | 2 | 0 | false |
+
+ddon-extractor's JSON agrees on all 3,164 values compared.
+
 ## References
 
 | Direction | Class | Kind |

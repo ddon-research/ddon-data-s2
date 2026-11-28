@@ -44,6 +44,23 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cPrologueHmStatus>::load` (0x
 
 No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/game_common/param/prologue_status.phs` (92 bytes): 4 records of `cPrologueHmStatus` (32 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| Field | Record 0 | Record 1 | Record 2 | Record 3 |
+| --- | --- | --- | --- | --- |
+| `mJob` | 1 | 3 | 4 | 5 |
+| `mLv` | 15 | 15 | 15 | 15 |
+| `mAtk` | 72 | 75 | 48 | 78 |
+| `mDef` | 24 | 20 | 9 | 31 |
+| `mMAtk` | 48 | 50 | 72 | 78 |
+| `mMDef` | 19 | 20 | 24 | 31 |
+| `mCustomId1` | 1 | 1 | 1 | 1 |
+| `mCustomId2` | 6 | 8 | 3 | 3 |
+
+The first 8 of 17 members. ddon-extractor's JSON agrees on all 24 values compared.
+
 ## References
 
 | Direction | Class | Kind |

@@ -39,6 +39,20 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cQuestSequence>::load` (0x1aa
 
 The class has an out-of-line `saveData(MtDataWriter&, cQuestSequence*)` (0x6b8420, a proven body, vtable slot 22) that writes `mSeqNo` and `mQstId` with `nDDOIO::writeData`, but no table-level `save` in the ELF, so the census counts no own round trip; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/game_common/quest/QuestSequence.qsq` (2,656 bytes): 331 records of `cQuestSequence` (16 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mSeqNo` | `mQstId` |
+| --- | --- |
+| 0 | 1 |
+| 1 | 2 |
+| 2 | 3 |
+| 3 | 4 |
+| 4 | 5 |
+
+ddon-extractor's JSON agrees on all 331 values compared.
+
 ## References
 
 | Direction | Class | Kind |

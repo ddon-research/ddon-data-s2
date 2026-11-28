@@ -32,6 +32,18 @@ When an NPC's or pawn's message groups apply: per group serial, the quest that s
 
 `rSituationMsgCtrl::load` (0x6bc2a0) reads the magic and the version (either wrong returns false), then `mArray` (0x70) with `nDDOIO::readMtArray`: a count and that many `cSituationData` (`mGroupSerial`, `mStartQuestId`, `mIsStartQuestIdStart`, `mEndQuestId`, `mIsEndQuestIdStart`). `rSituationMsgCtrl::save` (0x6bc350) writes the magic, the version and the array with `nDDOIO::writeMtArray`. The group serials name groups of the [rMsgSet](rMsgSet.md) beside it *(inferred from the shared folders and names)*.
 
+## Sample values
+
+`nativePC/rom/clankyoten/ui/00_message/pawn/clan/ppm001.smc` (264 bytes): 18 records in the extractor's `SituationMsgCtrl` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+
+| `EndQuestId` | `GroupSerial` | `IsEndQuestIdStart` | `IsStartQuestIdStart` | `StartQuestId` |
+| --- | --- | --- | --- | --- |
+| 0 | 19911 | false | false | 0 |
+| 0 | 19912 | false | false | 0 |
+| 0 | 19913 | false | false | 0 |
+| 0 | 19914 | false | false | 0 |
+| 0 | 19915 | false | false | 0 |
+
 ## References
 
 | Direction | Class | Kind |

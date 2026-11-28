@@ -54,6 +54,23 @@ That is 90 bytes of fields, then the nested table. The HP is stored as five base
 
 No `save` of its own; the reconstruction writes a derived save for this class, nested table included.
 
+## Sample values
+
+`nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100.prs` (106 bytes): 1 record of `cParentRegionStatusParam` (128 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| Field | Record 0 |
+| --- | --- |
+| `mNo` | 0 |
+| `mRegionCategory` | 0 |
+| `mIsReGenerate` | false |
+| `mRegenerateProprirty` | 25 |
+| `mHpMax` | 180 |
+| `mShPMax` | 10 |
+| `mShPSpeed` | 2 |
+| `mShPResetTimerMax` | 30 |
+
+The first 8 of 21 members. 1 member the dump does not print and the extractor does not name is left out. ddon-extractor's JSON agrees on all 18 values compared.
+
 ## References
 
 | Direction | Class | Kind |

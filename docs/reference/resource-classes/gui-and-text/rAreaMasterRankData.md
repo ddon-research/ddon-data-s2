@@ -32,6 +32,20 @@ The ranks of one area's Area Master: per rank the message group, the points it n
 
 A default [rTbl2](../../formats/rtbl2.md) table: version, record count (15 in every file), then the records. `loadData` (0x645c50) reads each `cAreaMasterRankData`: `mMsgGroupSerial` and `mPoint` (`u32`), `mBonusType` (`u8`). The class has no `save`; the round trip uses the reconstruction's derived save.
 
+## Sample values
+
+`nativePC/rom/ui/uGUIAreaMaster/ui/00_param/master/am_rank_01.amr` (143 bytes): 15 records of `cAreaMasterRankData` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mMsgGroupSerial` | `mPoint` | `mBonusType` |
+| --- | --- | --- |
+| 13816 | 100 | 3 |
+| 13814 | 200 | 1 |
+| 13817 | 350 | 2 |
+| 13823 | 0 | 1 |
+| 13819 | 500 | 1 |
+
+ddon-extractor's JSON agrees on all 45 values compared.
+
 ## References
 
 | Direction | Class | Kind |

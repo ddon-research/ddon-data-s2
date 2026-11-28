@@ -40,6 +40,20 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cPartnerReactParam>::load` (0
 
 No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/MyRoom/etc/npc/partnerReact.ppr` (918 bytes): 70 records of `cPartnerReactParam` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mIsNmlAct` | `mActNo` | `mNpcMotNo` | `mNpcMotNo2` | `mNpcMotNo3` | `mNpcMotNo4` |
+| --- | --- | --- | --- | --- | --- |
+| true | 222 | 2 | 1 | 5 | 5 |
+| false | 0 | 2 | 1 | 5 | 5 |
+| false | 1 | 2 | 1 | 5 | 5 |
+| false | 2 | 2 | 1 | 5 | 5 |
+| false | 3 | 2 | 1 | 8 | 8 |
+
+ddon-extractor's JSON agrees on all 420 values compared.
+
 ## References
 
 | Direction | Class | Kind |

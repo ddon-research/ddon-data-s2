@@ -40,6 +40,20 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cNpcMeetingPlace>::load` (0x1
 
 No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/npc/npc_common/etc/npc/NpcMeetingPlace.nmp` (164 bytes): 13 records of `cNpcMeetingPlace` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mNpcId` | `mStageNo` | `mStartPosNo` |
+| --- | --- | --- |
+| 1027 | 200 | 51 |
+| 1035 | 203 | 6 |
+| 1017 | 200 | 52 |
+| 1020 | 200 | 54 |
+| 1025 | 200 | 53 |
+
+ddon-extractor's JSON agrees on all 39 values compared.
+
 ## References
 
 | Direction | Class | Kind |

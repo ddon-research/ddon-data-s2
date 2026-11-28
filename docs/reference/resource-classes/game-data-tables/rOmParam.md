@@ -68,6 +68,25 @@ Two members are not in the file: `mOmComment` (`MtString`, 0x20) and `mJointNum`
 
 `rOmParam::save` (0x1aaa920) wraps the stream in an `MtDataWriter` and calls the inlined `saveData(MtDataWriter&)`, which writes the magic, `cOmParam::DATA_VERSION` as a `u16`, a zero `u16` and the count, then `saveData(out, pData)` (0x6c6b10, a recorded body) per record in the load's order.
 
+## Sample values
+
+`nativePC/rom/base/obj/om/pmparam.omp` (682,005 bytes): 1943 records in the extractor's `OmParamTable` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+
+| Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
+| --- | --- | --- | --- | --- | --- |
+| `ArcTagID` | 1148846080 | 1148846080 | 1148846080 | 1148846080 | 1148846080 |
+| `Atk` | false | false | false | false | false |
+| `BlinkType` | 0 | 0 | 0 | 1 | 0 |
+| `BlinkTypeName` | "OM_BLINK_NONE" | "OM_BLINK_NONE" | "OM_BLINK_NONE" | "OM_BLINK_NORMAL" | "OM_BLINK_NONE" |
+| `ColliOffFrame` | 0 | 0 | 0 | 0 | 0 |
+| `DetailBehavior` | 2 | 2 | 2 | 2 | 8 |
+| `FxIndex0` | -1 | -1 | -1 | -1 | -1 |
+| `FxIndex1` | -1 | -1 | -1 | -1 | -1 |
+
+The first 8 of 60 members.
+
+*Inferred:* the extractor's `ArcTagID` is 1148846080 (0x447A0000, the bits of the `f32` 1000) in all 1,943 records, and its first record's `TargetJntNo` is 1065353216 (0x3F800000, the bits of 1.0). The load reads these two as `u32` and `s32` (order 16 above), so either the file holds floats there or the extractor's fields are shifted; no field dump covers this file to decide.
+
 ## References
 
 rOmParam has 13 resource neighbours, too many for one diagram; the category graph on [About how the resources connect](../../../explanation/resources/connectedness.md) shows the links between [the categories](../index.md#the-categories) instead.

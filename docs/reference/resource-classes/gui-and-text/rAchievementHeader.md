@@ -32,6 +32,20 @@ The achievement totals the Arisen card shows: a short list of counts *(inferred 
 
 A default [rTbl2](../../formats/rtbl2.md) table: version, record count (5 in both files), then the records. `loadData` (0x63d4e0) reads one `u32` per record into `cAchievementHeaderData::mNum` (0x8). The class has no `save`; the round trip uses the reconstruction's derived save.
 
+## Sample values
+
+`nativePC/rom/ui/uGUIArisenCard/ui/00_param/AchievementTotalInfo.ach` (28 bytes): 5 records of `cAchievementHeaderData` (16 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mNum` |
+| --- |
+| 45 |
+| 280 |
+| 98 |
+| 70 |
+| 35 |
+
+ddon-extractor's JSON agrees on all 5 values compared.
+
 ## References
 
 | Direction | Class | Kind |

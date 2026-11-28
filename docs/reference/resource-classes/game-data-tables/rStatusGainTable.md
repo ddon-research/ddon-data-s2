@@ -39,6 +39,20 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cStatusGain>::load` (0x1ab403
 
 `mRequiedDogma` is DWARF's spelling. No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/base/obj/pl/pl000000/param/etc/ability_gain_table.sg_tbl` (48 bytes): 5 records of `cStatusGain` (16 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mRequiedDogma` | `mUpStatusValue` |
+| --- | --- |
+| 10 | 1 |
+| 20 | 1 |
+| 50 | 1 |
+| 100 | 1 |
+| 250 | 1 |
+
+ddon-extractor's JSON agrees on all 5 values compared.
+
 ## References
 
 | Direction | Class | Kind |

@@ -38,6 +38,16 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cOcdElectricParam>::load` (0x
 
 No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100.eoc` (12 bytes): 1 record of `cOcdElectricParam` (16 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| Field | Record 0 |
+| --- | --- |
+| `mJointNo` | 0 |
+
+ddon-extractor's JSON agrees on the 1 value compared.
+
 ## References
 
 | Direction | Class | Kind |

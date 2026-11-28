@@ -41,6 +41,23 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cNpcCustomSkill>::load` (0x1a
 
 No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/npc/npc_common/obj/npc/npccustom.ncs` (1,064 bytes): 48 records of `cNpcCustomSkill` (32 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
+| --- | --- | --- | --- | --- | --- |
+| `mThinkId` | 100 | 101 | 102 | 103 | 104 |
+| `mCustomSkill1` | 6 | 6 | 8 | 1 | 2 |
+| `mCustomSkill2` | 2 | 2 | 4 | 7 | 5 |
+| `mCustomSkill3` | 5 | 1 | 10 | 8 | 255 |
+| `mCustomSkill4` | 1 | 7 | 255 | 4 | 255 |
+| `mCustomSkillLv1` | 7 | 9 | 10 | 9 | 5 |
+| `mCustomSkillLv2` | 5 | 9 | 10 | 9 | 5 |
+| `mCustomSkillLv3` | 5 | 9 | 6 | 7 | 1 |
+
+The first 8 of 10 members. ddon-extractor's JSON agrees on all 480 values compared.
+
 ## References
 
 | Direction | Class | Kind |

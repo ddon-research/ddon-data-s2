@@ -60,6 +60,23 @@ The dates are `rDate` members, read field by field. `mGoodsIndex` (`u32`, 0x1c) 
 
 `rShopGoods::save` (0x1ab0fa0; approximate, since the body oracle answers unavailable for its loop, while its round trip holds on 7 of 7 files) wraps the stream in an `MtDataWriter` and calls the inlined `saveData(MtDataWriter&)`, which writes the magic, `cShopGoods::DATA_VERSION` as a `u16`, a zero `u16` and the count, then `saveData(out, pData)` (0x6e6e40, a recorded body) per record with the same widths.
 
+## Sample values
+
+`nativePC/rom/sg300000/etc/goods_general.spg_tbl` (747 bytes): 21 records in the extractor's `ShopGoodsList` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+
+| Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
+| --- | --- | --- | --- | --- | --- |
+| `Category` | 0 | 0 | 0 | 0 | 0 |
+| `CategoryType` | "CATEGORY_ITEM" | "CATEGORY_ITEM" | "CATEGORY_ITEM" | "CATEGORY_ITEM" | "CATEGORY_ITEM" |
+| `EndDate` | {Day: 1, Month: 1, Year: 2000} | {Day: 1, Month: 1, Year: 2000} | {Day: 1, Month: 1, Year: 2000} | {Day: 1, Month: 1, Year: 2000} | {Day: 1, Month: 1, Year: 2000} |
+| `GoldType` | 0 | 0 | 0 | 0 | 0 |
+| `Id` | 34 | 36 | 55 | 57 | 58 |
+| `InGameDays` | 1 | 1 | 1 | 1 | 1 |
+| `MaxStockNum` | 50 | 50 | 50 | 50 | 50 |
+| `Price` | 0 | 0 | 0 | 0 | 0 |
+
+The first 8 of 17 members.
+
 ## References
 
 | Direction | Class | Kind |

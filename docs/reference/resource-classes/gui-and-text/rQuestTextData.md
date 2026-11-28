@@ -32,6 +32,17 @@ The texts a quest shows: a short list of entries, each a text type and the index
 
 `rQuestTextData::load` (0x6b8970) reads the magic and the version (either wrong returns false), then `mArray` (0x70) with `nDDOIO::readMtArray`: a count and that many `cTextData` (`mType`, `mMsgGmdIdx`, `u32` each). `rQuestTextData::save` (0x6b8870) writes the magic, the version, the count and the two words of each entry.
 
+## Sample values
+
+`nativePC/rom/quest/q00000001/ui/00_param/quest_text/q00000001_00.qtd` (44 bytes): 4 records in the extractor's `QuestTextDataList` list. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+
+| `Message` | `MsgGmdIdx` | `Type` | `TypeName` |
+| --- | --- | --- | --- |
+| {En: "Resolutions and Omens", Jp: "Resolutions and Omens"} | 0 | 0 | "QUEST_TEXT_TYPE_NAME" |
+| {En: "Gritten Fort is being raided by the Orc…", Jp: "Gritten Fort is being raided by the Orc…"} | 1 | 1 | "QUEST_TEXT_TYPE_ORDER" |
+| {En: "Make your way to Gritten Fort with Leo …", Jp: "Make your way to Gritten Fort with Leo …"} | 2 | 2 | "QUEST_TEXT_TYPE_PURPOSE" |
+| {En: "Defeat all Orcs in the fort", Jp: "Defeat all Orcs in the fort"} | 3 | 2 | "QUEST_TEXT_TYPE_PURPOSE" |
+
 ## References
 
 | Direction | Class | Kind |

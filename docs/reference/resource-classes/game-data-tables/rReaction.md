@@ -45,6 +45,20 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cReaction>::load` (0x1aa3cb0)
 
 No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/EM/EM015310/obj/em/em015310/params/em015310.rac` (953 bytes): 5 records of `cReaction` (312 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mReactCondition` † | `mAllCondition` | `mReactTrigger` † | `mReactAction` † | `mForceReaction` | `mActPrio` | `mOptionFlg` |
+| --- | --- | --- | --- | --- | --- | --- |
+| [4 entries] | true | {Count: 0, Param: 0, Param1: 0, Trigger: 17, …} | [4 entries] | 4 | 1 | 0 |
+| [4 entries] | true | {Count: 0, Param: 0, Param1: 0, Trigger: 16, …} | [4 entries] | 2 | 1 | 0 |
+| [4 entries] | true | {Count: 0, Param: 1, Param1: 0, Trigger: 16, …} | [4 entries] | 2 | 1 | 0 |
+| [4 entries] | true | {Count: 0, Param: 2, Param1: 0, Trigger: 16, …} | [4 entries] | 2 | 1 | 0 |
+| [4 entries] | true | {Count: 0, Param: 3, Param1: 0, Trigger: 16, …} | [4 entries] | 2 | 1 | 0 |
+
+† ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 15 values compared.
+
 ## References
 
 | Direction | Class | Kind |

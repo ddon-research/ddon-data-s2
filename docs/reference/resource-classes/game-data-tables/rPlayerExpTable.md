@@ -39,6 +39,20 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cPlayerExpTable>::load` (0x1a
 
 No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/game_common/param/PlayerExpTable.exp` (648 bytes): 80 records of `cPlayerExpTable` (16 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mNeedExp` | `mGainJobPoint` |
+| --- | --- |
+| 0 | 0 |
+| 300 | 200 |
+| 800 | 200 |
+| 1600 | 300 |
+| 2800 | 300 |
+
+ddon-extractor's JSON agrees on all 160 values compared.
+
 ## References
 
 | Direction | Class | Kind |

@@ -32,6 +32,18 @@ One tutorial guide's dialog: the message indexes of its title and category, and 
 
 `rTutorialDialogMessage::load` (0x70def0) reads the magic and the version (either wrong returns false), then `mTitleGmdIdx` and `mCategoryGmdIdx` (`u32`), then `mPageInfo` with `nDDOIO::readMtArray`: a count and that many page records of two `u32` words. `rTutorialDialogMessage::save` (0x70ddd0) writes the same in the same order.
 
+## Sample values
+
+`nativePC/rom/tguide/tutorial_guide_100/ui/00_param/tutorial_guide/tutorial_guide_100.tdm` (60 bytes): 5 records in the extractor's `PageInfo` list. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+
+| `ImageId` | `Message` | `TextGmdIdx` |
+| --- | --- | --- |
+| 17 | {En: "<COL ffdc78>パーティープレイ時は、リーダーが設定した  優先クエス…", Jp: "<COL ffdc78>パーティープレイ時は、リーダーが設定した  優先クエス…"} | 0 |
+| 78 | {En: "パーティーメンバーの情報は  画面上のゲージやミニマップで確認できます    …", Jp: "パーティーメンバーの情報は  画面上のゲージやミニマップで確認できます    …"} | 1 |
+| 79 | {En: "また、クエスト達成や敵討伐時の獲得経験値、  クリア報酬アイテムは、パーティー…", Jp: "また、クエスト達成や敵討伐時の獲得経験値、  クリア報酬アイテムは、パーティー…"} | 2 |
+| 62 | {En: "もし他のプレイヤーや、そのポーンを含んだ  パーティーを編成している場合は、ポ…", Jp: "もし他のプレイヤーや、そのポーンを含んだ  パーティーを編成している場合は、ポ…"} | 3 |
+| 41 | {En: "最後に、パーティープレイ中にパーティー  から離脱した場合は、白竜神殿からの …", Jp: "最後に、パーティープレイ中にパーティー  から離脱した場合は、白竜神殿からの …"} | 4 |
+
 ## References
 
 | Direction | Class | Kind |

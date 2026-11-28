@@ -1,0 +1,51 @@
+---
+status: reconstructed
+---
+
+# rEventParam
+
+The list of the game's cut-scene events: per event its stage and number, the script file, the quest, the fades and the sub-mixer around it, and the objects it places *(inferred from the record fields `mStage`, `mEvNo`, `mFname`, `mQuestId`, `mStartFadeType` and from the paths in `event_list.evp`)*.
+
+## At a glance
+
+| | |
+| --- | --- |
+| Extension | `.evp` |
+| Version | 18 (`u32` at 0x0, the rTbl2 version) |
+| DTI id | `0x3934a1ba` |
+| Base chain | `rEventParam : rTbl2Base : cResource : MtObject` |
+| Category | [Event and camera](index.md) |
+| Header | `recompilation/src/DD_ONLINE/prog/rEventParam.h` |
+
+## Status
+
+| | |
+| --- | --- |
+| In scope | yes: no layout difference recorded |
+| Files | 1 loose file; 1 archive entry |
+| Load and save code | load: out of line; save: absent (only `cResource::save`) |
+| Load | 1 of 1 files |
+| Save | derived 1 of 1 (a written derived save) |
+| Status | whole |
+
+## Inner workings
+
+An [rTbl2](../../formats/rtbl2.md) table of `cEventParam` records. `rEventParam::load` (0x673f80, a recorded body) reads the `u32` version and compares it with `getDataVersion()`, reads the `u32` record count, allocates the records and calls `loadData` for each.
+
+`rEventParam::loadData` (0x673bb0, a harness-verified approximate body) reads per record, in order: `mType`, `mStage`, `mEvNo`, `mFlag`, `mFname`, `mQuestId`, `mLightCtrl`, `mStartFadeType`, `mEndFadeType`, `mSubMixerBefore`, `mSubMixerAfter`, `mOmAQCScale`; then a `u32` count and that many `cEventParam::cOmList` entries, each read by `cOmList::load` and added with `addOmList`.
+
+## References
+
+| Direction | Class | Kind |
+| --- | --- | --- |
+| names | `rAIFSM` | 187 paths (71 naming only this class) |
+| names | [rCameraParamList](rCameraParamList.md) | 116 paths |
+| names | [rScheduler](rScheduler.md) | 47 paths |
+| held by | [rArchive](../../formats/archive.md) | an entry of `base.arc` |
+
+## Sample files
+
+| File | Bytes | Folder |
+| --- | --- | --- |
+| `nativePC/rom/base/event/event_list.evp` | 15,479 | `base/event` |
+| `base.arc:event\event_list` | 2,792 packed, 15,479 unpacked | `nativePC/rom` |

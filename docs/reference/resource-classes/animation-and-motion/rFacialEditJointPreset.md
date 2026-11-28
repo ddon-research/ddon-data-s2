@@ -1,0 +1,49 @@
+---
+status: reconstructed
+---
+
+# rFacialEditJointPreset
+
+A character-editor face preset: per face joint, a translation, rotation and scale to apply, one file per eye, mouth or other facial part *(inferred from the record fields `mJntNo`, `mTrans`, `mRot`, `mScale` and the files' folder `edit/preset/face`)*.
+
+## At a glance
+
+| | |
+| --- | --- |
+| Extension | `.fedt_jntpreset` |
+| Version | 256 (`u32` at 0x0, the rTbl2 version) |
+| DTI id | `0x06b6711a` |
+| Base chain | `rFacialEditJointPreset : rTbl2Base : cResource : MtObject` |
+| Category | [Animation and motion](index.md) |
+| Header | `recompilation/src/DD_ONLINE/prog/rFacialEditJointPreset.h` |
+
+## Status
+
+| | |
+| --- | --- |
+| In scope | yes: no layout difference recorded |
+| Files | 625 loose files; 625 archive entries |
+| Load and save code | load: out of line; save: absent (only `cResource::save`) |
+| Load | 625 of 625 files |
+| Save | derived 625 of 625 (an inverted derived save) |
+| Status | whole |
+
+## Inner workings
+
+An [rTbl2](../../formats/rtbl2.md) table of `cFacialEditJointPreset` records, read by `rTbl2<cFacialEditJointPreset>::load` (0x1a8f970) and `loadCore` (0x1a8fa80). `rFacialEditJointPreset::loadData` (0x674b50) reads per record `mJntNo` (`s32`), then `mTrans`, `mRot` and `mScale` (three floats each).
+
+## References
+
+| Direction | Class | Kind |
+| --- | --- | --- |
+| named by | `rCharacterEditPresetPalette` | 84 DTI ids in 3 of 3 `.edt_pset_pal` |
+| named by | `rArchiveListArray`, `rLanguageResIDConverter` | 9 and 61 DTI ids |
+| held by | [rArchive](../../formats/archive.md) | entries such as `character_edit.arc` and `character_edit_common.arc` |
+
+## Sample files
+
+| File | Bytes | Folder |
+| --- | --- | --- |
+| `nativePC/rom/character_edit/obj/pl/pl000000/edit/preset/face/eye0.fedt_jntpreset` | 728 | `character_edit/obj/pl/pl000000/edit/preset/face` |
+| `nativePC/rom/edit/mouth12_fedt_jntpreset/obj/pl/pl000000/edit/preset/face/mouth12.fedt_jntpreset` | 648 | `edit/mouth12_fedt_jntpreset/obj/pl/pl000000/edit/preset/face` |
+| `character_edit_common.arc:obj\pl\pl000000\edit\preset\face\facial_normal_joint` | 904 packed, 2,608 unpacked | `nativePC/rom` |

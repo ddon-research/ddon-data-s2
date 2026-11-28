@@ -1,0 +1,79 @@
+---
+status: partial
+---
+
+# rScheduler
+
+A timeline: tracks of key frames that drive objects, properties and resources over time, used for cut scenes, stage animation, sky models and screen fades *(from the load's track types; the uses are inferred from the files' folders `event`, `stage/.../sdl`, `scr/sky` and `fade`)*.
+
+## At a glance
+
+| | |
+| --- | --- |
+| Extension | `.sdl` |
+| Version | `DATA_VERSION` 22 (`u16` at 0x4, after the magic `SDL\0`) |
+| DTI id | `0x4c0db839` |
+| Base chain | `rScheduler : cResource : MtObject` |
+| Category | [Event and camera](index.md) |
+| Header | `recompilation/src/XFramework/rScheduler.h` |
+
+## Status
+
+!!! warning "Partial"
+    Out of the in-scope count only because its PC layout differs (32-bit scheduler offsets). The host translates every file, and all 2,476 then load and round-trip.
+
+| | |
+| --- | --- |
+| In scope | no: a whole-root line in `format-census.txt` (differs: 32-bit scheduler offsets) |
+| Files | 2,476 loose files; 2,476 archive entries, each with a loose twin |
+| Load and save code | load: out of line; save: absent (only `cResource::save`) |
+| Load | 2,476 of 2,476 files |
+| Save | derived 2,476 of 2,476 (a written derived save) |
+| Status | out of scope; would be whole |
+
+## Inner workings
+
+`rScheduler::load` (0x11dee90, a recorded body) reads the file into one block and relocates it:
+
+1. It frees the previous `mpHeader`, allocates `getLength()` bytes and reads the stream into them.
+2. `magic` must be 0x4c4453 (`SDL\0`) and `version` `DATA_VERSION`; otherwise the block is freed and the load fails.
+3. `meta_data`, an offset, becomes a pointer; it holds the strings and the resource references.
+4. For each of `track_num` `TRACK` records, by `track_type`:
+    - `TYPE_ROOT` and `TYPE_OBJECT`: `track_name` is relocated into `meta_data`;
+    - `TYPE_UNIT` and `TYPE_SYSTEM`: `track_name` too, and `pdti` is looked up from `dti_id` with `MtDTI::from`;
+    - the value tracks (`TYPE_INT`, `INT64`, `VECTOR`, `FLOAT`, `FLOAT64`, `BOOL`, `REF`, `RESOURCE`, `STRING`, `EVENT`, `MATRIX`): `prop_name` into `meta_data`, and `key_frame` and `key_value` into the block.
+5. A `TYPE_RESOURCE` track's `key_num` values each point at a `u32` DTI id followed by a path; each becomes a resource created through `sResource::create` (`MODE_BLOCKING`), or 0 when the DTI is unknown. A `TYPE_STRING` track's values become pointers into `meta_data`.
+
+There is no own save; the round trip goes through a derived save that writes the block back with every pointer turned into its offset.
+
+## References
+
+The resources a scheduler creates are whatever its resource tracks name; these are the ones the harness loaded and the files' paths name.
+
+| Direction | Class | Kind |
+| --- | --- | --- |
+| loads | `rModel`, `rMaterial`, `rTexture`, `rRenderTargetTexture` | inner resources (`rModel` 3,007 loads, `rTexture` 1,212); paths and DTI ids in its files |
+| loads | [rMotionList](../animation-and-motion/rMotionList.md) | inner resource (429 loads); 26 paths and 10 DTI ids |
+| loads | [rEffectList](../effect/rEffectList.md), [rEffectAnim](../effect/rEffectAnim.md), [rEffect2D](../effect/rEffect2D.md) | inner resources (715, 318 and 3 loads); 10 DTI ids of `rEffectList` |
+| loads | [rSoundStreamRequest](../sound/rSoundStreamRequest.md) | inner resource (147 loads); 6 paths |
+| loads | [rSoundStreamSourcePackage](../sound/rSoundStreamSourcePackage.md) | inner resource (146 placeholders: no file in the corpus) |
+| loads | [rCameraList](rCameraList.md), [rVibration](../effect/rVibration.md), [rGrassWind](../effect/rGrassWind.md) | inner resources (37, 33 and 7 loads); paths |
+| loads | `rGrass`, `rCharacterEdit`, `rNpcEditData`, `rDDOModelMontageEm`, `rSwingModel`, `rGUI`, `rGUIMessage` | inner resources |
+| held by | `rStageInfo` | member `mprModel` at 0x78; inner resource (992 loads); 77 paths in 24 of 24 sampled `.sti` |
+| held by | `rWeatherStageInfo` | member `mpModelScheduler` at 0x80; created in its load (0x715d10); 64 loads |
+| named by | `rStageCustomPartsEx`, `rStageJoint`, `rStageCustomParts`, `rEditStageParam` | 1,274, 56, 45 and 19 paths |
+| named by | [rEventParam](rEventParam.md) | 47 paths |
+| named by | `rArchiveListArray`, `rLanguageResIDConverter` | 130 and 617 DTI ids |
+| held by | [rArchive](../../formats/archive.md) | entries such as `base.arc` and `fade.arc` |
+
+## Layout differences
+
+The offsets in the PC file's header, tracks and key values are 4 bytes; the PS4 reads them as 8-byte `uintptr`. The host's `pc32` translation widens them at staging ([PS4 and PC](../../../explanation/resources/ps4-and-pc.md)).
+
+## Sample files
+
+| File | Bytes | Folder |
+| --- | --- | --- |
+| `nativePC/rom/base/fade/fade_in.sdl` | 680 | `base/fade` |
+| `nativePC/rom/stage/pd002/pd002_ver2_13/scr/pd/pd002/sdl/pd002_m00.sdl` | 17,663 | `stage/pd002/pd002_ver2_13/scr/pd/pd002/sdl` |
+| `nativePC/rom/stage/st0424/st0424/scr/sky/st_model_sdl.sdl` | 7,635 | `stage/st0424/st0424/scr/sky` |

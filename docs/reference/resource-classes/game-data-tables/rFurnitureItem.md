@@ -1,0 +1,60 @@
+---
+status: reconstructed
+---
+
+# rFurnitureItem
+
+Which item is which piece of furniture: each record maps an item id to a layout slot and the object that is placed *(inferred from the member and file names)*. One file, `MyRoom/param/furniture_item.fni`.
+
+## At a glance
+
+| | |
+| --- | --- |
+| Extension | `.fni` |
+| Version | `u32` at 0x0 = 1 (`getDataVersion()`, `cFurnitureItem::DATA_VERSION`) |
+| DTI id | `0x027bc061` |
+| Base chain | `rFurnitureItem : rTbl2<cFurnitureItem> : rTbl2Base : cResource : MtObject` |
+| Category | [Game data tables](index.md) |
+| Header | `recompilation/src/DD_ONLINE/prog/rFurnitureItem.h` (shared with [rFurnitureGroup](rFurnitureGroup.md) and [rFurnitureLayout](rFurnitureLayout.md)) |
+
+## Status
+
+| | |
+| --- | --- |
+| In scope | yes: no whole-root line in the format census |
+| Files | 1 loose file; 1 archive entry, with a loose twin |
+| Load and save code | load: out-of-line; save: absent |
+| Load | 1 of 1 file (all-roots run t649) |
+| Save | own 0; derived 1 of 1 round trip |
+| Status | whole |
+
+## Inner workings
+
+The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cFurnitureItem>::load` (0x1a92120), the default `loadCore` (0x1a92230), then `rFurnitureItem::loadData` (0x67b5b0) per record, 12 bytes on disk (the one file: 90 records, 1,088 bytes), three `u32` through `nDDOIO::readData`:
+
+| Field | Offset in `cFurnitureItem` |
+| --- | --- |
+| `mItemId` | 0x8 |
+| `mLayoutId` | 0xc |
+| `mOmId` | 0x10 |
+
+No `save` of its own; the reconstruction's derived save inverts `loadData`.
+
+## References
+
+| Direction | Class | Kind |
+| --- | --- | --- |
+| loaded or held by | [rArchive](../archive-and-container/index.md) | contains: 1 entry in an ARCC table |
+
+`mLayoutId` and `mOmId` name the ids of [rFurnitureLayout](rFurnitureLayout.md) and [rFurnitureData](rFurnitureData.md) by their names only; no edge in the graph links them.
+
+## Algorithms
+
+The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+
+## Sample files
+
+| File | Bytes | Folder |
+| --- | --- | --- |
+| `nativePC/rom/MyRoom/param/furniture_item.fni` | 1,088 | `MyRoom/param` |
+| `MyRoom.arc:param\furniture_item` | 496 packed, 1,088 unpacked | `.` |

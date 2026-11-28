@@ -69,3 +69,13 @@ The game's parameter tables, most of them `rTbl2` tables of one record type ([rT
 | [rErosionSuperInfoRes](rErosionSuperInfoRes.md) | `.eroSuper_info` | reconstructed | Erosion core points of a large enemy |
 | [rEvaluationTable](rEvaluationTable.md) | `.evl` | reconstructed | Enemy evaluation categories and their decay |
 | [rFatAdjust](rFatAdjust.md) | `.fat_adjust` | reconstructed | Body-fat rotation and translation corrections |
+| [rFurnitureData](rFurnitureData.md) | `.fnd` | reconstructed | Furniture positions and angles in the player's room |
+| [rFurnitureGroup](rFurnitureGroup.md) | `.fng` | reconstructed | Furniture groups, their cameras and names |
+| [rFurnitureItem](rFurnitureItem.md) | `.fni` | reconstructed | Item id to furniture layout slot and object |
+| [rFurnitureLayout](rFurnitureLayout.md) | `.fnl` | reconstructed | Furniture slots of the player's room |
+| [rGatheringItem](rGatheringItem.md) | `.gat` | reconstructed | Gatherable items and their gathering type |
+| [rHumanEnemyCustomSkill](rHumanEnemyCustomSkill.md) | `.hmcs` | reconstructed | Human-enemy custom-skill lists |
+| [rHumanEnemyEquip](rHumanEnemyEquip.md) | `.hmeq` | reconstructed | Human-enemy equipment lists |
+| [rHumanEnemyParam](rHumanEnemyParam.md) | `.hmeparam` | reconstructed | Human-enemy stats per level |
+| [rHumanEnemyPreset](rHumanEnemyPreset.md) | `.hmpre` | reconstructed | Human-enemy presets: skill list, equipment, flags |
+| [rJobBaseParam](rJobBaseParam.md) | `.jobbase` | reconstructed | Base stats of the player's jobs |

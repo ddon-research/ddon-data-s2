@@ -1,0 +1,53 @@
+---
+status: reconstructed
+---
+
+# rAcquirement::rAbilityAddData
+
+The levels at which each augment (ability) becomes available: per ability id, a sort category and a list of level records, each the level needed and the job points it costs *(inferred from the members and the file name `ability_add_data`)*.
+
+## At a glance
+
+| | |
+| --- | --- |
+| Extension | `.aad` |
+| Version | 1: `u32` at 0x0, compared with `getDataVersion()` by `rTbl2<T>::loadRoot`; 1 in 3 of 3 files |
+| DTI id | `0x3ab280a4` |
+| Base chain | `rAcquirement::rAbilityAddData : rTbl2<rAcquirement::cAbilityAddData> : rTbl2Base : cResource : MtObject` |
+| Category | [GUI and text](index.md) |
+| Header | `recompilation/src/DD_ONLINE/prog/rAcquirement.h` |
+
+## Status
+
+| | |
+| --- | --- |
+| In scope | yes: no whole-root line in `format-census.txt` |
+| Files | 3 loose; 3 archive entries, each with a loose twin |
+| Load and save code | load: out-of-line (`loadData`, `rTbl2<T>::load`, `rTbl2<T>::loadCore`; `loadRoot` inlined); save: absent |
+| Load | 3 of 3 |
+| Save | own 0; derived 3 of 3 |
+| Status | whole |
+
+## Inner workings
+
+A default [rTbl2](../../formats/rtbl2.md) table: version, record count (452 in each file), then the records. `loadData` (0x63e0e0) reads each `cAbilityAddData` with `nDDOIO::readData`: `mId` (0x8, `u16`), `mSortCategory` (0xa, `u8`), then `mLvArray` (0x10) with `readMtArray`, a count and that many `cAbilityLevelData` (`mNeedLv`, `u16`; `mNeedJp`, `u32`). The class has no `save`; the round trip uses the reconstruction's derived save.
+
+## References
+
+| Direction | Class | Kind |
+| --- | --- | --- |
+| loaded or held by | `rArchive` ([Archive and container](../archive-and-container/index.md)) | inner: archive entries, 3 loaded by the harness |
+
+Part of the [rAcquirement](rAcquirement.md) namespace.
+
+## Algorithms
+
+The rTbl2 family ([rTbl2](../../formats/rtbl2.md)).
+
+## Sample files
+
+| File | Bytes | Folder |
+| --- | --- | --- |
+| `nativePC/rom/ui/uGUICharacter/ui/00_param/skill_ability/ability_add_data.aad` | 19,054 | `ui/uGUICharacter/ui/00_param/skill_ability` |
+| `nativePC/rom/ui/uGUISkill/ui/00_param/skill_ability/ability_add_data.aad` | 19,054 | `ui/uGUISkill/ui/00_param/skill_ability` |
+| `ui/uGUICharacter.arc:ui\00_param\skill_ability\ability_add_data` | 2,248 packed, 19,054 unpacked | `ui` |

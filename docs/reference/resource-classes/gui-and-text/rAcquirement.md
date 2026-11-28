@@ -1,0 +1,40 @@
+---
+status: partial
+---
+
+# rAcquirement
+
+Not a resource class: in DWARF, `rAcquirement` is a namespace that holds the four tables of skills and abilities a character can acquire, which the skill and character menus list. It is one of the census's 291 roots only because the root list names it.
+
+## At a glance
+
+| | |
+| --- | --- |
+| Extension | none (a namespace has no `getExt`) |
+| Version | none; a namespace is not a resource |
+| DTI id | none (no class, so no `MtDTI`) |
+| Category | [GUI and text](index.md) (the resource graph files it under game data tables; its four classes are here) |
+| Header | `recompilation/src/DD_ONLINE/prog/rAcquirement.h` |
+
+## Status
+
+!!! warning "Partial"
+    Out of scope by rule: a namespace has no class, no DTI and no extension, so there is nothing to load or save. Its four classes are each in scope and whole.
+
+| | |
+| --- | --- |
+| In scope | no: a namespace in DWARF (`load_save.rs`, B627) |
+| Files | none of its own |
+| Load and save code | absent |
+| Status | out of scope (a namespace in DWARF: no class, so no `MtDTI` and no `getExt`) |
+
+## What it holds
+
+| Class | Extension | Records |
+| --- | --- | --- |
+| [rAcquirement::rAbilityData](rAcquirement-rAbilityData.md) | `.abd` | `cAbilityData`: the augments (abilities) |
+| [rAcquirement::rAbilityAddData](rAcquirement-rAbilityAddData.md) | `.aad` | `cAbilityAddData`: the levels at which an augment is learned |
+| [rAcquirement::rCustomSkillData](rAcquirement-rCustomSkillData.md) | `.csd` | `cCustomSkillData`: custom skills and their levels |
+| [rAcquirement::rNormalSkillData](rAcquirement-rNormalSkillData.md) | `.nsd` | `cNormalSkillData`: core skills |
+
+The record classes and their level records (`cAbilityLevelData`, `cSkillLevelData`) live in the same namespace and header.

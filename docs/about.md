@@ -26,7 +26,7 @@ The architecture is arc42 9.1, adapted to a client that is reverse-engineered ra
 | 3 Context and scope | [overview](explanation/architecture/index.md#3-context-and-scope) | The servers and services the client talks to show in its classes. |
 | 4 Solution strategy | [overview](explanation/architecture/index.md#4-solution-strategy) | Stated as what the code shows (a framework split, singleton systems, a fixed frame order), never as a reason the original team gave. |
 | 5 Building blocks | the overview's level 1, then one page per subsystem | The source tree in [DWARF](reference/glossary.md#dwarf) gives the decomposition directly. |
-| 6 Runtime view | [Main loop and threads](explanation/architecture/main-loop.md), [Resource lifecycle](explanation/resources/lifecycle.md), the sequence diagrams on the subsystem pages | |
+| 6 Runtime view | [Main loop and threads](explanation/architecture/main-loop/index.md), [Resource lifecycle](explanation/resources/lifecycle.md), the sequence diagrams on the subsystem pages | |
 | 7 Deployment | [overview](explanation/architecture/index.md#7-deployment) | One process on the console and its servers; short. |
 | 8 Cross-cutting concepts | [Cross-cutting concepts](explanation/architecture/concepts.md) | The type registry, object model, allocators and properties every block uses. |
 | 9 Decisions | not kept | No decision record of the original team exists. A choice the code shows is described where it applies. |

@@ -1,0 +1,82 @@
+# The connection
+
+How one server connection works: the states it passes through, how a packet is framed on the socket, how it is encrypted and with which keys, how the handshake brings the session key, and how the receive and send loops read and write packets. It belongs to the [Network](index.md) section.
+
+!!! warning "Partial"
+    The connection's class, states and members are DWARF's. Its working functions are [stubs](../../../reference/glossary.md#stub) in the reconstruction: `analyzePacket`, `Send`, `sendBuffer`, `moveConnected`, `moveHandShaking` and `cryptCamellia`. What they do is read from IDA's decompilation of the ELF (corroboration only). The virtual functions in which the two servers' connections differ have [rendered bodies](../../../reference/glossary.md#rendered-body).
+
+## States
+
+A connection is a state machine with one virtual step per state, `cSeedServerConnection::move` calling the step of the current `eConnStatus`. The diagram shows the states a connection passes through. An arrow is a transition the state names imply *(inferred: most of the steps are stubs)*.
+
+```mermaid
+--8<-- "diagrams/architecture-connection-states.mmd"
+```
+
+Legend: red, the failure state; the others are the normal path.
+
+`eConnStatus` has the eight values in the diagram, each with its virtual step (`moveResolving`, `moveConnecting`, `moveHandShaking`, `moveConnected`, `moveDisconnecting`, `moveDisconnected`, `moveError`, `moveNone`). `connect(address, port)` starts the resolution of the address; `onResolved` connects; in IDA's decompilation `moveHandShaking` calls the handshake's completion and sets the state to connected. A connection also measures its throughput (`cCalcBps`, rendered bodies that sum the bytes over a second).
+
+## Framing
+
+What goes over the socket is a stream of records, each a 2-byte length followed by that many bytes (IDA's decompilation of `analyzePacket` and `Send`). The length and the packet's header fields are big-endian, the network byte order: the code reads them with byte-swapping loads. Inside a record, once decrypted, is the packet: its header (`cSeedServerConnection::stPacketHeader`: `size`, `type` and `error`, a `u16` each, built by `createHeader(inSize, inType, inError)`) and its fields. The header's `type` is the packet's command number ([Packets and requests](packets.md#numbers-and-handlers)).
+
+## Encryption
+
+A connection carries a guard (`cGuardData`): a switch for the cipher (`mIsEnableCipher`) and a 49-byte common key (`mCommonKey`). The cipher is Camellia, the 128-bit block cipher standardized by ISO/IEC 18033-3 and RFC 3713 (`capdev200\Middleware\Camellia\cCamellia.cpp`), in CBC mode (cipher block chaining: each block is mixed with the one before) through MT's template `MtCipher::CBC<cCamellia, …, 16, 32>`. In IDA's decompilation both directions build it the same way: a 256-bit key (`cCamellia::setKeyBytes(key, 256)`) and a fixed 16-byte initialization vector, a string in the ELF. The key is one of two:
+
+- **before the session key exists**, a fixed key, also a string in the ELF, used only for the handshake's packets;
+- **after it**, the first 32 bytes of the common key that the handshake set (`setCommonKey`, `isHaveCommonKey`).
+
+Because each record is encrypted from the same initialization vector, the same packet sent twice gives the same bytes *(a consequence of the decompiled code, not a statement in it)*.
+
+## The handshake
+
+Each server's connection names its handshake commands (rendered bodies):
+
+| Connection | The command the client sends (`getHandShakeSendCommandNo`) | The command it waits for (`getHandShakeRecvCommandNo`) |
+| --- | --- | --- |
+| login server | 6 | 6, `L2C_LOGIN_SERVER_CERT_NOTICE` |
+| game server | 485 | 688, `S2C_GAME_SERVER_CERT_NOTICE` |
+
+The received numbers are indices in each connection's handler table, which names them ([Packets and requests](packets.md#numbers-and-handlers)); the sent numbers count the client's own packets, which no table in the ELF names. So the server opens with a certificate notice, and the client answers. In IDA's decompilation, a handshake packet is encrypted with the fixed key and travels without its packet header: on receipt the connection decrypts it and rebuilds the header with the handshake's command and no error; on sending it drops the 6-byte header and encrypts the rest. What the two sides exchange to agree on the common key is not read here *(the role of the certificate is inferred from its name; the handlers are stubs)*.
+
+## Receiving
+
+Each frame the connected state reads what the socket has and hands it to `analyzePacket` (IDA). While at least 8 bytes are buffered and a whole record is there, it:
+
+1. reads the record's length and decrypts the record, with the common key, or with the fixed key while there is none (the handshake);
+2. reads the packet's size and command from the decrypted header;
+3. while the game is exiting, skips every packet but the logout answer (`getLogoutRecvCommandNo`: 3, `S2C_LOGOUT_RES`, on the game server);
+4. refuses a command past the end of the handler table (`getOnPacketFuncNum`) with the error 3001, and otherwise calls the handler (`callOnPacketFunc(command, packet)`); a handler that fails also gives 3001;
+5. moves the rest of the buffer to its start, and stops for this frame after a command that asks for it (`isCarryOver`: on the game server the command 68, `S2C_QUICK_PARTY_UNREADY_NTC`), leaving the rest for the next frame.
+
+A connection that has been disconnected by a handler stops at once. The handlers run on the game's thread, in the network phase of the frame, so a packet's effect is seen by everything that moves later in the same frame.
+
+## Sending
+
+The game does not write to the socket: a request's `Send_<packet>` builds the packet and calls `Send(buffer, size)`, which appends a record to a pending stream (`mPendingStream`) under the connection's lock; `sendBuffer` writes the stream out, and is also called first when the stream would overflow (IDA). With the cipher on, a packet is sent:
+
+- encrypted with the fixed key and without its header, if it is the handshake command;
+- in the clear, if the connection exempts its command (`isNoCipher(command)`; neither connection overrides it, and the base exempts none, so in this build every packet is encrypted);
+- otherwise encrypted with the common key, header and all; and **not at all** while there is no common key yet, so nothing but the handshake can leave before the session is keyed.
+
+A record longer than 65,535 bytes cannot be framed: the connection reports the error 3000 and disconnects.
+
+## What each server changes
+
+The two connections differ only in their virtual functions (rendered bodies, except the handler call):
+
+| Function | Login server | Game server |
+| --- | --- | --- |
+| `getOnPacketFuncNum`, the handlers | 21 | 781 |
+| handshake, sent and awaited | 6 and 6 | 485 and 688 |
+| `getLogoutRecvCommandNo` | the base's, 0 | 3 |
+| `isCarryOver` | the base's (none) | command 68 |
+| `isNoCipher` | the base's: no command exempt | the base's: no command exempt |
+
+## What is still unknown
+
+- How the common key is derived: what the certificate notices carry and what the client's answer holds.
+- Why the cipher has an exemption that no connection uses: an earlier protocol or a debugging aid is likely *(inferred)*.
+- The timeouts: how long a state waits before it fails.

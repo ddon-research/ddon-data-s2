@@ -42,15 +42,15 @@ Legend: green, the client's own code; amber, the files it reads; grey, partners 
 | Platform services | sign-in, trophies, sessions, storage | `MtNetPS4PsnContext`, `MtNetPS4PsnSocket`, `sUserManager`, `nNetwork::nAchievement` |
 | Resource files | archives and loose files on disk | `sResource`, `rArchive`, `sFile` |
 
-The network page covers the protocols: [Network](network.md).
+The network page covers the protocols: [Network](network/index.md).
 
 ## 4 Solution strategy
 
 What the code shows, each point with the page that covers it:
 
 - **Three layers by source tree.** A shared engine library (`capdev200\MT`), a shared game framework on top of it (`capdev200\XFramework`), and the game itself (`DD_ONLINE\prog`). The game extends the framework by subclassing its systems (`sGUIExt : sGUI`, `sNetworkExt : sNetwork`). [Frameworks and their boundary](frameworks.md).
-- **Systems as singletons.** Each concern is one `cSystem` subclass with a static instance (`sUnit::getInstance`, `sResource::getInstance`), held by the application object `sDDOMain`. [Main loop and threads](main-loop.md).
-- **A fixed frame order.** `sDDOMain` declares 68 profiling phases, from `MOVE_PROFILE_000_MOVE_SMAIN` to `MOVE_PROFILE_660_CHECKBROKENMEMORY`, one per system step. [Main loop and threads](main-loop.md).
+- **Systems as singletons.** Each concern is one `cSystem` subclass with a static instance (`sUnit::getInstance`, `sResource::getInstance`), held by the application object `sDDOMain`. [Main loop and threads](main-loop/index.md).
+- **A fixed frame order.** `sDDOMain` declares 68 profiling phases, from `MOVE_PROFILE_000_MOVE_SMAIN` to `MOVE_PROFILE_660_CHECKBROKENMEMORY`, one per system step. [Main loop and threads](main-loop/index.md).
 - **Units on move lines.** Everything that lives in the world is a `cUnit` on one of 64 move lines, stepped in the phases move, sync, move-after and draw. [Game logic](game-logic.md).
 - **One type registry.** Every object has a run-time type, `MtDTI`, with a 32-bit id; files name classes by that id, and the loader creates objects through it. [Cross-cutting concepts](concepts.md).
 - **Resources as typed, reference-counted objects** loaded by one system from archives or loose files. [Resource lifecycle](../resources/lifecycle.md).
@@ -68,22 +68,22 @@ Legend: green, the game; blue, XFramework; violet, MT; grey with a lined box, co
 | Block | Responsibility | Page |
 | --- | --- | --- |
 | The frameworks | MT's core services; XFramework's systems, unit model and resource classes; the game's extensions | [Frameworks and their boundary](frameworks.md) |
-| Main loop and threads | the application object, the frame order, job threads | [Main loop and threads](main-loop.md) |
+| Main loop and threads | the application object, the frame order, job threads | [Main loop and threads](main-loop/index.md) |
 | Game logic | areas, characters, jobs, AI, quests, parties, pawns | [Game logic](game-logic.md) |
-| Network | login and game server connections, packets, Caplink, sessions | [Network](network.md) |
+| Network | login and game server connections, packets, Caplink, sessions | [Network](network/index.md) |
 | GUI | the GUI system, widgets, menus, fonts, messages | [GUI](gui.md) |
 | Rendering | the renderer, draw layer, scene, models, materials, shaders, effects | [Rendering](rendering/index.md) |
-| Sound | the sound system, banks, requests, streams | [Sound](sound.md) |
-| Input, camera, physics, animation | pads and keyboards, cameras, collision and rigid bodies, motion and constraints | [Input, camera, physics, animation](input-camera-physics-animation.md) |
+| Sound | the sound system, banks, requests, streams | [Sound](sound/index.md) |
+| Input, camera, physics, animation | pads and keyboards, cameras, collision and rigid bodies, motion and constraints | [Input, camera, physics, animation](input-camera-physics-animation/index.md) |
 | Resources | the resource system and its file formats | [Resources](resources.md) |
 
 ## 6 Runtime view
 
-One frame is the client's central scenario: [Main loop and threads](main-loop.md). Loading a resource, from a path to a live object, is the second: [Resource lifecycle](../resources/lifecycle.md). Network login is drawn on [Network](network.md#logging-in).
+One frame is the client's central scenario: [Main loop and threads](main-loop/index.md). Loading a resource, from a path to a live object, is the second: [Resource lifecycle](../resources/lifecycle.md). Network login is drawn on [Network](network/packets.md#logging-in).
 
 ## 7 Deployment
 
-The client runs as a single process on the console, reading its resources from the installed game data. Its threads (the main thread, up to six job threads and six delayed-job threads, the render thread, the resource loader and up to four decode threads) are described on [Main loop and threads](main-loop.md#threads). The servers it connects to are outside this repository's evidence: only their protocol shows in the client.
+The client runs as a single process on the console, reading its resources from the installed game data. Its threads (the main thread, up to six job threads and six delayed-job threads, the render thread, the resource loader and up to four decode threads) are described on [Main loop and threads](main-loop/threads-and-jobs.md#the-threads). The servers it connects to are outside this repository's evidence: only their protocol shows in the client.
 
 ## 8 Cross-cutting concepts
 

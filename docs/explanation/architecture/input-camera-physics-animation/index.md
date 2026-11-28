@@ -14,20 +14,20 @@ Four subsystems that turn the player's hands into movement on the screen: input 
 
 ## How they meet in a frame
 
-The four are stepped in the frame's order ([The order of a frame](../main-loop/frame.md)), and the order is what joins them:
+The four are stepped in the frame's order ([The order of a frame](../main-loop/frame.md#the-steps), read in IDA's decompilation of `sDDOMain::move`), and the order is what joins them:
 
-| Phase | What runs |
+| Step, in the order of the calls | What runs |
 | --- | --- |
-| `030_MOVE_INPUTDEVICES` | the pads, the keyboard and the mouse are read: this frame's input |
-| `160_MOVE_OBJCOLLISION` | the game's object collision: the hit shapes of bodies and attacks |
-| `220_MOVE_BJORDER` | the baking order of the joints |
-| `240_MOVE_UNIT` … `330_MOVEAFTER_UNIT` | the units move: characters act on the input, play their motions, and their constraints run |
-| `270_MOVE_COLLISION`, `510_SYNC_COLLISION` | the world collision moves and is synchronized |
-| `370_MOVE_CAMERA` | the camera moves, after the units, so it frames where they ended up |
-| `380_MOVE_PHYSICS` … `590_END_PHYSICS` | the rigid-body step runs, started and collected later |
-| `390_MOVE_AREAHIT` | the game's area hits |
+| begin | the world collision's `setup`; the physics system swaps its two contact arrays and runs its `setup` and `begin` |
+| input | vibration, the pads, the keyboard, the mouse and the input manager are read: this frame's input |
+| the game's systems | among them the object collision, the hit shapes of bodies and attacks (`sObjCollision`) |
+| before the units | the joints' baking order (`sBakingJointOrder`) and the object collision's setup for the units' move |
+| the units' passes | `move`, then `sync`, then `moveAfter`: characters act on the input, play their motions, and their constraints run; the world collision moves after the first pass |
+| camera, then physics | the camera moves after the units, so it frames where they ended up; then the rigid-body step (`sPhysicsExt::move`) |
+| jobs | the area hits, as a job beside the weather |
+| end | the world collision's `sync`; the physics system's `end` |
 
-So a button pressed in this frame moves the character in this frame, and the camera follows the character's new place before the frame is drawn. The rigid bodies' step runs beside the drawing and is collected at the frame's end *(inferred from the pairing of the phases)*.
+So a button pressed in this frame moves the character in this frame, and the camera follows the character's new place before the frame is drawn. The profiling phases' numbers (`030_MOVE_INPUTDEVICES`, `240_MOVE_UNIT`, `370_MOVE_CAMERA`, `380_MOVE_PHYSICS`) follow this order for these four, though not for every system.
 
 ## The files
 
@@ -46,5 +46,5 @@ Each child page names its files; their headers, read on the PC client's files, a
 
 ## What is still unknown
 
-- Which of the frame's phases run every frame and under which conditions: `sDDOMain::move` is a stub ([The order of a frame](../main-loop/frame.md)).
-- How the physics thread's work is split between the begin and the end of its pair.
+- Under which conditions the frame skips one of these steps ([The order of a frame](../main-loop/frame.md#what-is-still-unknown)).
+- Whether a physics thread works between the physics system's begin and end, and how.

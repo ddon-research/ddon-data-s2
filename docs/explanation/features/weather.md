@@ -1,6 +1,6 @@
 # Weather and time
 
-Every player on a server sees the same hour, the same weather and the same moon. The server keeps that clock and sends its schedules ahead; the client turns them into a sky, a light and a fog for the stage the player stands in. This page explains how: the small objects that hold the clock, the weather manager that reads them every frame, the files each stage gives it, and where the server's part ends and the client's begins. It assumes [Stages, travel and the area master](world.md) and the [network layers](../architecture/network.md).
+Every player on a server sees the same hour, the same weather and the same moon. The server keeps that clock and sends its schedules ahead; the client turns them into a sky, a light and a fog for the stage the player stands in. This page explains how: the small objects that hold the clock, the weather manager that reads them every frame, the files each stage gives it, and where the server's part ends and the client's begins. It assumes [Stages, travel and the area master](world.md) and the [network layers](../architecture/network/index.md).
 
 How the sun, the sky lights and the sun's shadow are drawn and fade with the hour is explained in [Lighting and shadows](../architecture/rendering/lighting-and-shadows.md#the-time-of-day), and the fogs in [Post-processing and filters](../architecture/rendering/post-processing.md#the-fogs).
 

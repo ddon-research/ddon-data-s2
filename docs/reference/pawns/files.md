@@ -56,7 +56,7 @@ The eight personas match the eight personalities: `cAIPawnTalkInfo::mPawnPersona
 
 ## The packets
 
-Every packet name with `PAWN` or `PARTNER` that the exported headers mention, grouped; the members are those the export defines. A name the export only mentions (a handler `OnPacket_...`, a forward declaration) shows *not defined in the export*: the export's headers reach 86 of DWARF's 528 C2S classes ([Network](../../explanation/architecture/network.md)).
+Every packet name with `PAWN` or `PARTNER` that the exported headers mention, grouped; the members are those the export defines. A name the export only mentions (a handler `OnPacket_...`, a forward declaration) shows *not defined in the export*: the export's headers reach 86 of DWARF's 528 C2S classes ([Network](../../explanation/architecture/network/index.md)).
 
 
 ### My pawns

@@ -51,7 +51,7 @@ When all voices are busy, a new sound takes the voice of a less important one; [
 
 ## The frame
 
-The application steps the sound system at `MOVE_PROFILE_420_MOVE_SOUND`, after the camera and physics have moved, so each frame's listener and sound positions are the frame's final ones ([The order of a frame](../main-loop/frame.md)). The game's camera sets the listener (`setListeningMatrix`); the units that make sound update their entries' coordinates (`updateSeEntryCoord`, `updateStreamEntryCoord`); the game's music manager (`sSoundManager`) steps its states ([Music](music.md)).
+The application steps the sound system (profiling phase `420_MOVE_SOUND`) on its asynchronous thread, beside the network, after the camera and physics have moved, so each frame's listener and sound positions are the frame's final ones ([The order of a frame](../main-loop/frame.md)). The game's camera sets the listener (`setListeningMatrix`); the units that make sound update their entries' coordinates (`updateSeEntryCoord`, `updateStreamEntryCoord`); the game's music manager (`sSoundManager`) steps its states ([Music](music.md)).
 
 ## The files
 

@@ -23,7 +23,7 @@ A page here never documents the reconstructor's internals; it names the evidence
 | --- | --- |
 | understand the client as a whole | [Architecture overview](explanation/architecture/index.md) |
 | see which framework owns a concern | [Frameworks and their boundary](explanation/architecture/frameworks.md) |
-| follow one frame | [Main loop and threads](explanation/architecture/main-loop.md) |
+| follow one frame | [Main loop and threads](explanation/architecture/main-loop/index.md) |
 | understand resource loading | [Resource lifecycle](explanation/resources/lifecycle.md) |
 | look up a file format | [Archive](reference/formats/archive.md), [XFS](reference/formats/xfs.md), [rTbl2](reference/formats/rtbl2.md) |
 | read a table file by hand | [Read an rTbl2 table](how-to/read-an-rtbl2-table.md) |

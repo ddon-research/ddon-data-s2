@@ -1,57 +1,28 @@
 # About the main loop and threads
 
-How the client runs a frame: the application object, the order in which it steps its systems, and the threads that work beside the main one. This is the arc42 runtime view of one frame, for readers who know the [layers](index.md#5-building-blocks-level-1) and the [system pattern](frameworks.md#how-the-game-extends-the-framework).
+How the client runs, as a whole: one application object that owns every system, a frame that steps those systems in a fixed order on the main thread, and the threads that take part of the frame's work. This is the arc42 runtime view and the overview of its section, for readers who know the [layers](../index.md#5-building-blocks-level-1) and the [system pattern](../frameworks.md#how-the-game-extends-the-framework).
 
 !!! warning "Partial"
-    The application object, its systems, the frame's phases and the thread structures are DWARF declarations. The bodies that run the frame are mostly not reconstructed: `sMain::move`, `sDDOMain::move`, `sMain::executeJob`, `sMain::jobProc` and the thread handlers are [stubs](../../reference/glossary.md#stub), bodies not recovered, while `sUnit::move`, `sUnit::moveAfter` and `sUnit::sync` have [rendered bodies](../../reference/glossary.md#rendered-body), real code. The frame order below is read from an enumeration's names and values, so it is *inferred* as the call order until `sDDOMain::move` is reconstructed.
+    The application object, its systems, the frame's phases and the thread structures are DWARF declarations. The bodies that run the frame and the threads are [stubs](../../../reference/glossary.md#stub) in the reconstruction; the child pages read them in IDA's decompilation of the ELF (corroboration only). The units' passes, `sUnit::move`, `sUnit::sync` and `sUnit::moveAfter`, have [rendered bodies](../../../reference/glossary.md#rendered-body).
+
+## The section
+
+- [The order of a frame](frame.md): how the framework paces a frame and measures its delta time, the order in which the game steps its systems, the units' three passes, and why the profiling phases' numbers are not that order.
+- [Threads and jobs](threads-and-jobs.md): the threads beside the main one, the job batches that every job thread shares, the delayed jobs, the asynchronous thread and the locks.
 
 ## The application object
 
-`sMain` (`XFramework/sMain.h`) is the framework's application: a `cSystem` that owns the frame timer, the frame rate (`mFps`, `mMaxFps`, `mActualFps`), the delta time (`mDeltaTime` with a border and a limit), pause, and the job threads. Its static `mpInstance` is the one instance.
+`sMain` (`XFramework/sMain.h`) is the framework's application: a [system](../../../reference/glossary.md#system) that owns the frame timer, the frame rate (`mFps`, `mMaxFps`, `mActualFps`), the delta time (`mDeltaTime` with a border and a limit), pause, and the job threads. Its static `mpInstance` is the one instance.
 
-The game's application is `sDDOMain : sMain` (`DD_ONLINE/prog/sDDOMain.h`). It adds one pointer per system, 95 in all, from `mpRender` (an `sRender`) to `mpBJOrder` (an `sBakingJointOrder`): the framework's systems through their game subclasses (`sResourceExt`, `sGUIExt`, `sNetworkExt`) and the game's own (`sQuestManagerExt`, `sPlayerManager`, `sCraftManager`, `sMyRoom`). Each system is also reachable through its class's static instance; `sDDOMain`'s pointers fix which ones exist in this build.
+The game's application is `sDDOMain : sMain` (`DD_ONLINE/prog/sDDOMain.h`). It adds one pointer per system, 95 in all, from `mpRender` (an `sRender`) to `mpBJOrder` (an `sBakingJointOrder`): the framework's systems through their game subclasses (`sResourceExt`, `sGUIExt`, `sNetworkExt`, the [Ext classes](../../../reference/glossary.md#ext-class)) and the game's own (`sQuestManagerExt`, `sPlayerManager`, `sCraftManager`, `sMyRoom`). Each system is also reachable through its class's static instance; `sDDOMain`'s pointers fix which ones exist in this build. It adds the asynchronous thread and the browser thread, and the 68 profiling phases of its frame (`MOVE_PROFILE`).
 
-## The order of a frame
+## A frame in brief
 
-`sDDOMain::MOVE_PROFILE` names 68 profiling phases, numbered in steps of ten. `beginProfile(MOVE_PROFILE)` and `endProfile()` bracket each, so the enumeration reads as the frame's step list. The diagram shows in what order a frame steps the systems, and which systems keep work open across phases. The top row is the 68 phases in eight groups, left to right in enumeration order; each bar below runs from a system's begin phase to its end phase. Everything is dashed because the order is *inferred* (see the admonition).
+`sDDOMain::move` is the frame. It first lets `sMain::move` wait for the frame's time and measure the delta time, the frame's length in frames of the target rate. It then steps the systems: everything that begins a frame's work, the input devices, the game's systems, the units in three passes with the world collision between them, the camera and the physics, two batches of jobs, the network and the web clients, and finally everything that ends its frame's work, rendering among them ([The order of a frame](frame.md)). Four times in a frame it hands one step to the asynchronous thread and runs another beside it, and twice it shares a batch of jobs among the job threads ([Threads and jobs](threads-and-jobs.md)).
 
-![A frame as a timeline: eight dashed groups of MOVE_PROFILE phases from 000-020 (sMain, setup, networks) to 610-660 (archive manager, memory check); below them six bars from begin to end phase: GUI 290 to 550, GPU particles 360 to 560, physics 380 to 590, primitives 490 to 580, coprocessor 500 to 600, and the render thread 530 to 540, all ending in the 540-600 group.](../../diagrams/architecture-frame-timeline.svg)
+The order is the design. Input is read before anything acts on it, the units move before the camera frames them, the camera moves before the sound places its listener, and the network's packets are handled after the units have moved, so their effect shows in the next frame. The render, resource, sound and physics threads work beside the frame on what its systems hand them.
 
-What the order shows:
+## What is still unknown
 
-- **Network before input before game.** `MOVE_PROFILE_010_MOVE_NETWORKS` comes before the input devices (030) and the game (050): a frame sees the packets received since the last one.
-- **Units in three passes.** `240_MOVE_UNIT`, then `320_SYNC_UNIT`, then `330_MOVEAFTER_UNIT`. `sUnit` steps every [move line](game-logic.md#units-and-move-lines) in each pass; its reconstructed `sUnit::move()` walks the lines in the order `getMoveLineId` gives, skips the frame when `sMain` is paused and not skipping, and opens a sync point (`nSyncPoint::SP_BEFORE_MOVE`, `SP_BEFORE_MOVEAFTER`, `SP_BEFORE_SYNC`) before each pass.
-- **Begin and end pairs.** Several systems start work in one phase and collect it later: render (530, 540), GUI (290, 550), GPU particles (360, 560), primitives (490, 580), physics (380, 590), the coprocessor (500, 600). Work between the pair runs on other threads *(inferred from the pairing and the thread members below)*.
-- **Resources after rendering.** The archive manager (610) runs after the frame is drawn.
-
-The framework's `sMain::move` and the game's override are stubs, so whether every phase runs every frame, and under which conditions, is not shown.
-
-## Threads
-
-The threads the declarations hold, each with its owner:
-
-| Thread | Owner and evidence |
-| --- | --- |
-| main | `sMain::mMainThreadID` |
-| job threads, up to 6 | `sMain::mJobThread[6]`, `cSystem::MAX_JOBTHREAD = 6`; priority 700, 1 MiB stack (`sMain::JOB_PS4`) |
-| delayed-job threads, up to 6 | `sMain::mDelayJobThread[6]`, `MAX_DELAYJOBTHREAD = 6`; priority 730 |
-| asynchronous chain | `sDDOMain::mAsyncThread` (an `MtThread`), up to 8 chained functions (`MAX_ASYNC_FUNCTION_CHAIN`) |
-| browser | `sDDOMain::mBrowserThread`, `threadOrder` and `threadWait` |
-| render | `sRender::mThreadHandle` with the semaphores `mRenderEvent` and `mSyncEvent` |
-| resource loader | `sResource::mLoaderThreadHandle`, fed by `mpLoadList[1024]` |
-| resource decode, up to 4 | `sResource::mDecodeThread[4]` with their event flags |
-| physics | `nPhysics::Thread`, `nPhysics::System` *(the physics units' names)* |
-
-### Jobs
-
-A job is an object and a member function: `sMain::JOB_WORK` holds an `MtObject*` and an `MT_MFUNC`, and `JOB_WORK_PARAM` adds a 32- or 64-bit argument. `addJob` queues up to 8,096 jobs (`MAX_JOB`) for `executeJob(JOB_MODE)`; `addDelayJob` queues up to 4,096 (`MAX_DELAY_JOB`) and returns a `JOBHANDLE` that `blockJob`, `breakJob` and `checkJob` take. A system that splits its frame work across cores does it through these *(inferred: the job bodies are stubs)*.
-
-### Locks
-
-`cSystem` carries a critical section (`mCS`) with `lock`, `tryLock` and `unlock`, a `mThreadSafe` flag, and a static `mJobSafe` with `isJobSafe`. `cSystem::cAutoCriticalSection` locks a system for a scope.
-
-## Related
-
-- [Game logic](game-logic.md) for what the unit passes step.
-- [Rendering](rendering/index.md) for the render thread's side.
-- [Resource lifecycle](../resources/lifecycle.md) for the loader and decode threads.
+- The conditions under which the frame skips a step, and the details of the units' passes per move line ([The order of a frame](frame.md#what-is-still-unknown)).
+- What the physics and render threads do between their frame's begin and end ([Threads and jobs](threads-and-jobs.md#what-is-still-unknown)).

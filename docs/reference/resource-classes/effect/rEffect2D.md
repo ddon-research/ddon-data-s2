@@ -4,7 +4,7 @@ status: reconstructed
 
 # rEffect2D
 
-A screen-space (2D) effect drawn to render targets: a parameter block with a frame rate and a list of the resources it uses, textures, effect animations and models *(from the load and `setupResourceInfo`; the screen-space use is inferred from the class name and the files' folder `effect/rtt`)*.
+A screen-space (2D) effect drawn to render targets: a parameter block with a frame rate and a list of the resources it uses, textures, effect animations and models *(from the load and `setupResourceInfo`; the screen-space use is [inferred](../../glossary.md#inferred) from the class name and the files' folder `effect/rtt`)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ A screen-space (2D) effect drawn to render targets: a parameter block with a fra
 | Extension | `.e2d` |
 | Version | 0x20120306 (`u32` at 0x4, after the magic `E2D\0`), a constant in the load |
 | [DTI](../../glossary.md#dti) id | `0x276de8b7` |
-| Base chain | `rEffect2D : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rEffect2D : cResource : MtObject` |
 | Category | [Effect](index.md) |
 | Header | `recompilation/src/XFramework/rEffect2D.h` |
 
@@ -30,7 +30,7 @@ A screen-space (2D) effect drawn to render targets: a parameter block with a fra
 
 ## Inner workings
 
-`rEffect2D::load` (0x11f1d60, a [recorded body](../../glossary.md#body)) reads the whole file into a temporary buffer and checks its 32-byte `E2D_HEADER`:
+`rEffect2D::load` (0x11f1d60, a [recorded body](../../glossary.md#recorded-body)) reads the whole file into a temporary buffer and checks its 32-byte `E2D_HEADER`:
 
 1. `Magic` must be 0x443245 (`E2D\0`) and `Version` 0x20120306.
 2. `mBaseFps` and `mListNum` come from `BaseFps` and `ListNum`; a `ParamBuffSize` of 0 fails the load.

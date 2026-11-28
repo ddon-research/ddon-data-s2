@@ -4,7 +4,7 @@ status: partial
 
 # rSoundSourceMSADPCM
 
-The PC client's sound waves: RIFF WAVE files in Microsoft ADPCM, one per sound a bank or request plays. The PS4 build has no such class; it plays ATRAC9 waves through its AT9 source classes instead *(from the files' RIFF headers and the archives' type id; the class name is the one whose DTI hash is that id)*.
+The [PC client](../../glossary.md#pc-client)'s sound waves: RIFF WAVE files in Microsoft ADPCM, one per sound a bank or request plays. The PS4 build has no such class; it plays ATRAC9 waves through its AT9 source classes instead *(from the files' RIFF headers and the archives' type id; the class name is the one whose DTI hash is that id)*.
 
 ## At a glance
 
@@ -12,15 +12,15 @@ The PC client's sound waves: RIFF WAVE files in Microsoft ADPCM, one per sound a
 | --- | --- |
 | Extension | `.xsew` |
 | Version | none; a RIFF WAVE file |
-| [DTI](../../glossary.md#dti) id | `0x724df879`, the hash of the name `rSoundSourceMSADPCM`; the PS4 ELF has no `MtDTI` with this id |
-| Base chain | none in the PS4 ELF |
+| [DTI](../../glossary.md#dti) id | `0x724df879`, the hash of the name `rSoundSourceMSADPCM`; the PS4 [ELF](../../glossary.md#elf) has no `MtDTI` with this id |
+| [Base chain](../../glossary.md#base-chain) | none in the PS4 ELF |
 | Category | [Sound](index.md) |
-| Header | none: no DWARF for this class |
+| Header | none: no [DWARF](../../glossary.md#dwarf) for this class |
 
 ## Status
 
 !!! warning "Partial"
-    Not a PS4 class, so there is nothing to reconstruct. The harness keeps the 90,483 archive entries of type 0x724df879 by a host class (`ok_with_host_class`); the sound classes that name them see a placeholder where the corpus has no PS4 source.
+    Not a PS4 class, so there is nothing to reconstruct. The [harness](../../glossary.md#harness) keeps the 90,483 archive entries of type 0x724df879 by a host class (`ok_with_host_class`); the sound classes that name them see a [placeholder](../../glossary.md#placeholder) where the corpus has no PS4 source.
 
 | | |
 | --- | --- |

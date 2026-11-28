@@ -11,9 +11,9 @@ Which model parts an enemy shows in each state: per parts key, 16 display values
 | | |
 | --- | --- |
 | Extension | `.ptc` |
-| Version | 256 (`u32` at 0x0, the rTbl2 version) |
+| Version | 256 (`u32` at 0x0, the [rTbl2](../../glossary.md#rtbl2) version) |
 | [DTI](../../glossary.md#dti) id | `0x5362a636` |
-| Base chain | `rPartsCtrlTable : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rPartsCtrlTable : rTbl2Base : cResource : MtObject` |
 | Category | [Animation and motion](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rPartsCtrlTable.h` |
 
@@ -24,7 +24,7 @@ Which model parts an enemy shows in each state: per parts key, 16 display values
 | In scope | yes: no layout difference recorded |
 | Files | 1 loose file; 85 archive entries |
 | [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent (only `cResource::save`) |
-| Load | 1 of 1 loose files; the harness loads 85 as archive entries |
+| Load | 1 of 1 loose files; the [harness](../../glossary.md#harness) loads 85 as archive entries |
 | Save | derived 1 of 1 (an inverted derived save) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -41,7 +41,7 @@ An [rTbl2](../../formats/rtbl2.md) table of `cPartsCtrlTable` records, read by `
 | `mPartsKeyNo` | 0 |
 | `mPartsDisp` † | [4095, 0, 64, 0, …] (16) |
 
-† ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 1 values compared.
+† [ddon-extractor](../../glossary.md#ddon-extractor)'s value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 1 values compared.
 
 ## Data model
 

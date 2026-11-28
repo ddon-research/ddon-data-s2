@@ -13,7 +13,7 @@ One visual effect: a parameter block of units with their generators, movers and 
 | Extension | `.efl` |
 | Version | 0x20120306 (`u32` at 0x4, after the magic `EFL\0`), a constant in the load |
 | [DTI](../../glossary.md#dti) id | `0x6d5ae854` |
-| Base chain | `rEffectList : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rEffectList : cResource : MtObject` |
 | Category | [Effect](index.md) |
 | Header | `recompilation/src/XFramework/rEffectList.h` |
 
@@ -30,14 +30,14 @@ One visual effect: a parameter block of units with their generators, movers and 
 
 ## Inner workings
 
-`rEffectList::load` (0x11f3930, a [recorded body](../../glossary.md#body)) reads the whole file into a temporary buffer and checks its 48-byte `EFL_HEADER`:
+`rEffectList::load` (0x11f3930, a [recorded body](../../glossary.md#recorded-body)) reads the whole file into a temporary buffer and checks its 48-byte `EFL_HEADER`:
 
 1. `Magic` must be 0x4c4645 (`EFL\0`) and `Version` 0x20120306.
 2. From the header: `mBaseFps`, `mListNum`, `mJointNum`, `mUnitGeneratorType`, `mUnitMoveType`, `mJointShare`, and the offsets `mUnitGeneratorParamOffset`, `mUnitMoveParamOffset`, `mUnitJointParamOffset`, `mUnitParamOffset`; `mJointIndexOffset` is `ListNum * 16`.
 3. `allocMemory(ParamBuffSize)` makes `mpParamBuff`, and the data after the header is copied into it.
 4. `setupResourceInfo` (0x11f3c90) creates the resources each unit names. Per `ResourceInfo`: `createTexture` (0x11f3450) fills `mpTexture[3]` ([rTexture](../texture-and-material/rTexture.md) or [rRenderTargetTexture](../texture-and-material/rRenderTargetTexture.md)); `createParticleResources` (0x11f2fa0) fills `mpAnim` and `mpModel` and creates grass-wind resources; `createGeneratorResources` (0x11f2e90) fills `mpRangeStrip`, `mpExtVibration` and `mpSoundRequest`. A unit can also name another effect list.
 
-`rEffectList::save` (0x11f3e80, an approximate body) clears a 48-byte header, fills it from the same members, appends `mpParamBuff`, and succeeds when every byte is written.
+`rEffectList::save` (0x11f3e80, an [approximate body](../../glossary.md#approximate-body)) clears a 48-byte header, fills it from the same members, appends `mpParamBuff`, and succeeds when every byte is written.
 
 ## Data model
 

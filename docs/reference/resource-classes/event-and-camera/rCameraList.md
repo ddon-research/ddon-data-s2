@@ -13,7 +13,7 @@ The camera cuts of one cut scene: per camera, the motion curves of its position,
 | Extension | `.lcm` |
 | Version | `DATA_VERSION` 5 (`u16` at 0x4, after the magic `LCM\0`) |
 | [DTI](../../glossary.md#dti) id | `0x39c52040` |
-| Base chain | `rCameraList : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rCameraList : cResource : MtObject` |
 | Category | [Event and camera](index.md) |
 | Header | `recompilation/src/XFramework/rCameraList.h` |
 
@@ -30,14 +30,14 @@ The camera cuts of one cut scene: per camera, the motion curves of its position,
 
 ## Inner workings
 
-`rCameraList::load` (0x11c2240, a [recorded body](../../glossary.md#body)) reads the whole stream into one block and fixes it up in place:
+`rCameraList::load` (0x11c2240, a [recorded body](../../glossary.md#recorded-body)) reads the whole stream into one block and fixes it up in place:
 
 1. It allocates `getLength()` bytes into `mpHdr` (a `CAMERA_LIST_HDR`) and reads the file into it.
 2. `magic` must be 0x4d434c (`LCM\0`) and `version` must equal `DATA_VERSION`.
 3. For each of `camera_num` entries, the offset in `pcamera[i]` becomes a pointer into the block.
 4. For each `CAMERA_INFO`, the `pparam` and `pparamex` offsets of the three `nMotion::MOTION_PARAM` curves (`mot_pos`, `mot_target`, `mot_quat`) and the `pparam` of the `nMotion::CURVE_PARAM` `mot_fov` are relocated the same way.
 
-`rCameraList::save` (0x11c23c0) returns false; the round trip goes through a derived save that writes the block back with the pointers turned into offsets.
+`rCameraList::save` (0x11c23c0) returns false; the [round trip](../../glossary.md#round-trip) goes through a derived save that writes the block back with the pointers turned into offsets.
 
 ## Data model
 
@@ -128,7 +128,7 @@ No data members.
 | Direction | Class | Kind |
 | --- | --- | --- |
 | held by | [rCameraParamList](rCameraParamList.md) | member `mprCameraList` at 0x98 |
-| loaded by | [rScheduler](rScheduler.md) | inner resource in the harness (37 loads); a path in its `.sdl` files |
+| loaded by | [rScheduler](rScheduler.md) | inner resource in the [harness](../../glossary.md#harness) (37 loads); a path in its `.sdl` files |
 | held by | [rArchive](../../formats/archive.md) | an entry of each event's `.arc` |
 
 ## Layout differences

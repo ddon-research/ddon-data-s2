@@ -11,9 +11,9 @@ How a character or enemy turns its head toward a target: the base joint's turn s
 | | |
 | --- | --- |
 | Extension | `.head_ctrl` |
-| Version | 1 (`u32` at 0x0, the rTbl2 version) |
+| Version | 1 (`u32` at 0x0, the [rTbl2](../../glossary.md#rtbl2) version) |
 | [DTI](../../glossary.md#dti) id | `0x481bb632` |
-| Base chain | `rHeadCtrl : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rHeadCtrl : rTbl2Base : cResource : MtObject` |
 | Category | [Animation and motion](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rHeadCtrl.h` |
 
@@ -30,7 +30,7 @@ How a character or enemy turns its head toward a target: the base joint's turn s
 
 ## Inner workings
 
-An [rTbl2](../../formats/rtbl2.md) table with a header of its own. After the version, `rHeadCtrl::loadCore` (0x67e0f0, a harness-verified approximate body) reads the class's fields, then the records:
+An [rTbl2](../../formats/rtbl2.md) table with a header of its own. After the version, `rHeadCtrl::loadCore` (0x67e0f0, a [harness-verified](../../glossary.md#harness-verified) [approximate body](../../glossary.md#approximate-body)) reads the class's fields, then the records:
 
 1. `mBaseJntNo` (`s32`), `mBaseAngleSpeed`, `mBaseAngleLimit` (x, y), `mPitchSpeed`, `mBasePitchLimit` (x, y), `mSafeRange` (x, y), all `f32`.
 2. `mMotionSync`, `mSeqPage`, `mSeqNo` (`u32`).
@@ -40,7 +40,7 @@ An [rTbl2](../../formats/rtbl2.md) table with a header of its own. After the ver
 
 ## Sample values
 
-`nativePC/rom/EM/EM010100/obj/em/em010100/ik/em010100.head_ctrl` (122 bytes): 2 records of `cHeadCtrl` (48 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/EM/EM010100/obj/em/em010100/ik/em010100.head_ctrl` (122 bytes): 2 records of `cHeadCtrl` (48 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mJntNo` | `mAngleBlend` | `mLocal` | `mLocalAxis` | `mPitchBlend` |
 | --- | --- | --- | --- | --- |

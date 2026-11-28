@@ -30,7 +30,7 @@ The list of [stage](../../glossary.md#stage) numbers that have map-spot data ([r
 
 ## Inner workings
 
-`rMapSpotStageList::load` (0x6a4a50, a [recorded body](../../glossary.md#body)) reads through an `MtDataReader`:
+`rMapSpotStageList::load` (0x6a4a50, a [recorded body](../../glossary.md#recorded-body)) reads through an `MtDataReader`:
 
 1. `u32` magic, 0x6c736d (`msl\0`).
 2. `u32` version, 0.

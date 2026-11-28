@@ -3,7 +3,7 @@
 The player's jobs and the game's human enemies (enemies built like player characters, under `obj/hmem`) share one model of a character's stats. This page explains that model and the tables that fill it: the jobs' base stats and growth, the level curve, and how a human enemy is assembled from a preset, a skill list and an equipment list. The feature side is in [Jobs](../features/jobs.md) and [Enemies](../features/enemies.md).
 
 !!! note "Evidence"
-    The classes and fields are DWARF's; job, quest, area and item names come from the client's own tables and GMD text, as ddon-extractor resolves them; the counts are the PC client's files. What a field is *for* rests mostly on its DWARF name and its values, and the class pages mark each such meaning *inferred*.
+    The classes and fields are [DWARF](../../reference/glossary.md#dwarf)'s; job, [quest](../../reference/glossary.md#quest), area and item names come from the client's own tables and GMD text, as [ddon-extractor](../../reference/glossary.md#ddon-extractor) resolves them; the counts are the [PC client](../../reference/glossary.md#pc-client)'s files. What a field is *for* rests mostly on its DWARF name and its values, and the class pages mark each such meaning *[inferred](../../reference/glossary.md#inferred)*.
 
 ## One stat sheet for everyone
 

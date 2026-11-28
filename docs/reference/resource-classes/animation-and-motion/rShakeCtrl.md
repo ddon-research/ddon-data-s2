@@ -11,9 +11,9 @@ How a character's or enemy's joints shake when it takes damage: a frame count, c
 | | |
 | --- | --- |
 | Extension | `.shake_ctrl` |
-| Version | 15 (`u32` at 0x0, the rTbl2 version) |
+| Version | 15 (`u32` at 0x0, the [rTbl2](../../glossary.md#rtbl2) version) |
 | [DTI](../../glossary.md#dti) id | `0x3b6c453c` |
-| Base chain | `rShakeCtrl : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rShakeCtrl : rTbl2Base : cResource : MtObject` |
 | Category | [Animation and motion](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rShakeCtrl.h` |
 
@@ -30,11 +30,11 @@ How a character's or enemy's joints shake when it takes damage: a frame count, c
 
 ## Inner workings
 
-An [rTbl2](../../formats/rtbl2.md) table with a header of its own. After the version, `rShakeCtrl::loadCore` (0x6bb160, a [recorded body](../../glossary.md#body)) reads `mFrame`, `mCycle` and `mRate`, then the record count and that many `cShakeCtrl` records. `rShakeCtrl::loadData` (0x6bb0c0) reads per record `mJntNo`, `mShakeRot`, `mShakeAxis`, `mShakeTrans`, `mJntNoChild`, `mChildRate`, `mAxis`, `mFlag` and `mIK`.
+An [rTbl2](../../formats/rtbl2.md) table with a header of its own. After the version, `rShakeCtrl::loadCore` (0x6bb160, a [recorded body](../../glossary.md#recorded-body)) reads `mFrame`, `mCycle` and `mRate`, then the record count and that many `cShakeCtrl` records. `rShakeCtrl::loadData` (0x6bb0c0) reads per record `mJntNo`, `mShakeRot`, `mShakeAxis`, `mShakeTrans`, `mJntNoChild`, `mChildRate`, `mAxis`, `mFlag` and `mIK`.
 
 ## Sample values
 
-`nativePC/rom/EM/EM010100/obj/em/em010100/ik/em010100_damage.shake_ctrl` (56 bytes): 1 record of `cShakeCtrl` (48 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/EM/EM010100/obj/em/em010100/ik/em010100_damage.shake_ctrl` (56 bytes): 1 record of `cShakeCtrl` (48 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | Field | Record 0 |
 | --- | --- |

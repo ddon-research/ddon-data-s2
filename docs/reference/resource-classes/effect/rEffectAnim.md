@@ -13,7 +13,7 @@ A texture animation for effects: a parameter block of sequences that the effect 
 | Extension | `.ean` |
 | Version | 0x20120224 (`u32` at 0x4, after the magic `EAN\0`), a constant in the load |
 | [DTI](../../glossary.md#dti) id | `0x4e397417` |
-| Base chain | `rEffectAnim : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rEffectAnim : cResource : MtObject` |
 | Category | [Effect](index.md) |
 | Header | `recompilation/src/XFramework/rEffectAnim.h` |
 
@@ -30,7 +30,7 @@ A texture animation for effects: a parameter block of sequences that the effect 
 
 ## Inner workings
 
-`rEffectAnim::load` (0x11f29e0, an [approximate body](../../glossary.md#body)) reads the whole file into a temporary buffer and checks its 16-byte `EAN_HEADER`:
+`rEffectAnim::load` (0x11f29e0, an [approximate body](../../glossary.md#approximate-body)) reads the whole file into a temporary buffer and checks its 16-byte `EAN_HEADER`:
 
 1. `Magic` must be 0x4e4145 (`EAN\0`) and `Version` 0x20120224; a `ParamBuffSize` of 0 fails the load.
 2. It frees any previous parameter buffer, allocates and clears `ParamBuffSize` bytes and copies the data after the header into them (`mParamBuffSize`).

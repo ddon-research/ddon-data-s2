@@ -30,7 +30,7 @@ status: reconstructed
 
 ## Inner workings
 
-`rArchive::load` (0x11c1370, an [approximate body](../../glossary.md#body) that the [harness](../../glossary.md#harness) verifies; `shared/rArchive.cpp:67-286`):
+`rArchive::load` (0x11c1370, an [approximate body](../../glossary.md#approximate-body) that the [harness](../../glossary.md#harness) verifies; `shared/rArchive.cpp:67-286`):
 
 1. The 8-byte `ARCHIVE_HDR`: `u32` magic, `u16` version (7), `u16` `resource_num`. The load accepts three magics: 0x00435241 (`ARC\0`, plain), 0x43435241 (`ARCC`, ciphered) and 0x53435241 (`ARCS`, a list of resource ids).
 2. `resource_num` `RESOURCE_INFO` records of 0x50 bytes: `char path[64]`, `u32 type` (the DTI id), `u32 datasize` (packed), a `u32` of `orgsize` (29 bits, unpacked) and `quality` (3 bits), and `u32 offset`. An `ARCS` file holds `u64` resource ids instead.

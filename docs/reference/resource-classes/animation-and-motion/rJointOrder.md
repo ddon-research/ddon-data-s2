@@ -11,9 +11,9 @@ Orders of joints for a character or enemy model: each record a list of joint num
 | | |
 | --- | --- |
 | Extension | `.jnt_order` |
-| Version | 3 (`u32` at 0x0, the rTbl2 version) |
+| Version | 3 (`u32` at 0x0, the [rTbl2](../../glossary.md#rtbl2) version) |
 | [DTI](../../glossary.md#dti) id | `0x4e20f443` |
-| Base chain | `rJointOrder : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rJointOrder : rTbl2Base : cResource : MtObject` |
 | Category | [Animation and motion](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rJointOrder.h` |
 
@@ -30,11 +30,11 @@ Orders of joints for a character or enemy model: each record a list of joint num
 
 ## Inner workings
 
-An [rTbl2](../../formats/rtbl2.md) table of `cJointOrder` records. `rJointOrder::loadCore` (0x68fe40, a [recorded body](../../glossary.md#body)) reads the record count, destroys and frees any previous records, and constructs and reads the new ones. Each record has a variable length: `rJointOrder::loadData` (0x68fd30, an approximate body) frees any previous `mpJointTable`, reads `mNum` (`u32`), allocates and zeroes `mNum` bytes, and reads `mNum` joint numbers (`u8` each) into it. A failed allocation sets `mNum` to 0 and fails the load. Every sampled file holds 7 records (`u32` at 0x4 in 64 of 64).
+An [rTbl2](../../formats/rtbl2.md) table of `cJointOrder` records. `rJointOrder::loadCore` (0x68fe40, a [recorded body](../../glossary.md#recorded-body)) reads the record count, destroys and frees any previous records, and constructs and reads the new ones. Each record has a variable length: `rJointOrder::loadData` (0x68fd30, an [approximate body](../../glossary.md#approximate-body)) frees any previous `mpJointTable`, reads `mNum` (`u32`), allocates and zeroes `mNum` bytes, and reads `mNum` joint numbers (`u8` each) into it. A failed allocation sets `mNum` to 0 and fails the load. Every sampled file holds 7 records (`u32` at 0x4 in 64 of 64).
 
 ## Sample values
 
-`nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100.jnt_order` (123 bytes): 7 records of `cJointOrder` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100.jnt_order` (123 bytes): 7 records of `cJointOrder` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mNum` |
 | --- |
@@ -44,7 +44,7 @@ An [rTbl2](../../formats/rtbl2.md) table of `cJointOrder` records. `rJointOrder:
 | 11 |
 | 1 |
 
-1 member the dump does not print and the extractor does not name is left out. ddon-extractor's JSON names none of the printed members: not compared.
+1 member the dump does not print and the extractor does not name is left out. [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON names none of the printed members: not compared.
 
 ## Data model
 

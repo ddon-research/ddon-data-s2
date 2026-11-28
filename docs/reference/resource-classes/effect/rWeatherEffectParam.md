@@ -4,7 +4,7 @@ status: reconstructed
 
 # rWeatherEffectParam
 
-Effect correction parameters for one weather state of a stage, in 7 lists *([inferred](../../glossary.md#inferred) from the element type `cEffectCorrectParam`, the members `mpParamList[7]` and the files' folder `effect/wep`; what each list corrects is not in the evidence)*.
+Effect correction parameters for one weather state of a [stage](../../glossary.md#stage), in 7 lists *([inferred](../../glossary.md#inferred) from the element type `cEffectCorrectParam`, the members `mpParamList[7]` and the files' folder `effect/wep`; what each list corrects is not in the evidence)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ Effect correction parameters for one weather state of a stage, in 7 lists *([inf
 | Extension | `.wep` |
 | Version | 3 (`u32` at 0x4, after the magic `wep\0`), a constant in the load |
 | [DTI](../../glossary.md#dti) id | `0x6186627d` |
-| Base chain | `rWeatherEffectParam : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rWeatherEffectParam : cResource : MtObject` |
 | Category | [Effect](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rWeatherEffectParam.h` |
 
@@ -32,11 +32,11 @@ Effect correction parameters for one weather state of a stage, in 7 lists *([inf
 
 `rWeatherEffectParam::load` (0x7135d0) reads through an `MtDataReader`: `u32` magic 0x706577 (`wep\0`), `u32` version 3, then `mpParamList[0]` to `[6]`, each through `nDDOIO::readMtArray` (a `u32` count and that many `cEffectCorrectParam` objects). Any mismatch fails the load.
 
-`rWeatherEffectParam::save` (0x7136e0, a [recorded body](../../glossary.md#body)) writes the magic and version, then per list its length and each element by `cEffectCorrectParam::save`.
+`rWeatherEffectParam::save` (0x7136e0, a [recorded body](../../glossary.md#recorded-body)) writes the magic and version, then per list its length and each element by `cEffectCorrectParam::save`.
 
 ## Data model
 
-A weather effect file corrects the colour of effects over the day for one weather of a stage: seven lists of keys, each key a time of day (in milliseconds after midnight) and the tint, intensity and shadow it sets, between which the game blends. Over the 412 files the first list is always empty and the others hold 1 to 13 keys, often at the same hours; what each list corrects is not in the evidence.
+A weather [effect file](../../glossary.md#effect-file) corrects the colour of effects over the day for one weather of a stage: seven lists of keys, each key a time of day (in milliseconds after midnight) and the tint, intensity and shadow it sets, between which the game blends. Over the 412 files the first list is always empty and the others hold 1 to 13 keys, often at the same hours; what each list corrects is not in the evidence.
 
 <!-- data-model:generated begin -->
 The classes `rWeatherEffectParam` holds its data in, from the DWARF layout records: 3 types with 11 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.

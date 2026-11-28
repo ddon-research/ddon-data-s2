@@ -30,7 +30,7 @@ A [stage](../../glossary.md#stage)'s grass: a vertex buffer of grass blades spli
 
 ## Inner workings
 
-`rGrass::load` (0x11c7fe0, a [harness-verified body](../../glossary.md#body)) reads through an `MtDataReader` whose buffer is the smaller of the file and `sResource::getRGrassDataReaderBufferSizeByte()`:
+`rGrass::load` (0x11c7fe0, a [harness-verified body](../../glossary.md#harness-verified)) reads through an `MtDataReader` whose buffer is the smaller of the file and `sResource::getRGrassDataReaderBufferSizeByte()`:
 
 1. `HEADER`: `u32` `magic`, `u16` `version`, `u16` `dummy`. The load continues only when magic and version equal the class's own.
 2. `mUseComp` (`bool`), `mGrassType`, `mVertexCount`, `mVertexStride` (`u32`), `mMaxLength` (`f32`).

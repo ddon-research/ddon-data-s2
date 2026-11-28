@@ -3,7 +3,7 @@
 Four smaller subsystems, each a system with its units and resources: input devices, cameras, physics and collision, and motion with its constraints. For readers who know [units](game-logic.md#units-and-move-lines) and the [frame order](main-loop.md#the-order-of-a-frame). The evidence for each is thinner than for the larger subsystems, so they share a page.
 
 !!! warning "Partial"
-    The classes are DWARF declarations; the bodies are partly reconstructed. Of the methods with code it holds: input 140 of 231 have a [rendered body](../../reference/glossary.md#rendered-body), real code in place of an empty one, cameras 340 of 498, physics and collision 1,026 of 1,820, animation 686 of 932. The descriptions rest on names and structure.
+    The classes are [DWARF](../../reference/glossary.md#dwarf) declarations; the bodies are partly reconstructed. Of the methods with code it holds: input 140 of 231 have a [rendered body](../../reference/glossary.md#rendered-body), real code in place of an empty one, cameras 340 of 498, physics and collision 1,026 of 1,820, animation 686 of 932. The descriptions rest on names and structure.
 
 ## Input
 
@@ -11,7 +11,7 @@ Four smaller subsystems, each a system with its units and resources: input devic
 | --- | --- |
 | `sPad`, `sPadExt` | game pads |
 | `sMouse`, `sMouseExt`, `sKeyboard`, `sKeyboardExt` | mouse and keyboard |
-| `sInputManager`, `sKeyboardInterface`, `sHID` | the game's mapping of devices to actions *(inferred from the names)* and other devices |
+| `sInputManager`, `sKeyboardInterface`, `sHID` | the game's mapping of devices to actions *([inferred](../../reference/glossary.md#inferred) from the names)* and other devices |
 | `sVibration`, `sVibrationExt`, `rVibration` | pad vibration, from vibration resources |
 | `sInputText`, `sIME` | text entry ([GUI](gui.md)) |
 

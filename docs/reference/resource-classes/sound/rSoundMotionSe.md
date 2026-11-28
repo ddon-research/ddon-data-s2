@@ -4,7 +4,7 @@ status: reconstructed
 
 # rSoundMotionSe
 
-The sound effects a character's or enemy's motions trigger, as an XFS object database indexed by id *([inferred](../../glossary.md#inferred) from the class name, the member `mMotionSe`, `createIDToIndexTbl` and the files' folders `sound/se/em` and `sound/se/hm`)*.
+The sound effects a character's or enemy's motions trigger, as an [XFS](../../glossary.md#xfs) object database indexed by id *([inferred](../../glossary.md#inferred) from the class name, the member `mMotionSe`, `createIDToIndexTbl` and the files' folders `sound/se/em` and `sound/se/hm`)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ The sound effects a character's or enemy's motions trigger, as an XFS object dat
 | Extension | `.mser` |
 | Version | 9, the XFS minor version (`u16` at 0x6); the load passes 9 as a literal |
 | [DTI](../../glossary.md#dti) id | `0x4ca26828` |
-| Base chain | `rSoundMotionSe : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rSoundMotionSe : cResource : MtObject` |
 | Category | [Sound](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rSoundMotionSe.h` |
 

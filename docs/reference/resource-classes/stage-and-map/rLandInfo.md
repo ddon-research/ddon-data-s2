@@ -36,7 +36,7 @@ The list of lands, each with the areas it holds: the level above areas in the wo
 2. `u32` version, 2.
 3. `mLandInfo` through `nDDOIO::readMtArray`: a count, then per `cLandInfo` its `mLandId` (`u32`) and `mAreaArray`, a count and one `u32` `mAreaId` per `cLandAreaInfo`.
 
-`rLandInfo::save` (0x692270, a [harness-verified body](../../glossary.md#body)) writes the same fields in the same order.
+`rLandInfo::save` (0x692270, a [harness-verified body](../../glossary.md#harness-verified)) writes the same fields in the same order.
 
 ## Sample values
 

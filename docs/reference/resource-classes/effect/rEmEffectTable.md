@@ -13,7 +13,7 @@ The effects attached to an enemy: per entry which effect index and element of it
 | Extension | `.eef` |
 | Version | `cEmEffectTable::DATA_VERSION` 258 (`u16` at 0x4, after the `rTable` magic `TBL\0`) |
 | [DTI](../../glossary.md#dti) id | `0x24a96715` |
-| Base chain | `rEmEffectTable : rTable : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rEmEffectTable : rTable : cResource : MtObject` |
 | Category | [Effect](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rEmEffectTable.h` |
 
@@ -30,14 +30,14 @@ The effects attached to an enemy: per entry which effect index and element of it
 
 ## Inner workings
 
-An `rTable` table, not an rTbl2 one. `rEmEffectTable::load` (0x1a86ae0) opens an `MtDataReader` and calls `loadData(MtDataReader&)` (0x1a86c80, a [recorded body](../../glossary.md#body)):
+An `rTable` table, not an [rTbl2](../../glossary.md#rtbl2) one. `rEmEffectTable::load` (0x1a86ae0) opens an `MtDataReader` and calls `loadData(MtDataReader&)` (0x1a86c80, a [recorded body](../../glossary.md#recorded-body)):
 
 1. `u32` magic, which must equal `rTable::mMagic`, and `u16` version, which must equal `cEmEffectTable::DATA_VERSION`; then a `u16` that is skipped.
 2. `u32` record count; per record a new `cEmEffectTable`, read by `loadData(in, pData)` (0x666db0) and added to `mArray`.
 
 Each record holds `mIdx`, `mEffectSyncBitNo`, `mEffectResNo` (`u32`), `mEffectEndType`, `mEffectIndexNo`, `mEffectElementNo` (`s32`), `mBoneNo` (`u32`), `mOffsetPos` (three floats) and `mDieNoCall` (one byte).
 
-`rEmEffectTable::save` (0x1a86b50, a recorded body) opens an `MtDataWriter` and calls `saveData`; the per-record `saveData` (0x666e80, an approximate body) writes the fields in the same order.
+`rEmEffectTable::save` (0x1a86b50, a recorded body) opens an `MtDataWriter` and calls `saveData`; the per-record `saveData` (0x666e80, an [approximate body](../../glossary.md#approximate-body)) writes the fields in the same order.
 
 ## Data model
 

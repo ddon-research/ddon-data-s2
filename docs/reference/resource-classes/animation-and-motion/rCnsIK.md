@@ -11,9 +11,9 @@ An inverse-kinematics constraint for one limb, an arm or a leg, shared by the pl
 | | |
 | --- | --- |
 | Extension | `.ik` |
-| Version | `DATA_VERSION` 4, the XFS minor version (`u16` at 0x6) |
+| Version | `DATA_VERSION` 4, the [XFS](../../glossary.md#xfs) minor version (`u16` at 0x6) |
 | [DTI](../../glossary.md#dti) id | `0x5a7fea62` |
-| Base chain | `rCnsIK : rConstraint : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rCnsIK : rConstraint : cResource : MtObject` |
 | Category | [Animation and motion](index.md) |
 | Header | `recompilation/src/XFramework/rCnsIK.h` |
 

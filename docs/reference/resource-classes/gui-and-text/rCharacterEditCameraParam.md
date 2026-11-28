@@ -30,7 +30,7 @@ The camera presets of the character editor: per preset a name, its near and far 
 
 ## Inner workings
 
-A default [rTbl2](../../formats/rtbl2.md) table: version, record count (20), then the records. `loadData` (0x6527f0, a [recorded body](../../glossary.md#body)) reads each `cCharacterEditCameraParam`: `mName`, `mUseFarParam`, `mNearFarParcent` and `mDefaultLength` with `nDDOIO::readData`; the limits `mLimitRotateX`, `mLimitRotateY` and `mLimitLength` by their own `load`; and the two camera settings `mNear` and `mFar` with `nDDOIO::readClass`. The class has no `save`; the [round trip](../../glossary.md#round-trip) uses the reconstruction's derived save.
+A default [rTbl2](../../formats/rtbl2.md) table: version, record count (20), then the records. `loadData` (0x6527f0, a [recorded body](../../glossary.md#recorded-body)) reads each `cCharacterEditCameraParam`: `mName`, `mUseFarParam`, `mNearFarParcent` and `mDefaultLength` with `nDDOIO::readData`; the limits `mLimitRotateX`, `mLimitRotateY` and `mLimitLength` by their own `load`; and the two camera settings `mNear` and `mFar` with `nDDOIO::readClass`. The class has no `save`; the [round trip](../../glossary.md#round-trip) uses the reconstruction's derived save.
 
 ## Sample values
 

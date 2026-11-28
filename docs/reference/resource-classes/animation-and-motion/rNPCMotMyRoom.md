@@ -13,7 +13,7 @@ The idle motion routines of NPCs in the player's room: per entry a list of motio
 | Extension | `.nmm` |
 | Version | `DATA_VERSION` 4 (`u32` at 0x4, after the magic `nmm\0`) |
 | [DTI](../../glossary.md#dti) id | `0x749e6d11` |
-| Base chain | `rNPCMotMyRoom : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rNPCMotMyRoom : cResource : MtObject` |
 | Category | [Animation and motion](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rNPCMotMyRoom.h` |
 
@@ -30,7 +30,7 @@ The idle motion routines of NPCs in the player's room: per entry a list of motio
 
 ## Inner workings
 
-The same block layout as [rEmoteGroup](rEmoteGroup.md). `rNPCMotMyRoom::load` (0x6b0160, a [recorded body](../../glossary.md#body)) reads `u32` magic 0x6d6d6e (`nmm\0`) and `u32` version, the entry count and the block size, and allocates the block. Per entry: `mTransOff` (`u8`, true when 1) and a `u32` motion count; per motion, in order, `mBankNo` (`u8`), `mMotNoM`, `mMotNoW`, `mWait`, `mRandWait` (`s16`), `mProbability` (`u8`), `mNext`, `mCancel`, `mFrame` (`s8`), `mHaveItem` (`u16`), `mItemMotNo` and `mMessage` (`s16`).
+The same block layout as [rEmoteGroup](rEmoteGroup.md). `rNPCMotMyRoom::load` (0x6b0160, a [recorded body](../../glossary.md#recorded-body)) reads `u32` magic 0x6d6d6e (`nmm\0`) and `u32` version, the entry count and the block size, and allocates the block. Per entry: `mTransOff` (`u8`, true when 1) and a `u32` motion count; per motion, in order, `mBankNo` (`u8`), `mMotNoM`, `mMotNoW`, `mWait`, `mRandWait` (`s16`), `mProbability` (`u8`), `mNext`, `mCancel`, `mFrame` (`s8`), `mHaveItem` (`u16`), `mItemMotNo` and `mMessage` (`s16`).
 
 `rNPCMotMyRoom::save` (0x6b0600, a recorded body) writes the same fields, with the block size computed from the records.
 

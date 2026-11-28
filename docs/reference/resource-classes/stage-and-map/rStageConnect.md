@@ -30,7 +30,7 @@ How the parts of a [stage](../../glossary.md#stage) connect: connector points (t
 
 ## Inner workings
 
-`rStageConnect::load` (0x6be430, a [recorded body](../../glossary.md#body)) reads through an `MtDataReader`:
+`rStageConnect::load` (0x6be430, a [recorded body](../../glossary.md#recorded-body)) reads through an `MtDataReader`:
 
 1. `u32` magic, 0x636373 (`scc\0`), and `u32` version, 1.
 2. A `u32` count, then per `Data`: `mType` (`u32`), `mPos` (three floats), `mPartsNo` and `mMapGroup` (`u32`), into `mpConnectorArray` and `mConnectorNum`.

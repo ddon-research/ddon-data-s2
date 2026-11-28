@@ -4,7 +4,7 @@ status: reconstructed
 
 # rSoundCurveSet
 
-The game's set of sound curves: lists that refer to curves, each curve a series of value pairs, used to shape volumes and effects over distance or time *(from the load's `List` and `Curve` records and the save's pairs of floats; the use is inferred from the class name and the file `sound/set/cv/snd_int_cv_set.scsr`)*.
+The game's set of sound curves: lists that refer to curves, each curve a series of value pairs, used to shape volumes and effects over distance or time *(from the load's `List` and `Curve` records and the save's pairs of floats; the use is [inferred](../../glossary.md#inferred) from the class name and the file `sound/set/cv/snd_int_cv_set.scsr`)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ The game's set of sound curves: lists that refer to curves, each curve a series 
 | Extension | `.scsr` |
 | Version | `NativeFileVersion = 2` (`u32` at 0x4, after the magic `SCSR`); 2 in its one file |
 | [DTI](../../glossary.md#dti) id | `0x0ecd7df4` |
-| Base chain | `rSoundCurveSet : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rSoundCurveSet : cResource : MtObject` |
 | Category | [Sound](index.md) |
 | Header | `recompilation/src/XFramework/rSoundCurveSet.h` |
 
@@ -30,7 +30,7 @@ The game's set of sound curves: lists that refer to curves, each curve a series 
 
 ## Inner workings
 
-`rSoundCurveSet::load` (0x13708b0, a [recorded body](../../glossary.md#body)) reads the whole file into one block and checks the `NATIVE_FILE_HEADER`'s `Magic` and `Version`; a mismatch frees the block and fails. The block replaces `mpRawData`, then:
+`rSoundCurveSet::load` (0x13708b0, a [recorded body](../../glossary.md#recorded-body)) reads the whole file into one block and checks the `NATIVE_FILE_HEADER`'s `Magic` and `Version`; a mismatch frees the block and fails. The block replaces `mpRawData`, then:
 
 1. `mpLists` follows the header: `ListNum` `List` records.
 2. `mpCurveRefs` follows the lists: `CurveNum` offsets, each relocated into a `Curve*`.

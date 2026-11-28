@@ -4,7 +4,7 @@ status: reconstructed
 
 # rSoundAttributeSe
 
-The base table of ground-material sound effects, as an XFS object database *([inferred](../../glossary.md#inferred) from the class name, the file name `mt_atribase.aser` and its folder `sound/se/mt`; the objects' contents are in the XFS data, not traced here)*.
+The base table of ground-material sound effects, as an [XFS](../../glossary.md#xfs) object database *([inferred](../../glossary.md#inferred) from the class name, the file name `mt_atribase.aser` and its folder `sound/se/mt`; the objects' contents are in the XFS data, not traced here)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ The base table of ground-material sound effects, as an XFS object database *([in
 | Extension | `.aser` |
 | Version | 3, the XFS minor version (`u16` at 0x6); the load passes 3 as a literal |
 | [DTI](../../glossary.md#dti) id | `0x07437cce` |
-| Base chain | `rSoundAttributeSe : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rSoundAttributeSe : cResource : MtObject` |
 | Category | [Sound](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rSoundAttributeSe.h` |
 
@@ -30,7 +30,7 @@ The base table of ground-material sound effects, as an XFS object database *([in
 
 ## Inner workings
 
-`rSoundAttributeSe::load` (0x6f8b10) deserializes the [XFS](../../formats/xfs.md) database into `this` with an `MtSerializer` (64 KiB), version 3, `MODE_STATE`. `rSoundAttributeSe::save` (0x6f8ba0) returns true and writes nothing, so the round trip goes through a derived save that serializes the object again.
+`rSoundAttributeSe::load` (0x6f8b10) deserializes the [XFS](../../formats/xfs.md) database into `this` with an `MtSerializer` (64 KiB), version 3, `MODE_STATE`. `rSoundAttributeSe::save` (0x6f8ba0) returns true and writes nothing, so the [round trip](../../glossary.md#round-trip) goes through a derived save that serializes the object again.
 
 ## Data model
 

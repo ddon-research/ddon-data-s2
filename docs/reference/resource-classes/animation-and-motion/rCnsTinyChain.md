@@ -13,7 +13,7 @@ A chain constraint of a model: groups of chained nodes, the kind that swing behi
 | Extension | `.ctc` |
 | Version | `DATA_VERSION` 22 (at 0x4, after the magic `CTC\0`) |
 | [DTI](../../glossary.md#dti) id | `0x535d969f` |
-| Base chain | `rCnsTinyChain : rConstraint : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rCnsTinyChain : rConstraint : cResource : MtObject` |
 | Category | [Animation and motion](index.md) |
 | Header | `recompilation/src/XFramework/rCnsTinyChain.h` |
 
@@ -30,14 +30,14 @@ A chain constraint of a model: groups of chained nodes, the kind that swing behi
 
 ## Inner workings
 
-`rCnsTinyChain::load` (0x120fc20, a [recorded body](../../glossary.md#body)) clears the object and reads through an `MtDataReader`:
+`rCnsTinyChain::load` (0x120fc20, a [recorded body](../../glossary.md#recorded-body)) clears the object and reads through an `MtDataReader`:
 
 1. `mHeader`, a `Header`: `magic` must be 0x435443 (`CTC\0`) and `version` `DATA_VERSION`.
 2. `rConstraint::mID`, then `mPri`.
 3. `mData`, a `ChainData`, which holds the counts `ChainGroupNum` and `ChainNodeAllNum`.
 4. `ChainGroupNum` `ChainGroup` records into a new `mpChainGroup` block, and `ChainNodeAllNum` `ChainNode` records into a new `mpChainNode` block, each read as raw bytes. A failed allocation clears the object and fails the load.
 
-`rCnsTinyChain::save` (0x120fdc0) returns false; the round trip goes through an inverted derived save.
+`rCnsTinyChain::save` (0x120fdc0) returns false; the [round trip](../../glossary.md#round-trip) goes through an inverted derived save.
 
 ## Data model
 

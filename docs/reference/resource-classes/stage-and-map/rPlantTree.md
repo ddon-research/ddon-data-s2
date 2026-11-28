@@ -30,7 +30,7 @@ Where a field [stage](../../glossary.md#stage) places its trees: per tree object
 
 ## Inner workings
 
-`rPlantTree::load` (0x6cb910, a [harness-verified body](../../glossary.md#body)) reads through an `MtDataReader`:
+`rPlantTree::load` (0x6cb910, a [harness-verified body](../../glossary.md#harness-verified)) reads through an `MtDataReader`:
 
 1. `u32` magic, 0x746c70 (`plt\0`).
 2. `u32` version, 2.

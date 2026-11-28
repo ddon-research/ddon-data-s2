@@ -13,7 +13,7 @@ A wind effect on grass, played by effect lists: a target class, a frame count, p
 | Extension | `.grw` |
 | Version | `DATA_VERSION` 3396 (`u16` at 0x4, after the magic `GRW\0`) |
 | [DTI](../../glossary.md#dti) id | `0x0437bcf2` |
-| Base chain | `rGrassWind : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rGrassWind : cResource : MtObject` |
 | Category | [Effect](index.md) |
 | Header | `recompilation/src/XFramework/rGrassWind.h` |
 
@@ -30,7 +30,7 @@ A wind effect on grass, played by effect lists: a target class, a frame count, p
 
 ## Inner workings
 
-`rGrassWind::load` (0x11d15e0, a [recorded body](../../glossary.md#body)) reads raw from the stream:
+`rGrassWind::load` (0x11d15e0, a [recorded body](../../glossary.md#recorded-body)) reads raw from the stream:
 
 1. A `HEADER`; `magic` must be `HEADER_MAGIC` and `version` `DATA_VERSION`.
 2. `mDTI`, `mMaxFrame`, `mPriority` (`u32` each), `mLoop` and `mAutoDeath` (one byte each).

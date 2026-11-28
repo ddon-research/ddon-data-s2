@@ -13,7 +13,7 @@ The groups of emotes for the NPCs of the player's room: each group a list of emo
 | Extension | `.peg` |
 | Version | `DATA_VERSION` 1 (`u32` at 0x4, after the magic `peg\0`) |
 | [DTI](../../glossary.md#dti) id | `0x447f4b2c` |
-| Base chain | `rEmoteGroup : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rEmoteGroup : cResource : MtObject` |
 | Category | [Animation and motion](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rEmoteGroup.h` |
 
@@ -30,7 +30,7 @@ The groups of emotes for the NPCs of the player's room: each group a list of emo
 
 ## Inner workings
 
-`rEmoteGroup::load` (0x668290, a [recorded body](../../glossary.md#body)) reads through an `MtDataReader`:
+`rEmoteGroup::load` (0x668290, a [recorded body](../../glossary.md#recorded-body)) reads through an `MtDataReader`:
 
 1. `u32` magic 0x676570 (`peg\0`) and `u32` version `DATA_VERSION`; either mismatch fails the load.
 2. `u32` group count and `u32` size of the binary block, which it allocates in one piece.

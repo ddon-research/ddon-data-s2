@@ -36,7 +36,7 @@ A table that assigns each [stage](../../glossary.md#stage) number to an area id:
 2. `u32` version, 2.
 3. `mAreaInfoStage`, an `MtTypedArray<cAreaInfoStage>`, through `nDDOIO::readMtArray`: a `u32` count, then per entry `mStageNo` and `mAreaId` (`u32` each).
 
-`rAreaInfoStage::save` (0x644f10, an [approximate body](../../glossary.md#body)) writes the same fields in the same order.
+`rAreaInfoStage::save` (0x644f10, an [approximate body](../../glossary.md#approximate-body)) writes the same fields in the same order.
 
 ## Sample values
 

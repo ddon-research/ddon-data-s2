@@ -30,7 +30,7 @@ A [stage](../../glossary.md#stage)'s sky: the sky resources, the model scheduler
 
 ## Inner workings
 
-`rWeatherStageInfo::load` (0x715d10, a [recorded body](../../glossary.md#body)) reads through an `MtDataReader`:
+`rWeatherStageInfo::load` (0x715d10, a [recorded body](../../glossary.md#recorded-body)) reads through an `MtDataReader`:
 
 1. `u32` magic and `u32` version, compared with `MAGIC_NUM` and `DATA_VERSION` (7).
 2. Six resource references, each a 64-character class name and, when it is not empty, a 64-character path that the load creates at once with `sResource::create`: `mpSkyRes` and `mpRefSkyRes` ([rSky](rSky.md)), `mpModelScheduler` ([rScheduler](../event-and-camera/rScheduler.md)), `mpStarModel` ([rModel](../model-and-mesh/rModel.md)), `mpStarTex` ([rTexture](../texture-and-material/rTexture.md)), `mpStarCatalog` ([rStarCatalog](rStarCatalog.md)).

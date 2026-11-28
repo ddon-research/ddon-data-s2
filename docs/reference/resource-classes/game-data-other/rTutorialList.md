@@ -30,7 +30,7 @@ The list of tutorial guides: per guide its id, sort order, title message index, 
 
 ## Inner workings
 
-`rTutorialList::load` (0x70e7e0, a [rendered body](../../glossary.md#rendered-body)) reads the magic and the version (either wrong returns false), then `mArray` (0x70) with `nDDOIO::readMtArray`: a count and that many `cTutorialNode`, five `u32` each: `mId` (0x8), `mSortNo` (0xc), `mTitleGmdIdx` (0x10), `mCategory` (0x14) and `mOpenQuestId` (0x18). `rTutorialList::save` (0x70e6b0, an [approximate body](../../glossary.md#body)) writes the magic, 5, the count and the five fields of each node.
+`rTutorialList::load` (0x70e7e0, a [rendered body](../../glossary.md#rendered-body)) reads the magic and the version (either wrong returns false), then `mArray` (0x70) with `nDDOIO::readMtArray`: a count and that many `cTutorialNode`, five `u32` each: `mId` (0x8), `mSortNo` (0xc), `mTitleGmdIdx` (0x10), `mCategory` (0x14) and `mOpenQuestId` (0x18). `rTutorialList::save` (0x70e6b0, an [approximate body](../../glossary.md#approximate-body)) writes the magic, 5, the count and the five fields of each node.
 
 ## Sample values
 

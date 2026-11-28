@@ -4,7 +4,7 @@ status: reconstructed
 
 # rSoundDirectionalSet
 
-The game's set of directional sound curves: per id a curve that gives a value from the angle to the listener, with its values at zero and at pi radians and its elements *(from the load's `List` and `DirectionalCurve` records and the fields `mZeroRadianValue`, `mPiRadianValue`; the use is inferred from the class name and the file `snd_int_di_set.sdsr`)*.
+The game's set of directional sound curves: per id a curve that gives a value from the angle to the listener, with its values at zero and at pi radians and its elements *(from the load's `List` and `DirectionalCurve` records and the fields `mZeroRadianValue`, `mPiRadianValue`; the use is [inferred](../../glossary.md#inferred) from the class name and the file `snd_int_di_set.sdsr`)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ The game's set of directional sound curves: per id a curve that gives a value fr
 | Extension | `.sdsr` |
 | Version | `NativeFileVersion = 2` (`u32` at 0x4, after the magic `SDSR`); 2 in its one file |
 | [DTI](../../glossary.md#dti) id | `0x0315e81f` |
-| Base chain | `rSoundDirectionalSet : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rSoundDirectionalSet : cResource : MtObject` |
 | Category | [Sound](index.md) |
 | Header | `recompilation/src/XFramework/rSoundDirectionalSet.h` |
 
@@ -30,7 +30,7 @@ The game's set of directional sound curves: per id a curve that gives a value fr
 
 ## Inner workings
 
-`rSoundDirectionalSet::load` (0x11fa990, a [recorded body](../../glossary.md#body)) reads the whole file into one block and checks `Magic` and `Version` as [rSoundCurveSet](rSoundCurveSet.md) does. The block replaces `mpRawData`; `mListNum` `List` records follow the header and `mCurveNum` `DirectionalCurve` records follow the lists. Each list's `mpCurve` and each curve's `mpElementData` offset is relocated into the block, an all-ones offset becoming null. `createIdToIndexTbl` then builds the id lookup.
+`rSoundDirectionalSet::load` (0x11fa990, a [recorded body](../../glossary.md#recorded-body)) reads the whole file into one block and checks `Magic` and `Version` as [rSoundCurveSet](rSoundCurveSet.md) does. The block replaces `mpRawData`; `mListNum` `List` records follow the header and `mCurveNum` `DirectionalCurve` records follow the lists. Each list's `mpCurve` and each curve's `mpElementData` offset is relocated into the block, an all-ones offset becoming null. `createIdToIndexTbl` then builds the id lookup.
 
 `rSoundDirectionalSet::save` (0x11fb280, a recorded body) writes the header; per list `mID`, `mPadding` and a label for its curve (or -1); per curve `mElementNum`, `mZeroRadianValue`, `mPiRadianValue`, `mPadding` and a label for its elements (or -1); then the element arrays.
 

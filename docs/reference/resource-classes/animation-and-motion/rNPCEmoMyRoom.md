@@ -13,7 +13,7 @@ The emotes NPCs perform in the player's room: per entry an id and a list of moti
 | Extension | `.nem` |
 | Version | `DATA_VERSION` 2 (`u32` at 0x4, after the magic `nem\0`) |
 | [DTI](../../glossary.md#dti) id | `0x68ba0040` |
-| Base chain | `rNPCEmoMyRoom : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rNPCEmoMyRoom : cResource : MtObject` |
 | Category | [Animation and motion](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rNPCEmoMyRoom.h` |
 
@@ -30,7 +30,7 @@ The emotes NPCs perform in the player's room: per entry an id and a list of moti
 
 ## Inner workings
 
-The same block layout as [rEmoteGroup](rEmoteGroup.md). `rNPCEmoMyRoom::load` (0x6aad80, a [recorded body](../../glossary.md#body)) reads `u32` magic 0x6d656e (`nem\0`) and `u32` version, then the entry count and the block size, and allocates the block. Per entry: `mTransOff` (a `u8`, true when 1), `mUID` (`u32`), a `u32` motion count, and per motion `mMotNoM`, `mMotNoW`, `mFinger` and `mLoop` (`s16` each), placed after the entry array at 16-byte alignment. `mpArray` and `mArrayNum` take the block and the count.
+The same block layout as [rEmoteGroup](rEmoteGroup.md). `rNPCEmoMyRoom::load` (0x6aad80, a [recorded body](../../glossary.md#recorded-body)) reads `u32` magic 0x6d656e (`nem\0`) and `u32` version, then the entry count and the block size, and allocates the block. Per entry: `mTransOff` (a `u8`, true when 1), `mUID` (`u32`), a `u32` motion count, and per motion `mMotNoM`, `mMotNoW`, `mFinger` and `mLoop` (`s16` each), placed after the entry array at 16-byte alignment. `mpArray` and `mArrayNum` take the block and the count.
 
 `rNPCEmoMyRoom::save` (0x6ab070, a recorded body) writes the same fields, with the block size computed from the records.
 

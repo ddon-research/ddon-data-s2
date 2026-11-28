@@ -30,7 +30,7 @@ The game's list of weathers: per weather an id, a blend time, a water rate, attr
 
 ## Inner workings
 
-The [rTbl2](../../formats/rtbl2.md) table loads through `rTbl2<cWeatherInfo>::load` (0x1aba070, rendered) and `loadCore` (0x1aba180, rendered), which call `rWeatherInfoTbl::loadData` (0x713d40, an [approximate body](../../glossary.md#body)) once per record:
+The [rTbl2](../../formats/rtbl2.md) table loads through `rTbl2<cWeatherInfo>::load` (0x1aba070, rendered) and `loadCore` (0x1aba180, rendered), which call `rWeatherInfoTbl::loadData` (0x713d40, an [approximate body](../../glossary.md#approximate-body)) once per record:
 
 1. `mID` (`u16`), `mToFrame` and `mWaterLRate` (`f32`).
 2. `mWeatherAttrFlag`: a `u32` count of 4-byte words, read in one block.

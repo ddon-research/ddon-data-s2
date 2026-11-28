@@ -13,14 +13,14 @@ A bank of sound effects: programs that select elements, elements that each name 
 | Extension | `.sbkr` |
 | Version | `mVersion` (`u32` at 0x4, after the magic `SBKR`); 4 in 64 of 64 sampled files |
 | [DTI](../../glossary.md#dti) id | `0x15d782fb` |
-| Base chain | `rSoundBank : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rSoundBank : cResource : MtObject` |
 | Category | [Sound](index.md) |
 | Header | `recompilation/src/XFramework/rSoundBank.h` |
 
 ## Status
 
 !!! note "Wave sources"
-    The wave files the elements name are PC-only [rSoundSourceMSADPCM](../sound/rSoundSourceMSADPCM.md) entries, which the harness keeps by a host class.
+    The wave files the elements name are PC-only [rSoundSourceMSADPCM](../sound/rSoundSourceMSADPCM.md) entries, which the [harness](../../glossary.md#harness) keeps by a host class.
 
 | | |
 | --- | --- |
@@ -33,7 +33,7 @@ A bank of sound effects: programs that select elements, elements that each name 
 
 ## Inner workings
 
-`rSoundBank::load` (0xe45a70, a [recorded body](../../glossary.md#body)) reads through an `MtDataReader`:
+`rSoundBank::load` (0xe45a70, a [recorded body](../../glossary.md#recorded-body)) reads through an `MtDataReader`:
 
 1. A `Header`: `mMagic` must be 0x524b4253 (`SBKR`) and `mVersion` the class's `mVersion`. It frees the previous data and takes `mProgramNum`, `mElementNum` and `mBusNum`.
 2. One allocation holds the `Program`, `Element` and `Bus` arrays in that order.
@@ -237,7 +237,7 @@ A struct of 24 bytes (0x18); no base.
 --8<-- "diagrams/classes-soundbank.mmd"
 ```
 
-Blue: framework classes (`XFramework` headers); green: game classes (`DD_ONLINE` headers); grey: rSoundSourceMSADPCM, which has no DWARF; amber: the file. An arrow points from a holder to what it holds or reads, labelled with its edge kinds (member, inner, load-call, file path, DTI in files). The archive and index classes are left out.
+Blue: framework classes (`XFramework` headers); green: game classes (`DD_ONLINE` headers); grey: rSoundSourceMSADPCM, which has no [DWARF](../../glossary.md#dwarf); amber: the file. An arrow points from a holder to what it holds or reads, labelled with its edge kinds (member, inner, load-call, file path, DTI in files). The archive and index classes are left out.
 
 | Direction | Class | Kind |
 | --- | --- | --- |

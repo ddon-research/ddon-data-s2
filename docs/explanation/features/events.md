@@ -1,13 +1,13 @@
 # Events, cutscenes and the scenario
 
-The story of Dragon's Dogma Online is told in events: cutscenes, movies and scripted scenes with NPCs, usually started by a quest. Beside them, each stage has trigger areas that open doors and start scripts when a player walks in. The client plays both from its own files. This page explains the classes that hold an event while it plays and a stage's trigger areas, how an event is requested and played, the files they read, how an event is named, and which side decides what. It assumes the [game logic](../architecture/game-logic.md) and [Quests](quests.md).
+The story of Dragon's Dogma Online is told in events: cutscenes, movies and scripted scenes with NPCs, usually started by a [quest](../../reference/glossary.md#quest). Beside them, each [stage](../../reference/glossary.md#stage) has trigger areas that open doors and start scripts when a player walks in. The client plays both from its own files. This page explains the classes that hold an event while it plays and a stage's trigger areas, how an event is requested and played, the files they read, how an event is named, and which side decides what. It assumes the [game logic](../architecture/game-logic.md) and [Quests](quests.md).
 
 !!! warning "Partial"
-    The classes, members, enums and parameter names come from the ELF's debug information (DWARF), so they are facts. The event and scenario units (`sEventManager`, `sScenario`, `cScenario`, `cScenarioElement`, `rScenario`, `rEventParam`, `uGUIEventSkip`, `rPrologueHmStatus`, `rScheduler`, `rCameraList`) hold 222 methods with code: 168 have a [*rendered*](../../reference/glossary.md#rendered-body) body (code the reconstruction recovered) and 54 are [*stubs*](../../reference/glossary.md#stub) (a body not recovered). The drivers are stubs: `sEventManager::move` and its steps `move_r0_sync`, `move_r0_play`, `move_r0_cancel`, `move_r0_final`, `move_r0_init_fsm`, `move_r0_jump`, and `requestEvent`, `reserveEvent`, `loadResource`, `loadResourceFSM`; `sScenario::addResource` and `cScenario::move`. Where this page tells what a driver does, it cites its DWARF locals or IDA's decompilation of the ELF (corroboration only), and says so.
+    The classes, members, enums and parameter names come from the [ELF](../../reference/glossary.md#elf)'s debug information ([DWARF](../../reference/glossary.md#dwarf)), so they are facts. The event and scenario units (`sEventManager`, `sScenario`, `cScenario`, `cScenarioElement`, `rScenario`, `rEventParam`, `uGUIEventSkip`, `rPrologueHmStatus`, `rScheduler`, `rCameraList`) hold 222 methods with code: 168 have a [*rendered*](../../reference/glossary.md#rendered-body) body (code the reconstruction recovered) and 54 are [*stubs*](../../reference/glossary.md#stub) (a body not recovered). The drivers are stubs: `sEventManager::move` and its steps `move_r0_sync`, `move_r0_play`, `move_r0_cancel`, `move_r0_final`, `move_r0_init_fsm`, `move_r0_jump`, and `requestEvent`, `reserveEvent`, `loadResource`, `loadResourceFSM`; `sScenario::addResource` and `cScenario::move`. Where this page tells what a driver does, it cites its DWARF locals or [IDA](../../reference/glossary.md#ida)'s decompilation of the ELF (corroboration only), and says so.
 
 ## At a glance
 
-| | Client side (files) | Server side (packets) |
+| | Client side (files) | Server side ([packets](../../reference/glossary.md#packet)) |
 | --- | --- | --- |
 | Which events exist, their type, stage and files | `event_list.evp` (rEventParam), 235 entries | |
 | What an event plays: timeline, camera, NPC scripts, voice, words | the event's archive `event/st<4>/st<4>ev<3>.arc` | |
@@ -26,7 +26,7 @@ An event and a stage's trigger areas are held by separate objects, though both a
 --8<-- "diagrams/feature-events-classes.mmd"
 ```
 
-**Events.** One singleton plays every event, **`sEventManager : cSystem`** (`DD_ONLINE/prog/sEventManager.h`). It is a state machine: its state is `mRno0`, one byte of `mRno`, and its steps are the values of an unnamed enum, each with its own `move_r0_*` function. Read in order, the steps tell an event's life: `R0_IDLE` 0, `R0_INIT` 1, `R0_SYNC` 2, `R0_PLAY` 3, `R0_CANCEL` 4, `R0_FINAL` 5, then the script events' `R0_INIT_FSM` 6 and `R0_PLAY_FSM` 7, and `R0_JUMP` 8 and `R0_WAIT_JUMP_STAGE` 9 *(the jump to another stage: inferred from the names)*.
+**Events.** One singleton plays every event, **`sEventManager : cSystem`** (`DD_ONLINE/prog/sEventManager.h`). It is a state machine: its state is `mRno0`, one byte of `mRno`, and its steps are the values of an unnamed enum, each with its own `move_r0_*` function. Read in order, the steps tell an event's life: `R0_IDLE` 0, `R0_INIT` 1, `R0_SYNC` 2, `R0_PLAY` 3, `R0_CANCEL` 4, `R0_FINAL` 5, then the script events' `R0_INIT_FSM` 6 and `R0_PLAY_FSM` 7, and `R0_JUMP` 8 and `R0_WAIT_JUMP_STAGE` 9 *(the jump to another stage: [inferred](../../reference/glossary.md#inferred) from the names)*.
 
 The manager's members follow from what an event needs. It holds the list of every event (`mprEventParam : rEventParam*`), the event playing (`mEventNo`, `mpParam : cEventParam*`) and the one requested next (`mReqEventNo`, `mReqEventParam : nStage::stEventParam`, `mReserveEventParam`). An event is played by timelines, so it keeps three schedulers: the main one (`mpScheduler`), the light's (`mpSchdlLight`) and the FSM event's (`mpSchdlFSM`), with three sub-schedulers. A movie has its own members (`mpuMovie`, `mMovieTime`, `mMovieSyncTimer`). An event in a party is the party's, and the manager keeps the party's bits for it (`mReadyBit`, `mCancelBit`, `mFinishBit`, `mIsSendBit`). The rest is the event's cast and scenery: the effects and objects it names (`mEvtEPV[32]`, `mEvtEPVOM[16]`), the characters (`mCastTbl[16]`, `mpContext[8]`, `mFsmNpcList`), and the skip button (`mpGUIEventSkip : uGUIEventSkip*`).
 
@@ -112,7 +112,7 @@ Three examples make the rest concrete: an event scripted with NPCs, a movie and 
 
 ### An FSM event: st0100ev010
 
-Entry: `mStage` 100 (Lestania), `mEvNo` 10, `TYPE_FSM`, `mFname` `event\st0100\ev010\fsm\st0100ev010`, no flag, no light control. Its archive `event/st0100/st0100ev010.arc` holds:
+Entry: `mStage` 100 ([Lestania](../../reference/glossary.md#lestania)), `mEvNo` 10, `TYPE_FSM`, `mFname` `event\st0100\ev010\fsm\st0100ev010`, no flag, no light control. Its archive `event/st0100/st0100ev010.arc` holds:
 
 | Entry | Class |
 | --- | --- |
@@ -136,5 +136,5 @@ Entry: `mStage` 101, `mEvNo` 0, `TYPE_MOVIE`, `mFname` `event\st0101\ev000\st010
 
 - The classes, members, enums and parameter names: the exported headers `recompilation/src/DD_ONLINE/prog/` (`sEventManager.h`, `rEventParam.h`, `sScenario.h`, `cScenario.h`, `cScenarioElement.h`, `rScenario.h`, `uGUIEventSkip.h`, `rPrologueHmStatus.h`, `cQuestTask.h`) and `XFramework/rScheduler.h`, `rCameraList.h`.
 - The bodies and their counts: the reconstruction the [Home](../../index.md) page names.
-- The files: every file under the raw tree `nativePC/rom/` (counts by path) and ddon-extractor's JSON (`event_list.evp`, every `.sce`).
+- The files: every file under the raw tree `nativePC/rom/` (counts by path) and [ddon-extractor](../../reference/glossary.md#ddon-extractor)'s JSON (`event_list.evp`, every `.sce`).
 - Corroboration only: IDA's decompilation of the PS4 ELF (`loadResource`, `requestEvent`, `resultEventExec`, `aStage::loadScenarioResource`, the callers of `requestEvent`) and the ELF's strings (the path formats).

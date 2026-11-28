@@ -1,13 +1,13 @@
 # Tutorials and guides
 
-As a player meets new parts of the game, the client opens tutorial guides: illustrated help pages that the player collects and can read again in the menu. This page explains what opens each guide, the files the guides read, how they are named, and what the client keeps against what the server holds. The tutorial *quests* are quests and have their own section in [Quests](quests.md#types-and-categories); this page links them rather than repeating them. It assumes the [game logic](../architecture/game-logic.md).
+As a player meets new parts of the game, the client opens tutorial guides: illustrated help pages that the player collects and can read again in the menu. This page explains what opens each guide, the files the guides read, how they are named, and what the client keeps against what the server holds. The tutorial *[quests](../../reference/glossary.md#quest)* are quests and have their own section in [Quests](quests.md#types-and-categories); this page links them rather than repeating them. It assumes the [game logic](../architecture/game-logic.md).
 
 !!! warning "Partial"
-    The classes, members, enums and parameter names come from the ELF's debug information (DWARF), so they are facts. The guide units (`sTutorialGuide`, `sGuideExt`, `rTutorialList`, `rTutorialDialogMessage`, `rSituationMsgCtrl`, `uGUIMenuTutorial`, `uGUITutorialAnnounce`, `uGUITutorialPop`) hold 134 methods with code: 103 have a [*rendered*](../../reference/glossary.md#rendered-body) body (code the reconstruction recovered) and 31 are [*stubs*](../../reference/glossary.md#stub) (a body not recovered). The drivers `sTutorialGuide::move`, `openGuide`, `addOpenGuideNo`, `loadGuideArc` and `registerGuideFromSavedata` are stubs; where this page tells what they do, it cites IDA's decompilation of the ELF (corroboration only), and says so.
+    The classes, members, enums and parameter names come from the [ELF](../../reference/glossary.md#elf)'s debug information ([DWARF](../../reference/glossary.md#dwarf)), so they are facts. The guide units (`sTutorialGuide`, `sGuideExt`, `rTutorialList`, `rTutorialDialogMessage`, `rSituationMsgCtrl`, `uGUIMenuTutorial`, `uGUITutorialAnnounce`, `uGUITutorialPop`) hold 134 methods with code: 103 have a [*rendered*](../../reference/glossary.md#rendered-body) body (code the reconstruction recovered) and 31 are [*stubs*](../../reference/glossary.md#stub) (a body not recovered). The drivers `sTutorialGuide::move`, `openGuide`, `addOpenGuideNo`, `loadGuideArc` and `registerGuideFromSavedata` are stubs; where this page tells what they do, it cites [IDA](../../reference/glossary.md#ida)'s decompilation of the ELF (corroboration only), and says so.
 
 ## At a glance
 
-| | Client side (files) | Server side (packets) |
+| | Client side (files) | Server side ([packets](../../reference/glossary.md#packet)) |
 | --- | --- | --- |
 | Which guides exist, their category, order and opening quest | `tutorial_guide_list.tlt` (rTutorialList), 174 guides | |
 | A guide's pages, images and texts | `tguide/tutorial_guide_<n>.arc`: `.tdm` (rTutorialDialogMessage) and `.gmd` | |
@@ -29,7 +29,7 @@ The pages are an **[rTutorialDialogMessage](../../reference/resource-classes/gui
 
 Three GUI units put the guides on screen. `uGUIMenuTutorial` is the menu that lists the open guides by category (`RES_ID_TUTORIAL_LIST_GUI`, `RES_ID_TUTORIAL_GMD`, `RES_ID_TUTORIAL_GUIDE_CATEGORY_GMD`). `uGUITutorialPop` shows one guide's pages, with its page and image numbers (`mGuideNo`, `mPageNo`, `mImgNo`), a pager and the ticket of the image's archive (`mImgArcTicket`). `uGUITutorialAnnounce` tells the player a new guide has opened.
 
-**`sGuideExt : sGuideBase` is not a tutorial**, despite its name. It holds the platform's navigation and rich presence (`mpNav : MtNetCom::INative*`, `mpRichPresence : MtNetCom::IRichPresence*`, `setRichPresence(user_index)`), so it is the "guide" of the platform's own menus *(inferred from the members' types)*. Only its name groups it here.
+**`sGuideExt : sGuideBase` is not a tutorial**, despite its name. It holds the platform's navigation and rich presence (`mpNav : MtNetCom::INative*`, `mpRichPresence : MtNetCom::IRichPresence*`, `setRichPresence(user_index)`), so it is the "guide" of the platform's own menus *([inferred](../../reference/glossary.md#inferred) from the members' types)*. Only its name groups it here.
 
 ## How a guide opens
 
@@ -65,7 +65,7 @@ A guide's files are found from its number. A guide is one number, `cTutorialNode
 The guides are sorted in the menu by category, and the files say which guide falls in which.
 
 - **The category** is `mCategory`, a number from 0 to 9; its names are in the category message package (`RES_ID_TUTORIAL_GUIDE_CATEGORY_GMD`). The extractor prints them: 0 "The Arisen" (19 guides), 1 "Adventuring Basics" (23), 2 "Job Roles" (33), 3 "About Quests" (13), 4 "Establishments and Locations" (30), 5 "Menu Functions" (12), 6 "Pawns" (9), 7 "Crafting Basics" (5), 8 "Dungeons" (23), 9 "Scenarios" (7). No DWARF enum names them.
-- **The opening quest** groups the guides by the [quest number's leading places](quests.md#quest-numbers): main quests `0000` (52 guides) and `0002` (19), the vocation trials `6000` (61), the region trials `6001` to `6005` (11), season 2's tutorials `6020` (14) and `6021` (1), end contents `5020` (4), and cycle contents `9000` (8) and `9002` (4): 74 different quests. The code's three checks name the main, end-contents and tutorial lists; how a `9000` quest's clear reaches one of them is not read.
+- **The opening quest** groups the guides by the [quest number's leading places](quests.md#quest-numbers): main quests `0000` (52 guides) and `0002` (19), the [vocation](../../reference/glossary.md#job) trials `6000` (61), the region trials `6001` to `6005` (11), season 2's tutorials `6020` (14) and `6021` (1), end contents `5020` (4), and cycle contents `9000` (8) and `9002` (4): 74 different quests. The code's three checks name the main, end-contents and tutorial lists; how a `9000` quest's clear reaches one of them is not read.
 - **The pages:** 380 in the 174 files (43 files of one page, 82 of two, 32 of three, up to one of seven), with 243 different images.
 - The only enum the guide headers declare is `cOpenGuideNo`'s state, outside the GUI ([files and enums](../../reference/tutorials/files.md#enums)).
 
@@ -97,5 +97,5 @@ Node: `mId` 8, `mCategory` 3 (About Quests), `mSortNo` 210, `mOpenQuestId` 2 (ma
 
 - The classes, members, enums and parameter names: the exported headers (`sTutorialGuide.h`, `sGuideExt.h`, `rTutorialList.h`, `rTutorialDialogMessage.h`, `rSituationMsgCtrl.h`, `uGUIMenuTutorial.h`, `uGUITutorialPop.h`, `uGUITutorialAnnounce.h`, `cCharacterData.h`, `cpTalk.h`, `cQuestTask.h`).
 - The bodies and their counts: the reconstruction the [Home](../../index.md) page names.
-- The files: the raw tree `nativePC/rom/` and ddon-extractor's JSON (`tutorial_guide_list.tlt`, every `.tdm` and `.smc`). The category and quest names are the extractor's.
+- The files: the raw tree `nativePC/rom/` and [ddon-extractor](../../reference/glossary.md#ddon-extractor)'s JSON (`tutorial_guide_list.tlt`, every `.tdm` and `.smc`). The category and quest names are the extractor's.
 - Corroboration only: IDA's decompilation of `sTutorialGuide::move`, `openGuide`, `addOpenGuideNo` and the callers of `openGuide`.

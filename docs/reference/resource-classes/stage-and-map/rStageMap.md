@@ -32,7 +32,7 @@ The map screen's description of each [stage](../../glossary.md#stage): its numbe
 
 The [rTbl2](../../formats/rtbl2.md) table loads through the shared `rTbl2<cStageMap>` machinery: `rTbl2<cStageMap>::load` (0x1aa88a0, rendered) reads the version and the record count, and `loadCore` (0x1aa89b0) calls the class's own `loadData` once per record.
 
-`rStageMap::loadData` (0x6c3740, a [recorded body](../../glossary.md#body)) reads one `cStageMap`:
+`rStageMap::loadData` (0x6c3740, a [recorded body](../../glossary.md#recorded-body)) reads one `cStageMap`:
 
 1. `mStageNo`, `mPartsNum`, `mOffsetY`, `mStageFlag`.
 2. A `u32` count, then that many `cStageMap::cParam` records, each by `cParam::load`, added with `addParam`.

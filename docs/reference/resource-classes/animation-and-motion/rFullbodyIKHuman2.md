@@ -11,9 +11,9 @@ A full-body inverse-kinematics setup for a humanoid skeleton, used by the player
 | | |
 | --- | --- |
 | Extension | `.fbik_human2` |
-| Version | `DATA_VERSION` 0, the XFS minor version (`u16` at 0x6) |
+| Version | `DATA_VERSION` 0, the [XFS](../../glossary.md#xfs) minor version (`u16` at 0x6) |
 | [DTI](../../glossary.md#dti) id | `0x6e931118` |
-| Base chain | `rFullbodyIKHuman2 : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rFullbodyIKHuman2 : cResource : MtObject` |
 | Category | [Animation and motion](index.md) |
 | Header | `recompilation/src/XFramework/rFullbodyIKHuman2.h` |
 

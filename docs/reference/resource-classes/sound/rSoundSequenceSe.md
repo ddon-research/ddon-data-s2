@@ -4,7 +4,7 @@ status: reconstructed
 
 # rSoundSequenceSe
 
-A sequenced ambient sound of a stage area, such as distant birds, waves or night sounds, as an XFS object that names the sound request it plays *([inferred](../../glossary.md#inferred) from the member `mpRequest`, the file names `pd001_far_bird1`, `st0112_wave_s`, `st0430_night_a` and their folder `sound/se/st/.../seq`)*.
+A sequenced ambient sound of a [stage](../../glossary.md#stage) area, such as distant birds, waves or night sounds, as an [XFS](../../glossary.md#xfs) object that names the sound request it plays *([inferred](../../glossary.md#inferred) from the member `mpRequest`, the file names `pd001_far_bird1`, `st0112_wave_s`, `st0430_night_a` and their folder `sound/se/st/.../seq`)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ A sequenced ambient sound of a stage area, such as distant birds, waves or night
 | Extension | `.ssqr` |
 | Version | 1, the XFS minor version (`u16` at 0x6); the load passes 1 as a literal |
 | [DTI](../../glossary.md#dti) id | `0x271d08fe` |
-| Base chain | `rSoundSequenceSe : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rSoundSequenceSe : cResource : MtObject` |
 | Category | [Sound](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rSoundSequenceSe.h` |
 
@@ -138,7 +138,7 @@ No data members.
 --8<-- "diagrams/classes-soundsequencese.mmd"
 ```
 
-Blue: framework classes (`XFramework` headers); green: game classes (`DD_ONLINE` headers); grey: rSoundSourceMSADPCM, which has no DWARF; amber: the file. An arrow points from a holder to what it holds or reads, labelled with its edge kinds (member, inner, load-call, file path, DTI in files). The archive and index classes are left out.
+Blue: framework classes (`XFramework` headers); green: game classes (`DD_ONLINE` headers); grey: rSoundSourceMSADPCM, which has no [DWARF](../../glossary.md#dwarf); amber: the file. An arrow points from a holder to what it holds or reads, labelled with its edge kinds (member, inner, load-call, file path, DTI in files). The archive and index classes are left out.
 
 | Direction | Class | Kind |
 | --- | --- | --- |

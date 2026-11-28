@@ -13,7 +13,7 @@ A strip (ribbon) effect's geometry: parts, joints, vertices and indices in one p
 | Extension | `.efs` |
 | Version | 0x20080912 (`u32` at 0x4, after the magic `EFS\0`), a constant in the load |
 | [DTI](../../glossary.md#dti) id | `0x02833703` |
-| Base chain | `rEffectStrip : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rEffectStrip : cResource : MtObject` |
 | Category | [Effect](index.md) |
 | Header | `recompilation/src/XFramework/rEffectStrip.h` |
 
@@ -30,7 +30,7 @@ A strip (ribbon) effect's geometry: parts, joints, vertices and indices in one p
 
 ## Inner workings
 
-`rEffectStrip::load` (0x11f4860, an [approximate body](../../glossary.md#body)) reads the whole file into a temporary buffer and checks its 32-byte `EFS_HEADER`:
+`rEffectStrip::load` (0x11f4860, an [approximate body](../../glossary.md#approximate-body)) reads the whole file into a temporary buffer and checks its 32-byte `EFS_HEADER`:
 
 1. `Magic` must be 0x534645 (`EFS\0`) and `Version` 0x20080912; a `ParamBuffSize` of 0 fails the load.
 2. It frees any previous `mpParamBuff`, allocates and clears `ParamBuffSize` bytes (`mParamBuffSize`).

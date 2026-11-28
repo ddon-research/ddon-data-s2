@@ -11,9 +11,9 @@ The camera settings for large enemies: per enemy id two ranges, a camera and a g
 | | |
 | --- | --- |
 | Extension | `.lcp` |
-| Version | 3 (`u32` at 0x0, the rTbl2 version) |
+| Version | 3 (`u32` at 0x0, the [rTbl2](../../glossary.md#rtbl2) version) |
 | [DTI](../../glossary.md#dti) id | `0x639f3ad8` |
-| Base chain | `rLargeCameraParam : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rLargeCameraParam : rTbl2Base : cResource : MtObject` |
 | Category | [Event and camera](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rLargeCameraParam.h` |
 
@@ -34,7 +34,7 @@ An [rTbl2](../../formats/rtbl2.md) table of `cLargeCameraParam` records, read by
 
 ## Sample values
 
-`nativePC/rom/camera/param/em_large_camera.lcp` (2,337 bytes): 137 records of `cLargeCameraParam` (32 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/camera/param/em_large_camera.lcp` (2,337 bytes): 137 records of `cLargeCameraParam` (32 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mEmId` | `mRange1` | `mRange2` | `mCamera` | `mGroup` |
 | --- | --- | --- | --- | --- |
@@ -44,7 +44,7 @@ An [rTbl2](../../formats/rtbl2.md) table of `cLargeCameraParam` records, read by
 | 86019 | 1000 | 1400 | 1 | false |
 | 86048 | 1000 | 1400 | 1 | false |
 
-ddon-extractor's JSON agrees on all 685 values compared.
+[ddon-extractor](../../glossary.md#ddon-extractor)'s JSON agrees on all 685 values compared.
 
 ## Data model
 

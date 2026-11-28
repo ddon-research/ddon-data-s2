@@ -1,9 +1,9 @@
 # Combat tables
 
-The numbers a hit is computed from: each attack's own parameters, the struck body region's resistances, the job, pawn, level and weight adjustments, and the clamps on all of them. For readers who know [how a hit resolves](../features/combat.md#how-a-hit-resolves), which follows the code; this page follows the files, and says which table feeds which step.
+The numbers a hit is computed from: each attack's own parameters, the struck body region's resistances, the job, [pawn](../../reference/glossary.md#pawn), level and weight adjustments, and the clamps on all of them. For readers who know [how a hit resolves](../features/combat.md#how-a-hit-resolves), which follows the code; this page follows the files, and says which table feeds which step.
 
 !!! note "Evidence"
-    The classes, fields and enums are DWARF's; the readers are the reconstructed bodies in `recompilation/` (`cBlowShrinkDmInfo::calcBaseShrinkAttack`, `calcBaseBlowAttack`, `calcSaveShrinkBlowAttack`, `cpHpDamageCtrl::makeDamageAdj`, `uEnemy::makeDamageStatusAdj`, `cChildRegionStatus::setParamFromRes`, the `sObjCollision::get*` lookups). The values are the PC client 02030004's files, decoded the way each class's load reads them; job names are `job_name.gmd`'s. What rests on a member's name only is marked *inferred* on the class pages.
+    The classes, fields and enums are [DWARF](../../reference/glossary.md#dwarf)'s; the readers are the reconstructed bodies in `recompilation/` (`cBlowShrinkDmInfo::calcBaseShrinkAttack`, `calcBaseBlowAttack`, `calcSaveShrinkBlowAttack`, `cpHpDamageCtrl::makeDamageAdj`, `uEnemy::makeDamageStatusAdj`, `cChildRegionStatus::setParamFromRes`, the `sObjCollision::get*` lookups). The values are the [PC client](../../reference/glossary.md#pc-client) 02030004's files, decoded the way each class's load reads them; job names are `job_name.gmd`'s. What rests on a member's name only is marked *[inferred](../../reference/glossary.md#inferred)* on the class pages.
 
 ## Three kinds of table
 
@@ -42,7 +42,7 @@ The rule tables are small and searched by a key:
 
 The job table reads like a design sheet. The Fighter takes 1.2 times the stamina damage; the Warrior reaches an attack-to-defence rate of 4.375 on the physical side and the Sorcerer on the magic side; the Priest, Element Archer and Spirit Lancer heal with -30 on the base magick and the latter two multiply it by 5; the level-based knock-back resistance an enemy gets is halved against the Seeker and raised by 1.75 against the Warrior (`calcSaveShrinkBlowAttack`).
 
-The clamps come last: [rAdjLimitParam](../../reference/resource-classes/game-data-tables/rAdjLimitParam.md) holds a minimum and a maximum for every slot of every adjustment, and the largest damage one hit can deal, 9999. The slots are the same in every adjustment enum: ability, item, quest, status and their sum, and for HP damage also physical and magic (`HP_DAMAGE_ATTACK_ADJ_TYPE_NUM_MAX` = 7).
+The clamps come last: [rAdjLimitParam](../../reference/resource-classes/game-data-tables/rAdjLimitParam.md) holds a minimum and a maximum for every slot of every adjustment, and the largest damage one hit can deal, 9999. The slots are the same in every adjustment enum: ability, item, [quest](../../reference/glossary.md#quest), status and their sum, and for HP damage also physical and magic (`HP_DAMAGE_ATTACK_ADJ_TYPE_NUM_MAX` = 7).
 
 ## Catches
 

@@ -40,6 +40,8 @@ nav = [
     { "Features" = [
       { "Features" = "explanation/features/index.md" },
       { "Quests" = "explanation/features/quests.md" },
+      { "Enemies and spawning" = "explanation/features/enemies.md" },
+      { "Combat" = "explanation/features/combat.md" },
     ] },
   ] },
   { "Reference" = [
@@ -47,6 +49,17 @@ nav = [
     { "Quests" = [
       { "Quest numbers and their files" = "reference/quests/numbers.md" },
       { "Quest enums" = "reference/quests/enums.md" },
+    ] },
+    { "Enemies" = [
+      { "Enemy ids" = "reference/enemies/ids.md" },
+      { "Enemy files" = "reference/enemies/files.md" },
+      { "Enemy enums" = "reference/enemies/enums.md" },
+      { "Enemy packets" = "reference/enemies/packets.md" },
+    ] },
+    { "Combat" = [
+      { "Combat files" = "reference/combat/files.md" },
+      { "Combat enums" = "reference/combat/enums.md" },
+      { "Death, revival and lantern packets" = "reference/combat/packets.md" },
     ] },
     { "Archive (ARC, ARCC, ARCS)" = "reference/formats/archive.md" },
     { "XFS" = "reference/formats/xfs.md" },

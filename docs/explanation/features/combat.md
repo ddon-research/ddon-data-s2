@@ -1,0 +1,131 @@
+# Combat: damage, conditions, catches and death
+
+How a hit becomes damage in the client, how status conditions build up and wear off, how an enemy catches or is caught, and what happens when a player dies: the classes, the tables they read, their types, and what the client computes against what the server sends. Which enemy stands where is on the [enemies](enemies.md) page. For readers who know the [game logic](../architecture/game-logic.md) and the [network layers](../architecture/network.md).
+
+!!! warning "Partial"
+    The classes, members, enums and parameter names are DWARF's. The combat units of the reconstruction bundle of 2026-11-28 (`output_2026-11-28_031_merge664`: `cpHpDamageCtrl`, the condition classes `cOcd*`, `cpOcdCtrl`, `sObjCondition`, `nObjCondition`, the catch classes, `nRegionStatus` and `cpCorePointCtrl`, the damage and condition resources, `cPlDeadFlow`, `uGUIRetry`, `uGUIDamage`, `uLantern`; 91 classes) hold 830 methods with code, of which 584 have rendered bodies and 246 are stubs. The drivers are stubs: `cpHpDamageCtrl::calcDamage`, `calcDamagePrepare`, `executeCalcDamage`, `executeCalcDamageCore` and `applyDamageToHp`, `cpOcdCtrl::calcOcdDamage`, `addOcdDamage` and `update`, `cpCatchCtrl::setCatch` and `isCatch`, `cPlDeadFlow::moveAlive`, `moveInjured` and `moveLost`. Where this page tells what a driver does, it cites the driver's DWARF locals or IDA's decompilation of the ELF (corroboration only), and says so.
+
+## At a glance
+
+| | Client side (files and code) | Server side (packets) |
+| --- | --- | --- |
+| A hit's damage | `cpHpDamageCtrl`: the attack (`rAttackParam`), the stats (`.cpe`), the adjustment tables of `game_common\etc\` and `em_common` | the named enemy's rates (`CDataNamedEnemyParamClient`: `m_usRateHp`, `m_usRatePhyAttackBase`, ...) and the enemy's level |
+| Where it lands, what breaks | the body's regions (`.prs`, `.rsl`), their HP and reactions | a broken region is reported (`C2S_ENEMY_BREAK_REGION_NTC`) and echoed (`S2C_ENEMY_BREAK_REGION_NTC`: `m_unSetId`, `m_unRegionNo`) |
+| Status conditions | `cpOcdCtrl` per unit; per enemy `_status.osp` and `.oIp`; the common tables of `em_common` and `Human` | the death penalty and the lantern apply a condition on the server's word |
+| Catching and being caught | `cpCatchCtrl`; `obj\catchparam\*.cip`, `*.caip`; the caught damage rates | |
+| An enemy's death | the client sees the region at 0 and reports | `C2S_ENEMY_KILL_REQ`, `S2C_ENEMY_KILL_RES`, `S2C_ENEMY_DIE_NTC` ([enemies](enemies.md#how-an-enemy-spawns)) |
+| A player's death and revival | `cPlDeadFlow`, the retry screen `uGUIRetry` | revive points, the three ways to revive, the death penalty: 21 S2C packets |
+
+So the client computes every hit, every condition and every catch itself; the server holds the stakes: the enemy's level and rates, whether a death costs a revive point or gold, and the penalty that follows.
+
+## The construction
+
+- **`cpHpDamageCtrl : cpComponent`** (`cpHpDamageCtrl.h`), a unit's damage component. Per hit it fills the hit's `cHpDamageInfo` (`cHitInfoAfter::mHpDamageInfo`): `mNormalDamage`, `mEnchantDamage`, `mDamage`, `mDamageGui`, `mPawnAdjFinalDamage`, `mIsRelustNoDamage`, `mAttackReactionType`. It names the sides by `ATTACKER_TYPE` (`PLAYER_MYSELF`, `PLAYER_OTHER`, `POWN`, `HUMAN_ENEMY`, `ENEMY`, `NPC`, `SHELL`) and keeps the damage's effect and sound (`cDamageEffInfo`, `cDamageSeInfo`).
+- **`sObjCollision`** holds the shared damage tables: `sObjCollision::createResource` loads `RES_ID_CALC_DM_PARAM`, `RES_ID_DM_ADJ_LIMIT`, `RES_ID_DM_WEIGHT_PARAM`, `RES_ID_DAMAGESAVEEM_DAMAGE_SAVE`, `RES_ID_BLOWDAMAGESAVE_BLOW_SAVE`, `RES_ID_DAMAGESPADJ_DAMAGE_SPADJ`, `RES_ID_CAUGHTDAMAGERATETBL_CDRT` and `RES_ID_CAUGHTDAMAGERATEREFTBL_CDRR` (IDA's cross-references of those strings), and gives the damage's bounds (`getHpDamageMin`, `getHpDamageMax`). `rCalcDamage.h` declares the record classes: `cAdjLimitParam` (`mHpDamageAtkAdjMax[7]`, `mHpDamageDefAdjMin[7]`, `mGuardAtkAdjMax[5]`, `mShrinkAtkAdjMax[5]`, ...), `cCalcDamageLvAdj`, `cCalcDamageAtdmAdj`, `cDamageSpecialAdj`, `cShrinkBlowValue` and the save tables.
+- **The regions.** An enemy's body is a parent region and its child regions (`cParentRegionStatus`, `cChildRegionStatus`, `nRegionStatus`): HP, the shrink, blow, down and shake points (`ShPMax`, `BlPMax`, `DownPMax` in the files), a break reaction (`mBreakReactionNo`) and regeneration *(the file's field names: ddon-extractor's)*.
+- **`cpOcdCtrl : cpComponent`**, a unit's condition controller: `addOcdDamage(OcdUID, damage, OCD_REASON, cacheTime)`, `reqOcdApply(OcdUID, reason, cacheTime, option, invThroughType)`, `getObjCondition(OcdUID) : cOcdBase*`, the status and immunity tables (`setStatusParamRes`, `setImmuneParamRes`, `setStatusCommonParamRes`) and the condition lists per bank (`setOcdList(bank, pList, length)`).
+- **`cOcdBase`**, one condition on one unit, with its parameters (`cOcdStatusParam`: endurance, accumulation, active time, cure wait and cure value, `isMultiApply`) and its immunity (`cOcdImmuneParam`: `mImmuneRate`, `mImmuneLv`, `mImmuneLvMax`); the kinds derive from it (`cOcdBadStatus.h`: `cOcdHolyAbsorp`, ...; `cOcdGoodStatus`, `cOcdGoodStatusHuman`). `cOcdDamageInfo` carries a hit's condition damage per kind (`mOcdBadData[31] : stDamageData`: weapon, enchant and skill attack, `mOcdAttackAdj[4]`, `mOcdDefenceAdj[4]`).
+- **`sObjCondition`** holds the common condition tables: `createResource` loads `RES_ID_OCDCOMMONPARAM_OSP`, `RES_ID_OCDCOMMONPARAM_BIG_OSP`, `RES_ID_OCDIRADJ_IR_ADJ`, `RES_ID_OCDIRADJ_IR_ADJ_PL` and `RES_ID_OCD_PRIORITY` (IDA's cross-references), and `getOcdStatusCommonRes(OCD_COMMON_PATAM_TYPE)` answers one of `OCD_COMMON_EM`, `BIG_EM`, `HMEM`, `PL_PAWN`.
+- **`cpCatchCtrl`**, the catch component: a catcher's `cCatchInfo` (`mCatchType`, `mJointNo`, `mReleaseType`, `mCatchUid`, `mHitPos`) and a caught unit's `cCaughtInfo` (`mCatchType`, `mJointNo`, `mEscapeType`, ...), typed by `nCatch::CATCH_TYPE`, `RELEASE_TYPE` and `ESCAPE_TYPE`.
+- **`cPlDeadFlow`**, the player's death, in four states (`FlowState`: `STATE_ALIVE`, `STATE_INJURED`, `STATE_LOST`, `STATE_GAMEOVER`), with a step function each (`moveAlive`, `moveInjured`, `moveLost`, `moveWait`) and `isMovePwanReviveMenu`, the pawns' revive menu.
+
+## How a hit resolves
+
+The question: what does the client compute between a hit and the damage it shows, and where do conditions, catches and death branch off? Boxes are the client's steps, the external ones the packets.
+
+```mermaid
+--8<-- "diagrams/feature-combat-hit.mmd"
+```
+
+1. **Prepare.** `calcDamagePrepare` takes the job's adjustment (its local `const cDmJobAdjParam* pJobAdjData`), and `calcFinalAttack(pHitInfo, isEnchant)` computes the attack twice, for the weapon and for the enchantment. DWARF's locals of `calcFinalAttack` name its inputs: `attackBaseMagic`, `attackBasePhys`, `attackBasePawnAdjPhys`, `damageEmLvAdj` (from `const cDamageSaveEmLvParam* pData`), `damageVerAdj`, `adjMagicRegion`, `adjPhysRegion` (the struck region), `actionRate`, `const cCharParamEnemy* pEnemyParam`, `damageAdjType : nObjCollision::DAMAGE_SPECIAL_ADJ`, `elementType : nDDOGame::ELEMENT_TYPE`.
+2. **The damage.** `calcDamage` (IDA; DWARF gives the locals `attackNor`, `attackEch`, `attackAdj`, `defenceAdj`, `pawnAdj`, `attackFinal`, `damage`, `damageBottom`, `damageMax`, `damageMin`):
+    - `mNormalDamage = attackNormal × attackAdj × defenceAdj × pawnAdj` and `mEnchantDamage` the same with the enchant attack, where `attackAdj` and `defenceAdj` are `cHpDamageInfo::calcAttackAdjWithType` and `calcDefenceAdjWithType`, and `pawnAdj` is `mPawnAdjFinalDamage`;
+    - the total `(attackNormal + attackEnchant) × attackAdj × defenceAdj × pawnAdj`, times the GP course's damage cut (`GP_COURSE_EFFECT_INCOMING_DAMAGE_CUT_OFF`, its parameter in percent) outside end and cycle contents;
+    - at least the attack's own floor (`cAttackParam::mDamageMin2`); at or below `sObjCollision::getHpDamageMin` the hit is "no damage" (`mIsRelustNoDamage`, reaction type 4); at most `getHpDamageMax`. The result is `mDamage` and the number shown, `mDamageGui`.
+3. **Apply.** `applyDamageToHp` takes it off the struck region and the main region (its locals `cParentRegionStatus* pRegion`, `pMainRegion`, `uEnemy* pEnemy`, `u32 enemyID`); `checkShrinkBlow` decides the reaction (`isCalcShrink`, `isCalcBlow`, `isCalcDown`, `isCalcShake`, `isCalcRageShrink`, `nObjCollision::REACTION_TYPE reactionType`).
+4. **Conditions.** The same hit feeds `cpOcdCtrl::calcOcdDamage`: each condition the attack carries accumulates toward its endurance, and the condition starts when it is full (*inferred* from `cOcdStatusParam`'s members: `Endurance`, `getAccumulationValue`, `ActiveTime`, `CureWaitTime`, `CureValue`, `IsTimeRecover`), scaled by the unit's immunity, which can rise with each application (`mImmuneLv` to `mImmuneLvMax`, `IMMUNE_BOOST_LV`). `rOcdPriorityParam` orders conditions that exclude each other *(inferred from the name)*.
+5. **Catches.** An enemy whose attack catches (`CATCH_TYPE_CYCLOPS`, `_OGRE`, `_GOLEM`, `_HARPY`, `_ORC`, ..., `_HUMAN_BEARDOWN`) holds the player at a joint until a release (`RELEASE_TYPE`); a player can catch an enemy in turn, which escapes by `ESCAPE_TYPE`; `rCaughtDamageRateTbl` and its reference table scale the damage a caught unit takes *(inferred from the names)*.
+6. **Death.** An enemy whose main region reaches 0 is reported to the server ([enemies](enemies.md#how-an-enemy-spawns), step 8). A player goes into `cPlDeadFlow`: injured, then lost, with the retry screen's revive (`uGUIRetry::initRevive`) *(the order: inferred from the states' order and names)*.
+
+## Death, revival and the penalty
+
+The packets are DWARF's classes ([all of them](../../reference/combat/packets.md)), the client's handlers IDA's:
+
+- **Reviving** costs one of three things: a revive point (`C2S_CHARACTER_POINT_REVIVE_REQ` → `S2C_CHARACTER_POINT_REVIVE_RES`, `m_ucRevivePoint` left), GP (`..._GOLDEN_REVIVE_RES`, `m_unGP`), or a penalty (`..._PENALTY_REVIVE_RES`). The points refill on the server's clock (`S2C_GET_REVIVE_POINT_RES`, `S2C_GET_REVIVE_CHARGEABLE_TIME_RES` with `m_unRemainTime`, `S2C_CHARGE_REVIVE_POINT_RES`, `S2C_UPDATE_REVIVE_POINT_NOTICE`). The party learns of it from `S2C_CHARACTER_REVIVE_NOTICE`; pawns have the same three (`S2C_PAWN_POINT_REVIVE_RES`, `..._GOLDEN_...`, `S2C_PAWN_REVIVE_NOTICE`), and a pawn lost for good the "lost pawn" ones, with a wallet option (`S2C_LOST_PAWN_WALLET_REVIVE_RES`: `m_ucType`, `m_unValue`).
+- **The death penalty** is a condition the server switches on: `OnPacket_S2C_START_DEATH_PENALTY_NOTICE` reads `m_unRemainTime` and, if it is not 0, applies condition `0x3006` to the player (`cpOcdCtrl::reqOcdApply(0x3006, OCD_REASON_NONE, ...)`, or `cContextInterface::setOcdActiveData` when the unit is not on the stage), unless the death flow is still running (IDA). `S2C_FINISH_DEATH_PENALTY_NOTICE` ends it; the `_OTHER_` notices carry another character's id. An inn stay heals it for a price (`S2C_GET_PENALTY_HEAL_STAY_PRICE_RES`, `S2C_STAY_PENALTY_HEAL_INN_RES`: `m_ucPointType`, `m_unPoint`).
+- **The lantern** works the same way: `OnPacket_S2C_START_LANTERN_NOTICE` applies condition `0x3003` for `m_unRemainTime` (IDA); `S2C_FINISH_LANTERN_NOTICE` ends it, and `UPDATE_HIDE_*_LANTERN` only hides its model.
+
+Both conditions sit in bank 3 of the condition ids (next section); that the client gives their duration no file of its own, and takes it from the server, is the packets' reading *(inferred from `m_unRemainTime` being the only member)*.
+
+## Status conditions
+
+A condition is an `OcdUID`, and the tables number them in five banks of `0x1000`. Of the 376 status tables (`.osp`, the per-enemy ones and the common ones), 307 list the same 74 ids and the other 69 the same 75, one more in bank 1, which then has 31 ids, as many as `OCD_BAD_TYPE` has values; 313 of the 315 immunity tables (`.oIp`) list the 74. A table so gives every condition its parameters, even where the enemy never suffers it (`ocd_ids.py`):
+
+| Bank | Ids | Count | Named |
+| --- | --- | --- | --- |
+| `0x0000` | 1-27 | 27 | `uGUIGaugeEnemyBoss::OCD_GOOD_NUM = 27` *(inferred: the good conditions, the enhancements)* |
+| `0x1000` | 4097-4126 | 30 | `nObjCondition::OCD_BAD_TYPE`: `OCD_BAD_POISON` 4097, `SLOW`, `SLEEP`, `FAINT`, `WET`, `OIL`, `SEAL`, `CURSE`, `SOFT_BODY`, `STONE`, `GOLD`, `SPREAD`, `FREEZE`, `ELECTRIC`, `HOLY_ABSORP`, `BLIND`, the five element defence downs, the four attack and defence downs, `SLEEP_CHANCE_TIME`, `EROSION_LV1` to `LVMAX` 4126; `ITEM_SEAL` 4127 is, *inferred*, the 75th id of 69 tables |
+| `0x2000` | 8193-8197 | 5 | none in DWARF |
+| `0x3000` | 12289-12297 | 9 | none in DWARF; the client applies `0x3003` for the lantern and `0x3006` for the death penalty |
+| `0x4000` | 16385-16387 | 3 | none in DWARF |
+
+Each id's row holds `Endurance`, `ActiveTime`, `CureWaitTime`, `CureValue`, `IsEffective`, `IsTimeRecover` and two free parameters *(the field names: ddon-extractor's, which match `cOcdStatusParam`'s getters)*; the `.oIp` row of an id holds its immunity (`ImmuneRate`, `ImmuneNum`). `uEnemy::registResource` gives a small enemy the common table `OCD_COMMON_EM` and a large one `OCD_COMMON_BIG_EM`, by its class (IDA), before its own table.
+
+## The resources
+
+| Class | Files | Path | Who loads it |
+| --- | --- | --- | --- |
+| [rOcdStatusParamRes](../../reference/resource-classes/game-data-tables/rOcdStatusParamRes.md) | 376 | `obj\em\em<id>\params\em<id>_status.osp`; common: `em_common` `obj\em\emParams\ocdCommonParam.osp`, `_Big.osp`, `obj\hmem\ocd\status_common.osp`; `Human` `obj\pl\pl000000\param\ocdparam\status_common.osp` | the enemy's `RES_ID_OCD_STATUS_PARAM`; `sObjCondition::createResource` |
+| [rOcdImmuneParamRes](../../reference/resource-classes/game-data-tables/rOcdImmuneParamRes.md) | 315 | `...\em<id>.oIp` | `RES_ID_OCD_IMMUNE_PARAM` |
+| [rOcdElectricParam](../../reference/resource-classes/game-data-tables/rOcdElectricParam.md) | 191 | `...\em<id>.eoc` | `RES_ID_OCD_ELECTRIC` |
+| [rOcdIrAdj](../../reference/resource-classes/game-data-tables/rOcdIrAdj.md), rOcdIrAdjPL | 1, 1 | `em_common` `obj\em\emParams\ocdIrAdj.ir_adj`, `ocdIrAdjPl.ir_adj_pl` | `sObjCondition::createResource` |
+| [rOcdPriorityParam](../../reference/resource-classes/game-data-tables/rOcdPriorityParam.md) | 1 | `game_common` `etc\ocdPriority.opp` | `sObjCondition::createResource` |
+| [rCalcDamageAtdmAdj](../../reference/resource-classes/game-data-tables/rCalcDamageAtdmAdj.md), [rCalcDamageAtdmAdjRate](../../reference/resource-classes/game-data-tables/rCalcDamageAtdmAdjRate.md), [rCalcDamageLvAdj](../../reference/resource-classes/game-data-tables/rCalcDamageLvAdj.md) | 2, 1, 1 | `game_common` `etc\calcDamageAdjAtDm.cda`, `calcDamageAdjAtDmEm.cda`, `calcDamageAtdmAdjRate.cdarate`, `calcDamageAdjLv.cdl` | the damage calculation *(inferred: `rCalcDamage.h`'s classes; no `RES_ID_` string of the ELF names them)* |
+| [rAdjLimitParam](../../reference/resource-classes/game-data-tables/rAdjLimitParam.md), rDmVecWeightParam, [rAdjustParam](../../reference/resource-classes/game-data-tables/rAdjustParam.md) | 1 each | `game_common` `etc\dmAdjLimitParam.alp`, `dmWeightParam.dvw`, `calcDamageParam.ajp` | `sObjCollision::createResource` (`RES_ID_DM_ADJ_LIMIT`, `RES_ID_DM_WEIGHT_PARAM`, `RES_ID_CALC_DM_PARAM`) |
+| [rDamageSpecialAdj](../../reference/resource-classes/game-data-tables/rDamageSpecialAdj.md), rDamageSaveEmLvParam, rBlowSaveEmLvParam | 1 each | `em_common` `obj\em\emParams\damageSpAdj.damage_spAdj`, `DamageSaveEm.damage_save`, `BlowDamageSave.blow_save` | `sObjCollision::createResource` |
+| [rShrinkBlowValue](../../reference/resource-classes/game-data-tables/rShrinkBlowValue.md) | 1 | `game_common` `etc\shrinkBlowValue.sbv` | the reactions *(inferred from the name)* |
+| [rParentRegionStatusParam](../../reference/resource-classes/game-data-tables/rParentRegionStatusParam.md), [rChildRegionStatusParamList](../../reference/resource-classes/game-data-tables/rChildRegionStatusParamList.md) | 373, 317 | `...\em<id>.prs`, `.rsl`; `obj\hmem\region\` | `RES_ID_P_REGION`, `RES_ID_C_REGION` |
+| [rAttackParam](../../reference/resource-classes/game-data-tables/rAttackParam.md) | 1,305 in 146 archives | `obj\pl\pl<6>\collision\job<2>\cs<2>\cs<2>_<2>.atk` (1,240), enemies' in 22 | the attack's collision (`cAttackParam::mDamageMin2`, ...) |
+| [rCatchInfoParam](../../reference/resource-classes/game-data-tables/rCatchInfoParam.md) | 80 | `obj\catchparam\em<6>.cip` | `RES_ID_CATCH_INFO_PARAM` (enemy), `RES_ID_HM_CATCH_PARAM` (`uHuman::setup`) |
+| [rCaughtInfoParam](../../reference/resource-classes/game-data-other/rCaughtInfoParam.md) | 197 | `obj\catchparam\humanenemy.caip` (52 archives), `em_goblin_s.caip` (41), ... | `RES_ID_CAUGHT_INFO_PARAM`, `RES_ID_HM_CAUGHT_PARAM` |
+| [rCaughtDamageRateTbl](../../reference/resource-classes/game-data-tables/rCaughtDamageRateTbl.md), [rCaughtDamageRateRefTbl](../../reference/resource-classes/game-data-tables/rCaughtDamageRateRefTbl.md) | 1, 1 | `game_common` `param\caughtdamageratetbl.cdrt`, `caughtdamageratereftbl.cdrr` | `sObjCollision::createResource` |
+| [rStatusCheck](../../reference/resource-classes/game-data-tables/rStatusCheck.md), [rReaction](../../reference/resource-classes/game-data-tables/rReaction.md), [rEmDmgTimerTbl](../../reference/resource-classes/game-data-tables/rEmDmgTimerTbl.md) | 41, 25, 302 | `...\em<id>.sck`, `.rac`, `.dtt` | `RES_ID_STATUSCHECK`, `RES_ID_REACTION_RES`, `RES_ID_EM_DMG_TIMER_TBL` |
+
+Every combat root with its counts and paths: [combat files](../../reference/combat/files.md).
+
+## Types and categories
+
+The enums are DWARF's ([all of them, with their values and the code that names each](../../reference/combat/enums.md)):
+
+- **Conditions:** `OCD_BAD_TYPE` (above); `OCD_MODE` and `OCD_MODE_REQ_RESULT` (a condition's state and a request's answer); `OCD_REASON` (`NONE`, `HIT`, `SCROLL`: by a hit, or by an item *(inferred)*); `OCD_REQ_MODE`; `OCD_IMMUNE_MODE` and `IMMUNE_BOOST_LV`; `OCD_SYSTEM_FLAG`; `cOcdBase::OCD_CURE_MODE`; `cpOcdCtrl::OCD_EFFECT_CATEGORY` (`REST`, `D`, `C`, `B`, `A`); `cOcdDamageInfo::ELEMENT_FINAL_TYPE`.
+- **Damage:** `cpHpDamageCtrl::ATTACKER_TYPE` (above), `ATDF_CALC_TYPE` (`ATDM_CALC_NORMAL`, `PL_SP_AT`, `PL_SP_DF`), `RESTRAINT_TYPE` (`SHRINK`, `BLOW`), `RESPAWN_OPTION`.
+- **Regions:** `nRegionStatus::P_REGION_TYPE`, `P_REGION_CATEGORY`, `PARENT_REGION_TYPE`, `REGION_C_STATUS_TYPE`, `REGION_C_CHANGE_TYPE`, `REGION_REGENERATE_PRIORITY`, `CORE_POINT_TYPE` (18), `RESION_SURFACE_TYPE` (14), `HIT_STOP_DEFFENCE_ATTR`, `ENDURANCE_CURE_RATE_TYPE`.
+- **Catches:** `nCatch::CATCH_TYPE` (`NOTHING`, `HUMAN_BEARDOWN`, `CYCLOPS`, `OGRE`, `BRING_OM`, `GOLEM`, `UNDEAD`, `HARPY`, `ORC`, ...), `RELEASE_TYPE`, `ESCAPE_TYPE`, `BEARDOWN_EFFECTIVE`, the last also a field of every `.cpe` (`BeardownEffective`).
+- **Death:** `cPlDeadFlow::FlowState`.
+
+## Client side and server side
+
+- **The client decides** a hit's damage, its reaction, its conditions and catches, from its own tables and the attack's; it decides when an enemy dies and tells the server. No packet carries a damage number.
+- **The server decides** what scales the client's numbers (the enemy's level, its named rates), whether a player's death costs a point, GP or a penalty, how long the penalty and the lantern last, and how revive points refill. The export defines 27 of the 29 death, revival and lantern packets it names (27 S2C, 2 C2S declared only); the C2S requests the client sends (`Send_C2S_CHARACTER_POINT_REVIVE_REQ`, ...) are in the ELF, but their classes are not in the export.
+- **Where the evidence stops:** the drivers are stubs, so the damage formula above is IDA's reading of one function, `calcDamage`; `calcFinalAttack`'s arithmetic, the order of the adjustments in `calcDamagePrepare` and the condition accumulation are named by DWARF's locals only. The banks `0x0000`, `0x2000`, `0x3000` and `0x4000` have no enum in DWARF, so their conditions are known by number.
+
+## Two hits, table by table
+
+### A Goblin strikes and poisons
+
+- **The attacker's numbers:** `em010100.cpe`: base attack 40 physical and magic, weapon attack 120 ([enemies](enemies.md#two-enemies-file-by-file)), scaled per level by its `.lup` curve; the attack itself is a collision's `rAttackParam`.
+- **The adjustments:** `game_common\etc\calcDamageAdjAtDmEm.cda` (3,216 bytes) and `calcDamageAdjLv.cdl`, bounded by `dmAdjLimitParam.alp` (`cAdjLimitParam`: `mHpDamageAtkAdjMax[7]`, `mHpDamageDefAdjMin[7]`, ...).
+- **The poison:** condition 4097, `OCD_BAD_POISON`; the defender's row 4097 of its status table gives the endurance the hit's condition damage must fill and the active time, its `.oIp` row its immunity. For a player the table is `Human`'s `status_common.osp`.
+
+### A player is struck by a Goblin
+
+- **The defender's side:** the player's job adjustment (`cDmJobAdjParam`), the pawn adjustments for a pawn (`cDmJobPawnAdjParam`, `cDmLvPawnAdjParam`, `makePawnDamageAdj`), the GP course's damage cut; the result clamped by `getHpDamageMin` and `getHpDamageMax`.
+- **If it dies:** `cPlDeadFlow` takes over; a revive spends a point (`S2C_CHARACTER_POINT_REVIVE_RES`, `m_ucRevivePoint`), GP or a penalty; a penalty revive is followed by `S2C_START_DEATH_PENALTY_NOTICE` and condition `0x3006` until `S2C_FINISH_DEATH_PENALTY_NOTICE` or an inn's cure *(the sequence: inferred from the packets' names; the condition: IDA)*.
+
+## Sources and method
+
+- The classes, members, enums and parameter names: the exported headers `recompilation/src/DD_ONLINE/prog/` (`cpHpDamageCtrl.h`, `rCalcDamage.h`, `cOcdBase.h`, `cOcdBadStatus.h`, `cOcdDamageInfo.h`, `cpOcdCtrl.h`, `nObjCondition.h`, `nOcdMsg.h`, `sObjCondition.h`, `cpCatchCtrl.h`, `cpCorePointCtrl.h` and the region headers for `nRegionStatus`, `cPlDeadFlow.h`, `Protocol/UserSession/S2C.h`).
+- The bodies: the bundle `output_2026-11-28_031_merge664`, DWARF's locals of the stubs.
+- Corroboration only: IDA's decompilation of the PS4 ELF (`cpHpDamageCtrl::calcDamage`, `uEnemy::registResource`, `OnPacket_S2C_START_DEATH_PENALTY_NOTICE`, `OnPacket_S2C_START_LANTERN_NOTICE`) and its cross-references of the `RES_ID_*` strings (`sObjCollision::createResource`, `sObjCondition::createResource`).
+- The files: the dump's index (`02030004.csv`) and ddon-extractor's JSON, PC build 02030004.
+- The scripts are in the reconstructor's `specs/031-hybrid-reconstruction/research/scripts/feature-enemies-1/`.

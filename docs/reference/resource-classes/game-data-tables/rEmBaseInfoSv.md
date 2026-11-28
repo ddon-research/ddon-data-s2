@@ -68,3 +68,5 @@ The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
 | File | Bytes | Folder |
 | --- | --- | --- |
 | `nativePC/rom/em_common/obj/em/emParams/emBaseInfo.ebi_sv` | 3,112 | `em_common/obj/em/emParams` |
+
+How enemies use this class: [Enemies and spawning](../../../explanation/features/enemies.md).

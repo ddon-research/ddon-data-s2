@@ -84,3 +84,5 @@ The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
 | `nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100_status.osp` | 2,228 | `EM/EM010100/obj/em/em010100/params` |
 | `Human.arc:obj\pl\pl000000\param\ocdparam\status_common` | 432 packed, 2,228 unpacked | rom root |
 | `em_common.arc:obj\em\emParams\ocdCommonParam` | 432 packed, 2,228 unpacked | rom root |
+
+How combat uses this class: [Combat](../../../explanation/features/combat.md#status-conditions).

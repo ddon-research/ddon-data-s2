@@ -70,3 +70,5 @@ The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
 | --- | --- | --- |
 | `nativePC/rom/game_common/param/enemy_group.emg` | 4,980 | `game_common/param` |
 | `game_common.arc:param\enemy_group` | 2,120 packed, 4,980 unpacked | `.` |
+
+How enemies use this class: [Enemies and spawning](../../../explanation/features/enemies.md).

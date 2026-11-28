@@ -1,9 +1,9 @@
 # NPC names
 
 !!! note "Where the text comes from"
-    *Name (JP)* is the game's own Japanese text, read from the message files of an unpatched client (build 02030010 for the common lists, build 01010004 for the NPC and [quest](../glossary.md#quest) names). *Name (EN)* is the text the documented client, build 02030004, carries in the same message file under the same key: a translation patch wrote it there (the community's riftcrystal DDON-Translation data, which has no licence file), so it is that client's text as it stands, not the game's. How the names resolve: [Names](index.md).
+    *Name (JP)* is the game's own Japanese text, read from the message files of an unpatched client (build 02030010 for the stage, area, spot, land, job and item names, build 01010004, [season](../glossary.md#season) 1, for the enemy, NPC and [quest](../glossary.md#quest) names; a name that a table row points at comes through that build's own copy of the table, so it is the same id's). *Name (EN)* is the text the documented client, build 02030004, carries in the same message file under the same key: a translation patch wrote it there (the community's riftcrystal DDON-Translation data, which has no licence file), so it is that client's text as it stands, not the game's. How the names resolve: [Names](index.md).
 
-Every NPC of the ledger (`npc/npc_common/etc/npc/npc.nll`, rNpcLedgerList): `mNameId` is the index of the name in `npc/npc_common/ui/00_message/npc/npc_name.gmd`, `mClassNameId` of the title in `npc_class_name.gmd`, `mJobId` the vocation (`job_name.gmd`) ([NPC numbers](../npcs/numbers.md)). The Japanese names come from build 01010004 ([season](../glossary.md#season) 1), so the NPCs season 2 added have none here. 704 ids; 700 with a name, 519 with the Japanese.
+Every NPC of the ledger (`npc/npc_common/etc/npc/npc.nll`, rNpcLedgerList): `mNameId` is the index of the name in `npc/npc_common/ui/00_message/npc/npc_name.gmd`, `mClassNameId` of the title in `npc_class_name.gmd`, `mJobId` the vocation (`job_name.gmd`) ([NPC numbers](../npcs/numbers.md)). The Japanese names come from build 01010004 (season 1), so the NPCs season 2 added have none here. 704 ids; 700 with a name, 519 with the Japanese.
 
 | NPC number | Key | Name (EN) | Name (JP) | Title (EN) | Title (JP) | Job |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -15,26 +15,26 @@ Every NPC of the ledger (`npc/npc_common/etc/npc/npc.nll`, rNpcLedgerList): `mNa
 | 6 | NPC_NAME_256 | Iris | イリス | (No Title) | （肩書なし） | Hunter |
 | 7 | NPC_NAME_257 | Gerd | ゲルト | (No Title) | （肩書なし） | Fighter |
 | 8 | NPC_NAME_258 | Heinz | ハインツ | (No Title) | （肩書なし） | Fighter |
-| 9 | NPC_NAME_259 | Diamantes |  | (No Title) | （肩書なし） | Sorcerer |
-| 10 | NPC_NAME_260 | Theodor |  | Job Master: Alchemist | ジョブマスター：ファイター | Alchemist |
-| 11 | NPC_NAME_261 | Vanessa | ヴァネッサ | Job Master: Fighter | よろず屋 | Fighter |
+| 9 | NPC_NAME_259 | Diamantes |  | (No Title) |  | Sorcerer |
+| 10 | NPC_NAME_260 | Theodor |  | Job Master: Alchemist |  | Alchemist |
+| 11 | NPC_NAME_261 | Vanessa | ヴァネッサ | Job Master: Fighter | ジョブマスター：ファイター | Fighter |
 | 12 | NPC_NAME_262 | Fabio | ファビオ | General Shop | よろず屋 | Seeker |
 | 13 | NPC_NAME_263 | Lise | リズ | (No Title) | （肩書なし） | Sorcerer |
 | 14 | NPC_NAME_264 | Mayleaf | メイリーフ | (No Title) | （肩書なし） | Hunter |
 | 15 | NPC_NAME_265 | Kieshildt | キースヒルト | (No Title) | （肩書なし） | Element Archer |
 | 16 | NPC_NAME_266 | Mogok | モゴック | (No Title) | （肩書なし） | None |
 | 17 | NPC_NAME_267 | Zuhl | ズール | (No Title) | （肩書なし） | None |
-| 18 | NPC_NAME_268 | Diamantes |  | (No Title) | （肩書なし） | Alchemist |
+| 18 | NPC_NAME_268 | Diamantes |  | (No Title) |  | Alchemist |
 | 500 | NPC_NAME_269 | Plum | プラム | (No Title) | （肩書なし） | Fighter |
 | 501 | NPC_NAME_270 | Gurdolin | ガルドリン | (No Title) | （肩書なし） | Fighter |
 | 502 | NPC_NAME_271 | Wandering Seeker | 流浪の探究者 | (No Title) | （肩書なし） | Sorcerer |
-| 503 | NPC_NAME_272 | Travers | トラバース | Grand Mission: Bloodbane Isle's Feast of Madness | 道具屋 | Fighter |
+| 503 | NPC_NAME_272 | Travers | トラバース | Grand Mission: Bloodbane Isle's Feast of Madness | （肩書なし） | Fighter |
 | 504 | NPC_NAME_273 | White Knight | 白衛騎士団員 | (No Title) | （肩書なし） | Fighter |
 | 505 | NPC_NAME_274 | White Knight | 白衛騎士団員 | (No Title) | （肩書なし） | Fighter |
 | 506 | NPC_NAME_275 | White Knight | 白衛騎士団員 | (No Title) | （肩書なし） | Fighter |
 | 507 | NPC_NAME_276 | Strange Man | 不気味な男 | (No Title) | （肩書なし） | Fighter |
 | 508 | NPC_NAME_277 | Mysterious Girl | 不思議な少女 | (No Title) | （肩書なし） | Hunter |
-| 509 | NPC_NAME_278 | Peddler | 行商人 | General Shop | 冒険仲介係 | Fighter |
+| 509 | NPC_NAME_278 | Peddler | 行商人 | General Shop | よろず屋 | Fighter |
 | 510 | NPC_NAME_279 | Man | 男 | (No Title) | （肩書なし） | Fighter |
 | 511 | NPC_NAME_280 | Man | 男 | (No Title) | （肩書なし） | Fighter |
 | 512 | NPC_NAME_281 | Woman | 女 | (No Title) | （肩書なし） | Fighter |
@@ -82,75 +82,75 @@ Every NPC of the ledger (`npc/npc_common/etc/npc/npc.nll`, rNpcLedgerList): `mNa
 | 907 | NPC_NAME_323 | Lifeless Knight | 息絶えた騎士 | (No Title) | （肩書なし） | Fighter |
 | 908 | NPC_NAME_324 | Lifeless Arisen | 息絶えた覚者 | (No Title) | （肩書なし） | Fighter |
 | 909 | NPC_NAME_325 | Lifeless Arisen | 息絶えた覚者 | (No Title) | （肩書なし） | Sorcerer |
-| 910 | NPC_NAME_326 | Jonas | ジョナス | Item Shop | 武器屋 | Hunter |
+| 910 | NPC_NAME_326 | Jonas | ジョナス | Item Shop | 道具屋 | Hunter |
 | 911 | NPC_NAME_327 | Lifeless Arisen | 息絶えた覚者 | (No Title) | （肩書なし） | Priest |
-| 1000 | NPC_NAME_328 | Emilia | エミリア | Adventure Organizer | 防具屋 | Priest |
-| 1001 | NPC_NAME_329 | Colette | コレット | Weapon Shop | 美容院 | Fighter |
-| 1002 | NPC_NAME_330 | Ferguson | ファーガソン | Armor Shop | 素材屋 | Fighter |
+| 1000 | NPC_NAME_328 | Emilia | エミリア | Adventure Organizer | 冒険仲介係 | Priest |
+| 1001 | NPC_NAME_329 | Colette | コレット | Weapon Shop | 武器屋 | Fighter |
+| 1002 | NPC_NAME_330 | Ferguson | ファーガソン | Armor Shop | 防具屋 | Fighter |
 | 1003 | NPC_NAME_331 | Pamela | パメラ | (No Title) | （肩書なし） | Hunter |
-| 1004 | NPC_NAME_332 | Morris | モーリス | Beauty Salon | 道具屋 | Fighter |
-| 1005 | NPC_NAME_333 | Kittredge | キトリッジ | Material Shop | バザー | Fighter |
-| 1006 | NPC_NAME_334 | Vicelot | ヴァイスロット | Item Shop | バザー | Fighter |
+| 1004 | NPC_NAME_332 | Morris | モーリス | Beauty Salon | 美容院 | Fighter |
+| 1005 | NPC_NAME_333 | Kittredge | キトリッジ | Material Shop | 素材屋 | Fighter |
+| 1006 | NPC_NAME_334 | Vicelot | ヴァイスロット | Item Shop | 道具屋 | Fighter |
 | 1007 | NPC_NAME_335 | Owen | オーウェン | Bazaar | バザー | Fighter |
-| 1008 | NPC_NAME_336 | Mel | メル | Bazaar | 道具屋 | Hunter |
-| 1009 | NPC_NAME_337 | Joanna | ジョアンナ | Bazaar | クラン酒場 | Hunter |
-| 1010 | NPC_NAME_338 | Tonio | トニオ | Item Shop | 店員 | Fighter |
-| 1011 | NPC_NAME_339 | Kibiza | キビザ | Clan Tavern | レスタニアニュース | Fighter |
-| 1012 | NPC_NAME_340 | Nancy | ナンシー | Waitress | グランドミッション：太古の強者 | Hunter |
-| 1013 | NPC_NAME_341 | Seneka | セネカ | Lestania News | 宿屋 | Priest |
+| 1008 | NPC_NAME_336 | Mel | メル | Bazaar | バザー | Hunter |
+| 1009 | NPC_NAME_337 | Joanna | ジョアンナ | Bazaar | バザー | Hunter |
+| 1010 | NPC_NAME_338 | Tonio | トニオ | Item Shop | 道具屋 | Fighter |
+| 1011 | NPC_NAME_339 | Kibiza | キビザ | Clan Tavern | クラン酒場 | Fighter |
+| 1012 | NPC_NAME_340 | Nancy | ナンシー | Waitress | 店員 | Hunter |
+| 1013 | NPC_NAME_341 | Seneka | セネカ | Lestania News | レスタニアニュース | Priest |
 | 1014 | NPC_NAME_342 | Nestor | ネストーレ | (No Title) | （肩書なし） | Priest |
 | 1015 | NPC_NAME_343 | Hilde | ヒルデ | (No Title) | （肩書なし） | Priest |
-| 1016 | NPC_NAME_344 | Duke | デューク | Grand Mission: The Demon of Darkness Awakens | クラフト係官 | Fighter |
-| 1017 | NPC_NAME_345 | Logan | ローガン | Grand Mission: Ancient Warrior | グランドミッション：グリッテン砦攻防戦 | Fighter |
+| 1016 | NPC_NAME_344 | Duke | デューク | Grand Mission: The Demon of Darkness Awakens | （肩書なし） | Fighter |
+| 1017 | NPC_NAME_345 | Logan | ローガン | Grand Mission: Ancient Warrior | グランドミッション：太古の強者 | Fighter |
 | 1018 | NPC_NAME_346 | Milburn | ミルバーン | (No Title) | （肩書なし） | Fighter |
 | 1019 | NPC_NAME_347 | Karno | カルノ | (No Title) | （肩書なし） | Fighter |
-| 1020 | NPC_NAME_348 | Hancock | ハンコック | Grand Mission: The Dazzling Gold | 転職・戦技補佐 | Fighter |
+| 1020 | NPC_NAME_348 | Hancock | ハンコック | Grand Mission: The Dazzling Gold | （肩書なし） | Fighter |
 | 1021 | NPC_NAME_349 | Freddy | フレディー | (No Title) | （肩書なし） | Priest |
 | 1022 | NPC_NAME_350 | Charleston | チャールストン | (No Title) | （肩書なし） | Fighter |
 | 1023 | NPC_NAME_351 | Lucina | ルチーナ | (No Title) | （肩書なし） | Hunter |
-| 1024 | NPC_NAME_352 | Barton | バートン | Inn | 訓練官 | Fighter |
-| 1025 | NPC_NAME_353 | Cornelia | コーネリア | Grand Mission: The Lost Order | トレジャーズロット | Warrior |
-| 1026 | NPC_NAME_354 | Sonia | ソニア | Craft Officer | 素材屋 | Sorcerer |
-| 1027 | NPC_NAME_355 | Alan | アラン | Grand Mission: Battle for Gritten Fort | バザー | Fighter |
-| 1028 | NPC_NAME_356 | Archibald | アーチボルト | Vocation / Arts Support | グランドミッション：魔物のるつぼ | Fighter |
-| 1029 | NPC_NAME_357 | Renton | レンテン | Trainer | 道具屋 | Fighter |
-| 1030 | NPC_NAME_358 | Cameron | キャメロン | Treasure Lot | 道具屋 | Priest |
+| 1024 | NPC_NAME_352 | Barton | バートン | Inn | 宿屋 | Fighter |
+| 1025 | NPC_NAME_353 | Cornelia | コーネリア | Grand Mission: The Lost Order | （肩書なし） | Warrior |
+| 1026 | NPC_NAME_354 | Sonia | ソニア | Craft Officer | クラフト係官 | Sorcerer |
+| 1027 | NPC_NAME_355 | Alan | アラン | Grand Mission: Battle for Gritten Fort | グランドミッション：グリッテン砦攻防戦 | Fighter |
+| 1028 | NPC_NAME_356 | Archibald | アーチボルト | Vocation / Arts Support | 転職・戦技補佐 | Fighter |
+| 1029 | NPC_NAME_357 | Renton | レンテン | Trainer | 訓練官 | Fighter |
+| 1030 | NPC_NAME_358 | Cameron | キャメロン | Treasure Lot | トレジャーズロット | Priest |
 | 1031 | NPC_NAME_359 | Allen | アレン | (No Title) | （肩書なし） | Fighter |
 | 1032 | NPC_NAME_360 | Gilliam | ギリアム | Material Shop | 素材屋 | Fighter |
-| 1033 | NPC_NAME_361 | McCormick | マコーミック | Bazaar | 道具屋 | Fighter |
+| 1033 | NPC_NAME_361 | McCormick | マコーミック | Bazaar | バザー | Fighter |
 | 1034 | NPC_NAME_362 | Lapis | ラピス | (No Title) | （肩書なし） | Sorcerer |
-| 1035 | NPC_NAME_363 | Zerkin | ゼルキン | Grand Mission: The Crucible of Demons | 宿・戦技補佐 | Fighter |
+| 1035 | NPC_NAME_363 | Zerkin | ゼルキン | Grand Mission: The Crucible of Demons | グランドミッション：魔物のるつぼ | Fighter |
 | 1036 | NPC_NAME_364 | Volden | ボルドー | (No Title) | （肩書なし） | Fighter |
 | 1037 | NPC_NAME_365 | Gershwin | ガーシュウィン | (No Title) | （肩書なし） | Fighter |
 | 1038 | NPC_NAME_366 | Pitt | ピット | (No Title) | （肩書なし） | Fighter |
-| 1039 | NPC_NAME_367 | Moana | モアナ | Item Shop | 店員 | Hunter |
-| 1200 | NPC_NAME_368 | Walter | ウォルター | Material Shop | エリアマスター | Fighter |
-| 1201 | NPC_NAME_369 | Rosa | ローザ | Item Shop | 冒険仲介係 | Hunter |
-| 1202 | NPC_NAME_370 | Harold | ハロルド | Inn / Arts Support | 道具屋 | Fighter |
+| 1039 | NPC_NAME_367 | Moana | モアナ | Item Shop | 道具屋 | Hunter |
+| 1200 | NPC_NAME_368 | Walter | ウォルター | Material Shop | 素材屋 | Fighter |
+| 1201 | NPC_NAME_369 | Rosa | ローザ | Item Shop | 道具屋 | Hunter |
+| 1202 | NPC_NAME_370 | Harold | ハロルド | Inn / Arts Support | 宿・戦技補佐 | Fighter |
 | 1203 | NPC_NAME_371 | Persimmon | パーシモン | (No Title) | （肩書なし） | Fighter |
-| 1204 | NPC_NAME_372 | Mystera | ミステラ | Waitress | 宿・戦技補佐 | Hunter |
-| 1205 | NPC_NAME_373 | O'Neill | オニール | Area Master | 武具屋 | Fighter |
+| 1204 | NPC_NAME_372 | Mystera | ミステラ | Waitress | 店員 | Hunter |
+| 1205 | NPC_NAME_373 | O'Neill | オニール | Area Master | エリアマスター | Fighter |
 | 1206 | NPC_NAME_374 | Akim | アキム | (No Title) | （肩書なし） | Fighter |
 | 1207 | NPC_NAME_375 | Yuni | ユニ | (No Title) | （肩書なし） | Hunter |
 | 1208 | NPC_NAME_376 | Gloria | グロリア | (No Title) | （肩書なし） | Hunter |
 | 1209 | NPC_NAME_377 | Thales | ターレス | (No Title) | （肩書なし） | Fighter |
 | 1210 | NPC_NAME_378 | Freud | フロイト | (No Title) | （肩書なし） | Fighter |
 | 1211 | NPC_NAME_379 | Anise | アニス | (No Title) | （肩書なし） | Hunter |
-| 1212 | NPC_NAME_380 | Chloe | クロエ | Adventure Organizer | 店員 | Hunter |
-| 1300 | NPC_NAME_381 | Laura | ローラ | Item Shop | 冒険仲介係 | Hunter |
+| 1212 | NPC_NAME_380 | Chloe | クロエ | Adventure Organizer | 冒険仲介係 | Hunter |
+| 1300 | NPC_NAME_381 | Laura | ローラ | Item Shop | 道具屋 | Hunter |
 | 1301 | NPC_NAME_382 | Pedro | ペドロ | (No Title) | （肩書なし） | Fighter |
-| 1302 | NPC_NAME_383 | Federico | フェデルコ | Inn / Arts Support | エリアマスター | Fighter |
-| 1303 | NPC_NAME_384 | Eterna | エテルナ | Equipment Shop | 素材屋 | Hunter |
+| 1302 | NPC_NAME_383 | Federico | フェデルコ | Inn / Arts Support | 宿・戦技補佐 | Fighter |
+| 1303 | NPC_NAME_384 | Eterna | エテルナ | Equipment Shop | 武具屋 | Hunter |
 | 1304 | NPC_NAME_385 | Norman | ノーマン | (No Title) | （肩書なし） | Fighter |
 | 1305 | NPC_NAME_386 | Henry | ヘンリー | (No Title) | （肩書なし） | Fighter |
 | 1306 | NPC_NAME_387 | Myra | マイラ | (No Title) | （肩書なし） | Hunter |
 | 1307 | NPC_NAME_388 | Bob | ボブ | (No Title) | （肩書なし） | Fighter |
-| 1308 | NPC_NAME_389 | Nikki | ニキ | Waitress | よろず屋 | Hunter |
+| 1308 | NPC_NAME_389 | Nikki | ニキ | Waitress | 店員 | Hunter |
 | 1309 | NPC_NAME_390 | Gordon | ゴートン | (No Title) | （肩書なし） | Fighter |
-| 1310 | NPC_NAME_391 | Nathaniel | ナサニエル | Adventure Organizer | 宿・戦技補佐 | Priest |
+| 1310 | NPC_NAME_391 | Nathaniel | ナサニエル | Adventure Organizer | 冒険仲介係 | Priest |
 | 1311 | NPC_NAME_392 | Josh | ジョシュ | (No Title) | （肩書なし） | Fighter |
-| 1400 | NPC_NAME_393 | Miranda | ミランダ | Material Shop | 冒険仲介係 | Hunter |
-| 1401 | NPC_NAME_394 | Yanks | ヤンクス | Equipment Shop | エリアマスター | Fighter |
+| 1400 | NPC_NAME_393 | Miranda | ミランダ | Material Shop | 素材屋 | Hunter |
+| 1401 | NPC_NAME_394 | Yanks | ヤンクス | Equipment Shop | よろず屋 | Fighter |
 | 1402 | NPC_NAME_395 | Barclay | バークレイ | Inn / Arts Support | 宿・戦技補佐 | Fighter |
 | 1403 | NPC_NAME_396 | Alkane | アルカン | (No Title) | （肩書なし） | Hunter |
 | 1404 | NPC_NAME_397 | Melissa | メリッサ | (No Title) | （肩書なし） | Hunter |
@@ -160,23 +160,23 @@ Every NPC of the ledger (`npc/npc_common/etc/npc/npc.nll`, rNpcLedgerList): `mNa
 | 1408 | NPC_NAME_401 | Mahal | マハル | (No Title) | （肩書なし） | Hunter |
 | 1409 | NPC_NAME_402 | Sanya | サーニャ | (No Title) | （肩書なし） | Hunter |
 | 1410 | NPC_NAME_403 | Cain | カイン | (No Title) | （肩書なし） | Hunter |
-| 1411 | NPC_NAME_404 | Alma | アルマ | Adventure Organizer | よろず屋 | Priest |
-| 1500 | NPC_NAME_405 | Gray | グレイ | Inn / Arts Support | 冒険仲介係 | Fighter |
-| 1501 | NPC_NAME_406 | Flavell | フラベル | Equipment Shop | エリアマスター | Hunter |
+| 1411 | NPC_NAME_404 | Alma | アルマ | Adventure Organizer | 冒険仲介係 | Priest |
+| 1500 | NPC_NAME_405 | Gray | グレイ | Inn / Arts Support | 宿・戦技補佐 | Fighter |
+| 1501 | NPC_NAME_406 | Flavell | フラベル | Equipment Shop | よろず屋 | Hunter |
 | 1502 | NPC_NAME_407 | Urda | ウルダ | (No Title) | （肩書なし） | Fighter |
 | 1503 | NPC_NAME_408 | Mubarak | ムバラク | (No Title) | （肩書なし） | Fighter |
 | 1504 | NPC_NAME_409 | Goltas | ゴルタス | (No Title) | （肩書なし） | Seeker |
 | 1505 | NPC_NAME_410 | Gibson | ギブソン | (No Title) | （肩書なし） | Fighter |
-| 1506 | NPC_NAME_411 | Toby | トビー | Adventure Organizer | 素材屋 | Priest |
+| 1506 | NPC_NAME_411 | Toby | トビー | Adventure Organizer | 冒険仲介係 | Priest |
 | 1507 | NPC_NAME_412 | Normel | ノーメル | (No Title) | （肩書なし） | Fighter |
-| 1600 | NPC_NAME_413 | Dorothea | ドロテア | Material Shop | 武具屋 | Hunter |
-| 1601 | NPC_NAME_414 | Raul | ラウル | Equipment Shop | 道具屋 | Fighter |
-| 1602 | NPC_NAME_415 | Chunk | チャンク | Item Shop | 宿・戦技補佐 | Fighter |
-| 1603 | NPC_NAME_416 | Livian | リビアン | Inn / Arts Support | エリアマスター | Hunter |
-| 1604 | NPC_NAME_417 | Roy | ロイ | Area Master | よろず屋 | Fighter |
+| 1600 | NPC_NAME_413 | Dorothea | ドロテア | Material Shop | 素材屋 | Hunter |
+| 1601 | NPC_NAME_414 | Raul | ラウル | Equipment Shop | 武具屋 | Fighter |
+| 1602 | NPC_NAME_415 | Chunk | チャンク | Item Shop | 道具屋 | Fighter |
+| 1603 | NPC_NAME_416 | Livian | リビアン | Inn / Arts Support | 宿・戦技補佐 | Hunter |
+| 1604 | NPC_NAME_417 | Roy | ロイ | Area Master | エリアマスター | Fighter |
 | 1605 | NPC_NAME_418 | Kennec | ケネック | (No Title) | （肩書なし） | Fighter |
 | 1606 | NPC_NAME_419 | Sisley | シスレー | (No Title) | （肩書なし） | Fighter |
-| 1607 | NPC_NAME_420 | Eugene | ユージーン | General Shop | 泉の係官 | Fighter |
+| 1607 | NPC_NAME_420 | Eugene | ユージーン | General Shop | よろず屋 | Fighter |
 | 1608 | NPC_NAME_421 | Nelson | ネルソン | (No Title) | （肩書なし） | Fighter |
 | 1609 | NPC_NAME_422 | Nirvana | ニルヴァーナ | (No Title) | （肩書なし） | Sorcerer |
 | 1610 | NPC_NAME_423 | Serea | セレア | Spring Manager | 泉の係官 | Priest |
@@ -185,75 +185,75 @@ Every NPC of the ledger (`npc/npc_common/etc/npc/npc.nll`, rNpcLedgerList): `mNa
 | 1613 | NPC_NAME_426 | Bridgette | ブリジット | (No Title) | （肩書なし） | Hunter |
 | 1614 | NPC_NAME_427 | Hawthorne | ホーソーン | (No Title) | （肩書なし） | Fighter |
 | 1615 | NPC_NAME_428 | Giselle | ジゼル | Spring Manager | 泉の係官 | Priest |
-| 1616 | NPC_NAME_429 | Shalom | シャロム | Spring Manager | 冒険仲介係 | Priest |
+| 1616 | NPC_NAME_429 | Shalom | シャロム | Spring Manager | 泉の係官 | Priest |
 | 1617 | NPC_NAME_430 | Margaret | マーガレット | (No Title) | （肩書なし） | Hunter |
 | 1618 | NPC_NAME_431 | Francesca | フランチェスカ | (No Title) | （肩書なし） | Hunter |
 | 1619 | NPC_NAME_432 | Cromwell | クロムウェル | (No Title) | （肩書なし） | Fighter |
-| 1620 | NPC_NAME_433 | Neia | ネイア | Adventure Organizer | 受付 | Priest |
-| 1700 | NPC_NAME_434 | Emporio | エンポリオ | Inn / Arts Support | よろず屋 | Fighter |
-| 1701 | NPC_NAME_435 | Sunny | サニー | Area Master | 宿・戦技補佐 | Hunter |
-| 1702 | NPC_NAME_436 | Brandon | ブランドン | Equipment Shop | エリアマスター | Fighter |
+| 1620 | NPC_NAME_433 | Neia | ネイア | Adventure Organizer | 冒険仲介係 | Priest |
+| 1700 | NPC_NAME_434 | Emporio | エンポリオ | Inn / Arts Support | 宿・戦技補佐 | Fighter |
+| 1701 | NPC_NAME_435 | Sunny | サニー | Area Master | エリアマスター | Hunter |
+| 1702 | NPC_NAME_436 | Brandon | ブランドン | Equipment Shop | 道具屋 | Fighter |
 | 1703 | NPC_NAME_437 | Gort | ゴート | (No Title) | （肩書なし） | Fighter |
 | 1704 | NPC_NAME_438 | Regina | レジーナ | (No Title) | （肩書なし） | Priest |
 | 1705 | NPC_NAME_439 | Johann | ヨハン | (No Title) | （肩書なし） | Fighter |
-| 1706 | NPC_NAME_440 | Rocher | ローシェ | Material Shop | 道具屋 | Sorcerer |
+| 1706 | NPC_NAME_440 | Rocher | ローシェ | Material Shop | 素材屋 | Sorcerer |
 | 1707 | NPC_NAME_441 | Jordan | ジョーダン | (No Title) | （肩書なし） | Seeker |
-| 1708 | NPC_NAME_442 | Augusto | アウグスト | Adventure Organizer | 素材屋 | Priest |
-| 1800 | NPC_NAME_443 | Oswald |  | Equipment Shop | 冒険仲介係 | Fighter |
-| 1801 | NPC_NAME_444 | Casey |  | Item Shop | よろず屋 | Sorcerer |
-| 1802 | NPC_NAME_445 | Isabel |  | (No Title) | （肩書なし） | Hunter |
-| 1803 | NPC_NAME_446 | Poe |  | Inn / Arts Support | 宿・戦技補佐 | Fighter |
-| 1804 | NPC_NAME_447 | Lyonnet |  | (No Title) | （肩書なし） | Fighter |
-| 1805 | NPC_NAME_448 | Dion |  | (No Title) | （肩書なし） | Fighter |
-| 1806 | NPC_NAME_449 | Zeppeli |  | (No Title) | （肩書なし） | Fighter |
-| 1807 | NPC_NAME_450 | Rick |  | Item Shop | エリアマスター | Seeker |
-| 1808 | NPC_NAME_451 | Sonya |  | (No Title) | （肩書なし） | Fighter |
-| 1809 | NPC_NAME_452 | Oliver |  | Job Master: Warrior | オーブ交換：珍品／素材 | Warrior |
-| 1810 | NPC_NAME_453 | Sheryn |  | Waitress | よろず屋 | Hunter |
-| 1811 | NPC_NAME_454 | Nadia |  | Area Master | 宿・戦技補佐 | Sorcerer |
-| 1812 | NPC_NAME_455 | Salamis |  | (No Title) | （肩書なし） | Fighter |
-| 1813 | NPC_NAME_456 | Majori |  | Adventure Organizer | よろず屋 | Priest |
-| 1900 | NPC_NAME_457 | Cyrus | サイラス | Equipment Shop | オーブ交換：クレスト | Fighter |
-| 1901 | NPC_NAME_458 | Talcott | タルコット | Inn / Arts Support | ジョブマスター：プリースト | Fighter |
+| 1708 | NPC_NAME_442 | Augusto | アウグスト | Adventure Organizer | 冒険仲介係 | Priest |
+| 1800 | NPC_NAME_443 | Oswald |  | Equipment Shop |  | Fighter |
+| 1801 | NPC_NAME_444 | Casey |  | Item Shop |  | Sorcerer |
+| 1802 | NPC_NAME_445 | Isabel |  | (No Title) |  | Hunter |
+| 1803 | NPC_NAME_446 | Poe |  | Inn / Arts Support |  | Fighter |
+| 1804 | NPC_NAME_447 | Lyonnet |  | (No Title) |  | Fighter |
+| 1805 | NPC_NAME_448 | Dion |  | (No Title) |  | Fighter |
+| 1806 | NPC_NAME_449 | Zeppeli |  | (No Title) |  | Fighter |
+| 1807 | NPC_NAME_450 | Rick |  | Item Shop |  | Seeker |
+| 1808 | NPC_NAME_451 | Sonya |  | (No Title) |  | Fighter |
+| 1809 | NPC_NAME_452 | Oliver |  | Job Master: Warrior |  | Warrior |
+| 1810 | NPC_NAME_453 | Sheryn |  | Waitress |  | Hunter |
+| 1811 | NPC_NAME_454 | Nadia |  | Area Master |  | Sorcerer |
+| 1812 | NPC_NAME_455 | Salamis |  | (No Title) |  | Fighter |
+| 1813 | NPC_NAME_456 | Majori |  | Adventure Organizer |  | Priest |
+| 1900 | NPC_NAME_457 | Cyrus | サイラス | Equipment Shop | よろず屋 | Fighter |
+| 1901 | NPC_NAME_458 | Talcott | タルコット | Inn / Arts Support | 宿・戦技補佐 | Fighter |
 | 1902 | NPC_NAME_459 | Stark | スターク | (No Title) | （肩書なし） | Fighter |
 | 1903 | NPC_NAME_460 | Ridley | リドリー | (No Title) | （肩書なし） | Fighter |
 | 1904 | NPC_NAME_461 | Dikka | ディッカ | (No Title) | （肩書なし） | Fighter |
-| 1905 | NPC_NAME_462 | Scherzo | スケルツォ | Area Master | 冒険仲介係 | Fighter |
+| 1905 | NPC_NAME_462 | Scherzo | スケルツォ | Area Master | エリアマスター | Fighter |
 | 1906 | NPC_NAME_463 | Heston | ヘストン | (No Title) | （肩書なし） | Fighter |
-| 2000 | NPC_NAME_464 | Gilstan | ギルスタン | Orb Exchange: Rare Items / Materials | ジョブマスター：シールドセージ | None |
-| 2001 | NPC_NAME_465 | Ugau | ウガウ | General Shop | ジョブマスター：ソーサラー | None |
+| 2000 | NPC_NAME_464 | Gilstan | ギルスタン | Orb Exchange: Rare Items / Materials | オーブ交換：珍品／素材 | None |
+| 2001 | NPC_NAME_465 | Ugau | ウガウ | General Shop | よろず屋 | None |
 | 2002 | NPC_NAME_466 | Baranja | バランジャ | (No Title) | （肩書なし） | None |
 | 2003 | NPC_NAME_467 | Zutan | ズタン | (No Title) | （肩書なし） | None |
 | 2004 | NPC_NAME_468 | Surabo | スラボ | (No Title) | （肩書なし） | None |
 | 2005 | NPC_NAME_469 | Babo | バボ | (No Title) | （肩書なし） | None |
 | 2006 | NPC_NAME_470 | Torogga | トロッガ | (No Title) | （肩書なし） | None |
 | 2007 | NPC_NAME_471 | Wango | ワンゴ | (No Title) | （肩書なし） | None |
-| 2100 | NPC_NAME_472 | Nicola | ニコラ | Inn / Arts Support | 宿・ジョブマスター：Ｅアーチャ― | Sorcerer |
-| 2101 | NPC_NAME_473 | Deredo | デレード | General Shop | 道具屋・ジョブマスター：ハンター | Hunter |
-| 2102 | NPC_NAME_474 | Alvar | アルヴァー | Orb Exchange: Crests | ジョブマスター：シーカー | None |
+| 2100 | NPC_NAME_472 | Nicola | ニコラ | Inn / Arts Support | 宿・戦技補佐 | Sorcerer |
+| 2101 | NPC_NAME_473 | Deredo | デレード | General Shop | よろず屋 | Hunter |
+| 2102 | NPC_NAME_474 | Alvar | アルヴァー | Orb Exchange: Crests | オーブ交換：クレスト | None |
 | 2103 | NPC_NAME_475 | Sera | セラ | (No Title) | （肩書なし） | Fighter |
 | 2104 | NPC_NAME_476 | Thomason | トマソン | (No Title) | （肩書なし） | Priest |
 | 2105 | NPC_NAME_477 | Susanna | スザンナ | (No Title) | （肩書なし） | Priest |
 | 2106 | NPC_NAME_478 | Nabal | ナバル | (No Title) | （肩書なし） | Fighter |
-| 2107 | NPC_NAME_479 | Camus | カミュ | Job Master: Priest | エリアマスター・宿 | Priest |
-| 2108 | NPC_NAME_480 | Julienne | ジュリエンヌ | Adventure Organizer | エリアマスター・道具屋 | None |
+| 2107 | NPC_NAME_479 | Camus | カミュ | Job Master: Priest | ジョブマスター：プリースト | Priest |
+| 2108 | NPC_NAME_480 | Julienne | ジュリエンヌ | Adventure Organizer | 冒険仲介係 | None |
 | 2200 | NPC_NAME_481 | General Orc | ジェネラルオーク | (No Title) | （肩書なし） | None |
 | 2201 | NPC_NAME_482 | Captain Orc | キャプテンオーク | (No Title) | （肩書なし） | None |
 | 2202 | NPC_NAME_483 | Orc | オーク | (No Title) | （肩書なし） | None |
 | 2203 | NPC_NAME_484 | Orc | オーク | (No Title) | （肩書なし） | None |
 | 2204 | NPC_NAME_485 | Orc | オーク | (No Title) | （肩書なし） | None |
-| 2300 | NPC_NAME_486 | Actaeon |  | Inn / Arts Support | 復活力・ログインスタンプ | Alchemist |
-| 2301 | NPC_NAME_487 | Beatrix |  | Area Master | よろず屋 | Alchemist |
-| 2302 | NPC_NAME_488 | Iosef |  | (No Title) | （肩書なし） | Alchemist |
-| 2303 | NPC_NAME_489 | Ariadne |  | Equipment Shop | 鑑定交換 | Alchemist |
-| 2304 | NPC_NAME_490 | Metrophanes |  | Adventure Organizer | よろず屋 | Alchemist |
-| 4500 | NPC_NAME_491 | Rudolfo | ルドルフォ | Job Master: Shield Sage | 現れしポーン | Shield Sage |
-| 4501 | NPC_NAME_492 | Emerada | エメラダ | Job Master: Sorcerer |  | Sorcerer |
-| 4502 | NPC_NAME_493 | Ringdeel | リングディール | Inn / Job Master: Element Archer |  | Element Archer |
-| 4503 | NPC_NAME_494 | Ivan | イヴァン | Item Shop / Job Master: Hunter |  | Hunter |
-| 4504 | NPC_NAME_495 | Bayard |  | (No Title) | （肩書なし） | Sorcerer |
-| 4505 | NPC_NAME_496 | Chester | チェスター | Job Master: Seeker |  | Seeker |
-| 4506 | NPC_NAME_497 | Christine | クリスティーヌ | Area Master / Inn |  | Priest |
+| 2300 | NPC_NAME_486 | Actaeon |  | Inn / Arts Support |  | Alchemist |
+| 2301 | NPC_NAME_487 | Beatrix |  | Area Master |  | Alchemist |
+| 2302 | NPC_NAME_488 | Iosef |  | (No Title) |  | Alchemist |
+| 2303 | NPC_NAME_489 | Ariadne |  | Equipment Shop |  | Alchemist |
+| 2304 | NPC_NAME_490 | Metrophanes |  | Adventure Organizer |  | Alchemist |
+| 4500 | NPC_NAME_491 | Rudolfo | ルドルフォ | Job Master: Shield Sage | ジョブマスター：シールドセージ | Shield Sage |
+| 4501 | NPC_NAME_492 | Emerada | エメラダ | Job Master: Sorcerer | ジョブマスター：ソーサラー | Sorcerer |
+| 4502 | NPC_NAME_493 | Ringdeel | リングディール | Inn / Job Master: Element Archer | 宿・ジョブマスター：Ｅアーチャ― | Element Archer |
+| 4503 | NPC_NAME_494 | Ivan | イヴァン | Item Shop / Job Master: Hunter | 道具屋・ジョブマスター：ハンター | Hunter |
+| 4504 | NPC_NAME_495 | Bayard |  | (No Title) |  | Sorcerer |
+| 4505 | NPC_NAME_496 | Chester | チェスター | Job Master: Seeker | ジョブマスター：シーカー | Seeker |
+| 4506 | NPC_NAME_497 | Christine | クリスティーヌ | Area Master / Inn | エリアマスター・宿 | Priest |
 | 4507 | NPC_NAME_498 | Dian |  | Area Master / Inn |  | Priest |
 | 5000 | NPC_NAME_499 |  |  | (No Title) | （肩書なし） | None |
 | 5001 | NPC_NAME_500 |  |  | (No Title) | （肩書なし） | None |
@@ -431,24 +431,24 @@ Every NPC of the ledger (`npc/npc_common/etc/npc/npc.nll`, rNpcLedgerList): `mNa
 | 7042 | NPC_NAME_672 | 待機ポーン19〈672〉 | 待機ポーン19 | (No Title) | （肩書なし） | None |
 | 7043 | NPC_NAME_673 | 待機ポーン20〈673〉 | 待機ポーン20 | (No Title) | （肩書なし） | None |
 | 2010 | NPC_NAME_674 | Goblin | ゴブリン | (No Title) | （肩書なし） | None |
-| 1313 | NPC_NAME_675 | Alfred | アルフレド | Area Master |  | Hunter |
-| 1412 | NPC_NAME_683 | Patricia | パトリシア | Area Master |  | Hunter |
-| 1508 | NPC_NAME_685 | Hayden | ヘイデン | Area Master |  | Priest |
-| 4508 | NPC_NAME_686 | Rondejeel | ロンドジール | Area Master / Item Shop |  | Element Archer |
+| 1313 | NPC_NAME_675 | Alfred | アルフレド | Area Master | エリアマスター | Hunter |
+| 1412 | NPC_NAME_683 | Patricia | パトリシア | Area Master | エリアマスター | Hunter |
+| 1508 | NPC_NAME_685 | Hayden | ヘイデン | Area Master | エリアマスター | Priest |
+| 4508 | NPC_NAME_686 | Rondejeel | ロンドジール | Area Master / Item Shop | エリアマスター・道具屋 | Element Archer |
 | 547 | NPC_NAME_687 | Wilson | ウィルソン | (No Title) | （肩書なし） | Fighter |
-| 19 | NPC_NAME_688 | Golgorran |  | (No Title) | （肩書なし） | Fighter |
-| 1041 | NPC_NAME_689 | Ellen | エリン | Item Shop |  | Priest |
+| 19 | NPC_NAME_688 | Golgorran |  | (No Title) |  | Fighter |
+| 1041 | NPC_NAME_689 | Ellen | エリン | Item Shop | 道具屋 | Priest |
 | 4700 | NPC_NAME_690 | Harvey | ハーヴェイ | (No Title) | （肩書なし） | Priest |
 | 4701 | NPC_NAME_691 | 禁域守の神官〈691〉 | 神殿男：予備枠 | (No Title) | （肩書なし） | Priest |
-| 4702 | NPC_NAME_692 | Ophelia | オフィリア | Revival Power / Login Stamp |  | Priest |
+| 4702 | NPC_NAME_692 | Ophelia | オフィリア | Revival Power / Login Stamp | 復活力・ログインスタンプ | Priest |
 | 4703 | NPC_NAME_693 | 神殿女：予備枠〈693〉 | 神殿女：予備枠 | (No Title) | （肩書なし） | Priest |
 | 4707 | NPC_NAME_694 | 文化Ａ：男4〈694〉 | 文化Ａ：男4 | (No Title) | （肩書なし） | Fighter |
-| 4706 | NPC_NAME_695 | Gregory | グレゴリー | Appraisal Exchange |  | Fighter |
-| 4705 | NPC_NAME_696 | Carl | カール | General Shop |  | Fighter |
+| 4706 | NPC_NAME_695 | Gregory | グレゴリー | Appraisal Exchange | 鑑定交換 | Fighter |
+| 4705 | NPC_NAME_696 | Carl | カール | General Shop | よろず屋 | Fighter |
 | 4704 | NPC_NAME_697 | Luchino | 文化Ａ：男1 | (No Title) | （肩書なし） | Fighter |
 | 4711 | NPC_NAME_698 | Shelly | 文化Ａ：女3 | (No Title) | （肩書なし） | Hunter |
 | 4710 | NPC_NAME_699 | Natalia | 文化Ａ：女2 | (No Title) | （肩書なし） | Hunter |
-| 4709 | NPC_NAME_700 | Sally | サリー | General Shop |  | Hunter |
+| 4709 | NPC_NAME_700 | Sally | サリー | General Shop | よろず屋 | Hunter |
 | 4708 | NPC_NAME_701 | 文化Ａ：男5〈701〉 | 文化Ａ：男5 | (No Title) | （肩書なし） | Fighter |
 | 4713 | NPC_NAME_702 | 文化Ａ：女5〈702〉 | 文化Ａ：女5 | (No Title) | （肩書なし） | Hunter |
 | 4712 | NPC_NAME_703 | 文化Ａ：女4〈703〉 | 文化Ａ：女4 | (No Title) | （肩書なし） | Hunter |
@@ -464,13 +464,13 @@ Every NPC of the ledger (`npc/npc_common/etc/npc/npc.nll`, rNpcLedgerList): `mNa
 | 4723 | NPC_NAME_713 | お水系1〈713〉 | お水系1 | (No Title) | （肩書なし） | Hunter |
 | 4724 | NPC_NAME_714 | お水系2〈714〉 | お水系2 | (No Title) | （肩書なし） | Hunter |
 | 4725 | NPC_NAME_715 | Marisa | お水系3 | (No Title) | （肩書なし） | Hunter |
-| 4726 | NPC_NAME_716 | Julia | お水系4 | Room Management |  | Hunter |
+| 4726 | NPC_NAME_716 | Julia | お水系4 | Room Management | （肩書なし） | Hunter |
 | 4733 | NPC_NAME_717 | Arisen Corps Regimental Soldier | 覚者隊の隊士 | (No Title) | （肩書なし） | Element Archer |
 | 4732 | NPC_NAME_718 | Arisen Corps Regimental Soldier | 覚者隊の隊士 | (No Title) | （肩書なし） | Seeker |
-| 4731 | NPC_NAME_719 | Arisen Corps Regimental Soldier |  | (No Title) | （肩書なし） | Warrior |
+| 4731 | NPC_NAME_719 | Arisen Corps Regimental Soldier |  | (No Title) |  | Warrior |
 | 4730 | NPC_NAME_720 | Arisen Corps Regimental Soldier | 覚者隊の隊士 | (No Title) | （肩書なし） | Shield Sage |
 | 4729 | NPC_NAME_721 | White Knights 3 | 白衛騎士団3 | (No Title) | （肩書なし） | Fighter |
-| 4728 | NPC_NAME_722 | Charles | 白衛騎士団2 | Warfare Practice |  | Fighter |
+| 4728 | NPC_NAME_722 | Charles | 白衛騎士団2 | Warfare Practice | （肩書なし） | Fighter |
 | 4727 | NPC_NAME_723 | 不在伝言係〈723〉 | 不在伝言係 | (No Title) | （肩書なし） | None |
 | 4734 | NPC_NAME_724 | Arisen Corps Regimental Soldier | 覚者隊の隊士 | (No Title) | （肩書なし） | Shield Sage |
 | 4735 | NPC_NAME_725 | Ludovika | 覚者隊の隊士 | (No Title) | （肩書なし） | Element Archer |
@@ -478,10 +478,10 @@ Every NPC of the ledger (`npc/npc_common/etc/npc/npc.nll`, rNpcLedgerList): `mNa
 | 4738 | NPC_NAME_727 | 術士　女1〈727〉 | 術士　女1 | (No Title) | （肩書なし） | Priest |
 | 4737 | NPC_NAME_728 | 術士　男2〈728〉 | 術士　男2 | (No Title) | （肩書なし） | Sorcerer |
 | 4736 | NPC_NAME_729 | Arisen Corps Regimental Soldier | 覚者隊の隊士 | (No Title) | （肩書なし） | Alchemist |
-| 4743 | NPC_NAME_730 | 妖艶な錬金術師〈730〉 |  | (No Title) | （肩書なし） | Alchemist |
-| 4742 | NPC_NAME_731 | Eunike |  | (No Title) | （肩書なし） | Alchemist |
-| 4741 | NPC_NAME_732 | 亡都の民〈732〉 |  | (No Title) | （肩書なし） | Alchemist |
-| 4740 | NPC_NAME_733 | 亡都の錬金術師〈733〉 |  | (No Title) | （肩書なし） | Alchemist |
+| 4743 | NPC_NAME_730 | 妖艶な錬金術師〈730〉 |  | (No Title) |  | Alchemist |
+| 4742 | NPC_NAME_731 | Eunike |  | (No Title) |  | Alchemist |
+| 4741 | NPC_NAME_732 | 亡都の民〈732〉 |  | (No Title) |  | Alchemist |
+| 4740 | NPC_NAME_733 | 亡都の錬金術師〈733〉 |  | (No Title) |  | Alchemist |
 | 4747 | NPC_NAME_738 | 薄着　女2〈738〉 | 薄着　女2 | (No Title) | （肩書なし） | Priest |
 | 4746 | NPC_NAME_739 | 薄着　女1〈739〉 | 薄着　女1 | (No Title) | （肩書なし） | Priest |
 | 4745 | NPC_NAME_740 | 薄着　男2〈740〉 | 薄着　男2 | (No Title) | （肩書なし） | Fighter |
@@ -498,9 +498,9 @@ Every NPC of the ledger (`npc/npc_common/etc/npc/npc.nll`, rNpcLedgerList): `mNa
 | 5100 | NPC_NAME_751 | ポーン会話用ノーマル〈751〉 | ポーン会話用ノーマル | (No Title) | （肩書なし） | None |
 | 1042 | NPC_NAME_752 | Seabell | シーベル | (No Title) | （肩書なし） | Hunter |
 | 1213 | NPC_NAME_753 | Mario | マリオ | (No Title) | （肩書なし） | Fighter |
-| 1621 | NPC_NAME_754 | Lucy | ルーシー | Receptionist |  | Hunter |
-| 1622 | NPC_NAME_755 | Isap | イサップ | General Shop |  | Sorcerer |
-| 1814 | NPC_NAME_756 | Lara |  | (No Title) | （肩書なし） | Sorcerer |
+| 1621 | NPC_NAME_754 | Lucy | ルーシー | Receptionist | 受付 | Hunter |
+| 1622 | NPC_NAME_755 | Isap | イサップ | General Shop | よろず屋 | Sorcerer |
+| 1814 | NPC_NAME_756 | Lara |  | (No Title) |  | Sorcerer |
 | 2008 | NPC_NAME_757 | Buggu | ブッグ | (No Title) | （肩書なし） | None |
 | 2009 | NPC_NAME_758 | Gogo | ゴーゴ | (No Title) | （肩書なし） | None |
 | 8100 | NPC_NAME_767 | 男性〈767〉 | 男性 | (No Title) | （肩書なし） | None |
@@ -556,41 +556,41 @@ Every NPC of the ledger (`npc/npc_common/etc/npc/npc.nll`, rNpcLedgerList): `mNa
 | 8150 | NPC_NAME_819 | 目撃者予備枠28〈819〉 | 目撃者予備枠28 | (No Title) | （肩書なし） | None |
 | 8151 | NPC_NAME_820 | 目撃者予備枠29〈820〉 | 目撃者予備枠29 | (No Title) | （肩書なし） | None |
 | 8152 | NPC_NAME_821 | 目撃者予備枠30〈821〉 | 目撃者予備枠30 | (No Title) | （肩書なし） | None |
-| 9011 | NPC_NAME_822 | Second Pawn | セカンドポーン | 現れしポーン〈#111〉 |  | None |
+| 9011 | NPC_NAME_822 | Second Pawn | セカンドポーン | 現れしポーン〈#111〉 | 現れしポーン | None |
 | 9012 | NPC_NAME_823 | 共闘セット用NPC〈823〉 | 共闘セット用NPC | (No Title) | （肩書なし） | None |
 | 0 | NPC_NAME_824 |  |  | (No Title) | （肩書なし） | None |
 | 912 | NPC_NAME_827 | Grand Ent | グランエント | (No Title) | （肩書なし） | None |
-| 20 | NPC_NAME_828 | Cecily |  | (No Title) | （肩書なし） | Fighter |
-| 21 | NPC_NAME_829 | Elliot |  | (No Title) | （肩書なし） | Hunter |
-| 22 | NPC_NAME_831 | Loeg |  | (No Title) | （肩書なし） | Fighter |
-| 23 | NPC_NAME_832 | Garada |  | (No Title) | （肩書なし） | Fighter |
-| 24 | NPC_NAME_833 | Black Knight |  | (No Title) | （肩書なし） | None |
-| 25 | NPC_NAME_834 | Altered Zuhl |  | (No Title) | （肩書なし） | None |
-| 26 | NPC_NAME_835 | Phantasmic Great Dragon |  | (No Title) | （肩書なし） | None |
-| 27 | NPC_NAME_836 | Spirit Dragon Willmia |  | (No Title) | （肩書なし） | None |
-| 28 | NPC_NAME_837 | Spirit Dragon Cecily |  | (No Title) | （肩書なし） | None |
-| 548 | NPC_NAME_838 | Luka |  | (No Title) | （肩書なし） | Sorcerer |
+| 20 | NPC_NAME_828 | Cecily |  | (No Title) |  | Fighter |
+| 21 | NPC_NAME_829 | Elliot |  | (No Title) |  | Hunter |
+| 22 | NPC_NAME_831 | Loeg |  | (No Title) |  | Fighter |
+| 23 | NPC_NAME_832 | Garada |  | (No Title) |  | Fighter |
+| 24 | NPC_NAME_833 | Black Knight |  | (No Title) |  | None |
+| 25 | NPC_NAME_834 | Altered Zuhl |  | (No Title) |  | None |
+| 26 | NPC_NAME_835 | Phantasmic Great Dragon |  | (No Title) |  | None |
+| 27 | NPC_NAME_836 | Spirit Dragon Willmia |  | (No Title) |  | None |
+| 28 | NPC_NAME_837 | Spirit Dragon Cecily |  | (No Title) |  | None |
+| 548 | NPC_NAME_838 | Luka |  | (No Title) |  | Sorcerer |
 | 549 | NPC_NAME_839 | Bertrand |  | Area Master |  | Warrior |
 | 550 | NPC_NAME_840 | Isaac |  | Extreme Missions |  | Seeker |
-| 551 | NPC_NAME_841 | エンド誘導予備1〈841〉 |  | (No Title) | （肩書なし） | None |
-| 552 | NPC_NAME_842 | エンド誘導予備2〈842〉 |  | (No Title) | （肩書なし） | None |
-| 553 | NPC_NAME_843 | エンド誘導予備3〈843〉 |  | (No Title) | （肩書なし） | None |
-| 554 | NPC_NAME_844 | Inataya |  | (No Title) | （肩書なし） | Fighter |
-| 555 | NPC_NAME_845 | Braden |  | (No Title) | （肩書なし） | None |
-| 556 | NPC_NAME_846 | Enna |  | (No Title) | （肩書なし） | None |
-| 557 | NPC_NAME_847 | Gobinet |  | (No Title) | （肩書なし） | None |
-| 558 | NPC_NAME_848 | Mole |  | (No Title) | （肩書なし） | None |
+| 551 | NPC_NAME_841 | エンド誘導予備1〈841〉 |  | (No Title) |  | None |
+| 552 | NPC_NAME_842 | エンド誘導予備2〈842〉 |  | (No Title) |  | None |
+| 553 | NPC_NAME_843 | エンド誘導予備3〈843〉 |  | (No Title) |  | None |
+| 554 | NPC_NAME_844 | Inataya |  | (No Title) |  | Fighter |
+| 555 | NPC_NAME_845 | Braden |  | (No Title) |  | None |
+| 556 | NPC_NAME_846 | Enna |  | (No Title) |  | None |
+| 557 | NPC_NAME_847 | Gobinet |  | (No Title) |  | None |
+| 558 | NPC_NAME_848 | Mole |  | (No Title) |  | None |
 | 559 | NPC_NAME_849 | Dirith |  | Inn / General Shop |  | None |
-| 560 | NPC_NAME_850 | Corentin |  | (No Title) | （肩書なし） | Spirit Lancer |
-| 561 | NPC_NAME_851 | Sullivan |  | (No Title) | （肩書なし） | Fighter |
-| 562 | NPC_NAME_852 | Glenis |  | (No Title) | （肩書なし） | Spirit Lancer |
-| 563 | NPC_NAME_853 | Ifa |  | (No Title) | （肩書なし） | Priest |
-| 913 | NPC_NAME_854 | 助けを求める男〈854〉 |  | (No Title) | （肩書なし） | None |
-| 914 | NPC_NAME_855 | Caradoc |  | (No Title) | （肩書なし） | None |
-| 915 | NPC_NAME_856 | Hefina |  | (No Title) | （肩書なし） | None |
-| 916 | NPC_NAME_857 | Eluned |  | (No Title) | （肩書なし） | None |
-| 917 | NPC_NAME_858 | Lorcan |  | (No Title) | （肩書なし） | Fighter |
-| 918 | NPC_NAME_859 | Glenner |  | (No Title) | （肩書なし） | Hunter |
+| 560 | NPC_NAME_850 | Corentin |  | (No Title) |  | Spirit Lancer |
+| 561 | NPC_NAME_851 | Sullivan |  | (No Title) |  | Fighter |
+| 562 | NPC_NAME_852 | Glenis |  | (No Title) |  | Spirit Lancer |
+| 563 | NPC_NAME_853 | Ifa |  | (No Title) |  | Priest |
+| 913 | NPC_NAME_854 | 助けを求める男〈854〉 |  | (No Title) |  | None |
+| 914 | NPC_NAME_855 | Caradoc |  | (No Title) |  | None |
+| 915 | NPC_NAME_856 | Hefina |  | (No Title) |  | None |
+| 916 | NPC_NAME_857 | Eluned |  | (No Title) |  | None |
+| 917 | NPC_NAME_858 | Lorcan |  | (No Title) |  | Fighter |
+| 918 | NPC_NAME_859 | Glenner |  | (No Title) |  | Hunter |
 | 1043 | NPC_NAME_863 | Sebastian |  | Clan Officer |  | None |
 | 1044 | NPC_NAME_864 | Mary |  | Clan Officer |  | None |
 | 1045 | NPC_NAME_865 | パリスハルト〈865〉 |  | Clan Dungeon |  | None |
@@ -598,116 +598,116 @@ Every NPC of the ledger (`npc/npc_common/etc/npc/npc.nll`, rNpcLedgerList): `mNa
 | 2400 | NPC_NAME_867 | Clarissa |  | Inn / Arts Support |  | Hunter |
 | 2401 | NPC_NAME_868 | Gunther |  | General Shop |  | Hunter |
 | 2402 | NPC_NAME_869 | Rolf |  | Adventure Organizer |  | Shield Sage |
-| 2403 | NPC_NAME_870 | Sven |  | (No Title) | （肩書なし） | None |
-| 2500 | NPC_NAME_871 | Pisal |  | (No Title) | （肩書なし） | Spirit Lancer |
+| 2403 | NPC_NAME_870 | Sven |  | (No Title) |  | None |
+| 2500 | NPC_NAME_871 | Pisal |  | (No Title) |  | Spirit Lancer |
 | 2501 | NPC_NAME_872 | Razanail |  | Area Master |  | Element Archer |
 | 2502 | NPC_NAME_873 | Audran |  | Inn / Vocation / Arts Support |  | None |
 | 2503 | NPC_NAME_874 | Evey |  | General Shop |  | None |
 | 2504 | NPC_NAME_875 | Flannan |  | Orb Exchange: Crests |  | None |
 | 2505 | NPC_NAME_876 | Lewela |  | Adventure Organizer |  | None |
-| 2506 | NPC_NAME_877 | Marhon |  | (No Title) | （肩書なし） | None |
-| 2507 | NPC_NAME_878 | Finn |  | (No Title) | （肩書なし） | None |
-| 2508 | NPC_NAME_879 | Wine |  | (No Title) | （肩書なし） | None |
-| 2509 | NPC_NAME_880 | Oria |  | (No Title) | （肩書なし） | None |
-| 2510 | NPC_NAME_881 | Dewey |  | (No Title) | （肩書なし） | None |
-| 2511 | NPC_NAME_882 | Etna |  | (No Title) | （肩書なし） | None |
+| 2506 | NPC_NAME_877 | Marhon |  | (No Title) |  | None |
+| 2507 | NPC_NAME_878 | Finn |  | (No Title) |  | None |
+| 2508 | NPC_NAME_879 | Wine |  | (No Title) |  | None |
+| 2509 | NPC_NAME_880 | Oria |  | (No Title) |  | None |
+| 2510 | NPC_NAME_881 | Dewey |  | (No Title) |  | None |
+| 2511 | NPC_NAME_882 | Etna |  | (No Title) |  | None |
 | 2600 | NPC_NAME_883 | Altofell |  | Area Master |  | None |
 | 2601 | NPC_NAME_884 | Dingus |  | Inn / Arts Support |  | None |
 | 2602 | NPC_NAME_885 | Milan |  | General Shop |  | None |
 | 2603 | NPC_NAME_886 | Suronya |  | Adventure Organizer |  | None |
-| 2604 | NPC_NAME_887 | Thorin |  | (No Title) | （肩書なし） | None |
-| 2605 | NPC_NAME_888 | Ultan |  | (No Title) | （肩書なし） | None |
-| 2606 | NPC_NAME_889 | Finbar |  | (No Title) | （肩書なし） | None |
-| 2607 | NPC_NAME_890 | Reich |  | (No Title) | （肩書なし） | None |
-| 2608 | NPC_NAME_891 | Zolta |  | (No Title) | （肩書なし） | None |
-| 2609 | NPC_NAME_892 | Winnie |  | (No Title) | （肩書なし） | None |
-| 2610 | NPC_NAME_893 | Mordred |  | (No Title) | （肩書なし） | None |
+| 2604 | NPC_NAME_887 | Thorin |  | (No Title) |  | None |
+| 2605 | NPC_NAME_888 | Ultan |  | (No Title) |  | None |
+| 2606 | NPC_NAME_889 | Finbar |  | (No Title) |  | None |
+| 2607 | NPC_NAME_890 | Reich |  | (No Title) |  | None |
+| 2608 | NPC_NAME_891 | Zolta |  | (No Title) |  | None |
+| 2609 | NPC_NAME_892 | Winnie |  | (No Title) |  | None |
+| 2610 | NPC_NAME_893 | Mordred |  | (No Title) |  | None |
 | 2700 | NPC_NAME_895 | Ciaran |  | Area Master |  | None |
 | 2701 | NPC_NAME_896 | Maeve |  | Inn / Arts Support |  | None |
 | 2702 | NPC_NAME_903 | Conan |  | General Shop |  | None |
 | 2703 | NPC_NAME_904 | Shena |  | Cafeteria |  | None |
 | 2704 | NPC_NAME_905 | Nave |  | Adventure Organizer |  | None |
-| 2708 | NPC_NAME_906 | Adelin |  | (No Title) | （肩書なし） | None |
-| 2705 | NPC_NAME_907 | Oengus |  | (No Title) | （肩書なし） | None |
-| 2706 | NPC_NAME_908 | Mavail |  | (No Title) | （肩書なし） | None |
-| 2707 | NPC_NAME_909 | Boadicea |  | (No Title) | （肩書なし） | None |
+| 2708 | NPC_NAME_906 | Adelin |  | (No Title) |  | None |
+| 2705 | NPC_NAME_907 | Oengus |  | (No Title) |  | None |
+| 2706 | NPC_NAME_908 | Mavail |  | (No Title) |  | None |
+| 2707 | NPC_NAME_909 | Boadicea |  | (No Title) |  | None |
 | 2620 | NPC_NAME_910 | Doherty |  | General Shop |  | None |
 | 2621 | NPC_NAME_911 | Maia |  | Inn / Arts Support |  | None |
 | 2622 | NPC_NAME_913 | Terg |  | Adventure Organizer |  | None |
 | 2550 | NPC_NAME_914 | Gas |  | Inn / Arts Support |  | None |
-| 2551 | NPC_NAME_915 | Albe |  | (No Title) | （肩書なし） | None |
+| 2551 | NPC_NAME_915 | Albe |  | (No Title) |  | None |
 | 2552 | NPC_NAME_916 | Vora |  | General Shop |  | None |
-| 2553 | NPC_NAME_917 | Gon |  | (No Title) | （肩書なし） | None |
-| 2554 | NPC_NAME_918 | Hough |  | (No Title) | （肩書なし） | None |
-| 2555 | NPC_NAME_919 | Darin |  | (No Title) | （肩書なし） | None |
-| 2556 | NPC_NAME_920 | Henin |  | (No Title) | （肩書なし） | None |
-| 2756 | NPC_NAME_921 | Videlia |  | (No Title) | （肩書なし） | None |
+| 2553 | NPC_NAME_917 | Gon |  | (No Title) |  | None |
+| 2554 | NPC_NAME_918 | Hough |  | (No Title) |  | None |
+| 2555 | NPC_NAME_919 | Darin |  | (No Title) |  | None |
+| 2556 | NPC_NAME_920 | Henin |  | (No Title) |  | None |
+| 2756 | NPC_NAME_921 | Videlia |  | (No Title) |  | None |
 | 2750 | NPC_NAME_922 | グェネイラ〈922〉 |  | Inn / Arts Support |  | None |
 | 2751 | NPC_NAME_923 | Gilroy |  | General Shop |  | None |
 | 2752 | NPC_NAME_924 | Oona |  | Item Shop |  | None |
-| 2753 | NPC_NAME_925 | Berenas |  | (No Title) | （肩書なし） | None |
-| 2754 | NPC_NAME_926 | Liam |  | (No Title) | （肩書なし） | None |
+| 2753 | NPC_NAME_925 | Berenas |  | (No Title) |  | None |
+| 2754 | NPC_NAME_926 | Liam |  | (No Title) |  | None |
 | 2755 | NPC_NAME_927 | Daren |  | Adventure Organizer |  | None |
 | 4509 | NPC_NAME_929 | Musel |  | Area Master / Arts Support |  | None |
 | 4510 | NPC_NAME_931 | Adelnodaha |  | Job Master: Spirit Lancer |  | Spirit Lancer |
-| 4750 | NPC_NAME_932 | Cadell |  | (No Title) | （肩書なし） | Spirit Lancer |
-| 4751 | NPC_NAME_933 | Garada's Escort Guard |  | (No Title) | （肩書なし） | None |
-| 4752 | NPC_NAME_934 | Garada's Escort Guard |  | (No Title) | （肩書なし） | None |
-| 4753 | NPC_NAME_935 | Nora |  | (No Title) | （肩書なし） | Hunter |
-| 4754 | NPC_NAME_936 | Anelian |  | (No Title) | （肩書なし） | None |
-| 4755 | NPC_NAME_937 | McMahon |  | (No Title) | （肩書なし） | None |
-| 4756 | NPC_NAME_938 | Fergal |  | (No Title) | （肩書なし） | Hunter |
+| 4750 | NPC_NAME_932 | Cadell |  | (No Title) |  | Spirit Lancer |
+| 4751 | NPC_NAME_933 | Garada's Escort Guard |  | (No Title) |  | None |
+| 4752 | NPC_NAME_934 | Garada's Escort Guard |  | (No Title) |  | None |
+| 4753 | NPC_NAME_935 | Nora |  | (No Title) |  | Hunter |
+| 4754 | NPC_NAME_936 | Anelian |  | (No Title) |  | None |
+| 4755 | NPC_NAME_937 | McMahon |  | (No Title) |  | None |
+| 4756 | NPC_NAME_938 | Fergal |  | (No Title) |  | Hunter |
 | 4757 | NPC_NAME_939 | Diadora |  | Recover Revival Power |  | None |
-| 4758 | NPC_NAME_940 | Ide |  | (No Title) | （肩書なし） | Hunter |
-| 4759 | NPC_NAME_941 | フィンダム女予備3〈941〉 |  | (No Title) | （肩書なし） | None |
-| 5002 | NPC_NAME_942 |  |  | (No Title) | （肩書なし） | None |
-| 4511 | NPC_NAME_943 | Morgana |  | (No Title) | （肩書なし） | None |
-| 7100 | NPC_NAME_944 | Partner Pawn |  | (No Title) | （肩書なし） | None |
-| 4760 | NPC_NAME_945 | Blair |  | (No Title) | （肩書なし） | Fighter |
-| 4761 | NPC_NAME_946 | Gavan |  | (No Title) | （肩書なし） | Spirit Lancer |
-| 4762 | NPC_NAME_947 | Cana |  | (No Title) | （肩書なし） | Spirit Lancer |
-| 564 | NPC_NAME_986 | Toreasa |  | (No Title) | （肩書なし） | None |
-| 4763 | NPC_NAME_987 | Garada's Escort Guard |  | (No Title) | （肩書なし） | None |
-| 5003 | NPC_NAME_988 | クラン管理人枠〈988〉 |  | (No Title) | （肩書なし） | None |
+| 4758 | NPC_NAME_940 | Ide |  | (No Title) |  | Hunter |
+| 4759 | NPC_NAME_941 | フィンダム女予備3〈941〉 |  | (No Title) |  | None |
+| 5002 | NPC_NAME_942 |  |  | (No Title) |  | None |
+| 4511 | NPC_NAME_943 | Morgana |  | (No Title) |  | None |
+| 7100 | NPC_NAME_944 | Partner Pawn |  | (No Title) |  | None |
+| 4760 | NPC_NAME_945 | Blair |  | (No Title) |  | Fighter |
+| 4761 | NPC_NAME_946 | Gavan |  | (No Title) |  | Spirit Lancer |
+| 4762 | NPC_NAME_947 | Cana |  | (No Title) |  | Spirit Lancer |
+| 564 | NPC_NAME_986 | Toreasa |  | (No Title) |  | None |
+| 4763 | NPC_NAME_987 | Garada's Escort Guard |  | (No Title) |  | None |
+| 5003 | NPC_NAME_988 | クラン管理人枠〈988〉 |  | (No Title) |  | None |
 | 7150 | NPC_NAME_989 | 自宅用ポーン枠２〈989〉 |  | Pawn Expedition Corps |  | None |
-| 7200 | NPC_NAME_990 | クラン拠点用ポーン枠1〈990〉 |  | (No Title) | （肩書なし） | None |
+| 7200 | NPC_NAME_990 | クラン拠点用ポーン枠1〈990〉 |  | (No Title) |  | None |
 | 2512 | NPC_NAME_991 | Riagan |  | Grand Mission: 呼び覚まされし竜 |  | None |
 | 2513 | NPC_NAME_992 | Deleen |  | Grand Mission: Ancient Temple's Death Struggle |  | None |
-| 5110 | NPC_NAME_993 | クラン他人ポーン_ノーマル〈993〉 |  | (No Title) | （肩書なし） | None |
-| 5111 | NPC_NAME_994 | クラン他人ポーン_シャイ〈994〉 |  | (No Title) | （肩書なし） | None |
-| 5112 | NPC_NAME_995 | クラン他人ポーン_アクティブ〈995〉 |  | (No Title) | （肩書なし） | None |
-| 5117 | NPC_NAME_998 | クラン他人ポーン_セクシー〈998〉 |  | (No Title) | （肩書なし） | None |
-| 5113 | NPC_NAME_999 | クラン他人ポーン_スマート〈999〉 |  | (No Title) | （肩書なし） | None |
-| 5114 | NPC_NAME_1000 | クラン他人ポーン_クール〈1000〉 |  | (No Title) | （肩書なし） | None |
-| 5115 | NPC_NAME_1001 | クラン他人ポーン_ピュア〈1001〉 |  | (No Title) | （肩書なし） | None |
-| 5116 | NPC_NAME_1002 | クラン他人ポーン_ワイルド〈1002〉 |  | (No Title) | （肩書なし） | None |
-| 5118 | NPC_NAME_1003 | クラン自分ポーン_ノーマル〈1003〉 |  | (No Title) | （肩書なし） | None |
-| 5119 | NPC_NAME_1004 | クラン自分ポーン_シャイ〈1004〉 |  | (No Title) | （肩書なし） | None |
-| 5120 | NPC_NAME_1005 | クラン自分ポーン_アクティブ〈1005〉 |  | (No Title) | （肩書なし） | None |
-| 5121 | NPC_NAME_1006 | クラン自分ポーン_スマート〈1006〉 |  | (No Title) | （肩書なし） | None |
-| 5122 | NPC_NAME_1007 | クラン自分ポーン_クール〈1007〉 |  | (No Title) | （肩書なし） | None |
-| 5123 | NPC_NAME_1008 | クラン自分ポーン_ピュア〈1008〉 |  | (No Title) | （肩書なし） | None |
-| 5124 | NPC_NAME_1009 | クラン自分ポーン_ワイルド〈1009〉 |  | (No Title) | （肩書なし） | None |
-| 5125 | NPC_NAME_1010 | クラン自分ポーン_セクシー〈1010〉 |  | (No Title) | （肩書なし） | None |
-| 7201 | NPC_NAME_1011 | クラン拠点用ポーン枠2〈1011〉 |  | (No Title) | （肩書なし） | None |
-| 7202 | NPC_NAME_1012 | クラン拠点用ポーン枠3〈1012〉 |  | (No Title) | （肩書なし） | None |
-| 7203 | NPC_NAME_1013 | クラン拠点用ポーン枠4〈1013〉 |  | (No Title) | （肩書なし） | None |
-| 7204 | NPC_NAME_1014 | クラン拠点用ポーン枠5〈1014〉 |  | (No Title) | （肩書なし） | None |
-| 7205 | NPC_NAME_1015 | クラン拠点用ポーン枠6〈1015〉 |  | (No Title) | （肩書なし） | None |
-| 7206 | NPC_NAME_1016 | クラン拠点用ポーン枠7〈1016〉 |  | (No Title) | （肩書なし） | None |
-| 7207 | NPC_NAME_1017 | クラン拠点用ポーン枠8〈1017〉 |  | (No Title) | （肩書なし） | None |
-| 7208 | NPC_NAME_1018 | クラン拠点用ポーン枠9〈1018〉 |  | (No Title) | （肩書なし） | None |
-| 7209 | NPC_NAME_1019 | クラン拠点用ポーン枠10〈1019〉 |  | (No Title) | （肩書なし） | None |
-| 7210 | NPC_NAME_1026 | クラン拠点用ポーン枠11〈1026〉 |  | (No Title) | （肩書なし） | None |
-| 7211 | NPC_NAME_1027 | クラン拠点用ポーン枠12〈1027〉 |  | (No Title) | （肩書なし） | None |
-| 7212 | NPC_NAME_1028 | クラン拠点用ポーン枠13〈1028〉 |  | (No Title) | （肩書なし） | None |
-| 7213 | NPC_NAME_1029 | クラン拠点用ポーン枠14〈1029〉 |  | (No Title) | （肩書なし） | None |
-| 7214 | NPC_NAME_1030 | クラン拠点用ポーン枠15〈1030〉 |  | (No Title) | （肩書なし） | None |
-| 4764 | NPC_NAME_1054 | Nicholas |  | (No Title) | （肩書なし） | None |
-| 4765 | NPC_NAME_1055 | Marco |  | (No Title) | （肩書なし） | None |
-| 4766 | NPC_NAME_1056 | Mia |  | (No Title) | （肩書なし） | None |
-| 4950 | NPC_NAME_1057 | Gurdolin |  | (No Title) | （肩書なし） | None |
-| 4951 | NPC_NAME_1058 | Elliot |  | (No Title) | （肩書なし） | None |
-| 4952 | NPC_NAME_1059 | Klaus |  | (No Title) | （肩書なし） | None |
-| 4953 | NPC_NAME_1060 | Mayleaf |  | (No Title) | （肩書なし） | None |
-| 4954 | NPC_NAME_1061 | Lise |  | (No Title) | （肩書なし） | None |
+| 5110 | NPC_NAME_993 | クラン他人ポーン_ノーマル〈993〉 |  | (No Title) |  | None |
+| 5111 | NPC_NAME_994 | クラン他人ポーン_シャイ〈994〉 |  | (No Title) |  | None |
+| 5112 | NPC_NAME_995 | クラン他人ポーン_アクティブ〈995〉 |  | (No Title) |  | None |
+| 5117 | NPC_NAME_998 | クラン他人ポーン_セクシー〈998〉 |  | (No Title) |  | None |
+| 5113 | NPC_NAME_999 | クラン他人ポーン_スマート〈999〉 |  | (No Title) |  | None |
+| 5114 | NPC_NAME_1000 | クラン他人ポーン_クール〈1000〉 |  | (No Title) |  | None |
+| 5115 | NPC_NAME_1001 | クラン他人ポーン_ピュア〈1001〉 |  | (No Title) |  | None |
+| 5116 | NPC_NAME_1002 | クラン他人ポーン_ワイルド〈1002〉 |  | (No Title) |  | None |
+| 5118 | NPC_NAME_1003 | クラン自分ポーン_ノーマル〈1003〉 |  | (No Title) |  | None |
+| 5119 | NPC_NAME_1004 | クラン自分ポーン_シャイ〈1004〉 |  | (No Title) |  | None |
+| 5120 | NPC_NAME_1005 | クラン自分ポーン_アクティブ〈1005〉 |  | (No Title) |  | None |
+| 5121 | NPC_NAME_1006 | クラン自分ポーン_スマート〈1006〉 |  | (No Title) |  | None |
+| 5122 | NPC_NAME_1007 | クラン自分ポーン_クール〈1007〉 |  | (No Title) |  | None |
+| 5123 | NPC_NAME_1008 | クラン自分ポーン_ピュア〈1008〉 |  | (No Title) |  | None |
+| 5124 | NPC_NAME_1009 | クラン自分ポーン_ワイルド〈1009〉 |  | (No Title) |  | None |
+| 5125 | NPC_NAME_1010 | クラン自分ポーン_セクシー〈1010〉 |  | (No Title) |  | None |
+| 7201 | NPC_NAME_1011 | クラン拠点用ポーン枠2〈1011〉 |  | (No Title) |  | None |
+| 7202 | NPC_NAME_1012 | クラン拠点用ポーン枠3〈1012〉 |  | (No Title) |  | None |
+| 7203 | NPC_NAME_1013 | クラン拠点用ポーン枠4〈1013〉 |  | (No Title) |  | None |
+| 7204 | NPC_NAME_1014 | クラン拠点用ポーン枠5〈1014〉 |  | (No Title) |  | None |
+| 7205 | NPC_NAME_1015 | クラン拠点用ポーン枠6〈1015〉 |  | (No Title) |  | None |
+| 7206 | NPC_NAME_1016 | クラン拠点用ポーン枠7〈1016〉 |  | (No Title) |  | None |
+| 7207 | NPC_NAME_1017 | クラン拠点用ポーン枠8〈1017〉 |  | (No Title) |  | None |
+| 7208 | NPC_NAME_1018 | クラン拠点用ポーン枠9〈1018〉 |  | (No Title) |  | None |
+| 7209 | NPC_NAME_1019 | クラン拠点用ポーン枠10〈1019〉 |  | (No Title) |  | None |
+| 7210 | NPC_NAME_1026 | クラン拠点用ポーン枠11〈1026〉 |  | (No Title) |  | None |
+| 7211 | NPC_NAME_1027 | クラン拠点用ポーン枠12〈1027〉 |  | (No Title) |  | None |
+| 7212 | NPC_NAME_1028 | クラン拠点用ポーン枠13〈1028〉 |  | (No Title) |  | None |
+| 7213 | NPC_NAME_1029 | クラン拠点用ポーン枠14〈1029〉 |  | (No Title) |  | None |
+| 7214 | NPC_NAME_1030 | クラン拠点用ポーン枠15〈1030〉 |  | (No Title) |  | None |
+| 4764 | NPC_NAME_1054 | Nicholas |  | (No Title) |  | None |
+| 4765 | NPC_NAME_1055 | Marco |  | (No Title) |  | None |
+| 4766 | NPC_NAME_1056 | Mia |  | (No Title) |  | None |
+| 4950 | NPC_NAME_1057 | Gurdolin |  | (No Title) |  | None |
+| 4951 | NPC_NAME_1058 | Elliot |  | (No Title) |  | None |
+| 4952 | NPC_NAME_1059 | Klaus |  | (No Title) |  | None |
+| 4953 | NPC_NAME_1060 | Mayleaf |  | (No Title) |  | None |
+| 4954 | NPC_NAME_1061 | Lise |  | (No Title) |  | None |

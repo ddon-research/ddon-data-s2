@@ -1,16 +1,16 @@
 # Item names
 
 !!! note "Where the text comes from"
-    *Name (JP)* is the game's own Japanese text, read from the message files of an unpatched client (build 02030010 for the common lists, build 01010004 for the NPC and [quest](../../glossary.md#quest) names). *Name (EN)* is the text the documented client, build 02030004, carries in the same message file under the same key: a translation patch wrote it there (the community's riftcrystal DDON-Translation data, which has no licence file), so it is that client's text as it stands, not the game's. How the names resolve: [Names](../index.md).
+    *Name (JP)* is the game's own Japanese text, read from the message files of an unpatched client (build 02030010 for the stage, area, spot, land, job and item names, build 01010004, [season](../../glossary.md#season) 1, for the enemy, NPC and [quest](../../glossary.md#quest) names; a name that a table row points at comes through that build's own copy of the table, so it is the same id's). *Name (EN)* is the text the documented client, build 02030004, carries in the same message file under the same key: a translation patch wrote it there (the community's riftcrystal DDON-Translation data, which has no licence file), so it is that client's text as it stands, not the game's. How the names resolve: [Names](../index.md).
 
-Every item of the catalogue (`base/etc/itemlist.ipa`, rItemList) with its name: the record's `mNameId` is the index of its name in `ui/gui_cmn/ui/00_message/common/item_name.gmd` (key `ITEM_NAME_<mNameId>`, not the item id). The category is the record's `mCategory` ([item ids](../../items/ids.md)). 13,459 ids; 13,459 with a name, 13,459 with the Japanese. One page per category, a category of more than 2,500 items split by id range; the category is the game's name (DWARF's `rItemList::ITEM_CATEGORY` where the ELF has the value, else ddon-extractor's).
+Every item of the catalogue (`base/etc/itemlist.ipa`, rItemList) with its name: the record's `mNameId` is the index of its name in `ui/gui_cmn/ui/00_message/common/item_name.gmd` (key `ITEM_NAME_<mNameId>`, not the item id). The category is the record's `mCategory` ([item ids](../../items/ids.md)). 13,459 ids; 13,459 with a name, 13,449 with the Japanese. One page per category, a category of more than 2,500 items split by id range; the category is the game's name (DWARF's `rItemList::ITEM_CATEGORY` where the ELF has the value, else ddon-extractor's).
 
 | `mCategory` | Category | Page | Items | Lowest id | Highest id | With the Japanese |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | `CATEGORY_USE_ITEM` | [Use items](use-item.md) | 330 | 34 | 17,107 | 330 |
 | 2 | `CATEGORY_MATERIAL_ITEM` | [Material items](material-item.md) | 1,224 | 1,053 | 16,834 | 1,224 |
-| 3 | `CATEGORY_ARMS` | [Arms, ids 62 to 3,141](arms-62-3141.md) | 2,337 | 62 | 3,141 | 2,337 |
-| 3 | `CATEGORY_ARMS` | [Arms, ids 3,142 to 5,620](arms-3142-5620.md) | 2,337 | 3,142 | 5,620 | 2,337 |
+| 3 | `CATEGORY_ARMS` | [Arms, ids 62 to 3,141](arms-62-3141.md) | 2,337 | 62 | 3,141 | 2,331 |
+| 3 | `CATEGORY_ARMS` | [Arms, ids 3,142 to 5,620](arms-3142-5620.md) | 2,337 | 3,142 | 5,620 | 2,333 |
 | 3 | `CATEGORY_ARMS` | [Arms, ids 5,621 to 10,773](arms-5621-10773.md) | 2,337 | 5,621 | 10,773 | 2,337 |
 | 3 | `CATEGORY_ARMS` | [Arms, ids 10,774 to 14,030](arms-10774-14030.md) | 2,337 | 10,774 | 14,030 | 2,337 |
 | 3 | `CATEGORY_ARMS` | [Arms, ids 14,031 to 17,154](arms-14031-17154.md) | 2,335 | 14,031 | 17,154 | 2,335 |

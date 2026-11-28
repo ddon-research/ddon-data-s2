@@ -20,24 +20,7 @@ A resource is found by id: `makeID` combines the type and the path, and `findTab
 `create` takes a mode, a set of `sResource::MODE` flags: `MODE_BLOCKING` or `MODE_ASYNC`, `MODE_USECACHE`, `MODE_BACKGROUND`, `MODE_CREATE`, `MODE_NOLOAD`, `MODE_STREAM`, `MODE_PRELOAD` and four quality flags. The question the diagram answers: what happens between a request and a usable resource? Arrows are calls in order; the steps through stubs are *inferred* from the names.
 
 ```mermaid
-sequenceDiagram
-    participant C as Caller
-    participant S as sResource
-    participant L as Loader thread
-    participant R as cResource subclass
-    C->>S: create(dti, path, mode)
-    S->>S: makeID, findTable
-    alt registered
-        S-->>C: existing resource, addRef
-    else new
-        S->>R: precreate: DTI newInstance, set path
-        S->>S: registTable
-        S->>L: queue on mpLoadList (async) or load now (blocking)
-        L->>S: getFullPath: root, path and getExt
-        L->>R: load(MtStream&)
-        L->>R: loadEnd()
-        S-->>C: resource (check isUsage, isFailed)
-    end
+--8<-- "diagrams/resources-create-and-load.mmd"
 ```
 
 What the reconstructed bodies show:

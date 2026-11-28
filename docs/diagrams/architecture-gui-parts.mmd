@@ -1,0 +1,14 @@
+flowchart LR
+    sgui@{ shape: rect, label: "sGUI<br>fonts, icons, tag buffers" }
+    ugui@{ shape: rect, label: "uGUI (a unit)" }
+    rgui@{ shape: doc, label: "rGUI resource" }
+    inst@{ shape: procs, label: "cGUIInstance tree<br>root, null, animation, scissor" }
+    obj@{ shape: procs, label: "cGUIObject lists<br>2D, polygon, texture, message, text" }
+    font@{ shape: doc, label: "rGUIFont, rGUIMessage" }
+    class sgui,ugui,inst,obj framework
+    class rgui,font data
+    ugui --> rgui
+    ugui --> inst
+    ugui --> obj
+    sgui --> font
+    obj --> font

@@ -30,25 +30,10 @@ A unit draws by recording, not by calling the device: `cUnit::draw(cDraw*)` is i
 The question the diagram answers: how does a frame's drawing cross from the main thread to the render thread? Arrows are calls or signals, in the frame's order.
 
 ```mermaid
-sequenceDiagram
-    box rgba(37, 99, 235, 0.14) Main thread
-        participant M as sDDOMain
-        participant U as Units (sUnit draw pass)
-        participant D as cDraw
-    end
-    box rgba(217, 119, 6, 0.16) Render thread
-        participant R as sRender
-        participant N as nDraw device
-    end
-    M->>U: draw step on every move line
-    U->>D: record TAGs and commands
-    M->>R: 530 MOVE_RENDER: signal mRenderEvent
-    R->>D: sort tags by priority and pass
-    R->>N: set state, draw
-    M->>R: 540 END_RENDER: wait on mSyncEvent
+--8<-- "diagrams/architecture-render-thread.mmd"
 ```
 
-Legend: each shaded box is a thread, and the participants in it run on that thread.
+Legend: each named box is a thread, and the participants in it run on that thread.
 
 ## What is drawn
 

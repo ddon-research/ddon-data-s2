@@ -26,22 +26,7 @@ A `uGUI` derives from `uCoord`, so a screen lives on a move line and is stepped 
 The question the diagram answers: how do the GUI's parts refer to each other? An arrow points from a holder to what it holds or reads.
 
 ```mermaid
-flowchart LR
-    sgui@{ shape: rect, label: "sGUI<br>fonts, icons, tag buffers" }
-    ugui@{ shape: rect, label: "uGUI (a unit)" }
-    rgui@{ shape: doc, label: "rGUI resource" }
-    inst@{ shape: procs, label: "cGUIInstance tree<br>root, null, animation, scissor" }
-    obj@{ shape: procs, label: "cGUIObject lists<br>2D, polygon, texture, message, text" }
-    font@{ shape: doc, label: "rGUIFont, rGUIMessage" }
-    class sgui,ugui,inst,obj fw
-    class rgui,font res
-    classDef fw fill:#dbeafe,stroke:#1d4ed8,color:#0c1a3d
-    classDef res fill:#fef3c7,stroke:#b45309,color:#451a03
-    ugui --> rgui
-    ugui --> inst
-    ugui --> obj
-    sgui --> font
-    obj --> font
+--8<-- "diagrams/architecture-gui-parts.mmd"
 ```
 
 Legend: blue, objects in memory (XFramework classes); amber, resources loaded from files.

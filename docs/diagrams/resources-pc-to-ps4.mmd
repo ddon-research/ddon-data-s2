@@ -1,0 +1,12 @@
+flowchart LR
+    pc@{ shape: docs, label: "PC file<br>32-bit layout" }
+    stage@{ shape: rect, label: "Host staging<br>xfs::to_ps4 or pc32" }
+    ps4@{ shape: docs, label: "PS4 layout" }
+    load@{ shape: rect, label: "PS4 load<br>reconstructed" }
+    obj@{ shape: stadium, label: "Live resource" }
+    same@{ shape: docs, label: "PC file<br>same layout" }
+    class pc,same,ps4 data
+    class stage host
+    class load,obj framework
+    pc --> stage --> ps4 --> load --> obj
+    same --> load

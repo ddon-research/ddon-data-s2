@@ -28,20 +28,10 @@ The resource files the reconstruction reads come from the PC client, build 02030
 The client is one process on the console. It talks to two game servers through its own protocol, to Capcom web services over HTTP and WebSocket, to a patch server, and to the platform's network services. The diagram answers: which partners does the client exchange data with? A line joins the client to a partner it has a connection class for.
 
 ```mermaid
-architecture-beta
-    group console(server)[PS4 console]
-    service client(server)[DDOORBIS client] in console
-    service files(disk)[Resource files] in console
-    service login(internet)[Login server]
-    service game(internet)[Game server]
-    service web(internet)[Caplink web services]
-    service patch(internet)[Patch server]
-    client:L -- R:files
-    client:T -- B:login
-    client:R -- L:game
-    client:B -- T:web
-    web:R -- L:patch
+--8<-- "diagrams/architecture-context.mmd"
 ```
+
+Legend: green, the client's own code; amber, the files it reads; grey, partners outside the client. The box around the client and its files is the console.
 
 | Partner | What crosses | Client classes |
 | --- | --- | --- |
@@ -70,32 +60,10 @@ What the code shows, each point with the page that covers it:
 The question: which layers is the client built from, and which way do they depend? An arrow points from a layer to one it builds on; the evidence is inheritance across trees (a `DD_ONLINE` class deriving from an `XFramework` class, an `XFramework` class from an `MT` one). Units per tree are DWARF compile units.
 
 ```mermaid
-flowchart TB
-    game@{ shape: procs, label: "Game layer: DD_ONLINE/prog<br>1,601 units: areas, game systems, units, menus, packets" }
-    xf@{ shape: procs, label: "XFramework: capdev200/XFramework<br>512 units: systems, units, resources, draw, physics, network" }
-    mt@{ shape: procs, label: "MT: capdev200/MT<br>99 units: objects, types, memory, threads, math, streams" }
-    mw@{ shape: lin-rect, label: "Middleware<br>zlib 1.2.8, Camellia, browser SDK" }
-    sdk@{ shape: lin-rect, label: "Orbis SDK 2.50<br>kernel, graphics, audio, network" }
-    class game game
-    class xf fw
-    class mt mt
-    class mw,sdk ext
-    classDef mt fill:#ede9fe,stroke:#6d28d9,color:#1e1b4b
-    classDef fw fill:#dbeafe,stroke:#1d4ed8,color:#0c1a3d
-    classDef game fill:#dcfce7,stroke:#15803d,color:#052e16
-    classDef ext fill:#f1f5f9,stroke:#64748b,color:#0f172a,stroke-dasharray:5 3
-    game --> xf
-    game --> mt
-    xf --> mt
-    xf --> mw
-    game --> mw
-    mt --> sdk
-    xf --> sdk
+--8<-- "diagrams/architecture-layers.mmd"
 ```
 
-Legend: green, the game; blue, XFramework; violet, MT; grey with a dashed border, code from outside Capcom's trees.
-
-*This is a draw.io candidate: the full map of subsystems across the three layers needs hand-placed groups.*
+Legend: green, the game; blue, XFramework; violet, MT; grey with a lined box, code from outside Capcom's trees. The full map of subsystems across the three layers is on [Frameworks and their boundary](frameworks.md#who-owns-what).
 
 | Block | Responsibility | Page |
 | --- | --- | --- |

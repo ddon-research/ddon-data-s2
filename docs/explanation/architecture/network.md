@@ -20,21 +20,7 @@ How the client talks to its servers: the two server connections, their packet fr
 `cNetLoginServer` and `cNetGameServer` each own one connection (`mpConnection`): a `cSeedLoginSvConnection` or a `cSeedGameSvConnection`, both `cSeedServerConnection : MtObject` (`DD_ONLINE/prog/cSeedServerConnection.h`). A connection is a state machine with one virtual step per state. The question the diagram answers: which states does a connection pass through? An arrow is a transition the state names imply *(inferred: the move functions are stubs)*.
 
 ```mermaid
-stateDiagram-v2
-    [*] --> CONN_NONE
-    CONN_NONE --> CONN_RESOLVING: connect(address, port)
-    CONN_RESOLVING --> CONN_CONNECTING: onResolved
-    CONN_CONNECTING --> CONN_HANDSHAKING: onConnected
-    CONN_HANDSHAKING --> CONN_CONNECTED: onHandshakeDone
-    CONN_CONNECTED --> CONN_DISCONNECTING: disconnect
-    CONN_DISCONNECTING --> CONN_DISCONNECTED
-    CONN_RESOLVING --> CONN_ERROR
-    CONN_CONNECTING --> CONN_ERROR
-    CONN_HANDSHAKING --> CONN_ERROR
-    CONN_CONNECTED --> CONN_ERROR: onSocketError
-    CONN_DISCONNECTED --> [*]
-    classDef failure fill:#fee2e2,stroke:#b91c1c,color:#450a0a
-    class CONN_ERROR failure
+--8<-- "diagrams/architecture-connection-states.mmd"
 ```
 
 Legend: red, the failure state; the others are the normal path.
@@ -71,26 +57,7 @@ A connection's received packets go to `callOnPacketFunc(u32 index, CPacket*)`, a
 The login session's packet names give its order. The question: how does a client get from start to the game server? Each arrow is a packet from the list; the order is *inferred* from the names, since the flows' bodies are stubs.
 
 ```mermaid
-sequenceDiagram
-    box rgba(37, 99, 235, 0.14) The client
-        participant C as Client
-    end
-    box rgba(100, 116, 139, 0.16) Servers, outside the client
-        participant L as Login server
-        participant G as Game server
-    end
-    C->>L: C2L_CLIENT_CHALLENGE_REQ
-    L-->>C: L2C_CLIENT_CHALLENGE_RES
-    C->>L: C2L_LOGIN_REQ
-    L-->>C: L2C_LOGIN_RES
-    C->>L: C2L_GET_CHARACTER_LIST_REQ
-    L-->>C: L2C_GET_CHARACTER_LIST_RES
-    C->>L: C2L_DECIDE_CHARACTER_ID_REQ
-    L-->>C: L2C_DECIDE_CHARACTER_ID_RES
-    C->>L: C2L_GET_GAME_SESSION_KEY_REQ
-    L-->>C: L2C_GET_GAME_SESSION_KEY_RES
-    C->>G: C2S_LOGIN_REQ
-    G-->>C: S2C_LOGIN_RES
+--8<-- "diagrams/architecture-login-sequence.mmd"
 ```
 
 The list also has `L2C_LOGIN_WAIT_NUM_NTC` (a queue position, by its name) and `L2C_NEXT_CONNECT_SERVER_NTC`, which the server sends unasked.

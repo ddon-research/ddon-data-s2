@@ -8,12 +8,13 @@ import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 import { dependencies, extractFences, markdownPaths, relativeName, repositoryDirectory } from "./markdown.mjs";
 
-// The architecture pages still hold their diagrams inline until B1186 moves them to .mmd files;
-// their fences are rendered as they are. Every other page embeds .mmd files only.
-const inlineAllowed = (name) => name.startsWith("docs/explanation/");
+// Every page embeds .mmd files only: no diagram text inside a page.
 const snippetLine = /^--8<-- "diagrams\/([A-Za-z0-9._-]+\.mmd)"$/;
 // DIAGRAM-AUDIT-0's categories, coloured by javascripts/mermaid-palette.js through var(--ddon-*).
 const categories = new Set(["foundation", "framework", "application", "external", "data", "host", "refused"]);
+// The diagram types Zensical themes for light and dark (its diagrams page); experimental types
+// such as architecture-beta and the C4 diagrams are refused.
+const diagramTypes = new Set(["flowchart", "graph", "sequenceDiagram", "stateDiagram-v2", "classDiagram"]);
 
 const diagramsDirectory = join(repositoryDirectory, "docs", "diagrams");
 const diagramFiles = existsSync(diagramsDirectory)
@@ -32,8 +33,6 @@ for (const path of markdownPaths()) {
     if (snippet) {
       referenced.add(snippet[1]);
       if (!diagramFiles.includes(snippet[1])) problems.push(`${name}:${fence.line}: docs/diagrams/${snippet[1]} does not exist`);
-    } else if (inlineAllowed(name)) {
-      inputs.push({ label: `${name}:${fence.line}`, content: fence.content });
     } else {
       problems.push(`${name}:${fence.line}: a mermaid fence holds one line, --8<-- "diagrams/<name>.mmd"; put the diagram in docs/diagrams/`);
     }
@@ -44,7 +43,12 @@ for (const file of diagramFiles) {
   const label = `docs/diagrams/${file}`;
   const content = readFileSync(join(diagramsDirectory, file), "utf8");
   if (!referenced.has(file)) problems.push(`${label}: no page embeds it`);
+  const kind = content.trim().split(/\s+/)[0];
+  if (!diagramTypes.has(kind)) problems.push(`${label}:1: ${kind} is not one of ${[...diagramTypes].join(", ")}`);
   content.split(/\r?\n/).forEach((line, index) => {
+    if (/^\s*box\s+(rgba?\(|hsla?\(|#[0-9A-Fa-f]{3})/.test(line)) {
+      problems.push(`${label}:${index + 1}: no colours in a diagram; a sequence box takes only its label`);
+    }
     if (/^\s*(classDef|style)\b.*\b(fill|stroke|color)\s*:/.test(line)) {
       problems.push(`${label}:${index + 1}: no colours in a diagram; assign a palette class (:::foundation and the others)`);
     }

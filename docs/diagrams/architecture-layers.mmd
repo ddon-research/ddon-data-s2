@@ -1,0 +1,17 @@
+flowchart TB
+    game@{ shape: procs, label: "Game layer: DD_ONLINE/prog<br>1,601 units: areas, game systems, units, menus, packets" }
+    xf@{ shape: procs, label: "XFramework: capdev200/XFramework<br>512 units: systems, units, resources, draw, physics, network" }
+    mt@{ shape: procs, label: "MT: capdev200/MT<br>99 units: objects, types, memory, threads, math, streams" }
+    mw@{ shape: lin-rect, label: "Middleware<br>zlib 1.2.8, Camellia, browser SDK" }
+    sdk@{ shape: lin-rect, label: "Orbis SDK 2.50<br>kernel, graphics, audio, network" }
+    class game application
+    class xf framework
+    class mt foundation
+    class mw,sdk external
+    game --> xf
+    game --> mt
+    xf --> mt
+    xf --> mw
+    game --> mw
+    mt --> sdk
+    xf --> sdk

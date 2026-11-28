@@ -16,16 +16,7 @@ The game's application is `sDDOMain : sMain` (`DD_ONLINE/prog/sDDOMain.h`). It a
 `sDDOMain::MOVE_PROFILE` names 68 profiling phases, numbered in steps of ten. `beginProfile(MOVE_PROFILE)` and `endProfile()` bracket each, so the enumeration reads as the frame's step list. The question the diagram answers: in what order does a frame step the systems? Each box is a group of consecutive phases, in enumeration order; an arrow is "then" *(inferred, see the admonition)*.
 
 ```mermaid
-flowchart TB
-    a@{ shape: rounded, label: "000-020: sMain, setup, networks, begin" }
-    b@{ shape: rect, label: "030-070: input devices, area, game, dialog, menu" }
-    c@{ shape: rect, label: "080-230: shader, AI, chat, quests, talk, work rate,<br>object collision and conditions, craft, zones, joint order, light" }
-    d@{ shape: rect, label: "240-340: units move, pawn AI, collision, lock-on, GUI;<br>sync lock-on and units; units and AI move-after" }
-    e@{ shape: rect, label: "350-450: effects, GPU particles, camera, physics,<br>area hits, zone, browser, sound, weather, items, grass" }
-    f@{ shape: rect, label: "460-530: scene, shadow, tool, primitives, coprocessor,<br>sync collision, context manager, render" }
-    g@{ shape: rect, label: "540-600: end render, GUI, GPU particles, fonts, primitives, physics, coprocessor" }
-    h@{ shape: rounded, label: "610-660: archive manager, environment map, capture,<br>exception check, unit pointers, memory check" }
-    a --> b --> c --> d --> e --> f --> g --> h
+--8<-- "diagrams/architecture-frame-order.mmd"
 ```
 
 What the order shows:

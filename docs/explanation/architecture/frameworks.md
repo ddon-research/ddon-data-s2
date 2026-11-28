@@ -42,34 +42,7 @@ The counts of `uGUI*` and `cMenu*` classes are of classes with a base in the rec
 The game seldom replaces a framework system. It subclasses it and adds the game's part, under the same name with `Ext`. The question the diagram answers: how do the game's systems relate to the framework's? An arrow points from a subclass to its base; every edge is a DWARF inheritance.
 
 ```mermaid
-classDiagram
-    direction BT
-    class MtObject:::mt
-    class cSystem:::fw
-    class sMain:::fw
-    class sDDOMain:::game
-    class sGUI:::fw
-    class sGUIExt:::game
-    class sNetwork:::fw
-    class sNetworkExt:::game
-    class sResource:::fw
-    class sResourceExt:::game
-    class sUnitManager:::game
-    class sPlayerManager:::game
-    classDef mt fill:#ede9fe,stroke:#6d28d9,color:#1e1b4b
-    classDef fw fill:#dbeafe,stroke:#1d4ed8,color:#0c1a3d
-    classDef game fill:#dcfce7,stroke:#15803d,color:#052e16
-    cSystem --|> MtObject
-    sMain --|> cSystem
-    sDDOMain --|> sMain
-    sGUI --|> cSystem
-    sGUIExt --|> sGUI
-    sNetwork --|> cSystem
-    sNetworkExt --|> sNetwork
-    sResource --|> cSystem
-    sResourceExt --|> sResource
-    sUnitManager --|> cSystem
-    sPlayerManager --|> sUnitManager
+--8<-- "diagrams/architecture-system-extensions.mmd"
 ```
 
 Legend: violet, MT (`capdev200/MT`); blue, XFramework (`capdev200/XFramework`); green, the game (`DD_ONLINE/prog`).

@@ -29,33 +29,7 @@ A unit sits in a doubly linked list (`mpNextUnit`, `mpPrevUnit`) on one move lin
 The question: how do the game's world objects derive from the framework's unit? An arrow points from a class to its base; every edge is DWARF inheritance, and the framework's classes are the four at the top.
 
 ```mermaid
-classDiagram
-    direction BT
-    class cUnit:::fw
-    class uCoord:::fw
-    class uBaseModel:::fw
-    class uModel:::fw
-    class uDDOModel:::game
-    class uCharacter:::game
-    class uHuman:::game
-    class uPlayer:::game
-    class uNpc:::game
-    class uEnemy:::game
-    class uShlBase:::game
-    class uOmModel:::game
-    classDef fw fill:#dbeafe,stroke:#1d4ed8,color:#0c1a3d
-    classDef game fill:#dcfce7,stroke:#15803d,color:#052e16
-    uCoord --|> cUnit
-    uBaseModel --|> uCoord
-    uModel --|> uBaseModel
-    uDDOModel --|> uModel
-    uCharacter --|> uDDOModel
-    uHuman --|> uCharacter
-    uPlayer --|> uHuman
-    uNpc --|> uHuman
-    uEnemy --|> uCharacter
-    uShlBase --|> uDDOModel
-    uOmModel --|> uDDOModel
+--8<-- "diagrams/architecture-unit-hierarchy.mmd"
 ```
 
 Legend: blue, XFramework (`capdev200/XFramework`); green, the game (`DD_ONLINE/prog`).

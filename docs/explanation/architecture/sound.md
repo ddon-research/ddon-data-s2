@@ -24,23 +24,10 @@ How the client plays sound: one sound system on the platform's audio library, ba
 The question the diagram answers: which resources does a sound pass through before it plays? An arrow points from a resource or object to what it feeds *(inferred from the class names and members; playback's bodies are not examined here)*.
 
 ```mermaid
-flowchart LR
-    req@{ shape: doc, label: "rSoundRequest<br>or a game SE table" }
-    bank@{ shape: doc, label: "rSoundBank<br>programs" }
-    src@{ shape: doc, label: "rSoundSource<br>or AT9 stream" }
-    voice@{ shape: rect, label: "sSound voice<br>volume, pan, 8 channels" }
-    fx@{ shape: procs, label: "effects<br>EQ, compressor, reverb" }
-    out@{ shape: stadium, label: "NGS2 output" }
-    class req,bank,src res
-    class voice,fx fw
-    class out ext
-    classDef res fill:#fef3c7,stroke:#b45309,color:#451a03
-    classDef fw fill:#dbeafe,stroke:#1d4ed8,color:#0c1a3d
-    classDef ext fill:#f1f5f9,stroke:#64748b,color:#0f172a,stroke-dasharray:5 3
-    req --> bank --> src --> voice --> fx --> out
+--8<-- "diagrams/architecture-sound-path.mmd"
 ```
 
-Legend: amber, resources loaded from files; blue, the sound system's objects in memory; grey with a dashed border, the platform's audio library.
+Legend: amber, resources loaded from files; blue, the sound system's objects in memory; grey, the platform's audio library.
 
 A voice's state in `sSound` is per channel and per listener: eight effect sends (`mEffectSendLevel[8]`), LFE and centre volumes, surround volumes and panner gains over eight channels, distances and speaker positions for four listeners, a Doppler scaler, filter frequency, gain and Q, and extra volume, pitch and pan. The frame steps sound at `MOVE_PROFILE_420_MOVE_SOUND`, after the camera and physics ([Main loop and threads](main-loop.md#the-order-of-a-frame)).
 

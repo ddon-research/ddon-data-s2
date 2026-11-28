@@ -1,0 +1,16 @@
+flowchart LR
+    subgraph console [PS4 console]
+        client[DDOORBIS client]:::application
+        files[(Resource files)]:::data
+    end
+    login[Login server]:::external
+    game[Game server]:::external
+    web[Caplink web services]:::external
+    patch[Patch server]:::external
+    psn[Platform services]:::external
+    client --- files
+    client --- login
+    client --- game
+    client --- web
+    client --- patch
+    client --- psn

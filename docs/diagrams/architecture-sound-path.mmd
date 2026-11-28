@@ -1,0 +1,11 @@
+flowchart TB
+    req@{ shape: doc, label: "rSoundRequest<br>or a game SE table" }
+    bank@{ shape: doc, label: "rSoundBank<br>programs" }
+    src@{ shape: doc, label: "rSoundSource<br>or AT9 stream" }
+    voice@{ shape: rect, label: "sSound voice<br>volume, pan, 8 channels" }
+    fx@{ shape: procs, label: "effects<br>EQ, compressor, reverb" }
+    out@{ shape: stadium, label: "NGS2 output" }
+    class req,bank,src data
+    class voice,fx framework
+    class out external
+    req --> bank --> src --> voice --> fx --> out

@@ -32,21 +32,7 @@ Among the translated classes are the media types (`rTexture`, `rModel`, `rMateri
 The PS4 code is the evidence: its `load` methods are what the reconstruction reproduces, and they only read PS4 layouts. A class whose PC files differ is still a PS4 class with a PS4 layout known from DWARF. So the host converts each PC file to the PS4 layout when it stages the data, and then runs the unchanged PS4 load over it. A layout difference is therefore never a reason to leave a class out of the reconstruction; only a file the PS4 build itself cannot read is (the census counts 4 `rShlParamList` files that name a class missing from the ELF, refused by the game's own load).
 
 ```mermaid
-flowchart LR
-    pc@{ shape: docs, label: "PC file<br>32-bit layout" }
-    stage@{ shape: rect, label: "Host staging<br>xfs::to_ps4 or pc32" }
-    ps4@{ shape: docs, label: "PS4 layout" }
-    load@{ shape: rect, label: "PS4 load<br>reconstructed" }
-    obj@{ shape: stadium, label: "Live resource" }
-    same@{ shape: docs, label: "PC file<br>same layout" }
-    class pc,same,ps4 res
-    class stage host
-    class load,obj fw
-    classDef res fill:#fef3c7,stroke:#b45309,color:#451a03
-    classDef host fill:#fce7f3,stroke:#be185d,color:#500724
-    classDef fw fill:#dbeafe,stroke:#1d4ed8,color:#0c1a3d
-    pc --> stage --> ps4 --> load --> obj
-    same --> load
+--8<-- "diagrams/resources-pc-to-ps4.mmd"
 ```
 
 Legend: amber, file bytes; pink, the reconstruction's host, which is not the game's code; blue, the game's code as reconstructed and the object it builds.

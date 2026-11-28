@@ -1,0 +1,59 @@
+---
+status: reconstructed
+---
+
+# rNpcIsNoSetPS3
+
+A list of NPC placements, each a stage, a set group, a unit and a quest, that the class name says are not set on the PS3 client *(the purpose is inferred from the class and member names)*.
+
+## At a glance
+
+| | |
+| --- | --- |
+| Extension | `.nsp` |
+| Version | `u32` at 0x0 = 1 (`getDataVersion()`, `cNpcIsNoSetPS3::DATA_VERSION`) |
+| DTI id | `0x1855d631` |
+| Base chain | `rNpcIsNoSetPS3 : rTbl2<cNpcIsNoSetPS3> : rTbl2Base : cResource : MtObject` |
+| Category | [Game data tables](index.md) |
+| Header | `recompilation/src/DD_ONLINE/prog/rNpcIsNoSetPS3.h` |
+
+## Status
+
+| | |
+| --- | --- |
+| In scope | yes: no whole-root line in the format census |
+| Files | 1 loose file; 1 archive entry, with a loose twin |
+| Load and save code | load: out-of-line; save: absent |
+| Load | 1 of 1 files (all-roots run t649) |
+| Save | own 0; derived 1 of 1 round trips |
+| Status | whole |
+
+## Inner workings
+
+The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cNpcIsNoSetPS3>::load` (0x1a9ef90), the default `loadCore` (0x1a9f0a0), then `rNpcIsNoSetPS3::loadData` (0x6ab7b0) per record, 9 bytes on disk with no padding (`NPCIsNoSetPS3.nsp`: 4 records, 44 bytes):
+
+| Field | Type | Offset in `cNpcIsNoSetPS3` |
+| --- | --- | --- |
+| `mStageNo` | `u16` | 0x8 |
+| `mGroupNo` | `u16` | 0xa |
+| `mUnitNo` | `u8` | 0xc |
+| `mQuestId` | `u32` | 0x10 |
+
+The record has the same fields as [rNpcIsUseJobParamEx](rNpcIsUseJobParamEx.md)'s. No `save` of its own; the reconstruction's derived save inverts `loadData`.
+
+## References
+
+| Direction | Class | Kind |
+| --- | --- | --- |
+| loaded or held by | [rArchive](../archive-and-container/index.md) | contains: 1 entry in ARCC tables |
+
+## Algorithms
+
+The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+
+## Sample files
+
+| File | Bytes | Folder |
+| --- | --- | --- |
+| `nativePC/rom/npc/npc_common/etc/npc/NPCIsNoSetPS3.nsp` | 44 | `npc/npc_common/etc/npc` |
+| `npc/npc_common.arc:etc\npc\NPCIsNoSetPS3` | 32 packed, 44 unpacked | `npc` |

@@ -57,5 +57,5 @@ classDiagram
     cLayoutSetEnemy ..> cSetInfoEnemy : the record at the position
     EmSetInfo ..> cLayoutPreset : mTblIndex
     cLayoutSetEnemy --> uControlEnemy : createControl
-    uControlEnemy ..> sEnemyManager : sSetManager::createUnit
+    uControlEnemy ..> sEnemyManager : unit made through sSetManager
     uControlEnemy --> uEnemy : setOwner

@@ -13,10 +13,26 @@ strict = true
 exclude_docs = """
 _template.md
 """
-extra_css = ["stylesheets/ddon-palette.css"]
+# GLightbox's stylesheet beside the palette: the theme loads it only when it loads GLightbox itself.
+extra_css = [
+  "stylesheets/ddon-palette.css",
+  "https://unpkg.com/glightbox@3.3.1/dist/css/glightbox.min.css",
+  "stylesheets/zoom.css",
+]
 # The Mermaid the site renders with: the version tools/docs's mmdc lock holds (validate-mermaid.mjs
 # fails when they differ). Zensical's bundle skips its own CDN fetch when this one is loaded.
-extra_javascript = ["https://unpkg.com/mermaid@12.4.0/dist/mermaid.min.js", "javascripts/mermaid-palette.js"]
+# Then zoom on click (javascripts/zoom.js): GLightbox, which the theme otherwise loads unpinned as
+# glightbox@3 and past the privacy plugin, and @panzoom/panzoom, both MIT; and sortable tables
+# (tablesort, MIT, with the recipe of Zensical's data-tables page).
+extra_javascript = [
+  "https://unpkg.com/mermaid@12.4.0/dist/mermaid.min.js",
+  "javascripts/mermaid-palette.js",
+  "https://unpkg.com/glightbox@3.3.1/dist/js/glightbox.min.js",
+  "https://unpkg.com/@panzoom/panzoom@4.6.2/dist/panzoom.min.js",
+  "javascripts/zoom.js",
+  "https://unpkg.com/tablesort@5.7.1/dist/tablesort.min.js",
+  "javascripts/tablesort.js",
+]
 nav = [
   { "Home" = "index.md" },
   { "About these docs" = "about.md" },
@@ -163,6 +179,10 @@ cache_dir = "tools/docs/.cache/privacy"
 # The description meta tag of each page, from its first paragraph.
 [project.plugins.meta-descriptions]
 
+# Each image opens in a lightbox on click (javascripts/zoom.js gives it pan and zoom, and opens the
+# Mermaid diagrams the same way).
+[project.plugins.glightbox]
+
 # "Last updated" from Git. The Pages workflow checks out the full history; a page that is not
 # committed yet (a local check) falls back to the build date with a note instead of a warning.
 [project.plugins.git-revision-date-localized]
@@ -203,7 +223,7 @@ language = "en"
 features = [
   "navigation.sections", "navigation.indexes", "navigation.path", "navigation.footer",
   "navigation.top", "toc.follow", "search.highlight", "content.code.copy",
-  "content.tooltips", "content.footnote.tooltips",
+  "content.code.select", "content.tooltips", "content.footnote.tooltips",
 ]
 
 [[project.theme.palette]]

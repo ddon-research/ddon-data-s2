@@ -1,0 +1,31 @@
+/* Zoom on click (javascripts/zoom.js): a picture or a diagram opens large, on the page's own
+   background, light or dark, over the lightbox's dark overlay. */
+.md-typeset a.glightbox img,
+.md-typeset div.mermaid[role="button"] {
+  cursor: zoom-in;
+}
+
+.glightbox-container .gslide-image img,
+.glightbox-container .gslide-inline {
+  background: var(--md-default-bg-color);
+}
+
+/* An SVG has no size beyond its drawing's, so it fills the screen instead. */
+.glightbox-container .gslide-image img[src$=".svg"] {
+  width: 95vw;
+  height: 90vh;
+  max-width: 95vw;
+  max-height: 90vh;
+  object-fit: contain;
+}
+
+.glightbox-container .gslide-inline .ginlined-content {
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+}
+
+.ddon-zoom-diagram {
+  width: 100%;
+  height: 100%;
+}

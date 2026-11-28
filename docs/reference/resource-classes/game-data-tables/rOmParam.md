@@ -1,0 +1,98 @@
+---
+status: reconstructed
+---
+
+# rOmParam
+
+The catalogue of stage objects ("Om"): each record gives an object id and its unit class, the resources it is built from (model, collision, motion list, sounds, effects, swing model, soft and rigid bodies, their broken variants, zones, joint info) and its physics, night colour, navigation box and attack settings *(the purpose is inferred from the member names and the resources it names)*.
+
+## At a glance
+
+| | |
+| --- | --- |
+| Extension | `.omp` |
+| Version | `u16` at 0x4 = 56 (`cOmParam::DATA_VERSION`), after the `rTable` magic `TBL\0` |
+| DTI id | `0x51980bff` |
+| Base chain | `rOmParam : rTable : cResource : MtObject` |
+| Category | [Game data tables](index.md) |
+| Header | `recompilation/src/DD_ONLINE/prog/rOmParam.h` |
+
+## Status
+
+| | |
+| --- | --- |
+| In scope | yes: no whole-root line in the format census |
+| Files | 2 loose files; 2 archive entries, each with a loose twin |
+| Load and save code | load: out-of-line; save: out-of-line |
+| Load | 2 of 2 files (all-roots run t649; golden t661 the same) |
+| Save | own 2 of 2 round trips; derived 0 |
+| Status | whole |
+
+## Inner workings
+
+An `rTable`, not an `rTbl2`: `rOmParam::load` (0x1aaa8b0) wraps the stream in a 4,096-byte `MtDataReader` and calls `loadData(MtDataReader&)` (0x1aaaa40; approximate, since the body oracle answers unavailable for its loop, while its load is exact on 2 of 2 files):
+
+| Offset | Type | Field |
+| --- | --- | --- |
+| 0x0 | `u32` | magic, compared with `rTable::mMagic` (`TBL\0`) |
+| 0x4 | `u16` | version, compared with `cOmParam::DATA_VERSION` (56) |
+| 0x6 | `u16` | unused (`dmy`) |
+| 0x8 | `u32` | record count |
+| 0xc | records | each `new (16u) cOmParam`, filled by `loadData(in, pObj)` and added to `rTable::mArray` |
+
+`rOmParam::loadData(MtDataReader&, cOmParam*)` (0x6c6660) reads a record with `nDDOIO::readData` at each field's DWARF width, 351 bytes on disk (`pmparam.omp`: 1,943 records, 682,005 bytes). A `cResPath<…>` field is one `u64` (`cResPathBase::mId`), where the files carry the target class's DTI id. The order is not the member order:
+
+| Order | Fields | On disk |
+| --- | --- | --- |
+| 1 | `mOmID` | `s32` |
+| 2 | `mrModel`, `mrObjCollision`, `mrMotionList`, `mrSoundMotionSe` | `cResPath`, 8 bytes each |
+| 3 | `mUnitDTIID`, `mUseComponent`, `mOmSetType` | `u32` each |
+| 4 | `mrEffectProvider`, `mrSoundRequest` | `cResPath` |
+| 5 | `mReqSeFlag` | `u32` |
+| 6 | `mFxIndex[i]`, `mSeIndex[i]`, interleaved for i = 0 to 3 | `s32` each |
+| 7 | `mrSwingModel`, `mrSoftBody`, `mrRigidBody`, `mrBrRigidBody`, `mrBrModel`, `mrBrSoftBody`, `mrCaught`, `mrZone`, `mrOmZone`, `mrJointInfo` | `cResPath` |
+| 8 | `mDetailBehavior`, `mMapIcon` | `u32` |
+| 9 | `mKillLength` | `f32` |
+| 10 | `mbUseNightColor`, `mNightColor` | `bool` (1 byte), `MtVector3` (`readV3`) |
+| 11 | `mRigidTime`, `mRigidForce`, `mRigidOfsY`, `mRigidVelocity`, `mRigidWorldOfsY`, `mRigid1Frame`, `mOffSeLength` | `f32` each |
+| 12 | `mKeyOfs` | `MtVector3` |
+| 13 | `mbNav`, `mNavOBBPos`, `mNavOBBExtent` | `bool`, two `MtVector3` |
+| 14 | `mbAtk`, `mShotGroup`, `mWepType` | `bool`, `u32`, `s32` |
+| 15 | `mThrowVelocity`, `mThrowVectorY` | `f32` |
+| 16 | `mArcTagID`, `mTargetJntNo`, `mTargetOfs` | `u32`, `s32`, `MtVector3` |
+| 17 | `mColliOffFrame`, `mBlinkType` | `u32` |
+| 18 | `mrCollision[0][0]`, `[0][1]`, `[1][0]`, `[1][1]` | `cResPath` |
+| 19 | `mVersion` | `u32` |
+
+Two members are not in the file: `mOmComment` (`MtString`, 0x20) and `mJointNum` (`s32`, 0x2c).
+
+`rOmParam::save` (0x1aaa920) wraps the stream in an `MtDataWriter` and calls the inlined `saveData(MtDataWriter&)`, which writes the magic, `cOmParam::DATA_VERSION` as a `u16`, a zero `u16` and the count, then `saveData(out, pData)` (0x6c6b10, a recorded body) per record in the load's order.
+
+## References
+
+The resource paths are DTI ids inside every sampled file (2 of 2):
+
+| Direction | Class | Kind |
+| --- | --- | --- |
+| loads or holds | [rModel](../model-and-mesh/index.md) | DTI in files: 934 hits |
+| loads or holds | [rCollision](../collision-and-physics/index.md) | DTI in files: 900 hits |
+| loads or holds | [rEffectProvider](../effect/index.md) | DTI in files: 220 hits |
+| loads or holds | [rSoundRequest](../sound/index.md) | DTI in files: 160 hits |
+| loads or holds | [rObjCollision](../collision-and-physics/index.md) | DTI in files: 150 hits |
+| loads or holds | [rSwingModel](../model-and-mesh/index.md) | DTI in files: 94 hits |
+| loads or holds | [rSoundMotionSe](../sound/index.md) | DTI in files: 58 hits |
+| loads or holds | [rMotionList](../animation-and-motion/index.md) | DTI in files: 56 hits |
+| loads or holds | [rRigidBody](../collision-and-physics/index.md) | DTI in files: 42 hits |
+| loads or holds | [rDeformWeightMap](../model-and-mesh/index.md) | DTI in files: 40 hits |
+| loads or holds | [rCaughtInfoParam](../game-data-other/index.md) | DTI in files: 14 hits |
+| loads or holds | [rJointInfo](../animation-and-motion/index.md) | DTI in files: 4 hits |
+| loads or holds | [rZone](../stage-and-map/index.md) | DTI in files: 4 hits |
+| loaded or held by | [rArchive](../archive-and-container/index.md) | contains: 2 entries in ARCC tables |
+
+## Sample files
+
+| File | Bytes | Folder |
+| --- | --- | --- |
+| `nativePC/rom/base/obj/om/pmparam.omp` | 682,005 | `base/obj/om` |
+| `nativePC/rom/game_common/obj/om/pmparam.omp` | 682,005 | `game_common/obj/om` |
+| `base.arc:obj\om\pmparam` | 47,088 packed, 682,005 unpacked | rom root |

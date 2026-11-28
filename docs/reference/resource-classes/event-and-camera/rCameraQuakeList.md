@@ -4,16 +4,16 @@ status: reconstructed
 
 # rCameraQuakeList
 
-The game's one table of camera shakes: named shakes, each with its head, main and tail times, magnitude, position, radius, spread, damping, period, roll and fade curves *(the purpose is inferred from the class name, the members and its single file `camera/cam_quake.cql`)*.
+The game's one table of camera shakes: named shakes, each with its head, main and tail times, magnitude, position, radius, spread, damping, period, roll and fade curves *(the purpose is [inferred](../../glossary.md#inferred) from the class name, the members and its single file `camera/cam_quake.cql`)*.
 
 ## At a glance
 
 | | |
 | --- | --- |
 | Extension | `.cql` |
-| Version | `DATA_VERSION` 1, the XFS minor version (`u16` at 0x6) |
+| Version | `DATA_VERSION` 1, the [XFS](../../glossary.md#xfs) minor version (`u16` at 0x6) |
 | [DTI](../../glossary.md#dti) id | `0x3a947ac1` |
-| Base chain | `rCameraQuakeList : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rCameraQuakeList : cResource : MtObject` |
 | Category | [Event and camera](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rCameraQuakeList.h` |
 

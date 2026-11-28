@@ -11,9 +11,9 @@ The one table of how much the scene's light influences visual effects: per entry
 | | |
 | --- | --- |
 | Extension | `.eli` |
-| Version | 3 (`u32` at 0x0, the rTbl2 version; `getDataVersion` returns 3) |
+| Version | 3 (`u32` at 0x0, the [rTbl2](../../glossary.md#rtbl2) version; `getDataVersion` returns 3) |
 | [DTI](../../glossary.md#dti) id | `0x1da085fe` |
-| Base chain | `rVfxLightInfluence : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rVfxLightInfluence : rTbl2Base : cResource : MtObject` |
 | Category | [Effect](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/sEffectExt.h` (declared beside `sEffectExt`) |
 
@@ -30,11 +30,11 @@ The one table of how much the scene's light influences visual effects: per entry
 
 ## Inner workings
 
-An [rTbl2](../../formats/rtbl2.md) table of `cVfxLightInfluence` records, read by `rTbl2<cVfxLightInfluence>::load` (0x1ac38d0) and `loadCore` (0x1ac39e0). `rVfxLightInfluence::loadData` (0x778b00) reads per record `mLightIntensity`, `mCustom1`, `mCustom2`, `mCustom3`, `mCustom4`, `mCustom6`, `mEnv1` and `mEnv2`, all `f32`, which is every field DWARF gives `cVfxLightInfluence` (it has no `mCustom5`). The file holds 16 records (`u32` at 0x4).
+An [rTbl2](../../formats/rtbl2.md) table of `cVfxLightInfluence` records, read by `rTbl2<cVfxLightInfluence>::load` (0x1ac38d0) and `loadCore` (0x1ac39e0). `rVfxLightInfluence::loadData` (0x778b00) reads per record `mLightIntensity`, `mCustom1`, `mCustom2`, `mCustom3`, `mCustom4`, `mCustom6`, `mEnv1` and `mEnv2`, all `f32`, which is every field [DWARF](../../glossary.md#dwarf) gives `cVfxLightInfluence` (it has no `mCustom5`). The file holds 16 records (`u32` at 0x4).
 
 ## Sample values
 
-`nativePC/rom/effect_common/effect/vfxlightinf.eli` (520 bytes): 16 records of `cVfxLightInfluence` (40 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/effect_common/effect/vfxlightinf.eli` (520 bytes): 16 records of `cVfxLightInfluence` (40 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mLightIntensity` | `mCustom1` | `mCustom2` | `mCustom3` | `mCustom4` | `mCustom6` | `mEnv1` | `mEnv2` |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -44,7 +44,7 @@ An [rTbl2](../../formats/rtbl2.md) table of `cVfxLightInfluence` records, read b
 | 3 | 0.09 | 0.15 | 0.93 | 0.08 | 0.07 | 0.7 | 0.37 |
 | 2 | 0.13 | 0.2 | 0.93 | 0.1 | 0.1 | 0.6 | 0.3 |
 
-ddon-extractor's JSON agrees on all 128 values compared.
+[ddon-extractor](../../glossary.md#ddon-extractor)'s JSON agrees on all 128 values compared.
 
 ## Data model
 

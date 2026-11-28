@@ -30,7 +30,7 @@ How the map screen lays out one map: its centre and rectangle, the floor base, h
 
 ## Inner workings
 
-`rGUIMapSetting::load` (0x67cb30, a [recorded body](../../glossary.md#body)) reads through `nDDOIO::readData`:
+`rGUIMapSetting::load` (0x67cb30, a [recorded body](../../glossary.md#recorded-body)) reads through `nDDOIO::readData`:
 
 1. `u32` magic, `DATA_MAGIC`.
 2. `u32` version, 6 (the constant at 0x67cb91).

@@ -3,7 +3,7 @@
 An enemy's model and motions make it look like a monster; a set of small tables beside them make it fight like one. They say where its body can be broken, when it flies into a rage, how it reacts to what the players do, where each of its shots comes from, and how a named variant ("Bounty Goblin") differs from the plain one. Most of them are one file per enemy, in the enemy's `params` folder. The feature side is [Enemies](../features/enemies.md) and [Combat](../features/combat.md).
 
 !!! note "Evidence"
-    The classes, fields and enumerators are DWARF's; the names of the variants and of the enums' values come from the client's GMD text and tables, as ddon-extractor resolves them; the counts are the PC client's files. What a field is *for* rests mostly on its DWARF name and its values, and the class pages mark each such meaning *inferred*.
+    The classes, fields and enumerators are [DWARF](../../reference/glossary.md#dwarf)'s; the names of the variants and of the enums' values come from the client's GMD text and tables, as [ddon-extractor](../../reference/glossary.md#ddon-extractor) resolves them; the counts are the [PC client](../../reference/glossary.md#pc-client)'s files. What a field is *for* rests mostly on its DWARF name and its values, and the class pages mark each such meaning *[inferred](../../reference/glossary.md#inferred)*.
 
 ## The body: parts and gauges
 
@@ -17,12 +17,12 @@ How far a hit character flies is shared by everyone, in [rShrinkBlowValue](../..
 
 ## The attacks: shots and limits
 
-An enemy's projectiles and spawned attack objects are **shells**. [rShotReqInfo](../../reference/resource-classes/game-data-tables/rShotReqInfo.md) says where each shot is fired from: the shot's group and index, a joint of the model and an offset. [rShotReqInfo2](../../reference/resource-classes/game-data-tables/rShotReqInfo2.md) does the same with three requests per shot and conditions on each, so that one shot can change with the fight:
+An enemy's projectiles and spawned attack objects are **[shells](../../reference/glossary.md#shell)**. [rShotReqInfo](../../reference/resource-classes/game-data-tables/rShotReqInfo.md) says where each shot is fired from: the shot's group and index, a joint of the model and an offset. [rShotReqInfo2](../../reference/resource-classes/game-data-tables/rShotReqInfo2.md) does the same with three requests per shot and conditions on each, so that one shot can change with the fight:
 
 | Flag | The request fires |
 | --- | --- |
 | `SHOT_REQ_TYPE_FURY`, `SHOT_REQ_TYPE_NO_FURY` | only when the enemy is enraged, or only when it is not |
-| `SHOT_REQ_TYPE_EROSION_S` to `_LL`, `SHOT_REQ_TYPE_NO_EROSION` | at an [erosion](erosion.md) size, or without erosion |
+| `SHOT_REQ_TYPE_EROSION_S` to `_LL`, `SHOT_REQ_TYPE_NO_EROSION` | at an [erosion](erosion.md) size, or without [erosion](../../reference/glossary.md#erosion) |
 | `SHOT_REQ_TYPE_EROSION_ALIVE_PARTS_1` to `_4` | while that many eroded parts are alive |
 | `SHOT_REQ_TYPE_CHECK_LIVE_REGION` | while a given region is alive |
 | `SHOT_REQ_TYPE_CHECK_HP_RATE` | while the HP is between the request's two limits |

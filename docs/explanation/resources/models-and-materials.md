@@ -3,7 +3,7 @@
 How a thing on screen is put together from files: a model with its parts and skeleton, the materials it names, the textures they sample, and the extra files that let it swing, deform or be assembled from pieces. For readers who know the [resource lifecycle](lifecycle.md).
 
 !!! note "Evidence"
-    The classes and members are DWARF's and the order of the reads is the loads' (`rModel::load` and `initMaterial`, `rMaterial::load` and `loadEnd`, `rTexture::load`). The file counts are the PC client's, build 02030004. What a setting does, where no code is examined, rests on its name and is marked *inferred* on the pages.
+    The classes and members are [DWARF](../../reference/glossary.md#dwarf)'s and the order of the reads is the loads' (`rModel::load` and `initMaterial`, `rMaterial::load` and `loadEnd`, `rTexture::load`). The file counts are the [PC client](../../reference/glossary.md#pc-client)'s, build 02030004. What a setting does, where no code is examined, rests on its name and is marked *[inferred](../../reference/glossary.md#inferred)* on the pages.
 
 ## Three files make a drawn model
 

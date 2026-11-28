@@ -4,7 +4,7 @@ status: reconstructed
 
 # rScheduler
 
-A timeline: tracks of key frames that drive objects, properties and resources over time, used for cut scenes, stage animation, sky models and screen fades *(from the load's track types; the uses are inferred from the files' folders `event`, `stage/.../sdl`, `scr/sky` and `fade`)*.
+A timeline: tracks of key frames that drive objects, properties and resources over time, used for cut scenes, [stage](../../glossary.md#stage) animation, sky models and screen fades *(from the load's track types; the uses are [inferred](../../glossary.md#inferred) from the files' folders `event`, `stage/.../sdl`, `scr/sky` and `fade`)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ A timeline: tracks of key frames that drive objects, properties and resources ov
 | Extension | `.sdl` |
 | Version | `DATA_VERSION` 22 (`u16` at 0x4, after the magic `SDL\0`) |
 | [DTI](../../glossary.md#dti) id | `0x4c0db839` |
-| Base chain | `rScheduler : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rScheduler : cResource : MtObject` |
 | Category | [Event and camera](index.md) |
 | Header | `recompilation/src/XFramework/rScheduler.h` |
 
@@ -30,7 +30,7 @@ A timeline: tracks of key frames that drive objects, properties and resources ov
 
 ## Inner workings
 
-`rScheduler::load` (0x11dee90, a [recorded body](../../glossary.md#body)) reads the file into one block and relocates it:
+`rScheduler::load` (0x11dee90, a [recorded body](../../glossary.md#recorded-body)) reads the file into one block and relocates it:
 
 1. It frees the previous `mpHeader`, allocates `getLength()` bytes and reads the stream into them.
 2. `magic` must be 0x4c4453 (`SDL\0`) and `version` `DATA_VERSION`; otherwise the block is freed and the load fails.
@@ -41,11 +41,11 @@ A timeline: tracks of key frames that drive objects, properties and resources ov
     - the value tracks (`TYPE_INT`, `INT64`, `VECTOR`, `FLOAT`, `FLOAT64`, `BOOL`, `REF`, `RESOURCE`, `STRING`, `EVENT`, `MATRIX`): `prop_name` into `meta_data`, and `key_frame` and `key_value` into the block.
 5. A `TYPE_RESOURCE` track's `key_num` values each point at a `u32` DTI id followed by a path; each becomes a resource created through `sResource::create` (`MODE_BLOCKING`), or 0 when the DTI is unknown. A `TYPE_STRING` track's values become pointers into `meta_data`.
 
-There is no own save; the round trip goes through a derived save that writes the block back with every pointer turned into its offset.
+There is no own save; the [round trip](../../glossary.md#round-trip) goes through a derived save that writes the block back with every pointer turned into its offset.
 
 ## Sample values
 
-`nativePC/rom/base/fade/fade_in.sdl` (680 bytes): 11 records in the extractor's `Tracks` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+`nativePC/rom/base/fade/fade_in.sdl` (680 bytes): 11 records in the extractor's `Tracks` list, the first 5 shown. Decoded by [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON export: the [harness](../../glossary.md#harness)'s field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
 
 | Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
 | --- | --- | --- | --- | --- | --- |
@@ -208,7 +208,7 @@ The resources a scheduler creates are whatever its resource tracks name; these a
 | loads | [rMotionList](../animation-and-motion/rMotionList.md) | inner resource (429 loads); 26 paths and 10 DTI ids |
 | loads | [rEffectList](../effect/rEffectList.md), [rEffectAnim](../effect/rEffectAnim.md), [rEffect2D](../effect/rEffect2D.md) | inner resources (715, 318 and 3 loads); 10 DTI ids of [rEffectList](../effect/rEffectList.md) |
 | loads | [rSoundStreamRequest](../sound/rSoundStreamRequest.md) | inner resource (147 loads); 6 paths |
-| loads | [rSoundStreamSourcePackage](../sound/rSoundStreamSourcePackage.md) | inner resource (146 placeholders: no file in the corpus) |
+| loads | [rSoundStreamSourcePackage](../sound/rSoundStreamSourcePackage.md) | inner resource (146 [placeholders](../../glossary.md#placeholder): no file in the corpus) |
 | loads | [rCameraList](rCameraList.md), [rVibration](../effect/rVibration.md), [rGrassWind](../effect/rGrassWind.md) | inner resources (37, 33 and 7 loads); paths |
 | loads | [rGrass](../stage-and-map/rGrass.md), [rCharacterEdit](../game-data-other/rCharacterEdit.md), [rNpcEditData](../game-data-other/rNpcEditData.md), [rDDOModelMontageEm](../model-and-mesh/rDDOModelMontageEm.md), [rSwingModel](../model-and-mesh/rSwingModel.md), [rGUI](../gui-and-text/rGUI.md), [rGUIMessage](../gui-and-text/rGUIMessage.md) | inner resources |
 | held by | [rStageInfo](../stage-and-map/rStageInfo.md) | member `mprModel` at 0x78; inner resource (992 loads); 77 paths in 24 of 24 sampled `.sti` |

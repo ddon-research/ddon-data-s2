@@ -30,7 +30,7 @@ How a large field [stage](../../glossary.md#stage) is split into a grid of areas
 
 ## Inner workings
 
-`rStageJoint::load` (0x6f7810, a [recorded body](../../glossary.md#body)) reads through an `MtDataReader`:
+`rStageJoint::load` (0x6f7810, a [recorded body](../../glossary.md#recorded-body)) reads through an `MtDataReader`:
 
 1. `u32` magic, 0x616a73 (`sja\0`), and `u32` version, 19.
 2. `mParam` by `Param::load`: `mStartX`, `mStartZ`, `mDeltaX`, `mDeltaZ` (`f32`), `mAreaNumX`, `mAreaNumZ` (`u32`) and the area grid `mpArea`.

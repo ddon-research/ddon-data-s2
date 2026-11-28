@@ -30,7 +30,7 @@ An index of archives and the resources in them: a list of tags, each with an arc
 
 ## Inner workings
 
-`rArchiveListArray::load` (0x642d00, a [recorded body](../../glossary.md#body)) allocates one buffer for the whole file into `mpHeader` and reads:
+`rArchiveListArray::load` (0x642d00, a [recorded body](../../glossary.md#recorded-body)) allocates one buffer for the whole file into `mpHeader` and reads:
 
 1. The `stHeader`: `Version` (11), `MagicNo`, `ConvHash`, `TagNum`, `TargetTagNo`.
 2. The rest of the file into `Tag[]`. For each of the `TagNum` tags, the stored offsets `mpNodeArray` and `mpArcPath` become pointers into the buffer, and each node's `mpDbgResData` is cleared.

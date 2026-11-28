@@ -13,7 +13,7 @@ The table a game object plays its sound effects through: request elements that p
 | Extension | `.srqr` |
 | Version | `NativeFileVersion = 3` (`u32` at 0x4, after the magic `SRQR`); 3 in 64 of 64 sampled files |
 | [DTI](../../glossary.md#dti) id | `0x1bcc4966` |
-| Base chain | `rSoundRequest : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rSoundRequest : cResource : MtObject` |
 | Category | [Sound](index.md) |
 | Header | `recompilation/src/XFramework/rSoundRequest.h` |
 
@@ -30,7 +30,7 @@ The table a game object plays its sound effects through: request elements that p
 
 ## Inner workings
 
-`rSoundRequest::load` (0x1200810, a [recorded body](../../glossary.md#body)) frees the previous data, reads the whole file into `mpRawData` and checks its `ReadHeader`: `Magic` must be `NativeFileMagic` and `Version` `NativeFileVersion`, otherwise the data is freed and the load fails. `setup` (0x1200910) then fixes up the image and creates each bank the elements name into `mBankList`, and `createReqNoToIndexTbl` builds the lookup from request number to element.
+`rSoundRequest::load` (0x1200810, a [recorded body](../../glossary.md#recorded-body)) frees the previous data, reads the whole file into `mpRawData` and checks its `ReadHeader`: `Magic` must be `NativeFileMagic` and `Version` `NativeFileVersion`, otherwise the data is freed and the load fails. `setup` (0x1200910) then fixes up the image and creates each bank the elements name into `mBankList`, and `createReqNoToIndexTbl` builds the lookup from request number to element.
 
 `rSoundRequest::save` (0x1200f20, a recorded body) writes, when there are elements: a `WriteHeader` with the element, speaker-set, speaker, directional-curve and curve-element counts; labelled offsets to each table (-1 for an absent one); the elements with their bank, speaker-set and package pointers cleared; a label per bank and the banks' paths; then, 16-byte aligned, the speaker sets, the speakers, the directional curves and their elements, each cross-reference written as an index or -1.
 
@@ -197,7 +197,7 @@ rSoundRequest has 14 resource neighbours, too many for one diagram; the category
 | --- | --- | --- |
 | loads | [rSoundBank](rSoundBank.md) | member `mBankList` at 0xb8; load-call in `setup`; 37 paths in 24 of 24 sampled files |
 | loads | rSoundRequest (itself) | 22 paths in 22 of 24 sampled files |
-| loads | [rSoundSourceMSADPCM](rSoundSourceMSADPCM.md) | inner resources through its banks (placeholders) |
+| loads | [rSoundSourceMSADPCM](rSoundSourceMSADPCM.md) | inner resources through its banks ([placeholders](../../glossary.md#placeholder)) |
 | held by | [rSoundAreaInfo](rSoundAreaInfo.md) | member `mpAttributeSTQRes[32]` at 0xf0; created in its load (0x6eb650); 98 paths |
 | held by | [rSoundSequenceSe](rSoundSequenceSe.md) | member `mpRequest` at 0x70; 24 paths in 24 of 24 sampled files |
 | held by | [rEffectList](../effect/rEffectList.md) | member `ResourceInfo::mpSoundRequest` at 0x58 |

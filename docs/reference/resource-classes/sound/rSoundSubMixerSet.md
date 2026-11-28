@@ -4,16 +4,16 @@ status: reconstructed
 
 # rSoundSubMixerSet
 
-The game's one set of sound sub-mixers: lists of the sub-mixer resources the sound system switches between *(from the members `mSubMixerLists` and `BasicSubMixers::mpResource0`; the use is inferred from the file `snd_submixer_set.sms` and the 110 sub-mixer paths in it)*.
+The game's one set of sound sub-mixers: lists of the sub-mixer resources the sound system switches between *(from the members `mSubMixerLists` and `BasicSubMixers::mpResource0`; the use is [inferred](../../glossary.md#inferred) from the file `snd_submixer_set.sms` and the 110 sub-mixer paths in it)*.
 
 ## At a glance
 
 | | |
 | --- | --- |
 | Extension | `.sms` |
-| Version | `DATA_VERSION` 1, the XFS minor version (`u16` at 0x6) |
+| Version | `DATA_VERSION` 1, the [XFS](../../glossary.md#xfs) minor version (`u16` at 0x6) |
 | [DTI](../../glossary.md#dti) id | `0x39a0d1d6` |
-| Base chain | `rSoundSubMixerSet : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rSoundSubMixerSet : cResource : MtObject` |
 | Category | [Sound](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rSoundSubMixerSet.h` |
 

@@ -30,7 +30,7 @@ A texture in [MT](../../glossary.md#mt) Framework's own container: a 16-byte hea
 
 ## Inner workings
 
-`rTexture::load` (0x11e1ee0, an [approximate body](../../glossary.md#body) that the [harness](../../glossary.md#harness) verifies) sizes its reader from `sResource::getRTextureDataReaderBufferSizeByte` and reads:
+`rTexture::load` (0x11e1ee0, an [approximate body](../../glossary.md#approximate-body) that the [harness](../../glossary.md#harness) verifies) sizes its reader from `sResource::getRTextureDataReaderBufferSizeByte` and reads:
 
 1. The `HEADER` in one block, its magic 0x584554 (`TEX\0`) and its version compared with `getDataVersion()`. The width, height and depth are stored shifted right by `prebias`.
 2. For a cube map (`TT_CUBE`), the `SHFACTOR`: 0x6c bytes, nine RGB spherical-harmonics coefficients.

@@ -30,7 +30,7 @@ What a partner [pawn](../../glossary.md#pawn) says in the player's room: lists o
 
 ## Inner workings
 
-`rPartnerPawnTalk::load` (0x6b41c0, a [recorded body](../../glossary.md#body)) reads the magic and the version (either wrong returns false), then the list count and the block size. It allocates the block (16-byte aligned), places the `InfoBinary` headers at its start and, for each list, reads its talk count and that many `TalkDataBinary` (`mTalk`, `mType`, `u16` each) into the block after them, each group aligned to 16 bytes, and sets the list's `mpTalkList` and `mTalkListNum`. It keeps the block as `mpArray` with `mArrayNum`.
+`rPartnerPawnTalk::load` (0x6b41c0, a [recorded body](../../glossary.md#recorded-body)) reads the magic and the version (either wrong returns false), then the list count and the block size. It allocates the block (16-byte aligned), places the `InfoBinary` headers at its start and, for each list, reads its talk count and that many `TalkDataBinary` (`mTalk`, `mType`, `u16` each) into the block after them, each group aligned to 16 bytes, and sets the list's `mpTalkList` and `mTalkListNum`. It keeps the block as `mpArray` with `mArrayNum`.
 
 `rPartnerPawnTalk::save` (0x6b4400) writes the magic, the version, the count, the block size it computes the same way (header size and each list, each rounded up to 16), then each list's count and entries.
 

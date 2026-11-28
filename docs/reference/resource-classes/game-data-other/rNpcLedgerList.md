@@ -30,7 +30,7 @@ The NPC ledger: every NPC with its id, class name and name messages, unit type, 
 
 ## Inner workings
 
-`rNpcLedgerList::load` (0x6ac510, a [recorded body](../../glossary.md#body)) reads the magic and the version (either wrong returns false), empties `mArray` (0x70), reads the NPC count and, when it is not 0, allocates that many `cItem` in one array and loads each with `cItem::load`. A `cItem` holds `mInstitutionList` (0x8, `cInstitution`: `mInstitutionOpenList` of `cInstitutionOpenData` (`mType`, `mFlagNo`), `mInstitutionId`, `mInstitutionParam`), then `mNpcId`, `mClassNameId`, `mNameId`, `mUnitTypeParam` (`u32`) and `mSex`, `mJobId`, `mFinger`, `mVoiceType`, `mUnitType` (`u8`). `rNpcLedgerList::save` (0x6ac430) writes the magic, 6, the count and each item's `save`.
+`rNpcLedgerList::load` (0x6ac510, a [recorded body](../../glossary.md#recorded-body)) reads the magic and the version (either wrong returns false), empties `mArray` (0x70), reads the NPC count and, when it is not 0, allocates that many `cItem` in one array and loads each with `cItem::load`. A `cItem` holds `mInstitutionList` (0x8, `cInstitution`: `mInstitutionOpenList` of `cInstitutionOpenData` (`mType`, `mFlagNo`), `mInstitutionId`, `mInstitutionParam`), then `mNpcId`, `mClassNameId`, `mNameId`, `mUnitTypeParam` (`u32`) and `mSex`, `mJobId`, `mFinger`, `mVoiceType`, `mUnitType` (`u8`). `rNpcLedgerList::save` (0x6ac430) writes the magic, 6, the count and each item's `save`.
 
 ## Sample values
 

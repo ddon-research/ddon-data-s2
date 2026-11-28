@@ -66,7 +66,7 @@ An `rTable`, not an `rTbl2`: `rOmParam::load` (0x1aaa8b0) wraps the stream in a 
 
 Two members are not in the file: `mOmComment` (`MtString`, 0x20) and `mJointNum` (`s32`, 0x2c).
 
-`rOmParam::save` (0x1aaa920) wraps the stream in an `MtDataWriter` and calls the inlined `saveData(MtDataWriter&)`, which writes the magic, `cOmParam::DATA_VERSION` as a `u16`, a zero `u16` and the count, then `saveData(out, pData)` (0x6c6b10, a [recorded body](../../glossary.md#body)) per record in the load's order.
+`rOmParam::save` (0x1aaa920) wraps the stream in an `MtDataWriter` and calls the inlined `saveData(MtDataWriter&)`, which writes the magic, `cOmParam::DATA_VERSION` as a `u16`, a zero `u16` and the count, then `saveData(out, pData)` (0x6c6b10, a [recorded body](../../glossary.md#recorded-body)) per record in the load's order.
 
 ## Sample values
 

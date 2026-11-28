@@ -30,7 +30,7 @@ Parameters per layout group of a [stage](../../glossary.md#stage): up to 512 gro
 
 ## Inner workings
 
-`rLayoutGroupParamList::load` (0x69bd00, a [recorded body](../../glossary.md#body)) reads through an `MtDataReader`:
+`rLayoutGroupParamList::load` (0x69bd00, a [recorded body](../../glossary.md#recorded-body)) reads through an `MtDataReader`:
 
 1. `u32` magic, 0x6c7067 (`gpl\0`).
 2. `u32` version, 64.

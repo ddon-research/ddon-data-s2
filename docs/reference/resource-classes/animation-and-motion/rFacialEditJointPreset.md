@@ -11,9 +11,9 @@ A character-editor face preset: per face joint, a translation, rotation and scal
 | | |
 | --- | --- |
 | Extension | `.fedt_jntpreset` |
-| Version | 256 (`u32` at 0x0, the rTbl2 version) |
+| Version | 256 (`u32` at 0x0, the [rTbl2](../../glossary.md#rtbl2) version) |
 | [DTI](../../glossary.md#dti) id | `0x06b6711a` |
-| Base chain | `rFacialEditJointPreset : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rFacialEditJointPreset : rTbl2Base : cResource : MtObject` |
 | Category | [Animation and motion](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rFacialEditJointPreset.h` |
 
@@ -34,7 +34,7 @@ An [rTbl2](../../formats/rtbl2.md) table of `cFacialEditJointPreset` records, re
 
 ## Sample values
 
-`nativePC/rom/character_edit/obj/pl/pl000000/edit/preset/face/eye0.fedt_jntpreset` (728 bytes): 18 records of `cFacialEditJointPreset` (64 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/character_edit/obj/pl/pl000000/edit/preset/face/eye0.fedt_jntpreset` (728 bytes): 18 records of `cFacialEditJointPreset` (64 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | `mJntNo` |
 | --- |

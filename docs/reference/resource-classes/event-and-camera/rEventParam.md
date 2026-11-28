@@ -4,16 +4,16 @@ status: reconstructed
 
 # rEventParam
 
-The list of the game's cut-scene events: per event its stage and number, the script file, the quest, the fades and the sub-mixer around it, and the objects it places *([inferred](../../glossary.md#inferred) from the record fields `mStage`, `mEvNo`, `mFname`, `mQuestId`, `mStartFadeType` and from the paths in `event_list.evp`)*.
+The list of the game's cut-scene events: per event its [stage](../../glossary.md#stage) and number, the script file, the [quest](../../glossary.md#quest), the fades and the sub-mixer around it, and the objects it places *([inferred](../../glossary.md#inferred) from the record fields `mStage`, `mEvNo`, `mFname`, `mQuestId`, `mStartFadeType` and from the paths in `event_list.evp`)*.
 
 ## At a glance
 
 | | |
 | --- | --- |
 | Extension | `.evp` |
-| Version | 18 (`u32` at 0x0, the rTbl2 version) |
+| Version | 18 (`u32` at 0x0, the [rTbl2](../../glossary.md#rtbl2) version) |
 | [DTI](../../glossary.md#dti) id | `0x3934a1ba` |
-| Base chain | `rEventParam : rTbl2Base : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rEventParam : rTbl2Base : cResource : MtObject` |
 | Category | [Event and camera](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rEventParam.h` |
 
@@ -30,13 +30,13 @@ The list of the game's cut-scene events: per event its stage and number, the scr
 
 ## Inner workings
 
-An [rTbl2](../../formats/rtbl2.md) table of `cEventParam` records. `rEventParam::load` (0x673f80, a [recorded body](../../glossary.md#body)) reads the `u32` version and compares it with `getDataVersion()`, reads the `u32` record count, allocates the records and calls `loadData` for each.
+An [rTbl2](../../formats/rtbl2.md) table of `cEventParam` records. `rEventParam::load` (0x673f80, a [recorded body](../../glossary.md#recorded-body)) reads the `u32` version and compares it with `getDataVersion()`, reads the `u32` record count, allocates the records and calls `loadData` for each.
 
-`rEventParam::loadData` (0x673bb0, a harness-verified approximate body) reads per record, in order: `mType`, `mStage`, `mEvNo`, `mFlag`, `mFname`, `mQuestId`, `mLightCtrl`, `mStartFadeType`, `mEndFadeType`, `mSubMixerBefore`, `mSubMixerAfter`, `mOmAQCScale`; then a `u32` count and that many `cEventParam::cOmList` entries, each read by `cOmList::load` and added with `addOmList`.
+`rEventParam::loadData` (0x673bb0, a [harness-verified](../../glossary.md#harness-verified) [approximate body](../../glossary.md#approximate-body)) reads per record, in order: `mType`, `mStage`, `mEvNo`, `mFlag`, `mFname`, `mQuestId`, `mLightCtrl`, `mStartFadeType`, `mEndFadeType`, `mSubMixerBefore`, `mSubMixerAfter`, `mOmAQCScale`; then a `u32` count and that many `cEventParam::cOmList` entries, each read by `cOmList::load` and added with `addOmList`.
 
 ## Sample values
 
-`nativePC/rom/base/event/event_list.evp` (15,479 bytes): 235 records of `cEventParam` (80 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/base/event/event_list.evp` (15,479 bytes): 235 records of `cEventParam` (80 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
 
 | Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
 | --- | --- | --- | --- | --- | --- |
@@ -49,11 +49,11 @@ An [rTbl2](../../formats/rtbl2.md) table of `cEventParam` records. `rEventParam:
 | `mStartFadeType` | 0 | 0 | 0 | 0 | 0 |
 | `mEndFadeType` | 0 | 0 | 0 | 0 | 0 |
 
-The first 8 of 13 members. 1 member the dump does not print and the extractor does not name is left out. ddon-extractor's JSON agrees on all 2,585 values compared.
+The first 8 of 13 members. 1 member the dump does not print and the extractor does not name is left out. [ddon-extractor](../../glossary.md#ddon-extractor)'s JSON agrees on all 2,585 values compared.
 
 ## Data model
 
-`event_list.evp` is the game's register of cut scenes: one `cEventParam` record per event, 235 in all, which the event manager looks up by stage and event number. A record says what kind of event it is (a cut-in, a pre-rendered movie or a scripted event run by a state machine, the last 188 of them), which stage it belongs to, which [rScheduler](rScheduler.md) timeline plays it, and how it treats the world around it: the lights, the fades in and out, the sound sub-mixer while it plays and after, and whether the party waits for every member. Each record ends with a list of `cEventParam::cOmList` entries, the stage objects the event hides, updates or loads for the cut scene, each named by its object id and its place in the stage's layout. The stage numbers resolve through the stage list: the Audience Chamber (stage 201) holds 48 events, Lestania (100) 25. [Events, cutscenes and the scenario](../../../explanation/features/events.md) follows an event from its request to its end.
+`event_list.evp` is the game's register of cut scenes: one `cEventParam` record per event, 235 in all, which the event manager looks up by stage and event number. A record says what kind of event it is (a cut-in, a pre-rendered movie or a scripted event run by a state machine, the last 188 of them), which stage it belongs to, which [rScheduler](rScheduler.md) timeline plays it, and how it treats the world around it: the lights, the fades in and out, the sound sub-mixer while it plays and after, and whether the party waits for every member. Each record ends with a list of `cEventParam::cOmList` entries, the stage objects the event hides, updates or loads for the cut scene, each named by its object id and its place in the stage's layout. The stage numbers resolve through the stage list: the Audience Chamber (stage 201) holds 48 events, [Lestania](../../glossary.md#lestania) (100) 25. [Events, cutscenes and the scenario](../../../explanation/features/events.md) follows an event from its request to its end.
 
 <!-- data-model:generated begin -->
 The classes `rEventParam` holds its data in, from the DWARF layout records: 3 types with 19 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.

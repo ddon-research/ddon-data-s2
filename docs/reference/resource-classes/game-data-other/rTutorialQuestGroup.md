@@ -30,7 +30,7 @@ Groups of tutorial [quests](../../glossary.md#quest): per group its id and the q
 
 ## Inner workings
 
-`rTutorialQuestGroup::load` (0x70f350, a [rendered body](../../glossary.md#rendered-body)) reads the magic as a `u32` and the version as a `u16` (either wrong returns false), then `mGroups` (0x70, `MtTypedArray<cGroup>`) with `nDDOIO::readMtArray`. Each `cGroup` has its own `load` and `save` ([vtable slots](../../glossary.md#vtable-slot) 7 and 6, the entry, counted from 0, of the class's virtual function table that a call through a base-class pointer reaches) and holds `mQuestIds` (0x8, `MtTypedArray<cQuestId>`) and `mGroupId` (0x28, `u32`); each `cQuestId` holds `mId` (0x8, `u32`). `rTutorialQuestGroup::save` (0x70f270, a [recorded body](../../glossary.md#body)) writes the magic, the `u16` 1, the group count and each group's `save`.
+`rTutorialQuestGroup::load` (0x70f350, a [rendered body](../../glossary.md#rendered-body)) reads the magic as a `u32` and the version as a `u16` (either wrong returns false), then `mGroups` (0x70, `MtTypedArray<cGroup>`) with `nDDOIO::readMtArray`. Each `cGroup` has its own `load` and `save` ([vtable slots](../../glossary.md#vtable-slot) 7 and 6, the entry, counted from 0, of the class's virtual function table that a call through a base-class pointer reaches) and holds `mQuestIds` (0x8, `MtTypedArray<cQuestId>`) and `mGroupId` (0x28, `u32`); each `cQuestId` holds `mId` (0x8, `u32`). `rTutorialQuestGroup::save` (0x70f270, a [recorded body](../../glossary.md#recorded-body)) writes the magic, the `u16` 1, the group count and each group's `save`.
 
 ## Sample values
 

@@ -1,20 +1,20 @@
 # Character creation
 
-One editor makes every new character, every new pawn and every change at the beauty parlour. The client offers the choices, from the palettes and presets in its files, and the server unlocks some of them and stores the result. This page explains the editor's classes and steps, the palettes and presets it offers, the files of the NPCs' and enemies' looks that share the editor's format, and which side decides what. It assumes the [game logic](../architecture/game-logic.md).
+One editor makes every new character, every new [pawn](../../reference/glossary.md#pawn) and every change at the beauty parlour. The client offers the choices, from the palettes and presets in its files, and the server unlocks some of them and stores the result. This page explains the editor's classes and steps, the palettes and presets it offers, the files of the NPCs' and enemies' looks that share the editor's format, and which side decides what. It assumes the [game logic](../architecture/game-logic.md).
 
 !!! warning "Partial"
-    The classes, members, enums and parameter names come from the ELF's debug information (DWARF), so they are facts. The editor's units (`aCharacterEdit`, `uCharacterEdit`, `cpCharacterEdit`, `nCharacterEdit`, `uGUICharacterEdit`, `uGUICharacterEditPopCard`, `uGUICharaEditPartsWrap`, `cCharacterEditPaletteBase`, the eleven resource classes and `Protocol/PacketData/CharacterEdit`) hold 763 methods with code: 485 have a [*rendered*](../../reference/glossary.md#rendered-body) body (code the reconstruction recovered) and 278 are [*stubs*](../../reference/glossary.md#stub) (a body not recovered). The step driver `aCharacterEditGame::moveMain` is a stub, as are 60 of `cpCharacterEdit`'s 77 methods; where this page tells what they do, it reads the enums and the members, and says so.
+    The classes, members, enums and parameter names come from the [ELF](../../reference/glossary.md#elf)'s debug information ([DWARF](../../reference/glossary.md#dwarf)), so they are facts. The editor's units (`aCharacterEdit`, `uCharacterEdit`, `cpCharacterEdit`, `nCharacterEdit`, `uGUICharacterEdit`, `uGUICharacterEditPopCard`, `uGUICharaEditPartsWrap`, `cCharacterEditPaletteBase`, the eleven resource classes and `Protocol/PacketData/CharacterEdit`) hold 763 methods with code: 485 have a [*rendered*](../../reference/glossary.md#rendered-body) body (code the reconstruction recovered) and 278 are [*stubs*](../../reference/glossary.md#stub) (a body not recovered). The step driver `aCharacterEditGame::moveMain` is a stub, as are 60 of `cpCharacterEdit`'s 77 methods; where this page tells what they do, it reads the enums and the members, and says so.
 
 ## At a glance
 
-| | Client side (files) | Server side (packets) |
+| | Client side (files) | Server side ([packets](../../reference/glossary.md#packet)) |
 | --- | --- | --- |
 | What can be chosen: hair, beards, makeup, scars, eyebrows, colours, voices | the palettes `character_edit_common/obj/pl/pl000000/edit/palette/` (23 files) | which parts a character has unlocked: `S2C_GET_UNLOCKED_EDIT_PARTS_LIST_RES`, `S2C_RELEASED_EDIT_PARTS_LIST_GET_RES` |
 | The face shapes | the face presets (`.fedt_jntpreset`, 625 files) and their palettes (`.edt_pset_pal`) | |
 | The body: presets and muscle | `human_m_preset.edt`, `human_f_preset.edt`, `body_<4>_<2>.edt`, `.edt_muscle` | |
-| The editor's stage and cameras | `character_edit_select/scr/ce/edit_stage.esp`, `ui/05_edit/camera_param.cecp` | |
+| The editor's [stage](../../reference/glossary.md#stage) and cameras | `character_edit_select/scr/ce/edit_stage.esp`, `ui/05_edit/camera_param.cecp` | |
 | A character's or pawn's look | | `CDataEditInfo` (71 values), sent and answered by `S2C_UPDATE_CHARACTER_EDIT_PARAM_RES`, `S2C_UPDATE_PAWN_EDIT_PARAM_RES`; others see `S2C_UPDATE_EDIT_PARAM_NOTICE` |
-| What an edit costs | the charge flags in the palettes (`mFlag`, `CHARGE_TYPE`) | the GP: `m_unGP`, `S2C_GP_EDIT_GET_GP_PRICE_RES`, `GP_EDIT_GET_VOICE_LIST_RES` |
+| What an edit costs | the charge flags in the palettes (`mFlag`, `CHARGE_TYPE`) | the [GP](../../reference/glossary.md#gp): `m_unGP`, `S2C_GP_EDIT_GET_GP_PRICE_RES`, `GP_EDIT_GET_VOICE_LIST_RES` |
 | The NPCs' and human enemies' looks | `npc/n<4>/obj/np/np400000/edit/n<4>_00.edt` (392), in events (163), `human_enemy_edit_<2>` (23) | |
 
 So the client holds every choice the editor can show; the server says which of them a character may use and stores the result.
@@ -27,7 +27,7 @@ At the top is **`aCharacterEditGame : aStage`** (`DD_ONLINE/prog/aCharacterEdit.
 
 The work of editing is the unit's, **`uCharacterEdit : uCharacterEditBase`**. Its enums show the editor's tasks one by one: the main steps (`MOVE_MAIN`, 30 values), loading (`EDIT_LOAD_RNO`), registering a new character (`CHARA_REGIST_ROUTINE`, `CHARA_REGIST_RESULT`), paying for a change with gold stones (`GOLD_STONE_ROUTINE`, `GOLD_STONE_RESULT`, `GOLD_DIALOG_POS`), and saving and loading a look (`EDIT_SAVE_LOAD_ROUTINE`). Every edit can be undone and redone (`registerRedoUndo(EDIT_TYPE)`, with a rendered caller in `uGUICharacterEdit`), and the unit moves its own camera around the character (`uCharacterEditCameraBase`, with `CAMERA_MOVE` and `MODE`). Its rendered bodies load the stage parameters `RES_ID_STG_PARAM` from `character_edit_select` ([rEditStageParam](../../reference/resource-classes/stage-and-map/rEditStageParam.md)) and the voice pitches `RES_ID_VOICE_PITCH`.
 
-A look is put on the model by a component, **`cpCharacterEdit`**. String literals of its rendered bodies show what it needs from `character_edit_common`: the body presets for each sex (`RES_ID_HUMAN_M_PRESET_EDT`, `RES_ID_HUMAN_F_PRESET_EDT`) and three fat adjustments (`RES_ID_JOB_FAT_ADJUST`, `RES_ID_EVENT_FAT_ADJUST`, `RES_ID_CUSTOM_FAT_ADJUST`), for jobs, events and the player's own setting *(inferred from the names)*.
+A look is put on the model by a component, **`cpCharacterEdit`**. String literals of its rendered bodies show what it needs from `character_edit_common`: the body presets for each sex (`RES_ID_HUMAN_M_PRESET_EDT`, `RES_ID_HUMAN_F_PRESET_EDT`) and three fat adjustments (`RES_ID_JOB_FAT_ADJUST`, `RES_ID_EVENT_FAT_ADJUST`, `RES_ID_CUSTOM_FAT_ADJUST`), for jobs, events and the player's own setting *([inferred](../../reference/glossary.md#inferred) from the names)*.
 
 The parts share their vocabulary through the namespace **`nCharacterEdit`**. Its largest enums map the editor itself:
 
@@ -110,7 +110,7 @@ Two looks make the rest concrete: the player's hair, chosen in the editor, and a
 
 ### The player's hair
 
-`character_edit_common/obj/pl/pl000000/edit/palette/pl/pl_hair.edt_mod_pal`: version 34, 76 records of 28 bytes, each `mIconNo` 0, `mReleaseVersion` (48 at 256, 8 at 257, 6 at 258, 14 at 512), `mFlag` (72 at 0, 4 at `FLAG_IS_AVAILABLE_REWARD`), `mUID`, the model (`mPath`, 8 bytes on disk: a path and rModel's DTI id) and `mRandom`. The 4 reward hairs are offered only once the server lists them as unlocked *(inferred from the flag's name and the unlock packets)*.
+`character_edit_common/obj/pl/pl000000/edit/palette/pl/pl_hair.edt_mod_pal`: version 34, 76 records of 28 bytes, each `mIconNo` 0, `mReleaseVersion` (48 at 256, 8 at 257, 6 at 258, 14 at 512), `mFlag` (72 at 0, 4 at `FLAG_IS_AVAILABLE_REWARD`), `mUID`, the model (`mPath`, 8 bytes on disk: a path and rModel's [DTI](../../reference/glossary.md#dti) id) and `mRandom`. The 4 reward hairs are offered only once the server lists them as unlocked *(inferred from the flag's name and the unlock packets)*.
 
 ### An NPC: n0001
 
@@ -121,4 +121,4 @@ Two looks make the rest concrete: the player's hair, chosen in the editor, and a
 - The classes, members, enums and parameter names: the exported headers (`aCharacterEdit.h`, `uCharacterEdit.h`, `cpCharacterEdit.h`, `nCharacterEdit.h`, `uGUICharacterEdit.h`, `uGUICharaEditPartsWrap.h`, `cCharacterEditPaletteBase.h`, the `rCharacterEdit*.h` and `rFacialEditJointPreset.h` headers, `Protocol/PacketData/CharacterEdit.h`, `Character.h`, `Protocol/UserSession/S2C.h`).
 - The bodies and their counts: the reconstruction the [Home](../../index.md) page names.
 - The files: the raw tree `nativePC/rom/` (paths; the palettes' common head read through its DWARF layout). The extractor writes no JSON for the model and preset palettes and prints a texture palette's path as one number, so this page reads the raw files.
-- Corroboration only: the ELF's strings (the path formats). No IDA read was needed for this page.
+- Corroboration only: the ELF's strings (the path formats). No [IDA](../../reference/glossary.md#ida) read was needed for this page.

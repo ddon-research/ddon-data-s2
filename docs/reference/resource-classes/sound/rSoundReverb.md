@@ -4,7 +4,7 @@ status: reconstructed
 
 # rSoundReverb
 
-A list of reverb settings: per entry an id, an output level and an `sSound::ReverbParameter` block, shared by the game and copied into the stages that override it *(from the load; the use is inferred from the class name, the file name `snd_reverb_list.revr` in `sound/set/rv` and in the stages, and the zones that name it)*.
+A list of reverb settings: per entry an id, an output level and an `sSound::ReverbParameter` block, shared by the game and copied into the [stages](../../glossary.md#stage) that override it *(from the load; the use is [inferred](../../glossary.md#inferred) from the class name, the file name `snd_reverb_list.revr` in `sound/set/rv` and in the stages, and the zones that name it)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ A list of reverb settings: per entry an id, an output level and an `sSound::Reve
 | Extension | `.revr` |
 | Version | `NativeFileVersion = 1`: `HEADER::Version`, a `u8` at 0x4 after the magic `REVR` (`NativeFileMagic`); `HEADER::ArrayNum` (`u16` at 0x6) follows, so the `u32` at 0x4 reads 0x4b0001 (version 1, 75 entries) in 64 of 64 sampled files |
 | [DTI](../../glossary.md#dti) id | `0x232e228c` |
-| Base chain | `rSoundReverb : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rSoundReverb : cResource : MtObject` |
 | Category | [Sound](index.md) |
 | Header | `recompilation/src/XFramework/rSoundReverb.h` |
 
@@ -30,7 +30,7 @@ A list of reverb settings: per entry an id, an output level and an `sSound::Reve
 
 ## Inner workings
 
-`rSoundReverb::load` (0x1201a20, a harness-verified approximate body) checks the object's current `mHeader` magic and version, reads the whole file into a temporary buffer and checks the file's `HEADER` too; any mismatch fails. It copies the header into `mHeader`, deletes the previous `mReverb` entries and, for each of `ArrayNum` entries, reads a `u32` id, an `f32` output level and an `sSound::ReverbParameter`, adding a `cSoundReverbData` that copies them under the name `NONE`. `createIdToIndexTbl` builds the id lookup. There is no own save; a written derived save makes the round trip.
+`rSoundReverb::load` (0x1201a20, a [harness-verified](../../glossary.md#harness-verified) [approximate body](../../glossary.md#approximate-body)) checks the object's current `mHeader` magic and version, reads the whole file into a temporary buffer and checks the file's `HEADER` too; any mismatch fails. It copies the header into `mHeader`, deletes the previous `mReverb` entries and, for each of `ArrayNum` entries, reads a `u32` id, an `f32` output level and an `sSound::ReverbParameter`, adding a `cSoundReverbData` that copies them under the name `NONE`. `createIdToIndexTbl` builds the id lookup. There is no own save; a written derived save makes the [round trip](../../glossary.md#round-trip).
 
 ## Data model
 

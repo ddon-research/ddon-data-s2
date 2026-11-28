@@ -4,7 +4,7 @@ status: reconstructed
 
 # rEffectProvider
 
-The effects an enemy, object, stage or player model can show, and when: indexed groups of effect elements (each up to 8 effect lists and a 2D effect, with placement, colour and scale), the motions that trigger them and the events that set them *(from the load's `EffectIndex`, `EffectElement`, `EffectParam`, `EffectMotSyncParam` and `EffectEventParam` records)*.
+The effects an enemy, object, [stage](../../glossary.md#stage) or player model can show, and when: indexed groups of effect elements (each up to 8 effect lists and a 2D effect, with placement, colour and scale), the motions that trigger them and the events that set them *(from the load's `EffectIndex`, `EffectElement`, `EffectParam`, `EffectMotSyncParam` and `EffectEventParam` records)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ The effects an enemy, object, stage or player model can show, and when: indexed 
 | Extension | `.epv` |
 | Version | `EP_VERSION = 20` (`u32` at 0x4, after the magic `epv\0`); 20 in 64 of 64 sampled files |
 | [DTI](../../glossary.md#dti) id | `0x12191ba1` |
-| Base chain | `rEffectProvider : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rEffectProvider : cResource : MtObject` |
 | Category | [Effect](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rEffectProvider.h` |
 
@@ -30,7 +30,7 @@ The effects an enemy, object, stage or player model can show, and when: indexed 
 
 ## Inner workings
 
-`rEffectProvider::load` (0x663650, a [recorded body](../../glossary.md#body)) reads through an `MtDataReader` into `mInfo.mEffectInfo`:
+`rEffectProvider::load` (0x663650, a [recorded body](../../glossary.md#recorded-body)) reads through an `MtDataReader` into `mInfo.mEffectInfo`:
 
 1. `u32` magic 0x767065 (`epv\0`) and `u32` version `EP_VERSION`.
 2. A `u32` index count; per `EffectIndex`, a `u32` element count; per `EffectElement`:

@@ -30,7 +30,7 @@ How a piece of equipment is assembled on a character model: its parts, the monta
 
 ## Inner workings
 
-`rDDOModelMontage::load` (0x65edb0, a [recorded body](../../glossary.md#body)) reads the whole file into one buffer, `mpHeader`, checks the magic and the version, and turns every stored offset into a pointer by adding the buffer's address:
+`rDDOModelMontage::load` (0x65edb0, a [recorded body](../../glossary.md#recorded-body)) reads the whole file into one buffer, `mpHeader`, checks the magic and the version, and turns every stored offset into a pointer by adding the buffer's address:
 
 1. The header's table offsets: `parts`, `mindex`, `montage`, `color`, `hide`, `se`, `body`, `expression`.
 2. Each of the `montage_max` entries of `mindex` that is not zero, and the offsets inside the tables.

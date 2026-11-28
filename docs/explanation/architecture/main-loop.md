@@ -3,7 +3,7 @@
 How the client runs a frame: the application object, the order in which it steps its systems, and the threads that work beside the main one. This is the arc42 runtime view of one frame, for readers who know the [layers](index.md#5-building-blocks-level-1) and the [system pattern](frameworks.md#how-the-game-extends-the-framework).
 
 !!! warning "Partial"
-    The application object, its systems, the frame's phases and the thread structures are DWARF declarations. The bodies that run the frame are mostly not reconstructed: `sMain::move`, `sDDOMain::move`, `sMain::executeJob`, `sMain::jobProc` and the thread handlers are [stubs](../../reference/glossary.md#stub), bodies not recovered, while `sUnit::move`, `sUnit::moveAfter` and `sUnit::sync` have [rendered bodies](../../reference/glossary.md#rendered-body), real code. The frame order below is read from an enumeration's names and values, so it is *inferred* as the call order until `sDDOMain::move` is reconstructed.
+    The application object, its systems, the frame's phases and the thread structures are [DWARF](../../reference/glossary.md#dwarf) declarations. The bodies that run the frame are mostly not reconstructed: `sMain::move`, `sDDOMain::move`, `sMain::executeJob`, `sMain::jobProc` and the thread handlers are [stubs](../../reference/glossary.md#stub), bodies not recovered, while `sUnit::move`, `sUnit::moveAfter` and `sUnit::sync` have [rendered bodies](../../reference/glossary.md#rendered-body), real code. The frame order below is read from an enumeration's names and values, so it is *[inferred](../../reference/glossary.md#inferred)* as the call order until `sDDOMain::move` is reconstructed.
 
 ## The application object
 
@@ -19,7 +19,7 @@ The game's application is `sDDOMain : sMain` (`DD_ONLINE/prog/sDDOMain.h`). It a
 
 What the order shows:
 
-- **Network before input before game.** `MOVE_PROFILE_010_MOVE_NETWORKS` comes before the input devices (030) and the game (050): a frame sees the packets received since the last one.
+- **Network before input before game.** `MOVE_PROFILE_010_MOVE_NETWORKS` comes before the input devices (030) and the game (050): a frame sees the [packets](../../reference/glossary.md#packet) received since the last one.
 - **Units in three passes.** `240_MOVE_UNIT`, then `320_SYNC_UNIT`, then `330_MOVEAFTER_UNIT`. `sUnit` steps every [move line](game-logic.md#units-and-move-lines) in each pass; its reconstructed `sUnit::move()` walks the lines in the order `getMoveLineId` gives, skips the frame when `sMain` is paused and not skipping, and opens a sync point (`nSyncPoint::SP_BEFORE_MOVE`, `SP_BEFORE_MOVEAFTER`, `SP_BEFORE_SYNC`) before each pass.
 - **Begin and end pairs.** Several systems start work in one phase and collect it later: render (530, 540), GUI (290, 550), GPU particles (360, 560), primitives (490, 580), physics (380, 590), the coprocessor (500, 600). Work between the pair runs on other threads *(inferred from the pairing and the thread members below)*.
 - **Resources after rendering.** The archive manager (610) runs after the frame is drawn.

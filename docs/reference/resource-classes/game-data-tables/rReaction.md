@@ -30,7 +30,7 @@ An enemy's scripted reactions: each record gives a trigger, up to four condition
 
 ## Inner workings
 
-The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cReaction>::load` (0x1aa3cb0), the default `loadCore` (0x1aa3dc0), then `rReaction::loadData` (0x6b9380, a [recorded body](../../glossary.md#body)) per record, 189 bytes on disk (`em015310.rac`: 5 records, 953 bytes; `em022000.rac`: 2 records, 386 bytes; an empty table is 8 bytes). The trigger comes first, before the conditions it sits after in memory:
+The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cReaction>::load` (0x1aa3cb0), the default `loadCore` (0x1aa3dc0), then `rReaction::loadData` (0x6b9380, a [recorded body](../../glossary.md#recorded-body)) per record, 189 bytes on disk (`em015310.rac`: 5 records, 953 bytes; `em022000.rac`: 2 records, 386 bytes; an empty table is 8 bytes). The trigger comes first, before the conditions it sits after in memory:
 
 | Order | Field | On disk | Offset in `cReaction` |
 | --- | --- | --- | --- |

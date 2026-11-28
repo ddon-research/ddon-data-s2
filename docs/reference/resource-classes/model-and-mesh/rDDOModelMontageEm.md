@@ -30,7 +30,7 @@ The enemy form of [rDDOModelMontage](rDDOModelMontage.md): which parts of an ene
 
 ## Inner workings
 
-`rDDOModelMontageEm::load` (0x65f730, a [recorded body](../../glossary.md#body)) reads the whole file into `mpHeader`, checks the magic and the version, and adds the buffer's address to each stored offset: `parts`, `mindex`, `montage`, `cindex`, then each `mindex` entry that is not zero.
+`rDDOModelMontageEm::load` (0x65f730, a [recorded body](../../glossary.md#recorded-body)) reads the whole file into `mpHeader`, checks the magic and the version, and adds the buffer's address to each stored offset: `parts`, `mindex`, `montage`, `cindex`, then each `mindex` entry that is not zero.
 
 The header holds `magic`, `version`, `parts_num`, `montage_num`, `montage_max`, `color_num`, `material_num` and the four table offsets. A montage holds `kind[8]`, an `id` and `modelColor`; a colour record holds `specular`, `albedo` and an `index`. `applyMontage` and `applyMontageFirstSet` apply a montage to a `uModel`. The game cannot write these files; the derived save is written by hand.
 

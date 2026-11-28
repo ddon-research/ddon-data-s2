@@ -4,16 +4,16 @@ status: reconstructed
 
 # rCameraParamList
 
-A list of camera parameter sets for an enemy, an event or a stage, each set a `cCamExParam` object, with the camera list it plays *([inferred](../../glossary.md#inferred) from the members `mParamList`, `mCameraListPath` and from the files' folders `camera/cam` and `event/.../fsm`)*.
+A list of camera parameter sets for an enemy, an event or a [stage](../../glossary.md#stage), each set a `cCamExParam` object, with the camera list it plays *([inferred](../../glossary.md#inferred) from the members `mParamList`, `mCameraListPath` and from the files' folders `camera/cam` and `event/.../fsm`)*.
 
 ## At a glance
 
 | | |
 | --- | --- |
 | Extension | `.cpl` |
-| Version | `DATA_VERSION` 6, the XFS minor version (`u16` at 0x6) |
+| Version | `DATA_VERSION` 6, the [XFS](../../glossary.md#xfs) minor version (`u16` at 0x6) |
 | [DTI](../../glossary.md#dti) id | `0x12c3bfa7` |
-| Base chain | `rCameraParamList : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rCameraParamList : cResource : MtObject` |
 | Category | [Event and camera](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rCameraParamList.h` |
 
@@ -30,7 +30,7 @@ A list of camera parameter sets for an enemy, an event or a stage, each set a `c
 
 ## Inner workings
 
-`rCameraParamList::load` (0x64e660, a [recorded body](../../glossary.md#body)):
+`rCameraParamList::load` (0x64e660, a [recorded body](../../glossary.md#recorded-body)):
 
 1. An `MtSerializer` (64 KiB work buffer) deserializes the [XFS](../../formats/xfs.md) database into `this` with `DATA_VERSION` and `MODE_STATE`; a null result fails the load.
 2. It releases any previous `mprCameraList` and creates the [rCameraList](rCameraList.md) named by `mCameraListPath` through `sArchiveManager::createRes` (`ARC_LOAD_MODE_ONCE`).

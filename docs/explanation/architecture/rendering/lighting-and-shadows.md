@@ -3,7 +3,7 @@
 How the client lights a scene and darkens what lies in shadow. Lights are units like any other: a sun, a sky, lanterns and torches, each a `uLight` of some type. They are drawn into light buffers in the deferred lighting passes, and up to eight of them can also reach one object directly. Shadows are rendered as depth images from each light's point of view and compared with the scene; the sun's shadow is split into cascades, so that near ground gets a sharp shadow and far ground a coarse one. The weather manager moves the sun and fades its light and shadow with the time of day. This page explains each part. It belongs to the [Rendering](index.md) section; [Weather and time](../../features/weather.md) explains the clock and the weather that drive it.
 
 !!! warning "Partial"
-    The classes, members and enums are DWARF's. Most light and shadow methods are [stubs](../../../reference/glossary.md#stub); where this page tells what one does, it cites IDA's decompilation of the ELF (corroboration only). Shader names are read from the PC client's effect file ([Shaders](shaders.md#on-the-pc-clients-files)).
+    The classes, members and enums are [DWARF](../../../reference/glossary.md#dwarf)'s. Most light and shadow methods are [stubs](../../../reference/glossary.md#stub); where this page tells what one does, it cites [IDA](../../../reference/glossary.md#ida)'s decompilation of the [ELF](../../../reference/glossary.md#elf) (corroboration only). Shader names are read from the [PC client](../../../reference/glossary.md#pc-client)'s [effect file](../../../reference/glossary.md#effect-file) ([Shaders](shaders.md#on-the-pc-clients-files)).
 
 ## The light types
 
@@ -15,12 +15,12 @@ Every light is a `uLight`, a [unit](../game-logic.md#units-and-move-lines) with 
 | Point | `uPointLight` | a position and a range from `mStart` to `mEnd`, an optional parent to follow, and a projection angle for a projected texture |
 | Spot | `uSpotLight` | a position, a direction or a target, a range, a cone and its spread, and a falloff |
 | Ambient | `uAmbientLight` | an environment cube map and the strength of the light map and the environment map |
-| Capsule | `uCapsuleLight` | a line from one point to another, lit along its length, such as a glowing blade *(the example is inferred)* |
+| Capsule | `uCapsuleLight` | a line from one point to another, lit along its length, such as a glowing blade *(the example is [inferred](../../../reference/glossary.md#inferred))* |
 | Cuboid | `uCuboidLight` | a box with a width, a height and soft edges at both ends |
 
 More classes build on these: a hemisphere light (`uHemiSphereLight`, a sky colour from above and a ground colour from below, `mRevColor`), cube-map lights that light from a captured image (`uCubeMapLight` and its point, capsule and cuboid forms, with spherical-harmonics factors), a back light (`uBackLight`), and blinking and lantern lights. A light's attributes (`uLight::ATTR`) say whether it fades out, adds spherical harmonics, subtracts light, is computed per pixel, is in view coordinates, is shown, and is limited to a range or a box; its mode (`uLight::MODE`) weights its diffuse and specular parts (`mBalance`).
 
-A light reaches only what shares its group. The group is a bit mask, one bit per group (`uLight::GROUP`), and a model's settings carry a light group of their own ([Models](models.md#levels-of-detail)), so a stage can light its characters and its scenery with different lights *(inferred from the names)*. The scene keeps the lights in its node lists (`sScene::Node`), and each light carries two parameter sets for the dynamic lighting and two for an approximate path, which it switches between by distance (`mLightParam[2]`, `mApproxLightParam[2]`, `mApproximateDisable`) *(inferred from the names)*.
+A light reaches only what shares its group. The group is a bit mask, one bit per group (`uLight::GROUP`), and a model's settings carry a light group of their own ([Models](models.md#levels-of-detail)), so a [stage](../../../reference/glossary.md#stage) can light its characters and its scenery with different lights *(inferred from the names)*. The scene keeps the lights in its node lists (`sScene::Node`), and each light carries two parameter sets for the dynamic lighting and two for an approximate path, which it switches between by distance (`mLightParam[2]`, `mApproxLightParam[2]`, `mApproximateDisable`) *(inferred from the names)*.
 
 ## How light reaches a surface
 

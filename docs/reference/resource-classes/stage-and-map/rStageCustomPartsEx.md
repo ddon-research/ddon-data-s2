@@ -30,7 +30,7 @@ The extended form of [rStageCustomParts](rStageCustomParts.md), used by most cus
 
 ## Inner workings
 
-`rStageCustomPartsEx::load` (0x6c1390, a [harness-verified body](../../glossary.md#body)) reads through an `MtDataReader` of 4,096 bytes:
+`rStageCustomPartsEx::load` (0x6c1390, a [harness-verified body](../../glossary.md#harness-verified)) reads through an `MtDataReader` of 4,096 bytes:
 
 1. `u32` magic, 0x78706373 (`scpx`), and `u32` version, 5.
 2. `mParam` by `Param::load`, as in the base.

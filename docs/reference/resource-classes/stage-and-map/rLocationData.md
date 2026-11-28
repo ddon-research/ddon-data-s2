@@ -30,7 +30,7 @@ A [stage](../../glossary.md#stage)'s named locations: each a position with a rad
 
 ## Inner workings
 
-`rLocationData::load` (0x69fcb0, a [recorded body](../../glossary.md#body)) reads through an `MtDataReader`:
+`rLocationData::load` (0x69fcb0, a [recorded body](../../glossary.md#recorded-body)) reads through an `MtDataReader`:
 
 1. `u32` magic, 0x64636c (`lcd\0`).
 2. `u32` version, 16.

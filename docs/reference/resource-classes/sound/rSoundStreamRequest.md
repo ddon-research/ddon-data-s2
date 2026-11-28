@@ -4,7 +4,7 @@ status: reconstructed
 
 # rSoundStreamRequest
 
-The table for streamed sound, music and spoken lines: stream sources with their length, sample count, channels, rate and loop points, the request elements that play them from memory or disk, and speakers and directional curves *(from the load and save's `StreamInfo`, `Element`, `SoundSource` records; the uses are inferred from the files' folders `sound/stream/bgm` and `sound/stream/note`)*.
+The table for streamed sound, music and spoken lines: stream sources with their length, sample count, channels, rate and loop points, the request elements that play them from memory or disk, and speakers and directional curves *(from the load and save's `StreamInfo`, `Element`, `SoundSource` records; the uses are [inferred](../../glossary.md#inferred) from the files' folders `sound/stream/bgm` and `sound/stream/note`)*.
 
 ## At a glance
 
@@ -13,14 +13,14 @@ The table for streamed sound, music and spoken lines: stream sources with their 
 | Extension | `.stqr` |
 | Version | `NativeFileVersion = 2` (`u32` at 0x4, after the magic `STQR`); 2 in 64 of 64 sampled files |
 | [DTI](../../glossary.md#dti) id | `0x167dbbff` |
-| Base chain | `rSoundStreamRequest : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rSoundStreamRequest : cResource : MtObject` |
 | Category | [Sound](index.md) |
 | Header | `recompilation/src/XFramework/rSoundStreamRequest.h` |
 
 ## Status
 
 !!! note "Stream sources"
-    Its stream source packages have no file in the corpus, so the harness places placeholders for them.
+    Its stream source packages have no file in the corpus, so the [harness](../../glossary.md#harness) places [placeholders](../../glossary.md#placeholder) for them.
 
 | | |
 | --- | --- |
@@ -33,7 +33,7 @@ The table for streamed sound, music and spoken lines: stream sources with their 
 
 ## Inner workings
 
-`rSoundStreamRequest::load` (0x1203730, a [recorded body](../../glossary.md#body)) frees the previous data, reads the file into `mpRawData` and checks `Magic` and `Version` as [rSoundRequest](rSoundRequest.md) does. Then:
+`rSoundStreamRequest::load` (0x1203730, a [recorded body](../../glossary.md#recorded-body)) frees the previous data, reads the file into `mpRawData` and checks `Magic` and `Version` as [rSoundRequest](rSoundRequest.md) does. Then:
 
 1. `mSourceNum` and `mElementNum` come from the header, and `mpElement` points at `ElementOffset`. It allocates `mSourceNum` `SoundSource` objects.
 2. Per source, the `StreamInfo` at `StreamInfoOffset` gives its path; the element whose `mSrcFileNameTableIndex` names the source is required. A disk read (`SOUND_STREAM_READ_DISK`) adds mode bits by `mDiskLocation`. When the sound system uses stream source packages and the location allows, one [rSoundStreamSourcePackage](rSoundStreamSourcePackage.md) of the request's own path is created and shared. A memory read (`SOUND_STREAM_READ_MEMORY`) creates the source now, from the package or as an [rSoundSource](rSoundSource.md) of the DTI in `StreamInfo`.

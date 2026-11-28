@@ -38,7 +38,7 @@ A dungeon [stage](../../glossary.md#stage)'s warp points: for each group of posi
 4. `mWarpInfoList` through `nDDOIO::readMtArray`: a count, then `cWarpInfo` entries, each with an index list (`mPosIndex`), `mGroupNo` (`s16`), `mTargetStageNo` (`u16`) and `mTargetGroupNo` (`s16`).
 5. `mPositionList`: a count, then one `cPosition` per entry, three floats (`mPos`).
 
-`rDungeonMarker::save` (0x65bb50, a [recorded body](../../glossary.md#body)) writes the same: the warp list through `nDDOIO::writeMtArray`, and the positions as one `writeV3` each.
+`rDungeonMarker::save` (0x65bb50, a [recorded body](../../glossary.md#recorded-body)) writes the same: the warp list through `nDDOIO::writeMtArray`, and the positions as one `writeV3` each.
 
 ## Sample values
 

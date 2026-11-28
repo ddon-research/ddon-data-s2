@@ -30,7 +30,7 @@ Where [quest](../../glossary.md#quest) markers go on a [stage](../../glossary.md
 
 ## Inner workings
 
-`rQuestMarkerInfo::load` (0x6e26a0) reads the magic and the version (either wrong returns false), then `mStageNo` (0x70, `u32`) and `mInfoList` (0x78) with `nDDOIO::readMtArray`: a count and that many `cInfo` by their own `load` (`mGroupNo`, `mUniqueId`, `mPos` as an `MtVector3`). `rQuestMarkerInfo::save` (0x6e2760, a [recorded body](../../glossary.md#body)) writes the magic, 1, the stage number, the count and each entry's `save`.
+`rQuestMarkerInfo::load` (0x6e26a0) reads the magic and the version (either wrong returns false), then `mStageNo` (0x70, `u32`) and `mInfoList` (0x78) with `nDDOIO::readMtArray`: a count and that many `cInfo` by their own `load` (`mGroupNo`, `mUniqueId`, `mPos` as an `MtVector3`). `rQuestMarkerInfo::save` (0x6e2760, a [recorded body](../../glossary.md#recorded-body)) writes the magic, 1, the stage number, the count and each entry's `save`.
 
 ## Sample values
 

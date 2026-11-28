@@ -30,7 +30,7 @@ What [pawns](../../glossary.md#pawn) say about a [quest](../../glossary.md#quest
 
 ## Inner workings
 
-`rPawnQuestTalk::load` (0x6b53b0) reads the magic and the version (either wrong returns false), then `mTalkDataList` (0x70) with `nDDOIO::readMtArray`: a count and that many `cTalkData` (`mGroupSerial`, `u32`; `mMsgType`, `mResType`, `mParsonality`, `u8`). `rPawnQuestTalk::save` (0x6b5460, a [recorded body](../../glossary.md#body)) writes the magic, 1, the count and each entry's `save`.
+`rPawnQuestTalk::load` (0x6b53b0) reads the magic and the version (either wrong returns false), then `mTalkDataList` (0x70) with `nDDOIO::readMtArray`: a count and that many `cTalkData` (`mGroupSerial`, `u32`; `mMsgType`, `mResType`, `mParsonality`, `u8`). `rPawnQuestTalk::save` (0x6b5460, a [recorded body](../../glossary.md#recorded-body)) writes the magic, 1, the count and each entry's `save`.
 
 ## Sample values
 

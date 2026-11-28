@@ -4,7 +4,7 @@ status: reconstructed
 
 # rSoundSubMixer
 
-One sub-mixer state: whether it is active, its priority, equalizer and reverb presets, and faders that set a send's volume, equalizer and effect with transition, sustain and release times *(from the load's `Fader` records and the members `mActive`, `mPriority`, `mEQPreset`, `mReverbPreset`; the use is inferred from file names such as `mix000_ini`, `mix307_pl`, `mix407_demo`)*.
+One sub-mixer state: whether it is active, its priority, equalizer and reverb presets, and faders that set a send's volume, equalizer and effect with transition, sustain and release times *(from the load's `Fader` records and the members `mActive`, `mPriority`, `mEQPreset`, `mReverbPreset`; the use is [inferred](../../glossary.md#inferred) from file names such as `mix000_ini`, `mix307_pl`, `mix407_demo`)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ One sub-mixer state: whether it is active, its priority, equalizer and reverb pr
 | Extension | `.smxr` |
 | Version | `NativeFileVersion = 1` (`u32` at 0x4, after the magic `SMXR`); 1 in 28 of 28 files |
 | [DTI](../../glossary.md#dti) id | `0x30fc745f` |
-| Base chain | `rSoundSubMixer : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rSoundSubMixer : cResource : MtObject` |
 | Category | [Sound](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rSoundSubMixer.h` |
 
@@ -30,7 +30,7 @@ One sub-mixer state: whether it is active, its priority, equalizer and reverb pr
 
 ## Inner workings
 
-`rSoundSubMixer::load` (0x6ff040, a [recorded body](../../glossary.md#body)) reads through an `MtDataReader`:
+`rSoundSubMixer::load` (0x6ff040, a [recorded body](../../glossary.md#recorded-body)) reads through an `MtDataReader`:
 
 1. A `NATIVE_FILE_HEADER`; `Magic` and `Version` must match. The previous faders are deleted.
 2. `mActive`, `mPriority` (`s8`), alignment to 4, then the `mEQPreset` and `mReverbPreset` blocks.

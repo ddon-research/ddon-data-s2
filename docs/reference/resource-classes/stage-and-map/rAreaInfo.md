@@ -36,7 +36,7 @@ The list of the world's areas, each with an id and a position on the world map *
 2. `u32` version, 2.
 3. `mAreaInfo`, an `MtTypedArray<rAreaInfo::cAreaInfo>`, through `nDDOIO::readMtArray`: a `u32` count, then per entry `mAreaId` (`u32`), `mPosX` and `mPosY` (`s32`).
 
-`rAreaInfo::save` (0x643cf0, an [approximate body](../../glossary.md#body)) writes the same fields in the same order.
+`rAreaInfo::save` (0x643cf0, an [approximate body](../../glossary.md#approximate-body)) writes the same fields in the same order.
 
 ## Sample values
 

@@ -30,7 +30,7 @@ The spots an area's Area Master menu shows on the map: per spot its id, category
 
 ## Inner workings
 
-A default [rTbl2](../../formats/rtbl2.md) table. `loadData` (0x645b10, a [recorded body](../../glossary.md#body)) reads each `cAreaMasterSpotData` member by member with `nDDOIO::readData`: `mSpotId`, `mCategoryNo`, `mMessageId` (`u32`), `mStageNoMap` (`s32`), `mPosX`, `mPosY`, `mPosZ` (`f32`), `mImageId` (`u16`), `mRecommendLevel`, `mKeyType`, `mMaskType` (`u8`) and `mPosHide` (`bool`). The class has no `save`; the [round trip](../../glossary.md#round-trip) uses the reconstruction's derived save.
+A default [rTbl2](../../formats/rtbl2.md) table. `loadData` (0x645b10, a [recorded body](../../glossary.md#recorded-body)) reads each `cAreaMasterSpotData` member by member with `nDDOIO::readData`: `mSpotId`, `mCategoryNo`, `mMessageId` (`u32`), `mStageNoMap` (`s32`), `mPosX`, `mPosY`, `mPosZ` (`f32`), `mImageId` (`u16`), `mRecommendLevel`, `mKeyType`, `mMaskType` (`u8`) and `mPosHide` (`bool`). The class has no `save`; the [round trip](../../glossary.md#round-trip) uses the reconstruction's derived save.
 
 ## Sample values
 

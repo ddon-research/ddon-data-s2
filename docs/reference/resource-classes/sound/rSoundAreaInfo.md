@@ -4,7 +4,7 @@ status: reconstructed
 
 # rSoundAreaInfo
 
-The sound setup of one stage area: its stage and area numbers, the ambience and music by day, night, cycle and battle, the equalizer lengths, the sound zones, the ground-attribute sound requests, and the ambient and music requests *(from the members `mStageNo`, `mAreaNo`, `mDayBgmNo`, `mNightBgmNo`, `mBtlBgmNo`, `mpSndZoneRes`, `mpAttributeSTQRes`, `mpBgmSTQRes` and the files' folder `stage/.../sound/etc`)*.
+The sound setup of one [stage](../../glossary.md#stage) area: its stage and area numbers, the ambience and music by day, night, cycle and battle, the equalizer lengths, the sound zones, the ground-attribute sound requests, and the ambient and music requests *(from the members `mStageNo`, `mAreaNo`, `mDayBgmNo`, `mNightBgmNo`, `mBtlBgmNo`, `mpSndZoneRes`, `mpAttributeSTQRes`, `mpBgmSTQRes` and the files' folder `stage/.../sound/etc`)*.
 
 ## At a glance
 
@@ -13,7 +13,7 @@ The sound setup of one stage area: its stage and area numbers, the ambience and 
 | Extension | `.sar` |
 | Version | `DATA_VERSION` 15 (`u32` at 0x4, after the magic `sar\0`) |
 | [DTI](../../glossary.md#dti) id | `0x2243c1dc` |
-| Base chain | `rSoundAreaInfo : cResource : MtObject` |
+| [Base chain](../../glossary.md#base-chain) | `rSoundAreaInfo : cResource : MtObject` |
 | Category | [Sound](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rSoundAreaInfo.h` |
 
@@ -30,7 +30,7 @@ The sound setup of one stage area: its stage and area numbers, the ambience and 
 
 ## Inner workings
 
-`rSoundAreaInfo::load` (0x6eb650, a harness-verified approximate body) reads through an `MtDataReader`:
+`rSoundAreaInfo::load` (0x6eb650, a [harness-verified](../../glossary.md#harness-verified) [approximate body](../../glossary.md#approximate-body)) reads through an `MtDataReader`:
 
 1. `u32` magic 0x726173 (`sar\0`) and `u32` version `DATA_VERSION`.
 2. `mStageNo`, `mAreaNo`, `mIsAmb`, `mBgmNo`, `mDayBgmNo`, `mNightBgmNo`, `mIsSecond`, `mIsAmb2`, `mBgmNo2`, `mDayBgmNo2`, `mNightBgmNo2`, `mIsCycle`, `mCycleBgmNo`, `mBtlBgmNo`, `mBtlBgmOutroNo`, and `mEqLength[0..3]`.

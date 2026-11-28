@@ -30,7 +30,7 @@ How each weather looks on one [stage](../../glossary.md#stage): per weather its 
 
 ## Inner workings
 
-The [rTbl2](../../formats/rtbl2.md) table loads through `rTbl2<cWeatherParamInfo>::load` (0x1aba450, rendered) and `loadCore`, which call `rWeatherParamInfoTbl::loadData` (0x714970, a [recorded body](../../glossary.md#body)) once per record:
+The [rTbl2](../../formats/rtbl2.md) table loads through `rTbl2<cWeatherParamInfo>::load` (0x1aba450, rendered) and `loadCore`, which call `rWeatherParamInfoTbl::loadData` (0x714970, a [recorded body](../../glossary.md#recorded-body)) once per record:
 
 1. `mWeatherParam` by its own `load`.
 2. `mWeatherID`, `mWeatherSoundVolume`, `mWeatherStarIntensity`, `mLightMainIntensityScale`, `mLightMainSatuationScale`, `mLightSubDayColor`, `mLightHemiDayColor`, `mLightHemiDayRevColor`.

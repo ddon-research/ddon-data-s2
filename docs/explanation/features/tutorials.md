@@ -3,7 +3,7 @@
 How the client opens its tutorial guides (the illustrated help pages a player collects in the menu), what opens each, the files they read, how they are named, and what the client keeps against what the server holds. The tutorial *quests* are quests and have their own section in [Quests](quests.md#types-and-categories); this page links them rather than repeating them. For readers who know the [game logic](../architecture/game-logic.md).
 
 !!! warning "Partial"
-    The classes, members, enums and parameter names are DWARF's. The guide units in the reconstruction bundle of 2026-11-28 (`output_2026-11-28_031_merge664`: `sTutorialGuide`, `sGuideExt`, `rTutorialList`, `rTutorialDialogMessage`, `rSituationMsgCtrl`, `uGUIMenuTutorial`, `uGUITutorialAnnounce`, `uGUITutorialPop`) hold 134 methods with code, of which 103 have rendered bodies and 31 are stubs. The drivers `sTutorialGuide::move`, `openGuide`, `addOpenGuideNo`, `loadGuideArc` and `registerGuideFromSavedata` are stubs; where this page tells what they do, it cites IDA's decompilation of the ELF (corroboration only), and says so.
+    The classes, members, enums and parameter names come from the ELF's debug information (DWARF), so they are facts. The guide units (`sTutorialGuide`, `sGuideExt`, `rTutorialList`, `rTutorialDialogMessage`, `rSituationMsgCtrl`, `uGUIMenuTutorial`, `uGUITutorialAnnounce`, `uGUITutorialPop`) hold 134 methods with code: 103 have a *rendered* body (code the reconstruction recovered) and 31 are *stubs* (a body not recovered) ([glossary](../../reference/glossary.md)). The drivers `sTutorialGuide::move`, `openGuide`, `addOpenGuideNo`, `loadGuideArc` and `registerGuideFromSavedata` are stubs; where this page tells what they do, it cites IDA's decompilation of the ELF (corroboration only), and says so.
 
 ## At a glance
 
@@ -22,7 +22,7 @@ How the client opens its tutorial guides (the illustrated help pages a player co
 - **[rTutorialList](../../reference/resource-classes/game-data-other/rTutorialList.md)** → **`cTutorialNode`**: `mId`, `mSortNo`, `mTitleGmdIdx` (the name in `RES_ID_TUTO_GUIDE_NAME`), `mCategory`, `mOpenQuestId`.
 - **[rTutorialDialogMessage](../../reference/resource-classes/gui-and-text/rTutorialDialogMessage.md)** (`.tdm`), one guide's pages: `mTitleGmdIdx`, `mCategoryGmdIdx`, and `mPageInfo : cDialogPage[]`, each page a text (`mTextGmdIdx`) and an image (`mImageId`). `createGuideData(GuideNo)` loads the guide's text package from the archive `tutorial_guide_%d` as `RES_ID_TGUIDE_GMD` (a rendered body the oracle proves).
 - **The GUI:** `uGUIMenuTutorial` lists the open guides by category (`RES_ID_TUTORIAL_LIST_GUI`, `RES_ID_TUTORIAL_GMD`, `RES_ID_TUTORIAL_GUIDE_CATEGORY_GMD`), `uGUITutorialPop` shows a guide's pages (`mGuideNo`, `mPageNo`, `mImgNo`, a pager and the image's archive ticket `mImgArcTicket`), `uGUITutorialAnnounce` announces a new one.
-- **`sGuideExt : sGuideBase` is not a tutorial.** It holds the platform's navigation and rich presence (`mpNav : MtNetCom::INative*`, `mpRichPresence : MtNetCom::IRichPresence*`, `setRichPresence(user_index)`): the "guide" of the platform's own menus *(inferred from the members' types)*. FEATURES-0 grouped it here by its name.
+- **`sGuideExt : sGuideBase` is not a tutorial.** It holds the platform's navigation and rich presence (`mpNav : MtNetCom::INative*`, `mpRichPresence : MtNetCom::IRichPresence*`, `setRichPresence(user_index)`): the "guide" of the platform's own menus *(inferred from the members' types)*. Only its name groups it here.
 
 ## How a guide opens
 
@@ -60,7 +60,7 @@ A guide is one number, `cTutorialNode::mId`, from 8 to 337 (174 numbers, not con
 
 ## The situation talk
 
-`rSituationMsgCtrl` (`.smc`) belongs to an NPC's conversation more than to the guides: each file holds `cSituationData` records, a message group (`mGroupSerial`) bounded by a start quest (`mStartQuestId`, `mIsStartQuestIdStart`) and an end quest (`mEndQuestId`, `mIsEndQuestIdStart`). Of 3,987 records in the 577 files, 461 name a start and an end quest, all main quests (`0000` 234, `0002` 227); 42 mark the start as the quest's start rather than its clear, 53 the end *(inferred from the members' names)*. `cpTalk::getSituationTalkIdx` chooses the record (its locals: `isStart`, `isEnd`, `pTask : cQuestTask*`; a stub), and `isTalkedSituationTalk` remembers that it was said. So an NPC's line follows the story's progress. FEATURES-0 placed the class here; the NPC pages may describe it further.
+`rSituationMsgCtrl` (`.smc`) belongs to an NPC's conversation more than to the guides: each file holds `cSituationData` records, a message group (`mGroupSerial`) bounded by a start quest (`mStartQuestId`, `mIsStartQuestIdStart`) and an end quest (`mEndQuestId`, `mIsEndQuestIdStart`). Of 3,987 records in the 577 files, 461 name a start and an end quest, all main quests (`0000` 234, `0002` 227); 42 mark the start as the quest's start rather than its clear, 53 the end *(inferred from the members' names)*. `cpTalk::getSituationTalkIdx` chooses the record (its locals: `isStart`, `isEnd`, `pTask : cQuestTask*`; a stub), and `isTalkedSituationTalk` remembers that it was said. So an NPC's line follows the story's progress. Its name groups the class here; [NPCs and dialogue](npcs.md) describes it with the NPCs' talk.
 
 ## Client side and server side
 
@@ -81,7 +81,6 @@ Node: `mId` 8, `mCategory` 3 (About Quests), `mSortNo` 210, `mOpenQuestId` 2 (ma
 ## Sources and method
 
 - The classes, members, enums and parameter names: the exported headers (`sTutorialGuide.h`, `sGuideExt.h`, `rTutorialList.h`, `rTutorialDialogMessage.h`, `rSituationMsgCtrl.h`, `uGUIMenuTutorial.h`, `uGUITutorialPop.h`, `uGUITutorialAnnounce.h`, `cCharacterData.h`, `cpTalk.h`, `cQuestTask.h`).
-- The bodies: the bundle `output_2026-11-28_031_merge664`; counts by `feature_census.py`.
-- The files: the raw tree `nativePC/rom/` and ddon-extractor's JSON (`tutorial_guide_list.tlt`, every `.tdm` and `.smc`), by `feature_files.py`. The category and quest names are the extractor's.
+- The bodies and their counts: the reconstruction the [Home](../../index.md) page names.
+- The files: the raw tree `nativePC/rom/` and ddon-extractor's JSON (`tutorial_guide_list.tlt`, every `.tdm` and `.smc`). The category and quest names are the extractor's.
 - Corroboration only: IDA's decompilation of `sTutorialGuide::move`, `openGuide`, `addOpenGuideNo` and the callers of `openGuide`.
-- The scripts are in the reconstructor's `specs/031-hybrid-reconstruction/research/scripts/feature-events-1/`.

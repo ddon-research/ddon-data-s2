@@ -3,7 +3,7 @@
 How the client builds the editor for a new character, a new pawn and the beauty parlour: the classes, the steps, the palettes and presets it offers, the files of the NPCs' and enemies' looks that share its format, and what the client offers against what the server unlocks and stores. For readers who know the [game logic](../architecture/game-logic.md).
 
 !!! warning "Partial"
-    The classes, members, enums and parameter names are DWARF's. The editor's units in the reconstruction bundle of 2026-11-28 (`output_2026-11-28_031_merge664`: `aCharacterEdit`, `uCharacterEdit`, `cpCharacterEdit`, `nCharacterEdit`, `uGUICharacterEdit`, `uGUICharacterEditPopCard`, `uGUICharaEditPartsWrap`, `cCharacterEditPaletteBase`, the eleven resource classes and `Protocol/PacketData/CharacterEdit`) hold 763 methods with code, of which 485 have rendered bodies and 278 are stubs. The step driver `aCharacterEditGame::moveMain` is a stub, as are 60 of `cpCharacterEdit`'s 77 methods; where this page tells what they do, it reads the enums and the members, and says so.
+    The classes, members, enums and parameter names come from the ELF's debug information (DWARF), so they are facts. The editor's units (`aCharacterEdit`, `uCharacterEdit`, `cpCharacterEdit`, `nCharacterEdit`, `uGUICharacterEdit`, `uGUICharacterEditPopCard`, `uGUICharaEditPartsWrap`, `cCharacterEditPaletteBase`, the eleven resource classes and `Protocol/PacketData/CharacterEdit`) hold 763 methods with code: 485 have a *rendered* body (code the reconstruction recovered) and 278 are *stubs* (a body not recovered) ([glossary](../../reference/glossary.md)). The step driver `aCharacterEditGame::moveMain` is a stub, as are 60 of `cpCharacterEdit`'s 77 methods; where this page tells what they do, it reads the enums and the members, and says so.
 
 ## At a glance
 
@@ -43,7 +43,7 @@ The steps are `aCharacterEditGame`'s enum; their order is *inferred from the nam
 4. **Registering a pawn** (`MOVE_R1_PAWN_REGISTER`, `_WAIT`, `GET_PAWN_DATA_WAIT`, `JOIN_PARTY_MY_PAWN`, `_WAIT`): the server stores the pawn, and it joins the party.
 5. **The end** (`MOVE_R1_MOVE`, `MOVE_R1_END`).
 
-A palette entry carries when it is offered: `mFlag` has `FLAG_IS_AVAILABLE_PLAYER_FIRST_EDIT` 1, `_PLAYER_HAIR_SALOON` 2, `_PAWN_FIRST_EDIT` 4, `_PAWN_HAIR_SALOON` 8 and `_REWARD` 16. In the files, read through their DWARF layout, only 4 entries set a flag, all `FLAG_IS_AVAILABLE_REWARD`, all in `pl/pl_hair.edt_mod_pal`; every other entry is 0 (`feature_files.py`). `mReleaseVersion` is 256, 257, 258 or 512 *(inferred: releases 1.0, 1.1, 1.2 and 2.0, from the values against the seasons)*, and every `mIconNo` is 0.
+A palette entry carries when it is offered: `mFlag` has `FLAG_IS_AVAILABLE_PLAYER_FIRST_EDIT` 1, `_PLAYER_HAIR_SALOON` 2, `_PAWN_FIRST_EDIT` 4, `_PAWN_HAIR_SALOON` 8 and `_REWARD` 16. In the files, read through their DWARF layout, only 4 entries set a flag, all `FLAG_IS_AVAILABLE_REWARD`, all in `pl/pl_hair.edt_mod_pal`; every other entry is 0. `mReleaseVersion` is 256, 257, 258 or 512 *(inferred: releases 1.0, 1.1, 1.2 and 2.0, from the values against the seasons)*, and every `mIconNo` is 0.
 
 ## The resources
 
@@ -99,7 +99,6 @@ The enums are DWARF's ([all 53 named ones and the classes' unnamed ones](../../r
 ## Sources and method
 
 - The classes, members, enums and parameter names: the exported headers (`aCharacterEdit.h`, `uCharacterEdit.h`, `cpCharacterEdit.h`, `nCharacterEdit.h`, `uGUICharacterEdit.h`, `uGUICharaEditPartsWrap.h`, `cCharacterEditPaletteBase.h`, the `rCharacterEdit*.h` and `rFacialEditJointPreset.h` headers, `Protocol/PacketData/CharacterEdit.h`, `Character.h`, `Protocol/UserSession/S2C.h`).
-- The bodies: the bundle `output_2026-11-28_031_merge664`; counts and string literals by `feature_census.py` and `rg`.
-- The files: the raw tree `nativePC/rom/` (paths; the palettes' common head read through its DWARF layout), by `feature_files.py`. The extractor writes no JSON for the model and preset palettes and prints a texture palette's path as one number, so this page reads the raw files.
+- The bodies and their counts: the reconstruction the [Home](../../index.md) page names.
+- The files: the raw tree `nativePC/rom/` (paths; the palettes' common head read through its DWARF layout). The extractor writes no JSON for the model and preset palettes and prints a texture palette's path as one number, so this page reads the raw files.
 - Corroboration only: the ELF's strings (the path formats). No IDA read was needed for this page.
-- The scripts are in the reconstructor's `specs/031-hybrid-reconstruction/research/scripts/feature-events-1/`.

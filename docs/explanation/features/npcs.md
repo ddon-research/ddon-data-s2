@@ -3,7 +3,7 @@
 How the client's NPCs are built and how they talk: the classes that hold an NPC and a conversation, how a talk advances, the files it reads, what the NPC number means and where it recurs, the types, and why no packet names an NPC. For readers who know the [game logic](../architecture/game-logic.md) and the [network layers](../architecture/network.md).
 
 !!! warning "Partial"
-    The classes, members, enums and parameter names are DWARF's. The NPC and talk units in the reconstruction bundle of 2026-11-28 (`output_2026-11-28_031_merge664`: every class whose unit names `Npc`, `NPC` or `Talk`, the pawn, room and quest units aside) hold 586 methods with code in 31 classes, of which 424 have rendered bodies and 162 are stubs. The drivers are stubs: `sNpcManager::move`, `createUnit`, `applyNpcInfo`, `getNpcName` and `isEnableFunction`; `sTalkManager::moveNormalMsg` and `callFSMEventMsg`; `nTalk::getNextState`, `funcId2TalkState` and `talkState2FuncId`; `cpTalk::move`, `finishTalk` and `getSituationTalkIdx`; `cTalkMsgData::setDispGrpNoFromGrpType`. Rendered are `sTalkManager::move` and `setNpcWindowText`, `sNpcManager::createNpcLedgerList`, `getMeetingPlace` and `isHaveFunction`, `cTalkMsgData::isExistGrpType` and `getTalkNpcId`. Where this page tells what a driver does, it cites IDA's decompilation of the ELF (corroboration only, never a fact on its own), and says so. The ELF holds the client only: no line of server code is in it.
+    The classes, members, enums and parameter names come from the ELF's debug information (DWARF), so they are facts. The NPC and talk units (every class whose unit names `Npc`, `NPC` or `Talk`, the pawn, room and quest units aside) hold 586 methods with code in 31 classes: 424 have a *rendered* body (code the reconstruction recovered) and 162 are *stubs* (a body not recovered) ([glossary](../../reference/glossary.md)). The drivers are stubs: `sNpcManager::move`, `createUnit`, `applyNpcInfo`, `getNpcName` and `isEnableFunction`; `sTalkManager::moveNormalMsg` and `callFSMEventMsg`; `nTalk::getNextState`, `funcId2TalkState` and `talkState2FuncId`; `cpTalk::move`, `finishTalk` and `getSituationTalkIdx`; `cTalkMsgData::setDispGrpNoFromGrpType`. Rendered are `sTalkManager::move` and `setNpcWindowText`, `sNpcManager::createNpcLedgerList`, `getMeetingPlace` and `isHaveFunction`, `cTalkMsgData::isExistGrpType` and `getTalkNpcId`. Where this page tells what a driver does, it cites IDA's decompilation of the ELF (corroboration only, never a fact on its own), and says so. The ELF holds the client only: no line of server code is in it.
 
 ## At a glance
 
@@ -68,7 +68,7 @@ Every NPC and dialogue file, with its path ([the conversations' 15 patterns and 
 
 The other 9 of rMsgSet's 15 path patterns (2,290 files) are the pawns' ([Pawns](pawns.md#the-resources)). `rNpcConstItem` is held by `sNpcManager` too (`mpNpcConstItem`); its file belongs to the items' feature.
 
-**Where rSituationMsgCtrl belongs.** FEATURES-0 placed it under the tutorials; it belongs here. 553 of its 577 files sit in an NPC's archive beside its base `.mss` and `.gmd`, with the same name `n%04d`; the classes that hold it are the NPC's talk (`cpTalk::mpSituation`, `cTalkMsgData::mpSituation`); its entries name the groups of the same NPC's conversation (3,690 of 3,691 entries); and its windows are main-quest progress, not tutorial steps (all 922 window quest ids are `0000` or `0002` main quests). The tutorial link was the windows' quest ids; the file's owner and reader is the NPC.
+**Where rSituationMsgCtrl belongs.** By its name it could be the tutorials'; it belongs here. 553 of its 577 files sit in an NPC's archive beside its base `.mss` and `.gmd`, with the same name `n%04d`; the classes that hold it are the NPC's talk (`cpTalk::mpSituation`, `cTalkMsgData::mpSituation`); its entries name the groups of the same NPC's conversation (3,690 of 3,691 entries); and its windows are main-quest progress, not tutorial steps (all 922 window quest ids are `0000` or `0002` main quests). The tutorial link was the windows' quest ids; the file's owner and reader is the NPC.
 
 ## The NPC number
 
@@ -128,8 +128,7 @@ The ledger: Seneka, female, a Priest (`JobId` 4), titled "Lestania News", `UNIT_
 ## Sources and method
 
 - The classes, members, enums and parameter names: the exported headers, `recompilation/src/DD_ONLINE/prog/` (`sNpcManager.h`, `rNpcLedgerList.h`, `sTalkManager.h`, `nTalk.h`, `cpTalk.h`, `cTalkMsgData.h`, `rMsgSet.h`, `rSituationMsgCtrl.h`).
-- The bodies: the reconstruction bundle `output_2026-11-28_031_merge664`; the counts by `feature_bodies.py`, the enums by `feature_enums.py`.
-- The files: every file of the PC client's dump (build 02030004) through ddon-extractor's JSON; the counts by `feature_files.py` and `npc_numbers.py`. The extractor names the ledger's values its own way; this page gives DWARF's names where both exist.
+- The bodies and their counts: the reconstruction the [Home](../../index.md) page names.
+- The files: every file of the PC client's dump (build 02030004) through ddon-extractor's JSON. The extractor names the ledger's values its own way; this page gives DWARF's names where both exist.
 - Corroboration only: IDA's decompilation of the PS4 ELF (`getNextState`, `funcId2TalkState` and its table, `isEnableFunction`, `getSituationTalkIdx`, `setDispGrpNoFromGrpType`, `getNpcName`) and the ELF's strings (the path formats, the resource names).
-- The packets: a search of the exported headers for `S2C_` and `C2S_` names with `NPC` (none); the C2S coverage is the reconstructor's packet census (`specs/031-hybrid-reconstruction/research/packet-census-0/report.md`).
-- The scripts are in the reconstructor's `specs/031-hybrid-reconstruction/research/scripts/feature-pawns-1/`.
+- The packets: a search of the exported headers for `S2C_` and `C2S_` names with `NPC` (none).

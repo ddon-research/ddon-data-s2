@@ -3,7 +3,7 @@
 How the client keeps a character's achievements, its daily login stamps and the rankings: the achievement table it loads at start, the counts its Arisen card shows, and the packets that carry the progress. The client holds the table of what can be achieved and how it is named; the server holds what a character has achieved and every reward. For readers who know the [game logic](../architecture/game-logic.md) and the [network layers](../architecture/network.md).
 
 !!! warning "Partial"
-    The classes, members, enums and parameter names are DWARF's. The achievement units of the reconstruction bundle of 2026-11-28 (`output_2026-11-28_031_merge664`: every class whose unit names an achievement, a trophy, a stamp, a ranking, the login bonus or the Arisen card, and the methods of `cNetGameServer` and its connection that do) hold 641 methods with code in 30 classes, of which 396 have rendered bodies and 245 are stubs. `uGUIArisenCard` has 87 (40 rendered), `uGUIRankingBoard` 57 (28), `uGUIArisenCardPop` 51 (34), `cNetGameServer`'s achievement and ranking methods 34 (22) and `uGUILoginBonus` 32 (16). The table's code is rendered (`rAchievement` and `rAchievementHeader`, 5 of 5 each; `sGUIExt::getAchievementName`, proven; `getAchievementData`, approximate), the loader is a stub (`sGUIExt::loadResidentResource`, read here through IDA's cross-references to its strings).
+    The classes, members, enums and parameter names come from the ELF's debug information (DWARF), so they are facts. The achievement units of the reconstruction (every class whose unit names an achievement, a trophy, a stamp, a ranking, the login bonus or the Arisen card, and the methods of `cNetGameServer` and its connection that do) hold 641 methods with code in 30 classes: 396 have a *rendered* body (code the reconstruction recovered) and 245 are *stubs* (a body not recovered) ([glossary](../../reference/glossary.md)). `uGUIArisenCard` has 87 (40 rendered), `uGUIRankingBoard` 57 (28), `uGUIArisenCardPop` 51 (34), `cNetGameServer`'s achievement and ranking methods 34 (22) and `uGUILoginBonus` 32 (16). The table's code is rendered (`rAchievement` and `rAchievementHeader`, 5 of 5 each; `sGUIExt::getAchievementName`, proven; `getAchievementData`, approximate), the loader is a stub (`sGUIExt::loadResidentResource`, read here through IDA's cross-references to its strings).
 
 ## At a glance
 
@@ -27,9 +27,9 @@ So the client names and sorts achievements and draws the progress, and the serve
 - **`uGUIArisenCard`**, the character's card: the skills and abilities, the play history (`mHistoryList[17]`), and the achievements' page (`mpAchieveName`); **`uGUIArisenCardPop`** and **`uGUIArisenCardPopPawn`** are its pop-ups for another player and a pawn.
 - **`uGUILoginBonus`**, the stamp card: `mListSeqIcon[8]` (`SEQ_LIST_NUM = 8`) and `mListCumIcon[10]` (`CUM_LIST_NUM = 10`), a row of consecutive days and a row of cumulative stamps *(inferred from the names; the packet's `CDataStampBonusDaily` and `CDataStampBonusTotal` are the two)*.
 - **`uGUIRankingBoard`**, the boards (`cListInfo::mRegisterdNum`) and a board's ranks (`cRankingInfo::mRank`, and `stMyRanking`, one's own).
-- **The platform layers** `MtNetAchievement`, `MtNetRanking` (the MT framework) and `nNetwork`, `nCaplink` (`cCaplinkContentAchievementGet`, `...ListGet`, `...RelationGet`) carry the platform's and Capcom's site's achievements; they are a separate route from the game server's packets *(inferred from the namespaces; FEATURES-0 counted them with the feature)*.
+- **The platform layers** `MtNetAchievement`, `MtNetRanking` (the MT framework) and `nNetwork`, `nCaplink` (`cCaplinkContentAchievementGet`, `...ListGet`, `...RelationGet`) carry the platform's and Capcom's site's achievements; they are a separate route from the game server's packets *(inferred from the namespaces; a grouping by class name puts them with the feature)*.
 
-FEATURES-0 counted 9 classes and 3 roots (`rAchievement`, `rAchievementHeader`, `rEvaluationTable`); `rEvaluationTable` is the enemies' evaluation table (`cEvaluation`, the hate of `uDDOModel`s), not an achievement, and this page leaves it out. The packet census here keeps 23 packets (19 S2C, 4 C2S) ([the table](../../reference/achievements/tables.md)).
+Grouped by class name, the feature has 9 classes and 3 resource classes (`rAchievement`, `rAchievementHeader`, `rEvaluationTable`); `rEvaluationTable` is the enemies' evaluation table (`cEvaluation`, the hate of `uDDOModel`s), not an achievement, and this page leaves it out. Of its packets this page keeps 23 packets (19 S2C, 4 C2S) ([the table](../../reference/achievements/tables.md)).
 
 ## How an achievement advances
 
@@ -56,7 +56,7 @@ FEATURES-0 counted 9 classes and 3 roots (`rAchievement`, `rAchievementHeader`, 
 | [rAchievementHeader](../../reference/resource-classes/gui-and-text/rAchievementHeader.md) | 2 | `uGUIArisenCard: ui\00_param\AchievementTotalInfo.ach`, the same in `uGUIArisenCardPop` | `uGUIArisenCard::loadResource`, `uGUIArisenCardPop::loadResource` (`RES_ID_ACHIEVEMENTTOTALINFO_ACH`) |
 | [rGUIMessage](../../reference/resource-classes/gui-and-text/rGUIMessage.md) | | the achievements' names, their info, the categories; the stamp bonus | `RES_ID_ACHIEVEMENT_NAME_GMD`, `RES_ID_ACHIEVEMENT_INFO_GMD`, `RES_ID_ACHIEVEMENT_CATEGORY_GMD`, `RES_ID_STAMPBONUS_GMD` |
 
-Counted over the client dump (build 02030004) by `feature_data.py`; who loads what is a rendered body, or for `loadResidentResource`, a stub, IDA's cross-references to the search ids.
+Counted over the client dump (build 02030004); who loads what is a rendered body, or for `loadResidentResource`, a stub, IDA's cross-references to the search ids.
 
 ## Ids, categories and trophies
 
@@ -91,6 +91,5 @@ So a record with `mTrophy` 0 exists in the table but does not count on the card 
 ## Sources and method
 
 - The classes, members, enums and parameter names: the exported headers, `recompilation/src/DD_ONLINE/prog/` (`rAchievement.h`, `sGUIExt.h`, `uGUIArisenCard.h`, `uGUIArisenCardPop.h`, `uGUILoginBonus.h`, `uGUIRankingBoard.h`, `rEvaluationTable.h`, `cEvaluation.h`, `Protocol/PacketData/Achievement.h`, `StampBonus.h`, `Ranking.h`, `Protocol/UserSession/S2C.h`, `C2S.h`).
-- The bodies: the reconstruction bundle `output_2026-11-28_031_merge664`; the counts by `feature_bodies.py achievements`. IDA 9.5 on a private copy of the database, read-only: the cross-references to `RES_ID_ACHIEVEMENT_ACV` and `RES_ID_ACHIEVEMENT_NAME_GMD` (`sGUIExt::loadResidentResource`) and `RES_ID_STAMPBONUS_GMD` (`uGUILoginBonus::loadResource`).
-- The packets: `packets.py achievements`. The files: `achievement.acv` and both `AchievementTotalInfo.ach` of the client dump `client/02030004` through ddon-extractor's JSON, by `feature_data.py`; the category names and the English texts are the extractor's, from the message packages.
-- The scripts are in the reconstructor's `specs/031-hybrid-reconstruction/research/scripts/feature-shops-1/`.
+- The bodies and their counts: the reconstruction the [Home](../../index.md) page names. IDA 9.5 on a private copy of the database, read-only: the cross-references to `RES_ID_ACHIEVEMENT_ACV` and `RES_ID_ACHIEVEMENT_NAME_GMD` (`sGUIExt::loadResidentResource`) and `RES_ID_STAMPBONUS_GMD` (`uGUILoginBonus::loadResource`).
+- The packets: DWARF's packet classes whose names belong to the feature. The files: `achievement.acv` and both `AchievementTotalInfo.ach` of the PC client's files (build 02030004) through ddon-extractor's JSON; the category names and the English texts are the extractor's, from the message packages.

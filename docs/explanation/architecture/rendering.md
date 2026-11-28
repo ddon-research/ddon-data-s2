@@ -3,7 +3,7 @@
 How the client turns its units into a frame: units record draw commands into `cDraw`, the render system sorts and submits them on its own thread through the `nDraw` layer, and models, materials, shaders, textures and effects supply what is drawn. For readers who know [units](game-logic.md#units-and-move-lines) and the [frame order](main-loop.md#the-order-of-a-frame).
 
 !!! warning "Partial"
-    The classes, the draw command records and the render thread's members are DWARF declarations. Of the rendering code's methods with code in the reconstruction bundle of 2026-11-28 (the render, draw, shader, scene, model, texture, material, light, shadow, sky, grass, effect and particle files), 2,010 of 3,447 have bodies. The submission path is described from structure; the sequence below is *inferred* from the declarations and the frame's phase names.
+    The classes, the draw command records and the render thread's members are DWARF declarations. Of the rendering code's methods with code (the render, draw, shader, scene, model, texture, material, light, shadow, sky, grass, effect and particle files), 2,010 of 3,447 have bodies. The submission path is described from structure; the sequence below is *inferred* from the declarations and the frame's phase names.
 
 ## The layers
 

@@ -3,7 +3,7 @@
 How the client shows and runs a clan: the clan's two halves (what its members set and what the server keeps), joining by request, by invitation and by the scout board, the ranks and permissions, the emblem, and the clan base with its shop, concierge and partner pawns. Like a [party](parties.md), a clan lives on the server; every clan action is one request of the party page's mechanism (a `cNetGameServer` wrapper, a request slot, a reader, a handler). For readers who know the [game logic](../architecture/game-logic.md) and the [network layers](../architecture/network.md).
 
 !!! warning "Partial"
-    The classes, members, enums and parameter names are DWARF's. The clan's 57 classes in the reconstruction bundle of 2026-11-28 (`output_2026-11-28_031_merge664`: the 43 clan menus of `cMenuBaseClan.h`, `cGUIClanExecutor`, the clan screens `uGUIClan*`, `sClanKyoten`, `cEmblemColorTable`) hold 488 methods with code, of which 352 have rendered bodies and 136 are stubs (`social_census.py`). Of its 39 requests, 32 have a rendered wrapper; its 56 answers have 5 rendered `ReadPacket` bodies (`S2C_CLAN_BASE_GET_INFO_RES`, `S2C_CLAN_SET_MEMBER_RANK_NTC`, `S2C_CLAN_SHOP_BUY_ITEM_NTC` and the two shop lists) and all 56 readers are stubs. `sClanKyoten::initKyoten` is a stub, read here in IDA (corroboration only).
+    The classes, members, enums and parameter names come from the ELF's debug information (DWARF), so they are facts. The clan's 57 classes (the 43 clan menus of `cMenuBaseClan.h`, `cGUIClanExecutor`, the clan screens `uGUIClan*`, `sClanKyoten`, `cEmblemColorTable`) hold 488 methods with code: 352 have a *rendered* body (code the reconstruction recovered) and 136 are *stubs* (a body not recovered) ([glossary](../../reference/glossary.md)). Of its 39 requests, 32 have a rendered wrapper; its 56 answers have 5 rendered `ReadPacket` bodies (`S2C_CLAN_BASE_GET_INFO_RES`, `S2C_CLAN_SET_MEMBER_RANK_NTC`, `S2C_CLAN_SHOP_BUY_ITEM_NTC` and the two shop lists) and all 56 readers are stubs. `sClanKyoten::initKyoten` is a stub, read here in IDA (corroboration only).
 
 ## At a glance
 
@@ -60,7 +60,7 @@ The clan's leader releases the base (`C2S_CLAN_BASE_RELEASE_REQ`, slot 545, once
 | the clan screens | `ui/uGUIClanStatus.arc`, `uGUIClanSearch.arc`, `uGUIClanEdit.arc`, `uGUIClanEmblem.arc`, `uGUIEmblemEdit.arc`, `uGUIClanScout.arc`, `uGUIClanList.arc`, `uGUIClanShop.arc`: [rGUI](../../reference/resource-classes/gui-and-text/rGUI.md) layouts and [rGUIMessage](../../reference/resource-classes/gui-and-text/rGUIMessage.md) tables | `ui/<class>/...` | the `uGUIClan*` classes |
 | the clan base | `clankyoten.arc` (a top-level archive) | `clankyoten/...` | the base stage *(inferred from the name)* |
 
-Counts from the raw client's file names (`social_files.py`: 136 files whose path names a clan or an emblem). FEATURES-0 found no extractor JSON for rEmblemColorTable; its class page decodes the one file.
+The counts come from the raw client's file names: 136 files whose path names a clan or an emblem. ddon-extractor writes no JSON for rEmblemColorTable; its class page decodes the one file.
 
 ## Naming
 
@@ -94,5 +94,5 @@ The enums are DWARF's ([all of them, with the code that names each](../../refere
 ## Sources and method
 
 - The classes, members, enums and parameter names: the exported headers under `recompilation/src/DD_ONLINE/prog/` (`cNetGameServer.h`, `cMenuBaseClan.h`, `cGUIClanExecutor.h`, `sClanKyoten.h`, `uGUIClan*.h`, `uGUIBase.h`, `nNet.h`, `rEmblemColorTable.h`, `Protocol/PacketData/Clan.h`, `Protocol/UserSession/S2C.h`); [the packets](../../reference/clans/packets.md) and [the enums](../../reference/clans/enums.md).
-- The bodies: the reconstruction bundle `output_2026-11-28_031_merge664`; the counts and the request slots by `social_census.py`. IDA 9.5's decompilation of the ELF on a private copy, read-only, for `initKyoten` and the join notice's reader.
-- The files: the raw client's file names (`social_files.py`).
+- The bodies and their counts: the reconstruction the [Home](../../index.md) page names. IDA 9.5's decompilation of the ELF on a private copy, read-only, for `initKyoten` and the join notice's reader.
+- The files: the raw client's file names.

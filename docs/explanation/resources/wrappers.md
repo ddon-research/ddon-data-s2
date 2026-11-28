@@ -3,7 +3,7 @@
 Most resource files are built on one of three shared formats: the archive, which holds other resources; XFS, MT's binary form of an object graph; and the game's `rTbl2` tables. A class that uses none of them reads its own layout in its own `load`. This page explains what each family is for and how a class joins it; the byte layouts are on the reference pages ([Archive](../../reference/formats/archive.md), [XFS](../../reference/formats/xfs.md), [rTbl2](../../reference/formats/rtbl2.md)). For readers who know the [resource lifecycle](lifecycle.md).
 
 !!! warning "Partial"
-    The three families' load paths are reconstructed in the bundle of 2026-11-28, but not all at the same tier. `rArchive::load` and `MtSerializer::deserializeBinary` are harness-verified (run over the PC client's files on the reconstruction's host; the archive one loads 18,918 of 18,918 archives) without a proof against the ELF's code; `MtSerializer::serializeBinary` is a recorded body. `rTbl2<T>::load`, `loadRoot` and `loadCore` are template bodies in `DD_ONLINE/prog/rTbl2.h`. How many classes use each family is counted from the class declarations, not from a run of the game.
+    The three families' load paths are reconstructed, but not all at the same tier. `rArchive::load` and `MtSerializer::deserializeBinary` are harness-verified (run over the PC client's files on the reconstruction's host; the archive one loads 18,918 of 18,918 archives) without a proof against the ELF's code; `MtSerializer::serializeBinary` is a recorded body. `rTbl2<T>::load`, `loadRoot` and `loadCore` are template bodies in `DD_ONLINE/prog/rTbl2.h`. How many classes use each family is counted from the class declarations, not from a run of the game.
 
 ## Which family a class uses
 

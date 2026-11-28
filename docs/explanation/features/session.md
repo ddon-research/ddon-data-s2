@@ -3,7 +3,7 @@
 How the client gets from its title screen to a character standing in a stage: the title scene that connects to the login server, the menu scene that lists the characters and picks a game server, the hand-over to that server, and the lobby. The client holds the scenes and their order; the servers hold the accounts, the characters, the server list and the queue. For readers who know the [game logic](../architecture/game-logic.md) and the [network layers](../architecture/network.md); where the character arrives is the [stages page](world.md)'s.
 
 !!! warning "Partial"
-    The classes, members, enums and parameter names are DWARF's. The session units of the reconstruction bundle of 2026-11-28 (`output_2026-11-28_031_merge664`: every class whose unit names the login, the lobby, a server, a session, the title, the loading screen or the character select, the menu scene `aMenu`, and the methods of `cNetGameServer` that do) hold 702 methods with code in 38 classes, of which 428 have rendered bodies and 274 are stubs. `nSessionManager` has 89 (55 rendered), `nNetwork`'s 76 (51), `cSeedLoginSvConnection` 52 (30), `uGUICharacterSelect` 42 (15), `cNetLoginServer` 40 (27) and `cNetGameServer`'s session methods 36 (14). The scenes' state machines are stubs (`aTitle::move`, `moveConnectLoginServer`, `aMenu::move`, `moveDecideGameServer`, `moveConnectGameServer`), so the order below is the order of their DWARF enumerators, which name each step, checked against the requests they name; `aLobby::moveMain` is proven.
+    The classes, members, enums and parameter names come from the ELF's debug information (DWARF), so they are facts. The session units of the reconstruction (every class whose unit names the login, the lobby, a server, a session, the title, the loading screen or the character select, the menu scene `aMenu`, and the methods of `cNetGameServer` that do) hold 702 methods with code in 38 classes: 428 have a *rendered* body (code the reconstruction recovered) and 274 are *stubs* (a body not recovered) ([glossary](../../reference/glossary.md)). `nSessionManager` has 89 (55 rendered), `nNetwork`'s 76 (51), `cSeedLoginSvConnection` 52 (30), `uGUICharacterSelect` 42 (15), `cNetLoginServer` 40 (27) and `cNetGameServer`'s session methods 36 (14). The scenes' state machines are stubs (`aTitle::move`, `moveConnectLoginServer`, `aMenu::move`, `moveDecideGameServer`, `moveConnectGameServer`), so the order below is the order of their DWARF enumerators, which name each step, checked against the requests they name; `aLobby::moveMain` is proven.
 
 ## At a glance
 
@@ -30,7 +30,7 @@ The client talks to two servers in turn: the login server (`nLoginSession`, `cNe
 - **`aLobby : aStage`**, the scene of a lobby stage (its constructor sets `aStage::mStageType` to 1): `moveMain` (proven) moves the clan base (`sClanKyoten::move`), asks the session manager for a game session when the game server says a party is to be made (`isCheckCreateParty`, then `createGameSessionRequest`), and leaves for a stage when `sGame::isReqJumpStageFromLobby` is set.
 - **`nSessionManager`** (89 methods, the class with most code here) and `MtNetSession` keep the game session a party shares *(inferred from the names: the parties are another page's)*.
 
-FEATURES-0 counted 22 classes for the feature, 14 of them menus and GUI. The packet census here keeps 50 packets (28 S2C, 5 C2S, 16 L2C, 1 C2L) of 99 the name tokens matched; the 49 dropped are other features' (`CHARACTER` names the jobs', equipment's, revival's and mail's packets) ([session packets](../../reference/session/packets.md)).
+Grouped by class name, the feature has 22 classes, 14 of them menus and GUI. Of its packets this page keeps 50 packets (28 S2C, 5 C2S, 16 L2C, 1 C2L) of 99 the name tokens matched; the 49 dropped are other features' (`CHARACTER` names the jobs', equipment's, revival's and mail's packets) ([session packets](../../reference/session/packets.md)).
 
 ## From the title to a stage
 
@@ -59,14 +59,14 @@ A server change runs steps 8 to 11 again from the game server (`reqChangeServer`
 | [rLoadingParam](../../reference/resource-classes/gui-and-text/rLoadingParam.md) | 0 | none in the dump | the loading screen (`mArray : cDataList[]`, each `mAreaNo` and up to `LIST_MAX = 5` `cData`: `mMsgIdx`, `mImgId`) |
 | rGUI | | the loading screen | `RES_ID_LOADING00_GUI` |
 
-The session reads almost nothing from files: FEATURES-0 counted one root, `rLoadingParam`, with no file in the dump, and the server's loading schedules (`CDataLoadingInfoSchedule::m_unImageId`, `m_wstrText`) carry what its records would (an area's tips by message and image) *(inferred from the two sets of members)*. The title's weather, the character select's models and the lobby's stage are the [stages page](world.md)'s and the character editor's resources.
+The session reads almost nothing from files: it has one resource class, `rLoadingParam`, with no file in the dump, and the server's loading schedules (`CDataLoadingInfoSchedule::m_unImageId`, `m_wstrText`) carry what its records would (an area's tips by message and image) *(inferred from the two sets of members)*. The title's weather, the character select's models and the lobby's stage are the [stages page](world.md)'s and the character editor's resources.
 
 ## Types and categories
 
 The enums are DWARF's:
 
 - **The scenes' steps**, `aTitle`'s and `aMenu`'s anonymous `MOVE_R0_` and `_R1_` enums (above): the only place the order of the login is named. `aLobby` has `MOVE_SEARCH_GAME_*`, `SAVE_NEXT_TITLE` 0, `SAVE_NEXT_MENU` 1 (where a logout returns to) and `MOVE_DIALOG_*`.
-- **`sHttpPatch::ServerType`**, the largest enum FEATURES-0 counted for the session (9 values), is despite its name a list of local version-up steps (`Local_VersionUp_010001` 0 to `Local_VersionUp_010006` 5, `MaxCursor` 6, `Local_Begin`, `Local_End`), which belong to the version check (step 2) *(inferred from the names)*; `cNetGameServer::PAWN_STATE` (8) and `SEARCH_TYPE` (7), the next largest, are the pawns' and the search's.
+- **`sHttpPatch::ServerType`**, the largest enum grouped with the session by name (9 values), is despite its name a list of local version-up steps (`Local_VersionUp_010001` 0 to `Local_VersionUp_010006` 5, `MaxCursor` 6, `Local_Begin`, `Local_End`), which belong to the version check (step 2) *(inferred from the names)*; `cNetGameServer::PAWN_STATE` (8) and `SEARCH_TYPE` (7), the next largest, are the pawns' and the search's.
 - **`cSeedServerConnection::CONN_CONNECTED`**, the connection's state, which every request checks before it sends (`cNetGameServer::getShopGoodsList` is one such proven body: `mConnStatus == CONN_CONNECTED` and `isLoginSuccess()`).
 
 ## Client side and server side
@@ -91,6 +91,5 @@ The enums are DWARF's:
 ## Sources and method
 
 - The classes, members, enums and parameter names: the exported headers, `recompilation/src/DD_ONLINE/prog/` (`aTitle.h`, `aMenu.h`, `aLobby.h`, `cNetLoginServer.h`, `cNetGameServer.h`, `rLoadingParam.h`, `Protocol/PacketData/Server.h`, `Lobby.h`, `Loading.h`, `Character.h`, `Protocol/LoginSession/L2C.h`, `C2L.h`, `Protocol/UserSession/S2C.h`, `C2S.h`).
-- The bodies: the reconstruction bundle `output_2026-11-28_031_merge664`; the counts by `feature_bodies.py session`.
-- The packets: `packets.py session`.
-- The scripts are in the reconstructor's `specs/031-hybrid-reconstruction/research/scripts/feature-shops-1/`.
+- The bodies and their counts: the reconstruction the [Home](../../index.md) page names.
+- The packets: DWARF's packet classes whose names belong to the feature.

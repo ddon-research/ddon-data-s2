@@ -3,7 +3,7 @@
 How items are built in the client: the catalogue every item comes from, the bags and storages that hold a character's items, the equipment slots, the crafting manager, the files they read, how item ids and weapon archives are numbered, the types, and what the client stores against what the server sends. For readers who know the [game logic](../architecture/game-logic.md) and the [network layers](../architecture/network.md).
 
 !!! warning "Partial"
-    The classes, members, enums and parameter names are DWARF's. The item units of the reconstruction bundle of 2026-11-28 (`output_2026-11-28_031_merge664`: every class whose unit names an item, equipment, crafting, a storage, gathering or a weapon, and `cNetGameServer`'s methods that do) hold 1,992 methods with code in 114 classes, of which 1,276 have rendered bodies and 716 are stubs. `sItemManager` has 226 (102 rendered), `sCraftManager` 222 (108), `rItemList` 97 (83), `cEquipData` 132 (83) and `uGUICraft` 131 (37). The catalogue's code is rendered (`rItemList::getItemList`, `createIndexTable`, `sItemManager::loadResource`, `getItemParam`, `getItemBagType`); most request functions are stubs (`changeJob`, `setEquip`, `useItemsFunc`, `sCraftManager::loadCraftResource`, `setRecipe`). Where this page tells what a stub does, it cites its DWARF locals and parameters, or the ELF's strings, and says so.
+    The classes, members, enums and parameter names come from the ELF's debug information (DWARF), so they are facts. The item units of the reconstruction (every class whose unit names an item, equipment, crafting, a storage, gathering or a weapon, and `cNetGameServer`'s methods that do) hold 1,992 methods with code in 114 classes: 1,276 have a *rendered* body (code the reconstruction recovered) and 716 are *stubs* (a body not recovered) ([glossary](../../reference/glossary.md)). `sItemManager` has 226 (102 rendered), `sCraftManager` 222 (108), `rItemList` 97 (83), `cEquipData` 132 (83) and `uGUICraft` 131 (37). The catalogue's code is rendered (`rItemList::getItemList`, `createIndexTable`, `sItemManager::loadResource`, `getItemParam`, `getItemBagType`); most request functions are stubs (`changeJob`, `setEquip`, `useItemsFunc`, `sCraftManager::loadCraftResource`, `setRecipe`). Where this page tells what a stub does, it cites its DWARF locals and parameters, or the ELF's strings, and says so.
 
 ## At a glance
 
@@ -37,7 +37,7 @@ The question the diagram answers: which objects hold an item in memory, from the
 - **`sItemManager::cEquipList`**, one character's or pawn's equipment change in progress (`mPawnId`, `mStorageType`, `mEquipList : cEquipData[]` with `mCategory`, `mTargetNo`), sent as `C2SChangeCharacterEquipInfoVec`.
 - **`sCraftManager : cSystem`** (`sCraftManager.h`), the crafting manager: the craft in progress (`mCraftCtrl : cCraftPawnCtrl`: the main pawn and three support pawns, `mRecipeId`, `mCreateCount`, the material, element and colour lists), the recipes (`mCraftRecipe`, `mCraftRecipeUpGrade : cCraftRecipe`, `mRecipeControl[27]`, `mGradeupRecipeControl[27]`, one per recipe category), the pawns' rank-ups (`mCraftRankUp`), the finished-craft notices (`mNoticeList`), and the craft tables (`mpCraftCap`, `mpCraftupGradeExp`, `mpCraftElementExp`, `mpCraftColorExp`, `mpCraftExp`).
 
-FEATURES-0 counted the item feature's closure: 79 classes, of which 29 are menus and GUI; [rEquipPartsInfo](../../reference/resource-classes/game-data-other/rEquipPartsInfo.md) and [rPlPartsInfo](../../reference/resource-classes/game-data-other/rPlPartsInfo.md) reach 65 types each, the largest data closures of the feature.
+The item feature's closure, every class its types reach, holds 79 classes, of which 29 are menus and GUI; [rEquipPartsInfo](../../reference/resource-classes/game-data-other/rEquipPartsInfo.md) and [rPlPartsInfo](../../reference/resource-classes/game-data-other/rPlPartsInfo.md) reach 65 types each, the largest data closures of the feature.
 
 ## How an item moves
 
@@ -58,7 +58,7 @@ The client files hold no recipe. The class `rCraftRecipe` (`cCraftRecipe`: `mRec
 
 ## The resources
 
-Every class the items read, with its path. Counted over the client dump (build 02030004) by `feature_files.py`; "loose" are the files the extractor wrote out of their archives.
+Every class the items read, with its path. Counted over the client dump (build 02030004); "loose" are the files the extractor wrote out of their archives.
 
 | Class | Files | Path in the archive | Who loads it |
 | --- | --- | --- | --- |
@@ -113,7 +113,7 @@ The enums are DWARF's ([all 57 of the feature, with their values and the code th
 ## Client side and server side
 
 - **The client decides** what an item is: its name, kind, price, stack size, the level and jobs that may use it, its stats and model (the catalogue and the weapon tables); whether a piece fits a slot and a job before it asks (`getUseJob`, `isWeaponCategory`, the jewelry limits `mJewelryEquipLimit`) *(the refusals are inferred: `isCanEquip` is a stub)*; and the rates, caps and costs the craft menu shows (the craft tables).
-- **The server decides** what each character owns, in which storage and slot, with which UID, crests, upgrades and colour; which recipes exist and what they cost; how long a craft takes and what it yields; and what a drop, a gathering point, a quest reward or a shop sale adds. FEATURES-0 counted 73 S2C and 23 C2S packet classes for the feature, and 50 `CData` classes in `Item.h`, `Craft.h`, `DispelItem.h` (the dispel exchange: `S2C_GET_DISPEL_ITEM_LIST_RES`, `EXCHANGE_DISPEL_ITEM_RES`) and the others. The ELF holds no server code: everything said of the server is *inferred* from the packets' fields and what the client does with them.
+- **The server decides** what each character owns, in which storage and slot, with which UID, crests, upgrades and colour; which recipes exist and what they cost; how long a craft takes and what it yields; and what a drop, a gathering point, a quest reward or a shop sale adds. The feature has 73 server-to-client and 23 client-to-server packet classes, and 50 `CData` classes in `Item.h`, `Craft.h`, `DispelItem.h` (the dispel exchange: `S2C_GET_DISPEL_ITEM_LIST_RES`, `EXCHANGE_DISPEL_ITEM_RES`) and the others. The ELF holds no server code: everything said of the server is *inferred* from the packets' fields and what the client does with them.
 - **Where the evidence stops:** the request functions' bodies (`...Func`) are stubs, so how each answer lands in the bags is told from the names; and the dump's catalogue is a newer build than the ELF, with categories the ELF's enum lacks.
 
 ## Two items, file by file
@@ -133,7 +133,6 @@ The enums are DWARF's ([all 57 of the feature, with their values and the code th
 ## Sources and method
 
 - The classes, members, enums and parameter names: the exported headers, `recompilation/src/DD_ONLINE/prog/` (`sItemManager.h`, `sCraftManager.h`, `rItemList.h`, `cItemParam.h`, `nCharacterData.h`, `rCraftRecipe.h`, `cCraftRecipe.h`, `Protocol/PacketData/Item.h`, `Craft.h`, `DispelItem.h`, `Protocol/UserSession/S2C.h`), and `generated/shared/nWeapon.h`.
-- The bodies: the reconstruction bundle `output_2026-11-28_031_merge664`; the counts by `feature_bodies.py items`.
-- The files: every file of the client dump `client/02030004` through ddon-extractor's JSON; the counts by `feature_files.py` and `feature_data.py items`. The extractor names some values its own way (`ITEM_CATEGORY_EQUIP`, `GREATSHIELD`, `JEWELRY_EARRING`); this page gives DWARF's names where both exist.
+- The bodies and their counts: the reconstruction the [Home](../../index.md) page names.
+- The files: every file of the PC client (build 02030004) through ddon-extractor's JSON. The extractor names some values its own way (`ITEM_CATEGORY_EQUIP`, `GREATSHIELD`, `JEWELRY_EARRING`); this page gives DWARF's names where both exist.
 - The ELF's strings: the `RES_ID_` names and the archive names (`sg300000`, `craft_common`).
-- The scripts are in the reconstructor's `specs/031-hybrid-reconstruction/research/scripts/feature-items-1/`.

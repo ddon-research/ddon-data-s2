@@ -3,7 +3,7 @@
 The client's code comes from three source trees: MT, XFramework and the game, `DD_ONLINE`. This page explains which tree owns which concern and how the game extends the frameworks below it. It is the arc42 building-block view one level down from the [overview](index.md#5-building-blocks-level-1); read that first.
 
 !!! warning "Partial"
-    The trees, their compile units and the inheritance across them are DWARF facts. The reconstruction bundle of 2026-11-28 gives bodies to 1,800 of the 2,735 methods with code it holds for the core framework classes (`Mt*`, `cSystem`, `sMain`, `cUnit`, `sUnit` and their peers); the rest are stubs. What each tree *does* beyond its declarations is described only where a body shows it.
+    The trees, their compile units and the inheritance across them are DWARF facts. The reconstruction gives bodies to 1,800 of the 2,735 methods with code it holds for the core framework classes (`Mt*`, `cSystem`, `sMain`, `cUnit`, `sUnit` and their peers); the rest are stubs. What each tree *does* beyond its declarations is described only where a body shows it.
 
 ## Three trees
 
@@ -32,7 +32,7 @@ Below the diagonal, a tree includes the one under it: the game reads MT in almos
 - `MT/MtCollection.instances.cpp` holds 294 explicit instantiations of `MtTypedArray<T>` for 293 element types, 279 of them the protocol's `CData*` structures. 52 of its 190 upward includes define a type the file names; the others name none of their types in it.
 - `MT/MtCollection.cpp` (141 upward includes), `MT/MtCollisionUtil.cpp` (5) and `XFramework/cInstancing.cpp` (1, `uOmSwingModel.h`) name none of the types those headers define. The lines come from the reconstruction, not from a use in the file.
 
-The 113 headers of `generated/`, which the reconstructor writes for types without one owning header, and ZLIB's one file are outside the table; no include is left unresolved. The counts are `include_dsm.py`'s and the uses `upward_uses.py`'s, over the export's `recompilation/src` (`specs/031-hybrid-reconstruction/research/scripts/arch-views-client-1/` in the reconstructor's repository).
+The 113 headers of `generated/`, which the reconstructor writes for types without one owning header, and ZLIB's one file are outside the table; no include is left unresolved. The counts are taken over the includes and uses of the exported sources, `recompilation/src`.
 
 ## Who owns what
 
@@ -52,7 +52,7 @@ The 113 headers of `generated/`, which the reconstructor writes for types withou
 | Physics and collision | `MtCollision*`, `MtGeom*` | `nPhysics`, `sCollision`, `rCollision` | `sPhysicsExt`, `sCollisionExt`, `sObjCollision` |
 | Input | | `sPad`, `sMouse`, `sKeyboard` | `sPadExt`, `sInputManager`, `sKeyboardInterface` |
 
-The counts of `uGUI*` and `cMenu*` classes are of classes with a base in the reconstructed headers under `recompilation/src/DD_ONLINE/prog/` (`research/docs-client-arch-1/class_prefixes.py`).
+The counts of `uGUI*` and `cMenu*` classes are of classes with a base in the reconstructed headers under `recompilation/src/DD_ONLINE/prog/`.
 
 The same table as a map. The question the two pictures answer: where does each tree hold its part of a concern? A column is a concern, a band is a source tree with the game on top and MT at the bottom, and a game class sits above the framework class it extends or uses. The first picture holds the core concerns, the second the media and devices.
 

@@ -3,7 +3,7 @@
 Where the game's logic lives and what drives it: units on move lines, the character hierarchy, components such as the jobs, AI and state machines, quests, parties and pawns. For readers who know the [frame order](main-loop.md#the-order-of-a-frame).
 
 !!! warning "Partial"
-    The class hierarchy is DWARF's. Of the methods with code the reconstruction bundle of 2026-11-28 holds for the game's own classes (everything in `DD_ONLINE/prog/` not counted under another subsystem), 14,529 of 20,232 have bodies; for AI and state machines, 1,205 of 1,586. The drivers (`sUnit::move(MOVE_LINE)`, `cAIFSM::Core::move`, `cAIFSM::createCore`) are stubs, so how a unit's or a state machine's step chooses its work rests on declarations.
+    The class hierarchy is DWARF's. Of the methods with code the reconstruction holds for the game's own classes (everything in `DD_ONLINE/prog/` not counted under another subsystem), 14,529 of 20,232 have bodies; for AI and state machines, 1,205 of 1,586. The drivers (`sUnit::move(MOVE_LINE)`, `cAIFSM::Core::move`, `cAIFSM::createCore`) are stubs, so how a unit's or a state machine's step chooses its work rests on declarations.
 
 ## Areas: the application's scenes
 

@@ -3,7 +3,7 @@
 How buying and selling are built in the client: the NPC shops, the bazaar where players sell to each other, the gacha and box gacha, and the GP shop and courses bought with real money. The client holds the menus and the item catalogue; the server holds almost everything else, so this page leans on the packets and says where the client's knowledge ends. Item ids are the [items page](items.md#item-ids)'s; this page does not repeat them. For readers who know the [game logic](../architecture/game-logic.md) and the [network layers](../architecture/network.md).
 
 !!! warning "Partial"
-    The classes, members, enums and parameter names are DWARF's. The shop units of the reconstruction bundle of 2026-11-28 (`output_2026-11-28_031_merge664`: every class whose unit names a shop, the bazaar, a gacha, GP, DLC or a course, and the methods of `cNetGameServer` and its connection that do) hold 1,062 methods with code in 53 classes, of which 727 have rendered bodies and 335 are stubs. `uGUIGPShop` has 177 (107 rendered), `cSeedGameSvConnection`'s shop methods 101 (42), `cNetGameServer`'s 88 (65), `sBazaarManager` 86 (61), `uGUIBoxGachaInfo` 72 (37) and `uGUIShopBuy` 39 (31). The requests are rendered (`cNetGameServer::getShopGoodsList`, `getBazaarItemInfo`, `getGachaList`, `getGPShopLineup`, `sBazaarManager::reqGetAnExhibitItemList`); the code that turns an answer into the shop's list is mostly stubs (`sItemManager::cShop::setGoodsList`, `buyGoodsFunc`, `cNetGameServer::buyShopGoods`, `sBazaarManager::setBazaar...ToServer`). Where this page tells what a stub does, it cites its DWARF locals, or IDA's decompilation of the ELF as corroboration, and says so.
+    The classes, members, enums and parameter names come from the ELF's debug information (DWARF), so they are facts. The shop units of the reconstruction (every class whose unit names a shop, the bazaar, a gacha, GP, DLC or a course, and the methods of `cNetGameServer` and its connection that do) hold 1,062 methods with code in 53 classes: 727 have a *rendered* body (code the reconstruction recovered) and 335 are *stubs* (a body not recovered) ([glossary](../../reference/glossary.md)). `uGUIGPShop` has 177 (107 rendered), `cSeedGameSvConnection`'s shop methods 101 (42), `cNetGameServer`'s 88 (65), `sBazaarManager` 86 (61), `uGUIBoxGachaInfo` 72 (37) and `uGUIShopBuy` 39 (31). The requests are rendered (`cNetGameServer::getShopGoodsList`, `getBazaarItemInfo`, `getGachaList`, `getGPShopLineup`, `sBazaarManager::reqGetAnExhibitItemList`); the code that turns an answer into the shop's list is mostly stubs (`sItemManager::cShop::setGoodsList`, `buyGoodsFunc`, `cNetGameServer::buyShopGoods`, `sBazaarManager::setBazaar...ToServer`). Where this page tells what a stub does, it cites its DWARF locals, or IDA's decompilation of the ELF as corroboration, and says so.
 
 ## At a glance
 
@@ -36,7 +36,7 @@ The question the diagram answers: which objects hold a shop in memory, and where
 - **GP** (the paid currency, `WALLET_POINT_TYPE_GP` 5) has its own menu, `uGUIGPShop` (177 methods, the feature's largest class) with `uGUIGPShopDialog` and `uGUIGPConfirm`, reached from the game menu's `uGUIGameMenu::GP_CONTENTS` (`GP_SHOP` 0, `GP_STATUS` 1, `GP_CHARGE` 2, `GP_GACHA` 3, `GP_LOGIN_BONUS` 4, `GP_PSSTORE` 5, `GP_CODE_INPUT` 6).
 - **`cNetGameServer`** sends each request and keeps each answer: `getShopGoodsList(shopId)` (a proven body: `Send_C2S_GET_SHOP_GOODS_LIST_REQ(shopId)`, status slot 357), `buyShopGoods(goodsIndex, dealNum, storageType, price)`, `sellItem`, the bazaar's `getBazaarItemInfo`, `getBazaarItemPrimLimit`, `cancelBazaarExhibit`, `restartBazaarExhibit`, the gacha's `getGachaList`, `setGachaBuy`, `getBoxGachaItem`, the GP shop's `getGPShopLineup`, `reqGPShopBuyItem`, `getGPValidList`, and the DLC's `reqDLCLineupUse`.
 
-FEATURES-0 counted 18 classes for the feature, 15 of them menus and GUI, and the packet census here keeps 56 packets (51 S2C, 4 C2S, 1 L2C) of 67 the name tokens matched; the 11 dropped are the clan shop's, the job value shop's and a quest's ([shop packets](../../reference/shops/packets.md)).
+Grouped by class name, the feature has 18 classes, 15 of them menus and GUI, and of its packets this page keeps 56 packets (51 S2C, 4 C2S, 1 L2C) of 67 the name tokens matched; the 11 dropped are the clan shop's, the job value shop's and a quest's ([shop packets](../../reference/shops/packets.md)).
 
 ## How a purchase goes
 
@@ -71,7 +71,7 @@ The bazaar follows the same pattern through `sBazaarManager`, whose requests are
 | [rGUIMessage](../../reference/resource-classes/gui-and-text/rGUIMessage.md) | | the menus' texts | `RES_ID_SHOP_GMD`, `RES_ID_SHOP_TITLE_GMD`, `RES_ID_BAZAAR_GMD`, `RES_ID_GACHA_GMD`, `RES_ID_GPSHOP_RES_GMD` |
 | rGUI | | the menus | `RES_ID_SHOP_GUI`, `RES_ID_SHOP_BUY_GUI`, `RES_ID_BOX_GACHA_INFO_GUI`, `RES_ID_GACHA_ANNOUNCE_GUI`, `RES_ID_GPSHOP_GUI`, `RES_ID_GPSHOP_DIALOG_GUI` |
 
-The `RES_ID_` names are the ELF's strings. The seven tables are the feature's only data files; FEATURES-0 counted one root (`rShopGoods`, 7 files) for the whole feature.
+The `RES_ID_` names are the ELF's strings. The seven tables are the feature's only data files; the whole feature has one resource class (`rShopGoods`, 7 files).
 
 ### The goods files
 
@@ -118,7 +118,6 @@ The enums are DWARF's:
 ## Sources and method
 
 - The classes, members, enums and parameter names: the exported headers, `recompilation/src/DD_ONLINE/prog/` (`sItemManager.h`, `rShopGoods.h`, `sBazaarManager.h`, `uGUIShopBuy.h`, `uGUIBoxGachaInfo.h`, `uGUIGameMenu.h`, `Protocol/PacketData/Shop.h`, `Bazaar.h`, `Gacha.h`, `BoxGacha.h`, `GP.h`, `Character.h`, `Protocol/UserSession/S2C.h`, `C2S.h`), and `generated/shared/GpCourse.h`, `GpCourseEffect.h`.
-- The bodies: the reconstruction bundle `output_2026-11-28_031_merge664`; the counts by `feature_bodies.py shops`. IDA 9.5 on a private copy of the database, read-only, decompiled `sItemManager::cShop::setGoodsList` (0x7cf8a0) and `sItemManager::getGoodsListFunc` (0x7d8b10), both stubs in the bundle, as corroboration.
-- The packets: `packets.py shops`. The files: the seven tables and the catalogue of the client dump `client/02030004` through ddon-extractor's JSON, by `feature_data.py`.
+- The bodies and their counts: the reconstruction the [Home](../../index.md) page names. IDA 9.5 on a private copy of the database, read-only, decompiled `sItemManager::cShop::setGoodsList` (0x7cf8a0) and `sItemManager::getGoodsListFunc` (0x7d8b10), both stubs in the reconstruction, as corroboration.
+- The packets: DWARF's packet classes whose names belong to the feature. The files: the seven tables and the catalogue of the PC client's files (build 02030004) through ddon-extractor's JSON.
 - The ELF's strings: the `RES_ID_` names, `ITEM_NOTICE_TYPE_SHOP_GOODS_BUY`, and the absence of any `goods_` path.
-- The scripts are in the reconstructor's `specs/031-hybrid-reconstruction/research/scripts/feature-shops-1/`.

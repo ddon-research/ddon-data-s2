@@ -1,11 +1,13 @@
 # Stages, travel and the area master
 
-How the client's world is built: the stages and the numbers that name them, how a stage loads, how one stage leads to another and how warps work, the field map and its markers, and the area master's ranks and spots. What a stage *places* (its enemies, NPCs and objects) is the layouts' story, told in [Stage layouts](../resources/stage-layouts.md) and on the [rLayout](../../reference/resource-classes/stage-and-map/rLayout.md) page and its [data classes](../../reference/data-classes/layout/index.md); this page links them rather than repeating them. For readers who know the [game logic](../architecture/game-logic.md) and the [network layers](../architecture/network.md).
+The world of Dragon's Dogma Online is a set of numbered stages: open fields, towns, dungeons and lobbies. The client knows every stage's shape from its files, and the server says which of them a character may enter and what travel costs. This page explains how the client builds that world. It starts with the objects that hold the current stage, follows a jump from one stage to the next, describes the three ways a player travels, and ends with the world map and the area master, who ranks the player's standing in each region. What a stage *places* (its enemies, NPCs and objects) is the layouts' story, told in [Stage layouts](../resources/stage-layouts.md) and on the [rLayout](../../reference/resource-classes/stage-and-map/rLayout.md) page and its [data classes](../../reference/data-classes/layout/index.md); this page links them rather than repeating them. It assumes the [game logic](../architecture/game-logic.md) and the [network layers](../architecture/network.md).
 
 !!! warning "Partial"
-    The classes, members, enums and parameter names are DWARF's. The world's units in the reconstruction bundle of 2026-11-28 (`output_2026-11-28_031_merge664`: the stage scene `aStage`, `sAreaExt`, `sMarker`, `sOmManager`, the stage controllers, the stage, field, area, map and layout resources and the map GUI) hold 1,689 methods with code in 87 classes, of which 1,205 have rendered bodies and 484 are stubs; the area master's 23 classes hold 195, 136 rendered (`world_bodies.py`). The drivers are mostly stubs: `aStage::move`, `move_warp`, `initStageArchive`, `loadStageResource`, `getStartPosAng`, `warpPlPos`, `sAreaExt::jumpStage(stageNo, posNo)`, `sMarker::loadResourceStage` and `loadResourceFieldArea`, `sOmManager::moveWarpList`. Where this page tells what a driver does, it cites IDA's decompilation of the ELF (corroboration only, never a fact on its own) and says so.
+    The classes, members, enums and parameter names come from the ELF's debug information (DWARF), so they are facts. The world's units (the stage scene `aStage`, `sAreaExt`, `sMarker`, `sOmManager`, the stage controllers, the stage, field, area, map and layout resources and the map GUI) hold 1,689 methods with code in 87 classes: 1,205 have a *rendered* body (code the reconstruction recovered) and 484 are *stubs* (a body not recovered) ([glossary](../../reference/glossary.md)). The area master's 23 classes hold 195, of which 136 are rendered. The drivers are mostly stubs: `aStage::move`, `move_warp`, `initStageArchive`, `loadStageResource`, `getStartPosAng`, `warpPlPos`, `sAreaExt::jumpStage(stageNo, posNo)`, `sMarker::loadResourceStage` and `loadResourceFieldArea`, `sOmManager::moveWarpList`. Where this page tells what a driver does, it cites IDA's decompilation of the ELF (corroboration only, never a fact on its own) and says so.
 
 ## At a glance
+
+The table sorts the world's parts by the side that supplies them. The client's column is the geography; the server's is permission and state.
 
 | | Client side (files) | Server side (packets) |
 | --- | --- | --- |
@@ -16,11 +18,11 @@ How the client's world is built: the stages and the numbers that name them, how 
 | The world map | lands, areas, field areas (`.lai`, `.ari`, `.fal`), map data (`.fmd`, `.gmp`, `.msd`), warp locations (`.wal`) | the spots' state (`S2C_GET_SPOT_INFO_LIST_RES`, `CDataSpotInfo`: `m_bIsRelease`, enemies, items) |
 | The area master | per area its ranks, spots and spot details (`.amr`, `.ams`, `.amsd`, 17 each) | the rank and points (`S2C_GET_AREA_MASTER_INFO_RES`, `S2C_AREA_POINT_UP_NTC`, `S2C_AREA_RANK_UP_RES`) |
 
-So the client holds the geography (every stage, its contents, its exits, the map) and the words; the server holds which stages and warp points a character may use, what the warps cost, the state of the objects, and the area ranks.
+So the client holds the geography (every stage, its contents, its exits, the map) and the words. The server holds which stages and warp points a character may use, what the warps cost, the state of the objects and the area ranks.
 
 ## The construction
 
-The question the diagram answers: which objects hold the current stage and decide where the player goes next? A filled diamond is ownership, the plain arrow a pointer or a creation; the members named are DWARF's.
+Four objects share the world between them. A scene manager knows every stage by number, a scene object holds the stage the player stands in, a marker system draws the map and the compass, and the object manager keeps the warps near the player. The diagram shows which holds what and which decides where the player goes next. A filled diamond is ownership, a plain arrow a pointer or a creation; the members named are DWARF's.
 
 ```mermaid
 --8<-- "diagrams/feature-world-classes.mmd"
@@ -34,7 +36,7 @@ The question the diagram answers: which objects hold the current stage and decid
 
 ## How a stage changes
 
-The question: what happens between "go to stage N, position P" and standing there? Boxes are the client's steps, the external ones the packets.
+Every journey, whatever starts it, ends as a request to go to a stage and a numbered position in it. This section follows that request until the player stands there: the client checks it, switches the scene, loads the stage's root file and then its contents, and places the player, while the server confirms the change. In the diagram, boxes are the client's steps and the external ones the packets.
 
 ```mermaid
 --8<-- "diagrams/feature-world-jump.mmd"
@@ -49,17 +51,17 @@ The question: what happens between "go to stage N, position P" and standing ther
 
 ## Warps
 
-Three things move a player between places, and all three end in a stage number and a start position:
+A player travels in three ways: by walking through a warp object in a stage, by paying at a rift in the warp menu, or by crossing a stage's edge to its neighbour. Only the warp menu involves the server, which releases and prices its points; the other two the client resolves from its own files. All three end in a stage number and a start position:
 
 - **Warp objects in a stage.** A layout's [cSetInfoOmWarp](../../reference/data-classes/layout/cSetInfoOmWarp.md) (1,281 records) names up to three destinations, each a stage (`mStageNo`), a start position (`mStartPosNo`), a quest and flag that gate it (`mQuestNo`, `mFlagNo`) and a spot (`mSpotId`). The object registers with `sOmManager::addWarpList(owner)` as a `cWarpData` (`mNextStageNo`, `mNextStartPos`), and the manager loads the destination's archive ahead (`addWarpArcLoader(stageNo, startPos)`, rendered). One-way passages move the player within a stage (`cpHumanWarpCtrl::requestOneWayWarp(worldPos, angle)`, `WARP_TYPE_ONE_WAY_OM`).
-- **The warp menu (the rift).** The warp points are the warp locations of `ui/gui_cmn/ui/03_warp/warpLocationList.wal` ([rWarpLocation](../../reference/resource-classes/stage-and-map/rWarpLocation.md): 61 points, each an id, an area, a stage, a start position and a map spot; the lobby's 9 in `lobbyWarpLocationList.wal`). The server lists the released points (`S2C_GET_RELEASE_WARP_POINT_LIST_RES`) and their prices (`S2C_GET_WARP_POINT_LIST_RES`, `CDataWarpPoint`: `m_ulID`, `m_ulRimPrice`; per area `S2C_GET_AREA_WARP_POINT_LIST_RES`, `CDataAreaWarpPoint`: `m_unAreaID`, `m_unWarpPointID`, `m_unPrice`); the client asks `C2S_WARP_REQ` (`m_unCurrentPointID`, `m_unDestPointID`, `m_unPrice`) and the server answers `S2C_WARP_RES` (`m_unWarpPointID`, `m_unrim`: the rift crystals left). Favourites (`S2C_GET_FAVORITE_WARP_POINT_LIST_RES`, `CDataFavoriteWarpPoint`: slot, point, price), a party leader's warp (`S2C_LEADER_WARP_NTC`: `m_unDestPointID`, `m_unRestSecond`) and the return point (`S2C_GET_RETURN_LOCATION_RES`, `CDataJumpLocation`: `m_ulStageId`, `m_unStartPos`) complete it. That a packet's warp point id is a `.wal` entry's `Id` is *inferred* from the names.
+- **The warp menu (the rift).** The warp points are the warp locations of `ui/gui_cmn/ui/03_warp/warpLocationList.wal` ([rWarpLocation](../../reference/resource-classes/stage-and-map/rWarpLocation.md): 61 points, each an id, an area, a stage, a start position and a map spot; the lobby's 9 in `lobbyWarpLocationList.wal`). The server lists the released points (`S2C_GET_RELEASE_WARP_POINT_LIST_RES`) and their prices (`S2C_GET_WARP_POINT_LIST_RES`, `CDataWarpPoint`: `m_ulID`, `m_ulRimPrice`; per area `S2C_GET_AREA_WARP_POINT_LIST_RES`, `CDataAreaWarpPoint`: `m_unAreaID`, `m_unWarpPointID`, `m_unPrice`); the client asks `C2S_WARP_REQ` (`m_unCurrentPointID`, `m_unDestPointID`, `m_unPrice`) and the server answers `S2C_WARP_RES` (`m_unWarpPointID`, `m_unrim`: the rift crystals left). Favourites (`S2C_GET_FAVORITE_WARP_POINT_LIST_RES`, `CDataFavoriteWarpPoint`: the favourite's place in the list, point, price), a party leader's warp (`S2C_LEADER_WARP_NTC`: `m_unDestPointID`, `m_unRestSecond`) and the return point (`S2C_GET_RETURN_LOCATION_RES`, `CDataJumpLocation`: `m_ulStageId`, `m_unStartPos`) complete it. That a packet's warp point id is a `.wal` entry's `Id` is *inferred* from the names.
 - **Exits.** [rStageAdjoinList](../../reference/resource-classes/stage-and-map/rStageAdjoinList.md) (`marker/st%04d_marker/scr/st%04d/etc/st%04d_adjoin.sal`, 297 files) and [rFieldAreaAdjoinList](../../reference/resource-classes/stage-and-map/rFieldAreaAdjoinList.md) (5) give each stage's and field area's exits and jump positions, which `sMarker` reads to point the way to a neighbouring stage (`getStageAdjoinMarkerInfo(stageNo)`, `getConnectPos(currentPos, targetPos, ...)`: stubs) *(inferred from the member and function names)*.
 
 The area master's rank-ups also release warp points (`S2C_AREA_RANK_UP_RES::m_ReleaseWarpList`).
 
 ## The resources
 
-Every class a stage, the map or the area master reads, with its path in the dump. Counts are files of the PC client, build 02030004 (`world_files.py` over ddon-extractor's JSON; [the per-stage table](../../reference/world/stages.md)).
+A stage is not one file but many. Its root files sit together in the stage's folder and share its number; its layouts are cut by cell into thousands of small files; and the map and the area master keep their own tables beside them. The table gives every class a stage, the map or the area master reads, with its path in the client's files and the code that reads it. The counts are files of the PC client, build 02030004, read through ddon-extractor's JSON ([the per-stage table](../../reference/world/stages.md)).
 
 | Class | Files | Path | Who reads it |
 | --- | --- | --- | --- |
@@ -86,11 +88,11 @@ Every class a stage, the map or the area master reads, with its path in the dump
 | [rOmParam](../../reference/resource-classes/game-data-tables/rOmParam.md), [rOmKey](../../reference/resource-classes/game-data-other/rOmKey.md) | 2; 1 | `game_common/obj/om/pmparam.omp`, `om/om_game_common/obj/om/omkey.omk` | `sOmManager::mprOmParam`, `mprOmKey` |
 | [rAreaMasterRankData](../../reference/resource-classes/gui-and-text/rAreaMasterRankData.md), [rAreaMasterSpotData](../../reference/resource-classes/gui-and-text/rAreaMasterSpotData.md), [rAreaMasterSpotDetailData](../../reference/resource-classes/gui-and-text/rAreaMasterSpotDetailData.md) | 17 each | `ui/uGUIAreaMaster/ui/00_param/master/am_rank_<2>.amr`, `am_spot_<2>.ams`, `am_spot_detail_<2>.amsd` | `uGUIAreaMaster`, as `RES_ID_AM_RANK_%02d_AMR`, `RES_ID_AM_SPOT_%02d_AMS`, `RES_ID_AM_SPOT_DETAIL_%02d_AMSD` (the ELF's strings) |
 
-FEATURES-0 also counted three region classes under this feature ([rChildRegionStatusParam](../../reference/resource-classes/game-data-tables/rChildRegionStatusParam.md), its list and [rParentRegionStatusParam](../../reference/resource-classes/game-data-tables/rParentRegionStatusParam.md)); their 748 files sit under `EM/` and `Human/`: they are the body regions of enemies and players, not places, and belong to the enemies' page.
+Three region classes look as if they belong here by name ([rChildRegionStatusParam](../../reference/resource-classes/game-data-tables/rChildRegionStatusParam.md), its list and [rParentRegionStatusParam](../../reference/resource-classes/game-data-tables/rParentRegionStatusParam.md)), but their 748 files sit under `EM/` and `Human/`: they are the body regions of enemies and players, not places, and belong to the enemies' page.
 
 ## Naming
 
-A stage is one number, `rStageList::Info::mStageNo`, and every file of the stage carries it in four digits, `st%04d` (the ELF's formats: `scr\st%04d\etc\st%04d`, `st%04d_%02dm%02dn`, `st%04d_door`, `stage_examine_st%04d`). The stage's files sit in the dump at `stage/st<4>/st<4>/scr/st<4>/etc/`, its layouts at `stage/st<4>/lot/st<4>_<z>m<x>n/` (z and x the split cell, the type letter and the group number after it: [Stage layouts](../resources/stage-layouts.md#a-stage-is-many-small-files)), its sky at `.../scr/sky/`, its effect schedulers at `.../effect/sdl/`, its markers at `marker/st<4>_marker/`. A parts dungeon's own pieces are numbered `pd%03d` inside the stage that uses them.
+Knowing how stages are numbered lets a reader find any stage's files and guess what a stage is before opening it. A stage is one number, `rStageList::Info::mStageNo`, and every file of the stage carries it in four digits, `st%04d` (the ELF's formats: `scr\st%04d\etc\st%04d`, `st%04d_%02dm%02dn`, `st%04d_door`, `stage_examine_st%04d`). The stage's files sit in the dump at `stage/st<4>/st<4>/scr/st<4>/etc/`, its layouts at `stage/st<4>/lot/st<4>_<z>m<x>n/` (z and x the split cell, the type letter and the group number after it: [Stage layouts](../resources/stage-layouts.md#a-stage-is-many-small-files)), its sky at `.../scr/sky/`, its effect schedulers at `.../effect/sdl/`, its markers at `marker/st<4>_marker/`. A parts dungeon's own pieces are numbered `pd%03d` inside the stage that uses them.
 
 By the first digits, the stages group by kind; the list's type is what the code reads, and the leading digits only follow it ([every stage, with the counts](../../reference/world/stages.md)):
 
@@ -109,7 +111,7 @@ The world map's numbers are separate: 3 lands (`LandId`), 17 areas (`AreaId`, th
 
 ## Types and categories
 
-The enums are DWARF's ([all of them, with the code that names each](../../reference/world/enums.md)):
+The client sorts stages and their parts along several axes, and only some of them are enums. The most important, the stage's type, is a bare number the code tests; the rest are DWARF's enums ([all of them, with the code that names each](../../reference/world/enums.md)):
 
 - **The stage's type** is `rStageList::Info::mType`, with no enum in DWARF: the code tests 1 for a lobby (`rStageList::isLobby`) and 2 for a field (`isField`); `sAreaExt::isJobActArea` excludes 1 and 3. ddon-extractor names 0 to 4 `NONE`, `LOBBY`, `FIELD`, `SAFE_AREA`, `DUNGEON`, which `aStage`'s `isSafeArea` and `isDungeon` match *(inferred)*.
 - **`sAreaExt::STAGE_TYPE`** is another axis: `NORMAL`, `DARKNESS`, `EXTENSION`; **`sAreaExt::eJumpType`**: `RELOAD_CODE`, `RELOAD_MENU`, `CODE`, `MENU`, the ways a scene is re-entered *(inferred from the names)*.
@@ -125,15 +127,19 @@ Each of the 17 areas has a master who ranks the player's standing in it. The cli
 - **Spots** ([rAreaMasterSpotData](../../reference/resource-classes/gui-and-text/rAreaMasterSpotData.md), `.ams`): 13 to 24 per area, each a spot id, a category (general, settlements and structures, monster caution spots, adventure spots), a position, a recommended level and a text.
 - **Spot details** ([rAreaMasterSpotDetailData](../../reference/resource-classes/gui-and-text/rAreaMasterSpotDetailData.md), `.amsd`): 10 to 20 per area, each spot's enemies (with group, level and rank) and items.
 
-The server holds the standing: `S2C_GET_AREA_MASTER_INFO_RES` (`m_unAreaId`, `m_unRank`, `m_unPoint`, `m_unWeekPoint`, `m_unLastWeekPoint`, `m_unToNextPoint`, `m_ReleaseList`, `m_bCanReciveSupply`, `m_bCanRankUp`, `m_SupplyItemInfoList`), `S2C_GET_AREA_BASE_INFO_LIST_RES` (`CDataAreaBaseInfo` per area, with the clan's area points), `S2C_AREA_POINT_UP_NTC` (`m_unAddPoint`, `m_unTotalPoint`, `m_bCanRankUp`) and `S2C_AREA_RANK_UP_RES` (`m_unAreaRank`, `m_ReleaseList`, `m_ReleaseWarpList`). The spots' state comes as `CDataSpotInfo` (`m_unSpotID`, `m_unStageID`, `m_bIsRelease`, `m_bIsNew`, the enemies and items seen). So the files say what each rank gives and what each spot holds; which rank a player has, and so which of it is open, the server sends. `uGUIAreaMaster` holds 116 methods with code, 59 rendered. The supply's packets (`S2C_GET_AREA_SUPPLY_INFO_RES`: `m_ucSupplyGrade`, `m_RewardItemInfoList`) and the area quest hints (`CDataAreaQuestHint`: schedule, price, sold) are the area master's too (`AreaMaster.h`, 13 `CData` classes).
+The files describe the ranks; the player's standing is the server's. It sends it in `S2C_GET_AREA_MASTER_INFO_RES` (`m_unAreaId`, `m_unRank`, `m_unPoint`, `m_unWeekPoint`, `m_unLastWeekPoint`, `m_unToNextPoint`, `m_ReleaseList`, `m_bCanReciveSupply`, `m_bCanRankUp`, `m_SupplyItemInfoList`), `S2C_GET_AREA_BASE_INFO_LIST_RES` (`CDataAreaBaseInfo` per area, with the clan's area points), `S2C_AREA_POINT_UP_NTC` (`m_unAddPoint`, `m_unTotalPoint`, `m_bCanRankUp`) and `S2C_AREA_RANK_UP_RES` (`m_unAreaRank`, `m_ReleaseList`, `m_ReleaseWarpList`). The spots' state comes as `CDataSpotInfo` (`m_unSpotID`, `m_unStageID`, `m_bIsRelease`, `m_bIsNew`, the enemies and items seen). So the files say what each rank gives and what each spot holds; which rank a player has, and so which of it is open, the server sends. `uGUIAreaMaster` holds 116 methods with code, 59 rendered. The supply's packets (`S2C_GET_AREA_SUPPLY_INFO_RES`: `m_ucSupplyGrade`, `m_RewardItemInfoList`) and the area quest hints (`CDataAreaQuestHint`: schedule, price, sold) are the area master's too (`AreaMaster.h`, 13 `CData` classes).
 
 ## Client side and server side
+
+Putting the pieces together, each side decides its own part of the world, as far as the evidence reaches.
 
 - **The client decides** what a stage is (its files), where its exits lead (the warp objects' destinations, the adjoin lists), where a player appears (the start positions), what the map shows, and what an area rank brings. It refuses a jump to a stage it does not list.
 - **The server decides** which stages exist for this session and their ids (`S2C_GET_STAGE_LIST_RES`), which warp points are open and what they cost, the objects' saved states and the gathering points' items, which areas and spots are released, and the area ranks; a jump to a stage the server does not list is refused on the client too (`requestStageJump`). The ELF holds no server code: what the server checks before it answers `C2S_WARP_REQ`, or how it computes area points, is outside it *(inferred from the request and answer members)*.
 - **Where the evidence stops:** the jump's steps between `initStageArchive` and the player standing at the start position (`aStage::move`, `move_warp`, `loadStageResource`) are stubs, read here in IDA only as far as `initStageArchive`; the handlers that store the warp lists are not read.
 
 ## Two stages, file by file
+
+Two stages show how differently the same machinery can be used: a field that holds a whole continent in one cut-up stage, and a small lobby that the client treats as a scene of its own.
 
 ### A field: 100, Lestania
 
@@ -146,8 +152,7 @@ Stage 200, list id 2, type 1 (lobby): `requestStageJump` sends it to `aLobby` ra
 ## Sources and method
 
 - The classes, members, enums and parameter names: the exported headers, `recompilation/src/DD_ONLINE/prog/` (`aStage.h`, `sAreaExt.h`, `sMarker.h`, `sOmManager.h`, `cStageCtrl.h`, `nStage.h`, `cpHumanWarpCtrl.h`, `rStageList.h`, `Protocol/PacketData/Stage.h`, `Warp.h`, `AreaMaster.h`, `Protocol/UserSession/S2C.h` and `C2S.h`).
-- The bodies: the reconstruction bundle `output_2026-11-28_031_merge664`; the counts by `world_bodies.py`.
-- The files: every file of the dump through ddon-extractor's JSON, and the raw client's loose files for the classes the extractor writes no JSON for (`rZone`); the counts by `world_files.py`. The stage type's and the area-master bonus types' names are ddon-extractor's.
+- The bodies and their counts: the reconstruction the [Home](../../index.md) page names.
+- The files: every file of the client's data through ddon-extractor's JSON, and the raw client's loose files for the classes the extractor writes no JSON for (`rZone`). The stage type's and the area-master bonus types' names are ddon-extractor's.
 - Corroboration only: IDA's decompilation of the PS4 ELF (`sAreaExt::jumpStage(stageNo, posNo)`, `aStage::initStageArchive`) and the ELF's strings (the path formats).
-- The packets: `world_packets.py` (FEATURES-0's tokens catch timers, orb releases and logins too; it narrows them to 35 S2C and 5 C2S of stages and travel and 8 S2C of the area master).
-- The scripts are in the reconstructor's `specs/031-hybrid-reconstruction/research/scripts/feature-world-1/`.
+- The packets: those of stages and travel (35 server-to-client and 5 client-to-server) and of the area master (8 server-to-client), told apart from the timers, orb releases and logins whose names look alike.

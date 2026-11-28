@@ -3,7 +3,7 @@
 How the client finds strangers to play a content with: the entry board, where a player posts a recruitment for a scheduled content and others join it; the quick party, where the server matches players for a main quest or an area; and the raid boss's notices. All three end in a [party](parties.md) and use its request mechanism (a wrapper, a request slot, a reader, a handler); this page names their own classes, packets and steps. For readers who know the [game logic](../architecture/game-logic.md), the [network layers](../architecture/network.md) and [Quests](quests.md), whose cycle and end contents the board recruits for.
 
 !!! warning "Partial"
-    The classes, members, enums and parameter names are DWARF's. The matching's 22 classes in the reconstruction bundle of 2026-11-28 (`output_2026-11-28_031_merge664`: the 16 entry-board menus in `cMenuEntryBoard.h`, `uGUIEntryBoard`, `uGUIEntryBoardInfo`, `uGUIEntryBoardRecruit`, `uGUIEntryBoardPopRecruit`, `uGUIQuickParty`, `uGUIQuickPartyCancel`) hold 199 methods with code, of which 134 have rendered bodies and 65 are stubs (`social_census.py`). Its 18 requests have 9 rendered wrappers; its 35 answers have no out-of-line `ReadPacket` (each is inlined in its reader) and all 35 readers are stubs, so every member order on this page is DWARF's declaration order, not a read. The content chooser `cMenuContentsExecutor::initContentsExecutor` and `moveContentsExecutor` are stubs, read here in IDA (corroboration only).
+    The classes, members, enums and parameter names come from the ELF's debug information (DWARF), so they are facts. The matching's 22 classes (the 16 entry-board menus in `cMenuEntryBoard.h`, `uGUIEntryBoard`, `uGUIEntryBoardInfo`, `uGUIEntryBoardRecruit`, `uGUIEntryBoardPopRecruit`, `uGUIQuickParty`, `uGUIQuickPartyCancel`) hold 199 methods with code: 134 have a *rendered* body (code the reconstruction recovered) and 65 are *stubs* (a body not recovered) ([glossary](../../reference/glossary.md)). Its 18 requests have 9 rendered wrappers; its 35 answers have no out-of-line `ReadPacket` (each is inlined in its reader) and all 35 readers are stubs, so every member order on this page is DWARF's declaration order, not a read. The content chooser `cMenuContentsExecutor::initContentsExecutor` and `moveContentsExecutor` are stubs, read here in IDA (corroboration only).
 
 ## At a glance
 
@@ -49,14 +49,14 @@ The player registers for a main quest or an area (`nNet::QUICK_MATCH_TYPE`: `MAI
 
 ## The resources
 
-The matching reads no data file of its own: its screens are GUI archives ([rGUI](../../reference/resource-classes/gui-and-text/rGUI.md) layouts, [rGUIMessage](../../reference/resource-classes/gui-and-text/rGUIMessage.md) words), and the contents it recruits for are the quests' (`rCycleQuestInfo` and the quest lists: [Quests](quests.md)). Measured in the raw client (`social_files.py`):
+The matching reads no data file of its own: its screens are GUI archives ([rGUI](../../reference/resource-classes/gui-and-text/rGUI.md) layouts, [rGUIMessage](../../reference/resource-classes/gui-and-text/rGUIMessage.md) words), and the contents it recruits for are the quests' (`rCycleQuestInfo` and the quest lists: [Quests](quests.md)). Measured in the raw client:
 
 | Screen class | Archive | Files |
 | --- | --- | --- |
 | `uGUIEntryBoard`, `uGUIEntryBoardInfo`, `uGUIEntryBoardRecruit`, `uGUIEntryBoardPopRecruit`, `uGUIEntryBoardSearch` | `ui/<class>.arc` | one `.gui` each |
 | `uGUIQuickParty` | `ui/uGUIQuickParty.arc` | a `.gui` and a `.gmd` |
 
-FEATURES-0 counted [rDungeonMarker](../../reference/resource-classes/stage-and-map/rDungeonMarker.md) (2 files) here by its name; its members are a dungeon stage's warp groups (`mWarpStageNo`, `mTargetStageNo`, `mTargetGroupNo`), a stage's file, which [Stages, travel and the area master](world.md) lists.
+A grouping by name would put [rDungeonMarker](../../reference/resource-classes/stage-and-map/rDungeonMarker.md) (2 files) here, but its members are a dungeon stage's warp groups (`mWarpStageNo`, `mTargetStageNo`, `mTargetGroupNo`), a stage's file, which [Stages, travel and the area master](world.md) lists.
 
 ## Types and categories
 
@@ -92,5 +92,5 @@ The enums are DWARF's ([all of them, with the code that names each](../../refere
 ## Sources and method
 
 - The classes, members, enums and parameter names: the exported headers under `recompilation/src/DD_ONLINE/prog/` (`cMenuEntryBoard.h`, `cNetGameServer.h`, `nNet.h`, `sNetworkExt.h`, `uGUIEntryBoard*.h`, `uGUIQuickParty.h`, `uGUIPopPartyList.h`, `Protocol/PacketData/EntryBoard.h`, `QuickParty.h`, `RaidBoss.h`, `Quest.h`, `Protocol/UserSession/S2C.h`); [the packets](../../reference/entry-board/packets.md) and [the enums](../../reference/entry-board/enums.md).
-- The bodies: the reconstruction bundle `output_2026-11-28_031_merge664`; the counts and the request slots by `social_census.py`. IDA 9.5's decompilation of the ELF on a private copy, read-only, for `initContentsExecutor`.
-- The GUI files: the raw client's file names (`social_files.py`).
+- The bodies and their counts: the reconstruction the [Home](../../index.md) page names. IDA 9.5's decompilation of the ELF on a private copy, read-only, for `initContentsExecutor`.
+- The GUI files: the raw client's file names.

@@ -3,7 +3,7 @@
 How the client runs a frame: the application object, the order in which it steps its systems, and the threads that work beside the main one. This is the arc42 runtime view of one frame, for readers who know the [layers](index.md#5-building-blocks-level-1) and the [system pattern](frameworks.md#how-the-game-extends-the-framework).
 
 !!! warning "Partial"
-    The application object, its systems, the frame's phases and the thread structures are DWARF declarations. The bodies that run the frame are mostly not reconstructed: `sMain::move`, `sDDOMain::move`, `sMain::executeJob`, `sMain::jobProc` and the thread handlers are stubs in the reconstruction bundle of 2026-11-28, while `sUnit::move`, `sUnit::moveAfter` and `sUnit::sync` have bodies. The frame order below is read from an enumeration's names and values, so it is *inferred* as the call order until `sDDOMain::move` is reconstructed.
+    The application object, its systems, the frame's phases and the thread structures are DWARF declarations. The bodies that run the frame are mostly not reconstructed: `sMain::move`, `sDDOMain::move`, `sMain::executeJob`, `sMain::jobProc` and the thread handlers are stubs, while `sUnit::move`, `sUnit::moveAfter` and `sUnit::sync` have bodies. The frame order below is read from an enumeration's names and values, so it is *inferred* as the call order until `sDDOMain::move` is reconstructed.
 
 ## The application object
 

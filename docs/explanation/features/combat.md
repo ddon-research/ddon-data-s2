@@ -3,7 +3,7 @@
 How a hit becomes damage in the client, how status conditions build up and wear off, how an enemy catches or is caught, and what happens when a player dies: the classes, the tables they read, their types, and what the client computes against what the server sends. Which enemy stands where is on the [enemies](enemies.md) page. For readers who know the [game logic](../architecture/game-logic.md) and the [network layers](../architecture/network.md).
 
 !!! warning "Partial"
-    The classes, members, enums and parameter names are DWARF's. The combat units of the reconstruction bundle of 2026-11-28 (`output_2026-11-28_031_merge664`: `cpHpDamageCtrl`, the condition classes `cOcd*`, `cpOcdCtrl`, `sObjCondition`, `nObjCondition`, the catch classes, `nRegionStatus` and `cpCorePointCtrl`, the damage and condition resources, `cPlDeadFlow`, `uGUIRetry`, `uGUIDamage`, `uLantern`; 91 classes) hold 830 methods with code, of which 584 have rendered bodies and 246 are stubs. The drivers are stubs: `cpHpDamageCtrl::calcDamage`, `calcDamagePrepare`, `executeCalcDamage`, `executeCalcDamageCore` and `applyDamageToHp`, `cpOcdCtrl::calcOcdDamage`, `addOcdDamage` and `update`, `cpCatchCtrl::setCatch` and `isCatch`, `cPlDeadFlow::moveAlive`, `moveInjured` and `moveLost`. Where this page tells what a driver does, it cites the driver's DWARF locals or IDA's decompilation of the ELF (corroboration only), and says so.
+    The classes, members, enums and parameter names come from the ELF's debug information (DWARF), so they are facts. The combat units of the reconstruction (`cpHpDamageCtrl`, the condition classes `cOcd*`, `cpOcdCtrl`, `sObjCondition`, `nObjCondition`, the catch classes, `nRegionStatus` and `cpCorePointCtrl`, the damage and condition resources, `cPlDeadFlow`, `uGUIRetry`, `uGUIDamage`, `uLantern`; 91 classes) hold 830 methods with code: 584 have a *rendered* body (code the reconstruction recovered) and 246 are *stubs* (a body not recovered) ([glossary](../../reference/glossary.md)). The drivers are stubs: `cpHpDamageCtrl::calcDamage`, `calcDamagePrepare`, `executeCalcDamage`, `executeCalcDamageCore` and `applyDamageToHp`, `cpOcdCtrl::calcOcdDamage`, `addOcdDamage` and `update`, `cpCatchCtrl::setCatch` and `isCatch`, `cPlDeadFlow::moveAlive`, `moveInjured` and `moveLost`. Where this page tells what a driver does, it cites the driver's DWARF locals or IDA's decompilation of the ELF (corroboration only), and says so.
 
 ## At a glance
 
@@ -59,7 +59,7 @@ Both conditions sit in bank 3 of the condition ids (next section); that the clie
 
 ## Status conditions
 
-A condition is an `OcdUID`, and the tables number them in five banks of `0x1000`. Of the 376 status tables (`.osp`, the per-enemy ones and the common ones), 307 list the same 74 ids and the other 69 the same 75, one more in bank 1, which then has 31 ids, as many as `OCD_BAD_TYPE` has values; 313 of the 315 immunity tables (`.oIp`) list the 74. A table so gives every condition its parameters, even where the enemy never suffers it (`ocd_ids.py`):
+A condition is an `OcdUID`, and the tables number them in five banks of `0x1000`. Of the 376 status tables (`.osp`, the per-enemy ones and the common ones), 307 list the same 74 ids and the other 69 the same 75, one more in bank 1, which then has 31 ids, as many as `OCD_BAD_TYPE` has values; 313 of the 315 immunity tables (`.oIp`) list the 74. A table so gives every condition its parameters, even where the enemy never suffers it:
 
 | Bank | Ids | Count | Named |
 | --- | --- | --- | --- |
@@ -125,7 +125,6 @@ The enums are DWARF's ([all of them, with their values and the code that names e
 ## Sources and method
 
 - The classes, members, enums and parameter names: the exported headers `recompilation/src/DD_ONLINE/prog/` (`cpHpDamageCtrl.h`, `rCalcDamage.h`, `cOcdBase.h`, `cOcdBadStatus.h`, `cOcdDamageInfo.h`, `cpOcdCtrl.h`, `nObjCondition.h`, `nOcdMsg.h`, `sObjCondition.h`, `cpCatchCtrl.h`, `cpCorePointCtrl.h` and the region headers for `nRegionStatus`, `cPlDeadFlow.h`, `Protocol/UserSession/S2C.h`).
-- The bodies: the bundle `output_2026-11-28_031_merge664`, DWARF's locals of the stubs.
+- The bodies: the reconstruction the [Home](../../index.md) page names, and DWARF's locals of the stubs.
 - Corroboration only: IDA's decompilation of the PS4 ELF (`cpHpDamageCtrl::calcDamage`, `uEnemy::registResource`, `OnPacket_S2C_START_DEATH_PENALTY_NOTICE`, `OnPacket_S2C_START_LANTERN_NOTICE`) and its cross-references of the `RES_ID_*` strings (`sObjCollision::createResource`, `sObjCondition::createResource`).
 - The files: the dump's index (`02030004.csv`) and ddon-extractor's JSON, PC build 02030004.
-- The scripts are in the reconstructor's `specs/031-hybrid-reconstruction/research/scripts/feature-enemies-1/`.

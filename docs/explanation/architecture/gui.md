@@ -3,7 +3,7 @@
 How the client draws its interface: the GUI system, the GUI unit and the object and instance trees it builds from an `rGUI` resource, the fonts and messages, and the game's menus on top. For readers who know [units](game-logic.md#units-and-move-lines) and the [resource system](../resources/lifecycle.md).
 
 !!! warning "Partial"
-    The classes and their links are DWARF declarations. Of the GUI code's methods with code in the reconstruction bundle of 2026-11-28 (the `sGUI`, `uGUI`, `rGUI`, `cGUI`, `nGUI`, menu, layout, dialog and font files), 6,732 of 10,892 have bodies. How a frame lays out and draws a screen rests mostly on structure.
+    The classes and their links are DWARF declarations. Of the GUI code's methods with code (the `sGUI`, `uGUI`, `rGUI`, `cGUI`, `nGUI`, menu, layout, dialog and font files), 6,732 of 10,892 have bodies. How a frame lays out and draws a screen rests mostly on structure.
 
 ## The pieces
 
@@ -100,7 +100,7 @@ Legend: green, the game's classes (`DD_ONLINE/prog`). Eight more handlers (the m
 | `uGUITelop` | `uGUITelop.h` | `sGUIExt::createTelopFSM` |
 | `uGUITutorialPop` | `uGUITutorialPop.h` | `aStage::execGameMenuOpen` *(inferred)* |
 
-The other 192 have no opener in a rendered body. For 132, a function the bundle does not render calls the screen's constructor or loads its DTI (*lead*: a disassembly line, which points where to look and proves nothing). 60 show neither (*none*), among them 17 bases such as `uGUIBase` and `uGUIPopBase`; a screen with no reference outside its own code is probably created from a DTI chosen at run time, which is not measured. † marks a class the export does not render: its header is DWARF's alone.
+The other 192 have no opener in a rendered body. For 132, a function the reconstruction does not render calls the screen's constructor or loads its DTI (*lead*: a disassembly line, which points where to look and proves nothing). 60 show neither (*none*), among them 17 bases such as `uGUIBase` and `uGUIPopBase`; a screen with no reference outside its own code is probably created from a DTI chosen at run time, which is not measured. † marks a class the export does not render: its header is DWARF's alone.
 
 ??? info "The 192 screen classes without an opener in a rendered body"
 
@@ -299,7 +299,7 @@ The other 192 have no opener in a rendered body. For 132, a function the bundle 
     | `uGUIUseItemBase` | `uGUIUseItemBase.h` | none |
     | `uGUIWarehouseSelect` | `uGUIWarehouseSelect.h`† | lead |
 
-The openers and their verdicts are GUI-SCREEN-FLOW-0's, measured on the reconstruction bundle of 2026-11-28; the rows are listed by `gui_catalogue.py`, and the headers of the classes outside the export by `dwarf_decl_files.py` (`specs/031-hybrid-reconstruction/research/scripts/gui-screen-flow-0/` and `arch-views-client-1/` in the reconstructor's repository).
+The openers and their verdicts are measured on the reconstruction's rendered bodies, and the headers of the classes outside the export come from DWARF's declaration files.
 
 ## Resources
 

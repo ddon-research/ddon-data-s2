@@ -3,7 +3,7 @@
 How the client keeps a player's ties to others: the friend and black lists, the two kinds of mail, the chat and its channels, the profiles others see, and the Caplink, a companion service with its own friends, chats and profile. The first four go through the game server and use the [party](parties.md) page's request mechanism (a `cNetGameServer` wrapper, a request slot, a reader, a handler); the Caplink is a web service of its own. For readers who know the [game logic](../architecture/game-logic.md) and the [network layers](../architecture/network.md).
 
 !!! warning "Partial"
-    The classes, members, enums and parameter names are DWARF's. The feature's 52 classes in the reconstruction bundle of 2026-11-28 (`output_2026-11-28_031_merge664`: `sChat`, `sCaplinkManager`, `cCaplinkObject`, the friend, black-list, group-chat, mail and profile menus of `cMenuBase.h`, `uGUIChat`, `uGUICommunityList`, `uGUIMail`, `uGUIMailDetail`, `uGUIFreeGroupChat`, `uGUIPopProfile` and the 15 `uGUICaplink*` screens, `cTbl2ChatMacro`) hold 1,257 methods with code, of which 731 have rendered bodies and 526 are stubs; `sCaplinkManager` alone holds 208, 122 rendered (`social_census.py`). Of its 38 requests, 30 have a rendered wrapper; its 49 answers have 4 rendered `ReadPacket` bodies (`S2C_GET_FRIEND_LIST_RES`, `S2C_LOBBY_CHAT_MSG_NOTICE`, `S2C_GET_MY_CHARACTER_PROFILE_RES`, `S2C_SYSTEM_MAIL_GET_ALL_ITEM_RES`) and 3 rendered handlers (the friend list, the mail lists), and all 49 readers are stubs. `sChat::sendMessage` and the chat's senders are stubs, read here in IDA (corroboration only).
+    The classes, members, enums and parameter names come from the ELF's debug information (DWARF), so they are facts. The feature's 52 classes (`sChat`, `sCaplinkManager`, `cCaplinkObject`, the friend, black-list, group-chat, mail and profile menus of `cMenuBase.h`, `uGUIChat`, `uGUICommunityList`, `uGUIMail`, `uGUIMailDetail`, `uGUIFreeGroupChat`, `uGUIPopProfile` and the 15 `uGUICaplink*` screens, `cTbl2ChatMacro`) hold 1,257 methods with code: 731 have a *rendered* body (code the reconstruction recovered) and 526 are *stubs* (a body not recovered) ([glossary](../../reference/glossary.md)); `sCaplinkManager` alone holds 208, 122 rendered. Of its 38 requests, 30 have a rendered wrapper; its 49 answers have 4 rendered `ReadPacket` bodies (`S2C_GET_FRIEND_LIST_RES`, `S2C_LOBBY_CHAT_MSG_NOTICE`, `S2C_GET_MY_CHARACTER_PROFILE_RES`, `S2C_SYSTEM_MAIL_GET_ALL_ITEM_RES`) and 3 rendered handlers (the friend list, the mail lists), and all 49 readers are stubs. `sChat::sendMessage` and the chat's senders are stubs, read here in IDA (corroboration only).
 
 ## At a glance
 
@@ -60,9 +60,9 @@ The Caplink is a separate service the client talks to over the web, not through 
 | --- | --- | --- | --- |
 | [rTbl2ChatMacro](../../reference/resource-classes/gui-and-text/rTbl2ChatMacro.md) | 1 (no rows) | `ui/gui_cmn/ui/00_param/chat_macro.tcm` | the chat macros (`sGUIExt::cChatMacro`) *(inferred: no DWARF member holds the resource)* |
 | the screens | 27 GUI archives named for the feature: `ui/uGUIChat.arc`, `uGUIMail.arc`, `uGUIMailDetail.arc`, `uGUIFreeGroupChat.arc`, `uGUICaplink*.arc` (15), ... | `ui/<class>/...`: [rGUI](../../reference/resource-classes/gui-and-text/rGUI.md) layouts, [rGUIMessage](../../reference/resource-classes/gui-and-text/rGUIMessage.md) tables | the screen classes |
-| the emotes | [rEmoteGroup](../../reference/resource-classes/animation-and-motion/rEmoteGroup.md) | | FEATURES-0 counted it here; the emotes are a motion table |
+| the emotes | [rEmoteGroup](../../reference/resource-classes/animation-and-motion/rEmoteGroup.md) | | grouped here by name; the emotes are a motion table |
 
-Counts from the raw client's file names (`social_files.py`: 133 files whose path names chat, mail, a friend, a party, the entry board or the Caplink).
+The counts come from the raw client's file names: 133 files whose path names chat, mail, a friend, a party, the entry board or the Caplink.
 
 ## Types and categories
 
@@ -91,5 +91,5 @@ The player picks a character (`sChat::setTellChat(characterId, firstName, lastNa
 ## Sources and method
 
 - The classes, members, enums and parameter names: the exported headers under `recompilation/src/DD_ONLINE/prog/` (`sChat.h`, `sCaplinkManager.h`, `cCaplinkObject.h`, `cNetGameServer.h`, `cMenuBase.h`, `uGUIChat.h`, `uGUICommunityList.h`, `uGUIMail*.h`, `uGUICaplink*.h`, `nNet.h`, `rTbl2ChatMacro.h`, `Protocol/PacketData/Community.h`, `Mail.h`, `Message.h`, `Search.h`, `Character.h`, `CharacterCommon.h`, `Protocol/UserSession/S2C.h`) and `generated/shared/ChatMsgType.h`; [the packets](../../reference/social/packets.md) and [the enums](../../reference/social/enums.md).
-- The bodies: the reconstruction bundle `output_2026-11-28_031_merge664`; the counts and the request slots by `social_census.py`, which gives the pawn's profile packets to the pawns. IDA 9.5's decompilation of the ELF on a private copy, read-only, for `sChat::sendMessage`, the session manager's chat senders and `cNetGameServer::sendChatMessage` (its calls: `CPacket_C2S_LOBBY_CHAT_MSG_REQ::WritePacket`, `cSeedServerConnection::Send`), and the ELF's strings for the Caplink.
-- The files: the raw client's file names (`social_files.py`).
+- The bodies and their counts: the reconstruction the [Home](../../index.md) page names. IDA 9.5's decompilation of the ELF on a private copy, read-only, for `sChat::sendMessage`, the session manager's chat senders and `cNetGameServer::sendChatMessage` (its calls: `CPacket_C2S_LOBBY_CHAT_MSG_REQ::WritePacket`, `cSeedServerConnection::Send`), and the ELF's strings for the Caplink.
+- The files: the raw client's file names.

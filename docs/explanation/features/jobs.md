@@ -3,7 +3,7 @@
 How the vocations are built in the client: where a character's jobs live, what a job number names, the files per job, the skills, abilities and dogma orbs, the types, and what the client stores against what the server sends. For readers who know the [game logic](../architecture/game-logic.md) and the [network layers](../architecture/network.md).
 
 !!! warning "Partial"
-    The classes, members, enums and parameter names are DWARF's. The job units of the reconstruction bundle of 2026-11-28 (`output_2026-11-28_031_merge664`: every class whose unit names a job, a skill, an ability, an orb, magic, a chant or an acquirement, and `cNetGameServer`'s methods that do) hold 1,226 methods with code in 85 classes, of which 834 have rendered bodies and 392 are stubs. The action components are the bulk: `cpJob09` 99 (49 rendered), `cpJob04` 73 (43), `cpJob02` 57 (39), `cpJob06` 54 (37), `cpJob05` 50 (21), `cpJob03` 42 (20); the skill menu `uGUISkill` 127 (49); `cNetGameServer`'s job and skill methods 83 (61). The job change itself is a stub (`sItemManager::changeJob`, `changeJobFunc`); where this page tells what it does, it cites its parameters and the packets.
+    The classes, members, enums and parameter names come from the ELF's debug information (DWARF), so they are facts. The job units of the reconstruction (every class whose unit names a job, a skill, an ability, an orb, magic, a chant or an acquirement, and `cNetGameServer`'s methods that do) hold 1,226 methods with code in 85 classes: 834 have a *rendered* body (code the reconstruction recovered) and 392 are *stubs* (a body not recovered) ([glossary](../../reference/glossary.md)). The action components are the bulk: `cpJob09` 99 (49 rendered), `cpJob04` 73 (43), `cpJob02` 57 (39), `cpJob06` 54 (37), `cpJob05` 50 (21), `cpJob03` 42 (20); the skill menu `uGUISkill` 127 (49); `cNetGameServer`'s job and skill methods 83 (61). The job change itself is a stub (`sItemManager::changeJob`, `changeJobFunc`); where this page tells what it does, it cites its parameters and the packets.
 
 ## At a glance
 
@@ -72,7 +72,7 @@ The question: what happens between the server's job data and a skill being used?
 
 ## The resources
 
-Every class the jobs read, with its path, counted over the client dump (build 02030004) by `feature_files.py` and `job_archives.py`.
+Every class the jobs read, with its path, counted over the client dump (build 02030004).
 
 | Class | Files | Path in the archive | Who loads it |
 | --- | --- | --- | --- |
@@ -110,7 +110,7 @@ The enums are DWARF's ([the 28 of the feature, with their values and the code th
 ## Client side and server side
 
 - **The client decides** what a job is and how it plays: its moves, shells, jumps and stamina (the archive `job%02d`, the component `cpJobNN`), what each skill and ability is and what it costs in levels and job points, the boards' elements and their prices, and the curves of experience and stats.
-- **The server decides** a character's jobs: their levels, experience and points, the current job and the equipment that goes with a change, which skills and abilities are learned and set, the ability cost, the orbs and the released elements, and which job an ability belongs to. FEATURES-0 counted 62 S2C and 8 C2S packet classes for the feature, and 17 `CData` classes in `JobMaster.h`, `JobOrbTree.h` and `Skill.h`. The ELF holds no server code: everything said of the server is *inferred* from the packets' fields.
+- **The server decides** a character's jobs: their levels, experience and points, the current job and the equipment that goes with a change, which skills and abilities are learned and set, the ability cost, the orbs and the released elements, and which job an ability belongs to. The feature has 62 server-to-client and 8 client-to-server packet classes, and 17 `CData` classes in `JobMaster.h`, `JobOrbTree.h` and `Skill.h`. The ELF holds no server code: everything said of the server is *inferred* from the packets' fields.
 - **Where the evidence stops:** the job change and the skill requests are stubs or in the server handlers (`cNetGameServer`, 61 of 83 job methods rendered), and the season 2 job orb tree's board is not in the files.
 
 ## Two jobs, file by file
@@ -133,7 +133,6 @@ The enums are DWARF's ([the 28 of the feature, with their values and the code th
 ## Sources and method
 
 - The classes, members, enums and parameter names: the exported headers, `recompilation/src/DD_ONLINE/prog/` (`cCharacterData.h`, `nJobParam.h`, `cContextPlayerInfo.h`, `cpJobBase.h`, `cpJob01.h` to `cpjob10.h`, `cAcquirementData.h`, `rAcquirement.h`, `rGUIDogmaOrb.h`, `rJobMasterCtrl.h`, `rJobLevelUpTbl.h`, `sItemManager.h`, `Protocol/PacketData/JobMaster.h`, `JobOrbTree.h`, `Skill.h`, `Protocol/UserSession/S2C.h`), and `generated/shared/nHuman.h`.
-- The bodies: the reconstruction bundle `output_2026-11-28_031_merge664`; the counts by `feature_bodies.py jobs`.
-- The files: the client dump `client/02030004` through ddon-extractor's JSON; the counts by `feature_files.py`, `job_archives.py` and `feature_data.py jobs`. The names of jobs, skills and abilities are the dump's messages.
+- The bodies and their counts: the reconstruction the [Home](../../index.md) page names.
+- The files: the PC client's files (build 02030004) through ddon-extractor's JSON. The names of jobs, skills and abilities are the dump's messages.
 - The ELF's strings: the `RES_ID_` names and the formats `job%02d`, `custom_skill_data_%02d`, `normal_skill_data_%02d`, `job%02d_cs%02d`.
-- The scripts are in the reconstructor's `specs/031-hybrid-reconstruction/research/scripts/feature-items-1/`.

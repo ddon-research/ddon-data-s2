@@ -3,7 +3,7 @@
 How the client builds the player's room: the stage unit that holds it, the furniture and how a layout is chosen and saved, the room and bath wear of the player and the partner pawn, the files it reads, and what the client keeps against what the server sends. For readers who know the [game logic](../architecture/game-logic.md).
 
 !!! warning "Partial"
-    The classes, members, enums and parameter names are DWARF's. The room's units in the reconstruction bundle of 2026-11-28 (`output_2026-11-28_031_merge664`: `sMyRoom`, `uStageMyRoom`, `cFurniture`, `cFurnitureMenuFlow`, `nFurnitureMenuFlow`, `uGUIMyRoom` and the room's tables) hold 317 methods with code, of which 236 have rendered bodies and 81 are stubs. The drivers `uStageMyRoom::move` and `moveMain`, `cFurniture::move`, `setFurnitureLayout`, `changeFurniture` and `sendFurniture` are stubs; where this page tells what they do, it cites IDA's decompilation of the ELF (corroboration only), and says so.
+    The classes, members, enums and parameter names come from the ELF's debug information (DWARF), so they are facts. The room's units (`sMyRoom`, `uStageMyRoom`, `cFurniture`, `cFurnitureMenuFlow`, `nFurnitureMenuFlow`, `uGUIMyRoom` and the room's tables) hold 317 methods with code: 236 have a *rendered* body (code the reconstruction recovered) and 81 are *stubs* (a body not recovered) ([glossary](../../reference/glossary.md)). The drivers `uStageMyRoom::move` and `moveMain`, `cFurniture::move`, `setFurnitureLayout`, `changeFurniture` and `sendFurniture` are stubs; where this page tells what they do, it cites IDA's decompilation of the ELF (corroboration only), and says so.
 
 ## At a glance
 
@@ -69,7 +69,7 @@ The room is stage 211: `initFurniture` names the places file after the current s
 | 10 | Loungewear | 128 | 4 | 12 |
 | 11 | Garden Furniture | 127 | 3 | 3 |
 
-Each group's camera is its own (120 to 128). 26 of the 35 slots are removable (`mIsRemovable`); 34 slots have items, 16 of them one item and two of them eight. The 90 items are item ids 11760 to 17105 with 79 objects; the 12 loungewear items (slots 29 to 32) name object 999999, no object: they are clothes, worn through the wear table, not placed *(inferred from the shared id and the names)*. Of the 114 places in `st0211.fnd` (objects 502930 to 525120), 78 hold an item's object, and 78 of the 79 item objects have a place (`feature_files.py`, reading the file through its DWARF layout: the extractor's JSON reads each record one `u32` early, as [its class page](../../reference/resource-classes/game-data-tables/rFurnitureData.md) shows).
+Each group's camera is its own (120 to 128). 26 of the 35 slots are removable (`mIsRemovable`); 34 slots have items, 16 of them one item and two of them eight. The 90 items are item ids 11760 to 17105 with 79 objects; the 12 loungewear items (slots 29 to 32) name object 999999, no object: they are clothes, worn through the wear table, not placed *(inferred from the shared id and the names)*. Of the 114 places in `st0211.fnd` (objects 502930 to 525120), 78 hold an item's object, and 78 of the 79 item objects have a place (, reading the file through its DWARF layout: the extractor's JSON reads each record one `u32` early, as [its class page](../../reference/resource-classes/game-data-tables/rFurnitureData.md) shows).
 
 ## Types and categories
 
@@ -94,7 +94,6 @@ Items 16131 to 16133, "Servant's Sleepwear (Type 1)" to "(Type 3)": slot 32, obj
 ## Sources and method
 
 - The classes, members, enums and parameter names: the exported headers (`uStageMyRoom.h`, `sMyRoom.h`, `cFurniture.h`, `cFurnitureMenuFlow.h`, `nFurnitureMenuFlow.h`, `rFurnitureData.h`, `rFurnitureItem.h`, `rRoomWearParam.h`, `rMyRoomActParam.h`, `Protocol/PacketData/Item.h`, `Character.h`, `Protocol/UserSession/S2C.h`).
-- The bodies: the bundle `output_2026-11-28_031_merge664`; counts by `feature_census.py`.
-- The files: the raw tree `nativePC/rom/MyRoom/` (`st0211.fnd` decoded by its DWARF layout) and ddon-extractor's JSON for the other tables, by `feature_files.py`. Item and group names are the extractor's.
+- The bodies and their counts: the reconstruction the [Home](../../index.md) page names.
+- The files: the raw tree `nativePC/rom/MyRoom/` (`st0211.fnd` decoded by its DWARF layout) and ddon-extractor's JSON for the other tables. Item and group names are the extractor's.
 - Corroboration only: IDA's decompilation of `cFurniture::sendFurniture` and its caller `cFurnitureMenuFlow::move`.
-- The scripts are in the reconstructor's `specs/031-hybrid-reconstruction/research/scripts/feature-events-1/`.

@@ -3,7 +3,7 @@
 How the client forms and keeps a party: who holds the members, how an invitation, a join, a leave and a kick travel to the server and back, which packets carry the party, and what the client cannot know. A party has no file of its own: the client holds menus and a list of members, and the server holds the party. The request and answer mechanism described here is the same for every feature on the [entry board](entry-board.md), [clans](clans.md) and [social](social.md) pages. For readers who know the [game logic](../architecture/game-logic.md) and the [network layers](../architecture/network.md).
 
 !!! warning "Partial"
-    The classes, members, enums and parameter names are DWARF's. The party's 13 classes in the reconstruction bundle of 2026-11-28 (`output_2026-11-28_031_merge664`: the party menus in `cMenuBase.h`, `uGUIPartyList`, `uGUIPopPartyList`, `uGUIPopPartyMember`, `cPartyMemberInfo`, `CDataClientPartyListInfo`) hold 157 methods with code, of which 94 have rendered bodies and 63 are stubs (`social_census.py`). The flows live in `cNetGameServer`: its 20 party requests have 12 rendered wrappers, but all 34 of its party answers are read by stubs (`cSeedGameSvConnection::OnPacket_S2C_PARTY_*`), and only 3 of them (`S2C_PARTY_INVITE_RES`, `S2C_PARTY_INVITE_ACCEPT_NTC`, `S2C_PARTY_JOIN_RES`) have a rendered `ReadPacket`. Where this page tells what a stub does, it cites IDA's decompilation of the ELF (corroboration only, never a fact on its own) and says so.
+    The classes, members, enums and parameter names come from the ELF's debug information (DWARF), so they are facts. The party's 13 classes (the party menus in `cMenuBase.h`, `uGUIPartyList`, `uGUIPopPartyList`, `uGUIPopPartyMember`, `cPartyMemberInfo`, `CDataClientPartyListInfo`) hold 157 methods with code: 94 have a *rendered* body (code the reconstruction recovered) and 63 are *stubs* (a body not recovered) ([glossary](../../reference/glossary.md)). The flows live in `cNetGameServer`: its 20 party requests have 12 rendered wrappers, but all 34 of its party answers are read by stubs (`cSeedGameSvConnection::OnPacket_S2C_PARTY_*`), and only 3 of them (`S2C_PARTY_INVITE_RES`, `S2C_PARTY_INVITE_ACCEPT_NTC`, `S2C_PARTY_JOIN_RES`) have a rendered `ReadPacket`. Where this page tells what a stub does, it cites IDA's decompilation of the ELF (corroboration only, never a fact on its own) and says so.
 
 ## At a glance
 
@@ -61,7 +61,7 @@ The ready check before a content (`C2S_PARTY_INVITE_ENTRY_REQ`, slot 48, from `c
 
 ## The resources
 
-The party reads no data file of its own. Its screens are GUI archives, one per screen class, each a layout ([rGUI](../../reference/resource-classes/gui-and-text/rGUI.md), `.gui`) and its words ([rGUIMessage](../../reference/resource-classes/gui-and-text/rGUIMessage.md), `.gmd`), measured in the raw client (`social_files.py`):
+The party reads no data file of its own. Its screens are GUI archives, one per screen class, each a layout ([rGUI](../../reference/resource-classes/gui-and-text/rGUI.md), `.gui`) and its words ([rGUIMessage](../../reference/resource-classes/gui-and-text/rGUIMessage.md), `.gmd`), measured in the raw client:
 
 | Screen class | Archive | Files |
 | --- | --- | --- |
@@ -99,6 +99,6 @@ The enums are DWARF's ([all of them, with the code that names each](../../refere
 ## Sources and method
 
 - The classes, members, enums and parameter names: the exported headers under `recompilation/src/DD_ONLINE/prog/` (`cNetGameServer.h`, `cMenuBase.h`, `nNet.h`, `sNetworkExt.h`, `uGUIPartyList.h`, `uGUIPopPartyList.h`, `uGUIPopPartyMember.h`, `Protocol/PacketData/Party.h`, `Protocol/UserSession/S2C.h`).
-- The bodies: the reconstruction bundle `output_2026-11-28_031_merge664`; the counts, the request slots and the packet tables by `social_census.py`, which assigns packets by FEATURES-0's name tokens and then by payload: it gives 9 of the token's packets to the pawns (a pawn joining, `GET_PARTY_PAWN_DATA`) and the GP course ([the list](../../reference/parties/packets.md#packets-a-name-token-claimed-and-the-payload-gives-elsewhere)).
+- The bodies and their counts: the reconstruction the [Home](../../index.md) page names.
 - IDA 9.5's decompilation of the ELF on a private copy of the database, read-only, for the stubs named above.
-- The GUI files: the raw client's file names (`social_files.py`).
+- The GUI files: the raw client's file names.

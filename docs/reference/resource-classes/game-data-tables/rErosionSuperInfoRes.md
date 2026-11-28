@@ -45,7 +45,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/index.md) | contains: 3 entries in ARCC tables |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 3 entries in ARCC tables |
 
 `mRegionCategory` names the same field as in [rErosionRegion](rErosionRegion.md); no edge in the graph links the two.
 

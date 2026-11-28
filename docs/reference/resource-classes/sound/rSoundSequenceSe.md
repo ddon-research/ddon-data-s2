@@ -1,5 +1,5 @@
 ---
-status: partial
+status: reconstructed
 ---
 
 # rSoundSequenceSe
@@ -19,17 +19,14 @@ A sequenced ambient sound of a stage area, such as distant birds, waves or night
 
 ## Status
 
-!!! warning "Partial"
-    Out of the in-scope count only because its PC files are 32-bit XFS. The host translates every file, and all 670 then load and round-trip.
-
 | | |
 | --- | --- |
-| In scope | no: a whole-root line in `format-census.txt` (differs: 32-bit XFS) |
+| In scope | yes: the host translates the PC layout at staging (32-bit XFS, `xfs::to_ps4`) |
 | Files | 670 loose files; 670 archive entries |
 | Load and save code | load: out of line; save: absent (only `cResource::save`) |
 | Load | 670 of 670 files |
 | Save | derived 670 of 670 (a written derived save) |
-| Status | out of scope; would be whole |
+| Status | whole |
 
 ## Inner workings
 
@@ -41,7 +38,7 @@ A sequenced ambient sound of a stage area, such as distant birds, waves or night
 | --- | --- | --- |
 | loads | [rSoundRequest](rSoundRequest.md) | member `mpRequest` at 0x70; 24 paths in 24 of 24 sampled files; 670 inner loads |
 | loads | [rSoundBank](rSoundBank.md) | 19 paths in 19 of 24 sampled files (the request's bank) |
-| loaded by | [rSoundAreaInfo](rSoundAreaInfo.md), `rZone`, `rStageInfo` | inner resources (670, 670 and 461 loads); 2 paths in a `.zon` file |
+| loaded by | [rSoundAreaInfo](rSoundAreaInfo.md), [rZone](../stage-and-map/rZone.md), [rStageInfo](../stage-and-map/rStageInfo.md) | inner resources (670, 670 and 461 loads); 2 paths in a `.zon` file |
 | held by | [rArchive](../../formats/archive.md) | entries of the stages' `.arc` |
 
 ## Layout differences

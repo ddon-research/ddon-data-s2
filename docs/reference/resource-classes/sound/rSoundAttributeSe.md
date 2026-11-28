@@ -1,5 +1,5 @@
 ---
-status: partial
+status: reconstructed
 ---
 
 # rSoundAttributeSe
@@ -19,17 +19,14 @@ The base table of ground-material sound effects, as an XFS object database *(inf
 
 ## Status
 
-!!! warning "Partial"
-    Out of the in-scope count only because its PC files are 32-bit XFS. After the host's translation both load and round-trip through a derived save; the class's own save writes nothing.
-
 | | |
 | --- | --- |
-| In scope | no: a whole-root line in `format-census.txt` (differs: 32-bit XFS) |
+| In scope | yes: the host translates the PC layout at staging (32-bit XFS, `xfs::to_ps4`) |
 | Files | 2 loose files; 2 archive entries |
 | Load and save code | load: out of line; save: out of line, returns true without writing |
 | Load | 2 of 2 files |
 | Save | own 0, derived 2 of 2 (a written derived save) |
-| Status | out of scope; would be whole |
+| Status | whole |
 
 ## Inner workings
 

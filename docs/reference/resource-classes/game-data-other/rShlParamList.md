@@ -20,16 +20,16 @@ The parameters of shells (projectiles and attack bodies) for one enemy or job: g
 ## Status
 
 !!! warning "Partial"
-    Out of the census's scope: the PC files are 32-bit XFS. The host translates them at staging (`xfs::to_ps4`), and even then the class would stay partial: 325 of 329 files load and round-trip. Four files name an XFS class (`0x604354b7`) that the ELF does not have, and the game refuses them.
+    325 of 329 files load and round-trip. The other four name an XFS class (`0x604354b7`) that the ELF does not have, and the game refuses them.
 
 | | |
 | --- | --- |
-| In scope | no: a whole-root line in `format-census.txt` (differs: 32-bit XFS) |
+| In scope | yes: the host translates the PC layout at staging (32-bit XFS, `xfs::to_ps4`) |
 | Files | 329 loose; 329 archive entries, each with a loose twin |
 | Load and save code | load: out-of-line; save: out-of-line |
 | Load | 325 of 329 |
 | Save | own 323 of 329; derived 325 of 329 |
-| Status | out of scope (differs: 32-bit XFS); would be partial |
+| Status | partial: 325 of 329 files |
 
 ## Inner workings
 
@@ -39,14 +39,14 @@ The parameters of shells (projectiles and attack bodies) for one enemy or job: g
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loads or holds | `rEffectProvider` (effect) | path: 167 references in 24 of 24 sampled files |
-| loads or holds | `rObjCollision` (collision and physics) | path: 166 references in 24 of 24 sampled files |
-| loads or holds | `rSoundBank` (sound) | path: 161 references in 22 of 24 sampled files |
-| loads or holds | `rSoundRequest` (sound) | path: 163 references in 23 of 24 sampled files |
-| loads or holds | `rModel` or `rMaterial` (model) | path: 9 references in 1 of 24 sampled files (`SHL/SHL_common_GR5/param/common.shl`); the path names a model folder, so the class is one of the two |
-| loaded or held by | `rArchive` ([Archive and container](../archive-and-container/index.md)) | inner: archive entries, 325 loaded by the harness; 4 refused |
-| loaded or held by | `rArchiveListArray` ([Archive and container](../archive-and-container/index.md)) | DTI in files: 56 in 12 of 24 sampled `.ala` |
-| loaded or held by | `rLanguageResIDConverter` ([Archive and container](../archive-and-container/index.md)) | DTI in files: 141 in `lng_jpn.lrc` |
+| loads or holds | [rEffectProvider](../effect/rEffectProvider.md) (effect) | path: 167 references in 24 of 24 sampled files |
+| loads or holds | [rObjCollision](../collision-and-physics/rObjCollision.md) (collision and physics) | path: 166 references in 24 of 24 sampled files |
+| loads or holds | [rSoundBank](../sound/rSoundBank.md) (sound) | path: 161 references in 22 of 24 sampled files |
+| loads or holds | [rSoundRequest](../sound/rSoundRequest.md) (sound) | path: 163 references in 23 of 24 sampled files |
+| loads or holds | [rModel](../model-and-mesh/rModel.md) or [rMaterial](../texture-and-material/rMaterial.md) (model) | path: 9 references in 1 of 24 sampled files (`SHL/SHL_common_GR5/param/common.shl`); the path names a model folder, so the class is one of the two |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | inner: archive entries, 325 loaded by the harness; 4 refused |
+| loaded or held by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md) | DTI in files: 56 in 12 of 24 sampled `.ala` |
+| loaded or held by | [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | DTI in files: 141 in `lng_jpn.lrc` |
 
 ## Algorithms
 

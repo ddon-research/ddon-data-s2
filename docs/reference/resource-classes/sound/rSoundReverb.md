@@ -36,7 +36,7 @@ A list of reverb settings: per entry an id, an output level and an `sSound::Reve
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded by | [rSoundAreaInfo](rSoundAreaInfo.md), `rZone`, `rStageInfo` | inner resources (353, 353 and 261 loads); 15 paths in 5 of 24 sampled `.zon` |
+| loaded by | [rSoundAreaInfo](rSoundAreaInfo.md), [rZone](../stage-and-map/rZone.md), [rStageInfo](../stage-and-map/rStageInfo.md) | inner resources (353, 353 and 261 loads); 15 paths in 5 of 24 sampled `.zon` |
 | held by | [rArchive](../../formats/archive.md) | entries such as `sound/sound_common.arc` and the stages' `.arc` |
 
 ## Sample files

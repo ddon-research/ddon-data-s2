@@ -1,5 +1,5 @@
 ---
-status: partial
+status: reconstructed
 ---
 
 # rSoundBank
@@ -19,17 +19,17 @@ A bank of sound effects: programs that select elements, elements that each name 
 
 ## Status
 
-!!! warning "Partial"
-    Out of the in-scope count only because its PC layout differs (32-bit sound programs). The host translates every file, and all 7,175 then load and round-trip through its own save. The wave files the elements name are PC-only `rSoundSourceMSADPCM` entries, which the harness keeps by a host class.
+!!! note "Wave sources"
+    The wave files the elements name are PC-only [rSoundSourceMSADPCM](../sound/rSoundSourceMSADPCM.md) entries, which the harness keeps by a host class.
 
 | | |
 | --- | --- |
-| In scope | no: a whole-root line in `format-census.txt` (differs: 32-bit sound programs) |
+| In scope | yes: the host translates the PC layout at staging (32-bit sound programs, `pc32`) |
 | Files | 7,175 loose files; 7,175 archive entries, each with a loose twin |
 | Load and save code | load: out of line; save: out of line |
 | Load | 7,175 of 7,175 files |
 | Save | own 7,175 of 7,175 |
-| Status | out of scope; would be whole |
+| Status | whole |
 
 ## Inner workings
 
@@ -51,13 +51,13 @@ A bank of sound effects: programs that select elements, elements that each name 
 | loads | [rSoundSourceMSADPCM](rSoundSourceMSADPCM.md) | 444 paths and 130 DTI ids in 24 of 24 sampled files |
 | held by | [rSoundRequest](rSoundRequest.md) | member `mBankList` at 0xb8; created in `rSoundRequest::setup` (0x1200910); 37 paths in 24 of 24 sampled files |
 | loaded by | [rSoundAreaInfo](rSoundAreaInfo.md), [rSoundSequenceSe](rSoundSequenceSe.md) | inner resources; 98 and 19 paths |
-| loaded by | `rStageInfo`, `rZone`, `rGUI` | inner resources; 21 paths in `.zon` files |
-| named by | `rShlParamList` | 161 paths in 22 of 24 sampled `.shl` |
+| loaded by | [rStageInfo](../stage-and-map/rStageInfo.md), [rZone](../stage-and-map/rZone.md), [rGUI](../gui-and-text/rGUI.md) | inner resources; 21 paths in `.zon` files |
+| named by | [rShlParamList](../game-data-other/rShlParamList.md) | 161 paths in 22 of 24 sampled `.shl` |
 | held by | [rArchive](../../formats/archive.md) | entries such as `Human.arc` and `MyRoom.arc` |
 
 ## Algorithms
 
-The bank's sources are wave files. On the PC they are RIFF WAVE files in Microsoft ADPCM (`wFormatTag` 2, 4 bits per sample, 128 samples per block); the PS4 build plays ATRAC9 through its AT9 source classes instead. The sources' DTI ids in the PC banks are those of `rSoundSourceMSADPCM` (algorithms table, resource graph 2026-11-28).
+The bank's sources are wave files. On the PC they are RIFF WAVE files in Microsoft ADPCM (`wFormatTag` 2, 4 bits per sample, 128 samples per block); the PS4 build plays ATRAC9 through its AT9 source classes instead. The sources' DTI ids in the PC banks are those of [rSoundSourceMSADPCM](../sound/rSoundSourceMSADPCM.md) (algorithms table, resource graph 2026-11-28).
 
 ## Layout differences
 

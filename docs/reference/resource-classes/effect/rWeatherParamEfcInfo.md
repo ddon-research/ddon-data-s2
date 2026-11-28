@@ -4,7 +4,7 @@ status: reconstructed
 
 # rWeatherParamEfcInfo
 
-A stage's weather effects: per weather id, the weather effect parameters to load *(from the record field `mWeatherID` and the load, which creates an `rWeatherEffectParam` per record)*.
+A stage's weather effects: per weather id, the weather effect parameters to load *(from the record field `mWeatherID` and the load, which creates an [rWeatherEffectParam](../effect/rWeatherEffectParam.md) per record)*.
 
 ## At a glance
 
@@ -42,8 +42,8 @@ Every sampled file holds 3 records (`u32` at 0x4 in 64 of 64).
 | Direction | Class | Kind |
 | --- | --- | --- |
 | loads | [rWeatherEffectParam](rWeatherEffectParam.md) | load-call in `loadData` (a class named in the file); 72 paths in 24 of 24 sampled files; 194 inner loads |
-| held by | `rStageInfo` | member `mpWeatherParamEfcInfo` at 0x1c8; 61 inner loads; 4 paths in 4 of 24 sampled `.sti` |
-| named by | `rLanguageResIDConverter` | 3 DTI ids |
+| held by | [rStageInfo](../stage-and-map/rStageInfo.md) | member `mpWeatherParamEfcInfo` at 0x1c8; 61 inner loads; 4 paths in 4 of 24 sampled `.sti` |
+| named by | [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | 3 DTI ids |
 | held by | [rArchive](../../formats/archive.md) | entries such as `title.arc` and the stages' `.arc` |
 
 ## Sample files

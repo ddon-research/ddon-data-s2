@@ -44,11 +44,11 @@ The game cannot write these files: the class inherits `cResource::save`.
 | Direction | Class | Kind |
 | --- | --- | --- |
 | names | [rCollision](../collision-and-physics/rCollision.md) | 814 paths in 8 of 8 files |
-| names | `rEffectProvider` | 72 paths in 3 of 8 files |
-| names | `rScheduler` | 56 paths in 8 of 8 files |
+| names | [rEffectProvider](../effect/rEffectProvider.md) | 72 paths in 3 of 8 files |
+| names | [rScheduler](../event-and-camera/rScheduler.md) | 56 paths in 8 of 8 files |
 | names | [rNavigationMesh](rNavigationMesh.md) | 28 paths in 3 of 8 files |
 | names | [rPlantTree](rPlantTree.md) | 28 paths in 3 of 8 files |
-| names | `rSoundAreaInfo` | 28 paths in 3 of 8 files |
+| names | [rSoundAreaInfo](../sound/rSoundAreaInfo.md) | 28 paths in 3 of 8 files |
 | named by | [rStageInfo](rStageInfo.md) | 3 paths in 2 of 24 sampled files |
 | held by | [rArchive](../archive-and-container/rArchive.md) | entries of the field `stage/*.arc` archives |
 

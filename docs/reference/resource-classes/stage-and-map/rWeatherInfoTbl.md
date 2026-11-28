@@ -42,8 +42,8 @@ The game cannot write the table; the derived save is written by hand.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| names | `rSoundRequest` | 32 DTI ids in its file |
-| names | `rEffectProvider` | 12 DTI ids in its file |
+| names | [rSoundRequest](../sound/rSoundRequest.md) | 32 DTI ids in its file |
+| names | [rEffectProvider](../effect/rEffectProvider.md) | 12 DTI ids in its file |
 | held by | [rArchive](../archive-and-container/rArchive.md) | `weather.arc` |
 
 ## Sample files

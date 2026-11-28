@@ -20,16 +20,16 @@ A set of shapes laid out in space, grouped and indexed for fast lookup, that the
 ## Status
 
 !!! warning "Partial"
-    Out of the census's scope because its PC files differ (32-bit XFS). After the host translates them (`xfs::to_ps4`), it would still be partial: 2,742 of 3,141 files load; the other 399 read past their end. Every file round-trips through the derived save.
+    2,742 of 3,141 files load; the other 399 read past their end. Every file round-trips through the derived save.
 
 | | |
 | --- | --- |
-| In scope | no: the PC layout differs (32-bit XFS) |
+| In scope | yes: the host translates the PC layout at staging (32-bit XFS, `xfs::to_ps4`) |
 | Files | 3,141 loose files; 3,141 archive entries |
 | Load and save code | load: out of line; save: out of line |
 | Load | 2,742 of 3,141 files, after translation; 399 end in an empty read |
 | Save | 2,687 round-trip through its own save; 3,141 of 3,141 through the derived save |
-| Status | out of scope; would be partial |
+| Status | partial: 2,742 of 3,141 files load |
 
 ## Inner workings
 
@@ -48,13 +48,13 @@ A set of shapes laid out in space, grouped and indexed for fast lookup, that the
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loads | `rSoundBank`, `rSoundRequest`, `rSoundReverb` | 21, 21 and 15 paths in 7, 7 and 5 of 24 sampled files |
-| loads | `rSoundStreamRequest` | 20 paths in 1 of 24 files |
+| loads | [rSoundBank](../sound/rSoundBank.md), [rSoundRequest](../sound/rSoundRequest.md), [rSoundReverb](../sound/rSoundReverb.md) | 21, 21 and 15 paths in 7, 7 and 5 of 24 sampled files |
+| loads | [rSoundStreamRequest](../sound/rSoundStreamRequest.md) | 20 paths in 1 of 24 files |
 | loaded by | [rStageInfo](rStageInfo.md) | member `rStageInfo::mprSoundZone[3]` @0x120 and five more; 64 paths in 24 of 24 sampled files |
-| loaded by | `rSoundAreaInfo` | member `rSoundAreaInfo::mpSndZoneRes[3]` @0xb8, created in `rSoundAreaInfo::load`; 72 paths in 24 of 24 files |
+| loaded by | [rSoundAreaInfo](../sound/rSoundAreaInfo.md) | member `rSoundAreaInfo::mpSndZoneRes[3]` @0xb8, created in `rSoundAreaInfo::load`; 72 paths in 24 of 24 files |
 | named by | [rStageCustomPartsEx](rStageCustomPartsEx.md) | 562 DTI ids in 24 of 24 files |
 | named by | [rStageCustomParts](rStageCustomParts.md) | 30 DTI ids in 5 of 5 files |
-| named by | `rOmParam` | 4 DTI ids in 2 of 2 files |
+| named by | [rOmParam](../game-data-tables/rOmParam.md) | 4 DTI ids in 2 of 2 files |
 | held by | [rArchive](../archive-and-container/rArchive.md) | the `om/*.arc` and `stage/*.arc` archives |
 
 ## Layout differences

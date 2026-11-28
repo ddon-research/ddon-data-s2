@@ -36,7 +36,7 @@ An [rTbl2](../../formats/rtbl2.md) table of `cEmSoundTable` records, read by `rT
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| named by | `rArchiveListArray`, `rLanguageResIDConverter` | 16 and 103 DTI ids |
+| named by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md), [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | 16 and 103 DTI ids |
 | held by | [rArchive](../../formats/archive.md) | entries of the enemies' `.arc` |
 
 ## Sample files

@@ -1,5 +1,5 @@
 ---
-status: partial
+status: reconstructed
 ---
 
 # rSoundMotionSe
@@ -19,17 +19,14 @@ The sound effects a character's or enemy's motions trigger, as an XFS object dat
 
 ## Status
 
-!!! warning "Partial"
-    Out of the in-scope count only because its PC files are 32-bit XFS. After the host's translation all 483 load and round-trip through its own save.
-
 | | |
 | --- | --- |
-| In scope | no: a whole-root line in `format-census.txt` (differs: 32-bit XFS) |
+| In scope | yes: the host translates the PC layout at staging (32-bit XFS, `xfs::to_ps4`) |
 | Files | 483 loose files; 483 archive entries |
 | Load and save code | load: out of line; save: out of line |
 | Load | 483 of 483 files |
 | Save | own 483 of 483 |
-| Status | out of scope; would be whole |
+| Status | whole |
 
 ## Inner workings
 
@@ -39,8 +36,8 @@ The sound effects a character's or enemy's motions trigger, as an XFS object dat
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| named by | `rOmParam` | 58 DTI ids in 2 of 2 `.omp` |
-| named by | `rArchiveListArray`, `rLanguageResIDConverter` | 47 and 194 DTI ids |
+| named by | [rOmParam](../game-data-tables/rOmParam.md) | 58 DTI ids in 2 of 2 `.omp` |
+| named by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md), [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | 47 and 194 DTI ids |
 | held by | [rArchive](../../formats/archive.md) | entries such as `Human.arc` and the enemies' `.arc` |
 
 ## Layout differences

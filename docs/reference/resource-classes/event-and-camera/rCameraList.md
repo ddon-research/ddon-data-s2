@@ -1,5 +1,5 @@
 ---
-status: partial
+status: reconstructed
 ---
 
 # rCameraList
@@ -19,17 +19,14 @@ The camera cuts of one cut scene: per camera, the motion curves of its position,
 
 ## Status
 
-!!! warning "Partial"
-    Out of the in-scope count only because its PC layout differs (32-bit record tables). The host translates every file, and all 37 then load and round-trip.
-
 | | |
 | --- | --- |
-| In scope | no: a whole-root line in `format-census.txt` (differs: 32-bit record tables) |
+| In scope | yes: the host translates the PC layout at staging (32-bit record tables, `pc32`) |
 | Files | 37 loose files; 37 archive entries, each with a loose twin |
 | Load and save code | load: out of line; save: out of line, returns false |
 | Load | 37 of 37 files |
 | Save | own 0, derived 37 of 37 (a written derived save) |
-| Status | out of scope; would be whole |
+| Status | whole |
 
 ## Inner workings
 

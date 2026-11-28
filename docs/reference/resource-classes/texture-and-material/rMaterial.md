@@ -1,5 +1,5 @@
 ---
-status: partial
+status: reconstructed
 ---
 
 # rMaterial
@@ -19,17 +19,17 @@ The material list of a model: per material its render states, shading flags (fog
 
 ## Status
 
-!!! warning "Partial"
-    Out of the census's scope only because its PC files hold 32-bit material records. After the host translates them (`pc32`), every file loads and round-trips. On the harness the host's `loadEnd` finds no render state or material class, so the loaded materials are placeholders.
+!!! note "Harness"
+    On the harness the host's `loadEnd` finds no render state or material class, so the loaded materials are placeholders.
 
 | | |
 | --- | --- |
-| In scope | no: the PC layout differs (32-bit material records) |
+| In scope | yes: the host translates the PC layout at staging (32-bit material records, `pc32`) |
 | Files | 14,122 loose files; 14,122 archive entries |
 | Load and save code | load: out of line; save: absent |
 | Load | 14,122 of 14,122 files, after translation |
 | Save | 14,122 of 14,122 round-trip through a derived save |
-| Status | out of scope; would be whole |
+| Status | whole |
 
 ## Inner workings
 
@@ -55,7 +55,7 @@ The material list of a model: per material its render states, shading flags (fog
 | loads | [rRenderTargetTexture](rRenderTargetTexture.md) | 2 paths and 2 DTI ids in 2 of 24 files; 2,449 on the harness |
 | loaded by | [rModel](../model-and-mesh/rModel.md) | member `rModel::mpMaterial` @0x260, created in `rModel::initMaterial` |
 | named by | [rWeatherParamInfoTbl](../stage-and-map/rWeatherParamInfoTbl.md) | 72 paths in 24 of 24 files |
-| named by | `rEffectList`, `rEffect2D`, `rScheduler` | 52, 22 and 32 paths |
+| named by | [rEffectList](../effect/rEffectList.md), [rEffect2D](../effect/rEffect2D.md), [rScheduler](../event-and-camera/rScheduler.md) | 52, 22 and 32 paths |
 | held by | [rArchive](../archive-and-container/rArchive.md) | almost every archive, beside the models |
 
 ## Layout differences

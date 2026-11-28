@@ -51,11 +51,11 @@ The resource paths are DTI ids inside both files:
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loads or holds | [rModel](../model-and-mesh/index.md) | DTI in files: 606 hits |
-| loads or holds | [rDDOModelMontage](../model-and-mesh/index.md) | DTI in files: 566 hits |
-| loads or holds | [rDeformWeightMap](../model-and-mesh/index.md) | DTI in files: 74 hits |
-| loads or holds | [rSoundRequest](../sound/index.md) | DTI in files: 12 hits |
-| loaded or held by | [rArchive](../archive-and-container/index.md) | contains: 2 entries in ARCC tables |
+| loads or holds | [rModel](../model-and-mesh/rModel.md) | DTI in files: 606 hits |
+| loads or holds | [rDDOModelMontage](../model-and-mesh/rDDOModelMontage.md) | DTI in files: 566 hits |
+| loads or holds | [rDeformWeightMap](../model-and-mesh/rDeformWeightMap.md) | DTI in files: 74 hits |
+| loads or holds | [rSoundRequest](../sound/rSoundRequest.md) | DTI in files: 12 hits |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 2 entries in ARCC tables |
 
 ## Algorithms
 

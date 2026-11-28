@@ -1,5 +1,5 @@
 ---
-status: partial
+status: reconstructed
 ---
 
 # rDDOModelMontageEm
@@ -19,17 +19,14 @@ The enemy form of [rDDOModelMontage](rDDOModelMontage.md): which parts of an ene
 
 ## Status
 
-!!! warning "Partial"
-    Out of the census's scope only because its PC files hold 32-bit offsets. After the host translates them (`pc32`), every file loads and round-trips.
-
 | | |
 | --- | --- |
-| In scope | no: the PC layout differs (32-bit montage offsets) |
+| In scope | yes: the host translates the PC layout at staging (32-bit montage offsets, `pc32`) |
 | Files | 336 loose files; 336 archive entries |
 | Load and save code | load: out of line; save: absent |
 | Load | 336 of 336 files, after translation |
 | Save | 336 of 336 round-trip through a derived save |
-| Status | out of scope; would be whole |
+| Status | whole |
 
 ## Inner workings
 
@@ -41,7 +38,7 @@ The header holds `magic`, `version`, `parts_num`, `montage_num`, `montage_max`, 
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded by | `rScheduler` | on the harness: 20 loaded through event schedulers |
+| loaded by | [rScheduler](../event-and-camera/rScheduler.md) | on the harness: 20 loaded through event schedulers |
 | held by | [rArchive](../archive-and-container/rArchive.md) | the `EM/*.arc` and `event/*.arc` archives |
 
 ## Layout differences

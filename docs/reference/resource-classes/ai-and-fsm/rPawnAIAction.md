@@ -39,7 +39,7 @@ An [rTbl2](../../formats/rtbl2.md) table with its own `loadCore` (0x6caec0): aft
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | `rArchive` ([Archive and container](../archive-and-container/index.md)) | inner: archive entry (the harness stops at the constructor placeholder) |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | inner: archive entry (the harness stops at the constructor placeholder) |
 
 [rPriorityThink](rPriorityThink.md)'s commands point to these actions (`cPrioThkCmd::mpPawnAct`, `cPawnAIAction*`).
 

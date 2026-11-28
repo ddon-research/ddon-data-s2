@@ -36,7 +36,7 @@ An [rTbl2](../../formats/rtbl2.md) table; `loadCore` (0x6402a0) hands over to th
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | `rArchive` ([Archive and container](../archive-and-container/index.md)) | inner: archive entry, loaded by the harness |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | inner: archive entry, loaded by the harness |
 
 ## Algorithms
 

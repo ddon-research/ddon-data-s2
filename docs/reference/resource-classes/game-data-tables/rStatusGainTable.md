@@ -43,8 +43,8 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cStatusGain>::load` (0x1ab403
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/index.md) | contains: 4 entries in ARCC tables |
-| loaded or held by | [rLanguageResIDConverter](../archive-and-container/index.md) | DTI in files: 4 hits in `lng_jpn.lrc` |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 4 entries in ARCC tables |
+| loaded or held by | [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | DTI in files: 4 hits in `lng_jpn.lrc` |
 
 ## Algorithms
 

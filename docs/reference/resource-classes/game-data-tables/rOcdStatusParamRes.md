@@ -52,9 +52,9 @@ The class shares `rOcdParam.h` with [rOcdImmuneParamRes](rOcdImmuneParamRes.md).
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/index.md) | contains: 376 entries in ARCC tables |
-| loaded or held by | [rArchiveListArray](../archive-and-container/index.md) | DTI in files: 37 hits in 12 of 24 sampled `.ala` |
-| loaded or held by | [rLanguageResIDConverter](../archive-and-container/index.md) | DTI in files: 109 hits in `lng_jpn.lrc` |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 376 entries in ARCC tables |
+| loaded or held by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md) | DTI in files: 37 hits in 12 of 24 sampled `.ala` |
+| loaded or held by | [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | DTI in files: 109 hits in `lng_jpn.lrc` |
 
 ## Algorithms
 

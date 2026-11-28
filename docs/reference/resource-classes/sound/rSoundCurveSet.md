@@ -1,5 +1,5 @@
 ---
-status: partial
+status: reconstructed
 ---
 
 # rSoundCurveSet
@@ -19,17 +19,14 @@ The game's set of sound curves: lists that refer to curves, each curve a series 
 
 ## Status
 
-!!! warning "Partial"
-    Out of the in-scope count only because its PC layout differs (32-bit record tables). After the host's translation it loads and round-trips through its own save.
-
 | | |
 | --- | --- |
-| In scope | no: a whole-root line in `format-census.txt` (differs: 32-bit record tables) |
+| In scope | yes: the host translates the PC layout at staging (32-bit record tables, `pc32`) |
 | Files | 1 loose file; 1 archive entry |
 | Load and save code | load: out of line; save: out of line |
 | Load | 1 of 1 files |
 | Save | own 1 of 1 |
-| Status | out of scope; would be whole |
+| Status | whole |
 
 ## Inner workings
 

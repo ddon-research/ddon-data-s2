@@ -53,7 +53,7 @@ All but the last two go through `nDDOIO::readData`. No `save` of its own; the re
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/index.md) | contains: 1 entry in an ARCC table |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1 entry in an ARCC table |
 
 The room's furniture tables, by folder only: [rFurnitureData](rFurnitureData.md), [rFurnitureLayout](rFurnitureLayout.md).
 

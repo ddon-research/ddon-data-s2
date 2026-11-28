@@ -1,5 +1,5 @@
 ---
-status: partial
+status: reconstructed
 ---
 
 # rSoundStreamRequest
@@ -19,17 +19,17 @@ The table for streamed sound, music and spoken lines: stream sources with their 
 
 ## Status
 
-!!! warning "Partial"
-    Out of the in-scope count only because its PC layout differs (32-bit sound requests). The host translates every file, and all 1,323 then load and round-trip. Its stream source packages have no file in the corpus, so the harness places placeholders for them.
+!!! note "Stream sources"
+    Its stream source packages have no file in the corpus, so the harness places placeholders for them.
 
 | | |
 | --- | --- |
-| In scope | no: a whole-root line in `format-census.txt` (differs: 32-bit sound requests) |
+| In scope | yes: the host translates the PC layout at staging (32-bit sound requests, `pc32`) |
 | Files | 1,323 loose files; 1,323 archive entries, each with a loose twin |
 | Load and save code | load: out of line; save: out of line |
 | Load | 1,323 of 1,323 files |
 | Save | own 1, derived 1,323 of 1,323 (a written derived save) |
-| Status | out of scope; would be whole |
+| Status | whole |
 
 ## Inner workings
 
@@ -50,8 +50,8 @@ The table for streamed sound, music and spoken lines: stream sources with their 
 | held by | [rSoundAreaInfo](rSoundAreaInfo.md) | member `mpBgmSTQRes` at 0x1f8; created in its load; 25 paths in 12 of 24 sampled files |
 | named by | [rSoundBossBgm](rSoundBossBgm.md) | 119 DTI ids in its file |
 | loaded by | [rScheduler](../event-and-camera/rScheduler.md) | inner resource (147 loads); 6 paths |
-| loaded by | `rStageInfo`, `rZone` | inner resources (601 and 15 loads); 20 paths in a `.zon` file |
-| named by | `rArchiveListArray`, `rLanguageResIDConverter` | 68 and 315 DTI ids |
+| loaded by | [rStageInfo](../stage-and-map/rStageInfo.md), [rZone](../stage-and-map/rZone.md) | inner resources (601 and 15 loads); 20 paths in a `.zon` file |
+| named by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md), [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | 68 and 315 DTI ids |
 | held by | [rArchive](../../formats/archive.md) | entries such as `menu.arc` and the events' `.arc` |
 
 ## Layout differences

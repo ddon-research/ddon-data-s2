@@ -4,7 +4,7 @@ status: partial
 
 # rAIPathConsecutive
 
-A stage's grid of path cells for AI movement: a region divided into X by Z cells, with per-cell connection counts *(inferred from the members' names)*. It is not one of the census's 291 roots; `rStageInfo` points to it.
+A stage's grid of path cells for AI movement: a region divided into X by Z cells, with per-cell connection counts *(inferred from the members' names)*. It is not one of the census's 291 roots; [rStageInfo](../stage-and-map/rStageInfo.md) points to it.
 
 ## At a glance
 
@@ -33,4 +33,4 @@ The layout from DWARF: `mRegion` (0x70, `MtAABB`), `mDivision` (0x90), `mNumberO
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | `rStageInfo` ([Stage and map](../stage-and-map/index.md)) | member `mprWayPoint` @0xc0 (`rAIPathConsecutive*`) |
+| loaded or held by | [rStageInfo](../stage-and-map/rStageInfo.md) | member `mprWayPoint` @0xc0 (`rAIPathConsecutive*`) |

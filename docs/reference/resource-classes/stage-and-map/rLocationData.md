@@ -4,7 +4,7 @@ status: reconstructed
 
 # rLocationData
 
-A stage's named locations: each a position with a radius, angle and range, a message number, a type, a warp point and whether it is a safe zone *(inferred from the members of `rLocationData::Data`)*. One file per stage, held by its `rStageInfo`.
+A stage's named locations: each a position with a radius, angle and range, a message number, a type, a warp point and whether it is a safe zone *(inferred from the members of `rLocationData::Data`)*. One file per stage, held by its [rStageInfo](../stage-and-map/rStageInfo.md).
 
 ## At a glance
 

@@ -1,5 +1,5 @@
 ---
-status: partial
+status: reconstructed
 ---
 
 # rDDOModelMontage
@@ -19,17 +19,14 @@ How a piece of equipment is assembled on a character model: its parts, the monta
 
 ## Status
 
-!!! warning "Partial"
-    Out of the census's scope only because its PC files hold 32-bit offsets. After the host translates them (`pc32`), every file loads and round-trips.
-
 | | |
 | --- | --- |
-| In scope | no: the PC layout differs (32-bit montage offsets) |
+| In scope | yes: the host translates the PC layout at staging (32-bit montage offsets, `pc32`) |
 | Files | 2,038 loose files; 2,038 archive entries |
 | Load and save code | load: out of line; save: absent |
 | Load | 2,038 of 2,038 files, after translation |
 | Save | 2,038 of 2,038 round-trip through a derived save |
-| Status | out of scope; would be whole |
+| Status | whole |
 
 ## Inner workings
 
@@ -44,8 +41,8 @@ A `PARTS` record holds `no`, `type` (`u16`), `group` and `flg` (`u32`). The game
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| named by | `rWeaponResTable` | 566 DTI ids in 2 of 2 files |
-| named by | `rScheduler` | 4 paths in 1 of 24 sampled files |
+| named by | [rWeaponResTable](../game-data-tables/rWeaponResTable.md) | 566 DTI ids in 2 of 2 files |
+| named by | [rScheduler](../event-and-camera/rScheduler.md) | 4 paths in 1 of 24 sampled files |
 | held by | [rArchive](../archive-and-container/rArchive.md) | `character_edit.arc`, `equip_preset_*.arc`, the `armor/*.arc` and `event/*.arc` archives |
 
 ## Layout differences

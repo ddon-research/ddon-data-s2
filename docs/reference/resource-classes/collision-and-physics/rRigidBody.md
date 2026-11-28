@@ -1,5 +1,5 @@
 ---
-status: partial
+status: reconstructed
 ---
 
 # rRigidBody
@@ -19,17 +19,14 @@ The rigid bodies of a breakable object: per body a joint, collision and part mas
 
 ## Status
 
-!!! warning "Partial"
-    Out of the census's scope only because its PC files hold 32-bit record tables. After the host translates them (`pc32`), every file loads and round-trips.
-
 | | |
 | --- | --- |
-| In scope | no: the PC layout differs (32-bit record tables) |
+| In scope | yes: the host translates the PC layout at staging (32-bit record tables, `pc32`) |
 | Files | 83 loose files; 83 archive entries |
 | Load and save code | load: out of line; save: out of line |
 | Load | 83 of 83 files, after translation |
 | Save | 83 of 83 round-trip through its own save |
-| Status | out of scope; would be whole |
+| Status | whole |
 
 ## Inner workings
 
@@ -45,7 +42,7 @@ The rigid bodies of a breakable object: per body a joint, collision and part mas
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| named by | `rOmParam` | 42 DTI ids in 2 of 2 files |
+| named by | [rOmParam](../game-data-tables/rOmParam.md) | 42 DTI ids in 2 of 2 files |
 | held by | [rArchive](../archive-and-container/rArchive.md) | the `om/*.arc` archives |
 
 ## Layout differences

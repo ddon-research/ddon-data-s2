@@ -36,7 +36,7 @@ An [rTbl2](../../formats/rtbl2.md) table of `cJointEx2` records; `rJointEx2::loa
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| named by | `rArchiveListArray`, `rLanguageResIDConverter` | 15 and 34 DTI ids |
+| named by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md), [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | 15 and 34 DTI ids |
 | held by | [rArchive](../../formats/archive.md) | entries of the enemies' `.arc` and `Human.arc` |
 
 ## Sample files

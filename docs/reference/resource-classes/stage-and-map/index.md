@@ -4,7 +4,7 @@ icon: lucide/map
 
 # Stage and map
 
-The files that describe the world's places: stages and areas, how they connect (`rStageAdjoinList`, `rStageConnect`, `rStageJoint`), what each holds (`rStageInfo`, `rLayout`, `rZone`), the field and map screens' data (`rFieldMapData`, `rMapSpotData`), navigation (`rNavigationMesh`), start and warp points, occluders, and the sky, grass and weather of a stage. 42 classes (resource graph, 2026-11-28); stage classes reference each other more than any other category does, and reach sound, effects, textures and collision.
+The files that describe the world's places: stages and areas, how they connect ([rStageAdjoinList](../stage-and-map/rStageAdjoinList.md), [rStageConnect](../stage-and-map/rStageConnect.md), [rStageJoint](../stage-and-map/rStageJoint.md)), what each holds ([rStageInfo](../stage-and-map/rStageInfo.md), [rLayout](../stage-and-map/rLayout.md), [rZone](../stage-and-map/rZone.md)), the field and map screens' data ([rFieldMapData](../stage-and-map/rFieldMapData.md), [rMapSpotData](../stage-and-map/rMapSpotData.md)), navigation ([rNavigationMesh](../stage-and-map/rNavigationMesh.md)), start and warp points, occluders, and the sky, grass and weather of a stage. 42 classes (resource graph, 2026-11-28); stage classes reference each other more than any other category does, and reach sound, effects, textures and collision.
 
 | Class | Extension | Status | Purpose |
 | --- | --- | --- | --- |
@@ -28,8 +28,8 @@ The files that describe the world's places: stages and areas, how they connect (
 | [rMapSpotStageList](rMapSpotStageList.md) | `.msl` | Reconstructed | The stages that have map spots |
 | [rNavigationMesh](rNavigationMesh.md) | `.nav` | Reconstructed | A stage part's navigation mesh for path finding |
 | [rOccluder](rOccluder.md) | `.occ` | Reconstructed | Occlusion quads for a room or field part |
-| [rOccluderEx](rOccluderEx.md) | `.oce` | Partial: out of scope (32-bit XFS), would be whole | Which occluder files a stage uses per area |
-| [rPlantTree](rPlantTree.md) | `.plt` | Partial: out of scope (32-bit declared sizes), would be whole | Where a field stage places its trees |
+| [rOccluderEx](rOccluderEx.md) | `.oce` | Reconstructed | Which occluder files a stage uses per area |
+| [rPlantTree](rPlantTree.md) | `.plt` | Reconstructed | Where a field stage places its trees |
 | [rSky](rSky.md) | `.sky` | Reconstructed | The parameters of a physically based sky |
 | [rStageAdjoinList](rStageAdjoinList.md) | `.sal` | Reconstructed | A stage's exits and jump positions |
 | [rStageConnect](rStageConnect.md) | `.scc` | Reconstructed | Connector points of a stage's parts and their connections |
@@ -42,13 +42,13 @@ The files that describe the world's places: stages and areas, how they connect (
 | [rStageMap](rStageMap.md) | `.smp` | Reconstructed | The map screen's description of each stage |
 | [rStageToSpot](rStageToSpot.md) | `.sts` | Reconstructed | Stage numbers to map spots |
 | [rStarCatalog](rStarCatalog.md) | `.stc` | Reconstructed | The sky's star field |
-| [rStartPos](rStartPos.md) | `.stp` | Partial: out of scope (32-bit XFS), would be whole | Where players enter a stage |
+| [rStartPos](rStartPos.md) | `.stp` | Reconstructed | Where players enter a stage |
 | [rStartPosArea](rStartPosArea.md) | `.sta` | Reconstructed | Start positions to area ids |
 | [rWarpLocation](rWarpLocation.md) | `.wal` | Reconstructed | The warp destinations a player can choose |
 | [rWeatherFogInfo](rWeatherFogInfo.md) | `.wtf` | Reconstructed | A fog curve over the day |
 | [rWeatherInfoTbl](rWeatherInfoTbl.md) | `.wta` | Reconstructed | The game's weathers and their effect and sound scripts |
 | [rWeatherParamInfoTbl](rWeatherParamInfoTbl.md) | `.wtl` | Reconstructed | How each weather looks on one stage |
 | [rWeatherStageInfo](rWeatherStageInfo.md) | `.wsi` | Reconstructed | A stage's sky, stars and environment colours |
-| [rZone](rZone.md) | `.zon` | Partial: out of scope (32-bit XFS), would be partial (2,742 of 3,141 load) | Shapes in space that switch sound, light, fog and effects by place |
+| [rZone](rZone.md) | `.zon` | Partial: 2,742 of 3,141 load | Shapes in space that switch sound, light, fog and effects by place |
 
 Purposes rest on member names unless the page says otherwise.

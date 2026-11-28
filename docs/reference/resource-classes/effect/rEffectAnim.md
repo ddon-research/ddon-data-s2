@@ -44,7 +44,7 @@ The approximate body reaches the buffer pointer at 0x78 and the packed word at 0
 | --- | --- | --- |
 | held by | [rEffectList](rEffectList.md) | member `ResourceInfo::mpAnim` at 0x20; created in `createParticleResources` (0x11f2fa0); 161 paths in 23 of 24 sampled files; 52,480 inner loads |
 | loaded by | [rEffect2D](rEffect2D.md) | load-call in `ResourceInfo::checkCreate`; 126 paths |
-| loaded by | [rEffectProvider](rEffectProvider.md), [rScheduler](../event-and-camera/rScheduler.md), `rStageInfo` | inner resources (13,506, 318 and 529 loads) |
+| loaded by | [rEffectProvider](rEffectProvider.md), [rScheduler](../event-and-camera/rScheduler.md), [rStageInfo](../stage-and-map/rStageInfo.md) | inner resources (13,506, 318 and 529 loads) |
 | held by | [rArchive](../../formats/archive.md) | entries such as `Human.arc` and `character_edit_select.arc` |
 
 ## Sample files

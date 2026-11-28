@@ -47,7 +47,7 @@ The header holds the other damage tables, among them [rCalcDamageLvAdj](rCalcDam
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/index.md) | contains: 1 entry in ARCC tables |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1 entry in ARCC tables |
 
 ## Algorithms
 

@@ -36,7 +36,7 @@ A font for the launcher's built-in browser: a fixed header and one block of font
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | `rArchive` ([Archive and container](../archive-and-container/index.md)) | inner: archive entries, 2 loaded by the harness |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | inner: archive entries, 2 loaded by the harness |
 
 ## Sample files
 

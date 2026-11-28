@@ -41,7 +41,7 @@ The game cannot write the file; the derived save is written by hand.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| names | 212 classes | DTI ids in its one file, such as [rCollision](../collision-and-physics/rCollision.md) 1,283, [rDDOModelMontage](../model-and-mesh/rDDOModelMontage.md) 875, `rBitTable` 852, `rAttackParam` 840, `rAIFSM` 830 and [rArchiveListArray](rArchiveListArray.md) 128 |
+| names | 212 classes | DTI ids in its one file, such as [rCollision](../collision-and-physics/rCollision.md) 1,283, [rDDOModelMontage](../model-and-mesh/rDDOModelMontage.md) 875, [rBitTable](../game-data-tables/rBitTable.md) 852, [rAttackParam](../game-data-tables/rAttackParam.md) 840, [rAIFSM](../ai-and-fsm/rAIFSM.md) 830 and [rArchiveListArray](rArchiveListArray.md) 128 |
 | held by | [rArchive](rArchive.md) | `lng_jpn.arc` |
 
 ## Sample files

@@ -38,9 +38,9 @@ A conversation script: groups of messages, each group naming its speaker (NPC) a
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | `rArchive` ([Archive and container](../archive-and-container/index.md)) | inner: archive entries, 4,655 loaded by the harness |
-| loaded or held by | `rArchiveListArray` ([Archive and container](../archive-and-container/index.md)) | DTI in files: 442 in 12 of 24 sampled `.ala` |
-| loaded or held by | `rLanguageResIDConverter` ([Archive and container](../archive-and-container/index.md)) | DTI in files: 1,622 in `lng_jpn.lrc` |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | inner: archive entries, 4,655 loaded by the harness |
+| loaded or held by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md) | DTI in files: 442 in 12 of 24 sampled `.ala` |
+| loaded or held by | [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | DTI in files: 1,622 in `lng_jpn.lrc` |
 
 ## Sample files
 

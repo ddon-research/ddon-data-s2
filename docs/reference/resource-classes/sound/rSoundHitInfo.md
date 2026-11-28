@@ -38,7 +38,7 @@ The hit sounds of a weapon or attack class, per surface it strikes: body, bone, 
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| named by | `rLanguageResIDConverter` | 17 DTI ids |
+| named by | [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | 17 DTI ids |
 | held by | [rArchive](../../formats/archive.md) | entries of `sound/sound_battle_common.arc` |
 
 ## Sample files

@@ -42,8 +42,8 @@ The wind sway of an object's model: per primitive the quantization scale and off
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| named by | `rOmParam` | 94 DTI ids in 2 of 2 files |
-| loaded by | `rScheduler` | on the harness: 25 loaded through schedulers |
+| named by | [rOmParam](../game-data-tables/rOmParam.md) | 94 DTI ids in 2 of 2 files |
+| loaded by | [rScheduler](../event-and-camera/rScheduler.md) | on the harness: 25 loaded through schedulers |
 | held by | [rArchive](../archive-and-container/rArchive.md) | the `om/*.arc` and `stage/edit/*.arc` archives |
 
 ## Sample files

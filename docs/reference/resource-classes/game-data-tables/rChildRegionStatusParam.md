@@ -47,8 +47,8 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cChildRegionStatusParam>::loa
 | Direction | Class | Kind |
 | --- | --- | --- |
 | loaded or held by | [rChildRegionStatusParamList](rChildRegionStatusParamList.md) | each record's `mpChildRegion`, read by `loadRoot` from the same stream |
-| loaded or held by | [rArchive](../archive-and-container/index.md) | contains: 57 entries in ARCC tables |
-| loaded or held by | [rArchiveListArray](../archive-and-container/index.md) | DTI in files: 4 hits in 4 of 24 sampled `.ala` |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 57 entries in ARCC tables |
+| loaded or held by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md) | DTI in files: 4 hits in 4 of 24 sampled `.ala` |
 
 ## Algorithms
 

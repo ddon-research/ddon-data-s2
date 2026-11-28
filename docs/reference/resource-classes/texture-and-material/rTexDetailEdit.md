@@ -1,5 +1,5 @@
 ---
-status: partial
+status: reconstructed
 ---
 
 # rTexDetailEdit
@@ -19,17 +19,14 @@ Per-texture detail settings: a list of texture paths, each with a form, a type a
 
 ## Status
 
-!!! warning "Partial"
-    Out of the census's scope only because its PC file is 32-bit XFS. After the host translates it (`xfs::to_ps4`), it loads and round-trips.
-
 | | |
 | --- | --- |
-| In scope | no: the PC layout differs (32-bit XFS) |
+| In scope | yes: the host translates the PC layout at staging (32-bit XFS, `xfs::to_ps4`) |
 | Files | 1 loose file; 1 archive entry |
 | Load and save code | load: out of line; save: out of line |
 | Load | 1 of 1 file, after translation |
 | Save | 1 of 1 round-trips through its own save |
-| Status | out of scope; would be whole |
+| Status | whole |
 
 ## Inner workings
 

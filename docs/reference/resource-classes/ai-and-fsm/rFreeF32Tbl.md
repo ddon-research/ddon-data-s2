@@ -36,7 +36,7 @@ A free-form table of tagged float values, kept as one block in memory: pawn info
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | `rArchive` ([Archive and container](../archive-and-container/index.md)) | inner: archive entries, 2 loaded by the harness |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | inner: archive entries, 2 loaded by the harness |
 
 ## Sample files
 

@@ -36,7 +36,7 @@ An [rTbl2](../../formats/rtbl2.md) table of `cBakeJoint` records. `rBakeJoint::l
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| named by | `rLanguageResIDConverter` | 4 DTI ids in `lng_jpn.lrc` |
+| named by | [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | 4 DTI ids in `lng_jpn.lrc` |
 | held by | [rArchive](../../formats/archive.md) | entries of `Human.arc` |
 
 ## Sample files

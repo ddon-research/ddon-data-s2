@@ -45,9 +45,9 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cHumanEnemyParam>::load` (0x1
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/index.md) | contains: 76 entries in ARCC tables |
-| loaded or held by | [rArchiveListArray](../archive-and-container/index.md) | DTI in files: 4 hits in 4 of 24 sampled `.ala` |
-| loaded or held by | [rLanguageResIDConverter](../archive-and-container/index.md) | DTI in files: 50 hits in `lng_jpn.lrc` |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 76 entries in ARCC tables |
+| loaded or held by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md) | DTI in files: 4 hits in 4 of 24 sampled `.ala` |
+| loaded or held by | [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | DTI in files: 50 hits in `lng_jpn.lrc` |
 
 ## Algorithms
 

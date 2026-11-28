@@ -36,8 +36,8 @@ What pawns say about a quest: per message group, its message type, response type
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | `rArchive` ([Archive and container](../archive-and-container/index.md)) | inner: archive entries, 58 loaded by the harness |
-| loaded or held by | `rArchiveListArray` ([Archive and container](../archive-and-container/index.md)) | DTI in files: 6 in 6 of 24 sampled `.ala` |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | inner: archive entries, 58 loaded by the harness |
+| loaded or held by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md) | DTI in files: 6 in 6 of 24 sampled `.ala` |
 
 ## Sample files
 

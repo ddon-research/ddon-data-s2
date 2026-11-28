@@ -1,5 +1,5 @@
 ---
-status: partial
+status: reconstructed
 ---
 
 # rTexture
@@ -19,17 +19,14 @@ A texture in MT Framework's own container: a 16-byte header of bit fields, spher
 
 ## Status
 
-!!! warning "Partial"
-    Out of the census's scope only because its PC files hold 32-bit subresource offsets. After the host translates them (`pc32`), every file loads and round-trips.
-
 | | |
 | --- | --- |
-| In scope | no: the PC layout differs (32-bit texture offsets) |
+| In scope | yes: the host translates the PC layout at staging (32-bit texture offsets, `pc32`) |
 | Files | 81,927 loose files; 81,927 archive entries |
 | Load and save code | load: out of line; save: absent |
 | Load | 81,927 of 81,927 files, after translation |
 | Save | 81,927 of 81,927 round-trip through a derived save |
-| Status | out of scope; would be whole |
+| Status | whole |
 
 ## Inner workings
 
@@ -56,15 +53,15 @@ A sample of 4,000 of the PC `.tex` files: magic `TEX\0` and version 0x209d in al
 | Direction | Class | Kind |
 | --- | --- | --- |
 | loaded by | [rMaterial](rMaterial.md) | member `rMaterial::TEXTURE_INFO::ptex` @0x8, created in `rMaterial::load` (`shared/rMaterial.cpp:145`); 170 paths and 170 DTI ids in 24 of 24 sampled files; 94,931 on the harness |
-| loaded by | `rEffectList` | member `ResourceInfo::mpTexture[3]` @0x8, created in `createTexture`; 162 paths in 23 of 24 files |
-| loaded by | `rEffect2D` | member `mpBackTexture[3]` @0xb8, created in `setupResourceInfo`; 126 paths in 24 of 24 files |
-| loaded by | `rGUI` | member `TEXTURE::pTexture` @0x28, created in `rGUI::setData`; 90 paths and 11 DTI ids in 23 of 24 files |
+| loaded by | [rEffectList](../effect/rEffectList.md) | member `ResourceInfo::mpTexture[3]` @0x8, created in `createTexture`; 162 paths in 23 of 24 files |
+| loaded by | [rEffect2D](../effect/rEffect2D.md) | member `mpBackTexture[3]` @0xb8, created in `setupResourceInfo`; 126 paths in 24 of 24 files |
+| loaded by | [rGUI](../gui-and-text/rGUI.md) | member `TEXTURE::pTexture` @0x28, created in `rGUI::setData`; 90 paths and 11 DTI ids in 23 of 24 files |
 | loaded by | [rGrass](../stage-and-map/rGrass.md) | member `cSetting::mpAlbedoMap` @0x4e8 and two more, created in `cSetting::load`; 63 paths in 24 of 24 files |
 | loaded by | [rSky](../stage-and-map/rSky.md) | member `rSky::mpSunTexture` @0xd0, created in `rSky::load`; 48 paths in 24 of 24 files |
 | loaded by | [rWeatherStageInfo](../stage-and-map/rWeatherStageInfo.md) | member `mpStarTex` @0x90; 24 paths in 24 of 24 files |
-| loaded by | `rGUIFont` | member `mpLayoutTexture` @0xb0, created in `rGUIFont::load` |
+| loaded by | [rGUIFont](../gui-and-text/rGUIFont.md) | member `mpLayoutTexture` @0xb0, created in `rGUIFont::load` |
 | named by | [rTexDetailEdit](rTexDetailEdit.md) | 18 paths in its one file |
-| named by | `rCharacterEditTexturePalette` | 186 DTI ids in 7 of 7 files |
+| named by | [rCharacterEditTexturePalette](../game-data-tables/rCharacterEditTexturePalette.md) | 186 DTI ids in 7 of 7 files |
 | held by | [rArchive](../archive-and-container/rArchive.md) | almost every archive |
 
 ## Layout differences

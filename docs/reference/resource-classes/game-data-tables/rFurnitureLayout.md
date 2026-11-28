@@ -46,7 +46,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/index.md) | contains: 1 entry in an ARCC table |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1 entry in an ARCC table |
 
 `mGroupId` names the id of [rFurnitureGroup](rFurnitureGroup.md) by its name only; no edge in the graph links them.
 

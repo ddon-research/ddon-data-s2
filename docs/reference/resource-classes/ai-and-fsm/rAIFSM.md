@@ -1,5 +1,5 @@
 ---
-status: partial
+status: reconstructed
 ---
 
 # rAIFSM
@@ -19,17 +19,14 @@ A finite-state machine: clusters of nodes, the links between them and the proces
 
 ## Status
 
-!!! warning "Partial"
-    Out of the census's scope: the PC files are 32-bit XFS. The reconstruction's host translates them at staging (`xfs::to_ps4`), and then every file loads and round-trips, so the class would be whole.
-
 | | |
 | --- | --- |
-| In scope | no: a whole-root line in `format-census.txt` (differs: 32-bit XFS) |
+| In scope | yes: the host translates the PC layout at staging (32-bit XFS, `xfs::to_ps4`) |
 | Files | 1,826 loose; 1,826 archive entries, each with a loose twin |
 | Load and save code | load: out-of-line; save: absent |
 | Load | 1,826 of 1,826 |
 | Save | own 0; derived 1,826 of 1,826 |
-| Status | out of scope (differs: 32-bit XFS); would be whole |
+| Status | whole |
 
 ## Inner workings
 
@@ -48,12 +45,12 @@ The class has no `save` of its own; the round trip uses the reconstruction's der
 | Direction | Class | Kind |
 | --- | --- | --- |
 | holds | [rAIConditionTree](rAIConditionTree.md) | member `mpConditionTree` @0x80; its DTI `0x785e6622` is in 23 of 24 sampled files |
-| loaded or held by | `rArchive` ([Archive and container](../archive-and-container/index.md)) | inner: archive entries, 1,826 loaded by the harness |
-| loaded or held by | `rLayout` ([Stage and map](../stage-and-map/index.md)) | member `cSetInfoOmLever::mFSMCamEv` @0x78 (`cResPath<rAIFSM>`) |
-| loaded or held by | `rEventParam` ([Event and camera](../event-and-camera/index.md)) | path: 187 references in `base/event/event_list.evp` |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | inner: archive entries, 1,826 loaded by the harness |
+| loaded or held by | [rLayout](../stage-and-map/rLayout.md) | member `cSetInfoOmLever::mFSMCamEv` @0x78 (`cResPath<rAIFSM>`) |
+| loaded or held by | [rEventParam](../event-and-camera/rEventParam.md) | path: 187 references in `base/event/event_list.evp` |
 | loaded or held by | [rQuestList](../game-data-other/rQuestList.md) | path: 12 references in 7 of 24 sampled `.qst` |
-| loaded or held by | `rArchiveListArray` ([Archive and container](../archive-and-container/index.md)) | DTI in files: 201 in 12 of 24 sampled `.ala` |
-| loaded or held by | `rLanguageResIDConverter` ([Archive and container](../archive-and-container/index.md)) | DTI in files: 830 in `lng_jpn.lrc` |
+| loaded or held by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md) | DTI in files: 201 in 12 of 24 sampled `.ala` |
+| loaded or held by | [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | DTI in files: 830 in `lng_jpn.lrc` |
 
 ## Algorithms
 

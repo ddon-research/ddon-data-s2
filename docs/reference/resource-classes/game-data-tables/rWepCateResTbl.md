@@ -47,9 +47,9 @@ The resource paths are DTI ids inside both files:
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loads or holds | [rEffectProvider](../effect/index.md) | DTI in files: 6 hits |
-| loads or holds | [rSoundRequest](../sound/index.md) | DTI in files: 6 hits |
-| loaded or held by | [rArchive](../archive-and-container/index.md) | contains: 2 entries in ARCC tables |
+| loads or holds | [rEffectProvider](../effect/rEffectProvider.md) | DTI in files: 6 hits |
+| loads or holds | [rSoundRequest](../sound/rSoundRequest.md) | DTI in files: 6 hits |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 2 entries in ARCC tables |
 
 ## Algorithms
 

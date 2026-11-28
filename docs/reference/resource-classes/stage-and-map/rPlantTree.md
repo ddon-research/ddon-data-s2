@@ -1,5 +1,5 @@
 ---
-status: partial
+status: reconstructed
 ---
 
 # rPlantTree
@@ -19,17 +19,14 @@ Where a field stage places its trees: per tree object id, a list of points with 
 
 ## Status
 
-!!! warning "Partial"
-    Out of the census's scope only because its PC files declare 32-bit sizes. After the host translates them (`pc32`), every file loads and round-trips.
-
 | | |
 | --- | --- |
-| In scope | no: the PC layout differs (32-bit declared sizes) |
+| In scope | yes: the host translates the PC layout at staging (32-bit declared sizes, `pc32`) |
 | Files | 34 loose files; 34 archive entries |
 | Load and save code | load: out of line; save: out of line |
 | Load | 34 of 34 files, after translation |
 | Save | 34 of 34 round-trip through its own save |
-| Status | out of scope; would be whole |
+| Status | whole |
 
 ## Inner workings
 

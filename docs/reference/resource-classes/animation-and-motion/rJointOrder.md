@@ -36,7 +36,7 @@ An [rTbl2](../../formats/rtbl2.md) table of `cJointOrder` records. `rJointOrder:
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| named by | `rArchiveListArray`, `rLanguageResIDConverter` | 25 and 19 DTI ids |
+| named by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md), [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | 25 and 19 DTI ids |
 | held by | [rArchive](../../formats/archive.md) | entries of the enemies' `.arc` and `Human.arc` |
 
 ## Sample files

@@ -1,5 +1,5 @@
 ---
-status: partial
+status: reconstructed
 ---
 
 # rSoundRequest
@@ -19,17 +19,14 @@ The table a game object plays its sound effects through: request elements that p
 
 ## Status
 
-!!! warning "Partial"
-    Out of the in-scope count only because its PC layout differs (32-bit sound requests). The host translates every file, and all 5,811 then load and round-trip.
-
 | | |
 | --- | --- |
-| In scope | no: a whole-root line in `format-census.txt` (differs: 32-bit sound requests) |
+| In scope | yes: the host translates the PC layout at staging (32-bit sound requests, `pc32`) |
 | Files | 5,811 loose files; 5,811 archive entries, each with a loose twin |
 | Load and save code | load: out of line; save: out of line |
 | Load | 5,811 of 5,811 files |
 | Save | own 63, derived 5,811 of 5,811 (a written derived save) |
-| Status | out of scope; would be whole |
+| Status | whole |
 
 ## Inner workings
 
@@ -47,11 +44,11 @@ The table a game object plays its sound effects through: request elements that p
 | held by | [rSoundAreaInfo](rSoundAreaInfo.md) | member `mpAttributeSTQRes[32]` at 0xf0; created in its load (0x6eb650); 98 paths |
 | held by | [rSoundSequenceSe](rSoundSequenceSe.md) | member `mpRequest` at 0x70; 24 paths in 24 of 24 sampled files |
 | held by | [rEffectList](../effect/rEffectList.md) | member `ResourceInfo::mpSoundRequest` at 0x58 |
-| loaded by | `rWeatherParamInfoTbl` | created in its `loadData` (0x714970) |
-| loaded by | `rStageInfo`, `rZone`, `rGUI` | inner resources (2,042, 796 and 1 loads); 21 paths in `.zon` files |
-| named by | `rShlParamList` | 163 paths in 23 of 24 sampled `.shl` |
-| named by | `rOmParam`, `rWeatherInfoTbl`, `rWeaponResTable`, `rWepCateResTbl` | 160, 32, 12 and 6 DTI ids |
-| named by | `rArchiveListArray`, `rLanguageResIDConverter` | 215 and 1,017 DTI ids |
+| loaded by | [rWeatherParamInfoTbl](../stage-and-map/rWeatherParamInfoTbl.md) | created in its `loadData` (0x714970) |
+| loaded by | [rStageInfo](../stage-and-map/rStageInfo.md), [rZone](../stage-and-map/rZone.md), [rGUI](../gui-and-text/rGUI.md) | inner resources (2,042, 796 and 1 loads); 21 paths in `.zon` files |
+| named by | [rShlParamList](../game-data-other/rShlParamList.md) | 163 paths in 23 of 24 sampled `.shl` |
+| named by | [rOmParam](../game-data-tables/rOmParam.md), [rWeatherInfoTbl](../stage-and-map/rWeatherInfoTbl.md), [rWeaponResTable](../game-data-tables/rWeaponResTable.md), [rWepCateResTbl](../game-data-tables/rWepCateResTbl.md) | 160, 32, 12 and 6 DTI ids |
+| named by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md), [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | 215 and 1,017 DTI ids |
 | held by | [rArchive](../../formats/archive.md) | entries such as `Human.arc` and `MyRoom.arc` |
 
 ## Layout differences

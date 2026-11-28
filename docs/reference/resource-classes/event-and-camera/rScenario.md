@@ -1,5 +1,5 @@
 ---
-status: partial
+status: reconstructed
 ---
 
 # rScenario
@@ -19,17 +19,14 @@ A stage's scripted scenario objects, such as its doors and its state machines, s
 
 ## Status
 
-!!! warning "Partial"
-    Out of the in-scope count only because its PC files are 32-bit XFS. The host translates every file, and all 232 then load and round-trip.
-
 | | |
 | --- | --- |
-| In scope | no: a whole-root line in `format-census.txt` (differs: 32-bit XFS) |
+| In scope | yes: the host translates the PC layout at staging (32-bit XFS, `xfs::to_ps4`) |
 | Files | 232 loose files; 232 archive entries, each with a loose twin |
 | Load and save code | load: out of line; save: out of line |
 | Load | 232 of 232 files |
 | Save | own 5, derived 232 of 232 |
-| Status | out of scope; would be whole |
+| Status | whole |
 
 ## Inner workings
 
@@ -39,8 +36,8 @@ A stage's scripted scenario objects, such as its doors and its state machines, s
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| named by | `rArchiveListArray` | 23 DTI ids in 12 of 24 sampled `.ala` |
-| named by | `rLanguageResIDConverter` | 154 DTI ids in `lng_jpn.lrc` |
+| named by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md) | 23 DTI ids in 12 of 24 sampled `.ala` |
+| named by | [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | 154 DTI ids in `lng_jpn.lrc` |
 | held by | [rArchive](../../formats/archive.md) | entries of the stages' `.arc` |
 
 ## Layout differences

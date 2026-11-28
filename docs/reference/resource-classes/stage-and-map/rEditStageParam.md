@@ -43,7 +43,7 @@ The settings of the character editor's stage: weather and time of day per entry,
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| names | `rScheduler` | 19 paths in its 1 file |
+| names | [rScheduler](../event-and-camera/rScheduler.md) | 19 paths in its 1 file |
 | names | [rWeatherParamInfoTbl](rWeatherParamInfoTbl.md) | 5 paths |
 | names | [rWeatherStageInfo](rWeatherStageInfo.md) | 5 paths |
 | held by | [rArchive](../archive-and-container/rArchive.md) | an entry of `character_edit_select.arc` |

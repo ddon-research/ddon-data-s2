@@ -8,22 +8,22 @@ The counts are the resource census's 291 roots (the classes the reconstruction s
 
 | Category | Roots | Whole | Also holds |
 | --- | --- | --- | --- |
-| [Stage and map](stage-and-map/index.md) | 42 | 38 | |
-| [Collision and physics](collision-and-physics/index.md) | 4 | 2 | `rCollIndex`, `rCollNode` |
-| [Model and mesh](model-and-mesh/index.md) | 5 | 2 | |
-| [Texture and material](texture-and-material/index.md) | 4 | 1 | |
-| [Archive and container](archive-and-container/index.md) | 3 | 2 | |
-| [Sound](sound/index.md) | 19 | 10 | `rSoundSimpleCurve`, `rSoundSource`, `rSoundSourceMSADPCM`, `rSoundStreamSourcePackage` |
-| [Animation and motion](animation-and-motion/index.md) | 20 | 13 | |
+| [Stage and map](stage-and-map/index.md) | 42 | 41 | |
+| [Collision and physics](collision-and-physics/index.md) | 4 | 4 | [rCollIndex](collision-and-physics/rCollIndex.md), [rCollNode](collision-and-physics/rCollNode.md) |
+| [Model and mesh](model-and-mesh/index.md) | 5 | 5 | |
+| [Texture and material](texture-and-material/index.md) | 4 | 4 | |
+| [Archive and container](archive-and-container/index.md) | 3 | 3 | |
+| [Sound](sound/index.md) | 19 | 19 | [rSoundSimpleCurve](sound/rSoundSimpleCurve.md), [rSoundSource](sound/rSoundSource.md), [rSoundSourceMSADPCM](sound/rSoundSourceMSADPCM.md), [rSoundStreamSourcePackage](sound/rSoundStreamSourcePackage.md) |
+| [Animation and motion](animation-and-motion/index.md) | 20 | 20 | |
 | [Effect](effect/index.md) | 11 | 11 | |
-| [Event and camera](event-and-camera/index.md) | 7 | 2 | |
-| [GUI and text](gui-and-text/index.md) | 29 | 25 | `rGUIPhotoFrame` |
-| [AI and FSM](ai-and-fsm/index.md) | 14 | 10 | `rAIConditionTree`, `rAIPathConsecutive` |
-| [Game data (other)](game-data-other/index.md) | 23 | 14 | `rLinkageEnemy` |
+| [Event and camera](event-and-camera/index.md) | 7 | 7 | |
+| [GUI and text](gui-and-text/index.md) | 29 | 29 | [rGUIPhotoFrame](gui-and-text/rGUIPhotoFrame.md) |
+| [AI and FSM](ai-and-fsm/index.md) | 14 | 12 | [rAIConditionTree](ai-and-fsm/rAIConditionTree.md), [rAIPathConsecutive](ai-and-fsm/rAIPathConsecutive.md) |
+| [Game data (other)](game-data-other/index.md) | 23 | 22 | [rLinkageEnemy](game-data-other/rLinkageEnemy.md) |
 | [Game data tables](game-data-tables/index.md) | 110 | 109 | `rCraftRecipe`, `rRegionStatusCtrlTable` |
-| All | 291 | 239 | 13 more classes |
+| All | 291 | 286 | 13 more classes |
 
-Of the 52 roots that are not whole, 51 are out of the census's scope and one loads none of its files (`rPawnAIAction`). Of the 51, 49 are out only because their PC layout differs: the reconstruction's host translates them, and 47 of them are then whole ([PS4 and PC layouts](../../explanation/resources/ps4-and-pc.md)).
+A root whose PC layout differs is in scope like any other: the reconstruction's host translates its files at staging (`xfs::to_ps4` or `pc32`) and the game's own load reads them ([PS4 and PC layouts](../../explanation/resources/ps4-and-pc.md)). Five roots are not whole: [rZone](stage-and-map/rZone.md) (2,742 of 3,141 files load) and [rShlParamList](game-data-other/rShlParamList.md) (four files name an XFS class the ELF lacks) are partial; [rPawnAIAction](ai-and-fsm/rPawnAIAction.md) loads none of its files; and two are out of scope, [rPriorityThink](ai-and-fsm/rPriorityThink.md) (its one file names a class the PS4 build lacks) and [rAcquirement](gui-and-text/rAcquirement.md) (a namespace, with no class to load).
 
 ## How to read a class page
 

@@ -64,8 +64,8 @@ The dates are `rDate` members, read field by field. `mGoodsIndex` (`u32`, 0x1c) 
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/index.md) | contains: 7 entries in ARCC tables |
-| loaded or held by | [rLanguageResIDConverter](../archive-and-container/index.md) | DTI in files: 7 hits in `lng_jpn.lrc` |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 7 entries in ARCC tables |
+| loaded or held by | [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | DTI in files: 7 hits in `lng_jpn.lrc` |
 
 ## Sample files
 

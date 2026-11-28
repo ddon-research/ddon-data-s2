@@ -22,10 +22,10 @@ The game's parameter tables, most of them `rTbl2` tables of one record type ([rT
 | [rCaughtDamageRateRefTbl](rCaughtDamageRateRefTbl.md) | `.cdrr` | reconstructed | Index into the caught-damage rates |
 | [rCaughtDamageRateTbl](rCaughtDamageRateTbl.md) | `.cdrt` | reconstructed | Damage rates while caught |
 | [rCharacterEditColorDef](rCharacterEditColorDef.md) | `.edt_color_def` | reconstructed | Editor colour palettes (hair, make-up, skin) |
-| [rCharacterEditModelPalette](rCharacterEditModelPalette.md) | `.edt_mod_pal` | reconstructed | Editor model choices, each naming an `rModel` |
+| [rCharacterEditModelPalette](rCharacterEditModelPalette.md) | `.edt_mod_pal` | reconstructed | Editor model choices, each naming an [rModel](../model-and-mesh/rModel.md) |
 | [rCharacterEditMuscle](rCharacterEditMuscle.md) | `.edt_muscle` | reconstructed | Editor body-shape vectors per sex |
 | [rCharacterEditPresetPalette](rCharacterEditPresetPalette.md) | `.edt_pset_pal` | reconstructed | Editor face-part presets |
-| [rCharacterEditTexturePalette](rCharacterEditTexturePalette.md) | `.edt_tex_pal` | reconstructed | Editor texture choices, each naming an `rTexture` |
+| [rCharacterEditTexturePalette](rCharacterEditTexturePalette.md) | `.edt_tex_pal` | reconstructed | Editor texture choices, each naming an [rTexture](../texture-and-material/rTexture.md) |
 | [rCharacterEditVoicePalette](rCharacterEditVoicePalette.md) | `.edt_voice_pal` | reconstructed | Editor voice choices |
 | [rChildRegionStatusParam](rChildRegionStatusParam.md) | `.crs` | reconstructed | Enemy hit regions: tolerances, reactions, core point |
 | [rChildRegionStatusParamList](rChildRegionStatusParamList.md) | `.rsl` | reconstructed | Enemy region states, each with a nested region table |

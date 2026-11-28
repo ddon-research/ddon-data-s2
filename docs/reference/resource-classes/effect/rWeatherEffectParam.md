@@ -39,7 +39,7 @@ Effect correction parameters for one weather state of a stage, in 7 lists *(infe
 | Direction | Class | Kind |
 | --- | --- | --- |
 | loaded by | [rWeatherParamEfcInfo](rWeatherParamEfcInfo.md) | load-call in its `loadData`; 72 paths in 24 of 24 sampled files |
-| held by | `rStageInfo` | member `mpWep` at 0x1d0; 401 inner loads; 19 paths in 19 of 24 sampled `.sti` |
+| held by | [rStageInfo](../stage-and-map/rStageInfo.md) | member `mpWep` at 0x1d0; 401 inner loads; 19 paths in 19 of 24 sampled `.sti` |
 | held by | [rArchive](../../formats/archive.md) | entries such as `title.arc` and the stages' `.arc` |
 
 ## Sample files

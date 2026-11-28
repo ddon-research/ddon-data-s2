@@ -1,5 +1,5 @@
 ---
-status: partial
+status: reconstructed
 ---
 
 # rMotionList
@@ -19,17 +19,14 @@ A set of animations (motions) for a character, enemy, object or cut scene: per m
 
 ## Status
 
-!!! warning "Partial"
-    Out of the in-scope count only because its PC layout differs (32-bit motion offsets). The host translates every file, and all 1,818 then load and round-trip.
-
 | | |
 | --- | --- |
-| In scope | no: a whole-root line in `format-census.txt` (differs: 32-bit motion offsets) |
+| In scope | yes: the host translates the PC layout at staging (32-bit motion offsets, `pc32`) |
 | Files | 1,818 loose files; 1,818 archive entries, each with a loose twin |
 | Load and save code | load: out of line; save: out of line, returns false |
 | Load | 1,818 of 1,818 files |
 | Save | own 0, derived 1,818 of 1,818 (a written derived save) |
-| Status | out of scope; would be whole |
+| Status | whole |
 
 ## Inner workings
 
@@ -48,8 +45,8 @@ A set of animations (motions) for a character, enemy, object or cut scene: per m
 | Direction | Class | Kind |
 | --- | --- | --- |
 | loaded by | [rScheduler](../event-and-camera/rScheduler.md) | inner resource (429 loads); 26 paths and 10 DTI ids in its files |
-| named by | `rOmParam` | 56 DTI ids in 2 of 2 `.omp` |
-| named by | `rArchiveListArray`, `rLanguageResIDConverter` | 135 and 296 DTI ids |
+| named by | [rOmParam](../game-data-tables/rOmParam.md) | 56 DTI ids in 2 of 2 `.omp` |
+| named by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md), [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | 135 and 296 DTI ids |
 | held by | [rArchive](../../formats/archive.md) | entries such as `Human.arc`, `MyRoom.arc` and the enemies' and events' `.arc` |
 
 ## Layout differences

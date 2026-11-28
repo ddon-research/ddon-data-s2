@@ -1,5 +1,5 @@
 ---
-status: partial
+status: reconstructed
 ---
 
 # rPlPartsInfo
@@ -19,17 +19,14 @@ A list of the player model's part numbers, kept as one block; the same 242-byte 
 
 ## Status
 
-!!! warning "Partial"
-    Out of the census's scope: the PC files' record table is 32-bit. The host translates them at staging (`pc32`), and then every file loads and round-trips through the derived save, so the class would be whole.
-
 | | |
 | --- | --- |
-| In scope | no: a whole-root line in `format-census.txt` (differs: 32-bit record tables) |
+| In scope | yes: the host translates the PC layout at staging (32-bit record tables, `pc32`) |
 | Files | 2 loose; 2 archive entries, each with a loose twin |
 | Load and save code | load: out-of-line; save: absent |
 | Load | 2 of 2 |
 | Save | own 0; derived 2 of 2 |
-| Status | out of scope (differs: 32-bit record tables); would be whole |
+| Status | whole |
 
 ## Inner workings
 
@@ -39,7 +36,7 @@ A list of the player model's part numbers, kept as one block; the same 242-byte 
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | `rArchive` ([Archive and container](../archive-and-container/index.md)) | inner: archive entries, 2 loaded by the harness |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | inner: archive entries, 2 loaded by the harness |
 
 ## Layout differences
 

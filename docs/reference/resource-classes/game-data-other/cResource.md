@@ -61,9 +61,9 @@ The loads whose class comes from the data, each a call to `load` on a `cResource
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | `rArchive` ([Archive and container](../archive-and-container/index.md)) | load-call: `rArchive::load` (0x11c1370), each entry's class from its type id |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | load-call: `rArchive::load` (0x11c1370), each entry's class from its type id |
 | loaded or held by | [rGUI](../gui-and-text/rGUI.md) | load-call: `rGUI::setData` (0x1213e10), two calls |
-| loaded or held by | `rScheduler` | load-call: `rScheduler::load` (0x11dee90) |
+| loaded or held by | [rScheduler](../event-and-camera/rScheduler.md) | load-call: `rScheduler::load` (0x11dee90) |
 
 ## Algorithms
 

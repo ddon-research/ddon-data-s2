@@ -4,7 +4,7 @@ icon: lucide/layout-dashboard
 
 # GUI and text
 
-The screens and what they show: GUI layouts (`rGUI`), fonts, icons, messages and message sets, menu tables, loading screens, achievements, the skill and ability data the menus list (the `rAcquirement` tables), and the help and tutorial texts ([GUI](../../../explanation/architecture/gui.md)). 31 pages: the graph's 30 classes and the `rAcquirement` namespace (resource graph, 2026-11-28).
+The screens and what they show: GUI layouts ([rGUI](../gui-and-text/rGUI.md)), fonts, icons, messages and message sets, menu tables, loading screens, achievements, the skill and ability data the menus list (the [rAcquirement](../gui-and-text/rAcquirement.md) tables), and the help and tutorial texts ([GUI](../../../explanation/architecture/gui.md)). 31 pages: the graph's 30 classes and the [rAcquirement](../gui-and-text/rAcquirement.md) namespace (resource graph, 2026-11-28).
 
 | Class | Extension | Status | Purpose |
 | --- | --- | --- | --- |
@@ -21,14 +21,14 @@ The screens and what they show: GUI layouts (`rGUI`), fonts, icons, messages and
 | [rBrowserFont](rBrowserFont.md) | `.bft` | reconstructed | the launcher browser's font |
 | [rCharacterEditCameraParam](rCharacterEditCameraParam.md) | `.cecp` | reconstructed | the character editor's camera presets |
 | [rEmblemColorTable](rEmblemColorTable.md) | `.ect` | reconstructed | clan emblem colours |
-| [rGUI](rGUI.md) | `.gui` | partial | a GUI layout and its resources |
+| [rGUI](rGUI.md) | `.gui` | reconstructed | a GUI layout and its resources |
 | [rGUIDogmaOrb](rGUIDogmaOrb.md) | `.dgm` | reconstructed | a Dogma Orb board page |
 | [rGUIFont](rGUIFont.md) | `.gfd` | reconstructed | a GUI bitmap font |
 | [rGUIIconInfo](rGUIIconInfo.md) | `.gii` | reconstructed | button icons text can embed |
 | [rGUIMessage](rGUIMessage.md) | `.gmd` | reconstructed | a message package |
 | [rGUIPhotoFrame](rGUIPhotoFrame.md) | unknown | partial | a photo frame (name and DTI only) |
 | [rKeyConfigTextTable](rKeyConfigTextTable.md) | `.kctt` | reconstructed | the key configuration rows |
-| [rLoadingParam](rLoadingParam.md) | `.ldp` | partial | loading screen settings |
+| [rLoadingParam](rLoadingParam.md) | `.ldp` | reconstructed | loading screen settings |
 | [rMsgSet](rMsgSet.md) | `.mss` | reconstructed | a conversation script |
 | [rQuestHistoryData](rQuestHistoryData.md) | `.qhd` | reconstructed | the quest history list |
 | [rQuestTextData](rQuestTextData.md) | `.qtd` | reconstructed | a quest's texts |
@@ -36,6 +36,6 @@ The screens and what they show: GUI layouts (`rGUI`), fonts, icons, messages and
 | [rSituationMsgCtrl](rSituationMsgCtrl.md) | `.smc` | reconstructed | when message groups apply |
 | [rTargetCursorOffset](rTargetCursorOffset.md) | `.tco` | reconstructed | the lock-on cursor's place on each enemy |
 | [rTbl2ChatMacro](rTbl2ChatMacro.md) | `.tcm` | reconstructed | chat macros |
-| [rTblMenuComm](rTblMenuComm.md) | `.tmc` | partial | communication menu entries |
-| [rTblMenuOption](rTblMenuOption.md) | `.tmo` | partial | an options menu's layout |
+| [rTblMenuComm](rTblMenuComm.md) | `.tmc` | reconstructed | communication menu entries |
+| [rTblMenuOption](rTblMenuOption.md) | `.tmo` | reconstructed | an options menu's layout |
 | [rTutorialDialogMessage](rTutorialDialogMessage.md) | `.tdm` | reconstructed | a tutorial guide's dialog |

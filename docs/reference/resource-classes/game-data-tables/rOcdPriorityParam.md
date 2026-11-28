@@ -52,7 +52,7 @@ Each array is read element by element in its own loop. `mOcdLank` is DWARF's spe
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/index.md) | contains: 1 entry in ARCC tables |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1 entry in ARCC tables |
 
 ## Algorithms
 

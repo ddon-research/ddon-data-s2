@@ -19,7 +19,7 @@ An enemy-linkage resource that three enemy archives carry but the season 2 PS4 b
 ## Status
 
 !!! warning "Partial"
-    Not one of the census's 291 roots. The host keeps its bytes (`HostKeptBytes`, one host class for it and `rSoundSourceMSADPCM`) and writes them back unchanged, so the archives round-trip, but the class itself is not proven by the game's code. The exit is a PS4 build whose ELF has the class; none of the four older PS4 builds or the launchers has the name in its strings.
+    Not one of the census's 291 roots. The host keeps its bytes (`HostKeptBytes`, one host class for it and [rSoundSourceMSADPCM](../sound/rSoundSourceMSADPCM.md)) and writes them back unchanged, so the archives round-trip, but the class itself is not proven by the game's code. The exit is a PS4 build whose ELF has the class; none of the four older PS4 builds or the launchers has the name in its strings.
 
 | | |
 | --- | --- |
@@ -37,7 +37,7 @@ The PC client's strings name nested classes `rLinkageEnemy::cEmInfo` and `rLinka
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | `rArchive` ([Archive and container](../archive-and-container/index.md)) | inner: 3 archive entries, kept by a host class in the harness |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | inner: 3 archive entries, kept by a host class in the harness |
 
 ## Sample files
 

@@ -40,7 +40,7 @@ An `rParam` holds a kind type and a 6-byte union whose form the kind picks *(inf
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | `rArchive` ([Archive and container](../archive-and-container/index.md)) | inner: archive entry, loaded by the harness |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | inner: archive entry, loaded by the harness |
 
 ## Sample files
 

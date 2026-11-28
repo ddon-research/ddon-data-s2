@@ -38,8 +38,8 @@ An enemy's character parameters: base and weapon attack and defence (physical an
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | `rArchive` ([Archive and container](../archive-and-container/index.md)) | inner: archive entries, 318 loaded by the harness |
-| loaded or held by | `rArchiveListArray` ([Archive and container](../archive-and-container/index.md)) | DTI in files: 33 in 12 of 24 sampled `.ala` |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | inner: archive entries, 318 loaded by the harness |
+| loaded or held by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md) | DTI in files: 33 in 12 of 24 sampled `.ala` |
 
 ## Sample files
 

@@ -30,7 +30,7 @@ The hit collision of a character or object: three tables in one file, the collis
 
 ## Inner workings
 
-`rObjCollision::load` (0x6b0f20, a recorded body) releases any old tables, creates a new `rCollIndex`, `rCollNode` and `rAttackParam`, and reads:
+`rObjCollision::load` (0x6b0f20, a recorded body) releases any old tables, creates a new [rCollIndex](../collision-and-physics/rCollIndex.md), [rCollNode](../collision-and-physics/rCollNode.md) and [rAttackParam](../game-data-tables/rAttackParam.md), and reads:
 
 1. `u32` magic, `u16` version and a `u16` that is not used.
 2. When magic and version match: `mpCollIndex->loadRoot`, `mpCollNode->loadRoot`, then `mpAttackParam->loadRoot`, one [rTbl2](../game-data-tables/index.md) table after another in the same stream.
@@ -43,9 +43,9 @@ The hit collision of a character or object: three tables in one file, the collis
 | --- | --- | --- |
 | holds | [rCollIndex](rCollIndex.md) | member `mpCollIndex` @0x70 |
 | holds | [rCollNode](rCollNode.md) | member `mpCollNode` @0x78 |
-| holds | `rAttackParam` | member `mpAttackParam` @0x80 |
-| named by | `rShlParamList` | 166 paths in 24 of 24 sampled files |
-| named by | `rOmParam` | 150 DTI ids in 2 of 2 files |
+| holds | [rAttackParam](../game-data-tables/rAttackParam.md) | member `mpAttackParam` @0x80 |
+| named by | [rShlParamList](../game-data-other/rShlParamList.md) | 166 paths in 24 of 24 sampled files |
+| named by | [rOmParam](../game-data-tables/rOmParam.md) | 150 DTI ids in 2 of 2 files |
 | held by | [rArchive](../archive-and-container/rArchive.md) | `Human.arc`, `game_common.arc`, the `EM/*.arc` and `SHL/*.arc` archives |
 
 ## Sample files

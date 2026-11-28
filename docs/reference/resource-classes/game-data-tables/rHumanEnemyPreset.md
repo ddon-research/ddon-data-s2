@@ -48,7 +48,7 @@ The first five go through `nDDOIO::readData`. No `save` of its own; the reconstr
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/index.md) | contains: 1 entry in an ARCC table |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1 entry in an ARCC table |
 
 The two list ids are names only; no edge in the graph links the three `hmem` tables.
 

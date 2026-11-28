@@ -40,10 +40,10 @@ A message package: the game's text for one screen, quest, talk or list, as named
 | --- | --- | --- |
 | loaded or held by | [rGUI](rGUI.md) | load-call in `rGUI::setData` (`rGUI.cpp:849`) |
 | loaded or held by | [rReplaceWardGmdList](rReplaceWardGmdList.md) | DTI in files: 117 in `same_letter_list.repgmdlist` |
-| loaded or held by | `rScheduler` ([Event and camera](../event-and-camera/index.md)) | inner: 39 loaded by the harness |
-| loaded or held by | `rArchive` ([Archive and container](../archive-and-container/index.md)) | inner: archive entries, 6,836 loaded by the harness |
-| loaded or held by | `rArchiveListArray` ([Archive and container](../archive-and-container/index.md)) | DTI in files: 783 in 12 of 24 sampled `.ala` |
-| loaded or held by | `rLanguageResIDConverter` ([Archive and container](../archive-and-container/index.md)) | DTI in files: 2,595 in `lng_jpn.lrc` |
+| loaded or held by | [rScheduler](../event-and-camera/rScheduler.md) | inner: 39 loaded by the harness |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | inner: archive entries, 6,836 loaded by the harness |
+| loaded or held by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md) | DTI in files: 783 in 12 of 24 sampled `.ala` |
+| loaded or held by | [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | DTI in files: 2,595 in `lng_jpn.lrc` |
 
 ## Layout differences
 

@@ -36,10 +36,10 @@ A default [rTbl2](../../formats/rtbl2.md) table: version, record count (3 in 55 
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | `rOmParam` ([Game data tables](../game-data-tables/index.md)) | DTI in files: 14 in 2 of 2 `.omp` |
-| loaded or held by | `rArchive` ([Archive and container](../archive-and-container/index.md)) | inner: archive entries, 197 loaded by the harness |
-| loaded or held by | `rArchiveListArray` ([Archive and container](../archive-and-container/index.md)) | DTI in files: 18 in 10 of 24 sampled `.ala` |
-| loaded or held by | `rLanguageResIDConverter` ([Archive and container](../archive-and-container/index.md)) | DTI in files: 17 in `lng_jpn.lrc` |
+| loaded or held by | [rOmParam](../game-data-tables/rOmParam.md) | DTI in files: 14 in 2 of 2 `.omp` |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | inner: archive entries, 197 loaded by the harness |
+| loaded or held by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md) | DTI in files: 18 in 10 of 24 sampled `.ala` |
+| loaded or held by | [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | DTI in files: 17 in `lng_jpn.lrc` |
 
 ## Algorithms
 

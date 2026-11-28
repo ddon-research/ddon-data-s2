@@ -57,7 +57,7 @@ The key is not in the PS4 executable: the game asks for it through the static ca
 | holds | [rArchive](rArchive.md) | 1,995 entries are archives themselves |
 | holds | [rArchiveListArray](rArchiveListArray.md) | 256 entries |
 | named by | [rArchiveListArray](rArchiveListArray.md) | 1,527 paths and 159 DTI ids in 12 of 24 sampled files |
-| loads | any `cResource` | created by the entry's DTI in `rArchive::load` |
+| loads | any [cResource](../game-data-other/cResource.md) | created by the entry's DTI in `rArchive::load` |
 
 ## Sample files
 

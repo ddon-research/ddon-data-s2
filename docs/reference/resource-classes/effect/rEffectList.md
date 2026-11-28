@@ -35,7 +35,7 @@ One visual effect: a parameter block of units with their generators, movers and 
 1. `Magic` must be 0x4c4645 (`EFL\0`) and `Version` 0x20120306.
 2. From the header: `mBaseFps`, `mListNum`, `mJointNum`, `mUnitGeneratorType`, `mUnitMoveType`, `mJointShare`, and the offsets `mUnitGeneratorParamOffset`, `mUnitMoveParamOffset`, `mUnitJointParamOffset`, `mUnitParamOffset`; `mJointIndexOffset` is `ListNum * 16`.
 3. `allocMemory(ParamBuffSize)` makes `mpParamBuff`, and the data after the header is copied into it.
-4. `setupResourceInfo` (0x11f3c90) creates the resources each unit names. Per `ResourceInfo`: `createTexture` (0x11f3450) fills `mpTexture[3]` (`rTexture` or `rRenderTargetTexture`); `createParticleResources` (0x11f2fa0) fills `mpAnim` and `mpModel` and creates grass-wind resources; `createGeneratorResources` (0x11f2e90) fills `mpRangeStrip`, `mpExtVibration` and `mpSoundRequest`. A unit can also name another effect list.
+4. `setupResourceInfo` (0x11f3c90) creates the resources each unit names. Per `ResourceInfo`: `createTexture` (0x11f3450) fills `mpTexture[3]` ([rTexture](../texture-and-material/rTexture.md) or [rRenderTargetTexture](../texture-and-material/rRenderTargetTexture.md)); `createParticleResources` (0x11f2fa0) fills `mpAnim` and `mpModel` and creates grass-wind resources; `createGeneratorResources` (0x11f2e90) fills `mpRangeStrip`, `mpExtVibration` and `mpSoundRequest`. A unit can also name another effect list.
 
 `rEffectList::save` (0x11f3e80, an approximate body) clears a 48-byte header, fills it from the same members, appends `mpParamBuff`, and succeeds when every byte is written.
 
@@ -44,15 +44,15 @@ One visual effect: a parameter block of units with their generators, movers and 
 | Direction | Class | Kind |
 | --- | --- | --- |
 | loads | [rEffectAnim](rEffectAnim.md) | member `ResourceInfo::mpAnim` at 0x20; 161 paths in 23 of 24 sampled files |
-| loads | `rTexture`, `rRenderTargetTexture` | member `ResourceInfo::mpTexture[3]` at 0x8; 162 paths |
-| loads | `rModel`, `rMaterial` | member `ResourceInfo::mpModel` at 0x28; 52 paths in 12 of 24 |
+| loads | [rTexture](../texture-and-material/rTexture.md), [rRenderTargetTexture](../texture-and-material/rRenderTargetTexture.md) | member `ResourceInfo::mpTexture[3]` at 0x8; 162 paths |
+| loads | [rModel](../model-and-mesh/rModel.md), [rMaterial](../texture-and-material/rMaterial.md) | member `ResourceInfo::mpModel` at 0x28; 52 paths in 12 of 24 |
 | loads | [rEffectStrip](rEffectStrip.md) | member `ResourceInfo::mpRangeStrip` at 0x30 |
 | loads | [rVibration](rVibration.md) | member `ResourceInfo::mpExtVibration` at 0x50 |
 | loads | [rSoundRequest](../sound/rSoundRequest.md) | member `ResourceInfo::mpSoundRequest` at 0x58 |
 | loads | [rGrassWind](rGrassWind.md) | load-call in `createParticleResources`; 186 inner loads |
 | loads | rEffectList (itself) | load-call in `setupResourceInfo`; 1,163 inner loads |
 | held by | [rEffectProvider](rEffectProvider.md) | member `EffectElement::mpEffectList[8]` at 0x8; 442 paths in 24 of 24 sampled files |
-| loaded by | [rScheduler](../event-and-camera/rScheduler.md), `rStageInfo` | inner resources (715 and 765 loads); 10 DTI ids in a scheduler file |
+| loaded by | [rScheduler](../event-and-camera/rScheduler.md), [rStageInfo](../stage-and-map/rStageInfo.md) | inner resources (715 and 765 loads); 10 DTI ids in a scheduler file |
 | held by | [rArchive](../../formats/archive.md) | entries such as `Human.arc` and the enemies' `.arc` |
 
 ## Sample files

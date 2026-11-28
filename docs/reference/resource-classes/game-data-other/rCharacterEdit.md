@@ -36,10 +36,10 @@ A character's look as the character editor stores it: one edit parameter block p
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | `rScheduler` ([Event and camera](../event-and-camera/index.md)) | inner: 163 loaded by the harness; paths in 1 of 24 sampled `.sdl` |
-| loaded or held by | `rArchive` ([Archive and container](../archive-and-container/index.md)) | inner: archive entries, 610 loaded by the harness |
-| loaded or held by | `rArchiveListArray` ([Archive and container](../archive-and-container/index.md)) | DTI in files: 41 in 12 of 24 sampled `.ala` |
-| loaded or held by | `rLanguageResIDConverter` ([Archive and container](../archive-and-container/index.md)) | DTI in files: 323 in `lng_jpn.lrc` |
+| loaded or held by | [rScheduler](../event-and-camera/rScheduler.md) | inner: 163 loaded by the harness; paths in 1 of 24 sampled `.sdl` |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | inner: archive entries, 610 loaded by the harness |
+| loaded or held by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md) | DTI in files: 41 in 12 of 24 sampled `.ala` |
+| loaded or held by | [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | DTI in files: 323 in `lng_jpn.lrc` |
 
 ## Sample files
 

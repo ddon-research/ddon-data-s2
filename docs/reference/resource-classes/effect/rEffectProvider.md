@@ -49,11 +49,11 @@ The effects an enemy, object, stage or player model can show, and when: indexed 
 | --- | --- | --- |
 | loads | [rEffectList](rEffectList.md) | member `EffectElement::mpEffectList[8]` at 0x8; load-call in its load; 442 paths in 24 of 24 sampled files |
 | loads | [rEffect2D](rEffect2D.md) | member `EffectElement::mpEffect2D[1]` at 0x48; load-call in its load |
-| held by | `rStageInfo` | member `mprEpv` at 0x1d8; 150 inner loads; 12 paths |
-| named by | `rShlParamList` | 167 paths in 24 of 24 sampled `.shl` |
-| named by | `rStageCustomPartsEx`, `rStageJoint`, `rStageCustomParts` | 615, 72 and 20 paths |
-| named by | `rOmParam`, `rWeatherInfoTbl`, `rWepCateResTbl` | 220, 12 and 6 DTI ids |
-| named by | `rArchiveListArray`, `rLanguageResIDConverter` | 177 and 588 DTI ids |
+| held by | [rStageInfo](../stage-and-map/rStageInfo.md) | member `mprEpv` at 0x1d8; 150 inner loads; 12 paths |
+| named by | [rShlParamList](../game-data-other/rShlParamList.md) | 167 paths in 24 of 24 sampled `.shl` |
+| named by | [rStageCustomPartsEx](../stage-and-map/rStageCustomPartsEx.md), [rStageJoint](../stage-and-map/rStageJoint.md), [rStageCustomParts](../stage-and-map/rStageCustomParts.md) | 615, 72 and 20 paths |
+| named by | [rOmParam](../game-data-tables/rOmParam.md), [rWeatherInfoTbl](../stage-and-map/rWeatherInfoTbl.md), [rWepCateResTbl](../game-data-tables/rWepCateResTbl.md) | 220, 12 and 6 DTI ids |
+| named by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md), [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | 177 and 588 DTI ids |
 | held by | [rArchive](../../formats/archive.md) | entries such as `Human.arc` and `character_edit_select.arc` |
 
 ## Sample files

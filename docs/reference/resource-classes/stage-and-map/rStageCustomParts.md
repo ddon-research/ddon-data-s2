@@ -43,12 +43,12 @@ The parts a customizable stage is built from: per part, the names of its model, 
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| names | `rScheduler` | 45 paths in 5 of 5 files |
+| names | [rScheduler](../event-and-camera/rScheduler.md) | 45 paths in 5 of 5 files |
 | names | [rCollision](../collision-and-physics/rCollision.md) | 40 paths in 5 of 5 files |
 | names | [rZone](rZone.md) | 30 DTI ids in 5 of 5 files |
-| names | `rEffectProvider` | 20 paths in 5 of 5 files |
+| names | [rEffectProvider](../effect/rEffectProvider.md) | 20 paths in 5 of 5 files |
 | names | [rNavigationMesh](rNavigationMesh.md) | 20 paths in 5 of 5 files |
-| names | `rSoundAreaInfo` | 15 DTI ids in 5 of 5 files |
+| names | [rSoundAreaInfo](../sound/rSoundAreaInfo.md) | 15 DTI ids in 5 of 5 files |
 | loaded by | [rStageCustom](rStageCustom.md) | member `rStageCustom::mprParts`, created in `rStageCustom::load` |
 | held by | [rArchive](../archive-and-container/rArchive.md) | entries of the `stage/st055*.arc` archives |
 

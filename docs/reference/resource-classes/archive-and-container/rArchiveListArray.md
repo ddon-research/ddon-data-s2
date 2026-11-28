@@ -1,5 +1,5 @@
 ---
-status: partial
+status: reconstructed
 ---
 
 # rArchiveListArray
@@ -19,17 +19,14 @@ An index of archives and the resources in them: a list of tags, each with an arc
 
 ## Status
 
-!!! warning "Partial"
-    Out of the census's scope only because its PC files hold 32-bit record tables. After the host translates them (`pc32`), every file loads and round-trips.
-
 | | |
 | --- | --- |
-| In scope | no: the PC layout differs (32-bit record tables) |
+| In scope | yes: the host translates the PC layout at staging (32-bit record tables, `pc32`) |
 | Files | 256 loose files; 256 archive entries |
 | Load and save code | load: out of line; save: absent |
 | Load | 256 of 256 files, after translation |
 | Save | 256 of 256 round-trip through a derived save |
-| Status | out of scope; would be whole |
+| Status | whole |
 
 ## Inner workings
 

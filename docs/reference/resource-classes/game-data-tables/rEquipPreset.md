@@ -38,8 +38,8 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/index.md) | contains: 21 entries in ARCC tables |
-| loaded or held by | [rLanguageResIDConverter](../archive-and-container/index.md) | DTI in files: 13 hits in `lng_jpn.lrc` |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 21 entries in ARCC tables |
+| loaded or held by | [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | DTI in files: 13 hits in `lng_jpn.lrc` |
 
 ## Algorithms
 

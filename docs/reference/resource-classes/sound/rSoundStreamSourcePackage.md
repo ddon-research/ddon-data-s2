@@ -38,4 +38,4 @@ A package holding the stream sources of one stream request, opened under the req
 | --- | --- | --- |
 | base | [rSoundSource](rSoundSource.md) | its base class |
 | held by | [rSoundStreamRequest](rSoundStreamRequest.md) | member `mpStreamSourcePackage` at 0xf0; created in its load |
-| requested by | [rScheduler](../event-and-camera/rScheduler.md), [rSoundAreaInfo](rSoundAreaInfo.md), `rStageInfo`, `rZone` | inner resources through their stream requests (placeholders) |
+| requested by | [rScheduler](../event-and-camera/rScheduler.md), [rSoundAreaInfo](rSoundAreaInfo.md), [rStageInfo](../stage-and-map/rStageInfo.md), [rZone](../stage-and-map/rZone.md) | inner resources through their stream requests (placeholders) |

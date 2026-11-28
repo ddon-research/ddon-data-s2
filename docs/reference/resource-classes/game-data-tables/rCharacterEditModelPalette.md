@@ -45,9 +45,9 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loads or holds | [rModel](../model-and-mesh/index.md) | DTI in files: 268 hits in 6 of 6 files (`mPath`) |
-| loaded or held by | [rArchive](../archive-and-container/index.md) | contains: 6 entries in ARCC tables |
-| loaded or held by | [rLanguageResIDConverter](../archive-and-container/index.md) | DTI in files: 6 hits in `lng_jpn.lrc` |
+| loads or holds | [rModel](../model-and-mesh/rModel.md) | DTI in files: 268 hits in 6 of 6 files (`mPath`) |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 6 entries in ARCC tables |
+| loaded or held by | [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | DTI in files: 6 hits in `lng_jpn.lrc` |
 
 ## Algorithms
 

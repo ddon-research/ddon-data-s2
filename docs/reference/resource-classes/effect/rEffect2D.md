@@ -35,7 +35,7 @@ A screen-space (2D) effect drawn to render targets: a parameter block with a fra
 1. `Magic` must be 0x443245 (`E2D\0`) and `Version` 0x20120306.
 2. `mBaseFps` and `mListNum` come from `BaseFps` and `ListNum`; a `ParamBuffSize` of 0 fails the load.
 3. It frees the previous data, allocates `mListNum` cleared `ResourceInfo` entries into `mResourceInfo` (`mResourceInfoNum`), and copies the `ParamBuffSize` bytes after the header into a new `mpParamBuff` (`mParamBuffSize`).
-4. `setupResourceInfo` (0x11f1f50) then creates the resources the parameters name: render-target textures into `mpRTTexture[3]`, textures into `mpBackTexture[3]`, and through `ResourceInfo::checkCreate` (0x11f1b50) the `rEffectAnim` and `rModel` entries.
+4. `setupResourceInfo` (0x11f1f50) then creates the resources the parameters name: render-target textures into `mpRTTexture[3]`, textures into `mpBackTexture[3]`, and through `ResourceInfo::checkCreate` (0x11f1b50) the [rEffectAnim](../effect/rEffectAnim.md) and [rModel](../model-and-mesh/rModel.md) entries.
 
 `rEffect2D::save` (0x11f2290) writes a 32-byte header (magic, version, `ParamBuffSize`, `ListNum`, `BaseFps`, three zero words) followed by `mpParamBuff`, and succeeds when every byte is written.
 
@@ -44,9 +44,9 @@ A screen-space (2D) effect drawn to render targets: a parameter block with a fra
 | Direction | Class | Kind |
 | --- | --- | --- |
 | loads | [rEffectAnim](rEffectAnim.md) | load-call in `ResourceInfo::checkCreate`; 126 paths in 24 of 24 sampled files |
-| loads | `rTexture` | member `mpBackTexture[3]` at 0xb8; load-call in `setupResourceInfo`; 126 paths |
-| loads | `rRenderTargetTexture` | member `mpRTTexture[3]` at 0x98; load-call in `setupResourceInfo` |
-| loads | `rModel`, `rMaterial` | load-call in `checkCreate`; 22 paths in 11 of 24 sampled files |
+| loads | [rTexture](../texture-and-material/rTexture.md) | member `mpBackTexture[3]` at 0xb8; load-call in `setupResourceInfo`; 126 paths |
+| loads | [rRenderTargetTexture](../texture-and-material/rRenderTargetTexture.md) | member `mpRTTexture[3]` at 0x98; load-call in `setupResourceInfo` |
+| loads | [rModel](../model-and-mesh/rModel.md), [rMaterial](../texture-and-material/rMaterial.md) | load-call in `checkCreate`; 22 paths in 11 of 24 sampled files |
 | held by | [rEffectProvider](rEffectProvider.md) | member `EffectElement::mpEffect2D` at 0x48; created in its load (0x663650) |
 | loaded by | [rScheduler](../event-and-camera/rScheduler.md) | inner resource (3 loads) |
 | held by | [rArchive](../../formats/archive.md) | entries such as `effect_common.arc` and `em_common.arc` |

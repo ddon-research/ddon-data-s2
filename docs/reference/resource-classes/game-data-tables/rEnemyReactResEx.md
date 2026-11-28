@@ -50,8 +50,8 @@ No `save` of its own; the reconstruction's derived save inverts `loadCore` and `
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/index.md) | contains: 69 entries in ARCC tables |
-| loaded or held by | [rArchiveListArray](../archive-and-container/index.md) | DTI in files: 6 hits in 6 of 24 sampled `.ala` |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 69 entries in ARCC tables |
+| loaded or held by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md) | DTI in files: 6 hits in 6 of 24 sampled `.ala` |
 
 ## Algorithms
 

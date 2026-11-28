@@ -74,20 +74,20 @@ The resource paths are DTI ids inside every sampled file (2 of 2):
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loads or holds | [rModel](../model-and-mesh/index.md) | DTI in files: 934 hits |
-| loads or holds | [rCollision](../collision-and-physics/index.md) | DTI in files: 900 hits |
-| loads or holds | [rEffectProvider](../effect/index.md) | DTI in files: 220 hits |
-| loads or holds | [rSoundRequest](../sound/index.md) | DTI in files: 160 hits |
-| loads or holds | [rObjCollision](../collision-and-physics/index.md) | DTI in files: 150 hits |
-| loads or holds | [rSwingModel](../model-and-mesh/index.md) | DTI in files: 94 hits |
-| loads or holds | [rSoundMotionSe](../sound/index.md) | DTI in files: 58 hits |
-| loads or holds | [rMotionList](../animation-and-motion/index.md) | DTI in files: 56 hits |
-| loads or holds | [rRigidBody](../collision-and-physics/index.md) | DTI in files: 42 hits |
-| loads or holds | [rDeformWeightMap](../model-and-mesh/index.md) | DTI in files: 40 hits |
-| loads or holds | [rCaughtInfoParam](../game-data-other/index.md) | DTI in files: 14 hits |
-| loads or holds | [rJointInfo](../animation-and-motion/index.md) | DTI in files: 4 hits |
-| loads or holds | [rZone](../stage-and-map/index.md) | DTI in files: 4 hits |
-| loaded or held by | [rArchive](../archive-and-container/index.md) | contains: 2 entries in ARCC tables |
+| loads or holds | [rModel](../model-and-mesh/rModel.md) | DTI in files: 934 hits |
+| loads or holds | [rCollision](../collision-and-physics/rCollision.md) | DTI in files: 900 hits |
+| loads or holds | [rEffectProvider](../effect/rEffectProvider.md) | DTI in files: 220 hits |
+| loads or holds | [rSoundRequest](../sound/rSoundRequest.md) | DTI in files: 160 hits |
+| loads or holds | [rObjCollision](../collision-and-physics/rObjCollision.md) | DTI in files: 150 hits |
+| loads or holds | [rSwingModel](../model-and-mesh/rSwingModel.md) | DTI in files: 94 hits |
+| loads or holds | [rSoundMotionSe](../sound/rSoundMotionSe.md) | DTI in files: 58 hits |
+| loads or holds | [rMotionList](../animation-and-motion/rMotionList.md) | DTI in files: 56 hits |
+| loads or holds | [rRigidBody](../collision-and-physics/rRigidBody.md) | DTI in files: 42 hits |
+| loads or holds | [rDeformWeightMap](../model-and-mesh/rDeformWeightMap.md) | DTI in files: 40 hits |
+| loads or holds | [rCaughtInfoParam](../game-data-other/rCaughtInfoParam.md) | DTI in files: 14 hits |
+| loads or holds | [rJointInfo](../animation-and-motion/rJointInfo.md) | DTI in files: 4 hits |
+| loads or holds | [rZone](../stage-and-map/rZone.md) | DTI in files: 4 hits |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 2 entries in ARCC tables |
 
 ## Sample files
 

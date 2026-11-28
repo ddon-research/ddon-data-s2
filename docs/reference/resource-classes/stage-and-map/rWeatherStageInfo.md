@@ -33,7 +33,7 @@ A stage's sky: the sky resources, the model scheduler, the star model, texture a
 `rWeatherStageInfo::load` (0x715d10, a recorded body) reads through an `MtDataReader`:
 
 1. `u32` magic and `u32` version, compared with `MAGIC_NUM` and `DATA_VERSION` (7).
-2. Six resource references, each a 64-character class name and, when it is not empty, a 64-character path that the load creates at once with `sResource::create`: `mpSkyRes` and `mpRefSkyRes` ([rSky](rSky.md)), `mpModelScheduler` (`rScheduler`), `mpStarModel` ([rModel](../model-and-mesh/rModel.md)), `mpStarTex` ([rTexture](../texture-and-material/rTexture.md)), `mpStarCatalog` ([rStarCatalog](rStarCatalog.md)).
+2. Six resource references, each a 64-character class name and, when it is not empty, a 64-character path that the load creates at once with `sResource::create`: `mpSkyRes` and `mpRefSkyRes` ([rSky](rSky.md)), `mpModelScheduler` ([rScheduler](../event-and-camera/rScheduler.md)), `mpStarModel` ([rModel](../model-and-mesh/rModel.md)), `mpStarTex` ([rTexture](../texture-and-material/rTexture.md)), `mpStarCatalog` ([rStarCatalog](rStarCatalog.md)).
 3. `mStarSize`, `mStarrySkyIntensity`, `mStarTwinkleAmplitude` (`f32`).
 4. `mEnvMapBaseColor[2]` (three floats each) and `mEnvMapBlendColorScale[2]`.
 
@@ -44,7 +44,7 @@ A stage's sky: the sky resources, the model scheduler, the star model, texture a
 | Direction | Class | Kind |
 | --- | --- | --- |
 | loads | [rSky](rSky.md) | members `mpSkyRes` @0x70 and `mpRefSkyRes`, created in `load` (`shared/rWeatherInfo.cpp:1211`); 6 paths in 3 of 24 sampled files |
-| loads | `rScheduler` | member `mpModelScheduler` @0x80 (`:1223`); 3 paths in 3 of 24 files |
+| loads | [rScheduler](../event-and-camera/rScheduler.md) | member `mpModelScheduler` @0x80 (`:1223`); 3 paths in 3 of 24 files |
 | loads | [rModel](../model-and-mesh/rModel.md) | member `mpStarModel` @0x88 (`:1229`); 3 paths in 3 of 24 files |
 | loads | [rTexture](../texture-and-material/rTexture.md) | member `mpStarTex` @0x90 (`:1235`); 24 paths in 24 of 24 files; 427 on the harness |
 | loads | [rStarCatalog](rStarCatalog.md) | member `mpStarCatalog` @0x98 (`:1241`); 3 paths in 3 of 24 files |

@@ -38,7 +38,7 @@ An [rTbl2](../../formats/rtbl2.md) table of `cEventParam` records. `rEventParam:
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| names | `rAIFSM` | 187 paths (71 naming only this class) |
+| names | [rAIFSM](../ai-and-fsm/rAIFSM.md) | 187 paths (71 naming only this class) |
 | names | [rCameraParamList](rCameraParamList.md) | 116 paths |
 | names | [rScheduler](rScheduler.md) | 47 paths |
 | held by | [rArchive](../../formats/archive.md) | an entry of `base.arc` |

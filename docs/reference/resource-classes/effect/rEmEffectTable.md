@@ -43,7 +43,7 @@ Each record holds `mIdx`, `mEffectSyncBitNo`, `mEffectResNo` (`u32`), `mEffectEn
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| named by | `rArchiveListArray`, `rLanguageResIDConverter` | 17 and 105 DTI ids |
+| named by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md), [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | 17 and 105 DTI ids |
 | held by | [rArchive](../../formats/archive.md) | entries of the enemies' `.arc` |
 
 ## Sample files

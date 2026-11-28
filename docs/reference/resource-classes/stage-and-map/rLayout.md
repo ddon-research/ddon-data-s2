@@ -4,7 +4,7 @@ status: reconstructed
 
 # rLayout
 
-What a stage places, and where: enemies, NPCs, general points and 18 kinds of objects (doors, levers, ladders, treasure boxes, warps and more), one set-info record each. A stage has many layout files, split by part and time of day *(inferred from the file names, such as `st0123_16m19n_p13`, and from `filePath2LayoutID` and `filePath2SplitID`)*. The largest class on disk after `rTexture`: 13,648 files.
+What a stage places, and where: enemies, NPCs, general points and 18 kinds of objects (doors, levers, ladders, treasure boxes, warps and more), one set-info record each. A stage has many layout files, split by part and time of day *(inferred from the file names, such as `st0123_16m19n_p13`, and from `filePath2LayoutID` and `filePath2SplitID`)*. The largest class on disk after [rTexture](../texture-and-material/rTexture.md): 13,648 files.
 
 ## At a glance
 
@@ -44,7 +44,7 @@ The game cannot write these files: `rLayout` inherits `cResource::save`, which r
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| names | `rAIFSM` | member `cSetInfoOmLever::mFSMCamEv`, a `cResPath<rAIFSM>` |
+| names | [rAIFSM](../ai-and-fsm/rAIFSM.md) | member `cSetInfoOmLever::mFSMCamEv`, a `cResPath<rAIFSM>` |
 | held by | [rArchive](../archive-and-container/rArchive.md) | entries of the `stage/*.arc` archives |
 
 ## Sample files

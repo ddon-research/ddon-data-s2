@@ -1,5 +1,5 @@
 ---
-status: partial
+status: reconstructed
 ---
 
 # rSoundSubMixerSet
@@ -19,17 +19,14 @@ The game's one set of sound sub-mixers: lists of the sub-mixer resources the sou
 
 ## Status
 
-!!! warning "Partial"
-    Out of the in-scope count only because its PC file is 32-bit XFS. After the host's translation it loads and round-trips through a derived save.
-
 | | |
 | --- | --- |
-| In scope | no: a whole-root line in `format-census.txt` (differs: 32-bit XFS) |
+| In scope | yes: the host translates the PC layout at staging (32-bit XFS, `xfs::to_ps4`) |
 | Files | 1 loose file; 1 archive entry |
 | Load and save code | load: out of line; save: out of line |
 | Load | 1 of 1 files |
 | Save | own 0, derived 1 of 1 (a written derived save) |
-| Status | out of scope; would be whole |
+| Status | whole |
 
 ## Inner workings
 

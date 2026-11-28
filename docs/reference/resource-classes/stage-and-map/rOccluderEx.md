@@ -1,5 +1,5 @@
 ---
-status: partial
+status: reconstructed
 ---
 
 # rOccluderEx
@@ -19,17 +19,14 @@ The game's list of occluder areas for a stage: an XFS object graph whose entries
 
 ## Status
 
-!!! warning "Partial"
-    Out of the census's scope only because its PC files are 32-bit XFS. After the host translates them (`xfs::to_ps4`), every file loads and round-trips.
-
 | | |
 | --- | --- |
-| In scope | no: the PC layout differs (32-bit XFS) |
+| In scope | yes: the host translates the PC layout at staging (32-bit XFS, `xfs::to_ps4`) |
 | Files | 17 loose files; 17 archive entries |
 | Load and save code | load: out of line; save: out of line |
 | Load | 17 of 17 files, after translation |
 | Save | 17 of 17 round-trip through its own save |
-| Status | out of scope; would be whole |
+| Status | whole |
 
 ## Inner workings
 

@@ -42,14 +42,14 @@ The sound setup of one stage area: its stage and area numbers, the ambience and 
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loads | `rZone` | member `mpSndZoneRes[3]` at 0xb8; load-call; 72 paths in 24 of 24 sampled files; 1,777 inner loads |
+| loads | [rZone](../stage-and-map/rZone.md) | member `mpSndZoneRes[3]` at 0xb8; load-call; 72 paths in 24 of 24 sampled files; 1,777 inner loads |
 | loads | [rSoundRequest](rSoundRequest.md) | member `mpAttributeSTQRes[32]` at 0xf0 and the ambient request; 98 paths in 23 of 24 sampled files |
 | loads | [rSoundStreamRequest](rSoundStreamRequest.md) | member `mpBgmSTQRes` at 0x1f8 and the cycle and battle music; 25 paths in 12 of 24 |
 | loads | [rSoundBank](rSoundBank.md), [rSoundSequenceSe](rSoundSequenceSe.md), [rSoundReverb](rSoundReverb.md) | inner resources through its requests and zones (4,435, 670 and 353 loads) |
-| held by | `rStageInfo` | member `mprSoundInfo` at 0x148; 288 inner loads; 24 paths in 24 of 24 sampled `.sti` |
-| named by | `rStageJoint` | 28 paths in 3 of 8 `.sja` |
-| named by | `rStageCustomPartsEx`, `rStageCustomParts` | 194 and 15 DTI ids |
-| named by | `rArchiveListArray`, `rLanguageResIDConverter` | 51 and 131 DTI ids |
+| held by | [rStageInfo](../stage-and-map/rStageInfo.md) | member `mprSoundInfo` at 0x148; 288 inner loads; 24 paths in 24 of 24 sampled `.sti` |
+| named by | [rStageJoint](../stage-and-map/rStageJoint.md) | 28 paths in 3 of 8 `.sja` |
+| named by | [rStageCustomPartsEx](../stage-and-map/rStageCustomPartsEx.md), [rStageCustomParts](../stage-and-map/rStageCustomParts.md) | 194 and 15 DTI ids |
+| named by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md), [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | 51 and 131 DTI ids |
 | held by | [rArchive](../../formats/archive.md) | entries of the stages' `.arc` |
 
 ## Sample files

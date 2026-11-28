@@ -36,7 +36,7 @@ An [rTbl2](../../formats/rtbl2.md) table with a header of its own. After the ver
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| named by | `rArchiveListArray`, `rLanguageResIDConverter` | 48 and 37 DTI ids |
+| named by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md), [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | 48 and 37 DTI ids |
 | held by | [rArchive](../../formats/archive.md) | entries of the enemies' `.arc` and `Human.arc` |
 
 ## Sample files

@@ -49,24 +49,24 @@ The stage's resources, as members of `rStageInfo` (the edge table's DWARF rows) 
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loads | `rScheduler` | `mprModel` @0x78 and four more members; 77 paths in 24 of 24 files; 992 on the harness |
+| loads | [rScheduler](../event-and-camera/rScheduler.md) | `mprModel` @0x78 and four more members; 77 paths in 24 of 24 files; 992 on the harness |
 | loads | [rZone](rZone.md) | `mprSoundZone[3]` @0x120 and five more members; 64 paths in 24 of 24 files; 1,376 on the harness |
 | loads | [rStartPos](rStartPos.md) | `mprStartPos` @0xd0; 27 paths in 24 of 24 files |
-| loads | `rSoundAreaInfo` | `mprSoundInfo` @0x148; 24 paths in 24 of 24 files |
+| loads | [rSoundAreaInfo](../sound/rSoundAreaInfo.md) | `mprSoundInfo` @0x148; 24 paths in 24 of 24 files |
 | loads | [rWeatherStageInfo](rWeatherStageInfo.md) | `mpWeatherStageInfo` @0x180; 24 paths in 24 of 24 files |
 | loads | [rCollision](../collision-and-physics/rCollision.md) | `mprScrSbc[3]` @0x88 and `mprEffSbc`; 23 paths in 10 of 24 files |
-| loads | `rWeatherEffectParam` | `mpWep` @0x1d0; 19 paths in 19 of 24 files |
+| loads | [rWeatherEffectParam](../effect/rWeatherEffectParam.md) | `mpWep` @0x1d0; 19 paths in 19 of 24 files |
 | loads | [rStageCustom](rStageCustom.md) | 13 paths in 12 of 24 files |
-| loads | `rEffectProvider` | `mprEpv` @0x1d8; 12 paths in 12 of 24 files |
+| loads | [rEffectProvider](../effect/rEffectProvider.md) | `mprEpv` @0x1d8; 12 paths in 12 of 24 files |
 | loads | [rNavigationMesh](rNavigationMesh.md) | `mprNaviMesh` @0xb8; 11 paths in 11 of 24 files |
 | loads | [rLocationData](rLocationData.md) | `mprLocation` @0x178; 6 paths in 3 of 24 files |
 | loads | [rWeatherParamInfoTbl](rWeatherParamInfoTbl.md) | `mpWeatherParamInfoTbl` @0x188; 4 paths in 4 of 24 files |
 | loads | [rStageConnect](rStageConnect.md) | 4 paths in 4 of 24 files |
-| loads | `rWeatherParamEfcInfo` | `mpWeatherParamEfcInfo` @0x1c8; 4 paths in 4 of 24 files |
-| loads | `rCameraParamList` | `mprCmrPrmLstFld` @0xd8, `mprCmrPrmLstEvt`; 3 paths in 3 of 24 files |
+| loads | [rWeatherParamEfcInfo](../effect/rWeatherParamEfcInfo.md) | `mpWeatherParamEfcInfo` @0x1c8; 4 paths in 4 of 24 files |
+| loads | [rCameraParamList](../event-and-camera/rCameraParamList.md) | `mprCmrPrmLstFld` @0xd8, `mprCmrPrmLstEvt`; 3 paths in 3 of 24 files |
 | loads | [rStageJoint](rStageJoint.md) | 3 paths in 2 of 24 files |
 | loads | [rOccluderEx](rOccluderEx.md) | `mprOCC` @0xc8 |
-| loads | `rAIPathConsecutive` | `mprWayPoint` @0xc0 |
+| loads | [rAIPathConsecutive](../ai-and-fsm/rAIPathConsecutive.md) | `mprWayPoint` @0xc0 |
 | loads | [rStageInfo](rStageInfo.md) | 27 paths in 24 of 24 files (a stage names itself and its neighbours) |
 | held by | [rArchive](../archive-and-container/rArchive.md) | one entry per `stage/st*.arc` |
 

@@ -1,5 +1,5 @@
 ---
-status: partial
+status: reconstructed
 ---
 
 # rModel
@@ -19,17 +19,14 @@ A 3D model: joints with their local and inverse matrices, parts, primitives, bou
 
 ## Status
 
-!!! warning "Partial"
-    Out of the census's scope only because its PC files hold 32-bit offsets. After the host translates them (`pc32`), every file loads and round-trips.
-
 | | |
 | --- | --- |
-| In scope | no: the PC layout differs (32-bit model offsets) |
+| In scope | yes: the host translates the PC layout at staging (32-bit model offsets, `pc32`) |
 | Files | 14,048 loose files; 14,048 archive entries |
 | Load and save code | load: out of line; save: out of line |
 | Load | 14,048 of 14,048 files, after translation |
 | Save | 14,048 of 14,048 round-trip through a derived save |
-| Status | out of scope; would be whole |
+| Status | whole |
 
 ## Inner workings
 
@@ -40,7 +37,7 @@ A 3D model: joints with their local and inverse matrices, parts, primitives, bou
 3. The bounding box sets the quantization scale and offset of the vertex positions.
 4. When there are joints: a skip to the joint section, then `mJointInfo`, `mLmat`, `mImat` and `mJointTable`; then the parts, primitives, material names and the vertex and index buffers.
 
-`rModel::loadEnd` calls `initMaterial` (0x11d8470), which creates the `rMaterial` of the same path. A `PRIMITIVE_INFO` packs its draw mode, vertex count, parts, material and LOD numbers, flags, stride and topology into bit fields, with the vertex and index offsets beside them. `rModel::save` (0x11d8590) returns false without writing, so the census round-trips the files through a derived save.
+`rModel::loadEnd` calls `initMaterial` (0x11d8470), which creates the [rMaterial](../texture-and-material/rMaterial.md) of the same path. A `PRIMITIVE_INFO` packs its draw mode, vertex count, parts, material and LOD numbers, flags, stride and topology into bit fields, with the vertex and index offsets beside them. `rModel::save` (0x11d8590) returns false without writing, so the census round-trips the files through a derived save.
 
 ## Algorithms
 
@@ -53,13 +50,13 @@ A 3D model: joints with their local and inverse matrices, parts, primitives, bou
 | Direction | Class | Kind |
 | --- | --- | --- |
 | loads | [rMaterial](../texture-and-material/rMaterial.md) | member `rModel::mpMaterial` @0x260, created in `rModel::initMaterial` (`shared/rModel.cpp:634`) |
-| loaded by | `rEffectList` | member `rEffectList::ResourceInfo::mpModel` @0x28, created in `createParticleResources`; 52 paths in 12 of 24 sampled files |
-| loaded by | `rEffect2D` | created in `rEffect2D::ResourceInfo::checkCreate`; 22 paths in 11 of 24 files |
+| loaded by | [rEffectList](../effect/rEffectList.md) | member `rEffectList::ResourceInfo::mpModel` @0x28, created in `createParticleResources`; 52 paths in 12 of 24 sampled files |
+| loaded by | [rEffect2D](../effect/rEffect2D.md) | created in `rEffect2D::ResourceInfo::checkCreate`; 22 paths in 11 of 24 files |
 | loaded by | [rWeatherStageInfo](../stage-and-map/rWeatherStageInfo.md) | member `rWeatherStageInfo::mpStarModel` @0x88 |
 | named by | [rWeatherParamInfoTbl](../stage-and-map/rWeatherParamInfoTbl.md) | 72 paths in 24 of 24 files |
-| named by | `rScheduler` | 32 paths and 9 DTI ids in 7 of 24 files |
-| named by | `rOmParam`, `rWeaponResTable`, `rCharacterEditModelPalette` | 934, 606 and 268 DTI ids |
-| named by | `rShlParamList` | 9 paths in 1 of 24 files |
+| named by | [rScheduler](../event-and-camera/rScheduler.md) | 32 paths and 9 DTI ids in 7 of 24 files |
+| named by | [rOmParam](../game-data-tables/rOmParam.md), [rWeaponResTable](../game-data-tables/rWeaponResTable.md), [rCharacterEditModelPalette](../game-data-tables/rCharacterEditModelPalette.md) | 934, 606 and 268 DTI ids |
+| named by | [rShlParamList](../game-data-other/rShlParamList.md) | 9 paths in 1 of 24 files |
 | held by | [rArchive](../archive-and-container/rArchive.md) | almost every archive: `Human.arc`, `MyRoom.arc`, the `EM`, `SHL`, `om` and `stage` archives |
 
 ## Layout differences

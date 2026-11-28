@@ -1,5 +1,5 @@
 ---
-status: partial
+status: reconstructed
 ---
 
 # rCameraParamList
@@ -19,17 +19,14 @@ A list of camera parameter sets for an enemy, an event or a stage, each set a `c
 
 ## Status
 
-!!! warning "Partial"
-    Out of the in-scope count only because its PC files are 32-bit XFS. The host translates every file, and all 326 then load and round-trip.
-
 | | |
 | --- | --- |
-| In scope | no: a whole-root line in `format-census.txt` (differs: 32-bit XFS) |
+| In scope | yes: the host translates the PC layout at staging (32-bit XFS, `xfs::to_ps4`) |
 | Files | 326 loose files; 326 archive entries, each with a loose twin |
 | Load and save code | load: out of line; save: out of line |
 | Load | 326 of 326 files |
 | Save | own 32, derived 326 of 326 |
-| Status | out of scope; would be whole |
+| Status | whole |
 
 ## Inner workings
 
@@ -46,10 +43,10 @@ A list of camera parameter sets for an enemy, an event or a stage, each set a `c
 | Direction | Class | Kind |
 | --- | --- | --- |
 | loads or holds | [rCameraList](rCameraList.md) | member `mprCameraList` at 0x98 |
-| held by | `rStageInfo` | member `mprCmrPrmLstFld` at 0xd8; inner resource (49 loads); 3 paths in 3 of 24 sampled `.sti` |
+| held by | [rStageInfo](../stage-and-map/rStageInfo.md) | member `mprCmrPrmLstFld` at 0xd8; inner resource (49 loads); 3 paths in 3 of 24 sampled `.sti` |
 | named by | [rEventParam](rEventParam.md) | 116 paths in `event_list.evp` |
-| named by | `rArchiveListArray` | 27 DTI ids in 10 of 24 sampled `.ala` |
-| named by | `rLanguageResIDConverter` | 73 DTI ids in `lng_jpn.lrc` |
+| named by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md) | 27 DTI ids in 10 of 24 sampled `.ala` |
+| named by | [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | 73 DTI ids in `lng_jpn.lrc` |
 | held by | [rArchive](../../formats/archive.md) | archive entries such as `camera.arc` and `job01.arc` |
 
 ## Layout differences

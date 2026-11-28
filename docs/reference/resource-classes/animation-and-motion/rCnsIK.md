@@ -1,10 +1,10 @@
 ---
-status: partial
+status: reconstructed
 ---
 
 # rCnsIK
 
-An inverse-kinematics constraint for one limb, an arm or a leg, shared by the player model and the enemies of two- and four-legged shape *(inferred from the base `rConstraint`, the file names `human_l_arm`, `em2leg_l_leg`, `em4leg_l_arm` and its use by `rIKCtrl`)*.
+An inverse-kinematics constraint for one limb, an arm or a leg, shared by the player model and the enemies of two- and four-legged shape *(inferred from the base `rConstraint`, the file names `human_l_arm`, `em2leg_l_leg`, `em4leg_l_arm` and its use by [rIKCtrl](../animation-and-motion/rIKCtrl.md))*.
 
 ## At a glance
 
@@ -19,17 +19,14 @@ An inverse-kinematics constraint for one limb, an arm or a leg, shared by the pl
 
 ## Status
 
-!!! warning "Partial"
-    Out of the in-scope count only because its PC files are 32-bit XFS. After the host's translation all 12 load and round-trip through its own save.
-
 | | |
 | --- | --- |
-| In scope | no: a whole-root line in `format-census.txt` (differs: 32-bit XFS) |
+| In scope | yes: the host translates the PC layout at staging (32-bit XFS, `xfs::to_ps4`) |
 | Files | 12 loose files; 12 archive entries |
 | Load and save code | load: out of line; save: out of line |
 | Load | 12 of 12 files |
 | Save | own 12 of 12 |
-| Status | out of scope; would be whole |
+| Status | whole |
 
 ## Inner workings
 
@@ -40,7 +37,7 @@ An inverse-kinematics constraint for one limb, an arm or a leg, shared by the pl
 | Direction | Class | Kind |
 | --- | --- | --- |
 | named by | [rIKCtrl](rIKCtrl.md) | four `cResPath<rCnsIK>` members (the first at 0x80); 70 DTI ids in 23 of 24 sampled `.ikctrl` |
-| named by | `rLanguageResIDConverter` | 12 DTI ids |
+| named by | [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | 12 DTI ids |
 | held by | [rArchive](../../formats/archive.md) | entries of `Human.arc` and `em_common.arc` |
 
 ## Layout differences

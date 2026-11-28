@@ -4,7 +4,7 @@ status: reconstructed
 
 # rAttackParam
 
-The attack parameters of a character's or enemy's hit collisions: physical and magic power, element, shrink, blow, down and wind reactions, status ailments, guard, effects and sounds per attack, held by `rObjCollision` (`mpAttackParam`) beside the collision files *(the purpose is inferred from the member names and the owner)*.
+The attack parameters of a character's or enemy's hit collisions: physical and magic power, element, shrink, blow, down and wind reactions, status ailments, guard, effects and sounds per attack, held by [rObjCollision](../collision-and-physics/rObjCollision.md) (`mpAttackParam`) beside the collision files *(the purpose is inferred from the member names and the owner)*.
 
 ## At a glance
 
@@ -51,10 +51,10 @@ The [rTbl2 layout](../../formats/rtbl2.md), with the class's own `loadCore` (0x6
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rObjCollision](../collision-and-physics/index.md) | member: `mpAttackParam` at 0x80 |
-| loaded or held by | [rArchive](../archive-and-container/index.md) | contains: 1,305 entries in ARCC tables |
-| loaded or held by | [rArchiveListArray](../archive-and-container/index.md) | DTI in files: 142 hits in 8 of 24 sampled `.ala` |
-| loaded or held by | [rLanguageResIDConverter](../archive-and-container/index.md) | DTI in files: 840 hits in `lng_jpn.lrc` |
+| loaded or held by | [rObjCollision](../collision-and-physics/rObjCollision.md) | member: `mpAttackParam` at 0x80 |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1,305 entries in ARCC tables |
+| loaded or held by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md) | DTI in files: 142 hits in 8 of 24 sampled `.ala` |
+| loaded or held by | [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | DTI in files: 840 hits in `lng_jpn.lrc` |
 
 ## Algorithms
 

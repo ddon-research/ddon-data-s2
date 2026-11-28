@@ -36,7 +36,7 @@ The motions a pawn plays on its own while talking or idle: each row a motion typ
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | `rArchive` ([Archive and container](../archive-and-container/index.md)) | inner: archive entry, loaded by the harness |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | inner: archive entry, loaded by the harness |
 
 The word table beside it is [rAIPawnAutoWordTbl](rAIPawnAutoWordTbl.md) (same header; its rows name a `mLinkAutoMotionType`).
 

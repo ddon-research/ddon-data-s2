@@ -1,5 +1,5 @@
 ---
-status: partial
+status: reconstructed
 ---
 
 # rkThinkData
@@ -19,17 +19,14 @@ An enemy's thinking tables: lists of think records, each a table type, flags, di
 
 ## Status
 
-!!! warning "Partial"
-    Out of the census's scope: the PC files declare 32-bit record sizes. The host translates them at staging (`pc32`), and then every file loads and round-trips through the class's own save, so the class would be whole.
-
 | | |
 | --- | --- |
-| In scope | no: a whole-root line in `format-census.txt` (differs: 32-bit declared sizes) |
+| In scope | yes: the host translates the PC layout at staging (32-bit declared sizes, `pc32`) |
 | Files | 381 loose; 381 archive entries, each with a loose twin |
 | Load and save code | load: out-of-line; save: out-of-line |
 | Load | 381 of 381 |
 | Save | own 381 of 381 |
-| Status | out of scope (differs: 32-bit declared sizes); would be whole |
+| Status | whole |
 
 ## Inner workings
 
@@ -41,9 +38,9 @@ An enemy's thinking tables: lists of think records, each a table type, flags, di
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | `rArchive` ([Archive and container](../archive-and-container/index.md)) | inner: archive entries, 381 loaded by the harness |
-| loaded or held by | `rArchiveListArray` ([Archive and container](../archive-and-container/index.md)) | DTI in files: 37 in 12 of 24 sampled `.ala` |
-| loaded or held by | `rLanguageResIDConverter` ([Archive and container](../archive-and-container/index.md)) | DTI in files: 29 in `lng_jpn.lrc` |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | inner: archive entries, 381 loaded by the harness |
+| loaded or held by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md) | DTI in files: 37 in 12 of 24 sampled `.ala` |
+| loaded or held by | [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | DTI in files: 29 in `lng_jpn.lrc` |
 
 ## Layout differences
 

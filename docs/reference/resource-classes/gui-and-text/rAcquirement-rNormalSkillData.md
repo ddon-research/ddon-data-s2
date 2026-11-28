@@ -36,8 +36,8 @@ A default [rTbl2](../../formats/rtbl2.md) table: version, record count, then the
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | `rArchive` ([Archive and container](../archive-and-container/index.md)) | inner: archive entries, 10 loaded by the harness |
-| loaded or held by | `rLanguageResIDConverter` ([Archive and container](../archive-and-container/index.md)) | DTI in files: 9 in `lng_jpn.lrc` |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | inner: archive entries, 10 loaded by the harness |
+| loaded or held by | [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | DTI in files: 9 in `lng_jpn.lrc` |
 
 Part of the [rAcquirement](rAcquirement.md) namespace.
 

@@ -43,7 +43,7 @@ A chain constraint of a model: groups of chained nodes, the kind that swing behi
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| named by | `rArchiveListArray`, `rLanguageResIDConverter` | 4 and 13 DTI ids |
+| named by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md), [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | 4 and 13 DTI ids |
 | held by | [rArchive](../../formats/archive.md) | entries of the enemies' `.arc` and `Human.arc` |
 
 ## Sample files

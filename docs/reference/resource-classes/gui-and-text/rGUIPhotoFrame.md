@@ -27,7 +27,7 @@ A photo frame for the GUI, by its name *(inferred: the name is all the evidence 
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | `rLanguageResIDConverter` ([Archive and container](../archive-and-container/index.md)) | DTI in files: 1 in `lng_jpn.lrc` (kept here although under 3: it is the only evidence) |
+| loaded or held by | [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | DTI in files: 1 in `lng_jpn.lrc` (kept here although under 3: it is the only evidence) |
 
 ## Algorithms
 

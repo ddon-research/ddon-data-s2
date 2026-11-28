@@ -37,7 +37,7 @@ A default [rTbl2](../../formats/rtbl2.md) table: version, record count (117), th
 | Direction | Class | Kind |
 | --- | --- | --- |
 | loads or holds | [rGUIMessage](rGUIMessage.md) | member `mGmdResPath` (`cResPath<rGUIMessage>`); DTI in files: 117 in the one file |
-| loaded or held by | `rArchive` ([Archive and container](../archive-and-container/index.md)) | inner: archive entry, loaded by the harness |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | inner: archive entry, loaded by the harness |
 
 ## Algorithms
 

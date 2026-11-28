@@ -36,7 +36,7 @@ The cycle (recurring) content the quest board lists: per cycle and sub-cycle its
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | `rArchive` ([Archive and container](../archive-and-container/index.md)) | inner: archive entry, loaded by the harness |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | inner: archive entry, loaded by the harness |
 
 ## Sample files
 

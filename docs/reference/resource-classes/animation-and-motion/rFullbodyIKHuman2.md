@@ -1,10 +1,10 @@
 ---
-status: partial
+status: reconstructed
 ---
 
 # rFullbodyIKHuman2
 
-A full-body inverse-kinematics setup for a humanoid skeleton, used by the player model and by two-legged enemies *(inferred from the class name, the file names `human` and `em2leg` and its use by `rIKCtrl`)*.
+A full-body inverse-kinematics setup for a humanoid skeleton, used by the player model and by two-legged enemies *(inferred from the class name, the file names `human` and `em2leg` and its use by [rIKCtrl](../animation-and-motion/rIKCtrl.md))*.
 
 ## At a glance
 
@@ -19,17 +19,14 @@ A full-body inverse-kinematics setup for a humanoid skeleton, used by the player
 
 ## Status
 
-!!! warning "Partial"
-    Out of the in-scope count only because its PC files are 32-bit XFS. After the host's translation both load and round-trip through its own save.
-
 | | |
 | --- | --- |
-| In scope | no: a whole-root line in `format-census.txt` (differs: 32-bit XFS) |
+| In scope | yes: the host translates the PC layout at staging (32-bit XFS, `xfs::to_ps4`) |
 | Files | 2 loose files; 2 archive entries |
 | Load and save code | load: out of line; save: out of line |
 | Load | 2 of 2 files |
 | Save | own 2 of 2 |
-| Status | out of scope; would be whole |
+| Status | whole |
 
 ## Inner workings
 

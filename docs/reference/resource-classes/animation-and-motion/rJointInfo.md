@@ -36,8 +36,8 @@ An [rTbl2](../../formats/rtbl2.md) table of `cJointInfo` records, read by `rTbl2
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| named by | `rOmParam` | 4 DTI ids in 2 of 2 `.omp` |
-| named by | `rArchiveListArray`, `rLanguageResIDConverter` | 34 and 139 DTI ids |
+| named by | [rOmParam](../game-data-tables/rOmParam.md) | 4 DTI ids in 2 of 2 `.omp` |
+| named by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md), [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | 34 and 139 DTI ids |
 | held by | [rArchive](../../formats/archive.md) | entries of the enemies' `.arc` and `Human.arc` |
 
 ## Sample files

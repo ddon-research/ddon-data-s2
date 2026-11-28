@@ -42,9 +42,9 @@ So on disk each record is a whole child-region table followed by 12 bytes. No `s
 | Direction | Class | Kind |
 | --- | --- | --- |
 | loads or holds | [rChildRegionStatusParam](rChildRegionStatusParam.md) | member `mpChildRegion` (0x18), loaded in place |
-| loaded or held by | [rArchive](../archive-and-container/index.md) | contains: 317 entries in ARCC tables |
-| loaded or held by | [rArchiveListArray](../archive-and-container/index.md) | DTI in files: 33 hits in 12 of 24 sampled `.ala` |
-| loaded or held by | [rLanguageResIDConverter](../archive-and-container/index.md) | DTI in files: 184 hits in `lng_jpn.lrc` |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 317 entries in ARCC tables |
+| loaded or held by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md) | DTI in files: 33 hits in 12 of 24 sampled `.ala` |
+| loaded or held by | [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | DTI in files: 184 hits in `lng_jpn.lrc` |
 
 ## Algorithms
 

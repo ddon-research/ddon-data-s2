@@ -39,7 +39,7 @@ An [rTbl2](../../formats/rtbl2.md) table. After the version, `loadCore` (0x6d07a
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | `rArchive` ([Archive and container](../archive-and-container/index.md)) | inner: archive entry (the harness stops at the sanitizer report) |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | inner: archive entry (the harness stops at the sanitizer report) |
 
 ## Layout differences
 

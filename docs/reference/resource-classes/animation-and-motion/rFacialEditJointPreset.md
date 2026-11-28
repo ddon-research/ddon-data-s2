@@ -36,8 +36,8 @@ An [rTbl2](../../formats/rtbl2.md) table of `cFacialEditJointPreset` records, re
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| named by | `rCharacterEditPresetPalette` | 84 DTI ids in 3 of 3 `.edt_pset_pal` |
-| named by | `rArchiveListArray`, `rLanguageResIDConverter` | 9 and 61 DTI ids |
+| named by | [rCharacterEditPresetPalette](../game-data-tables/rCharacterEditPresetPalette.md) | 84 DTI ids in 3 of 3 `.edt_pset_pal` |
+| named by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md), [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | 9 and 61 DTI ids |
 | held by | [rArchive](../../formats/archive.md) | entries such as `character_edit.arc` and `character_edit_common.arc` |
 
 ## Sample files

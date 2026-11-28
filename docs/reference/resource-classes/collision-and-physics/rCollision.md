@@ -1,5 +1,5 @@
 ---
-status: partial
+status: reconstructed
 ---
 
 # rCollision
@@ -19,17 +19,14 @@ Static collision geometry: triangles and vertices in parts, each part with its b
 
 ## Status
 
-!!! warning "Partial"
-    Out of the census's scope only because its PC files use 32-bit collision parts. After the host translates them (`pc32`), every file loads and round-trips.
-
 | | |
 | --- | --- |
-| In scope | no: the PC layout differs (32-bit collision parts) |
+| In scope | yes: the host translates the PC layout at staging (32-bit collision parts, `pc32`) |
 | Files | 3,350 loose files; 3,350 archive entries |
 | Load and save code | load: out of line; save: absent |
 | Load | 3,350 of 3,350 files, after translation |
 | Save | 3,350 of 3,350 round-trip through a derived save |
-| Status | out of scope; would be whole |
+| Status | whole |
 
 ## Inner workings
 
@@ -51,7 +48,7 @@ The game cannot write these files; the derived save is written by hand.
 | named by | [rStageCustomPartsEx](../stage-and-map/rStageCustomPartsEx.md) | 1,230 paths in 24 of 24 files |
 | named by | [rStageJoint](../stage-and-map/rStageJoint.md) | 814 paths in 8 of 8 files |
 | named by | [rStageCustomParts](../stage-and-map/rStageCustomParts.md) | 40 paths in 5 of 5 files |
-| named by | `rOmParam` | 900 DTI ids in 2 of 2 files |
+| named by | [rOmParam](../game-data-tables/rOmParam.md) | 900 DTI ids in 2 of 2 files |
 | held by | [rArchive](../archive-and-container/rArchive.md) | `game_common.arc`, the `om/*.arc` and `stage/*.arc` archives |
 
 ## Layout differences

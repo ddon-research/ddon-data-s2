@@ -43,7 +43,7 @@ An [rTbl2](../../formats/rtbl2.md) table with a header of its own. After the ver
 | --- | --- | --- |
 | names | [rCnsIK](rCnsIK.md) | four `cResPath<rCnsIK>` members (the first at 0x80); 70 DTI ids in 23 of 24 sampled files |
 | names | [rFullbodyIKHuman2](rFullbodyIKHuman2.md) | member `mFullbodyIKResPath` at 0xa0 |
-| named by | `rArchiveListArray`, `rLanguageResIDConverter` | 28 and 20 DTI ids |
+| named by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md), [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | 28 and 20 DTI ids |
 | held by | [rArchive](../../formats/archive.md) | entries of the enemies' `.arc` and `Human.arc` |
 
 ## Sample files

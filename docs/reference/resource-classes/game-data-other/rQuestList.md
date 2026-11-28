@@ -1,5 +1,5 @@
 ---
-status: partial
+status: reconstructed
 ---
 
 # rQuestList
@@ -19,17 +19,14 @@ A quest's placements on one stage: per stage, groups of quest sets, each set a u
 
 ## Status
 
-!!! warning "Partial"
-    Out of the census's scope: the PC files are 32-bit XFS. The host translates them at staging (`xfs::to_ps4`), and then every file loads and round-trips (476 through the class's own save, all 479 through the derived one), so the class would be whole.
-
 | | |
 | --- | --- |
-| In scope | no: a whole-root line in `format-census.txt` (differs: 32-bit XFS) |
+| In scope | yes: the host translates the PC layout at staging (32-bit XFS, `xfs::to_ps4`) |
 | Files | 479 loose; 479 archive entries, each with a loose twin |
 | Load and save code | load: out-of-line; save: out-of-line |
 | Load | 479 of 479 |
 | Save | own 476 of 479; derived 479 of 479 |
-| Status | out of scope (differs: 32-bit XFS); would be whole |
+| Status | whole |
 
 ## Inner workings
 
@@ -40,9 +37,9 @@ A quest's placements on one stage: per stage, groups of quest sets, each set a u
 | Direction | Class | Kind |
 | --- | --- | --- |
 | loads or holds | [rAIFSM](../ai-and-fsm/rAIFSM.md) | path: 12 references in 7 of 24 sampled files (for example `quest\00000001\npc\n0005`) |
-| loaded or held by | `rArchive` ([Archive and container](../archive-and-container/index.md)) | inner: archive entries, 479 loaded by the harness |
-| loaded or held by | `rArchiveListArray` ([Archive and container](../archive-and-container/index.md)) | DTI in files: 54 in 11 of 24 sampled `.ala` |
-| loaded or held by | `rLanguageResIDConverter` ([Archive and container](../archive-and-container/index.md)) | DTI in files: 173 in `lng_jpn.lrc` |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | inner: archive entries, 479 loaded by the harness |
+| loaded or held by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md) | DTI in files: 54 in 11 of 24 sampled `.ala` |
+| loaded or held by | [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | DTI in files: 173 in `lng_jpn.lrc` |
 
 ## Algorithms
 

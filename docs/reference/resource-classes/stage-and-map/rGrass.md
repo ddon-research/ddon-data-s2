@@ -52,7 +52,7 @@ Blue: framework classes; green: game classes; amber: the file. An arrow points f
 | --- | --- | --- |
 | loads | [rTexture](../texture-and-material/rTexture.md) | `cSetting::load` creates it (0x11c87d0); member `cSetting::mpAlbedoMap`; 63 paths and 8 DTI ids in 24 of 24 sampled files |
 | held by | [rStageInfo](rStageInfo.md) | inner resource (69 loaded on the harness) |
-| held by | `rScheduler` | inner resource (429 loaded on the harness) |
+| held by | [rScheduler](../event-and-camera/rScheduler.md) | inner resource (429 loaded on the harness) |
 | held by | [rArchive](../archive-and-container/rArchive.md) | entries of the `stage/*.arc` archives |
 
 ## Sample files

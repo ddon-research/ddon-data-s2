@@ -43,7 +43,7 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cOcdIrAdjPL>::load` (0x1aa10e
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/index.md) | contains: 1 entry in ARCC tables |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1 entry in ARCC tables |
 
 ## Algorithms
 

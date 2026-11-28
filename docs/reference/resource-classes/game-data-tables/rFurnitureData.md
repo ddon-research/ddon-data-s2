@@ -46,7 +46,7 @@ The default `rTbl2<cFurnitureData>::loadCore` (0x1a91550) is also in the ELF. No
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/index.md) | contains: 1 entry in an ARCC table |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1 entry in an ARCC table |
 
 The room's other tables: [rFurnitureGroup](rFurnitureGroup.md), [rFurnitureItem](rFurnitureItem.md), [rFurnitureLayout](rFurnitureLayout.md) and [rAnimalData](rAnimalData.md) (no edge in the graph links them).
 

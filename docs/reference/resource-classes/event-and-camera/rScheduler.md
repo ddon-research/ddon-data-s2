@@ -1,5 +1,5 @@
 ---
-status: partial
+status: reconstructed
 ---
 
 # rScheduler
@@ -19,17 +19,14 @@ A timeline: tracks of key frames that drive objects, properties and resources ov
 
 ## Status
 
-!!! warning "Partial"
-    Out of the in-scope count only because its PC layout differs (32-bit scheduler offsets). The host translates every file, and all 2,476 then load and round-trip.
-
 | | |
 | --- | --- |
-| In scope | no: a whole-root line in `format-census.txt` (differs: 32-bit scheduler offsets) |
+| In scope | yes: the host translates the PC layout at staging (32-bit scheduler offsets, `pc32`) |
 | Files | 2,476 loose files; 2,476 archive entries, each with a loose twin |
 | Load and save code | load: out of line; save: absent (only `cResource::save`) |
 | Load | 2,476 of 2,476 files |
 | Save | derived 2,476 of 2,476 (a written derived save) |
-| Status | out of scope; would be whole |
+| Status | whole |
 
 ## Inner workings
 
@@ -52,18 +49,18 @@ The resources a scheduler creates are whatever its resource tracks name; these a
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loads | `rModel`, `rMaterial`, `rTexture`, `rRenderTargetTexture` | inner resources (`rModel` 3,007 loads, `rTexture` 1,212); paths and DTI ids in its files |
+| loads | [rModel](../model-and-mesh/rModel.md), [rMaterial](../texture-and-material/rMaterial.md), [rTexture](../texture-and-material/rTexture.md), [rRenderTargetTexture](../texture-and-material/rRenderTargetTexture.md) | inner resources ([rModel](../model-and-mesh/rModel.md) 3,007 loads, [rTexture](../texture-and-material/rTexture.md) 1,212); paths and DTI ids in its files |
 | loads | [rMotionList](../animation-and-motion/rMotionList.md) | inner resource (429 loads); 26 paths and 10 DTI ids |
-| loads | [rEffectList](../effect/rEffectList.md), [rEffectAnim](../effect/rEffectAnim.md), [rEffect2D](../effect/rEffect2D.md) | inner resources (715, 318 and 3 loads); 10 DTI ids of `rEffectList` |
+| loads | [rEffectList](../effect/rEffectList.md), [rEffectAnim](../effect/rEffectAnim.md), [rEffect2D](../effect/rEffect2D.md) | inner resources (715, 318 and 3 loads); 10 DTI ids of [rEffectList](../effect/rEffectList.md) |
 | loads | [rSoundStreamRequest](../sound/rSoundStreamRequest.md) | inner resource (147 loads); 6 paths |
 | loads | [rSoundStreamSourcePackage](../sound/rSoundStreamSourcePackage.md) | inner resource (146 placeholders: no file in the corpus) |
 | loads | [rCameraList](rCameraList.md), [rVibration](../effect/rVibration.md), [rGrassWind](../effect/rGrassWind.md) | inner resources (37, 33 and 7 loads); paths |
-| loads | `rGrass`, `rCharacterEdit`, `rNpcEditData`, `rDDOModelMontageEm`, `rSwingModel`, `rGUI`, `rGUIMessage` | inner resources |
-| held by | `rStageInfo` | member `mprModel` at 0x78; inner resource (992 loads); 77 paths in 24 of 24 sampled `.sti` |
-| held by | `rWeatherStageInfo` | member `mpModelScheduler` at 0x80; created in its load (0x715d10); 64 loads |
-| named by | `rStageCustomPartsEx`, `rStageJoint`, `rStageCustomParts`, `rEditStageParam` | 1,274, 56, 45 and 19 paths |
+| loads | [rGrass](../stage-and-map/rGrass.md), [rCharacterEdit](../game-data-other/rCharacterEdit.md), [rNpcEditData](../game-data-other/rNpcEditData.md), [rDDOModelMontageEm](../model-and-mesh/rDDOModelMontageEm.md), [rSwingModel](../model-and-mesh/rSwingModel.md), [rGUI](../gui-and-text/rGUI.md), [rGUIMessage](../gui-and-text/rGUIMessage.md) | inner resources |
+| held by | [rStageInfo](../stage-and-map/rStageInfo.md) | member `mprModel` at 0x78; inner resource (992 loads); 77 paths in 24 of 24 sampled `.sti` |
+| held by | [rWeatherStageInfo](../stage-and-map/rWeatherStageInfo.md) | member `mpModelScheduler` at 0x80; created in its load (0x715d10); 64 loads |
+| named by | [rStageCustomPartsEx](../stage-and-map/rStageCustomPartsEx.md), [rStageJoint](../stage-and-map/rStageJoint.md), [rStageCustomParts](../stage-and-map/rStageCustomParts.md), [rEditStageParam](../stage-and-map/rEditStageParam.md) | 1,274, 56, 45 and 19 paths |
 | named by | [rEventParam](rEventParam.md) | 47 paths |
-| named by | `rArchiveListArray`, `rLanguageResIDConverter` | 130 and 617 DTI ids |
+| named by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md), [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | 130 and 617 DTI ids |
 | held by | [rArchive](../../formats/archive.md) | entries such as `base.arc` and `fade.arc` |
 
 ## Layout differences

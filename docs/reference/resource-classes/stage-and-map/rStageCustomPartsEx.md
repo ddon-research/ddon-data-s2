@@ -43,12 +43,12 @@ The extended form of [rStageCustomParts](rStageCustomParts.md), used by most cus
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| names | `rScheduler` | 1,274 paths in 24 of 24 sampled files |
+| names | [rScheduler](../event-and-camera/rScheduler.md) | 1,274 paths in 24 of 24 sampled files |
 | names | [rCollision](../collision-and-physics/rCollision.md) | 1,230 paths in 24 of 24 files |
 | names | [rNavigationMesh](rNavigationMesh.md) | 616 paths in 24 of 24 files |
-| names | `rEffectProvider` | 615 paths in 24 of 24 files |
+| names | [rEffectProvider](../effect/rEffectProvider.md) | 615 paths in 24 of 24 files |
 | names | [rZone](rZone.md) | 562 DTI ids in 24 of 24 files |
-| names | `rSoundAreaInfo` | 194 DTI ids in 24 of 24 files |
+| names | [rSoundAreaInfo](../sound/rSoundAreaInfo.md) | 194 DTI ids in 24 of 24 files |
 | loaded by | [rStageCustom](rStageCustom.md) | 23 paths in 23 of 24 of its sampled files; inner resource (154 on the harness) |
 | held by | [rArchive](../archive-and-container/rArchive.md) | entries of the `stage/*.arc` archives |
 

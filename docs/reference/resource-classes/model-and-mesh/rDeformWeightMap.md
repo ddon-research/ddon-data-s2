@@ -42,8 +42,8 @@ The soft-body simulation of a model's cloth or hair: wind, collision and gravity
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| named by | `rWeaponResTable` | 74 DTI ids in 2 of 2 files |
-| named by | `rOmParam` | 40 DTI ids in 2 of 2 files |
+| named by | [rWeaponResTable](../game-data-tables/rWeaponResTable.md) | 74 DTI ids in 2 of 2 files |
+| named by | [rOmParam](../game-data-tables/rOmParam.md) | 40 DTI ids in 2 of 2 files |
 | held by | [rArchive](../archive-and-container/rArchive.md) | `character_edit.arc`, `character_edit_facial.arc`, the `EM`, `armor` and `event` archives |
 
 ## Sample files

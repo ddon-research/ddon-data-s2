@@ -46,7 +46,7 @@ The class keeps its per-record writer: `rJobMasterCtrl::saveData` (0x68e6a0, vta
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/index.md) | contains: 1 entry in an ARCC table |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 1 entry in an ARCC table |
 
 ## Algorithms
 

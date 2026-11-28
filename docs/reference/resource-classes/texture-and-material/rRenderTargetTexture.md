@@ -42,9 +42,9 @@ It ends in `createRenderTarget` with the type, the size, the level count, the fo
 | Direction | Class | Kind |
 | --- | --- | --- |
 | loaded by | [rMaterial](rMaterial.md) | 2 paths and 2 DTI ids in 2 of 24 sampled files; 2,449 on the harness |
-| loaded by | `rEffect2D` | member `rEffect2D::mpRTTexture[3]` @0x98, created in `setupResourceInfo` |
-| loaded by | `rEffectList` | created in `ResourceInfo::createTexture` |
-| loaded by | `rGUI` | created in `rGUI::setData` |
+| loaded by | [rEffect2D](../effect/rEffect2D.md) | member `rEffect2D::mpRTTexture[3]` @0x98, created in `setupResourceInfo` |
+| loaded by | [rEffectList](../effect/rEffectList.md) | created in `ResourceInfo::createTexture` |
+| loaded by | [rGUI](../gui-and-text/rGUI.md) | created in `rGUI::setData` |
 | held by | [rArchive](../archive-and-container/rArchive.md) | `MyRoom.arc`, `character_edit.arc`, the `EM`, `armor`, `om` and stage archives |
 
 ## Sample files

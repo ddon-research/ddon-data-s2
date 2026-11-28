@@ -1,5 +1,5 @@
 ---
-status: partial
+status: reconstructed
 ---
 
 # rEmoteGroup
@@ -19,17 +19,14 @@ The groups of emotes for the NPCs of the player's room: each group a list of emo
 
 ## Status
 
-!!! warning "Partial"
-    Out of the in-scope count only because its PC file declares a 32-bit size. After the host's translation it loads and round-trips through its own save.
-
 | | |
 | --- | --- |
-| In scope | no: a whole-root line in `format-census.txt` (differs: 32-bit declared sizes) |
+| In scope | yes: the host translates the PC layout at staging (32-bit declared sizes, `pc32`) |
 | Files | 1 loose file; 1 archive entry |
 | Load and save code | load: out of line; save: out of line |
 | Load | 1 of 1 files |
 | Save | own 1 of 1 |
-| Status | out of scope; would be whole |
+| Status | whole |
 
 ## Inner workings
 

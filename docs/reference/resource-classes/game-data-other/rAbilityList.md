@@ -1,5 +1,5 @@
 ---
-status: partial
+status: reconstructed
 ---
 
 # rAbilityList
@@ -19,17 +19,14 @@ What each ability does: per ability a list of parameters, each a parameter type,
 
 ## Status
 
-!!! warning "Partial"
-    Out of the census's scope: the PC file declares 32-bit buffer sizes. The host translates it at staging (`pc32`), and then it loads and round-trips through the class's own save, so the class would be whole.
-
 | | |
 | --- | --- |
-| In scope | no: a whole-root line in `format-census.txt` (differs: 32-bit declared sizes) |
+| In scope | yes: the host translates the PC layout at staging (32-bit declared sizes, `pc32`) |
 | Files | 1 loose; 1 archive entry, with a loose twin |
 | Load and save code | load: out-of-line; save: out-of-line |
 | Load | 1 of 1 |
 | Save | own 1 of 1 |
-| Status | out of scope (differs: 32-bit declared sizes); would be whole |
+| Status | whole |
 
 ## Inner workings
 
@@ -41,7 +38,7 @@ What each ability does: per ability a list of parameters, each a parameter type,
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | `rArchive` ([Archive and container](../archive-and-container/index.md)) | inner: archive entry, loaded by the harness |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | inner: archive entry, loaded by the harness |
 
 ## Layout differences
 

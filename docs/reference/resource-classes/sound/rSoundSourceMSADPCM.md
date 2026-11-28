@@ -39,7 +39,7 @@ The file is a RIFF WAVE file. Its `fmt ` chunk is 50 bytes (0x32): `wFormatTag` 
 | --- | --- | --- |
 | named by | [rSoundBank](rSoundBank.md) | 444 paths and 130 DTI ids in 24 of 24 sampled files; inner resource |
 | named by | [rSoundRequest](rSoundRequest.md), [rSoundAreaInfo](rSoundAreaInfo.md), [rSoundSequenceSe](rSoundSequenceSe.md) | inner resources (placeholders) |
-| named by | `rStageInfo`, `rZone`, `rGUI` | inner resources (placeholders) |
+| named by | [rStageInfo](../stage-and-map/rStageInfo.md), [rZone](../stage-and-map/rZone.md), [rGUI](../gui-and-text/rGUI.md) | inner resources (placeholders) |
 | held by | [rArchive](../../formats/archive.md) | 90,483 entries |
 
 ## Algorithms

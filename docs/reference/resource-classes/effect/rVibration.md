@@ -44,7 +44,7 @@ Controller vibration patterns that effects and cut scenes play: a frame rate, a 
 | --- | --- | --- |
 | held by | [rEffectList](rEffectList.md) | member `ResourceInfo::mpExtVibration` at 0x50; created in `createGeneratorResources` (0x11f2e90) |
 | loaded by | [rScheduler](../event-and-camera/rScheduler.md) | inner resource (33 loads); a path in its files |
-| named by | `rArchiveListArray`, `rLanguageResIDConverter` | 17 and 4 DTI ids |
+| named by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md), [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | 17 and 4 DTI ids |
 | held by | [rArchive](../../formats/archive.md) | entries such as `em_common.arc` and `game_common.arc` |
 
 ## Sample files

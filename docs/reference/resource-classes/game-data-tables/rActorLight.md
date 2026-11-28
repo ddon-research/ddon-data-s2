@@ -48,7 +48,7 @@ A record, `cActorLight`, as DWARF lays it out in memory: `mStageNo` (`s32`, 0x8)
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rArchive](../archive-and-container/index.md) | contains: 2 entries in ARCC tables |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 2 entries in ARCC tables |
 
 ## Sample files
 

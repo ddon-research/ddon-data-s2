@@ -44,9 +44,9 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loads or holds | [rFacialEditJointPreset](../animation-and-motion/index.md) | DTI in files: 84 hits in 3 of 3 files (`mPath`) |
-| loaded or held by | [rArchive](../archive-and-container/index.md) | contains: 3 entries in ARCC tables |
-| loaded or held by | [rLanguageResIDConverter](../archive-and-container/index.md) | DTI in files: 3 hits in `lng_jpn.lrc` |
+| loads or holds | [rFacialEditJointPreset](../animation-and-motion/rFacialEditJointPreset.md) | DTI in files: 84 hits in 3 of 3 files (`mPath`) |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | contains: 3 entries in ARCC tables |
+| loaded or held by | [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | DTI in files: 3 hits in `lng_jpn.lrc` |
 
 ## Algorithms
 

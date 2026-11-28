@@ -1,5 +1,5 @@
 ---
-status: partial
+status: reconstructed
 ---
 
 # rTblMenuOption
@@ -19,17 +19,14 @@ The layout of an options menu: categories, tabs, captions and the settings under
 
 ## Status
 
-!!! warning "Partial"
-    Out of the census's scope: the PC files are 32-bit XFS. The host translates them at staging (`xfs::to_ps4`), and then every file loads and round-trips through the class's own save, so the class would be whole.
-
 | | |
 | --- | --- |
-| In scope | no: a whole-root line in `format-census.txt` (differs: 32-bit XFS) |
+| In scope | yes: the host translates the PC layout at staging (32-bit XFS, `xfs::to_ps4`) |
 | Files | 3 loose; 3 archive entries, each with a loose twin |
 | Load and save code | load: out-of-line; save: out-of-line |
 | Load | 3 of 3 |
 | Save | own 3 of 3 |
-| Status | out of scope (differs: 32-bit XFS); would be whole |
+| Status | whole |
 
 ## Inner workings
 
@@ -39,7 +36,7 @@ The layout of an options menu: categories, tabs, captions and the settings under
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | `rArchive` ([Archive and container](../archive-and-container/index.md)) | inner: archive entries, 3 loaded by the harness |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | inner: archive entries, 3 loaded by the harness |
 
 ## Algorithms
 

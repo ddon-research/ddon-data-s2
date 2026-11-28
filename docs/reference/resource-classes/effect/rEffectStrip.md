@@ -43,7 +43,7 @@ A strip (ribbon) effect's geometry: parts, joints, vertices and indices in one p
 | Direction | Class | Kind |
 | --- | --- | --- |
 | held by | [rEffectList](rEffectList.md) | member `ResourceInfo::mpRangeStrip` at 0x30; created in `createGeneratorResources` (0x11f2e90); 97 inner loads |
-| loaded by | [rEffectProvider](rEffectProvider.md), `rStageInfo` | inner resources (72 and 19 loads) |
+| loaded by | [rEffectProvider](rEffectProvider.md), [rStageInfo](../stage-and-map/rStageInfo.md) | inner resources (72 and 19 loads) |
 | held by | [rArchive](../../formats/archive.md) | entries such as `job06_cs11.arc` and `SHL/SHL_job06_GR13.arc` |
 
 ## Sample files

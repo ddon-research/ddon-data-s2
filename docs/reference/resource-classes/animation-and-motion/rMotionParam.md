@@ -36,7 +36,7 @@ An [rTbl2](../../formats/rtbl2.md) table of `cMotionParam` records, read by `rTb
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| named by | `rArchiveListArray`, `rLanguageResIDConverter` | 120 and 233 DTI ids |
+| named by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md), [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | 120 and 233 DTI ids |
 | held by | [rArchive](../../formats/archive.md) | entries of the enemies' `.arc`, `Human.arc` and `character_edit_select.arc` |
 
 ## Sample files

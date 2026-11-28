@@ -19,7 +19,7 @@ The base class of the sound sources: a wave held in a buffer or read from its fi
 ## Status
 
 !!! warning "Partial"
-    Not one of the 291 resource roots, so the census has no row for it, and its load is not reconstructed: `rSoundSource::load` (0x1373130) is still a stub in the golden bundle. The PC client's sources are `rSoundSourceMSADPCM` files, which the PS4 build has no class for.
+    Not one of the 291 resource roots, so the census has no row for it, and its load is not reconstructed: `rSoundSource::load` (0x1373130) is still a stub in the golden bundle. The PC client's sources are [rSoundSourceMSADPCM](../sound/rSoundSourceMSADPCM.md) files, which the PS4 build has no class for.
 
 | | |
 | --- | --- |

@@ -30,7 +30,7 @@ A bitmap font for the GUI: its metrics, the glyph table (character code, texture
 
 ## Inner workings
 
-`rGUIFont::load` (0x1215e10, a recorded body) reads, after the magic and `mVersion`: `mAttr`, `mSuffix`, `mFontType`, `mFontSize`, `mTextureNum`, `mCharNum`, `mDescentNum` (`u32` each), `mMaxAscent` and `mMaxDescent` (`f32`); then `mDescentNum` floats into `mpDescent`; a length and the texture path `mpTexturePath`; and `mCharNum` 16-byte `CHAR` records into `mpChar` (code; texture index and u, v; offset and cell size; width, descent index and flags, as bit fields). When the font is dynamic (`mAttr` bit 0) it also reads the dynamic texture count, size, format and misc word and `mCharNum` 12-byte `SRC_CHAR` records, and creates the dynamic textures. It then loads the texture pages as `rTexture` resources from the path.
+`rGUIFont::load` (0x1215e10, a recorded body) reads, after the magic and `mVersion`: `mAttr`, `mSuffix`, `mFontType`, `mFontSize`, `mTextureNum`, `mCharNum`, `mDescentNum` (`u32` each), `mMaxAscent` and `mMaxDescent` (`f32`); then `mDescentNum` floats into `mpDescent`; a length and the texture path `mpTexturePath`; and `mCharNum` 16-byte `CHAR` records into `mpChar` (code; texture index and u, v; offset and cell size; width, descent index and flags, as bit fields). When the font is dynamic (`mAttr` bit 0) it also reads the dynamic texture count, size, format and misc word and `mCharNum` 12-byte `SRC_CHAR` records, and creates the dynamic textures. It then loads the texture pages as [rTexture](../texture-and-material/rTexture.md) resources from the path.
 
 `rGUIFont::save` (0x1216620) writes the same fields in the same order, the dynamic part only when `mAttr` bit 0 is set.
 
@@ -38,11 +38,11 @@ A bitmap font for the GUI: its metrics, the glyph table (character code, texture
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loads or holds | `rTexture` ([Texture and material](../texture-and-material/index.md)) | member `mpLayoutTexture` @0xb0 and `mpTexture`; load-call in `load` (`rGUIFont.cpp:160`); 271 loaded by the harness |
+| loads or holds | [rTexture](../texture-and-material/rTexture.md) | member `mpLayoutTexture` @0xb0 and `mpTexture`; load-call in `load` (`rGUIFont.cpp:160`); 271 loaded by the harness |
 | loads or holds | [rGUIFont](rGUIFont.md) | path: the font's own path in 24 of 24 sampled files |
 | loaded or held by | [rGUI](rGUI.md) | member `FONT::pFont`; load-call in `rGUI::setData`; paths in 17 of 24 sampled `.gui` |
-| loaded or held by | `rArchive` ([Archive and container](../archive-and-container/index.md)) | inner: archive entries, 88 loaded by the harness |
-| loaded or held by | `rLanguageResIDConverter` ([Archive and container](../archive-and-container/index.md)) | DTI in files: 4 in `lng_jpn.lrc` |
+| loaded or held by | [rArchive](../archive-and-container/rArchive.md) | inner: archive entries, 88 loaded by the harness |
+| loaded or held by | [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | DTI in files: 4 in `lng_jpn.lrc` |
 
 ## Sample files
 

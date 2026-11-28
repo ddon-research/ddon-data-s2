@@ -36,7 +36,7 @@ An [rTbl2](../../formats/rtbl2.md) table of `cPartsCtrlTable` records, read by `
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| named by | `rArchiveListArray`, `rLanguageResIDConverter` | 10 and 97 DTI ids |
+| named by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md), [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | 10 and 97 DTI ids |
 | held by | [rArchive](../../formats/archive.md) | 85 entries of the enemies' `.arc` |
 
 ## Sample files

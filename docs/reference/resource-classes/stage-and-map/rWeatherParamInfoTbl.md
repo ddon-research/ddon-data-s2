@@ -44,7 +44,7 @@ The game cannot write the table; the derived save inverts the load.
 | Direction | Class | Kind |
 | --- | --- | --- |
 | loads | [rWeatherFogInfo](rWeatherFogInfo.md) | created in `loadData` (`shared/rWeatherInfo.cpp:1049`); 69 paths in 24 of 24 sampled files; 182 on the harness |
-| loads | `rSoundRequest` | created in `loadData` (`shared/rWeatherInfo.cpp:1055`) |
+| loads | [rSoundRequest](../sound/rSoundRequest.md) | created in `loadData` (`shared/rWeatherInfo.cpp:1055`) |
 | loads | [rModel](../model-and-mesh/rModel.md) | 72 paths in 24 of 24 files; 122 on the harness |
 | loads | [rMaterial](../texture-and-material/rMaterial.md) | 72 paths in 24 of 24 files |
 | loaded by | [rStageInfo](rStageInfo.md) | member `rStageInfo::mpWeatherParamInfoTbl` @0x188; 4 paths in 4 of 24 sampled files |

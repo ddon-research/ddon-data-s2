@@ -54,6 +54,10 @@ An archive is a resource whose `load` creates other resources. `rArchive::load` 
 
 The entries are full resources, registered in the table under their own ids; the archive keeps pointers to them (`mpResource`, `getResource(i)`), and another archive can name them again by id. The census finds 319,556 entries in the PC client's 16,923 ARCC archives and 15,686 ids in its 1,995 ARCS files.
 
+The question the diagram answers: where do an archive's entries end up, and how does an ARCS file reach them? An arrow goes from a record to the table's resource it becomes or finds; the dashed route is the one whose last step runs through a stub.
+
+![sResource's table of resources found by id, holding the ARCC archive itself, the resources made from its entries 0 and 1, and every other loaded resource; the ARCC archive's entry records, each creating its resource in the table by type id and path, and its mpResource pointers; an ARCS file's u64 ids finding the same resources with create(u64 id); below, the two routes of rArchive::load: the decode threads (setupDecode, entryDecode, executeDecode, dashed) and in line (a DecompressStream per entry, then sResource::create).](../../diagrams/resources-inner-archives.svg)
+
 ## Saving
 
 Saving is a resource's own virtual, `save(MtStream&)`. The census counts 107 resource classes with an out-of-line save of their own; 184 have only `cResource::save`, which returns false. `sResource::getFullPathSave` names the file to write.

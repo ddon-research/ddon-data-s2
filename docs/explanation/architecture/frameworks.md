@@ -37,6 +37,12 @@ The DWARF compile units fall into three trees by their `DW_AT_comp_dir` and name
 
 The counts of `uGUI*` and `cMenu*` classes are of classes with a base in the reconstructed headers under `recompilation/src/DD_ONLINE/prog/` (`research/docs-client-arch-1/class_prefixes.py`).
 
+The same table as a map. The question the two pictures answer: where does each tree hold its part of a concern? A column is a concern, a band is a source tree with the game on top and MT at the bottom, and a game class sits above the framework class it extends or uses. The first picture holds the core concerns, the second the media and devices.
+
+![The subsystem map, core concerns: seven columns (object model, memory, threads and jobs, application and frame, world objects, scenes, resources) across three bands (the game, XFramework, MT), each place naming the tree's classes for that concern; MT alone holds the object model, and MT has no class for the application, world objects or scenes.](../../diagrams/architecture-subsystems-core.svg)
+
+![The subsystem map, media and devices: six columns (rendering, sound, GUI, network, physics and collision, input) across the same three bands; MT holds classes only for the network and for physics and collision.](../../diagrams/architecture-subsystems-media.svg)
+
 ## How the game extends the framework
 
 The game seldom replaces a framework system. It subclasses it and adds the game's part, under the same name with `Ext`. The question the diagram answers: how do the game's systems relate to the framework's? An arrow points from a subclass to its base; every edge is a DWARF inheritance.

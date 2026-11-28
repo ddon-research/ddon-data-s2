@@ -5,6 +5,12 @@ The layout `rArchive::load` reads (`XFramework/rArchive.h`, `rArchive.cpp`). All
 !!! warning "Partial"
     The struct layouts are DWARF facts. The reading order is from `rArchive::load` in the reconstruction bundle of 2026-11-28, a harness-verified body (it loads 18,918 of 18,918 PC archives) without a proof against the ELF's code. The cipher and the compression are named from the functions that run them (`MtCipher::decryptBF`, `rArchive::CipherStream::read`, `rArchive::DecompressStream::read`) and checked on the PC client's files with standard implementations; the key comes from the host through `mpGetCipherKey`.
 
+## The layout at a glance
+
+The picture shows where each part of an archive sits: an ARCC file as a whole (not to scale), one entry record drawn to offset, the word that packs two sizes into bit fields, and the ARCS form. The tables below give each field.
+
+![An ARCC file: the 8-byte header, then resource_num entry records of 0x50 bytes, then the entries' data, with a bracket over the records and the data marking what the cipher covers; one record drawn to offset: path 0x00 to 0x40, type at 0x40, datasize at 0x44, the packed word at 0x48 and offset at 0x4C, whose arrow points to an entry's data; the word at 0x48 as bits, orgsize in bits 0 to 28 and quality in 29 to 31; and an ARCS file, the header followed by n u64 resource ids.](../../diagrams/formats-archive-layout.svg)
+
 ## Header
 
 `rArchive::ARCHIVE_HDR`, 8 bytes:

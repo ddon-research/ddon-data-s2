@@ -5,6 +5,12 @@ The binary layout `MtSerializer::deserializeBinary` reads and `serializeBinary` 
 !!! warning "Partial"
     The struct layouts are DWARF facts. The reading order is from the bundle of 2026-11-28: `deserializeBinary` and `readClass` are harness-verified bodies, `readStaticProperty` is harness-verified but differs from the ELF's code in places, `serializeBinary` is a recorded body, and `readDynamicProperty` and `skipProperty` are not described here. The encoding of each property type's value is left to the per-class pages.
 
+## The layout at a glance
+
+The picture shows how the parts of an XFS file refer to each other in the PS4 form: the header, the database (its offset table, the object types with their property records, and the names they point to), one property record drawn to offset with its packed word, and an object's leading `CLASSDATA` word. Dashed parts are *inferred*, as in the tables below.
+
+![An XFS file as header, database and objects; the database zoomed: object_num offsets pointing to OBJECTDATA 0, its property records PROPERTYDATA 0, 1 and on, OBJECTDATA 1, and the names, dashed since their place is not described, with an arrow from a property's name offset to them; one PROPERTYDATA of 0x50 bytes to offset: name, the packed word at 0x08, padding, then dashed the getter and setter halves from 0x10 and 0x30; the packed word as bits: type 0 to 7, attr 8 to 15, bytes 16 to 30, disable 31; and an object: CLASSDATA bits inst 0, type 1 to 15, id 16 to 31, then a pointer-width size and one value per property.](../../diagrams/formats-xfs-layout.svg)
+
 ## Header
 
 `MtSerializer::HEADER`, 0x18 bytes:

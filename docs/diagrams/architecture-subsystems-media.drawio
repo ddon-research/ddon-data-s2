@@ -1,0 +1,99 @@
+<mxfile>
+  <diagram id="subsystems-media" name="Subsystems: media and devices">
+    <mxGraphModel grid="1" gridSize="10" page="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <!-- frameworks.md "Who owns what", the last six concerns: a column per concern, a band per tree. -->
+        <mxCell id="h-render" value="&lt;b&gt;Rendering&lt;/b&gt;" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=bottom;" vertex="1" parent="1">
+          <mxGeometry x="50" y="0" width="135" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="h-sound" value="&lt;b&gt;Sound&lt;/b&gt;" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=bottom;" vertex="1" parent="1">
+          <mxGeometry x="195" y="0" width="135" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="h-gui" value="&lt;b&gt;GUI&lt;/b&gt;" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=bottom;" vertex="1" parent="1">
+          <mxGeometry x="340" y="0" width="135" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="h-network" value="&lt;b&gt;Network&lt;/b&gt;" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=bottom;" vertex="1" parent="1">
+          <mxGeometry x="485" y="0" width="135" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="h-physics" value="&lt;b&gt;Physics and collision&lt;/b&gt;" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=bottom;" vertex="1" parent="1">
+          <mxGeometry x="630" y="0" width="135" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="h-input" value="&lt;b&gt;Input&lt;/b&gt;" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=bottom;" vertex="1" parent="1">
+          <mxGeometry x="775" y="0" width="135" height="40" as="geometry"/>
+        </mxCell>
+        <!-- The game band. -->
+        <mxCell id="game" value="Game" style="swimlane;horizontal=0;startSize=40;shadow=1;html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="0" y="50" width="920" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="g-render" value="sRenderExt, sSceneExt, sLightExt" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;fillColor=light-dark(#dcfce7, #052e16);strokeColor=light-dark(#15803d, #4ade80);fontColor=light-dark(#052e16, #dcfce7);" vertex="1" parent="game">
+          <mxGeometry x="50" y="10" width="135" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="g-sound" value="sSoundExt, sSoundManager" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;fillColor=light-dark(#dcfce7, #052e16);strokeColor=light-dark(#15803d, #4ade80);fontColor=light-dark(#052e16, #dcfce7);" vertex="1" parent="game">
+          <mxGeometry x="195" y="10" width="135" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="g-gui" value="sGUIExt; 179 uGUI* and 190 cMenu* classes" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;fillColor=light-dark(#dcfce7, #052e16);strokeColor=light-dark(#15803d, #4ade80);fontColor=light-dark(#052e16, #dcfce7);" vertex="1" parent="game">
+          <mxGeometry x="340" y="10" width="135" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="g-network" value="sNetworkExt, cNetLoginServer, cNetGameServer, Protocol/" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;fillColor=light-dark(#dcfce7, #052e16);strokeColor=light-dark(#15803d, #4ade80);fontColor=light-dark(#052e16, #dcfce7);" vertex="1" parent="game">
+          <mxGeometry x="485" y="10" width="135" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="g-physics" value="sPhysicsExt, sCollisionExt, sObjCollision" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;fillColor=light-dark(#dcfce7, #052e16);strokeColor=light-dark(#15803d, #4ade80);fontColor=light-dark(#052e16, #dcfce7);" vertex="1" parent="game">
+          <mxGeometry x="630" y="10" width="135" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="g-input" value="sPadExt, sInputManager, sKeyboardInterface" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;fillColor=light-dark(#dcfce7, #052e16);strokeColor=light-dark(#15803d, #4ade80);fontColor=light-dark(#052e16, #dcfce7);" vertex="1" parent="game">
+          <mxGeometry x="775" y="10" width="135" height="90" as="geometry"/>
+        </mxCell>
+        <!-- The XFramework band. -->
+        <mxCell id="xf" value="XFramework" style="swimlane;horizontal=0;startSize=40;shadow=1;html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="0" y="170" width="920" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="x-render" value="sRender, nDraw, sShader2, sScene, rModel, rTexture, rMaterial" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;fillColor=light-dark(#dbeafe, #172554);strokeColor=light-dark(#1d4ed8, #60a5fa);fontColor=light-dark(#0c1a3d, #dbeafe);" vertex="1" parent="xf">
+          <mxGeometry x="50" y="10" width="135" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="x-sound" value="sSound, rSoundBank, rSoundRequest" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;fillColor=light-dark(#dbeafe, #172554);strokeColor=light-dark(#1d4ed8, #60a5fa);fontColor=light-dark(#0c1a3d, #dbeafe);" vertex="1" parent="xf">
+          <mxGeometry x="195" y="10" width="135" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="x-gui" value="sGUI, uGUI, rGUI, cGUIObject" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;fillColor=light-dark(#dbeafe, #172554);strokeColor=light-dark(#1d4ed8, #60a5fa);fontColor=light-dark(#0c1a3d, #dbeafe);" vertex="1" parent="xf">
+          <mxGeometry x="340" y="10" width="135" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="x-network" value="sNetwork, nNetwork, cCaplink*, cHttpClient" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;fillColor=light-dark(#dbeafe, #172554);strokeColor=light-dark(#1d4ed8, #60a5fa);fontColor=light-dark(#0c1a3d, #dbeafe);" vertex="1" parent="xf">
+          <mxGeometry x="485" y="10" width="135" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="x-physics" value="nPhysics, sCollision, rCollision" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;fillColor=light-dark(#dbeafe, #172554);strokeColor=light-dark(#1d4ed8, #60a5fa);fontColor=light-dark(#0c1a3d, #dbeafe);" vertex="1" parent="xf">
+          <mxGeometry x="630" y="10" width="135" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="x-input" value="sPad, sMouse, sKeyboard" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;fillColor=light-dark(#dbeafe, #172554);strokeColor=light-dark(#1d4ed8, #60a5fa);fontColor=light-dark(#0c1a3d, #dbeafe);" vertex="1" parent="xf">
+          <mxGeometry x="775" y="10" width="135" height="90" as="geometry"/>
+        </mxCell>
+        <!-- The MT band. -->
+        <mxCell id="mt" value="MT" style="swimlane;horizontal=0;startSize=40;shadow=1;html=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="0" y="290" width="920" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="m-network" value="MtNetCore, MtNetSession, MtNetPS4Psn*" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;fillColor=light-dark(#ede9fe, #2e1065);strokeColor=light-dark(#6d28d9, #a78bfa);fontColor=light-dark(#1e1b4b, #ede9fe);" vertex="1" parent="mt">
+          <mxGeometry x="485" y="10" width="135" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="m-physics" value="MtCollision*, MtGeom*" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;fillColor=light-dark(#ede9fe, #2e1065);strokeColor=light-dark(#6d28d9, #a78bfa);fontColor=light-dark(#1e1b4b, #ede9fe);" vertex="1" parent="mt">
+          <mxGeometry x="630" y="10" width="135" height="90" as="geometry"/>
+        </mxCell>
+        <!-- The legend. -->
+        <mxCell id="legend" value="Legend" style="swimlane;whiteSpace=wrap;html=1;startSize=30;" vertex="1" parent="1">
+          <mxGeometry x="0" y="420" width="920" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-application" value="the game's classes (DD_ONLINE/prog)" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;fillColor=light-dark(#dcfce7, #052e16);strokeColor=light-dark(#15803d, #4ade80);fontColor=light-dark(#052e16, #dcfce7);" vertex="1" parent="legend">
+          <mxGeometry x="10" y="38" width="160" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-framework" value="XFramework's classes (capdev200/XFramework)" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;fillColor=light-dark(#dbeafe, #172554);strokeColor=light-dark(#1d4ed8, #60a5fa);fontColor=light-dark(#0c1a3d, #dbeafe);" vertex="1" parent="legend">
+          <mxGeometry x="180" y="38" width="160" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-foundation" value="MT's classes (capdev200/MT)" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontSize=11;fillColor=light-dark(#ede9fe, #2e1065);strokeColor=light-dark(#6d28d9, #a78bfa);fontColor=light-dark(#1e1b4b, #ede9fe);" vertex="1" parent="legend">
+          <mxGeometry x="350" y="38" width="160" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-empty" value="An empty place: the tree names no class of its own for that concern. A game class sits over the framework class it extends or uses." style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="legend">
+          <mxGeometry x="525" y="34" width="385" height="40" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

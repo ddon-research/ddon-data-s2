@@ -106,7 +106,7 @@ What each side decides, as far as the evidence reaches:
 
 ### An enemy as a pawn reads it: `em010100.pep`
 
-`EM\EM010100.arc` carries `obj\em\em010100\params\em010100.pep` ([rAIPawnEmParam](../../reference/resource-classes/ai-and-fsm/rAIPawnEmParam.md), 364 bytes), and so do 14 other enemy archives (`EM010103` to `EM010105`, `EM011150`, `EM085010` to `EM085019`): those enemies are read as this one *(inferred from the shared path)*. The file gives a distance of 450 and a range of 50, and four nodes, one per part to strike:
+`EM\EM010100.arc` carries `obj\em\em010100\params\em010100.pep` ([rAIPawnEmParam](../../reference/resource-classes/ai-and-fsm/rAIPawnEmParam.md), 364 bytes), and so do 14 other enemy archives (`EM010103` to `EM010105`, `EM011150`, `EM085010` to `EM085019`): those enemies, a Sling Goblin, a Goblin Leader, a Goblin Bomber and Goblin Fighters by their groups' names ([enemy names](../../reference/names/enemies.md)), are read as this Goblin *(inferred from the shared path)*. The file gives a distance of 450 and a range of 50, and four nodes, one per part to strike:
 
 | Node | Added priority | Weak to (`WeakAttrFlag`, the extractor's names) | Target position flag |
 | --- | --- | --- | --- |

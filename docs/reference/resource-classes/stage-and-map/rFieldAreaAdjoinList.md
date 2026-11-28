@@ -53,6 +53,8 @@ A field area's connections: for each exit, the stage it leads to, the next stage
 
 ## Data model
 
+A field area's adjoin list is the route table of one field area: for each stage that can be reached from it, the next stage on the way and the exits that lead there, some opened only by a quest flag. 1,153 routes over the five field areas *(inferred: what the guide uses to point the way, from `Destination` and `Next`)*. [rStageAdjoinList](rStageAdjoinList.md) is the same idea per stage.
+
 <!-- data-model:generated begin -->
 The classes `rFieldAreaAdjoinList` holds its data in, from the DWARF layout records: 5 types with 7 fields, 5 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -66,19 +68,19 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rFieldAreaAdjoinList::MyDTI` |  | `MtDTI` | 0 |
-| `rFieldAreaAdjoinList::cAdjoinInfo` |  | `MtObject` | 4 |
-| `rFieldAreaAdjoinList::cAdjoinInfo::MyDTI` |  | `MtDTI` | 0 |
-| `rFieldAreaAdjoinList::cAdjoinInfo::cVector3` |  | `MtObject` | 3 |
-| `rFieldAreaAdjoinList::cAdjoinInfo::cVector3::MyDTI` |  | `MtDTI` | 0 |
+| `rFieldAreaAdjoinList::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
+| `rFieldAreaAdjoinList::cAdjoinInfo` | A route out of a field area: the stage it reaches, the next stage on the way and the exits. | `MtObject` | 4 |
+| `rFieldAreaAdjoinList::cAdjoinInfo::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
+| `rFieldAreaAdjoinList::cAdjoinInfo::cVector3` | One exit position, gated by a quest flag. | `MtObject` | 3 |
+| `rFieldAreaAdjoinList::cAdjoinInfo::cVector3::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
 
 ### Fields of `rFieldAreaAdjoinList`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mpArray` | `rFieldAreaAdjoinList::cAdjoinInfo*` |  |  |
-| 0x78 | `mArrayNum` | `u32` |  |  |
-| 0x7c | `mFieldAreaId` | `s16` |  |  |
+| 0x70 | `mpArray` | `rFieldAreaAdjoinList::cAdjoinInfo*` |  | The routes, 1,153 over the 5 files (one per field area). |
+| 0x78 | `mArrayNum` | `u32` |  | Their count. |
+| 0x7c | `mFieldAreaId` | `s16` |  | The field area, 1 to 5 (`rFieldAreaList`). |
 
 ### Nested types
 
@@ -94,10 +96,10 @@ A class of 48 bytes (0x30); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mPositions` | `MtTypedArray<rFieldAreaAdjoinList::cAdjoinInfo::cVector3>` | 32 |  |
-| 0x28 | `mDestinationStageNo` | `s16` |  |  |
-| 0x2a | `mNextStageNo` | `s16` |  |  |
-| 0x2c | `mPriority` | `u8` |  |  |
+| 0x8 | `mPositions` | `MtTypedArray<rFieldAreaAdjoinList::cAdjoinInfo::cVector3>` | 32 | The exits toward the next stage, in world units *(inferred: the names)*. |
+| 0x28 | `mDestinationStageNo` | `s16` |  | The stage the route reaches, 100 to 952. |
+| 0x2a | `mNextStageNo` | `s16` |  | The next stage on the way: 410 Mergoda Ruins: Lower Level (272), 411 Mergoda Security District, 203 Cave Harbor. |
+| 0x2c | `mPriority` | `u8` |  | Always 0. |
 
 #### `rFieldAreaAdjoinList::cAdjoinInfo::MyDTI`
 
@@ -111,9 +113,9 @@ A class of 48 bytes (0x30); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x10 | `mPos` | `MtVector3` | 16 |  |
-| 0x20 | `mQuestId` | `u32` |  |  |
-| 0x24 | `mFlagId` | `u32` |  |  |
+| 0x10 | `mPos` | `MtVector3` | 16 | The exit's position. |
+| 0x20 | `mQuestId` | `u32` |  | The quest that opens it: 0, or 70020001 (412). |
+| 0x24 | `mFlagId` | `u32` |  | That quest's flag: 0, or 1523. |
 
 #### `rFieldAreaAdjoinList::cAdjoinInfo::cVector3::MyDTI`
 

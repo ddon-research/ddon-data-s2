@@ -39,6 +39,8 @@ The hit collision of a character or object: three tables in one file, the collis
 
 ## Data model
 
+An object collision bundles an object's collision index, collision nodes and attack parameters. The names show this much; the class's own fields have no reader in the export, so the evidence stops there.
+
 <!-- data-model:generated begin -->
 The classes `rObjCollision` holds its data in, from the DWARF layout records: 1 type with 0 fields, 1 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -52,15 +54,15 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rObjCollision::MyDTI` |  | `MtDTI` | 0 |
+| `rObjCollision::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
 
 ### Fields of `rObjCollision`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mpCollIndex` | `rCollIndex*` |  |  |
-| 0x78 | `mpCollNode` | `rCollNode*` |  |  |
-| 0x80 | `mpAttackParam` | `rAttackParam*` |  |  |
+| 0x70 | `mpCollIndex` | `rCollIndex*` |  | The object's collision index (`rCollIndex`) *(inferred: the type; the class has no reader in the bundle)*. |
+| 0x78 | `mpCollNode` | `rCollNode*` |  | Its collision nodes (`rCollNode`) *(inferred: the type)*. |
+| 0x80 | `mpAttackParam` | `rAttackParam*` |  | Its attack parameters (`rAttackParam`): what its hit shapes do *(inferred: the type)*. |
 
 ### Nested types
 

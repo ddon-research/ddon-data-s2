@@ -14,9 +14,9 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `attribute` | `u32` |  |  |
-| 0x4 | `attr` | `u32[4]` |  |  |
-| 0x14 | `pading` | `u32[3]` |  |  |
+| 0x0 | `attribute` | `u32` |  | The material's attribute word *(inferred: the name)*. |
+| 0x4 | `attr` | `u32[4]` |  | Four more attribute words *(inferred: the name)*. |
+| 0x14 | `pading` | `u32[3]` |  | Padding to 32 bytes. |
 
 ## Where the code reads it
 

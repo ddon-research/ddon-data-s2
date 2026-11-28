@@ -60,6 +60,8 @@ The first 8 of 19 members.
 
 ## Data model
 
+Where [rLayout](rLayout.md) places a stage's enemies, NPCs and objects, the group parameter list says when each group of them appears. A file holds one `cGroupParam` per layout group of a stage (`st0100_e.gpl` holds Lestania's enemy groups): the layouts it covers, by stage, group and split; when it loads (gated by a lot flag, a quest's layout flag, a random choice or a stage); when its units are set (when a player enters one of its area-hit shapes, or by a simple event, up to a maximum); and when it is removed. The shapes are the zone shapes of [Zones and navigation](../../../explanation/resources/stage-zones-and-navigation.md): boxes over four ground points, spheres, cylinders, cones and boxes, all loaded into one buffer the file's counts size. Most of `cGroupParam`'s 56 members are not in the file at all: they are the group's state at run time, its live units, the drops and named-enemy parameters the server sends.
+
 <!-- data-model:generated begin -->
 The classes `rLayoutGroupParamList` holds its data in, from the DWARF layout records: 23 types with 192 fields, 11 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -73,26 +75,26 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`AreaHitShape`](../../data-classes/stage-and-map/AreaHitShape.md) |  | `MtObject` | 9 |
-| [`cGroupParam`](../../data-classes/stage-and-map/cGroupParam.md) |  | `MtObject` | 56 |
-| [`cGroupParam::cID`](../../data-classes/stage-and-map/cGroupParam.cID.md) |  | `MtObject` | 2 |
-| [`cGroupParam::cLifeArea`](../../data-classes/stage-and-map/cGroupParam.cLifeArea.md) |  | `MtObject` | 1 |
-| [`nZone::ShapeInfoAABB`](../../data-classes/stage-and-map/nZone.ShapeInfoAABB.md) |  | `nZone::ShapeInfoBase` | 4 |
-| [`nZone::ShapeInfoArea`](../../data-classes/stage-and-map/nZone.ShapeInfoArea.md) |  | `nZone::ShapeInfoBase` | 6 |
-| [`nZone::ShapeInfoCone`](../../data-classes/stage-and-map/nZone.ShapeInfoCone.md) |  | `nZone::ShapeInfoBase` | 4 |
-| [`nZone::ShapeInfoCylinder`](../../data-classes/stage-and-map/nZone.ShapeInfoCylinder.md) |  | `nZone::ShapeInfoBase` | 1 |
-| [`nZone::ShapeInfoOBB`](../../data-classes/stage-and-map/nZone.ShapeInfoOBB.md) |  | `nZone::ShapeInfoBase` | 4 |
-| [`nZone::ShapeInfoSphere`](../../data-classes/stage-and-map/nZone.ShapeInfoSphere.md) |  | `nZone::ShapeInfoBase` | 1 |
-| `rLayoutGroupParamList::MyDTI` |  | `MtDTI` | 0 |
+| [`AreaHitShape`](../../data-classes/stage-and-map/AreaHitShape.md) | A trigger shape: a name, angle and direction tests, and one zone shape. Area hits, life areas and kill areas are all lists of these. | `MtObject` | 9 |
+| [`cGroupParam`](../../data-classes/stage-and-map/cGroupParam.md) | One layout group: which layouts it covers, when it loads, sets and is removed, and the shapes that trigger it. | `MtObject` | 56 |
+| [`cGroupParam::cID`](../../data-classes/stage-and-map/cGroupParam.cID.md) | A layout a group covers: stage, group and split cell. | `MtObject` | 2 |
+| [`cGroupParam::cLifeArea`](../../data-classes/stage-and-map/cGroupParam.cLifeArea.md) | An area the group's units may live in, as a list of shapes. | `MtObject` | 1 |
+| [`nZone::ShapeInfoAABB`](../../data-classes/stage-and-map/nZone.ShapeInfoAABB.md) | An axis-aligned box shape. | `nZone::ShapeInfoBase` | 4 |
+| [`nZone::ShapeInfoArea`](../../data-classes/stage-and-map/nZone.ShapeInfoArea.md) | The box kind of shape: a prism over four ground points. | `nZone::ShapeInfoBase` | 6 |
+| [`nZone::ShapeInfoCone`](../../data-classes/stage-and-map/nZone.ShapeInfoCone.md) | A cone shape. | `nZone::ShapeInfoBase` | 4 |
+| [`nZone::ShapeInfoCylinder`](../../data-classes/stage-and-map/nZone.ShapeInfoCylinder.md) | A cylinder shape. | `nZone::ShapeInfoBase` | 1 |
+| [`nZone::ShapeInfoOBB`](../../data-classes/stage-and-map/nZone.ShapeInfoOBB.md) | An oriented box shape. | `nZone::ShapeInfoBase` | 4 |
+| [`nZone::ShapeInfoSphere`](../../data-classes/stage-and-map/nZone.ShapeInfoSphere.md) | A sphere shape. | `nZone::ShapeInfoBase` | 1 |
+| `rLayoutGroupParamList::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
 
 ### Fields of `rLayoutGroupParamList`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mGroupList` | `u32[512]` |  |  |
-| 0x870 | `mGroupNum` | `u32` |  |  |
-| 0x878 | `mpGroupParamBuff` | `cGroupParam*` |  |  |
-| 0x880 | `mAllocInfo` | `nLayoutGroupParam::NativeAllocInfo` | 144 |  |
+| 0x70 | `mGroupList` | `u32[512]` |  | The group numbers the file describes: a `u32` count and that many `u32` (at most `GROUP_NUM`, 512). |
+| 0x870 | `mGroupNum` | `u32` |  | How many `cGroupParam` records follow; 0 ends the load. |
+| 0x878 | `mpGroupParamBuff` | `cGroupParam*` |  | The one buffer the load allocates, sized from `NeedAllocCountInfo`: the groups first, then every shape kind. |
+| 0x880 | `mAllocInfo` | `nLayoutGroupParam::NativeAllocInfo` | 144 | Where each kind starts in that buffer and how many are used, handed to each `cGroupParam::load`. |
 
 ### Nested types
 

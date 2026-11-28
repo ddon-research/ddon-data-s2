@@ -15,23 +15,23 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mTaskResult` | `u32` |  |  |
-| 0x10 | `mJobList` | `cAITaskJobPrimList` | 24 |  |
-| 0x28 | `mpCurrentJobPrimitive` | `cAITaskJobPrim*` |  |  |
-| 0x30 | `mTaskStatus` | `u32` |  |  |
-| 0x34 | `mQuitTaskLoop` | `bool` |  |  |
-| 0x35 | `mEnablePerformanceManage` | `bool` |  |  |
-| 0x38 | `mOverloadManageType` | `u32` |  |  |
-| 0x3c | `mPerformanceIndicator` | `f32` |  |  |
-| 0x40 | `mTaskAllowTime` | `f32` |  |  |
-| 0x48 | `mpBackgroundPrevTask` | `cAITask*` |  |  |
-| 0x50 | `mpBackgroundNextTask` | `cAITask*` |  |  |
-| 0x58 | `mIsBackgroundTask` | `bool` |  |  |
-| 0x5c | `mBackgroundJobType` | `u32` |  |  |
-| 0x60 | `mpDoneCallbackOwner` | `MtObject*` |  |  |
-| 0x68 | `mpDoneCallback` | `MT_MFUNC` |  |  |
-| 0x78 | `mLODLevel` | `s32` |  |  |
-| 0x80 | `mpPerformanceInfo` | `nAI::TaskPerformanceInfo*` |  |  |
+| 0x8 | `mTaskResult` | `u32` |  | The task's result *(inferred: the name)*. |
+| 0x10 | `mJobList` | `cAITaskJobPrimList` | 24 | The task's jobs, a linked list. |
+| 0x28 | `mpCurrentJobPrimitive` | `cAITaskJobPrim*` |  | The job running. |
+| 0x30 | `mTaskStatus` | `u32` |  | A `TASK_STATUS`: idle, launch, working, done or failed. |
+| 0x34 | `mQuitTaskLoop` | `bool` |  | Stop the job loop *(inferred: the name)*. |
+| 0x35 | `mEnablePerformanceManage` | `bool` |  | The task's time is budgeted *(inferred: the name)*. |
+| 0x38 | `mOverloadManageType` | `u32` |  | What to do when over budget *(inferred: the name)*. |
+| 0x3c | `mPerformanceIndicator` | `f32` |  | The measured load *(inferred: the name)*. |
+| 0x40 | `mTaskAllowTime` | `f32` |  | The time the task may take per frame *(inferred: the name)*. |
+| 0x48 | `mpBackgroundPrevTask` | `cAITask*` |  | The previous background task, a linked list. |
+| 0x50 | `mpBackgroundNextTask` | `cAITask*` |  | The next background task. |
+| 0x58 | `mIsBackgroundTask` | `bool` |  | The task runs in the background. |
+| 0x5c | `mBackgroundJobType` | `u32` |  | A `BG_JOB_TYPE`: loop, or watch a delayed job. |
+| 0x60 | `mpDoneCallbackOwner` | `MtObject*` |  | The object called back when done. |
+| 0x68 | `mpDoneCallback` | `MT_MFUNC` |  | The member function called back when done. |
+| 0x78 | `mLODLevel` | `s32` |  | The level of detail it runs at *(inferred: the name)*. |
+| 0x80 | `mpPerformanceInfo` | `nAI::TaskPerformanceInfo*` |  | The budget per level of detail. |
 
 ## Enums
 
@@ -39,18 +39,18 @@
 
 | Enumerator | Value | Meaning |
 | --- | --- | --- |
-| `BG_JOB_LOOP` | 0 |  |
-| `BG_JOB_DELAY_JOB_WATCH` | 1 |  |
+| `BG_JOB_LOOP` | 0 | The background job loops *(inferred: the name)*. |
+| `BG_JOB_DELAY_JOB_WATCH` | 1 | The background job watches a delayed job *(inferred: the name)*. |
 
 ### `cAITask::TASK_STATUS`
 
 | Enumerator | Value | Meaning |
 | --- | --- | --- |
-| `TASK_ST_IDLE` | 0 |  |
-| `TASK_ST_LAUNCH` | 1 |  |
-| `TASK_ST_WORKING` | 2 |  |
-| `TASK_ST_DONE` | 3 |  |
-| `TASK_ST_FAILED` | 4 |  |
+| `TASK_ST_IDLE` | 0 | Not started. |
+| `TASK_ST_LAUNCH` | 1 | Starting. |
+| `TASK_ST_WORKING` | 2 | Running. |
+| `TASK_ST_DONE` | 3 | Finished. |
+| `TASK_ST_FAILED` | 4 | Failed. |
 
 ## Where the code reads it
 

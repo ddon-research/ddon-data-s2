@@ -15,7 +15,7 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mShapeList` | `MtTypedArray<AreaHitShape>` | 32 |  |
+| 0x8 | `mShapeList` | `MtTypedArray<AreaHitShape>` | 32 | The life area's shapes: a `u32` count, then that many `AreaHitShape` records (`cLifeArea::load`). |
 
 ## Where the code reads it
 

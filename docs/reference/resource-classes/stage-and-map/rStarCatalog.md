@@ -36,6 +36,8 @@ The star field of the sky: a list of stars, each with a right ascension, a decli
 
 ## Data model
 
+The star catalogue holds the night sky's stars: each a right ascension, a declination, a colour temperature and a brightness. The names show this much; no reader of the fields is in the export.
+
 <!-- data-model:generated begin -->
 The classes `rStarCatalog` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -49,15 +51,15 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rStarCatalog::MyDTI` |  | `MtDTI` | 0 |
-| `rStarCatalog::StarData` |  |  | 4 |
+| `rStarCatalog::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
+| `rStarCatalog::StarData` | One star: where it is on the celestial sphere, its colour temperature and brightness. |  | 4 |
 
 ### Fields of `rStarCatalog`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mStarNum` | `u32` |  |  |
-| 0x78 | `mpStarCatalog` | `rStarCatalog::StarData*` |  |  |
+| 0x70 | `mStarNum` | `u32` |  | How many stars. |
+| 0x78 | `mpStarCatalog` | `rStarCatalog::StarData*` |  | The stars. |
 
 ### Nested types
 
@@ -73,10 +75,10 @@ A struct of 16 bytes (0x10); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `mRightAscension` | `f32` |  |  |
-| 0x4 | `mDeclination` | `f32` |  |  |
-| 0x8 | `mTemperature` | `f32` |  |  |
-| 0xc | `mIntensity` | `f32` |  |  |
+| 0x0 | `mRightAscension` | `f32` |  | The star's right ascension. |
+| 0x4 | `mDeclination` | `f32` |  | Its declination. |
+| 0x8 | `mTemperature` | `f32` |  | Its colour temperature, in kelvin *(inferred: the name)*. |
+| 0xc | `mIntensity` | `f32` |  | Its brightness. |
 
 ### Readers
 

@@ -15,8 +15,8 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `ChildIndex` | `u16[2]` |  |  |
-| 0x4 | `Status` | `u8` |  |  |
+| 0x0 | `ChildIndex` | `u16[2]` |  | The two children, node or leaf indices *(inferred: `Status` tells which)*. |
+| 0x4 | `Status` | `u8` |  | Which children are leaves *(inferred: the name)*. |
 
 ## Where the code reads it
 

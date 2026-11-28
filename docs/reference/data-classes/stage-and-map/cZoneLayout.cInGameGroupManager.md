@@ -15,12 +15,12 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mIndex` | `u32` |  |  |
-| 0x10 | `mpUserOwner` | `MtObject*` |  |  |
-| 0x18 | `mpSystemOwner` | `cZoneLayout*` |  |  |
-| 0x20 | `mpResourceGroupManager` | `rZone::cGroupManager*` |  |  |
-| 0x28 | `mFlgEnable` | `bool` |  |  |
-| 0x30 | `mpDynamicBvhMaster` | `cZoneLayout::cDynamicBVHMaster*` |  |  |
+| 0x8 | `mIndex` | `u32` |  | The group's index. |
+| 0x10 | `mpUserOwner` | `MtObject*` |  | The user object that owns the group *(inferred: the name)*. |
+| 0x18 | `mpSystemOwner` | `cZoneLayout*` |  | The zone layout it belongs to. |
+| 0x20 | `mpResourceGroupManager` | `rZone::cGroupManager*` |  | The resource's group it mirrors. |
+| 0x28 | `mFlgEnable` | `bool` |  | The group is on. |
+| 0x30 | `mpDynamicBvhMaster` | `cZoneLayout::cDynamicBVHMaster*` |  | The dynamic BVH it registers in. |
 
 ## Where the code reads it
 

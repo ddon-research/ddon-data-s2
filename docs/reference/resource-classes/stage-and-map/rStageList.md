@@ -51,6 +51,8 @@ The list of every stage in the game: per stage its number, type, recommended lev
 
 ## Data model
 
+The stage list is the table every other stage table keys into: 371 stages, each with its number (100, 200, … 9001), a type, a recommended level, a version and the index of its name in `stage_list.gmd`. That index is how the game names a stage: stage 100 is Lestania, 200 The White Dragon Temple, 201 the Audience Chamber. ddon-extractor names the types (a lead): most stages, 292, are dungeons, 55 are safe areas, 11 are fields and 10 are lobbies. See [How a stage is put together](../../../explanation/resources/stage-structure.md).
+
 <!-- data-model:generated begin -->
 The classes `rStageList` holds its data in, from the DWARF layout records: 3 types with 5 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -64,16 +66,16 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rStageList::Info` |  | `MtObject` | 5 |
-| `rStageList::Info::MyDTI` |  | `MtDTI` | 0 |
-| `rStageList::MyDTI` |  | `MtDTI` | 0 |
+| `rStageList::Info` | One stage of the game: its number, type, recommended level, name and version. | `MtObject` | 5 |
+| `rStageList::Info::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
+| `rStageList::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
 
 ### Fields of `rStageList`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mpArrayInfo` | `rStageList::Info*` |  |  |
-| 0x78 | `mArrayInfoNum` | `u32` |  |  |
+| 0x70 | `mpArrayInfo` | `rStageList::Info*` |  | The stage records, 371 in `base/scr/stage_list.slt`. |
+| 0x78 | `mArrayInfoNum` | `u32` |  | Their count. |
 
 ### Nested types
 
@@ -83,11 +85,11 @@ A class of 32 bytes (0x20); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mStageNo` | `u32` |  |  |
-| 0xc | `mType` | `u32` |  |  |
-| 0x10 | `mRecommendLevel` | `u8` |  |  |
-| 0x14 | `mMessageId` | `u32` |  |  |
-| 0x18 | `mVersion` | `u32` |  |  |
+| 0x8 | `mStageNo` | `u32` |  | The stage number every other table keys on: 100 (Lestania) to 9001. |
+| 0xc | `mType` | `u32` |  | The stage's type, by ddon-extractor's names (a lead): 0 none, 1 lobby (10), 2 field (11), 3 safe area (55), 4 dungeon (292). |
+| 0x10 | `mRecommendLevel` | `u8` |  | The recommended level, 0 (218 stages) to 80. |
+| 0x14 | `mMessageId` | `u32` |  | The stage's name: an index into `ui/gui_cmn/ui/00_message/common/stage_list.gmd` (0 → Lestania). |
+| 0x18 | `mVersion` | `u32` |  | The content version the stage belongs to: 256 (178), 512, 258, 8240, 8224 *(inferred: the name)*. |
 
 #### `rStageList::Info::MyDTI`
 

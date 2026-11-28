@@ -48,6 +48,8 @@ ddon-extractor's JSON agrees on all 396 values compared.
 
 ## Data model
 
+Start-position areas say which area of the world each start position lies in: 198 start positions, each with an area id from 1 to 11. The area ids are those of [rLandInfo](rLandInfo.md), so 1 is Hidell Plains and 5 Dowe Valley.
+
 <!-- data-model:generated begin -->
 The classes `rStartPosArea` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -61,8 +63,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cStartPosArea`](../../data-classes/stage-and-map/cStartPosArea.md) |  | `MtObject` | 2 |
-| `rStartPosArea::MyDTI` |  | `MtDTI` | 0 |
+| [`cStartPosArea`](../../data-classes/stage-and-map/cStartPosArea.md) | Which area a start position lies in. | `MtObject` | 2 |
+| `rStartPosArea::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
 
 ### Fields of `rStartPosArea`
 

@@ -41,6 +41,8 @@ Where a field stage places its trees: per tree object id, a list of points with 
 
 ## Data model
 
+Plant tree places a stage's trees: per tree kind (an object model), the positions, angles and scales of every tree of that kind. The names show this much; no reader of the class's fields is in the export.
+
 <!-- data-model:generated begin -->
 The classes `rPlantTree` holds its data in, from the DWARF layout records: 5 types with 6 fields, 5 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -54,18 +56,18 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rPlantTree::MyDTI` |  | `MtDTI` | 0 |
-| `rPlantTree::Tree` |  | `MtObject` | 3 |
-| `rPlantTree::Tree::MyDTI` |  | `MtDTI` | 0 |
-| `rPlantTree::Tree::Point` |  | `MtObject` | 3 |
-| `rPlantTree::Tree::Point::MyDTI` |  | `MtDTI` | 0 |
+| `rPlantTree::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
+| `rPlantTree::Tree` | One tree kind, an object model, with the points it stands at. | `MtObject` | 3 |
+| `rPlantTree::Tree::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
+| `rPlantTree::Tree::Point` | One placed tree: position, angle and scale. | `MtObject` | 3 |
+| `rPlantTree::Tree::Point::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
 
 ### Fields of `rPlantTree`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mpArray` | `rPlantTree::Tree*` |  |  |
-| 0x78 | `mArrayNum` | `u32` |  |  |
+| 0x70 | `mpArray` | `rPlantTree::Tree*` |  | The tree kinds. |
+| 0x78 | `mArrayNum` | `u32` |  | Their count. |
 
 ### Nested types
 
@@ -81,9 +83,9 @@ A class of 32 bytes (0x20); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mOmId` | `u32` |  |  |
-| 0x10 | `mpPointList` | `rPlantTree::Tree::Point*` |  |  |
-| 0x18 | `mPointListNum` | `u32` |  |  |
+| 0x8 | `mOmId` | `u32` |  | The tree's object model, an `om` number *(inferred: the name)*. |
+| 0x10 | `mpPointList` | `rPlantTree::Tree::Point*` |  | The places it stands. |
+| 0x18 | `mPointListNum` | `u32` |  | Their count. |
 
 #### `rPlantTree::Tree::MyDTI`
 
@@ -97,9 +99,9 @@ A class of 64 bytes (0x40); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x10 | `mPosition` | `MtVector3` | 16 |  |
-| 0x20 | `mAngle` | `MtVector3` | 16 |  |
-| 0x30 | `mScale` | `MtVector3` | 16 |  |
+| 0x10 | `mPosition` | `MtVector3` | 16 | The tree's position. |
+| 0x20 | `mAngle` | `MtVector3` | 16 | Its rotation. |
+| 0x30 | `mScale` | `MtVector3` | 16 | Its scale. |
 
 #### `rPlantTree::Tree::Point::MyDTI`
 

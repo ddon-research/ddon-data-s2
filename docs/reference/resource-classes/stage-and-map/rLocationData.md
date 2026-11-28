@@ -57,6 +57,8 @@ The first 8 of 9 members. † ddon-extractor's value: the dump does not print th
 
 ## Data model
 
+Location data marks the named places of a stage: each record is a circle, optionally narrowed to a sector, that shows the place's name when a player enters it. 188 places over 33 stages; some are safe zones, and some carry a warp point. [rStageInfo](rStageInfo.md)'s `mprLocation` names the file of a stage.
+
 <!-- data-model:generated begin -->
 The classes `rLocationData` holds its data in, from the DWARF layout records: 3 types with 9 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -70,16 +72,16 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rLocationData::Data` |  | `MtObject` | 9 |
-| `rLocationData::Data::MyDTI` |  | `MtDTI` | 0 |
-| `rLocationData::MyDTI` |  | `MtDTI` | 0 |
+| `rLocationData::Data` | A named place in a stage: a circle (with an angle range) that shows the place's name when entered. | `MtObject` | 9 |
+| `rLocationData::Data::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
+| `rLocationData::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
 
 ### Fields of `rLocationData`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mpArray` | `rLocationData::Data*` |  |  |
-| 0x78 | `mArrayNum` | `u32` |  |  |
+| 0x70 | `mpArray` | `rLocationData::Data*` |  | The records, 188 over 33 files. |
+| 0x78 | `mArrayNum` | `u32` |  | Their count. |
 
 ### Nested types
 
@@ -89,15 +91,15 @@ A class of 64 bytes (0x40); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x10 | `mPos` | `MtVector3` | 16 |  |
-| 0x20 | `mRadius` | `f32` |  |  |
-| 0x24 | `mAngle` | `f32` |  |  |
-| 0x28 | `mRange` | `f32` |  |  |
-| 0x2c | `mMessageNo` | `u16` |  |  |
-| 0x2e | `mType` | `u16` |  |  |
-| 0x30 | `mWarpPointId` | `u32` |  |  |
-| 0x34 | `mSafeZone` | `bool` |  |  |
-| 0x38 | `mVersion` | `u32` |  |  |
+| 0x10 | `mPos` | `MtVector3` | 16 | The place's centre, in world units. |
+| 0x20 | `mRadius` | `f32` |  | Its radius, 350 to 90,500 (4,000 most often). |
+| 0x24 | `mAngle` | `f32` |  | The direction of its sector, -180 to 180 degrees. |
+| 0x28 | `mRange` | `f32` |  | The sector's width in degrees: 360 (a full circle) in 171 records, down to 55. |
+| 0x2c | `mMessageNo` | `u16` |  | The place's name, a message number, 0 to 965 *(inferred: the name; the GMD it keys is not resolved here)*. |
+| 0x2e | `mType` | `u16` |  | 0 (124) or 1 (64); ddon-extractor names them `TYPE_ONCE` and `TYPE_TRIGGER` (a lead). |
+| 0x30 | `mWarpPointId` | `u32` |  | A warp point at the place, 0 (none, 164) to 23 *(inferred: the name)*. |
+| 0x34 | `mSafeZone` | `bool` |  | The place is a safe zone; 17 records *(inferred: the name)*. |
+| 0x38 | `mVersion` | `u32` |  | Always 0. |
 
 #### `rLocationData::Data::MyDTI`
 

@@ -15,11 +15,11 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `handle` | `JOBHANDLE` |  |  |
-| 0x8 | `pRootNode` | `cBVHCollision::NodeBinaryBasic*` |  |  |
-| 0x10 | `LeafOffset` | `u32` |  |  |
-| 0x14 | `LeafNum` | `u32` |  |  |
-| 0x18 | `Nest` | `u32` |  |  |
+| 0x0 | `handle` | `JOBHANDLE` |  | The build job's handle. |
+| 0x8 | `pRootNode` | `cBVHCollision::NodeBinaryBasic*` |  | The subtree the job builds. |
+| 0x10 | `LeafOffset` | `u32` |  | Its first leaf. |
+| 0x14 | `LeafNum` | `u32` |  | Its leaves. |
+| 0x18 | `Nest` | `u32` |  | Its depth. |
 
 ## Where the code reads it
 

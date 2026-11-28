@@ -52,6 +52,8 @@ How the map screen lays out one map: its centre and rectangle, the floor base, h
 
 ## Data model
 
+A map setting tells the map screen how to draw one map: where its centre is, how its textures tile and scale onto the world, and which floor to show where. The floors are the part with depth: each is an `AreaHitShape`, in every one of the 232 files an oriented box named `floor 0` to `floor 6`, and the screen shows the floor whose box the player stands in. The shapes are the same zone shapes [rLayoutGroupParamList](rLayoutGroupParamList.md) uses; [Zones and navigation](../../../explanation/resources/stage-zones-and-navigation.md) explains them.
+
 <!-- data-model:generated begin -->
 The classes `rGUIMapSetting` holds its data in, from the DWARF layout records: 7 types with 25 fields, 6 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -65,28 +67,28 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`AreaHitShape`](../../data-classes/stage-and-map/AreaHitShape.md) |  | `MtObject` | 9 |
-| [`nZone::ShapeInfoArea`](../../data-classes/stage-and-map/nZone.ShapeInfoArea.md) |  | `nZone::ShapeInfoBase` | 6 |
-| [`nZone::ShapeInfoOBB`](../../data-classes/stage-and-map/nZone.ShapeInfoOBB.md) |  | `nZone::ShapeInfoBase` | 4 |
-| `rGUIMapSetting::MyDTI` |  | `MtDTI` | 0 |
-| `rGUIMapSetting::cData` |  | `MtObject` | 4 |
-| `rGUIMapSetting::cData::MyDTI` |  | `MtDTI` | 0 |
+| [`AreaHitShape`](../../data-classes/stage-and-map/AreaHitShape.md) | The shape of a floor's region; in every file an OBB (type 9), named `floor 0` to `floor 6`. | `MtObject` | 9 |
+| [`nZone::ShapeInfoArea`](../../data-classes/stage-and-map/nZone.ShapeInfoArea.md) | The box kind; not used by the 232 files. | `nZone::ShapeInfoBase` | 6 |
+| [`nZone::ShapeInfoOBB`](../../data-classes/stage-and-map/nZone.ShapeInfoOBB.md) | The oriented box of a floor region. | `nZone::ShapeInfoBase` | 4 |
+| `rGUIMapSetting::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
+| `rGUIMapSetting::cData` | A floor of the map: the shape that selects it and whether it is shown. | `MtObject` | 4 |
+| `rGUIMapSetting::cData::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
 
 ### Fields of `rGUIMapSetting`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mArray` | `MtTypedArray<rGUIMapSetting::cData>` | 32 |  |
-| 0x90 | `mCenter` | `MtFloat2` | 8 |  |
-| 0x98 | `mRect` | `MtRect` | 16 |  |
-| 0xa8 | `mFloorBaseId` | `s32` |  |  |
-| 0xac | `mFloorBaseSizeId` | `u32` |  |  |
-| 0xb0 | `mTextureNumX` | `u32` |  |  |
-| 0xb4 | `mTextureNumY` | `u32` |  |  |
-| 0xb8 | `mFoundationScale` | `f32` |  |  |
-| 0xbc | `mOffsetPosX` | `f32` |  |  |
-| 0xc0 | `mOffsetPosY` | `f32` |  |  |
-| 0xc4 | `mUseIdTex` | `bool` |  |  |
+| 0x70 | `mArray` | `MtTypedArray<rGUIMapSetting::cData>` | 32 | The floor regions, 564 over 232 files. |
+| 0x90 | `mCenter` | `MtFloat2` | 8 | The map's centre *(inferred: the name)*. |
+| 0x98 | `mRect` | `MtRect` | 16 | The map's rectangle *(inferred: the name)*. |
+| 0xa8 | `mFloorBaseId` | `s32` |  | The base floor *(inferred: the name)*. |
+| 0xac | `mFloorBaseSizeId` | `u32` |  | The base floor's size class *(inferred: the name)*. |
+| 0xb0 | `mTextureNumX` | `u32` |  | How many map textures tile it across *(inferred: the name)*. |
+| 0xb4 | `mTextureNumY` | `u32` |  | How many tile it down *(inferred: the name)*. |
+| 0xb8 | `mFoundationScale` | `f32` |  | The scale from world to map *(inferred: the name)*. |
+| 0xbc | `mOffsetPosX` | `f32` |  | The map's X offset *(inferred: the name)*. |
+| 0xc0 | `mOffsetPosY` | `f32` |  | The map's Y offset *(inferred: the name)*. |
+| 0xc4 | `mUseIdTex` | `bool` |  | The map uses an id texture *(inferred: the name)*. |
 
 ### Nested types
 
@@ -102,10 +104,10 @@ A class of 32 bytes (0x20); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mpShape` | `AreaHitShape*` |  |  |
-| 0x10 | `mShapeType` | `s32` |  |  |
-| 0x14 | `mFloorId` | `u32` |  |  |
-| 0x18 | `mVisible` | `bool` |  |  |
+| 0x8 | `mpShape` | `AreaHitShape*` |  | The floor's region, an `AreaHitShape` that `cData::load` reads with its type. |
+| 0x10 | `mShapeType` | `s32` |  | The shape's type, 9 in every file *(the value from ddon-extractor's decoding)*. |
+| 0x14 | `mFloorId` | `u32` |  | The floor the region selects, 0 to 6 (0 in 327). |
+| 0x18 | `mVisible` | `bool` |  | The floor is shown *(inferred: the name)*. |
 
 #### `rGUIMapSetting::cData::MyDTI`
 

@@ -15,12 +15,12 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `(anonymous)` | `cGroupParam::stSetCondition::anonymous_type` |  |  |
-| 0x0 | `(anonymous)` | `anonymous_type` |  |  |
-| 0x0 | `mAreaHit` | `u32` |  |  |
-| 0x0 | `mSimpleEv` | `u32` |  |  |
-| 0x0 | `mSetMax` | `u32` |  |  |
-| 0x0 | `mSetCondition` | `u32` |  |  |
+| 0x0 | `(anonymous)` | `cGroupParam::stSetCondition::anonymous_type` |  | The union of the bit-fields and their word `mSetCondition`. |
+| 0x0 | `(anonymous)` | `anonymous_type` |  | The union of the bit-fields and their word `mSetCondition`. |
+| 0x0 | `mAreaHit` | `u32` |  | Bit 0: the units are set when a player enters `mAreaHitShapeList` *(the bit from the load; inferred: the name)*. |
+| 0x0 | `mSimpleEv` | `u32` |  | Bit 1: set by a simple event *(the bit from the load; inferred: the name)*. |
+| 0x0 | `mSetMax` | `u32` |  | Bits 2 to 9 (mask 0x3fc in `load`): the most units set at once, an `s32` in the file *(inferred: the name)*. |
+| 0x0 | `mSetCondition` | `u32` |  | The whole word. |
 
 ## Where the code reads it
 

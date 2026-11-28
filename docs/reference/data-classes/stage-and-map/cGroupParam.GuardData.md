@@ -15,8 +15,8 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `mQuestNo` | `u32` |  |  |
-| 0x4 | `mLayoutFlagNo` | `u32` |  |  |
+| 0x0 | `mQuestNo` | `u32` |  | The quest that guards the group, the fourth `u32` of `cGroupParam::load` *(inferred: the name)*. |
+| 0x4 | `mLayoutFlagNo` | `u32` |  | The layout flag of that quest, the fifth `u32` *(inferred: the name)*. |
 
 ## Where the code reads it
 

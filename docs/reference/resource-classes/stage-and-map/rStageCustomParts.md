@@ -58,6 +58,8 @@ The first 8 of 29 members.
 
 ## Data model
 
+The parts of a customizable stage: each part names the files that make it up (model, scenery and effect collisions, light, navigation mesh, effect provider, occluder) and the zones it uses, as [rStageInfo](rStageInfo.md) does for a whole stage, plus its area number, size and offset so the parts can be laid end to end. A list of filters follows. Only 5 stages still use this form; the rest use [rStageCustomPartsEx](rStageCustomPartsEx.md).
+
 <!-- data-model:generated begin -->
 The classes `rStageCustomParts` holds its data in, from the DWARF layout records: 9 types with 28 fields, 7 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -71,23 +73,23 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rStageCustomParts::Filter` |  | `MtObject` | 1 |
-| `rStageCustomParts::Filter::MyDTI` |  | `MtDTI` | 0 |
-| `rStageCustomParts::Info` |  | `MtObject` | 24 |
-| `rStageCustomParts::Info::MyDTI` |  | `MtDTI` | 0 |
-| `rStageCustomParts::MyDTI` |  | `MtDTI` | 0 |
-| `rStageCustomParts::Param` |  | `MtObject` | 2 |
-| `rStageCustomParts::Param::MyDTI` |  | `MtDTI` | 0 |
+| `rStageCustomParts::Filter` | A filter scheduler by name. | `MtObject` | 1 |
+| `rStageCustomParts::Filter::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
+| `rStageCustomParts::Info` | One part: the files of its model, collisions, light, navigation mesh, effects and occluder, and its zones. | `MtObject` | 24 |
+| `rStageCustomParts::Info::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
+| `rStageCustomParts::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
+| `rStageCustomParts::Param` | The parts' layout: the step between parts and a vertical offset. | `MtObject` | 2 |
+| `rStageCustomParts::Param::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
 
 ### Fields of `rStageCustomParts`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mParam` | `rStageCustomParts::Param` | 16 |  |
-| 0x80 | `mpArrayInfo` | `rStageCustomParts::Info*` |  |  |
-| 0x88 | `mArrayInfoNum` | `u32` |  |  |
-| 0x90 | `mpArrayFilter` | `rStageCustomParts::Filter*` |  |  |
-| 0x98 | `mArrayFilterNum` | `u32` |  |  |
+| 0x70 | `mParam` | `rStageCustomParts::Param` | 16 | The layout parameter, read first. |
+| 0x80 | `mpArrayInfo` | `rStageCustomParts::Info*` |  | The parts. |
+| 0x88 | `mArrayInfoNum` | `u32` |  | Their count. |
+| 0x90 | `mpArrayFilter` | `rStageCustomParts::Filter*` |  | The filters. |
+| 0x98 | `mArrayFilterNum` | `u32` |  | Their count. |
 
 ### Nested types
 
@@ -97,7 +99,7 @@ A class of 72 bytes (0x48); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mFilter` | `MT_CHAR[64]` |  |  |
+| 0x8 | `mFilter` | `MT_CHAR[64]` |  | The filter scheduler's path, up to 64 characters. |
 
 #### `rStageCustomParts::Filter::MyDTI`
 
@@ -111,30 +113,30 @@ A class of 832 bytes (0x340); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mModel` | `MT_CHAR[64]` |  |  |
-| 0x48 | `mScrSbc` | `MT_CHAR[3][64]` |  |  |
-| 0x108 | `mEffSbc` | `MT_CHAR[3][64]` |  |  |
-| 0x1c8 | `mLight` | `MT_CHAR[64]` |  |  |
-| 0x208 | `mNaviMesh` | `MT_CHAR[64]` |  |  |
-| 0x248 | `mEpv` | `MT_CHAR[64]` |  |  |
-| 0x288 | `mOccluder` | `MT_CHAR[64]` |  |  |
-| 0x2c8 | `mAreaNo` | `u16` |  |  |
-| 0x2ca | `mType` | `u16` |  |  |
-| 0x2cc | `mSize` | `u32` |  |  |
-| 0x2d0 | `mOffsetZ` | `f32` |  |  |
-| 0x2d4 | `mEpvIndexAlways` | `s32` |  |  |
-| 0x2d8 | `mEpvIndexDay` | `s32` |  |  |
-| 0x2dc | `mEpvIndexNight` | `s32` |  |  |
-| 0x2e0 | `mColor` | `MtColor` | 4 |  |
-| 0x2e8 | `mComment` | `MtString` | 8 |  |
-| 0x2f0 | `mEfcColorZone` | `cResPathEx` | 8 |  |
-| 0x2f8 | `mEfcCtrlZone` | `cResPathEx` | 8 |  |
-| 0x300 | `mIndoorZoneScr` | `cResPathEx` | 8 |  |
-| 0x308 | `mIndoorZoneEfc` | `cResPathEx` | 8 |  |
-| 0x310 | `mLightAndFogZone` | `cResPathEx` | 8 |  |
-| 0x318 | `mSoundAreaInfo` | `cResPathEx` | 8 |  |
-| 0x320 | `mZoneUnitCtrl` | `cResPathEx[3]` | 24 |  |
-| 0x338 | `mZoneStatus` | `cResPathEx` | 8 |  |
+| 0x8 | `mModel` | `MT_CHAR[64]` |  | The part's model scheduler path (as `rStageInfo::mprModel`). |
+| 0x48 | `mScrSbc` | `MT_CHAR[3][64]` |  | Up to three scenery collision paths (`rCollision`, the `_h` files). |
+| 0x108 | `mEffSbc` | `MT_CHAR[3][64]` |  | Up to three effect collision paths (the `_e` files). |
+| 0x1c8 | `mLight` | `MT_CHAR[64]` |  | The part's light scheduler path. |
+| 0x208 | `mNaviMesh` | `MT_CHAR[64]` |  | The part's navigation mesh path. |
+| 0x248 | `mEpv` | `MT_CHAR[64]` |  | The part's effect provider path. |
+| 0x288 | `mOccluder` | `MT_CHAR[64]` |  | The part's occluder path. |
+| 0x2c8 | `mAreaNo` | `u16` |  | The part's area number, which `rStageCustom::Area::mAreaNo` picks *(inferred: the names)*. |
+| 0x2ca | `mType` | `u16` |  | The part's type *(inferred: the name)*. |
+| 0x2cc | `mSize` | `u32` |  | The part's size *(inferred: the name)*. |
+| 0x2d0 | `mOffsetZ` | `f32` |  | The part's offset along Z, where it joins the previous one *(inferred: the name and `Param::mDelta`)*. |
+| 0x2d4 | `mEpvIndexAlways` | `s32` |  | The effect provider's entry played always (as `rStageInfo`). |
+| 0x2d8 | `mEpvIndexDay` | `s32` |  | Its entry played by day. |
+| 0x2dc | `mEpvIndexNight` | `s32` |  | Its entry played by night. |
+| 0x2e0 | `mColor` | `MtColor` | 4 | A colour of the part *(inferred: an editor colour, from the name beside `mComment`)*. |
+| 0x2e8 | `mComment` | `MtString` | 8 | The designer's comment. |
+| 0x2f0 | `mEfcColorZone` | `cResPathEx` | 8 | The effect colour zone (`rZone`), a class and a path. |
+| 0x2f8 | `mEfcCtrlZone` | `cResPathEx` | 8 | The effect control zone. |
+| 0x300 | `mIndoorZoneScr` | `cResPathEx` | 8 | The scenery's indoor zone (as `rStageInfo::mpZoneIndoorScr`). |
+| 0x308 | `mIndoorZoneEfc` | `cResPathEx` | 8 | The effects' indoor zone. |
+| 0x310 | `mLightAndFogZone` | `cResPathEx` | 8 | The light and fog zone. |
+| 0x318 | `mSoundAreaInfo` | `cResPathEx` | 8 | The sound area info (`rSoundAreaInfo`). |
+| 0x320 | `mZoneUnitCtrl` | `cResPathEx[3]` | 24 | Up to three unit control zones (as `rStageInfo::mpZoneUnitCtrl`). |
+| 0x338 | `mZoneStatus` | `cResPathEx` | 8 | The status zone (as `rStageInfo::mpZoneStatus`). |
 
 #### `rStageCustomParts::Info::MyDTI`
 
@@ -154,8 +156,8 @@ A class of 16 bytes (0x10); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mDelta` | `f32` |  |  |
-| 0xc | `mOffsetY` | `f32` |  |  |
+| 0x8 | `mDelta` | `f32` |  | The step between parts *(inferred: the name)*. |
+| 0xc | `mOffsetY` | `f32` |  | The parts' vertical offset *(inferred: the name)*. |
 
 #### `rStageCustomParts::Param::MyDTI`
 

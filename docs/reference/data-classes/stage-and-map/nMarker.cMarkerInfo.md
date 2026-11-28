@@ -14,10 +14,10 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mPosList` | `nMarker::cMarkerInfo::Vector3Array` | 32 |  |
-| 0x28 | `mCtrlFlagList` | `nMarker::cMarkerInfo::CtrlFlagArray` | 32 |  |
-| 0x48 | `mStageNo` | `s16` |  |  |
-| 0x4a | `mIsAdjoin` | `bool` |  |  |
+| 0x8 | `mPosList` | `nMarker::cMarkerInfo::Vector3Array` | 32 | The marker positions *(inferred: the name)*. |
+| 0x28 | `mCtrlFlagList` | `nMarker::cMarkerInfo::CtrlFlagArray` | 32 | One control flag per position *(inferred: the name)*. |
+| 0x48 | `mStageNo` | `s16` |  | The stage the markers are in, a stage-list number. |
+| 0x4a | `mIsAdjoin` | `bool` |  | The markers lead to an adjoining stage *(inferred: the name)*. |
 
 ## Where the code reads it
 

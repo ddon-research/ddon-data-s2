@@ -15,10 +15,10 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mAreaNo` | `u32` |  |  |
-| 0xc | `mSize` | `f32` |  |  |
-| 0x10 | `mModelName` | `MtString` | 8 |  |
-| 0x20 | `mConnectPos` | `MtVector3` | 16 |  |
+| 0x8 | `mAreaNo` | `u32` |  | The part's area number within the stage, 0 to 23. |
+| 0xc | `mSize` | `f32` |  | The part's extent, 0 to -28,000 *(inferred: a length along Z, from the values beside `mConnectPos`)*. |
+| 0x10 | `mModelName` | `MtString` | 8 | The map model of the part (`pd003_m01`, `rm000_m02`); empty for 19 parts. |
+| 0x20 | `mConnectPos` | `MtVector3` | 16 | Where the part joins the previous one: X always 0, Y 0 to -4,500, Z 0 to -87,600 *(inferred: the name and values)*. |
 
 ## Where the code reads it
 

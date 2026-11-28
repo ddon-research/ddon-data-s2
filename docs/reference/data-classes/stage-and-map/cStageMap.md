@@ -14,11 +14,11 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mStageNo` | `u16` |  |  |
-| 0xa | `mPartsNum` | `u16` |  |  |
-| 0xc | `mOffsetY` | `f32` |  |  |
-| 0x10 | `mStageFlag` | `u32` |  |  |
-| 0x18 | `mParamList` | `MtTypedArray<cStageMap::cParam>` | 32 |  |
+| 0x8 | `mStageNo` | `u16` |  | The stage, a stage-list number: 181 stages, 100 (Lestania) to 733. |
+| 0xa | `mPartsNum` | `u16` |  | How many map parts the stage has: 1 in 95 stages, up to 24 (Lestania); `mParamList` holds that many. |
+| 0xc | `mOffsetY` | `f32` |  | A vertical offset of the map: 0 (163), -400 (14) or -900 (4) *(inferred: the name)*. |
+| 0x10 | `mStageFlag` | `u32` |  | The stage flags, the same bits as `rStageInfo::mFlag` (8 custom ×48, 1024 wind off ×38, by ddon-extractor's names, a lead); `rStageMap::isField` and `isPartsStage` test it. |
+| 0x18 | `mParamList` | `MtTypedArray<cStageMap::cParam>` | 32 | The stage's parts, `mPartsNum` of them: a `u32` count, then each by `cParam::load`. |
 
 ## Where the code reads it
 

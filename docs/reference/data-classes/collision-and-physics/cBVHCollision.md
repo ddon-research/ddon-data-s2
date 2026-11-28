@@ -15,12 +15,12 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x10 | `mHeader` | `cBVHCollision::Header` | 64 |  |
-| 0x50 | `mpRootNodeBinary` | `cBVHCollision::NodeBinaryBasic*` |  |  |
-| 0x58 | `mpRootNodeBinaryOptimize` | `cBVHCollision::NodeBinaryOptimize*` |  |  |
-| 0x60 | `mpRootNodeQuad` | `cBVHCollision::NodeQuad*` |  |  |
-| 0x68 | `mpLeafIndexArray` | `u16*` |  |  |
-| 0x70 | `mpBuildOnlineWork` | `cBVHCollision::cWorkBuildOnlineFast*` |  |  |
+| 0x10 | `mHeader` | `cBVHCollision::Header` | 64 | The tree's header: magic, version, type, box and counts. |
+| 0x50 | `mpRootNodeBinary` | `cBVHCollision::NodeBinaryBasic*` |  | The root of the binary tree, for types that build one at run time *(inferred: the name)*. |
+| 0x58 | `mpRootNodeBinaryOptimize` | `cBVHCollision::NodeBinaryOptimize*` |  | The root of the optimised binary tree, each node holding its two children's boxes. |
+| 0x60 | `mpRootNodeQuad` | `cBVHCollision::NodeQuad*` |  | The root of the four-way tree, each node holding four boxes. |
+| 0x68 | `mpLeafIndexArray` | `u16*` |  | The leaves in tree order, `u16` indices. |
+| 0x70 | `mpBuildOnlineWork` | `cBVHCollision::cWorkBuildOnlineFast*` |  | Work memory for building the tree at run time. |
 
 ## Where the code reads it
 

@@ -14,11 +14,11 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mAreaName` | `MtString` | 8 |  |
-| 0x10 | `mPrio` | `u32` |  |  |
-| 0x18 | `mShapeList` | `MtArray` | 32 |  |
-| 0x38 | `mprOCC` | `rOccluder*` |  |  |
-| 0x40 | `mbOCC` | `bool` |  |  |
+| 0x8 | `mAreaName` | `MtString` | 8 | The area's name. |
+| 0x10 | `mPrio` | `u32` |  | Its priority where areas overlap *(inferred: the name)*. |
+| 0x18 | `mShapeList` | `MtArray` | 32 | Its shapes. |
+| 0x38 | `mprOCC` | `rOccluder*` |  | The occluders that apply inside it (`rOccluder`). |
+| 0x40 | `mbOCC` | `bool` |  | The occluders are on *(inferred: the name)*. |
 
 ## Where the code reads it
 

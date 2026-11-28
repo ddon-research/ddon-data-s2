@@ -15,10 +15,10 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x10 | `mHeight` | `f32` |  |  |
-| 0x14 | `mTopRadius` | `f32` |  |  |
-| 0x20 | `mPos` | `MtVector3` | 16 |  |
-| 0x30 | `mBottomRadius` | `f32` |  |  |
+| 0x10 | `mHeight` | `f32` |  | The cone's height *(inferred: the name)*. |
+| 0x14 | `mTopRadius` | `f32` |  | The radius at the top *(inferred: the name)*. |
+| 0x20 | `mPos` | `MtVector3` | 16 | The cone's base position *(inferred: the name)*. |
+| 0x30 | `mBottomRadius` | `f32` |  | The radius at the bottom *(inferred: the name)*. |
 
 ## Where the code reads it
 

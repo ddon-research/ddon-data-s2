@@ -54,6 +54,8 @@ ddon-extractor's JSON agrees on all 13 values compared.
 
 ## Data model
 
+The map spot stage list names the 13 stages that have an [rMapSpotData](rMapSpotData.md) file, from 200 (The White Dragon Temple) to 905.
+
 <!-- data-model:generated begin -->
 The classes `rMapSpotStageList` holds its data in, from the DWARF layout records: 3 types with 1 field, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -67,16 +69,16 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rMapSpotStageList::Data` |  | `MtObject` | 1 |
-| `rMapSpotStageList::Data::MyDTI` |  | `MtDTI` | 0 |
-| `rMapSpotStageList::MyDTI` |  | `MtDTI` | 0 |
+| `rMapSpotStageList::Data` | A stage that has map spots. | `MtObject` | 1 |
+| `rMapSpotStageList::Data::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
+| `rMapSpotStageList::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
 
 ### Fields of `rMapSpotStageList`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mpArray` | `rMapSpotStageList::Data*` |  |  |
-| 0x78 | `mArrayNum` | `u32` |  |  |
+| 0x70 | `mpArray` | `rMapSpotStageList::Data*` |  | The stages, 13 in the one file. |
+| 0x78 | `mArrayNum` | `u32` |  | Their count. |
 
 ### Nested types
 
@@ -86,7 +88,7 @@ A class of 16 bytes (0x10); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mStageNo` | `s32` |  |  |
+| 0x8 | `mStageNo` | `s32` |  | The stage, 200 (The White Dragon Temple) to 905; each has an `rMapSpotData` file *(inferred: 13 stages here, 13 `rMapSpotData` files)*. |
 
 #### `rMapSpotStageList::Data::MyDTI`
 

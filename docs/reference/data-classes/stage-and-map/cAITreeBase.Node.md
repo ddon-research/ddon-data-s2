@@ -15,8 +15,8 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mNumberOfObject` | `u32` |  |  |
-| 0x10 | `mpObjectList` | `cAITreeBase::Node::ObjectList*` |  |  |
+| 0x8 | `mNumberOfObject` | `u32` |  | How many objects are in the cell. |
+| 0x10 | `mpObjectList` | `cAITreeBase::Node::ObjectList*` |  | The objects in it. |
 
 ## Where the code reads it
 

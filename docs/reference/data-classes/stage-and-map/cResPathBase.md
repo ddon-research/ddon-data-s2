@@ -14,7 +14,7 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `mId` | `u64` |  |  |
+| 0x0 | `mId` | `u64` |  | The referenced resource's id *(inferred: the name; in the files a `cResPathEx` is written as a class DTI id and a path, which ddon-extractor decodes)*. |
 
 ## Where the code reads it
 

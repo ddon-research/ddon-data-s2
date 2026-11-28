@@ -34,6 +34,8 @@ The game's list of occluder areas for a stage: an XFS object graph whose entries
 
 ## Data model
 
+The extended occluder divides a stage into named areas, each entered through its zone shapes and each with its own [rOccluder](rOccluder.md), so the set of occluders changes with where the camera is *(inferred: the names)*. 17 stages have one.
+
 <!-- data-model:generated begin -->
 The classes `rOccluderEx` holds its data in, from the DWARF layout records: 4 types with 10 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -47,15 +49,15 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rOccluderEx::MyDTI` |  | `MtDTI` | 0 |
-| [`sOccluderEx::Area`](../../data-classes/stage-and-map/sOccluderEx.Area.md) |  | `MtObject` | 5 |
-| [`sOccluderEx::Shape`](../../data-classes/stage-and-map/sOccluderEx.Shape.md) |  | `MtObject` | 3 |
+| `rOccluderEx::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
+| [`sOccluderEx::Area`](../../data-classes/stage-and-map/sOccluderEx.Area.md) | An area with its own occluder set, entered through its shapes. | `MtObject` | 5 |
+| [`sOccluderEx::Shape`](../../data-classes/stage-and-map/sOccluderEx.Shape.md) | A shape of such an area. | `MtObject` | 3 |
 
 ### Fields of `rOccluderEx`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mAreaList` | `MtArray` | 32 |  |
+| 0x70 | `mAreaList` | `MtArray` | 32 | The areas. |
 
 ### Nested types
 

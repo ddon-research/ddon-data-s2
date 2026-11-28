@@ -15,8 +15,8 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mLayoutID` | `nLayout::stLayoutID` | 4 |  |
-| 0xc | `mSplitID` | `nLayout::stSplitID` | 4 |  |
+| 0x8 | `mLayoutID` | `nLayout::stLayoutID` | 4 | A layout's id: `mArea` (the stage number, `st0123` → 123) and `mGroup`, the first two `u32` of `cID::load`; the parts of a `.lot` file name (see rLayout). |
+| 0xc | `mSplitID` | `nLayout::stSplitID` | 4 | The layout's split cell: `mSplitX` and `mSplitZ`, the last two `u32` of `cID::load`. |
 
 ## Where the code reads it
 

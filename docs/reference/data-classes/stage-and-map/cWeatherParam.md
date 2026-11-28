@@ -15,18 +15,18 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x10 | `mSunColor` | `MtVector3` | 16 |  |
-| 0x20 | `mMieScattering` | `MtVector3` | 16 |  |
-| 0x30 | `mMieDensity` | `f32` |  |  |
-| 0x34 | `mCloudHeight` | `f32` |  |  |
-| 0x38 | `mCloudiness` | `f32` |  |  |
-| 0x3c | `mCloudThickness` | `f32` |  |  |
-| 0x40 | `mCloudScattering` | `f32` |  |  |
-| 0x44 | `mCloudEccentricity` | `f32` |  |  |
-| 0x48 | `mMoonLRate` | `f32` |  |  |
-| 0x4c | `mSunIntensityRate` | `f32` |  |  |
-| 0x50 | `mEnvMapBaseScale` | `f32` |  |  |
-| 0x54 | `mFogDensity` | `f32` |  |  |
+| 0x10 | `mSunColor` | `MtVector3` | 16 | The sun's colour. |
+| 0x20 | `mMieScattering` | `MtVector3` | 16 | Mie scattering per colour, the haze around the sun. |
+| 0x30 | `mMieDensity` | `f32` |  | Its density. |
+| 0x34 | `mCloudHeight` | `f32` |  | The clouds' height. |
+| 0x38 | `mCloudiness` | `f32` |  | How much of the sky is cloud. |
+| 0x3c | `mCloudThickness` | `f32` |  | The clouds' thickness. |
+| 0x40 | `mCloudScattering` | `f32` |  | The light the clouds scatter. |
+| 0x44 | `mCloudEccentricity` | `f32` |  | The phase function's eccentricity for the clouds *(inferred: the scattering term)*. |
+| 0x48 | `mMoonLRate` | `f32` |  | A rate on the moon's light *(inferred: the name)*. |
+| 0x4c | `mSunIntensityRate` | `f32` |  | A rate on the sun's intensity. |
+| 0x50 | `mEnvMapBaseScale` | `f32` |  | A scale on the environment map. |
+| 0x54 | `mFogDensity` | `f32` |  | The fog's density. |
 
 ## Where the code reads it
 

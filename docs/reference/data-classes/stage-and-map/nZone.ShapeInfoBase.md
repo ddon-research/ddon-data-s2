@@ -15,8 +15,8 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mDecay` | `f32` |  |  |
-| 0xc | `mIsNativeData` | `bool` |  |  |
+| 0x8 | `mDecay` | `f32` |  | How far the zone's effect fades past its edge, in world units *(inferred: the name; the unit a lead)*. |
+| 0xc | `mIsNativeData` | `bool` |  | The shape lives in a resource's buffer rather than its own allocation *(inferred: the name, as `AreaHitShape::mIsDeleteZone`)*. |
 
 ## Enums
 
@@ -24,20 +24,20 @@
 
 | Enumerator | Value | Meaning |
 | --- | --- | --- |
-| `SHAPE_TYPE_NONE` | 0 |  |
-| `SHAPE_TYPE_AREA` | 1 |  |
-| `SHAPE_TYPE_AABB` | 2 |  |
-| `SHAPE_TYPE_OBB` | 3 |  |
-| `SHAPE_TYPE_SPHERE` | 4 |  |
-| `SHAPE_TYPE_CAPSULE` | 5 |  |
-| `SHAPE_TYPE_CYLINDER` | 6 |  |
-| `SHAPE_TYPE_POINT` | 7 |  |
-| `SHAPE_TYPE_LINE` | 8 |  |
-| `SHAPE_TYPE_PANEL` | 9 |  |
-| `SHAPE_TYPE_CONE` | 10 |  |
-| `SHAPE_TYPE_GLOBAL` | 11 |  |
-| `SHAPE_TYPE_NUM` | 12 |  |
-| `SHAPE_TYPE_INVALID` | -1 |  |
+| `SHAPE_TYPE_NONE` | 0 | No shape. |
+| `SHAPE_TYPE_AREA` | 1 | A vertical prism over four ground points: `ShapeInfoArea`. |
+| `SHAPE_TYPE_AABB` | 2 | An axis-aligned box: `ShapeInfoAABB`. |
+| `SHAPE_TYPE_OBB` | 3 | An oriented box: `ShapeInfoOBB`. |
+| `SHAPE_TYPE_SPHERE` | 4 | A sphere: `ShapeInfoSphere`. |
+| `SHAPE_TYPE_CAPSULE` | 5 | A capsule *(no class of it in this closure)*. |
+| `SHAPE_TYPE_CYLINDER` | 6 | A cylinder: `ShapeInfoCylinder`. |
+| `SHAPE_TYPE_POINT` | 7 | A point *(no class of it in this closure)*. |
+| `SHAPE_TYPE_LINE` | 8 | A line *(no class of it in this closure)*. |
+| `SHAPE_TYPE_PANEL` | 9 | A panel *(no class of it in this closure)*. |
+| `SHAPE_TYPE_CONE` | 10 | A cone: `ShapeInfoCone`. |
+| `SHAPE_TYPE_GLOBAL` | 11 | The whole space *(inferred: the name)*. |
+| `SHAPE_TYPE_NUM` | 12 | The count of shape types. |
+| `SHAPE_TYPE_INVALID` | -1 | An invalid type. |
 
 ## Where the code reads it
 

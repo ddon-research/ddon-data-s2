@@ -58,6 +58,8 @@ The first 8 of 17 members.
 
 ## Data model
 
+The edit stage parameter holds stage set-ups for a development tool: schedulers, a player position, a sky and two weathers with the hour to show them at. One file in the client *(inferred: the name `Edit` and the editor colours)*.
+
 <!-- data-model:generated begin -->
 The classes `rEditStageParam` holds its data in, from the DWARF layout records: 9 types with 22 fields, 7 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -71,22 +73,22 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rEditStageParam::Info` |  | `MtObject` | 17 |
-| `rEditStageParam::Info::MyDTI` |  | `MtDTI` | 0 |
-| `rEditStageParam::Info::WeatherData` |  | `MtObject` | 3 |
-| `rEditStageParam::Info::WeatherData::MyDTI` |  | `MtDTI` | 0 |
-| `rEditStageParam::List` |  | `MtObject` | 1 |
-| `rEditStageParam::List::MyDTI` |  | `MtDTI` | 0 |
-| `rEditStageParam::MyDTI` |  | `MtDTI` | 0 |
+| `rEditStageParam::Info` | One stage set-up for the editor: its schedulers, player position and weather. | `MtObject` | 17 |
+| `rEditStageParam::Info::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
+| `rEditStageParam::Info::WeatherData` | A weather and the time of day to show it at. | `MtObject` | 3 |
+| `rEditStageParam::Info::WeatherData::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
+| `rEditStageParam::List` | A list of up to eight `Info` indices. | `MtObject` | 1 |
+| `rEditStageParam::List::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
+| `rEditStageParam::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
 
 ### Fields of `rEditStageParam`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mpArrayInfo` | `rEditStageParam::Info*` |  |  |
-| 0x78 | `mArrayInfoNum` | `u32` |  |  |
-| 0x80 | `mpArrayList` | `rEditStageParam::List*` |  |  |
-| 0x88 | `mArrayListNum` | `u32` |  |  |
+| 0x70 | `mpArrayInfo` | `rEditStageParam::Info*` |  | The set-ups. |
+| 0x78 | `mArrayInfoNum` | `u32` |  | Their count. |
+| 0x80 | `mpArrayList` | `rEditStageParam::List*` |  | The lists. |
+| 0x88 | `mArrayListNum` | `u32` |  | Their count. |
 
 ### Nested types
 
@@ -96,23 +98,23 @@ A class of 512 bytes (0x200); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mModelSdl` | `MT_CHAR[64]` |  |  |
-| 0x48 | `mFilterSdl` | `MT_CHAR[64]` |  |  |
-| 0x88 | `mLightSdl` | `MT_CHAR[64]` |  |  |
-| 0xc8 | `mOmListSdl` | `MT_CHAR[64]` |  |  |
-| 0x108 | `mReverb` | `u32` |  |  |
-| 0x110 | `mPlPos` | `MtVector3` | 16 |  |
-| 0x120 | `mPlRotY` | `f32` |  |  |
-| 0x124 | `mWeatherStageInfo` | `MT_CHAR[64]` |  |  |
-| 0x164 | `mWeatherParamInfo` | `MT_CHAR[64]` |  |  |
-| 0x1a8 | `mWeatherData` | `rEditStageParam::Info::WeatherData[2]` | 48 |  |
-| 0x1d8 | `mpSkyWep` | `cResPathEx` | 8 |  |
-| 0x1e0 | `mpRoomWep` | `cResPathEx` | 8 |  |
-| 0x1e8 | `mpEpv` | `cResPathEx` | 8 |  |
-| 0x1f0 | `mEpvIndexAlways` | `s32` |  |  |
-| 0x1f4 | `mEpvIndexDay` | `s32` |  |  |
-| 0x1f8 | `mEpvIndexNight` | `s32` |  |  |
-| 0x1fc | `mFlag` | `u32` |  |  |
+| 0x8 | `mModelSdl` | `MT_CHAR[64]` |  | The model scheduler path. |
+| 0x48 | `mFilterSdl` | `MT_CHAR[64]` |  | The filter scheduler path. |
+| 0x88 | `mLightSdl` | `MT_CHAR[64]` |  | The light scheduler path. |
+| 0xc8 | `mOmListSdl` | `MT_CHAR[64]` |  | The object list scheduler path *(inferred: `Om`)*. |
+| 0x108 | `mReverb` | `u32` |  | The sound reverb setting *(inferred: the name)*. |
+| 0x110 | `mPlPos` | `MtVector3` | 16 | The player's start position *(inferred: `Pl`)*. |
+| 0x120 | `mPlRotY` | `f32` |  | The player's facing *(inferred: the name)*. |
+| 0x124 | `mWeatherStageInfo` | `MT_CHAR[64]` |  | The sky set-up's path (`rWeatherStageInfo`). |
+| 0x164 | `mWeatherParamInfo` | `MT_CHAR[64]` |  | The weather parameters' path (`rWeatherParamInfoTbl`). |
+| 0x1a8 | `mWeatherData` | `rEditStageParam::Info::WeatherData[2]` | 48 | Two weathers with their times. |
+| 0x1d8 | `mpSkyWep` | `cResPathEx` | 8 | The sky's weather effect. |
+| 0x1e0 | `mpRoomWep` | `cResPathEx` | 8 | The room's weather effect. |
+| 0x1e8 | `mpEpv` | `cResPathEx` | 8 | The effect provider. |
+| 0x1f0 | `mEpvIndexAlways` | `s32` |  | Its entry played always. |
+| 0x1f4 | `mEpvIndexDay` | `s32` |  | Its entry by day. |
+| 0x1f8 | `mEpvIndexNight` | `s32` |  | Its entry by night. |
+| 0x1fc | `mFlag` | `u32` |  | The set-up's flags *(inferred: the name)*. |
 
 #### `rEditStageParam::Info::MyDTI`
 
@@ -126,9 +128,9 @@ A class of 24 bytes (0x18); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mWeatherID` | `u32` |  |  |
-| 0xc | `mHour` | `u32` |  |  |
-| 0x10 | `mMinite` | `u32` |  |  |
+| 0x8 | `mWeatherID` | `u32` |  | The weather, as `cWeatherParamInfo::mWeatherID` (1 to 3). |
+| 0xc | `mHour` | `u32` |  | The hour. |
+| 0x10 | `mMinite` | `u32` |  | The minute (the source's spelling). |
 
 #### `rEditStageParam::Info::WeatherData::MyDTI`
 
@@ -142,7 +144,7 @@ A class of 16 bytes (0x10); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mListTbl` | `s8[8]` |  |  |
+| 0x8 | `mListTbl` | `s8[8]` |  | Eight `Info` indices, -1 for none *(inferred: the name)*. |
 
 #### `rEditStageParam::List::MyDTI`
 

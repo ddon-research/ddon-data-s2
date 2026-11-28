@@ -54,6 +54,8 @@ The game cannot write these files: the class inherits `cResource::save`.
 
 ## Data model
 
+Map spot data lists the named spots on a stage's map: a position, the message that names it and a floor. 35 spots over 13 stages; the floor and group numbers are always -9999 (none) in this client. [rMapSpotStageList](rMapSpotStageList.md) lists the stages that have such a file.
+
 <!-- data-model:generated begin -->
 The classes `rMapSpotData` holds its data in, from the DWARF layout records: 3 types with 5 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -67,16 +69,16 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rMapSpotData::Data` |  | `MtObject` | 5 |
-| `rMapSpotData::Data::MyDTI` |  | `MtDTI` | 0 |
-| `rMapSpotData::MyDTI` |  | `MtDTI` | 0 |
+| `rMapSpotData::Data` | A spot marked on a stage's map. | `MtObject` | 5 |
+| `rMapSpotData::Data::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
+| `rMapSpotData::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
 
 ### Fields of `rMapSpotData`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mpArray` | `rMapSpotData::Data*` |  |  |
-| 0x78 | `mArrayNum` | `u32` |  |  |
+| 0x70 | `mpArray` | `rMapSpotData::Data*` |  | The spots, 35 over 13 files. |
+| 0x78 | `mArrayNum` | `u32` |  | Their count. |
 
 ### Nested types
 
@@ -86,11 +88,11 @@ A class of 48 bytes (0x30); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x10 | `mPos` | `MtVector3` | 16 |  |
-| 0x20 | `mMessId` | `u32` |  |  |
-| 0x24 | `mFloorNo` | `s32` |  |  |
-| 0x28 | `mGroupNo` | `s32` |  |  |
-| 0x2c | `mFloorCheck` | `bool` |  |  |
+| 0x10 | `mPos` | `MtVector3` | 16 | The spot's position, in world units. |
+| 0x20 | `mMessId` | `u32` |  | Its name, a message number, 456 to 966, each once *(inferred: the name)*. |
+| 0x24 | `mFloorNo` | `s32` |  | The floor it is on; always -9999 (none). |
+| 0x28 | `mGroupNo` | `s32` |  | A group number; always -9999 (none). |
+| 0x2c | `mFloorCheck` | `bool` |  | Whether its floor is tested; true in 21 *(inferred: the name)*. |
 
 #### `rMapSpotData::Data::MyDTI`
 

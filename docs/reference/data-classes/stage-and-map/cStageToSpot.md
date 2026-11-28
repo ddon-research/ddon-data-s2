@@ -14,9 +14,9 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mStageNo` | `u32` |  |  |
-| 0xc | `mSpotId` | `u32` |  |  |
-| 0x10 | `mRecommendLevel` | `u8` |  |  |
+| 0x8 | `mStageNo` | `u32` |  | The stage, a stage-list number: 158 stages, 110 (Bloodbane Isle) to 952. |
+| 0xc | `mSpotId` | `u32` |  | The map spot the stage is shown at, 450 to 825 *(inferred: the name; the same ids as `cWarpLocation::mSpotId`, which ddon-extractor resolves to spot names)*. |
+| 0x10 | `mRecommendLevel` | `u8` |  | The recommended level, 1 to 79. |
 
 ## Where the code reads it
 

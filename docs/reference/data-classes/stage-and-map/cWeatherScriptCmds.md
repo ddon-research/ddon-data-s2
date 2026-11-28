@@ -15,7 +15,7 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mScripts` | `nDDOUtility::cArray<MtTypedArray<cWeatherScriptCmd>, 4>` |  |  |
+| 0x8 | `mScripts` | `nDDOUtility::cArray<MtTypedArray<cWeatherScriptCmd>, 4>` |  | Four lists of script commands *(inferred: one per time of day, from the count)*. |
 
 ## Where the code reads it
 

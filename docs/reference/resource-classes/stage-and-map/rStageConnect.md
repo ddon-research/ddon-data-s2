@@ -52,6 +52,8 @@ The game cannot write these files: the class inherits `cResource::save`.
 
 ## Data model
 
+Stage connect describes the points where a stage's parts meet and the paths between them: connectors, each a typed point in a part and map group, and connections from one connector to another through up to six on the way. 46 files in the client *(inferred: the members' names)*.
+
 <!-- data-model:generated begin -->
 The classes `rStageConnect` holds its data in, from the DWARF layout records: 6 types with 12 fields, 6 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -65,21 +67,21 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`nMarker::cMarkerInfo`](../../data-classes/stage-and-map/nMarker.cMarkerInfo.md) |  | `MtObject` | 4 |
-| `rStageConnect::Connect` |  | `MtObject` | 4 |
-| `rStageConnect::Connect::MyDTI` |  | `MtDTI` | 0 |
-| `rStageConnect::Data` |  | `MtObject` | 4 |
-| `rStageConnect::Data::MyDTI` |  | `MtDTI` | 0 |
-| `rStageConnect::MyDTI` |  | `MtDTI` | 0 |
+| [`nMarker::cMarkerInfo`](../../data-classes/stage-and-map/nMarker.cMarkerInfo.md) | A marker list: positions with control flags in one stage. | `MtObject` | 4 |
+| `rStageConnect::Connect` | A connection from one connector to another through up to six others. | `MtObject` | 4 |
+| `rStageConnect::Connect::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
+| `rStageConnect::Data` | A connector: a point of a given type in a stage part and map group. | `MtObject` | 4 |
+| `rStageConnect::Data::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
+| `rStageConnect::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
 
 ### Fields of `rStageConnect`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mpConnectorArray` | `rStageConnect::Data*` |  |  |
-| 0x78 | `mConnectorNum` | `u32` |  |  |
-| 0x80 | `mpConnectionArray` | `rStageConnect::Connect*` |  |  |
-| 0x88 | `mConnectionNum` | `u32` |  |  |
+| 0x70 | `mpConnectorArray` | `rStageConnect::Data*` |  | The connectors. |
+| 0x78 | `mConnectorNum` | `u32` |  | Their count. |
+| 0x80 | `mpConnectionArray` | `rStageConnect::Connect*` |  | The connections. |
+| 0x88 | `mConnectionNum` | `u32` |  | Their count. |
 
 ### Nested types
 
@@ -89,10 +91,10 @@ A class of 32 bytes (0x20); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mStart` | `s16` |  |  |
-| 0xa | `mGoal` | `s16` |  |  |
-| 0xc | `mIndex` | `s16[6]` |  |  |
-| 0x18 | `mIndexNum` | `u32` |  |  |
+| 0x8 | `mStart` | `s16` |  | The connector the connection starts at, an index into `mpConnectorArray` *(inferred: the name)*. |
+| 0xa | `mGoal` | `s16` |  | The connector it ends at *(inferred: the name)*. |
+| 0xc | `mIndex` | `s16[6]` |  | Up to six connectors on the way *(inferred: the name)*. |
+| 0x18 | `mIndexNum` | `u32` |  | How many of `mIndex` are used. |
 
 #### `rStageConnect::Connect::MyDTI`
 
@@ -106,10 +108,10 @@ A class of 48 bytes (0x30); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mType` | `u32` |  |  |
-| 0x10 | `mPos` | `MtVector3` | 16 |  |
-| 0x20 | `mPartsNo` | `u32` |  |  |
-| 0x24 | `mMapGroup` | `u32` |  |  |
+| 0x8 | `mType` | `u32` |  | The connector's kind *(inferred: the name)*. |
+| 0x10 | `mPos` | `MtVector3` | 16 | Its position, in world units. |
+| 0x20 | `mPartsNo` | `u32` |  | The stage part it is in *(inferred: the name)*. |
+| 0x24 | `mMapGroup` | `u32` |  | The map group it is in *(inferred: the name)*. |
 
 #### `rStageConnect::Data::MyDTI`
 

@@ -15,15 +15,15 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mpRoot` | `cDynamicBVHCollision::Node*` |  |  |
-| 0x10 | `mUpdateBackNum` | `s32` |  |  |
-| 0x14 | `mLeafNum` | `u32` |  |  |
-| 0x18 | `mpReservedNodeArray` | `cDynamicBVHCollision::Node*` |  |  |
-| 0x20 | `mppReservedNodeNoUseArray` | `cDynamicBVHCollision::Node* *` |  |  |
-| 0x28 | `mReservedNodeNoUseNum` | `u32` |  |  |
-| 0x2c | `mReservedNodeNoUseMax` | `u32` |  |  |
-| 0x30 | `mNoUseNodeArray` | `MtCollisionUtil::MtArrayEx` | 56 |  |
-| 0x68 | `mIsEnableSplitAndStock` | `bool` |  |  |
+| 0x8 | `mpRoot` | `cDynamicBVHCollision::Node*` |  | The tree's root. |
+| 0x10 | `mUpdateBackNum` | `s32` |  | How far up an update walks *(inferred: the name)*. |
+| 0x14 | `mLeafNum` | `u32` |  | How many leaves. |
+| 0x18 | `mpReservedNodeArray` | `cDynamicBVHCollision::Node*` |  | Nodes allocated ahead. |
+| 0x20 | `mppReservedNodeNoUseArray` | `cDynamicBVHCollision::Node* *` |  | The reserved nodes not in use. |
+| 0x28 | `mReservedNodeNoUseNum` | `u32` |  | How many are free. |
+| 0x2c | `mReservedNodeNoUseMax` | `u32` |  | How many there are. |
+| 0x30 | `mNoUseNodeArray` | `MtCollisionUtil::MtArrayEx` | 56 | Freed nodes for reuse. |
+| 0x68 | `mIsEnableSplitAndStock` | `bool` |  | Split and keep nodes ahead *(inferred: the name)*. |
 
 ## Enums
 
@@ -31,9 +31,9 @@
 
 | Enumerator | Value | Meaning |
 | --- | --- | --- |
-| `UPDATE_LV0` | 0 |  |
-| `UPDATE_LV1` | 1 |  |
-| `UPDATE_LV2` | 2 |  |
+| `UPDATE_LV0` | 0 | Update level 0, the cheapest *(inferred: the name)*. |
+| `UPDATE_LV1` | 1 | Update level 1. |
+| `UPDATE_LV2` | 2 | Update level 2. |
 
 ## Where the code reads it
 

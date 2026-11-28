@@ -48,6 +48,8 @@ The [rTbl2](../../formats/rtbl2.md) table loads through `rTbl2<cPushRate>::load`
 
 ## Data model
 
+The push rate tables hold records of six rates *(inferred: how strongly characters push each other, from the name)*; what each of the six slots is is not in DWARF.
+
 <!-- data-model:generated begin -->
 The classes `rPushRate` holds its data in, from the DWARF layout records: 2 types with 1 field, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -61,8 +63,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cPushRate`](../../data-classes/collision-and-physics/cPushRate.md) |  | `MtObject` | 1 |
-| `rPushRate::MyDTI` |  | `MtDTI` | 0 |
+| [`cPushRate`](../../data-classes/collision-and-physics/cPushRate.md) | One push-rate record: six rates. | `MtObject` | 1 |
+| `rPushRate::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
 
 ### Fields of `rPushRate`
 

@@ -15,21 +15,21 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mIndex` | `u32` |  |  |
-| 0x10 | `mpNativeResource` | `rZone*` |  |  |
-| 0x20 | `mWorldOffset` | `MtVector3` | 16 |  |
-| 0x30 | `mQuaternion` | `MtQuaternion` | 16 |  |
-| 0x40 | `mWorldMatrix` | `MtMatrix` | 64 |  |
-| 0x80 | `mWorldInverseMatrix` | `MtMatrix` | 64 |  |
-| 0xc0 | `mpLayoutElementArray` | `nZone::cLayoutElement*` |  |  |
-| 0xc8 | `mLayoutElementNum` | `u32` |  |  |
-| 0xd0 | `mpContentsPool` | `nZone::cContentsPool*` |  |  |
-| 0xd8 | `mpGroupManagerDTI` | `const MtDTI*` |  |  |
-| 0xe0 | `mGroupManagerArray` | `MtTypedArray<cZoneLayout::cInGameGroupManager>` | 32 |  |
-| 0x100 | `mpDynamicBvhMaster` | `cZoneLayout::cDynamicBVHMaster*` |  |  |
-| 0x108 | `mFlgActive` | `bool` |  |  |
-| 0x109 | `mFlgEnableApplyOffset` | `bool` |  |  |
-| 0x10a | `mFlgEnableQuaternion` | `bool` |  |  |
+| 0x8 | `mIndex` | `u32` |  | The layout's index *(inferred: the name)*. |
+| 0x10 | `mpNativeResource` | `rZone*` |  | The `rZone` it places. |
+| 0x20 | `mWorldOffset` | `MtVector3` | 16 | Where the zone is placed in the world, for a zone that comes with an object or a stage part *(inferred: the name)*. |
+| 0x30 | `mQuaternion` | `MtQuaternion` | 16 | Its rotation, used with `mFlgEnableQuaternion`. |
+| 0x40 | `mWorldMatrix` | `MtMatrix` | 64 | The placement as a matrix. |
+| 0x80 | `mWorldInverseMatrix` | `MtMatrix` | 64 | Its inverse, to test points in the zone's space. |
+| 0xc0 | `mpLayoutElementArray` | `nZone::cLayoutElement*` |  | The placed copies of the zone's layout elements. |
+| 0xc8 | `mLayoutElementNum` | `u32` |  | How many. |
+| 0xd0 | `mpContentsPool` | `nZone::cContentsPool*` |  | The zone's contents pool. |
+| 0xd8 | `mpGroupManagerDTI` | `const MtDTI*` |  | The class of the group managers it makes. |
+| 0xe0 | `mGroupManagerArray` | `MtTypedArray<cZoneLayout::cInGameGroupManager>` | 32 | One in-game group manager per resource group. |
+| 0x100 | `mpDynamicBvhMaster` | `cZoneLayout::cDynamicBVHMaster*` |  | The dynamic BVH for moving elements. |
+| 0x108 | `mFlgActive` | `bool` |  | The layout is active. |
+| 0x109 | `mFlgEnableApplyOffset` | `bool` |  | Apply `mWorldOffset`. |
+| 0x10a | `mFlgEnableQuaternion` | `bool` |  | Apply `mQuaternion`. |
 
 ## Where the code reads it
 

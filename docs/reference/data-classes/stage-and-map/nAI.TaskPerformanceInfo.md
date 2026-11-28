@@ -15,12 +15,12 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mpDTI` | `const MtDTI*` |  |  |
-| 0x10 | `mOverloadManageType` | `u32` |  |  |
-| 0x14 | `mPerformanceIndicator` | `f32` |  |  |
-| 0x18 | `mAllowTime` | `f32` |  |  |
-| 0x1c | `mLODNum` | `u32` |  |  |
-| 0x20 | `mLODList` | `nAI::TaskPerformanceInfo::LOD*` |  |  |
+| 0x8 | `mpDTI` | `const MtDTI*` |  | The class the budget is for. |
+| 0x10 | `mOverloadManageType` | `u32` |  | What to do when over budget *(inferred: the name)*. |
+| 0x14 | `mPerformanceIndicator` | `f32` |  | The load indicator *(inferred: the name)*. |
+| 0x18 | `mAllowTime` | `f32` |  | The time allowed per frame *(inferred: the name)*. |
+| 0x1c | `mLODNum` | `u32` |  | How many levels of detail. |
+| 0x20 | `mLODList` | `nAI::TaskPerformanceInfo::LOD*` |  | The budget per level of detail. |
 
 ## Where the code reads it
 

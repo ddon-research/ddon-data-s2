@@ -15,12 +15,12 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x10 | `mHeight` | `f32` |  |  |
-| 0x14 | `mBottom` | `f32` |  |  |
-| 0x18 | `mConcaveStatus` | `u32` |  |  |
-| 0x1c | `mFlgConvex` | `bool` |  |  |
-| 0x20 | `mVertex` | `MtVector3[4]` | 64 |  |
-| 0x60 | `mConcaveCrossPos` | `MtVector3` | 16 |  |
+| 0x10 | `mHeight` | `f32` |  | The prism's top, the height above its bottom *(inferred: the name)*. |
+| 0x14 | `mBottom` | `f32` |  | The prism's bottom height *(inferred: the name)*. |
+| 0x18 | `mConcaveStatus` | `u32` |  | A `CONCAVE_STATUS`: how the four points form a concave quad, if they do. |
+| 0x1c | `mFlgConvex` | `bool` |  | The four points form a convex quad *(inferred: the name)*. |
+| 0x20 | `mVertex` | `MtVector3[4]` | 64 | The four ground points of the area, in world units. |
+| 0x60 | `mConcaveCrossPos` | `MtVector3` | 16 | Where the diagonals of a concave quad cross *(inferred: the name and `CONCAVE_CROSS_*`)*. |
 
 ## Enums
 
@@ -28,10 +28,10 @@
 
 | Enumerator | Value | Meaning |
 | --- | --- | --- |
-| `CONCAVE_DEFAULT` | 0 |  |
-| `CONCAVE_VERTEX_ROLL_INVERSE` | 1 |  |
-| `CONCAVE_CROSS_0312` | 2 |  |
-| `CONCAVE_CROSS_0123` | 3 |  |
+| `CONCAVE_DEFAULT` | 0 | Convex: no special handling *(inferred: the name)*. |
+| `CONCAVE_VERTEX_ROLL_INVERSE` | 1 | The points wind the other way *(inferred: the name)*. |
+| `CONCAVE_CROSS_0312` | 2 | Concave: split along the diagonal 0-3-1-2 *(inferred: the name)*. |
+| `CONCAVE_CROSS_0123` | 3 | Concave: split along the diagonal 0-1-2-3 *(inferred: the name)*. |
 
 ## Where the code reads it
 

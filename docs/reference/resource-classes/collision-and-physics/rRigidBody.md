@@ -40,6 +40,8 @@ The rigid bodies of a breakable object: per body a joint, collision and part mas
 
 ## Data model
 
+A rigid body file describes an object's physics: bodies attached to model joints, each with mass, friction, bounciness, damping, an inertia tensor, collision filters and one or more geometries. The names show this much; the class keeps the file's data whole and points into it, and no reader of the fields is in the export.
+
 <!-- data-model:generated begin -->
 The classes `rRigidBody` holds its data in, from the DWARF layout records: 4 types with 42 fields, 1 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -53,15 +55,15 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rRigidBody::MyDTI` |  | `MtDTI` | 0 |
+| `rRigidBody::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
 
 ### Fields of `rRigidBody`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mHeader` | `rRigidBody::HEADER` | 48 |  |
-| 0xa0 | `mBuffer` | `BYTE*` |  |  |
-| 0xa8 | `mRigidBody` | `rRigidBody::RIGID_BODY*` |  |  |
+| 0x70 | `mHeader` | `rRigidBody::HEADER` | 48 | The file header: counts, the model's scale and the bodies shown at start. |
+| 0xa0 | `mBuffer` | `BYTE*` |  | The file's data, kept whole: the bodies, geometries and parameters point into it *(inferred: the types)*. |
+| 0xa8 | `mRigidBody` | `rRigidBody::RIGID_BODY*` |  | The rigid bodies, `NumRigidBody` of them. |
 
 ### Nested types
 
@@ -71,12 +73,12 @@ A struct of 24 bytes (0x18); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `Type` | `s32` |  |  |
-| 0x0 | `MaterialNo` | `s32` |  |  |
-| 0x4 | `padding` | `u32` |  |  |
-| 0x8 | `Parameter` | `f32*` |  |  |
-| 0x10 | `UseBit` | `u32` |  |  |
-| 0x14 | `Density` | `f32` |  |  |
+| 0x0 | `Type` | `s32` |  | The geometry's shape kind *(inferred: the name)*. |
+| 0x0 | `MaterialNo` | `s32` |  | Its physics material *(inferred: the name)*. |
+| 0x4 | `padding` | `u32` |  | Padding. |
+| 0x8 | `Parameter` | `f32*` |  | The shape's parameters, `f32` values in the file's parameter block *(inferred: the name and `NumParameter`)*. |
+| 0x10 | `UseBit` | `u32` |  | Which levels or parts use it, as bits *(inferred: the name)*. |
+| 0x14 | `Density` | `f32` |  | Its density, for the body's mass *(inferred: the name)*. |
 
 #### `rRigidBody::HEADER`
 
@@ -84,14 +86,14 @@ A struct of 48 bytes (0x30); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `Magic` | `u32` |  |  |
-| 0x4 | `Version` | `u32` |  |  |
-| 0x8 | `NumLevel` | `u32` |  |  |
-| 0x8 | `NumRigidBody` | `u32` |  |  |
-| 0xc | `NumGeometry` | `u32` |  |  |
-| 0x10 | `ModelScale` | `MtFloat3A` | 12 |  |
-| 0x1c | `NumParameter` | `u32` |  |  |
-| 0x20 | `StartShowBit` | `u32[4]` |  |  |
+| 0x0 | `Magic` | `u32` |  | The file's magic. |
+| 0x4 | `Version` | `u32` |  | The file's version. |
+| 0x8 | `NumLevel` | `u32` |  | How many levels *(inferred: break stages, from `LevelBit`)*. |
+| 0x8 | `NumRigidBody` | `u32` |  | How many bodies. |
+| 0xc | `NumGeometry` | `u32` |  | How many geometries in the file. |
+| 0x10 | `ModelScale` | `MtFloat3A` | 12 | The model's scale. |
+| 0x1c | `NumParameter` | `u32` |  | How many shape parameters. |
+| 0x20 | `StartShowBit` | `u32[4]` |  | The parts shown at start, 128 bits *(inferred: the name)*. |
 
 #### `rRigidBody::MyDTI`
 
@@ -105,34 +107,34 @@ A struct of 184 bytes (0xb8); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `JointNo` | `s32` |  |  |
-| 0x4 | `StateBit` | `u32` |  |  |
-| 0x8 | `CollisionID` | `u32` |  |  |
-| 0xc | `CollisionBit` | `u32` |  |  |
-| 0x10 | `PartBit` | `u32[4]` |  |  |
-| 0x20 | `CenterOffset` | `MtFloat3A` | 12 |  |
-| 0x2c | `Restitution` | `f32` |  |  |
-| 0x30 | `StaticFriction` | `f32` |  |  |
-| 0x34 | `KineticFriction` | `f32` |  |  |
-| 0x38 | `LinearDamping` | `f32` |  |  |
-| 0x3c | `AngularDamping` | `f32` |  |  |
-| 0x40 | `InertiaTensor` | `MtFloat3x3` | 36 |  |
-| 0x64 | `padding` | `u32` |  |  |
-| 0x68 | `Geometry` | `rRigidBody::GEOMETRY*` |  |  |
-| 0x70 | `NumGeometry` | `u32` |  |  |
-| 0x74 | `Mass` | `f32` |  |  |
-| 0x78 | `LinearVelocity` | `MtFloat3A` | 12 |  |
-| 0x84 | `MaxLinearVelocity` | `f32` |  |  |
-| 0x88 | `AngularVelocity` | `MtFloat3A` | 12 |  |
-| 0x94 | `MaxAngularVelocity` | `f32` |  |  |
-| 0x98 | `reserve` | `u32` |  |  |
-| 0x9c | `LevelBit` | `u32` |  |  |
-| 0xa0 | `PrimaryFilter` | `u32` |  |  |
-| 0xa4 | `PrimaryAttribute` | `u32` |  |  |
-| 0xa8 | `SecondaryFilter` | `u32` |  |  |
-| 0xac | `SecondaryAttribute` | `u32` |  |  |
-| 0xb0 | `ScrollType` | `u32` |  |  |
-| 0xb4 | `ScrollFilter` | `u32` |  |  |
+| 0x0 | `JointNo` | `s32` |  | The model joint the body moves *(inferred: the name)*. |
+| 0x4 | `StateBit` | `u32` |  | The body's state flags *(inferred: the name)*. |
+| 0x8 | `CollisionID` | `u32` |  | Its collision id *(inferred: the name)*. |
+| 0xc | `CollisionBit` | `u32` |  | What it collides with, as bits *(inferred: the name)*. |
+| 0x10 | `PartBit` | `u32[4]` |  | The model parts it carries, 128 bits *(inferred: the name)*. |
+| 0x20 | `CenterOffset` | `MtFloat3A` | 12 | Its centre of mass from the joint *(inferred: the name)*. |
+| 0x2c | `Restitution` | `f32` |  | Its bounciness. |
+| 0x30 | `StaticFriction` | `f32` |  | Its static friction. |
+| 0x34 | `KineticFriction` | `f32` |  | Its sliding friction. |
+| 0x38 | `LinearDamping` | `f32` |  | How fast it loses speed. |
+| 0x3c | `AngularDamping` | `f32` |  | How fast it loses spin. |
+| 0x40 | `InertiaTensor` | `MtFloat3x3` | 36 | Its inertia tensor. |
+| 0x64 | `padding` | `u32` |  | Padding. |
+| 0x68 | `Geometry` | `rRigidBody::GEOMETRY*` |  | Its geometries, in the file's block. |
+| 0x70 | `NumGeometry` | `u32` |  | How many geometries the body has. |
+| 0x74 | `Mass` | `f32` |  | Its mass. |
+| 0x78 | `LinearVelocity` | `MtFloat3A` | 12 | Its velocity at start. |
+| 0x84 | `MaxLinearVelocity` | `f32` |  | The fastest it may move. |
+| 0x88 | `AngularVelocity` | `MtFloat3A` | 12 | Its spin at start. |
+| 0x94 | `MaxAngularVelocity` | `f32` |  | The fastest it may spin. |
+| 0x98 | `reserve` | `u32` |  | Reserved. |
+| 0x9c | `LevelBit` | `u32` |  | The levels it is in, as bits *(inferred: the name)*. |
+| 0xa0 | `PrimaryFilter` | `u32` |  | The collision filter's first word *(inferred: the name)*. |
+| 0xa4 | `PrimaryAttribute` | `u32` |  | The first attribute word *(inferred: the name)*. |
+| 0xa8 | `SecondaryFilter` | `u32` |  | The filter's second word *(inferred: the name)*. |
+| 0xac | `SecondaryAttribute` | `u32` |  | The second attribute word *(inferred: the name)*. |
+| 0xb0 | `ScrollType` | `u32` |  | How it reacts to scenery *(inferred: `Scr` as in the scenery collisions)*. |
+| 0xb4 | `ScrollFilter` | `u32` |  | Which scenery it collides with *(inferred: the name)*. |
 
 ### Readers
 

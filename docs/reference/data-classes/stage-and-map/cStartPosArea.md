@@ -14,8 +14,8 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mStartPosNo` | `u16` |  |  |
-| 0xa | `mAreaId` | `u16` |  |  |
+| 0x8 | `mStartPosNo` | `u16` |  | A start position number, 0 to 197, each once. |
+| 0xa | `mAreaId` | `u16` |  | Its area, 1 to 11: an `rLandInfo` area id, which `field_area_name`'s table names (1 Hidell Plains, 5 Dowe Valley). |
 
 ## Where the code reads it
 

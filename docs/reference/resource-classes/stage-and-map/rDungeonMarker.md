@@ -51,6 +51,8 @@ A dungeon stage's warp points: for each group of positions, the stage and group 
 
 ## Data model
 
+Dungeon markers describe the warps inside a dungeon stage: each warp starts in a layout group, uses some marker positions and leads to a stage and group. The names show this much; the evidence stops there.
+
 <!-- data-model:generated begin -->
 The classes `rDungeonMarker` holds its data in, from the DWARF layout records: 7 types with 6 fields, 7 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -64,21 +66,21 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rDungeonMarker::MyDTI` |  | `MtDTI` | 0 |
-| `rDungeonMarker::cPosition` |  | `MtObject` | 1 |
-| `rDungeonMarker::cPosition::MyDTI` |  | `MtDTI` | 0 |
-| `rDungeonMarker::cWarpInfo` |  | `MtObject` | 4 |
-| `rDungeonMarker::cWarpInfo::MyDTI` |  | `MtDTI` | 0 |
-| `rDungeonMarker::cWarpInfo::cIndex` |  | `MtObject` | 1 |
-| `rDungeonMarker::cWarpInfo::cIndex::MyDTI` |  | `MtDTI` | 0 |
+| `rDungeonMarker::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
+| `rDungeonMarker::cPosition` | One marker position. | `MtObject` | 1 |
+| `rDungeonMarker::cPosition::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
+| `rDungeonMarker::cWarpInfo` | A warp out of a dungeon group: the positions it uses and the stage and group it leads to. | `MtObject` | 4 |
+| `rDungeonMarker::cWarpInfo::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
+| `rDungeonMarker::cWarpInfo::cIndex` | An index into `mPositionList`. | `MtObject` | 1 |
+| `rDungeonMarker::cWarpInfo::cIndex::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
 
 ### Fields of `rDungeonMarker`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mWarpInfoList` | `rDungeonMarker::WarpInfoArray` | 32 |  |
-| 0x90 | `mPositionList` | `rDungeonMarker::PositionArray` | 32 |  |
-| 0xb0 | `mWarpStageNo` | `u16` |  |  |
+| 0x70 | `mWarpInfoList` | `rDungeonMarker::WarpInfoArray` | 32 | The warps *(inferred: the name)*. |
+| 0x90 | `mPositionList` | `rDungeonMarker::PositionArray` | 32 | The marker positions the warps index. |
+| 0xb0 | `mWarpStageNo` | `u16` |  | The dungeon stage the file is for *(inferred: the name)*. |
 
 ### Nested types
 
@@ -94,7 +96,7 @@ A class of 32 bytes (0x20); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x10 | `mPos` | `MtVector3` | 16 |  |
+| 0x10 | `mPos` | `MtVector3` | 16 | The position, in world units. |
 
 #### `rDungeonMarker::cPosition::MyDTI`
 
@@ -108,10 +110,10 @@ A class of 48 bytes (0x30); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mPosIndex` | `rDungeonMarker::cWarpInfo::IndexArray` | 32 |  |
-| 0x28 | `mGroupNo` | `s16` |  |  |
-| 0x2a | `mTargetStageNo` | `u16` |  |  |
-| 0x2c | `mTargetGroupNo` | `s16` |  |  |
+| 0x8 | `mPosIndex` | `rDungeonMarker::cWarpInfo::IndexArray` | 32 | The positions this warp uses, indices into `mPositionList`. |
+| 0x28 | `mGroupNo` | `s16` |  | The layout group the warp starts in *(inferred: the name)*. |
+| 0x2a | `mTargetStageNo` | `u16` |  | The stage it leads to. |
+| 0x2c | `mTargetGroupNo` | `s16` |  | The group it leads to *(inferred: the name)*. |
 
 #### `rDungeonMarker::cWarpInfo::MyDTI`
 
@@ -125,7 +127,7 @@ A class of 16 bytes (0x10); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mIndex` | `u8` |  |  |
+| 0x8 | `mIndex` | `u8` |  | The index, a `u8`. |
 
 #### `rDungeonMarker::cWarpInfo::cIndex::MyDTI`
 

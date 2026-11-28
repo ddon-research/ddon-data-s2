@@ -15,10 +15,10 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mZoneContentsArray` | `MtArray` | 32 |  |
-| 0x28 | `mGroupID` | `s32` |  |  |
-| 0x2c | `mRunCounter` | `u32[19]` |  |  |
-| 0x78 | `mFlgNativeData` | `bool` |  |  |
+| 0x8 | `mZoneContentsArray` | `MtArray` | 32 | The list's contents objects. |
+| 0x28 | `mGroupID` | `s32` |  | The group the list is for. |
+| 0x2c | `mRunCounter` | `u32[19]` |  | Run-time counters, 19 *(inferred: the name)*. |
+| 0x78 | `mFlgNativeData` | `bool` |  | The list lives in the resource's buffer. |
 
 ## Where the code reads it
 

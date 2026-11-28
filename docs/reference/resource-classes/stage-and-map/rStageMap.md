@@ -55,6 +55,8 @@ The game cannot write the table; the derived save inverts the load.
 
 ## Data model
 
+The stage map tells the map screen how each stage is drawn: 181 stages, each with its parts and how they stack. A stage made of several parts (Lestania has 24) lists each part's area number, map model and the position where it joins the others, so the screen can lay the part maps out as one. The stage flags are the same bits as [rStageInfo](rStageInfo.md)'s, and `rStageMap::isField` and `isPartsStage` test them.
+
 <!-- data-model:generated begin -->
 The classes `rStageMap` holds its data in, from the DWARF layout records: 3 types with 9 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -68,9 +70,9 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cStageMap`](../../data-classes/stage-and-map/cStageMap.md) |  | `MtObject` | 5 |
-| [`cStageMap::cParam`](../../data-classes/stage-and-map/cStageMap.cParam.md) |  | `MtObject` | 4 |
-| `rStageMap::MyDTI` |  | `MtDTI` | 0 |
+| [`cStageMap`](../../data-classes/stage-and-map/cStageMap.md) | One stage on the map screen: its parts and how they stack. | `MtObject` | 5 |
+| [`cStageMap::cParam`](../../data-classes/stage-and-map/cStageMap.cParam.md) | One part of a stage on the map: its area, model and where it joins the others. | `MtObject` | 4 |
+| `rStageMap::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
 
 ### Fields of `rStageMap`
 

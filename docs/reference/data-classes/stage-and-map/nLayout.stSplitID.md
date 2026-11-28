@@ -15,11 +15,11 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `(anonymous)` | `nLayout::stSplitID::anonymous_type` |  |  |
-| 0x0 | `(anonymous)` | `anonymous_type` |  |  |
-| 0x0 | `mSplitX` | `u32` |  |  |
-| 0x0 | `mSplitZ` | `u32` |  |  |
-| 0x0 | `mSplitID` | `u32` |  |  |
+| 0x0 | `(anonymous)` | `nLayout::stSplitID::anonymous_type` |  | The union of the split's two coordinates and their word `mSplitID`. |
+| 0x0 | `(anonymous)` | `anonymous_type` |  | The union of the split's two coordinates and their word `mSplitID`. |
+| 0x0 | `mSplitX` | `u32` |  | The split's column: the number after `m` in a `.lot` name (`st0123_16m19n` → 19), set by `rLayout::filePath2SplitID`. |
+| 0x0 | `mSplitZ` | `u32` |  | The split's row: the number after the first `_` (16 in that name). |
+| 0x0 | `mSplitID` | `u32` |  | Both as one word, for comparing splits. |
 
 ## Where the code reads it
 

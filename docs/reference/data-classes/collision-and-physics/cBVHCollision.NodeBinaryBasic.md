@@ -15,10 +15,10 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `ThisAABB` | `MtAABB` | 32 |  |
-| 0x20 | `NodeCommon` | `cBVHCollision::NodeBinaryCommon` | 6 |  |
-| 0x26 | `aFlgDelete` | `bool[2]` |  |  |
-| 0x28 | `pChild` | `cBVHCollision::NodeBinaryBasic* [2]` |  |  |
+| 0x0 | `ThisAABB` | `MtAABB` | 32 | The node's box. |
+| 0x20 | `NodeCommon` | `cBVHCollision::NodeBinaryCommon` | 6 | The child indices and status. |
+| 0x26 | `aFlgDelete` | `bool[2]` |  | Per child: free it with the node. |
+| 0x28 | `pChild` | `cBVHCollision::NodeBinaryBasic* [2]` |  | The two children. |
 
 ## Where the code reads it
 

@@ -53,6 +53,8 @@ Which set of parts a customizable stage uses, and the areas it has: a reference 
 
 ## Data model
 
+A customizable stage is built from interchangeable parts, and this file is its plan: the parts resource to build from ([rStageCustomParts](rStageCustomParts.md) or [rStageCustomPartsEx](rStageCustomPartsEx.md)), created as soon as the file loads, and the list of areas, each with an area number, a filter and a layout group. 159 stages have one. [How a stage is put together](../../../explanation/resources/stage-structure.md) shows how the three files work together.
+
 <!-- data-model:generated begin -->
 The classes `rStageCustom` holds its data in, from the DWARF layout records: 6 types with 28 fields, 4 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -66,19 +68,19 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rStageCustom::Area` |  | `MtObject` | 3 |
-| `rStageCustom::Area::MyDTI` |  | `MtDTI` | 0 |
-| `rStageCustom::MyDTI` |  | `MtDTI` | 0 |
-| [`rStageCustomParts::Info`](rStageCustomParts.md) |  | `MtObject` | 24 |
+| `rStageCustom::Area` | One area of the stage: which area number, filter and layout group it uses. | `MtObject` | 3 |
+| `rStageCustom::Area::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
+| `rStageCustom::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
+| [`rStageCustomParts::Info`](rStageCustomParts.md) | A part of the stage, from the parts resource `mprParts` names. | `MtObject` | 24 |
 
 ### Fields of `rStageCustom`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mprParts` | `rStageCustomParts*` |  |  |
-| 0x78 | `mpArrayArea` | `rStageCustom::Area*` |  |  |
-| 0x80 | `mArrayAreaNum` | `u32` |  |  |
-| 0x84 | `mPartsDataNo` | `s32` |  |  |
+| 0x70 | `mprParts` | `rStageCustomParts*` |  | The parts resource (`rStageCustomParts` or `rStageCustomPartsEx`): a class name and a path, created at once with `MODE_BLOCKING`. |
+| 0x78 | `mpArrayArea` | `rStageCustom::Area*` |  | The areas, each by `Area::load`. |
+| 0x80 | `mArrayAreaNum` | `u32` |  | Their count. |
+| 0x84 | `mPartsDataNo` | `s32` |  | Not in the file: set by `setPartsResNumber` after the areas *(inferred: which parts data the stage uses)*. |
 
 ### Nested types
 
@@ -88,9 +90,9 @@ A class of 16 bytes (0x10); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mAreaNo` | `s8` |  |  |
-| 0x9 | `mFilterNo` | `u8` |  |  |
-| 0xc | `mGroupNo` | `s32` |  |  |
+| 0x8 | `mAreaNo` | `s8` |  | The area's number, an `s8`: a part's `rStageCustomParts::Info::mAreaNo` *(inferred: the names)*. |
+| 0x9 | `mFilterNo` | `u8` |  | The filter it uses, a `u8` index into the parts' filters *(inferred: the name)*. |
+| 0xc | `mGroupNo` | `s32` |  | The layout group of the area, an `s32` *(inferred: the name)*. |
 
 #### `rStageCustom::Area::MyDTI`
 

@@ -58,6 +58,8 @@ The first 8 of 11 members.
 
 ## Data model
 
+A stage's sky set-up: the sky ([rSky](rSky.md)) and a second one for reflections, the star model, texture and catalogue, and how the stars and the environment map look. Most stages use one of two files, `scr\sky\w_st_no_sky` (233 stages) or `w_st_def` (60). See [Weather](../../../explanation/features/weather.md).
+
 <!-- data-model:generated begin -->
 The classes `rWeatherStageInfo` holds its data in, from the DWARF layout records: 1 type with 0 fields, 1 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -71,23 +73,23 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rWeatherStageInfo::MyDTI` |  | `MtDTI` | 0 |
+| `rWeatherStageInfo::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
 
 ### Fields of `rWeatherStageInfo`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mpSkyRes` | `res_ptr<rSky>` | 8 |  |
-| 0x78 | `mpRefSkyRes` | `res_ptr<rSky>` | 8 |  |
-| 0x80 | `mpModelScheduler` | `res_ptr<rScheduler>` | 8 |  |
-| 0x88 | `mpStarModel` | `res_ptr<rModel>` | 8 |  |
-| 0x90 | `mpStarTex` | `res_ptr<rTexture>` | 8 |  |
-| 0x98 | `mpStarCatalog` | `res_ptr<rStarCatalog>` | 8 |  |
-| 0xa0 | `mStarSize` | `f32` |  |  |
-| 0xa4 | `mStarrySkyIntensity` | `f32` |  |  |
-| 0xa8 | `mStarTwinkleAmplitude` | `f32` |  |  |
-| 0xb0 | `mEnvMapBaseColor` | `MtVector3[2]` | 32 |  |
-| 0xd0 | `mEnvMapBlendColorScale` | `f32[2]` |  |  |
+| 0x70 | `mpSkyRes` | `res_ptr<rSky>` | 8 | The sky (`rSky`): sun, moon, stars and the atmosphere's scattering. |
+| 0x78 | `mpRefSkyRes` | `res_ptr<rSky>` | 8 | A second sky used for reflections *(inferred: `Ref`)*. |
+| 0x80 | `mpModelScheduler` | `res_ptr<rScheduler>` | 8 | The sky model scheduler *(inferred: the name)*. |
+| 0x88 | `mpStarModel` | `res_ptr<rModel>` | 8 | The model the stars are drawn on. |
+| 0x90 | `mpStarTex` | `res_ptr<rTexture>` | 8 | The stars' texture. |
+| 0x98 | `mpStarCatalog` | `res_ptr<rStarCatalog>` | 8 | The star positions (`rStarCatalog`). |
+| 0xa0 | `mStarSize` | `f32` |  | The size a star is drawn at *(inferred: the name)*. |
+| 0xa4 | `mStarrySkyIntensity` | `f32` |  | The brightness of the starry sky *(inferred: the name)*. |
+| 0xa8 | `mStarTwinkleAmplitude` | `f32` |  | How strongly the stars twinkle *(inferred: the name)*. |
+| 0xb0 | `mEnvMapBaseColor` | `MtVector3[2]` | 32 | Two base colours of the environment map *(inferred: day and night, from the pair)*. |
+| 0xd0 | `mEnvMapBlendColorScale` | `f32[2]` |  | Two scales for blending them *(inferred: the name)*. |
 
 ### Nested types
 
@@ -103,8 +105,8 @@ No data members.
 
 | Enumerator | Value | Meaning |
 | --- | --- | --- |
-| `MAGIC_NUM` | 1598640983 |  |
-| `DATA_VERSION` | 7 |  |
+| `MAGIC_NUM` | 1598640983 | The file's magic, 0x5F494557 (`WEI_`). |
+| `DATA_VERSION` | 7 | The format version the load requires, 7. |
 
 ### Other resources it names
 

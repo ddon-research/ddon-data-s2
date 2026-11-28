@@ -14,12 +14,12 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mID` | `u16` |  |  |
-| 0xc | `mToFrame` | `f32` |  |  |
-| 0x10 | `mWaterLRate` | `f32` |  |  |
-| 0x18 | `mScriptsEfc` | `cWeatherScriptCmds` | 136 |  |
-| 0xa0 | `mScriptsSound` | `cWeatherScriptCmds` | 136 |  |
-| 0x128 | `mWeatherAttrFlag` | `cWeatherAttrFlag` | 4 |  |
+| 0x8 | `mID` | `u16` |  | The weather's id, 0 to 3, four in the one file *(ddon-extractor names them; the client's GMD not resolved here)*. |
+| 0xc | `mToFrame` | `f32` |  | The frames the change to it takes, 200 for all *(inferred: the name)*. |
+| 0x10 | `mWaterLRate` | `f32` |  | A water level rate: 1, 1, 0.5 and 0.25 *(inferred: the name)*. |
+| 0x18 | `mScriptsEfc` | `cWeatherScriptCmds` | 136 | The effect script commands. |
+| 0xa0 | `mScriptsSound` | `cWeatherScriptCmds` | 136 | The sound script commands. |
+| 0x128 | `mWeatherAttrFlag` | `cWeatherAttrFlag` | 4 | The weather's attribute flags *(inferred: the name)*. |
 
 ## Enums
 
@@ -27,7 +27,7 @@
 
 | Enumerator | Value | Meaning |
 | --- | --- | --- |
-| `DATA_VERSION` | 16 |  |
+| `DATA_VERSION` | 16 | The version the load requires, 16. |
 
 ## Where the code reads it
 

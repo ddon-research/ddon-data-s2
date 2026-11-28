@@ -14,15 +14,15 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `(anonymous)` | `cBVHCollision::NodeQuadBase::anonymous_type` |  |  |
-| 0x0 | `(anonymous)` | `anonymous_type` |  |  |
-| 0x0 | `Status` | `u8` |  |  |
-| 0x1 | `Status0` | `u8` |  |  |
-| 0x2 | `Status1` | `u8` |  |  |
-| 0x3 | `Status2` | `u8` |  |  |
-| 0x0 | `StatusU32` | `u32` |  |  |
-| 0x4 | `ChildIndex` | `u16[4]` |  |  |
-| 0xc | `_padding` | `u32` |  |  |
+| 0x0 | `(anonymous)` | `cBVHCollision::NodeQuadBase::anonymous_type` |  | A union of the status bytes and their word `StatusU32`. |
+| 0x0 | `(anonymous)` | `anonymous_type` |  | A union of the status bytes and their word `StatusU32`. |
+| 0x0 | `Status` | `u8` |  | The node's status byte *(inferred: which children are leaves or empty)*. |
+| 0x1 | `Status0` | `u8` |  | Status byte 0 *(inferred: the name)*. |
+| 0x2 | `Status1` | `u8` |  | Status byte 1 *(inferred: the name)*. |
+| 0x3 | `Status2` | `u8` |  | Status byte 2 *(inferred: the name)*. |
+| 0x0 | `StatusU32` | `u32` |  | The status bytes as one word. |
+| 0x4 | `ChildIndex` | `u16[4]` |  | The four children's indices. |
+| 0xc | `_padding` | `u32` |  | Padding to 16 bytes. |
 
 ## Where the code reads it
 

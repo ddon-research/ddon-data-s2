@@ -46,6 +46,8 @@ The [rTbl2](../../formats/rtbl2.md) table loads through `rTbl2<cWeatherFogInfo>:
 
 ## Data model
 
+A weather's fog over the day: three settings per file, at 04:00, 12:00 and 20:30 of the game clock, each with the distance the fog starts and is full, its density curve and colour. 182 files, one per weather of a stage. See [Weather](../../../explanation/features/weather.md).
+
 <!-- data-model:generated begin -->
 The classes `rWeatherFogInfo` holds its data in, from the DWARF layout records: 3 types with 6 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -59,8 +61,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cWeatherFogInfo`](../../data-classes/stage-and-map/cWeatherFogInfo.md) |  | `cWeatherObjectRes` | 6 |
-| `rWeatherFogInfo::MyDTI` |  | `MtDTI` | 0 |
+| [`cWeatherFogInfo`](../../data-classes/stage-and-map/cWeatherFogInfo.md) | The fog at one time of day: its start, end, density and colour. | `cWeatherObjectRes` | 6 |
+| `rWeatherFogInfo::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
 
 ### Fields of `rWeatherFogInfo`
 

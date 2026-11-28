@@ -15,24 +15,24 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mpOwner` | `MtObject*` |  |  |
-| 0x10 | `mOwnerId` | `u32` |  |  |
-| 0x14 | `mbEnable` | `bool` |  |  |
-| 0x15 | `mbFix` | `bool` |  |  |
-| 0x16 | `mUID` | `u16` |  |  |
-| 0x18 | `mDetect` | `u32` |  |  |
-| 0x20 | `mpShape` | `AreaHitShape*` |  |  |
-| 0x28 | `mAttr` | `u32` |  |  |
-| 0x30 | `mWorld` | `MtVector3` | 16 |  |
-| 0x40 | `mLocal` | `MtVector3` | 16 |  |
-| 0x50 | `mRotate` | `MtVector3` | 16 |  |
-| 0x60 | `mCkAngle` | `f32` |  |  |
-| 0x64 | `mCkRange` | `f32` |  |  |
-| 0x68 | `mCkToward` | `f32` |  |  |
-| 0x70 | `mpSpTarget` | `uDDOModel*` |  |  |
-| 0x80 | `mRefPos` | `MtVector3` | 16 |  |
-| 0x90 | `mRefJointNo` | `u32` |  |  |
-| 0x94 | `mOwnerJointNo` | `u32` |  |  |
+| 0x8 | `mpOwner` | `MtObject*` |  | The object that owns the area hit *(inferred: the name)*. |
+| 0x10 | `mOwnerId` | `u32` |  | The owner's id *(inferred: the name)*. |
+| 0x14 | `mbEnable` | `bool` |  | The test is on *(inferred: the name)*. |
+| 0x15 | `mbFix` | `bool` |  | The shape is fixed in the world rather than following the owner *(inferred: the name)*. |
+| 0x16 | `mUID` | `u16` |  | A unique id among the area hits *(inferred: the name)*. |
+| 0x18 | `mDetect` | `u32` |  | What the test detected, as bits *(inferred: the name)*. |
+| 0x20 | `mpShape` | `AreaHitShape*` |  | The `AreaHitShape` tested, one of `cGroupParam::mAreaHitShapeList` *(inferred: the types)*. |
+| 0x28 | `mAttr` | `u32` |  | The kinds of target tested, as bits *(inferred: the name)*. |
+| 0x30 | `mWorld` | `MtVector3` | 16 | The shape's position in the world *(inferred: the name)*. |
+| 0x40 | `mLocal` | `MtVector3` | 16 | The shape's position relative to the owner *(inferred: the name)*. |
+| 0x50 | `mRotate` | `MtVector3` | 16 | The shape's rotation *(inferred: the name)*. |
+| 0x60 | `mCkAngle` | `f32` |  | The angle test's angle, from the shape's `mCheckAngle` *(inferred: the names)*. |
+| 0x64 | `mCkRange` | `f32` |  | The angle test's range, from `mCheckRange` *(inferred: the names)*. |
+| 0x68 | `mCkToward` | `f32` |  | The toward test's value, from `mCheckToward` *(inferred: the names)*. |
+| 0x70 | `mpSpTarget` | `uDDOModel*` |  | A model the shape is tied to *(inferred: the type `uDDOModel`)*. |
+| 0x80 | `mRefPos` | `MtVector3` | 16 | The reference position of the test *(inferred: the name)*. |
+| 0x90 | `mRefJointNo` | `u32` |  | The joint of `mpSpTarget` the shape follows *(inferred: the name)*. |
+| 0x94 | `mOwnerJointNo` | `u32` |  | The owner's joint the shape follows *(inferred: the name)*. |
 
 ## Where the code reads it
 

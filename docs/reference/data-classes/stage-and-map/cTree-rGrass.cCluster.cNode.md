@@ -15,9 +15,9 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mpParam` | `cNodeParam<rGrass::cCluster>*` |  |  |
-| 0x10 | `mpRight` | `cTree<rGrass::cCluster>::cNode*` |  |  |
-| 0x18 | `mpLeft` | `cTree<rGrass::cCluster>::cNode*` |  |  |
+| 0x8 | `mpParam` | `cNodeParam<rGrass::cCluster>*` |  | The node's cluster and box. |
+| 0x10 | `mpRight` | `cTree<rGrass::cCluster>::cNode*` |  | The right child. |
+| 0x18 | `mpLeft` | `cTree<rGrass::cCluster>::cNode*` |  | The left child. |
 
 ## Where the code reads it
 

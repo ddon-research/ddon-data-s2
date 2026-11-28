@@ -2,6 +2,8 @@
 
 Every player on a server sees the same hour, the same weather and the same moon. The server keeps that clock and sends its schedules ahead; the client turns them into a sky, a light and a fog for the stage the player stands in. This page explains how: the small objects that hold the clock, the weather manager that reads them every frame, the files each stage gives it, and where the server's part ends and the client's begins. It assumes [Stages, travel and the area master](world.md) and the [network layers](../architecture/network.md).
 
+How the sun, the sky lights and the sun's shadow are drawn and fade with the hour is explained in [Lighting and shadows](../architecture/rendering/lighting-and-shadows.md#the-time-of-day), and the fogs in [Post-processing and filters](../architecture/rendering/post-processing.md#the-fogs).
+
 !!! warning "Partial"
     The classes, members, enums and parameter names come from the ELF's debug information (DWARF), so they are facts. The weather's units (`sWeatherManager`, `cWeather*`, the weather and sky resources, the sky units, `cGameTime` and the clock GUI) hold 454 methods with code in 44 classes: 317 have a *rendered* body (code the reconstruction recovered) and 137 are *stubs* (a body not recovered) ([glossary](../../reference/glossary.md)). `sWeatherManager` has 125, 64 rendered; its drivers `updateWeatherTime`, `updateSkyParam`, `updateWeatherScript`, `updateLightParam` and `loadWeatherInfoTbl` are stubs, and so are the packet handlers. Where this page tells what one does, it cites IDA's decompilation of the ELF (corroboration only) and says so.
 

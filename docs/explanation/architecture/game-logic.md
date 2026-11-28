@@ -38,7 +38,7 @@ The game's world objects all derive from the framework's unit, and the next diag
 
 Legend: blue, XFramework (`capdev200/XFramework`); green, the game (`DD_ONLINE/prog`).
 
-- `uCoord` adds a position in the world; `uModel` a model to draw ([Rendering](rendering.md)).
+- `uCoord` adds a position in the world; `uModel` a model to draw ([Rendering](rendering/index.md)).
 - `uDDOModel` is the game's model unit. Below it are characters, weapons and armour (`uWeapon`, `uArmor`), animals (`uAnimal`), shells (`uShlBase`, the base of most of the 68 `uShl*` classes: arrows, homing shots, spell effects) and objects in the world (`uOmModel`, `uOmSimple`).
 - `uHuman` splits into the player (`uPlayer`) and the non-player humans (`uNpc`). Pawns are humans too *(inferred: no `uPawn` class exists; the pawn systems below work on `uHuman`)*.
 - Enemy behaviour is per enemy kind: 105 `nEnemy*` compile units, most named by a six-digit enemy number (`nEnemy010150`, `nEnemy015201`) or an action (`nEnemyAction015506`).

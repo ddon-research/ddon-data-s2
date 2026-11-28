@@ -72,7 +72,7 @@ Legend: green, the game; blue, XFramework; violet, MT; grey with a lined box, co
 | Game logic | areas, characters, jobs, AI, quests, parties, pawns | [Game logic](game-logic.md) |
 | Network | login and game server connections, packets, Caplink, sessions | [Network](network.md) |
 | GUI | the GUI system, widgets, menus, fonts, messages | [GUI](gui.md) |
-| Rendering | the renderer, draw layer, scene, models, materials, shaders, effects | [Rendering](rendering.md) |
+| Rendering | the renderer, draw layer, scene, models, materials, shaders, effects | [Rendering](rendering/index.md) |
 | Sound | the sound system, banks, requests, streams | [Sound](sound.md) |
 | Input, camera, physics, animation | pads and keyboards, cameras, collision and rigid bodies, motion and constraints | [Input, camera, physics, animation](input-camera-physics-animation.md) |
 | Resources | the resource system and its file formats | [Resources](resources.md) |

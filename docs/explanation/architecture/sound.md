@@ -3,7 +3,7 @@
 How the client plays sound: one sound system on the platform's audio library, banks and requests as resources, a chain of effects, and the game's sound units and managers. For readers who know the [resource system](../resources/lifecycle.md).
 
 !!! warning "Partial"
-    The classes and members are DWARF declarations. Of the sound code's methods with code (the `sSound`, `rSound`, `cSound`, `nSound` and `uSound` files), 1,172 of 1,733 have bodies. Playback itself, from a request to a voice, rests on structure.
+    The classes and members are DWARF declarations. Of the sound code's methods with code (the `sSound`, `rSound`, `cSound`, `nSound` and `uSound` files), 1,172 of 1,733 have a [rendered body](../../reference/glossary.md#rendered-body), real code in place of an empty one. Playback itself, from a request to a voice, rests on structure.
 
 ## The pieces
 
@@ -33,7 +33,7 @@ A voice's state in `sSound` is per channel and per listener: eight effect sends 
 
 ## Files
 
-The PC client's sound banks hold 12-byte programs and its requests 32-bit offsets; both are translated for the PS4 code ([PS4 and PC layouts](../resources/ps4-and-pc.md)). The PC archives also hold 90,483 entries of a type id that no class in the PS4 ELF has: the id is the name hash of `rSoundSourceMSADPCM`, the PC's sound format (the census of the client's files; [the id's hash](concepts.md#the-id-jamcrc-of-the-name)).
+The PC client's sound banks hold 12-byte programs and its requests 32-bit offsets; both are translated for the PS4 code ([PS4 and PC layouts](../resources/ps4-and-pc.md)). The PC archives also hold 90,483 entries of a type id that no class in the PS4 ELF has: the id is the name hash of `rSoundSourceMSADPCM`, the PC's sound format (the [census](../../reference/glossary.md#census) of the client's files; [the id's hash](concepts.md#the-id-jamcrc-of-the-name)).
 
 ### The codecs: MS-ADPCM on the PC, ATRAC9 on the PS4
 

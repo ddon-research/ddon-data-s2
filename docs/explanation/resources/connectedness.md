@@ -3,7 +3,7 @@
 Which kinds of resource load which others, and what a map is drawn from. This page groups the 291 resource classes into 13 categories and shows the links between the categories, then follows one stage file down to its textures. For readers who know the [resource lifecycle](lifecycle.md); the categories are the ones the [resource classes](../../reference/resource-classes/index.md) are filed under.
 
 !!! warning "Partial"
-    A link is counted only where something shows it: a DWARF member whose type names a resource class, a `create` call in a reconstructed body, a load the reconstruction's harness ran over the PC files, or a path or type id found in the files' bytes. A class whose load is a stub contributes only through its members, its files and the harness, so a link that runs through unreconstructed code can be missing. The counts are the reconstruction's graph of the resource classes: its links from DWARF and its links found in the files.
+    A link is counted only where something shows it: a DWARF member whose type names a resource class, a `create` call in a reconstructed body, a load the reconstruction's [harness](../../reference/glossary.md#harness) ran over the PC files, or a path or type id found in the files' bytes. A class whose load is a [stub](../../reference/glossary.md#stub) (its body not recovered) contributes only through its members, its files and the harness, so a link that runs through unreconstructed code can be missing. The counts are the reconstruction's graph of the resource classes: its links from DWARF and its links found in the files.
 
 ## What a link is
 

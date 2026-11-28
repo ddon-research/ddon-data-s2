@@ -3,7 +3,7 @@
 How the client talks to its servers: the two server connections, their packet framing and encryption, how packets are written, read and dispatched, and the framework's session layer beside them. For readers who know the [context view](index.md#3-context-and-scope). The packet names are in `packets/all_packets_v02030004.txt`.
 
 !!! warning "Partial"
-    The connection classes, packet header, packet classes and connection states are DWARF declarations. Of the network code's methods with code, 5,288 of 7,659 have bodies, but the transport's core is not among them: `cSeedServerConnection::connect`, `moveConnecting`, `moveHandShaking`, `moveConnected`, `analyzePacket`, `sendBuffer`, `Send` and `cryptCamellia` are stubs, as are 1,086 of `cNetGameServer`'s 2,063. The framing and the handshake below rest on names and structure, not on code.
+    The connection classes, packet header, packet classes and connection states are DWARF declarations. Of the network code's methods with code, 5,288 of 7,659 have a [rendered body](../../reference/glossary.md#rendered-body), real code in place of an empty one, but the transport's core is not among them: `cSeedServerConnection::connect`, `moveConnecting`, `moveHandShaking`, `moveConnected`, `analyzePacket`, `sendBuffer`, `Send` and `cryptCamellia` are [stubs](../../reference/glossary.md#stub), bodies not recovered, as are 1,086 of `cNetGameServer`'s 2,063. The framing and the handshake below rest on names and structure, not on code.
 
 ## Three layers of networking
 

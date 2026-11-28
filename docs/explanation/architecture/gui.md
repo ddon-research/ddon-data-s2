@@ -3,7 +3,7 @@
 Every screen of the game, from the title to the game menu, is drawn by one GUI framework. A screen is a unit like any other, built from a layout file into trees of objects and instances, and its texts and fonts are resources of their own. This page explains how those parts work together, then how the game builds its menus on top and which code opens which screen. It assumes [units](game-logic.md#units-and-move-lines) and the [resource system](../resources/lifecycle.md).
 
 !!! warning "Partial"
-    The classes and their links are DWARF declarations. Of the GUI code's methods with code (the `sGUI`, `uGUI`, `rGUI`, `cGUI`, `nGUI`, menu, layout, dialog and font files), 6,732 of 10,892 have bodies. How a frame lays out and draws a screen rests mostly on structure.
+    The classes and their links are DWARF declarations. Of the GUI code's methods with code (the `sGUI`, `uGUI`, `rGUI`, `cGUI`, `nGUI`, menu, layout, dialog and font files), 6,732 of 10,892 have a [rendered body](../../reference/glossary.md#rendered-body), real code in place of an empty one. How a frame lays out and draws a screen rests mostly on structure.
 
 ## The pieces
 

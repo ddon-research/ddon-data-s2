@@ -1,0 +1,110 @@
+<mxfile>
+  <diagram id="render-layers" name="Rendering layers">
+    <mxGraphModel grid="1" gridSize="10" page="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <!-- rendering.md "The layers": what records, what holds the commands, what reaches the device; arrows are members or declared parameters (DWARF), the dashed one is inferred. Below, cDraw::TAG. -->
+        <mxCell id="l-units" value="&lt;b&gt;Drawn units&lt;/b&gt;&lt;br&gt;uModel, uBaseModel, uLight, uShadow, uFilter, uFog, uSky, uCloud, uWater, uGrass, uEnvMap, uMirror, uScreenSpace" style="whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#dbeafe, #172554);strokeColor=light-dark(#1d4ed8, #60a5fa);fontColor=light-dark(#0c1a3d, #dbeafe);" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="280" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="l-fx" value="&lt;b&gt;Effects&lt;/b&gt;&lt;br&gt;sEffect, uEffect, cParticleManager, 19 cParticleGenerator* units, sGpuParticle" style="whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#dbeafe, #172554);strokeColor=light-dark(#1d4ed8, #60a5fa);fontColor=light-dark(#0c1a3d, #dbeafe);" vertex="1" parent="1">
+          <mxGeometry x="300" y="0" width="270" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="l-prim" value="&lt;b&gt;Primitives&lt;/b&gt;&lt;br&gt;sPrimitive, cPrim, cPrimBuffer, nPrim" style="whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#dbeafe, #172554);strokeColor=light-dark(#1d4ed8, #60a5fa);fontColor=light-dark(#0c1a3d, #dbeafe);" vertex="1" parent="1">
+          <mxGeometry x="590" y="0" width="210" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="l-draw" value="&lt;b&gt;Draw commands&lt;/b&gt;&lt;br&gt;cDraw : MtObject, with TAG, CMD and the state records" style="whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#dbeafe, #172554);strokeColor=light-dark(#1d4ed8, #60a5fa);fontColor=light-dark(#0c1a3d, #dbeafe);" vertex="1" parent="1">
+          <mxGeometry x="0" y="140" width="280" height="56" as="geometry"/>
+        </mxCell>
+        <mxCell id="l-res" value="&lt;b&gt;Resources&lt;/b&gt;&lt;br&gt;rModel, rTexture, rMaterial, rRenderTargetTexture, rSceneTexture, rSky, rGrass, rOccluder, rVertices" style="whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#fef3c7, #451a03);strokeColor=light-dark(#b45309, #fbbf24);fontColor=light-dark(#451a03, #fef3c7);" vertex="1" parent="1">
+          <mxGeometry x="590" y="134" width="210" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="l-render" value="&lt;b&gt;Render system&lt;/b&gt;&lt;br&gt;sRender : cSystem, sRenderExt : sRender" style="whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#dbeafe, #172554);strokeColor=light-dark(#1d4ed8, #60a5fa);fontColor=light-dark(#0c1a3d, #dbeafe);" vertex="1" parent="1">
+          <mxGeometry x="0" y="280" width="280" height="56" as="geometry"/>
+        </mxCell>
+        <mxCell id="l-scene" value="&lt;b&gt;Scene&lt;/b&gt;&lt;br&gt;sScene, sShadow, sOccluder, sOccluderEx, sEnvMapManager; the game's sSceneExt and sLightExt" style="whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#dbeafe, #172554);strokeColor=light-dark(#1d4ed8, #60a5fa);fontColor=light-dark(#0c1a3d, #dbeafe);" vertex="1" parent="1">
+          <mxGeometry x="300" y="280" width="270" height="56" as="geometry"/>
+        </mxCell>
+        <mxCell id="l-shader" value="&lt;b&gt;Shaders&lt;/b&gt;&lt;br&gt;sShader2, rShader2, rShaderPackage, rShaderCache" style="whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#dbeafe, #172554);strokeColor=light-dark(#1d4ed8, #60a5fa);fontColor=light-dark(#0c1a3d, #dbeafe);" vertex="1" parent="1">
+          <mxGeometry x="590" y="280" width="210" height="56" as="geometry"/>
+        </mxCell>
+        <mxCell id="l-dev" value="&lt;b&gt;Device layer&lt;/b&gt;, the nDraw namespace: Buffer, VertexBuffer, IndexBuffer, Texture, Shader, InputLayout, the four state objects, CommandCache, Query, Scene and the Material* classes" style="whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#dbeafe, #172554);strokeColor=light-dark(#1d4ed8, #60a5fa);fontColor=light-dark(#0c1a3d, #dbeafe);" vertex="1" parent="1">
+          <mxGeometry x="0" y="410" width="800" height="50" as="geometry"/>
+        </mxCell>
+        <!-- Members and declared parameters. -->
+        <mxCell id="e-record" value="cUnit::draw(cDraw*): records commands" style="endArrow=block;endFill=1;html=1;fontSize=10;labelBackgroundColor=default;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="l-units" target="l-draw">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-model" value="uModel::setModel(rModel*)" style="endArrow=block;endFill=1;html=1;fontSize=10;labelBackgroundColor=default;exitX=1;exitY=0.85;entryX=0;entryY=0.5;" edge="1" parent="1" source="l-units" target="l-res">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-holds" value="mDraw, mpDrawTags[2]" style="endArrow=block;endFill=1;html=1;fontSize=10;labelBackgroundColor=default;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="l-render" target="l-draw">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-submit" value="submits to the device" style="endArrow=block;endFill=1;html=1;dashed=1;fontSize=10;labelBackgroundColor=default;exitX=0.5;exitY=1;entryX=0.175;entryY=0;" edge="1" parent="1" source="l-render" target="l-dev">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-tex" value="rTexture::mpTexture: nDraw::Texture*" style="endArrow=block;endFill=1;html=1;fontSize=10;labelBackgroundColor=default;exitX=1;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="l-res" target="l-dev">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="840" y="169"/>
+              <mxPoint x="840" y="435"/>
+            </Array>
+            <mxPoint x="0" y="-60" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <!-- cDraw::TAG, not to scale. -->
+        <mxCell id="t-tag" value="&lt;b&gt;cDraw::TAG&lt;/b&gt;, 0x10 bytes: a sort key and its command (not to scale; bit 0 at the left)" style="text;html=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="0" y="490" width="600" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="g-pri" value="0x0 cmdpri: pri, bits 0-26" style="whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#dbeafe, #172554);strokeColor=light-dark(#1d4ed8, #60a5fa);fontColor=light-dark(#0c1a3d, #dbeafe);" vertex="1" parent="1">
+          <mxGeometry x="0" y="515" width="270" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="g-pass" value="pass, 27-31" style="whiteSpace=wrap;html=1;fontSize=9;fillColor=light-dark(#dbeafe, #172554);strokeColor=light-dark(#1d4ed8, #60a5fa);fontColor=light-dark(#0c1a3d, #dbeafe);" vertex="1" parent="1">
+          <mxGeometry x="270" y="515" width="60" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="g-pad" value="0x4 padding" style="whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#dbeafe, #172554);strokeColor=light-dark(#1d4ed8, #60a5fa);fontColor=light-dark(#0c1a3d, #dbeafe);" vertex="1" parent="1">
+          <mxGeometry x="330" y="515" width="90" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="g-pcmd" value="0x8 pcmd: cDraw::CMD*" style="whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#dbeafe, #172554);strokeColor=light-dark(#1d4ed8, #60a5fa);fontColor=light-dark(#0c1a3d, #dbeafe);" vertex="1" parent="1">
+          <mxGeometry x="420" y="515" width="170" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="g-cmd" value="a cDraw::CMD" style="whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#dbeafe, #172554);strokeColor=light-dark(#1d4ed8, #60a5fa);fontColor=light-dark(#0c1a3d, #dbeafe);" vertex="1" parent="1">
+          <mxGeometry x="660" y="515" width="140" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-pcmd" value="" style="endArrow=block;endFill=1;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="g-pcmd" target="g-cmd">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <!-- The legend. -->
+        <mxCell id="legend" value="Legend" style="swimlane;whiteSpace=wrap;html=1;startSize=30;" vertex="1" parent="1">
+          <mxGeometry x="0" y="580" width="860" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-framework" value="classes and records in memory" style="whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#dbeafe, #172554);strokeColor=light-dark(#1d4ed8, #60a5fa);fontColor=light-dark(#0c1a3d, #dbeafe);" vertex="1" parent="legend">
+          <mxGeometry x="10" y="38" width="160" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-data" value="resources loaded from files" style="whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#fef3c7, #451a03);strokeColor=light-dark(#b45309, #fbbf24);fontColor=light-dark(#451a03, #fef3c7);" vertex="1" parent="legend">
+          <mxGeometry x="180" y="38" width="150" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-arrow-line" value="" style="endArrow=block;endFill=1;html=1;" edge="1" parent="legend">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="345" y="54" as="sourcePoint"/>
+            <mxPoint x="385" y="54" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend-arrow" value="a member or a declared parameter" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;" vertex="1" parent="legend">
+          <mxGeometry x="390" y="42" width="180" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-dashed-line" value="" style="endArrow=block;endFill=1;dashed=1;html=1;" edge="1" parent="legend">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="580" y="54" as="sourcePoint"/>
+            <mxPoint x="620" y="54" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend-dashed" value="inferred: the submission's bodies are not examined" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;" vertex="1" parent="legend">
+          <mxGeometry x="625" y="42" width="230" height="24" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

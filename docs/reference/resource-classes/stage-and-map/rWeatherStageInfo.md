@@ -1,0 +1,62 @@
+---
+status: reconstructed
+---
+
+# rWeatherStageInfo
+
+A stage's sky: the sky resources, the model scheduler, the star model, texture and catalog, the star size, intensity and twinkle, and the environment map's colours *(inferred from the members `mpSkyRes`, `mpStarModel`, `mpStarCatalog`, `mStarSize` and the others it reads)*.
+
+## At a glance
+
+| | |
+| --- | --- |
+| Extension | `.wsi` |
+| Version | `DATA_VERSION` 7 (`u32` at 0x4, after `MAGIC_NUM`) |
+| DTI id | `0x14a7b5c9` |
+| Base chain | `rWeatherStageInfo : cResource : MtObject` |
+| Category | [Stage and map](index.md) |
+| Header | `recompilation/src/DD_ONLINE/prog/rWeatherInfo.h` |
+
+## Status
+
+| | |
+| --- | --- |
+| In scope | yes: no layout difference recorded |
+| Files | 299 loose files; 299 archive entries |
+| Load and save code | load: out of line; save: out of line |
+| Load | 299 of 299 files |
+| Save | 299 of 299 round-trip through its own save |
+| Status | whole |
+
+## Inner workings
+
+`rWeatherStageInfo::load` (0x715d10, a recorded body) reads through an `MtDataReader`:
+
+1. `u32` magic and `u32` version, compared with `MAGIC_NUM` and `DATA_VERSION` (7).
+2. Six resource references, each a 64-character class name and, when it is not empty, a 64-character path that the load creates at once with `sResource::create`: `mpSkyRes` and `mpRefSkyRes` ([rSky](rSky.md)), `mpModelScheduler` (`rScheduler`), `mpStarModel` ([rModel](../model-and-mesh/rModel.md)), `mpStarTex` ([rTexture](../texture-and-material/rTexture.md)), `mpStarCatalog` ([rStarCatalog](rStarCatalog.md)).
+3. `mStarSize`, `mStarrySkyIntensity`, `mStarTwinkleAmplitude` (`f32`).
+4. `mEnvMapBaseColor[2]` (three floats each) and `mEnvMapBlendColorScale[2]`.
+
+`rWeatherStageInfo::save` (0x7160f0, a recorded body) writes the same; an absent reference is written as an empty name.
+
+## References
+
+| Direction | Class | Kind |
+| --- | --- | --- |
+| loads | [rSky](rSky.md) | members `mpSkyRes` @0x70 and `mpRefSkyRes`, created in `load` (`shared/rWeatherInfo.cpp:1211`); 6 paths in 3 of 24 sampled files |
+| loads | `rScheduler` | member `mpModelScheduler` @0x80 (`:1223`); 3 paths in 3 of 24 files |
+| loads | [rModel](../model-and-mesh/rModel.md) | member `mpStarModel` @0x88 (`:1229`); 3 paths in 3 of 24 files |
+| loads | [rTexture](../texture-and-material/rTexture.md) | member `mpStarTex` @0x90 (`:1235`); 24 paths in 24 of 24 files; 427 on the harness |
+| loads | [rStarCatalog](rStarCatalog.md) | member `mpStarCatalog` @0x98 (`:1241`); 3 paths in 3 of 24 files |
+| loads | [rMaterial](../texture-and-material/rMaterial.md) | 3 paths in 3 of 24 files, through the star model |
+| loaded by | [rStageInfo](rStageInfo.md) | member `rStageInfo::mpWeatherStageInfo` @0x180; 24 paths in 24 of 24 sampled files |
+| named by | [rEditStageParam](rEditStageParam.md) | 5 paths in its one file |
+| held by | [rArchive](../archive-and-container/rArchive.md) | `title.arc`, `stage/edit/*.arc` and the stage archives |
+
+## Sample files
+
+| File | Bytes | Folder |
+| --- | --- | --- |
+| `nativePC/rom/stage/edit/character_edit_000/scr/sky/w_st_def.wsi` | 215 | `stage/edit/character_edit_000/scr/sky` |
+| `nativePC/rom/stage/st0430/st0430/scr/sky/w_st_no_sky.wsi` | 84 | `stage/st0430/st0430/scr/sky` |
+| `title.arc:scr\sky\w_st_def` | 136 packed, 215 unpacked | `nativePC/rom` |

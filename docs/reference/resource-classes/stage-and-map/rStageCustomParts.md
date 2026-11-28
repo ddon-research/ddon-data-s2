@@ -1,0 +1,61 @@
+---
+status: reconstructed
+---
+
+# rStageCustomParts
+
+The parts a customizable stage is built from: per part, the names of its model, scroll and effect collisions, light, navigation mesh, effect provider and occluder, its area number, type, size and offsets, and the zone resources it uses, plus a list of filters *(inferred from the members of `rStageCustomParts::Info`, such as `mModel`, `mScrSbc[3]`, `mNaviMesh`, `mEpv`)*.
+
+## At a glance
+
+| | |
+| --- | --- |
+| Extension | `.scp` |
+| Version | `DATA_VERSION` 17 (`u32` at 0x4, after the magic `scp\0`) |
+| DTI id | `0x204334c9` |
+| Base chain | `rStageCustomParts : cResource : MtObject` |
+| Category | [Stage and map](index.md) |
+| Header | `recompilation/src/DD_ONLINE/prog/rStageCustomParts.h` |
+
+## Status
+
+| | |
+| --- | --- |
+| In scope | yes: no layout difference recorded |
+| Files | 5 loose files; 5 archive entries |
+| Load and save code | load: out of line; save: out of line |
+| Load | 5 of 5 files |
+| Save | 5 of 5 round-trip through its own save |
+| Status | whole |
+
+## Inner workings
+
+`rStageCustomParts::load` (0x6f4d20, a harness-verified body) reads through an `MtDataReader`:
+
+1. `u32` magic, 0x706373 (`scp\0`), and `u32` version, 17.
+2. `mParam` by `Param::load`: `mDelta` and `mOffsetY` (`f32`).
+3. A `u32` count, then that many `Info` records by `Info::load`, into `mpArrayInfo` and `mArrayInfoNum`. A record holds the 64-character names `mModel`, `mScrSbc[3]`, `mEffSbc[3]`, `mLight`, `mNaviMesh`, `mEpv`, `mOccluder`, then `mAreaNo`, `mType`, `mSize`, `mOffsetZ`, the effect-provider indices for always, day and night, `mColor`, `mComment`, and zone paths (`mEfcColorZone`, `mIndoorZoneScr`, `mLightAndFogZone`, `mSoundAreaInfo`, `mZoneUnitCtrl[3]`, `mZoneStatus` and more).
+4. A `u32` count, then that many `Filter` records by `Filter::load` (a 64-character `mFilter`).
+
+`rStageCustomParts::save` (0x6f4ff0, an approximate body) writes the same, with version 17.
+
+## References
+
+| Direction | Class | Kind |
+| --- | --- | --- |
+| names | `rScheduler` | 45 paths in 5 of 5 files |
+| names | [rCollision](../collision-and-physics/rCollision.md) | 40 paths in 5 of 5 files |
+| names | [rZone](rZone.md) | 30 DTI ids in 5 of 5 files |
+| names | `rEffectProvider` | 20 paths in 5 of 5 files |
+| names | [rNavigationMesh](rNavigationMesh.md) | 20 paths in 5 of 5 files |
+| names | `rSoundAreaInfo` | 15 DTI ids in 5 of 5 files |
+| loaded by | [rStageCustom](rStageCustom.md) | member `rStageCustom::mprParts`, created in `rStageCustom::load` |
+| held by | [rArchive](../archive-and-container/rArchive.md) | entries of the `stage/st055*.arc` archives |
+
+## Sample files
+
+| File | Bytes | Folder |
+| --- | --- | --- |
+| `nativePC/rom/stage/st0550/st0550/scr/pd/pd005/etc/pd005.scp` | 1,307 | `stage/st0550/st0550/scr/pd/pd005/etc` |
+| `nativePC/rom/stage/st0553/st0553/scr/pd/pd005/etc/pd005.scp` | 1,307 | `stage/st0553/st0553/scr/pd/pd005/etc` |
+| `stage/st0550/st0550.arc:scr\pd\pd005\etc\pd005` | 344 packed, 1,307 unpacked | `nativePC/rom/stage/st0550` |

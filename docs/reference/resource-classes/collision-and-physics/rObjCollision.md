@@ -1,0 +1,57 @@
+---
+status: reconstructed
+---
+
+# rObjCollision
+
+The hit collision of a character or object: three tables in one file, the collision index ([rCollIndex](rCollIndex.md)), the collision nodes ([rCollNode](rCollNode.md)) and the attack parameters *(inferred from the members `mpCollIndex`, `mpCollNode`, `mpAttackParam`)*.
+
+## At a glance
+
+| | |
+| --- | --- |
+| Extension | `.col` |
+| Version | `DATA_VERSION` 110 (`u16` at 0x4, after the magic `mMagic`, 0x4C4F43, `COL\0`) |
+| DTI id | `0x199c56c0` |
+| Base chain | `rObjCollision : cResource : MtObject` |
+| Category | [Collision and physics](index.md) |
+| Header | `recompilation/src/DD_ONLINE/prog/rObjCollision.h` |
+
+## Status
+
+| | |
+| --- | --- |
+| In scope | yes: no layout difference recorded |
+| Files | 1,383 loose files; 1,383 archive entries |
+| Load and save code | load: out of line; save: out of line |
+| Load | 1,383 of 1,383 files |
+| Save | 1,383 of 1,383 round-trip through a derived save |
+| Status | whole |
+
+## Inner workings
+
+`rObjCollision::load` (0x6b0f20, a recorded body) releases any old tables, creates a new `rCollIndex`, `rCollNode` and `rAttackParam`, and reads:
+
+1. `u32` magic, `u16` version and a `u16` that is not used.
+2. When magic and version match: `mpCollIndex->loadRoot`, `mpCollNode->loadRoot`, then `mpAttackParam->loadRoot`, one [rTbl2](../game-data-tables/index.md) table after another in the same stream.
+
+`rObjCollision::save` (0x6b1230, rendered) writes only the magic, version 110 and a zero `u16`, not the tables, so the census round-trips the files through a derived save.
+
+## References
+
+| Direction | Class | Kind |
+| --- | --- | --- |
+| holds | [rCollIndex](rCollIndex.md) | member `mpCollIndex` @0x70 |
+| holds | [rCollNode](rCollNode.md) | member `mpCollNode` @0x78 |
+| holds | `rAttackParam` | member `mpAttackParam` @0x80 |
+| named by | `rShlParamList` | 166 paths in 24 of 24 sampled files |
+| named by | `rOmParam` | 150 DTI ids in 2 of 2 files |
+| held by | [rArchive](../archive-and-container/rArchive.md) | `Human.arc`, `game_common.arc`, the `EM/*.arc` and `SHL/*.arc` archives |
+
+## Sample files
+
+| File | Bytes | Folder |
+| --- | --- | --- |
+| `nativePC/rom/EM/EM010100/obj/em/em010100/collision/em010100.col` | 2,053 | `EM/EM010100/obj/em/em010100/collision` |
+| `nativePC/rom/SHL/SHL_job10_GR4/obj/pl/pl000000/collision/job10/cs03/cs03.col` | 6,643 | `SHL/SHL_job10_GR4/obj/pl/pl000000/collision/job10/cs03` |
+| `game_common.arc:obj\pl\pl000000\collision\hm_common` | 2,888 packed, 66,342 unpacked | `nativePC/rom` |

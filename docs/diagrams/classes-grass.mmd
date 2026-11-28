@@ -1,0 +1,5 @@
+flowchart LR
+    stage[rStageInfo]:::application --> grass[rGrass]:::framework
+    sched[rScheduler]:::application --> grass
+    grass --> tex[rTexture]:::framework
+    file[(.grs file)]:::data --> grass

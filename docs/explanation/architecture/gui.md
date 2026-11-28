@@ -39,7 +39,7 @@ The game puts its interface in `uGUIBase` subclasses (179 `uGUI*` classes in `DD
 
 ### Who opens a screen
 
-A screen opens when code creates it and puts it on a move line, or hands it to `sGUIExt`. The reconstruction's bodies show four ways: `sGUIExt::newSingletonMenu(&uGUIX::DTI)`, `sGUIExt::setSingletonMenu(uGUIX::DTI.newInstance())`, `cMenuBase::registerGUI(uGUIX::DTI, line, group)`, and `new uGUIX` followed by `sUnit::addBottom(line, unit, group)` or `mUnitWatcher.addUnit(unit, line, group)`. An opener counts as proven when its body is proven from the ELF or is a recorded body that is proven equivalent to the ELF's code again on every check: 33 such edges open 27 screens.
+A screen opens when code creates it and puts it on a move line, or hands it to `sGUIExt`. The reconstruction's bodies show four ways: `sGUIExt::newSingletonMenu(&uGUIX::DTI)`, `sGUIExt::setSingletonMenu(uGUIX::DTI.newInstance())`, `cMenuBase::registerGUI(uGUIX::DTI, line, group)`, and `new uGUIX` followed by `sUnit::addBottom(line, unit, group)` or `mUnitWatcher.addUnit(unit, line, group)`. An opener counts as proven when its body is proven from the ELF or is a [recorded body](../../reference/glossary.md#body), written by hand, that is proven equivalent to the ELF's code again on every check: 33 such edges open 27 screens.
 
 There is no state diagram of the screens. A screen joins a move line beside the one that opened it, several run at once, and no body shows a return or an exit edge, so states that exclude each other would be a claim without evidence.
 

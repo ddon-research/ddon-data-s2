@@ -25,7 +25,7 @@ The resource files the reconstruction reads come from the PC client, build 02030
 
 ## 3 Context and scope
 
-The client is one process on the console. It talks to two game servers through its own protocol, to Capcom web services over HTTP and WebSocket, to a patch server, and to the platform's network services. The diagram answers: which partners does the client exchange data with? A line joins the client to a partner it has a connection class for.
+The client is one process on the console. It talks to two game servers through its own protocol, to Capcom web services over HTTP and WebSocket, to a patch server, and to the platform's network services. The diagram shows which partners the client exchanges data with: a line joins the client to a partner it has a connection class for.
 
 ```mermaid
 --8<-- "diagrams/architecture-context.mmd"

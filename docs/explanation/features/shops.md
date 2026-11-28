@@ -40,7 +40,7 @@ The player sees the shop through **`uGUIShopBuy`**, the buy and sell menu, whose
 - the items on sale (`mItemListCtrl`, each a `cBazaarItemListData`: `mItemId`, `mEventNum`);
 - one item's offers and its history of sales (`mItemInfoCtrl`, with `cBazaarItemInfoData` and `cBazaarItemHistoryData`: `mNum`, `mPrice`, `mCreated`);
 - the price limits the server sets (`mItemPrimCtrl : cBazaarItemPrimLimit`: `mLow_pri`, `mHigh_pri`, `mNumLimit`);
-- and the exhibiting and the proceeds (`mExhibitItemCtrl`, `mProceedsCtrl`).
+- the exhibiting and the proceeds (`mExhibitItemCtrl`, `mProceedsCtrl`).
 
 Each request keeps its own result (`mGetAnExhibitItemReqResult`, `mStartExhibitReqResult`, `mCancelExhibitReqResult` and the others). The `uGUIBazaar*` menus draw it: `DealSheet`, `History`, `ItemSearch`, `PopBuy`, `PopInfo`, `PopItemList` and `PopPriceSetting`.
 

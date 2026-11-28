@@ -35,7 +35,7 @@ The weather manager, **`sWeatherManager : cSystem`** (`sWeatherManager.h`), turn
 - the units that draw the sky (`mpWeatherSky : uSkyExt*`, `mSkyClouds`, `mpSkyInfiniteLightMain`, `mpSkyStableShadow`, `mpSkySchdl : uScheduler*`);
 - four weather scripts, for the effects and the sound of the weather now and the one before (`mWeatherScript[4]`);
 - the indoor zones, where the sky dims (`mZoneIndoorListenerScr`, `Efc`, `Snd`);
-- and three overrides, each a `cCustomWeatherParam` (`mBlendWeather`, `mEventWeather`, `mQuestWeather`).
+- three overrides, each a `cCustomWeatherParam` (`mBlendWeather`, `mEventWeather`, `mQuestWeather`).
 
 An override is how an event or a quest takes the sky from the server for a while. A **`cCustomWeatherParam`** carries a bit set saying what it overrides (`mCustomFlag`, one bit per `CUSTOM_WEATHER_FLAG`: the weather id, the time, shadows, light, fog, grass, the sun) and the values that replace the manager's (`mCustomWeatherID`, `mCustomWeatherTime`, `mCustomFogStart`, ...). An event sets its own override with `beginEventWeather` and clears it with `endEventWeather`, both rendered; a quest uses `beginQuestWeather`, `questWeather()` and `endQuestWeather`, also rendered.
 

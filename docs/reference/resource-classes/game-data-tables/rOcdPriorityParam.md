@@ -64,6 +64,8 @@ Each array is read element by element in its own loop. `mOcdLank` is DWARF's spe
 
 ## Data model
 
+The rules between the 75 conditions: each [`cOcdPriorityParam`](../../data-classes/game-data-tables/cOcdPriorityParam.md) gives a condition's class and rank, whether it stacks, and which of the 27 good, 31 bad, 5 enchant, 9 human and 3 enemy conditions it removes. See [Object conditions](../../../explanation/resources/object-conditions.md).
+
 <!-- data-model:generated begin -->
 The classes `rOcdPriorityParam` holds its data in, from the DWARF layout records: 2 types with 11 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -77,8 +79,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cOcdPriorityParam`](../../data-classes/game-data-tables/cOcdPriorityParam.md) |  | `MtObject` | 11 |
-| `rOcdPriorityParam::MyDTI` |  | `MtDTI` | 0 |
+| [`cOcdPriorityParam`](../../data-classes/game-data-tables/cOcdPriorityParam.md) | One record per condition, 75. | `MtObject` | 11 |
+| `rOcdPriorityParam::MyDTI` | None: the class's run-time type record (MT framework). | `MtDTI` | 0 |
 
 ### Fields of `rOcdPriorityParam`
 

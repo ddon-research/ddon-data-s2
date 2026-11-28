@@ -63,6 +63,8 @@ The first 8 of 17 members. ddon-extractor's JSON agrees on all 24 values compare
 
 ## Data model
 
+The four characters of the prologue: [`cPrologueHmStatus`](../../data-classes/game-data-tables/cPrologueHmStatus.md) gives each job (Fighter, Hunter, Priest, Shield Sage) at level 15 its stats and skills. See [Human enemies and jobs](../../../explanation/resources/human-enemies-and-jobs.md).
+
 <!-- data-model:generated begin -->
 The classes `rPrologueHmStatus` holds its data in, from the DWARF layout records: 2 types with 17 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -76,8 +78,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cPrologueHmStatus`](../../data-classes/game-data-tables/cPrologueHmStatus.md) |  | `MtObject` | 17 |
-| `rPrologueHmStatus::MyDTI` |  | `MtDTI` | 0 |
+| [`cPrologueHmStatus`](../../data-classes/game-data-tables/cPrologueHmStatus.md) | Four prologue jobs at level 15. | `MtObject` | 17 |
+| `rPrologueHmStatus::MyDTI` | None: the class's run-time type record (MT framework). | `MtDTI` | 0 |
 
 ### Fields of `rPrologueHmStatus`
 

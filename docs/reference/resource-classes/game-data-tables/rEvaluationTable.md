@@ -58,6 +58,8 @@ ddon-extractor's JSON agrees on all 35 values compared.
 
 ## Data model
 
+How an enemy rates what the players do to it, in seven categories: each [`cEvaluationTable`](../../data-classes/game-data-tables/cEvaluationTable.md) record is a category with its maximum, its decay and two corrections, in one file every enemy shares. Which deeds the categories count is not traced; see [Enemy behaviour tables](../../../explanation/resources/enemy-behaviour-tables.md).
+
 <!-- data-model:generated begin -->
 The classes `rEvaluationTable` holds its data in, from the DWARF layout records: 2 types with 5 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -71,8 +73,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cEvaluationTable`](../../data-classes/game-data-tables/cEvaluationTable.md) |  | `MtObject` | 5 |
-| `rEvaluationTable::MyDTI` |  | `MtDTI` | 0 |
+| [`cEvaluationTable`](../../data-classes/game-data-tables/cEvaluationTable.md) | Seven categories shared by every enemy. | `MtObject` | 5 |
+| `rEvaluationTable::MyDTI` | None: the class's run-time type record (MT framework). | `MtDTI` | 0 |
 
 ### Fields of `rEvaluationTable`
 

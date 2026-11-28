@@ -67,6 +67,8 @@ The first 8 of 14 members. ddon-extractor's JSON agrees on all 666 values compar
 
 ## Data model
 
+How each condition behaves on one character: one [`cOcdStatusParamRes`](../../data-classes/game-data-tables/cOcdStatusParamRes.md) per condition id, with whether it takes effect, its buildup, duration and cure; 376 files (each enemy, the player and the enemy commons). See [Object conditions](../../../explanation/resources/object-conditions.md).
+
 <!-- data-model:generated begin -->
 The classes `rOcdStatusParamRes` holds its data in, from the DWARF layout records: 2 types with 14 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -80,8 +82,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cOcdStatusParamRes`](../../data-classes/game-data-tables/cOcdStatusParamRes.md) |  | `MtObject` | 14 |
-| `rOcdStatusParamRes::MyDTI` |  | `MtDTI` | 0 |
+| [`cOcdStatusParamRes`](../../data-classes/game-data-tables/cOcdStatusParamRes.md) | One record per condition, per character (376 files). | `MtObject` | 14 |
+| `rOcdStatusParamRes::MyDTI` | None: the class's run-time type record (MT framework). | `MtDTI` | 0 |
 
 ### Fields of `rOcdStatusParamRes`
 

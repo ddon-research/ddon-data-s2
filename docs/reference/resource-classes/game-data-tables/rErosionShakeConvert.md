@@ -53,6 +53,8 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Data model
 
+How the rate at which a player shakes the input turns into extra core time: nine [`cErosionShakeConvert`](../../data-classes/game-data-tables/cErosionShakeConvert.md) steps from 0.5 to 4.5, each adding 60 more, shared by every enemy (`erosionShakeConvert.ero_addTime`) *(inferred from the member names: what the core time does is not traced)*. See [Erosion](../../../explanation/resources/erosion.md).
+
 <!-- data-model:generated begin -->
 The classes `rErosionShakeConvert` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -66,8 +68,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cErosionShakeConvert`](../../data-classes/game-data-tables/cErosionShakeConvert.md) |  | `MtObject` | 2 |
-| `rErosionShakeConvert::MyDTI` |  | `MtDTI` | 0 |
+| [`cErosionShakeConvert`](../../data-classes/game-data-tables/cErosionShakeConvert.md) | Nine rate steps shared by every enemy. | `MtObject` | 2 |
+| `rErosionShakeConvert::MyDTI` | None: the class's run-time type record (MT framework). | `MtDTI` | 0 |
 
 ### Fields of `rErosionShakeConvert`
 

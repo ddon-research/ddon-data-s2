@@ -14,8 +14,8 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mSeqNo` | `u32` |  |  |
-| 0xc | `mQstId` | `u32` |  |  |
+| 0x8 | `mSeqNo` | `u32` |  | The quest's place in the order, 0 to 330. *(values)* |
+| 0xc | `mQstId` | `u32` |  | The quest ("Resolutions and Omens", "The Slumbering God", ...). *(names: the quest list through ddon-extractor)* |
 
 ## Where the code reads it
 

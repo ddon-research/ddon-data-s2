@@ -14,8 +14,8 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mKeyShakesRate` | `f32` |  |  |
-| 0xc | `mAddCoreTime` | `f32` |  |  |
+| 0x8 | `mKeyShakesRate` | `f32` |  | How fast the player shakes the input, as a rate: 0.5 to 4.5 in steps of 0.5 over the nine records. *(inferred: the field name)* |
+| 0xc | `mAddCoreTime` | `f32` |  | The core time added at that rate: 60 to 540 in steps of 60, so 120 per unit of rate. *(inferred: the field name; frames at 60 a second would make it 1 to 9 seconds, not traced)* |
 
 ## Enums
 
@@ -23,7 +23,7 @@
 
 | Enumerator | Value | Meaning |
 | --- | --- | --- |
-| `DATA_VERSION` | 1 |  |
+| `DATA_VERSION` | 1 | The format version the load expects; the file carries it first. *(the enumerator; the r* page's At a glance)* |
 
 ## Where the code reads it
 

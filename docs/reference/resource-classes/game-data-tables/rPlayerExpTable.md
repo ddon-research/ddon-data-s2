@@ -55,6 +55,8 @@ ddon-extractor's JSON agrees on all 160 values compared.
 
 ## Data model
 
+The level curve: 80 [`cPlayerExpTable`](../../data-classes/game-data-tables/cPlayerExpTable.md) records, the total experience each level needs (0, 300, 800, 1600, ...) and the job points it gives. See [Human enemies and jobs](../../../explanation/resources/human-enemies-and-jobs.md).
+
 <!-- data-model:generated begin -->
 The classes `rPlayerExpTable` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -68,8 +70,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cPlayerExpTable`](../../data-classes/game-data-tables/cPlayerExpTable.md) |  | `MtObject` | 2 |
-| `rPlayerExpTable::MyDTI` |  | `MtDTI` | 0 |
+| [`cPlayerExpTable`](../../data-classes/game-data-tables/cPlayerExpTable.md) | One record per level, 80. | `MtObject` | 2 |
+| `rPlayerExpTable::MyDTI` | None: the class's run-time type record (MT framework). | `MtDTI` | 0 |
 
 ### Fields of `rPlayerExpTable`
 

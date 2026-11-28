@@ -14,11 +14,11 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mCategory` | `u32` |  |  |
-| 0x10 | `mComment` | `MtString` | 8 |  |
-| 0x18 | `mArcTag` | `MtString` | 8 |  |
-| 0x20 | `mpEffRes` | `cResPath<rEffectProvider>` | 8 |  |
-| 0x28 | `mpSndRes` | `cResPath<rSoundRequest>` | 8 |  |
+| 0x8 | `mCategory` | `u32` |  | The weapon category, 1 to 14 (`SWORD`, `SHIELD`, `GREATSWORD`, `GREATSHIELD`, `ROD`, `DAGGER`, `BOW`, `MAGICK_GAUNTLET`, ...). *(names: the enum through ddon-extractor)* |
+| 0x10 | `mComment` | `MtString` | 8 | A designer's comment; not read from the file. *(the load does not read it)* |
+| 0x18 | `mArcTag` | `MtString` | 8 | The category's archive tag, `wep300` to `wep313`. *(values)* |
+| 0x20 | `mpEffRes` | `cResPath<rEffectProvider>` | 8 | The category's shared effect provider. *(DWARF type)* |
+| 0x28 | `mpSndRes` | `cResPath<rSoundRequest>` | 8 | The category's shared sound request. *(DWARF type)* |
 
 ## Where the code reads it
 

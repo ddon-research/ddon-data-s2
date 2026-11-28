@@ -53,6 +53,8 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cOcdIrAdjPL>::load` (0x1aa10e
 
 ## Data model
 
+The condition rank by item rank, the player side's counterpart of [rOcdIrAdj](rOcdIrAdj.md): 28 [`cOcdIrAdjPL`](../../data-classes/game-data-tables/cOcdIrAdjPL.md) bands. See [Object conditions](../../../explanation/resources/object-conditions.md).
+
 <!-- data-model:generated begin -->
 The classes `rOcdIrAdjPL` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -66,8 +68,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cOcdIrAdjPL`](../../data-classes/game-data-tables/cOcdIrAdjPL.md) |  | `MtObject` | 2 |
-| `rOcdIrAdjPL::MyDTI` |  | `MtDTI` | 0 |
+| [`cOcdIrAdjPL`](../../data-classes/game-data-tables/cOcdIrAdjPL.md) | 28 item-rank bands. | `MtObject` | 2 |
+| `rOcdIrAdjPL::MyDTI` | None: the class's run-time type record (MT framework). | `MtDTI` | 0 |
 
 ### Fields of `rOcdIrAdjPL`
 

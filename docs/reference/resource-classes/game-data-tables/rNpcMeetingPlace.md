@@ -56,6 +56,8 @@ ddon-extractor's JSON agrees on all 39 values compared.
 
 ## Data model
 
+Where 13 NPCs are met: each [`cNpcMeetingPlace`](../../data-classes/game-data-tables/cNpcMeetingPlace.md) names an NPC (Alan, Zerkin, Logan, Hancock, Cornelia, ...), a stage (The White Dragon Temple, Cave Harbor, Dana Centrum, Clan Hall) and a start position. See [NPCs](../../../explanation/features/npcs.md).
+
 <!-- data-model:generated begin -->
 The classes `rNpcMeetingPlace` holds its data in, from the DWARF layout records: 2 types with 3 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -69,8 +71,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cNpcMeetingPlace`](../../data-classes/game-data-tables/cNpcMeetingPlace.md) |  | `MtObject` | 3 |
-| `rNpcMeetingPlace::MyDTI` |  | `MtDTI` | 0 |
+| [`cNpcMeetingPlace`](../../data-classes/game-data-tables/cNpcMeetingPlace.md) | 13 NPCs and where they are met. | `MtObject` | 3 |
+| `rNpcMeetingPlace::MyDTI` | None: the class's run-time type record (MT framework). | `MtDTI` | 0 |
 
 ### Fields of `rNpcMeetingPlace`
 

@@ -14,13 +14,13 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mGroup` | `s32` |  |  |
-| 0xc | `mType` | `u32` |  |  |
-| 0x10 | `mSystemParam` | `f32[3]` |  |  |
-| 0x1c | `mResultOver` | `bool` |  |  |
-| 0x1d | `mResultAdd` | `bool` |  |  |
-| 0x20 | `mResult` | `s32` |  |  |
-| 0x24 | `mTypeReverse` | `bool` |  |  |
+| 0x8 | `mGroup` | `s32` |  | The group the check belongs to; -1 none. *(inferred: the field name)* |
+| 0xc | `mType` | `u32` |  | The kind of check: 3, 9, 12 or 16. *(inferred: the field name; the kinds are not resolved)* |
+| 0x10 | `mSystemParam` | `f32[3]` |  | Three parameters of the check. *(inferred: the field name)* |
+| 0x1c | `mResultOver` | `bool` |  | Whether the result overrides: true in 53 of 394. *(inferred: the field name)* |
+| 0x1d | `mResultAdd` | `bool` |  | Whether the result adds; false in every record. *(inferred: the field name)* |
+| 0x20 | `mResult` | `s32` |  | The result value; -1 none. *(inferred: the field name)* |
+| 0x24 | `mTypeReverse` | `bool` |  | Whether the check is negated: true in 116. *(inferred: the field name)* |
 
 ## Where the code reads it
 

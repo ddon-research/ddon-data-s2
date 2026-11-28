@@ -56,6 +56,8 @@ ddon-extractor's JSON agrees on all 8 values compared.
 
 ## Data model
 
+When an enemy enrages: [`cRage`](../../data-classes/game-data-tables/cRage.md) bands of HP percentage in which the enemy enters `MIND_ANGER`, with the longest it stays so. 105 enemies carry a file. See [Enemy behaviour tables](../../../explanation/resources/enemy-behaviour-tables.md).
+
 <!-- data-model:generated begin -->
 The classes `rRageTable` holds its data in, from the DWARF layout records: 2 types with 8 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -69,8 +71,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cRage`](../../data-classes/game-data-tables/cRage.md) |  | `MtObject` | 8 |
-| `rRageTable::MyDTI` |  | `MtDTI` | 0 |
+| [`cRage`](../../data-classes/game-data-tables/cRage.md) | The rage bands of one enemy, 105 files. | `MtObject` | 8 |
+| `rRageTable::MyDTI` | None: the class's run-time type record (MT framework). | `MtDTI` | 0 |
 
 ### Fields of `rRageTable`
 

@@ -57,6 +57,8 @@ ddon-extractor's JSON agrees on all 176 values compared.
 
 ## Data model
 
+The NPCs that use the extended job parameters: 44 [`cNpcIsUseJobParamEx`](../../data-classes/game-data-tables/cNpcIsUseJobParamEx.md) placements, one per skill-augmentation trial ("Skill Augmentation: Fighter Trial 1" in Hidell Catacombs, ...), each a stage, set group, unit and quest. The NPC placements themselves are [Stage layouts](../../../explanation/resources/stage-layouts.md)'.
+
 <!-- data-model:generated begin -->
 The classes `rNpcIsUseJobParamEx` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -70,8 +72,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cNpcIsUseJobParamEx`](../../data-classes/game-data-tables/cNpcIsUseJobParamEx.md) |  | `MtObject` | 4 |
-| `rNpcIsUseJobParamEx::MyDTI` |  | `MtDTI` | 0 |
+| [`cNpcIsUseJobParamEx`](../../data-classes/game-data-tables/cNpcIsUseJobParamEx.md) | One NPC placement per skill-augmentation trial, 44. | `MtObject` | 4 |
+| `rNpcIsUseJobParamEx::MyDTI` | None: the class's run-time type record (MT framework). | `MtDTI` | 0 |
 
 ### Fields of `rNpcIsUseJobParamEx`
 

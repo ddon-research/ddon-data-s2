@@ -79,6 +79,8 @@ The first 8 of 17 members.
 
 ## Data model
 
+What a shop sells: [`cShopGoods`](../../data-classes/game-data-tables/cShopGoods.md) records of a category (`CATEGORY_ITEM` to `CATEGORY_JOB`), an item, a price and currency, a sale window, and stock with its restock rule. Seven shops' files. See [Shops](../../../explanation/features/shops.md).
+
 <!-- data-model:generated begin -->
 The classes `rShopGoods` holds its data in, from the DWARF layout records: 3 types with 18 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -92,8 +94,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cShopGoods`](../../data-classes/game-data-tables/cShopGoods.md) |  | `MtObject` | 15 |
-| `rShopGoods::MyDTI` |  | `MtDTI` | 0 |
+| [`cShopGoods`](../../data-classes/game-data-tables/cShopGoods.md) | The goods of one shop, 7 files. | `MtObject` | 15 |
+| `rShopGoods::MyDTI` | None: the class's run-time type record (MT framework). | `MtDTI` | 0 |
 
 ### Fields of `rShopGoods`
 

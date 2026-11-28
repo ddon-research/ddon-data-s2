@@ -55,6 +55,8 @@ ddon-extractor's JSON agrees on all 5 values compared.
 
 ## Data model
 
+Stats bought with dogma: [`cStatusGain`](../../data-classes/game-data-tables/cStatusGain.md) steps of the dogma needed and the rise, one file per status (ability, HP, lost timer and one more).
+
 <!-- data-model:generated begin -->
 The classes `rStatusGainTable` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -68,8 +70,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cStatusGain`](../../data-classes/game-data-tables/cStatusGain.md) |  | `MtObject` | 2 |
-| `rStatusGainTable::MyDTI` |  | `MtDTI` | 0 |
+| [`cStatusGain`](../../data-classes/game-data-tables/cStatusGain.md) | The gain steps of one status, 4 files. | `MtObject` | 2 |
+| `rStatusGainTable::MyDTI` | None: the class's run-time type record (MT framework). | `MtDTI` | 0 |
 
 ### Fields of `rStatusGainTable`
 

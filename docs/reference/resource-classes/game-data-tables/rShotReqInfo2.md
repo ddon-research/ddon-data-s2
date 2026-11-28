@@ -54,6 +54,8 @@ Every member (1) is a type the dump does not print, and no extractor JSON names 
 
 ## Data model
 
+The same with three requests per shot and conditions on each: [`cShotReqInfo2`](../../data-classes/game-data-tables/cShotReqInfo2.md)'s `SHOT_REQ_TYPE_*` flags fire a request only when enraged, at an erosion stage, with a part alive, or within HP limits. 27 enemies carry a file. See [Enemy behaviour tables](../../../explanation/resources/enemy-behaviour-tables.md).
+
 <!-- data-model:generated begin -->
 The classes `rShotReqInfo2` holds its data in, from the DWARF layout records: 2 types with 1 field, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -67,8 +69,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cShotReqInfo2`](../../data-classes/game-data-tables/cShotReqInfo2.md) |  | `MtObject` | 1 |
-| `rShotReqInfo2::MyDTI` |  | `MtDTI` | 0 |
+| [`cShotReqInfo2`](../../data-classes/game-data-tables/cShotReqInfo2.md) | The shots of one enemy, three requests each, 27 files. | `MtObject` | 1 |
+| `rShotReqInfo2::MyDTI` | None: the class's run-time type record (MT framework). | `MtDTI` | 0 |
 
 ### Fields of `rShotReqInfo2`
 

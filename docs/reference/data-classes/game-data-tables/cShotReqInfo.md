@@ -14,14 +14,14 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mShotGroup` | `u32` |  |  |
-| 0xc | `mShotIndex` | `u32` |  |  |
-| 0x10 | `mSetTarget` | `u32` |  |  |
-| 0x14 | `mJointNo` | `u32` |  |  |
-| 0x18 | `mIsConst` | `bool` |  |  |
-| 0x20 | `mOffsetPos` | `MtVector3` | 16 |  |
-| 0x30 | `mOffsetDir` | `MtVector3` | 16 |  |
-| 0x40 | `mIsLockOnTarget` | `bool` |  |  |
+| 0x8 | `mShotGroup` | `u32` |  | The group of the shot in the enemy's shell list: 0 or 1. *(inferred: the field name)* |
+| 0xc | `mShotIndex` | `u32` |  | The shot's index in the group. *(inferred: the field name)* |
+| 0x10 | `mSetTarget` | `u32` |  | The target mode, 0 or 1. *(inferred: the field name)* |
+| 0x14 | `mJointNo` | `u32` |  | The joint the shot is fired from; 255 (none) in 2,329 of 2,940. *(inferred: the field name and values)* |
+| 0x18 | `mIsConst` | `bool` |  | Whether the offset is constant. *(inferred: the field name)* |
+| 0x20 | `mOffsetPos` | `MtVector3` | 16 | The offset of the firing point. *(inferred: the field name)* |
+| 0x30 | `mOffsetDir` | `MtVector3` | 16 | The direction offset, in degrees (15, 30, 90, 180). *(inferred: the field name and values)* |
+| 0x40 | `mIsLockOnTarget` | `bool` |  | Whether the shot locks on; false in every record. *(inferred: the field name)* |
 
 ## Where the code reads it
 

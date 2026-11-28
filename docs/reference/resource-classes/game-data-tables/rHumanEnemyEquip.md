@@ -61,6 +61,8 @@ The first 8 of 11 members. ddon-extractor's JSON agrees on all 627 values compar
 
 ## Data model
 
+What human enemies wear and wield: 57 [`cHumanEnemyEquip`](../../data-classes/game-data-tables/cHumanEnemyEquip.md) lists of ten item ids, one per equipment slot; the items are human-enemy entries of the item list (`人敵用`, "for human enemies", with the model's name, as 9910 `ab210060`). A [preset](rHumanEnemyPreset.md) names a list. See [Human enemies and jobs](../../../explanation/resources/human-enemies-and-jobs.md).
+
 <!-- data-model:generated begin -->
 The classes `rHumanEnemyEquip` holds its data in, from the DWARF layout records: 2 types with 11 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -74,8 +76,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cHumanEnemyEquip`](../../data-classes/game-data-tables/cHumanEnemyEquip.md) |  | `MtObject` | 11 |
-| `rHumanEnemyEquip::MyDTI` |  | `MtDTI` | 0 |
+| [`cHumanEnemyEquip`](../../data-classes/game-data-tables/cHumanEnemyEquip.md) | 57 equipment lists that presets name. | `MtObject` | 11 |
+| `rHumanEnemyEquip::MyDTI` | None: the class's run-time type record (MT framework). | `MtDTI` | 0 |
 
 ### Fields of `rHumanEnemyEquip`
 

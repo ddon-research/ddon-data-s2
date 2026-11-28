@@ -58,6 +58,8 @@ ddon-extractor's JSON agrees on all 110 values compared.
 
 ## Data model
 
+What a job gains as it levels: [`cIncreaseParam2`](../../data-classes/game-data-tables/cIncreaseParam2.md) bands every ten levels with the attack, defence, magic attack and magic defence gained, one file per job. See [Human enemies and jobs](../../../explanation/resources/human-enemies-and-jobs.md).
+
 <!-- data-model:generated begin -->
 The classes `rJobLevelUpTbl2` holds its data in, from the DWARF layout records: 2 types with 5 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -71,8 +73,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cIncreaseParam2`](../../data-classes/game-data-tables/cIncreaseParam2.md) |  | `MtObject` | 5 |
-| `rJobLevelUpTbl2::MyDTI` |  | `MtDTI` | 0 |
+| [`cIncreaseParam2`](../../data-classes/game-data-tables/cIncreaseParam2.md) | Level bands of one job, one file per job. | `MtObject` | 5 |
+| `rJobLevelUpTbl2::MyDTI` | None: the class's run-time type record (MT framework). | `MtDTI` | 0 |
 
 ### Fields of `rJobLevelUpTbl2`
 

@@ -56,6 +56,8 @@ ddon-extractor's JSON agrees on all 270 values compared. `mOmId` holds the same 
 
 ## Data model
 
+Which items are furniture: 90 [`cFurnitureItem`](../../data-classes/game-data-tables/cFurnitureItem.md) records, each an item of the item list (11760 Arisen's Desk, 13225 Mini Table, 13226 Cabinet, ...), the [slot](rFurnitureLayout.md) it fills and the object placed for it. See [My room data](../../../explanation/resources/my-room-data.md).
+
 <!-- data-model:generated begin -->
 The classes `rFurnitureItem` holds its data in, from the DWARF layout records: 2 types with 3 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -69,8 +71,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cFurnitureItem`](../../data-classes/game-data-tables/cFurnitureItem.md) |  | `MtObject` | 3 |
-| `rFurnitureItem::MyDTI` |  | `MtDTI` | 0 |
+| [`cFurnitureItem`](../../data-classes/game-data-tables/cFurnitureItem.md) | The 90 furniture items and the slots they go in. | `MtObject` | 3 |
+| `rFurnitureItem::MyDTI` | None: the class's run-time type record (MT framework). | `MtDTI` | 0 |
 
 ### Fields of `rFurnitureItem`
 

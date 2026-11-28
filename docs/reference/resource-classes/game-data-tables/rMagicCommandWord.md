@@ -42,6 +42,8 @@ Every member (1) is a type the dump does not print, and no extractor JSON names 
 
 ## Data model
 
+The command words of chanted magic: 15 [`cMagicCommandWord`](../../data-classes/game-data-tables/cMagicCommandWord.md) records of 32 integers, which ddon-extractor names (RAGEDAGNI, JUPITERSPAIN, ABHORRENTFOG, ...). A spell of [rMagicChantParam](rMagicChantParam.md) points at one by `mMagocCommandNo`. How the integers spell a word is not traced.
+
 <!-- data-model:generated begin -->
 The classes `rMagicCommandWord` holds its data in, from the DWARF layout records: 2 types with 1 field, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -55,8 +57,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cMagicCommandWord`](../../data-classes/game-data-tables/cMagicCommandWord.md) |  | `MtObject` | 1 |
-| `rMagicCommandWord::MyDTI` |  | `MtDTI` | 0 |
+| [`cMagicCommandWord`](../../data-classes/game-data-tables/cMagicCommandWord.md) | The 15 command words of job 6. | `MtObject` | 1 |
+| `rMagicCommandWord::MyDTI` | None: the class's run-time type record (MT framework). | `MtDTI` | 0 |
 
 ### Fields of `rMagicCommandWord`
 

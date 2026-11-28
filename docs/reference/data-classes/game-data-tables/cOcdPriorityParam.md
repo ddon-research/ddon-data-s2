@@ -14,17 +14,17 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mOcdUID` | `u32` |  |  |
-| 0xc | `mOcdClass` | `u32` |  |  |
-| 0x10 | `mOcdLank` | `u32` |  |  |
-| 0x14 | `mIsMultiApply` | `bool` |  |  |
-| 0x15 | `mIsMultiNumLimit` | `bool` |  |  |
-| 0x18 | `mMultiApplyNum` | `u32` |  |  |
-| 0x1c | `mIsAnnihilateGoodOcd` | `bool[27]` |  |  |
-| 0x37 | `mIsAnnihilateBadOcd` | `bool[31]` |  |  |
-| 0x56 | `mIsAnnihilateEnchantOcd` | `bool[5]` |  |  |
-| 0x5b | `mIsAnnihilateHumanOcd` | `bool[9]` |  |  |
-| 0x64 | `mIsAnnihilateEnemyOcd` | `bool[3]` |  |  |
+| 0x8 | `mOcdUID` | `u32` |  | The condition, an object-condition id (see [`cOcdImmuneParamRes`](cOcdImmuneParamRes.md)): 27 good, 31 bad, 5 enchant, 9 human and 3 enemy conditions, 75 in all. *(values; the bad ones are `OCD_BAD_TYPE`'s enumerators)* |
+| 0xc | `mOcdClass` | `u32` |  | The condition's class, 0 to 4; 4 in 63. *(inferred: the field name)* |
+| 0x10 | `mOcdLank` | `u32` |  | Its rank, 0 to 4. *(inferred: the field name; `Lank` is DWARF's spelling)* |
+| 0x14 | `mIsMultiApply` | `bool` |  | Whether it can apply more than once: true in 39. *(inferred: the field name)* |
+| 0x15 | `mIsMultiNumLimit` | `bool` |  | Whether the number of applications is limited: true in 16. *(inferred: the field name)* |
+| 0x18 | `mMultiApplyNum` | `u32` |  | How many times it can apply: 0, 1 or 4. *(inferred: the field name)* |
+| 0x1c | `mIsAnnihilateGoodOcd` | `bool[27]` |  | Which of the 27 good conditions it removes, one flag each (`OCD_GOOD_NUM` = 27). *(the array's length is the constant)* |
+| 0x37 | `mIsAnnihilateBadOcd` | `bool[31]` |  | Which of the 31 bad conditions it removes (`OCD_BAD_NUM` = 31). *(the array's length is the constant)* |
+| 0x56 | `mIsAnnihilateEnchantOcd` | `bool[5]` |  | Which of the five enchantments it removes. *(inferred: the field name; five enchant ids)* |
+| 0x5b | `mIsAnnihilateHumanOcd` | `bool[9]` |  | Which of the nine human conditions it removes. *(inferred: the field name; nine human ids)* |
+| 0x64 | `mIsAnnihilateEnemyOcd` | `bool[3]` |  | Which of the three enemy conditions it removes. *(inferred: the field name; three enemy ids)* |
 
 ## Where the code reads it
 

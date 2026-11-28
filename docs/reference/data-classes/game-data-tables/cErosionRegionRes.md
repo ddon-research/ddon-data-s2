@@ -14,20 +14,20 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mRegionCategory` | `s32` |  |  |
-| 0xc | `mRegeneratePriority` | `s32` |  |  |
-| 0x10 | `mJointNo` | `s32` |  |  |
-| 0x14 | `mBreakShlIndex` | `s32` |  |  |
-| 0x18 | `mGenerateShlIndex` | `s32` |  |  |
-| 0x1c | `mJointNo2` | `s32` |  |  |
-| 0x20 | `mBreakShlIndex2` | `s32` |  |  |
-| 0x24 | `mGenerateShlIndex2` | `s32` |  |  |
-| 0x28 | `mJointNo3` | `s32` |  |  |
-| 0x2c | `mBreakShlIndex3` | `s32` |  |  |
-| 0x30 | `mGenerateShlIndex3` | `s32` |  |  |
-| 0x34 | `mScaleJointNo` | `s32` |  |  |
-| 0x38 | `mScaleJointNo2` | `s32` |  |  |
-| 0x3c | `mScaleChangeType` | `s32` |  |  |
+| 0x8 | `mRegionCategory` | `s32` |  | The erosion region's category, 1 to 4 over the 27 records of 8 files; [`cErosionSuperInfoRes`](cErosionSuperInfoRes.md)`::mRegionCategory` takes the same four values. *(inferred: the field name and the shared values)* |
+| 0xc | `mRegeneratePriority` | `s32` |  | The order in which regions regrow; 0 in every record. *(inferred: the field name)* |
+| 0x10 | `mJointNo` | `s32` |  | The joint the region sits on (a joint number of the enemy's model), 68 to 156. *(inferred: the field name)* |
+| 0x14 | `mBreakShlIndex` | `s32` |  | The shell (attack object) fired when the region breaks, as an index into the enemy's shell list; 0 in every record. *(inferred: the field name)* |
+| 0x18 | `mGenerateShlIndex` | `s32` |  | The shell fired when the region regrows; 0, and 11 in one record. *(inferred: the field name)* |
+| 0x1c | `mJointNo2` | `s32` |  | A second joint of the region; -1 (none) in 19 of 27. *(inferred: the field name and values)* |
+| 0x20 | `mBreakShlIndex2` | `s32` |  | The break shell of the second joint; 0 in every record. *(inferred: the field name)* |
+| 0x24 | `mGenerateShlIndex2` | `s32` |  | The regrow shell of the second joint; 0 in every record. *(inferred: the field name)* |
+| 0x28 | `mJointNo3` | `s32` |  | A third joint of the region; -1 (none) in every record. *(inferred: the field name and values)* |
+| 0x2c | `mBreakShlIndex3` | `s32` |  | The break shell of the third joint; 0 in every record. *(inferred: the field name)* |
+| 0x30 | `mGenerateShlIndex3` | `s32` |  | The regrow shell of the third joint; 0 in every record. *(inferred: the field name)* |
+| 0x34 | `mScaleJointNo` | `s32` |  | The joint whose scale changes with the region (see [`cErosionRegionScaleChange`](cErosionRegionScaleChange.md)). *(inferred: the field name)* |
+| 0x38 | `mScaleJointNo2` | `s32` |  | A second scaled joint; -1 (none) in 16 of 27. *(inferred: the field name and values)* |
+| 0x3c | `mScaleChangeType` | `s32` |  | How the scale changes, 1 or 2. *(inferred: the field name; what the two values select is not traced)* |
 
 ## Where the code reads it
 

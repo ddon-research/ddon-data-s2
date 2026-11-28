@@ -14,8 +14,8 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mNeedExp` | `u32` |  |  |
-| 0xc | `mGainJobPoint` | `u32` |  |  |
+| 0x8 | `mNeedExp` | `u32` |  | The total experience needed for the level: 0, 300, 800, 1600, rising over 80 levels. *(values)* |
+| 0xc | `mGainJobPoint` | `u32` |  | The job points gained at the level: 10000 or 20000 at the top levels. *(inferred: the field name)* |
 
 ## Where the code reads it
 

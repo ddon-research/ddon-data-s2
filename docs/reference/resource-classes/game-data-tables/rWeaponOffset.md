@@ -61,6 +61,8 @@ The first 8 of 17 members. † ddon-extractor's value: the dump does not print t
 
 ## Data model
 
+Where the player's weapons attach: [`cWeaponOffset`](../../data-classes/game-data-tables/cWeaponOffset.md) records of a joint, rotation, offset and body-fat value for four poses (normal, held, damaged, special), for primary, secondary and other weapons.
+
 <!-- data-model:generated begin -->
 The classes `rWeaponOffset` holds its data in, from the DWARF layout records: 2 types with 17 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -74,8 +76,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cWeaponOffset`](../../data-classes/game-data-tables/cWeaponOffset.md) |  | `MtObject` | 17 |
-| `rWeaponOffset::MyDTI` |  | `MtDTI` | 0 |
+| [`cWeaponOffset`](../../data-classes/game-data-tables/cWeaponOffset.md) | The attach points of the primary, secondary and other weapons. | `MtObject` | 17 |
+| `rWeaponOffset::MyDTI` | None: the class's run-time type record (MT framework). | `MtDTI` | 0 |
 
 ### Fields of `rWeaponOffset`
 

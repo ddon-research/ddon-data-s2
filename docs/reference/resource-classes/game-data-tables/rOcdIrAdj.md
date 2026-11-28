@@ -53,6 +53,8 @@ The header also declares [rOcdIrAdjPL](rOcdIrAdjPL.md), the same table keyed by 
 
 ## Data model
 
+The condition rank by level: 20 [`cOcdIrAdj`](../../data-classes/game-data-tables/cOcdIrAdj.md) bands, level 1, 6, 11 up to 96, ranks 1 to 20. What "Ir" abbreviates is not in DWARF. See [Object conditions](../../../explanation/resources/object-conditions.md).
+
 <!-- data-model:generated begin -->
 The classes `rOcdIrAdj` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -66,8 +68,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cOcdIrAdj`](../../data-classes/game-data-tables/cOcdIrAdj.md) |  | `MtObject` | 2 |
-| `rOcdIrAdj::MyDTI` |  | `MtDTI` | 0 |
+| [`cOcdIrAdj`](../../data-classes/game-data-tables/cOcdIrAdj.md) | 20 level bands. | `MtObject` | 2 |
+| `rOcdIrAdj::MyDTI` | None: the class's run-time type record (MT framework). | `MtDTI` | 0 |
 
 ### Fields of `rOcdIrAdj`
 

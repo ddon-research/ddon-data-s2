@@ -14,8 +14,8 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mMTag` | `u32` |  |  |
-| 0xc | `mOffset` | `u32` |  |  |
+| 0x8 | `mMTag` | `u32` |  | A weapon's model tag, the space of [`cWeaponResTable`](../shared/cWeaponResTable.md)`::mMTag` (594 to 1089 within its 0 to 1394). *(inferred: the shared name and range)* |
+| 0xc | `mOffset` | `u32` |  | 0 to 11; 1 in 13 of 26. *(inferred: the field name; what it offsets is not traced)* |
 
 ## Enums
 
@@ -23,7 +23,7 @@
 
 | Enumerator | Value | Meaning |
 | --- | --- | --- |
-| `DATA_VERSION` | 2 |  |
+| `DATA_VERSION` | 2 | The format version the load expects; the file carries it first. *(the enumerator; the r* page's At a glance)* |
 
 ## Where the code reads it
 

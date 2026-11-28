@@ -14,7 +14,7 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mWord` | `cMagicCommandWord::unsignedArray` |  |  |
+| 0x8 | `mWord` | `cMagicCommandWord::unsignedArray` |  | One command word of chanted magic, 32 integers; the extractor names the 15 words (RAGEDAGNI, JUPITERSPAIN, ABHORRENTFOG, EDGEOFGEHENNA, ...), so the integers spell the word the player inputs. *(names: ddon-extractor; the encoding of the integers is not traced)* |
 
 ## Where the code reads it
 

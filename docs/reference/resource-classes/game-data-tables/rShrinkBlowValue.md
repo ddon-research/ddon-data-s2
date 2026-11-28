@@ -59,6 +59,8 @@ ddon-extractor's JSON agrees on all 288 values compared.
 
 ## Data model
 
+How far a hit character flies: 48 [`cShrinkBlowValue`](../../data-classes/game-data-tables/cShrinkBlowValue.md) motions per damage type (blow, launch, slam, collapse and their air forms) and level (low to very high), with horizontal and vertical speed and gravity. See [Combat](../../../explanation/features/combat.md).
+
 <!-- data-model:generated begin -->
 The classes `rShrinkBlowValue` holds its data in, from the DWARF layout records: 2 types with 6 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -72,8 +74,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cShrinkBlowValue`](../../data-classes/game-data-tables/cShrinkBlowValue.md) |  | `MtObject` | 6 |
-| `rShrinkBlowValue::MyDTI` |  | `MtDTI` | 0 |
+| [`cShrinkBlowValue`](../../data-classes/game-data-tables/cShrinkBlowValue.md) | 48 knock-back motions, per damage type and level. | `MtObject` | 6 |
+| `rShrinkBlowValue::MyDTI` | None: the class's run-time type record (MT framework). | `MtDTI` | 0 |
 
 ### Fields of `rShrinkBlowValue`
 

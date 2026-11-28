@@ -63,6 +63,8 @@ The first 8 of 14 members.
 
 ## Data model
 
+Where erosion sits on an infected enemy's body: each [`cErosionRegionRes`](../../data-classes/game-data-tables/cErosionRegionRes.md) is one region of up to three joints of the enemy's model, with the shell (attack object) fired when the region breaks and when it regrows, and the joints that grow while it is eroded. The same eight files as [rErosionInfoRes](rErosionInfoRes.md), 27 regions in all; the region categories 1 to 4 are the ones [rErosionSuperInfoRes](rErosionSuperInfoRes.md)'s core points name. See [Erosion](../../../explanation/resources/erosion.md).
+
 <!-- data-model:generated begin -->
 The classes `rErosionRegion` holds its data in, from the DWARF layout records: 2 types with 14 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -76,8 +78,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cErosionRegionRes`](../../data-classes/game-data-tables/cErosionRegionRes.md) |  | `MtObject` | 14 |
-| `rErosionRegion::MyDTI` |  | `MtDTI` | 0 |
+| [`cErosionRegionRes`](../../data-classes/game-data-tables/cErosionRegionRes.md) | One record per erosion region (joint set) of an enemy; 8 files, 27 regions. | `MtObject` | 14 |
+| `rErosionRegion::MyDTI` | None: the class's run-time type record (MT framework). | `MtDTI` | 0 |
 
 ### Fields of `rErosionRegion`
 

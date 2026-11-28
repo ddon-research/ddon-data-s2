@@ -62,6 +62,8 @@ The first 8 of 45 members. ddon-extractor's JSON names none of the printed membe
 
 ## Data model
 
+The jobs' starting stats: nine [`nJobParam::cJobInfo`](../../data-classes/game-data-tables/nJobParam.cJobInfo.md) records, the class human enemies' stats build on. Every resistance is 0 and down, shake power and guts are the same for all nine. See [Human enemies and jobs](../../../explanation/resources/human-enemies-and-jobs.md).
+
 <!-- data-model:generated begin -->
 The classes `rJobBaseParam` holds its data in, from the DWARF layout records: 2 types with 45 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -75,8 +77,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`nJobParam::cJobInfo`](../../data-classes/game-data-tables/nJobParam.cJobInfo.md) |  | `MtObject` | 45 |
-| `rJobBaseParam::MyDTI` |  | `MtDTI` | 0 |
+| [`nJobParam::cJobInfo`](../../data-classes/game-data-tables/nJobParam.cJobInfo.md) | Nine base records, one per job. | `MtObject` | 45 |
+| `rJobBaseParam::MyDTI` | None: the class's run-time type record (MT framework). | `MtDTI` | 0 |
 
 ### Fields of `rJobBaseParam`
 

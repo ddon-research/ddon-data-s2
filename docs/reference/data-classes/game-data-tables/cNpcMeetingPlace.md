@@ -14,9 +14,9 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mNpcId` | `u32` |  |  |
-| 0xc | `mStageNo` | `s32` |  |  |
-| 0x10 | `mStartPosNo` | `u32` |  |  |
+| 0x8 | `mNpcId` | `u32` |  | The NPC (1027 Alan, 1035 Zerkin, 1017 Logan, ...). *(names: the NPC GMD through ddon-extractor)* |
+| 0xc | `mStageNo` | `s32` |  | The stage where the NPC is met (200 The White Dragon Temple, 203 Cave Harbor, 210 Clan Hall, 930 Dana Centrum). *(names: the stage list)* |
+| 0x10 | `mStartPosNo` | `u32` |  | The start position in that stage. *(inferred: the field name)* |
 
 ## Where the code reads it
 

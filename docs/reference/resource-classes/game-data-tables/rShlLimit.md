@@ -54,6 +54,8 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Data model
 
+Limits on shells (attack objects): 34 [`cShlLimit`](../../data-classes/game-data-tables/cShlLimit.md) records of the most alive at once, a limit type and a custom limit ([rCustimShlLimit](rCustimShlLimit.md)).
+
 <!-- data-model:generated begin -->
 The classes `rShlLimit` holds its data in, from the DWARF layout records: 2 types with 3 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -67,8 +69,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cShlLimit`](../../data-classes/game-data-tables/cShlLimit.md) |  | `MtObject` | 3 |
-| `rShlLimit::MyDTI` |  | `MtDTI` | 0 |
+| [`cShlLimit`](../../data-classes/game-data-tables/cShlLimit.md) | 34 shell limits. | `MtObject` | 3 |
+| `rShlLimit::MyDTI` | None: the class's run-time type record (MT framework). | `MtDTI` | 0 |
 
 ### Fields of `rShlLimit`
 

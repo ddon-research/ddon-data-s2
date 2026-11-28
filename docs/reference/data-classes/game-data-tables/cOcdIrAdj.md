@@ -14,8 +14,8 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mLv` | `u32` |  |  |
-| 0xc | `mOcdRank` | `f32` |  |  |
+| 0x8 | `mLv` | `u32` |  | The level the row starts at: 1, 6, 11 and so on to 96. *(values)* |
+| 0xc | `mOcdRank` | `f32` |  | The condition rank at that level: 1 to 20. *(inferred: the field name)* |
 
 ## Enums
 
@@ -23,7 +23,7 @@
 
 | Enumerator | Value | Meaning |
 | --- | --- | --- |
-| `DATA_VERSION` | 1 |  |
+| `DATA_VERSION` | 1 | The format version the load expects; the file carries it first. *(the enumerator; the r* page's At a glance)* |
 
 ## Where the code reads it
 

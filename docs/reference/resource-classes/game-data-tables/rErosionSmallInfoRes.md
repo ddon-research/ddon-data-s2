@@ -56,6 +56,8 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Data model
 
+A smaller infected enemy's erosion in one [`cErosionSmallInfoRes`](../../data-classes/game-data-tables/cErosionSmallInfoRes.md) record: when it is cancelled and how much the enemy grows while eroded (14% to 30%) and shrinks back. Its 14 files all belong to infected kinds, from em010160, the Infected Hobgoblin, to em015910, the Severely Infected Demon. See [Erosion](../../../explanation/resources/erosion.md).
+
 <!-- data-model:generated begin -->
 The classes `rErosionSmallInfoRes` holds its data in, from the DWARF layout records: 2 types with 5 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -69,8 +71,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cErosionSmallInfoRes`](../../data-classes/game-data-tables/cErosionSmallInfoRes.md) |  | `MtObject` | 5 |
-| `rErosionSmallInfoRes::MyDTI` |  | `MtDTI` | 0 |
+| [`cErosionSmallInfoRes`](../../data-classes/game-data-tables/cErosionSmallInfoRes.md) | One record per small eroded enemy, 14 files. | `MtObject` | 5 |
+| `rErosionSmallInfoRes::MyDTI` | None: the class's run-time type record (MT framework). | `MtDTI` | 0 |
 
 ### Fields of `rErosionSmallInfoRes`
 

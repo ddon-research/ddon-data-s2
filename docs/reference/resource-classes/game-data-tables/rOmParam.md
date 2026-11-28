@@ -89,6 +89,8 @@ The first 8 of 60 members.
 
 ## Data model
 
+The catalogue of stage objects: each [`cOmParam`](../../data-classes/game-data-tables/cOmParam.md) is one object kind, the `Om` number a layout's object record places ([Stage layouts](../../../explanation/resources/stage-layouts.md)), with its unit class (`uOmModel` or `uOmSwingModel`), the 17 resources it is built from (model, collision, motions, sounds, effects, broken variants, zones), its physics and its map icon. 1,943 kinds per file.
+
 <!-- data-model:generated begin -->
 The classes `rOmParam` holds its data in, from the DWARF layout records: 2 types with 55 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -102,8 +104,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cOmParam`](../../data-classes/game-data-tables/cOmParam.md) |  | `MtObject` | 55 |
-| `rOmParam::MyDTI` |  | `MtDTI` | 0 |
+| [`cOmParam`](../../data-classes/game-data-tables/cOmParam.md) | One record per stage object kind, 1,943 per file. | `MtObject` | 55 |
+| `rOmParam::MyDTI` | None: the class's run-time type record (MT framework). | `MtDTI` | 0 |
 
 ### Fields of `rOmParam`
 

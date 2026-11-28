@@ -56,6 +56,8 @@ ddon-extractor's JSON agrees on all 222 values compared.
 
 ## Data model
 
+How a character builds up immunity to each condition: one [`cOcdImmuneParamRes`](../../data-classes/game-data-tables/cOcdImmuneParamRes.md) per condition id, a rate and a count; 315 files, one per enemy. See [Object conditions](../../../explanation/resources/object-conditions.md).
+
 <!-- data-model:generated begin -->
 The classes `rOcdImmuneParamRes` holds its data in, from the DWARF layout records: 2 types with 3 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -69,8 +71,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cOcdImmuneParamRes`](../../data-classes/game-data-tables/cOcdImmuneParamRes.md) |  | `MtObject` | 3 |
-| `rOcdImmuneParamRes::MyDTI` |  | `MtDTI` | 0 |
+| [`cOcdImmuneParamRes`](../../data-classes/game-data-tables/cOcdImmuneParamRes.md) | One record per condition, per enemy (315 files). | `MtObject` | 3 |
+| `rOcdImmuneParamRes::MyDTI` | None: the class's run-time type record (MT framework). | `MtDTI` | 0 |
 
 ### Fields of `rOcdImmuneParamRes`
 

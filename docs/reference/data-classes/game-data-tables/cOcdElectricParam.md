@@ -14,7 +14,7 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mJointNo` | `s32` |  |  |
+| 0x8 | `mJointNo` | `s32` |  | A joint the electric condition (`OCD_BAD_ELECTRIC`) shows on: 0 to 89. *(inferred: the class name and the enumerator)* |
 
 ## Where the code reads it
 

@@ -61,6 +61,8 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cWeaponResTable>::load` (0x1a
 
 ## Data model
 
+The weapons' resources: each [`cWeaponResTable`](../../data-classes/shared/cWeaponResTable.md) record (a shared class, also [rEquipPartsInfo](../game-data-other/rEquipPartsInfo.md)'s) is a weapon model tag with its archive tag (`aa200000_00`), sex and the models, weight map, effects, sounds and montages it is built from. `cpEquip::changeWeapon` matches a model's resource id against `mpModelRes`, and `uWeapon::getNpcItemArcTag` turns `mArcTag` into an archive tag id. Categories' shared resources are [rWepCateResTbl](rWepCateResTbl.md)'s.
+
 <!-- data-model:generated begin -->
 The classes `rWeaponResTable` holds its data in, from the DWARF layout records: 2 types with 13 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -74,8 +76,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cWeaponResTable`](../../data-classes/shared/cWeaponResTable.md) |  | `MtObject` | 13 |
-| `rWeaponResTable::MyDTI` |  | `MtDTI` | 0 |
+| [`cWeaponResTable`](../../data-classes/shared/cWeaponResTable.md) | The 1,953 weapon resource records per file. | `MtObject` | 13 |
+| `rWeaponResTable::MyDTI` | None: the class's run-time type record (MT framework). | `MtDTI` | 0 |
 
 ### Fields of `rWeaponResTable`
 

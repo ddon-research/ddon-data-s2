@@ -55,6 +55,8 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cHumanEnemyParam>::load` (0x1
 
 ## Data model
 
+A human enemy's stats by level: each [`cHumanEnemyParam`](../../data-classes/game-data-tables/cHumanEnemyParam.md) is a whole player-style [`nJobParam::cJobInfo`](../../data-classes/game-data-tables/nJobParam.cJobInfo.md) (attack, defence, every resistance) plus the enemy's HP, guard and weapon power. 76 files, 924 records. See [Human enemies and jobs](../../../explanation/resources/human-enemies-and-jobs.md).
+
 <!-- data-model:generated begin -->
 The classes `rHumanEnemyParam` holds its data in, from the DWARF layout records: 3 types with 52 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -68,8 +70,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cHumanEnemyParam`](../../data-classes/game-data-tables/cHumanEnemyParam.md) |  | `nJobParam::cJobInfo` | 7 |
-| `rHumanEnemyParam::MyDTI` |  | `MtDTI` | 0 |
+| [`cHumanEnemyParam`](../../data-classes/game-data-tables/cHumanEnemyParam.md) | One record per level, in each human enemy's (and NPC job's) parameter file. | `nJobParam::cJobInfo` | 7 |
+| `rHumanEnemyParam::MyDTI` | None: the class's run-time type record (MT framework). | `MtDTI` | 0 |
 
 ### Fields of `rHumanEnemyParam`
 

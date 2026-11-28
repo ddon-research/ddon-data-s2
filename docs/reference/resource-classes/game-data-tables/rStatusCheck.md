@@ -57,6 +57,8 @@ Fields 1 to 5 go through `nDDOIO::readData`, the last two through `readU8`. No `
 
 ## Data model
 
+An enemy's status checks: [`cStatusCheck`](../../data-classes/game-data-tables/cStatusCheck.md) records of a group, a check type with three parameters and a result. 41 enemies carry a file; which checks the types name is not traced. See [Enemy behaviour tables](../../../explanation/resources/enemy-behaviour-tables.md).
+
 <!-- data-model:generated begin -->
 The classes `rStatusCheck` holds its data in, from the DWARF layout records: 2 types with 7 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -70,8 +72,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cStatusCheck`](../../data-classes/game-data-tables/cStatusCheck.md) |  | `MtObject` | 7 |
-| `rStatusCheck::MyDTI` |  | `MtDTI` | 0 |
+| [`cStatusCheck`](../../data-classes/game-data-tables/cStatusCheck.md) | The checks of one enemy, 41 files. | `MtObject` | 7 |
+| `rStatusCheck::MyDTI` | None: the class's run-time type record (MT framework). | `MtDTI` | 0 |
 
 ### Fields of `rStatusCheck`
 

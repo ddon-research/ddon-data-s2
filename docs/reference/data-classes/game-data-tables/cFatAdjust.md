@@ -14,9 +14,9 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mThreshold` | `f32` |  |  |
-| 0x10 | `mRot` | `MtVector3` | 16 |  |
-| 0x20 | `mTrans` | `MtVector3` | 16 |  |
+| 0x8 | `mThreshold` | `f32` |  | The body-fat value from which the correction applies: 0.5 in 29 of 33 records, 0 in 4. *(inferred: the field name)* |
+| 0x10 | `mRot` | `MtVector3` | 16 | The rotation applied from the threshold. *(inferred: the field name)* |
+| 0x20 | `mTrans` | `MtVector3` | 16 | The translation applied from the threshold. *(inferred: the field name)* |
 
 ## Where the code reads it
 

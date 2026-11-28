@@ -60,6 +60,8 @@ The first 8 of 10 members. ddon-extractor's JSON agrees on all 480 values compar
 
 ## Data model
 
+The custom skills NPCs fight with: 48 [`cNpcCustomSkill`](../../data-classes/game-data-tables/cNpcCustomSkill.md) records keyed by think (AI) id, which `sNpcManager::getNpcCustomSkill` looks up; four skills with levels (255: none) and a mask of normal skills.
+
 <!-- data-model:generated begin -->
 The classes `rNpcCustomSkill` holds its data in, from the DWARF layout records: 2 types with 10 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -73,8 +75,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cNpcCustomSkill`](../../data-classes/game-data-tables/cNpcCustomSkill.md) |  | `MtObject` | 10 |
-| `rNpcCustomSkill::MyDTI` |  | `MtDTI` | 0 |
+| [`cNpcCustomSkill`](../../data-classes/game-data-tables/cNpcCustomSkill.md) | One record per NPC think id, 48. | `MtObject` | 10 |
+| `rNpcCustomSkill::MyDTI` | None: the class's run-time type record (MT framework). | `MtDTI` | 0 |
 
 ### Fields of `rNpcCustomSkill`
 

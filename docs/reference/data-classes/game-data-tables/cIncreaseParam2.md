@@ -14,11 +14,11 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mLv` | `u32` |  |  |
-| 0xc | `mAtk` | `u32` |  |  |
-| 0x10 | `mDef` | `u32` |  |  |
-| 0x14 | `mMAtk` | `u32` |  |  |
-| 0x18 | `mMDef` | `u32` |  |  |
+| 0x8 | `mLv` | `u32` |  | The level the row starts at: 0, 9, 19 and so on, every 10 levels. *(inferred: the field name and values)* |
+| 0xc | `mAtk` | `u32` |  | The physical attack gained. *(inferred: the field name)* |
+| 0x10 | `mDef` | `u32` |  | The physical defence gained. *(inferred: the field name)* |
+| 0x14 | `mMAtk` | `u32` |  | The magic attack gained. *(inferred: the field name)* |
+| 0x18 | `mMDef` | `u32` |  | The magic defence gained. *(inferred: the field name)* |
 
 ## Where the code reads it
 

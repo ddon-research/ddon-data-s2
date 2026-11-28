@@ -1,0 +1,151 @@
+<mxfile>
+  <diagram id="category-graph" name="Resource categories">
+    <mxGraphModel grid="1" gridSize="10" page="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <!-- RESOURCE-GRAPH-0's out-category-graph.tsv: one box per category, one arrow per category pair with 3 or more class links; the line style is the best evidence (edge-kinds.tsv). -->
+        <mxCell id="event" value="&lt;b&gt;event and camera&lt;/b&gt;&lt;br&gt;7 classes, 3 links within" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=light-dark(#fef3c7, #451a03);strokeColor=light-dark(#b45309, #fbbf24);fontColor=light-dark(#451a03, #fef3c7);" vertex="1" parent="1">
+          <mxGeometry x="240" y="0" width="170" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="effect" value="&lt;b&gt;effect&lt;/b&gt;&lt;br&gt;11 classes, 12 links within" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=light-dark(#fef3c7, #451a03);strokeColor=light-dark(#b45309, #fbbf24);fontColor=light-dark(#451a03, #fef3c7);" vertex="1" parent="1">
+          <mxGeometry x="480" y="0" width="170" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="other" value="&lt;b&gt;game data (other)&lt;/b&gt;&lt;br&gt;23 classes; only links under 3" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=light-dark(#fef3c7, #451a03);strokeColor=light-dark(#b45309, #fbbf24);fontColor=light-dark(#451a03, #fef3c7);" vertex="1" parent="1">
+          <mxGeometry x="720" y="0" width="170" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="model" value="&lt;b&gt;model and mesh&lt;/b&gt;&lt;br&gt;5 classes" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=light-dark(#fef3c7, #451a03);strokeColor=light-dark(#b45309, #fbbf24);fontColor=light-dark(#451a03, #fef3c7);" vertex="1" parent="1">
+          <mxGeometry x="0" y="170" width="170" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="stage" value="&lt;b&gt;stage and map&lt;/b&gt;&lt;br&gt;42 classes, 26 links within" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;shadow=1;strokeWidth=2;fillColor=light-dark(#fef3c7, #451a03);strokeColor=light-dark(#b45309, #fbbf24);fontColor=light-dark(#451a03, #fef3c7);" vertex="1" parent="1">
+          <mxGeometry x="240" y="170" width="170" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="texture" value="&lt;b&gt;texture and material&lt;/b&gt;&lt;br&gt;4 classes, 3 links within" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=light-dark(#fef3c7, #451a03);strokeColor=light-dark(#b45309, #fbbf24);fontColor=light-dark(#451a03, #fef3c7);" vertex="1" parent="1">
+          <mxGeometry x="480" y="170" width="170" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="ai" value="&lt;b&gt;AI and FSM&lt;/b&gt;&lt;br&gt;14 classes; only links under 3" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=light-dark(#fef3c7, #451a03);strokeColor=light-dark(#b45309, #fbbf24);fontColor=light-dark(#451a03, #fef3c7);" vertex="1" parent="1">
+          <mxGeometry x="720" y="170" width="170" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="collision" value="&lt;b&gt;collision and physics&lt;/b&gt;&lt;br&gt;4 classes, 2 links within" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=light-dark(#fef3c7, #451a03);strokeColor=light-dark(#b45309, #fbbf24);fontColor=light-dark(#451a03, #fef3c7);" vertex="1" parent="1">
+          <mxGeometry x="0" y="340" width="170" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="sound" value="&lt;b&gt;sound&lt;/b&gt;&lt;br&gt;19 classes, 19 links within" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=light-dark(#fef3c7, #451a03);strokeColor=light-dark(#b45309, #fbbf24);fontColor=light-dark(#451a03, #fef3c7);" vertex="1" parent="1">
+          <mxGeometry x="240" y="340" width="170" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="gui" value="&lt;b&gt;GUI and text&lt;/b&gt;&lt;br&gt;29 classes, 5 links within" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=light-dark(#fef3c7, #451a03);strokeColor=light-dark(#b45309, #fbbf24);fontColor=light-dark(#451a03, #fef3c7);" vertex="1" parent="1">
+          <mxGeometry x="480" y="340" width="170" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="tables" value="&lt;b&gt;game data tables&lt;/b&gt;&lt;br&gt;110 classes" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=light-dark(#fef3c7, #451a03);strokeColor=light-dark(#b45309, #fbbf24);fontColor=light-dark(#451a03, #fef3c7);" vertex="1" parent="1">
+          <mxGeometry x="0" y="510" width="170" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="animation" value="&lt;b&gt;animation and motion&lt;/b&gt;&lt;br&gt;20 classes, 2 links within" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=light-dark(#fef3c7, #451a03);strokeColor=light-dark(#b45309, #fbbf24);fontColor=light-dark(#451a03, #fef3c7);" vertex="1" parent="1">
+          <mxGeometry x="240" y="510" width="170" height="64" as="geometry"/>
+        </mxCell>
+        <mxCell id="archive" value="&lt;b&gt;archive and container&lt;/b&gt;, 3 classes&lt;br&gt;rArchive holds entries of 292 type ids; the index classes (.ala, .lrc) list type ids in the other 12 categories, 201 class links" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;shadow=1;fillColor=light-dark(#fef3c7, #451a03);strokeColor=light-dark(#b45309, #fbbf24);fontColor=light-dark(#451a03, #fef3c7);" vertex="1" parent="1">
+          <mxGeometry x="480" y="500" width="410" height="84" as="geometry"/>
+        </mxCell>
+        <!-- Code: a DWARF member or a load in a rendered body. -->
+        <mxCell id="e-stage-sound" value="20" style="endArrow=block;endFill=1;html=1;strokeWidth=4;labelBackgroundColor=default;" edge="1" parent="1" source="stage" target="sound">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-stage-effect" value="10" style="endArrow=block;endFill=1;html=1;strokeWidth=4;labelBackgroundColor=default;" edge="1" parent="1" source="stage" target="effect">
+          <mxGeometry x="-0.35" relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-effect-texture" value="9" style="endArrow=block;endFill=1;html=1;strokeWidth=2.5;labelBackgroundColor=default;" edge="1" parent="1" source="effect" target="texture">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-stage-texture" value="8" style="endArrow=block;endFill=1;html=1;strokeWidth=2.5;labelBackgroundColor=default;" edge="1" parent="1" source="stage" target="texture">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-stage-event" value="7" style="endArrow=block;endFill=1;html=1;strokeWidth=2.5;labelBackgroundColor=default;" edge="1" parent="1" source="stage" target="event">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-stage-collision" value="4" style="endArrow=block;endFill=1;html=1;strokeWidth=1.25;labelBackgroundColor=default;" edge="1" parent="1" source="stage" target="collision">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-stage-model" value="3" style="endArrow=block;endFill=1;html=1;strokeWidth=1.25;labelBackgroundColor=default;" edge="1" parent="1" source="stage" target="model">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-gui-texture" value="3" style="endArrow=block;endFill=1;html=1;strokeWidth=1.25;labelBackgroundColor=default;" edge="1" parent="1" source="gui" target="texture">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-effect-model" value="3" style="endArrow=block;endFill=1;html=1;strokeWidth=1.25;labelBackgroundColor=default;edgeStyle=orthogonalEdgeStyle;rounded=1;exitX=0.5;exitY=0;entryX=0.5;entryY=0;" edge="1" parent="1" source="effect" target="model">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="565" y="-40"/>
+              <mxPoint x="85" y="-40"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <!-- Harness: only a load the reconstruction's harness ran (dotted). -->
+        <mxCell id="e-event-effect" value="5" style="endArrow=block;endFill=1;html=1;strokeWidth=2.5;dashed=1;dashPattern=1 3;labelBackgroundColor=default;" edge="1" parent="1" source="event" target="effect">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-gui-sound" value="3" style="endArrow=block;endFill=1;html=1;strokeWidth=1.25;dashed=1;dashPattern=1 3;labelBackgroundColor=default;" edge="1" parent="1" source="gui" target="sound">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-event-model" value="3" style="endArrow=block;endFill=1;html=1;strokeWidth=1.25;dashed=1;dashPattern=1 3;labelBackgroundColor=default;" edge="1" parent="1" source="event" target="model">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-event-texture" value="3" style="endArrow=block;endFill=1;html=1;strokeWidth=1.25;dashed=1;dashPattern=1 3;labelBackgroundColor=default;" edge="1" parent="1" source="event" target="texture">
+          <mxGeometry x="0.55" relative="1" as="geometry"/>
+        </mxCell>
+        <!-- Files: only file bytes, a path or a type id (dashed). -->
+        <mxCell id="e-tables-model" value="7" style="endArrow=block;endFill=1;html=1;strokeWidth=2.5;dashed=1;labelBackgroundColor=default;edgeStyle=orthogonalEdgeStyle;rounded=1;exitX=0;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="tables" target="model">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="-40" y="542"/>
+              <mxPoint x="-40" y="202"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-tables-sound" value="4" style="endArrow=block;endFill=1;html=1;strokeWidth=1.25;dashed=1;labelBackgroundColor=default;" edge="1" parent="1" source="tables" target="sound">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-tables-animation" value="3" style="endArrow=block;endFill=1;html=1;strokeWidth=1.25;dashed=1;labelBackgroundColor=default;" edge="1" parent="1" source="tables" target="animation">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-tables-collision" value="3" style="endArrow=block;endFill=1;html=1;strokeWidth=1.25;dashed=1;labelBackgroundColor=default;" edge="1" parent="1" source="tables" target="collision">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <!-- The legend: the box, the three line styles and the width. -->
+        <mxCell id="legend" value="Legend" style="swimlane;whiteSpace=wrap;html=1;startSize=30;" vertex="1" parent="1">
+          <mxGeometry x="0" y="630" width="890" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-box" value="a category of resource classes" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=light-dark(#fef3c7, #451a03);strokeColor=light-dark(#b45309, #fbbf24);fontColor=light-dark(#451a03, #fef3c7);" vertex="1" parent="legend">
+          <mxGeometry x="10" y="45" width="170" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-code-line" value="" style="endArrow=block;endFill=1;html=1;strokeWidth=2.5;" edge="1" parent="legend">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="200" y="50" as="sourcePoint"/>
+            <mxPoint x="250" y="50" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend-code" value="code: a DWARF member or a load in a reconstructed body" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="legend">
+          <mxGeometry x="260" y="38" width="250" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-harness-line" value="" style="endArrow=block;endFill=1;html=1;strokeWidth=2.5;dashed=1;dashPattern=1 3;" edge="1" parent="legend">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="200" y="78" as="sourcePoint"/>
+            <mxPoint x="250" y="78" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend-harness" value="harness: only a load the reconstruction ran" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="legend">
+          <mxGeometry x="260" y="66" width="250" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-files-line" value="" style="endArrow=block;endFill=1;html=1;strokeWidth=2.5;dashed=1;" edge="1" parent="legend">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="200" y="106" as="sourcePoint"/>
+            <mxPoint x="250" y="106" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend-files" value="files: only a path or type id in file bytes" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="legend">
+          <mxGeometry x="260" y="94" width="250" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-width" value="The number and the width: distinct class links from one category to the other (thin 3-4, middle 5-9, wide 10 or more). An arrow points from the class that holds or loads to the class it loads." style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="legend">
+          <mxGeometry x="530" y="40" width="350" height="76" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

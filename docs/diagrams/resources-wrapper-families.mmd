@@ -1,0 +1,28 @@
+classDiagram
+    direction BT
+    class cResource:::framework {
+        +load(MtStream) bool
+        +save(MtStream) bool
+    }
+    class rArchive:::framework
+    class rTbl2Base:::application
+    class rTbl2~T~:::application {
+        +loadRoot(MtDataReader) bool
+        +loadCore(MtDataReader) bool
+        +loadData(MtDataReader, T) bool
+    }
+    class rAdjustParam:::application
+    class rAIFSM:::framework
+    class MtSerializer:::foundation {
+        +deserializeBinary(MtStream, u16, MtObject, MODE) MtObject
+    }
+    class rTexture:::framework
+    class rModel:::framework
+    rArchive --|> cResource
+    rTbl2Base --|> cResource
+    rTbl2~T~ --|> rTbl2Base
+    rAdjustParam --|> rTbl2~T~ : T = cAdjustParam
+    rAIFSM --|> cResource
+    rAIFSM ..> MtSerializer : load calls
+    rTexture --|> cResource
+    rModel --|> cResource

@@ -1,6 +1,6 @@
 # Object conditions
 
-Poison, sleep, petrification, a lowered defence, a magick shield: every buff and ailment a character can carry is one **object condition** in the client, written "Ocd" in its class and file names after the namespace that holds them, `nObjCondition`. Seven tables decide which conditions exist, how they interact, and how each character resists them. For readers who know the [resource lifecycle](lifecycle.md); the fields are on the [game-data table class pages](../../reference/data-classes/game-data-tables/index.md).
+Poison, sleep, petrification, a lowered defence, a magick shield: every buff and ailment a character can carry is one **object condition** in the client, written "Ocd" in its class and file names after the namespace that holds them, `nObjCondition`. Seven tables decide which conditions exist, how they interact, and how each character resists them. For readers who know the [resource lifecycle](lifecycle.md); the fields are on the [game-data table class pages](../../reference/data-classes/index.md).
 
 !!! note "Evidence"
     The classes, fields and enumerators are [DWARF](../../reference/glossary.md#dwarf)'s (`nObjCondition::OCD_BAD_TYPE`, `OCD_GOOD_NUM`, `OCD_BAD_NUM`); the counts are the [PC client](../../reference/glossary.md#pc-client)'s files, decoded the way each table's load reads them. The group of an id is read from the values, which match the DWARF counts exactly. What a field is *for* rests mostly on its DWARF name, and the class pages mark each such meaning *[inferred](../../reference/glossary.md#inferred)*.

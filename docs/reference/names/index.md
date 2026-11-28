@@ -1,14 +1,14 @@
 # Names
 
-The game names its [stages](../glossary.md#stage), items, enemies, NPCs, [quests](../glossary.md#quest) and jobs in message files, never in the tables that hold them: a table row carries a number, and the number leads to a message. This page says how each kind of id finds its name, which files and fields carry the join, and how many ids each join resolves. The tables are one page per id space:
+The game names its [stages](../glossary.md#stage), items, enemies, NPCs, [quests](../glossary.md#quest) and jobs in message files, never in the tables that hold them: a table row carries a number, and the number leads to a message. This page says how each kind of id finds its name, which files and fields carry the join, and how many ids each join resolves. The tables are one page per id space, the items one page per item category:
 
 | Id space | Page | Ids | With a name | With the Japanese |
 | --- | --- | --- | --- | --- |
 | Stage numbers | [Stage names](stages.md) | 371 | 371 | 371 |
 | Areas, lands, map spots | [Area, land and spot names](world-map.md) | 17, 3, 497 | all | all |
 | Jobs | [Job names](jobs.md) | 11 | 11 | 11 |
-| Items | [Item names](items.md) | 13,459 | 13,459 | 13,459 |
-| Enemy ids and enemy groups | [Enemy names](enemies.md) | 367 ids, 292 groups | all | 366, 291 |
+| Items | [Item names](items/index.md) | 13,459 | 13,459 | 13,449 |
+| Enemy ids and enemy groups | [Enemy names](enemies.md) | 367 ids, 292 groups | all | 166, 118 |
 | NPCs | [NPC names](npcs.md) | 704 | 700 | 519 |
 | Quests | [Quest names](quests.md) | 1,355 | 1,355 | 406 |
 
@@ -46,10 +46,12 @@ Two things the joins teach:
 
 DDON was published in Japanese only. The documented client, build 02030004, carries English text in its message files: a translation patch wrote it there, from the community's [riftcrystal DDON-Translation](https://github.com/riftcrystal/DDO-Translation) data (its `ui/00_message/**/*.toml` give each key's `old`, the game's Japanese, and `new`, the English). That repository has no licence file, so these pages take no text from it: *Name (EN)* is the text the 02030004 client's files hold, as they stand, and *Name (JP)* is read from unpatched clients:
 
-- **build 02030010**, [season](../glossary.md#season) 2 like the documented build, has only `ui/gui_cmn` unpacked: it gives the Japanese of the stage, area, spot, land, job, item and enemy names;
-- **build 01010004**, season 1, gives the Japanese of the NPC and quest names, so the NPCs and quests season 2 added have none; where that build already holds a patch's English (a text with no kana or kanji), the cell is empty.
+- **build 02030010**, [season](../glossary.md#season) 2 like the documented build, has `ui/gui_cmn`, the stage list and the item list unpacked: it gives the Japanese of the stage, area, spot, land, job and item names;
+- **build 01010004**, season 1, gives the Japanese of the enemy group (and so the enemy), NPC and quest names, through its own enemy group table and NPC ledger, so the groups, NPCs and quests season 2 added have none; where that build already holds a patch's English (a text with no kana or kanji), the cell is empty.
 
-A JP text is joined to its EN text by the file's path and the message's key, never by position alone. A name the patch left untranslated shows the Japanese in both columns; the patch also marks some names with the message's number (`〈232〉`).
+A JP text belongs to the same id as its EN text, never to the same position alone. Where a table row points at the message (a stage's `mMessageId`, an item's `mNameId`, an enemy group's `mMsgIndex`, an NPC's `mNameId` and `mClassNameId`), the Japanese comes through the unpatched build's own copy of that table, since the builds number their messages differently (the two `item_name.gmd` files part from message 1,554 on). Where the key or the file carries the id (areas, spots, jobs, lands, quests), the join is by the file's path and the key. A build that holds a table only packed (02030010's enemy group table and NPC ledger) or in another layout (01010004's item list and stage list) gives that table's ids no Japanese: 10 items, 174 enemy groups and 201 enemy ids have none.
+
+A name the patch left untranslated shows the Japanese in both columns, which checks the join: every EN cell wholly in Japanese that has a JP cell equals it (34 stages, 88 spots, 519 items, 250 NPCs, 6 quests) but one, NPC 4701, whose season-1 name is another (神殿男：予備枠). The patch also marks some names with a number (`〈232〉`).
 
 ## What the names settle
 

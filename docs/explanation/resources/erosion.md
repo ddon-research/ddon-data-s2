@@ -1,6 +1,6 @@
 # Erosion
 
-Some enemies in the game are *Infected* or *Severely Infected*: a corrupted form of a familiar monster, larger than the healthy one, with regions on its body that can be broken and that grow back. The client calls this state **[erosion](../../reference/glossary.md#erosion)** in its code and files, and six small tables describe it. For readers who know the [resource lifecycle](lifecycle.md); the fields are on the [game-data table class pages](../../reference/data-classes/game-data-tables/index.md).
+Some enemies in the game are *Infected* or *Severely Infected*: a corrupted form of a familiar monster, larger than the healthy one, with regions on its body that can be broken and that grow back. The client calls this state **[erosion](../../reference/glossary.md#erosion)** in its code and files, and six small tables describe it. For readers who know the [resource lifecycle](lifecycle.md); the fields are on the [game-data table class pages](../../reference/data-classes/index.md).
 
 !!! note "Evidence"
     The classes and fields are [DWARF](../../reference/glossary.md#dwarf)'s; the enemy names come from the client's own enemy table (`emBaseInfo.ebi_sv`) and its GMD text, as [ddon-extractor](../../reference/glossary.md#ddon-extractor) resolves them; the counts are the [PC client](../../reference/glossary.md#pc-client)'s files, decoded the way each table's load reads them. What a field is *for* rests mostly on its DWARF name and its values, and the class pages mark each such meaning *[inferred](../../reference/glossary.md#inferred)*.

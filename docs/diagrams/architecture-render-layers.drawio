@@ -4,7 +4,7 @@
       <root>
         <mxCell id="0"/>
         <mxCell id="1" parent="0"/>
-        <!-- rendering.md "The layers": what records, what holds the commands, what reaches the device; arrows are members or declared parameters (DWARF), the dashed one is inferred. Below, cDraw::TAG. -->
+        <!-- rendering/index.md "The layers": what records, what holds the commands, what reaches the device; arrows are members or declared parameters (DWARF), the dashed one is inferred. Below, cDraw::TAG. -->
         <mxCell id="l-units" value="&lt;b&gt;Drawn units&lt;/b&gt;&lt;br&gt;uModel, uBaseModel, uLight, uShadow, uFilter, uFog, uSky, uCloud, uWater, uGrass, uEnvMap, uMirror, uScreenSpace" style="whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#dbeafe, #172554);strokeColor=light-dark(#1d4ed8, #60a5fa);fontColor=light-dark(#0c1a3d, #dbeafe);" vertex="1" parent="1">
           <mxGeometry x="0" y="0" width="280" height="64" as="geometry"/>
         </mxCell>

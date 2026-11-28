@@ -1,0 +1,7 @@
+flowchart LR
+    Z["Depth<br/>SUBSCENE, BEGIN,<br/>BACKFACE_ZPASS, ZPREPASS"]
+    G["G-buffer and lights<br/>GBUFFER, GBUFFER_OVERLAP,<br/>LIGHT_MASK, LIGHTING,<br/>GBUFFER_TRANS, LIGHTING_TRANS,<br/>AMBIENT_MASK, TANGENT"]
+    S["Opaque surfaces<br/>SOLID, ALPHA_MASK,<br/>FILL, OVERLAP"]
+    T["Water and transparency<br/>WATER, TRANSPARENT,<br/>ZPOSTPASS, EFFECT"]
+    P["The picture<br/>PREFILTER, DISTORTION,<br/>FILTER, SCREEN, END"]
+    Z --> G --> S --> T --> P

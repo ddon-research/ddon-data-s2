@@ -38,7 +38,7 @@ The game's world objects all derive from the framework's unit, and the next diag
 
 Legend: blue, XFramework (`capdev200/XFramework`); green, the game (`DD_ONLINE/prog`).
 
-Each level down the tree adds one thing a world object needs. `uCoord` gives it a position in the world, and `uModel` a model to draw ([Rendering](rendering.md)). The game's own model unit, `uDDOModel`, is where the game takes over: below it are the characters, weapons and armour (`uWeapon`, `uArmor`), animals (`uAnimal`), shells and the objects in the world (`uOmModel`, `uOmSimple`). A shell is what a unit fires or casts, such as an arrow, a homing shot or a spell's effect; `uShlBase` is the base of most of the 68 `uShl*` classes.
+Each level down the tree adds one thing a world object needs. `uCoord` gives it a position in the world, and `uModel` a model to draw ([Rendering](rendering/index.md)). The game's own model unit, `uDDOModel`, is where the game takes over: below it are the characters, weapons and armour (`uWeapon`, `uArmor`), animals (`uAnimal`), shells and the objects in the world (`uOmModel`, `uOmSimple`). A shell is what a unit fires or casts, such as an arrow, a homing shot or a spell's effect; `uShlBase` is the base of most of the 68 `uShl*` classes.
 
 Among the characters, `uHuman` splits into the player (`uPlayer`) and the non-player humans (`uNpc`). Pawns are humans too *(inferred: no `uPawn` class exists; the pawn systems below work on `uHuman`)*. Enemies are not divided by class in the same way: their behaviour is written per enemy kind, in 105 `nEnemy*` compile units, most named by a six-digit enemy number (`nEnemy010150`, `nEnemy015201`) or by an action (`nEnemyAction015506`).
 

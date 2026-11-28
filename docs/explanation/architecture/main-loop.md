@@ -53,5 +53,5 @@ A job is an object and a member function: `sMain::JOB_WORK` holds an `MtObject*`
 ## Related
 
 - [Game logic](game-logic.md) for what the unit passes step.
-- [Rendering](rendering.md) for the render thread's side.
+- [Rendering](rendering/index.md) for the render thread's side.
 - [Resource lifecycle](../resources/lifecycle.md) for the loader and decode threads.

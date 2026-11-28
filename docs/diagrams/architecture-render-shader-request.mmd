@@ -1,0 +1,10 @@
+flowchart TD
+    M["Material: technique, pass,<br/>states, input layouts"] --> R["sShader2::requestShader"]
+    R --> H["calcShaderID:<br/>a 64-bit shader id"]
+    H --> P1["root package (root.spkg)"]
+    P1 -.-> P2["segment package of the area"]
+    P2 -.-> P3["up to four extension packages"]
+    P3 -.-> F["reference shader,<br/>then the dummy technique"]
+    F -.-> C["shader cache (.sch),<br/>when dynamic loading is on"]
+    P1 --> S["nDraw::SHADER:<br/>vertex, pixel, geometry programs,<br/>input layout, bindings"]
+    S --> G["bound by the render thread<br/>for the draw"]

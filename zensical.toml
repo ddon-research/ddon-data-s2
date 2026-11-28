@@ -46,6 +46,8 @@ nav = [
       { "Items, equipment and crafting" = "explanation/features/items.md" },
       { "Enemies and spawning" = "explanation/features/enemies.md" },
       { "Combat" = "explanation/features/combat.md" },
+      { "Pawns" = "explanation/features/pawns.md" },
+      { "NPCs and dialogue" = "explanation/features/npcs.md" },
     ] },
   ] },
   { "Reference" = [
@@ -76,6 +78,14 @@ nav = [
       { "Combat files" = "reference/combat/files.md" },
       { "Combat enums" = "reference/combat/enums.md" },
       { "Death, revival and lantern packets" = "reference/combat/packets.md" },
+    ] },
+    { "Pawns" = [
+      { "Pawn files and packets" = "reference/pawns/files.md" },
+      { "Pawn enums" = "reference/pawns/enums.md" },
+    ] },
+    { "NPCs" = [
+      { "NPC numbers and their files" = "reference/npcs/numbers.md" },
+      { "NPC and dialogue enums" = "reference/npcs/enums.md" },
     ] },
     { "Archive (ARC, ARCC, ARCS)" = "reference/formats/archive.md" },
     { "XFS" = "reference/formats/xfs.md" },

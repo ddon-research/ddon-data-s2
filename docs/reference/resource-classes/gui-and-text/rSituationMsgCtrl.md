@@ -59,3 +59,5 @@ When an NPC's or pawn's message groups apply: per group serial, the quest that s
 | `nativePC/rom/clankyoten/ui/00_message/pawn/clan/ppm001.smc` | 264 | `clankyoten/ui/00_message/pawn/clan` |
 | `nativePC/rom/npc/n1400/ui/00_message/npc/base/n1400.smc` | 68 | `npc/n1400/ui/00_message/npc/base` |
 | `npc/n0001.arc:ui\00_message\npc\base\n0001` | 240 packed, 670 unpacked | `npc` |
+
+How NPCs use this class: [NPCs and dialogue](../../../explanation/features/npcs.md#the-resources).

@@ -74,3 +74,5 @@ The rTbl2 family ([rTbl2](../../formats/rtbl2.md)).
 | --- | --- | --- |
 | `nativePC/rom/game_common/pw/talk_w.paw` | 8,912 | `game_common/pw` |
 | `game_common.arc:pw\talk_w` | 744 packed, 8,912 unpacked | `.` |
+
+How pawns use this class: [Pawns](../../../explanation/features/pawns.md).

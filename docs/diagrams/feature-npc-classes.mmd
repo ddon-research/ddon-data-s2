@@ -1,0 +1,79 @@
+classDiagram
+    direction LR
+    class sNpcManager:::application {
+        mpLedgerList : rNpcLedgerList
+        mpNpcNameMsg, mpNpcClassNameMsg : rGUIMessage
+        mpNPCMotionSet : rNPCMotionSet
+        mpNpcMeetingPlace : rNpcMeetingPlace
+        mpNpcCustomSkill, mpNpcConstItem
+        mpThinkData[10], mpJobParam[10]
+        mPawnTalkData : cTalkMsgData[9]
+        mpNoraPawnIdList
+    }
+    class rNpcLedgerList:::data {
+        mArray : cItem[]
+    }
+    class cItem:::data {
+        mNpcId, mNameId, mClassNameId
+        mSex, mJobId, mVoiceType, mUnitType
+        mInstitutionList : cInstitution[]
+    }
+    class cInstitution:::data {
+        mInstitutionId, mInstitutionParam
+        mInstitutionOpenList : cInstitutionOpenData[]
+    }
+    class cInstitutionOpenData:::data {
+        mType, mFlagNo
+    }
+    class uNpc:::application
+    class cpTalk:::application {
+        mNpcId, mFunction, mStatus
+        mTalkMsgData : cTalkMsgData
+        mpSituation : rSituationMsgCtrl
+        mpVoice : rSoundStreamRequest
+        mOwnerUnitQuestId
+    }
+    class cTalkMsgData:::application {
+        mpMsgData : rGUIMessage
+        mpMsgSetData : rMsgSet
+        mpSituation : rSituationMsgCtrl
+        mDispGrpNo, mDispPageNo
+    }
+    class rMsgSet:::data {
+        mArray : cMsgGroup[]
+    }
+    class cMsgGroup:::data {
+        mGroupSerial, mGroupType, mNpcId
+        mMsgData : cMsgData[]
+    }
+    class rSituationMsgCtrl:::data {
+        mArray : cSituationData[]
+    }
+    class cSituationData:::data {
+        mGroupSerial
+        mStartQuestId, mIsStartQuestIdStart
+        mEndQuestId, mIsEndQuestIdStart
+    }
+    class sTalkManager:::application {
+        mpTalkState : cTalkState
+        mpTalkTarget, mTalkType
+        mSelectData, mSelectMember
+        mTellQueue, mEventQstNo
+    }
+    class cTalkState:::application {
+        mNextState : TALK_STATE
+        mRno0, mRno1
+    }
+    sNpcManager --> rNpcLedgerList
+    rNpcLedgerList "1" *-- "*" cItem
+    cItem "1" *-- "*" cInstitution : shops and services
+    cInstitution "1" *-- "*" cInstitutionOpenData : flags that open it
+    uNpc *-- cpTalk : talk component
+    cpTalk *-- cTalkMsgData
+    cpTalk --> rSituationMsgCtrl : nNNNN.smc
+    cTalkMsgData --> rMsgSet : nNNNN.mss
+    rMsgSet "1" *-- "*" cMsgGroup
+    rSituationMsgCtrl "1" *-- "*" cSituationData
+    cSituationData ..> cMsgGroup : mGroupSerial
+    sTalkManager --> cTalkState : one state at a time
+    sTalkManager ..> cpTalk : the NPC talked to

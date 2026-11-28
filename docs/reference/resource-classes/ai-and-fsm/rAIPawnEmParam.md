@@ -81,3 +81,5 @@ The rTbl2 family ([rTbl2](../../formats/rtbl2.md)).
 | `nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100.pep` | 364 | `EM/EM010100/obj/em/em010100/params` |
 | `nativePC/rom/EM/EM015701/obj/em/em015701/params/em015701.pep` | 3,030 | `EM/EM015701/obj/em/em015701/params` |
 | `game_common.arc:pw\pw_emprm_def` | 48 packed, 106 unpacked | `.` |
+
+How pawns use this class: [Pawns](../../../explanation/features/pawns.md).

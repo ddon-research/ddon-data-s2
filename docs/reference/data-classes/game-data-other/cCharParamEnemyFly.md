@@ -14,12 +14,12 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x1e0 | `mHoverSpeed` | `f32` |  |  |
-| 0x1e4 | `mHoverAltitude` | `f32[4]` |  |  |
-| 0x1f4 | `mHoverLevelMax` | `s32` |  |  |
-| 0x1f8 | `mFlySpeed` | `f32` |  |  |
-| 0x1fc | `mFlyAltitude` | `f32` |  |  |
-| 0x200 | `mHoverLevelRange` | `s32` |  |  |
+| 0x1e0 | `mHoverSpeed` | `f32` |  | The hover speed. *(inferred: the name)* |
+| 0x1e4 | `mHoverAltitude` | `f32[4]` |  | The altitudes of four hover levels. *(inferred: the name)* |
+| 0x1f4 | `mHoverLevelMax` | `s32` |  | The highest hover level. *(inferred: the name)* |
+| 0x1f8 | `mFlySpeed` | `f32` |  | The flight speed. *(inferred: the name)* |
+| 0x1fc | `mFlyAltitude` | `f32` |  | The flight altitude. *(inferred: the name)* |
+| 0x200 | `mHoverLevelRange` | `s32` |  | The range of hover levels. *(inferred: the name)* |
 
 ## Where the code reads it
 

@@ -15,7 +15,7 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x30 | `mSubColor` | `MtVector3` | 16 |  |
+| 0x30 | `mSubColor` | `MtVector3` | 16 | The colour of a dead body. *(inferred: the name)* |
 
 ## Where the code reads it
 

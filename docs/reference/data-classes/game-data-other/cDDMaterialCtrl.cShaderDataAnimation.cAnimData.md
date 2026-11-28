@@ -15,10 +15,10 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mAnimName` | `char[256]` |  |  |
-| 0x108 | `mCostFrame` | `f32` |  |  |
-| 0x10c | `mStartFrame` | `f32` |  |  |
-| 0x110 | `mMaterialId` | `u32` |  |  |
+| 0x8 | `mAnimName` | `char[256]` |  | The name of the material animation. *(inferred: the name)* |
+| 0x108 | `mCostFrame` | `f32` |  | The frames it takes. *(inferred: the name)* |
+| 0x10c | `mStartFrame` | `f32` |  | The frame it starts at. *(inferred: the name)* |
+| 0x110 | `mMaterialId` | `u32` |  | The material it animates. *(inferred: the name)* |
 
 ## Where the code reads it
 

@@ -39,6 +39,8 @@ The game cannot write the file; the derived save is written by hand.
 
 ## Data model
 
+A table that pairs a resource's base-language path hash with its localised twin, bucketed by 256 for lookup. What the names show is a language switch; the one file and its load are the evidence, and no use of the table is examined.
+
 <!-- data-model:generated begin -->
 The classes `rLanguageResIDConverter` holds its data in, from the DWARF layout records: 3 types with 8 fields, 1 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -52,13 +54,13 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rLanguageResIDConverter::MyDTI` |  | `MtDTI` | 0 |
+| `rLanguageResIDConverter::MyDTI` | The run-time type record of the class; no data. | `MtDTI` | 0 |
 
 ### Fields of `rLanguageResIDConverter`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mpHeader` | `rLanguageResIDConverter::stHeader*` |  |  |
+| 0x70 | `mpHeader` | `rLanguageResIDConverter::stHeader*` |  | The whole file as one block. *(read: `load`)* |
 
 ### Nested types
 
@@ -74,11 +76,11 @@ A struct of 1044 bytes (0x414); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `version` | `u32` |  |  |
-| 0x4 | `num` | `u32` |  |  |
-| 0x8 | `topOfs` | `u16[256]` |  |  |
-| 0x208 | `nodeNum` | `u16[256]` |  |  |
-| 0x408 | `dat` | `rLanguageResIDConverter::stResList[1]` | 12 |  |
+| 0x0 | `version` | `u32` |  | 1; another version makes the load free the table. *(read: `load`)* |
+| 0x4 | `num` | `u32` |  | The number of records in `dat`. *(read: `load`)* |
+| 0x8 | `topOfs` | `u16[256]` |  | Per bucket of 256, the index of its first record. *(read: `load`)* |
+| 0x208 | `nodeNum` | `u16[256]` |  | Per bucket, its record count. *(read: `load`)* |
+| 0x408 | `dat` | `rLanguageResIDConverter::stResList[1]` | 12 | The `num` records, bucket by bucket. *(read: `load`)* |
 
 #### `rLanguageResIDConverter::stResList`
 
@@ -86,9 +88,9 @@ A struct of 12 bytes (0xc); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `dtiId` | `u32` |  |  |
-| 0x4 | `hashBase` | `u32` |  |  |
-| 0x8 | `hashLng` | `u32` |  |  |
+| 0x0 | `dtiId` | `u32` |  | The resource's class, by DTI id. *(inferred: the name)* |
+| 0x4 | `hashBase` | `u32` |  | The hash of the resource's path in the base language. *(inferred: the names `hashBase` and `hashLng` and the class's name)* |
+| 0x8 | `hashLng` | `u32` |  | The hash of the path of its localised twin. *(inferred: as `hashBase`)* |
 
 ### Readers
 

@@ -40,6 +40,8 @@ The wind sway of an object's model: per primitive the quantization scale and off
 
 ## Data model
 
+Vertices that swing in the wind, as grass and foliage do: per primitive, the quantization of its positions, its vertex range and its billboard flags, then one vertex buffer; 206 files.
+
 <!-- data-model:generated begin -->
 The classes `rSwingModel` holds its data in, from the DWARF layout records: 2 types with 10 fields, 1 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -53,20 +55,20 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rSwingModel::MyDTI` |  | `MtDTI` | 0 |
+| `rSwingModel::MyDTI` | The run-time type record of the class; no data. | `MtDTI` | 0 |
 
 ### Fields of `rSwingModel`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mpPrimQuantInfo` | `rSwingModel::PRIMITIVE_QUANT_INFO*` |  |  |
-| 0x78 | `mpVertexBuffer` | `nDraw::VertexBuffer*` |  |  |
-| 0x80 | `mHighPrecisionMode` | `bool` |  |  |
-| 0x81 | `mAdjustPosition` | `bool` |  |  |
-| 0x82 | `mAdjustNormalTangent` | `bool` |  |  |
-| 0x83 | `mUseWorldPosition` | `bool` |  |  |
-| 0x84 | `mSwingMode` | `u32` |  |  |
-| 0x88 | `mFrequencyFactor` | `f32` |  |  |
+| 0x70 | `mpPrimQuantInfo` | `rSwingModel::PRIMITIVE_QUANT_INFO*` |  | The primitives' quantization records. *(read: `load`)* |
+| 0x78 | `mpVertexBuffer` | `nDraw::VertexBuffer*` |  | The swing vertex buffer. *(read: `load`)* |
+| 0x80 | `mHighPrecisionMode` | `bool` |  | High-precision vertices. *(inferred: the name)* |
+| 0x81 | `mAdjustPosition` | `bool` |  | Positions are adjusted. *(inferred: the name)* |
+| 0x82 | `mAdjustNormalTangent` | `bool` |  | Normals and tangents are adjusted. *(inferred: the name)* |
+| 0x83 | `mUseWorldPosition` | `bool` |  | The swing uses world positions. *(inferred: the name)* |
+| 0x84 | `mSwingMode` | `u32` |  | The swing's mode. *(inferred: the name)* |
+| 0x88 | `mFrequencyFactor` | `f32` |  | A factor on the swing's frequency. *(inferred: the name)* |
 
 ### Nested types
 
@@ -82,16 +84,16 @@ A struct of 64 bytes (0x40); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `quant_scale` | `MtVector3` | 16 |  |
-| 0x10 | `vertex_base` | `u32` |  |  |
-| 0x20 | `quant_offset` | `MtVector3` | 16 |  |
-| 0x30 | `vertex_num` | `u32` |  |  |
-| 0x30 | `vertex_stride` | `u32` |  |  |
-| 0x30 | `no_wind` | `u32` |  |  |
-| 0x30 | `billboard_flag` | `u32` |  |  |
-| 0x30 | `billboard_rotate` | `u32` |  |  |
-| 0x30 | `billboard_fix_axis` | `u32` |  |  |
-| 0x30 | `reserved` | `u32` |  |  |
+| 0x0 | `quant_scale` | `MtVector3` | 16 | The scale of the quantized positions. *(read: `load`)* |
+| 0x10 | `vertex_base` | `u32` |  | The first vertex. *(read: `load`)* |
+| 0x20 | `quant_offset` | `MtVector3` | 16 | The offset of the quantized positions. *(read: `load`)* |
+| 0x30 | `vertex_num` | `u32` |  | The vertex count, a bit field. *(read: `load`)* |
+| 0x30 | `vertex_stride` | `u32` |  | The bytes per vertex, a bit field. *(read: `load`)* |
+| 0x30 | `no_wind` | `u32` |  | The primitive ignores wind. *(inferred: the name)* |
+| 0x30 | `billboard_flag` | `u32` |  | The primitive is a billboard. *(inferred: the name)* |
+| 0x30 | `billboard_rotate` | `u32` |  | The billboard rotates. *(inferred: the name)* |
+| 0x30 | `billboard_fix_axis` | `u32` |  | The billboard turns about a fixed axis. *(inferred: the name)* |
+| 0x30 | `reserved` | `u32` |  | Unused bits. |
 
 ### Enums
 

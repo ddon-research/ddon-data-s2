@@ -15,8 +15,8 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `mpDTI` | `const MtDTI*` |  |  |
-| 0x8 | `mpPath` | `MT_CHAR*` |  |  |
+| 0x0 | `mpDTI` | `const MtDTI*` |  | The resource's class. *(inferred: the name)* |
+| 0x8 | `mpPath` | `MT_CHAR*` |  | The resource's path. *(inferred: the name)* |
 
 ## Where the code reads it
 

@@ -15,23 +15,23 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mUpdate` | `bool` |  |  |
-| 0x10 | `mpModel` | `uModel*` |  |  |
-| 0x18 | `mpModelRes` | `rModel*` |  |  |
-| 0x20 | `mpOwner` | `uModel*` |  |  |
-| 0x28 | `mpWepResData` | `cWeaponResTable*` |  |  |
-| 0x30 | `mPartsPatern` | `u8` |  |  |
-| 0x31 | `mColorPatern` | `s8` |  |  |
-| 0x32 | `mModelType` | `u8` |  |  |
-| 0x33 | `mOtherInfo` | `u8` |  |  |
-| 0x34 | `mHideInfo` | `u32` |  |  |
-| 0x38 | `mpMontage` | `rDDOModelMontage*` |  |  |
-| 0x40 | `mMontageType` | `u32` |  |  |
-| 0x44 | `mWepCategory` | `nWeapon::WEAPON_CATEGORY` |  |  |
-| 0x48 | `mBakeType` | `cpEquip::BAKE_TYPE` |  |  |
-| 0x4c | `mBakeIndex` | `u8` |  |  |
-| 0x50 | `mBakeHandle` | `sBakingJointOrder::BAKE_HANDLE` |  |  |
-| 0x58 | `mpDDMrlCtrl` | `cDDMaterialCtrl*` |  |  |
+| 0x8 | `mUpdate` | `bool` |  | The slot changed and needs an update. *(inferred: the name)* |
+| 0x10 | `mpModel` | `uModel*` |  | The slot's model unit. *(inferred: the name)* |
+| 0x18 | `mpModelRes` | `rModel*` |  | The slot's model resource. *(inferred: the name)* |
+| 0x20 | `mpOwner` | `uModel*` |  | The character model it attaches to. *(inferred: the name)* |
+| 0x28 | `mpWepResData` | `cWeaponResTable*` |  | The weapon's row in the weapon resource table. *(inferred: the name)* |
+| 0x30 | `mPartsPatern` | `u8` |  | The model part pattern (the item's `mModelParts`). *(inferred)* |
+| 0x31 | `mColorPatern` | `s8` |  | The colour pattern (the item's `mColorNo`). *(inferred)* |
+| 0x32 | `mModelType` | `u8` |  | The kind of model. *(inferred: the name)* |
+| 0x33 | `mOtherInfo` | `u8` |  | Other per-slot data. *(inferred: the name)* |
+| 0x34 | `mHideInfo` | `u32` |  | Bits of what the slot hides. *(inferred: the name)* |
+| 0x38 | `mpMontage` | `rDDOModelMontage*` |  | The model montage the slot is built from. *(inferred: the name)* |
+| 0x40 | `mMontageType` | `u32` |  | The montage's kind. *(inferred: the name)* |
+| 0x44 | `mWepCategory` | `nWeapon::WEAPON_CATEGORY` |  | The weapon kind, `nWeapon::WEAPON_CATEGORY`. *(inferred: the name)* |
+| 0x48 | `mBakeType` | `cpEquip::BAKE_TYPE` |  | How the slot's model is baked into the body (`BAKE_TYPE`). *(inferred: the name)* |
+| 0x4c | `mBakeIndex` | `u8` |  | The slot's index among the baked models. *(inferred: the name)* |
+| 0x50 | `mBakeHandle` | `sBakingJointOrder::BAKE_HANDLE` |  | The handle of the baked joint order. *(inferred: the name)* |
+| 0x58 | `mpDDMrlCtrl` | `cDDMaterialCtrl*` |  | The material controller of the slot's model. *(inferred: the name)* |
 
 ## Enums
 

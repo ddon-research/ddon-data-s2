@@ -15,12 +15,12 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `mpArcPath` | `const MT_CHAR*` |  |  |
-| 0x8 | `mTagId` | `u32` |  |  |
-| 0xc | `mGroup` | `u32` |  |  |
-| 0x10 | `mType` | `u32` |  |  |
-| 0x14 | `mNodeNum` | `u32` |  |  |
-| 0x18 | `mpNodeArray` | `cArchiveListNode*` |  |  |
+| 0x0 | `mpArcPath` | `const MT_CHAR*` |  | The archive's path; stored as an offset, made a pointer by the load; `sArchiveManager::getArchivePath(tag)` returns it. |
+| 0x8 | `mTagId` | `u32` |  | The tag's id. *(inferred: the name)* |
+| 0xc | `mGroup` | `u32` |  | The tag's group. *(inferred: the name)* |
+| 0x10 | `mType` | `u32` |  | The tag's kind. *(inferred: the name)* |
+| 0x14 | `mNodeNum` | `u32` |  | The number of resource nodes. *(inferred: the name)* |
+| 0x18 | `mpNodeArray` | `cArchiveListNode*` |  | The tag's nodes; stored as an offset, made a pointer by the load. *(read: `rArchiveListArray::load`)* |
 
 ## Where the code reads it
 

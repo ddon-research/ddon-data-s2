@@ -51,6 +51,8 @@ The game cannot write these files; the derived save is written by hand.
 
 ## Data model
 
+An index of archives: tags (archive groups), each with the archive's path and its nodes, each node a resource by its 64-bit id and a search id. The load turns the stored offsets into pointers. [Archives](../../../explanation/resources/archives.md) explains the role.
+
 <!-- data-model:generated begin -->
 The classes `rArchiveListArray` holds its data in, from the DWARF layout records: 5 types with 18 fields, 1 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -64,14 +66,14 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rArchiveListArray::MyDTI` |  | `MtDTI` | 0 |
+| `rArchiveListArray::MyDTI` | The run-time type record of the class; no data. | `MtDTI` | 0 |
 
 ### Fields of `rArchiveListArray`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mpHeader` | `rArchiveListArray::stHeader*` |  |  |
-| 0x78 | `mpDbgResDat` | `cArchiveListNode::stDbgResData*` |  |  |
+| 0x70 | `mpHeader` | `rArchiveListArray::stHeader*` |  | The whole file as one block: the header, then the tags, their nodes and paths. *(read: `load`)* |
+| 0x78 | `mpDbgResDat` | `cArchiveListNode::stDbgResData*` |  | Debug data per resource, cleared by the load. *(read: `load`)* |
 
 ### Nested types
 
@@ -87,12 +89,12 @@ A struct of 48 bytes (0x30); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `Version` | `u32` |  |  |
-| 0x4 | `MagicNo` | `u32` |  |  |
-| 0x8 | `ConvHash` | `u32` |  |  |
-| 0xc | `TagNum` | `u16` |  |  |
-| 0xe | `TargetTagNo` | `u16` |  |  |
-| 0x10 | `Tag` | `cArchiveListTag[1]` | 32 |  |
+| 0x0 | `Version` | `u32` |  | 11. *(read: `load`)* |
+| 0x4 | `MagicNo` | `u32` |  | The file's magic. *(inferred: the name)* |
+| 0x8 | `ConvHash` | `u32` |  | A hash of the conversion that wrote the file. *(inferred: the name)* |
+| 0xc | `TagNum` | `u16` |  | The number of tags (archive groups). *(read: `load`)* |
+| 0xe | `TargetTagNo` | `u16` |  | The tag the list is for. *(inferred: the name)* |
+| 0x10 | `Tag` | `cArchiveListTag[1]` | 32 | The `TagNum` tags; the load turns their stored offsets into pointers. *(read: `load`)* |
 
 ### Types reached
 

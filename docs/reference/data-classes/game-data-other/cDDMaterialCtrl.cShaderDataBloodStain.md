@@ -15,7 +15,7 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x38 | `mPhase` | `u32` |  |  |
+| 0x38 | `mPhase` | `u32` |  | The stage of the blood stain. *(inferred: the name)* |
 
 ## Where the code reads it
 

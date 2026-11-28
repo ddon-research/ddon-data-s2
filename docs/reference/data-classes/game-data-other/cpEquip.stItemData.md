@@ -15,8 +15,8 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `mId` | `u32` |  |  |
-| 0x4 | `mColor` | `s32` |  |  |
+| 0x0 | `mId` | `u32` |  | The item id. *(inferred: the name)* |
+| 0x4 | `mColor` | `s32` |  | The item's colour. *(inferred: the name)* |
 
 ## Where the code reads it
 

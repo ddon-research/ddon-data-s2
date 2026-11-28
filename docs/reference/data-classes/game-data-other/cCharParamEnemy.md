@@ -15,54 +15,54 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0xc | `mAttackBasePhys` | `f32` |  |  |
-| 0x10 | `mAttackBaseMagic` | `f32` |  |  |
-| 0x14 | `mAttackWepPhys` | `f32` |  |  |
-| 0x18 | `mAttackWepMagic` | `f32` |  |  |
-| 0x1c | `mDefenceBasePhys` | `f32` |  |  |
-| 0x20 | `mDefenceBaseMagic` | `f32` |  |  |
-| 0x24 | `mDefenceWepPhys` | `f32` |  |  |
-| 0x28 | `mDefenceWepMagic` | `f32` |  |  |
-| 0x2c | `mPower` | `f32` |  |  |
-| 0x30 | `mWeight` | `f32` |  |  |
-| 0x34 | `mGuardAttackBase` | `f32` |  |  |
-| 0x38 | `mGuardDefenceBase` | `f32` |  |  |
-| 0x3c | `mGuardDefenceWep` | `f32` |  |  |
-| 0x40 | `mWeaponTypeSe` | `u32` |  |  |
-| 0x44 | `mEnemyBodySizeSe` | `u32` |  |  |
-| 0x48 | `mPushGroup` | `u32` |  |  |
-| 0x4c | `mScrAdjustType` | `u32` |  |  |
-| 0x50 | `mScrAdjustSize` | `u32` |  |  |
-| 0x54 | `mShakeCureRateRage` | `f32` |  |  |
-| 0x58 | `mJumpAttackSpeed` | `cCharParamEnemy::cJumpAttackSpeed[4]` | 96 |  |
-| 0xb8 | `mFallDamageCheckHeight` | `f32` |  |  |
-| 0xbc | `mUseMotionBlendNum` | `u32` |  |  |
-| 0xc0 | `mUseMotionHistory` | `bool` |  |  |
-| 0xc4 | `mUseMotionHistoryNum` | `u32` |  |  |
-| 0xc8 | `mReturnTerritoryContTime` | `f32` |  |  |
-| 0xcc | `mBeardownEffective` | `u8` |  |  |
-| 0xd0 | `mGuardCounter` | `cCharParamEnemy::cGuardCounter[10]` | 160 |  |
-| 0x170 | `mGuardReactionCheckType` | `u32` |  |  |
-| 0x174 | `mEnemyScaleBase` | `f32` |  |  |
-| 0x178 | `mEnemyScaleThinkTable` | `f32` |  |  |
-| 0x17c | `mIsShakedActionEnemy` | `bool` |  |  |
-| 0x180 | `mHangdType` | `u32` |  |  |
-| 0x184 | `mcThinkMgrScaleParam` | `f32` |  |  |
-| 0x188 | `mEnemyLinkRadiusA` | `f32` |  |  |
-| 0x18c | `mEnemyLinkRadiusBOn` | `bool` |  |  |
-| 0x190 | `mEnemyLinkRadiusB` | `f32` |  |  |
-| 0x194 | `mEvaluationPLJobs` | `f32[10]` |  |  |
-| 0x1bc | `mEvaluationPLSex` | `f32[2]` |  |  |
-| 0x1c4 | `mDownPerformanceOff` | `bool` |  |  |
-| 0x1c5 | `mIsDispDownGuage` | `bool` |  |  |
-| 0x1c6 | `mIsNoneAdbantageBGM` | `bool` |  |  |
-| 0x1c7 | `mIsUseEnchant` | `bool` |  |  |
-| 0x1c8 | `mEnchantType` | `u32` |  |  |
-| 0x1cc | `mDamageSpecialAdjType` | `u32` |  |  |
-| 0x1d0 | `mDamageBounisFlag` | `u32` |  |  |
-| 0x1d4 | `mShrinkBounisShakeRate` | `f32` |  |  |
-| 0x1d8 | `mShakeRateSequence` | `f32` |  |  |
-| 0x1dc | `mScaleDispGui` | `f32` |  |  |
+| 0xc | `mAttackBasePhys` | `f32` |  | The base physical attack (40 for the goblin). *(values: ddon-extractor)* |
+| 0x10 | `mAttackBaseMagic` | `f32` |  | The base magic attack (40). *(values: ddon-extractor)* |
+| 0x14 | `mAttackWepPhys` | `f32` |  | The weapon's physical attack (120). *(values: ddon-extractor)* |
+| 0x18 | `mAttackWepMagic` | `f32` |  | The weapon's magic attack (120). *(values: ddon-extractor)* |
+| 0x1c | `mDefenceBasePhys` | `f32` |  | The base physical defence (120). *(values: ddon-extractor)* |
+| 0x20 | `mDefenceBaseMagic` | `f32` |  | The base magic defence (90). *(values: ddon-extractor)* |
+| 0x24 | `mDefenceWepPhys` | `f32` |  | The equipment's physical defence. *(inferred: the name)* |
+| 0x28 | `mDefenceWepMagic` | `f32` |  | The equipment's magic defence. *(inferred: the name)* |
+| 0x2c | `mPower` | `f32` |  | The strength behind knock-backs (50). *(inferred: the name)* |
+| 0x30 | `mWeight` | `f32` |  | The body weight (10). *(inferred: the name)* |
+| 0x34 | `mGuardAttackBase` | `f32` |  | The attack of a guard. *(inferred: the name)* |
+| 0x38 | `mGuardDefenceBase` | `f32` |  | The defence while guarding (330). *(inferred: the name)* |
+| 0x3c | `mGuardDefenceWep` | `f32` |  | The weapon's part of the guard defence. *(inferred: the name)* |
+| 0x40 | `mWeaponTypeSe` | `u32` |  | The sound set of its weapon hits. *(inferred: the name)* |
+| 0x44 | `mEnemyBodySizeSe` | `u32` |  | The sound set of its body size. *(inferred: the name)* |
+| 0x48 | `mPushGroup` | `u32` |  | The group for pushing between bodies. *(inferred: the name)* |
+| 0x4c | `mScrAdjustType` | `u32` |  | How it adjusts to the scenery. *(inferred: the name)* |
+| 0x50 | `mScrAdjustSize` | `u32` |  | The size it adjusts with. *(inferred: the name)* |
+| 0x54 | `mShakeCureRateRage` | `f32` |  | The rate it shakes off a hold when enraged. *(inferred: the name)* |
+| 0x58 | `mJumpAttackSpeed` | `cCharParamEnemy::cJumpAttackSpeed[4]` | 96 | The speeds of four jump attacks. *(inferred: the name)* |
+| 0xb8 | `mFallDamageCheckHeight` | `f32` |  | The fall height from which it takes damage (1,000). *(inferred: the name)* |
+| 0xbc | `mUseMotionBlendNum` | `u32` |  | The motions blended at once. *(inferred: the name)* |
+| 0xc0 | `mUseMotionHistory` | `bool` |  | It keeps a motion history. *(inferred: the name)* |
+| 0xc4 | `mUseMotionHistoryNum` | `u32` |  | The length of the history. *(inferred: the name)* |
+| 0xc8 | `mReturnTerritoryContTime` | `f32` |  | The time before it returns to its territory (5,400, frames). *(inferred: the name and the value)* |
+| 0xcc | `mBeardownEffective` | `u8` |  | Whether a bear-down (pin) works on it. *(inferred: the name)* |
+| 0xd0 | `mGuardCounter` | `cCharParamEnemy::cGuardCounter[10]` | 160 | Ten counter rules after guards: times and chance. *(inferred: the name)* |
+| 0x170 | `mGuardReactionCheckType` | `u32` |  | How it checks its reaction to a guard. *(inferred: the name)* |
+| 0x174 | `mEnemyScaleBase` | `f32` |  | The model's base scale (1). *(inferred: the name)* |
+| 0x178 | `mEnemyScaleThinkTable` | `f32` |  | The scale for its AI tables. *(inferred: the name)* |
+| 0x17c | `mIsShakedActionEnemy` | `bool` |  | It can be shaken off. *(inferred: the name)* |
+| 0x180 | `mHangdType` | `u32` |  | How it can be hung on (climbed). *(inferred: the name)* |
+| 0x184 | `mcThinkMgrScaleParam` | `f32` |  | The AI's scale parameter. *(inferred: the name)* |
+| 0x188 | `mEnemyLinkRadiusA` | `f32` |  | The radius in which it links with other enemies (1,000). *(inferred: the name)* |
+| 0x18c | `mEnemyLinkRadiusBOn` | `bool` |  | The second link radius is on. *(inferred: the name)* |
+| 0x190 | `mEnemyLinkRadiusB` | `f32` |  | The second link radius. *(inferred: the name)* |
+| 0x194 | `mEvaluationPLJobs` | `f32[10]` |  | Its threat weight for each of the 10 player jobs. *(inferred: the name)* |
+| 0x1bc | `mEvaluationPLSex` | `f32[2]` |  | Its threat weight for each sex. *(inferred: the name)* |
+| 0x1c4 | `mDownPerformanceOff` | `bool` |  | No down performance. *(inferred: the name)* |
+| 0x1c5 | `mIsDispDownGuage` | `bool` |  | It shows a down gauge. *(inferred: the name)* |
+| 0x1c6 | `mIsNoneAdbantageBGM` | `bool` |  | It plays no advantage music. *(inferred: the name)* |
+| 0x1c7 | `mIsUseEnchant` | `bool` |  | It uses enchantments. *(inferred: the name)* |
+| 0x1c8 | `mEnchantType` | `u32` |  | The enchantment kind. *(inferred: the name)* |
+| 0x1cc | `mDamageSpecialAdjType` | `u32` |  | A special damage adjustment. *(inferred: the name)* |
+| 0x1d0 | `mDamageBounisFlag` | `u32` |  | Damage bonus flags. *(inferred: the name)* |
+| 0x1d4 | `mShrinkBounisShakeRate` | `f32` |  | The shake-off bonus when shrunk. *(inferred: the name)* |
+| 0x1d8 | `mShakeRateSequence` | `f32` |  | The shake-off rate in a sequence. *(inferred: the name)* |
+| 0x1dc | `mScaleDispGui` | `f32` |  | The scale shown in the interface. *(inferred: the name)* |
 
 ## Where the code reads it
 

@@ -15,13 +15,13 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x24 | `mBlendType` | `u32` |  |  |
-| 0x30 | `mOColor` | `MtVector4` | 16 |  |
-| 0x40 | `mIColor` | `MtVector4` | 16 |  |
-| 0x50 | `mColorType` | `u32` |  |  |
-| 0x54 | `mBalanceOffset` | `f32` |  |  |
-| 0x58 | `mBalanceScale` | `f32` |  |  |
-| 0x5c | `mBalance` | `f32` |  |  |
+| 0x24 | `mBlendType` | `u32` |  | How the outline blends. *(inferred: the name)* |
+| 0x30 | `mOColor` | `MtVector4` | 16 | The outer outline colour. *(inferred: the name)* |
+| 0x40 | `mIColor` | `MtVector4` | 16 | The inner outline colour. *(inferred: the name)* |
+| 0x50 | `mColorType` | `u32` |  | The kind of outline colour. *(inferred: the name)* |
+| 0x54 | `mBalanceOffset` | `f32` |  | The offset of the inner-outer balance. *(inferred: the name)* |
+| 0x58 | `mBalanceScale` | `f32` |  | The scale of the balance. *(inferred: the name)* |
+| 0x5c | `mBalance` | `f32` |  | The balance between the inner and outer colour. *(inferred: the name)* |
 
 ## Where the code reads it
 

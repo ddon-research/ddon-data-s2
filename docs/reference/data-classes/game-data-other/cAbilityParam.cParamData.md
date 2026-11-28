@@ -15,8 +15,8 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mLv` | `s32` |  |  |
-| 0xc | `mParam` | `s32` |  |  |
+| 0x8 | `mLv` | `s32` |  | The augment level, from 1. *(values: ddon-extractor's export)* |
+| 0xc | `mParam` | `s32` |  | The value at that level: ability 1's first effect is 115 at level 1 and 120 at level 2 (a rate of 115% and 120%). *(inferred: the values and `CORRECT_TYPE_RATE`)* |
 
 ## Where the code reads it
 

@@ -43,6 +43,8 @@ A list of the player model's part numbers, kept as one block; the same 242-byte 
 
 ## Data model
 
+Which meshes of the player's body show. The file is a header and, for each of 21 body parts, a list of the model part numbers that make it up, each list ended by -1. What it serves is the character's equipment component, `cpEquip`, and that is why the closure below is large: the component holds the weapon and armour slots, the archives they load, the models and the material controller (`cDDMaterialCtrl` and its shader modes) that draw them. `rPlPartsInfo::setParts` turns a body part on or off on the model by setting the bits of its part numbers in `uModel::mPartsDisp`, taking each bit from `cpEquip::mEquipPartsDisp` when equipment decides it. The shared classes are described here once and linked from [rEquipPartsInfo](rEquipPartsInfo.md); the whole path from item to drawn model is [Equipment parts](../../../explanation/resources/equipment-parts.md).
+
 <!-- data-model:generated begin -->
 The classes `rPlPartsInfo` holds its data in, from the DWARF layout records: 65 types with 352 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -56,14 +58,14 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cpEquip`](../../data-classes/game-data-other/cpEquip.md) |  | `cpComponent` | 21 |
-| `rPlPartsInfo::MyDTI` |  | `MtDTI` | 0 |
+| [`cpEquip`](../../data-classes/game-data-other/cpEquip.md) | The equipment component of a character: `setParts` takes it and copies its part-display bits into the model. | `cpComponent` | 21 |
+| `rPlPartsInfo::MyDTI` | The run-time type record of the class; no data. | `MtDTI` | 0 |
 
 ### Fields of `rPlPartsInfo`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mpHeader` | `rPlPartsInfo::HEADER*` |  |  |
+| 0x70 | `mpHeader` | `rPlPartsInfo::HEADER*` |  | The whole file as one block: the `HEADER`, then the part lists. *(read: `load`)* |
 
 ### Nested types
 
@@ -73,10 +75,10 @@ A struct of 24 bytes (0x18); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `magic` | `u32` |  |  |
-| 0x4 | `version` | `u32` |  |  |
-| 0x8 | `parts_num` | `u32` |  |  |
-| 0x10 | `parts` | `s16*` |  |  |
+| 0x0 | `magic` | `u32` |  | `PSI\0` (0x495350). *(read: `load`)* |
+| 0x4 | `version` | `u32` |  | 1. *(read: `load`)* |
+| 0x8 | `parts_num` | `u32` |  | The number of body parts the file lists, 21 in both files; `setParts` ignores a part number past it. |
+| 0x10 | `parts` | `s16*` |  | The part table, at 0x10 in the file: `parts_num` `s16` entries, each the start (in `s16`s from the table) of that part's list of model part ids, a run ended by -1. Part 0 of `pl_parts.psi` lists ids 65 to 69. *(read: `setParts`)* |
 
 #### `rPlPartsInfo::MyDTI`
 

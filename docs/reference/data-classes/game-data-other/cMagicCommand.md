@@ -15,7 +15,7 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mDegree` | `f32` |  |  |
+| 0x8 | `mDegree` | `f32` |  | One stick direction in degrees, 0 to 360 (337, 180, …). *(inferred: the name and the values)* |
 
 ## Where the code reads it
 

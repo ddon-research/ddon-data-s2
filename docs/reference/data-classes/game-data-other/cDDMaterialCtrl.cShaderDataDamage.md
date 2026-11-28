@@ -15,11 +15,11 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x24 | `mAlphaClipThreshold` | `f32` |  |  |
-| 0x28 | `mBlendAlphaThreshold` | `f32` |  |  |
-| 0x2c | `mBlendAlphaBand` | `f32` |  |  |
-| 0x30 | `mAlbedoBlendRate` | `f32` |  |  |
-| 0x34 | `mEmissionFactor` | `f32` |  |  |
+| 0x24 | `mAlphaClipThreshold` | `f32` |  | The alpha below which pixels are cut. *(inferred: the name)* |
+| 0x28 | `mBlendAlphaThreshold` | `f32` |  | The threshold of the alpha blend. *(inferred: the name)* |
+| 0x2c | `mBlendAlphaBand` | `f32` |  | The width of the blend's band. *(inferred: the name)* |
+| 0x30 | `mAlbedoBlendRate` | `f32` |  | How much the damage colour blends into the albedo. *(inferred: the name)* |
+| 0x34 | `mEmissionFactor` | `f32` |  | The emission strength. *(inferred: the name)* |
 
 ## Where the code reads it
 

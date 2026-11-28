@@ -15,16 +15,16 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mpUnit` | `cUnit*` |  |  |
-| 0x10 | `mpSetInfo` | `cSetInfo*` |  |  |
-| 0x18 | `mSetID` | `s32` |  |  |
-| 0x1c | `mKind` | `u32` |  |  |
-| 0x20 | `mUnitNo` | `u32` |  |  |
-| 0x24 | `mOmID` | `u32` |  |  |
-| 0x28 | `mComment` | `MtString` | 8 |  |
-| 0x30 | `mQuestId` | `u32` |  |  |
-| 0x34 | `mLayoutId` | `nLayout::stLayoutID` | 4 |  |
-| 0x38 | `mIsDisp` | `bool` |  |  |
+| 0x8 | `mpUnit` | `cUnit*` |  | The unit created for the entry at run time. *(inferred: the name)* |
+| 0x10 | `mpSetInfo` | `cSetInfo*` |  | The placement: a `cSetInfo` of any kind, as a layout's (the sample: an NPC, id 5, Leo, with its FSM `quest\00000001\npc\n0005`) *(names: ddon-extractor)*. |
+| 0x18 | `mSetID` | `s32` |  | The entry's id in the group. *(inferred: the name)* |
+| 0x1c | `mKind` | `u32` |  | The kind of set-info (5 for an NPC in the sample). *(values)* |
+| 0x20 | `mUnitNo` | `u32` |  | The entry's unit number. *(inferred: the name)* |
+| 0x24 | `mOmID` | `u32` |  | The object id, for an object. *(inferred: the name)* |
+| 0x28 | `mComment` | `MtString` | 8 | A designer's comment ("Npc"). *(values)* |
+| 0x30 | `mQuestId` | `u32` |  | The quest the entry belongs to. *(inferred: the name)* |
+| 0x34 | `mLayoutId` | `nLayout::stLayoutID` | 4 | The layout id the unit is placed under. *(inferred: the name)* |
+| 0x38 | `mIsDisp` | `bool` |  | Shown. *(inferred: the name)* |
 
 ## Where the code reads it
 

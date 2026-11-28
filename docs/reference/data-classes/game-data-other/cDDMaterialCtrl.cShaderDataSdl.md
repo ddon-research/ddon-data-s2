@@ -15,10 +15,10 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x22 | `mTargetMaterialAll` | `bool` |  |  |
-| 0x23 | `mTargetChildAll` | `bool` |  |  |
-| 0x24 | `mUVTransformEnable` | `bool` |  |  |
-| 0x28 | `mSdlData` | `MtTypedArray<cDDMaterialCtrl::cShaderDataSdlData>` | 32 |  |
+| 0x22 | `mTargetMaterialAll` | `bool` |  | Apply to every material. *(inferred: the name)* |
+| 0x23 | `mTargetChildAll` | `bool` |  | Apply to every child model. *(inferred: the name)* |
+| 0x24 | `mUVTransformEnable` | `bool` |  | The UV transforms are on. *(inferred: the name)* |
+| 0x28 | `mSdlData` | `MtTypedArray<cDDMaterialCtrl::cShaderDataSdlData>` | 32 | The per-material values. *(inferred: the name)* |
 
 ## Where the code reads it
 

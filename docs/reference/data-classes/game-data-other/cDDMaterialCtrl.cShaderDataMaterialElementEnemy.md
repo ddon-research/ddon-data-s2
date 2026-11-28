@@ -14,12 +14,12 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x30 | `mEmissionColor` | `MtVector3` | 16 |  |
-| 0x40 | `mStartEmissionIntensity` | `f32` |  |  |
-| 0x44 | `mEndEmissionIntensity` | `f32` |  |  |
-| 0x48 | `mPastFrame` | `f32` |  |  |
-| 0x4c | `mAnimationFrame` | `f32` |  |  |
-| 0x50 | `mInterpolateFrame` | `f32` |  |  |
+| 0x30 | `mEmissionColor` | `MtVector3` | 16 | The element's glow colour. *(inferred: the name)* |
+| 0x40 | `mStartEmissionIntensity` | `f32` |  | The glow strength at the start. *(inferred: the name)* |
+| 0x44 | `mEndEmissionIntensity` | `f32` |  | The glow strength at the end. *(inferred: the name)* |
+| 0x48 | `mPastFrame` | `f32` |  | The frames since the mode began. *(inferred: the name)* |
+| 0x4c | `mAnimationFrame` | `f32` |  | The length of the glow's cycle. *(inferred: the name)* |
+| 0x50 | `mInterpolateFrame` | `f32` |  | The frames of the blend in. *(inferred: the name)* |
 
 ## Where the code reads it
 

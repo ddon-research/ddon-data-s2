@@ -15,15 +15,15 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mpOwner` | `MtObject*` |  |  |
-| 0x10 | `mName` | `MtString` | 8 |  |
-| 0x18 | `mActive` | `bool` |  |  |
-| 0x20 | `mpParent` | `cpComponent*` |  |  |
-| 0x28 | `mpChildTop` | `cpComponent*` |  |  |
-| 0x30 | `mpChildBottom` | `cpComponent*` |  |  |
-| 0x38 | `mpPrev` | `cpComponent*` |  |  |
-| 0x40 | `mpNext` | `cpComponent*` |  |  |
-| 0x48 | `mpRootComponent` | `cpComponent*` |  |  |
+| 0x8 | `mpOwner` | `MtObject*` |  | The object the component belongs to. *(inferred: the name)* |
+| 0x10 | `mName` | `MtString` | 8 | The component's name. *(inferred: the name)* |
+| 0x18 | `mActive` | `bool` |  | The component runs. *(inferred: the name)* |
+| 0x20 | `mpParent` | `cpComponent*` |  | The parent component. *(inferred: the name)* |
+| 0x28 | `mpChildTop` | `cpComponent*` |  | The first child. *(inferred: the name)* |
+| 0x30 | `mpChildBottom` | `cpComponent*` |  | The last child. *(inferred: the name)* |
+| 0x38 | `mpPrev` | `cpComponent*` |  | The previous sibling. *(inferred: the name)* |
+| 0x40 | `mpNext` | `cpComponent*` |  | The next sibling. *(inferred: the name)* |
+| 0x48 | `mpRootComponent` | `cpComponent*` |  | The root of the tree. *(inferred: the name)* |
 
 ## Where the code reads it
 

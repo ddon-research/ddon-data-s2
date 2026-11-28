@@ -14,27 +14,27 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x50 | `mReqestArc` | `cpEquip::stRequestArc[15]` | 600 |  |
-| 0x2a8 | `mFlag` | `u32` |  |  |
-| 0x2b0 | `mpModel` | `uModel*` |  |  |
-| 0x2b8 | `mWeapon` | `cpEquip::cEquipInfo[4]` | 384 |  |
-| 0x438 | `mArmor` | `cpEquip::cEquipInfo[7]` | 672 |  |
-| 0x6d8 | `mEquipPartsDisp` | `u32[16]` |  |  |
-| 0x718 | `mHair` | `cpEquip::cEquipInfo` | 96 |  |
-| 0x778 | `mMakeup` | `cpEquip::cEquipInfo` | 96 |  |
-| 0x7d8 | `mBeard` | `cpEquip::cEquipInfo` | 96 |  |
-| 0x838 | `mUnderwear` | `cpEquip::cEquipInfo` | 96 |  |
-| 0x898 | `mUnderwear2` | `cpEquip::cEquipInfo` | 96 |  |
-| 0x8f8 | `mLantern` | `cpEquip::cEquipInfo` | 96 |  |
-| 0x958 | `mNpcItem` | `cpEquip::cEquipInfo` | 96 |  |
-| 0x9b8 | `mpItemList` | `rItemList*` |  |  |
-| 0x9c0 | `mpWeaponResTable` | `rWeaponResTable*` |  |  |
-| 0x9c8 | `mpEquipPresetRes` | `rEquipPreset*` |  |  |
-| 0x9d0 | `mpPartsInfo` | `rPlPartsInfo*` |  |  |
-| 0x9d8 | `mpEquipPartsInfo` | `rEquipPartsInfo*` |  |  |
-| 0x9e0 | `mUpdate` | `bool` |  |  |
-| 0x9e1 | `mUpdateEquipPresetReq` | `bool` |  |  |
-| 0x9e4 | `mPresetOption` | `u32` |  |  |
+| 0x50 | `mReqestArc` | `cpEquip::stRequestArc[15]` | 600 | The 15 archive requests of the equipment being loaded, one per equipment slot. *(inferred: the name)* |
+| 0x2a8 | `mFlag` | `u32` |  | State flags of the component. *(inferred: the name)* |
+| 0x2b0 | `mpModel` | `uModel*` |  | The character model the equipment dresses. *(inferred: the name)* |
+| 0x2b8 | `mWeapon` | `cpEquip::cEquipInfo[4]` | 384 | The four weapon slots (main, sub and their sheathed forms). *(inferred: the name and the count)* |
+| 0x438 | `mArmor` | `cpEquip::cEquipInfo[7]` | 672 | The seven armour slots; `rEquipPartsInfo` names its parts by seven slots too. *(inferred)* |
+| 0x6d8 | `mEquipPartsDisp` | `u32[16]` |  | 512 display bits, one per model part id: which parts of the body the equipment shows; `rEquipPartsInfo::setEquipPartsDispFlag` writes it and `rPlPartsInfo::setParts` copies it to `uModel::mPartsDisp`. |
+| 0x718 | `mHair` | `cpEquip::cEquipInfo` | 96 | The hair model. *(inferred: the name)* |
+| 0x778 | `mMakeup` | `cpEquip::cEquipInfo` | 96 | The make-up model. *(inferred: the name)* |
+| 0x7d8 | `mBeard` | `cpEquip::cEquipInfo` | 96 | The beard model. *(inferred: the name)* |
+| 0x838 | `mUnderwear` | `cpEquip::cEquipInfo` | 96 | The underwear model. *(inferred: the name)* |
+| 0x898 | `mUnderwear2` | `cpEquip::cEquipInfo` | 96 | The second underwear model. *(inferred: the name)* |
+| 0x8f8 | `mLantern` | `cpEquip::cEquipInfo` | 96 | The lantern model. *(inferred: the name)* |
+| 0x958 | `mNpcItem` | `cpEquip::cEquipInfo` | 96 | An item an NPC holds. *(inferred: the name)* |
+| 0x9b8 | `mpItemList` | `rItemList*` |  | The item list: an item's weapon or armour record gives the model tag, colour and parts. *(inferred: `rItemList::getItemListByArcTagNo`)* |
+| 0x9c0 | `mpWeaponResTable` | `rWeaponResTable*` |  | The weapon resource table. *(inferred: the name)* |
+| 0x9c8 | `mpEquipPresetRes` | `rEquipPreset*` |  | The equipment presets. *(inferred: the name)* |
+| 0x9d0 | `mpPartsInfo` | `rPlPartsInfo*` |  | The body's part lists, `pl_parts.psi`. *(inferred: the name)* |
+| 0x9d8 | `mpEquipPartsInfo` | `rEquipPartsInfo*` |  | The equipment slots' part lists, `equip_parts.epi`. *(inferred: the name)* |
+| 0x9e0 | `mUpdate` | `bool` |  | Set when the equipment changed and the models need an update. *(inferred: the name)* |
+| 0x9e1 | `mUpdateEquipPresetReq` | `bool` |  | A preset change is asked for. *(inferred: the name)* |
+| 0x9e4 | `mPresetOption` | `u32` |  | The option of the requested preset. *(inferred: the name)* |
 
 ## Enums
 

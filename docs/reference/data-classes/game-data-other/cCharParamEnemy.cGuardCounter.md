@@ -15,8 +15,8 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mTimes` | `u8` |  |  |
-| 0x9 | `mPercent` | `u8` |  |  |
+| 0x8 | `mTimes` | `u8` |  | The guards before a counter. *(inferred: the name)* |
+| 0x9 | `mPercent` | `u8` |  | The chance of the counter, percent. *(inferred: the name)* |
 
 ## Where the code reads it
 

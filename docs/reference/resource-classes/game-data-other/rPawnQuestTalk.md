@@ -46,6 +46,8 @@ What pawns say about a quest: per message group, its message type, response type
 
 ## Data model
 
+What pawns say during quests: groups of messages, each for a moment of battle (ddon-extractor's names: an order given, no order, battle talk) and a pawn personality, with the message group's serial; 58 files.
+
 <!-- data-model:generated begin -->
 The classes `rPawnQuestTalk` holds its data in, from the DWARF layout records: 3 types with 4 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -59,15 +61,15 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rPawnQuestTalk::MyDTI` |  | `MtDTI` | 0 |
-| `rPawnQuestTalk::cTalkData` |  | `MtObject` | 4 |
-| `rPawnQuestTalk::cTalkData::MyDTI` |  | `MtDTI` | 0 |
+| `rPawnQuestTalk::MyDTI` | The run-time type record of the class; no data. | `MtDTI` | 0 |
+| `rPawnQuestTalk::cTalkData` | One group of pawn lines for a quest situation: 88 in `PawnQuestTalk.pqt`, 58 files. | `MtObject` | 4 |
+| `rPawnQuestTalk::cTalkData::MyDTI` | The run-time type record of the class; no data. | `MtDTI` | 0 |
 
 ### Fields of `rPawnQuestTalk`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mTalkDataList` | `rPawnQuestTalk::TalkDataArray` | 32 |  |
+| 0x70 | `mTalkDataList` | `rPawnQuestTalk::TalkDataArray` | 32 | The groups. |
 
 ### Nested types
 
@@ -83,10 +85,10 @@ A class of 16 bytes (0x10); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mGroupSerial` | `u32` |  |  |
-| 0xc | `mMsgType` | `u8` |  |  |
-| 0xd | `mResType` | `u8` |  |  |
-| 0xe | `mParsonality` | `u8` |  |  |
+| 0x8 | `mGroupSerial` | `u32` |  | The serial of the message group the pawn speaks (2671 …). *(inferred: the name)* |
+| 0xc | `mMsgType` | `u8` |  | When the line is spoken (`MSGTYPE_BATTLE_ORDER`, `MSGTYPE_BATTLE_NO_ORDER`, `MSGTYPE_BATTLE_TALK`, …; the enum on this page). |
+| 0xd | `mResType` | `u8` |  | Where the messages come from (`RESTYPE_PAWN_STAGE`, …). |
+| 0xe | `mParsonality` | `u8` |  | The pawn personality the group is for (`AIPAWN_PERSONALITY_NORMAL`, …). |
 
 #### `rPawnQuestTalk::cTalkData::MyDTI`
 

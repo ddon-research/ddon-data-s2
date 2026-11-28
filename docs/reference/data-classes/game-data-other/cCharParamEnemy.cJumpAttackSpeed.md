@@ -15,10 +15,10 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mIsValid` | `bool` |  |  |
-| 0xc | `mSpeedZ` | `f32` |  |  |
-| 0x10 | `mSpeedY` | `f32` |  |  |
-| 0x14 | `mGravity` | `f32` |  |  |
+| 0x8 | `mIsValid` | `bool` |  | The entry is used. *(inferred: the name)* |
+| 0xc | `mSpeedZ` | `f32` |  | The forward speed. *(inferred: the name)* |
+| 0x10 | `mSpeedY` | `f32` |  | The upward speed. *(inferred: the name)* |
+| 0x14 | `mGravity` | `f32` |  | The gravity during the jump. *(inferred: the name)* |
 
 ## Where the code reads it
 

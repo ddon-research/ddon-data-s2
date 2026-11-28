@@ -15,7 +15,7 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x50 | `mUVScrSpeed` | `f32` |  |  |
+| 0x50 | `mUVScrSpeed` | `f32` |  | The UV scroll speed. *(inferred: the name)* |
 
 ## Where the code reads it
 

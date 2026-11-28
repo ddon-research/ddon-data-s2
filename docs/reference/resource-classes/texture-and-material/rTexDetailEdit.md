@@ -46,6 +46,8 @@ Per-texture detail settings: a list of texture paths, each with a form, a type a
 
 ## Data model
 
+Rules that change a texture's detail level by its path, read as one XFS object; one file.
+
 <!-- data-model:generated begin -->
 The classes `rTexDetailEdit` holds its data in, from the DWARF layout records: 3 types with 4 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -59,15 +61,15 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rTexDetailEdit::DetailParam` |  | `MtObject` | 4 |
-| `rTexDetailEdit::DetailParam::MyDTI` |  | `MtDTI` | 0 |
-| `rTexDetailEdit::MyDTI` |  | `MtDTI` | 0 |
+| `rTexDetailEdit::DetailParam` | One texture's detail rule: its path and how its mip bias may change. | `MtObject` | 4 |
+| `rTexDetailEdit::DetailParam::MyDTI` | The run-time type record of the class; no data. | `MtDTI` | 0 |
+| `rTexDetailEdit::MyDTI` | The run-time type record of the class; no data. | `MtDTI` | 0 |
 
 ### Fields of `rTexDetailEdit`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mEditList` | `MtArray` | 32 |  |
+| 0x70 | `mEditList` | `MtArray` | 32 | The rules, read by `MtSerializer` from the XFS file. *(read: `load`)* |
 
 ### Nested types
 
@@ -77,10 +79,10 @@ A class of 32 bytes (0x20); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mPath` | `MtString` | 8 |  |
-| 0x10 | `mForm` | `u32` |  |  |
-| 0x14 | `mType` | `u32` |  |  |
-| 0x18 | `mIgnoreLimit` | `u32` |  |  |
+| 0x8 | `mPath` | `MtString` | 8 | The texture's path. *(inferred: the name)* |
+| 0x10 | `mForm` | `u32` |  | The form of the rule. *(inferred: the name)* |
+| 0x14 | `mType` | `u32` |  | The kind of rule. *(inferred: the name)* |
+| 0x18 | `mIgnoreLimit` | `u32` |  | The rule ignores the detail limit. *(inferred: the name)* |
 
 #### `rTexDetailEdit::DetailParam::MyDTI`
 

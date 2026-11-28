@@ -15,9 +15,9 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mParamType` | `s32` |  |  |
-| 0xc | `mCorrectType` | `s32` |  |  |
-| 0x10 | `mParamDataArray` | `MtTypedArray<cAbilityParam::cParamData>` | 32 |  |
+| 0x8 | `mParamType` | `s32` |  | Which value the effect changes. *(inferred: the name)* |
+| 0xc | `mCorrectType` | `s32` |  | How the value applies; ddon-extractor names 1 `CORRECT_TYPE_RATE` (a percentage). |
+| 0x10 | `mParamDataArray` | `MtTypedArray<cAbilityParam::cParamData>` | 32 | The value per augment level. |
 
 ## Where the code reads it
 

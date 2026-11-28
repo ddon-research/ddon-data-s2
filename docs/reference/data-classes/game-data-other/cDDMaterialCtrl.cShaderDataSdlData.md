@@ -15,32 +15,32 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mTargetMaterialId` | `u32` |  |  |
-| 0x10 | `mUVTransForm0Offset` | `MtVector2` | 8 |  |
-| 0x18 | `mUVTransForm1Offset` | `MtVector2` | 8 |  |
-| 0x20 | `mUVTransForm2Offset` | `MtVector2` | 8 |  |
-| 0x28 | `mUVTransForm0Scale` | `MtVector2` | 8 |  |
-| 0x30 | `mUVTransForm1Scale` | `MtVector2` | 8 |  |
-| 0x38 | `mUVTransForm2Scale` | `MtVector2` | 8 |  |
-| 0x40 | `mDetailNormalUVScale` | `f32` |  |  |
-| 0x44 | `mDetailNormalPower` | `f32` |  |  |
-| 0x48 | `mTransparency` | `f32` |  |  |
-| 0x4c | `mShininess` | `f32` |  |  |
-| 0x50 | `mVtxDispStart` | `f32` |  |  |
-| 0x54 | `mVtxDispScale` | `f32` |  |  |
-| 0x60 | `mAlbedoColor` | `MtVector3` | 16 |  |
-| 0x70 | `mDiffuseColor` | `MtVector3` | 16 |  |
-| 0x80 | `mSpecularColor` | `MtVector3` | 16 |  |
-| 0x90 | `mEmissionColor` | `MtVector3` | 16 |  |
-| 0xa0 | `mReflectiveColor` | `MtVector3` | 16 |  |
-| 0xb0 | `mBAlphaClipThreshold` | `f32` |  |  |
-| 0xb4 | `mBBlendAlphaBand` | `f32` |  |  |
-| 0xb8 | `mBBlendAlphaThreshold` | `f32` |  |  |
-| 0xbc | `mBAlbedoBlendRate` | `f32` |  |  |
-| 0xc0 | `mBBlendMapColor` | `MtVector3` | 16 |  |
-| 0xd0 | `mBEmissionFactor` | `f32` |  |  |
-| 0xd4 | `mVtxDispStart2` | `f32` |  |  |
-| 0xd8 | `mVtxDispScale2` | `f32` |  |  |
+| 0x8 | `mTargetMaterialId` | `u32` |  | The material the values apply to. *(inferred: the name)* |
+| 0x10 | `mUVTransForm0Offset` | `MtVector2` | 8 | The UV offset of texture set 0. *(inferred: the name)* |
+| 0x18 | `mUVTransForm1Offset` | `MtVector2` | 8 | The UV offset of texture set 1. *(inferred: the name)* |
+| 0x20 | `mUVTransForm2Offset` | `MtVector2` | 8 | The UV offset of texture set 2. *(inferred: the name)* |
+| 0x28 | `mUVTransForm0Scale` | `MtVector2` | 8 | The UV scale of texture set 0. *(inferred: the name)* |
+| 0x30 | `mUVTransForm1Scale` | `MtVector2` | 8 | The UV scale of texture set 1. *(inferred: the name)* |
+| 0x38 | `mUVTransForm2Scale` | `MtVector2` | 8 | The UV scale of texture set 2. *(inferred: the name)* |
+| 0x40 | `mDetailNormalUVScale` | `f32` |  | The UV scale of the detail normal map. *(inferred: the name)* |
+| 0x44 | `mDetailNormalPower` | `f32` |  | The strength of the detail normal map. *(inferred: the name)* |
+| 0x48 | `mTransparency` | `f32` |  | The transparency. *(inferred: the name)* |
+| 0x4c | `mShininess` | `f32` |  | The shininess. *(inferred: the name)* |
+| 0x50 | `mVtxDispStart` | `f32` |  | Where the vertex displacement starts. *(inferred: the name)* |
+| 0x54 | `mVtxDispScale` | `f32` |  | The scale of the vertex displacement. *(inferred: the name)* |
+| 0x60 | `mAlbedoColor` | `MtVector3` | 16 | The albedo colour. *(inferred: the name)* |
+| 0x70 | `mDiffuseColor` | `MtVector3` | 16 | The diffuse colour. *(inferred: the name)* |
+| 0x80 | `mSpecularColor` | `MtVector3` | 16 | The specular colour. *(inferred: the name)* |
+| 0x90 | `mEmissionColor` | `MtVector3` | 16 | The glow colour. *(inferred: the name)* |
+| 0xa0 | `mReflectiveColor` | `MtVector3` | 16 | The reflection colour. *(inferred: the name)* |
+| 0xb0 | `mBAlphaClipThreshold` | `f32` |  | The alpha-clip threshold of the base shader. *(inferred: the name)* |
+| 0xb4 | `mBBlendAlphaBand` | `f32` |  | The base shader's blend band. *(inferred: the name)* |
+| 0xb8 | `mBBlendAlphaThreshold` | `f32` |  | The base shader's blend threshold. *(inferred: the name)* |
+| 0xbc | `mBAlbedoBlendRate` | `f32` |  | The base shader's albedo blend rate. *(inferred: the name)* |
+| 0xc0 | `mBBlendMapColor` | `MtVector3` | 16 | The base shader's blend-map colour. *(inferred: the name)* |
+| 0xd0 | `mBEmissionFactor` | `f32` |  | The base shader's emission factor. *(inferred: the name)* |
+| 0xd4 | `mVtxDispStart2` | `f32` |  | Where the second vertex displacement starts. *(inferred: the name)* |
+| 0xd8 | `mVtxDispScale2` | `f32` |  | The scale of the second vertex displacement. *(inferred: the name)* |
 
 ## Where the code reads it
 

@@ -15,11 +15,11 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mQusetSet` | `MtTypedArray<cQuestSet>` | 32 |  |
-| 0x28 | `mComment` | `MtString` | 8 |  |
-| 0x30 | `mGroupNo` | `u32` |  |  |
-| 0x34 | `mCondition` | `s32` |  |  |
-| 0x38 | `mEraseCondition` | `s32` |  |  |
+| 0x8 | `mQusetSet` | `MtTypedArray<cQuestSet>` | 32 | The units the group places. |
+| 0x28 | `mComment` | `MtString` | 8 | A designer's comment (empty in the sample). |
+| 0x30 | `mGroupNo` | `u32` |  | The group's number, from 1. |
+| 0x34 | `mCondition` | `s32` |  | The condition (a quest flag number, 284) that shows the group. *(inferred: the name and the value)* |
+| 0x38 | `mEraseCondition` | `s32` |  | The condition that removes it. *(inferred: the name)* |
 
 ## Where the code reads it
 

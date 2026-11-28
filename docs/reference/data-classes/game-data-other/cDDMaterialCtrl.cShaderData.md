@@ -15,10 +15,10 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mpOwner` | `uBaseModel*` |  |  |
-| 0x10 | `mpBakeModel` | `cBakeModel*` |  |  |
-| 0x18 | `mpMaterialCtrl` | `cDDMaterialCtrl*` |  |  |
-| 0x20 | `mIsCacheNone` | `bool` |  |  |
+| 0x8 | `mpOwner` | `uBaseModel*` |  | The model the mode acts on. *(inferred: the name)* |
+| 0x10 | `mpBakeModel` | `cBakeModel*` |  | The baked model, when there is one. *(inferred: the name)* |
+| 0x18 | `mpMaterialCtrl` | `cDDMaterialCtrl*` |  | The controller that owns the mode. *(inferred: the name)* |
+| 0x20 | `mIsCacheNone` | `bool` |  | No cached material values. *(inferred: the name)* |
 
 ## Where the code reads it
 

@@ -48,6 +48,8 @@ What a partner pawn says in the player's room: lists of talks, each entry a talk
 
 ## Data model
 
+The lines a partner pawn says in the player's room: 6 sets of lines, each line a message number and its kind (ddon-extractor's names: a greeting, a talk).
+
 <!-- data-model:generated begin -->
 The classes `rPartnerPawnTalk` holds its data in, from the DWARF layout records: 5 types with 4 fields, 5 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -61,18 +63,18 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rPartnerPawnTalk::InfoBinary` |  | `MtObject` | 2 |
-| `rPartnerPawnTalk::InfoBinary::MyDTI` |  | `MtDTI` | 0 |
-| `rPartnerPawnTalk::InfoBinary::TalkDataBinary` |  | `MtObject` | 2 |
-| `rPartnerPawnTalk::InfoBinary::TalkDataBinary::MyDTI` |  | `MtDTI` | 0 |
-| `rPartnerPawnTalk::MyDTI` |  | `MtDTI` | 0 |
+| `rPartnerPawnTalk::InfoBinary` | The lines of one partner pawn's talk: 6 in `PartnerPawnTalk.ppt`. | `MtObject` | 2 |
+| `rPartnerPawnTalk::InfoBinary::MyDTI` | The run-time type record of the class; no data. | `MtDTI` | 0 |
+| `rPartnerPawnTalk::InfoBinary::TalkDataBinary` | One line: a message and its kind. | `MtObject` | 2 |
+| `rPartnerPawnTalk::InfoBinary::TalkDataBinary::MyDTI` | The run-time type record of the class; no data. | `MtDTI` | 0 |
+| `rPartnerPawnTalk::MyDTI` | The run-time type record of the class; no data. | `MtDTI` | 0 |
 
 ### Fields of `rPartnerPawnTalk`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mpArray` | `rPartnerPawnTalk::InfoBinary*` |  |  |
-| 0x78 | `mArrayNum` | `u32` |  |  |
+| 0x70 | `mpArray` | `rPartnerPawnTalk::InfoBinary*` |  | The 6 talk sets. |
+| 0x78 | `mArrayNum` | `u32` |  | The number of sets. |
 
 ### Nested types
 
@@ -82,8 +84,8 @@ A class of 24 bytes (0x18); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mpTalkList` | `rPartnerPawnTalk::InfoBinary::TalkDataBinary*` |  |  |
-| 0x10 | `mTalkListNum` | `u32` |  |  |
+| 0x8 | `mpTalkList` | `rPartnerPawnTalk::InfoBinary::TalkDataBinary*` |  | The set's lines (12, 18, 24 …). *(values)* |
+| 0x10 | `mTalkListNum` | `u32` |  | The number of lines. |
 
 #### `rPartnerPawnTalk::InfoBinary::MyDTI`
 
@@ -97,8 +99,8 @@ A class of 16 bytes (0x10); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mTalk` | `u16` |  |  |
-| 0xa | `mType` | `u16` |  |  |
+| 0x8 | `mTalk` | `u16` |  | The message number of the line. *(inferred: the name)* |
+| 0xa | `mType` | `u16` |  | The line's kind: ddon-extractor names 0 greeting and 1 talk. |
 
 #### `rPartnerPawnTalk::InfoBinary::TalkDataBinary::MyDTI`
 

@@ -68,6 +68,8 @@ The first 8 of 11 members.
 
 ## Data model
 
+An archive is how the game packs resources: a header, a table of entries (path, class, packed and unpacked size, quality, offset), and the entries' data, each a zlib stream. 16,923 of the 18,918 archives are `ARCC`, the table and data Blowfish-ciphered, read through `CipherStream`; the other 1,995 are `ARCS`, lists of resource ids. Loading an archive creates each entry's resource by its class and path and feeds it the inflated bytes, so one archive brings a whole set (a stage, an enemy, a piece of equipment) at once. [Archives](../../../explanation/resources/archives.md) explains how the archive lists find them.
+
 <!-- data-model:generated begin -->
 The classes `rArchive` holds its data in, from the DWARF layout records: 6 types with 32 fields, 4 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -81,22 +83,22 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rArchive::CipherStream` |  | `MtStream` | 2 |
-| `rArchive::DecompressStream` |  | `MtStream` | 13 |
-| `rArchive::DecompressStream::MyDTI` |  | `MtDTI` | 0 |
-| `rArchive::MyDTI` |  | `MtDTI` | 0 |
+| `rArchive::CipherStream` | The Blowfish-decrypting stream over an `ARCC` file (16,923 of the 18,918 archives); the load reads the entry table and every entry through it. *(read: `load`)* | `MtStream` | 2 |
+| `rArchive::DecompressStream` | The zlib stream that inflates one entry into the bytes its resource's `load` reads. *(read: `load`, `DecompressStream::read`)* | `MtStream` | 13 |
+| `rArchive::DecompressStream::MyDTI` | The run-time type record of the class; no data. | `MtDTI` | 0 |
+| `rArchive::MyDTI` | The run-time type record of the class; no data. | `MtDTI` | 0 |
 
 ### Fields of `rArchive`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mStreamUseHdr` | `rArchive::ARCHIVE_HDR` | 8 |  |
-| 0x78 | `mpResource` | `cResource* *` |  |  |
-| 0x80 | `mResourceNum` | `u32` |  |  |
-| 0x84 | `mTotalSize` | `u32` |  |  |
-| 0x88 | `mCurrentSize` | `u32` |  |  |
-| 0x8c | `mElapsedTime` | `f32` |  |  |
-| 0x90 | `mbCrypted` | `u32` |  |  |
+| 0x70 | `mStreamUseHdr` | `rArchive::ARCHIVE_HDR` | 8 | The archive's header as read: magic, version, entry count. *(read: `load`)* |
+| 0x78 | `mpResource` | `cResource* *` |  | The resources the archive created, one per entry, in table order. *(read: `load`)* |
+| 0x80 | `mResourceNum` | `u32` |  | The number of entries, the header's `resource_num`: 1 to 1,452 per file, median 3, 335,242 over the 18,918 archives. |
+| 0x84 | `mTotalSize` | `u32` |  | The sum of the entries' unpacked sizes (`orgsize`). *(read: `load`)* |
+| 0x88 | `mCurrentSize` | `u32` |  | The unpacked bytes of the entries created so far: the load's progress against `mTotalSize`. *(read: `load`)* |
+| 0x8c | `mElapsedTime` | `f32` |  | The time the load has taken. *(inferred: the name)* |
+| 0x90 | `mbCrypted` | `u32` |  | Nonzero for an `ARCC` (ciphered) archive. *(read: `load`)* |
 
 ### Nested types
 
@@ -106,9 +108,9 @@ A struct of 8 bytes (0x8); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `magic` | `u32` |  |  |
-| 0x4 | `version` | `u16` |  |  |
-| 0x6 | `resource_num` | `u16` |  |  |
+| 0x0 | `magic` | `u32` |  | `ARC\0` (plain, none in this client), `ARCC` (ciphered, 16,923 files) or `ARCS` (a list of resource ids, 1,995 files). *(read: `load`)* |
+| 0x4 | `version` | `u16` |  | 7 in all 18,918 files. *(read: `load`)* |
+| 0x6 | `resource_num` | `u16` |  | The number of entries that follow. *(read: `load`)* |
 
 #### `rArchive::CipherStream`
 
@@ -116,8 +118,8 @@ A class of 7544 bytes (0x1d78); bases `MtStream`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mCi` | `MtCipher` | 7528 |  |
-| 0x1d70 | `mpSt` | `MtStream*` |  |  |
+| 0x8 | `mCi` | `MtCipher` | 7528 | The Blowfish state, keyed through `rArchive::mpGetCipherKey`. *(read: `CipherStream::read`)* |
+| 0x1d70 | `mpSt` | `MtStream*` |  | The archive's own stream, read in 8-byte blocks. *(read: `CipherStream::read`)* |
 
 #### `rArchive::DecompressStream`
 
@@ -125,19 +127,19 @@ A class of 200 bytes (0xc8); bases `MtStream`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mpIn` | `MtStream*` |  |  |
-| 0x10 | `mpArc` | `rArchive*` |  |  |
-| 0x18 | `mCurOut` | `u32` |  |  |
-| 0x1c | `mCurIn` | `u32` |  |  |
-| 0x20 | `mCurRead` | `u32` |  |  |
-| 0x24 | `mDataSize` | `u32` |  |  |
-| 0x28 | `mOrgSize` | `u32` |  |  |
-| 0x30 | `mpInBuf` | `void* [2]` |  |  |
-| 0x40 | `mInBufsize` | `u32[2]` |  |  |
-| 0x48 | `mMaxLength` | `u32` |  |  |
-| 0x4c | `mWbFlag` | `u32` |  |  |
-| 0x50 | `mInOffset` | `u32` |  |  |
-| 0x58 | `mZStream` | `z_stream` | 112 |  |
+| 0x8 | `mpIn` | `MtStream*` |  | The stream the packed data comes from (the cipher stream for `ARCC`). *(read: `DecompressStream::read`)* |
+| 0x10 | `mpArc` | `rArchive*` |  | The archive the entry belongs to. *(inferred: the name)* |
+| 0x18 | `mCurOut` | `u32` |  | The unpacked bytes handed out so far. *(inferred: the name)* |
+| 0x1c | `mCurIn` | `u32` |  | The packed bytes taken so far. *(inferred: the name)* |
+| 0x20 | `mCurRead` | `u32` |  | The bytes read from `mpIn` so far. *(inferred: the name)* |
+| 0x24 | `mDataSize` | `u32` |  | The entry's packed size, `RESOURCE_INFO::datasize`. *(read: `load`)* |
+| 0x28 | `mOrgSize` | `u32` |  | The entry's unpacked size, the 29 bits of `orgsize`; inflation stops there. *(read: `DecompressStream::read`)* |
+| 0x30 | `mpInBuf` | `void* [2]` |  | The two input buffers of 128 KiB. *(read: `DecompressStream::read`)* |
+| 0x40 | `mInBufsize` | `u32[2]` |  | The bytes in each input buffer. *(read: `DecompressStream::read`)* |
+| 0x48 | `mMaxLength` | `u32` |  | The packed bytes the entry may take from `mpIn`; a buffer fill past it is cut. *(read: `DecompressStream::read`)* |
+| 0x4c | `mWbFlag` | `u32` |  | Which of the two input buffers is current, flipped as each is used up. *(read: `DecompressStream::read`)* |
+| 0x50 | `mInOffset` | `u32` |  | The read position inside the current input buffer, where the next `z.next_in` starts. *(read: `DecompressStream::read`)* |
+| 0x58 | `mZStream` | `z_stream` | 112 | zlib's stream state for the entry. *(read: `DecompressStream::read`)* |
 
 #### `rArchive::DecompressStream::MyDTI`
 
@@ -163,11 +165,11 @@ No data members.
 
 | Enumerator | Value | Meaning |
 | --- | --- | --- |
-| `QUALITY_LOWEST` | 0 |  |
-| `QUALITY_LOW` | 1 |  |
-| `QUALITY_DEFAULT` | 2 |  |
-| `QUALITY_HIGH` | 3 |  |
-| `QUALITY_HIGHEST` | 4 |  |
+| `QUALITY_LOWEST` | 0 | The 3-bit `quality` of an entry, 0. |
+| `QUALITY_LOW` | 1 | 1. |
+| `QUALITY_DEFAULT` | 2 | 2: the value of the entries ddon-extractor shows in `Human.arc`. |
+| `QUALITY_HIGH` | 3 | 3. |
+| `QUALITY_HIGHEST` | 4 | 4. |
 
 ### Other resources it names
 

@@ -14,13 +14,13 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x30 | `mAlbedoBlendColor` | `MtVector4` | 16 |  |
-| 0x40 | `mEmissionColor` | `MtVector3` | 16 |  |
-| 0x50 | `mAlbedoIntensity` | `f32` |  |  |
-| 0x54 | `mEmissionIntensity` | `f32` |  |  |
-| 0x58 | `mChangeFrame` | `f32` |  |  |
-| 0x5c | `mStayFrame` | `f32` |  |  |
-| 0x60 | `mPastFrame` | `f32` |  |  |
+| 0x30 | `mAlbedoBlendColor` | `MtVector4` | 16 | The albedo blend colour of the crafted enchantment. *(inferred: the name)* |
+| 0x40 | `mEmissionColor` | `MtVector3` | 16 | Its glow colour. *(inferred: the name)* |
+| 0x50 | `mAlbedoIntensity` | `f32` |  | The albedo strength. *(inferred: the name)* |
+| 0x54 | `mEmissionIntensity` | `f32` |  | The glow strength. *(inferred: the name)* |
+| 0x58 | `mChangeFrame` | `f32` |  | The frames of the change. *(inferred: the name)* |
+| 0x5c | `mStayFrame` | `f32` |  | The frames it stays. *(inferred: the name)* |
+| 0x60 | `mPastFrame` | `f32` |  | The frames since the mode began. *(inferred: the name)* |
 
 ## Where the code reads it
 

@@ -47,6 +47,8 @@ A 3D model: joints with their local and inverse matrices, parts, primitives, bou
 
 ## Data model
 
+A model: the skeleton (joints with their matrices), the mesh as primitives, each a draw call with its part, material and level of detail, the bounding volumes, and the vertex and index buffers. Two numbers tie it to the rest. A primitive's `parts_no` puts it in a part, the group that equipment shows or hides ([Equipment parts](../../../explanation/resources/equipment-parts.md)); its `material_no` picks one of the material names, which `initMaterial` finds in the [rMaterial](../texture-and-material/rMaterial.md) of the same path. [Models, materials and textures](../../../explanation/resources/models-and-materials.md) follows the chain.
+
 <!-- data-model:generated begin -->
 The classes `rModel` holds its data in, from the DWARF layout records: 8 types with 53 fields, 1 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -60,40 +62,40 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rModel::MyDTI` |  | `MtDTI` | 0 |
+| `rModel::MyDTI` | The run-time type record of the class; no data. | `MtDTI` | 0 |
 
 ### Fields of `rModel`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mJointInfo` | `rModel::JOINT_INFO*` |  |  |
-| 0x78 | `mJointNum` | `u32` |  |  |
-| 0x80 | `mLmat` | `MtMatrix*` |  |  |
-| 0x88 | `mImat` | `MtMatrix*` |  |  |
-| 0x90 | `mPrimitiveInfo` | `rModel::PRIMITIVE_INFO*` |  |  |
-| 0x98 | `mPrimitiveNum` | `u32` |  |  |
-| 0xa0 | `mBoundaryInfo` | `rModel::BOUNDARY_INFO*` |  |  |
-| 0xa8 | `mEnvelopeNum` | `u32` |  |  |
-| 0xac | `mMaterialNum` | `u32` |  |  |
-| 0xb0 | `mPolygonNum` | `u32` |  |  |
-| 0xb4 | `mVertexNum` | `u32` |  |  |
-| 0xb8 | `mIndexNum` | `u32` |  |  |
-| 0xbc | `mPartsNum` | `u32` |  |  |
-| 0xc0 | `mPartsInfo` | `rModel::PARTS_INFO*` |  |  |
-| 0xc8 | `mVertexBufsize` | `u32` |  |  |
-| 0xd0 | `mpIndexBuffer` | `nDraw::IndexBuffer*` |  |  |
-| 0xd8 | `mpVertexBuffer` | `nDraw::VertexBuffer*` |  |  |
-| 0xe0 | `mQuantPosScale` | `f32` |  |  |
-| 0xf0 | `mBoundingSphere` | `MtSphere` | 16 |  |
-| 0x100 | `mBoundingBox` | `MtAABB` | 32 |  |
-| 0x120 | `mModelInfo` | `rModel::MODEL_INFO` | 16 |  |
-| 0x130 | `mpMaterialsStack` | `nDraw::Material* [4]` |  |  |
-| 0x150 | `mQuantPosOffset` | `MtVector3` | 16 |  |
-| 0x160 | `mJointTable` | `u8[256]` |  |  |
-| 0x260 | `mpMaterial` | `rMaterial*` |  |  |
-| 0x268 | `mpMaterials` | `nDraw::Material* *` |  |  |
-| 0x270 | `mMaterialName` | `rModel::MATERIAL_NAME*` |  |  |
-| 0x278 | `mRCNInfo` | `rModel::RECALCNORMAL_INFO` | 40 |  |
+| 0x70 | `mJointInfo` | `rModel::JOINT_INFO*` |  | The skeleton's joints, `mJointNum` records. *(read: `load`)* |
+| 0x78 | `mJointNum` | `u32` |  | The number of joints; 0 for a model without a skeleton. *(read: `load`)* |
+| 0x80 | `mLmat` | `MtMatrix*` |  | Each joint's local matrix, its rest pose relative to its parent. *(read: `load`; inferred: the name)* |
+| 0x88 | `mImat` | `MtMatrix*` |  | Each joint's inverse bind matrix. *(read: `load`; inferred: the name)* |
+| 0x90 | `mPrimitiveInfo` | `rModel::PRIMITIVE_INFO*` |  | The draw calls of the mesh, `mPrimitiveNum` records. *(read: `load`)* |
+| 0x98 | `mPrimitiveNum` | `u32` |  | The number of primitives. *(read: `load`)* |
+| 0xa0 | `mBoundaryInfo` | `rModel::BOUNDARY_INFO*` |  | The bounding volumes of the joints, `mEnvelopeNum` records. *(read: `load`)* |
+| 0xa8 | `mEnvelopeNum` | `u32` |  | The number of boundaries, the `u32` after the header. *(read: `load`)* |
+| 0xac | `mMaterialNum` | `u32` |  | The number of materials the primitives name. *(read: `load`)* |
+| 0xb0 | `mPolygonNum` | `u32` |  | The number of polygons. *(read: `load`)* |
+| 0xb4 | `mVertexNum` | `u32` |  | The number of vertices. *(read: `load`)* |
+| 0xb8 | `mIndexNum` | `u32` |  | The number of indices. *(read: `load`)* |
+| 0xbc | `mPartsNum` | `u32` |  | The number of parts (the display groups `uModel::mPartsDisp` switches). *(read: `load`)* |
+| 0xc0 | `mPartsInfo` | `rModel::PARTS_INFO*` |  | The parts, each with its bounding sphere. *(read: `load`)* |
+| 0xc8 | `mVertexBufsize` | `u32` |  | The bytes of the vertex buffer. *(read: `load`)* |
+| 0xd0 | `mpIndexBuffer` | `nDraw::IndexBuffer*` |  | The index buffer on the GPU. *(read: `load`)* |
+| 0xd8 | `mpVertexBuffer` | `nDraw::VertexBuffer*` |  | The vertex buffer on the GPU. *(read: `load`)* |
+| 0xe0 | `mQuantPosScale` | `f32` |  | The scale of the quantized vertex positions, set from the bounding box. *(read: `load`)* |
+| 0xf0 | `mBoundingSphere` | `MtSphere` | 16 | The model's bounding sphere. *(read: `load`)* |
+| 0x100 | `mBoundingBox` | `MtAABB` | 32 | The model's bounding box; positions are quantized within it. *(read: `load`)* |
+| 0x120 | `mModelInfo` | `rModel::MODEL_INFO` | 16 | The level-of-detail distances, light group and memory class. *(read: `load`)* |
+| 0x130 | `mpMaterialsStack` | `nDraw::Material* [4]` |  | Up to four material sets pushed over the model's own. *(inferred: the name)* |
+| 0x150 | `mQuantPosOffset` | `MtVector3` | 16 | The offset of the quantized positions, the box's minimum. *(read: `load`)* |
+| 0x160 | `mJointTable` | `u8[256]` |  | The joint number → joint index table (256 entries). *(read: `load`)* |
+| 0x260 | `mpMaterial` | `rMaterial*` |  | The [rMaterial](../texture-and-material/rMaterial.md) of the same path, created by `initMaterial`. *(read: `loadEnd`)* |
+| 0x268 | `mpMaterials` | `nDraw::Material* *` |  | The material of each material number. *(read: `initMaterial`)* |
+| 0x270 | `mMaterialName` | `rModel::MATERIAL_NAME*` |  | The names of the materials, 128 characters each; `initMaterial` matches them in the `.mrl`. *(read: `load`)* |
+| 0x278 | `mRCNInfo` | `rModel::RECALCNORMAL_INFO` | 40 | The data for recalculating normals of a deforming mesh. *(inferred: the name)* |
 
 ### Nested types
 
@@ -103,11 +105,11 @@ A struct of 144 bytes (0x90); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `joint` | `u32` |  |  |
-| 0x4 | `reserved` | `u32[3]` |  |  |
-| 0x10 | `sphere` | `MtSphere` | 16 |  |
-| 0x20 | `aabb` | `MtAABB` | 32 |  |
-| 0x40 | `obb` | `MtOBB` | 80 |  |
+| 0x0 | `joint` | `u32` |  | The joint the boundary follows. *(inferred: the name)* |
+| 0x4 | `reserved` | `u32[3]` |  | Unused. |
+| 0x10 | `sphere` | `MtSphere` | 16 | The bounding sphere. *(inferred: the name)* |
+| 0x20 | `aabb` | `MtAABB` | 32 | The axis-aligned bounding box. *(inferred: the name)* |
+| 0x40 | `obb` | `MtOBB` | 80 | The oriented bounding box. *(inferred: the name)* |
 
 #### `rModel::JOINT_INFO`
 
@@ -115,13 +117,13 @@ A struct of 24 bytes (0x18); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `no` | `u32` |  |  |
-| 0x0 | `parent` | `u32` |  |  |
-| 0x0 | `symmetry` | `u32` |  |  |
-| 0x0 | `reserved` | `u32` |  |  |
-| 0x4 | `radius` | `f32` |  |  |
-| 0x8 | `length` | `f32` |  |  |
-| 0xc | `offset` | `MtFloat3` | 12 |  |
+| 0x0 | `no` | `u32` |  | The joint's number (the key of `mJointTable`). *(inferred: the name)* |
+| 0x0 | `parent` | `u32` |  | The parent joint's index, 255 for the root. *(inferred: the name)* |
+| 0x0 | `symmetry` | `u32` |  | The mirrored joint (left and right). *(inferred: the name)* |
+| 0x0 | `reserved` | `u32` |  | Unused. |
+| 0x4 | `radius` | `f32` |  | The joint's radius. *(inferred: the name)* |
+| 0x8 | `length` | `f32` |  | The bone's length. *(inferred: the name)* |
+| 0xc | `offset` | `MtFloat3` | 12 | The joint's offset from its parent. *(inferred: the name)* |
 
 #### `rModel::MATERIAL_NAME`
 
@@ -129,7 +131,7 @@ A struct of 128 bytes (0x80); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `name` | `MT_CHAR[128]` |  |  |
+| 0x0 | `name` | `MT_CHAR[128]` |  | The material's name in the `.mrl`. *(read: `initMaterial`)* |
 
 #### `rModel::MODEL_INFO`
 
@@ -137,11 +139,11 @@ A struct of 16 bytes (0x10); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `middist` | `s32` |  |  |
-| 0x4 | `lowdist` | `s32` |  |  |
-| 0x8 | `light_group` | `u32` |  |  |
-| 0xc | `memory` | `u16` |  |  |
-| 0xe | `reserved` | `u16` |  |  |
+| 0x0 | `middist` | `s32` |  | The distance where the middle level of detail starts. *(inferred: the name)* |
+| 0x4 | `lowdist` | `s32` |  | The distance where the low level of detail starts. *(inferred: the name)* |
+| 0x8 | `light_group` | `u32` |  | The light group that lights the model. *(inferred: the name)* |
+| 0xc | `memory` | `u16` |  | The memory class. *(inferred: the name)* |
+| 0xe | `reserved` | `u16` |  | Unused. |
 
 #### `rModel::MyDTI`
 
@@ -155,9 +157,9 @@ A struct of 32 bytes (0x20); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `no` | `u32` |  |  |
-| 0x4 | `reserved` | `u32[3]` |  |  |
-| 0x10 | `boundary` | `MtSphere` | 16 |  |
+| 0x0 | `no` | `u32` |  | The part's number, the bit in `uModel::mPartsDisp` that shows or hides it (`rPlPartsInfo` and `rEquipPartsInfo` list these numbers). *(inferred: the names and `rPlPartsInfo::setParts`)* |
+| 0x4 | `reserved` | `u32[3]` |  | Unused. |
+| 0x10 | `boundary` | `MtSphere` | 16 | The part's bounding sphere. *(inferred: the name)* |
 
 #### `rModel::PRIMITIVE_INFO`
 
@@ -165,32 +167,32 @@ A struct of 56 bytes (0x38); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `draw_mode` | `u32` |  |  |
-| 0x0 | `vertex_num` | `u32` |  |  |
-| 0x4 | `parts_no` | `u32` |  |  |
-| 0x4 | `material_no` | `u32` |  |  |
-| 0x4 | `lod` | `u32` |  |  |
-| 0x8 | `disp` | `u32` |  |  |
-| 0x8 | `shape` | `u32` |  |  |
-| 0x8 | `sort` | `u32` |  |  |
-| 0x8 | `weight_num` | `u32` |  |  |
-| 0x8 | `alphapri` | `u32` |  |  |
-| 0x8 | `vertex_stride` | `u32` |  |  |
-| 0x8 | `topology` | `u32` |  |  |
-| 0x8 | `binormal_flip` | `u32` |  |  |
-| 0x8 | `bridge` | `u32` |  |  |
-| 0xc | `vertex_ofs` | `u32` |  |  |
-| 0x10 | `vertex_base` | `u32` |  |  |
-| 0x14 | `inputlayout` | `SO_HANDLE` |  |  |
-| 0x18 | `index_ofs` | `u32` |  |  |
-| 0x1c | `index_num` | `u32` |  |  |
-| 0x20 | `index_base` | `u32` |  |  |
-| 0x24 | `envelope` | `u32` |  |  |
-| 0x24 | `boundary_num` | `u32` |  |  |
-| 0x24 | `connect_id` | `u32` |  |  |
-| 0x28 | `min_index` | `u32` |  |  |
-| 0x28 | `max_index` | `u32` |  |  |
-| 0x30 | `boundary` | `rModel::BOUNDARY_INFO*` |  |  |
+| 0x0 | `draw_mode` | `u32` |  | The draw mode bits. *(inferred: the name)* |
+| 0x0 | `vertex_num` | `u32` |  | The primitive's vertex count. *(inferred: the name)* |
+| 0x4 | `parts_no` | `u32` |  | The part the primitive belongs to (its display group). *(inferred: the name)* |
+| 0x4 | `material_no` | `u32` |  | The material it draws with, an index into `mMaterialName`. *(inferred: the name)* |
+| 0x4 | `lod` | `u32` |  | The levels of detail it is drawn at. *(inferred: the name)* |
+| 0x8 | `disp` | `u32` |  | Shown by default. *(inferred: the name)* |
+| 0x8 | `shape` | `u32` |  | A shape flag. *(inferred: the name)* |
+| 0x8 | `sort` | `u32` |  | The draw sort order. *(inferred: the name)* |
+| 0x8 | `weight_num` | `u32` |  | The joints that weight each vertex. *(inferred: the name)* |
+| 0x8 | `alphapri` | `u32` |  | The alpha draw priority. *(inferred: the name)* |
+| 0x8 | `vertex_stride` | `u32` |  | The bytes of one vertex. *(inferred: the name)* |
+| 0x8 | `topology` | `u32` |  | The primitive topology (list or strip). *(inferred: the name)* |
+| 0x8 | `binormal_flip` | `u32` |  | The binormal is flipped. *(inferred: the name)* |
+| 0x8 | `bridge` | `u32` |  | A bridge flag. *(inferred: the name)* |
+| 0xc | `vertex_ofs` | `u32` |  | The first vertex in the buffer. *(inferred: the name)* |
+| 0x10 | `vertex_base` | `u32` |  | The base added to indices. *(inferred: the name)* |
+| 0x14 | `inputlayout` | `SO_HANDLE` |  | The input layout of the vertex format. *(inferred: the name)* |
+| 0x18 | `index_ofs` | `u32` |  | The first index in the buffer. *(inferred: the name)* |
+| 0x1c | `index_num` | `u32` |  | The index count. *(inferred: the name)* |
+| 0x20 | `index_base` | `u32` |  | The base of the indices. *(inferred: the name)* |
+| 0x24 | `envelope` | `u32` |  | The first boundary it uses. *(inferred: the name)* |
+| 0x24 | `boundary_num` | `u32` |  | The number of boundaries. *(inferred: the name)* |
+| 0x24 | `connect_id` | `u32` |  | A connection id between primitives. *(inferred: the name)* |
+| 0x28 | `min_index` | `u32` |  | The lowest index used. *(inferred: the name)* |
+| 0x28 | `max_index` | `u32` |  | The highest index used. *(inferred: the name)* |
+| 0x30 | `boundary` | `rModel::BOUNDARY_INFO*` |  | Its boundaries, made a pointer by the load. *(inferred: the name)* |
 
 #### `rModel::RECALCNORMAL_INFO`
 
@@ -198,12 +200,12 @@ A struct of 40 bytes (0x28); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `width` | `u16` |  |  |
-| 0x2 | `height` | `u16` |  |  |
-| 0x8 | `map_vertex_base` | `u32*` |  |  |
-| 0x10 | `triangle_num` | `u32` |  |  |
-| 0x18 | `triangle` | `nDraw::VertexBuffer*` |  |  |
-| 0x20 | `vertex_to_index` | `nDraw::VertexBuffer*` |  |  |
+| 0x0 | `width` | `u16` |  | The width of the normal map. *(inferred: the name)* |
+| 0x2 | `height` | `u16` |  | Its height. *(inferred: the name)* |
+| 0x8 | `map_vertex_base` | `u32*` |  | The vertex bases of the map. *(inferred: the name)* |
+| 0x10 | `triangle_num` | `u32` |  | The triangles to recalculate. *(inferred: the name)* |
+| 0x18 | `triangle` | `nDraw::VertexBuffer*` |  | The triangle buffer. *(inferred: the name)* |
+| 0x20 | `vertex_to_index` | `nDraw::VertexBuffer*` |  | The vertex-to-index buffer. *(inferred: the name)* |
 
 ### Enums
 

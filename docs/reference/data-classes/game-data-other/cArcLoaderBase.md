@@ -15,17 +15,17 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mppArc` | `rArchive* *` |  |  |
-| 0x10 | `mMaxNum` | `u8` |  |  |
-| 0x18 | `mpTag` | `ARC_TAGID*` |  |  |
-| 0x20 | `mNum` | `u8` |  |  |
-| 0x21 | `mReqNum` | `u8` |  |  |
-| 0x22 | `mPickedFlag` | `u8` |  |  |
-| 0x23 | `mTicketEnable` | `u8` |  |  |
-| 0x24 | `mPri` | `s16` |  |  |
-| 0x26 | `mHandle` | `s16` |  |  |
-| 0x28 | `mState` | `u8` |  |  |
-| 0x29 | `mRetFlag` | `u8` |  |  |
+| 0x8 | `mppArc` | `rArchive* *` |  | The loaded archives, `mMaxNum` slots. *(inferred: the name)* |
+| 0x10 | `mMaxNum` | `u8` |  | The number of archive slots. *(inferred: the name)* |
+| 0x18 | `mpTag` | `ARC_TAGID*` |  | The tags of the archives to load. *(inferred: the name)* |
+| 0x20 | `mNum` | `u8` |  | The number of archives. *(inferred: the name)* |
+| 0x21 | `mReqNum` | `u8` |  | The number requested. *(inferred: the name)* |
+| 0x22 | `mPickedFlag` | `u8` |  | Picked by the archive manager. *(inferred: the name)* |
+| 0x23 | `mTicketEnable` | `u8` |  | The ticket is valid. *(inferred: the name)* |
+| 0x24 | `mPri` | `s16` |  | The load priority. *(inferred: the name)* |
+| 0x26 | `mHandle` | `s16` |  | The loader's handle in `sArchiveManager`. *(inferred: the name)* |
+| 0x28 | `mState` | `u8` |  | The load state. *(inferred: the name)* |
+| 0x29 | `mRetFlag` | `u8` |  | The result flags. *(inferred: the name)* |
 
 ## Where the code reads it
 

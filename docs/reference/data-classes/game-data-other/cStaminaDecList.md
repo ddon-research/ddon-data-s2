@@ -15,11 +15,11 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mStaminaDecList` | `MtTypedArray<cStaminaDecParam>` | 32 |  |
-| 0x28 | `mStaminaType` | `u32` |  |  |
-| 0x2c | `mValueType` | `nStamina::VALUE_TYPE` |  |  |
-| 0x30 | `mCType` | `nStamina::CONTINUATION_TYPE` |  |  |
-| 0x34 | `mExecuteType` | `nStamina::UPDATE_TYPE` |  |  |
+| 0x8 | `mStaminaDecList` | `MtTypedArray<cStaminaDecParam>` | 32 | The values the row applies. |
+| 0x28 | `mStaminaType` | `u32` |  | The action the row is for. *(inferred: the name)* |
+| 0x2c | `mValueType` | `nStamina::VALUE_TYPE` |  | `nStamina::VALUE_TYPE`: a real value or a rate. *(inferred: the name)* |
+| 0x30 | `mCType` | `nStamina::CONTINUATION_TYPE` |  | `nStamina::CONTINUATION_TYPE`: always, or once. *(inferred: the name)* |
+| 0x34 | `mExecuteType` | `nStamina::UPDATE_TYPE` |  | `nStamina::UPDATE_TYPE`: whether it decreases or recovers stamina. *(inferred: the name)* |
 
 ## Enums
 

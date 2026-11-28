@@ -15,7 +15,7 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mParamArray` | `MtTypedArray<cAbilityParam>` | 32 |  |
+| 0x8 | `mParamArray` | `MtTypedArray<cAbilityParam>` | 32 | The augment's effects, one `cAbilityParam` each (ability 1 has 2). |
 
 ## Where the code reads it
 

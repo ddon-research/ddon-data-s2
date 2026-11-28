@@ -15,14 +15,14 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x28 | `mpTexture` | `sEffectExt::cStatusAilmentsTexture*` |  |  |
-| 0x30 | `mApplicateA` | `f32` |  |  |
-| 0x34 | `mFactorN` | `f32` |  |  |
-| 0x38 | `mFactorS` | `f32` |  |  |
-| 0x3c | `mResetFactorS` | `f32` |  |  |
-| 0x40 | `mUVOffset` | `MtFloat2` | 8 |  |
-| 0x48 | `mUVScale` | `f32` |  |  |
-| 0x4c | `mIsEnd` | `bool` |  |  |
+| 0x28 | `mpTexture` | `sEffectExt::cStatusAilmentsTexture*` |  | The textures of the ailment's look. *(inferred: the name)* |
+| 0x30 | `mApplicateA` | `f32` |  | The amount applied. *(inferred: the name)* |
+| 0x34 | `mFactorN` | `f32` |  | The normal factor. *(inferred: the name)* |
+| 0x38 | `mFactorS` | `f32` |  | The specular factor. *(inferred: the name)* |
+| 0x3c | `mResetFactorS` | `f32` |  | The specular factor to reset to. *(inferred: the name)* |
+| 0x40 | `mUVOffset` | `MtFloat2` | 8 | The UV offset. *(inferred: the name)* |
+| 0x48 | `mUVScale` | `f32` |  | The UV scale. *(inferred: the name)* |
+| 0x4c | `mIsEnd` | `bool` |  | The look has ended. *(inferred: the name)* |
 
 ## Where the code reads it
 

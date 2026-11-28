@@ -15,16 +15,16 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x28 | `mpDiffuseColor` | `MtVector3*` |  |  |
-| 0x30 | `mpSpecularColor` | `MtVector3*` |  |  |
-| 0x38 | `mpAlbedoBlendColor` | `MtVector4*` |  |  |
-| 0x40 | `mpReflectiveColor` | `MtVector3*` |  |  |
-| 0x48 | `mpEmissionColor` | `MtVector3*` |  |  |
-| 0x50 | `mpAlbedoColor` | `MtVector3*` |  |  |
-| 0x58 | `mPastFrame` | `f32` |  |  |
-| 0x5c | `mEndFrame` | `f32` |  |  |
-| 0x60 | `mForceEquip` | `bool` |  |  |
-| 0x61 | `mIsCreateEnchantColor` | `bool` |  |  |
+| 0x28 | `mpDiffuseColor` | `MtVector3*` |  | The default diffuse colour to return to. *(inferred: the name)* |
+| 0x30 | `mpSpecularColor` | `MtVector3*` |  | The default specular colour. *(inferred: the name)* |
+| 0x38 | `mpAlbedoBlendColor` | `MtVector4*` |  | The default albedo blend colour. *(inferred: the name)* |
+| 0x40 | `mpReflectiveColor` | `MtVector3*` |  | The default reflection colour. *(inferred: the name)* |
+| 0x48 | `mpEmissionColor` | `MtVector3*` |  | The default glow colour. *(inferred: the name)* |
+| 0x50 | `mpAlbedoColor` | `MtVector3*` |  | The default albedo colour. *(inferred: the name)* |
+| 0x58 | `mPastFrame` | `f32` |  | The frames since the return began. *(inferred: the name)* |
+| 0x5c | `mEndFrame` | `f32` |  | The frames the return takes. *(inferred: the name)* |
+| 0x60 | `mForceEquip` | `bool` |  | Return on equipment too. *(inferred: the name)* |
+| 0x61 | `mIsCreateEnchantColor` | `bool` |  | The enchantment colours were created. *(inferred: the name)* |
 
 ## Where the code reads it
 

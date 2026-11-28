@@ -34,6 +34,8 @@ A character's look as the character editor stores it: one edit parameter block p
 
 ## Data model
 
+The limits of character creation: for each slider of the face and body, its default, range and step (`cEditValue`), with the preset and colour numbers; 610 files. The sliders keep their Japanese names (`mHanatakasa`, the height of the nose); the meanings translate them, and no reader of the fields is examined.
+
 <!-- data-model:generated begin -->
 The classes `rCharacterEdit` holds its data in, from the DWARF layout records: 3 types with 95 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -47,14 +49,14 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cEditParam`](../../data-classes/game-data-other/cEditParam.md) |  | `MtObject` | 89 |
-| `rCharacterEdit::MyDTI` |  | `MtDTI` | 0 |
+| [`cEditParam`](../../data-classes/game-data-other/cEditParam.md) | The character-creation limits of one body kind: per slider its default, range and step (`cEditValue`), and the preset numbers. | `MtObject` | 89 |
+| `rCharacterEdit::MyDTI` | The run-time type record of the class; no data. | `MtDTI` | 0 |
 
 ### Fields of `rCharacterEdit`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mpEditParam` | `cEditParam*` |  |  |
+| 0x70 | `mpEditParam` | `cEditParam*` |  | The edit parameters the file holds. *(inferred: the name)* |
 
 ### Nested types
 

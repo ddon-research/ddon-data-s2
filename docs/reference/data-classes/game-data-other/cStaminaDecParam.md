@@ -15,7 +15,7 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mStamina` | `f32` |  |  |
+| 0x8 | `mStamina` | `f32` |  | The stamina value. *(inferred: the name)* |
 
 ## Where the code reads it
 

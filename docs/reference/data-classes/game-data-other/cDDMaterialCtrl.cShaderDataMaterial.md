@@ -15,7 +15,7 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x21 | `mIsEnd` | `bool` |  |  |
+| 0x21 | `mIsEnd` | `bool` |  | The mode has ended. *(inferred: the name)* |
 
 ## Where the code reads it
 

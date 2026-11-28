@@ -60,6 +60,8 @@ A sample of 4,000 of the PC `.tex` files: magic `TEX\0` and version 0x209d in al
 
 ## Data model
 
+A texture: a 16-byte header of bit fields (kind, size, format, mip levels), the spherical-harmonics coefficients of a cube map, and the image data by mip level and array layer. The load skips up to five of the largest mip levels for the scene's texture detail, so the size the game keeps can be smaller than the file's; 81,927 files.
+
 <!-- data-model:generated begin -->
 The classes `rTexture` holds its data in, from the DWARF layout records: 3 types with 17 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -73,23 +75,23 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rTexture::HEADER` |  |  | 14 |
-| `rTexture::MyDTI` |  | `MtDTI` | 0 |
+| `rTexture::HEADER` | The 16-byte header of a `.tex` file, bit fields of its kind, size, format and mip count. *(read: `load`)* |  | 14 |
+| `rTexture::MyDTI` | The run-time type record of the class; no data. | `MtDTI` | 0 |
 
 ### Fields of `rTexture`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mSHFactor` | `rTexture::SHFACTOR` | 108 |  |
-| 0xe0 | `mpTexture` | `nDraw::Texture*` |  |  |
-| 0xe8 | `mOrgInvWidth` | `f32` |  |  |
-| 0xec | `mOrgInvHeight` | `f32` |  |  |
-| 0xf0 | `mOrgWidth` | `u32` |  |  |
-| 0xf4 | `mOrgHeight` | `u32` |  |  |
-| 0xf8 | `mOrgDepth` | `u32` |  |  |
-| 0xfc | `mDetailBias` | `u32` |  |  |
-| 0x100 | `mbStream` | `bool` |  |  |
-| 0x104 | `mStreamLv` | `u32` |  |  |
+| 0x70 | `mSHFactor` | `rTexture::SHFACTOR` | 108 | The spherical-harmonics coefficients of a cube map. *(read: `load`)* |
+| 0xe0 | `mpTexture` | `nDraw::Texture*` |  | The texture on the GPU. *(read: `load`)* |
+| 0xe8 | `mOrgInvWidth` | `f32` |  | 1 / the original width. *(inferred: the name)* |
+| 0xec | `mOrgInvHeight` | `f32` |  | 1 / the original height. *(inferred: the name)* |
+| 0xf0 | `mOrgWidth` | `u32` |  | The width before the mip bias. *(inferred: the name)* |
+| 0xf4 | `mOrgHeight` | `u32` |  | The height before the mip bias. *(inferred: the name)* |
+| 0xf8 | `mOrgDepth` | `u32` |  | The depth before the mip bias. *(inferred: the name)* |
+| 0xfc | `mDetailBias` | `u32` |  | The mip levels skipped, 0 to 5. *(read: `load`)* |
+| 0x100 | `mbStream` | `bool` |  | The texture streams in. *(inferred: the name)* |
+| 0x104 | `mStreamLv` | `u32` |  | The streamed mip level. *(inferred: the name)* |
 
 ### Nested types
 
@@ -99,20 +101,20 @@ A struct of 16 bytes (0x10); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `magic` | `u32` |  |  |
-| 0x4 | `version` | `u32` |  |  |
-| 0x4 | `attr` | `u32` |  |  |
-| 0x4 | `prebias` | `u32` |  |  |
-| 0x4 | `type` | `u32` |  |  |
-| 0x8 | `level_count` | `u32` |  |  |
-| 0x8 | `width` | `u32` |  |  |
-| 0x8 | `height` | `u32` |  |  |
-| 0xc | `array_count` | `u32` |  |  |
-| 0xc | `format` | `u32` |  |  |
-| 0xc | `depth` | `u32` |  |  |
-| 0xc | `auto_resize` | `u32` |  |  |
-| 0xc | `render_target` | `u32` |  |  |
-| 0xc | `use_vtf` | `u32` |  |  |
+| 0x0 | `magic` | `u32` |  | 0x584554, `TEX\0`. *(read: `load`)* |
+| 0x4 | `version` | `u32` |  | The version, compared with `getDataVersion()`. *(read: `load`)* |
+| 0x4 | `attr` | `u32` |  | Attribute bits. *(inferred: the name)* |
+| 0x4 | `prebias` | `u32` |  | The mip levels the stored size is shifted by. *(read: `load`)* |
+| 0x4 | `type` | `u32` |  | The texture kind (2D, cube `TT_CUBE`, volume). *(read: `load`)* |
+| 0x8 | `level_count` | `u32` |  | The mip levels. *(read: `load`)* |
+| 0x8 | `width` | `u32` |  | The width, stored shifted right by `prebias`. *(read: `load`)* |
+| 0x8 | `height` | `u32` |  | The height, shifted the same. *(read: `load`)* |
+| 0xc | `array_count` | `u32` |  | The array layers. *(read: `load`)* |
+| 0xc | `format` | `u32` |  | The pixel format. *(inferred: the name)* |
+| 0xc | `depth` | `u32` |  | The depth, shifted the same. *(read: `load`)* |
+| 0xc | `auto_resize` | `u32` |  | The size follows the screen (render targets). *(read: `rRenderTargetTexture::load`)* |
+| 0xc | `render_target` | `u32` |  | The texture is a render target. *(read: `rRenderTargetTexture::load`)* |
+| 0xc | `use_vtf` | `u32` |  | The texture is read in the vertex shader. *(inferred: the name)* |
 
 #### `rTexture::MyDTI`
 
@@ -126,9 +128,9 @@ A struct of 108 bytes (0x6c); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `r` | `f32[9]` |  |  |
-| 0x24 | `g` | `f32[9]` |  |  |
-| 0x48 | `b` | `f32[9]` |  |  |
+| 0x0 | `r` | `f32[9]` |  | Nine red coefficients. *(read: `load`)* |
+| 0x24 | `g` | `f32[9]` |  | Nine green coefficients. *(read: `load`)* |
+| 0x48 | `b` | `f32[9]` |  | Nine blue coefficients. *(read: `load`)* |
 
 ### Readers
 

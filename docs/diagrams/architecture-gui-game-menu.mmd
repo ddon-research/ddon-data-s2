@@ -1,0 +1,25 @@
+flowchart LR
+    ext@{ shape: rect, label: "sGUIExt::createGameMenu" }
+    menu@{ shape: rect, label: "uGUIGameMenu" }
+    area@{ shape: rect, label: "uGUIMenuAreaInfo" }
+    bought@{ shape: rect, label: "uGUIBoughtBox" }
+    news@{ shape: rect, label: "uGUINewspaper" }
+    store@{ shape: rect, label: "uGUIPSStore" }
+    pawn@{ shape: rect, label: "uGUIMenuCmdPawn" }
+    photo@{ shape: rect, label: "uGUIPhoto" }
+    album@{ shape: rect, label: "uGUIPhotoAlbum" }
+    quest@{ shape: rect, label: "uGUIQuestList" }
+    charge@{ shape: rect, label: "uGUIGPShopDialog" }
+    gp@{ shape: rect, label: "uGUIGPShop" }
+    class ext,menu,area,bought,news,store,pawn,photo,album,quest,charge,gp application
+    ext -->|setSingletonMenu| menu
+    menu -->|evSelectAreaInfo| area
+    menu -->|evSelectMenuBoughtBox| bought
+    menu -->|evSelectNewsPaper| news
+    menu -->|evSelectPSStore| store
+    menu -->|evSelectPawnOrder| pawn
+    menu -->|evSelectPhoto| photo
+    menu -->|evSelectPhotoAlbum| album
+    menu -->|evSelectQuest| quest
+    menu -->|evSelectShopCharge| charge
+    menu -->|evSelectShopGP| gp

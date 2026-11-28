@@ -59,3 +59,13 @@ The game's parameter tables, most of them `rTbl2` tables of one record type ([rT
 | [rEnemyMaterialTable](rEnemyMaterialTable.md) | `.ema` | reconstructed | Enemy material changes per weak point |
 | [rEnemyReactResEx](rEnemyReactResEx.md) | `.era` | reconstructed | One enemy reaction rule: conditions, counts, result |
 | [rEnemyStatusChange](rEnemyStatusChange.md) | `.est` | reconstructed | Enemy status changes as grouped steps |
+| [rEquipPreset](rEquipPreset.md) | `.equip_preset` | reconstructed | Item ids of an equipment preset |
+| [rEquipPresetPalette](rEquipPresetPalette.md) | `.epp` | reconstructed | The editor's palette of equipment presets |
+| [rErosionInfoRes](rErosionInfoRes.md) | `.reg_info` | reconstructed | Erosion regeneration and cancel timers |
+| [rErosionRegion](rErosionRegion.md) | `.reg_ersion` | reconstructed | Erosion regions: joints and break and regrow shells |
+| [rErosionRegionScaleChange](rErosionRegionScaleChange.md) | `.scl_change` | reconstructed | Erosion region scale changes over frames |
+| [rErosionShakeConvert](rErosionShakeConvert.md) | `.ero_addTime` | reconstructed | Key-shake rate to added core time |
+| [rErosionSmallInfoRes](rErosionSmallInfoRes.md) | `.eroSmall_info` | reconstructed | Erosion timers and scales of a small enemy |
+| [rErosionSuperInfoRes](rErosionSuperInfoRes.md) | `.eroSuper_info` | reconstructed | Erosion core points of a large enemy |
+| [rEvaluationTable](rEvaluationTable.md) | `.evl` | reconstructed | Enemy evaluation categories and their decay |
+| [rFatAdjust](rFatAdjust.md) | `.fat_adjust` | reconstructed | Body-fat rotation and translation corrections |

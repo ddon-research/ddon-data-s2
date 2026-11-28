@@ -1,0 +1,15 @@
+flowchart TD
+    start{"aCharacterEditGame: mEditType"}:::application -->|"a new pawn"| cp["MOVE_R1_CREATE_PAWN_INIT"]:::application
+    start -->|"the beauty parlour"| bp["MOVE_R1_BEAUTY_PARLOR_PLAYER_INIT,<br/>MOVE_R1_BEAUTY_PARLOR_PAWN_INIT (GET_PAWN_WAIT)"]:::application
+    start -->|"a new character"| init["MOVE_R1_INIT"]:::application
+    cp --> load
+    bp --> load
+    init --> load["MOVE_R1_LOAD_INIT, LOAD_WAIT: the archives<br/>character_edit, _common, _facial, _select"]:::application
+    pal["the palettes: hair, beard, eyebrow, makeup, scar,<br/>eye, nose, mouth presets, colours, voices"]:::data --> load
+    unl["S2C_GET_UNLOCKED_EDIT_PARTS_LIST_RES,<br/>S2C_RELEASED_EDIT_PARTS_LIST_GET_RES"]:::external --> edit
+    load --> gui["MOVE_R1_GUI_INIT"]:::application --> edit["MOVE_R1_EDIT, EDIT_INPUT_NAME, EDIT_END:<br/>uCharacterEdit, uGUICharacterEdit, by nCharacterEdit::CATE"]:::application
+    edit --> chara["MOVE_R1_CHARA_EDIT_*, PERSONALITY_*"]:::application
+    chara --> reg["MOVE_R1_PAWN_REGISTER, _WAIT, GET_PAWN_DATA_WAIT,<br/>JOIN_PARTY_MY_PAWN, _WAIT"]:::application
+    reg --> send["CDataEditInfo: the look, 71 values"]:::external
+    send --> res["S2C_UPDATE_CHARACTER_EDIT_PARAM_RES (m_unGP),<br/>S2C_UPDATE_PAWN_EDIT_PARAM_RES; S2C_UPDATE_EDIT_PARAM_NOTICE to others"]:::external
+    res --> fin["MOVE_R1_MOVE, MOVE_R1_END"]:::application

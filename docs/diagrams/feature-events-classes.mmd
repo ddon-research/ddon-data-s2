@@ -1,0 +1,59 @@
+classDiagram
+    direction LR
+    class sEventManager:::application {
+        mRno0 : R0_IDLE .. R0_WAIT_JUMP_STAGE
+        mprEventParam : rEventParam*
+        mpParam : cEventParam*
+        mEventNo, mReqEventNo
+        mReqEventParam : stEventParam
+        mpScheduler, mpSchdlLight, mpSchdlFSM
+        mReadyBit, mCancelBit, mFinishBit
+        mpGUIEventSkip
+    }
+    class rEventParam:::data {
+        rTbl2 of cEventParam
+    }
+    class cEventParam:::data {
+        mType : EVENT_TYPE
+        mStage, mEvNo, mFlag
+        mFname, mQuestId, mLightCtrl
+        mOmList : cOmList[]
+    }
+    class uScheduler:::application
+    class rScheduler:::data
+    class sScenario:::application {
+        mArray[9] : by SCENARIO_PRIO
+        mAccessList[4] : by SCENARIO_TASK
+    }
+    class SCE_AH_LIST:::application {
+        mArray, mFileName
+    }
+    class cScenario:::application {
+        mpParam : cScenarioParam*
+        mpArea : cAreaHit*
+        mpArg : cScenarioArg*
+        mStatus, mSysStatus
+    }
+    class rScenario:::data {
+        mArray : cScenarioData[]
+    }
+    class cScenarioData:::data {
+        mpParam, mpShape, mpArg, mIndex
+    }
+    class cScenarioArg_AreaJump:::data {
+        mStageNo, mPosNo
+    }
+    class cScenarioArg_BootFSM:::data {
+        mFSMList, mTouchType
+    }
+    sEventManager --> rEventParam : mprEventParam
+    rEventParam *-- cEventParam
+    sEventManager --> uScheduler : mpScheduler
+    uScheduler --> rScheduler : setData
+    sScenario *-- SCE_AH_LIST : mAccessList
+    sScenario *-- cScenario : mArray
+    rScenario *-- cScenarioData
+    cScenarioData ..> cScenario : addData copies
+    cScenarioArg_AreaJump --|> cScenarioArg
+    cScenarioArg_BootFSM --|> cScenarioArg
+    cScenario --> cScenarioArg : mpArg

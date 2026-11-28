@@ -1,0 +1,11 @@
+flowchart TD
+    list["tutorial_guide archive: RES_ID_TUTO_GUIDE_LIST<br/>(rTutorialList, 174 cTutorialNode),<br/>RES_ID_TUTO_GUIDE_NAME (rGUIMessage)"]:::data --> mgr
+    mgr["sTutorialGuide::createResouce<br/>mpTutorialList, mpTutorialName"]:::application --> move
+    move["sTutorialGuide::move, each frame:<br/>a node not open whose mOpenQuestId is a cleared<br/>main quest, end contents or tutorial quest"]:::application --> open
+    quest["a quest result: resultTutorialDialog(guideNo)"]:::application --> open
+    open["openGuide(guideNo): only if its bit in<br/>cCharacterData::stTutorialGuide::mFinishTutorial is off"]:::application --> add["addOpenGuideNo: a cOpenGuideNo (mGuideNo, mSortNo),<br/>mOpenGuideList sorted by mSortNo"]:::application
+    open --> bits["set the bit; mLatestTutorial[5] gains the guide first"]:::application
+    open --> ann["sGUIExt: INFO_FLAG_TUTORIAL with the guide's name,<br/>ANNOUNCE_TYPE_TUTORIAL (uGUITutorialAnnounce)"]:::application
+    add --> menu["uGUIMenuTutorial: the list by category"]:::application
+    menu --> pop["uGUITutorialPop: the pages"]:::application
+    arc["tguide/tutorial_guide_&lt;n&gt;.arc:<br/>tutorial_guide_&lt;n&gt;.tdm (pages),<br/>tutorial_guide_step&lt;n&gt;.gmd (texts)"]:::data --> pop

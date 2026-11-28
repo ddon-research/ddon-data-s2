@@ -64,6 +64,10 @@ nav = [
       { "Combat" = "explanation/features/combat.md" },
       { "Pawns" = "explanation/features/pawns.md" },
       { "NPCs and dialogue" = "explanation/features/npcs.md" },
+      { "Events, cutscenes and the scenario" = "explanation/features/events.md" },
+      { "Tutorials and guides" = "explanation/features/tutorials.md" },
+      { "My Room" = "explanation/features/my-room.md" },
+      { "Character creation" = "explanation/features/character-creation.md" },
     ] },
   ] },
   { "Reference" = [
@@ -102,6 +106,21 @@ nav = [
     { "NPCs" = [
       { "NPC numbers and their files" = "reference/npcs/numbers.md" },
       { "NPC and dialogue enums" = "reference/npcs/enums.md" },
+    ] },
+    { "Events" = [
+      { "Event files" = "reference/events/files.md" },
+      { "Event and scenario enums" = "reference/events/enums.md" },
+    ] },
+    { "Tutorials" = [
+      { "Tutorial guide files" = "reference/tutorials/files.md" },
+    ] },
+    { "My Room" = [
+      { "My Room files" = "reference/my-room/files.md" },
+      { "My Room enums" = "reference/my-room/enums.md" },
+    ] },
+    { "Character creation" = [
+      { "Character creation files" = "reference/character-creation/files.md" },
+      { "Character creation enums" = "reference/character-creation/enums.md" },
     ] },
     { "Archive (ARC, ARCC, ARCS)" = "reference/formats/archive.md" },
     { "XFS" = "reference/formats/xfs.md" },

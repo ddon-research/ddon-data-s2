@@ -1,0 +1,9 @@
+flowchart TD
+    enter["uStageMyRoom (stage 211):<br/>initFurniture loads the room's tables"]:::application --> tables
+    tables["scr\st0211\etc\st0211 (rFurnitureData: where each object stands),<br/>param\furniture_group, _layout, _item (rTbl2),<br/>the group and layout names (rGUIMessage)"]:::data --> furn
+    list["S2C_FURNITURE_LIST_GET_RES<br/>m_FurnitureList: CDataFurnitureLayout<br/>(m_unItemID, m_unOmID, m_ucLayoutID); m_MyRoomOption"]:::external --> furn
+    furn["cFurniture::setFurnitureLayout: mInfoMaster,<br/>one Info per item (mItemId, mLayoutId, mOnOff, mOmId, mPos, mAngle)"]:::application --> show["Info::createUnit: the object mOmId,<br/>at its rFurnitureData place"]:::application
+    menu["cFurnitureMenuFlow: groups, then layouts,<br/>then the items owned (uGUIMyRoom, uGUIMyRoomPopup)"]:::application --> change["changeFurniture(item_id, onoff): mInfoDisp"]:::application
+    change --> send["sendFurniture: each changed item's id and layout,<br/>one per layout; cNetGameServer::setFurnitureLayout"]:::application
+    send --> res["S2C_FURNITURE_LAYOUT_RES (m_nResult):<br/>RESULT_LAYOUT_OK or _NG"]:::external
+    res --> furn

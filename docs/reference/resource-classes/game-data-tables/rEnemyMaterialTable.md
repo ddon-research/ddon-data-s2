@@ -1,0 +1,64 @@
+---
+status: reconstructed
+---
+
+# rEnemyMaterialTable
+
+An enemy's material changes: each record sets a material type and number on a weak point, with an animation type and whether the change is skipped on death *(inferred from the member names)*. Most sampled files hold three records.
+
+## At a glance
+
+| | |
+| --- | --- |
+| Extension | `.ema` |
+| Version | `u32` at 0x0 = 260 (`getDataVersion()`, `cEnemyMaterialTable::DATA_VERSION`) |
+| DTI id | `0x7e85b428` |
+| Base chain | `rEnemyMaterialTable : rTbl2<cEnemyMaterialTable> : rTbl2Base : cResource : MtObject` |
+| Category | [Game data tables](index.md) |
+| Header | `recompilation/src/DD_ONLINE/prog/rEnemyMaterialTable.h` |
+
+## Status
+
+| | |
+| --- | --- |
+| In scope | yes: no whole-root line in the format census |
+| Files | 203 loose files; 203 archive entries, each with a loose twin |
+| Load and save code | load: out-of-line; save: absent |
+| Load | 203 of 203 files (all-roots run t649) |
+| Save | own 0; derived 203 of 203 round trips |
+| Status | whole |
+
+## Inner workings
+
+The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cEnemyMaterialTable>::load` (0x1a8b6f0), the default `loadCore` (0x1a8b800), then `rEnemyMaterialTable::loadData` (0x66d1e0) per record, 21 bytes on disk (`em010100.ema`: 3 records, 71 bytes). The fields are read through `nDDOIO::readData` in member order:
+
+| Field | Type | Offset in `cEnemyMaterialTable` |
+| --- | --- | --- |
+| `mIdx` | `u32` | 0x8 |
+| `mMaterialType` | `u32` | 0xc |
+| `mMaterialNo` | `s32` | 0x10 |
+| `mMaterialWeakPointNo` | `u32` | 0x14 |
+| `mMaterialAnimationType` | `u32` | 0x18 |
+| `mDieIsNoCall` | `bool`, one byte | 0x1c |
+
+No `save` of its own; the reconstruction's derived save inverts `loadData`.
+
+## References
+
+| Direction | Class | Kind |
+| --- | --- | --- |
+| loaded or held by | [rArchive](../archive-and-container/index.md) | contains: 203 entries in ARCC tables |
+| loaded or held by | [rArchiveListArray](../archive-and-container/index.md) | DTI in files: 22 hits in 11 of 24 sampled `.ala` |
+| loaded or held by | [rLanguageResIDConverter](../archive-and-container/index.md) | DTI in files: 126 hits in `lng_jpn.lrc` |
+
+## Algorithms
+
+The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+
+## Sample files
+
+| File | Bytes | Folder |
+| --- | --- | --- |
+| `nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100.ema` | 71 | `EM/EM010100/obj/em/em010100/params` |
+| `nativePC/rom/EM/EM011122/obj/em/em011122/params/em011122.ema` | 71 | `EM/EM011122/obj/em/em011122/params` |
+| `EM/EM010100.arc:obj\em\em010100\params\em010100` | 32 packed, 71 unpacked | `EM` |

@@ -1,0 +1,60 @@
+---
+status: reconstructed
+---
+
+# rEmDmgTimerTbl
+
+Per-enemy damage timers: for each type, a time in seconds or frames, one small file per enemy under `obj/em/<id>/params` *(inferred from the member names; the unit of `mTimer` is not in DWARF)*.
+
+## At a glance
+
+| | |
+| --- | --- |
+| Extension | `.dtt` |
+| Version | `u32` at 0x0 = 2 (`getDataVersion()`, `cEmDmgTimerTbl::DATA_VERSION`) |
+| DTI id | `0x5a266dd0` |
+| Base chain | `rEmDmgTimerTbl : rTbl2<cEmDmgTimerTbl> : rTbl2Base : cResource : MtObject` |
+| Category | [Game data tables](index.md) |
+| Header | `recompilation/src/DD_ONLINE/prog/rEmDmgTimerTbl.h` |
+
+## Status
+
+| | |
+| --- | --- |
+| In scope | yes: no whole-root line in the format census |
+| Files | 302 loose files; 302 archive entries, each with a loose twin |
+| Load and save code | load: out-of-line; save: absent |
+| Load | 302 of 302 files (all-roots run t649) |
+| Save | own 0; derived 302 of 302 round trips |
+| Status | whole |
+
+## Inner workings
+
+The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cEmDmgTimerTbl>::load` (0x1a865e0), the default `loadCore` (0x1a866f0), then `rEmDmgTimerTbl::loadData` (0x6663f0) per record, 8 bytes on disk (`em010100.dtt`: 2 records, 24 bytes):
+
+| Field | Type | Offset in `cEmDmgTimerTbl` |
+| --- | --- | --- |
+| `mType` | `u32` | 0x8 |
+| `mTimer` | `f32` | 0xc |
+
+No `save` of its own; the reconstruction's derived save inverts `loadData`.
+
+## References
+
+| Direction | Class | Kind |
+| --- | --- | --- |
+| loaded or held by | [rArchive](../archive-and-container/index.md) | contains: 302 entries in ARCC tables |
+| loaded or held by | [rArchiveListArray](../archive-and-container/index.md) | DTI in files: 32 hits in 12 of 24 sampled `.ala` |
+| loaded or held by | [rLanguageResIDConverter](../archive-and-container/index.md) | DTI in files: 81 hits in `lng_jpn.lrc` |
+
+## Algorithms
+
+The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+
+## Sample files
+
+| File | Bytes | Folder |
+| --- | --- | --- |
+| `nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100.dtt` | 24 | `EM/EM010100/obj/em/em010100/params` |
+| `nativePC/rom/EM/EM010901/obj/em/em010900/params/em010900.dtt` | 24 | `EM/EM010901/obj/em/em010900/params` |
+| `nativePC/rom/EM/EM015815/obj/em/em015813/params/em015813.dtt` | 32 | `EM/EM015815/obj/em/em015813/params` |

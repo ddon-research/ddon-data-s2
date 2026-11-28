@@ -1,0 +1,58 @@
+---
+status: reconstructed
+---
+
+# rErosionInfoRes
+
+The timers of an enemy's erosion: per record, four regeneration timers and the timers that cancel it. It sits beside the enemy's [rErosionRegion](rErosionRegion.md) file in the same folder *(inferred from the member and file names)*.
+
+## At a glance
+
+| | |
+| --- | --- |
+| Extension | `.reg_info` |
+| Version | `u32` at 0x0 = 2 (`getDataVersion()`, `cErosionInfoRes::DATA_VERSION`) |
+| DTI id | `0x67efad39` |
+| Base chain | `rErosionInfoRes : rTbl2<cErosionInfoRes> : rTbl2Base : cResource : MtObject` |
+| Category | [Game data tables](index.md) |
+| Header | `recompilation/src/DD_ONLINE/prog/rErosionRegion.h` (shared with the other erosion tables) |
+
+## Status
+
+| | |
+| --- | --- |
+| In scope | yes: no whole-root line in the format census |
+| Files | 8 loose files; 8 archive entries, each with a loose twin |
+| Load and save code | load: out-of-line; save: absent |
+| Load | 8 of 8 files (all-roots run t649) |
+| Save | own 0; derived 8 of 8 round trips |
+| Status | whole |
+
+## Inner workings
+
+The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cErosionInfoRes>::load` (0x1a8d5a0), the default `loadCore` (0x1a8d6b0), then `rErosionInfoRes::loadData` (0x6718e0) per record, 32 bytes on disk (`em015012.reg_info`: 4 records, 136 bytes; `em015717.reg_info`: 5 records, 168 bytes), eight `readF32`:
+
+1. `mRegenerateTimer[0..3]` (`f32` x 4, 0x8);
+2. `mCancelTimer[1..4]` (`f32` x 4; the array of five sits at 0x18).
+
+`mCancelTimer[0]` is never read from the file.
+
+No `save` of its own; the reconstruction's derived save inverts `loadData`.
+
+## References
+
+| Direction | Class | Kind |
+| --- | --- | --- |
+| loaded or held by | [rArchive](../archive-and-container/index.md) | contains: 8 entries in ARCC tables |
+
+## Algorithms
+
+The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+
+## Sample files
+
+| File | Bytes | Folder |
+| --- | --- | --- |
+| `nativePC/rom/EM/EM015012/obj/em/em015012/params/em015012.reg_info` | 136 | `EM/EM015012/obj/em/em015012/params` |
+| `nativePC/rom/EM/EM015717/obj/em/em015717/params/em015717.reg_info` | 168 | `EM/EM015717/obj/em/em015717/params` |
+| `EM/EM015012.arc:obj\em\em015012\params\em015012` | 64 packed, 136 unpacked | `EM` |

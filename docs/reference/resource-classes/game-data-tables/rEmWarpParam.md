@@ -1,0 +1,59 @@
+---
+status: reconstructed
+---
+
+# rEmWarpParam
+
+Warp distances for an enemy that teleports: three warp distances, the distance of the ground check at the landing point, and whether that check is extended *(inferred from the member names)*.
+
+## At a glance
+
+| | |
+| --- | --- |
+| Extension | `.ewp` |
+| Version | `u32` at 0x0 = 3 (`getDataVersion()`, `cEmWarpParam::DATA_VERSION`) |
+| DTI id | `0x16e3f85f` |
+| Base chain | `rEmWarpParam : rTbl2<cEmWarpParam> : rTbl2Base : cResource : MtObject` |
+| Category | [Game data tables](index.md) |
+| Header | `recompilation/src/DD_ONLINE/prog/rEmWarpParam.h` |
+
+## Status
+
+| | |
+| --- | --- |
+| In scope | yes: no whole-root line in the format census |
+| Files | 5 loose files; 5 archive entries, each with a loose twin |
+| Load and save code | load: out-of-line; save: absent |
+| Load | 5 of 5 files (all-roots run t649) |
+| Save | own 0; derived 5 of 5 round trips |
+| Status | whole |
+
+## Inner workings
+
+The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cEmWarpParam>::load` (0x1a89330), the default `loadCore` (0x1a89440), then `rEmWarpParam::loadData` (0x66a3d0) per record, 17 bytes on disk (`em020700.ewp`: 2 records, 42 bytes; `em020403.ewp`: 1 record, 25 bytes):
+
+| Field | Type | Offset in `cEmWarpParam` |
+| --- | --- | --- |
+| `mWarpDist[0..2]` | `f32` x 3 (`readF32`) | 0x8 |
+| `mGroundCheckDist` | `f32` (`nDDOIO::readData`) | 0x14 |
+| `mIsGroundCheckExtend` | `bool`, one byte (`nDDOIO::readData`) | 0x18 |
+
+No `save` of its own; the reconstruction's derived save inverts `loadData`.
+
+## References
+
+| Direction | Class | Kind |
+| --- | --- | --- |
+| loaded or held by | [rArchive](../archive-and-container/index.md) | contains: 5 entries in ARCC tables |
+
+## Algorithms
+
+The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+
+## Sample files
+
+| File | Bytes | Folder |
+| --- | --- | --- |
+| `nativePC/rom/EM/EM020403/obj/em/em020403/params/em020403.ewp` | 25 | `EM/EM020403/obj/em/em020403/params` |
+| `nativePC/rom/EM/EM020700/obj/em/em020700/params/em020700.ewp` | 42 | `EM/EM020700/obj/em/em020700/params` |
+| `EM/EM020403.arc:obj\em\em020403\params\em020403` | 32 packed, 25 unpacked | `EM` |

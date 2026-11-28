@@ -1,0 +1,62 @@
+---
+status: reconstructed
+---
+
+# rErosionSuperInfoRes
+
+The core points of a large eroded enemy: each record gives a core-point type, the damage rate it adjusts, when it appears, and the erosion region category it belongs to *(inferred from the member names; `mApearTime` is DWARF's spelling)*.
+
+## At a glance
+
+| | |
+| --- | --- |
+| Extension | `.eroSuper_info` |
+| Version | `u32` at 0x0 = 4 (`getDataVersion()`, `cErosionSuperInfoRes::DATA_VERSION`) |
+| DTI id | `0x717dd443` |
+| Base chain | `rErosionSuperInfoRes : rTbl2<cErosionSuperInfoRes> : rTbl2Base : cResource : MtObject` |
+| Category | [Game data tables](index.md) |
+| Header | `recompilation/src/DD_ONLINE/prog/rErosionRegion.h` (shared with the other erosion tables) |
+
+## Status
+
+| | |
+| --- | --- |
+| In scope | yes: no whole-root line in the format census |
+| Files | 3 loose files; 3 archive entries, each with a loose twin |
+| Load and save code | load: out-of-line; save: absent |
+| Load | 3 of 3 files (all-roots run t649) |
+| Save | own 0; derived 3 of 3 round trips |
+| Status | whole |
+
+## Inner workings
+
+The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cErosionSuperInfoRes>::load` (0x1a8df70), the default `loadCore` (0x1a8e080), then `rErosionSuperInfoRes::loadData` (0x6720e0) per record, 16 bytes on disk (every file: 4 records, 72 bytes), through `nDDOIO::readData` in member order:
+
+| Field | Type | Offset in `cErosionSuperInfoRes` |
+| --- | --- | --- |
+| `mCorepointType` | `s32` | 0x8 |
+| `mAdjustDamageRate` | `f32` | 0xc |
+| `mApearTime` | `f32` | 0x10 |
+| `mRegionCategory` | `s32` | 0x14 |
+
+No `save` of its own; the reconstruction's derived save inverts `loadData`.
+
+## References
+
+| Direction | Class | Kind |
+| --- | --- | --- |
+| loaded or held by | [rArchive](../archive-and-container/index.md) | contains: 3 entries in ARCC tables |
+
+`mRegionCategory` names the same field as in [rErosionRegion](rErosionRegion.md); no edge in the graph links the two.
+
+## Algorithms
+
+The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+
+## Sample files
+
+| File | Bytes | Folder |
+| --- | --- | --- |
+| `nativePC/rom/EM/EM015017/obj/em/em015017/params/em015017.eroSuper_info` | 72 | `EM/EM015017/obj/em/em015017/params` |
+| `nativePC/rom/EM/EM015717/obj/em/em015717/params/em015317.eroSuper_info` | 72 | `EM/EM015717/obj/em/em015717/params` |
+| `EM/EM015017.arc:obj\em\em015017\params\em015017` | 56 packed, 72 unpacked | `EM` |

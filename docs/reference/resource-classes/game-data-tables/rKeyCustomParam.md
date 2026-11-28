@@ -1,0 +1,67 @@
+---
+status: reconstructed
+---
+
+# rKeyCustomParam
+
+Key-binding presets: each record binds one command (`mKbc`) to a keyboard key and to pad buttons, with flags for each, an overlap group and the GMD message id of its name. One full custom preset and one preset per job (`key_custom_preset00.kcp`, `key_job03_preset00.kcp`) *(inferred from the member and file names; `Kbc` and `Kbm` read as keyboard command and keyboard-and-mouse)*.
+
+## At a glance
+
+| | |
+| --- | --- |
+| Extension | `.kcp` |
+| Version | `u32` at 0x0 = 21 (`getDataVersion()`, `cKeyCustomParam::DATA_VERSION`) |
+| DTI id | `0x763b5c41` |
+| Base chain | `rKeyCustomParam : rTbl2<cKeyCustomParam> : rTbl2Base : cResource : MtObject` |
+| Category | [Game data tables](index.md) |
+| Header | `recompilation/src/DD_ONLINE/prog/rKeyCustomParam.h` |
+
+## Status
+
+| | |
+| --- | --- |
+| In scope | yes: no whole-root line in the format census |
+| Files | 12 loose files; 12 archive entries, each with a loose twin |
+| Load and save code | load: out-of-line; save: absent |
+| Load | 12 of 12 files (all-roots run t649; golden t661 the same) |
+| Save | own 0; derived 12 of 12 round trips |
+| Status | whole |
+
+## Inner workings
+
+The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cKeyCustomParam>::load` (0x1a98660), the default `loadCore` (0x1a98770), then `rKeyCustomParam::loadData` (0x691440) per record, 26 bytes on disk (`key_custom_preset00.kcp`: 125 records, 3,258 bytes; `key_job03_preset00.kcp`: 13 records, 346 bytes), through `nDDOIO::readData`. The read order differs from the member order at the end:
+
+| Order | Field | Type | Offset in `cKeyCustomParam` |
+| --- | --- | --- | --- |
+| 1 | `mKbc` | `u16` | 0x8 |
+| 2 | `mOverlapGroup` | `u16` | 0xa |
+| 3 | `mGmdId` | `u32` | 0xc |
+| 4 | `mKbmFlags` | `u16` | 0x10 |
+| 5 | `mKey` | `u16` | 0x12 |
+| 6 | `mBtn` | `u16` | 0x14 |
+| 7 | `mPadFlags` | `u16` | 0x16 |
+| 8 | `mPad` | `u32` | 0x1c |
+| 9 | `mPadFlags2` | `u16` | 0x18 |
+| 10 | `mPad2` | `u32` | 0x20 |
+
+No `save` of its own; the reconstruction's derived save inverts `loadData`.
+
+## References
+
+| Direction | Class | Kind |
+| --- | --- | --- |
+| loaded or held by | [rArchive](../archive-and-container/index.md) | contains: 12 entries in ARCC tables |
+| loaded or held by | [rLanguageResIDConverter](../archive-and-container/index.md) | DTI in files: 9 hits in `lng_jpn.lrc` |
+
+## Algorithms
+
+The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+
+## Sample files
+
+| File | Bytes | Folder |
+| --- | --- | --- |
+| `nativePC/rom/keycustom/key_custom/keycustom/key_custom_preset00.kcp` | 3,258 | `keycustom/key_custom/keycustom` |
+| `nativePC/rom/keycustom/key_preset00/keycustom/key_job03_preset00.kcp` | 346 | `keycustom/key_preset00/keycustom` |
+| `keycustom/key_custom.arc:keycustom\key_custom_preset00` | 792 packed, 3,258 unpacked | `keycustom` |

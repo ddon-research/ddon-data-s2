@@ -1,0 +1,66 @@
+---
+status: reconstructed
+---
+
+# rMagicChantParam
+
+How each spell of a magic job is chanted and cast: per spell, the chant motion and time (and a second chant stage), where the shot comes from and where it aims without a lock-on, the shot and end motions and cameras, the shell it fires, whether the caster can move, the chant command, auto-aim, effects and sounds. One file per job (`job04.chant`, `job05.chant`), also under human enemies' `obj/hmem/magic_chant` *(inferred from the member and file names; `Magoc` and `AutoRock` are DWARF's spellings)*.
+
+## At a glance
+
+| | |
+| --- | --- |
+| Extension | `.chant` |
+| Version | `u32` at 0x0 = 17 (`getDataVersion()`, `cMagicChantParam::DATA_VERSION`) |
+| DTI id | `0x05bcdc9d` |
+| Base chain | `rMagicChantParam : rTbl2<cMagicChantParam> : rTbl2Base : cResource : MtObject` |
+| Category | [Game data tables](index.md) |
+| Header | `recompilation/src/DD_ONLINE/prog/rMagicChantParam.h` |
+
+## Status
+
+| | |
+| --- | --- |
+| In scope | yes: no whole-root line in the format census |
+| Files | 23 loose files; 23 archive entries, each with a loose twin |
+| Load and save code | load: out-of-line; save: absent |
+| Load | 23 of 23 files (all-roots run t649; golden t661 the same) |
+| Save | own 0; derived 23 of 23 round trips (written route) |
+| Status | whole |
+
+## Inner workings
+
+The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cMagicChantParam>::load` (0x1a9bc00), the default `loadCore` (0x1a9bd10), then `rMagicChantParam::loadData` (0x6a0290, recorded) per record, 370 bytes on disk (`job04.chant` in `EM011003`: 14 records, 5,188 bytes; `job05.chant`: 8 records, 2,968 bytes; `job04` in `job04.arc`: 16 records, 5,928 bytes). Every field goes through `nDDOIO::readData`; the three chant times go through a local `f32` and a setter (`setChantTime`, `setChant2Time`, `setCustomChantTime`, which ignores an index of 10 or more). The order differs from the member order:
+
+1. `mChantMot` (`u32`, 0x8), the chant time into `mChantTime_Gi` (`f32`, 0xc), `mEndType` (`u32`, 0x10), `mIsChant2` (`bool`, 0x14), `mChant2Mot` (`u32`, 0x18), the second chant time into `mChant2Time_Gi` (`f32`, 0x1c);
+2. `mSetType` (`u32`, 0x4c), `mIsConst` (`bool`, 0x50), `mJointNo` (`s32`, 0x54), `mShotOption` (`u32`, 0x120);
+3. three `MtMatrix` of 64 bytes: `mShotPosOffset` (0x60), `mNoneLockOnPos` (0xa0), `mNoneLockOnPosNext` (0xe0);
+4. the shot: `mShotMot` (`u32`), `mIsMotLoop` (`bool`), `mShotLoopingTime` (`f32`), `mIsUseShotLimitXAngle` (`bool`), `mShotLimitXAngle` (`f32`), `mEndMotion` (`u32`), 0x124 to 0x138;
+5. the cameras `mChantCameraNumber`, `mShotCameraNumber`, `mEndCameraNumber` (`u32`, 0x13c to 0x144);
+6. the shell: `mShlBornFrame` (`f32`, 0x148), `mShlGroupNumber`, `mShlIndexNumber`, `mShlGroupNumberNext`, `mShlIndexNumberNext` (`u32`, 0x14c to 0x158);
+7. `mIsCanMove` (`bool`, 0x15c), `mChantAttribute` (`u32`, 0x160), `mIsUseChantCommand` (`bool`, 0x164), `mChantCommandLevel` and `mMagocCommandNo` (`s32`, 0x168, 0x16c);
+8. `mIsUseAutoRock` (`bool`, 0x170), `mAutoRockRange` and `mAutoRockAngle` (`f32`, 0x174, 0x178);
+9. `mChant2EffectIndex`, `mChant2EffectNumber` (`s32`, 0x17c, 0x180), `mChant2EffectFrame`, `mChant2SeFrame` (`f32`, 0x184, 0x188);
+10. `mIsSetCustomChantTime` (`bool`, 0x20), then ten times into `mCustomChantTime_Gi[0..9]` (`f32`, 0x24);
+11. `mIsAimTargetSpot` (`bool`, 0x18c), `mAimTargetSpotMaxRange`, `mAimTargetSpotMinRange` (`f32`, 0x190, 0x194), `mIsNoChantSe` (`bool`, 0x198), `mAddHealHate` (`f32`, 0x19c).
+
+No `save` of its own; the reconstruction's derived save writes the same fields back in this order (the written route). The chant command words a spell may use are in [rMagicCommandWord](rMagicCommandWord.md) *(inferred from `mIsUseChantCommand` and the file names)*.
+
+## References
+
+| Direction | Class | Kind |
+| --- | --- | --- |
+| loaded or held by | [rArchive](../archive-and-container/index.md) | contains: 23 entries in ARCC tables |
+| loaded or held by | [rLanguageResIDConverter](../archive-and-container/index.md) | DTI in files: 7 hits in `lng_jpn.lrc` |
+
+## Algorithms
+
+The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+
+## Sample files
+
+| File | Bytes | Folder |
+| --- | --- | --- |
+| `nativePC/rom/EM/EM011003/obj/hmem/magic_chant/job04.chant` | 5,188 | `EM/EM011003/obj/hmem/magic_chant` |
+| `nativePC/rom/EM/EM011024/obj/hmem/magic_chant/job05.chant` | 2,968 | `EM/EM011024/obj/hmem/magic_chant` |
+| `job04.arc:obj\pl\pl000000\param\magicchantparam\job04` | 472 packed, 5,928 unpacked | `.` |

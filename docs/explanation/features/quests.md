@@ -93,7 +93,7 @@ Every class a quest reads, with its path. A quest's own files sit in its archive
 
 A quest is one number, `nQuest::QUEST_ID::mQuestId : u32`, and its files are named by it in three formats from the ELF: the archive `q%08d`, the placement `quest\%08d\q%08d_st%04d` and the cycle contents' messages `qci_%02d_%04d`. Over the 1,371 numbered archives, the leading places of the number group the quests by kind; the [numbers reference](../../reference/quests/numbers.md) has the counts per prefix and the evidence for each:
 
-| Prefix | Archives | Group *(inferred)* |
+| Prefix | Archives | Group *(inferred; the quests' names, [quest names](../../reference/names/quests.md), bear it out for the trials `60`, the fort battles `9000` and the test quests `2999`)* |
 | --- | --- | --- |
 | `0000`, `0002` | 30, 25 | main quests of season 1 and season 2 |
 | `20aa`, `2099`, `2100`, `2101` | 203, 18, 100, 101 | world quests, by region `aa` |

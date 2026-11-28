@@ -96,6 +96,16 @@ nav = [
   ] },
   { "Reference" = [
     { "Source tree" = "reference/source-tree.md" },
+    { "Names" = [
+      { "Names" = "reference/names/index.md" },
+      { "Stage names" = "reference/names/stages.md" },
+      { "Area, land and spot names" = "reference/names/world-map.md" },
+      { "Job names" = "reference/names/jobs.md" },
+      { "Item names" = "reference/names/items.md" },
+      { "Enemy names" = "reference/names/enemies.md" },
+      { "NPC names" = "reference/names/npcs.md" },
+      { "Quest names" = "reference/names/quests.md" },
+    ] },
     { "Quests" = [
       { "Quest numbers and their files" = "reference/quests/numbers.md" },
       { "Quest enums" = "reference/quests/enums.md" },

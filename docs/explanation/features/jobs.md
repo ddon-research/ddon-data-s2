@@ -128,7 +128,7 @@ The enums are DWARF's ([the 28 of the feature, with their values and the code th
 - **Its archive** `job06.arc` (156 entries) holds, besides the four tables every job has, the three of the chanted magic: `magicchantparam\job06` (rMagicChantParam, 20 rows), `chantcommand\chantcommand` (rMagicCommandList, 27 entries, each with an easy, normal and hard sequence of stick directions, `MagicCommand::Degree`) and `chantcommand\magicword` (rMagicCommandWord, 15 entries). Only job 6 has a chant command list; jobs 4 and 5 have a chant table and no command.
 - **Its skills:** 14 custom skills and 7 core skills, the fewest core skills of the ten.
 - **Its master:** trial 60000008, master quest 60000055, Mysree Forest at area rank 5.
-- **In the world:** the human enemies of the dump reuse the chant tables: 20 `EM\EM011xxx\obj\hmem\magic_chant\job0{4,5,6}.chant` files, the enemy as a Priest, a Shield Sage or a Sorcerer *(inferred from the file names)*.
+- **In the world:** the human enemies of the dump reuse the chant tables: 20 `EM\EM011xxx\obj\hmem\magic_chant\job0{4,5,6}.chant` files, the enemy as a Priest, a Shield Sage or a Sorcerer: jobs 4, 5 and 6 in `job_name.gmd` ([job names](../../reference/names/jobs.md)).
 
 ## Sources and method
 

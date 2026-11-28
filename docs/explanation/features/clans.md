@@ -58,7 +58,7 @@ The clan's leader releases the base (`C2S_CLAN_BASE_RELEASE_REQ`, slot 545, once
 | [rEmblemColorTable](../../reference/resource-classes/gui-and-text/rEmblemColorTable.md) | 1 (32 colours) | `ui/menu_cmn/ui/02_clan/emblemColorTable.ect` | `uGUIBase::mpEmblemColorTable` |
 | the emblem textures | 33 marks in one folder (`emblem00_ID.tex` to `emblem32_ID.tex`), the two bases (`clan_emblembase00_ID.tex`, `..01_ID.tex`) in nine screens' archives | `ui/<screen>/ui/00_common/...` | the screens that draw an emblem (`clanemblem.gui` in 9 archives) |
 | the clan screens | `ui/uGUIClanStatus.arc`, `uGUIClanSearch.arc`, `uGUIClanEdit.arc`, `uGUIClanEmblem.arc`, `uGUIEmblemEdit.arc`, `uGUIClanScout.arc`, `uGUIClanList.arc`, `uGUIClanShop.arc`: [rGUI](../../reference/resource-classes/gui-and-text/rGUI.md) layouts and [rGUIMessage](../../reference/resource-classes/gui-and-text/rGUIMessage.md) tables | `ui/<class>/...` | the `uGUIClan*` classes |
-| the clan base | `clankyoten.arc` (a top-level archive) | `clankyoten/...` | the base stage *(inferred from the name)* |
+| the clan base | `clankyoten.arc` (a top-level archive) | `clankyoten/...` | the base stage: `kyoten` is 拠点, "base", and stage 210 is クラン拠点, "Clan Hall", in the stage list ([stage names](../../reference/names/stages.md)) |
 
 Counts from the raw client's file names (`social_files.py`: 136 files whose path names a clan or an emblem). FEATURES-0 found no extractor JSON for rEmblemColorTable; its class page decodes the one file.
 

@@ -94,7 +94,7 @@ A stage is one number, `rStageList::Info::mStageNo`, and every file of the stage
 
 By the first digits, the stages group by kind; the list's type is what the code reads, and the leading digits only follow it ([every stage, with the counts](../../reference/world/stages.md)):
 
-| Stage numbers | Stages | Type (rStageList) | What they are *(inferred from the names and types)* |
+| Stage numbers | Stages | Type (rStageList) | What they are (the stage list's names and types, [stage names](../../reference/names/stages.md)) |
 | --- | --- | --- | --- |
 | 0-99, 9001 | 80 | dungeon | test and check rooms (`テストステージ`, `OM検証部屋`), most with no folder in the dump |
 | 100-124 | 11 fields, 1 dungeon | field | the open fields: Lestania 100 and the battlefield outside Gritten Fort 101 (`isLestaniaStage`: 100 to 102), Bloodbane Isle 110-113, Phindym's fields 120-124 |

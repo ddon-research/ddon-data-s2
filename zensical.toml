@@ -36,9 +36,17 @@ nav = [
     { "How the resources connect" = "explanation/resources/connectedness.md" },
     { "Wrapper formats" = "explanation/resources/wrappers.md" },
     { "PS4 and PC layouts" = "explanation/resources/ps4-and-pc.md" },
+    { "Features" = [
+      { "Features" = "explanation/features/index.md" },
+      { "Quests" = "explanation/features/quests.md" },
+    ] },
   ] },
   { "Reference" = [
     { "Source tree" = "reference/source-tree.md" },
+    { "Quests" = [
+      { "Quest numbers and their files" = "reference/quests/numbers.md" },
+      { "Quest enums" = "reference/quests/enums.md" },
+    ] },
     { "Archive (ARC, ARCC, ARCS)" = "reference/formats/archive.md" },
     { "XFS" = "reference/formats/xfs.md" },
     { "rTbl2" = "reference/formats/rtbl2.md" },

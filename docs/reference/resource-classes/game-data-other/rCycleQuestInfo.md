@@ -44,3 +44,5 @@ The cycle (recurring) content the quest board lists: per cycle and sub-cycle its
 | --- | --- | --- |
 | `nativePC/rom/game_common/ui/00_param/cycle_quest/cycle_quest_info.cqi` | 1,060 | `game_common/ui/00_param/cycle_quest` |
 | `game_common.arc:ui\00_param\cycle_quest\cycle_quest_info` | 224 packed, 1,060 unpacked | `.` |
+
+How quests use this class: [Quests](../../../explanation/features/quests.md).

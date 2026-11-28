@@ -47,3 +47,5 @@ Where quest markers go on a stage: the stage number and a list of markers, each 
 | `nativePC/rom/marker/st0100_marker/scr/st0100/etc/st0100_marker_ect.qmi` | 9,876 | `marker/st0100_marker/scr/st0100/etc` |
 | `nativePC/rom/quest/q20080001/quest/20080001/st0508_marker_om.qmi` | 36 | `quest/q20080001/quest/20080001` |
 | `quest/q00000001.arc:quest\00000001\st0101_marker_npc` | 56 packed, 56 unpacked | `quest` |
+
+How quests use this class: [Quests](../../../explanation/features/quests.md).

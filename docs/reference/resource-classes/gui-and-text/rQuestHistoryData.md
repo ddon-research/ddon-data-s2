@@ -44,3 +44,5 @@ A default [rTbl2](../../formats/rtbl2.md) table: version, record count (54), the
 | --- | --- | --- |
 | `nativePC/rom/ui/history/history_data_001/ui/00_param/history/quest_history_001.qhd` | 440 | `ui/history/history_data_001/ui/00_param/history` |
 | `ui/history/history_data_001.arc:ui\00_param\history\quest_history_001` | 216 packed, 440 unpacked | `ui/history` |
+
+How quests use this class: [Quests](../../../explanation/features/quests.md).

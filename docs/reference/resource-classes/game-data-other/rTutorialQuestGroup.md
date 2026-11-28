@@ -44,3 +44,5 @@ Groups of tutorial quests: per group its id and the quest ids it holds *(inferre
 | --- | --- | --- |
 | `nativePC/rom/game_common/quest/tutorialQuestGroup.tqg` | 70 | `game_common/quest` |
 | `game_common.arc:quest\tutorialQuestGroup` | 56 packed, 70 unpacked | `.` |
+
+How quests use this class: [Quests](../../../explanation/features/quests.md).

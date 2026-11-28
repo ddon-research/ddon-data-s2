@@ -14,6 +14,10 @@ section from the evidence; leave out a section with no evidence instead of paddi
   DWARF is authoritative; a statement that rests on names is marked *inferred*.
 - Link the shared formats (archive, XFS, rTbl2) and the explanation pages; do not repeat them.
 - Add the class to its category's index table: class, extension, status, one-line purpose.
+- A diagram goes in docs/diagrams/<area>-<name>.mmd with plain palette classes (`:::foundation`,
+  framework, application, external, data, host, refused) and no colours, and the page embeds it
+  as a mermaid fence whose only line is: --8<-- "diagrams/<area>-<name>.mmd"
+  (tools/docs/validate-mermaid.mjs refuses any other fence).
 -->
 
 # rExample

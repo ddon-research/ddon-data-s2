@@ -13,7 +13,7 @@ _template.md
 extra_css = ["stylesheets/ddon-palette.css"]
 # The Mermaid the site renders with: the version tools/docs's mmdc lock holds (validate-mermaid.mjs
 # fails when they differ). Zensical's bundle skips its own CDN fetch when this one is loaded.
-extra_javascript = ["https://unpkg.com/mermaid@12.4.0/dist/mermaid.min.js"]
+extra_javascript = ["https://unpkg.com/mermaid@12.4.0/dist/mermaid.min.js", "javascripts/mermaid-palette.js"]
 nav = [
   { "Home" = "index.md" },
   { "About these docs" = "about.md" },
@@ -83,8 +83,9 @@ pymdownx.details = {}
 pymdownx.highlight = { anchor_linenums = true, line_spans = "__span", pygments_lang_class = true }
 pymdownx.inlinehilite = {}
 pymdownx.keys = {}
-# The acronyms and class prefixes, explained on hover on every page.
-pymdownx.snippets = { auto_append = ["includes/abbreviations.md"] }
+# The acronyms, explained on hover on every page, and the diagrams: a page embeds
+# docs/diagrams/<name>.mmd as a mermaid fence of one line, --8<-- "diagrams/<name>.mmd".
+pymdownx.snippets = { base_path = ["docs", "includes"], auto_append = ["abbreviations.md"], check_paths = true }
 pymdownx.superfences.custom_fences = [
   { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
 ]

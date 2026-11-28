@@ -32,6 +32,23 @@ The warp destinations a player can choose: per destination an id, a sort order, 
 
 The [rTbl2](../../formats/rtbl2.md) table loads through `rTbl2<cWarpLocation>::load` (0x1ab7850, rendered) and `loadCore` (0x1ab7960), which call `rWarpLocation::loadData` (0x7104e0, rendered) once per record: `mId`, `mSortNo`, `mAreaId`, `mSpotId`, `mStageNo`, `mPosNo`, `mMapPosX`, `mMapPosY`, `mIconType`, each by `nDDOIO::readData`. The game cannot write the table; the derived save inverts the load.
 
+## Sample values
+
+`nativePC/rom/ui/gui_cmn/ui/03_warp/warpLocationList.wal` (1,777 bytes): 61 records of `cWarpLocation` (40 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
+| --- | --- | --- | --- | --- | --- |
+| `mId` | 1 | 2 | 3 | 4 | 5 |
+| `mSortNo` | 10 | 20 | 30 | 40 | 50 |
+| `mAreaId` | 1 | 1 | 2 | 3 | 3 |
+| `mSpotId` | 450 | 451 | 452 | 482 | 453 |
+| `mStageNo` | 200 | 100 | 100 | 412 | 100 |
+| `mPosNo` | 7 | 52 | 53 | 3 | 54 |
+| `mMapPosX` | 134 | 161 | 108 | 141 | 158 |
+| `mMapPosY` | 226 | 258 | 250 | 293 | 311 |
+
+The first 8 of 9 members. ddon-extractor's JSON agrees on all 549 values compared.
+
 ## References
 
 | Direction | Class | Kind |

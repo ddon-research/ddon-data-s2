@@ -32,6 +32,18 @@ What pawns say about a quest: per message group, its message type, response type
 
 `rPawnQuestTalk::load` (0x6b53b0) reads the magic and the version (either wrong returns false), then `mTalkDataList` (0x70) with `nDDOIO::readMtArray`: a count and that many `cTalkData` (`mGroupSerial`, `u32`; `mMsgType`, `mResType`, `mParsonality`, `u8`). `rPawnQuestTalk::save` (0x6b5460, a recorded body) writes the magic, 1, the count and each entry's `save`.
 
+## Sample values
+
+`nativePC/rom/MyRoom/etc/npc/PawnQuestTalk.pqt` (628 bytes): 88 records in the extractor's `PawnQuestTalk` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+
+| `GroupSerial` | `MsgType` | `MsgTypeName` | `Personality` | `PersonalityType` | `ResType` | `ResTypeName` |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2671 | 1 | "MSGTYPE_BATTLE_ORDER" | 1 | "AIPAWN_PERSONALITY_NORMAL" | 0 | "RESTYPE_PAWN_STAGE" |
+| 2672 | 2 | "MSGTYPE_BATTLE_NO_ORDER" | 1 | "AIPAWN_PERSONALITY_NORMAL" | 0 | "RESTYPE_PAWN_STAGE" |
+| 2673 | 3 | "MSGTYPE_BATTLE_TALK" | 1 | "AIPAWN_PERSONALITY_NORMAL" | 0 | "RESTYPE_PAWN_STAGE" |
+| 2674 | 5 | "MSGTYPE_DELIVER_ORDER" | 1 | "AIPAWN_PERSONALITY_NORMAL" | 0 | "RESTYPE_PAWN_STAGE" |
+| 2675 | 6 | "MSGTYPE_DELIVER_NO_ORDER" | 1 | "AIPAWN_PERSONALITY_NORMAL" | 0 | "RESTYPE_PAWN_STAGE" |
+
 ## References
 
 | Direction | Class | Kind |

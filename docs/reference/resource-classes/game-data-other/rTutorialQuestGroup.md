@@ -32,6 +32,15 @@ Groups of tutorial quests: per group its id and the quest ids it holds *(inferre
 
 `rTutorialQuestGroup::load` (0x70f350, a rendered body) reads the magic as a `u32` and the version as a `u16` (either wrong returns false), then `mGroups` (0x70, `MtTypedArray<cGroup>`) with `nDDOIO::readMtArray`. Each `cGroup` has its own `load` and `save` (vtable slots 7 and 6) and holds `mQuestIds` (0x8, `MtTypedArray<cQuestId>`) and `mGroupId` (0x28, `u32`); each `cQuestId` holds `mId` (0x8, `u32`). `rTutorialQuestGroup::save` (0x70f270, a recorded body) writes the magic, the `u16` 1, the group count and each group's `save`.
 
+## Sample values
+
+`nativePC/rom/game_common/quest/tutorialQuestGroup.tqg` (70 bytes): 2 records in the extractor's `TutorialQuestGroupList` list. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+
+| `GroupId` | `QuestIdArray` |
+| --- | --- |
+| 1 | [10 entries] |
+| 2 | [1 entries] |
+
 ## References
 
 | Direction | Class | Kind |

@@ -32,6 +32,18 @@ The per-motion settings that go with a motion list: for each motion its blend fr
 
 An [rTbl2](../../formats/rtbl2.md) table of `cMotionParam` records, read by `rTbl2<cMotionParam>::load` (0x1a9d110) and `loadCore` (0x1a9d220). `rMotionParam::loadData` (0x6a5060) reads per record `mInterFrame`, `mIsContinue`, `mIKFlag` and `mIKFlagFSM`. Every sampled file is 3,336 bytes with 256 records (`u32` at 0x4 in 64 of 64).
 
+## Sample values
+
+`nativePC/rom/EM/EM010100/obj/em/em010100/motion/em010100_at/em010100_at.motparam` (3,336 bytes): 256 records of `cMotionParam` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mInterFrame` | `mIsContinue` | `mIKFlag` | `mIKFlagFSM` |
+| --- | --- | --- | --- |
+| -1 | false | 4 | 4 |
+| -1 | false | 4 | 4 |
+| -1 | false | 4 | 4 |
+| -1 | false | 4 | 4 |
+| -1 | false | 4 | 4 |
+
 ## References
 
 | Direction | Class | Kind |

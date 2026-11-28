@@ -32,6 +32,18 @@ The chant commands of one magic job: per spell, three lists of stick directions 
 
 `rMagicCommandList::load` (0x6a17e0, a recorded body) reads a `u32` count, empties and reserves `mMagicCommandList` (0x70), and for each entry creates a `cMagicCommandList` and calls its `importBinary`, which fills `mMagicCommandListEasy`, `mMagicCommandListNormal` and `mMagicCommandListHard` (0x8, 0x28, 0x48), each a list of `cMagicCommand` (`mDegree`, `f32`). `rMagicCommandList::save` (0x6a1b20) writes the count and each entry's `exportBinary`.
 
+## Sample values
+
+`nativePC/rom/job06/obj/pl/pl000000/param/chantcommand/chantcommand.mgcc` (1,900 bytes): 27 records in the extractor's `MagicCommandListTbl` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+
+| `Easy` | `Hard` | `Normal` |
+| --- | --- | --- |
+| [1 entries] | [1 entries] | [1 entries] |
+| [3 entries] | [7 entries] | [5 entries] |
+| [3 entries] | [7 entries] | [5 entries] |
+| [3 entries] | [7 entries] | [5 entries] |
+| [3 entries] | [7 entries] | [5 entries] |
+
 ## References
 
 | Direction | Class | Kind |

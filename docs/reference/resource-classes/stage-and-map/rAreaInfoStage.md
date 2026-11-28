@@ -38,6 +38,18 @@ A table that assigns each stage number to an area id: which area a stage lies in
 
 `rAreaInfoStage::save` (0x644f10, an approximate body) writes the same fields in the same order.
 
+## Sample values
+
+`nativePC/rom/game_common/scr/area_stage_list.ars` (2,356 bytes): 293 records in the extractor's `AreaInfoStageList` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+
+| `AreaId` | `AreaName` | `StageName` | `StageNo` |
+| --- | --- | --- | --- |
+| 1 | {En: "Hidell Plains", Jp: "Hidell Plains"} | {En: "Lestania", Jp: "Lestania"} | 100 |
+| 1 | {En: "Hidell Plains", Jp: "Hidell Plains"} | {En: "Battlefield outside Gritten Fort", Jp: "Battlefield outside Gritten Fort"} | 101 |
+| 1 | {En: "Hidell Plains", Jp: "Hidell Plains"} | "" | 102 |
+| 1 | {En: "Hidell Plains", Jp: "Hidell Plains"} | {En: "The White Dragon Temple", Jp: "The White Dragon Temple"} | 200 |
+| 1 | {En: "Hidell Plains", Jp: "Hidell Plains"} | {En: "Audience Chamber", Jp: "Audience Chamber"} | 201 |
+
 ## References
 
 | Direction | Class | Kind |

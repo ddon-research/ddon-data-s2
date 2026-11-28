@@ -32,6 +32,20 @@ The player model's joint baking sets for cut scenes and in-game, at high and low
 
 An [rTbl2](../../formats/rtbl2.md) table of `cBakeJoint` records. `rBakeJoint::loadCore` (0x6481f0, a recorded body) reads the record count, replaces `mpData` with a new array of that many records and reads each with `rBakeJoint::loadData` (0x648180): `mBake`, then `mRefJnt` (`u8`).
 
+## Sample values
+
+`nativePC/rom/Human/obj/pl/pl000000/param/etc/bake_event_high.bjt` (520 bytes): 256 records of `cBakeJoint` (16 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mBake` | `mRefJnt` |
+| --- | --- |
+| false | 255 |
+| false | 255 |
+| false | 255 |
+| false | 255 |
+| false | 255 |
+
+ddon-extractor's JSON agrees on all 512 values compared.
+
 ## References
 
 | Direction | Class | Kind |

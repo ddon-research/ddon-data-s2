@@ -32,6 +32,18 @@ The places a player can enter a stage: per start position, a position, an angle 
 
 `rStartPos::load` (0x707cd0, rendered) is one call: `MtSerializer::deserializeBinary` with version 2 and `MODE_STATE`, into the object itself ([XFS](../../formats/xfs.md)). The file fills `mInfoList`, an `MtArray` of `Info` objects, each with `mPos`, `mAng`, `mOfsPos[7]` and `mOfsAng[7]`. `rStartPos::save` (0x707d60, rendered) is `serializeBinary` with the same version and mode.
 
+## Sample values
+
+`nativePC/rom/stage/st0100/st0100/scr/st0100/etc/st0100.stp` (36,781 bytes): 198 records in the extractor's `InfoList` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+
+| `Ang` | `OfAng` | `OfPos` | `Pos` |
+| --- | --- | --- | --- |
+| 1.17358 | [0, 0, 0.070282, 0, …] (7) | [7 entries] | {X: -149569, Y: 5800.1, Z: -111420} |
+| 3.00801 | [0, 0, 0, 0, …] (7) | [7 entries] | {X: -136810, Y: 3694.86, Z: -55095} |
+| -2.1561 | [0, 0, 0, 0, …] (7) | [7 entries] | {X: -85189.4, Y: 4627.2, Z: -55884.7} |
+| 0.194195 | [0, 0, 0, 0, …] (7) | [7 entries] | {X: -111111, Y: 3658.07, Z: -113483} |
+| -0.274631 | [0, -0.188451, 0, 0, …] (7) | [7 entries] | {X: -92203.1, Y: 5879.16, Z: -127134} |
+
 ## References
 
 | Direction | Class | Kind |

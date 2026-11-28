@@ -34,6 +34,16 @@ An enemy's character parameters: base and weapon attack and defence (physical an
 
 `rCharParamEnemy::save` (0x655ad0) writes the magic, the version, the flag and the same fields in the same order with `nDDOIO::writeData`.
 
+## Sample values
+
+`nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100.cpe` (289 bytes): one record. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+
+| Field | Record 0 |
+| --- | --- |
+| `CharParamEnemy` | {AttackBaseMagic: 40, AttackBasePhys: 40, AttackWepMagic: 120, AttackWepPhys: 120, …} |
+| `FlgEnemyFly` | false |
+| `ScaleDispGui` | 1 |
+
 ## References
 
 | Direction | Class | Kind |

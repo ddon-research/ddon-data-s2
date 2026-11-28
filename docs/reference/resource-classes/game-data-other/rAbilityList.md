@@ -34,6 +34,18 @@ What each ability does: per ability a list of parameters, each a parameter type,
 
 `rAbilityList::save` (0x63cd00) writes the magic and version, the buffer size summed from each record's `getAllocateSize()`, the count and each record's `save`.
 
+## Sample values
+
+`nativePC/rom/base/obj/pl/pl000000/param/etc/abilityinfo.abl` (37,220 bytes): 461 records in the extractor's `DataList` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+
+| `AbilityId` | `ParamArray` | `ParamArrayNum` |
+| --- | --- | --- |
+| 0 | [] | 0 |
+| 1 | [2 entries] | 2 |
+| 2 | [1 entries] | 1 |
+| 3 | [1 entries] | 1 |
+| 4 | [1 entries] | 1 |
+
 ## References
 
 | Direction | Class | Kind |

@@ -40,6 +40,18 @@ A finite-state machine: clusters of nodes, the links between them and the proces
 
 The class has no `save` of its own; the round trip uses the reconstruction's derived save.
 
+## Sample values
+
+`nativePC/rom/event/st0100/st0100ev010/event/st0100/ev010/fsm/n0008.fsm` (8,566 bytes): one record. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+
+| Field | Record 0 |
+| --- | --- |
+| `ConditionTree` | {TreeList: [8 entries]} |
+| `Fsmattribute` | 3 |
+| `LastEditType` | 0 |
+| `OwnerObjectName` | "cFSMUnit" |
+| `RootCluster` | {Id: 0, InitialStateId: 0, NodeList: [9 entries], OwnerNodeUniqueId: 0, …} |
+
 ## References
 
 ```mermaid

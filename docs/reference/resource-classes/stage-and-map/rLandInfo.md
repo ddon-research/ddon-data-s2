@@ -38,6 +38,16 @@ The list of lands, each with the areas it holds: the level above areas in the wo
 
 `rLandInfo::save` (0x692270, a harness-verified body) writes the same fields in the same order.
 
+## Sample values
+
+`nativePC/rom/game_common/scr/land_list.lai` (104 bytes): 3 records in the extractor's `LandInfo` list. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+
+| `AreaArray` | `LandId` | `LandName` |
+| --- | --- | --- |
+| [12 entries] | 1 | {En: "Lestania", Jp: "Lestania"} |
+| [1 entries] | 2 | {En: "Bloodbane Isle", Jp: "Bloodbane Isle"} |
+| [4 entries] | 3 | {En: "Phindym", Jp: "Phindym"} |
+
 ## References
 
 | Direction | Class | Kind |

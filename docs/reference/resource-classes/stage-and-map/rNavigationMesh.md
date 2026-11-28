@@ -37,6 +37,23 @@ A stage part's navigation mesh for the AI's path finding: vertices, polygon node
 
 `rAIPathBase::load` (0x11e9180) is the base's part. `rNavigationMesh::save` (0x11db790, a recorded body) writes the header, with `attributeBuffer` recomputed from the nodes' attribute, index and link counts, then calls `saveNavigation` (0x11db870).
 
+## Sample values
+
+`nativePC/rom/stage/pd000/pd000_00/scr/pd/pd000/etc/pd000_00_nav.nav` (159,152 bytes): 544 records in the extractor's `Node` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+
+| Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
+| --- | --- | --- | --- | --- | --- |
+| `Attribute` | [0] | [0] | [0] | [0] | [0] |
+| `Connect` | false | false | false | false | false |
+| `Dir` | {X: 0, Y: 0, Z: 1} | {X: 0, Y: 0, Z: 1} | {X: 0, Y: 0, Z: 1} | {X: 0, Y: 0, Z: 1} | {X: 0, Y: 0, Z: 1} |
+| `Index` | 0 | 1 | 2 | 3 | 4 |
+| `Length` | 0 | 0 | 0 | 0 | 0 |
+| `LinkInformation` | [2 entries] | [2 entries] | [3 entries] | [1 entries] | [2 entries] |
+| `NumberOfAttribute` | 1 | 1 | 1 | 1 | 1 |
+| `NumberOfCAttribute` | 0 | 0 | 0 | 0 | 0 |
+
+The first 8 of 10 members.
+
 ## References
 
 ```mermaid

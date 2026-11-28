@@ -34,6 +34,18 @@ What a partner pawn says in the player's room: lists of talks, each entry a talk
 
 `rPartnerPawnTalk::save` (0x6b4400) writes the magic, the version, the count, the block size it computes the same way (header size and each list, each rounded up to 16), then each list's count and entries.
 
+## Sample values
+
+`nativePC/rom/MyRoom/etc/npc/PartnerPawnTalk.ppt` (676 bytes): 6 records in the extractor's `PartnerPawnTalk` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+
+| `TalkList` |
+| --- |
+| [12 entries] |
+| [18 entries] |
+| [24 entries] |
+| [30 entries] |
+| [35 entries] |
+
 ## References
 
 | Direction | Class | Kind |

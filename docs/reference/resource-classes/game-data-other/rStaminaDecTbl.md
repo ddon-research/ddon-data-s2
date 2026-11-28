@@ -32,6 +32,20 @@ How actions use up stamina for one job or for every job: a table of lists, each 
 
 `rStaminaDecTbl::load` (0x707210) reads the magic and the version, then a count and that many `cStaminaDecList` by their `importBinary` into `mDecTbl` (0x70). Each `cStaminaDecList` holds `mStaminaDecList` (0x8, `cStaminaDecParam` entries, each with `mStamina` as an `f32` at 0x8), `mStaminaType` (0x28), `mValueType` (0x2c, `nStamina::VALUE_TYPE`), `mCType` (0x30, `nStamina::CONTINUATION_TYPE`) and `mExecuteType` (0x34, `nStamina::UPDATE_TYPE`). `rStaminaDecTbl::save` (0x707560) is the mirror, through each list's `exportBinary`. Both reconstructed bodies are approximate (the body oracle finds a different loop prefix), and the harness shows them exact: all 11 files load and round-trip.
 
+## Sample values
+
+`nativePC/rom/Human/obj/pl/pl000000/param/stamina/common.sdt` (988 bytes): 29 records in the extractor's `StaminaDecTbl` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+
+| `ContinuationType` | `ContinuationTypeName` | `StaminaDecList` | `StaminaType` | `UpdateType` | `UpdateTypeName` | `ValueType` | `ValueTypeName` |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | "TYPE_ALWAYS" | [] | 0 | 0 | "TYPE_DECREASE" | 0 | "TYPE_REAL" |
+| 0 | "TYPE_ALWAYS" | [2 entries] | 0 | 1050253722 | "" | 0 | "TYPE_REAL" |
+| 0 | "TYPE_ALWAYS" | [2 entries] | 0 | 1069547520 | "" | 0 | "TYPE_REAL" |
+| 1073741824 | "" | [11 entries] | 1073741824 | 1073741824 | "" | 1073741824 | "" |
+| 1065353216 | "" | [11 entries] | 1065353216 | 1065353216 | "" | 1065353216 | "" |
+
+*Inferred:* from record 1 on, the extractor's reading slips: record 1's and 2's `UpdateType` (1050253722, 1069547520) are the bits of the `f32` 0.3 and 1.5, records 3 and 4 hold the bits of 2.0 and 1.0 (1073741824, 1065353216) in every integer column, and record 1's first `Stamina` is 5.6e-45, the `f32` whose bits are 4. The harness loads and round-trips this file but prints no field dump for it, so these values are the extractor's and are not confirmed.
+
 ## References
 
 | Direction | Class | Kind |

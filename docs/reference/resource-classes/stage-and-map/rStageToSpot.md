@@ -32,6 +32,20 @@ A table from stage numbers to map spots, with a recommended level per entry *(in
 
 The [rTbl2](../../formats/rtbl2.md) table loads through `rTbl2<cStageToSpot>::load` (0x1aa8e30, rendered) and `loadCore` (0x1aa8f40), which call `rStageToSpot::loadData` (0x6c4770, rendered) once per record: `mStageNo` (`u32`), `mSpotId`, `mRecommendLevel`. The game cannot write the table; the derived save inverts the load.
 
+## Sample values
+
+`nativePC/rom/game_common/param/stage_to_spot.sts` (1,727 bytes): 191 records of `cStageToSpot` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mStageNo` | `mSpotId` | `mRecommendLevel` |
+| --- | --- | --- |
+| 110 | 814 | 63 |
+| 110 | 735 | 61 |
+| 110 | 683 | 60 |
+| 110 | 736 | 62 |
+| 111 | 684 | 60 |
+
+ddon-extractor's JSON agrees on all 573 values compared.
+
 ## References
 
 | Direction | Class | Kind |

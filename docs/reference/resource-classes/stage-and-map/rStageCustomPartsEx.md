@@ -39,6 +39,23 @@ The extended form of [rStageCustomParts](rStageCustomParts.md), used by most cus
 
 `rStageCustomPartsEx::save` (0x6c1b20, a recorded body) writes the same.
 
+## Sample values
+
+`nativePC/rom/stage/st0500/st0500/scr/pd/pd000/etc/pd000_ver2.scpx` (7,429 bytes): 24 records in the extractor's `ArrayInfo` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+
+| Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
+| --- | --- | --- | --- | --- | --- |
+| `AddVersion` | 0 | 0 | 0 | 0 | 0 |
+| `AreaNo` | 0 | 1 | 2 | 3 | 4 |
+| `AreaParamList` | [] | [] | [] | [] | [] |
+| `Color` | {A: 255, B: 54, G: 0, R: 255} | {A: 255, B: 96, G: 139, R: 255} | {A: 255, B: 96, G: 180, R: 255} | {A: 255, B: 136, G: 176, R: 255} | {A: 255, B: 32, G: 128, R: 60} |
+| `Comment` | "行き止まり部屋" | "行き止まり部屋" | "行き止まり通路" | "行き止まり部屋" | "つなぎ通路1" |
+| `EfcColorZone` | 0 | 0 | 0 | 0 | 0 |
+| `EfcCtrlZone` | 0 | 0 | 0 | 0 | 0 |
+| `EffSbc1` | "scr\pd\pd000\collision\pd000_00e_00" | "scr\pd\pd000\collision\pd000_01e_00" | "scr\pd\pd000\collision\pd000_02e_00" | "scr\pd\pd000\collision\pd000_03e_00" | "scr\pd\pd000\collision\pd000_04e_00" |
+
+The first 8 of 31 members.
+
 ## References
 
 ```mermaid

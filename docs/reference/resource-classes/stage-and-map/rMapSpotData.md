@@ -38,6 +38,20 @@ The spots a stage's map screen labels: each a position with a message id, a floo
 
 The game cannot write these files: the class inherits `cResource::save`.
 
+## Sample values
+
+`nativePC/rom/scr/msd/st0200/scr/msd/st0200.msd` (212 bytes): 8 records of `rMapSpotData::Data` (48 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mPos` † | `mMessId` | `mFloorNo` | `mGroupNo` | `mFloorCheck` |
+| --- | --- | --- | --- | --- |
+| {X: -6300, Y: 12398.2, Z: -4600} | 534 | -9999 | -9999 | false |
+| {X: 1500, Y: 12398.2, Z: 5000} | 535 | -9999 | -9999 | false |
+| {X: 1500, Y: 12398.2, Z: -7000} | 536 | -9999 | -9999 | false |
+| {X: 2550, Y: 12398.2, Z: 3} | 537 | -9999 | -9999 | false |
+| {X: -120, Y: 12398.2, Z: -13900} | 538 | -9999 | -9999 | false |
+
+† ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 32 values compared.
+
 ## References
 
 | Direction | Class | Kind |

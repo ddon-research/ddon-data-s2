@@ -39,6 +39,20 @@ The [rTbl2](../../formats/rtbl2.md) table loads through the shared `rTbl2<cStage
 
 The game cannot write the table; the derived save inverts the load.
 
+## Sample values
+
+`nativePC/rom/ui/gui_cmn/param/stage_map.smp` (17,313 bytes): 181 records of `cStageMap` (56 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mStageNo` | `mPartsNum` | `mOffsetY` | `mStageFlag` | `mParamList` † |
+| --- | --- | --- | --- | --- |
+| 100 | 24 | 0 | 34 | [24 entries] |
+| 200 | 1 | 0 | 0 | [1 entries] |
+| 201 | 1 | 0 | 128 | [1 entries] |
+| 202 | 1 | 0 | 1408 | [1 entries] |
+| 203 | 1 | 0 | 0 | [1 entries] |
+
+† ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 543 values compared.
+
 ## References
 
 | Direction | Class | Kind |

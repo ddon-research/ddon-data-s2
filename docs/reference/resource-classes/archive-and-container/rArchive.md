@@ -49,6 +49,23 @@ The game cannot write archives; the derived save is written by hand.
 
 The key is not in the PS4 executable: the game asks for it through the static callback `rArchive::mpGetCipherKey`. The harness's host supplies the PC client's public key through that callback; this page does not print it.
 
+## Sample values
+
+`nativePC/rom/Human.arc` (14,276,208 bytes): 365 records in the extractor's `Resource` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+
+| Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
+| --- | --- | --- | --- | --- | --- |
+| `DataSize` | 128 | 56 | 296 | 432 | 3832 |
+| `Offset` | 32768 | 32896 | 32952 | 33248 | 33680 |
+| `OriginalSize` | 3336 | 3336 | 536 | 2228 | 40453 |
+| `Path` | "obj\pl\pl000000\motion\m0000\m0000_co\m…" | "obj\pl\pl000000\motion\m0000\m0000_pw\m…" | "obj\pl\pl000000\param\etc\pl" | "obj\pl\pl000000\param\ocdparam\status_c…" | "sound\se\hm\hm" |
+| `PathCRC` | 882642491 | 1165145129 | 2308349616 | 103266112 | 2021279502 |
+| `Quality` | 2 | 2 | 2 | 2 | 2 |
+| `QualityName` | "QUALITY_DEFAULT" | "QUALITY_DEFAULT" | "QUALITY_DEFAULT" | "QUALITY_DEFAULT" | "QUALITY_DEFAULT" |
+| `ResourceId` | 9194646269964586555 | 9194646270247089193 | 5629768105121455792 | 9196320645005686592 | 5522090616138909454 |
+
+The first 8 of 11 members.
+
 ## References
 
 | Direction | Class | Kind |

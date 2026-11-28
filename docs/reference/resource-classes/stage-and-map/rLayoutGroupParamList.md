@@ -41,6 +41,23 @@ Parameters per layout group of a stage: up to 512 groups, each with its area-hit
 
 `rLayoutGroupParamList::save` (0x69c3e0) exists, but on the harness its output does not round-trip; the derived save does.
 
+## Sample values
+
+`nativePC/rom/stage/st0100/st0100/scr/st0100/etc/st0100_e.gpl` (177,648 bytes): 488 records in the extractor's `GroupParamBuff` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+
+| Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
+| --- | --- | --- | --- | --- | --- |
+| `AreaHitShapeList` | [] | [] | [] | [] | [] |
+| `DataCommon` | {Group: 0, HasMarkerPos: false, IsDisableSplit: true, IsParts: false, …} | {Group: 1, HasMarkerPos: false, IsDisableSplit: true, IsParts: false, …} | {Group: 2, HasMarkerPos: false, IsDisableSplit: true, IsParts: false, …} | {Group: 3, HasMarkerPos: false, IsDisableSplit: true, IsParts: false, …} | {Group: 4, HasMarkerPos: false, IsDisableSplit: true, IsParts: false, …} |
+| `DataLotFlag` | {DataLotFlag: 3452764160, LotFlagNo: 0} | {DataLotFlag: 3452764160, LotFlagNo: 0} | {DataLotFlag: 3452764160, LotFlagNo: 0} | {DataLotFlag: 3452764160, LotFlagNo: 0} | {DataLotFlag: 3452764160, LotFlagNo: 0} |
+| `DeleteCondition1` | {DeleteCondition: 0, LayoutFlag: false, LotFlag: false} | {DeleteCondition: 0, LayoutFlag: false, LotFlag: false} | {DeleteCondition: 0, LayoutFlag: false, LotFlag: false} | {DeleteCondition: 0, LayoutFlag: false, LotFlag: false} | {DeleteCondition: 0, LayoutFlag: false, LotFlag: false} |
+| `DeleteCondition2` | {DeleteCondition: 0, LayoutFlag: false, LotFlag: false} | {DeleteCondition: 0, LayoutFlag: false, LotFlag: false} | {DeleteCondition: 0, LayoutFlag: false, LotFlag: false} | {DeleteCondition: 0, LayoutFlag: false, LotFlag: false} | {DeleteCondition: 0, LayoutFlag: false, LotFlag: false} |
+| `GuardData` | {LayoutFlagNo: 0, QuestNo: 0} | {LayoutFlagNo: 0, QuestNo: 0} | {LayoutFlagNo: 0, QuestNo: 0} | {LayoutFlagNo: 0, QuestNo: 0} | {LayoutFlagNo: 0, QuestNo: 0} |
+| `KillAreaList` | [2 entries] | [2 entries] | [1 entries] | [1 entries] | [1 entries] |
+| `KillAreaType` | 1 | 1 | 1 | 1 | 1 |
+
+The first 8 of 19 members.
+
 ## References
 
 | Direction | Class | Kind |

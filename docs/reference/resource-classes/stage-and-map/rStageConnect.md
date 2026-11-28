@@ -38,6 +38,18 @@ How the parts of a stage connect: connector points (type, position, part number,
 
 The game cannot write these files: the class inherits `cResource::save`.
 
+## Sample values
+
+`nativePC/rom/stage/st0565/st0565/scr/st0565/etc/st0565.scc` (2,160 bytes): 100 records in the extractor's `ConnectionArray` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+
+| `Goal` | `Index` | `IndexNum` | `Start` |
+| --- | --- | --- | --- |
+| 0 | [-1, -1, -1, -1, …] (6) | 6 | 0 |
+| 0 | [-1, -1, -1, -1, …] (6) | 6 | 0 |
+| 0 | [-1, -1, -1, -1, …] (6) | 6 | 0 |
+| 0 | [-1, -1, -1, -1, …] (6) | 6 | 0 |
+| 0 | [0, -1, -1, -1, …] (6) | 6 | 1 |
+
 ## References
 
 | Direction | Class | Kind |

@@ -32,6 +32,12 @@ The foot and hand placement on uneven ground for a character or enemy: how far t
 
 An [rTbl2](../../formats/rtbl2.md) table with a header of its own. After the version, `rLegCtrl::loadCore` (0x69d070, a recorded body) reads, in order: `mDisablePS3`, `mDiffMax`, `mDiffMin`, `mCOGMin`, `mDiffSpeed`, `mPitchSpeed`, `mFootDiffSpeed`, `mResetDiffSpeed`, `mResetFootDiffSpeed`, `mHandBlend`, `mHandHeight`, `mHandToe`, `mHandHeel`, `mFootBlend`, `mFootHeight`, `mFootToe`, `mFootHeel`, `mCheckHeight`, `mCheckHeightHand`, `mLegType` and `mFlag`; then the record count, and that many `cLegCtrl` records, each read by `rLegCtrl::loadData` (0x69d050) as its one field `mValue`.
 
+## Sample values
+
+`nativePC/rom/EM/EM010100/obj/em/em010100/ik/em010100.leg_ctrl` (89 bytes): 0 records of `cLegCtrl` (16 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+
+The file holds no record.
+
 ## References
 
 | Direction | Class | Kind |

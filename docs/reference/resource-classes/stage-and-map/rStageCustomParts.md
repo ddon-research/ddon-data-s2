@@ -39,6 +39,23 @@ The parts a customizable stage is built from: per part, the names of its model, 
 
 `rStageCustomParts::save` (0x6f4ff0, an approximate body) writes the same, with version 17.
 
+## Sample values
+
+`nativePC/rom/stage/st0550/st0550/scr/pd/pd005/etc/pd005.scp` (1,307 bytes): 4 records in the extractor's `ArrayInfo` list. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+
+| Field | Record 0 | Record 1 | Record 2 | Record 3 |
+| --- | --- | --- | --- | --- |
+| `AreaNo` | 0 | 1 | 2 | 3 |
+| `Color` | {A: 255, B: 255, G: 0, R: 6} | {A: 255, B: 0, G: 0, R: 255} | {A: 255, B: 255, G: 255, R: 115} | {A: 255, B: 255, G: 255, R: 112} |
+| `Comment` | "入口" | "行き止まり" | "つなぎ部屋1" | "つなぎ部屋2" |
+| `EfcColorZone` | 0 | 0 | 0 | 0 |
+| `EfcCtrlZone` | 0 | 0 | 0 | 0 |
+| `EffSbc1` | "scr\pd\pd005\collision\pd005_00_e00" | "scr\pd\pd005\collision\pd005_01_e00" | "scr\pd\pd005\collision\pd005_02_e00" | "scr\pd\pd005\collision\pd005_03_e00" |
+| `EffSbc2` | "" | "" | "" | "" |
+| `EffSbc3` | "" | "" | "" | "" |
+
+The first 8 of 29 members.
+
 ## References
 
 ```mermaid

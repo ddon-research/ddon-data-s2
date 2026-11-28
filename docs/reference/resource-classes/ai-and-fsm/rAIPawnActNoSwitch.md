@@ -40,6 +40,20 @@ An [rTbl2](../../formats/rtbl2.md) table. After the version, the class's own `lo
 
 The class has no `save`; the round trip uses the reconstruction's derived save.
 
+## Sample values
+
+`nativePC/rom/pawn/pw/pw_act_sw_00.pas` (252 bytes): 15 records of `cAIPawnActNoSwitch` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mEmActNo` | `mPwActNo` |
+| --- | --- |
+| 0 | 3028586926 |
+| 3 | 821632837 |
+| 6 | 2904120968 |
+| 12 | 3028586926 |
+| 14 | 3028586926 |
+
+1 member the dump does not print and the extractor does not name is left out. ddon-extractor's JSON agrees on all 30 values compared.
+
 ## References
 
 | Direction | Class | Kind |

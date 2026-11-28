@@ -38,6 +38,19 @@ The [rTbl2](../../formats/rtbl2.md) table loads through `rTbl2<cWeatherInfo>::lo
 
 The game cannot write the table; the derived save is written by hand.
 
+## Sample values
+
+`nativePC/rom/weather/scr/sky/weathertbl.wta` (6,312 bytes): 4 records of `cWeatherInfo` (304 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mID` | `mToFrame` | `mWaterLRate` |
+| --- | --- | --- |
+| 0 | 200 | 1 |
+| 1 | 200 | 1 |
+| 2 | 200 | 0.5 |
+| 3 | 200 | 0.25 |
+
+3 members the dump does not print and the extractor does not name are left out.
+
 ## References
 
 | Direction | Class | Kind |

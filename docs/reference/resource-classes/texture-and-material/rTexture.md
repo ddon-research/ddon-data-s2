@@ -48,6 +48,16 @@ The game cannot write these files; the derived save is written by hand.
 
 A sample of 4,000 of the PC `.tex` files: magic `TEX\0` and version 0x209d in all 4,000, type 2 (2D) in 3,922 and 6 (cube) in 78, no DDS magic in any.
 
+## Sample values
+
+`nativePC/rom/EM/EM010100/effect/mod/cm/m_cm01_00/m_cm01_00_00_BM.tex` (2,776 bytes): one record. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+
+| Field | Record 0 |
+| --- | --- |
+| `Header` | {ArrayCount: 1, Attr: 0, AutoResize: false, Depth: 1, …} |
+| `MipLevelOffset` | [40, 2088, 2600, 2728, …] (6) |
+| `TextureArray` | [1 entries] |
+
 ## References
 
 rTexture has 13 resource neighbours, too many for one diagram; the category graph on [About how the resources connect](../../../explanation/resources/connectedness.md) shows the links between [the categories](../index.md#the-categories) instead.

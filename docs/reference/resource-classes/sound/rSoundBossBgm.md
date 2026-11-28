@@ -34,6 +34,18 @@ Which battle music plays against which enemy: per entry an enemy id, a music num
 
 `rSoundBossBgm::save` (0x6eccd0, an approximate body) writes the magic 0x424253 (`SBB\0`), version 1 and the count, then per record `mEnemyId` and `mBgmNo` (`u32`) and `mSrqrId` (`u64`).
 
+## Sample values
+
+`nativePC/rom/sound/sound_game_common/sound/stream/bgm/bgm_battle/sound_boss_bgm.sbb` (2,764 bytes): 172 records in the extractor's `SoundBossBgmList` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+
+| `BgmNo` | `EnemyId` | `EnemyName` | `SrqrId` |
+| --- | --- | --- | --- |
+| 60 | 86016 | {En: "Cyclops", Jp: "Cyclops"} | {PathCRC: 1815401762, ResourceID: 1620658146629702946, Type: 377338879, TypeName: "rSoundStreamRequest", …} |
+| 60 | 86017 | {En: "Cyclops", Jp: "Cyclops"} | {PathCRC: 1815401762, ResourceID: 1620658146629702946, Type: 377338879, TypeName: "rSoundStreamRequest", …} |
+| 60 | 86018 | {En: "Armored Cyclops", Jp: "Armored Cyclops"} | {PathCRC: 1815401762, ResourceID: 1620658146629702946, Type: 377338879, TypeName: "rSoundStreamRequest", …} |
+| 60 | 86019 | {En: "Armored Cyclops", Jp: "Armored Cyclops"} | {PathCRC: 1815401762, ResourceID: 1620658146629702946, Type: 377338879, TypeName: "rSoundStreamRequest", …} |
+| 60 | 86048 | {En: "Colossus", Jp: "Colossus"} | {PathCRC: 1815401762, ResourceID: 1620658146629702946, Type: 377338879, TypeName: "rSoundStreamRequest", …} |
+
 ## References
 
 | Direction | Class | Kind |

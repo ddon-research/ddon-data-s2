@@ -37,6 +37,18 @@ An [rTbl2](../../formats/rtbl2.md) table of `cWeatherParamEfcInfo` records, read
 
 Every sampled file holds 3 records (`u32` at 0x4 in 64 of 64).
 
+## Sample values
+
+`nativePC/rom/stage/edit/character_edit_000/effect/wep/w_st0201.wte` (146 bytes): 3 records of `cWeatherParamEfcInfo` (24 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mWeatherID` |
+| --- |
+| 1 |
+| 2 |
+| 3 |
+
+1 member the dump does not print and the extractor does not name is left out.
+
 ## References
 
 | Direction | Class | Kind |

@@ -32,6 +32,17 @@ A stage's scripted scenario objects, such as its doors and its state machines, s
 
 `rScenario::load` (0x6f7f40) deserializes the [XFS](../../formats/xfs.md) database into `this` with an `MtSerializer` (64 KiB), version 6, `MODE_STATE`. `rScenario::save` (0x6f7fd0) serializes `this` as version 6 with no DTI and returns true whatever the serializer returns. Both bodies are proven.
 
+## Sample values
+
+`nativePC/rom/stage/st0100/st0100_00/scr/st0100/etc/st0100_door_00.sce` (1,560 bytes): 1 record in the extractor's `Array` list. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+
+| Field | Record 0 |
+| --- | --- |
+| `Arg` | {PosNo: 1, StageName: {…}, StageNo: 200} |
+| `Index` | 0 |
+| `Param` | {BootType: 4, BootTypeName: "SCENARIO_BOOT_TRIGGER", CheckType: 0, CheckTypeName: "SCENARIO_CHECK_OR", …} |
+| `Shape` | {AngleFlag: false, CheckAngle: 0, CheckRange: 0, CheckToward: 0, …} |
+
 ## References
 
 | Direction | Class | Kind |

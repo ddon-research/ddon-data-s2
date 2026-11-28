@@ -32,6 +32,15 @@ A list of the player model's part numbers, kept as one block; the same 242-byte 
 
 `rPlPartsInfo::load` (0x6cc280) allocates one block of the stream's length (16-byte aligned) as `mpHeader` (0x70) and reads the whole file into it. The block starts with a `HEADER`: `magic` (0x0), `version` (0x4), `parts_num` (0x8) and `parts` (0x10), an offset in the file that the load turns into an `s16*` by adding the block's address. Anything but the right magic and version 1 returns false. The class has no `save`; the round trip uses the reconstruction's derived save.
 
+## Sample values
+
+`nativePC/rom/character_edit_common/obj/pl/pl000000/param/etc/pl_parts.psi` (242 bytes): one record. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+
+| Field | Record 0 |
+| --- | --- |
+| `Header` | {PartsNum: 21, PartsOffset: 16} |
+| `Parts` | [21 entries] |
+
 ## References
 
 | Direction | Class | Kind |

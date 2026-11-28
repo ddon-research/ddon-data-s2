@@ -38,6 +38,23 @@ A character's senses: a list of sensor volumes, each a sphere with a direction a
 
 A wrong magic or version returns false. The class has no `save`; the round trip uses the reconstruction's derived save.
 
+## Sample values
+
+`nativePC/rom/EM/EM010100/obj/em/em010100/params/em0101.sn2` (236 bytes): 4 records in the extractor's `AisensorNodeResList` list. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+
+| Field | Record 0 | Record 1 | Record 2 | Record 3 |
+| --- | --- | --- | --- | --- |
+| `CategoryFlag` | [2] | [2] | [2] | [2] |
+| `Dir` | {X: 0, Y: 0, Z: 1} | {X: 0, Y: 0, Z: 1} | {X: -0, Y: 0, Z: -1} | {X: 0, Y: 0, Z: 1} |
+| `EffectiveAngle` | 2.79253 | 4.39823 | 1.88495 | 6.28319 |
+| `GroupFlag` | 5 | 1 | 1 | 2 |
+| `JntNo` | -1 | -1 | -1 | -1 |
+| `Sphere` | {Pos: {…}, R: 1600} | {Pos: {…}, R: 1300} | {Pos: {…}, R: 200} | {Pos: {…}, R: 3000} |
+| `StatusFlag` | 1 | 1 | 1 | 0 |
+| `StatusFlagType` | ["SENSOR_STATUSFLAG_CHECK_SBC_RAY"] | ["SENSOR_STATUSFLAG_CHECK_SBC_RAY"] | ["SENSOR_STATUSFLAG_CHECK_SBC_RAY"] | ["SENSOR_STATUSFLAG_NONE"] |
+
+The first 8 of 9 members.
+
 ## References
 
 | Direction | Class | Kind |

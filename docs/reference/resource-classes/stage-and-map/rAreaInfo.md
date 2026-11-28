@@ -38,6 +38,18 @@ The list of the world's areas, each with an id and a position on the world map *
 
 `rAreaInfo::save` (0x643cf0, an approximate body) writes the same fields in the same order.
 
+## Sample values
+
+`nativePC/rom/game_common/scr/area_list.ari` (216 bytes): 17 records in the extractor's `AreaInfoList` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+
+| `AreaId` | `AreaName` | `PosX` | `PosY` |
+| --- | --- | --- | --- |
+| 1 | {En: "Hidell Plains", Jp: "Hidell Plains"} | -55 | -15 |
+| 2 | {En: "Breya Coast", Jp: "Breya Coast"} | -85 | 10 |
+| 3 | {En: "Mysree Forest", Jp: "Mysree Forest"} | -30 | 72 |
+| 4 | {En: "Volden Mines", Jp: "Volden Mines"} | 80 | 80 |
+| 5 | {En: "Dowe Valley", Jp: "Dowe Valley"} | 51 | 25 |
+
 ## References
 
 | Direction | Class | Kind |

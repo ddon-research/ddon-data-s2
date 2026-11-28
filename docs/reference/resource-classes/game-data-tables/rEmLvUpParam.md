@@ -1,0 +1,59 @@
+---
+status: reconstructed
+---
+
+# rEmLvUpParam
+
+How an enemy's stats grow with its level: per level, corrections to HP, shrink and blow points (ten each), ailment, attack, defence, power, guard, down and shake values. Files are named for a growth profile (`s_phy_b_ma_c`: small, physical rank b, magic rank c) under `obj/em/EmLvUp` *(inferred from the member and file names)*.
+
+## At a glance
+
+| | |
+| --- | --- |
+| Extension | `.lup` |
+| Version | `u32` at 0x0 = 7 (`getDataVersion()`, `cEmLvUpParam::DATA_VERSION`) |
+| DTI id | `0x44121bd3` |
+| Base chain | `rEmLvUpParam : rTbl2<cEmLvUpParam> : rTbl2Base : cResource : MtObject` |
+| Category | [Game data tables](index.md) |
+| Header | `recompilation/src/DD_ONLINE/prog/rEmLvUpParam.h` |
+
+## Status
+
+| | |
+| --- | --- |
+| In scope | yes: no whole-root line in the format census |
+| Files | 316 loose files; 316 archive entries, each with a loose twin |
+| Load and save code | load: out-of-line; save: absent |
+| Load | 316 of 316 files (all-roots run t649) |
+| Save | own 0; derived 316 of 316 round trips |
+| Status | whole |
+
+## Inner workings
+
+The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cEmLvUpParam>::load` (0x1a86fc0), the default `loadCore` (0x1a870d0), then `rEmLvUpParam::loadData` (0x667660, recorded) per record, 180 bytes on disk (`s_phy_b_ma_c`: 21 records, 3,788 bytes):
+
+1. `mLv` (`u32`, 0x8);
+2. ten times, for i = 0 to 9: `mHp_Cor[i]`, `mShP_Cor[i]`, `mBlP_Cor[i]` (`f32`; the arrays sit at 0xc, 0x34 and 0x5c), so the three arrays are interleaved on disk;
+3. fourteen `f32`, in member order from 0x84 to 0xb8: `mOcd_Cor`, `mAttackWepPhys_Cor`, `mAttackWepMagic_Cor`, `mDefenceWepPhys_Cor`, `mDefenceWepMagic_Cor`, `mAttackBasePhys_Cor`, `mAttackBaseMagic_Cor`, `mDefenceBasePhys_Cor`, `mDefenceBaseMagic_Cor`, `mPower_Cor`, `mGuardDefBase_Cor`, `mGuardDefWep_Cor`, `mDownP_Cor`, `mShakeP_Cor`.
+
+No `save` of its own; the reconstruction's derived save inverts `loadData`.
+
+## References
+
+| Direction | Class | Kind |
+| --- | --- | --- |
+| loaded or held by | [rArchive](../archive-and-container/index.md) | contains: 316 entries in ARCC tables |
+| loaded or held by | [rArchiveListArray](../archive-and-container/index.md) | DTI in files: 33 hits in 12 of 24 sampled `.ala` |
+| loaded or held by | [rLanguageResIDConverter](../archive-and-container/index.md) | DTI in files: 15 hits in `lng_jpn.lrc` |
+
+## Algorithms
+
+The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+
+## Sample files
+
+| File | Bytes | Folder |
+| --- | --- | --- |
+| `nativePC/rom/EM/EM010100/obj/em/EmLvUp/s_phy_b_ma_c.lup` | 3,788 | `EM/EM010100/obj/em/EmLvUp` |
+| `nativePC/rom/EM/EM010904/obj/em/EmLvUp/s_phy_c_ma_c_ver2.lup` | 3,608 | `EM/EM010904/obj/em/EmLvUp` |
+| `EM/EM010100.arc:obj\em\EmLvUp\s_phy_b_ma_c` | 632 packed, 3,788 unpacked | `EM` |

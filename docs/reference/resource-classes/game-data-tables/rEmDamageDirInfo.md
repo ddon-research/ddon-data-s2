@@ -1,0 +1,60 @@
+---
+status: reconstructed
+---
+
+# rEmDamageDirInfo
+
+How an enemy category turns when it takes a damage reaction: per category and reaction type, how the direction is judged, whether it is adjusted, and which of the [rDmVecWeightParam](rDmVecWeightParam.md) weight terms apply *(inferred from the member names)*.
+
+## At a glance
+
+| | |
+| --- | --- |
+| Extension | `.edv` |
+| Version | `u32` at 0x0 = 2 (`getDataVersion()`, `cEmDamageDirInfo::DATA_VERSION`) |
+| DTI id | `0x1424c8ef` |
+| Base chain | `rEmDamageDirInfo : rTbl2<cEmDamageDirInfo> : rTbl2Base : cResource : MtObject` |
+| Category | [Game data tables](index.md) |
+| Header | `recompilation/src/DD_ONLINE/prog/rEmDamageDirInfo.h` |
+
+## Status
+
+| | |
+| --- | --- |
+| In scope | yes: no whole-root line in the format census |
+| Files | 2 loose files; 2 archive entries, each with a loose twin |
+| Load and save code | load: out-of-line; save: absent |
+| Load | 2 of 2 files (all-roots run t649) |
+| Save | own 0; derived 2 of 2 round trips |
+| Status | whole |
+
+## Inner workings
+
+The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cEmDamageDirInfo>::load` (0x1a86160), the default `loadCore` (0x1a86270), then `rEmDamageDirInfo::loadData` (0x665fa0, recorded) per record, 17 bytes on disk (both samples: 153 records, 2,609 bytes), in member order:
+
+| Field | Type | Offset in `cEmDamageDirInfo` |
+| --- | --- | --- |
+| `mEmCategory` | `u32` | 0x8 |
+| `mDmReactionType` | `u32` | 0xc |
+| `mDirJudgeType` | `u32` | 0x10 |
+| `mIsAdjustDir` | `bool` | 0x14 |
+| `mIsWeightSpeedXZ`, `mIsWeightSpeedY`, `mIsWeightAccXZ`, `mIsWeightAccY` | `bool` | 0x15 to 0x18 |
+
+No `save` of its own; the reconstruction's derived save inverts `loadData`.
+
+## References
+
+| Direction | Class | Kind |
+| --- | --- | --- |
+| loaded or held by | [rArchive](../archive-and-container/index.md) | contains: 2 entries in ARCC tables |
+
+## Algorithms
+
+The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+
+## Sample files
+
+| File | Bytes | Folder |
+| --- | --- | --- |
+| `nativePC/rom/em_common/obj/em/emParams/emDamageDirInfo.edv` | 2,609 | `em_common/obj/em/emParams` |
+| `nativePC/rom/game_common/obj/em/emParams/emDamageDirInfo.edv` | 2,609 | `game_common/obj/em/emParams` |

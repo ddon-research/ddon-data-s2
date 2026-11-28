@@ -27,3 +27,25 @@ The game's parameter tables, most of them `rTbl2` tables of one record type ([rT
 | [rCharacterEditPresetPalette](rCharacterEditPresetPalette.md) | `.edt_pset_pal` | reconstructed | Editor face-part presets |
 | [rCharacterEditTexturePalette](rCharacterEditTexturePalette.md) | `.edt_tex_pal` | reconstructed | Editor texture choices, each naming an `rTexture` |
 | [rCharacterEditVoicePalette](rCharacterEditVoicePalette.md) | `.edt_voice_pal` | reconstructed | Editor voice choices |
+| [rChildRegionStatusParam](rChildRegionStatusParam.md) | `.crs` | reconstructed | Enemy hit regions: tolerances, reactions, core point |
+| [rChildRegionStatusParamList](rChildRegionStatusParamList.md) | `.rsl` | reconstructed | Enemy region states, each with a nested region table |
+| [rCraftCapPass](rCraftCapPass.md) | `.ccp` | reconstructed | Crafting level caps per recipe |
+| [rCraftElementExp](rCraftElementExp.md) | `.cee` | reconstructed | Crafting experience and price per level |
+| [rCraftQuality](rCraftQuality.md) | `.cqr` | reconstructed | Crafting quality bonuses per item |
+| [rCraftSkillCost](rCraftSkillCost.md) | `.ckc` | reconstructed | Crafting skill cost rates |
+| [rCraftSkillSpd](rCraftSkillSpd.md) | `.cks` | reconstructed | Crafting skill speed rates |
+| [rCraftUpGradeExp](rCraftUpGradeExp.md) | `.cuex` | reconstructed | Experience per upgrade level |
+| [rCustimShlLimit](rCustimShlLimit.md) | `.csl` | reconstructed | Custom limits on live shells |
+| [rDamageSaveEmLvParam](rDamageSaveEmLvParam.md) | `.damage_save` | reconstructed | Damage-save parameters per enemy level |
+| [rDamageSpecialAdj](rDamageSpecialAdj.md) | `.damage_spAdj` | reconstructed | Special damage rates for enemies |
+| [rDmJobAdjParam](rDmJobAdjParam.md) | `.dja` | reconstructed | Damage adjustments per player job |
+| [rDmJobPawnAdjParam](rDmJobPawnAdjParam.md) | `.dja_pawn` | reconstructed | Damage adjustments per pawn job |
+| [rDmLvPawnAdjParam](rDmLvPawnAdjParam.md) | `.cdl_pawn` | reconstructed | Pawn damage adjustment per level |
+| [rDmVecWeightParam](rDmVecWeightParam.md) | `.dvw` | reconstructed | Knock-back weight classes |
+| [rEmBaseInfoSv](rEmBaseInfoSv.md) | `.ebi_sv` | reconstructed | Enemy id to enemy category |
+| [rEmDamageDirInfo](rEmDamageDirInfo.md) | `.edv` | reconstructed | Damage-reaction direction rules per enemy category |
+| [rEmDmgTimerTbl](rEmDmgTimerTbl.md) | `.dtt` | reconstructed | Per-enemy damage timers |
+| [rEmLvUpParam](rEmLvUpParam.md) | `.lup` | reconstructed | Enemy stat growth per level |
+| [rEmScaleTable](rEmScaleTable.md) | `.esl` | reconstructed | Per-enemy bone scales over time |
+| [rEmScrAdjust](rEmScrAdjust.md) | `.em_scr_adj` | reconstructed | Enemy terrain-collision sizes |
+| [rEmStatusAdj](rEmStatusAdj.md) | `.esa` | reconstructed | Enemy attack multipliers in a raised state |

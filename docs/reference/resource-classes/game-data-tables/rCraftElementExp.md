@@ -1,0 +1,59 @@
+---
+status: reconstructed
+---
+
+# rCraftElementExp
+
+Crafting experience curves: per level, the experience total and the price, in several files (`craft_exp`, `craft_color_exp`) *(inferred from the member and file names)*.
+
+## At a glance
+
+| | |
+| --- | --- |
+| Extension | `.cee` |
+| Version | `u32` at 0x0 = 1 (`getDataVersion()`, `cCraftElementExpData::DATA_VERSION`) |
+| DTI id | `0x2a8e3f37` |
+| Base chain | `rCraftElementExp : rTbl2<cCraftElementExpData> : rTbl2Base : cResource : MtObject` |
+| Category | [Game data tables](index.md) |
+| Header | `recompilation/src/DD_ONLINE/prog/rCraftElementExp.h` |
+
+## Status
+
+| | |
+| --- | --- |
+| In scope | yes: no whole-root line in the format census |
+| Files | 9 loose files; 9 archive entries, each with a loose twin |
+| Load and save code | load: out-of-line; save: absent |
+| Load | 9 of 9 files (all-roots run t649; golden t661 the same) |
+| Save | own 0; derived 9 of 9 round trips |
+| Status | whole |
+
+## Inner workings
+
+The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cCraftElementExpData>::load` (0x1a816a0), the default `loadCore` (0x1a817b0), then `rCraftElementExp::loadData` (0x6594d0) per record, 12 bytes on disk (`craft_color_exp`: 75 records, 908 bytes):
+
+| Field | Type | Offset in `cCraftElementExpData` |
+| --- | --- | --- |
+| `mExp` | `u64` | 0x8 |
+| `mPrice` | `u32` | 0x10 |
+
+No `save` of its own; the reconstruction's derived save inverts `loadData`.
+
+## References
+
+| Direction | Class | Kind |
+| --- | --- | --- |
+| loaded or held by | [rArchive](../archive-and-container/index.md) | contains: 9 entries in ARCC tables |
+| loaded or held by | [rLanguageResIDConverter](../archive-and-container/index.md) | DTI in files: 3 hits in `lng_jpn.lrc` |
+
+## Algorithms
+
+The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
+
+## Sample files
+
+| File | Bytes | Folder |
+| --- | --- | --- |
+| `nativePC/rom/craft_common/craft/craft_color_exp.cee` | 908 | `craft_common/craft` |
+| `nativePC/rom/ui/uGUICharacter/craft/craft_color_exp.cee` | 908 | `ui/uGUICharacter/craft` |
+| `craft_common.arc:craft\craft_exp` | 208 packed, 608 unpacked | rom root |

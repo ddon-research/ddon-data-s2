@@ -40,6 +40,8 @@ nav = [
     { "Features" = [
       { "Features" = "explanation/features/index.md" },
       { "Quests" = "explanation/features/quests.md" },
+      { "Jobs, skills and abilities" = "explanation/features/jobs.md" },
+      { "Items, equipment and crafting" = "explanation/features/items.md" },
     ] },
   ] },
   { "Reference" = [
@@ -47,6 +49,14 @@ nav = [
     { "Quests" = [
       { "Quest numbers and their files" = "reference/quests/numbers.md" },
       { "Quest enums" = "reference/quests/enums.md" },
+    ] },
+    { "Jobs" = [
+      { "Job files" = "reference/jobs/files.md" },
+      { "Job enums" = "reference/jobs/enums.md" },
+    ] },
+    { "Items" = [
+      { "Item ids and the catalogue" = "reference/items/ids.md" },
+      { "Item enums" = "reference/items/enums.md" },
     ] },
     { "Archive (ARC, ARCC, ARCS)" = "reference/formats/archive.md" },
     { "XFS" = "reference/formats/xfs.md" },

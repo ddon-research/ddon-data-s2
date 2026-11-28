@@ -1,0 +1,58 @@
+classDiagram
+    direction LR
+    class sItemManager:::application {
+        mpItemParamList : rItemList*
+        mBag : cItemBag[]
+        mEquipList : cEquipList[]
+        mRequest : stRequest[]
+        mPoint : u64[9]
+        mprItemNameGmd, mprItemInfoGmd
+    }
+    class cItemBag:::application {
+        mItem : cItemParam[7]
+        mSortParam : cSortParam[7]
+        mGetItemList
+    }
+    class cItemParam:::application {
+        mItemParam : stItemParam
+        mWstrUID
+        mCraftParam : cCraftParam
+        mEquipCharID, mEquipPoint, mColorNo
+        mpItemResParam : rItemParam*
+    }
+    class rItemList:::data {
+        mpItemList : rItemParam[]
+        mpIndexTbl : u16[], mMaxId
+        weapon, protector, rParam pools
+    }
+    class rItemParam:::data {
+        mItemId, mNameId, mCategory
+        mCategory2 : sub-category
+        mIsUseJob, mIsUseLv, mRank
+        mpWeaponParam, mpProtectorParam
+        mpItemParamList : rParam[]
+    }
+    class sCraftManager:::application {
+        mCraftCtrl : cCraftPawnCtrl
+        mCraftRecipe : cCraftRecipe
+        mRecipeControl : cCraftRecipeControl[27]
+        mpCraftCap, mpCraftupGradeExp
+        mpCraftElementExp, mpCraftColorExp, mpCraftExp
+    }
+    class cCraftPawnCtrl:::application {
+        mMainPawnId, mSupportPawnId1..3
+        mRecipeId, mCreateCount
+        mMaterialList, mElementList, mColorList
+    }
+    class cEquipList:::application {
+        mPawnId, mStorageType
+        mEquipList : cEquipData[]
+    }
+    sItemManager "1" *-- "*" cItemBag : one per bag group
+    cItemBag "1" *-- "*" cItemParam : per category
+    sItemManager --> rItemList : base, RES_ID_ITEM_PARAM
+    rItemList "1" *-- "*" rItemParam
+    cItemParam --> rItemParam : the item's record
+    sItemManager "1" *-- "*" cEquipList
+    sCraftManager *-- cCraftPawnCtrl
+    sCraftManager ..> sItemManager : friend, startCraftReq

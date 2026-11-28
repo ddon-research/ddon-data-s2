@@ -51,6 +51,8 @@ The first 8 of 16 members.
 
 ## Data model
 
+The NPC ledger: who each of the 704 NPCs is. An entry, `cItem`, gives the NPC id that stage layouts and quests place, the name and title through their message numbers, sex, job, voice and the kind of unit; and the services it offers (`cInstitution`), each with the flags that open it. NPC 1 is the White Dragon, whose services include "Dragon Force Augmentation"; NPC 2 is Mysial, a Priest. Treating weakness, arts support, party organisation and the inn are the most common services. [NPCs and dialogue](../../../explanation/features/npcs.md) explains the ledger's use.
+
 <!-- data-model:generated begin -->
 The classes `rNpcLedgerList` holds its data in, from the DWARF layout records: 7 types with 15 fields, 7 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -64,19 +66,19 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rNpcLedgerList::MyDTI` |  | `MtDTI` | 0 |
-| `rNpcLedgerList::cItem` |  | `MtObject` | 10 |
-| `rNpcLedgerList::cItem::MyDTI` |  | `MtDTI` | 0 |
-| `rNpcLedgerList::cItem::cInstitution` |  | `MtObject` | 3 |
-| `rNpcLedgerList::cItem::cInstitution::MyDTI` |  | `MtDTI` | 0 |
-| `rNpcLedgerList::cItem::cInstitutionOpenData` |  | `MtObject` | 2 |
-| `rNpcLedgerList::cItem::cInstitutionOpenData::MyDTI` |  | `MtDTI` | 0 |
+| `rNpcLedgerList::MyDTI` | The run-time type record of the class; no data. | `MtDTI` | 0 |
+| `rNpcLedgerList::cItem` | One NPC of the ledger: 704 in `npc.nll`, ids from 1 (1 The White Dragon, 2 Mysial, 3 Klaus) *(names: ddon-extractor's NPC-name GMD lookup)*. | `MtObject` | 10 |
+| `rNpcLedgerList::cItem::MyDTI` | The run-time type record of the class; no data. | `MtDTI` | 0 |
+| `rNpcLedgerList::cItem::cInstitution` | A service the NPC offers (inn, shop, party organisation, …). | `MtObject` | 3 |
+| `rNpcLedgerList::cItem::cInstitution::MyDTI` | The run-time type record of the class; no data. | `MtDTI` | 0 |
+| `rNpcLedgerList::cItem::cInstitutionOpenData` | A condition that opens the service: a flag. | `MtObject` | 2 |
+| `rNpcLedgerList::cItem::cInstitutionOpenData::MyDTI` | The run-time type record of the class; no data. | `MtDTI` | 0 |
 
 ### Fields of `rNpcLedgerList`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mArray` | `MtTypedArray<rNpcLedgerList::cItem>` | 32 |  |
+| 0x70 | `mArray` | `MtTypedArray<rNpcLedgerList::cItem>` | 32 | The 704 NPCs. |
 
 ### Nested types
 
@@ -92,16 +94,16 @@ A class of 64 bytes (0x40); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mInstitutionList` | `MtTypedArray<rNpcLedgerList::cItem::cInstitution>` | 32 |  |
-| 0x28 | `mNpcId` | `u32` |  |  |
-| 0x2c | `mClassNameId` | `u32` |  |  |
-| 0x30 | `mNameId` | `u32` |  |  |
-| 0x34 | `mUnitTypeParam` | `u32` |  |  |
-| 0x38 | `mSex` | `u8` |  |  |
-| 0x39 | `mJobId` | `u8` |  |  |
-| 0x3a | `mFinger` | `u8` |  |  |
-| 0x3b | `mVoiceType` | `u8` |  |  |
-| 0x3c | `mUnitType` | `u8` |  |  |
+| 0x8 | `mInstitutionList` | `MtTypedArray<rNpcLedgerList::cItem::cInstitution>` | 32 | The NPC's services (3 for the White Dragon). *(values)* |
+| 0x28 | `mNpcId` | `u32` |  | The NPC id that layouts and quests name (`cSetInfoNpc`'s NPC id). *(inferred: the name)* |
+| 0x2c | `mClassNameId` | `u32` |  | The message number of the NPC's title (1: "Dragon Force Augmentation"; 0: no title). *(names: ddon-extractor)* |
+| 0x30 | `mNameId` | `u32` |  | The message number of the NPC's name. *(names: ddon-extractor)* |
+| 0x34 | `mUnitTypeParam` | `u32` |  | A parameter of the unit type. *(inferred: the name)* |
+| 0x38 | `mSex` | `u8` |  | The sex: ddon-extractor names 1 male (273 NPCs), 2 female (144), 3 not applicable (139) and 0 none (148). |
+| 0x39 | `mJobId` | `u8` |  | The NPC's job (4 Priest for Mysial, 6 Sorcerer for Klaus). *(names: ddon-extractor)* |
+| 0x3a | `mFinger` | `u8` |  | The finger pose of the hands. *(inferred: the name)* |
+| 0x3b | `mVoiceType` | `u8` |  | The voice set (ddon-extractor: `VOICE_TYPE_N0001` …). |
+| 0x3c | `mUnitType` | `u8` |  | The kind of unit the NPC is: ddon-extractor names none (453), pawn (100), human SP (30), enemy (22), the craft stations and more. |
 
 #### `rNpcLedgerList::cItem::MyDTI`
 
@@ -115,9 +117,9 @@ A class of 48 bytes (0x30); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mInstitutionOpenList` | `MtTypedArray<rNpcLedgerList::cItem::cInstitutionOpenData>` | 32 |  |
-| 0x28 | `mInstitutionId` | `u32` |  |  |
-| 0x2c | `mInstitutionParam` | `u32` |  |  |
+| 0x8 | `mInstitutionOpenList` | `MtTypedArray<rNpcLedgerList::cItem::cInstitutionOpenData>` | 32 | The conditions that open it. |
+| 0x28 | `mInstitutionId` | `u32` |  | The service, a function id: ddon-extractor names 46 treat weakness, 10 arts support, 13 party organisation, 7 inn, 12 grand mission, 4 shop. |
+| 0x2c | `mInstitutionParam` | `u32` |  | The service's parameter (a shop or menu number). *(inferred: the name)* |
 
 #### `rNpcLedgerList::cItem::cInstitution::MyDTI`
 
@@ -131,8 +133,8 @@ A class of 16 bytes (0x10); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mType` | `u32` |  |  |
-| 0xc | `mFlagNo` | `u32` |  |  |
+| 0x8 | `mType` | `u32` |  | The condition kind (ddon-extractor: 1 `INST_TYPE_OPEN`). |
+| 0xc | `mFlagNo` | `u32` |  | The flag that opens the service (659, 657). *(inferred: the name)* |
 
 #### `rNpcLedgerList::cItem::cInstitutionOpenData::MyDTI`
 

@@ -15,18 +15,18 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x30 | `mAlbedoColor` | `MtVector3` | 16 |  |
-| 0x40 | `mAlbedoBlendColor` | `MtVector4` | 16 |  |
-| 0x50 | `mSpecularColor` | `MtVector3` | 16 |  |
-| 0x60 | `mReflectiveColor` | `MtVector3` | 16 |  |
-| 0x70 | `mEmissionColor` | `MtVector3` | 16 |  |
-| 0x80 | `mAlbedoBlendIntensity` | `f32` |  |  |
-| 0x84 | `mAlbedoIntensity` | `f32` |  |  |
-| 0x88 | `mSpecularIntensity` | `f32` |  |  |
-| 0x8c | `mReflectiveIntensity` | `f32` |  |  |
-| 0x90 | `mEmissionIntensity` | `f32` |  |  |
-| 0x94 | `mPastFrame` | `f32` |  |  |
-| 0x98 | `mLevel` | `u32` |  |  |
+| 0x30 | `mAlbedoColor` | `MtVector3` | 16 | The albedo colour. *(inferred: the name)* |
+| 0x40 | `mAlbedoBlendColor` | `MtVector4` | 16 | The albedo blend colour. *(inferred: the name)* |
+| 0x50 | `mSpecularColor` | `MtVector3` | 16 | The specular colour. *(inferred: the name)* |
+| 0x60 | `mReflectiveColor` | `MtVector3` | 16 | The reflection colour. *(inferred: the name)* |
+| 0x70 | `mEmissionColor` | `MtVector3` | 16 | The glow colour. *(inferred: the name)* |
+| 0x80 | `mAlbedoBlendIntensity` | `f32` |  | The albedo blend strength. *(inferred: the name)* |
+| 0x84 | `mAlbedoIntensity` | `f32` |  | The albedo strength. *(inferred: the name)* |
+| 0x88 | `mSpecularIntensity` | `f32` |  | The specular strength. *(inferred: the name)* |
+| 0x8c | `mReflectiveIntensity` | `f32` |  | The reflection strength. *(inferred: the name)* |
+| 0x90 | `mEmissionIntensity` | `f32` |  | The glow strength. *(inferred: the name)* |
+| 0x94 | `mPastFrame` | `f32` |  | The frames since the mode began. *(inferred: the name)* |
+| 0x98 | `mLevel` | `u32` |  | The shell's level. *(inferred: the name)* |
 
 ## Where the code reads it
 

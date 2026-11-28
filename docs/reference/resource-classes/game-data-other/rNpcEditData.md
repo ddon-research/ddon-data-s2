@@ -34,6 +34,8 @@ What an NPC wears and holds: sixteen equipment ids and one item id, one file per
 
 ## Data model
 
+An NPC's equipment: one item id per slot (main and sub weapon, helm, body armour and clothing, arms, legs, accessory, five jewellery, lantern) and an item it holds; 585 files. The slot names are the evidence; no reader is examined.
+
 <!-- data-model:generated begin -->
 The classes `rNpcEditData` holds its data in, from the DWARF layout records: 1 type with 0 fields, 1 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -47,32 +49,32 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rNpcEditData::MyDTI` |  | `MtDTI` | 0 |
+| `rNpcEditData::MyDTI` | The run-time type record of the class; no data. | `MtDTI` | 0 |
 
 ### Fields of `rNpcEditData`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `(anonymous)` | `rNpcEditData::anonymous_type` |  |  |
-| 0x70 | `(anonymous)` | `anonymous_type` |  |  |
-| 0x70 | `mEquipDummy` | `u32` |  |  |
-| 0x74 | `mWepMain` | `u32` |  |  |
-| 0x78 | `mWepSub` | `u32` |  |  |
-| 0x7c | `mArmorHelm` | `u32` |  |  |
-| 0x80 | `mArmorBody` | `u32` |  |  |
-| 0x84 | `mWearBody` | `u32` |  |  |
-| 0x88 | `mArmorArm` | `u32` |  |  |
-| 0x8c | `mArmorLeg` | `u32` |  |  |
-| 0x90 | `mWearLeg` | `u32` |  |  |
-| 0x94 | `mAccessory` | `u32` |  |  |
-| 0x98 | `mJewelry1` | `u32` |  |  |
-| 0x9c | `mJewelry2` | `u32` |  |  |
-| 0xa0 | `mJewelry3` | `u32` |  |  |
-| 0xa4 | `mJewelry4` | `u32` |  |  |
-| 0xa8 | `mJewelry5` | `u32` |  |  |
-| 0xac | `mLantern` | `u32` |  |  |
-| 0x70 | `mEquip` | `u32[16]` |  |  |
-| 0xb0 | `mItem` | `u32` |  |  |
+| 0x70 | `(anonymous)` | `rNpcEditData::anonymous_type` |  | The unnamed union of the NPC's equipment: the named slots or the `mEquip` array. |
+| 0x70 | `(anonymous)` | `anonymous_type` |  | The unnamed union of the NPC's equipment: the named slots or the `mEquip` array. |
+| 0x70 | `mEquipDummy` | `u32` |  | Slot 0, unused. *(inferred: the name)* |
+| 0x74 | `mWepMain` | `u32` |  | The main weapon's item id. *(inferred: the name)* |
+| 0x78 | `mWepSub` | `u32` |  | The sub weapon's item id. *(inferred: the name)* |
+| 0x7c | `mArmorHelm` | `u32` |  | The helm's item id. *(inferred: the name)* |
+| 0x80 | `mArmorBody` | `u32` |  | The body armour's item id. *(inferred: the name)* |
+| 0x84 | `mWearBody` | `u32` |  | The body clothing's item id. *(inferred: the name)* |
+| 0x88 | `mArmorArm` | `u32` |  | The arm armour's item id. *(inferred: the name)* |
+| 0x8c | `mArmorLeg` | `u32` |  | The leg armour's item id. *(inferred: the name)* |
+| 0x90 | `mWearLeg` | `u32` |  | The leg clothing's item id. *(inferred: the name)* |
+| 0x94 | `mAccessory` | `u32` |  | The accessory's item id. *(inferred: the name)* |
+| 0x98 | `mJewelry1` | `u32` |  | The first jewellery's item id. *(inferred: the name)* |
+| 0x9c | `mJewelry2` | `u32` |  | The second jewellery's item id. *(inferred: the name)* |
+| 0xa0 | `mJewelry3` | `u32` |  | The third jewellery's item id. *(inferred: the name)* |
+| 0xa4 | `mJewelry4` | `u32` |  | The fourth jewellery's item id. *(inferred: the name)* |
+| 0xa8 | `mJewelry5` | `u32` |  | The fifth jewellery's item id. *(inferred: the name)* |
+| 0xac | `mLantern` | `u32` |  | The lantern's item id. *(inferred: the name)* |
+| 0x70 | `mEquip` | `u32[16]` |  | The 16 slots as an array, in the order of the named members. *(inferred: the name)* |
+| 0xb0 | `mItem` | `u32` |  | An item the NPC holds. *(inferred: the name)* |
 
 ### Nested types
 

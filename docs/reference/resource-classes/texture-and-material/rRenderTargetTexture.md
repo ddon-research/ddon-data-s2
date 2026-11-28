@@ -56,6 +56,8 @@ The first 8 of 17 members.
 
 ## Data model
 
+A render target described by a texture header alone: its size, absolute or a fraction of the screen, and its format. It holds no data of its own beyond the header.
+
 <!-- data-model:generated begin -->
 The classes `rRenderTargetTexture` holds its data in, from the DWARF layout records: 1 type with 0 fields, 1 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -69,7 +71,7 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rRenderTargetTexture::MyDTI` |  | `MtDTI` | 0 |
+| `rRenderTargetTexture::MyDTI` | The run-time type record of the class; no data. | `MtDTI` | 0 |
 
 ### Fields of `rRenderTargetTexture`
 

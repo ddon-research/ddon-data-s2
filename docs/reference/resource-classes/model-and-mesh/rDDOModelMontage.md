@@ -39,6 +39,8 @@ A `PARTS` record holds `no`, `type` (`u16`), `group` and `flg` (`u32`). The game
 
 ## Data model
 
+A montage puts a piece of equipment or a body together from parts: each montage, by id, lists eight part kinds and a colour set, and the file adds for each montage what it hides on the wearer (the hide bits: the hair under a helm, the hands under gloves), its sounds, the bust physics and the facial expressions. `getHideInfo` masks the hide bits by the file's `modelType`, so a leg piece can hide only the waist to the feet. `uArmor::createArmorModel` reads these when it builds an armour model ([Equipment parts](../../../explanation/resources/equipment-parts.md)).
+
 <!-- data-model:generated begin -->
 The classes `rDDOModelMontage` holds its data in, from the DWARF layout records: 13 types with 111 fields, 4 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -52,16 +54,16 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cBakeModel`](../../data-classes/shared/cBakeModel.md) |  | `MtObject` | 20 |
-| `rDDOModelMontage::COLOR_INFO` |  |  | 7 |
-| `rDDOModelMontage::MONTAGE` |  |  | 4 |
-| `rDDOModelMontage::MyDTI` |  | `MtDTI` | 0 |
+| [`cBakeModel`](../../data-classes/shared/cBakeModel.md) | A model baked together from the montage's parts (the shared class). | `MtObject` | 20 |
+| `rDDOModelMontage::COLOR_INFO` | One colour set of a part: specular, reflective and three colour masks. |  | 7 |
+| `rDDOModelMontage::MONTAGE` | One look: the eight part kinds that make a piece of equipment or a body, with an id and a colour. |  | 4 |
+| `rDDOModelMontage::MyDTI` | The run-time type record of the class; no data. | `MtDTI` | 0 |
 
 ### Fields of `rDDOModelMontage`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mpHeader` | `rDDOModelMontage::HEADER*` |  |  |
+| 0x70 | `mpHeader` | `rDDOModelMontage::HEADER*` |  | The whole file as one block: the header, then its tables. *(read: `load`)* |
 
 ### Nested types
 
@@ -71,8 +73,8 @@ A struct of 1 bytes (0x1); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `shakeBust` | `u8` |  |  |
-| 0x0 | `dummy` | `u8` |  |  |
+| 0x0 | `shakeBust` | `u8` |  | The bust physics is on. *(inferred: the name)* |
+| 0x0 | `dummy` | `u8` |  | Unused. |
 
 #### `rDDOModelMontage::COLOR_INFO`
 
@@ -80,13 +82,13 @@ A struct of 96 bytes (0x60); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `specular` | `MtVector3` | 16 |  |
-| 0x10 | `reflective` | `MtVector3` | 16 |  |
-| 0x20 | `colormask1` | `MtVector4` | 16 |  |
-| 0x30 | `colormask2` | `MtVector4` | 16 |  |
-| 0x40 | `colormask3` | `MtVector4` | 16 |  |
-| 0x50 | `index` | `u32` |  |  |
-| 0x54 | `padding` | `u32[3]` |  |  |
+| 0x0 | `specular` | `MtVector3` | 16 | The specular colour. *(inferred: the name)* |
+| 0x10 | `reflective` | `MtVector3` | 16 | The reflection colour. *(inferred: the name)* |
+| 0x20 | `colormask1` | `MtVector4` | 16 | The first colour mask. *(inferred: the name)* |
+| 0x30 | `colormask2` | `MtVector4` | 16 | The second colour mask. *(inferred: the name)* |
+| 0x40 | `colormask3` | `MtVector4` | 16 | The third colour mask. *(inferred: the name)* |
+| 0x50 | `index` | `u32` |  | The material the colour applies to. *(inferred: the name)* |
+| 0x54 | `padding` | `u32[3]` |  | Unused. |
 
 #### `rDDOModelMontage::EXPRESSION_INFO`
 
@@ -94,8 +96,8 @@ A struct of 1 bytes (0x1); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `playExpression` | `u8` |  |  |
-| 0x0 | `dummy` | `u8` |  |  |
+| 0x0 | `playExpression` | `u8` |  | The face plays expressions. *(inferred: the name)* |
+| 0x0 | `dummy` | `u8` |  | Unused. |
 
 #### `rDDOModelMontage::HEADER`
 
@@ -103,23 +105,23 @@ A struct of 104 bytes (0x68); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `magic` | `u32` |  |  |
-| 0x4 | `version` | `u32` |  |  |
-| 0x8 | `modelType` | `u32` |  |  |
-| 0xc | `parts_num` | `u32` |  |  |
-| 0x10 | `montage_num` | `u32` |  |  |
-| 0x14 | `montage_max` | `u32` |  |  |
-| 0x18 | `color_num` | `u32` |  |  |
-| 0x1c | `material_num` | `u32` |  |  |
-| 0x20 | `other` | `rDDOModelMontage::OTHER_INFO` | 4 |  |
-| 0x28 | `parts` | `rDDOModelMontage::PARTS*` |  |  |
-| 0x30 | `mindex` | `rDDOModelMontage::MONTAGE* *` |  |  |
-| 0x38 | `montage` | `rDDOModelMontage::MONTAGE*` |  |  |
-| 0x40 | `color` | `rDDOModelMontage::COLOR_INFO*` |  |  |
-| 0x48 | `hide` | `rDDOModelMontage::HIDE_INFO*` |  |  |
-| 0x50 | `se` | `rDDOModelMontage::SE_INFO*` |  |  |
-| 0x58 | `body` | `rDDOModelMontage::BODY_INFO*` |  |  |
-| 0x60 | `expression` | `rDDOModelMontage::EXPRESSION_INFO*` |  |  |
+| 0x0 | `magic` | `u32` |  | The magic the load checks. *(read: `load`)* |
+| 0x4 | `version` | `u32` |  | The version the load checks. *(read: `load`)* |
+| 0x8 | `modelType` | `u32` |  | The kind of piece the file dresses, which `getHideInfo` turns into the hide bits it may use: 0 all of them, 1 neck, body, arms, shoulder plates and the hands-unless-body-wear bit (0x3340), 2 the waist to the feet (0xf8000), 3 arms and hands (0x4600), 4 neck, body, arms and waist (0x8340), 5 waist, legs and feet (0x38000), 6 collar and shoulders (0x1880), 7 and 9 the head, body and legs (0x3877f). *(read: `getHideInfo`)* |
+| 0xc | `parts_num` | `u32` |  | The number of `PARTS`. *(read: `load`)* |
+| 0x10 | `montage_num` | `u32` |  | The number of montages. *(read: `load`)* |
+| 0x14 | `montage_max` | `u32` |  | The size of `mindex`, the largest montage id + 1. *(read: `load`)* |
+| 0x18 | `color_num` | `u32` |  | The number of colour sets. *(read: `load`)* |
+| 0x1c | `material_num` | `u32` |  | The number of materials. *(inferred: the name)* |
+| 0x20 | `other` | `rDDOModelMontage::OTHER_INFO` | 4 | The swing setting. *(inferred: the name)* |
+| 0x28 | `parts` | `rDDOModelMontage::PARTS*` |  | The part table, stored as an offset. *(read: `load`)* |
+| 0x30 | `mindex` | `rDDOModelMontage::MONTAGE* *` |  | Montage id → montage, null where no montage has the id. *(read: `load`)* |
+| 0x38 | `montage` | `rDDOModelMontage::MONTAGE*` |  | The montages. *(read: `load`)* |
+| 0x40 | `color` | `rDDOModelMontage::COLOR_INFO*` |  | The colour sets. *(read: `load`)* |
+| 0x48 | `hide` | `rDDOModelMontage::HIDE_INFO*` |  | What each montage hides. *(read: `load`)* |
+| 0x50 | `se` | `rDDOModelMontage::SE_INFO*` |  | The sounds of each montage. *(read: `load`)* |
+| 0x58 | `body` | `rDDOModelMontage::BODY_INFO*` |  | The body settings. *(read: `load`)* |
+| 0x60 | `expression` | `rDDOModelMontage::EXPRESSION_INFO*` |  | The expression settings. *(read: `load`)* |
 
 #### `rDDOModelMontage::HIDE_INFO`
 
@@ -127,27 +129,27 @@ A struct of 4 bytes (0x4); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `mustacheOut` | `u32` |  |  |
-| 0x0 | `mustacheIn` | `u32` |  |  |
-| 0x0 | `hair` | `u32` |  |  |
-| 0x0 | `face` | `u32` |  |  |
-| 0x0 | `head` | `u32` |  |  |
-| 0x0 | `ear` | `u32` |  |  |
-| 0x0 | `neck` | `u32` |  |  |
-| 0x0 | `collar` | `u32` |  |  |
-| 0x0 | `body` | `u32` |  |  |
-| 0x0 | `arm` | `u32` |  |  |
-| 0x0 | `hand` | `u32` |  |  |
-| 0x0 | `shoulderPad` | `u32` |  |  |
-| 0x0 | `shoulderPlate` | `u32` |  |  |
-| 0x0 | `exceptWBHand` | `u32` |  |  |
-| 0x0 | `WBHand` | `u32` |  |  |
-| 0x0 | `waist` | `u32` |  |  |
-| 0x0 | `leg` | `u32` |  |  |
-| 0x0 | `foot` | `u32` |  |  |
-| 0x0 | `exceptWLFoot` | `u32` |  |  |
-| 0x0 | `WLFoot` | `u32` |  |  |
-| 0x0 | `dummy` | `u32` |  |  |
+| 0x0 | `mustacheOut` | `u32` |  | Bit 0 of the montage's hide word: the piece hides the outer moustache. *(read: `getHideInfo`, which returns the word masked by `modelType`)* |
+| 0x0 | `mustacheIn` | `u32` |  | Bit 1: hides the inner moustache. |
+| 0x0 | `hair` | `u32` |  | Bit 2: hides the hair. |
+| 0x0 | `face` | `u32` |  | Bit 3: hides the face. |
+| 0x0 | `head` | `u32` |  | Bit 4: hides the head. |
+| 0x0 | `ear` | `u32` |  | Bit 5: hides the ears. |
+| 0x0 | `neck` | `u32` |  | Bit 6: hides the neck. |
+| 0x0 | `collar` | `u32` |  | Bit 7: hides the collar. |
+| 0x0 | `body` | `u32` |  | Bit 8: hides the body. |
+| 0x0 | `arm` | `u32` |  | Bit 9: hides the arms. |
+| 0x0 | `hand` | `u32` |  | Bit 10: hides the hands. |
+| 0x0 | `shoulderPad` | `u32` |  | Bit 11: hides the shoulder pads. |
+| 0x0 | `shoulderPlate` | `u32` |  | Bit 12: hides the shoulder plates. |
+| 0x0 | `exceptWBHand` | `u32` |  | Bit 13: hides the hands unless a body wear covers them. *(inferred: the name)* |
+| 0x0 | `WBHand` | `u32` |  | Bit 14: hides the hands under a body wear. *(inferred: the name)* |
+| 0x0 | `waist` | `u32` |  | Bit 15: hides the waist. |
+| 0x0 | `leg` | `u32` |  | Bit 16: hides the legs. |
+| 0x0 | `foot` | `u32` |  | Bit 17: hides the feet. |
+| 0x0 | `exceptWLFoot` | `u32` |  | Bit 18: hides the feet unless a leg wear covers them. *(inferred: the name)* |
+| 0x0 | `WLFoot` | `u32` |  | Bit 19: hides the feet under a leg wear. *(inferred: the name)* |
+| 0x0 | `dummy` | `u32` |  | Bits 20 to 31, unused. |
 
 #### `rDDOModelMontage::MONTAGE`
 
@@ -155,10 +157,10 @@ A struct of 40 bytes (0x28); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `kind` | `u32[8]` |  |  |
-| 0x20 | `id` | `u32` |  |  |
-| 0x24 | `modelColor` | `s8` |  |  |
-| 0x25 | `dummy` | `s8[3]` |  |  |
+| 0x0 | `kind` | `u32[8]` |  | The eight part kinds of the look, indices into the part table. *(inferred: the name)* |
+| 0x20 | `id` | `u32` |  | The montage's id (the key of `mindex`). *(read: `load`)* |
+| 0x24 | `modelColor` | `s8` |  | The colour set it uses. *(inferred: the name)* |
+| 0x25 | `dummy` | `s8[3]` |  | Unused. |
 
 #### `rDDOModelMontage::MyDTI`
 
@@ -172,8 +174,8 @@ A struct of 4 bytes (0x4); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `swing` | `u32` |  |  |
-| 0x0 | `dummy` | `u32` |  |  |
+| 0x0 | `swing` | `u32` |  | Bit 0: the piece has swinging (cloth) parts. *(inferred: the name)* |
+| 0x0 | `dummy` | `u32` |  | Bits 1 to 31, unused. |
 
 #### `rDDOModelMontage::PARTS`
 
@@ -181,10 +183,10 @@ A struct of 12 bytes (0xc); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `no` | `u16` |  |  |
-| 0x2 | `type` | `u16` |  |  |
-| 0x4 | `group` | `u32` |  |  |
-| 0x8 | `flg` | `u32` |  |  |
+| 0x0 | `no` | `u16` |  | The part's model number. *(inferred: the name)* |
+| 0x2 | `type` | `u16` |  | The part's kind. *(inferred: the name)* |
+| 0x4 | `group` | `u32` |  | The part's group. *(inferred: the name)* |
+| 0x8 | `flg` | `u32` |  | The part's flags. *(inferred: the name)* |
 
 #### `rDDOModelMontage::SE_INFO`
 
@@ -192,7 +194,7 @@ A struct of 1 bytes (0x1); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `soundType` | `u8` |  |  |
+| 0x0 | `soundType` | `u8` |  | The sound set of the equipment. *(inferred: the name)* |
 
 ### Types reached
 

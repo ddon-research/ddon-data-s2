@@ -15,8 +15,8 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x50 | `mPassageFrame` | `f32` |  |  |
-| 0x54 | `mLoopFrame` | `f32` |  |  |
+| 0x50 | `mPassageFrame` | `f32` |  | The frames since the mode began. *(inferred: the name)* |
+| 0x54 | `mLoopFrame` | `f32` |  | The length of the loop. *(inferred: the name)* |
 
 ## Where the code reads it
 

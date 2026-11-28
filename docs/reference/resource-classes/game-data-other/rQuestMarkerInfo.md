@@ -46,6 +46,8 @@ Where quest markers go on a stage: the stage number and a list of markers, each 
 
 ## Data model
 
+The points a stage's quest markers can stand on *(inferred: the class name and the positions)*: one file per stage and marker set (1,086 files), each point a number and a world position. `st0100_marker_ect.qmi` holds 493 points of stage 100, Lestania, the field (the name resolves through the stage list).
+
 <!-- data-model:generated begin -->
 The classes `rQuestMarkerInfo` holds its data in, from the DWARF layout records: 3 types with 3 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -59,16 +61,16 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rQuestMarkerInfo::MyDTI` |  | `MtDTI` | 0 |
-| `rQuestMarkerInfo::cInfo` |  | `MtObject` | 3 |
-| `rQuestMarkerInfo::cInfo::MyDTI` |  | `MtDTI` | 0 |
+| `rQuestMarkerInfo::MyDTI` | The run-time type record of the class; no data. | `MtDTI` | 0 |
+| `rQuestMarkerInfo::cInfo` | One marker point of a stage: 493 in `st0100_marker_ect.qmi` (stage 100, Lestania). | `MtObject` | 3 |
+| `rQuestMarkerInfo::cInfo::MyDTI` | The run-time type record of the class; no data. | `MtDTI` | 0 |
 
 ### Fields of `rQuestMarkerInfo`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mStageNo` | `u32` |  |  |
-| 0x78 | `mInfoList` | `MtTypedArray<rQuestMarkerInfo::cInfo>` | 32 |  |
+| 0x70 | `mStageNo` | `u32` |  | The stage the markers are in: 100 is Lestania, the field *(name: the stage list through ddon-extractor)*. |
+| 0x78 | `mInfoList` | `MtTypedArray<rQuestMarkerInfo::cInfo>` | 32 | The marker points, 1,086 files. |
 
 ### Nested types
 
@@ -84,9 +86,9 @@ A class of 32 bytes (0x20); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mGroupNo` | `u32` |  |  |
-| 0xc | `mUniqueId` | `u32` |  |  |
-| 0x10 | `mPos` | `MtVector3` | 16 |  |
+| 0x8 | `mGroupNo` | `u32` |  | The marker's number, one per point (0 to 492 in the Lestania file). *(values)* |
+| 0xc | `mUniqueId` | `u32` |  | A second id, 0 in every point of the Lestania file. *(inferred: the name)* |
+| 0x10 | `mPos` | `MtVector3` | 16 | The marker's world position. *(inferred: the name)* |
 
 #### `rQuestMarkerInfo::cInfo::MyDTI`
 

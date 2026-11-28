@@ -15,8 +15,8 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x38 | `mPassageFrame` | `f32` |  |  |
-| 0x3c | `mIsEnd` | `bool` |  |  |
+| 0x38 | `mPassageFrame` | `f32` |  | The frames since the mode began. *(inferred: the name)* |
+| 0x3c | `mIsEnd` | `bool` |  | The effect has ended. *(inferred: the name)* |
 
 ## Where the code reads it
 

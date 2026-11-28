@@ -44,6 +44,8 @@ A quest's placements on one stage: per stage, groups of quest sets, each set a u
 
 ## Data model
 
+A quest's placements: for each stage it uses, the groups of units the quest puts there, each `cQuestSet` holding a set-info of any kind, the same classes a [stage layout](../../../explanation/resources/stage-layouts.md) uses. In `q00000001_st0101.qst`, quest 1 places Leo (NPC 5) in stage 101 with the FSM script `quest\00000001\npc\n0005`; a group shows and disappears on its conditions. [Quests](../../../explanation/features/quests.md) explains the rest.
+
 <!-- data-model:generated begin -->
 The classes `rQuestList` holds its data in, from the DWARF layout records: 6 types with 22 fields, 1 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -57,14 +59,14 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rQuestList::MyDTI` |  | `MtDTI` | 0 |
+| `rQuestList::MyDTI` | The run-time type record of the class; no data. | `MtDTI` | 0 |
 
 ### Fields of `rQuestList`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mbNoDelete` | `bool` |  |  |
-| 0x78 | `mQuestStage` | `MtTypedArray<cQuestStage>` | 32 |  |
+| 0x70 | `mbNoDelete` | `bool` |  | The list stays loaded. *(inferred: the name)* |
+| 0x78 | `mQuestStage` | `MtTypedArray<cQuestStage>` | 32 | The stages the quest places units in: `q00000001_st0101.qst` holds stage 101 with two groups. |
 
 ### Nested types
 

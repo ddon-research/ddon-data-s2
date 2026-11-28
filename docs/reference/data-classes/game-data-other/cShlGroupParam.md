@@ -15,14 +15,14 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mShlList` | `MtArray` | 32 |  |
-| 0x28 | `name` | `MtString` | 8 |  |
-| 0x30 | `epvPath` | `MtString[2]` | 16 |  |
-| 0x40 | `sePath` | `MtString[2]` | 16 |  |
-| 0x50 | `colPath` | `MtString` | 8 |  |
-| 0x58 | `ddoVersion` | `u32` |  |  |
-| 0x5c | `seOption` | `u32` |  |  |
-| 0x60 | `isNoArc` | `bool` |  |  |
+| 0x8 | `mShlList` | `MtArray` | 32 | The projectiles of the group. *(inferred: the name)* |
+| 0x28 | `name` | `MtString` | 8 | The group's name. *(inferred: the name)* |
+| 0x30 | `epvPath` | `MtString[2]` | 16 | Two effect-provider paths. *(inferred: the name)* |
+| 0x40 | `sePath` | `MtString[2]` | 16 | Two sound-request paths. *(inferred: the name)* |
+| 0x50 | `colPath` | `MtString` | 8 | The collision data's path. *(inferred: the name)* |
+| 0x58 | `ddoVersion` | `u32` |  | The data's version. *(inferred: the name)* |
+| 0x5c | `seOption` | `u32` |  | Sound options. *(inferred: the name)* |
+| 0x60 | `isNoArc` | `bool` |  | The resources are loose, not in an archive. *(inferred: the name)* |
 
 ## Where the code reads it
 

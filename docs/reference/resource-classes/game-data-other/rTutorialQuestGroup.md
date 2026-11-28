@@ -43,6 +43,8 @@ Groups of tutorial quests: per group its id and the quest ids it holds *(inferre
 
 ## Data model
 
+Groups of tutorial quests: two groups, the first with 10 Tactics Trials (60000001 "Fighter Tactics Trial: Break Attack", 60000017 "Priest Tactics Trial: Break Attack", …).
+
 <!-- data-model:generated begin -->
 The classes `rTutorialQuestGroup` holds its data in, from the DWARF layout records: 5 types with 3 fields, 5 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -56,17 +58,17 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rTutorialQuestGroup::MyDTI` |  | `MtDTI` | 0 |
-| `rTutorialQuestGroup::cGroup` |  | `MtObject` | 2 |
-| `rTutorialQuestGroup::cGroup::MyDTI` |  | `MtDTI` | 0 |
-| `rTutorialQuestGroup::cGroup::cQuestId` |  | `MtObject` | 1 |
-| `rTutorialQuestGroup::cGroup::cQuestId::MyDTI` |  | `MtDTI` | 0 |
+| `rTutorialQuestGroup::MyDTI` | The run-time type record of the class; no data. | `MtDTI` | 0 |
+| `rTutorialQuestGroup::cGroup` | A group of tutorial quests: 2 in the file, group 1 with 10 Tactics Trials. | `MtObject` | 2 |
+| `rTutorialQuestGroup::cGroup::MyDTI` | The run-time type record of the class; no data. | `MtDTI` | 0 |
+| `rTutorialQuestGroup::cGroup::cQuestId` | A quest of the group. | `MtObject` | 1 |
+| `rTutorialQuestGroup::cGroup::cQuestId::MyDTI` | The run-time type record of the class; no data. | `MtDTI` | 0 |
 
 ### Fields of `rTutorialQuestGroup`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mGroups` | `rTutorialQuestGroup::GroupArray` | 32 |  |
+| 0x70 | `mGroups` | `rTutorialQuestGroup::GroupArray` | 32 | The groups. |
 
 ### Nested types
 
@@ -82,8 +84,8 @@ A class of 48 bytes (0x30); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mQuestIds` | `rTutorialQuestGroup::cGroup::QuestIdArray` | 32 |  |
-| 0x28 | `mGroupId` | `u32` |  |  |
+| 0x8 | `mQuestIds` | `rTutorialQuestGroup::cGroup::QuestIdArray` | 32 | The group's quests (10 in group 1, 1 in group 2). |
+| 0x28 | `mGroupId` | `u32` |  | The group's id, 1 and 2. |
 
 #### `rTutorialQuestGroup::cGroup::MyDTI`
 
@@ -97,7 +99,7 @@ A class of 16 bytes (0x10); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mId` | `u32` |  |  |
+| 0x8 | `mId` | `u32` |  | A quest id: 60000001 "Fighter Tactics Trial: Break Attack", 60000017 "Priest Tactics Trial: Break Attack" *(names: ddon-extractor)*. |
 
 #### `rTutorialQuestGroup::cGroup::cQuestId::MyDTI`
 

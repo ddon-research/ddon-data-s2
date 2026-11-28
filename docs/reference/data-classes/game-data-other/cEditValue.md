@@ -15,12 +15,12 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mDefault` | `f32` |  |  |
-| 0xc | `mMin` | `f32` |  |  |
-| 0x10 | `mMax` | `f32` |  |  |
-| 0x14 | `mFlag` | `u32` |  |  |
-| 0x18 | `mDiv` | `s16` |  |  |
-| 0x1c | `mValue` | `f32` |  |  |
+| 0x8 | `mDefault` | `f32` |  | The slider's default. *(inferred: the name)* |
+| 0xc | `mMin` | `f32` |  | Its lowest value. *(inferred: the name)* |
+| 0x10 | `mMax` | `f32` |  | Its highest value. *(inferred: the name)* |
+| 0x14 | `mFlag` | `u32` |  | Its flags. *(inferred: the name)* |
+| 0x18 | `mDiv` | `s16` |  | The steps between `mMin` and `mMax`. *(inferred: the name)* |
+| 0x1c | `mValue` | `f32` |  | The value set. *(inferred: the name)* |
 
 ## Where the code reads it
 

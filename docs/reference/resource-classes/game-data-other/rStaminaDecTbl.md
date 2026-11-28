@@ -48,6 +48,8 @@ How actions use up stamina for one job or for every job: a table of lists, each 
 
 ## Data model
 
+The stamina an action costs or restores: rows by action, each a list of values with how they apply (a real value or a rate, always or once, a decrease or a recovery); 11 files, as the common one with 29 rows.
+
 <!-- data-model:generated begin -->
 The classes `rStaminaDecTbl` holds its data in, from the DWARF layout records: 3 types with 6 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -61,14 +63,14 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cStaminaDecList`](../../data-classes/game-data-other/cStaminaDecList.md) |  | `MtObject` | 5 |
-| `rStaminaDecTbl::MyDTI` |  | `MtDTI` | 0 |
+| [`cStaminaDecList`](../../data-classes/game-data-other/cStaminaDecList.md) | The stamina cost of one action: 29 rows in `common.sdt`, 11 files. | `MtObject` | 5 |
+| `rStaminaDecTbl::MyDTI` | The run-time type record of the class; no data. | `MtDTI` | 0 |
 
 ### Fields of `rStaminaDecTbl`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mDecTbl` | `MtTypedArray<cStaminaDecList>` | 32 |  |
+| 0x70 | `mDecTbl` | `MtTypedArray<cStaminaDecList>` | 32 | The rows, by stamina type. |
 
 ### Nested types
 

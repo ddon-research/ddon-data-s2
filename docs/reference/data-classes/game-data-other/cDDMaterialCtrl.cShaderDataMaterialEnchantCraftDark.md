@@ -15,12 +15,12 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x64 | `mSpecularIntencity` | `f32` |  |  |
-| 0x68 | `mReflectiveIntencity` | `f32` |  |  |
-| 0x6c | `mAlbedoIntencity` | `f32` |  |  |
-| 0x70 | `mSpecularColor` | `MtVector3` | 16 |  |
-| 0x80 | `mReflectiveColor` | `MtVector3` | 16 |  |
-| 0x90 | `mAlbedoColor` | `MtVector3` | 16 |  |
+| 0x64 | `mSpecularIntencity` | `f32` |  | The specular strength. *(inferred: the name)* |
+| 0x68 | `mReflectiveIntencity` | `f32` |  | The reflection strength. *(inferred: the name)* |
+| 0x6c | `mAlbedoIntencity` | `f32` |  | The albedo strength. *(inferred: the name)* |
+| 0x70 | `mSpecularColor` | `MtVector3` | 16 | The specular colour. *(inferred: the name)* |
+| 0x80 | `mReflectiveColor` | `MtVector3` | 16 | The reflection colour. *(inferred: the name)* |
+| 0x90 | `mAlbedoColor` | `MtVector3` | 16 | The albedo colour. *(inferred: the name)* |
 
 ## Where the code reads it
 

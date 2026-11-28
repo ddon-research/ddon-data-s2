@@ -15,9 +15,9 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x24 | `mPassageFrame` | `f32` |  |  |
-| 0x28 | `mLoopFrame` | `f32` |  |  |
-| 0x2c | `mIntensity` | `f32` |  |  |
+| 0x24 | `mPassageFrame` | `f32` |  | The frames since the mode began. *(inferred: the name)* |
+| 0x28 | `mLoopFrame` | `f32` |  | The length of a blink. *(inferred: the name)* |
+| 0x2c | `mIntensity` | `f32` |  | The blink's strength. *(inferred: the name)* |
 
 ## Where the code reads it
 

@@ -34,6 +34,8 @@ The outline effects drawn around characters: per entry its priority, length and 
 
 ## Data model
 
+The outline effects drawn around characters: priority, timing, colours and balance as key-framed values, and an optional shader mode. The names are the evidence; no reader is examined.
+
 <!-- data-model:generated begin -->
 The classes `rOutlineParamList` holds its data in, from the DWARF layout records: 2 types with 17 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -47,14 +49,14 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cOutlineParam`](../../data-classes/game-data-other/cOutlineParam.md) |  | `MtObject` | 17 |
-| `rOutlineParamList::MyDTI` |  | `MtDTI` | 0 |
+| [`cOutlineParam`](../../data-classes/game-data-other/cOutlineParam.md) | One outline effect: colours, balance and timing as key-framed values. | `MtObject` | 17 |
+| `rOutlineParamList::MyDTI` | The run-time type record of the class; no data. | `MtDTI` | 0 |
 
 ### Fields of `rOutlineParamList`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mParamList` | `MtArray` | 32 |  |
+| 0x70 | `mParamList` | `MtArray` | 32 | The outline effects. *(inferred: the name)* |
 
 ### Nested types
 

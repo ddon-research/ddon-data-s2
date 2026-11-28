@@ -15,9 +15,9 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mMagicCommandListEasy` | `MtTypedArray<cMagicCommand>` | 32 |  |
-| 0x28 | `mMagicCommandListNormal` | `MtTypedArray<cMagicCommand>` | 32 |  |
-| 0x48 | `mMagicCommandListHard` | `MtTypedArray<cMagicCommand>` | 32 |  |
+| 0x8 | `mMagicCommandListEasy` | `MtTypedArray<cMagicCommand>` | 32 | The inputs on easy: 3 for the second command. *(values)* |
+| 0x28 | `mMagicCommandListNormal` | `MtTypedArray<cMagicCommand>` | 32 | The inputs on normal: 5. *(values)* |
+| 0x48 | `mMagicCommandListHard` | `MtTypedArray<cMagicCommand>` | 32 | The inputs on hard: 7. *(values)* |
 
 ## Where the code reads it
 

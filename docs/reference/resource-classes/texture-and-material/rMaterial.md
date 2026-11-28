@@ -49,6 +49,8 @@ The material list of a model: per material its render states, shading flags (fog
 
 ## Data model
 
+The materials of a model: a table of textures, each loaded by its path or computed as a lookup table from a curve, and a table of materials, each a shader with its states and settings and the textures it samples. A model finds its materials here by name ([Models, materials and textures](../../../explanation/resources/models-and-materials.md)).
+
 <!-- data-model:generated begin -->
 The classes `rMaterial` holds its data in, from the DWARF layout records: 5 types with 50 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -62,15 +64,15 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rMaterial::LUT_INFO` |  |  | 10 |
-| `rMaterial::MyDTI` |  | `MtDTI` | 0 |
+| `rMaterial::LUT_INFO` | A lookup texture computed at load from a Hermite curve, for a texture entry without a DTI. *(read: `createLUT`)* |  | 10 |
+| `rMaterial::MyDTI` | The run-time type record of the class; no data. | `MtDTI` | 0 |
 
 ### Fields of `rMaterial`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mpHeader` | `rMaterial::HEADER*` |  |  |
-| 0x78 | `mpMaterials` | `nDraw::Material* *` |  |  |
+| 0x70 | `mpHeader` | `rMaterial::HEADER*` |  | The whole file as one block. *(read: `load`)* |
+| 0x78 | `mpMaterials` | `nDraw::Material* *` |  | The materials, `material_num`, built by `loadEnd`. *(read: `load`, `loadEnd`)* |
 
 ### Nested types
 
@@ -80,14 +82,14 @@ A struct of 40 bytes (0x28); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `magic` | `u32` |  |  |
-| 0x4 | `version` | `u32` |  |  |
-| 0x8 | `material_num` | `u32` |  |  |
-| 0xc | `texture_num` | `u32` |  |  |
-| 0x10 | `shader_version` | `u32` |  |  |
-| 0x14 | `padding1` | `u32` |  |  |
-| 0x18 | `textures` | `rMaterial::TEXTURE_INFO*` |  |  |
-| 0x20 | `materials` | `rMaterial::MATERIAL_INFO*` |  |  |
+| 0x0 | `magic` | `u32` |  | The magic. *(read: `load`)* |
+| 0x4 | `version` | `u32` |  | 34. *(read: `load`)* |
+| 0x8 | `material_num` | `u32` |  | The number of materials. *(read: `load`)* |
+| 0xc | `texture_num` | `u32` |  | The number of texture entries. *(read: `load`)* |
+| 0x10 | `shader_version` | `u32` |  | Must equal `sShader2`'s version. *(read: `load`)* |
+| 0x14 | `padding1` | `u32` |  | Unused. |
+| 0x18 | `textures` | `rMaterial::TEXTURE_INFO*` |  | The texture table, stored as an offset. *(read: `load`)* |
+| 0x20 | `materials` | `rMaterial::MATERIAL_INFO*` |  | The material table, stored as an offset. *(read: `load`)* |
 
 #### `rMaterial::LUT_INFO`
 
@@ -95,16 +97,16 @@ A struct of 64 bytes (0x40); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `type` | `u32` |  |  |
-| 0x4 | `format` | `u32` |  |  |
-| 0x8 | `width` | `u32` |  |  |
-| 0xc | `height` | `u32` |  |  |
-| 0x10 | `min_value` | `f32` |  |  |
-| 0x14 | `max_value` | `f32` |  |  |
-| 0x18 | `param1` | `f32` |  |  |
-| 0x1c | `param2` | `f32` |  |  |
-| 0x20 | `hermite_x` | `u16[8]` |  |  |
-| 0x30 | `hermite_y` | `u16[8]` |  |  |
+| 0x0 | `type` | `u32` |  | The kind of curve. *(inferred: the name)* |
+| 0x4 | `format` | `u32` |  | The texture format of the table. *(inferred: the name)* |
+| 0x8 | `width` | `u32` |  | The table's width. *(inferred: the name)* |
+| 0xc | `height` | `u32` |  | Its height. *(inferred: the name)* |
+| 0x10 | `min_value` | `f32` |  | The curve's lowest value. *(inferred: the name)* |
+| 0x14 | `max_value` | `f32` |  | Its highest value. *(inferred: the name)* |
+| 0x18 | `param1` | `f32` |  | A first curve parameter. *(inferred: the name)* |
+| 0x1c | `param2` | `f32` |  | A second curve parameter. *(inferred: the name)* |
+| 0x20 | `hermite_x` | `u16[8]` |  | Eight x control points of the Hermite curve. *(read: `createLUT`)* |
+| 0x30 | `hermite_y` | `u16[8]` |  | Eight y control points. *(read: `createLUT`)* |
 
 #### `rMaterial::MATERIAL_INFO`
 
@@ -112,31 +114,31 @@ A struct of 72 bytes (0x48); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `dti` | `u32` |  |  |
-| 0x4 | `padding` | `u32` |  |  |
-| 0x8 | `name` | `u32` |  |  |
-| 0xc | `state_bufsize` | `u32` |  |  |
-| 0x10 | `bsstate` | `SO_HANDLE` |  |  |
-| 0x14 | `dsstate` | `SO_HANDLE` |  |  |
-| 0x18 | `rsstate` | `SO_HANDLE` |  |  |
-| 0x1c | `state_num` | `u32` |  |  |
-| 0x1c | `reserved1` | `u32` |  |  |
-| 0x1c | `id` | `u32` |  |  |
-| 0x1c | `fog` | `u32` |  |  |
-| 0x1c | `tangent` | `u32` |  |  |
-| 0x1c | `half_lambert` | `u32` |  |  |
-| 0x20 | `stencil_ref` | `u32` |  |  |
-| 0x20 | `alphatest_ref` | `u32` |  |  |
-| 0x20 | `polygon_offset` | `u32` |  |  |
-| 0x20 | `alphatest` | `u32` |  |  |
-| 0x20 | `alphatest_func` | `u32` |  |  |
-| 0x20 | `draw_pass` | `u32` |  |  |
-| 0x20 | `layer_id` | `u32` |  |  |
-| 0x20 | `deferred_lighting` | `u32` |  |  |
-| 0x24 | `blend_factor` | `MtFloat4` | 16 |  |
-| 0x34 | `animation_bufsize` | `u32` |  |  |
-| 0x38 | `states` | `nDraw::Material::STATE*` |  |  |
-| 0x40 | `animation_list` | `nDraw::Animation::ANIMATION_LIST*` |  |  |
+| 0x0 | `dti` | `u32` |  | The material's class (the shader material), by DTI id. *(read: `loadEnd`)* |
+| 0x4 | `padding` | `u32` |  | Unused. |
+| 0x8 | `name` | `u32` |  | The hash of the material's name, which `rModel::initMaterial` matches. *(inferred: a `u32` named `name`)* |
+| 0xc | `state_bufsize` | `u32` |  | The bytes of the state block. *(inferred: the name)* |
+| 0x10 | `bsstate` | `SO_HANDLE` |  | The blend state. *(read: `loadEnd`)* |
+| 0x14 | `dsstate` | `SO_HANDLE` |  | The depth-stencil state. *(read: `loadEnd`)* |
+| 0x18 | `rsstate` | `SO_HANDLE` |  | The rasterizer state. *(read: `loadEnd`)* |
+| 0x1c | `state_num` | `u32` |  | The number of shader states. *(inferred: the name)* |
+| 0x1c | `reserved1` | `u32` |  | Unused. |
+| 0x1c | `id` | `u32` |  | The material's id. *(inferred: the name)* |
+| 0x1c | `fog` | `u32` |  | Fog is on. *(inferred: the name)* |
+| 0x1c | `tangent` | `u32` |  | The material uses tangents. *(inferred: the name)* |
+| 0x1c | `half_lambert` | `u32` |  | Half-Lambert lighting. *(inferred: the name)* |
+| 0x20 | `stencil_ref` | `u32` |  | The stencil reference value. *(inferred: the name)* |
+| 0x20 | `alphatest_ref` | `u32` |  | The alpha-test reference value. *(inferred: the name)* |
+| 0x20 | `polygon_offset` | `u32` |  | A polygon depth offset. *(inferred: the name)* |
+| 0x20 | `alphatest` | `u32` |  | Alpha test is on. *(inferred: the name)* |
+| 0x20 | `alphatest_func` | `u32` |  | The alpha-test comparison. *(inferred: the name)* |
+| 0x20 | `draw_pass` | `u32` |  | The draw pass. *(inferred: the name)* |
+| 0x20 | `layer_id` | `u32` |  | The draw layer. *(inferred: the name)* |
+| 0x20 | `deferred_lighting` | `u32` |  | Lit in the deferred pass. *(inferred: the name)* |
+| 0x24 | `blend_factor` | `MtFloat4` | 16 | The blend factor. *(read: `loadEnd`)* |
+| 0x34 | `animation_bufsize` | `u32` |  | The bytes of the animation list. *(inferred: the name)* |
+| 0x38 | `states` | `nDraw::Material::STATE*` |  | The shader states, made a pointer by the load. *(read: `loadEnd`)* |
+| 0x40 | `animation_list` | `nDraw::Animation::ANIMATION_LIST*` |  | The material's animations (UV scroll and the like). *(inferred: the name)* |
 
 #### `rMaterial::MyDTI`
 
@@ -150,13 +152,13 @@ A struct of 88 bytes (0x58); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `dti` | `u32` |  |  |
-| 0x4 | `padding` | `u32` |  |  |
-| 0x8 | `ptex` | `rTexture*` |  |  |
-| 0x10 | `plut` | `nDraw::Texture*` |  |  |
-| 0x18 | `(anonymous)` | `rMaterial::TEXTURE_INFO::anonymous_type` |  |  |
-| 0x18 | `rpath` | `MT_CHAR[64]` |  |  |
-| 0x18 | `lutinfo` | `rMaterial::LUT_INFO` | 64 |  |
+| 0x0 | `dti` | `u32` |  | The texture's class, by DTI id; 0 for a lookup table. *(read: `load`)* |
+| 0x4 | `padding` | `u32` |  | Unused. |
+| 0x8 | `ptex` | `rTexture*` |  | The texture, created by `dti` and `rpath`. *(read: `load`)* |
+| 0x10 | `plut` | `nDraw::Texture*` |  | The lookup texture `createLUT` computed. *(read: `load`)* |
+| 0x18 | `(anonymous)` | `rMaterial::TEXTURE_INFO::anonymous_type` |  | An unnamed member of the entry. *(inferred: the name)* |
+| 0x18 | `rpath` | `MT_CHAR[64]` |  | The texture's path, 64 characters, passed to `sResource::create`. *(read: `load`)* |
+| 0x18 | `lutinfo` | `rMaterial::LUT_INFO` | 64 | The lookup table's curve. *(read: `load`)* |
 
 ### Other resources it names
 

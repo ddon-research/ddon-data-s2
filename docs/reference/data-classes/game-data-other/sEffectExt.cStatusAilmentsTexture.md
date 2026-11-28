@@ -15,9 +15,9 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `mpAlbedoMap` | `rTexture*` |  |  |
-| 0x8 | `mpNormalMap` | `rTexture*` |  |  |
-| 0x10 | `mpSpecularMap` | `rTexture*` |  |  |
+| 0x0 | `mpAlbedoMap` | `rTexture*` |  | The colour texture of a status-ailment look. *(inferred: the name)* |
+| 0x8 | `mpNormalMap` | `rTexture*` |  | Its normal map. *(inferred: the name)* |
+| 0x10 | `mpSpecularMap` | `rTexture*` |  | Its specular map. *(inferred: the name)* |
 
 ## Where the code reads it
 

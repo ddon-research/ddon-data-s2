@@ -15,8 +15,8 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mStageNo` | `s32` |  |  |
-| 0x10 | `mQuestGrp` | `MtTypedArray<cQuestGroup>` | 32 |  |
+| 0x8 | `mStageNo` | `s32` |  | The stage, by number (101 in `q00000001_st0101.qst`, the file name's `st0101`). |
+| 0x10 | `mQuestGrp` | `MtTypedArray<cQuestGroup>` | 32 | The quest's groups in that stage. |
 
 ## Where the code reads it
 

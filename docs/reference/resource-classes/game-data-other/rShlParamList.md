@@ -37,6 +37,8 @@ The parameters of shells (projectiles and attack bodies) for one enemy or job: g
 
 ## Data model
 
+The projectiles (shells, `shl`) of one user, a weapon, a skill or an enemy: 329 files, each a list of `cShlParamBase`, one per projectile kind. A kind says how the projectile moves and how long it lives, what it hits and how often, what it turns into when it dies or breaks, and which effects, sounds and pad vibrations it plays at each moment. The meanings below rest on the members' names: no load of these XFS lists is examined field by field.
+
 <!-- data-model:generated begin -->
 The classes `rShlParamList` holds its data in, from the DWARF layout records: 3 types with 88 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -50,16 +52,16 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cShlParamBase`](../../data-classes/game-data-other/cShlParamBase.md) |  | `MtObject` | 80 |
-| `rShlParamList::MyDTI` |  | `MtDTI` | 0 |
+| [`cShlParamBase`](../../data-classes/game-data-other/cShlParamBase.md) | One projectile (shell, `shl`) kind: how it flies, hits, dies, and which effects and sounds it plays. 329 files, one per user (weapon, skill, enemy). | `MtObject` | 80 |
+| `rShlParamList::MyDTI` | The run-time type record of the class; no data. | `MtDTI` | 0 |
 
 ### Fields of `rShlParamList`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mParamList` | `MtArray` | 32 |  |
-| 0x90 | `mCmnEpvPath` | `MtString` | 8 |  |
-| 0x98 | `mCmnSePath` | `MtString` | 8 |  |
+| 0x70 | `mParamList` | `MtArray` | 32 | The projectile kinds of the file, by index. *(inferred: the name)* |
+| 0x90 | `mCmnEpvPath` | `MtString` | 8 | The effect provider the kinds share. *(inferred: the name)* |
+| 0x98 | `mCmnSePath` | `MtString` | 8 | The sound request the kinds share. *(inferred: the name)* |
 
 ### Nested types
 

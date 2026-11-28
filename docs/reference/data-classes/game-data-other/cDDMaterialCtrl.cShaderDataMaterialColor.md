@@ -15,11 +15,11 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x22 | `mTargetAll` | `bool` |  |  |
-| 0x30 | `mDiffuseColor` | `MtVector4` | 16 |  |
-| 0x40 | `mSpecularColor` | `MtVector4` | 16 |  |
-| 0x50 | `mDiffuseColorRate` | `f32` |  |  |
-| 0x54 | `mSpecularColorRate` | `f32` |  |  |
+| 0x22 | `mTargetAll` | `bool` |  | Apply to every material. *(inferred: the name)* |
+| 0x30 | `mDiffuseColor` | `MtVector4` | 16 | The diffuse colour to set. *(inferred: the name)* |
+| 0x40 | `mSpecularColor` | `MtVector4` | 16 | The specular colour to set. *(inferred: the name)* |
+| 0x50 | `mDiffuseColorRate` | `f32` |  | How much of the diffuse colour to apply. *(inferred: the name)* |
+| 0x54 | `mSpecularColorRate` | `f32` |  | How much of the specular colour to apply. *(inferred: the name)* |
 
 ## Where the code reads it
 

@@ -48,6 +48,8 @@ What each ability does: per ability a list of parameters, each a parameter type,
 
 ## Data model
 
+The augments (abilities) a character can learn: 461 entries in `abilityinfo.abl`, indexed by ability id. Each `cAbilityData` lists the values it changes, and each `cAbilityParam` gives a value per augment level and how it applies (as a rate, ddon-extractor's `CORRECT_TYPE_RATE`): ability 1 raises its value to 115% at level 1 and 120% at level 2.
+
 <!-- data-model:generated begin -->
 The classes `rAbilityList` holds its data in, from the DWARF layout records: 4 types with 6 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -61,14 +63,14 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cAbilityData`](../../data-classes/game-data-other/cAbilityData.md) |  | `MtObject` | 1 |
-| `rAbilityList::MyDTI` |  | `MtDTI` | 0 |
+| [`cAbilityData`](../../data-classes/game-data-other/cAbilityData.md) | One augment (ability): 461 in `abilityinfo.abl`, by index from id 0, each with its parameters per level. | `MtObject` | 1 |
+| `rAbilityList::MyDTI` | The run-time type record of the class; no data. | `MtDTI` | 0 |
 
 ### Fields of `rAbilityList`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mDataList` | `MtTypedArray<cAbilityData>` | 32 |  |
+| 0x70 | `mDataList` | `MtTypedArray<cAbilityData>` | 32 | The augments, indexed by ability id (461 in the one file). |
 
 ### Nested types
 

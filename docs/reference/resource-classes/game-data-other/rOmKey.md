@@ -46,6 +46,8 @@ The keys of set objects (doors, chests and the like) and the items that open the
 
 ## Data model
 
+Which objects open with a key, and where the keyhole is: 53 locked objects by their object-model id (`om511000` …), each with the lock's kind and the keyhole's position, and the 21 key items with their colours.
+
 <!-- data-model:generated begin -->
 The classes `rOmKey` holds its data in, from the DWARF layout records: 5 types with 6 fields, 5 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -59,18 +61,18 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rOmKey::MyDTI` |  | `MtDTI` | 0 |
-| `rOmKey::cItem` |  | `MtObject` | 2 |
-| `rOmKey::cItem::MyDTI` |  | `MtDTI` | 0 |
-| `rOmKey::cOmKey` |  | `MtObject` | 4 |
-| `rOmKey::cOmKey::MyDTI` |  | `MtDTI` | 0 |
+| `rOmKey::MyDTI` | The run-time type record of the class; no data. | `MtDTI` | 0 |
+| `rOmKey::cItem` | A key item and its colour: 21 in `omkey.omk`. | `MtObject` | 2 |
+| `rOmKey::cItem::MyDTI` | The run-time type record of the class; no data. | `MtDTI` | 0 |
+| `rOmKey::cOmKey` | A locked object and where its keyhole sits: 53, by object model id (511000 …). | `MtObject` | 4 |
+| `rOmKey::cOmKey::MyDTI` | The run-time type record of the class; no data. | `MtDTI` | 0 |
 
 ### Fields of `rOmKey`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mOmKey` | `MtTypedArray<rOmKey::cOmKey>` | 32 |  |
-| 0x90 | `mItem` | `MtTypedArray<rOmKey::cItem>` | 32 |  |
+| 0x70 | `mOmKey` | `MtTypedArray<rOmKey::cOmKey>` | 32 | The 53 locked objects. |
+| 0x90 | `mItem` | `MtTypedArray<rOmKey::cItem>` | 32 | The 21 key items. |
 
 ### Nested types
 
@@ -86,8 +88,8 @@ A class of 16 bytes (0x10); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mItemIndex` | `s32` |  |  |
-| 0xc | `mColor` | `u32` |  |  |
+| 0x8 | `mItemIndex` | `s32` |  | The key's item id (1027 …). *(inferred: the name and the values, item ids)* |
+| 0xc | `mColor` | `u32` |  | The key's colour. *(inferred: the name)* |
 
 #### `rOmKey::cItem::MyDTI`
 
@@ -101,10 +103,10 @@ A class of 48 bytes (0x30); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mOmID` | `s32` |  |  |
-| 0xc | `mKeyType` | `u32` |  |  |
-| 0x10 | `mPos` | `MtVector3` | 16 |  |
-| 0x20 | `mbHorizontal` | `bool` |  |  |
+| 0x8 | `mOmID` | `s32` |  | The object model the key opens (`om511000`, as layouts name it). *(inferred: the name)* |
+| 0xc | `mKeyType` | `u32` |  | The kind of lock: 0 to 3 (24 of kind 1). *(inferred: the name)* |
+| 0x10 | `mPos` | `MtVector3` | 16 | The keyhole's position on the model. *(inferred: the name)* |
+| 0x20 | `mbHorizontal` | `bool` |  | The keyhole lies flat. *(inferred: the name)* |
 
 #### `rOmKey::cOmKey::MyDTI`
 

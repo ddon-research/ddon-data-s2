@@ -14,86 +14,86 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `axis` | `nShlBase::SHL_AXIS` |  |  |
-| 0xc | `shlSetType` | `cShlParamBase::SET_TYPE` |  |  |
-| 0x10 | `groundCkHeight` | `f32` |  |  |
-| 0x14 | `groundOfs` | `f32` |  |  |
-| 0x20 | `rotSpd` | `MtVector3` | 16 |  |
-| 0x30 | `isNoUseScale` | `bool` |  |  |
-| 0x34 | `scale` | `f32` |  |  |
-| 0x38 | `initWaitFrame` | `f32` |  |  |
-| 0x3c | `camResType` | `cShlParamBase::CAM_RES_TYPE` |  |  |
-| 0x40 | `cameraNo` | `s32` |  |  |
-| 0x44 | `limitID` | `nShlBase::LIMIT_ID` |  |  |
-| 0x48 | `shlID` | `nShlBase::SHL_ID` |  |  |
-| 0x4c | `shlOption` | `u32` |  |  |
-| 0x50 | `shlAbilityOption` | `u32` |  |  |
-| 0x54 | `shlDeleteBit` | `u32` |  |  |
-| 0x58 | `noDamageShlID` | `nShlBase::SHL_ID` |  |  |
-| 0x5c | `noHitShlID` | `nShlBase::SHL_ID` |  |  |
-| 0x60 | `isTimeDie` | `bool` |  |  |
-| 0x64 | `dieFrame` | `f32` |  |  |
-| 0x68 | `shlNoDie` | `s32` |  |  |
-| 0x6c | `findGroundHeight` | `f32` |  |  |
-| 0x70 | `dieFramePutTypeEx` | `f32` |  |  |
-| 0x74 | `isBreak` | `bool` |  |  |
-| 0x78 | `shlNoBreak` | `s32` |  |  |
-| 0x7c | `dmgShlNo` | `s32` |  |  |
-| 0x80 | `dmgShlInterval` | `f32` |  |  |
-| 0x84 | `damageAttr` | `u32` |  |  |
-| 0x88 | `isUseHitGroup` | `bool` |  |  |
-| 0x8c | `hitGroup` | `u32` |  |  |
-| 0x90 | `isAtkFlgKibakuNoHit` | `bool` |  |  |
-| 0x91 | `isShotWallCheck` | `bool` |  |  |
-| 0x94 | `shotWallJnt` | `s32` |  |  |
-| 0x98 | `changeActToDieFrame` | `f32` |  |  |
-| 0x9c | `seq_0` | `s32` |  |  |
-| 0xa0 | `at_0` | `s32` |  |  |
-| 0xa4 | `shared_uid_0` | `s32` |  |  |
-| 0xa8 | `colTimer_0` | `f32` |  |  |
-| 0xac | `seq_1` | `s32` |  |  |
-| 0xb0 | `at_1` | `s32` |  |  |
-| 0xb4 | `shared_uid_1` | `s32` |  |  |
-| 0xb8 | `colTimer_1` | `f32` |  |  |
-| 0xbc | `seq_2` | `s32` |  |  |
-| 0xc0 | `at_2` | `s32` |  |  |
-| 0xc4 | `shared_uid_2` | `s32` |  |  |
-| 0xc8 | `noticeType` | `nShlBase::NOTICE_SHL_ID` |  |  |
-| 0xcc | `noticeTime` | `f32` |  |  |
-| 0xd0 | `maxHitCount` | `s32` |  |  |
-| 0xd4 | `isMaxHitDie` | `bool` |  |  |
-| 0xd8 | `colCustomId` | `s32` |  |  |
-| 0xdc | `criticalBit` | `u8` |  |  |
-| 0xe0 | `epvResType` | `cShlParamBase::RESOURCE_TYPE` |  |  |
-| 0xe4 | `epvIndex` | `s32` |  |  |
-| 0xe8 | `epvNoShot` | `s32` |  |  |
-| 0xec | `epvNoShl` | `s32` |  |  |
-| 0xf0 | `epvNoHit` | `s32` |  |  |
-| 0xf4 | `epvNoFinish` | `s32` |  |  |
-| 0xf8 | `epvNoCheckIn` | `s32` |  |  |
-| 0xfc | `epvCheckInterval` | `f32` |  |  |
-| 0x100 | `hitMarkType` | `cShlParamBase::HIT_MARK_TYPE` |  |  |
-| 0x104 | `efOption` | `u32` |  |  |
-| 0x108 | `padVib` | `s32` |  |  |
-| 0x10c | `padVibHit` | `s32` |  |  |
-| 0x110 | `padVibEnd` | `s32` |  |  |
-| 0x114 | `padVibOption` | `u32` |  |  |
-| 0x118 | `seResType` | `cShlParamBase::RESOURCE_TYPE` |  |  |
-| 0x11c | `seHitResType` | `cShlParamBase::RESOURCE_TYPE` |  |  |
-| 0x120 | `seNoShot` | `s32` |  |  |
-| 0x124 | `seNoHit` | `s32` |  |  |
-| 0x128 | `seNoLoop` | `s32` |  |  |
-| 0x12c | `seNoLoopStop` | `s32` |  |  |
-| 0x130 | `seLoopJoint` | `s32` |  |  |
-| 0x134 | `seNoFinish` | `s32` |  |  |
-| 0x138 | `seNoCheckIn` | `s32` |  |  |
-| 0x13c | `seCheckInterval` | `f32` |  |  |
-| 0x140 | `seOption` | `u32` |  |  |
-| 0x144 | `isUseModel` | `bool` |  |  |
-| 0x148 | `modelResPath` | `MtString` | 8 |  |
-| 0x150 | `modelDrawMode` | `u32` |  |  |
-| 0x154 | `groundCkUnderHeight` | `f32` |  |  |
-| 0x158 | `pGroupParam` | `const cShlGroupParam*` |  |  |
+| 0x8 | `axis` | `nShlBase::SHL_AXIS` |  | The axis it moves along (`nShlBase::SHL_AXIS`). *(inferred: the name)* |
+| 0xc | `shlSetType` | `cShlParamBase::SET_TYPE` |  | How it is placed when it spawns (`SET_TYPE`). *(inferred: the name)* |
+| 0x10 | `groundCkHeight` | `f32` |  | The height above which it checks for ground. *(inferred: the name)* |
+| 0x14 | `groundOfs` | `f32` |  | Its offset from the ground. *(inferred: the name)* |
+| 0x20 | `rotSpd` | `MtVector3` | 16 | Its spin per axis. *(inferred: the name)* |
+| 0x30 | `isNoUseScale` | `bool` |  | It ignores the owner's scale. *(inferred: the name)* |
+| 0x34 | `scale` | `f32` |  | Its scale. *(inferred: the name)* |
+| 0x38 | `initWaitFrame` | `f32` |  | Frames before it starts. *(inferred: the name)* |
+| 0x3c | `camResType` | `cShlParamBase::CAM_RES_TYPE` |  | Where its camera data comes from (`CAM_RES_TYPE`). *(inferred: the name)* |
+| 0x40 | `cameraNo` | `s32` |  | The camera it uses. *(inferred: the name)* |
+| 0x44 | `limitID` | `nShlBase::LIMIT_ID` |  | The limit group that caps how many exist (`nShlBase::LIMIT_ID`). *(inferred: the name)* |
+| 0x48 | `shlID` | `nShlBase::SHL_ID` |  | The projectile's kind (`nShlBase::SHL_ID`). *(inferred: the name)* |
+| 0x4c | `shlOption` | `u32` |  | Option bits. *(inferred: the name)* |
+| 0x50 | `shlAbilityOption` | `u32` |  | Augment option bits. *(inferred: the name)* |
+| 0x54 | `shlDeleteBit` | `u32` |  | When it is deleted. *(inferred: the name)* |
+| 0x58 | `noDamageShlID` | `nShlBase::SHL_ID` |  | The kind it turns into on no damage. *(inferred: the name)* |
+| 0x5c | `noHitShlID` | `nShlBase::SHL_ID` |  | The kind it turns into on no hit. *(inferred: the name)* |
+| 0x60 | `isTimeDie` | `bool` |  | It dies after `dieFrame`. *(inferred: the name)* |
+| 0x64 | `dieFrame` | `f32` |  | Its life in frames. *(inferred: the name)* |
+| 0x68 | `shlNoDie` | `s32` |  | The projectile it spawns on death. *(inferred: the name)* |
+| 0x6c | `findGroundHeight` | `f32` |  | How far down it looks for ground. *(inferred: the name)* |
+| 0x70 | `dieFramePutTypeEx` | `f32` |  | A second life for a placed projectile. *(inferred: the name)* |
+| 0x74 | `isBreak` | `bool` |  | It can be broken. *(inferred: the name)* |
+| 0x78 | `shlNoBreak` | `s32` |  | The projectile it spawns when broken. *(inferred: the name)* |
+| 0x7c | `dmgShlNo` | `s32` |  | The projectile its damage spawns. *(inferred: the name)* |
+| 0x80 | `dmgShlInterval` | `f32` |  | The interval of that damage. *(inferred: the name)* |
+| 0x84 | `damageAttr` | `u32` |  | Damage attribute bits. *(inferred: the name)* |
+| 0x88 | `isUseHitGroup` | `bool` |  | It uses a hit group. *(inferred: the name)* |
+| 0x8c | `hitGroup` | `u32` |  | The hit group: one hit per group. *(inferred: the name)* |
+| 0x90 | `isAtkFlgKibakuNoHit` | `bool` |  | An explosion (kibaku) does not hit with it. *(inferred: the name)* |
+| 0x91 | `isShotWallCheck` | `bool` |  | It checks for walls when shot. *(inferred: the name)* |
+| 0x94 | `shotWallJnt` | `s32` |  | The joint the wall check starts from. *(inferred: the name)* |
+| 0x98 | `changeActToDieFrame` | `f32` |  | Frames before it switches to dying. *(inferred: the name)* |
+| 0x9c | `seq_0` | `s32` |  | The first attack's sequence. *(inferred: the name)* |
+| 0xa0 | `at_0` | `s32` |  | The first attack's attack id. *(inferred: the name)* |
+| 0xa4 | `shared_uid_0` | `s32` |  | The first attack's shared id. *(inferred: the name)* |
+| 0xa8 | `colTimer_0` | `f32` |  | The first attack's collision timer. *(inferred: the name)* |
+| 0xac | `seq_1` | `s32` |  | The second attack's sequence. *(inferred: the name)* |
+| 0xb0 | `at_1` | `s32` |  | The second attack's attack id. *(inferred: the name)* |
+| 0xb4 | `shared_uid_1` | `s32` |  | The second attack's shared id. *(inferred: the name)* |
+| 0xb8 | `colTimer_1` | `f32` |  | The second attack's collision timer. *(inferred: the name)* |
+| 0xbc | `seq_2` | `s32` |  | The third attack's sequence. *(inferred: the name)* |
+| 0xc0 | `at_2` | `s32` |  | The third attack's attack id. *(inferred: the name)* |
+| 0xc4 | `shared_uid_2` | `s32` |  | The third attack's shared id. *(inferred: the name)* |
+| 0xc8 | `noticeType` | `nShlBase::NOTICE_SHL_ID` |  | The warning it raises (`NOTICE_SHL_ID`). *(inferred: the name)* |
+| 0xcc | `noticeTime` | `f32` |  | The warning's lead time. *(inferred: the name)* |
+| 0xd0 | `maxHitCount` | `s32` |  | The most hits it lands. *(inferred: the name)* |
+| 0xd4 | `isMaxHitDie` | `bool` |  | It dies at `maxHitCount`. *(inferred: the name)* |
+| 0xd8 | `colCustomId` | `s32` |  | A custom collision id. *(inferred: the name)* |
+| 0xdc | `criticalBit` | `u8` |  | Critical-hit bits. *(inferred: the name)* |
+| 0xe0 | `epvResType` | `cShlParamBase::RESOURCE_TYPE` |  | Which effect provider it uses (`RESOURCE_TYPE`). *(inferred: the name)* |
+| 0xe4 | `epvIndex` | `s32` |  | The effect set's index. *(inferred: the name)* |
+| 0xe8 | `epvNoShot` | `s32` |  | The effect when shot. *(inferred: the name)* |
+| 0xec | `epvNoShl` | `s32` |  | The effect while flying. *(inferred: the name)* |
+| 0xf0 | `epvNoHit` | `s32` |  | The effect on a hit. *(inferred: the name)* |
+| 0xf4 | `epvNoFinish` | `s32` |  | The effect when it ends. *(inferred: the name)* |
+| 0xf8 | `epvNoCheckIn` | `s32` |  | The effect on a check. *(inferred: the name)* |
+| 0xfc | `epvCheckInterval` | `f32` |  | The interval of that check. *(inferred: the name)* |
+| 0x100 | `hitMarkType` | `cShlParamBase::HIT_MARK_TYPE` |  | The hit mark it leaves (`HIT_MARK_TYPE`). *(inferred: the name)* |
+| 0x104 | `efOption` | `u32` |  | Effect options. *(inferred: the name)* |
+| 0x108 | `padVib` | `s32` |  | The pad vibration when shot. *(inferred: the name)* |
+| 0x10c | `padVibHit` | `s32` |  | The vibration on a hit. *(inferred: the name)* |
+| 0x110 | `padVibEnd` | `s32` |  | The vibration when it ends. *(inferred: the name)* |
+| 0x114 | `padVibOption` | `u32` |  | Vibration options. *(inferred: the name)* |
+| 0x118 | `seResType` | `cShlParamBase::RESOURCE_TYPE` |  | Which sound request it uses. *(inferred: the name)* |
+| 0x11c | `seHitResType` | `cShlParamBase::RESOURCE_TYPE` |  | Which sound request its hits use. *(inferred: the name)* |
+| 0x120 | `seNoShot` | `s32` |  | The sound when shot. *(inferred: the name)* |
+| 0x124 | `seNoHit` | `s32` |  | The sound on a hit. *(inferred: the name)* |
+| 0x128 | `seNoLoop` | `s32` |  | The looping sound in flight. *(inferred: the name)* |
+| 0x12c | `seNoLoopStop` | `s32` |  | The sound that stops the loop. *(inferred: the name)* |
+| 0x130 | `seLoopJoint` | `s32` |  | The joint the loop plays at. *(inferred: the name)* |
+| 0x134 | `seNoFinish` | `s32` |  | The sound when it ends. *(inferred: the name)* |
+| 0x138 | `seNoCheckIn` | `s32` |  | The sound on a check. *(inferred: the name)* |
+| 0x13c | `seCheckInterval` | `f32` |  | The interval of that check. *(inferred: the name)* |
+| 0x140 | `seOption` | `u32` |  | Sound options. *(inferred: the name)* |
+| 0x144 | `isUseModel` | `bool` |  | It draws a model. *(inferred: the name)* |
+| 0x148 | `modelResPath` | `MtString` | 8 | The model's path. *(inferred: the name)* |
+| 0x150 | `modelDrawMode` | `u32` |  | How the model draws. *(inferred: the name)* |
+| 0x154 | `groundCkUnderHeight` | `f32` |  | How far below it checks for ground. *(inferred: the name)* |
+| 0x158 | `pGroupParam` | `const cShlGroupParam*` |  | The group it belongs to. *(inferred: the name)* |
 
 ## Enums
 

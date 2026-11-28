@@ -15,20 +15,20 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `next_in` | `Bytef*` |  |  |
-| 0x8 | `avail_in` | `uInt` |  |  |
-| 0x10 | `total_in` | `uLong` |  |  |
-| 0x18 | `next_out` | `Bytef*` |  |  |
-| 0x20 | `avail_out` | `uInt` |  |  |
-| 0x28 | `total_out` | `uLong` |  |  |
-| 0x30 | `msg` | `char*` |  |  |
-| 0x38 | `state` | `internal_state*` |  |  |
-| 0x40 | `zalloc` | `alloc_func` |  |  |
-| 0x48 | `zfree` | `free_func` |  |  |
-| 0x50 | `opaque` | `voidpf` |  |  |
-| 0x58 | `data_type` | `int` |  |  |
-| 0x60 | `adler` | `uLong` |  |  |
-| 0x68 | `reserved` | `uLong` |  |  |
+| 0x0 | `next_in` | `Bytef*` |  | The next input byte (zlib's `z_stream`, `zlib.h`). |
+| 0x8 | `avail_in` | `uInt` |  | The bytes available at `next_in` (`zlib.h`). |
+| 0x10 | `total_in` | `uLong` |  | The input bytes read so far (`zlib.h`). |
+| 0x18 | `next_out` | `Bytef*` |  | Where the next output byte goes (`zlib.h`). |
+| 0x20 | `avail_out` | `uInt` |  | The space left at `next_out` (`zlib.h`). |
+| 0x28 | `total_out` | `uLong` |  | The bytes written so far (`zlib.h`). |
+| 0x30 | `msg` | `char*` |  | The last error message, or null (`zlib.h`). |
+| 0x38 | `state` | `internal_state*` |  | zlib's internal state (`zlib.h`). |
+| 0x40 | `zalloc` | `alloc_func` |  | The allocation callback (`zlib.h`). |
+| 0x48 | `zfree` | `free_func` |  | The free callback (`zlib.h`). |
+| 0x50 | `opaque` | `voidpf` |  | The private value passed to the callbacks (`zlib.h`). |
+| 0x58 | `data_type` | `int` |  | A guess at the data's type, text or binary (`zlib.h`). |
+| 0x60 | `adler` | `uLong` |  | The Adler-32 of the data so far (`zlib.h`). |
+| 0x68 | `reserved` | `uLong` |  | Reserved for later use (`zlib.h`). |
 
 ## Where the code reads it
 

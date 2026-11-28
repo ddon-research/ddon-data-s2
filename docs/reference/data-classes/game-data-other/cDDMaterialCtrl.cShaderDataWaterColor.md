@@ -15,9 +15,9 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x28 | `mpDefWaterColorBottom` | `MtVector3*` |  |  |
-| 0x30 | `mpDefReflectiveColor` | `MtVector3*` |  |  |
-| 0x38 | `mpDefWaterColorTop` | `MtVector3*` |  |  |
+| 0x28 | `mpDefWaterColorBottom` | `MtVector3*` |  | The default colour at the water's bottom. *(inferred: the name)* |
+| 0x30 | `mpDefReflectiveColor` | `MtVector3*` |  | The default reflection colour. *(inferred: the name)* |
+| 0x38 | `mpDefWaterColorTop` | `MtVector3*` |  | The default colour at the water's top. *(inferred: the name)* |
 
 ## Where the code reads it
 

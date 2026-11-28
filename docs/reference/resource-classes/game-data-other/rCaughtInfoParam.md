@@ -46,6 +46,8 @@ A default [rTbl2](../../formats/rtbl2.md) table: version, record count (3 in 55 
 
 ## Data model
 
+How an enemy can be grabbed. One file per enemy kind (197, as `em_goblin_s.caip`) lists the catch kinds that work on it, each `cCaughtInfoParam` naming them as a bit set (ddon-extractor's names: a human's bear-down, a cyclops's or an orc's grab), the caught-action row it plays and the fixed offset of the caught body from the catcher.
+
 <!-- data-model:generated begin -->
 The classes `rCaughtInfoParam` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -59,8 +61,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cCaughtInfoParam`](../../data-classes/game-data-other/cCaughtInfoParam.md) |  | `MtObject` | 4 |
-| `rCaughtInfoParam::MyDTI` |  | `MtDTI` | 0 |
+| [`cCaughtInfoParam`](../../data-classes/game-data-other/cCaughtInfoParam.md) | How one kind of catch grabs this enemy: 197 files, one per enemy kind (`em_goblin_s.caip` holds 3). | `MtObject` | 4 |
+| `rCaughtInfoParam::MyDTI` | The run-time type record of the class; no data. | `MtDTI` | 0 |
 
 ### Fields of `rCaughtInfoParam`
 

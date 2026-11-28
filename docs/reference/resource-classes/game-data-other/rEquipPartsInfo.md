@@ -34,6 +34,8 @@ A list of equipment part numbers for the character editor, kept as one block *(i
 
 ## Data model
 
+Which meshes each equipment slot switches on the body. It is the twin of [rPlPartsInfo](rPlPartsInfo.md), for equipment instead of the body: the same header and lists of model part numbers, here 7, one per equipment slot. `rEquipPartsInfo::setEquipPartsDispFlag(parts, flag, pEquip)` maps a slot 0 to 6 through a fixed table to its list and sets or clears each listed part's bit in `cpEquip::mEquipPartsDisp`, the 512 display bits that `rPlPartsInfo::setParts` then copies to the model. The equipment component, its slots and the material controller it reaches are described on [rPlPartsInfo](rPlPartsInfo.md) and their own pages; [Equipment parts](../../../explanation/resources/equipment-parts.md) puts them together.
+
 <!-- data-model:generated begin -->
 The classes `rEquipPartsInfo` holds its data in, from the DWARF layout records: 65 types with 352 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -47,14 +49,14 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cpEquip`](../../data-classes/game-data-other/cpEquip.md) |  | `cpComponent` | 21 |
-| `rEquipPartsInfo::MyDTI` |  | `MtDTI` | 0 |
+| [`cpEquip`](../../data-classes/game-data-other/cpEquip.md) | The equipment component: `setEquipPartsDispFlag` sets its part-display bits. | `cpComponent` | 21 |
+| `rEquipPartsInfo::MyDTI` | The run-time type record of the class; no data. | `MtDTI` | 0 |
 
 ### Fields of `rEquipPartsInfo`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mpHeader` | `rEquipPartsInfo::HEADER*` |  |  |
+| 0x70 | `mpHeader` | `rEquipPartsInfo::HEADER*` |  | The whole file as one block: the `HEADER`, then the part lists. *(read: `load`)* |
 
 ### Nested types
 
@@ -64,10 +66,10 @@ A struct of 24 bytes (0x18); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `magic` | `u32` |  |  |
-| 0x4 | `version` | `u32` |  |  |
-| 0x8 | `parts_num` | `u32` |  |  |
-| 0x10 | `parts` | `s16*` |  |  |
+| 0x0 | `magic` | `u32` |  | `EPI\0` (0x495045). *(read: `load`)* |
+| 0x4 | `version` | `u32` |  | 1. *(read: `load`)* |
+| 0x8 | `parts_num` | `u32` |  | The number of equipment slots the file lists, 7 in `equip_parts.epi`. |
+| 0x10 | `parts` | `s16*` |  | The slot table: `parts_num` `s16` starts, each of a run of model part ids ended by -1; `setEquipPartsDispFlag(parts)` maps a slot 0 to 6 through a fixed table to an entry and sets or clears each listed id's bit in `cpEquip::mEquipPartsDisp`. |
 
 #### `rEquipPartsInfo::MyDTI`
 

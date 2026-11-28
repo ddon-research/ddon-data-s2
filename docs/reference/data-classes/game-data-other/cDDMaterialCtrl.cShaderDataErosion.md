@@ -15,12 +15,12 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x50 | `mLevel` | `s32` |  |  |
-| 0x54 | `mApplicateATbl` | `f32[3]` |  |  |
-| 0x60 | `mFactorNTbl` | `f32[3]` |  |  |
-| 0x6c | `mFactorSTbl` | `f32[3]` |  |  |
-| 0x78 | `USE_FRAME` | `f32` |  |  |
-| 0x7c | `mPassageFrame` | `f32` |  |  |
+| 0x50 | `mLevel` | `s32` |  | The corruption level, an index into the three tables. *(inferred: the name)* |
+| 0x54 | `mApplicateATbl` | `f32[3]` |  | The amount applied per level. *(inferred: the name)* |
+| 0x60 | `mFactorNTbl` | `f32[3]` |  | The normal factor per level. *(inferred: the name)* |
+| 0x6c | `mFactorSTbl` | `f32[3]` |  | The specular factor per level. *(inferred: the name)* |
+| 0x78 | `USE_FRAME` | `f32` |  | The frames the change takes. *(inferred: the name)* |
+| 0x7c | `mPassageFrame` | `f32` |  | The frames since the mode began. *(inferred: the name)* |
 
 ## Where the code reads it
 

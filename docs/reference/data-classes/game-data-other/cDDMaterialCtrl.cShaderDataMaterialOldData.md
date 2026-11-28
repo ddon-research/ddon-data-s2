@@ -15,7 +15,7 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x28 | `mpBAlphaClipThreshold` | `f32*` |  |  |
+| 0x28 | `mpBAlphaClipThreshold` | `f32*` |  | Where the saved alpha-clip threshold is kept. *(inferred: the name)* |
 
 ## Where the code reads it
 

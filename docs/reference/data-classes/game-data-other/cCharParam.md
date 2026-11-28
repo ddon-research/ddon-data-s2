@@ -14,7 +14,7 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mVersion` | `u16` |  |  |
+| 0x8 | `mVersion` | `u16` |  | The parameter block's version. *(inferred: the name)* |
 
 ## Where the code reads it
 

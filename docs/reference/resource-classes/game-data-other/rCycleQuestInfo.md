@@ -51,6 +51,8 @@ The first 8 of 11 members.
 
 ## Data model
 
+The cycle contents: 10 entries, each with the NPC to meet and the stage to meet in, and its situations, each a set of texts. The ids resolve through the game's own tables: cycle content 1001 is met with Alan (NPC 1027) at The White Dragon Temple (stage 200), 1002 with Zerkin (1035) at Cave Harbor (203), as ddon-extractor's lookups of the NPC ledger and the stage list show.
+
 <!-- data-model:generated begin -->
 The classes `rCycleQuestInfo` holds its data in, from the DWARF layout records: 5 types with 13 fields, 5 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -64,17 +66,17 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rCycleQuestInfo::MyDTI` |  | `MtDTI` | 0 |
-| `rCycleQuestInfo::cCycleQuestInfo` |  | `MtObject` | 9 |
-| `rCycleQuestInfo::cCycleQuestInfo::MyDTI` |  | `MtDTI` | 0 |
-| `rCycleQuestInfo::cCycleQuestSituationInfo` |  | `MtObject` | 4 |
-| `rCycleQuestInfo::cCycleQuestSituationInfo::MyDTI` |  | `MtDTI` | 0 |
+| `rCycleQuestInfo::MyDTI` | The run-time type record of the class; no data. | `MtDTI` | 0 |
+| `rCycleQuestInfo::cCycleQuestInfo` | One cycle content (an Extreme Mission cycle): 10 in the one file, each with its gathering NPC and stage, as cycle 1's first: NPC 1027 Alan at stage 200, The White Dragon Temple *(names: ddon-extractor's NPC and stage lookups)*. | `MtObject` | 9 |
+| `rCycleQuestInfo::cCycleQuestInfo::MyDTI` | The run-time type record of the class; no data. | `MtDTI` | 0 |
+| `rCycleQuestInfo::cCycleQuestSituationInfo` | One situation of a cycle content: its name, state and detail texts. | `MtObject` | 4 |
+| `rCycleQuestInfo::cCycleQuestSituationInfo::MyDTI` | The run-time type record of the class; no data. | `MtDTI` | 0 |
 
 ### Fields of `rCycleQuestInfo`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mCycleQuestInfo` | `MtTypedArray<rCycleQuestInfo::cCycleQuestInfo>` | 32 |  |
+| 0x70 | `mCycleQuestInfo` | `MtTypedArray<rCycleQuestInfo::cCycleQuestInfo>` | 32 | The 10 cycle contents. |
 
 ### Nested types
 
@@ -90,15 +92,15 @@ A class of 80 bytes (0x50); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mCycleNo` | `u32` |  |  |
-| 0xc | `mCycleSubNo` | `u32` |  |  |
-| 0x10 | `mContentNameIdx` | `u32` |  |  |
-| 0x14 | `mContentInfoIdx` | `u32` |  |  |
-| 0x18 | `mGatherInfoIdx` | `u32` |  |  |
-| 0x20 | `mSituationInfo` | `MtTypedArray<rCycleQuestInfo::cCycleQuestSituationInfo>` | 32 |  |
-| 0x40 | `mGatherNpcId` | `u32` |  |  |
-| 0x44 | `mGatherStageNo` | `u32` |  |  |
-| 0x48 | `mGatherStartPos` | `u32` |  |  |
+| 0x8 | `mCycleNo` | `u32` |  | The cycle (1 to 3 in the file). *(inferred: the name)* |
+| 0xc | `mCycleSubNo` | `u32` |  | The content within the cycle, cycle × 1000 + n (1001, 1002, 3002). *(values)* |
+| 0x10 | `mContentNameIdx` | `u32` |  | The message number of the content's name. *(inferred: the name)* |
+| 0x14 | `mContentInfoIdx` | `u32` |  | The message number of its description. *(inferred: the name)* |
+| 0x18 | `mGatherInfoIdx` | `u32` |  | The message number of the gathering text. *(inferred: the name)* |
+| 0x20 | `mSituationInfo` | `MtTypedArray<rCycleQuestInfo::cCycleQuestSituationInfo>` | 32 | The content's situations (10 for 1001). |
+| 0x40 | `mGatherNpcId` | `u32` |  | The NPC to meet, an NPC ledger id: 1027 is Alan, 1035 Zerkin *(names: the NPC ledger through ddon-extractor)*. |
+| 0x44 | `mGatherStageNo` | `u32` |  | The stage to meet in: 200 The White Dragon Temple, 203 Cave Harbor *(names: the stage list through ddon-extractor)*. |
+| 0x48 | `mGatherStartPos` | `u32` |  | The start position in that stage. *(inferred: the name)* |
 
 #### `rCycleQuestInfo::cCycleQuestInfo::MyDTI`
 
@@ -112,10 +114,10 @@ A class of 24 bytes (0x18); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mSituationNo` | `u32` |  |  |
-| 0xc | `mSituationNameIdx` | `u32` |  |  |
-| 0x10 | `mSituationStateIdx` | `u32` |  |  |
-| 0x14 | `mSituationDetailIdx` | `u32` |  |  |
+| 0x8 | `mSituationNo` | `u32` |  | The situation's number, from 1. *(inferred: the name)* |
+| 0xc | `mSituationNameIdx` | `u32` |  | The message number of its name. *(inferred: the name)* |
+| 0x10 | `mSituationStateIdx` | `u32` |  | The message number of its state. *(inferred: the name)* |
+| 0x14 | `mSituationDetailIdx` | `u32` |  | The message number of its detail. *(inferred: the name)* |
 
 #### `rCycleQuestInfo::cCycleQuestSituationInfo::MyDTI`
 

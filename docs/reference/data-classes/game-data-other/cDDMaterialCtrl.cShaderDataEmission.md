@@ -15,13 +15,13 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x30 | `mEmissionColor` | `MtVector3` | 16 |  |
-| 0x40 | `mEmissionBlendColor` | `MtVector3` | 16 |  |
-| 0x50 | `mEmissionBlendFactor` | `f32` |  |  |
-| 0x54 | `mEmissionIntensity` | `f32` |  |  |
-| 0x58 | `mDiffuseBlendFactor` | `f32` |  |  |
-| 0x60 | `mDiffuseColor` | `MtVector3` | 16 |  |
-| 0x70 | `mDiffuseBlendColor` | `MtVector3` | 16 |  |
+| 0x30 | `mEmissionColor` | `MtVector3` | 16 | The glow colour. *(inferred: the name)* |
+| 0x40 | `mEmissionBlendColor` | `MtVector3` | 16 | The colour it blends to. *(inferred: the name)* |
+| 0x50 | `mEmissionBlendFactor` | `f32` |  | The blend amount. *(inferred: the name)* |
+| 0x54 | `mEmissionIntensity` | `f32` |  | The glow strength. *(inferred: the name)* |
+| 0x58 | `mDiffuseBlendFactor` | `f32` |  | The diffuse blend amount. *(inferred: the name)* |
+| 0x60 | `mDiffuseColor` | `MtVector3` | 16 | The diffuse colour. *(inferred: the name)* |
+| 0x70 | `mDiffuseBlendColor` | `MtVector3` | 16 | The diffuse colour it blends to. *(inferred: the name)* |
 
 ## Where the code reads it
 

@@ -46,6 +46,8 @@ The list of tutorial guides: per guide its id, sort order, title message index, 
 
 ## Data model
 
+The guide's tutorial pages: 174, each with its title, category and the quest that opens it ("Main Quests", in "About Quests", opens with "The Slumbering God"; the names resolve through the guide's messages and the quest list). [Tutorials and guides](../../../explanation/features/tutorials.md) explains them.
+
 <!-- data-model:generated begin -->
 The classes `rTutorialList` holds its data in, from the DWARF layout records: 3 types with 5 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -59,15 +61,15 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rTutorialList::MyDTI` |  | `MtDTI` | 0 |
-| `rTutorialList::cTutorialNode` |  | `MtObject` | 5 |
-| `rTutorialList::cTutorialNode::MyDTI` |  | `MtDTI` | 0 |
+| `rTutorialList::MyDTI` | The run-time type record of the class; no data. | `MtDTI` | 0 |
+| `rTutorialList::cTutorialNode` | One tutorial page of the guide: 174 in `tutorial_guide_list.tlt`, as 8 "Main Quests" in the category "About Quests" *(names: ddon-extractor's GMD lookup)*. | `MtObject` | 5 |
+| `rTutorialList::cTutorialNode::MyDTI` | The run-time type record of the class; no data. | `MtDTI` | 0 |
 
 ### Fields of `rTutorialList`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mArray` | `MtTypedArray<rTutorialList::cTutorialNode>` | 32 |  |
+| 0x70 | `mArray` | `MtTypedArray<rTutorialList::cTutorialNode>` | 32 | The 174 pages. |
 
 ### Nested types
 
@@ -83,11 +85,11 @@ A class of 32 bytes (0x20); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mId` | `u32` |  |  |
-| 0xc | `mSortNo` | `u32` |  |  |
-| 0x10 | `mTitleGmdIdx` | `u32` |  |  |
-| 0x14 | `mCategory` | `u32` |  |  |
-| 0x18 | `mOpenQuestId` | `u32` |  |  |
+| 0x8 | `mId` | `u32` |  | The page's id. *(inferred: the name)* |
+| 0xc | `mSortNo` | `u32` |  | Its place in the guide's order. *(inferred: the name)* |
+| 0x10 | `mTitleGmdIdx` | `u32` |  | The message number of its title. *(names: ddon-extractor)* |
+| 0x14 | `mCategory` | `u32` |  | Its category: 0 "The Arisen", 3 "About Quests", 5 "Menu Functions" *(names: ddon-extractor)*. |
+| 0x18 | `mOpenQuestId` | `u32` |  | The quest whose progress opens the page: 2 "The Slumbering God", 3 "Envoy of Reconciliation" *(names: ddon-extractor's quest lookup)*. |
 
 #### `rTutorialList::cTutorialNode::MyDTI`
 

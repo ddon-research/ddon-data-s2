@@ -55,6 +55,8 @@ The first 8 of 31 members.
 
 ## Data model
 
+`rItemList` is the item catalogue: every item the game knows, what kind it is and what it does. One record, `rItemList::rItemParam`, stands for each of the 13,459 items, keyed by an item id the rest of the game names it by (a quest reward, a shop's goods, a gathering list). The record carries what every item has (its name's message number, category, price, stack size, rank, level and job limits, icon) and points into five shared pools for what only some items have: the effects of usable items (`rParam`: 200 HP for a Healing Potion), bonuses against enemy families (`rVsEnemyParam`), and for the 11,683 pieces of equipment a weapon or an armour record (`rWeaponParam`, `rProtectorParam`) whose small bonuses (`rEquipParamS8`: a resistance, an inflicted status) sit in a fifth pool. A weapon's or armour's `mModelTagId` names the archive its model comes from, which is how an item becomes something a character wears ([Equipment parts](../../../explanation/resources/equipment-parts.md)). How the game uses the catalogue, from the bags to crafting, is on [Items, equipment and crafting](../../../explanation/features/items.md).
+
 <!-- data-model:generated begin -->
 The classes `rItemList` holds its data in, from the DWARF layout records: 26 types with 247 fields, 17 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -68,42 +70,42 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| `rItemList::MyDTI` |  | `MtDTI` | 0 |
-| `rItemList::rEquipParamS32` |  | `MtObject` | 3 |
-| `rItemList::rEquipParamS32::MyDTI` |  | `MtDTI` | 0 |
-| `rItemList::rEquipParamS8` |  | `MtObject` | 3 |
-| `rItemList::rEquipParamS8::MyDTI` |  | `MtDTI` | 0 |
-| `rItemList::rItemParam` |  | `MtObject` | 22 |
-| `rItemList::rItemParam::MyDTI` |  | `MtDTI` | 0 |
-| `rItemList::rItemParamXml` |  | `MtObject` | 132 |
-| `rItemList::rItemParamXml::MyDTI` |  | `MtDTI` | 0 |
-| `rItemList::rParam` |  | `MtObject` | 2 |
-| `rItemList::rParam::MyDTI` |  | `MtDTI` | 0 |
-| `rItemList::rProtectorParam` |  | `MtObject` | 17 |
-| `rItemList::rProtectorParam::MyDTI` |  | `MtDTI` | 0 |
-| `rItemList::rVsEnemyParam` |  | `MtObject` | 2 |
-| `rItemList::rVsEnemyParam::MyDTI` |  | `MtDTI` | 0 |
-| `rItemList::rWeaponParam` |  | `MtObject` | 21 |
-| `rItemList::rWeaponParam::MyDTI` |  | `MtDTI` | 0 |
+| `rItemList::MyDTI` | The run-time type record of the class; no data from the file. | `MtDTI` | 0 |
+| `rItemList::rEquipParamS32` | A 32-bit form of the equipment bonus; the load never builds one. *(inferred: no read of it in `rItemList::load`)* | `MtObject` | 3 |
+| `rItemList::rEquipParamS32::MyDTI` | The run-time type record of the class; no data. | `MtDTI` | 0 |
+| `rItemList::rEquipParamS8` | A small equipment bonus (a resistance, an inflicted status, a slayer bonus; `KIND_TYPE`): 6,386 in the file, shared by the weapons and the armour. | `MtObject` | 3 |
+| `rItemList::rEquipParamS8::MyDTI` | The run-time type record of the class; no data. | `MtDTI` | 0 |
+| `rItemList::rItemParam` | One item of the catalogue: 13,459 in the file, ids 34 to 17,154, each read by `rItemParam::load`. 11,683 are equipment, 1,224 materials, 330 consumables, the rest key, job, furniture, recipe and other items. | `MtObject` | 22 |
+| `rItemList::rItemParam::MyDTI` | The run-time type record of the class; no data. | `MtDTI` | 0 |
+| `rItemList::rItemParamXml` | The flat, editor-side form of an item, every value in one record; no file reads it. *(inferred: the name and no read in `load`)* | `MtObject` | 132 |
+| `rItemList::rItemParamXml::MyDTI` | The run-time type record of the class; no data. | `MtDTI` | 0 |
+| `rItemList::rParam` | An effect of a usable item (HP or stamina recovered, a status cleared, AP or JP gained, a skill or ability learned): 1,120 in the file, one pool the items point into. | `MtObject` | 2 |
+| `rItemList::rParam::MyDTI` | The run-time type record of the class; no data. | `MtDTI` | 0 |
+| `rItemList::rProtectorParam` | The combat data of armour, clothing and accessories (equipment categories 3 to 12): 6,840 in the file. | `MtObject` | 17 |
+| `rItemList::rProtectorParam::MyDTI` | The run-time type record of the class; no data. | `MtDTI` | 0 |
+| `rItemList::rVsEnemyParam` | A bonus against one enemy family (`EM_PHYLOGENY_KIND`): 973 in the file. | `MtObject` | 2 |
+| `rItemList::rVsEnemyParam::MyDTI` | The run-time type record of the class; no data. | `MtDTI` | 0 |
+| `rItemList::rWeaponParam` | The combat data of a weapon (equipment categories 1 and 2, main and sub weapon): 4,843 in the file. | `MtObject` | 21 |
+| `rItemList::rWeaponParam::MyDTI` | The run-time type record of the class; no data. | `MtDTI` | 0 |
 
 ### Fields of `rItemList`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mpItemList` | `rItemList::rItemParam*` |  |  |
-| 0x78 | `mArrayDataNum` | `u32` |  |  |
-| 0x80 | `mpParamList` | `rItemList::rParam*` |  |  |
-| 0x88 | `mArrayParamDataNum` | `u32` |  |  |
-| 0x90 | `mpVsParamList` | `rItemList::rVsEnemyParam*` |  |  |
-| 0x98 | `mArrayVsParamDataNum` | `u32` |  |  |
-| 0xa0 | `mpWeaponParamList` | `rItemList::rWeaponParam*` |  |  |
-| 0xa8 | `mArrayWeaponParamDataNum` | `u32` |  |  |
-| 0xb0 | `mpProtectParamList` | `rItemList::rProtectorParam*` |  |  |
-| 0xb8 | `mArrayProtectParamDataNum` | `u32` |  |  |
-| 0xc0 | `mpEquipParamS8List` | `rItemList::rEquipParamS8*` |  |  |
-| 0xc8 | `mArrayEquipParamS8DataNum` | `u32` |  |  |
-| 0xd0 | `mpIndexTbl` | `u16*` |  |  |
-| 0xd8 | `mMaxId` | `u32` |  |  |
+| 0x70 | `mpItemList` | `rItemList::rItemParam*` |  | The 13,459 item records, in file order. *(read: `load`)* |
+| 0x78 | `mArrayDataNum` | `u32` |  | The number of item records, the first count of the file. *(read: `load`)* |
+| 0x80 | `mpParamList` | `rItemList::rParam*` |  | The pool of usable-item effects (`rParam`), 1,120 records. *(read: `load`)* |
+| 0x88 | `mArrayParamDataNum` | `u32` |  | The size of the effect pool. *(read: `load`)* |
+| 0x90 | `mpVsParamList` | `rItemList::rVsEnemyParam*` |  | The pool of enemy-family bonuses, 973 records. *(read: `load`)* |
+| 0x98 | `mArrayVsParamDataNum` | `u32` |  | The size of the enemy-family pool. *(read: `load`)* |
+| 0xa0 | `mpWeaponParamList` | `rItemList::rWeaponParam*` |  | The pool of weapon records, 4,843. *(read: `load`)* |
+| 0xa8 | `mArrayWeaponParamDataNum` | `u32` |  | The size of the weapon pool. *(read: `load`)* |
+| 0xb0 | `mpProtectParamList` | `rItemList::rProtectorParam*` |  | The pool of armour records, 6,840. *(read: `load`)* |
+| 0xb8 | `mArrayProtectParamDataNum` | `u32` |  | The size of the armour pool. *(read: `load`)* |
+| 0xc0 | `mpEquipParamS8List` | `rItemList::rEquipParamS8*` |  | The pool of equipment bonuses, 6,386; each weapon or armour record takes a run of it. *(read: `load`)* |
+| 0xc8 | `mArrayEquipParamS8DataNum` | `u32` |  | The size of the bonus pool. *(read: `load`)* |
+| 0xd0 | `mpIndexTbl` | `u16*` |  | The item id → record index table, `mMaxId` + 1 entries, 0xffff where no item has the id; built by `createIndexTable`, read by `getItemList(id)`. |
+| 0xd8 | `mMaxId` | `u32` |  | The largest item id, 17,154 in this file. *(read: `createIndexTable`)* |
 
 ### Nested types
 
@@ -119,9 +121,9 @@ A class of 16 bytes (0x10); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mKindType` | `u8` |  |  |
-| 0x9 | `mForm` | `u8` |  |  |
-| 0xc | `mValue` | `rItemList::rEquipParamS32::PARAM` | 4 |  |
+| 0x8 | `mKindType` | `u8` |  | The bonus kind (`KIND_TYPE`). *(inferred: as `rEquipParamS8`)* |
+| 0x9 | `mForm` | `u8` |  | Which member of the value union holds the value. *(inferred: as `rEquipParamS8`)* |
+| 0xc | `mValue` | `rItemList::rEquipParamS32::PARAM` | 4 | The bonus value. *(inferred: as `rEquipParamS8`)* |
 
 #### `rItemList::rEquipParamS32::MyDTI`
 
@@ -135,10 +137,10 @@ A union of 4 bytes (0x4); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `(anonymous)` | `anonymous_type` |  |  |
-| 0x0 | `mValueS32` | `s32` |  |  |
-| 0x0 | `(anonymous)` | `anonymous_type` |  |  |
-| 0x0 | `mValueU32` | `u32` |  |  |
+| 0x0 | `(anonymous)` | `anonymous_type` |  | An unnamed struct of the union: the value with its padding. |
+| 0x0 | `mValueS32` | `s32` |  | The value read as signed. |
+| 0x0 | `(anonymous)` | `anonymous_type` |  | An unnamed struct of the union: the value with its padding. |
+| 0x0 | `mValueU32` | `u32` |  | The value read as unsigned. |
 
 #### `rItemList::rEquipParamS8`
 
@@ -146,9 +148,9 @@ A class of 16 bytes (0x10); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mKindType` | `u8` |  |  |
-| 0x9 | `mForm` | `u8` |  |  |
-| 0xa | `mValue` | `rItemList::rEquipParamS8::PARAM` | 2 |  |
+| 0x8 | `mKindType` | `u8` |  | The bonus kind, a `KIND_TYPE` enumerator: resistances (1 to 27), inflicted statuses and slayer bonuses; kind 60 is the most common (2,750 of 6,386). *(read: `rEquipParamS8::load`)* |
+| 0x9 | `mForm` | `u8` |  | `FORM_TYPE`: which member of `mValue` the load fills, s8 (0), u8 (1), s16 (2) or u16 (3); over the file 1,592, 1,232, 149 and 3,413. *(read: `rEquipParamS8::load`)* |
+| 0xa | `mValue` | `rItemList::rEquipParamS8::PARAM` | 2 | The bonus's size, 1 or 2 bytes in the file as `mForm` says. *(read: `rEquipParamS8::load`)* |
 
 #### `rItemList::rEquipParamS8::MyDTI`
 
@@ -162,16 +164,16 @@ A union of 2 bytes (0x2); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `(anonymous)` | `anonymous_type` |  |  |
-| 0x0 | `mValueS8` | `s8` |  |  |
-| 0x1 | `mPaddingS8` | `u8` |  |  |
-| 0x0 | `(anonymous)` | `anonymous_type` |  |  |
-| 0x0 | `mValueU8` | `u8` |  |  |
-| 0x1 | `mPaddingU8` | `u8` |  |  |
-| 0x0 | `(anonymous)` | `anonymous_type` |  |  |
-| 0x0 | `mValueS16` | `s16` |  |  |
-| 0x0 | `(anonymous)` | `anonymous_type` |  |  |
-| 0x0 | `mValueU16` | `u16` |  |  |
+| 0x0 | `(anonymous)` | `anonymous_type` |  | An unnamed struct of the union: one form of the value with its padding. |
+| 0x0 | `mValueS8` | `s8` |  | The value when `mForm` is `FORM_TYPE_S8`. |
+| 0x1 | `mPaddingS8` | `u8` |  | Unused byte beside the s8 value. |
+| 0x0 | `(anonymous)` | `anonymous_type` |  | An unnamed struct of the union: one form of the value with its padding. |
+| 0x0 | `mValueU8` | `u8` |  | The value when `mForm` is `FORM_TYPE_U8`. |
+| 0x1 | `mPaddingU8` | `u8` |  | Unused byte beside the u8 value. |
+| 0x0 | `(anonymous)` | `anonymous_type` |  | An unnamed struct of the union: one form of the value with its padding. |
+| 0x0 | `mValueS16` | `s16` |  | The value when `mForm` is `FORM_TYPE_S16`. |
+| 0x0 | `(anonymous)` | `anonymous_type` |  | An unnamed struct of the union: one form of the value with its padding. |
+| 0x0 | `mValueU16` | `u16` |  | The value when `mForm` is `FORM_TYPE_U16`. |
 
 #### `rItemList::rItemParam`
 
@@ -179,28 +181,28 @@ A class of 104 bytes (0x68); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mItemId` | `u32` |  |  |
-| 0xc | `mNameId` | `u32` |  |  |
-| 0x10 | `mCategory2` | `rItemList::rItemParam::SUB_CATEGORY` | 4 |  |
-| 0x14 | `mPrice` | `u32` |  |  |
-| 0x18 | `mSortNo` | `u32` |  |  |
-| 0x1c | `mNameSortNo` | `u32` |  |  |
-| 0x20 | `mAttackStatus` | `u32` |  |  |
-| 0x24 | `mIsUseJob` | `u32` |  |  |
-| 0x28 | `mpItemParamList` | `rItemList::rParam*` |  |  |
-| 0x30 | `mParamNum` | `u32` |  |  |
-| 0x38 | `mpVsEmList` | `rItemList::rVsEnemyParam*` |  |  |
-| 0x40 | `mVsEmNum` | `u32` |  |  |
-| 0x48 | `mpWeaponParam` | `rItemList::rWeaponParam*` |  |  |
-| 0x50 | `mpProtectorParam` | `rItemList::rProtectorParam*` |  |  |
-| 0x58 | `mFlag` | `u16` |  |  |
-| 0x5a | `mIconNo` | `u16` |  |  |
-| 0x5c | `mIsUseLv` | `u16` |  |  |
-| 0x5e | `mCategory` | `u8` |  |  |
-| 0x5f | `mStackMax` | `u8` |  |  |
-| 0x60 | `mRank` | `u8` |  |  |
-| 0x61 | `mGrade` | `u8` |  |  |
-| 0x62 | `mIconColNo` | `u8` |  |  |
+| 0x8 | `mItemId` | `u32` |  | The item id other data names the item by (quest rewards, shops, gathering lists); unique, 34 to 17,154. *(read: `getItemList` through `mpIndexTbl`)* |
+| 0xc | `mNameId` | `u32` |  | The message number of the item's name and description in the item-name and item-info GMDs: `getItemName` and `getItemInfo` look it up (item 34, name 0: "Healing Potion"). |
+| 0x10 | `mCategory2` | `rItemList::rItemParam::SUB_CATEGORY` | 4 | The sub-category union: for equipment the equipment category (byte 0) and sub-category (bytes 2 and 3), else the use or material category. *(read: `getEquipCategory`, `getEquipSubCategory`)* |
+| 0x14 | `mPrice` | `u32` |  | The item's price. *(inferred: the name; 7 for a Healing Potion)* |
+| 0x18 | `mSortNo` | `u32` |  | The item's place in the default sort order of item lists. *(read: the sorts of `sItemManager::cSortParam`)* |
+| 0x1c | `mNameSortNo` | `u32` |  | The item's place when lists sort by name. *(read: `sItemManager::cSortParam::sortByName`)* |
+| 0x20 | `mAttackStatus` | `u32` |  | The status a thrown item inflicts. *(inferred: the name; read by `cHumanActItemThrow::init`)* |
+| 0x24 | `mIsUseJob` | `u32` |  | A bit per job that may use the item, bit n for job n (`getUseJob(jobType)`); 0 means any job (ddon-extractor's names: 2 is Fighter). |
+| 0x28 | `mpItemParamList` | `rItemList::rParam*` |  | The item's effects, a run of `mParamNum` records in the effect pool. *(read: `rItemParam::load`)* |
+| 0x30 | `mParamNum` | `u32` |  | The number of effects. *(read: `rItemParam::load`)* |
+| 0x38 | `mpVsEmList` | `rItemList::rVsEnemyParam*` |  | The item's enemy-family bonuses, a run in the pool. *(read: `rItemParam::load`)* |
+| 0x40 | `mVsEmNum` | `u32` |  | The number of enemy-family bonuses. *(read: `rItemParam::load`)* |
+| 0x48 | `mpWeaponParam` | `rItemList::rWeaponParam*` |  | The weapon record, set when the item is a weapon (`isWeaponElement`), else null. *(read: `rItemParam::load`)* |
+| 0x50 | `mpProtectorParam` | `rItemList::rProtectorParam*` |  | The armour record, set when the item is armour (`isProtectorElement`), else null. *(read: `rItemParam::load`)* |
+| 0x58 | `mFlag` | `u16` |  | `FLAG_TYPE` bits: sellable (12,939 items), bazaar (615), not usable in the lobby (12), usable by NPCs (584). |
+| 0x5a | `mIconNo` | `u16` |  | The icon's number in the item icon sheet. *(inferred: the name)* |
+| 0x5c | `mIsUseLv` | `u16` |  | The level needed to use or equip the item, 0 to 80. *(read: `getUseLv`)* |
+| 0x5e | `mCategory` | `u8` |  | The item category, `ITEM_CATEGORY`: 1 use (330), 2 material (1,224), 3 equipment (11,683), 4 key (21), 5 job (19), 6 furniture (90), 7 recipe (58); the file also holds 8, 9, 10 and 12, past `CATEGORY_NUM`, which ddon-extractor names profile background, edit parts, emotion and pawn talk. *(read: `getEquipCategory` tests 3)* |
+| 0x5f | `mStackMax` | `u8` |  | How many fit in one stack: 1 (11,880 items), 10, 50, 99 or 255. *(read: `getStackMax`)* |
+| 0x60 | `mRank` | `u8` |  | The item's rank, 0 to 75. *(read: `getRank`)* |
+| 0x61 | `mGrade` | `u8` |  | The enhancement grade of an equipment item, 0 to 4 in nearly all (4,790 at 0). *(read: `getGrade`; `cGUIUtility::setupGradeIcon`)* |
+| 0x62 | `mIconColNo` | `u8` |  | The icon's colour variant. *(inferred: the name)* |
 
 #### `rItemList::rItemParam::MyDTI`
 
@@ -214,13 +216,13 @@ A union of 4 bytes (0x4); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `(anonymous)` | `anonymous_type` |  |  |
-| 0x0 | `mEquipCategory` | `u8` |  |  |
-| 0x1 | `_padding` | `u8` |  |  |
-| 0x2 | `mEquipSubCategory` | `u16` |  |  |
-| 0x0 | `mUseCategory` | `rItemList::USE_CATEGORY` |  |  |
-| 0x0 | `mMaterialCategory` | `rItemList::MATERIAL_CATEGORY` |  |  |
-| 0x0 | `mCategory` | `u32` |  |  |
+| 0x0 | `(anonymous)` | `anonymous_type` |  | The unnamed struct of the equipment form: `mEquipCategory`, `_padding`, `mEquipSubCategory`. |
+| 0x0 | `mEquipCategory` | `u8` |  | For an equipment item, the equipment slot category: 1 main weapon (4,171), 2 sub weapon (672), 3 helm, 4 body armour, 5 body clothing, 6 arms, 7 legs armour, 8 legs clothing, 9 accessory, 10 jewellery, 11 lantern, 12 costume (ddon-extractor's names); `getEquipCategory` maps 12 to 4. |
+| 0x1 | `_padding` | `u8` |  | Unused byte. |
+| 0x2 | `mEquipSubCategory` | `u16` |  | `EQUIP_SUB_CATEGORY` of an equipment item. *(read: `getEquipSubCategory`)* |
+| 0x0 | `mUseCategory` | `rItemList::USE_CATEGORY` |  | The use category of a consumable (`USE_CATEGORY`). |
+| 0x0 | `mMaterialCategory` | `rItemList::MATERIAL_CATEGORY` |  | The material category of a material (`MATERIAL_CATEGORY`). *(read: `getMaterialCategory`)* |
+| 0x0 | `mCategory` | `u32` |  | The whole union read as one `u32`. *(read: `rItemParam::load`)* |
 
 #### `rItemList::rItemParamXml`
 
@@ -228,138 +230,138 @@ A class of 352 bytes (0x160); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mItemId` | `u32` |  |  |
-| 0xc | `mNameId` | `u32` |  |  |
-| 0x10 | `mCategory` | `rItemList::ITEM_CATEGORY` |  |  |
-| 0x14 | `mMaterialCategory` | `rItemList::MATERIAL_CATEGORY` |  |  |
-| 0x18 | `mPrice` | `u32` |  |  |
-| 0x1c | `mIsSell` | `bool` |  |  |
-| 0x1d | `mIsBazaar` | `bool` |  |  |
-| 0x1e | `mStackMax` | `u8` |  |  |
-| 0x1f | `mRank` | `u8` |  |  |
-| 0x20 | `mGrade` | `u8` |  |  |
-| 0x21 | `mIconColNo` | `u8` |  |  |
-| 0x22 | `mIconNo` | `u16` |  |  |
-| 0x24 | `mArrowNum` | `u8` |  |  |
-| 0x25 | `mTShieldStorage` | `u8` |  |  |
-| 0x28 | `mSortNo` | `u32` |  |  |
-| 0x2c | `mNameSortNo` | `u32` |  |  |
-| 0x30 | `mUseType` | `rItemList::USE_CATEGORY` |  |  |
-| 0x34 | `mAttackStatus` | `u32` |  |  |
-| 0x38 | `mIsUnUseLobby` | `bool` |  |  |
-| 0x3c | `mWepCategory` | `nWeapon::WEAPON_CATEGORY` |  |  |
-| 0x40 | `mEquip` | `u8` |  |  |
-| 0x41 | `mPhysicalType` | `u8` |  |  |
-| 0x42 | `mElementType` | `u8` |  |  |
-| 0x43 | `mEleSlot` | `u8` |  |  |
-| 0x44 | `mIsJob01` | `bool` |  |  |
-| 0x45 | `mIsJob02` | `bool` |  |  |
-| 0x46 | `mIsJob03` | `bool` |  |  |
-| 0x47 | `mIsJob04` | `bool` |  |  |
-| 0x48 | `mIsJob05` | `bool` |  |  |
-| 0x49 | `mIsJob06` | `bool` |  |  |
-| 0x4a | `mIsJob07` | `bool` |  |  |
-| 0x4b | `mIsJob08` | `bool` |  |  |
-| 0x4c | `mIsJob09` | `bool` |  |  |
-| 0x4d | `mIsJob10` | `bool` |  |  |
-| 0x4e | `mIsUseLv` | `u16` |  |  |
-| 0x50 | `mWeight` | `u16` |  |  |
-| 0x52 | `mIsUseNpc` | `bool` |  |  |
-| 0x53 | `mColorNo` | `u8` |  |  |
-| 0x54 | `mSex` | `u8` |  |  |
-| 0x55 | `mModelParts` | `u8` |  |  |
-| 0x56 | `mShieldStamina` | `u8` |  |  |
-| 0x58 | `mModelTagId` | `u32` |  |  |
-| 0x5c | `mAttack` | `u32` |  |  |
-| 0x60 | `mMagicAttack` | `u32` |  |  |
-| 0x64 | `mPowerRev` | `u32` |  |  |
-| 0x68 | `mShieldStagger` | `u32` |  |  |
-| 0x6c | `mVsEm00` | `u16` |  |  |
-| 0x6e | `mVsEm01` | `u16` |  |  |
-| 0x70 | `mVsEm02` | `u16` |  |  |
-| 0x72 | `mVsEm03` | `u16` |  |  |
-| 0x74 | `mVsEm04` | `u16` |  |  |
-| 0x76 | `mVsEm05` | `u16` |  |  |
-| 0x78 | `mVsEm06` | `u16` |  |  |
-| 0x7a | `mVsEm07` | `u16` |  |  |
-| 0x7c | `mVsEm08` | `u16` |  |  |
-| 0x7e | `mVsEm09` | `u16` |  |  |
-| 0x80 | `mVsEm0a` | `u16` |  |  |
-| 0x82 | `mVsEm0b` | `u16` |  |  |
-| 0x84 | `mVsEm0c` | `u16` |  |  |
-| 0x86 | `mVsEm0d` | `u16` |  |  |
-| 0x88 | `mVsEm0e` | `u16` |  |  |
-| 0x8a | `mVsEm0f` | `u16` |  |  |
-| 0x8c | `mSpirit` | `u8` |  |  |
-| 0x8e | `mPoisonSav` | `u16` |  |  |
-| 0x90 | `mSlowSav` | `u16` |  |  |
-| 0x92 | `mOilSav` | `u16` |  |  |
-| 0x94 | `mBlindSav` | `u16` |  |  |
-| 0x96 | `mSleepSav` | `u16` |  |  |
-| 0x98 | `mWaterSav` | `u16` |  |  |
-| 0x9a | `mSealSav` | `u16` |  |  |
-| 0x9c | `mSoftBodySav` | `u16` |  |  |
-| 0x9e | `mStoneSav` | `u16` |  |  |
-| 0xa0 | `mGoldSav` | `u16` |  |  |
-| 0xa2 | `mSpredSav` | `u16` |  |  |
-| 0xa4 | `mFreezeSav` | `u16` |  |  |
-| 0xa6 | `mShockSav` | `u16` |  |  |
-| 0xa8 | `mCrossSav` | `u16` |  |  |
-| 0xaa | `mStanSav` | `u16` |  |  |
-| 0xac | `mFallFireSav` | `u16` |  |  |
-| 0xae | `mFallIceSav` | `u16` |  |  |
-| 0xb0 | `mFallThunderSav` | `u16` |  |  |
-| 0xb2 | `mFallSaintSav` | `u16` |  |  |
-| 0xb4 | `mFallBlindSav` | `u16` |  |  |
-| 0xb6 | `mFallAttackSav` | `u16` |  |  |
-| 0xb8 | `mFallDefSav` | `u16` |  |  |
-| 0xba | `mFallMagicSav` | `u16` |  |  |
-| 0xbc | `mFallMagicDefSav` | `u16` |  |  |
-| 0xc0 | `mChance` | `u32` |  |  |
-| 0xc4 | `mDefense` | `u32` |  |  |
-| 0xc8 | `mMagicDefense` | `u32` |  |  |
-| 0xcc | `mDurability` | `u32` |  |  |
-| 0xd0 | `mMaxHpRev` | `u16` |  |  |
-| 0xd2 | `mMaxStRev` | `u16` |  |  |
-| 0xd4 | `mFireEleDef` | `s16` |  |  |
-| 0xd6 | `mIceEleDef` | `s16` |  |  |
-| 0xd8 | `mThunderEleDef` | `s16` |  |  |
-| 0xda | `mSaintEleDef` | `s16` |  |  |
-| 0xdc | `mDarkEleDef` | `s16` |  |  |
-| 0xde | `mPoisonDef` | `s8` |  |  |
-| 0xdf | `mSlowDef` | `s8` |  |  |
-| 0xe0 | `mOilDef` | `s8` |  |  |
-| 0xe1 | `mBlindDef` | `s8` |  |  |
-| 0xe2 | `mSleepDef` | `s8` |  |  |
-| 0xe3 | `mWaterDef` | `s8` |  |  |
-| 0xe4 | `mSealDef` | `s8` |  |  |
-| 0xe5 | `mSoftBodyDef` | `s8` |  |  |
-| 0xe6 | `mStoneDef` | `s8` |  |  |
-| 0xe7 | `mGoldDef` | `s8` |  |  |
-| 0xe8 | `mSpredDef` | `s8` |  |  |
-| 0xe9 | `mFreezeDef` | `s8` |  |  |
-| 0xea | `mShockDef` | `s8` |  |  |
-| 0xeb | `mCrossDef` | `s8` |  |  |
-| 0xec | `mStanDef` | `s8` |  |  |
-| 0xed | `mCurseDef` | `s8` |  |  |
-| 0xee | `mFallFireDef` | `s8` |  |  |
-| 0xef | `mFallIceDef` | `s8` |  |  |
-| 0xf0 | `mFallThunderDef` | `s8` |  |  |
-| 0xf1 | `mFallSaintDef` | `s8` |  |  |
-| 0xf2 | `mFallBlindDef` | `s8` |  |  |
-| 0xf3 | `mFallAttackDef` | `s8` |  |  |
-| 0xf4 | `mFallDefenceDef` | `s8` |  |  |
-| 0xf5 | `mFallMagicAttackDef` | `s8` |  |  |
-| 0xf6 | `mFallMagicDefenceDef` | `s8` |  |  |
-| 0xf7 | `mErosionDef` | `s8` |  |  |
-| 0xf8 | `mItemSealDef` | `s8` |  |  |
-| 0xf9 | `mEquipSubCategory` | `u8` |  |  |
-| 0x100 | `mpItemParamList` | `rItemList::rParam*` |  |  |
-| 0x108 | `mParamNum` | `u32` |  |  |
-| 0x110 | `mItemParamList` | `MtTypedArray<rItemList::rParam>` | 32 |  |
-| 0x130 | `mpVsEmList` | `rItemList::rVsEnemyParam*` |  |  |
-| 0x138 | `mVsEmNum` | `u32` |  |  |
-| 0x140 | `mVsEmList` | `MtTypedArray<rItemList::rVsEnemyParam>` | 32 |  |
+| 0x8 | `mItemId` | `u32` |  | As `rItemParam::mItemId`. |
+| 0xc | `mNameId` | `u32` |  | As `rItemParam::mNameId`. |
+| 0x10 | `mCategory` | `rItemList::ITEM_CATEGORY` |  | As `rItemParam::mCategory`. |
+| 0x14 | `mMaterialCategory` | `rItemList::MATERIAL_CATEGORY` |  | As `SUB_CATEGORY::mMaterialCategory`. |
+| 0x18 | `mPrice` | `u32` |  | As `rItemParam::mPrice`. |
+| 0x1c | `mIsSell` | `bool` |  | `FLAG_TYPE_SELL` as a bool. |
+| 0x1d | `mIsBazaar` | `bool` |  | `FLAG_TYPE_BAZAAR` as a bool. |
+| 0x1e | `mStackMax` | `u8` |  | As `rItemParam::mStackMax`. |
+| 0x1f | `mRank` | `u8` |  | As `rItemParam::mRank`. |
+| 0x20 | `mGrade` | `u8` |  | As `rItemParam::mGrade`. |
+| 0x21 | `mIconColNo` | `u8` |  | As `rItemParam::mIconColNo`. |
+| 0x22 | `mIconNo` | `u16` |  | As `rItemParam::mIconNo`. |
+| 0x24 | `mArrowNum` | `u8` |  | The arrows a quiver holds. *(inferred: the name)* |
+| 0x25 | `mTShieldStorage` | `u8` |  | A storage value of a shield. *(inferred: the name)* |
+| 0x28 | `mSortNo` | `u32` |  | As `rItemParam::mSortNo`. |
+| 0x2c | `mNameSortNo` | `u32` |  | As `rItemParam::mNameSortNo`. |
+| 0x30 | `mUseType` | `rItemList::USE_CATEGORY` |  | As `SUB_CATEGORY::mUseCategory`. |
+| 0x34 | `mAttackStatus` | `u32` |  | As `rItemParam::mAttackStatus`. |
+| 0x38 | `mIsUnUseLobby` | `bool` |  | `FLAG_TYPE_UNUSE_LOBBY` as a bool. |
+| 0x3c | `mWepCategory` | `nWeapon::WEAPON_CATEGORY` |  | As `rWeaponParam::mWepCategory`. |
+| 0x40 | `mEquip` | `u8` |  | The equipment category. *(inferred: the name)* |
+| 0x41 | `mPhysicalType` | `u8` |  | As `rWeaponParam::mPhysicalType`. |
+| 0x42 | `mElementType` | `u8` |  | As `rWeaponParam::mElementType`. |
+| 0x43 | `mEleSlot` | `u8` |  | As the weapon's or armour's `mEleSlot`. |
+| 0x44 | `mIsJob01` | `bool` |  | Job 1 may use it: one bit of `rItemParam::mIsUseJob` as a bool. *(inferred: the name)* |
+| 0x45 | `mIsJob02` | `bool` |  | Job 2 may use it. *(inferred: the name)* |
+| 0x46 | `mIsJob03` | `bool` |  | Job 3 may use it. *(inferred: the name)* |
+| 0x47 | `mIsJob04` | `bool` |  | Job 4 may use it. *(inferred: the name)* |
+| 0x48 | `mIsJob05` | `bool` |  | Job 5 may use it. *(inferred: the name)* |
+| 0x49 | `mIsJob06` | `bool` |  | Job 6 may use it. *(inferred: the name)* |
+| 0x4a | `mIsJob07` | `bool` |  | Job 7 may use it. *(inferred: the name)* |
+| 0x4b | `mIsJob08` | `bool` |  | Job 8 may use it. *(inferred: the name)* |
+| 0x4c | `mIsJob09` | `bool` |  | Job 9 may use it. *(inferred: the name)* |
+| 0x4d | `mIsJob10` | `bool` |  | Job 10 may use it. *(inferred: the name)* |
+| 0x4e | `mIsUseLv` | `u16` |  | As `rItemParam::mIsUseLv`. |
+| 0x50 | `mWeight` | `u16` |  | As the weapon's or armour's `mWeight`. |
+| 0x52 | `mIsUseNpc` | `bool` |  | `FLAG_TYPE_USE_NPC` as a bool. |
+| 0x53 | `mColorNo` | `u8` |  | As the weapon's or armour's `mColorNo`. |
+| 0x54 | `mSex` | `u8` |  | As the weapon's or armour's `mSex`. |
+| 0x55 | `mModelParts` | `u8` |  | As the weapon's or armour's `mModelParts`. |
+| 0x56 | `mShieldStamina` | `u8` |  | The stamina a shield's block costs. *(inferred: the name)* |
+| 0x58 | `mModelTagId` | `u32` |  | As the weapon's or armour's `mModelTagId`. |
+| 0x5c | `mAttack` | `u32` |  | As the weapon's `mAttack`. |
+| 0x60 | `mMagicAttack` | `u32` |  | As the weapon's `mMagicAttack`. |
+| 0x64 | `mPowerRev` | `u32` |  | As the weapon's `mPowerRev`. |
+| 0x68 | `mShieldStagger` | `u32` |  | As the weapon's `mShieldStagger`. |
+| 0x6c | `mVsEm00` | `u16` |  | The bonus against enemy family 0x00 (`EM_PHYLOGENY_KIND`), flat. *(inferred: the name)* |
+| 0x6e | `mVsEm01` | `u16` |  | The bonus against enemy family 0x01. *(inferred: the name)* |
+| 0x70 | `mVsEm02` | `u16` |  | The bonus against enemy family 0x02. *(inferred: the name)* |
+| 0x72 | `mVsEm03` | `u16` |  | The bonus against enemy family 0x03. *(inferred: the name)* |
+| 0x74 | `mVsEm04` | `u16` |  | The bonus against enemy family 0x04. *(inferred: the name)* |
+| 0x76 | `mVsEm05` | `u16` |  | The bonus against enemy family 0x05. *(inferred: the name)* |
+| 0x78 | `mVsEm06` | `u16` |  | The bonus against enemy family 0x06. *(inferred: the name)* |
+| 0x7a | `mVsEm07` | `u16` |  | The bonus against enemy family 0x07. *(inferred: the name)* |
+| 0x7c | `mVsEm08` | `u16` |  | The bonus against enemy family 0x08. *(inferred: the name)* |
+| 0x7e | `mVsEm09` | `u16` |  | The bonus against enemy family 0x09. *(inferred: the name)* |
+| 0x80 | `mVsEm0a` | `u16` |  | The bonus against enemy family 0x0a. *(inferred: the name)* |
+| 0x82 | `mVsEm0b` | `u16` |  | The bonus against enemy family 0x0b. *(inferred: the name)* |
+| 0x84 | `mVsEm0c` | `u16` |  | The bonus against enemy family 0x0c. *(inferred: the name)* |
+| 0x86 | `mVsEm0d` | `u16` |  | The bonus against enemy family 0x0d. *(inferred: the name)* |
+| 0x88 | `mVsEm0e` | `u16` |  | The bonus against enemy family 0x0e. *(inferred: the name)* |
+| 0x8a | `mVsEm0f` | `u16` |  | The bonus against enemy family 0x0f. *(inferred: the name)* |
+| 0x8c | `mSpirit` | `u8` |  | A spirit value. *(inferred: the name)* |
+| 0x8e | `mPoisonSav` | `u16` |  | The poison an attack inflicts (save). *(inferred: the name; `KIND_TYPE` has the same statuses)* |
+| 0x90 | `mSlowSav` | `u16` |  | The torpor an attack inflicts. *(inferred: the name)* |
+| 0x92 | `mOilSav` | `u16` |  | The tar an attack inflicts. *(inferred: the name)* |
+| 0x94 | `mBlindSav` | `u16` |  | The blindness an attack inflicts. *(inferred: the name)* |
+| 0x96 | `mSleepSav` | `u16` |  | The sleep an attack inflicts. *(inferred: the name)* |
+| 0x98 | `mWaterSav` | `u16` |  | The drenching an attack inflicts. *(inferred: the name)* |
+| 0x9a | `mSealSav` | `u16` |  | The skill stifling an attack inflicts. *(inferred: the name)* |
+| 0x9c | `mSoftBodySav` | `u16` |  | The frailty an attack inflicts. *(inferred: the name)* |
+| 0x9e | `mStoneSav` | `u16` |  | The petrification an attack inflicts. *(inferred: the name)* |
+| 0xa0 | `mGoldSav` | `u16` |  | The gold status an attack inflicts. *(inferred: the name)* |
+| 0xa2 | `mSpredSav` | `u16` |  | The fire spread an attack inflicts. *(inferred: the name)* |
+| 0xa4 | `mFreezeSav` | `u16` |  | The freezing an attack inflicts. *(inferred: the name)* |
+| 0xa6 | `mShockSav` | `u16` |  | The shock an attack inflicts. *(inferred: the name)* |
+| 0xa8 | `mCrossSav` | `u16` |  | The holy drain an attack inflicts. *(inferred: the name and ddon-extractor's kind order)* |
+| 0xaa | `mStanSav` | `u16` |  | The knock-out an attack inflicts. *(inferred: the name)* |
+| 0xac | `mFallFireSav` | `u16` |  | The fire-resistance-down an attack inflicts. *(inferred: the name)* |
+| 0xae | `mFallIceSav` | `u16` |  | The ice-resistance-down an attack inflicts. *(inferred: the name)* |
+| 0xb0 | `mFallThunderSav` | `u16` |  | The lightning-resistance-down an attack inflicts. *(inferred: the name)* |
+| 0xb2 | `mFallSaintSav` | `u16` |  | The holy-resistance-down an attack inflicts. *(inferred: the name)* |
+| 0xb4 | `mFallBlindSav` | `u16` |  | The dark-resistance-down an attack inflicts. *(inferred: the name and ddon-extractor's kind order)* |
+| 0xb6 | `mFallAttackSav` | `u16` |  | The attack-down an attack inflicts. *(inferred: the name)* |
+| 0xb8 | `mFallDefSav` | `u16` |  | The defence-down an attack inflicts. *(inferred: the name)* |
+| 0xba | `mFallMagicSav` | `u16` |  | The magic-attack-down an attack inflicts. *(inferred: the name)* |
+| 0xbc | `mFallMagicDefSav` | `u16` |  | The magic-defence-down an attack inflicts. *(inferred: the name)* |
+| 0xc0 | `mChance` | `u32` |  | As the equipment's `mChance`. |
+| 0xc4 | `mDefense` | `u32` |  | As the equipment's `mDefense`. |
+| 0xc8 | `mMagicDefense` | `u32` |  | As the equipment's `mMagicDefense`. |
+| 0xcc | `mDurability` | `u32` |  | As the equipment's `mDurability`. |
+| 0xd0 | `mMaxHpRev` | `u16` |  | As the equipment's `mMaxHpRev`. |
+| 0xd2 | `mMaxStRev` | `u16` |  | As the equipment's `mMaxStRev`. |
+| 0xd4 | `mFireEleDef` | `s16` |  | Fire resistance. *(inferred: the name)* |
+| 0xd6 | `mIceEleDef` | `s16` |  | Ice resistance. *(inferred: the name)* |
+| 0xd8 | `mThunderEleDef` | `s16` |  | Lightning resistance. *(inferred: the name)* |
+| 0xda | `mSaintEleDef` | `s16` |  | Holy resistance. *(inferred: the name)* |
+| 0xdc | `mDarkEleDef` | `s16` |  | Dark resistance. *(inferred: the name)* |
+| 0xde | `mPoisonDef` | `s8` |  | Poison resistance (`KIND_TYPE_POISON_DEF`). *(inferred: the name)* |
+| 0xdf | `mSlowDef` | `s8` |  | Torpor resistance (`KIND_TYPE_SLOW_DEF`). *(inferred: the name)* |
+| 0xe0 | `mOilDef` | `s8` |  | Tar resistance (`KIND_TYPE_OIL_DEF`). *(inferred: the name)* |
+| 0xe1 | `mBlindDef` | `s8` |  | Blindness resistance (`KIND_TYPE_BLIND_DEF`). *(inferred: the name)* |
+| 0xe2 | `mSleepDef` | `s8` |  | Sleep resistance (`KIND_TYPE_SLEEP_DEF`). *(inferred: the name)* |
+| 0xe3 | `mWaterDef` | `s8` |  | Drenching resistance (`KIND_TYPE_WATER_DEF`). *(inferred: the name)* |
+| 0xe4 | `mSealDef` | `s8` |  | Skill-stifling resistance (`KIND_TYPE_SEAL_DEF`). *(inferred: the name)* |
+| 0xe5 | `mSoftBodyDef` | `s8` |  | Frailty resistance. *(inferred: the name)* |
+| 0xe6 | `mStoneDef` | `s8` |  | Petrification resistance. *(inferred: the name)* |
+| 0xe7 | `mGoldDef` | `s8` |  | Gold-status resistance. *(inferred: the name)* |
+| 0xe8 | `mSpredDef` | `s8` |  | Fire-spread resistance. *(inferred: the name)* |
+| 0xe9 | `mFreezeDef` | `s8` |  | Freezing resistance. *(inferred: the name)* |
+| 0xea | `mShockDef` | `s8` |  | Shock resistance. *(inferred: the name)* |
+| 0xeb | `mCrossDef` | `s8` |  | Holy-drain resistance. *(inferred: the name)* |
+| 0xec | `mStanDef` | `s8` |  | Knock-out resistance. *(inferred: the name)* |
+| 0xed | `mCurseDef` | `s8` |  | Curse resistance. *(inferred: the name)* |
+| 0xee | `mFallFireDef` | `s8` |  | Resistance to fire-resistance-down. *(inferred: the name)* |
+| 0xef | `mFallIceDef` | `s8` |  | Resistance to ice-resistance-down. *(inferred: the name)* |
+| 0xf0 | `mFallThunderDef` | `s8` |  | Resistance to lightning-resistance-down. *(inferred: the name)* |
+| 0xf1 | `mFallSaintDef` | `s8` |  | Resistance to holy-resistance-down. *(inferred: the name)* |
+| 0xf2 | `mFallBlindDef` | `s8` |  | Resistance to dark-resistance-down. *(inferred: the name)* |
+| 0xf3 | `mFallAttackDef` | `s8` |  | Resistance to attack-down. *(inferred: the name)* |
+| 0xf4 | `mFallDefenceDef` | `s8` |  | Resistance to defence-down. *(inferred: the name)* |
+| 0xf5 | `mFallMagicAttackDef` | `s8` |  | Resistance to magic-attack-down. *(inferred: the name)* |
+| 0xf6 | `mFallMagicDefenceDef` | `s8` |  | Resistance to magic-defence-down. *(inferred: the name)* |
+| 0xf7 | `mErosionDef` | `s8` |  | Corruption (erosion) resistance. *(inferred: the name)* |
+| 0xf8 | `mItemSealDef` | `s8` |  | Item-seal resistance. *(inferred: the name)* |
+| 0xf9 | `mEquipSubCategory` | `u8` |  | As `SUB_CATEGORY::mEquipSubCategory`. |
+| 0x100 | `mpItemParamList` | `rItemList::rParam*` |  | As `rItemParam::mpItemParamList`. |
+| 0x108 | `mParamNum` | `u32` |  | As `rItemParam::mParamNum`. |
+| 0x110 | `mItemParamList` | `MtTypedArray<rItemList::rParam>` | 32 | The effects held in an array. *(inferred: the type)* |
+| 0x130 | `mpVsEmList` | `rItemList::rVsEnemyParam*` |  | As `rItemParam::mpVsEmList`. |
+| 0x138 | `mVsEmNum` | `u32` |  | As `rItemParam::mVsEmNum`. |
+| 0x140 | `mVsEmList` | `MtTypedArray<rItemList::rVsEnemyParam>` | 32 | The enemy-family bonuses held in an array. *(inferred: the type)* |
 
 #### `rItemList::rItemParamXml::MyDTI`
 
@@ -373,8 +375,8 @@ A class of 16 bytes (0x10); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mKindType` | `s16` |  |  |
-| 0xa | `mParam` | `rItemList::rParam::PARAM` | 6 |  |
+| 0x8 | `mKindType` | `s16` |  | The effect kind, `PARAM_KIND` (1 `HP_RECOVER`, 2 `ST_RECOVER`, the clears, …); 87 and 131 are the most common. *(read: `rParam::load`)* |
+| 0xa | `mParam` | `rItemList::rParam::PARAM` | 6 | The effect's three values, read through the union member the kind picks. *(read: `rParam::load`)* |
 
 #### `rItemList::rParam::ABILITY_ASSIGNMENT`
 
@@ -382,9 +384,9 @@ A struct of 6 bytes (0x6); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `mAbilityNo` | `u16` |  |  |
-| 0x2 | `mLv` | `u16` |  |  |
-| 0x4 | `padding` | `u16` |  |  |
+| 0x0 | `mAbilityNo` | `u16` |  | The augment (ability) number. *(inferred: the name)* |
+| 0x2 | `mLv` | `u16` |  | The ability's level. *(inferred: the name)* |
+| 0x4 | `padding` | `u16` |  | Unused. |
 
 #### `rItemList::rParam::ABILITY_LEARNING`
 
@@ -392,9 +394,9 @@ A struct of 6 bytes (0x6); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `mAbilityNo` | `u16` |  |  |
-| 0x2 | `padding1` | `u16` |  |  |
-| 0x4 | `padding2` | `u16` |  |  |
+| 0x0 | `mAbilityNo` | `u16` |  | The ability the item teaches. *(inferred: the name)* |
+| 0x2 | `padding1` | `u16` |  | Unused. |
+| 0x4 | `padding2` | `u16` |  | Unused. |
 
 #### `rItemList::rParam::AP_GET`
 
@@ -402,9 +404,9 @@ A struct of 6 bytes (0x6); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `mAreaId` | `u16` |  |  |
-| 0x2 | `mPoint` | `u16` |  |  |
-| 0x4 | `padding` | `u16` |  |  |
+| 0x0 | `mAreaId` | `u16` |  | The area whose area points the item gives. *(inferred: the name)* |
+| 0x2 | `mPoint` | `u16` |  | The area points given. *(inferred: the name)* |
+| 0x4 | `padding` | `u16` |  | Unused. |
 
 #### `rItemList::rParam::JP_GET`
 
@@ -412,9 +414,9 @@ A struct of 6 bytes (0x6); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `mJobId` | `u16` |  |  |
-| 0x2 | `mPoint` | `u16` |  |  |
-| 0x4 | `padding` | `u16` |  |  |
+| 0x0 | `mJobId` | `u16` |  | The job whose job points the item gives. *(inferred: the name)* |
+| 0x2 | `mPoint` | `u16` |  | The job points given. *(inferred: the name)* |
+| 0x4 | `padding` | `u16` |  | Unused. |
 
 #### `rItemList::rParam::MyDTI`
 
@@ -428,15 +430,15 @@ A union of 6 bytes (0x6); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `(anonymous)` | `anonymous_type` |  |  |
-| 0x0 | `mParam1` | `u16` |  |  |
-| 0x2 | `mParam2` | `u16` |  |  |
-| 0x4 | `mParam3` | `u16` |  |  |
-| 0x0 | `mAp` | `rItemList::rParam::AP_GET` | 6 |  |
-| 0x0 | `mJp` | `rItemList::rParam::JP_GET` | 6 |  |
-| 0x0 | `mAbilityAssignment` | `rItemList::rParam::ABILITY_ASSIGNMENT` | 6 |  |
-| 0x0 | `mSkillLearning` | `rItemList::rParam::SKILL_LEARNING` | 6 |  |
-| 0x0 | `mAbilityLearning` | `rItemList::rParam::ABILITY_LEARNING` | 6 |  |
+| 0x0 | `(anonymous)` | `anonymous_type` |  | The unnamed struct of the three plain values `mParam1` to `mParam3`. |
+| 0x0 | `mParam1` | `u16` |  | The first value, as read; for `HP_RECOVER` the HP restored (200 for a Healing Potion, 350 for a Superior one). *(values: ddon-extractor's export)* |
+| 0x2 | `mParam2` | `u16` |  | The second value, as read. |
+| 0x4 | `mParam3` | `u16` |  | The third value, as read. |
+| 0x0 | `mAp` | `rItemList::rParam::AP_GET` | 6 | The values seen as area points gained. |
+| 0x0 | `mJp` | `rItemList::rParam::JP_GET` | 6 | The values seen as job points gained. |
+| 0x0 | `mAbilityAssignment` | `rItemList::rParam::ABILITY_ASSIGNMENT` | 6 | The values seen as an ability assignment. |
+| 0x0 | `mSkillLearning` | `rItemList::rParam::SKILL_LEARNING` | 6 | The values seen as a skill learned. |
+| 0x0 | `mAbilityLearning` | `rItemList::rParam::ABILITY_LEARNING` | 6 | The values seen as an ability learned. |
 
 #### `rItemList::rParam::SKILL_LEARNING`
 
@@ -444,9 +446,9 @@ A struct of 6 bytes (0x6); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `mJobId` | `u16` |  |  |
-| 0x2 | `mSkillNo` | `u16` |  |  |
-| 0x4 | `padding` | `u16` |  |  |
+| 0x0 | `mJobId` | `u16` |  | The job whose skill the item teaches. *(inferred: the name)* |
+| 0x2 | `mSkillNo` | `u16` |  | The skill number. *(inferred: the name)* |
+| 0x4 | `padding` | `u16` |  | Unused. |
 
 #### `rItemList::rProtectorParam`
 
@@ -454,23 +456,23 @@ A class of 64 bytes (0x40); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mModelTagId` | `u32` |  |  |
-| 0xc | `mPowerRev` | `u32` |  |  |
-| 0x10 | `mChance` | `u32` |  |  |
-| 0x14 | `mDefense` | `u32` |  |  |
-| 0x18 | `mMagicDefense` | `u32` |  |  |
-| 0x1c | `mDurability` | `u32` |  |  |
-| 0x20 | `mAttack` | `u32` |  |  |
-| 0x24 | `mMagicAttack` | `u32` |  |  |
-| 0x28 | `mpEquipParamS8List` | `rItemList::rEquipParamS8*` |  |  |
-| 0x30 | `mWeight` | `u16` |  |  |
-| 0x32 | `mMaxHpRev` | `u16` |  |  |
-| 0x34 | `mMaxStRev` | `u16` |  |  |
-| 0x36 | `mColorNo` | `u8` |  |  |
-| 0x37 | `mSex` | `u8` |  |  |
-| 0x38 | `mModelParts` | `u8` |  |  |
-| 0x39 | `mEleSlot` | `u8` |  |  |
-| 0x3a | `mEquipParamS8Num` | `u8` |  |  |
+| 0x8 | `mModelTagId` | `u32` |  | The armour's model tag: the archive of its model; `getItemListByArcTagNo` finds the item by it. |
+| 0xc | `mPowerRev` | `u32` |  | A strength bonus. *(inferred: the name)* |
+| 0x10 | `mChance` | `u32` |  | A critical-chance bonus. *(inferred: the name)* |
+| 0x14 | `mDefense` | `u32` |  | Physical defence. *(inferred: the name)* |
+| 0x18 | `mMagicDefense` | `u32` |  | Magic defence. *(inferred: the name)* |
+| 0x1c | `mDurability` | `u32` |  | Durability. *(inferred: the name)* |
+| 0x20 | `mAttack` | `u32` |  | Physical attack. *(inferred: the name)* |
+| 0x24 | `mMagicAttack` | `u32` |  | Magic attack. *(inferred: the name)* |
+| 0x28 | `mpEquipParamS8List` | `rItemList::rEquipParamS8*` |  | The armour's bonuses, a run of `mEquipParamS8Num` in the bonus pool, null when none. *(read: `rItemParam::load`)* |
+| 0x30 | `mWeight` | `u16` |  | The equipment weight. *(read: `getWight`)* |
+| 0x32 | `mMaxHpRev` | `u16` |  | A maximum-HP bonus. *(inferred: the name)* |
+| 0x34 | `mMaxStRev` | `u16` |  | A maximum-stamina bonus. *(inferred: the name)* |
+| 0x36 | `mColorNo` | `u8` |  | The colour variant of the model. *(read: `getMaterialColNo`)* |
+| 0x37 | `mSex` | `u8` |  | `SEX_TYPE`: who may wear it, both, men or women. *(read: `getSex`)* |
+| 0x38 | `mModelParts` | `u8` |  | The model part number within the tag. *(read: `getModelParts`)* |
+| 0x39 | `mEleSlot` | `u8` |  | The number of crest (element) slots. *(read: `getEleSlot`)* |
+| 0x3a | `mEquipParamS8Num` | `u8` |  | The number of bonuses. *(read: `rProtectorParam::load`)* |
 
 #### `rItemList::rProtectorParam::MyDTI`
 
@@ -484,8 +486,8 @@ A class of 16 bytes (0x10); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mKindType` | `u8` |  |  |
-| 0xa | `mParam` | `u16` |  |  |
+| 0x8 | `mKindType` | `u8` |  | The enemy family, `EM_PHYLOGENY_KIND` (the 16 families' names: ddon-extractor's demi-human, beast, ogre, undead, skeleton, winged, giant, …). *(read: `rVsEnemyParam::load`)* |
+| 0xa | `mParam` | `u16` |  | The bonus against that family. *(inferred: the name)* |
 
 #### `rItemList::rVsEnemyParam::MyDTI`
 
@@ -499,27 +501,27 @@ A class of 72 bytes (0x48); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mModelTagId` | `u32` |  |  |
-| 0xc | `mPowerRev` | `u32` |  |  |
-| 0x10 | `mChance` | `u32` |  |  |
-| 0x14 | `mDefense` | `u32` |  |  |
-| 0x18 | `mMagicDefense` | `u32` |  |  |
-| 0x1c | `mDurability` | `u32` |  |  |
-| 0x20 | `mAttack` | `u32` |  |  |
-| 0x24 | `mMagicAttack` | `u32` |  |  |
-| 0x28 | `mShieldStagger` | `u32` |  |  |
-| 0x30 | `mpEquipParamS8List` | `rItemList::rEquipParamS8*` |  |  |
-| 0x38 | `mWeight` | `u16` |  |  |
-| 0x3a | `mMaxHpRev` | `u16` |  |  |
-| 0x3c | `mMaxStRev` | `u16` |  |  |
-| 0x3e | `mWepCategory` | `u8` |  |  |
-| 0x3f | `mColorNo` | `u8` |  |  |
-| 0x40 | `mSex` | `u8` |  |  |
-| 0x41 | `mModelParts` | `u8` |  |  |
-| 0x42 | `mEleSlot` | `u8` |  |  |
-| 0x43 | `mPhysicalType` | `u8` |  |  |
-| 0x44 | `mElementType` | `u8` |  |  |
-| 0x45 | `mEquipParamS8Num` | `u8` |  |  |
+| 0x8 | `mModelTagId` | `u32` |  | The weapon's model tag: the archive of its model; `getItemListByArcTagNo` finds the item by it. |
+| 0xc | `mPowerRev` | `u32` |  | A strength bonus. *(inferred: the name)* |
+| 0x10 | `mChance` | `u32` |  | A critical-chance bonus. *(inferred: the name)* |
+| 0x14 | `mDefense` | `u32` |  | Physical defence. *(inferred: the name)* |
+| 0x18 | `mMagicDefense` | `u32` |  | Magic defence. *(inferred: the name)* |
+| 0x1c | `mDurability` | `u32` |  | Durability. *(inferred: the name)* |
+| 0x20 | `mAttack` | `u32` |  | Physical attack (121 for the first Bronze Sword). *(inferred: the name)* |
+| 0x24 | `mMagicAttack` | `u32` |  | Magic attack. *(inferred: the name)* |
+| 0x28 | `mShieldStagger` | `u32` |  | The stagger a shield causes. *(inferred: the name)* |
+| 0x30 | `mpEquipParamS8List` | `rItemList::rEquipParamS8*` |  | The weapon's bonuses, a run of `mEquipParamS8Num` in the bonus pool, null when none. *(read: `rItemParam::load`)* |
+| 0x38 | `mWeight` | `u16` |  | The equipment weight. *(read: `getWight`)* |
+| 0x3a | `mMaxHpRev` | `u16` |  | A maximum-HP bonus. *(inferred: the name)* |
+| 0x3c | `mMaxStRev` | `u16` |  | A maximum-stamina bonus. *(inferred: the name)* |
+| 0x3e | `mWepCategory` | `u8` |  | The weapon kind, `nWeapon::WEAPON_CATEGORY` (1 sword to 13 lance; no quiver or wire in the file). *(read: `getWepCategory`)* |
+| 0x3f | `mColorNo` | `u8` |  | The colour variant of the model. *(read: `getMaterialColNo`)* |
+| 0x40 | `mSex` | `u8` |  | `SEX_TYPE`: who may hold it. *(read: `getSex`)* |
+| 0x41 | `mModelParts` | `u8` |  | The model part number within the tag. *(read: `getModelParts`)* |
+| 0x42 | `mEleSlot` | `u8` |  | The number of crest (element) slots. *(read: `getEleSlot`)* |
+| 0x43 | `mPhysicalType` | `u8` |  | The physical damage type; `getPhysicalType` maps 0 to 3 through a table (to `PHYSICAL_TYPE`). |
+| 0x44 | `mElementType` | `u8` |  | The element the weapon deals, `ELEMENT_TYPE`. *(read: `getElementType`)* |
+| 0x45 | `mEquipParamS8Num` | `u8` |  | The number of bonuses. *(read: `rWeaponParam::load`)* |
 
 #### `rItemList::rWeaponParam::MyDTI`
 
@@ -555,15 +557,15 @@ No data members.
 
 | Enumerator | Value | Meaning |
 | --- | --- | --- |
-| `CATEGORY_NONE` | 0 |  |
-| `CATEGORY_USE_ITEM` | 1 |  |
-| `CATEGORY_MATERIAL_ITEM` | 2 |  |
-| `CATEGORY_ARMS` | 3 |  |
-| `CATEGORY_KEY_ITEM` | 4 |  |
-| `CATEGORY_JOB_ITEM` | 5 |  |
-| `CATEGORY_FURNITURE` | 6 |  |
-| `CATEGORY_CRAFT_RECIPE` | 7 |  |
-| `CATEGORY_NUM` | 8 |  |
+| `CATEGORY_NONE` | 0 | No category. |
+| `CATEGORY_USE_ITEM` | 1 | A consumable: 330 items. |
+| `CATEGORY_MATERIAL_ITEM` | 2 | A crafting material: 1,224 items. |
+| `CATEGORY_ARMS` | 3 | Equipment: 11,683 items, each with a weapon or an armour record. |
+| `CATEGORY_KEY_ITEM` | 4 | A key item: 21. |
+| `CATEGORY_JOB_ITEM` | 5 | A job item: 19. |
+| `CATEGORY_FURNITURE` | 6 | Furniture: 90. |
+| `CATEGORY_CRAFT_RECIPE` | 7 | A crafting recipe: 58. |
+| `CATEGORY_NUM` | 8 | The count of the enumerators; the file still holds 8 (20 items), 9 (4), 10 (5) and 12 (5). |
 
 #### `rItemList::KIND_TYPE`
 
@@ -735,10 +737,10 @@ No data members.
 
 | Enumerator | Value | Meaning |
 | --- | --- | --- |
-| `FLAG_TYPE_SELL` | 0 |  |
-| `FLAG_TYPE_BAZAAR` | 1 |  |
-| `FLAG_TYPE_UNUSE_LOBBY` | 2 |  |
-| `FLAG_TYPE_USE_NPC` | 3 |  |
+| `FLAG_TYPE_SELL` | 0 | Bit 0 of `mFlag`: the item sells; 12,939 items. |
+| `FLAG_TYPE_BAZAAR` | 1 | Bit 1: tradable on the bazaar; 615. |
+| `FLAG_TYPE_UNUSE_LOBBY` | 2 | Bit 2: not usable in the lobby; 12. |
+| `FLAG_TYPE_USE_NPC` | 3 | Bit 3: usable by NPCs; 584. |
 | `FLAG_TYPE_NUM` | 4 |  |
 
 #### `rItemList::rItemParam::PHYSICAL_DEF_TYPE`
@@ -925,22 +927,22 @@ No data members.
 | Enumerator | Value | Meaning |
 | --- | --- | --- |
 | `EM_PHYLOGENY_KIND_NONE` | 0 |  |
-| `EM_PHYLOGENY_KIND_01` | 1 |  |
-| `EM_PHYLOGENY_KIND_02` | 2 |  |
-| `EM_PHYLOGENY_KIND_03` | 3 |  |
-| `EM_PHYLOGENY_KIND_04` | 4 |  |
-| `EM_PHYLOGENY_KIND_05` | 5 |  |
-| `EM_PHYLOGENY_KIND_06` | 6 |  |
-| `EM_PHYLOGENY_KIND_07` | 7 |  |
-| `EM_PHYLOGENY_KIND_08` | 8 |  |
-| `EM_PHYLOGENY_KIND_09` | 9 |  |
-| `EM_PHYLOGENY_KIND_0A` | 10 |  |
-| `EM_PHYLOGENY_KIND_0B` | 11 |  |
-| `EM_PHYLOGENY_KIND_0C` | 12 |  |
-| `EM_PHYLOGENY_KIND_0D` | 13 |  |
-| `EM_PHYLOGENY_KIND_0E` | 14 |  |
-| `EM_PHYLOGENY_KIND_0F` | 15 |  |
-| `EM_PHYLOGENY_KIND_10` | 16 |  |
+| `EM_PHYLOGENY_KIND_01` | 1 | Demi-human *(ddon-extractor's name)* |
+| `EM_PHYLOGENY_KIND_02` | 2 | Beast *(ddon-extractor)*; 50 records |
+| `EM_PHYLOGENY_KIND_03` | 3 | Ogre (kizin) *(ddon-extractor)* |
+| `EM_PHYLOGENY_KIND_04` | 4 | Undead (zombie) *(ddon-extractor)*; 20 records |
+| `EM_PHYLOGENY_KIND_05` | 5 | Skeleton *(ddon-extractor)*; 20 records |
+| `EM_PHYLOGENY_KIND_06` | 6 | Winged *(ddon-extractor)*; 45 records |
+| `EM_PHYLOGENY_KIND_07` | 7 | Giant *(ddon-extractor)* |
+| `EM_PHYLOGENY_KIND_08` | 8 | Soft body *(ddon-extractor)* |
+| `EM_PHYLOGENY_KIND_09` | 9 | Ghost *(ddon-extractor)*; 45 records |
+| `EM_PHYLOGENY_KIND_0A` | 10 | Curse *(ddon-extractor)* |
+| `EM_PHYLOGENY_KIND_0B` | 11 | Art evil *(ddon-extractor)*; 100 records |
+| `EM_PHYLOGENY_KIND_0C` | 12 | Human *(ddon-extractor)* |
+| `EM_PHYLOGENY_KIND_0D` | 13 | Alchemy *(ddon-extractor)*; 55 records |
+| `EM_PHYLOGENY_KIND_0E` | 14 | Dragon *(ddon-extractor)*; 195 records |
+| `EM_PHYLOGENY_KIND_0F` | 15 | Evil *(ddon-extractor)*; 148 records |
+| `EM_PHYLOGENY_KIND_10` | 16 | Erosion (corrupted) *(ddon-extractor)*; 295 records |
 | `EM_PHYLOGENY_KIND_NUM` | 17 |  |
 
 ### Readers

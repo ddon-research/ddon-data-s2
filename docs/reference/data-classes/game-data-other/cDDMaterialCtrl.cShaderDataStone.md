@@ -15,8 +15,8 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x50 | `MAX_FRAME` | `f32` |  |  |
-| 0x54 | `mPassageFrame` | `f32` |  |  |
+| 0x50 | `MAX_FRAME` | `f32` |  | The frames the change takes. *(inferred: the name)* |
+| 0x54 | `mPassageFrame` | `f32` |  | The frames since the mode began. *(inferred: the name)* |
 
 ## Where the code reads it
 

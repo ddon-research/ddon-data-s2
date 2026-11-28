@@ -15,12 +15,12 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `mTicket` | `TICKET` | 48 |  |
-| 0x8 | `mNowItem` | `cpEquip::stItemData` | 8 |  |
-| 0x10 | `mLoadingItem` | `cpEquip::stItemData` | 8 |  |
-| 0x18 | `mNextItem` | `cpEquip::stItemData` | 8 |  |
-| 0x20 | `mIsLoading` | `bool` |  |  |
-| 0x21 | `mIsOff` | `bool` |  |  |
+| 0x0 | `mTicket` | `TICKET` | 48 | The archive loader's ticket. *(inferred: the name)* |
+| 0x8 | `mNowItem` | `cpEquip::stItemData` | 8 | The item shown now. *(inferred: the name)* |
+| 0x10 | `mLoadingItem` | `cpEquip::stItemData` | 8 | The item whose archive is loading. *(inferred: the name)* |
+| 0x18 | `mNextItem` | `cpEquip::stItemData` | 8 | The item to load next. *(inferred: the name)* |
+| 0x20 | `mIsLoading` | `bool` |  | A load is running. *(inferred: the name)* |
+| 0x21 | `mIsOff` | `bool` |  | The slot is turned off. *(inferred: the name)* |
 
 ## Where the code reads it
 

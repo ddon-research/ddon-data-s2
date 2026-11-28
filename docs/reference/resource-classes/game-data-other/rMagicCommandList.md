@@ -46,6 +46,8 @@ The chant commands of one magic job: per spell, three lists of stick directions 
 
 ## Data model
 
+The stick inputs of the chant commands *(inferred: the file `chantcommand.mgcc` in the job 6 folder and the member `mDegree`)*: 27 commands, each with its own list for easy, normal and hard (3, 5 and 7 directions for the second), each input a direction in degrees.
+
 <!-- data-model:generated begin -->
 The classes `rMagicCommandList` holds its data in, from the DWARF layout records: 3 types with 4 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -59,14 +61,14 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cMagicCommandList`](../../data-classes/game-data-other/cMagicCommandList.md) |  | `MtObject` | 3 |
-| `rMagicCommandList::MyDTI` |  | `MtDTI` | 0 |
+| [`cMagicCommandList`](../../data-classes/game-data-other/cMagicCommandList.md) | The stick inputs of one chant command, for each difficulty: 27 in `chantcommand.mgcc` (the job 6 folder). | `MtObject` | 3 |
+| `rMagicCommandList::MyDTI` | The run-time type record of the class; no data. | `MtDTI` | 0 |
 
 ### Fields of `rMagicCommandList`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mMagicCommandList` | `MtTypedArray<cMagicCommandList>` | 32 |  |
+| 0x70 | `mMagicCommandList` | `MtTypedArray<cMagicCommandList>` | 32 | The 27 commands. |
 
 ### Nested types
 

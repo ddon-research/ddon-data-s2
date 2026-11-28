@@ -14,11 +14,11 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x30 | `mFoundationAlbedoBlendColor` | `MtVector4` | 16 |  |
-| 0x40 | `mFoundationSpecularColor` | `MtVector3` | 16 |  |
-| 0x50 | `mFoundationReflectiveColor` | `MtVector3` | 16 |  |
-| 0x60 | `mFoundationEmissionColor` | `MtVector3` | 16 |  |
-| 0x70 | `mPassageFrame` | `f32` |  |  |
+| 0x30 | `mFoundationAlbedoBlendColor` | `MtVector4` | 16 | The weapon's albedo blend colour under the enchantment. *(inferred: the name)* |
+| 0x40 | `mFoundationSpecularColor` | `MtVector3` | 16 | Its specular colour under the enchantment. *(inferred: the name)* |
+| 0x50 | `mFoundationReflectiveColor` | `MtVector3` | 16 | Its reflection colour under the enchantment. *(inferred: the name)* |
+| 0x60 | `mFoundationEmissionColor` | `MtVector3` | 16 | Its glow colour under the enchantment. *(inferred: the name)* |
+| 0x70 | `mPassageFrame` | `f32` |  | The frames since the mode began. *(inferred: the name)* |
 
 ## Where the code reads it
 

@@ -14,7 +14,7 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mQuestId` | `u32` |  |  |
+| 0x8 | `mQuestId` | `u32` |  | A quest's id, as the quest lists name it. *(inferred: the name)* |
 
 ## Where the code reads it
 

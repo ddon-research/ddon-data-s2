@@ -15,9 +15,9 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x50 | `mUVScrSpeed` | `f32` |  |  |
-| 0x54 | `mDefApplicateA` | `f32` |  |  |
-| 0x58 | `mDefFactorN` | `f32` |  |  |
+| 0x50 | `mUVScrSpeed` | `f32` |  | The UV scroll speed of the wet or tarred look. *(inferred: the name)* |
+| 0x54 | `mDefApplicateA` | `f32` |  | The default amount applied. *(inferred: the name)* |
+| 0x58 | `mDefFactorN` | `f32` |  | The default normal factor. *(inferred: the name)* |
 
 ## Where the code reads it
 

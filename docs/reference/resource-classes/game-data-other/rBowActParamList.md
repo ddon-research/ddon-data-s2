@@ -36,6 +36,8 @@ The parameter objects are `nHumanBow::cBowActParam`. Its `createProperty` regist
 
 ## Data model
 
+The bow actions, a shot or a bow skill each: cameras, charge levels and their timing windows, arrows used, lock-on, the motions of the upper and lower body, effects and sounds; 2 files. The names are the evidence; no reader of these fields is examined.
+
 <!-- data-model:generated begin -->
 The classes `rBowActParamList` holds its data in, from the DWARF layout records: 2 types with 131 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -49,14 +51,14 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`nHumanBow::cBowActParam`](../../data-classes/game-data-other/nHumanBow.cBowActParam.md) |  | `MtObject` | 131 |
-| `rBowActParamList::MyDTI` |  | `MtDTI` | 0 |
+| [`nHumanBow::cBowActParam`](../../data-classes/game-data-other/nHumanBow.cBowActParam.md) | One bow action (a shot or a bow skill): its cameras, charge levels, arrows, lock-on, motions, effects and sounds. 2 files. | `MtObject` | 131 |
+| `rBowActParamList::MyDTI` | The run-time type record of the class; no data. | `MtDTI` | 0 |
 
 ### Fields of `rBowActParamList`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mParamList` | `MtArray` | 32 |  |
+| 0x70 | `mParamList` | `MtArray` | 32 | The bow actions. *(inferred: the name)* |
 
 ### Nested types
 

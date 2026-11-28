@@ -46,6 +46,8 @@ The job tutorial quests: a list of quest ids *(inferred from the member and the 
 
 ## Data model
 
+The list of the job tutorial quests: 14 quest ids, the jobs' Tactics Trials (60000001 is "Fighter Tactics Trial: Break Attack", 60000004 "Priest Tactics Trial: Purification", the names resolved through the quest list). [Tutorials and guides](../../../explanation/features/tutorials.md) explains how they open.
+
 <!-- data-model:generated begin -->
 The classes `rJobTutorialQuestList` holds its data in, from the DWARF layout records: 4 types with 2 fields, 4 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -59,16 +61,16 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`nQuest::QUEST_ID`](../../data-classes/game-data-other/nQuest.QUEST_ID.md) |  | `MtObject` | 1 |
-| `rJobTutorialQuestList::MyDTI` |  | `MtDTI` | 0 |
-| `rJobTutorialQuestList::cQuestId` |  | `MtObject` | 1 |
-| `rJobTutorialQuestList::cQuestId::MyDTI` |  | `MtDTI` | 0 |
+| [`nQuest::QUEST_ID`](../../data-classes/game-data-other/nQuest.QUEST_ID.md) | A quest id. | `MtObject` | 1 |
+| `rJobTutorialQuestList::MyDTI` | The run-time type record of the class; no data. | `MtDTI` | 0 |
+| `rJobTutorialQuestList::cQuestId` | One job tutorial quest: 14 in the file, as 60000001 "Fighter Tactics Trial: Break Attack" *(names: ddon-extractor's quest lookup)*. | `MtObject` | 1 |
+| `rJobTutorialQuestList::cQuestId::MyDTI` | The run-time type record of the class; no data. | `MtDTI` | 0 |
 
 ### Fields of `rJobTutorialQuestList`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mJobTutorialList` | `rJobTutorialQuestList::QuestIdArray` | 32 |  |
+| 0x70 | `mJobTutorialList` | `rJobTutorialQuestList::QuestIdArray` | 32 | The 14 job tutorial quests. |
 
 ### Nested types
 
@@ -84,7 +86,7 @@ A class of 16 bytes (0x10); bases `MtObject`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mQuestId` | `u32` |  |  |
+| 0x8 | `mQuestId` | `u32` |  | The quest id, 600000nn: the jobs' Tactics Trials (60000004 is "Priest Tactics Trial: Purification"). |
 
 #### `rJobTutorialQuestList::cQuestId::MyDTI`
 

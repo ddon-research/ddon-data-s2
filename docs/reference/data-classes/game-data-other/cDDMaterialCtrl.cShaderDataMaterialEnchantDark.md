@@ -15,7 +15,7 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x80 | `mFoundationAlbedoColor` | `MtVector3` | 16 |  |
+| 0x80 | `mFoundationAlbedoColor` | `MtVector3` | 16 | The weapon's albedo colour under the dark enchantment. *(inferred: the name)* |
 
 ## Where the code reads it
 

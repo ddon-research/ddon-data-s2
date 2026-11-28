@@ -46,6 +46,8 @@ An enemy's character parameters: base and weapon attack and defence (physical an
 
 ## Data model
 
+The combat parameters of one enemy model: attack and defence, base and weapon, physical and magic, strength and weight, guarding and counters, the AI's link radius and threat weights per player job, the down gauge and enchantments; 318 files, one per enemy model (`em010100.cpe` is the goblin). A flying enemy's file builds the subclass `cCharParamEnemyFly`, which adds its hover levels and flight speed and altitude.
+
 <!-- data-model:generated begin -->
 The classes `rCharParamEnemy` holds its data in, from the DWARF layout records: 6 types with 61 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -59,16 +61,16 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cCharParamEnemy`](../../data-classes/game-data-other/cCharParamEnemy.md) |  | `cCharParam` | 48 |
-| [`cCharParamEnemyFly`](../../data-classes/game-data-other/cCharParamEnemyFly.md) |  | `cCharParamEnemy` | 6 |
-| `rCharParamEnemy::MyDTI` |  | `MtDTI` | 0 |
+| [`cCharParamEnemy`](../../data-classes/game-data-other/cCharParamEnemy.md) | The combat parameters of one enemy model (`em010100.cpe` for the goblin): 318 files. | `cCharParam` | 48 |
+| [`cCharParamEnemyFly`](../../data-classes/game-data-other/cCharParamEnemyFly.md) | The same with the flight values, for an enemy that flies (`mFlgEnemyFly`). | `cCharParamEnemy` | 6 |
+| `rCharParamEnemy::MyDTI` | The run-time type record of the class; no data. | `MtDTI` | 0 |
 
 ### Fields of `rCharParamEnemy`
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mFlgEnemyFly` | `bool` |  |  |
-| 0x78 | `mpCharParamEnemy` | `cCharParamEnemy*` |  |  |
+| 0x70 | `mFlgEnemyFly` | `bool` |  | True when the file holds a flying enemy's parameters, so the load builds a `cCharParamEnemyFly`. *(inferred: the name)* |
+| 0x78 | `mpCharParamEnemy` | `cCharParamEnemy*` |  | The parameters. *(read: the load)* |
 
 ### Nested types
 

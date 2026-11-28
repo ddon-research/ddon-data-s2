@@ -42,6 +42,23 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cWeaponOffset>::load` (0x1ab8
 
 The vectors are 12 bytes each on disk. No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/Human/obj/pl/pl000000/param/weapon_offset/primary.wpn_ofs` (1,988 bytes): 15 records of `cWeaponOffset` (208 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
+| --- | --- | --- | --- | --- | --- |
+| `mConstType` | 0 | 0 | 0 | 0 | 0 |
+| `mJntNo` | 0 | 13 | 11 | 2 | 2 |
+| `mRot` † | {X: 0, Y: 0, Z: 0} | {X: 0, Y: 122, Z: -77} | {X: 0, Y: -30, Z: -10} | {X: 72, Y: 180, Z: 22} | {X: -84, Y: -5, Z: 19} |
+| `mOfs` † | {X: 0, Y: 0, Z: 0} | {X: 22, Y: -4.3, Z: 5.4} | {X: 13, Y: 0, Z: 0} | {X: -18, Y: 52, Z: -11} | {X: 4, Y: -1, Z: -20} |
+| `mFat` | 1 | 0.5 | 1 | 1 | 1 |
+| `mJntNoHold` | 0 | 150 | 11 | 152 | 151 |
+| `mRotHold` † | {X: 0, Y: 0, Z: 0} | {X: 0, Y: 0, Z: 0} | {X: -30, Y: 20, Z: -20} | {X: 0, Y: 0, Z: 0} | {X: 0, Y: 0, Z: 0} |
+| `mOfsHold` † | {X: 0, Y: 0, Z: 0} | {X: 0, Y: 0, Z: 0} | {X: 20, Y: 0, Z: 0.5} | {X: 0, Y: 0, Z: 0} | {X: 0, Y: 0, Z: 0} |
+
+The first 8 of 17 members. † ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 135 values compared.
+
 ## References
 
 | Direction | Class | Kind |

@@ -34,6 +34,18 @@ A conversation script: groups of messages, each group naming its speaker (NPC) a
 
 `rMsgSet::save` (0x6a5a50) writes the magic and version, counts the groups and messages present, writes both totals, then per slot a 0 byte for an empty one or a 1 byte and the group's `save`.
 
+## Sample values
+
+`nativePC/rom/clankyoten/ui/00_message/pawn/clan/ppm001.mss` (1,022 bytes): 18 records in the extractor's `NativeMsgGroupArray` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+
+| `GroupNameSerial` | `GroupSerial` | `GroupType` | `MsgData` | `NameDispOff` | `NpcId` | `NpcName` | `GroupTypeName` |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | 19911 | 68 | [1 entry] | false | 5118 | {En: "クラン自分ポーン_ノーマル〈1003〉", Jp: "クラン自分ポーン_ノーマル〈1003〉"} | "" |
+| 0 | 19912 | 69 | [1 entry] | false | 5118 | {En: "クラン自分ポーン_ノーマル〈1003〉", Jp: "クラン自分ポーン_ノーマル〈1003〉"} | "" |
+| 0 | 19913 | 70 | [1 entry] | false | 5118 | {En: "クラン自分ポーン_ノーマル〈1003〉", Jp: "クラン自分ポーン_ノーマル〈1003〉"} | "" |
+| 0 | 19914 | 71 | [1 entry] | false | 5118 | {En: "クラン自分ポーン_ノーマル〈1003〉", Jp: "クラン自分ポーン_ノーマル〈1003〉"} | "" |
+| 0 | 19915 | 72 | [1 entry] | false | 5118 | {En: "クラン自分ポーン_ノーマル〈1003〉", Jp: "クラン自分ポーン_ノーマル〈1003〉"} | "" |
+
 ## References
 
 | Direction | Class | Kind |

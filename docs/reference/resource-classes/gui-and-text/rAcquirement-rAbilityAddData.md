@@ -32,6 +32,20 @@ The levels at which each augment (ability) becomes available: per ability id, a 
 
 A default [rTbl2](../../formats/rtbl2.md) table: version, record count (452 in each file), then the records. `loadData` (0x63e0e0) reads each `cAbilityAddData` with `nDDOIO::readData`: `mId` (0x8, `u16`), `mSortCategory` (0xa, `u8`), then `mLvArray` (0x10) with `readMtArray`, a count and that many `cAbilityLevelData` (`mNeedLv`, `u16`; `mNeedJp`, `u32`). The class has no `save`; the round trip uses the reconstruction's derived save.
 
+## Sample values
+
+`nativePC/rom/ui/uGUICharacter/ui/00_param/skill_ability/ability_add_data.aad` (19,054 bytes): 452 records of `rAcquirement::cAbilityAddData` (48 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mId` | `mSortCategory` | `mLvArray` † |
+| --- | --- | --- |
+| 27 | 0 | [6 entries] |
+| 62 | 4 | [6 entries] |
+| 82 | 0 | [6 entries] |
+| 111 | 5 | [6 entries] |
+| 126 | 2 | [6 entries] |
+
+† ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 904 values compared.
+
 ## References
 
 | Direction | Class | Kind |

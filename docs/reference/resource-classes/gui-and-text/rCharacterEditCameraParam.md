@@ -32,6 +32,20 @@ The camera presets of the character editor: per preset a name, its near and far 
 
 A default [rTbl2](../../formats/rtbl2.md) table: version, record count (20), then the records. `loadData` (0x6527f0, a recorded body) reads each `cCharacterEditCameraParam`: `mName`, `mUseFarParam`, `mNearFarParcent` and `mDefaultLength` with `nDDOIO::readData`; the limits `mLimitRotateX`, `mLimitRotateY` and `mLimitLength` by their own `load`; and the two camera settings `mNear` and `mFar` with `nDDOIO::readClass`. The class has no `save`; the round trip uses the reconstruction's derived save.
 
+## Sample values
+
+`nativePC/rom/character_edit_select/ui/05_edit/camera_param.cecp` (2,403 bytes): 20 records of `cCharacterEditCameraParam` (208 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mUseFarParam` | `mNearFarParcent` | `mDefaultLength` |
+| --- | --- | --- |
+| false | 0.5 | 310 |
+| true | 0.5 | 370 |
+| true | 0.5 | 200 |
+| true | 0.5 | 200 |
+| true | 0.5 | 200 |
+
+6 members the dump does not print and the extractor does not name are left out.
+
 ## References
 
 | Direction | Class | Kind |

@@ -32,6 +32,20 @@ The quest history list: per quest its id, the image shown and its sort order *(i
 
 A default [rTbl2](../../formats/rtbl2.md) table: version, record count (54), then the records. `loadData` (0x6b66d0) reads each `cQuestHistoryData` with `nDDOIO::readData`: `mQuestId`, `mImageId`, `mSortId`. The class has no `save`; the round trip uses the reconstruction's derived save.
 
+## Sample values
+
+`nativePC/rom/ui/history/history_data_001/ui/00_param/history/quest_history_001.qhd` (440 bytes): 54 records of `cQuestHistoryData` (16 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mQuestId` | `mImageId` | `mSortId` |
+| --- | --- | --- |
+| 1 | 1 | 1 |
+| 2 | 2 | 2 |
+| 25 | 3 | 6 |
+| 3 | 4 | 3 |
+| 4 | 5 | 4 |
+
+ddon-extractor's JSON agrees on all 162 values compared.
+
 ## References
 
 | Direction | Class | Kind |

@@ -43,6 +43,17 @@ The other members are runtime state, not in the file: `mEnable` (`bool`, 0x8), `
 
 No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/EM/EM015000/obj/em/em015000/params/em015000.rag` (40 bytes): 2 records of `cRage` (40 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mEnable` | `mStatusStartHpPer` | `mStatusEndHpPer` | `mMindStatus` | `mMindStatusFrameMax` | `mMindStatusForced` | `mMindStatusFrame` | `mNowMindStatus` |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| true | 85 | 65 | 1 | 0 | false | 0 | 0 |
+| true | 30 | 10 | 1 | 0 | false | 0 | 0 |
+
+ddon-extractor's JSON agrees on all 8 values compared.
+
 ## References
 
 | Direction | Class | Kind |

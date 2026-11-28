@@ -40,6 +40,20 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cOcdImmuneParamRes>::load` (0
 
 The class shares `rOcdParam.h` with [rOcdStatusParamRes](rOcdStatusParamRes.md). No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100.oIp` (896 bytes): 74 records of `cOcdImmuneParamRes` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mOcdUID` | `mImmuneRate` | `mImmuneNum` |
+| --- | --- | --- |
+| 1 | 1 | 0 |
+| 2 | 1 | 0 |
+| 3 | 1 | 0 |
+| 4 | 1 | 0 |
+| 5 | 1 | 0 |
+
+ddon-extractor's JSON agrees on all 222 values compared.
+
 ## References
 
 | Direction | Class | Kind |

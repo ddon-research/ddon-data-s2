@@ -32,6 +32,20 @@ One job's custom skills: per skill its id, name message index, icon and a list o
 
 A default [rTbl2](../../formats/rtbl2.md) table: version, record count (14 in 8 of 10 files), then the records. `loadData` (0x63deb0) reads each `cCustomSkillData`: `mId`, `mMsgNameIndex`, `mIconId` (`u16`, 0x8 to 0xc), then `mLvArray` (0x10) with `readMtArray`, a count and that many `cSkillLevelData` (`mMsgExpIndex` and `mNeedLv`, `u16`; `mNeedJp`, `u32`). The class has no `save`; the round trip uses the reconstruction's derived save.
 
+## Sample values
+
+`nativePC/rom/skill/custom_skill_data_01/ui/00_param/skill_ability/costom_skill_data_01.csd` (1,268 bytes): 14 records of `rAcquirement::cCustomSkillData` (48 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mId` | `mMsgNameIndex` | `mIconId` | `mLvArray` † |
+| --- | --- | --- | --- |
+| 1 | 0 | 20 | [10 entries] |
+| 4 | 1 | 20 | [10 entries] |
+| 2 | 2 | 21 | [10 entries] |
+| 3 | 3 | 20 | [10 entries] |
+| 7 | 4 | 20 | [10 entries] |
+
+† ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 42 values compared.
+
 ## References
 
 | Direction | Class | Kind |

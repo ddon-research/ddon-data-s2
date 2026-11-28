@@ -48,6 +48,23 @@ Each setter (`cOcdStatusParamRes::setEndurance` at 0x3a90d0, `setActiveTime` 0x3
 
 The class shares `rOcdParam.h` with [rOcdImmuneParamRes](rOcdImmuneParamRes.md). No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100_status.osp` (2,228 bytes): 74 records of `cOcdStatusParamRes` (64 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
+| --- | --- | --- | --- | --- | --- |
+| `mOcdUID` | 1 | 2 | 3 | 4 | 5 |
+| `mIsEffective` | true | true | true | true | true |
+| `mEndurance` | 1000 | 1000 | 1000 | 1000 | 1000 |
+| `mIsTimeRecover` | true | true | true | true | true |
+| `mActiveTime` | 60 | 60 | 60 | 60 | 60 |
+| `mCureWaitTime` | 5 | 5 | 5 | 5 | 5 |
+| `mCureValue` | 0.5 | 0.5 | 0.5 | 0.5 | 0.5 |
+| `mFreeParam0` | 0.3 | -0.3 | 0.3 | -0.3 | 1 |
+
+The first 8 of 14 members. ddon-extractor's JSON agrees on all 666 values compared.
+
 ## References
 
 | Direction | Class | Kind |

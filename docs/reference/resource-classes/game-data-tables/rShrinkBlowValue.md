@@ -43,6 +43,20 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cShrinkBlowValue>::load` (0x1
 
 The header holds the other damage tables, among them [rCalcDamageLvAdj](rCalcDamageLvAdj.md). No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/game_common/etc/shrinkBlowValue.sbv` (1,160 bytes): 48 records of `cShrinkBlowValue` (32 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mDamageType` | `mLv` | `mSpeedXZ` | `mAccelerateXZ` | `mSpeedY` | `mGravityY` |
+| --- | --- | --- | --- | --- | --- |
+| 0 | 1 | 14.5 | -3.25 | 0 | -3.25 |
+| 0 | 2 | 35.75 | -3.25 | 0 | -3.25 |
+| 0 | 3 | 47.75 | -3.25 | 0 | -3.25 |
+| 1 | 1 | 14.5 | -3.25 | 0 | -3.25 |
+| 1 | 2 | 35.75 | -3.25 | 0 | -3.25 |
+
+ddon-extractor's JSON agrees on all 288 values compared.
+
 ## References
 
 | Direction | Class | Kind |

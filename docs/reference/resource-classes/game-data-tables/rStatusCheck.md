@@ -44,6 +44,17 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cStatusCheck>::load` (0x1aa97
 
 Fields 1 to 5 go through `nDDOIO::readData`, the last two through `readU8`. No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/EM/EM010509/obj/em/em010509/params/em010509.sck` (62 bytes): 2 records of `cStatusCheck` (40 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mGroup` | `mType` | `mSystemParam` † | `mResultOver` | `mResultAdd` | `mResult` | `mTypeReverse` |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 9 | [4108, 0, 0] | false | false | 16 | true |
+| 2 | 9 | [4108, 0, 0] | false | false | 16 | false |
+
+† ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 12 values compared.
+
 ## References
 
 | Direction | Class | Kind |

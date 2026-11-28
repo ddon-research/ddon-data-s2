@@ -45,6 +45,20 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cWeaponResTable>::load` (0x1a
 
 `mResVer` (`u16`, 0x8), `mIsCheck` (`bool`, 0xa) and `mComment` (`MtString`, 0x10) are not in the file. No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/character_edit_select/etc/wepResTable.wrt` (147,478 bytes): 1953 records of `cWeaponResTable` (96 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mResVer` | `mIsCheck` | `mMTag` | `mArcTag` † | `mSex` |
+| --- | --- | --- | --- | --- |
+| 256 | false | 0 | "" | 0 |
+| 256 | false | 1 | "aa200000_00" | 1 |
+| 256 | false | 1 | "aa200000_01" | 2 |
+| 256 | false | 2 | "aa200002_00" | 1 |
+| 256 | false | 2 | "aa200002_01" | 2 |
+
+† ddon-extractor's value: the dump does not print this member's type. 8 members the dump does not print and the extractor does not name are left out. ddon-extractor's JSON agrees on all 3,906 values compared.
+
 ## References
 
 ```mermaid

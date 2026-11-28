@@ -45,6 +45,20 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cShotReqInfo>::load` (0x1ab14
 
 No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/EM/EM010103/obj/em/em010103/params/em010103.sri` (1,100 bytes): 26 records of `cShotReqInfo` (80 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mShotGroup` | `mShotIndex` | `mSetTarget` | `mJointNo` | `mIsConst` | `mOffsetPos` † | `mOffsetDir` † | `mIsLockOnTarget` |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | 0 | 0 | 255 | false | {X: 0, Y: 0, Z: 0} | {X: 0, Y: 0, Z: 0} | false |
+| 0 | 0 | 0 | 255 | false | {X: 0, Y: 0, Z: 0} | {X: 0, Y: 0, Z: 0} | false |
+| 0 | 0 | 0 | 255 | false | {X: 0, Y: 0, Z: 0} | {X: 0, Y: 0, Z: 0} | false |
+| 0 | 0 | 0 | 255 | false | {X: 0, Y: 0, Z: 0} | {X: 0, Y: 0, Z: 0} | false |
+| 0 | 0 | 0 | 255 | false | {X: 0, Y: 0, Z: 0} | {X: 0, Y: 0, Z: 0} | false |
+
+† ddon-extractor's value: the dump does not print this member's type. ddon-extractor's JSON agrees on all 156 values compared.
+
 ## References
 
 | Direction | Class | Kind |

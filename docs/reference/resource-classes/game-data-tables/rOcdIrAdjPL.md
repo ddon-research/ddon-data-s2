@@ -39,6 +39,18 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cOcdIrAdjPL>::load` (0x1aa10e
 
 `mItemLank` is DWARF's spelling. The record differs from [rOcdIrAdj](rOcdIrAdj.md)'s only in its key. No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/em_common/obj/em/emParams/ocdIrAdjPl.ir_adj_pl` (232 bytes): 28 records of `cOcdIrAdjPL` (16 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mItemLank` | `mOcdRank` |
+| --- | --- |
+| 1 | 1 |
+| 2 | 2 |
+| 3 | 3 |
+| 4 | 4 |
+| 5 | 5 |
+
 ## References
 
 | Direction | Class | Kind |

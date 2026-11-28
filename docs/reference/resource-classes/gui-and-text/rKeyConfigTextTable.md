@@ -32,6 +32,20 @@ The rows of the key configuration screen: per key assignment its id, the message
 
 A default [rTbl2](../../formats/rtbl2.md) table: version, record count (79), then the records. `loadData` (0x690df0) reads four `u32` values into each `cKeyText`: `mKeyCustom`, `mDetailMsgId`, `mSortNo`, `mGroupMsgId`. The class has no `save`; the round trip uses the reconstruction's derived save.
 
+## Sample values
+
+`nativePC/rom/ui/uGUIKeyConfig/ui/00_param/KeyConfigTextTable.kctt` (1,272 bytes): 79 records of `nKeyConfigTextTable::cKeyText` (32 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mKeyCustom` | `mDetailMsgId` | `mSortNo` | `mGroupMsgId` | `mSerialNumber` | `mCustomSortNo` |
+| --- | --- | --- | --- | --- | --- |
+| 28 | 0 | 1000 | 0 | 0 | 0 |
+| 29 | 1 | 1001 | 0 | 0 | 0 |
+| 30 | 2 | 1002 | 0 | 0 | 0 |
+| 31 | 3 | 1003 | 0 | 0 | 0 |
+| 32 | 4 | 1040 | 0 | 0 | 0 |
+
+ddon-extractor's JSON agrees on all 316 values compared.
+
 ## References
 
 | Direction | Class | Kind |

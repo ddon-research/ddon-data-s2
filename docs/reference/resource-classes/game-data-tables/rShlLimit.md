@@ -40,6 +40,18 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cShlLimit>::load` (0x1aa5860)
 
 No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/game_common/param/shl_limit.slm` (416 bytes): 34 records of `cShlLimit` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mShlMaxNum` | `mLimitType` | `mCustomShlLimitId` |
+| --- | --- | --- |
+| 3 | 1 | -1 |
+| 2 | 1 | -1 |
+| 10 | 0 | -1 |
+| 12 | 1 | -1 |
+| 4 | 1 | -1 |
+
 ## References
 
 | Direction | Class | Kind |

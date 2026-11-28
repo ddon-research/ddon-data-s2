@@ -41,6 +41,23 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cRoomWearParam>::load` (0x1aa
 
 No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/MyRoom/etc/npc/roomwear.rwr` (512 bytes): 14 records of `cRoomWearParam` (48 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
+| --- | --- | --- | --- | --- | --- |
+| `mItem` | 0 | 0 | 16122 | 16124 | 16128 |
+| `mType` | 2 | 3 | 0 | 0 | 2 |
+| `mAH_M` | 0 | 0 | 0 | 0 | 0 |
+| `mAB_M` | 0 | 0 | 656 | 12741 | 0 |
+| `mWB_M` | 9819 | 499 | 13078 | 8643 | 0 |
+| `mAA_M` | 0 | 0 | 0 | 0 | 0 |
+| `mAL_M` | 0 | 963 | 446 | 479 | 785 |
+| `mWL_M` | 0 | 0 | 13128 | 1006 | 15524 |
+
+The first 8 of 16 members. ddon-extractor's JSON agrees on all 210 values compared.
+
 ## References
 
 | Direction | Class | Kind |

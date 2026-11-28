@@ -46,6 +46,12 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cShotReqInfo2>::load` (0x1aa6
 
 No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/EM/EM010155/obj/em/em010155/params/em010155.sri2` (584 bytes): 3 records of `cShotReqInfo2` (304 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+
+Every member (1) is a type the dump does not print, and no extractor JSON names them: no value to show.
+
 ## References
 
 | Direction | Class | Kind |

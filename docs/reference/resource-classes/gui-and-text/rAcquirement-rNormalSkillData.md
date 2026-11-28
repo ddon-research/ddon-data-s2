@@ -32,6 +32,23 @@ One job's core skills: per skill the job points and level it needs, its skill nu
 
 A default [rTbl2](../../formats/rtbl2.md) table: version, record count, then the records. `loadData` (0x63df00, a recorded body) reads each `cNormalSkillData` member by member: `mNeedJp` (0x8, `u32`), `mNeedLv`, `mSkillNo`, `mIconId` (`u16`), then `mIndex`, `mMsgIndex`, `mCategory`, `mPreSkillIndex`, `mSlotNo` (`u8`, 0x12 to 0x16). The class has no `save`; the round trip uses the reconstruction's derived save.
 
+## Sample values
+
+`nativePC/rom/skill/normal_skill_data_01/ui/00_param/skill_ability/normal_skill_data_01.nsd` (173 bytes): 11 records of `rAcquirement::cNormalSkillData` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
+| --- | --- | --- | --- | --- | --- |
+| `mNeedJp` | 0 | 700 | 0 | 1200 | 0 |
+| `mNeedLv` | 0 | 9 | 0 | 13 | 0 |
+| `mSkillNo` | 0 | 1 | 0 | 2 | 0 |
+| `mIconId` | 20 | 20 | 20 | 20 | 20 |
+| `mIndex` | 1 | 2 | 3 | 4 | 8 |
+| `mMsgIndex` | 0 | 1 | 2 | 3 | 4 |
+| `mCategory` | 1 | 1 | 1 | 1 | 2 |
+| `mPreSkillIndex` | 0 | 0 | 0 | 3 | 0 |
+
+The first 8 of 9 members. ddon-extractor's JSON agrees on all 99 values compared.
+
 ## References
 
 | Direction | Class | Kind |

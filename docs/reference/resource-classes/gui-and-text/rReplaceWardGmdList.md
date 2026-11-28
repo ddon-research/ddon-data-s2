@@ -32,6 +32,12 @@ A list of message packages, one path per row; the file name `same_letter_list` s
 
 A default [rTbl2](../../formats/rtbl2.md) table: version, record count (117), then the records. `loadData` (0x6b9c50) reads each record's `mGmdResPath` (`cResPath<rGUIMessage>`) with `nDDOIO::readData`: in the file, each path is stored with the [rGUIMessage](rGUIMessage.md) DTI id (the first at 0xc). The class has no `save`; the round trip uses the reconstruction's derived save.
 
+## Sample values
+
+`nativePC/rom/ui/gui_cmn/ui/00_param/same_letter_list.repgmdlist` (944 bytes): 117 records of `cReplaceWardGmdList` (16 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+Every member (1) is a type the dump does not print, and no extractor JSON names them: no value to show.
+
 ## References
 
 | Direction | Class | Kind |

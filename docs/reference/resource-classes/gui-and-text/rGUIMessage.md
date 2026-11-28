@@ -34,6 +34,18 @@ A message package: the game's text for one screen, quest, talk or list, as named
 
 `rGUIMessage::save` (0x1217cf0) writes the same header and tables, turning the pointers back into offsets.
 
+## Sample values
+
+`nativePC/rom/MyRoom/ui/00_message/common/furniture_group_name.gmd` (1,548 bytes): 9 records in the extractor's `Indices` list, the first 5 shown. Decoded by ddon-extractor's JSON export: the harness's field dump does not cover this file, so the columns are the extractor's names, not the layout's members.
+
+| `Index` | `Key` | `KeyCrcHashDouble` | `KeyCrcHashTriple` | `KeyOffset` | `LinkOffset` | `Message` | `MessageIndex` |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | "FURNITURE_GROUP_NAME_1" | 418188484 | 3737738995 | 0 | 0 | "Study" | 0 |
+| 1 | "FURNITURE_GROUP_NAME_2" | 4144063555 | 250497249 | 23 | 0 | "Kitchen" | 1 |
+| 2 | "FURNITURE_GROUP_NAME_3" | 460701185 | 1091353327 | 46 | 0 | "Bed" | 2 |
+| 3 | "FURNITURE_GROUP_NAME_4" | 4087919372 | 1976656516 | 69 | 0 | "Table" | 3 |
+| 4 | "FURNITURE_GROUP_NAME_7" | 474274699 | 2784392342 | 92 | 0 | "Bath" | 4 |
+
 ## References
 
 ```mermaid

@@ -41,6 +41,20 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cWepCateResTbl>::load` (0x1ab
 
 `mComment` (`MtString`, 0x10) is not in the file. No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/character_edit_select/etc/wepCateResTbl.wcrt` (386 bytes): 14 records of `cWepCateResTbl` (48 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mCategory` | `mArcTag` † |
+| --- | --- |
+| 1 | "wep300" |
+| 2 | "wep301" |
+| 3 | "wep302" |
+| 4 | "wep303" |
+| 5 | "wep304" |
+
+† ddon-extractor's value: the dump does not print this member's type. 3 members the dump does not print and the extractor does not name are left out. ddon-extractor's JSON agrees on all 14 values compared.
+
 ## References
 
 The resource paths are DTI ids inside both files:

@@ -48,6 +48,20 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cOcdPriorityParam>::load` (0x
 
 Each array is read element by element in its own loop. `mOcdLank` is DWARF's spelling. No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/game_common/etc/ocdPriority.opp` (6,983 bytes): 75 records of `cOcdPriorityParam` (104 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mOcdUID` | `mOcdClass` | `mOcdLank` | `mIsMultiApply` | `mIsMultiNumLimit` | `mMultiApplyNum` |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 4 | 0 | true | true | 4 |
+| 2 | 4 | 0 | true | true | 4 |
+| 3 | 4 | 0 | true | true | 4 |
+| 4 | 4 | 0 | true | true | 4 |
+| 5 | 4 | 0 | true | true | 4 |
+
+5 members the dump does not print and the extractor does not name are left out.
+
 ## References
 
 | Direction | Class | Kind |

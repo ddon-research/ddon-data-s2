@@ -41,6 +41,19 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cNpcIsNoSetPS3>::load` (0x1a9
 
 The record has the same fields as [rNpcIsUseJobParamEx](rNpcIsUseJobParamEx.md)'s. No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/npc/npc_common/etc/npc/NPCIsNoSetPS3.nsp` (44 bytes): 4 records of `cNpcIsNoSetPS3` (24 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mStageNo` | `mGroupNo` | `mUnitNo` | `mQuestId` |
+| --- | --- | --- | --- |
+| 120 | 5 | 13 | 0 |
+| 120 | 5 | 11 | 0 |
+| 120 | 5 | 8 | 0 |
+| 120 | 5 | 7 | 0 |
+
+ddon-extractor's JSON agrees on all 16 values compared.
+
 ## References
 
 | Direction | Class | Kind |

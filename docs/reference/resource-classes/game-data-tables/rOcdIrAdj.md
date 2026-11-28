@@ -39,6 +39,18 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cOcdIrAdj>::load` (0x1aa0c90)
 
 The header also declares [rOcdIrAdjPL](rOcdIrAdjPL.md), the same table keyed by item rank. No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
+## Sample values
+
+`nativePC/rom/em_common/obj/em/emParams/ocdIrAdj.ir_adj` (168 bytes): 20 records of `cOcdIrAdj` (16 bytes), the first 5 shown. Decoded by the reconstruction's load (the harness's field dump, t663).
+
+| `mLv` | `mOcdRank` |
+| --- | --- |
+| 1 | 1 |
+| 6 | 2 |
+| 11 | 3 |
+| 16 | 4 |
+| 21 | 5 |
+
 ## References
 
 | Direction | Class | Kind |

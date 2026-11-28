@@ -37,6 +37,12 @@ A GUI layout: one screen or widget, with its objects, animations and the resourc
 
 ## References
 
+```mermaid
+--8<-- "diagrams/classes-gui.mmd"
+```
+
+Blue: framework classes (`XFramework` headers); grey: rSoundSourceMSADPCM, which has no DWARF; amber: the file. An arrow points from a holder to what it holds or reads, labelled with its edge kinds (member, inner, load-call, file path, DTI in files). The archive and index classes are left out.
+
 | Direction | Class | Kind |
 | --- | --- | --- |
 | loads or holds | [rTexture](../texture-and-material/rTexture.md) | member `TEXTURE::pTexture`; load-call in `setData`; paths in 23 of 24 sampled files |

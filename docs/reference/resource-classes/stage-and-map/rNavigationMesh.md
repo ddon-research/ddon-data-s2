@@ -39,6 +39,12 @@ A stage part's navigation mesh for the AI's path finding: vertices, polygon node
 
 ## References
 
+```mermaid
+--8<-- "diagrams/classes-navigationmesh.mmd"
+```
+
+Blue: framework classes (`XFramework` headers); green: game classes (`DD_ONLINE` headers); amber: the file. An arrow points from a holder to what it holds or reads, labelled with its edge kinds (member, inner, load-call, file path, DTI in files). The archive and index classes are left out.
+
 | Direction | Class | Kind |
 | --- | --- | --- |
 | held by | [rStageInfo](rStageInfo.md) | member `rStageInfo::mprNaviMesh`; 11 paths in 11 of 24 sampled files; inner resource (126 on the harness) |

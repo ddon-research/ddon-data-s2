@@ -1,0 +1,9 @@
+flowchart LR
+    e2d[rEffect2D]:::framework -->|inner, load-call, file path| ean[rEffectAnim]:::framework
+    epv[rEffectProvider]:::application -->|inner, load-call, member| e2d
+    e2d -->|inner, file path| mrl[rMaterial]:::framework
+    e2d -->|inner, load-call, file path| mod[rModel]:::framework
+    e2d -->|load-call, member| rtex[rRenderTargetTexture]:::framework
+    sched[rScheduler]:::framework -->|inner| e2d
+    e2d -->|inner, load-call, member, file path| tex[rTexture]:::framework
+    file[(.e2d file)]:::data --> e2d

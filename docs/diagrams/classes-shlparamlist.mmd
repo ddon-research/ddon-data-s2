@@ -1,0 +1,8 @@
+flowchart LR
+    shl[rShlParamList]:::application -->|file path| epv[rEffectProvider]:::application
+    shl -->|file path| mrl[rMaterial]:::framework
+    shl -->|file path| mod[rModel]:::framework
+    shl -->|file path| col[rObjCollision]:::application
+    shl -->|file path| sbk[rSoundBank]:::framework
+    shl -->|file path| srq[rSoundRequest]:::framework
+    file[(.shl file)]:::data --> shl

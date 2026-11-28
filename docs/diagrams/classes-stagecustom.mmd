@@ -1,0 +1,5 @@
+flowchart LR
+    sca[rStageCustom]:::application -->|inner, load-call, member, file path| scp[rStageCustomParts]:::application
+    sca -->|inner, file path| scpx[rStageCustomPartsEx]:::application
+    stage[rStageInfo]:::application -->|file path| sca
+    file[(.sca file)]:::data --> sca

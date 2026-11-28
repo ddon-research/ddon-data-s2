@@ -1,0 +1,7 @@
+flowchart LR
+    col[rObjCollision]:::application -->|member| atk[rAttackParam]:::application
+    col -->|member| idx[rCollIndex]:::application
+    col -->|member| cnode[rCollNode]:::application
+    om[rOmParam]:::application -->|DTI in files| col
+    shl[rShlParamList]:::application -->|file path| col
+    file[(.col file)]:::data --> col

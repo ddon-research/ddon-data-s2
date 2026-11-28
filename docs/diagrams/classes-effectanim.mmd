@@ -1,0 +1,7 @@
+flowchart LR
+    e2d[rEffect2D]:::framework -->|inner, load-call, file path| ean[rEffectAnim]:::framework
+    efl[rEffectList]:::framework -->|inner, load-call, member, file path| ean
+    epv[rEffectProvider]:::application -->|inner| ean
+    sched[rScheduler]:::framework -->|inner| ean
+    stage[rStageInfo]:::application -->|inner| ean
+    file[(.ean file)]:::data --> ean

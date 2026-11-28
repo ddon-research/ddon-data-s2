@@ -41,6 +41,12 @@ The extended form of [rStageCustomParts](rStageCustomParts.md), used by most cus
 
 ## References
 
+```mermaid
+--8<-- "diagrams/classes-stagecustompartsex.mmd"
+```
+
+Blue: framework classes (`XFramework` headers); green: game classes (`DD_ONLINE` headers); amber: the file. An arrow points from a holder to what it holds or reads, labelled with its edge kinds (member, inner, load-call, file path, DTI in files). The archive and index classes are left out.
+
 | Direction | Class | Kind |
 | --- | --- | --- |
 | names | [rScheduler](../event-and-camera/rScheduler.md) | 1,274 paths in 24 of 24 sampled files |

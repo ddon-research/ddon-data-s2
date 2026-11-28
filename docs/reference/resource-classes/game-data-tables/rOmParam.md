@@ -70,6 +70,8 @@ Two members are not in the file: `mOmComment` (`MtString`, 0x20) and `mJointNum`
 
 ## References
 
+rOmParam has 13 resource neighbours, too many for one diagram; the category graph on *About how the resources connect* shows the links between [the categories](../index.md#the-categories) instead.
+
 The resource paths are DTI ids inside every sampled file (2 of 2):
 
 | Direction | Class | Kind |

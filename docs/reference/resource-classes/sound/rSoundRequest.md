@@ -36,6 +36,8 @@ The table a game object plays its sound effects through: request elements that p
 
 ## References
 
+rSoundRequest has 14 resource neighbours, too many for one diagram; the category graph on *About how the resources connect* shows the links between [the categories](../index.md#the-categories) instead.
+
 | Direction | Class | Kind |
 | --- | --- | --- |
 | loads | [rSoundBank](rSoundBank.md) | member `mBankList` at 0xb8; load-call in `setup`; 37 paths in 24 of 24 sampled files |

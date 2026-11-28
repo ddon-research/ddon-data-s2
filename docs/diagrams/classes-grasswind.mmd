@@ -1,0 +1,5 @@
+flowchart LR
+    efl[rEffectList]:::framework -->|inner, load-call, file path| grw[rGrassWind]:::framework
+    epv[rEffectProvider]:::application -->|inner| grw
+    sched[rScheduler]:::framework -->|inner| grw
+    file[(.grw file)]:::data --> grw

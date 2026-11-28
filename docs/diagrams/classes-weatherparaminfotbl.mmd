@@ -1,0 +1,8 @@
+flowchart LR
+    esp[rEditStageParam]:::application -->|file path| wtl[rWeatherParamInfoTbl]:::application
+    wtl -->|inner, file path| mrl[rMaterial]:::framework
+    wtl -->|inner, file path| mod[rModel]:::framework
+    wtl -->|load-call| srq[rSoundRequest]:::framework
+    stage[rStageInfo]:::application -->|inner, member, file path| wtl
+    wtl -->|inner, load-call, file path| fog[rWeatherFogInfo]:::application
+    file[(.wtl file)]:::data --> wtl

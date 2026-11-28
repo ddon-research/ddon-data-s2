@@ -46,7 +46,7 @@ A stage's grass: a vertex buffer of grass blades split into clusters with boundi
 --8<-- "diagrams/classes-grass.mmd"
 ```
 
-Blue: framework classes; green: game classes; amber: the file. An arrow points from a holder to what it holds or reads.
+Blue: framework classes (`XFramework` headers); green: game classes (`DD_ONLINE` headers); amber: the file. An arrow points from a holder to what it holds or reads, labelled with its edge kinds (member, inner, load-call, file path, DTI in files). The archive and index classes are left out.
 
 | Direction | Class | Kind |
 | --- | --- | --- |

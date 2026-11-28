@@ -1,0 +1,5 @@
+flowchart LR
+    evp[rEventParam]:::application -->|file path| fsm[rAIFSM]:::framework
+    evp -->|file path| cpl[rCameraParamList]:::application
+    evp -->|file path| sched[rScheduler]:::framework
+    file[(.evp file)]:::data --> evp

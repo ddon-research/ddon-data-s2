@@ -1,5 +1,5 @@
 flowchart LR
-    stage[rStageInfo]:::application --> grass[rGrass]:::framework
-    sched[rScheduler]:::application --> grass
-    grass --> tex[rTexture]:::framework
+    stage[rStageInfo]:::application -->|inner| grass[rGrass]:::framework
+    sched[rScheduler]:::framework -->|inner, DTI in files| grass
+    grass -->|inner, load-call, member, file path| tex[rTexture]:::framework
     file[(.grs file)]:::data --> grass

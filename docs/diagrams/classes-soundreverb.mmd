@@ -1,0 +1,5 @@
+flowchart LR
+    sai[rSoundAreaInfo]:::application -->|inner| rev[rSoundReverb]:::framework
+    stage[rStageInfo]:::application -->|inner| rev
+    zone[rZone]:::framework -->|inner, file path| rev
+    file[(.revr file)]:::data --> rev

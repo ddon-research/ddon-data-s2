@@ -46,6 +46,8 @@ A set of shapes laid out in space, grouped and indexed for fast lookup, that the
 
 ## References
 
+rZone has 12 resource neighbours, too many for one diagram; the category graph on *About how the resources connect* shows the links between [the categories](../index.md#the-categories) instead.
+
 | Direction | Class | Kind |
 | --- | --- | --- |
 | loads | [rSoundBank](../sound/rSoundBank.md), [rSoundRequest](../sound/rSoundRequest.md), [rSoundReverb](../sound/rSoundReverb.md) | 21, 21 and 15 paths in 7, 7 and 5 of 24 sampled files |

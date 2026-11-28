@@ -34,6 +34,12 @@ A sequenced ambient sound of a stage area, such as distant birds, waves or night
 
 ## References
 
+```mermaid
+--8<-- "diagrams/classes-soundsequencese.mmd"
+```
+
+Blue: framework classes (`XFramework` headers); green: game classes (`DD_ONLINE` headers); grey: rSoundSourceMSADPCM, which has no DWARF; amber: the file. An arrow points from a holder to what it holds or reads, labelled with its edge kinds (member, inner, load-call, file path, DTI in files). The archive and index classes are left out.
+
 | Direction | Class | Kind |
 | --- | --- | --- |
 | loads | [rSoundRequest](rSoundRequest.md) | member `mpRequest` at 0x70; 24 paths in 24 of 24 sampled files; 670 inner loads |

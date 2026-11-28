@@ -43,6 +43,12 @@ The table for streamed sound, music and spoken lines: stream sources with their 
 
 ## References
 
+```mermaid
+--8<-- "diagrams/classes-soundstreamrequest.mmd"
+```
+
+Blue: framework classes (`XFramework` headers); green: game classes (`DD_ONLINE` headers); amber: the file. An arrow points from a holder to what it holds or reads, labelled with its edge kinds (member, inner, load-call, file path, DTI in files). The archive and index classes are left out.
+
 | Direction | Class | Kind |
 | --- | --- | --- |
 | loads | [rSoundSource](rSoundSource.md) | member `mSourceResourceList` at 0x88; load-call by the DTI in the file |

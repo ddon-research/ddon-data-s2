@@ -1,0 +1,5 @@
+flowchart LR
+    gui[rGUI]:::framework -->|load-call| gmd[rGUIMessage]:::framework
+    rwg[rReplaceWardGmdList]:::application -->|DTI in files| gmd
+    sched[rScheduler]:::framework -->|inner| gmd
+    file[(.gmd file)]:::data --> gmd

@@ -1,0 +1,5 @@
+flowchart LR
+    cpl[rCameraParamList]:::application -->|member| cam[rCameraList]:::framework
+    evp[rEventParam]:::application -->|file path| cpl
+    stage[rStageInfo]:::application -->|inner, member, file path| cpl
+    file[(.cpl file)]:::data --> cpl

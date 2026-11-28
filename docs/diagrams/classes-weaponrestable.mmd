@@ -1,0 +1,6 @@
+flowchart LR
+    wrt[rWeaponResTable]:::application -->|DTI in files| mont[rDDOModelMontage]:::application
+    wrt -->|DTI in files| dwm[rDeformWeightMap]:::framework
+    wrt -->|DTI in files| mod[rModel]:::framework
+    wrt -->|DTI in files| srq[rSoundRequest]:::framework
+    file[(.wrt file)]:::data --> wrt

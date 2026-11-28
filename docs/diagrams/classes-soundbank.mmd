@@ -1,0 +1,11 @@
+flowchart LR
+    gui[rGUI]:::framework -->|inner| sbk[rSoundBank]:::framework
+    shl[rShlParamList]:::application -->|file path| sbk
+    sai[rSoundAreaInfo]:::application -->|inner, file path| sbk
+    srq[rSoundRequest]:::framework -->|inner, load-call, member, file path| sbk
+    ssq[rSoundSequenceSe]:::application -->|inner, file path| sbk
+    sbk -->|load-call, member| src[rSoundSource]:::framework
+    sbk -->|inner, file path| adpcm[rSoundSourceMSADPCM]:::external
+    stage[rStageInfo]:::application -->|inner| sbk
+    zone[rZone]:::framework -->|inner, file path| sbk
+    file[(.sbkr file)]:::data --> sbk

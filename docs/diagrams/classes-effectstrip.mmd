@@ -1,0 +1,5 @@
+flowchart LR
+    efl[rEffectList]:::framework -->|inner, load-call, member| efs[rEffectStrip]:::framework
+    epv[rEffectProvider]:::application -->|inner| efs
+    stage[rStageInfo]:::application -->|inner| efs
+    file[(.efs file)]:::data --> efs

@@ -1,0 +1,9 @@
+flowchart LR
+    sched[rScheduler]:::framework -->|inner, file path| stq[rSoundStreamRequest]:::framework
+    sai[rSoundAreaInfo]:::application -->|inner, load-call, member, file path| stq
+    boss[rSoundBossBgm]:::application -->|DTI in files| stq
+    stq -->|load-call, member| src[rSoundSource]:::framework
+    stq -->|inner, load-call, member| pkg[rSoundStreamSourcePackage]:::framework
+    stage[rStageInfo]:::application -->|inner| stq
+    zone[rZone]:::framework -->|inner, file path| stq
+    file[(.stqr file)]:::data --> stq

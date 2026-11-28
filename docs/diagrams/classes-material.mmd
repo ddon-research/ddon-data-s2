@@ -1,0 +1,13 @@
+flowchart LR
+    e2d[rEffect2D]:::framework -->|inner, file path| mrl[rMaterial]:::framework
+    efl[rEffectList]:::framework -->|inner, file path| mrl
+    epv[rEffectProvider]:::application -->|inner| mrl
+    mod[rModel]:::framework -->|load-call, member| mrl
+    mrl -->|inner, file path| rtex[rRenderTargetTexture]:::framework
+    sched[rScheduler]:::framework -->|inner, file path| mrl
+    shl[rShlParamList]:::application -->|file path| mrl
+    stage[rStageInfo]:::application -->|inner| mrl
+    mrl -->|inner, load-call, member, file path| tex[rTexture]:::framework
+    wtl[rWeatherParamInfoTbl]:::application -->|inner, file path| mrl
+    wsi[rWeatherStageInfo]:::application -->|inner, file path| mrl
+    file[(.mrl file)]:::data --> mrl

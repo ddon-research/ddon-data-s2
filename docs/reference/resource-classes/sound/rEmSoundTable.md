@@ -4,7 +4,7 @@ status: reconstructed
 
 # rEmSoundTable
 
-The sounds attached to an enemy: per entry which sound resource and number to play, on which bone and offset, how it is requested and attached, and whether it plays on death *(inferred from the record fields `mSoundResNo`, `mSoundNo`, `mBoneNo`, `mOffsetPos`, `mRequestType`, `mAttachFlag`, `mDieIsNoCall` and the files' folder `obj/em/.../params`)*.
+The sounds attached to an enemy: per entry which sound resource and number to play, on which bone and offset, how it is requested and attached, and whether it plays on death *([inferred](../../glossary.md#inferred) from the record fields `mSoundResNo`, `mSoundNo`, `mBoneNo`, `mOffsetPos`, `mRequestType`, `mAttachFlag`, `mDieIsNoCall` and the files' folder `obj/em/.../params`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The sounds attached to an enemy: per entry which sound resource and number to pl
 | --- | --- |
 | Extension | `.esn` |
 | Version | 261 (`u32` at 0x0, the rTbl2 version) |
-| DTI id | `0x15ccaa0c` |
+| [DTI](../../glossary.md#dti) id | `0x15ccaa0c` |
 | Base chain | `rEmSoundTable : rTbl2Base : cResource : MtObject` |
 | Category | [Sound](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rEmSoundTable.h` |
@@ -23,10 +23,10 @@ The sounds attached to an enemy: per entry which sound resource and number to pl
 | --- | --- |
 | In scope | yes: no layout difference recorded |
 | Files | 126 loose files; 126 archive entries |
-| Load and save code | load: out of line; save: absent (only `cResource::save`) |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent (only `cResource::save`) |
 | Load | 126 of 126 files |
 | Save | derived 126 of 126 (an inverted derived save) |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

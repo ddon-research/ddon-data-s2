@@ -4,7 +4,7 @@ status: reconstructed
 
 # rStageInfo
 
-The root description of one stage: its number, the resources it is built from (model scheduler, collisions, navigation mesh, way points, occluder, start positions, cameras, weather, lighting, zones, sounds, location), its spawn position and the grass and performance settings *(inferred from the members `mprModel`, `mprScrSbc[3]`, `mprNaviMesh`, `mpWeatherStageInfo` and the others it reads)*. One file per stage, `stage/st*/st*/scr/st*/etc/st*.sti`.
+The root description of one stage: its number, the resources it is built from (model scheduler, collisions, navigation mesh, way points, occluder, start positions, cameras, weather, lighting, zones, sounds, location), its spawn position and the grass and performance settings *([inferred](../../glossary.md#inferred) from the members `mprModel`, `mprScrSbc[3]`, `mprNaviMesh`, `mpWeatherStageInfo` and the others it reads)*. One file per stage, `stage/st*/st*/scr/st*/etc/st*.sti`.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The root description of one stage: its number, the resources it is built from (m
 | --- | --- |
 | Extension | `.sti` |
 | Version | `DATA_VERSION` 81 (at 0x4, after the magic `sti\0`) |
-| DTI id | `0x2e11e10e` |
+| [DTI](../../glossary.md#dti) id | `0x2e11e10e` |
 | Base chain | `rStageInfo : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rStageInfo.h` |
@@ -23,14 +23,14 @@ The root description of one stage: its number, the resources it is built from (m
 | --- | --- |
 | In scope | yes: no layout difference recorded |
 | Files | 293 loose files; 293 archive entries |
-| Load and save code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 293 of 293 files |
 | Save | 293 of 293 round-trip through its own save |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-`rStageInfo::load` (0x704590, an approximate body that the harness verifies) reads through an `MtDataReader`, every field by `nDDOIO::readData`:
+`rStageInfo::load` (0x704590, an [approximate body](../../glossary.md#body) that the harness verifies) reads through an `MtDataReader`, every field by `nDDOIO::readData`:
 
 1. `u32` magic, 0x697473 (`sti\0`), and `u32` version, 81.
 2. `mStageNo` (`s32`).

@@ -4,7 +4,7 @@ icon: lucide/box
 
 # Collision and physics
 
-The world's collision geometry ([rCollision](../collision-and-physics/rCollision.md), the `.sbc` files, with its nodes and indices), the game's object collision ([rObjCollision](../collision-and-physics/rObjCollision.md)), push rates between characters ([rPushRate](../collision-and-physics/rPushRate.md)), and rigid bodies for physics ([rRigidBody](../collision-and-physics/rRigidBody.md)). 6 classes (resource graph, 2026-11-28): 4 resource classes the game loads and 2 that live inside collision files.
+The world's collision geometry ([rCollision](../collision-and-physics/rCollision.md), the `.sbc` files, with its nodes and indices), the game's object collision ([rObjCollision](../collision-and-physics/rObjCollision.md)), push rates between characters ([rPushRate](../collision-and-physics/rPushRate.md)), and rigid bodies for physics ([rRigidBody](../collision-and-physics/rRigidBody.md)). 6 classes ([resource graph](../../glossary.md#resource-graph)): 4 resource classes the game loads and 2 that live inside collision files.
 
 | Class | Extension | Status | Purpose |
 | --- | --- | --- | --- |

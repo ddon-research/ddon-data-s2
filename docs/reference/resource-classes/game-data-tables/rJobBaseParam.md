@@ -4,7 +4,7 @@ status: reconstructed
 
 # rJobBaseParam
 
-The base stats of the player's jobs: each record is a whole `nJobParam::cJobInfo`, with level, experience, attack and defence, strength, down, shake and stun power, constitution, guts, job points and every resistance. The one file, `base.jobbase` under `param/jobleveluptbl`, holds nine records *(inferred from the member and file names; that the nine records are the nine jobs is not traced)*.
+The base stats of the player's jobs: each record is a whole `nJobParam::cJobInfo`, with level, experience, attack and defence, strength, down, shake and stun power, constitution, guts, job points and every resistance. The one file, `base.jobbase` under `param/jobleveluptbl`, holds nine records *([inferred](../../glossary.md#inferred) from the member and file names; that the nine records are the nine jobs is not traced)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The base stats of the player's jobs: each record is a whole `nJobParam::cJobInfo
 | --- | --- |
 | Extension | `.jobbase` |
 | Version | `u32` at 0x0 = 263 (`getDataVersion()`) |
-| DTI id | `0x2ccce2fb` |
+| [DTI](../../glossary.md#dti) id | `0x2ccce2fb` |
 | Base chain | `rJobBaseParam : rTbl2<nJobParam::cJobInfo> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/cContextPlayerInfo.h` (the class); `nJobParam::cJobInfo` in `nJobParam.h` |
@@ -23,10 +23,10 @@ The base stats of the player's jobs: each record is a whole `nJobParam::cJobInfo
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1 of 1 file (all-roots run t649) |
 | Save | own 0; derived 1 of 1 round trip |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

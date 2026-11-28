@@ -4,7 +4,7 @@ status: reconstructed
 
 # rWarpLocation
 
-The warp destinations a player can choose: per destination an id, a sort order, the area, spot, stage and position number it leads to, where it sits on the map and its icon *(inferred from the members of `cWarpLocation`)*. Two tables: the field list and the lobby list.
+The warp destinations a player can choose: per destination an id, a sort order, the area, spot, stage and position number it leads to, where it sits on the map and its icon *([inferred](../../glossary.md#inferred) from the members of `cWarpLocation`)*. Two tables: the field list and the lobby list.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The warp destinations a player can choose: per destination an id, a sort order, 
 | --- | --- |
 | Extension | `.wal` |
 | Version | 352 (`u32` at 0x0, compared by `rTbl2<T>::loadRoot` with `getDataVersion()`) |
-| DTI id | `0x334f284d` |
+| [DTI](../../glossary.md#dti) id | `0x334f284d` |
 | Base chain | `rWarpLocation : rTbl2<cWarpLocation> : rTbl2Base : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rWarpLocation.h` |
@@ -23,10 +23,10 @@ The warp destinations a player can choose: per destination an id, a sort order, 
 | --- | --- |
 | In scope | yes: no layout difference recorded |
 | Files | 2 loose files; 2 archive entries |
-| Load and save code | load: out of line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent |
 | Load | 2 of 2 files |
 | Save | 2 of 2 round-trip through a derived save |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

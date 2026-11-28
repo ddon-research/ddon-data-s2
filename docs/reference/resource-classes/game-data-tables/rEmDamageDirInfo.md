@@ -4,7 +4,7 @@ status: reconstructed
 
 # rEmDamageDirInfo
 
-How an enemy category turns when it takes a damage reaction: per category and reaction type, how the direction is judged, whether it is adjusted, and which of the [rDmVecWeightParam](rDmVecWeightParam.md) weight terms apply *(inferred from the member names)*.
+How an enemy category turns when it takes a damage reaction: per category and reaction type, how the direction is judged, whether it is adjusted, and which of the [rDmVecWeightParam](rDmVecWeightParam.md) weight terms apply *([inferred](../../glossary.md#inferred) from the member names)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ How an enemy category turns when it takes a damage reaction: per category and re
 | --- | --- |
 | Extension | `.edv` |
 | Version | `u32` at 0x0 = 2 (`getDataVersion()`, `cEmDamageDirInfo::DATA_VERSION`) |
-| DTI id | `0x1424c8ef` |
+| [DTI](../../glossary.md#dti) id | `0x1424c8ef` |
 | Base chain | `rEmDamageDirInfo : rTbl2<cEmDamageDirInfo> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rEmDamageDirInfo.h` |
@@ -23,10 +23,10 @@ How an enemy category turns when it takes a damage reaction: per category and re
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 2 loose files; 2 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 2 of 2 files (all-roots run t649) |
 | Save | own 0; derived 2 of 2 round trips |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

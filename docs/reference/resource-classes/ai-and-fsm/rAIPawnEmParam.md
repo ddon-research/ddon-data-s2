@@ -4,7 +4,7 @@ status: reconstructed
 
 # rAIPawnEmParam
 
-How pawns treat one enemy: per enemy status, its weak and disabled attack groups, where to aim, which core region is active and the priority to add; one file per enemy, in its `params` folder *(inferred from the members and the folders)*.
+How pawns treat one enemy: per enemy status, its weak and disabled attack groups, where to aim, which core region is active and the priority to add; one file per enemy, in its `params` folder *([inferred](../../glossary.md#inferred) from the members and the folders)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ How pawns treat one enemy: per enemy status, its weak and disabled attack groups
 | --- | --- |
 | Extension | `.pep` |
 | Version | 15: `u32` at 0x0, compared with `getDataVersion()` by `rTbl2<T>::loadRoot`; 15 in 64 of 64 sampled files |
-| DTI id | `0x7eec78aa` |
+| [DTI](../../glossary.md#dti) id | `0x7eec78aa` |
 | Base chain | `rAIPawnEmParam : rTbl2<cAIPawnEmNode> : rTbl2Base : cResource : MtObject` |
 | Category | [AI and FSM](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rAIPawnEmParam.h` |
@@ -23,10 +23,10 @@ How pawns treat one enemy: per enemy status, its weak and disabled attack groups
 | --- | --- |
 | In scope | yes: no whole-root line in `format-census.txt` |
 | Files | 357 loose; 357 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line (`loadCore`, `loadData`, `rTbl2<T>::load`; `loadRoot` inlined); save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line (`loadCore`, `loadData`, `rTbl2<T>::load`; `loadRoot` inlined); save: absent |
 | Load | 357 of 357 |
 | Save | own 0; derived 357 of 357 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

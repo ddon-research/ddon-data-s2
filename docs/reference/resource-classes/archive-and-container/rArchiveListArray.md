@@ -4,7 +4,7 @@ status: reconstructed
 
 # rArchiveListArray
 
-An index of archives and the resources in them: a list of tags, each with an archive path and an array of nodes naming resources by DTI id and path, so the game can find which [rArchive](rArchive.md) holds a resource *(inferred from the members `Tag`, `mpArcPath`, `mpNodeArray` and the 1,527 archive paths in its files)*. 256 files, `ala/ala/00.ala` to `ff.ala`, and a launcher set.
+An index of archives and the resources in them: a list of tags, each with an archive path and an array of nodes naming resources by DTI id and path, so the game can find which [rArchive](rArchive.md) holds a resource *([inferred](../../glossary.md#inferred) from the members `Tag`, `mpArcPath`, `mpNodeArray` and the 1,527 archive paths in its files)*. 256 files, `ala/ala/00.ala` to `ff.ala`, and a launcher set.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ An index of archives and the resources in them: a list of tags, each with an arc
 | --- | --- |
 | Extension | `.ala` |
 | Version | `DATA_VERSION` 11 (`u32` at 0x0, before `MagicNo`) |
-| DTI id | `0x04640630` |
+| [DTI](../../glossary.md#dti) id | `0x04640630` |
 | Base chain | `rArchiveListArray : cResource : MtObject` |
 | Category | [Archive and container](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rArchiveListArray.h` |
@@ -23,14 +23,14 @@ An index of archives and the resources in them: a list of tags, each with an arc
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit record tables, `pc32`) |
 | Files | 256 loose files; 256 archive entries |
-| Load and save code | load: out of line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent |
 | Load | 256 of 256 files, after translation |
 | Save | 256 of 256 round-trip through a derived save |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-`rArchiveListArray::load` (0x642d00, a recorded body) allocates one buffer for the whole file into `mpHeader` and reads:
+`rArchiveListArray::load` (0x642d00, a [recorded body](../../glossary.md#body)) allocates one buffer for the whole file into `mpHeader` and reads:
 
 1. The `stHeader`: `Version` (11), `MagicNo`, `ConvHash`, `TagNum`, `TargetTagNo`.
 2. The rest of the file into `Tag[]`. For each of the `TagNum` tags, the stored offsets `mpNodeArray` and `mpArcPath` become pointers into the buffer, and each node's `mpDbgResData` is cleared.

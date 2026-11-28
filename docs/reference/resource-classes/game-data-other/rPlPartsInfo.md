@@ -4,7 +4,7 @@ status: reconstructed
 
 # rPlPartsInfo
 
-A list of the player model's part numbers, kept as one block; the same 242-byte file sits in the character editor's and the game's common folders *(inferred from the layout and the file name `pl_parts`)*. Its layout matches [rEquipPartsInfo](rEquipPartsInfo.md).
+A list of the player model's part numbers, kept as one block; the same 242-byte file sits in the character editor's and the game's common folders *([inferred](../../glossary.md#inferred) from the layout and the file name `pl_parts`)*. Its layout matches [rEquipPartsInfo](rEquipPartsInfo.md).
 
 ## At a glance
 
@@ -12,7 +12,7 @@ A list of the player model's part numbers, kept as one block; the same 242-byte 
 | --- | --- |
 | Extension | `.psi` |
 | Version | 1 (`DATA_VERSION`): `HEADER::version`, `u32` at 0x4 after the magic `PSI\0` (0x495350); 1 in 2 of 2 files |
-| DTI id | `0x0ee4abcd` |
+| [DTI](../../glossary.md#dti) id | `0x0ee4abcd` |
 | Base chain | `rPlPartsInfo : cResource : MtObject` |
 | Category | [Game data (other)](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rPlPartsInfo.h` |
@@ -23,10 +23,10 @@ A list of the player model's part numbers, kept as one block; the same 242-byte 
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit record tables, `pc32`) |
 | Files | 2 loose; 2 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 2 of 2 |
 | Save | own 0; derived 2 of 2 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

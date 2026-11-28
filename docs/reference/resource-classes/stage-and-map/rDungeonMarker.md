@@ -4,7 +4,7 @@ status: reconstructed
 
 # rDungeonMarker
 
-A dungeon stage's warp points: for each group of positions, the stage and group it leads to *(inferred from the member names `mWarpStageNo`, `mTargetStageNo`, `mTargetGroupNo`)*.
+A dungeon stage's warp points: for each group of positions, the stage and group it leads to *([inferred](../../glossary.md#inferred) from the member names `mWarpStageNo`, `mTargetStageNo`, `mTargetGroupNo`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ A dungeon stage's warp points: for each group of positions, the stage and group 
 | --- | --- |
 | Extension | `.dmi` |
 | Version | 1 (`u32` at 0x4, after the magic `DMI\0`) |
-| DTI id | `0x25169b11` |
+| [DTI](../../glossary.md#dti) id | `0x25169b11` |
 | Base chain | `rDungeonMarker : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rDungeonMarker.h` |
@@ -23,10 +23,10 @@ A dungeon stage's warp points: for each group of positions, the stage and group 
 | --- | --- |
 | In scope | yes: no layout difference recorded |
 | Files | 2 loose files; 2 archive entries |
-| Load and save code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 2 of 2 files |
 | Save | 2 of 2 round-trip through its own save |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
@@ -38,7 +38,7 @@ A dungeon stage's warp points: for each group of positions, the stage and group 
 4. `mWarpInfoList` through `nDDOIO::readMtArray`: a count, then `cWarpInfo` entries, each with an index list (`mPosIndex`), `mGroupNo` (`s16`), `mTargetStageNo` (`u16`) and `mTargetGroupNo` (`s16`).
 5. `mPositionList`: a count, then one `cPosition` per entry, three floats (`mPos`).
 
-`rDungeonMarker::save` (0x65bb50, a recorded body) writes the same: the warp list through `nDDOIO::writeMtArray`, and the positions as one `writeV3` each.
+`rDungeonMarker::save` (0x65bb50, a [recorded body](../../glossary.md#body)) writes the same: the warp list through `nDDOIO::writeMtArray`, and the positions as one `writeV3` each.
 
 ## Sample values
 

@@ -4,7 +4,7 @@ status: reconstructed
 
 # rHumanEnemyPreset
 
-The presets of human enemies: each preset has an id, names a custom-skill list ([rHumanEnemyCustomSkill](rHumanEnemyCustomSkill.md)) and an equipment list ([rHumanEnemyEquip](rHumanEnemyEquip.md)), an edit type, and three flags: no random montage, no battle-start voice, and its own custom-skill archive *(inferred from the member and file names; `Randam` is DWARF's spelling)*. One file, `game_common/param/hmem/preset.hmpre`.
+The presets of human enemies: each preset has an id, names a custom-skill list ([rHumanEnemyCustomSkill](rHumanEnemyCustomSkill.md)) and an equipment list ([rHumanEnemyEquip](rHumanEnemyEquip.md)), an edit type, and three flags: no random montage, no battle-start voice, and its own custom-skill archive *([inferred](../../glossary.md#inferred) from the member and file names; `Randam` is DWARF's spelling)*. One file, `game_common/param/hmem/preset.hmpre`.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The presets of human enemies: each preset has an id, names a custom-skill list (
 | --- | --- |
 | Extension | `.hmpre` |
 | Version | `u32` at 0x0 = 7 (`getDataVersion()`, `cHumanEnemyPreset::DATA_VERSION`) |
-| DTI id | `0x11e53b6b` |
+| [DTI](../../glossary.md#dti) id | `0x11e53b6b` |
 | Base chain | `rHumanEnemyPreset : rTbl2<cHumanEnemyPreset> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rHumanEnemyPreset.h` |
@@ -23,10 +23,10 @@ The presets of human enemies: each preset has an id, names a custom-skill list (
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1 of 1 file (all-roots run t649) |
 | Save | own 0; derived 1 of 1 round trip |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

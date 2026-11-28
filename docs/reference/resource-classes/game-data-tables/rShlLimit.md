@@ -12,7 +12,7 @@ Limits on shells (`shl`: projectiles and spawned attack objects): each record gi
 | --- | --- |
 | Extension | `.slm` |
 | Version | `u32` at 0x0 = 2 (`getDataVersion()`, `cShlLimit::DATA_VERSION`) |
-| DTI id | `0x231009fd` |
+| [DTI](../../glossary.md#dti) id | `0x231009fd` |
 | Base chain | `rShlLimit : rTbl2<cShlLimit> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rShlLimit.h` |
@@ -23,10 +23,10 @@ Limits on shells (`shl`: projectiles and spawned attack objects): each record gi
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1 of 1 files (all-roots run t649) |
 | Save | own 0; derived 1 of 1 round trips |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

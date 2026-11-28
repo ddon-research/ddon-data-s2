@@ -12,7 +12,7 @@ What the loading screens show per area: for each area number a list of screens, 
 | --- | --- |
 | Extension | `.ldp` |
 | Version | XFS 15, minor version 4 (`DATA_VERSION = 4`); `u16` at 0x6 is 4 in the one file |
-| DTI id | `0x41094081` |
+| [DTI](../../glossary.md#dti) id | `0x41094081` |
 | Base chain | `rLoadingParam : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rLoadingParam.h` |
@@ -23,10 +23,10 @@ What the loading screens show per area: for each area number a list of screens, 
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit XFS, `xfs::to_ps4`) |
 | Files | 1 loose; 1 archive entry, with a loose twin |
-| Load and save code | load: out-of-line; save: out-of-line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 1 of 1 |
 | Save | own 1 of 1 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

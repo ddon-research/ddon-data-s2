@@ -4,7 +4,7 @@ status: reconstructed
 
 # rHumanEnemyParam
 
-The stats of a human enemy (an enemy built like a player character, under `obj/hmem`), one record per level: level, HP, attack and defence with their weapon parts, strength, stun power, constitution, the elemental and ailment resistances, guard values and a territory timer *(inferred from the member and file names)*. NPC job files in `npc_common.arc` use the class too.
+The stats of a human enemy (an enemy built like a player character, under `obj/hmem`), one record per level: level, HP, attack and defence with their weapon parts, strength, stun power, constitution, the elemental and ailment resistances, guard values and a territory timer *([inferred](../../glossary.md#inferred) from the member and file names)*. NPC job files in `npc_common.arc` use the class too.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The stats of a human enemy (an enemy built like a player character, under `obj/h
 | --- | --- |
 | Extension | `.hmeparam` |
 | Version | `u32` at 0x0 = 10 (`getDataVersion()`, `cHumanEnemyParam::DATA_VERSION`) |
-| DTI id | `0x49da82ca` |
+| [DTI](../../glossary.md#dti) id | `0x49da82ca` |
 | Base chain | `rHumanEnemyParam : rTbl2<cHumanEnemyParam> : rTbl2Base : cResource : MtObject`; the record `cHumanEnemyParam : nJobParam::cJobInfo` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rHumanEnemyParam.h` |
@@ -23,10 +23,10 @@ The stats of a human enemy (an enemy built like a player character, under `obj/h
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 76 loose files; 76 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 76 of 76 files (all-roots run t649) |
 | Save | own 0; derived 76 of 76 round trips |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

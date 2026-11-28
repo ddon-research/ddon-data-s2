@@ -4,7 +4,7 @@ status: reconstructed
 
 # rEmScaleTable
 
-Per-enemy bone scales over time: each record scales one bone to a vector at a frame. Most files are empty (47 of 64 sampled hold no record) *(inferred from the member names)*.
+Per-enemy bone scales over time: each record scales one bone to a vector at a frame. Most files are empty (47 of 64 sampled hold no record) *([inferred](../../glossary.md#inferred) from the member names)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ Per-enemy bone scales over time: each record scales one bone to a vector at a fr
 | --- | --- |
 | Extension | `.esl` |
 | Version | `u32` at 0x0 = 257 (`getDataVersion()`, `cEmScaleTable::DATA_VERSION`) |
-| DTI id | `0x57caa445` |
+| [DTI](../../glossary.md#dti) id | `0x57caa445` |
 | Base chain | `rEmScaleTable : rTbl2<cEmScaleTable> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rEmScaleTable.h` |
@@ -23,10 +23,10 @@ Per-enemy bone scales over time: each record scales one bone to a vector at a fr
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 95 loose files; 95 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 95 of 95 files (all-roots run t649) |
 | Save | own 0; derived 95 of 95 round trips |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

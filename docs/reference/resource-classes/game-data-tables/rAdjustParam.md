@@ -4,7 +4,7 @@ status: reconstructed
 
 # rAdjustParam
 
-A list of single `f32` adjustment factors for the player character, one file per body type or job (`hm_com.ajp`) *(inferred from the names and the one-field record)*.
+A list of single `f32` adjustment factors for the player character, one file per body type or job (`hm_com.ajp`) *([inferred](../../glossary.md#inferred) from the names and the one-field record)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ A list of single `f32` adjustment factors for the player character, one file per
 | --- | --- |
 | Extension | `.ajp` |
 | Version | `u32` at 0x0 = 256 (`getDataVersion()`, `cAdjustParam::DATA_VERSION`) |
-| DTI id | `0x4046f1e1` |
+| [DTI](../../glossary.md#dti) id | `0x4046f1e1` |
 | Base chain | `rAdjustParam : rTbl2<cAdjustParam> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rAdjustParam.h` |
@@ -23,10 +23,10 @@ A list of single `f32` adjustment factors for the player character, one file per
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 98 loose files; 98 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: absent (no `save` of its own) |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent (no `save` of its own) |
 | Load | 98 of 98 files (all-roots run t649) |
 | Save | own 0; derived 98 of 98 round trips |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

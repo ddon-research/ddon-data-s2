@@ -4,7 +4,7 @@ status: reconstructed
 
 # rEmStatusAdj
 
-An enemy's attack adjustments in a raised state: damage, shrink, blow, stamina-damage and ailment multipliers, one file per enemy and attack kind under `obj/em/emStatus_rage` (`EM_CYCLOPS_phy`, `EM_OGRE_phy`) *(inferred from the member names and the folder)*.
+An enemy's attack adjustments in a raised state: damage, shrink, blow, stamina-damage and ailment multipliers, one file per enemy and attack kind under `obj/em/emStatus_rage` (`EM_CYCLOPS_phy`, `EM_OGRE_phy`) *([inferred](../../glossary.md#inferred) from the member names and the folder)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ An enemy's attack adjustments in a raised state: damage, shrink, blow, stamina-d
 | --- | --- |
 | Extension | `.esa` |
 | Version | `u32` at 0x0 = 1 (`getDataVersion()`, `cEmStatusAdj::DATA_VERSION`) |
-| DTI id | `0x04fc5716` |
+| [DTI](../../glossary.md#dti) id | `0x04fc5716` |
 | Base chain | `rEmStatusAdj : rTbl2<cEmStatusAdj> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rEmStatusAdj.h` |
@@ -23,10 +23,10 @@ An enemy's attack adjustments in a raised state: damage, shrink, blow, stamina-d
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 96 loose files; 96 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 96 of 96 files (all-roots run t649) |
 | Save | own 0; derived 96 of 96 round trips |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

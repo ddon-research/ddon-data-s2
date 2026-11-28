@@ -4,7 +4,7 @@ status: reconstructed
 
 # rScenario
 
-A stage's scripted scenario objects, such as its doors and its state machines, stored as an XFS object database *(inferred from the file names `st0100_door_00.sce`, `st0210_fsm.sce` and their folder `scr/<stage>/etc`)*.
+A stage's scripted scenario objects, such as its doors and its state machines, stored as an XFS object database *([inferred](../../glossary.md#inferred) from the file names `st0100_door_00.sce`, `st0210_fsm.sce` and their folder `scr/<stage>/etc`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ A stage's scripted scenario objects, such as its doors and its state machines, s
 | --- | --- |
 | Extension | `.sce` |
 | Version | 6, the XFS minor version (`u16` at 0x6); the load passes 6 as a literal |
-| DTI id | `0x65b275e5` |
+| [DTI](../../glossary.md#dti) id | `0x65b275e5` |
 | Base chain | `rScenario : cResource : MtObject` |
 | Category | [Event and camera](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rScenario.h` |
@@ -23,10 +23,10 @@ A stage's scripted scenario objects, such as its doors and its state machines, s
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit XFS, `xfs::to_ps4`) |
 | Files | 232 loose files; 232 archive entries, each with a loose twin |
-| Load and save code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 232 of 232 files |
 | Save | own 5, derived 232 of 232 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

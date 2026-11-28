@@ -4,7 +4,7 @@ status: reconstructed
 
 # rDmJobAdjParam
 
-The damage formula's per-job adjustments for players: for each job, action-rate, damage, stamina, enchant, blow, ailment, fatigue and chance adjustments, the attack-to-damage rate caps, and the healing factors *(inferred from the member names)*.
+The damage formula's per-job adjustments for players: for each job, action-rate, damage, stamina, enchant, blow, ailment, fatigue and chance adjustments, the attack-to-damage rate caps, and the healing factors *([inferred](../../glossary.md#inferred) from the member names)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The damage formula's per-job adjustments for players: for each job, action-rate,
 | --- | --- |
 | Extension | `.dja` |
 | Version | `u32` at 0x0 = 9 (`getDataVersion()`, `cDmJobAdjParam::DATA_VERSION`) |
-| DTI id | `0x18aaf296` |
+| [DTI](../../glossary.md#dti) id | `0x18aaf296` |
 | Base chain | `rDmJobAdjParam : rTbl2<cDmJobAdjParam> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rCalcDamage.h` |
@@ -23,10 +23,10 @@ The damage formula's per-job adjustments for players: for each job, action-rate,
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 1 loose file; 1 archive entry with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1 of 1 file (all-roots run t649) |
 | Save | own 0; derived 1 of 1 round trip |
-| Status | whole; every load method proven |
+| [Status](../../glossary.md#whole) | whole; every load method proven |
 
 ## Inner workings
 

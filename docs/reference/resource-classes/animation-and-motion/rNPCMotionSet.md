@@ -4,7 +4,7 @@ status: reconstructed
 
 # rNPCMotionSet
 
-The NPCs' motion sets in the world, in 8 groups: per set its talk motion, head control and turn type, and a list of motions with bank, number, waits, start frame, probability, next step and flags for showing an item, playing music and blocking cancel *(inferred from the fields `mTalkMot`, `mHeadCtrl`, `mTurnType`, `mMotionNo`, `mDispItem`, `mPlayMusic`, `mDisableCancel` and the file `game_common/etc/npc/NPCMotSet.nms`)*.
+The NPCs' motion sets in the world, in 8 groups: per set its talk motion, head control and turn type, and a list of motions with bank, number, waits, start frame, probability, next step and flags for showing an item, playing music and blocking cancel *([inferred](../../glossary.md#inferred) from the fields `mTalkMot`, `mHeadCtrl`, `mTurnType`, `mMotionNo`, `mDispItem`, `mPlayMusic`, `mDisableCancel` and the file `game_common/etc/npc/NPCMotSet.nms`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The NPCs' motion sets in the world, in 8 groups: per set its talk motion, head c
 | --- | --- |
 | Extension | `.nms` |
 | Version | `DATA_VERSION` 14 (`u32` at 0x4, after the magic `nms\0`) |
-| DTI id | `0x0e0b53b4` |
+| [DTI](../../glossary.md#dti) id | `0x0e0b53b4` |
 | Base chain | `rNPCMotionSet : cResource : MtObject` |
 | Category | [Animation and motion](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rNPCMotionSet.h` |
@@ -23,10 +23,10 @@ The NPCs' motion sets in the world, in 8 groups: per set its talk motion, head c
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit declared sizes, `pc32`) |
 | Files | 1 loose file; 1 archive entry |
-| Load and save code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 1 of 1 files |
 | Save | own 1 of 1 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

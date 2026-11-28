@@ -4,7 +4,7 @@ status: reconstructed
 
 # rEvaluationTable
 
-How enemies weigh their evaluation categories: each record gives a category, its maximum, the percentage it decays by, a correction and a lasting correction. One file for every enemy, `evaluation.evl` under `em_common` *(inferred from the member names; `Hosei` and `Eizoku` read as the Japanese for "correction" and "lasting", and `Evalution` is DWARF's spelling)*.
+How enemies weigh their evaluation categories: each record gives a category, its maximum, the percentage it decays by, a correction and a lasting correction. One file for every enemy, `evaluation.evl` under `em_common` *([inferred](../../glossary.md#inferred) from the member names; `Hosei` and `Eizoku` read as the Japanese for "correction" and "lasting", and `Evalution` is DWARF's spelling)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ How enemies weigh their evaluation categories: each record gives a category, its
 | --- | --- |
 | Extension | `.evl` |
 | Version | `u32` at 0x0 = 4 (`getDataVersion()`, `cEvaluationTable::DATA_VERSION`) |
-| DTI id | `0x331f8048` |
+| [DTI](../../glossary.md#dti) id | `0x331f8048` |
 | Base chain | `rEvaluationTable : rTbl2<cEvaluationTable> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rEvaluationTable.h` |
@@ -23,10 +23,10 @@ How enemies weigh their evaluation categories: each record gives a category, its
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1 of 1 file (all-roots run t649) |
 | Save | own 0; derived 1 of 1 round trip |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

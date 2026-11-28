@@ -4,7 +4,7 @@ status: reconstructed
 
 # rFatAdjust
 
-Body-fat corrections for the character editor: each record gives a fat threshold and the rotation and translation applied from it, one table each for custom, event and job bodies (`custom.fat_adjust`, `event.fat_adjust`, `job.fat_adjust`) *(inferred from the member and file names)*.
+Body-fat corrections for the character editor: each record gives a fat threshold and the rotation and translation applied from it, one table each for custom, event and job bodies (`custom.fat_adjust`, `event.fat_adjust`, `job.fat_adjust`) *([inferred](../../glossary.md#inferred) from the member and file names)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ Body-fat corrections for the character editor: each record gives a fat threshold
 | --- | --- |
 | Extension | `.fat_adjust` |
 | Version | `u32` at 0x0 = 4 (`getDataVersion()`, `cFatAdjust::DATA_VERSION`) |
-| DTI id | `0x3a4ac634` |
+| [DTI](../../glossary.md#dti) id | `0x3a4ac634` |
 | Base chain | `rFatAdjust : rTbl2<cFatAdjust> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rFatAdjust.h` |
@@ -23,10 +23,10 @@ Body-fat corrections for the character editor: each record gives a fat threshold
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 3 loose files; 3 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 3 of 3 files (all-roots run t649) |
 | Save | own 0; derived 3 of 3 round trips |
-| Status | whole; every load method proven |
+| [Status](../../glossary.md#whole) | whole; every load method proven |
 
 ## Inner workings
 

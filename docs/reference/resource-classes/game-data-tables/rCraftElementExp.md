@@ -4,7 +4,7 @@ status: reconstructed
 
 # rCraftElementExp
 
-Crafting experience curves: per level, the experience total and the price, in several files (`craft_exp`, `craft_color_exp`) *(inferred from the member and file names)*.
+Crafting experience curves: per level, the experience total and the price, in several files (`craft_exp`, `craft_color_exp`) *([inferred](../../glossary.md#inferred) from the member and file names)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ Crafting experience curves: per level, the experience total and the price, in se
 | --- | --- |
 | Extension | `.cee` |
 | Version | `u32` at 0x0 = 1 (`getDataVersion()`, `cCraftElementExpData::DATA_VERSION`) |
-| DTI id | `0x2a8e3f37` |
+| [DTI](../../glossary.md#dti) id | `0x2a8e3f37` |
 | Base chain | `rCraftElementExp : rTbl2<cCraftElementExpData> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rCraftElementExp.h` |
@@ -23,10 +23,10 @@ Crafting experience curves: per level, the experience total and the price, in se
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 9 loose files; 9 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 9 of 9 files (all-roots run t649; golden t661 the same) |
 | Save | own 0; derived 9 of 9 round trips |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

@@ -4,7 +4,7 @@ status: reconstructed
 
 # rWeatherInfoTbl
 
-The game's list of weathers: per weather an id, a blend time, a water rate, attribute flags, and the effect and sound scripts it plays *(inferred from the members of `cWeatherInfo`)*. One table, `weather/scr/sky/weathertbl.wta`.
+The game's list of weathers: per weather an id, a blend time, a water rate, attribute flags, and the effect and sound scripts it plays *([inferred](../../glossary.md#inferred) from the members of `cWeatherInfo`)*. One table, `weather/scr/sky/weathertbl.wta`.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The game's list of weathers: per weather an id, a blend time, a water rate, attr
 | --- | --- |
 | Extension | `.wta` |
 | Version | 16 (`u32` at 0x0, compared by `rTbl2<T>::loadRoot` with `getDataVersion()`) |
-| DTI id | `0x7e7111a3` |
+| [DTI](../../glossary.md#dti) id | `0x7e7111a3` |
 | Base chain | `rWeatherInfoTbl : rTbl2<cWeatherInfo> : rTbl2Base : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rWeatherInfo.h` |
@@ -23,14 +23,14 @@ The game's list of weathers: per weather an id, a blend time, a water rate, attr
 | --- | --- |
 | In scope | yes: no layout difference recorded |
 | Files | 1 loose file; 1 archive entry |
-| Load and save code | load: out of line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent |
 | Load | 1 of 1 file |
 | Save | 1 of 1 round-trips through a derived save |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-The [rTbl2](../../formats/rtbl2.md) table loads through `rTbl2<cWeatherInfo>::load` (0x1aba070, rendered) and `loadCore` (0x1aba180, rendered), which call `rWeatherInfoTbl::loadData` (0x713d40, an approximate body) once per record:
+The [rTbl2](../../formats/rtbl2.md) table loads through `rTbl2<cWeatherInfo>::load` (0x1aba070, rendered) and `loadCore` (0x1aba180, rendered), which call `rWeatherInfoTbl::loadData` (0x713d40, an [approximate body](../../glossary.md#body)) once per record:
 
 1. `mID` (`u16`), `mToFrame` and `mWaterLRate` (`f32`).
 2. `mWeatherAttrFlag`: a `u32` count of 4-byte words, read in one block.

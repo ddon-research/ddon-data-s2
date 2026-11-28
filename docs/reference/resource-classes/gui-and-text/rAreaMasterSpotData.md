@@ -4,7 +4,7 @@ status: reconstructed
 
 # rAreaMasterSpotData
 
-The spots an area's Area Master menu shows on the map: per spot its id, category, message, map stage and position, image, recommended level, key and mask type, and whether its position is hidden; one file per area *(inferred from the members and the file names `am_spot_NN`)*.
+The spots an area's Area Master menu shows on the map: per spot its id, category, message, map stage and position, image, recommended level, key and mask type, and whether its position is hidden; one file per area *([inferred](../../glossary.md#inferred) from the members and the file names `am_spot_NN`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The spots an area's Area Master menu shows on the map: per spot its id, category
 | --- | --- |
 | Extension | `.ams` |
 | Version | 7: `u32` at 0x0, compared with `getDataVersion()` by `rTbl2<T>::loadRoot`; 7 in 17 of 17 files |
-| DTI id | `0x4b214954` |
+| [DTI](../../glossary.md#dti) id | `0x4b214954` |
 | Base chain | `rAreaMasterSpotData : rTbl2<cAreaMasterSpotData> : rTbl2Base : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rAreaMasterSpotData.h` |
@@ -23,14 +23,14 @@ The spots an area's Area Master menu shows on the map: per spot its id, category
 | --- | --- |
 | In scope | yes: no whole-root line in `format-census.txt` |
 | Files | 17 loose; 17 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line (`loadData`, `rTbl2<T>::load`, `rTbl2<T>::loadCore`; `loadRoot` inlined); save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line (`loadData`, `rTbl2<T>::load`, `rTbl2<T>::loadCore`; `loadRoot` inlined); save: absent |
 | Load | 17 of 17 |
 | Save | own 0; derived 17 of 17 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-A default [rTbl2](../../formats/rtbl2.md) table. `loadData` (0x645b10, a recorded body) reads each `cAreaMasterSpotData` member by member with `nDDOIO::readData`: `mSpotId`, `mCategoryNo`, `mMessageId` (`u32`), `mStageNoMap` (`s32`), `mPosX`, `mPosY`, `mPosZ` (`f32`), `mImageId` (`u16`), `mRecommendLevel`, `mKeyType`, `mMaskType` (`u8`) and `mPosHide` (`bool`). The class has no `save`; the round trip uses the reconstruction's derived save.
+A default [rTbl2](../../formats/rtbl2.md) table. `loadData` (0x645b10, a [recorded body](../../glossary.md#body)) reads each `cAreaMasterSpotData` member by member with `nDDOIO::readData`: `mSpotId`, `mCategoryNo`, `mMessageId` (`u32`), `mStageNoMap` (`s32`), `mPosX`, `mPosY`, `mPosZ` (`f32`), `mImageId` (`u16`), `mRecommendLevel`, `mKeyType`, `mMaskType` (`u8`) and `mPosHide` (`bool`). The class has no `save`; the round trip uses the reconstruction's derived save.
 
 ## Sample values
 

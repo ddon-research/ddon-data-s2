@@ -4,7 +4,7 @@ status: reconstructed
 
 # rPawnQuestTalk
 
-What pawns say about a quest: per message group, its message type, response type and the personality it belongs to; one file per quest and one for the player's room *(inferred from the members and the folders)*.
+What pawns say about a quest: per message group, its message type, response type and the personality it belongs to; one file per quest and one for the player's room *([inferred](../../glossary.md#inferred) from the members and the folders)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ What pawns say about a quest: per message group, its message type, response type
 | --- | --- |
 | Extension | `.pqt` |
 | Version | 1: `u32` at 0x4 after the magic `PQT\0` (0x545150); 1 in 58 of 58 files |
-| DTI id | `0x40aea00f` |
+| [DTI](../../glossary.md#dti) id | `0x40aea00f` |
 | Base chain | `rPawnQuestTalk : cResource : MtObject` |
 | Category | [Game data (other)](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rPawnQuestTalk.h` |
@@ -23,14 +23,14 @@ What pawns say about a quest: per message group, its message type, response type
 | --- | --- |
 | In scope | yes: no whole-root line in `format-census.txt` |
 | Files | 58 loose; 58 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: out-of-line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 58 of 58 |
 | Save | own 58 of 58 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-`rPawnQuestTalk::load` (0x6b53b0) reads the magic and the version (either wrong returns false), then `mTalkDataList` (0x70) with `nDDOIO::readMtArray`: a count and that many `cTalkData` (`mGroupSerial`, `u32`; `mMsgType`, `mResType`, `mParsonality`, `u8`). `rPawnQuestTalk::save` (0x6b5460, a recorded body) writes the magic, 1, the count and each entry's `save`.
+`rPawnQuestTalk::load` (0x6b53b0) reads the magic and the version (either wrong returns false), then `mTalkDataList` (0x70) with `nDDOIO::readMtArray`: a count and that many `cTalkData` (`mGroupSerial`, `u32`; `mMsgType`, `mResType`, `mParsonality`, `u8`). `rPawnQuestTalk::save` (0x6b5460, a [recorded body](../../glossary.md#body)) writes the magic, 1, the count and each entry's `save`.
 
 ## Sample values
 

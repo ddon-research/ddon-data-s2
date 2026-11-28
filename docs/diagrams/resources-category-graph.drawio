@@ -4,7 +4,7 @@
       <root>
         <mxCell id="0"/>
         <mxCell id="1" parent="0"/>
-        <!-- RESOURCE-GRAPH-0's out-category-graph.tsv: one box per category, one arrow per category pair with 3 or more class links; the line style is the best evidence (edge-kinds.tsv). -->
+        <!-- The resource graph's category table: one box per category, one arrow per category pair with 3 or more class links; the line style is the best evidence (edge-kinds.tsv). -->
         <mxCell id="event" value="&lt;b&gt;event and camera&lt;/b&gt;&lt;br&gt;7 classes, 3 links within" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=light-dark(#fef3c7, #451a03);strokeColor=light-dark(#b45309, #fbbf24);fontColor=light-dark(#451a03, #fef3c7);" vertex="1" parent="1">
           <mxGeometry x="240" y="0" width="170" height="64" as="geometry"/>
         </mxCell>

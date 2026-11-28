@@ -4,7 +4,7 @@ status: reconstructed
 
 # rKeyConfigTextTable
 
-The rows of the key configuration screen: per key assignment its id, the message that describes it, its sort order and the message of its group *(inferred from the members and the file name `KeyConfigTextTable`)*.
+The rows of the key configuration screen: per key assignment its id, the message that describes it, its sort order and the message of its group *([inferred](../../glossary.md#inferred) from the members and the file name `KeyConfigTextTable`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The rows of the key configuration screen: per key assignment its id, the message
 | --- | --- |
 | Extension | `.kctt` |
 | Version | 1: `u32` at 0x0, compared with `getDataVersion()` by `rTbl2<T>::loadRoot`; 1 in the one file |
-| DTI id | `0x48dd2e14` |
+| [DTI](../../glossary.md#dti) id | `0x48dd2e14` |
 | Base chain | `rKeyConfigTextTable : rTbl2<nKeyConfigTextTable::cKeyText> : rTbl2Base : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rKeyConfigTextTable.h` |
@@ -23,10 +23,10 @@ The rows of the key configuration screen: per key assignment its id, the message
 | --- | --- |
 | In scope | yes: no whole-root line in `format-census.txt` |
 | Files | 1 loose; 1 archive entry, with a loose twin |
-| Load and save code | load: out-of-line (`loadData`, `rTbl2<T>::load`, `rTbl2<T>::loadCore`; `loadRoot` inlined); save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line (`loadData`, `rTbl2<T>::load`, `rTbl2<T>::loadCore`; `loadRoot` inlined); save: absent |
 | Load | 1 of 1 |
 | Save | own 0; derived 1 of 1 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

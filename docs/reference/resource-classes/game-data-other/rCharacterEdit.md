@@ -4,7 +4,7 @@ status: reconstructed
 
 # rCharacterEdit
 
-A character's look as the character editor stores it: one edit parameter block per player preset, NPC or human enemy; 610 files *(inferred from the member and the folders `edit/preset`, `obj/np/.../edit`, `hmem/edit`)*.
+A character's look as the character editor stores it: one edit parameter block per player preset, NPC or human enemy; 610 files *([inferred](../../glossary.md#inferred) from the member and the folders `edit/preset`, `obj/np/.../edit`, `hmem/edit`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ A character's look as the character editor stores it: one edit parameter block p
 | --- | --- |
 | Extension | `.edt` |
 | Version | 23: `u32` at 0x4 after the magic `EDT\0` (0x544445); 23 in 64 of 64 sampled files |
-| DTI id | `0x3e894fe7` |
+| [DTI](../../glossary.md#dti) id | `0x3e894fe7` |
 | Base chain | `rCharacterEdit : cResource : MtObject` |
 | Category | [Game data (other)](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rCharacterEdit.h` |
@@ -23,10 +23,10 @@ A character's look as the character editor stores it: one edit parameter block p
 | --- | --- |
 | In scope | yes: no whole-root line in `format-census.txt` |
 | Files | 610 loose; 610 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: out-of-line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 610 of 610 |
 | Save | own 610 of 610 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

@@ -3,7 +3,7 @@
 The binary layout `MtSerializer::deserializeBinary` reads and `serializeBinary` writes (`MT/MtSerializer.h`, `MtSerializer.cpp`), in its PS4 form. All values are little-endian. What XFS is for: [Wrapper formats](../../explanation/resources/wrappers.md#xfs-serialized-objects).
 
 !!! warning "Partial"
-    The struct layouts are DWARF facts. The reading order is from the bundle of 2026-11-28: `deserializeBinary` and `readClass` are harness-verified bodies, `readStaticProperty` is harness-verified but differs from the ELF's code in places, `serializeBinary` is a recorded body, and `readDynamicProperty` and `skipProperty` are not described here. The encoding of each property type's value is left to the per-class pages.
+    The struct layouts are DWARF facts. The reading order is from the reconstruction: `deserializeBinary` and `readClass` are harness-verified bodies, `readStaticProperty` is harness-verified but differs from the ELF's code in places, `serializeBinary` is a recorded body, and `readDynamicProperty` and `skipProperty` are not described here. The encoding of each property type's value is left to the per-class pages.
 
 ## The layout at a glance
 
@@ -71,7 +71,7 @@ XFS follows no outside standard: it is MT's reflection format, the binary form o
 | | |
 | --- | --- |
 | Evidence | `MtSerializer::HEADER`, `OBJECTDATA`, `PROPERTYDATA`, `CLASSDATA` (DWARF, `MT/MtSerializer.h`); `MtSerializer::deserializeBinary` (0xdcb1f0) |
-| On disk | the magic `XFS\0` in all 7,822 PC files the reconstructor's harness reads, and 64,972 pointer-sized properties, every one 4 bytes on the PC (`xfs.rs` in the reconstructor's harness) |
+| On disk | the magic `XFS\0` in all 7,822 PC files the [harness](../glossary.md#harness) reads, and 64,972 pointer-sized properties, every one 4 bytes on the PC |
 
 ## PS4 and PC
 

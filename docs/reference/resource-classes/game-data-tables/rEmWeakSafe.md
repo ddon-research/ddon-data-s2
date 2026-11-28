@@ -4,7 +4,7 @@ status: reconstructed
 
 # rEmWeakSafe
 
-Protected weak points of an enemy: each record keeps a sphere of a radius around a parent joint, offset by a vector, and names the joint it keeps safe *(inferred from the member names; the extension `.wallmaria` gives no more)*.
+Protected weak points of an enemy: each record keeps a sphere of a radius around a parent joint, offset by a vector, and names the joint it keeps safe *([inferred](../../glossary.md#inferred) from the member names; the extension `.wallmaria` gives no more)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ Protected weak points of an enemy: each record keeps a sphere of a radius around
 | --- | --- |
 | Extension | `.wallmaria` |
 | Version | `u32` at 0x0 = 1 (`getDataVersion()`, `cEmWeakSafe::DATA_VERSION`) |
-| DTI id | `0x527c54a5` |
+| [DTI](../../glossary.md#dti) id | `0x527c54a5` |
 | Base chain | `rEmWeakSafe : rTbl2<cEmWeakSafe> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rEmWeakSafe.h` |
@@ -23,10 +23,10 @@ Protected weak points of an enemy: each record keeps a sphere of a radius around
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 127 loose files; 127 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 127 of 127 files (all-roots run t649) |
 | Save | own 0; derived 127 of 127 round trips |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

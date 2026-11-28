@@ -4,7 +4,7 @@ status: reconstructed
 
 # rFieldAreaList
 
-The list of field areas: each with its id, a message index, the land and area it belongs to, and the stages it contains *(inferred from the member names `mFieldAreaId`, `mGmdIdx`, `mLandId`, `mAreaId`, `mStageNoList`, `mBelongStageNoList`)*.
+The list of field areas: each with its id, a message index, the land and area it belongs to, and the stages it contains *([inferred](../../glossary.md#inferred) from the member names `mFieldAreaId`, `mGmdIdx`, `mLandId`, `mAreaId`, `mStageNoList`, `mBelongStageNoList`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The list of field areas: each with its id, a message index, the land and area it
 | --- | --- |
 | Extension | `.fal` |
 | Version | 2 (`u32` at 0x4, after the magic `FAl\0`) |
-| DTI id | `0x4114ac4c` |
+| [DTI](../../glossary.md#dti) id | `0x4114ac4c` |
 | Base chain | `rFieldAreaList : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rFieldAreaList.h` |
@@ -23,14 +23,14 @@ The list of field areas: each with its id, a message index, the land and area it
 | --- | --- |
 | In scope | yes: no layout difference recorded |
 | Files | 1 loose file; 1 archive entry |
-| Load and save code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 1 of 1 files |
 | Save | 1 of 1 round-trip through its own save |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-`rFieldAreaList::load` (0x676a30, a harness-verified body) reads through an `MtDataReader`:
+`rFieldAreaList::load` (0x676a30, a [harness-verified body](../../glossary.md#body)) reads through an `MtDataReader`:
 
 1. `u32` magic, 0x6c4146 (`FAl\0`).
 2. `u32` version, 2.

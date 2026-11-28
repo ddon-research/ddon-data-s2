@@ -4,7 +4,7 @@ status: reconstructed
 
 # rGUIDogmaOrb
 
-One page of the Dogma Orb board: per element its parameter type, id and value, the orbs it costs and its icon; one file per board and job tier (`dgmorbres_<pl|pawn>_<n>_br<m>`) *(inferred from the members and the file names)*.
+One page of the Dogma Orb board: per element its parameter type, id and value, the orbs it costs and its icon; one file per board and job tier (`dgmorbres_<pl|pawn>_<n>_br<m>`) *([inferred](../../glossary.md#inferred) from the members and the file names)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ One page of the Dogma Orb board: per element its parameter type, id and value, t
 | --- | --- |
 | Extension | `.dgm` |
 | Version | 1: `u32` at 0x0, compared with `getDataVersion()` by `rTbl2<T>::loadRoot`; 1 in 40 of 40 files |
-| DTI id | `0x7cb7ef59` |
+| [DTI](../../glossary.md#dti) id | `0x7cb7ef59` |
 | Base chain | `rGUIDogmaOrb : rTbl2<cGUIDogmaOrbRes> : rTbl2Base : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rGUIDogmaOrb.h` |
@@ -23,10 +23,10 @@ One page of the Dogma Orb board: per element its parameter type, id and value, t
 | --- | --- |
 | In scope | yes: no whole-root line in `format-census.txt` |
 | Files | 40 loose; 40 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line (`loadData`, `rTbl2<T>::load`, `rTbl2<T>::loadCore`; `loadRoot` inlined); save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line (`loadData`, `rTbl2<T>::load`, `rTbl2<T>::loadCore`; `loadRoot` inlined); save: absent |
 | Load | 40 of 40 |
 | Save | own 0; derived 40 of 40 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

@@ -4,7 +4,7 @@ status: reconstructed
 
 # rEmblemColorTable
 
-The colours a clan emblem may use: one RGBA colour per row *(inferred from the member and the file name `emblemColorTable` in `ui/02_clan`)*.
+The colours a clan emblem may use: one RGBA colour per row *([inferred](../../glossary.md#inferred) from the member and the file name `emblemColorTable` in `ui/02_clan`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The colours a clan emblem may use: one RGBA colour per row *(inferred from the m
 | --- | --- |
 | Extension | `.ect` |
 | Version | 3: `u32` at 0x0, compared with `getDataVersion()` by `rTbl2<T>::loadRoot`; 3 in the one file |
-| DTI id | `0x05092448` |
+| [DTI](../../glossary.md#dti) id | `0x05092448` |
 | Base chain | `rEmblemColorTable : rTbl2<cEmblemColorTable> : rTbl2Base : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rEmblemColorTable.h` |
@@ -23,10 +23,10 @@ The colours a clan emblem may use: one RGBA colour per row *(inferred from the m
 | --- | --- |
 | In scope | yes: no whole-root line in `format-census.txt` |
 | Files | 1 loose; 1 archive entry, with a loose twin |
-| Load and save code | load: out-of-line (`loadData`, `rTbl2<T>::load`, `rTbl2<T>::loadCore`; `loadRoot` inlined); save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line (`loadData`, `rTbl2<T>::load`, `rTbl2<T>::loadCore`; `loadRoot` inlined); save: absent |
 | Load | 1 of 1 |
 | Save | own 0; derived 1 of 1 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

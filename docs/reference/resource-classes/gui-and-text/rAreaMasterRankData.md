@@ -4,7 +4,7 @@ status: reconstructed
 
 # rAreaMasterRankData
 
-The ranks of one area's Area Master: per rank the message group, the points it needs and the bonus it gives; one file per area (`am_rank_NN`) *(inferred from the members and the file names)*.
+The ranks of one area's Area Master: per rank the message group, the points it needs and the bonus it gives; one file per area (`am_rank_NN`) *([inferred](../../glossary.md#inferred) from the members and the file names)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The ranks of one area's Area Master: per rank the message group, the points it n
 | --- | --- |
 | Extension | `.amr` |
 | Version | 4: `u32` at 0x0, compared with `getDataVersion()` by `rTbl2<T>::loadRoot`; 4 in 17 of 17 files |
-| DTI id | `0x6fce0d46` |
+| [DTI](../../glossary.md#dti) id | `0x6fce0d46` |
 | Base chain | `rAreaMasterRankData : rTbl2<cAreaMasterRankData> : rTbl2Base : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rAreaMasterSpotData.h` |
@@ -23,10 +23,10 @@ The ranks of one area's Area Master: per rank the message group, the points it n
 | --- | --- |
 | In scope | yes: no whole-root line in `format-census.txt` |
 | Files | 17 loose; 17 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line (`loadData`, `rTbl2<T>::load`, `rTbl2<T>::loadCore`; `loadRoot` inlined); save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line (`loadData`, `rTbl2<T>::load`, `rTbl2<T>::loadCore`; `loadRoot` inlined); save: absent |
 | Load | 17 of 17 |
 | Save | own 0; derived 17 of 17 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

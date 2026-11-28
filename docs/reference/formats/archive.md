@@ -3,7 +3,7 @@
 The layout `rArchive::load` reads (`XFramework/rArchive.h`, `rArchive.cpp`). All values are little-endian. What archives are for: [Wrapper formats](../../explanation/resources/wrappers.md#archives).
 
 !!! warning "Partial"
-    The struct layouts are DWARF facts. The reading order is from `rArchive::load` in the reconstruction bundle of 2026-11-28, a harness-verified body (it loads 18,918 of 18,918 PC archives) without a proof against the ELF's code. The cipher and the compression are named from the functions that run them (`MtCipher::decryptBF`, `rArchive::CipherStream::read`, `rArchive::DecompressStream::read`) and checked on the PC client's files with standard implementations; the key comes from the host through `mpGetCipherKey`.
+    The struct layouts are DWARF facts. The reading order is from `rArchive::load` in the reconstruction, a harness-verified body (it loads 18,918 of 18,918 PC archives) without a proof against the ELF's code. The cipher and the compression are named from the functions that run them (`MtCipher::decryptBF`, `rArchive::CipherStream::read`, `rArchive::DecompressStream::read`) and checked on the PC client's files with standard implementations; the key comes from the host through `mpGetCipherKey`.
 
 ## The layout at a glance
 
@@ -61,7 +61,7 @@ An ARCC archive is read through two stream wrappers, the cipher first: `rArchive
 
 ## ARCS
 
-An ARCS file is the header and then `resource_num` `u64` resource ids: 8 + 8n bytes. Each id is looked up with `sResource::create(u64 id)`, so it names a resource already loaded, for example from an ARCC archive, and the archive keeps a pointer to it; a resource the path filter refuses is released. The PC client has 1,995 ARCS files with 15,686 ids in all (resource census, 2026-11-28).
+An ARCS file is the header and then `resource_num` `u64` resource ids: 8 + 8n bytes. Each id is looked up with `sResource::create(u64 id)`, so it names a resource already loaded, for example from an ARCC archive, and the archive keeps a pointer to it; a resource the path filter refuses is released. The PC client has 1,995 ARCS files with 15,686 ids in all (resource census).
 
 ## On the PC client's disk
 

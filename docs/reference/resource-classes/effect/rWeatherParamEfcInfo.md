@@ -12,7 +12,7 @@ A stage's weather effects: per weather id, the weather effect parameters to load
 | --- | --- |
 | Extension | `.wte` |
 | Version | 1 (`u32` at 0x0, the rTbl2 version) |
-| DTI id | `0x418ee289` |
+| [DTI](../../glossary.md#dti) id | `0x418ee289` |
 | Base chain | `rWeatherParamEfcInfo : rTbl2Base : cResource : MtObject` |
 | Category | [Effect](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rWeatherInfo.h` (declared beside the weather classes) |
@@ -23,14 +23,14 @@ A stage's weather effects: per weather id, the weather effect parameters to load
 | --- | --- |
 | In scope | yes: no layout difference recorded |
 | Files | 65 loose files; 65 archive entries |
-| Load and save code | load: out of line; save: absent (only `cResource::save`) |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent (only `cResource::save`) |
 | Load | 65 of 65 files |
 | Save | derived 65 of 65 (an inverted derived save) |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-An [rTbl2](../../formats/rtbl2.md) table of `cWeatherParamEfcInfo` records, read by `rTbl2<cWeatherParamEfcInfo>::load` (0x1abaa40) and `loadCore` (0x1abab50). `rWeatherParamEfcInfo::loadData` (0x714e60, a recorded body) reads per record:
+An [rTbl2](../../formats/rtbl2.md) table of `cWeatherParamEfcInfo` records, read by `rTbl2<cWeatherParamEfcInfo>::load` (0x1abaa40) and `loadCore` (0x1abab50). `rWeatherParamEfcInfo::loadData` (0x714e60, a [recorded body](../../glossary.md#body)) reads per record:
 
 1. `mWeatherID`.
 2. A 64-byte class name. When it is not empty, the class is looked up with `MtDTI::from(name, cResource::DTI)`, a 64-byte path follows, and `mpEfcParam` becomes the resource created from both through `sResource::create`: in every sampled file an [rWeatherEffectParam](rWeatherEffectParam.md).

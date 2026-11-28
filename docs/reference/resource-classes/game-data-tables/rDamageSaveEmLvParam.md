@@ -4,7 +4,7 @@ status: reconstructed
 
 # rDamageSaveEmLvParam
 
-Three damage-save parameters per enemy level key (`DamageSaveEm.damage_save`), the general counterpart of [rBlowSaveEmLvParam](rBlowSaveEmLvParam.md) *(inferred from the names)*.
+Three damage-save parameters per enemy level key (`DamageSaveEm.damage_save`), the general counterpart of [rBlowSaveEmLvParam](rBlowSaveEmLvParam.md) *([inferred](../../glossary.md#inferred) from the names)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ Three damage-save parameters per enemy level key (`DamageSaveEm.damage_save`), t
 | --- | --- |
 | Extension | `.damage_save` |
 | Version | `u32` at 0x0 = 2 (`getDataVersion()`, `cDamageSaveEmLvParam::DATA_VERSION`) |
-| DTI id | `0x7a201f35` |
+| [DTI](../../glossary.md#dti) id | `0x7a201f35` |
 | Base chain | `rDamageSaveEmLvParam : rTbl2<cDamageSaveEmLvParam> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rCalcDamage.h` |
@@ -23,10 +23,10 @@ Three damage-save parameters per enemy level key (`DamageSaveEm.damage_save`), t
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 1 loose file; 1 archive entry with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1 of 1 file (all-roots run t649) |
 | Save | own 0; derived 1 of 1 round trip |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

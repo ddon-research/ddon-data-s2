@@ -4,7 +4,7 @@ status: reconstructed
 
 # rJointOrder
 
-Orders of joints for a character or enemy model: each record a list of joint numbers, one byte each *(inferred from the record fields `mNum`, `mpJointTable` and the class name; what each order is used for is not in the evidence)*.
+Orders of joints for a character or enemy model: each record a list of joint numbers, one byte each *([inferred](../../glossary.md#inferred) from the record fields `mNum`, `mpJointTable` and the class name; what each order is used for is not in the evidence)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ Orders of joints for a character or enemy model: each record a list of joint num
 | --- | --- |
 | Extension | `.jnt_order` |
 | Version | 3 (`u32` at 0x0, the rTbl2 version) |
-| DTI id | `0x4e20f443` |
+| [DTI](../../glossary.md#dti) id | `0x4e20f443` |
 | Base chain | `rJointOrder : rTbl2Base : cResource : MtObject` |
 | Category | [Animation and motion](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rJointOrder.h` |
@@ -23,14 +23,14 @@ Orders of joints for a character or enemy model: each record a list of joint num
 | --- | --- |
 | In scope | yes: no layout difference recorded |
 | Files | 243 loose files; 243 archive entries |
-| Load and save code | load: out of line; save: absent (only `cResource::save`) |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent (only `cResource::save`) |
 | Load | 243 of 243 files |
 | Save | derived 243 of 243 (a written derived save) |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-An [rTbl2](../../formats/rtbl2.md) table of `cJointOrder` records. `rJointOrder::loadCore` (0x68fe40, a recorded body) reads the record count, destroys and frees any previous records, and constructs and reads the new ones. Each record has a variable length: `rJointOrder::loadData` (0x68fd30, an approximate body) frees any previous `mpJointTable`, reads `mNum` (`u32`), allocates and zeroes `mNum` bytes, and reads `mNum` joint numbers (`u8` each) into it. A failed allocation sets `mNum` to 0 and fails the load. Every sampled file holds 7 records (`u32` at 0x4 in 64 of 64).
+An [rTbl2](../../formats/rtbl2.md) table of `cJointOrder` records. `rJointOrder::loadCore` (0x68fe40, a [recorded body](../../glossary.md#body)) reads the record count, destroys and frees any previous records, and constructs and reads the new ones. Each record has a variable length: `rJointOrder::loadData` (0x68fd30, an approximate body) frees any previous `mpJointTable`, reads `mNum` (`u32`), allocates and zeroes `mNum` bytes, and reads `mNum` joint numbers (`u8` each) into it. A failed allocation sets `mNum` to 0 and fails the load. Every sampled file holds 7 records (`u32` at 0x4 in 64 of 64).
 
 ## Sample values
 

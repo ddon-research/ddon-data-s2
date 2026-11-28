@@ -4,7 +4,7 @@ status: reconstructed
 
 # rOmKey
 
-The keys of set objects (doors, chests and the like) and the items that open them, as a serialized object *(inferred from the members `mOmKey` and `mItem` and the file name `omkey`)*.
+The keys of set objects (doors, chests and the like) and the items that open them, as a serialized object *([inferred](../../glossary.md#inferred) from the members `mOmKey` and `mItem` and the file name `omkey`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The keys of set objects (doors, chests and the like) and the items that open the
 | --- | --- |
 | Extension | `.omk` |
 | Version | XFS 15, minor version 0 (`DATA_VERSION = 0`); `u16` at 0x6 is 0 in the one file |
-| DTI id | `0x56a4268b` |
+| [DTI](../../glossary.md#dti) id | `0x56a4268b` |
 | Base chain | `rOmKey : cResource : MtObject` |
 | Category | [Game data (other)](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rOmKey.h` |
@@ -23,10 +23,10 @@ The keys of set objects (doors, chests and the like) and the items that open the
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit XFS, `xfs::to_ps4`) |
 | Files | 1 loose; 1 archive entry, with a loose twin |
-| Load and save code | load: out-of-line; save: out-of-line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 1 of 1 |
 | Save | own 1 of 1 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

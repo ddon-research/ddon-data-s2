@@ -4,7 +4,7 @@ status: reconstructed
 
 # rCustimShlLimit
 
-Custom limits on shells (`shl`: projectiles and spawned attack objects): per limit id, the maximum number alive, the limit type and what happens to the excess (`mKillType`) *(inferred from the member names; the class name's spelling "Custim" is the binary's)*.
+Custom limits on shells (`shl`: projectiles and spawned attack objects): per limit id, the maximum number alive, the limit type and what happens to the excess (`mKillType`) *([inferred](../../glossary.md#inferred) from the member names; the class name's spelling "Custim" is the binary's)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ Custom limits on shells (`shl`: projectiles and spawned attack objects): per lim
 | --- | --- |
 | Extension | `.csl` |
 | Version | `u32` at 0x0 = 1 (`getDataVersion()`, `cCustomShlLimit::DATA_VERSION`) |
-| DTI id | `0x65b7b85b` |
+| [DTI](../../glossary.md#dti) id | `0x65b7b85b` |
 | Base chain | `rCustimShlLimit : rTbl2<cCustomShlLimit> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rShlLimit.h` |
@@ -23,10 +23,10 @@ Custom limits on shells (`shl`: projectiles and spawned attack objects): per lim
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 1 loose file; 1 archive entry with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1 of 1 file (all-roots run t649) |
 | Save | own 0; derived 1 of 1 round trip |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

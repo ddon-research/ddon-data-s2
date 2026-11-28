@@ -12,7 +12,7 @@ The clothes worn in the player's room: each record gives an item and a type, the
 | --- | --- |
 | Extension | `.rwr` |
 | Version | `u32` at 0x0 = 1 (`getDataVersion()`, `cRoomWearParam::DATA_VERSION`) |
-| DTI id | `0x376aa0c6` |
+| [DTI](../../glossary.md#dti) id | `0x376aa0c6` |
 | Base chain | `rRoomWearParam : rTbl2<cRoomWearParam> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rRoomWearParam.h` |
@@ -23,10 +23,10 @@ The clothes worn in the player's room: each record gives an item and a type, the
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1 of 1 files (all-roots run t649; golden t661 the same) |
 | Save | own 0; derived 1 of 1 round trips |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

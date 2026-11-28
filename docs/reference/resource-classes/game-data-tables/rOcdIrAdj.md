@@ -12,7 +12,7 @@ An "Ocd" rank per level: each record maps a level to a rank factor *(the purpose
 | --- | --- |
 | Extension | `.ir_adj` |
 | Version | `u32` at 0x0 = 1 (`getDataVersion()`, `cOcdIrAdj::DATA_VERSION`) |
-| DTI id | `0x575e584a` |
+| [DTI](../../glossary.md#dti) id | `0x575e584a` |
 | Base chain | `rOcdIrAdj : rTbl2<cOcdIrAdj> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rOcdIrAdj.h` |
@@ -23,10 +23,10 @@ An "Ocd" rank per level: each record maps a level to a rank factor *(the purpose
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1 of 1 files (all-roots run t649) |
 | Save | own 0; derived 1 of 1 round trips |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

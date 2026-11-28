@@ -4,7 +4,7 @@ status: reconstructed
 
 # rStageCustomParts
 
-The parts a customizable stage is built from: per part, the names of its model, scroll and effect collisions, light, navigation mesh, effect provider and occluder, its area number, type, size and offsets, and the zone resources it uses, plus a list of filters *(inferred from the members of `rStageCustomParts::Info`, such as `mModel`, `mScrSbc[3]`, `mNaviMesh`, `mEpv`)*.
+The parts a customizable stage is built from: per part, the names of its model, scroll and effect collisions, light, navigation mesh, effect provider and occluder, its area number, type, size and offsets, and the zone resources it uses, plus a list of filters *([inferred](../../glossary.md#inferred) from the members of `rStageCustomParts::Info`, such as `mModel`, `mScrSbc[3]`, `mNaviMesh`, `mEpv`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The parts a customizable stage is built from: per part, the names of its model, 
 | --- | --- |
 | Extension | `.scp` |
 | Version | `DATA_VERSION` 17 (`u32` at 0x4, after the magic `scp\0`) |
-| DTI id | `0x204334c9` |
+| [DTI](../../glossary.md#dti) id | `0x204334c9` |
 | Base chain | `rStageCustomParts : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rStageCustomParts.h` |
@@ -23,14 +23,14 @@ The parts a customizable stage is built from: per part, the names of its model, 
 | --- | --- |
 | In scope | yes: no layout difference recorded |
 | Files | 5 loose files; 5 archive entries |
-| Load and save code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 5 of 5 files |
 | Save | 5 of 5 round-trip through its own save |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-`rStageCustomParts::load` (0x6f4d20, a harness-verified body) reads through an `MtDataReader`:
+`rStageCustomParts::load` (0x6f4d20, a [harness-verified body](../../glossary.md#body)) reads through an `MtDataReader`:
 
 1. `u32` magic, 0x706373 (`scp\0`), and `u32` version, 17.
 2. `mParam` by `Param::load`: `mDelta` and `mOffsetY` (`f32`).

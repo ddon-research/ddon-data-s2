@@ -12,7 +12,7 @@ Per-enemy immunity to each "Ocd" state: each record gives an Ocd id, an immunity
 | --- | --- |
 | Extension | `.oIp` |
 | Version | `u32` at 0x0 = 23 (`getDataVersion()`) |
-| DTI id | `0x3c987d87` |
+| [DTI](../../glossary.md#dti) id | `0x3c987d87` |
 | Base chain | `rOcdImmuneParamRes : rTbl2<cOcdImmuneParamRes> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rOcdParam.h` |
@@ -23,10 +23,10 @@ Per-enemy immunity to each "Ocd" state: each record gives an Ocd id, an immunity
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 315 loose files; 315 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 315 of 315 files (all-roots run t649) |
 | Save | own 0; derived 315 of 315 round trips |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

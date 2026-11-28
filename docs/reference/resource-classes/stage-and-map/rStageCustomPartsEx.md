@@ -12,7 +12,7 @@ The extended form of [rStageCustomParts](rStageCustomParts.md), used by most cus
 | --- | --- |
 | Extension | `.scpx` |
 | Version | `DATA_VERSION` 5 (`u32` at 0x4, after the magic `scpx`) |
-| DTI id | `0x685cfabf` |
+| [DTI](../../glossary.md#dti) id | `0x685cfabf` |
 | Base chain | `rStageCustomPartsEx : rStageCustomParts : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rStageCustomPartsEx.h` |
@@ -23,14 +23,14 @@ The extended form of [rStageCustomParts](rStageCustomParts.md), used by most cus
 | --- | --- |
 | In scope | yes: no layout difference recorded |
 | Files | 154 loose files; 154 archive entries |
-| Load and save code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 154 of 154 files |
 | Save | 154 of 154 round-trip through its own save |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-`rStageCustomPartsEx::load` (0x6c1390, a harness-verified body) reads through an `MtDataReader` of 4,096 bytes:
+`rStageCustomPartsEx::load` (0x6c1390, a [harness-verified body](../../glossary.md#body)) reads through an `MtDataReader` of 4,096 bytes:
 
 1. `u32` magic, 0x78706373 (`scpx`), and `u32` version, 5.
 2. `mParam` by `Param::load`, as in the base.

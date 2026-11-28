@@ -4,7 +4,7 @@ status: reconstructed
 
 # rAIPawnSkillParamTbl
 
-When a pawn may use a skill: per job and action, the normal skill id, the horizontal and vertical ranges, the input it sends and the conditions that enable it *(inferred from the members and the file name `pw_skl_prm`)*.
+When a pawn may use a skill: per job and action, the normal skill id, the horizontal and vertical ranges, the input it sends and the conditions that enable it *([inferred](../../glossary.md#inferred) from the members and the file name `pw_skl_prm`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ When a pawn may use a skill: per job and action, the normal skill id, the horizo
 | --- | --- |
 | Extension | `.aps` |
 | Version | 6: `u32` at 0x0, compared with `getDataVersion()` by `rTbl2<T>::loadRoot`; 6 in the one file |
-| DTI id | `0x369bc4b5` |
+| [DTI](../../glossary.md#dti) id | `0x369bc4b5` |
 | Base chain | `rAIPawnSkillParamTbl : rTbl2<cAIPawnSkillParamNode> : rTbl2Base : cResource : MtObject` |
 | Category | [AI and FSM](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rAIPawnSkillParam.h` |
@@ -23,10 +23,10 @@ When a pawn may use a skill: per job and action, the normal skill id, the horizo
 | --- | --- |
 | In scope | yes: no whole-root line in `format-census.txt` |
 | Files | 1 loose; 1 archive entry, with a loose twin |
-| Load and save code | load: out-of-line (`loadCore`, `loadData`, `rTbl2<T>::load`; `loadRoot` inlined); save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line (`loadCore`, `loadData`, `rTbl2<T>::load`; `loadRoot` inlined); save: absent |
 | Load | 1 of 1 |
 | Save | own 0; derived 1 of 1 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

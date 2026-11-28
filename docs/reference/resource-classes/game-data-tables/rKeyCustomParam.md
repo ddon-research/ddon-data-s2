@@ -4,7 +4,7 @@ status: reconstructed
 
 # rKeyCustomParam
 
-Key-binding presets: each record binds one command (`mKbc`) to a keyboard key and to pad buttons, with flags for each, an overlap group and the GMD message id of its name. One full custom preset and one preset per job (`key_custom_preset00.kcp`, `key_job03_preset00.kcp`) *(inferred from the member and file names; `Kbc` and `Kbm` read as keyboard command and keyboard-and-mouse)*.
+Key-binding presets: each record binds one command (`mKbc`) to a keyboard key and to pad buttons, with flags for each, an overlap group and the GMD message id of its name. One full custom preset and one preset per job (`key_custom_preset00.kcp`, `key_job03_preset00.kcp`) *([inferred](../../glossary.md#inferred) from the member and file names; `Kbc` and `Kbm` read as keyboard command and keyboard-and-mouse)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ Key-binding presets: each record binds one command (`mKbc`) to a keyboard key an
 | --- | --- |
 | Extension | `.kcp` |
 | Version | `u32` at 0x0 = 21 (`getDataVersion()`, `cKeyCustomParam::DATA_VERSION`) |
-| DTI id | `0x763b5c41` |
+| [DTI](../../glossary.md#dti) id | `0x763b5c41` |
 | Base chain | `rKeyCustomParam : rTbl2<cKeyCustomParam> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rKeyCustomParam.h` |
@@ -23,10 +23,10 @@ Key-binding presets: each record binds one command (`mKbc`) to a keyboard key an
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 12 loose files; 12 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 12 of 12 files (all-roots run t649; golden t661 the same) |
 | Save | own 0; derived 12 of 12 round trips |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

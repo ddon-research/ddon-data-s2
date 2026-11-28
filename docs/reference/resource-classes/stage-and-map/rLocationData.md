@@ -4,7 +4,7 @@ status: reconstructed
 
 # rLocationData
 
-A stage's named locations: each a position with a radius, angle and range, a message number, a type, a warp point and whether it is a safe zone *(inferred from the members of `rLocationData::Data`)*. One file per stage, held by its [rStageInfo](../stage-and-map/rStageInfo.md).
+A stage's named locations: each a position with a radius, angle and range, a message number, a type, a warp point and whether it is a safe zone *([inferred](../../glossary.md#inferred) from the members of `rLocationData::Data`)*. One file per stage, held by its [rStageInfo](../stage-and-map/rStageInfo.md).
 
 ## At a glance
 
@@ -12,7 +12,7 @@ A stage's named locations: each a position with a radius, angle and range, a mes
 | --- | --- |
 | Extension | `.lcd` |
 | Version | `DATA_VERSION` 16 (`u32` at 0x4, after the magic `lcd\0`) |
-| DTI id | `0x68bfa317` |
+| [DTI](../../glossary.md#dti) id | `0x68bfa317` |
 | Base chain | `rLocationData : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rLocationData.h` |
@@ -23,14 +23,14 @@ A stage's named locations: each a position with a radius, angle and range, a mes
 | --- | --- |
 | In scope | yes: no layout difference recorded |
 | Files | 33 loose files; 33 archive entries |
-| Load and save code | load: out of line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent |
 | Load | 33 of 33 files |
 | Save | 33 of 33 round-trip through a derived save (the load inverted) |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-`rLocationData::load` (0x69fcb0, a recorded body) reads through an `MtDataReader`:
+`rLocationData::load` (0x69fcb0, a [recorded body](../../glossary.md#body)) reads through an `MtDataReader`:
 
 1. `u32` magic, 0x64636c (`lcd\0`).
 2. `u32` version, 16.

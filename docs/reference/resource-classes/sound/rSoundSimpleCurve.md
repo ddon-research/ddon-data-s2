@@ -24,7 +24,7 @@ A simple curve a sound sub-mixer uses, stored as an XFS object *(from the member
 | | |
 | --- | --- |
 | In scope | not a root (reached through `rSoundSubMixer::mpSimpleCurve`) |
-| Load and save code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Status | not counted by the census |
 
 ## Inner workings

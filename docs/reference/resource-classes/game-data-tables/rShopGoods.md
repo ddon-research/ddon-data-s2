@@ -12,7 +12,7 @@ A shop's goods: each record gives a category, an item id, a price and its curren
 | --- | --- |
 | Extension | `.spg_tbl` |
 | Version | `u16` at 0x4 = 259 (`cShopGoods::DATA_VERSION`), after the `rTable` magic `TBL\0` |
-| DTI id | `0x52445468` |
+| [DTI](../../glossary.md#dti) id | `0x52445468` |
 | Base chain | `rShopGoods : rTable : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rShopGoods.h` |
@@ -23,14 +23,14 @@ A shop's goods: each record gives a category, an item id, a price and its curren
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 7 loose files; 7 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: out-of-line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 7 of 7 files (all-roots run t649; golden t661 the same) |
 | Save | own 7 of 7 round trips; derived 0 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-An `rTable`, not an `rTbl2`: `rShopGoods::load` (0x1ab0f30) wraps the stream in a 4,096-byte `MtDataReader` and calls `loadData(MtDataReader&)` (0x1ab10c0, a recorded body):
+An `rTable`, not an `rTbl2`: `rShopGoods::load` (0x1ab0f30) wraps the stream in a 4,096-byte `MtDataReader` and calls `loadData(MtDataReader&)` (0x1ab10c0, a [recorded body](../../glossary.md#body)):
 
 | Offset | Type | Field |
 | --- | --- | --- |

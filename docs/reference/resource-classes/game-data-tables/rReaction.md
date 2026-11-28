@@ -12,7 +12,7 @@ An enemy's scripted reactions: each record gives a trigger, up to four condition
 | --- | --- |
 | Extension | `.rac` |
 | Version | `u32` at 0x0 = 13 (`getDataVersion()`; `cReaction::DATA_VERSION` is a `u16` 13) |
-| DTI id | `0x7f20baca` |
+| [DTI](../../glossary.md#dti) id | `0x7f20baca` |
 | Base chain | `rReaction : rTbl2<cReaction> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rReaction.h` |
@@ -23,14 +23,14 @@ An enemy's scripted reactions: each record gives a trigger, up to four condition
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 25 loose files; 25 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 25 of 25 files (all-roots run t649) |
 | Save | own 0; derived 25 of 25 round trips |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cReaction>::load` (0x1aa3cb0), the default `loadCore` (0x1aa3dc0), then `rReaction::loadData` (0x6b9380, a recorded body) per record, 189 bytes on disk (`em015310.rac`: 5 records, 953 bytes; `em022000.rac`: 2 records, 386 bytes; an empty table is 8 bytes). The trigger comes first, before the conditions it sits after in memory:
+The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cReaction>::load` (0x1aa3cb0), the default `loadCore` (0x1aa3dc0), then `rReaction::loadData` (0x6b9380, a [recorded body](../../glossary.md#body)) per record, 189 bytes on disk (`em015310.rac`: 5 records, 953 bytes; `em022000.rac`: 2 records, 386 bytes; an empty table is 8 bytes). The trigger comes first, before the conditions it sits after in memory:
 
 | Order | Field | On disk | Offset in `cReaction` |
 | --- | --- | --- | --- |

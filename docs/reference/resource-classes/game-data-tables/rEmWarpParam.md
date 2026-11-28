@@ -4,7 +4,7 @@ status: reconstructed
 
 # rEmWarpParam
 
-Warp distances for an enemy that teleports: three warp distances, the distance of the ground check at the landing point, and whether that check is extended *(inferred from the member names)*.
+Warp distances for an enemy that teleports: three warp distances, the distance of the ground check at the landing point, and whether that check is extended *([inferred](../../glossary.md#inferred) from the member names)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ Warp distances for an enemy that teleports: three warp distances, the distance o
 | --- | --- |
 | Extension | `.ewp` |
 | Version | `u32` at 0x0 = 3 (`getDataVersion()`, `cEmWarpParam::DATA_VERSION`) |
-| DTI id | `0x16e3f85f` |
+| [DTI](../../glossary.md#dti) id | `0x16e3f85f` |
 | Base chain | `rEmWarpParam : rTbl2<cEmWarpParam> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rEmWarpParam.h` |
@@ -23,10 +23,10 @@ Warp distances for an enemy that teleports: three warp distances, the distance o
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 5 loose files; 5 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 5 of 5 files (all-roots run t649) |
 | Save | own 0; derived 5 of 5 round trips |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

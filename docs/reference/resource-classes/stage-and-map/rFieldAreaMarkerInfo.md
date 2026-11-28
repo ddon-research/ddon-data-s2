@@ -4,7 +4,7 @@ status: reconstructed
 
 # rFieldAreaMarkerInfo
 
-Marker positions in a field area: each a position with its stage, group and unique id. The field areas and the quests both use them, for objects, NPCs and other kinds of markers *(inferred from the members and from the file names, such as `_marker_om` and `_marker_npc`)*.
+Marker positions in a field area: each a position with its stage, group and unique id. The field areas and the quests both use them, for objects, NPCs and other kinds of markers *([inferred](../../glossary.md#inferred) from the members and from the file names, such as `_marker_om` and `_marker_npc`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ Marker positions in a field area: each a position with its stage, group and uniq
 | --- | --- |
 | Extension | `.fmi` |
 | Version | 1 (`u32` at 0x4, after the magic `FMI\0`) |
-| DTI id | `0x1aa9cd93` |
+| [DTI](../../glossary.md#dti) id | `0x1aa9cd93` |
 | Base chain | `rFieldAreaMarkerInfo : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rFieldAreaMarkerInfo.h` |
@@ -23,10 +23,10 @@ Marker positions in a field area: each a position with its stage, group and uniq
 | --- | --- |
 | In scope | yes: no layout difference recorded |
 | Files | 191 loose files; 191 archive entries |
-| Load and save code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 191 of 191 files |
 | Save | 191 of 191 round-trip through its own save |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
@@ -35,9 +35,9 @@ Marker positions in a field area: each a position with its stage, group and uniq
 1. `u32` magic, 0x494D46 (`FMI\0`).
 2. `u32` version, 1.
 3. `mFieldAreaId`, a `u32`.
-4. `mMarkerInfoList` through `nDDOIO::readMtArray`: a count, then `cMarkerInfo` entries, each read by its own `load` (slot 6) into `mPos`, `mStageNo`, `mGroupNo` and `mUniqueId`.
+4. `mMarkerInfoList` through `nDDOIO::readMtArray`: a count, then `cMarkerInfo` entries, each read by its own `load` ([vtable slot](../../glossary.md#vtable-slot) 6, the entry, counted from 0, of the class's virtual function table that a call through a base-class pointer reaches) into `mPos`, `mStageNo`, `mGroupNo` and `mUniqueId`.
 
-`rFieldAreaMarkerInfo::save` (0x677cf0, a recorded body) writes the magic, the version, the id and the count, then calls each marker's `save`.
+`rFieldAreaMarkerInfo::save` (0x677cf0, a [recorded body](../../glossary.md#body)) writes the magic, the version, the id and the count, then calls each marker's `save`.
 
 ## Sample values
 

@@ -12,7 +12,7 @@ The catalogue of weapon resources: each record gives a tag, an archive tag, a se
 | --- | --- |
 | Extension | `.wrt` |
 | Version | `u32` at 0x0 = 9 (`getDataVersion()`, `cWeaponResTable::DATA_VERSION`) |
-| DTI id | `0x1c8557a3` |
+| [DTI](../../glossary.md#dti) id | `0x1c8557a3` |
 | Base chain | `rWeaponResTable : rTbl2<cWeaponResTable> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rWeaponResTable.h` |
@@ -23,14 +23,14 @@ The catalogue of weapon resources: each record gives a tag, an archive tag, a se
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 2 loose files; 2 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 2 of 2 files (all-roots run t649; golden t661 the same) |
 | Save | own 0; derived 2 of 2 round trips |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cWeaponResTable>::load` (0x1ab8dc0), the default `loadCore` (0x1ab8ed0), then `rWeaponResTable::loadData` (0x7128b0, a recorded body) per record, which reads each field with `nDDOIO::readData` at its DWARF width (`wepResTable.wrt`: 1,953 records, 147,478 bytes). A record is 64 bytes plus its archive tag:
+The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cWeaponResTable>::load` (0x1ab8dc0), the default `loadCore` (0x1ab8ed0), then `rWeaponResTable::loadData` (0x7128b0, a [recorded body](../../glossary.md#body)) per record, which reads each field with `nDDOIO::readData` at its DWARF width (`wepResTable.wrt`: 1,953 records, 147,478 bytes). A record is 64 bytes plus its archive tag:
 
 | Order | Field | On disk | Offset in `cWeaponResTable` |
 | --- | --- | --- | --- |

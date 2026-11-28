@@ -4,7 +4,7 @@ status: reconstructed
 
 # rPushRate
 
-How strongly one moving or fixed body pushes another: a table of rate rows, six floats each *(inferred from the member `mRate` of `cPushRate` and the file names `fix`, `move_move`, `stop_move`)*. Three files, in `collision_common/etc/collision`.
+How strongly one moving or fixed body pushes another: a table of rate rows, six floats each *([inferred](../../glossary.md#inferred) from the member `mRate` of `cPushRate` and the file names `fix`, `move_move`, `stop_move`)*. Three files, in `collision_common/etc/collision`.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ How strongly one moving or fixed body pushes another: a table of rate rows, six 
 | --- | --- |
 | Extension | `.push_rate` |
 | Version | 256 (`u32` at 0x0, compared by `rTbl2<T>::loadRoot` with `getDataVersion()`) |
-| DTI id | `0x56bb00b0` |
+| [DTI](../../glossary.md#dti) id | `0x56bb00b0` |
 | Base chain | `rPushRate : rTbl2<cPushRate> : rTbl2Base : cResource : MtObject` |
 | Category | [Collision and physics](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rPushRate.h` |
@@ -23,10 +23,10 @@ How strongly one moving or fixed body pushes another: a table of rate rows, six 
 | --- | --- |
 | In scope | yes: no layout difference recorded |
 | Files | 3 loose files; 3 archive entries |
-| Load and save code | load: out of line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent |
 | Load | 3 of 3 files |
 | Save | 3 of 3 round-trip through a derived save |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

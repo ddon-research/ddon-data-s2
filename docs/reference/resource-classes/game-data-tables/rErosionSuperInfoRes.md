@@ -4,7 +4,7 @@ status: reconstructed
 
 # rErosionSuperInfoRes
 
-The core points of a large eroded enemy: each record gives a core-point type, the damage rate it adjusts, when it appears, and the erosion region category it belongs to *(inferred from the member names; `mApearTime` is DWARF's spelling)*.
+The core points of a large eroded enemy: each record gives a core-point type, the damage rate it adjusts, when it appears, and the erosion region category it belongs to *([inferred](../../glossary.md#inferred) from the member names; `mApearTime` is DWARF's spelling)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The core points of a large eroded enemy: each record gives a core-point type, th
 | --- | --- |
 | Extension | `.eroSuper_info` |
 | Version | `u32` at 0x0 = 4 (`getDataVersion()`, `cErosionSuperInfoRes::DATA_VERSION`) |
-| DTI id | `0x717dd443` |
+| [DTI](../../glossary.md#dti) id | `0x717dd443` |
 | Base chain | `rErosionSuperInfoRes : rTbl2<cErosionSuperInfoRes> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rErosionRegion.h` (shared with the other erosion tables) |
@@ -23,10 +23,10 @@ The core points of a large eroded enemy: each record gives a core-point type, th
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 3 loose files; 3 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 3 of 3 files (all-roots run t649) |
 | Save | own 0; derived 3 of 3 round trips |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

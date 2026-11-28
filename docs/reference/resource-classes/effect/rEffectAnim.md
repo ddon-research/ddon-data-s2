@@ -4,7 +4,7 @@ status: reconstructed
 
 # rEffectAnim
 
-A texture animation for effects: a parameter block of sequences that the effect lists and 2D effects play on their particles *(inferred from the members `mSeqNum`, `mOptionFlag`, its use by `rEffectList::ResourceInfo::mpAnim`, and the files' folder `effect/tex`)*.
+A texture animation for effects: a parameter block of sequences that the effect lists and 2D effects play on their particles *([inferred](../../glossary.md#inferred) from the members `mSeqNum`, `mOptionFlag`, its use by `rEffectList::ResourceInfo::mpAnim`, and the files' folder `effect/tex`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ A texture animation for effects: a parameter block of sequences that the effect 
 | --- | --- |
 | Extension | `.ean` |
 | Version | 0x20120224 (`u32` at 0x4, after the magic `EAN\0`), a constant in the load |
-| DTI id | `0x4e397417` |
+| [DTI](../../glossary.md#dti) id | `0x4e397417` |
 | Base chain | `rEffectAnim : cResource : MtObject` |
 | Category | [Effect](index.md) |
 | Header | `recompilation/src/XFramework/rEffectAnim.h` |
@@ -23,14 +23,14 @@ A texture animation for effects: a parameter block of sequences that the effect 
 | --- | --- |
 | In scope | yes: no layout difference recorded |
 | Files | 11,125 loose files; 11,125 archive entries |
-| Load and save code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 11,125 of 11,125 files |
 | Save | own 11,125 of 11,125 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-`rEffectAnim::load` (0x11f29e0, an approximate body) reads the whole file into a temporary buffer and checks its 16-byte `EAN_HEADER`:
+`rEffectAnim::load` (0x11f29e0, an [approximate body](../../glossary.md#body)) reads the whole file into a temporary buffer and checks its 16-byte `EAN_HEADER`:
 
 1. `Magic` must be 0x4e4145 (`EAN\0`) and `Version` 0x20120224; a `ParamBuffSize` of 0 fails the load.
 2. It frees any previous parameter buffer, allocates and clears `ParamBuffSize` bytes and copies the data after the header into them (`mParamBuffSize`).

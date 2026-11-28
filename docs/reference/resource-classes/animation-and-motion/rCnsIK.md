@@ -4,7 +4,7 @@ status: reconstructed
 
 # rCnsIK
 
-An inverse-kinematics constraint for one limb, an arm or a leg, shared by the player model and the enemies of two- and four-legged shape *(inferred from the base `rConstraint`, the file names `human_l_arm`, `em2leg_l_leg`, `em4leg_l_arm` and its use by [rIKCtrl](../animation-and-motion/rIKCtrl.md))*.
+An inverse-kinematics constraint for one limb, an arm or a leg, shared by the player model and the enemies of two- and four-legged shape *([inferred](../../glossary.md#inferred) from the base `rConstraint`, the file names `human_l_arm`, `em2leg_l_leg`, `em4leg_l_arm` and its use by [rIKCtrl](../animation-and-motion/rIKCtrl.md))*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ An inverse-kinematics constraint for one limb, an arm or a leg, shared by the pl
 | --- | --- |
 | Extension | `.ik` |
 | Version | `DATA_VERSION` 4, the XFS minor version (`u16` at 0x6) |
-| DTI id | `0x5a7fea62` |
+| [DTI](../../glossary.md#dti) id | `0x5a7fea62` |
 | Base chain | `rCnsIK : rConstraint : cResource : MtObject` |
 | Category | [Animation and motion](index.md) |
 | Header | `recompilation/src/XFramework/rCnsIK.h` |
@@ -23,10 +23,10 @@ An inverse-kinematics constraint for one limb, an arm or a leg, shared by the pl
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit XFS, `xfs::to_ps4`) |
 | Files | 12 loose files; 12 archive entries |
-| Load and save code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 12 of 12 files |
 | Save | own 12 of 12 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

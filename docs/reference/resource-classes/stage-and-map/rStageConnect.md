@@ -4,7 +4,7 @@ status: reconstructed
 
 # rStageConnect
 
-How the parts of a stage connect: connector points (type, position, part number, map group) and the connections between them, each a start, a goal and a list of indices *(inferred from the members of `rStageConnect::Data` and `Connect`)*.
+How the parts of a stage connect: connector points (type, position, part number, map group) and the connections between them, each a start, a goal and a list of indices *([inferred](../../glossary.md#inferred) from the members of `rStageConnect::Data` and `Connect`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ How the parts of a stage connect: connector points (type, position, part number,
 | --- | --- |
 | Extension | `.scc` |
 | Version | `DATA_VERSION` 1 (`u32` at 0x4, after the magic `scc\0`) |
-| DTI id | `0x170feb3e` |
+| [DTI](../../glossary.md#dti) id | `0x170feb3e` |
 | Base chain | `rStageConnect : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rStageConnect.h` |
@@ -23,14 +23,14 @@ How the parts of a stage connect: connector points (type, position, part number,
 | --- | --- |
 | In scope | yes: no layout difference recorded |
 | Files | 46 loose files; 46 archive entries |
-| Load and save code | load: out of line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent |
 | Load | 46 of 46 files |
 | Save | 46 of 46 round-trip through a derived save |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-`rStageConnect::load` (0x6be430, a recorded body) reads through an `MtDataReader`:
+`rStageConnect::load` (0x6be430, a [recorded body](../../glossary.md#body)) reads through an `MtDataReader`:
 
 1. `u32` magic, 0x636373 (`scc\0`), and `u32` version, 1.
 2. A `u32` count, then per `Data`: `mType` (`u32`), `mPos` (three floats), `mPartsNo` and `mMapGroup` (`u32`), into `mpConnectorArray` and `mConnectorNum`.

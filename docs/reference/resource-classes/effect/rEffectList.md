@@ -12,7 +12,7 @@ One visual effect: a parameter block of units with their generators, movers and 
 | --- | --- |
 | Extension | `.efl` |
 | Version | 0x20120306 (`u32` at 0x4, after the magic `EFL\0`), a constant in the load |
-| DTI id | `0x6d5ae854` |
+| [DTI](../../glossary.md#dti) id | `0x6d5ae854` |
 | Base chain | `rEffectList : cResource : MtObject` |
 | Category | [Effect](index.md) |
 | Header | `recompilation/src/XFramework/rEffectList.h` |
@@ -23,14 +23,14 @@ One visual effect: a parameter block of units with their generators, movers and 
 | --- | --- |
 | In scope | yes: no layout difference recorded |
 | Files | 17,181 loose files; 17,181 archive entries |
-| Load and save code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 17,181 of 17,181 files |
 | Save | own 17,181 of 17,181 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-`rEffectList::load` (0x11f3930, a recorded body) reads the whole file into a temporary buffer and checks its 48-byte `EFL_HEADER`:
+`rEffectList::load` (0x11f3930, a [recorded body](../../glossary.md#body)) reads the whole file into a temporary buffer and checks its 48-byte `EFL_HEADER`:
 
 1. `Magic` must be 0x4c4645 (`EFL\0`) and `Version` 0x20120306.
 2. From the header: `mBaseFps`, `mListNum`, `mJointNum`, `mUnitGeneratorType`, `mUnitMoveType`, `mJointShare`, and the offsets `mUnitGeneratorParamOffset`, `mUnitMoveParamOffset`, `mUnitJointParamOffset`, `mUnitParamOffset`; `mJointIndexOffset` is `ListNum * 16`.

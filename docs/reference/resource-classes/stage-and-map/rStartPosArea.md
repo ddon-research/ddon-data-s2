@@ -4,7 +4,7 @@ status: reconstructed
 
 # rStartPosArea
 
-A table from start positions to area ids for one stage *(inferred from the members `mStartPosNo` and `mAreaId` of `cStartPosArea`)*. The client has one, for stage st0100.
+A table from start positions to area ids for one stage *([inferred](../../glossary.md#inferred) from the members `mStartPosNo` and `mAreaId` of `cStartPosArea`)*. The client has one, for stage st0100.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ A table from start positions to area ids for one stage *(inferred from the membe
 | --- | --- |
 | Extension | `.sta` |
 | Version | 0 (`u32` at 0x0, compared by `rTbl2<T>::loadRoot` with `getDataVersion()`) |
-| DTI id | `0x55b04125` |
+| [DTI](../../glossary.md#dti) id | `0x55b04125` |
 | Base chain | `rStartPosArea : rTbl2<cStartPosArea> : rTbl2Base : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rStartPosArea.h` |
@@ -23,10 +23,10 @@ A table from start positions to area ids for one stage *(inferred from the membe
 | --- | --- |
 | In scope | yes: no layout difference recorded |
 | Files | 1 loose file; 1 archive entry |
-| Load and save code | load: out of line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent |
 | Load | 1 of 1 file |
 | Save | 1 of 1 round-trips through a derived save |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

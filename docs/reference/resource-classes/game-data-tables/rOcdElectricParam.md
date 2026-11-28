@@ -12,7 +12,7 @@ Per-enemy joint numbers for the electric "Ocd" state, one or two joints per enem
 | --- | --- |
 | Extension | `.eoc` |
 | Version | `u32` at 0x0 = 1 (`getDataVersion()`, `cOcdElectricParam::DATA_VERSION`) |
-| DTI id | `0x06fabcc0` |
+| [DTI](../../glossary.md#dti) id | `0x06fabcc0` |
 | Base chain | `rOcdElectricParam : rTbl2<cOcdElectricParam> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rOcdElectricParam.h` |
@@ -23,10 +23,10 @@ Per-enemy joint numbers for the electric "Ocd" state, one or two joints per enem
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 191 loose files; 191 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 191 of 191 files (all-roots run t649) |
 | Save | own 0; derived 191 of 191 round trips |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

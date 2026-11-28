@@ -4,7 +4,7 @@ status: reconstructed
 
 # rBlowSaveEmLvParam
 
-A rate per enemy level key that scales how much blow damage an enemy keeps (`BlowDamageSave.blow_save`), one of the damage formula's tables in `rCalcDamage.h` *(inferred from the names)*.
+A rate per enemy level key that scales how much blow damage an enemy keeps (`BlowDamageSave.blow_save`), one of the damage formula's tables in `rCalcDamage.h` *([inferred](../../glossary.md#inferred) from the names)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ A rate per enemy level key that scales how much blow damage an enemy keeps (`Blo
 | --- | --- |
 | Extension | `.blow_save` |
 | Version | `u32` at 0x0 = 2 (`getDataVersion()`, `cBlowSaveEmLvParam::DATA_VERSION`) |
-| DTI id | `0x5e9971c1` |
+| [DTI](../../glossary.md#dti) id | `0x5e9971c1` |
 | Base chain | `rBlowSaveEmLvParam : rTbl2<cBlowSaveEmLvParam> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rCalcDamage.h` |
@@ -23,10 +23,10 @@ A rate per enemy level key that scales how much blow damage an enemy keeps (`Blo
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 1 loose file; 1 archive entry with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1 of 1 file (all-roots run t649) |
 | Save | own 0; derived 1 of 1 round trip |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

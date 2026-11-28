@@ -4,7 +4,7 @@ status: reconstructed
 
 # rFreeF32Tbl
 
-A free-form table of tagged float values, kept as one block in memory: pawn information and the weather's settings use it *(inferred from the layout and the file names `pw_info` and `weather_info`)*.
+A free-form table of tagged float values, kept as one block in memory: pawn information and the weather's settings use it *([inferred](../../glossary.md#inferred) from the layout and the file names `pw_info` and `weather_info`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ A free-form table of tagged float values, kept as one block in memory: pawn info
 | --- | --- |
 | Extension | `.f2p` |
 | Version | 2 (`DATA_VERSION`): `u32` at 0x0 (`stHeader::Version`); 2 in 2 of 2 files |
-| DTI id | `0x239a4d3f` |
+| [DTI](../../glossary.md#dti) id | `0x239a4d3f` |
 | Base chain | `rFreeF32Tbl : cResource : MtObject` |
 | Category | [AI and FSM](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rFreeF32Tbl.h` |
@@ -23,10 +23,10 @@ A free-form table of tagged float values, kept as one block in memory: pawn info
 | --- | --- |
 | In scope | yes: no whole-root line in `format-census.txt` |
 | Files | 2 loose; 2 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 2 of 2 |
 | Save | own 0; derived 2 of 2 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

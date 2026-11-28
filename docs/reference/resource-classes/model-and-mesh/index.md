@@ -4,7 +4,7 @@ icon: lucide/shapes
 
 # Model and mesh
 
-The models the renderer draws ([rModel](../model-and-mesh/rModel.md)), the game's assembly of a character or enemy from parts ([rDDOModelMontage](../model-and-mesh/rDDOModelMontage.md), [rDDOModelMontageEm](../model-and-mesh/rDDOModelMontageEm.md)), the soft-body simulation of cloth and hair ([rDeformWeightMap](../model-and-mesh/rDeformWeightMap.md)) and the wind sway of objects ([rSwingModel](../model-and-mesh/rSwingModel.md)). 5 classes (resource graph, 2026-11-28).
+The models the renderer draws ([rModel](../model-and-mesh/rModel.md)), the game's assembly of a character or enemy from parts ([rDDOModelMontage](../model-and-mesh/rDDOModelMontage.md), [rDDOModelMontageEm](../model-and-mesh/rDDOModelMontageEm.md)), the soft-body simulation of cloth and hair ([rDeformWeightMap](../model-and-mesh/rDeformWeightMap.md)) and the wind sway of objects ([rSwingModel](../model-and-mesh/rSwingModel.md)). 5 classes ([resource graph](../../glossary.md#resource-graph)).
 
 | Class | Extension | Status | Purpose |
 | --- | --- | --- | --- |

@@ -4,7 +4,7 @@ status: reconstructed
 
 # rQuestList
 
-A quest's placements on one stage: per stage, groups of quest sets, each set a unit, its set information, kind, object id, the quest and layout it belongs to and whether it is shown, with conditions for appearing and being erased; one file per quest and stage (`qNNNNNNNN_stNNNN`) *(inferred from the members and the file names)*.
+A quest's placements on one stage: per stage, groups of quest sets, each set a unit, its set information, kind, object id, the quest and layout it belongs to and whether it is shown, with conditions for appearing and being erased; one file per quest and stage (`qNNNNNNNN_stNNNN`) *([inferred](../../glossary.md#inferred) from the members and the file names)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ A quest's placements on one stage: per stage, groups of quest sets, each set a u
 | --- | --- |
 | Extension | `.qst` |
 | Version | XFS 15, minor version 117 (`DATA_VERSION`, whose value DWARF does not give); `u16` at 0x6 is 117 in 64 of 64 sampled files |
-| DTI id | `0x7284daf5` |
+| [DTI](../../glossary.md#dti) id | `0x7284daf5` |
 | Base chain | `rQuestList : cResource : MtObject` |
 | Category | [Game data (other)](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rQuestList.h` |
@@ -23,10 +23,10 @@ A quest's placements on one stage: per stage, groups of quest sets, each set a u
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit XFS, `xfs::to_ps4`) |
 | Files | 479 loose; 479 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: out-of-line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 479 of 479 |
 | Save | own 476 of 479; derived 479 of 479 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

@@ -4,7 +4,7 @@ status: reconstructed
 
 # rAdjLimitParam
 
-The upper and lower bounds of the damage formula's adjustments (guard, stamina, HP damage, shrink, blow, shake, down, status ailments, healing), kept in one table `dmAdjLimitParam.alp` *(inferred from the member names; the owner is `rCalcDamage.h`)*.
+The upper and lower bounds of the damage formula's adjustments (guard, stamina, HP damage, shrink, blow, shake, down, status ailments, healing), kept in one table `dmAdjLimitParam.alp` *([inferred](../../glossary.md#inferred) from the member names; the owner is `rCalcDamage.h`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The upper and lower bounds of the damage formula's adjustments (guard, stamina, 
 | --- | --- |
 | Extension | `.alp` |
 | Version | `u32` at 0x0 = 5 (`getDataVersion()`, `cAdjLimitParam::DATA_VERSION`) |
-| DTI id | `0x4e5da7ff` |
+| [DTI](../../glossary.md#dti) id | `0x4e5da7ff` |
 | Base chain | `rAdjLimitParam : rTbl2<cAdjLimitParam> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rCalcDamage.h` |
@@ -23,10 +23,10 @@ The upper and lower bounds of the damage formula's adjustments (guard, stamina, 
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 1 loose file; 1 archive entry with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1 of 1 file (all-roots run t649) |
 | Save | own 0; derived 1 of 1 round trip |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

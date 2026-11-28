@@ -4,7 +4,7 @@ status: reconstructed
 
 # rMotionParam
 
-The per-motion settings that go with a motion list: for each motion its blend frames, whether it continues, and its IK flags *(inferred from the record fields `mInterFrame`, `mIsContinue`, `mIKFlag`, `mIKFlagFSM` and the files' folder `motion`)*.
+The per-motion settings that go with a motion list: for each motion its blend frames, whether it continues, and its IK flags *([inferred](../../glossary.md#inferred) from the record fields `mInterFrame`, `mIsContinue`, `mIKFlag`, `mIKFlagFSM` and the files' folder `motion`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The per-motion settings that go with a motion list: for each motion its blend fr
 | --- | --- |
 | Extension | `.motparam` |
 | Version | 21 (`u32` at 0x0, the rTbl2 version) |
-| DTI id | `0x7f99f211` |
+| [DTI](../../glossary.md#dti) id | `0x7f99f211` |
 | Base chain | `rMotionParam : rTbl2Base : cResource : MtObject` |
 | Category | [Animation and motion](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rMotionParam.h` |
@@ -23,10 +23,10 @@ The per-motion settings that go with a motion list: for each motion its blend fr
 | --- | --- |
 | In scope | yes: no layout difference recorded |
 | Files | 1,183 loose files; 1,183 archive entries |
-| Load and save code | load: out of line; save: absent (only `cResource::save`) |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent (only `cResource::save`) |
 | Load | 1,183 of 1,183 files |
 | Save | derived 1,183 of 1,183 (an inverted derived save) |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

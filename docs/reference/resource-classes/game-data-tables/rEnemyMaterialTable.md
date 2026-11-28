@@ -4,7 +4,7 @@ status: reconstructed
 
 # rEnemyMaterialTable
 
-An enemy's material changes: each record sets a material type and number on a weak point, with an animation type and whether the change is skipped on death *(inferred from the member names)*. Most sampled files hold three records.
+An enemy's material changes: each record sets a material type and number on a weak point, with an animation type and whether the change is skipped on death *([inferred](../../glossary.md#inferred) from the member names)*. Most sampled files hold three records.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ An enemy's material changes: each record sets a material type and number on a we
 | --- | --- |
 | Extension | `.ema` |
 | Version | `u32` at 0x0 = 260 (`getDataVersion()`, `cEnemyMaterialTable::DATA_VERSION`) |
-| DTI id | `0x7e85b428` |
+| [DTI](../../glossary.md#dti) id | `0x7e85b428` |
 | Base chain | `rEnemyMaterialTable : rTbl2<cEnemyMaterialTable> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rEnemyMaterialTable.h` |
@@ -23,10 +23,10 @@ An enemy's material changes: each record sets a material type and number on a we
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 203 loose files; 203 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 203 of 203 files (all-roots run t649) |
 | Save | own 0; derived 203 of 203 round trips |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

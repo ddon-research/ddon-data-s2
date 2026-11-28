@@ -4,7 +4,7 @@ status: reconstructed
 
 # rCharacterEditMuscle
 
-The body-shape vectors of the character editor, one file per sex (`human_f_muscle`, `human_m_muscle`): per entry, the fat-plus, fat-minus and muscle offsets *(inferred from the member and file names)*.
+The body-shape vectors of the character editor, one file per sex (`human_f_muscle`, `human_m_muscle`): per entry, the fat-plus, fat-minus and muscle offsets *([inferred](../../glossary.md#inferred) from the member and file names)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The body-shape vectors of the character editor, one file per sex (`human_f_muscl
 | --- | --- |
 | Extension | `.edt_muscle` |
 | Version | `u32` at 0x0 = 256 (`getDataVersion()`, `cCharacterEditMuscle::DATA_VERSION`) |
-| DTI id | `0x4b0c7373` |
+| [DTI](../../glossary.md#dti) id | `0x4b0c7373` |
 | Base chain | `rCharacterEditMuscle : rTbl2<cCharacterEditMuscle> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rCharacterEditMuscle.h` |
@@ -23,10 +23,10 @@ The body-shape vectors of the character editor, one file per sex (`human_f_muscl
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 2 loose files; 2 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 2 of 2 files (all-roots run t649) |
 | Save | own 0; derived 2 of 2 round trips |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

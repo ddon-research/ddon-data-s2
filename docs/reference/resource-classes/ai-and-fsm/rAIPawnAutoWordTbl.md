@@ -4,7 +4,7 @@ status: reconstructed
 
 # rAIPawnAutoWordTbl
 
-What a pawn says on its own: each row a situation, the message and sound numbers for each of nine personalities, and the automatic motion that goes with it *(inferred from the members and the file name `talk_w`)*.
+What a pawn says on its own: each row a situation, the message and sound numbers for each of nine personalities, and the automatic motion that goes with it *([inferred](../../glossary.md#inferred) from the members and the file name `talk_w`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ What a pawn says on its own: each row a situation, the message and sound numbers
 | --- | --- |
 | Extension | `.paw` |
 | Version | 4: `u32` at 0x0, compared with `getDataVersion()` by `rTbl2<T>::loadRoot`; 4 in the one file |
-| DTI id | `0x17cc6507` |
+| [DTI](../../glossary.md#dti) id | `0x17cc6507` |
 | Base chain | `rAIPawnAutoWordTbl : rTbl2<cAIPawnAutoWordNode> : rTbl2Base : cResource : MtObject` |
 | Category | [AI and FSM](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rAIPawnAutoWordTbl.h` |
@@ -23,10 +23,10 @@ What a pawn says on its own: each row a situation, the message and sound numbers
 | --- | --- |
 | In scope | yes: no whole-root line in `format-census.txt` |
 | Files | 1 loose; 1 archive entry, with a loose twin |
-| Load and save code | load: out-of-line (`loadData`, `rTbl2<T>::load`, `rTbl2<T>::loadCore`; `loadRoot` inlined); save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line (`loadData`, `rTbl2<T>::load`, `rTbl2<T>::loadCore`; `loadRoot` inlined); save: absent |
 | Load | 1 of 1 |
 | Save | own 0; derived 1 of 1 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

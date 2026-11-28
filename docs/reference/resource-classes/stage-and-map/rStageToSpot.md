@@ -4,7 +4,7 @@ status: reconstructed
 
 # rStageToSpot
 
-A table from stage numbers to map spots, with a recommended level per entry *(inferred from the members `mStageNo`, `mSpotId` and `mRecommendLevel` of `cStageToSpot`)*. One table, `game_common/param/stage_to_spot.sts`.
+A table from stage numbers to map spots, with a recommended level per entry *([inferred](../../glossary.md#inferred) from the members `mStageNo`, `mSpotId` and `mRecommendLevel` of `cStageToSpot`)*. One table, `game_common/param/stage_to_spot.sts`.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ A table from stage numbers to map spots, with a recommended level per entry *(in
 | --- | --- |
 | Extension | `.sts` |
 | Version | 0 (`u32` at 0x0, compared by `rTbl2<T>::loadRoot` with `getDataVersion()`) |
-| DTI id | `0x2e244717` |
+| [DTI](../../glossary.md#dti) id | `0x2e244717` |
 | Base chain | `rStageToSpot : rTbl2<cStageToSpot> : rTbl2Base : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rStageToSpot.h` |
@@ -23,10 +23,10 @@ A table from stage numbers to map spots, with a recommended level per entry *(in
 | --- | --- |
 | In scope | yes: no layout difference recorded |
 | Files | 1 loose file; 1 archive entry |
-| Load and save code | load: out of line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent |
 | Load | 1 of 1 file |
 | Save | 1 of 1 round-trips through a derived save |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

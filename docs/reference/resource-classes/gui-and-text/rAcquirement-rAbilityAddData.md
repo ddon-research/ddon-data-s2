@@ -4,7 +4,7 @@ status: reconstructed
 
 # rAcquirement::rAbilityAddData
 
-The levels at which each augment (ability) becomes available: per ability id, a sort category and a list of level records, each the level needed and the job points it costs *(inferred from the members and the file name `ability_add_data`)*.
+The levels at which each augment (ability) becomes available: per ability id, a sort category and a list of level records, each the level needed and the job points it costs *([inferred](../../glossary.md#inferred) from the members and the file name `ability_add_data`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The levels at which each augment (ability) becomes available: per ability id, a 
 | --- | --- |
 | Extension | `.aad` |
 | Version | 1: `u32` at 0x0, compared with `getDataVersion()` by `rTbl2<T>::loadRoot`; 1 in 3 of 3 files |
-| DTI id | `0x3ab280a4` |
+| [DTI](../../glossary.md#dti) id | `0x3ab280a4` |
 | Base chain | `rAcquirement::rAbilityAddData : rTbl2<rAcquirement::cAbilityAddData> : rTbl2Base : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rAcquirement.h` |
@@ -23,10 +23,10 @@ The levels at which each augment (ability) becomes available: per ability id, a 
 | --- | --- |
 | In scope | yes: no whole-root line in `format-census.txt` |
 | Files | 3 loose; 3 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line (`loadData`, `rTbl2<T>::load`, `rTbl2<T>::loadCore`; `loadRoot` inlined); save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line (`loadData`, `rTbl2<T>::load`, `rTbl2<T>::loadCore`; `loadRoot` inlined); save: absent |
 | Load | 3 of 3 |
 | Save | own 0; derived 3 of 3 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

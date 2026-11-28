@@ -12,7 +12,7 @@ A 3D model: joints with their local and inverse matrices, parts, primitives, bou
 | --- | --- |
 | Extension | `.mod` |
 | Version | `DATA_VERSION` 210, 0xd2 (`u16` at 0x4, after the magic 0x444f4d, `MOD\0`) |
-| DTI id | `0x58a15856` |
+| [DTI](../../glossary.md#dti) id | `0x58a15856` |
 | Base chain | `rModel : cResource : MtObject` |
 | Category | [Model and mesh](index.md) |
 | Header | `recompilation/src/XFramework/rModel.h` |
@@ -23,14 +23,14 @@ A 3D model: joints with their local and inverse matrices, parts, primitives, bou
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit model offsets, `pc32`) |
 | Files | 14,048 loose files; 14,048 archive entries |
-| Load and save code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 14,048 of 14,048 files, after translation |
 | Save | 14,048 of 14,048 round-trip through a derived save |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-`rModel::load` (0x11d7a80, a recorded body) sizes its reader from `sResource::getRModelDataReaderBufferSizeByte` and reads:
+`rModel::load` (0x11d7a80, a [recorded body](../../glossary.md#body)) sizes its reader from `sResource::getRModelDataReaderBufferSizeByte` and reads:
 
 1. The `MODEL_HDR` in one block: magic, version, the joint, primitive, material, polygon, vertex, index and parts counts, the vertex buffer size, the bounding sphere and box, the model info, and the offsets of the sections.
 2. A `u32` boundary count. One allocation then holds the two matrix arrays (`mLmat`, `mImat`), `mBoundaryInfo`, `mPartsInfo`, `mPrimitiveInfo`, `mJointInfo` and `mMaterialName`.

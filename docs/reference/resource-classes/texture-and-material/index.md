@@ -4,7 +4,7 @@ icon: lucide/image
 
 # Texture and material
 
-Textures ([rTexture](../texture-and-material/rTexture.md), the largest class on disk), render targets ([rRenderTargetTexture](../texture-and-material/rRenderTargetTexture.md)), the materials that bind textures and shaders to a model ([rMaterial](../texture-and-material/rMaterial.md)), and per-texture detail settings ([rTexDetailEdit](../texture-and-material/rTexDetailEdit.md)). 4 classes (resource graph, 2026-11-28); many other categories point to these.
+Textures ([rTexture](../texture-and-material/rTexture.md), the largest class on disk), render targets ([rRenderTargetTexture](../texture-and-material/rRenderTargetTexture.md)), the materials that bind textures and shaders to a model ([rMaterial](../texture-and-material/rMaterial.md)), and per-texture detail settings ([rTexDetailEdit](../texture-and-material/rTexDetailEdit.md)). 4 classes ([resource graph](../../glossary.md#resource-graph)); many other categories point to these.
 
 | Class | Extension | Status | Purpose |
 | --- | --- | --- | --- |

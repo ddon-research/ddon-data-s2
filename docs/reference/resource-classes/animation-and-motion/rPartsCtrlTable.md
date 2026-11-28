@@ -4,7 +4,7 @@ status: reconstructed
 
 # rPartsCtrlTable
 
-Which model parts an enemy shows in each state: per parts key, 16 display values *(inferred from the record fields `mPartsKeyNo`, `mPartsDisp[16]` and the files' folder `params`)*.
+Which model parts an enemy shows in each state: per parts key, 16 display values *([inferred](../../glossary.md#inferred) from the record fields `mPartsKeyNo`, `mPartsDisp[16]` and the files' folder `params`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ Which model parts an enemy shows in each state: per parts key, 16 display values
 | --- | --- |
 | Extension | `.ptc` |
 | Version | 256 (`u32` at 0x0, the rTbl2 version) |
-| DTI id | `0x5362a636` |
+| [DTI](../../glossary.md#dti) id | `0x5362a636` |
 | Base chain | `rPartsCtrlTable : rTbl2Base : cResource : MtObject` |
 | Category | [Animation and motion](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rPartsCtrlTable.h` |
@@ -23,10 +23,10 @@ Which model parts an enemy shows in each state: per parts key, 16 display values
 | --- | --- |
 | In scope | yes: no layout difference recorded |
 | Files | 1 loose file; 85 archive entries |
-| Load and save code | load: out of line; save: absent (only `cResource::save`) |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent (only `cResource::save`) |
 | Load | 1 of 1 loose files; the harness loads 85 as archive entries |
 | Save | derived 1 of 1 (an inverted derived save) |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

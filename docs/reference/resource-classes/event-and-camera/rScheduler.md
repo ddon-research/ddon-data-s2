@@ -12,7 +12,7 @@ A timeline: tracks of key frames that drive objects, properties and resources ov
 | --- | --- |
 | Extension | `.sdl` |
 | Version | `DATA_VERSION` 22 (`u16` at 0x4, after the magic `SDL\0`) |
-| DTI id | `0x4c0db839` |
+| [DTI](../../glossary.md#dti) id | `0x4c0db839` |
 | Base chain | `rScheduler : cResource : MtObject` |
 | Category | [Event and camera](index.md) |
 | Header | `recompilation/src/XFramework/rScheduler.h` |
@@ -23,14 +23,14 @@ A timeline: tracks of key frames that drive objects, properties and resources ov
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit scheduler offsets, `pc32`) |
 | Files | 2,476 loose files; 2,476 archive entries, each with a loose twin |
-| Load and save code | load: out of line; save: absent (only `cResource::save`) |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent (only `cResource::save`) |
 | Load | 2,476 of 2,476 files |
 | Save | derived 2,476 of 2,476 (a written derived save) |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-`rScheduler::load` (0x11dee90, a recorded body) reads the file into one block and relocates it:
+`rScheduler::load` (0x11dee90, a [recorded body](../../glossary.md#body)) reads the file into one block and relocates it:
 
 1. It frees the previous `mpHeader`, allocates `getLength()` bytes and reads the stream into them.
 2. `magic` must be 0x4c4453 (`SDL\0`) and `version` `DATA_VERSION`; otherwise the block is freed and the load fails.

@@ -4,7 +4,7 @@ status: reconstructed
 
 # rJobTutorialQuestList
 
-The job tutorial quests: a list of quest ids *(inferred from the member and the file name `jobTutorialQuestList`)*.
+The job tutorial quests: a list of quest ids *([inferred](../../glossary.md#inferred) from the member and the file name `jobTutorialQuestList`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The job tutorial quests: a list of quest ids *(inferred from the member and the 
 | --- | --- |
 | Extension | `.jtq` |
 | Version | 1: `u16` at 0x4 after the magic `JTQ\0` (0x51544a); the `u32` at 0x4 is 917,505 (0xe0001: version 1 and the low half of the count) in the one file |
-| DTI id | `0x39c5f515` |
+| [DTI](../../glossary.md#dti) id | `0x39c5f515` |
 | Base chain | `rJobTutorialQuestList : cResource : MtObject` |
 | Category | [Game data (other)](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rJobTutorialQuestList.h` |
@@ -23,10 +23,10 @@ The job tutorial quests: a list of quest ids *(inferred from the member and the 
 | --- | --- |
 | In scope | yes: no whole-root line in `format-census.txt` |
 | Files | 1 loose; 1 archive entry, with a loose twin |
-| Load and save code | load: out-of-line; save: out-of-line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 1 of 1 |
 | Save | own 1 of 1 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

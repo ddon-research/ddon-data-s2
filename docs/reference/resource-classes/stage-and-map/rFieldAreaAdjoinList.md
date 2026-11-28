@@ -4,7 +4,7 @@ status: reconstructed
 
 # rFieldAreaAdjoinList
 
-A field area's connections: for each exit, the stage it leads to, the next stage on the way, the positions of the exit and a priority *(inferred from the member names `mDestinationStageNo`, `mNextStageNo`, `mPositions`, `mPriority`)*. One file per field area.
+A field area's connections: for each exit, the stage it leads to, the next stage on the way, the positions of the exit and a priority *([inferred](../../glossary.md#inferred) from the member names `mDestinationStageNo`, `mNextStageNo`, `mPositions`, `mPriority`)*. One file per field area.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ A field area's connections: for each exit, the stage it leads to, the next stage
 | --- | --- |
 | Extension | `.faa` |
 | Version | 2 (`u32` at 0x4, after the magic `FAA\0`) |
-| DTI id | `0x4c801568` |
+| [DTI](../../glossary.md#dti) id | `0x4c801568` |
 | Base chain | `rFieldAreaAdjoinList : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rFieldAreaAdjoinList.h` |
@@ -23,14 +23,14 @@ A field area's connections: for each exit, the stage it leads to, the next stage
 | --- | --- |
 | In scope | yes: no layout difference recorded |
 | Files | 5 loose files; 5 archive entries |
-| Load and save code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 5 of 5 files |
 | Save | 5 of 5 round-trip through its own save |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-`rFieldAreaAdjoinList::load` (0x675650, a harness-verified body) reads through an `MtDataReader`:
+`rFieldAreaAdjoinList::load` (0x675650, a [harness-verified body](../../glossary.md#body)) reads through an `MtDataReader`:
 
 1. `u32` magic, 0x414146 (`FAA\0`).
 2. `u32` version, 2.

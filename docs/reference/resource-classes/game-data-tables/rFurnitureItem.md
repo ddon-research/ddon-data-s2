@@ -4,7 +4,7 @@ status: reconstructed
 
 # rFurnitureItem
 
-Which item is which piece of furniture: each record maps an item id to a layout slot and the object that is placed *(inferred from the member and file names)*. One file, `MyRoom/param/furniture_item.fni`.
+Which item is which piece of furniture: each record maps an item id to a layout slot and the object that is placed *([inferred](../../glossary.md#inferred) from the member and file names)*. One file, `MyRoom/param/furniture_item.fni`.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ Which item is which piece of furniture: each record maps an item id to a layout 
 | --- | --- |
 | Extension | `.fni` |
 | Version | `u32` at 0x0 = 1 (`getDataVersion()`, `cFurnitureItem::DATA_VERSION`) |
-| DTI id | `0x027bc061` |
+| [DTI](../../glossary.md#dti) id | `0x027bc061` |
 | Base chain | `rFurnitureItem : rTbl2<cFurnitureItem> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rFurnitureItem.h` (shared with [rFurnitureGroup](rFurnitureGroup.md) and [rFurnitureLayout](rFurnitureLayout.md)) |
@@ -23,10 +23,10 @@ Which item is which piece of furniture: each record maps an item id to a layout 
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1 of 1 file (all-roots run t649) |
 | Save | own 0; derived 1 of 1 round trip |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

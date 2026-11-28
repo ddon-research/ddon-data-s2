@@ -4,7 +4,7 @@ status: reconstructed
 
 # rDamageSpecialAdj
 
-A short list of special damage rates for enemies (`damageSpAdj`), one `f32` per case *(inferred from the names; which cases the rows stand for is not in DWARF)*.
+A short list of special damage rates for enemies (`damageSpAdj`), one `f32` per case *([inferred](../../glossary.md#inferred) from the names; which cases the rows stand for is not in DWARF)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ A short list of special damage rates for enemies (`damageSpAdj`), one `f32` per 
 | --- | --- |
 | Extension | `.damage_spAdj` |
 | Version | `u32` at 0x0 = 2 (`getDataVersion()`, `cDamageSpecialAdj::DATA_VERSION`) |
-| DTI id | `0x353bb82b` |
+| [DTI](../../glossary.md#dti) id | `0x353bb82b` |
 | Base chain | `rDamageSpecialAdj : rTbl2<cDamageSpecialAdj> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rCalcDamage.h` |
@@ -23,10 +23,10 @@ A short list of special damage rates for enemies (`damageSpAdj`), one `f32` per 
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 1 loose file; 1 archive entry with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1 of 1 file (all-roots run t649) |
 | Save | own 0; derived 1 of 1 round trip |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

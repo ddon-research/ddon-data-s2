@@ -4,7 +4,7 @@ status: reconstructed
 
 # rAcquirement::rCustomSkillData
 
-One job's custom skills: per skill its id, name message index, icon and a list of levels, each with its description message, the level needed and the job points it costs; one file per job (`costom_skill_data_NN`) *(inferred from the members and the file names)*.
+One job's custom skills: per skill its id, name message index, icon and a list of levels, each with its description message, the level needed and the job points it costs; one file per job (`costom_skill_data_NN`) *([inferred](../../glossary.md#inferred) from the members and the file names)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ One job's custom skills: per skill its id, name message index, icon and a list o
 | --- | --- |
 | Extension | `.csd` |
 | Version | 1: `u32` at 0x0, compared with `getDataVersion()` by `rTbl2<T>::loadRoot`; 1 in 10 of 10 files |
-| DTI id | `0x4ee7b155` |
+| [DTI](../../glossary.md#dti) id | `0x4ee7b155` |
 | Base chain | `rAcquirement::rCustomSkillData : rTbl2<rAcquirement::cCustomSkillData> : rTbl2Base : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rAcquirement.h` |
@@ -23,10 +23,10 @@ One job's custom skills: per skill its id, name message index, icon and a list o
 | --- | --- |
 | In scope | yes: no whole-root line in `format-census.txt` |
 | Files | 10 loose; 10 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line (`loadData`, `rTbl2<T>::load`, `rTbl2<T>::loadCore`; `loadRoot` inlined); save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line (`loadData`, `rTbl2<T>::load`, `rTbl2<T>::loadCore`; `loadRoot` inlined); save: absent |
 | Load | 10 of 10 |
 | Save | own 0; derived 10 of 10 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

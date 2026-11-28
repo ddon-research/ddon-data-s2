@@ -12,7 +12,7 @@ A list of reverb settings: per entry an id, an output level and an `sSound::Reve
 | --- | --- |
 | Extension | `.revr` |
 | Version | `NativeFileVersion = 1`: `HEADER::Version`, a `u8` at 0x4 after the magic `REVR` (`NativeFileMagic`); `HEADER::ArrayNum` (`u16` at 0x6) follows, so the `u32` at 0x4 reads 0x4b0001 (version 1, 75 entries) in 64 of 64 sampled files |
-| DTI id | `0x232e228c` |
+| [DTI](../../glossary.md#dti) id | `0x232e228c` |
 | Base chain | `rSoundReverb : cResource : MtObject` |
 | Category | [Sound](index.md) |
 | Header | `recompilation/src/XFramework/rSoundReverb.h` |
@@ -23,10 +23,10 @@ A list of reverb settings: per entry an id, an output level and an `sSound::Reve
 | --- | --- |
 | In scope | yes: no layout difference recorded |
 | Files | 354 loose files; 354 archive entries |
-| Load and save code | load: out of line; save: absent (only `cResource::save`) |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent (only `cResource::save`) |
 | Load | 354 of 354 files |
 | Save | derived 354 of 354 (a written derived save) |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

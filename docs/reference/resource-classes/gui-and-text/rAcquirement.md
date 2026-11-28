@@ -12,7 +12,7 @@ Not a resource class: in DWARF, `rAcquirement` is a namespace that holds the fou
 | --- | --- |
 | Extension | none (a namespace has no `getExt`) |
 | Version | none; a namespace is not a resource |
-| DTI id | none (no class, so no `MtDTI`) |
+| [DTI](../../glossary.md#dti) id | none (no class, so no `MtDTI`) |
 | Category | [GUI and text](index.md) (the resource graph files it under game data tables; its four classes are here) |
 | Header | `recompilation/src/DD_ONLINE/prog/rAcquirement.h` |
 
@@ -23,9 +23,9 @@ Not a resource class: in DWARF, `rAcquirement` is a namespace that holds the fou
 
 | | |
 | --- | --- |
-| In scope | no: a namespace in DWARF (`load_save.rs`, B627) |
+| In scope | no: a namespace in DWARF |
 | Files | none of its own |
-| Load and save code | absent |
+| [Load and save](../../glossary.md#load-and-save) code | absent |
 | Status | out of scope (a namespace in DWARF: no class, so no `MtDTI` and no `getExt`) |
 
 ## What it holds

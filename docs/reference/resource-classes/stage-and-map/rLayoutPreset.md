@@ -4,7 +4,7 @@ status: reconstructed
 
 # rLayoutPreset
 
-A table of layout presets: a keyword, a control type and an id per entry *(inferred from the members of `cLayoutPreset`)*.
+A table of layout presets: a keyword, a control type and an id per entry *([inferred](../../glossary.md#inferred) from the members of `cLayoutPreset`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ A table of layout presets: a keyword, a control type and an id per entry *(infer
 | --- | --- |
 | Extension | `.lop` |
 | Version | 5 (`u32` at 0x0, `getDataVersion()`) |
-| DTI id | `0x61300877` |
+| [DTI](../../glossary.md#dti) id | `0x61300877` |
 | Base chain | `rLayoutPreset : rTbl2<cLayoutPreset> : rTbl2Base : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rLayoutPreset.h` |
@@ -23,14 +23,14 @@ A table of layout presets: a keyword, a control type and an id per entry *(infer
 | --- | --- |
 | In scope | yes: no layout difference recorded |
 | Files | 1 loose file; 1 archive entry |
-| Load and save code | load: out of line (`loadData`; the rTbl2 template's `load` and `loadCore`); save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line (`loadData`; the rTbl2 template's `load` and `loadCore`); save: absent |
 | Load | 1 of 1 files |
 | Save | 1 of 1 round-trips through a derived save (the load inverted) |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-An [rTbl2](../../formats/rtbl2.md) table with the default `loadCore`: the version 5, a `u32` count, then the records. `rLayoutPreset::loadData` (0x69ca60, a recorded body) reads each `cLayoutPreset` through `nDDOIO::readData`: `mKeyword`, `mCtrlType`, `mID`. The template's `rTbl2<cLayoutPreset>::load` is at 0x1a9ac20 and its `loadCore` at 0x1a9ad30.
+An [rTbl2](../../formats/rtbl2.md) table with the default `loadCore`: the version 5, a `u32` count, then the records. `rLayoutPreset::loadData` (0x69ca60, a [recorded body](../../glossary.md#body)) reads each `cLayoutPreset` through `nDDOIO::readData`: `mKeyword`, `mCtrlType`, `mID`. The template's `rTbl2<cLayoutPreset>::load` is at 0x1a9ac20 and its `loadCore` at 0x1a9ad30.
 
 ## Sample values
 

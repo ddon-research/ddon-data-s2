@@ -2,7 +2,7 @@
 
 The named enums of the feature's classes, its `PacketData` groups and the network manager, with their enumerators and values as DWARF gives them (the export's headers), and the code that names each value. The explanation is [Clans](../../explanation/features/clans.md).
 
-The column *Rendered bodies naming it* counts the functions of the reconstruction bundle of 2026-11-28 (`output_2026-11-28_031_merge664`) whose rendered body names the enumerator (qualified, or bare inside the enum's own class). A stub names nothing and a value compared by number is not counted, so the count is a floor. `social_census.py` writes the tables.
+The column *Rendered bodies naming it* counts the functions of the reconstruction whose [rendered body](../glossary.md#rendered-body) names the enumerator (qualified, or bare inside the enum's own class). A stub names nothing and a value compared by number is not counted, so the count is a floor.
 
 ### `PR` (cGUIClanExecutor, `DD_ONLINE/prog/cGUIClanExecutor.h`)
 

@@ -4,7 +4,7 @@ status: reconstructed
 
 # rEditStageParam
 
-The settings of the character editor's stage: weather and time of day per entry, and the schedulers and weather tables the stage uses *(inferred from the member names `mWeatherID`, `mHour`, `mMinite` and from the paths in its file)*.
+The settings of the character editor's stage: weather and time of day per entry, and the schedulers and weather tables the stage uses *([inferred](../../glossary.md#inferred) from the member names `mWeatherID`, `mHour`, `mMinite` and from the paths in its file)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The settings of the character editor's stage: weather and time of day per entry,
 | --- | --- |
 | Extension | `.esp` |
 | Version | `DATA_VERSION` 12 (`u32` at 0x4, after the magic `esp\0`) |
-| DTI id | `0x20ba8e3c` |
+| [DTI](../../glossary.md#dti) id | `0x20ba8e3c` |
 | Base chain | `rEditStageParam : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rEditStageParam.h` |
@@ -23,14 +23,14 @@ The settings of the character editor's stage: weather and time of day per entry,
 | --- | --- |
 | In scope | yes: no layout difference recorded |
 | Files | 1 loose file; 1 archive entry |
-| Load and save code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 1 of 1 files |
 | Save | 1 of 1 round-trip through its own save |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-`rEditStageParam::load` (0x6618e0, a harness-verified body) reads through an `MtDataReader`:
+`rEditStageParam::load` (0x6618e0, a [harness-verified body](../../glossary.md#body)) reads through an `MtDataReader`:
 
 1. `u32` magic, 0x707365 (`esp\0`).
 2. `u32` version, equal to `DATA_VERSION`, 12.

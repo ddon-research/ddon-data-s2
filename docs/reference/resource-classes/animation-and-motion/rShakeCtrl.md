@@ -4,7 +4,7 @@ status: reconstructed
 
 # rShakeCtrl
 
-How a character's or enemy's joints shake when it takes damage: a frame count, cycle and rate, and per joint the shake's rotation, axis and translation and how it passes to a child joint *(inferred from the members `mFrame`, `mCycle`, `mRate`, the record fields `mShakeRot`, `mJntNoChild`, `mChildRate` and the file names `*_damage`)*.
+How a character's or enemy's joints shake when it takes damage: a frame count, cycle and rate, and per joint the shake's rotation, axis and translation and how it passes to a child joint *([inferred](../../glossary.md#inferred) from the members `mFrame`, `mCycle`, `mRate`, the record fields `mShakeRot`, `mJntNoChild`, `mChildRate` and the file names `*_damage`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ How a character's or enemy's joints shake when it takes damage: a frame count, c
 | --- | --- |
 | Extension | `.shake_ctrl` |
 | Version | 15 (`u32` at 0x0, the rTbl2 version) |
-| DTI id | `0x3b6c453c` |
+| [DTI](../../glossary.md#dti) id | `0x3b6c453c` |
 | Base chain | `rShakeCtrl : rTbl2Base : cResource : MtObject` |
 | Category | [Animation and motion](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rShakeCtrl.h` |
@@ -23,14 +23,14 @@ How a character's or enemy's joints shake when it takes damage: a frame count, c
 | --- | --- |
 | In scope | yes: no layout difference recorded |
 | Files | 405 loose files; 405 archive entries |
-| Load and save code | load: out of line; save: absent (only `cResource::save`) |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent (only `cResource::save`) |
 | Load | 405 of 405 files |
 | Save | derived 405 of 405 (an inverted derived save) |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-An [rTbl2](../../formats/rtbl2.md) table with a header of its own. After the version, `rShakeCtrl::loadCore` (0x6bb160, a recorded body) reads `mFrame`, `mCycle` and `mRate`, then the record count and that many `cShakeCtrl` records. `rShakeCtrl::loadData` (0x6bb0c0) reads per record `mJntNo`, `mShakeRot`, `mShakeAxis`, `mShakeTrans`, `mJntNoChild`, `mChildRate`, `mAxis`, `mFlag` and `mIK`.
+An [rTbl2](../../formats/rtbl2.md) table with a header of its own. After the version, `rShakeCtrl::loadCore` (0x6bb160, a [recorded body](../../glossary.md#body)) reads `mFrame`, `mCycle` and `mRate`, then the record count and that many `cShakeCtrl` records. `rShakeCtrl::loadData` (0x6bb0c0) reads per record `mJntNo`, `mShakeRot`, `mShakeAxis`, `mShakeTrans`, `mJntNoChild`, `mChildRate`, `mAxis`, `mFlag` and `mIK`.
 
 ## Sample values
 

@@ -12,7 +12,7 @@ The order of quests: each record pairs a sequence number with a quest id *(the p
 | --- | --- |
 | Extension | `.qsq` |
 | Version | `u32` at 0x0 = 256 (`getDataVersion()`) |
-| DTI id | `0x317ba376` |
+| [DTI](../../glossary.md#dti) id | `0x317ba376` |
 | Base chain | `rQuestSequenceList : rTbl2<cQuestSequence> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rQuestSequenceList.h` |
@@ -23,10 +23,10 @@ The order of quests: each record pairs a sequence number with a quest id *(the p
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
-| Load and save code | load: out-of-line; save: out-of-line (`saveData` per record only) |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line (`saveData` per record only) |
 | Load | 1 of 1 files (all-roots run t649) |
 | Save | own 0; derived 1 of 1 round trips |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
@@ -37,7 +37,7 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cQuestSequence>::load` (0x1aa
 | `mSeqNo` | `u32` | 0x8 |
 | `mQstId` | `u32` | 0xc |
 
-The class has an out-of-line `saveData(MtDataWriter&, cQuestSequence*)` (0x6b8420, a proven body, vtable slot 22) that writes `mSeqNo` and `mQstId` with `nDDOIO::writeData`, but no table-level `save` in the ELF, so the census counts no own round trip; the reconstruction's derived save inverts `loadData`.
+The class has an out-of-line `saveData(MtDataWriter&, cQuestSequence*)` (0x6b8420, a [proven body](../../glossary.md#body), [vtable slot](../../glossary.md#vtable-slot) 22, the entry, counted from 0, of the class's virtual function table that a call through a base-class pointer reaches) that writes `mSeqNo` and `mQstId` with `nDDOIO::writeData`, but no table-level `save` in the ELF, so the census counts no own round trip; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 

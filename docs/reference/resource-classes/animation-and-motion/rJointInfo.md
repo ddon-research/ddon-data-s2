@@ -4,7 +4,7 @@ status: reconstructed
 
 # rJointInfo
 
-Per-joint information of a character, enemy or object: a joint number, attributes, a radius, an offset position and an id *(inferred from the record fields `mJntNo`, `mAttr`, `mRadius`, `mOfsPos`, `mJointInfoID` and the files' folder `params`)*.
+Per-joint information of a character, enemy or object: a joint number, attributes, a radius, an offset position and an id *([inferred](../../glossary.md#inferred) from the record fields `mJntNo`, `mAttr`, `mRadius`, `mOfsPos`, `mJointInfoID` and the files' folder `params`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ Per-joint information of a character, enemy or object: a joint number, attribute
 | --- | --- |
 | Extension | `.jnt_info` |
 | Version | 259 (`u32` at 0x0, the rTbl2 version) |
-| DTI id | `0x46c399c4` |
+| [DTI](../../glossary.md#dti) id | `0x46c399c4` |
 | Base chain | `rJointInfo : rTbl2Base : cResource : MtObject` |
 | Category | [Animation and motion](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rJointInfo.h` |
@@ -23,10 +23,10 @@ Per-joint information of a character, enemy or object: a joint number, attribute
 | --- | --- |
 | In scope | yes: no layout difference recorded |
 | Files | 326 loose files; 326 archive entries |
-| Load and save code | load: out of line; save: absent (only `cResource::save`) |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent (only `cResource::save`) |
 | Load | 326 of 326 files |
 | Save | derived 326 of 326 (an inverted derived save) |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

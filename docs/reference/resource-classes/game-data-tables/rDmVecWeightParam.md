@@ -4,7 +4,7 @@ status: reconstructed
 
 # rDmVecWeightParam
 
-Weight classes for the knock-back vectors of damage reactions: per class, a weight and its adjustments to horizontal and vertical speed and acceleration *(inferred from the member names; [rEmDamageDirInfo](rEmDamageDirInfo.md) has flags of the same four names)*.
+Weight classes for the knock-back vectors of damage reactions: per class, a weight and its adjustments to horizontal and vertical speed and acceleration *([inferred](../../glossary.md#inferred) from the member names; [rEmDamageDirInfo](rEmDamageDirInfo.md) has flags of the same four names)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ Weight classes for the knock-back vectors of damage reactions: per class, a weig
 | --- | --- |
 | Extension | `.dvw` |
 | Version | `u32` at 0x0 = 1 (`getDataVersion()`, `cDmVecWeightParam::DATA_VERSION`) |
-| DTI id | `0x1668faf1` |
+| [DTI](../../glossary.md#dti) id | `0x1668faf1` |
 | Base chain | `rDmVecWeightParam : rTbl2<cDmVecWeightParam> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rDmVecWeightParam.h` |
@@ -23,10 +23,10 @@ Weight classes for the knock-back vectors of damage reactions: per class, a weig
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 1 loose file; 1 archive entry with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1 of 1 file (all-roots run t649) |
 | Save | own 0; derived 1 of 1 round trip |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

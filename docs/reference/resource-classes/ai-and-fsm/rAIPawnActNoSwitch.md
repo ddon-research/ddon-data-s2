@@ -4,7 +4,7 @@ status: reconstructed
 
 # rAIPawnActNoSwitch
 
-A table that maps an enemy's action number to the pawn action that answers it, with a type flag per row; one file per pawn behaviour set *(inferred from the record's members and the file names `pw_act_sw_NN`)*.
+A table that maps an enemy's action number to the pawn action that answers it, with a type flag per row; one file per pawn behaviour set *([inferred](../../glossary.md#inferred) from the record's members and the file names `pw_act_sw_NN`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ A table that maps an enemy's action number to the pawn action that answers it, w
 | --- | --- |
 | Extension | `.pas` |
 | Version | 5: `u32` at 0x0, compared with `getDataVersion()` by `rTbl2<T>::loadRoot`; 5 in 11 of 11 files |
-| DTI id | `0x7c253e96` |
+| [DTI](../../glossary.md#dti) id | `0x7c253e96` |
 | Base chain | `rAIPawnActNoSwitch : rTbl2<cAIPawnActNoSwitch> : rTbl2Base : cResource : MtObject` |
 | Category | [AI and FSM](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rAIPawnActNoSwitch.h` |
@@ -23,10 +23,10 @@ A table that maps an enemy's action number to the pawn action that answers it, w
 | --- | --- |
 | In scope | yes: no whole-root line in `format-census.txt` |
 | Files | 11 loose; 11 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line (`loadCore`, `loadData`, `rTbl2<T>::load`; `loadRoot` inlined); save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line (`loadCore`, `loadData`, `rTbl2<T>::load`; `loadRoot` inlined); save: absent |
 | Load | 11 of 11 |
 | Save | own 0; derived 11 of 11 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

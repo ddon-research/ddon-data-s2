@@ -12,7 +12,7 @@ A bitmap font for the GUI: its metrics, the glyph table (character code, texture
 | --- | --- |
 | Extension | `.gfd` |
 | Version | 0x10c06 (68,614, `VERSION`): `u32` at 0x4 after the magic `GFD\0` (0x444647); the same in 64 of 64 sampled files |
-| DTI id | `0x2d462600` |
+| [DTI](../../glossary.md#dti) id | `0x2d462600` |
 | Base chain | `rGUIFont : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
 | Header | `recompilation/src/XFramework/rGUIFont.h` |
@@ -23,14 +23,14 @@ A bitmap font for the GUI: its metrics, the glyph table (character code, texture
 | --- | --- |
 | In scope | yes: no whole-root line in `format-census.txt` |
 | Files | 88 loose; 88 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: out-of-line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 88 of 88 |
 | Save | own 88 of 88 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-`rGUIFont::load` (0x1215e10, a recorded body) reads, after the magic and `mVersion`: `mAttr`, `mSuffix`, `mFontType`, `mFontSize`, `mTextureNum`, `mCharNum`, `mDescentNum` (`u32` each), `mMaxAscent` and `mMaxDescent` (`f32`); then `mDescentNum` floats into `mpDescent`; a length and the texture path `mpTexturePath`; and `mCharNum` 16-byte `CHAR` records into `mpChar` (code; texture index and u, v; offset and cell size; width, descent index and flags, as bit fields). When the font is dynamic (`mAttr` bit 0) it also reads the dynamic texture count, size, format and misc word and `mCharNum` 12-byte `SRC_CHAR` records, and creates the dynamic textures. It then loads the texture pages as [rTexture](../texture-and-material/rTexture.md) resources from the path.
+`rGUIFont::load` (0x1215e10, a [recorded body](../../glossary.md#body)) reads, after the magic and `mVersion`: `mAttr`, `mSuffix`, `mFontType`, `mFontSize`, `mTextureNum`, `mCharNum`, `mDescentNum` (`u32` each), `mMaxAscent` and `mMaxDescent` (`f32`); then `mDescentNum` floats into `mpDescent`; a length and the texture path `mpTexturePath`; and `mCharNum` 16-byte `CHAR` records into `mpChar` (code; texture index and u, v; offset and cell size; width, descent index and flags, as bit fields). When the font is dynamic (`mAttr` bit 0) it also reads the dynamic texture count, size, format and misc word and `mCharNum` 12-byte `SRC_CHAR` records, and creates the dynamic textures. It then loads the texture pages as [rTexture](../texture-and-material/rTexture.md) resources from the path.
 
 `rGUIFont::save` (0x1216620) writes the same fields in the same order, the dynamic part only when `mAttr` bit 0 is set.
 

@@ -4,7 +4,7 @@ status: reconstructed
 
 # rSoundHitInfo
 
-The hit sounds of a weapon or attack class, per surface it strikes: body, bone, iron, stone, wood, water, smoke, ice and others *(inferred from the record fields `mBody`, `mBone`, `mIron`, `mStone`, `mWood`, `mWater`, `mSmoke`, `mIce`, `mEtc00` to `mEtc06` and the files' folder `sound/se/game/hit`)*.
+The hit sounds of a weapon or attack class, per surface it strikes: body, bone, iron, stone, wood, water, smoke, ice and others *([inferred](../../glossary.md#inferred) from the record fields `mBody`, `mBone`, `mIron`, `mStone`, `mWood`, `mWater`, `mSmoke`, `mIce`, `mEtc00` to `mEtc06` and the files' folder `sound/se/game/hit`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The hit sounds of a weapon or attack class, per surface it strikes: body, bone, 
 | --- | --- |
 | Extension | `.shi` |
 | Version | `NativeVersion` 5 (`u32` at 0x4, after the magic `SHI\0`) |
-| DTI id | `0x6c3842ed` |
+| [DTI](../../glossary.md#dti) id | `0x6c3842ed` |
 | Base chain | `rSoundHitInfo : cResource : MtObject` |
 | Category | [Sound](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rSoundHitInfo.h` |
@@ -23,10 +23,10 @@ The hit sounds of a weapon or attack class, per surface it strikes: body, bone, 
 | --- | --- |
 | In scope | yes: no layout difference recorded |
 | Files | 17 loose files; 17 archive entries |
-| Load and save code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 17 of 17 files |
 | Save | own 17 of 17 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

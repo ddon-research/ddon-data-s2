@@ -4,7 +4,7 @@ status: reconstructed
 
 # rAchievement
 
-The achievement list: per achievement its id, the count to reach, its message, its category and its trophy grade *(inferred from the members and the file name `achievement`)*.
+The achievement list: per achievement its id, the count to reach, its message, its category and its trophy grade *([inferred](../../glossary.md#inferred) from the members and the file name `achievement`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The achievement list: per achievement its id, the count to reach, its message, i
 | --- | --- |
 | Extension | `.acv` |
 | Version | 2: `u32` at 0x0, compared with `getDataVersion()` by `rTbl2<T>::loadRoot`; 2 in the one file |
-| DTI id | `0x37336731` |
+| [DTI](../../glossary.md#dti) id | `0x37336731` |
 | Base chain | `rAchievement : rTbl2<cAchievementData> : rTbl2Base : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rAchievement.h` |
@@ -23,10 +23,10 @@ The achievement list: per achievement its id, the count to reach, its message, i
 | --- | --- |
 | In scope | yes: no whole-root line in `format-census.txt` |
 | Files | 1 loose; 1 archive entry, with a loose twin |
-| Load and save code | load: out-of-line (`loadData`, `rTbl2<T>::load`, `rTbl2<T>::loadCore`; `loadRoot` inlined); save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line (`loadData`, `rTbl2<T>::load`, `rTbl2<T>::loadCore`; `loadRoot` inlined); save: absent |
 | Load | 1 of 1 |
 | Save | own 0; derived 1 of 1 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

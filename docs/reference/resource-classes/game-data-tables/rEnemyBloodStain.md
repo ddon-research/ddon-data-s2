@@ -4,7 +4,7 @@ status: reconstructed
 
 # rEnemyBloodStain
 
-When an enemy shows blood stains: a stain type, and for three stain levels the HP rate at which each appears and the body region it marks *(inferred from the member and file names, `em<id>_blood.ebs`)*.
+When an enemy shows blood stains: a stain type, and for three stain levels the HP rate at which each appears and the body region it marks *([inferred](../../glossary.md#inferred) from the member and file names, `em<id>_blood.ebs`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ When an enemy shows blood stains: a stain type, and for three stain levels the H
 | --- | --- |
 | Extension | `.ebs` |
 | Version | `u32` at 0x0 = 1 (`getDataVersion()`, `cEnemyBloodStain::DATA_VERSION`) |
-| DTI id | `0x5e708c5e` |
+| [DTI](../../glossary.md#dti) id | `0x5e708c5e` |
 | Base chain | `rEnemyBloodStain : rTbl2<cEnemyBloodStain> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rEnemyBloodStain.h` |
@@ -23,10 +23,10 @@ When an enemy shows blood stains: a stain type, and for three stain levels the H
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 4 loose files; 4 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 4 of 4 files (all-roots run t649) |
 | Save | own 0; derived 4 of 4 round trips |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

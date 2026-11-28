@@ -4,7 +4,7 @@ status: reconstructed
 
 # rErosionRegionScaleChange
 
-How an erosion region's scale changes: each record gives the scale to start from and the number of frames the change takes. One file for every enemy, under `em_common/obj/em/emParams` *(inferred from the member and file names)*.
+How an erosion region's scale changes: each record gives the scale to start from and the number of frames the change takes. One file for every enemy, under `em_common/obj/em/emParams` *([inferred](../../glossary.md#inferred) from the member and file names)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ How an erosion region's scale changes: each record gives the scale to start from
 | --- | --- |
 | Extension | `.scl_change` |
 | Version | `u32` at 0x0 = 1 (`getDataVersion()`, `cErosionRegionScaleChange::DATA_VERSION`) |
-| DTI id | `0x4aa35586` |
+| [DTI](../../glossary.md#dti) id | `0x4aa35586` |
 | Base chain | `rErosionRegionScaleChange : rTbl2<cErosionRegionScaleChange> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rErosionRegionScaleChange.h` |
@@ -23,10 +23,10 @@ How an erosion region's scale changes: each record gives the scale to start from
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1 of 1 file (all-roots run t649; golden t661 the same) |
 | Save | own 0; derived 1 of 1 round trip |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

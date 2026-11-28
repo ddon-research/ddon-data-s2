@@ -4,7 +4,7 @@ status: reconstructed
 
 # rSoundParamOfs
 
-Offsets applied to sound-effect parameters: per entry a volume, pitch shift, program number, priority, ids, limit, centre volume, curve ids and sub-mixer *(inferred from the record fields `mVolume`, `mPitchShift`, `mProgramNo`, `mVolCurveId`, `mSubmixer` and the file name `hm_offset.spo`)*.
+Offsets applied to sound-effect parameters: per entry a volume, pitch shift, program number, priority, ids, limit, centre volume, curve ids and sub-mixer *([inferred](../../glossary.md#inferred) from the record fields `mVolume`, `mPitchShift`, `mProgramNo`, `mVolCurveId`, `mSubmixer` and the file name `hm_offset.spo`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ Offsets applied to sound-effect parameters: per entry a volume, pitch shift, pro
 | --- | --- |
 | Extension | `.spo` |
 | Version | 2 (`u32` at 0x0, the rTbl2 version) |
-| DTI id | `0x58690ce8` |
+| [DTI](../../glossary.md#dti) id | `0x58690ce8` |
 | Base chain | `rSoundParamOfs : rTbl2Base : cResource : MtObject` |
 | Category | [Sound](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rSoundParamOfs.h` |
@@ -23,14 +23,14 @@ Offsets applied to sound-effect parameters: per entry a volume, pitch shift, pro
 | --- | --- |
 | In scope | yes: no layout difference recorded |
 | Files | 1 loose file; 1 archive entry |
-| Load and save code | load: out of line; save: absent (only `cResource::save`) |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent (only `cResource::save`) |
 | Load | 1 of 1 files |
 | Save | derived 1 of 1 (an inverted derived save) |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-An [rTbl2](../../formats/rtbl2.md) table of `cSoundParamOfs` records, read by `rTbl2<cSoundParamOfs>::load` (0x1ab1b20) and `loadCore` (0x1ab1c30). `rSoundParamOfs::loadData` (0x6ef4c0, a recorded body) reads per record, in order: `mVolume`, `mPitchShift`, `mProgramNo`; `mPriority`, `mGlobal`, `mID1`, `mID2`, `mID3`, `mLimit`, `mCenterVol` (`s8` each); `mVolCurveId`, `mEffectCurveId`, `mLfeCurveId`, `mDirectionalCurveId`; and `mSubmixer` (`s8`). The file holds 5 records.
+An [rTbl2](../../formats/rtbl2.md) table of `cSoundParamOfs` records, read by `rTbl2<cSoundParamOfs>::load` (0x1ab1b20) and `loadCore` (0x1ab1c30). `rSoundParamOfs::loadData` (0x6ef4c0, a [recorded body](../../glossary.md#body)) reads per record, in order: `mVolume`, `mPitchShift`, `mProgramNo`; `mPriority`, `mGlobal`, `mID1`, `mID2`, `mID3`, `mLimit`, `mCenterVol` (`s8` each); `mVolCurveId`, `mEffectCurveId`, `mLfeCurveId`, `mDirectionalCurveId`; and `mSubmixer` (`s8`). The file holds 5 records.
 
 ## Sample values
 

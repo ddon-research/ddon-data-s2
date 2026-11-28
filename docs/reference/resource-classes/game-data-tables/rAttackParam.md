@@ -12,7 +12,7 @@ The attack parameters of a character's or enemy's hit collisions: physical and m
 | --- | --- |
 | Extension | `.atk` |
 | Version | `u32` at 0x0 = 110 (`getDataVersion()`, `cAttackParam::DATA_VERSION`; the class also declares `DATA_VERSION_OLD_PARAM = 108`) |
-| DTI id | `0x6e45fabb` |
+| [DTI](../../glossary.md#dti) id | `0x6e45fabb` |
 | Base chain | `rAttackParam : rTbl2<cAttackParam> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rAttackParam.h` |
@@ -23,10 +23,10 @@ The attack parameters of a character's or enemy's hit collisions: physical and m
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 1,305 loose files; 1,305 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1,305 of 1,305 files (all-roots run t649; golden t661 the same) |
 | Save | own 0; derived 1,305 of 1,305 round trips (written route) |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

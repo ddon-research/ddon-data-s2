@@ -4,7 +4,7 @@ status: reconstructed
 
 # rTargetCursorOffset
 
-Where the lock-on cursor sits on each enemy: per id, the joint it follows and an offset from that joint *(inferred from the members and the file name `emTargetCursorOfs` in `ui/01_hud`)*.
+Where the lock-on cursor sits on each enemy: per id, the joint it follows and an offset from that joint *([inferred](../../glossary.md#inferred) from the members and the file name `emTargetCursorOfs` in `ui/01_hud`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ Where the lock-on cursor sits on each enemy: per id, the joint it follows and an
 | --- | --- |
 | Extension | `.tco` |
 | Version | 272: `u32` at 0x0, compared with `getDataVersion()` by `rTbl2<T>::loadRoot`; 272 in the one file |
-| DTI id | `0x5fc0f1e5` |
+| [DTI](../../glossary.md#dti) id | `0x5fc0f1e5` |
 | Base chain | `rTargetCursorOffset : rTbl2<cTargetCursorOffset> : rTbl2Base : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rTargetCursorOffset.h` |
@@ -23,10 +23,10 @@ Where the lock-on cursor sits on each enemy: per id, the joint it follows and an
 | --- | --- |
 | In scope | yes: no whole-root line in `format-census.txt` |
 | Files | 1 loose; 1 archive entry, with a loose twin |
-| Load and save code | load: out-of-line (`loadData`, `rTbl2<T>::load`, `rTbl2<T>::loadCore`; `loadRoot` inlined); save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line (`loadData`, `rTbl2<T>::load`, `rTbl2<T>::loadCore`; `loadRoot` inlined); save: absent |
 | Load | 1 of 1 |
 | Save | own 0; derived 1 of 1 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

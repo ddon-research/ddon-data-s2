@@ -4,7 +4,7 @@ status: reconstructed
 
 # rCalcDamageLvAdj
 
-The damage formula's level-difference adjustment: for each level difference `mLvDiff`, six adjustment factors *(inferred from the names; which six cases the array indexes is not in DWARF)*.
+The damage formula's level-difference adjustment: for each level difference `mLvDiff`, six adjustment factors *([inferred](../../glossary.md#inferred) from the names; which six cases the array indexes is not in DWARF)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The damage formula's level-difference adjustment: for each level difference `mLv
 | --- | --- |
 | Extension | `.cdl` |
 | Version | `u32` at 0x0 = 17 (`getDataVersion()`, `cCalcDamageLvAdj::DATA_VERSION`) |
-| DTI id | `0x3b5b24bb` |
+| [DTI](../../glossary.md#dti) id | `0x3b5b24bb` |
 | Base chain | `rCalcDamageLvAdj : rTbl2<cCalcDamageLvAdj> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rCalcDamage.h` |
@@ -23,10 +23,10 @@ The damage formula's level-difference adjustment: for each level difference `mLv
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 1 loose file; 1 archive entry with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1 of 1 file (all-roots run t649) |
 | Save | own 0; derived 1 of 1 round trip |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

@@ -4,7 +4,7 @@ status: reconstructed
 
 # rEnemyGroup
 
-The game's enemy groups: each record gives a group id, the index of its name message, and the list of enemy ids in the group. One file for the whole game, `game_common/param/enemy_group.emg` *(inferred from the member and file names)*.
+The game's enemy groups: each record gives a group id, the index of its name message, and the list of enemy ids in the group. One file for the whole game, `game_common/param/enemy_group.emg` *([inferred](../../glossary.md#inferred) from the member and file names)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The game's enemy groups: each record gives a group id, the index of its name mes
 | --- | --- |
 | Extension | `.emg` |
 | Version | `u32` at 0x0 = 1 (`getDataVersion()`, `cEnemyGroup::DATA_VERSION`) |
-| DTI id | `0x6a6070dc` |
+| [DTI](../../glossary.md#dti) id | `0x6a6070dc` |
 | Base chain | `rEnemyGroup : rTbl2<cEnemyGroup> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rEnemyGroup.h` |
@@ -23,10 +23,10 @@ The game's enemy groups: each record gives a group id, the index of its name mes
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1 of 1 file (all-roots run t649; golden t661 the same) |
 | Save | own 0; derived 1 of 1 round trip (written route) |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

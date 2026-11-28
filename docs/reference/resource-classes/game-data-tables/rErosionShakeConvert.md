@@ -4,7 +4,7 @@ status: reconstructed
 
 # rErosionShakeConvert
 
-Converts how hard a player shakes an eroded enemy's core into extra core time: each record pairs a key-shake rate with the time it adds. One file for every enemy, `erosionShakeConvert.ero_addTime` under `em_common` *(inferred from the member and file names)*.
+Converts how hard a player shakes an eroded enemy's core into extra core time: each record pairs a key-shake rate with the time it adds. One file for every enemy, `erosionShakeConvert.ero_addTime` under `em_common` *([inferred](../../glossary.md#inferred) from the member and file names)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ Converts how hard a player shakes an eroded enemy's core into extra core time: e
 | --- | --- |
 | Extension | `.ero_addTime` |
 | Version | `u32` at 0x0 = 1 (`getDataVersion()`, `cErosionShakeConvert::DATA_VERSION`) |
-| DTI id | `0x2a4169e6` |
+| [DTI](../../glossary.md#dti) id | `0x2a4169e6` |
 | Base chain | `rErosionShakeConvert : rTbl2<cErosionShakeConvert> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rCalcDamage.h` (shared with the damage tables) |
@@ -23,10 +23,10 @@ Converts how hard a player shakes an eroded enemy's core into extra core time: e
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1 of 1 file (all-roots run t649) |
 | Save | own 0; derived 1 of 1 round trip |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

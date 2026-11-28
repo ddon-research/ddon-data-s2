@@ -4,7 +4,7 @@ status: reconstructed
 
 # rCharacterEditVoicePalette
 
-The character editor's voice choices, one file per kind and sex (`hm_f`, `hm_m` for players, `pw_f`, `pw_m` for pawns): each entry a voice id, its flags and the index of its display name *(inferred from the members and the file names)*.
+The character editor's voice choices, one file per kind and sex (`hm_f`, `hm_m` for players, `pw_f`, `pw_m` for pawns): each entry a voice id, its flags and the index of its display name *([inferred](../../glossary.md#inferred) from the members and the file names)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The character editor's voice choices, one file per kind and sex (`hm_f`, `hm_m` 
 | --- | --- |
 | Extension | `.edt_voice_pal` |
 | Version | `u32` at 0x0 = 34 (`getDataVersion()`, `cCharacterEditVoicePalette::DATA_VERSION`) |
-| DTI id | `0x3642de00` |
+| [DTI](../../glossary.md#dti) id | `0x3642de00` |
 | Base chain | `rCharacterEditVoicePalette : rTbl2<cCharacterEditVoicePalette> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rCharacterEditVoicePalette.h` |
@@ -23,10 +23,10 @@ The character editor's voice choices, one file per kind and sex (`hm_f`, `hm_m` 
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 4 loose files; 4 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 4 of 4 files (all-roots run t649) |
 | Save | own 0; derived 4 of 4 round trips |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

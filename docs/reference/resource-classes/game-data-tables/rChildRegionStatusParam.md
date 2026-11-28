@@ -4,7 +4,7 @@ status: reconstructed
 
 # rChildRegionStatusParam
 
-The hit regions ("child regions") of an enemy's body: per region, its parent regions, its physical and magic tolerances, how it scales shrink, blow, down and shake reactions, its core (weak point) joint, its surface and its weak-element flags *(inferred from the member names)*. Files sit under `obj/hmem/region` and in the player's `param/region`; the same records also arrive nested inside [rChildRegionStatusParamList](rChildRegionStatusParamList.md).
+The hit regions ("child regions") of an enemy's body: per region, its parent regions, its physical and magic tolerances, how it scales shrink, blow, down and shake reactions, its core (weak point) joint, its surface and its weak-element flags *([inferred](../../glossary.md#inferred) from the member names)*. Files sit under `obj/hmem/region` and in the player's `param/region`; the same records also arrive nested inside [rChildRegionStatusParamList](rChildRegionStatusParamList.md).
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The hit regions ("child regions") of an enemy's body: per region, its parent reg
 | --- | --- |
 | Extension | `.crs` |
 | Version | `u32` at 0x0 = 65 (`getDataVersion()`) |
-| DTI id | `0x4083fa81` |
+| [DTI](../../glossary.md#dti) id | `0x4083fa81` |
 | Base chain | `rChildRegionStatusParam : rTbl2<cChildRegionStatusParam> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rRegionStatusParam.h` |
@@ -23,10 +23,10 @@ The hit regions ("child regions") of an enemy's body: per region, its parent reg
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 57 loose files; 57 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 57 of 57 files (all-roots run t649) |
 | Save | own 0; derived 57 of 57 round trips |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

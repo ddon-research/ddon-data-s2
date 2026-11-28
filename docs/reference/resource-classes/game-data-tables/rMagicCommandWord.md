@@ -4,7 +4,7 @@ status: reconstructed
 
 # rMagicCommandWord
 
-The command words of chanted magic: each record is a fixed array of 32 integers, one word sequence for a chant. The one file belongs to job 6 (`job06/.../chantcommand/magicword.mcw`), beside its [rMagicChantParam](rMagicChantParam.md) *(inferred from the member and file names; what each integer stands for is not traced)*.
+The command words of chanted magic: each record is a fixed array of 32 integers, one word sequence for a chant. The one file belongs to job 6 (`job06/.../chantcommand/magicword.mcw`), beside its [rMagicChantParam](rMagicChantParam.md) *([inferred](../../glossary.md#inferred) from the member and file names; what each integer stands for is not traced)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The command words of chanted magic: each record is a fixed array of 32 integers,
 | --- | --- |
 | Extension | `.mcw` |
 | Version | `u32` at 0x0 = 1 (`getDataVersion()`, `cMagicCommandWord::DATA_VERSION`) |
-| DTI id | `0x5d5d3fb6` |
+| [DTI](../../glossary.md#dti) id | `0x5d5d3fb6` |
 | Base chain | `rMagicCommandWord : rTbl2<cMagicCommandWord> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rMagicCommandWord.h` |
@@ -23,10 +23,10 @@ The command words of chanted magic: each record is a fixed array of 32 integers,
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1 of 1 file (all-roots run t649) |
 | Save | own 0; derived 1 of 1 round trip |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

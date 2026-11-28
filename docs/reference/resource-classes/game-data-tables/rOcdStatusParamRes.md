@@ -12,7 +12,7 @@ How each "Ocd" state behaves on a character: each record gives an Ocd id, whethe
 | --- | --- |
 | Extension | `.osp` |
 | Version | `u32` at 0x0 = 23 (`getDataVersion()`) |
-| DTI id | `0x7f9fe4e7` |
+| [DTI](../../glossary.md#dti) id | `0x7f9fe4e7` |
 | Base chain | `rOcdStatusParamRes : rTbl2<cOcdStatusParamRes> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rOcdParam.h` |
@@ -23,10 +23,10 @@ How each "Ocd" state behaves on a character: each record gives an Ocd id, whethe
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 376 loose files; 376 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 376 of 376 files (all-roots run t649) |
 | Save | own 0; derived 376 of 376 round trips |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

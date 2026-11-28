@@ -4,7 +4,7 @@ status: reconstructed
 
 # rEnemyStatusChange
 
-An enemy's status changes, as groups of steps: each record belongs to a group and sub-step, names the next sub-step, a trigger type with its parameters, a repeat setting, and the status it changes to *(inferred from the member names)*.
+An enemy's status changes, as groups of steps: each record belongs to a group and sub-step, names the next sub-step, a trigger type with its parameters, a repeat setting, and the status it changes to *([inferred](../../glossary.md#inferred) from the member names)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ An enemy's status changes, as groups of steps: each record belongs to a group an
 | --- | --- |
 | Extension | `.est` |
 | Version | `u32` at 0x0 = 9 (`getDataVersion()`, `cEnemyStatusChange::DATA_VERSION`) |
-| DTI id | `0x4af114b6` |
+| [DTI](../../glossary.md#dti) id | `0x4af114b6` |
 | Base chain | `rEnemyStatusChange : rTbl2<cEnemyStatusChange> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rEnemyStatusChange.h` |
@@ -23,10 +23,10 @@ An enemy's status changes, as groups of steps: each record belongs to a group an
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 295 loose files; 295 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 295 of 295 files (all-roots run t649) |
 | Save | own 0; derived 295 of 295 round trips |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

@@ -12,7 +12,7 @@ When an enemy enrages: each record gives an HP band, as start and end percentage
 | --- | --- |
 | Extension | `.rag` |
 | Version | `u32` at 0x0 = 257 (`getDataVersion()`; `cRage::DATA_VERSION` is a `u16` 257) |
-| DTI id | `0x49ceb024` |
+| [DTI](../../glossary.md#dti) id | `0x49ceb024` |
 | Base chain | `rRageTable : rTbl2<cRage> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/cpEnemyThink.h` |
@@ -23,10 +23,10 @@ When an enemy enrages: each record gives an HP band, as start and end percentage
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 105 loose files; 105 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 105 of 105 files (all-roots run t649) |
 | Save | own 0; derived 105 of 105 round trips |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

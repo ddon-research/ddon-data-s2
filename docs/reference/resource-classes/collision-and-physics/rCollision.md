@@ -4,7 +4,7 @@ status: reconstructed
 
 # rCollision
 
-Static collision geometry: triangles and vertices in parts, each part with its bounding box and its own space division (a bounding-volume hierarchy or a grid), plus a space division over the parts *(inferred from the members of `rCollision::Header` and `PartsInfo`)*. Stages, stage parts and objects use it; with 3,350 files it is the largest class in this category.
+Static collision geometry: triangles and vertices in parts, each part with its bounding box and its own space division (a bounding-volume hierarchy or a grid), plus a space division over the parts *([inferred](../../glossary.md#inferred) from the members of `rCollision::Header` and `PartsInfo`)*. Stages, stage parts and objects use it; with 3,350 files it is the largest class in this category.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ Static collision geometry: triangles and vertices in parts, each part with its b
 | --- | --- |
 | Extension | `.sbc` |
 | Version | 2011120600 plus a sub-version below 100 (`u32` at 0x4, after the id `SBC`) |
-| DTI id | `0x51fc779f` |
+| [DTI](../../glossary.md#dti) id | `0x51fc779f` |
 | Base chain | `rCollision : cResource : MtObject` |
 | Category | [Collision and physics](index.md) |
 | Header | `recompilation/src/XFramework/rCollision.h` |
@@ -23,14 +23,14 @@ Static collision geometry: triangles and vertices in parts, each part with its b
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit collision parts, `pc32`) |
 | Files | 3,350 loose files; 3,350 archive entries |
-| Load and save code | load: out of line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent |
 | Load | 3,350 of 3,350 files, after translation |
 | Save | 3,350 of 3,350 round-trip through a derived save |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-`rCollision::load` (0x1207410, rendered) sizes an `MtDataReader` from `sResource`'s `mRCollisionDataReaderBufferSizeKB` and calls `loadCore` (0x1b95980, a recorded body):
+`rCollision::load` (0x1207410, rendered) sizes an `MtDataReader` from `sResource`'s `mRCollisionDataReaderBufferSizeKB` and calls `loadCore` (0x1b95980, a [recorded body](../../glossary.md#body)):
 
 1. The `Header` in one block: `Id` (`SBC`), `Version`, `SpaceDivisionTypeParts`, `SpaceDivisionTypeTriangle`, `PartsInfoNum`, `MaterialInfoNum`, the total leaf, triangle, vertex and modify counts, and `TotalAABB`. The version less its last two digits must be 2011120600.
 2. A `u32` buffer size for the broad phase, then `bulkAllocateMemoryAll` takes one buffer for everything that follows.

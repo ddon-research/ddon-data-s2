@@ -4,7 +4,7 @@ status: reconstructed
 
 # rTblMenuComm
 
-The entries of a communication menu (emotes, pawn commands, simple chat texts): lists by category, each entry two ids and a voice id; three files, one per menu *(inferred from the members and the file names `emotion_text`, `pawn_command_text`, `simple_text`)*.
+The entries of a communication menu (emotes, pawn commands, simple chat texts): lists by category, each entry two ids and a voice id; three files, one per menu *([inferred](../../glossary.md#inferred) from the members and the file names `emotion_text`, `pawn_command_text`, `simple_text`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The entries of a communication menu (emotes, pawn commands, simple chat texts): 
 | --- | --- |
 | Extension | `.tmc` |
 | Version | XFS 15, minor version 3 (`DATA_VERSION = 3`); `u16` at 0x6 is 3 in 3 of 3 files |
-| DTI id | `0x2ad9e88a` |
+| [DTI](../../glossary.md#dti) id | `0x2ad9e88a` |
 | Base chain | `rTblMenuComm : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rTblMenuComm.h` |
@@ -23,10 +23,10 @@ The entries of a communication menu (emotes, pawn commands, simple chat texts): 
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit XFS, `xfs::to_ps4`) |
 | Files | 3 loose; 3 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: out-of-line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 3 of 3 |
 | Save | own 3 of 3 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

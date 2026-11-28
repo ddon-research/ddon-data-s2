@@ -4,7 +4,7 @@ status: reconstructed
 
 # rEmBaseInfoSv
 
-The enemy catalogue's category column: for each enemy id, its enemy category (388 enemies in the one file) *(inferred from the member names; the `Sv` suffix suggests data shared with the server, which DWARF does not state)*.
+The enemy catalogue's category column: for each enemy id, its enemy category (388 enemies in the one file) *([inferred](../../glossary.md#inferred) from the member names; the `Sv` suffix suggests data shared with the server, which DWARF does not state)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The enemy catalogue's category column: for each enemy id, its enemy category (38
 | --- | --- |
 | Extension | `.ebi_sv` |
 | Version | `u32` at 0x0 = 8 (`getDataVersion()`, `cEmBaseInfoSv::DATA_VERSION`) |
-| DTI id | `0x48c6b0f2` |
+| [DTI](../../glossary.md#dti) id | `0x48c6b0f2` |
 | Base chain | `rEmBaseInfoSv : rTbl2<cEmBaseInfoSv> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rEmBaseInfoSv.h` |
@@ -23,10 +23,10 @@ The enemy catalogue's category column: for each enemy id, its enemy category (38
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 1 loose file; 1 archive entry with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1 of 1 file (all-roots run t649) |
 | Save | own 0; derived 1 of 1 round trip |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

@@ -4,7 +4,7 @@ status: reconstructed
 
 # rSoundMotionSe
 
-The sound effects a character's or enemy's motions trigger, as an XFS object database indexed by id *(inferred from the class name, the member `mMotionSe`, `createIDToIndexTbl` and the files' folders `sound/se/em` and `sound/se/hm`)*.
+The sound effects a character's or enemy's motions trigger, as an XFS object database indexed by id *([inferred](../../glossary.md#inferred) from the class name, the member `mMotionSe`, `createIDToIndexTbl` and the files' folders `sound/se/em` and `sound/se/hm`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The sound effects a character's or enemy's motions trigger, as an XFS object dat
 | --- | --- |
 | Extension | `.mser` |
 | Version | 9, the XFS minor version (`u16` at 0x6); the load passes 9 as a literal |
-| DTI id | `0x4ca26828` |
+| [DTI](../../glossary.md#dti) id | `0x4ca26828` |
 | Base chain | `rSoundMotionSe : cResource : MtObject` |
 | Category | [Sound](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rSoundMotionSe.h` |
@@ -23,10 +23,10 @@ The sound effects a character's or enemy's motions trigger, as an XFS object dat
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit XFS, `xfs::to_ps4`) |
 | Files | 483 loose files; 483 archive entries |
-| Load and save code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 483 of 483 files |
 | Save | own 483 of 483 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

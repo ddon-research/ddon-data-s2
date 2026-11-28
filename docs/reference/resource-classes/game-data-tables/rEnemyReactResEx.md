@@ -4,7 +4,7 @@ status: reconstructed
 
 # rEnemyReactResEx
 
-One reaction rule of an enemy: when it applies (overall conditions, where on the body, HP, sequence, guard, named, anger and other play types), what it counts and when the count resets, and what it does then (a think table or an action), with a table of count ranges and percentages. Files are named for the reaction (`em010100_at00.era`, `em011110_dodge.era`) *(inferred from the member and file names)*.
+One reaction rule of an enemy: when it applies (overall conditions, where on the body, HP, sequence, guard, named, anger and other play types), what it counts and when the count resets, and what it does then (a think table or an action), with a table of count ranges and percentages. Files are named for the reaction (`em010100_at00.era`, `em011110_dodge.era`) *([inferred](../../glossary.md#inferred) from the member and file names)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ One reaction rule of an enemy: when it applies (overall conditions, where on the
 | --- | --- |
 | Extension | `.era` |
 | Version | `u32` at 0x0 = 6 (`getDataVersion()`, `cEnemyReactRes::DATA_VERSION`) |
-| DTI id | `0x0303719b` |
+| [DTI](../../glossary.md#dti) id | `0x0303719b` |
 | Base chain | `rEnemyReactResEx : rTbl2<cEnemyReactRes> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rEnemyReactResEx.h` |
@@ -23,10 +23,10 @@ One reaction rule of an enemy: when it applies (overall conditions, where on the
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 69 loose files; 69 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 69 of 69 files (all-roots run t649; golden t661 the same) |
 | Save | own 0; derived 69 of 69 round trips |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

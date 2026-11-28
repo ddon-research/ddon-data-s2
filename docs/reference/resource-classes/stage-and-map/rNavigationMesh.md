@@ -12,7 +12,7 @@ A stage part's navigation mesh for the AI's path finding: vertices, polygon node
 | --- | --- |
 | Extension | `.nav` |
 | Version | `DATA_VERSION` 33 (`u32` at 0x4, after the magic `NAV\0`) |
-| DTI id | `0x4ef19843` |
+| [DTI](../../glossary.md#dti) id | `0x4ef19843` |
 | Base chain | `rNavigationMesh : rAIPathBase : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/XFramework/rNavigationMesh.h` |
@@ -23,17 +23,17 @@ A stage part's navigation mesh for the AI's path finding: vertices, polygon node
 | --- | --- |
 | In scope | yes: no layout difference recorded |
 | Files | 438 loose files; 438 archive entries |
-| Load and save code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 438 of 438 files |
 | Save | 438 of 438 round-trip through its own save |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
 `rNavigationMesh::load` (0x11da680) reads through an `MtDataReader` sized by `sResource`'s `mRNavigationMeshDataReaderBufferSizeKB`:
 
 1. `mCoreHeader`: `u32` `magic` (0x56414E, `NAV\0`), `version` (33), `type`, `attributeBuffer`. Anything but that magic and version fails the load.
-2. `loadNavigation` (0x11da780, a harness-verified body): a `u32` length and the mesh's name, then `mNumberOfVertex`, `mNumberOfNode` and `mNumberOfNodeInfo`, then the vertices (three `f32` each, with a near-wall flag and a wall distance) and the nodes with their polygons, attributes and links.
+2. `loadNavigation` (0x11da780, a [harness-verified body](../../glossary.md#body)): a `u32` length and the mesh's name, then `mNumberOfVertex`, `mNumberOfNode` and `mNumberOfNodeInfo`, then the vertices (three `f32` each, with a near-wall flag and a wall distance) and the nodes with their polygons, attributes and links.
 
 `rAIPathBase::load` (0x11e9180) is the base's part. `rNavigationMesh::save` (0x11db790, a recorded body) writes the header, with `attributeBuffer` recomputed from the nodes' attribute, index and link counts, then calls `saveNavigation` (0x11db870).
 

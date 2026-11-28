@@ -12,7 +12,7 @@ The material list of a model: per material its render states, shading flags (fog
 | --- | --- |
 | Extension | `.mrl` |
 | Version | `DATA_VERSION` 34, 0x22 (`u32` at 0x4, after the magic 0x4C524D, `MRL\0`) |
-| DTI id | `0x2749c8a8` |
+| [DTI](../../glossary.md#dti) id | `0x2749c8a8` |
 | Base chain | `rMaterial : cResource : MtObject` |
 | Category | [Texture and material](index.md) |
 | Header | `recompilation/src/XFramework/rMaterial.h` |
@@ -26,14 +26,14 @@ The material list of a model: per material its render states, shading flags (fog
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit material records, `pc32`) |
 | Files | 14,122 loose files; 14,122 archive entries |
-| Load and save code | load: out of line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent |
 | Load | 14,122 of 14,122 files, after translation |
 | Save | 14,122 of 14,122 round-trip through a derived save |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-`rMaterial::load` (0x11d39b0, a recorded body) reads the whole file into one buffer, `mpHeader`:
+`rMaterial::load` (0x11d39b0, a [recorded body](../../glossary.md#body)) reads the whole file into one buffer, `mpHeader`:
 
 1. The `HEADER`: `magic`, `version` (34), `material_num`, `texture_num`, `shader_version` (which must equal `sShader2`'s), and the offsets of the texture and material tables, which the load turns into pointers.
 2. Per `TEXTURE_INFO`: when its `dti` is not zero, the texture is created at once by that DTI and the 64-character `rpath` (`sResource::create`) into `ptex`; otherwise `createLUT` computes a 512-entry lookup table from its `LUT_INFO` (type, format, size, range, Hermite curve) into a new `nDraw::Texture`.
@@ -195,7 +195,7 @@ Blue: framework classes (`XFramework` headers); green: game classes (`DD_ONLINE`
 
 ## Layout differences
 
-The PC material records hold 4-byte offsets where the PS4 ones hold pointers (`textures`, `materials`, `states`, `animation_list`, `ptex`, `plut`). The host widens them with `pc32` (`material.rs`) before the PS4 load reads them. The PC file's material and state classes are Direct3D's ([PS4 and PC layouts](../../../explanation/resources/ps4-and-pc.md)).
+The PC material records hold 4-byte offsets where the PS4 ones hold pointers (`textures`, `materials`, `states`, `animation_list`, `ptex`, `plut`). The host widens them before the PS4 load reads them. The PC file's material and state classes are Direct3D's ([PS4 and PC layouts](../../../explanation/resources/ps4-and-pc.md)).
 
 ## Sample files
 

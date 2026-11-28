@@ -4,7 +4,7 @@ status: reconstructed
 
 # rCraftUpGradeExp
 
-The experience needed per equipment upgrade level in crafting: one `u64` maximum per level *(inferred from the member and file names)*.
+The experience needed per equipment upgrade level in crafting: one `u64` maximum per level *([inferred](../../glossary.md#inferred) from the member and file names)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The experience needed per equipment upgrade level in crafting: one `u64` maximum
 | --- | --- |
 | Extension | `.cuex` |
 | Version | `u32` at 0x0 = 1 (`getDataVersion()`, `cCraftUpGradeExpData::DATA_VERSION`) |
-| DTI id | `0x5495ecfb` |
+| [DTI](../../glossary.md#dti) id | `0x5495ecfb` |
 | Base chain | `rCraftUpGradeExp : rTbl2<cCraftUpGradeExpData> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rCraftUpGradeExp.h` |
@@ -23,10 +23,10 @@ The experience needed per equipment upgrade level in crafting: one `u64` maximum
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 3 loose files; 3 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 3 of 3 files (all-roots run t649; golden t661 the same) |
 | Save | own 0; derived 3 of 3 round trips |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

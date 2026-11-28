@@ -4,7 +4,7 @@ status: reconstructed
 
 # rAreaInfo
 
-The list of the world's areas, each with an id and a position on the world map *(inferred from the member names `mAreaId`, `mPosX`, `mPosY`)*.
+The list of the world's areas, each with an id and a position on the world map *([inferred](../../glossary.md#inferred) from the member names `mAreaId`, `mPosX`, `mPosY`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The list of the world's areas, each with an id and a position on the world map *
 | --- | --- |
 | Extension | `.ari` |
 | Version | 2 (`u32` at 0x4, after the magic `ARI\0`) |
-| DTI id | `0x6ff78212` |
+| [DTI](../../glossary.md#dti) id | `0x6ff78212` |
 | Base chain | `rAreaInfo : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rAreaInfo.h` |
@@ -23,10 +23,10 @@ The list of the world's areas, each with an id and a position on the world map *
 | --- | --- |
 | In scope | yes: no layout difference recorded |
 | Files | 1 loose file; 1 archive entry |
-| Load and save code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 1 of 1 files |
 | Save | 1 of 1 round-trip through its own save |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
@@ -36,7 +36,7 @@ The list of the world's areas, each with an id and a position on the world map *
 2. `u32` version, 2.
 3. `mAreaInfo`, an `MtTypedArray<rAreaInfo::cAreaInfo>`, through `nDDOIO::readMtArray`: a `u32` count, then per entry `mAreaId` (`u32`), `mPosX` and `mPosY` (`s32`).
 
-`rAreaInfo::save` (0x643cf0, an approximate body) writes the same fields in the same order.
+`rAreaInfo::save` (0x643cf0, an [approximate body](../../glossary.md#body)) writes the same fields in the same order.
 
 ## Sample values
 

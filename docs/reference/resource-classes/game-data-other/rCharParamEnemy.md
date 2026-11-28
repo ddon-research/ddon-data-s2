@@ -4,7 +4,7 @@ status: reconstructed
 
 # rCharParamEnemy
 
-An enemy's character parameters: base and weapon attack and defence (physical and magic), power and weight, guard values, sound and push groups, jump attacks, fall damage, motion blending, guard counters and scale; a flying enemy has more *(inferred from the members and the folders `obj/em/<id>/params`)*.
+An enemy's character parameters: base and weapon attack and defence (physical and magic), power and weight, guard values, sound and push groups, jump attacks, fall damage, motion blending, guard counters and scale; a flying enemy has more *([inferred](../../glossary.md#inferred) from the members and the folders `obj/em/<id>/params`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ An enemy's character parameters: base and weapon attack and defence (physical an
 | --- | --- |
 | Extension | `.cpe` |
 | Version | 10 (`DATA_VERSION`): `u32` at 0x4 after the magic `cpe\0` (0x657063); 10 in 64 of 64 sampled files |
-| DTI id | `0x03c9db4e` |
+| [DTI](../../glossary.md#dti) id | `0x03c9db4e` |
 | Base chain | `rCharParamEnemy : cResource : MtObject` |
 | Category | [Game data (other)](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rCharParamEnemy.h` |
@@ -23,14 +23,14 @@ An enemy's character parameters: base and weapon attack and defence (physical an
 | --- | --- |
 | In scope | yes: no whole-root line in `format-census.txt` |
 | Files | 318 loose; 318 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: out-of-line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 318 of 318 |
 | Save | own 318 of 318 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-`rCharParamEnemy::load` (0x655160, a recorded body) reads the magic and the version (either wrong returns false), then `mFlgEnemyFly` (0x70). It creates a `cCharParamEnemyFly` when that flag is set and a `cCharParamEnemy` otherwise, as `mpCharParamEnemy`, and reads its fields one by one with `nDDOIO::readData`: `mAttackBasePhys`, `mAttackBaseMagic`, `mAttackWepPhys`, `mAttackWepMagic`, the four defence values, `mPower`, `mWeight`, the three guard values, `mWeaponTypeSe`, `mEnemyBodySizeSe`, `mPushGroup`, `mScrAdjustType`, `mScrAdjustSize`, `mShakeCureRateRage`, four `mJumpAttackSpeed` entries (valid flag, speed Z and Y, gravity), `mFallDamageCheckHeight`, the motion blend and history settings, `mReturnTerritoryContTime`, `mBeardownEffective`, ten `mGuardCounter` entries (times, percent), `mGuardReactionCheckType`, `mEnemyScaleBase`, `mEnemyScaleThinkTable` and further fields, with the flying ones last for a flying enemy.
+`rCharParamEnemy::load` (0x655160, a [recorded body](../../glossary.md#body)) reads the magic and the version (either wrong returns false), then `mFlgEnemyFly` (0x70). It creates a `cCharParamEnemyFly` when that flag is set and a `cCharParamEnemy` otherwise, as `mpCharParamEnemy`, and reads its fields one by one with `nDDOIO::readData`: `mAttackBasePhys`, `mAttackBaseMagic`, `mAttackWepPhys`, `mAttackWepMagic`, the four defence values, `mPower`, `mWeight`, the three guard values, `mWeaponTypeSe`, `mEnemyBodySizeSe`, `mPushGroup`, `mScrAdjustType`, `mScrAdjustSize`, `mShakeCureRateRage`, four `mJumpAttackSpeed` entries (valid flag, speed Z and Y, gravity), `mFallDamageCheckHeight`, the motion blend and history settings, `mReturnTerritoryContTime`, `mBeardownEffective`, ten `mGuardCounter` entries (times, percent), `mGuardReactionCheckType`, `mEnemyScaleBase`, `mEnemyScaleThinkTable` and further fields, with the flying ones last for a flying enemy.
 
 `rCharParamEnemy::save` (0x655ad0) writes the magic, the version, the flag and the same fields in the same order with `nDDOIO::writeData`.
 

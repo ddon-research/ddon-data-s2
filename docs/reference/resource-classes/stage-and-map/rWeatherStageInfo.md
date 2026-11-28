@@ -4,7 +4,7 @@ status: reconstructed
 
 # rWeatherStageInfo
 
-A stage's sky: the sky resources, the model scheduler, the star model, texture and catalog, the star size, intensity and twinkle, and the environment map's colours *(inferred from the members `mpSkyRes`, `mpStarModel`, `mpStarCatalog`, `mStarSize` and the others it reads)*.
+A stage's sky: the sky resources, the model scheduler, the star model, texture and catalog, the star size, intensity and twinkle, and the environment map's colours *([inferred](../../glossary.md#inferred) from the members `mpSkyRes`, `mpStarModel`, `mpStarCatalog`, `mStarSize` and the others it reads)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ A stage's sky: the sky resources, the model scheduler, the star model, texture a
 | --- | --- |
 | Extension | `.wsi` |
 | Version | `DATA_VERSION` 7 (`u32` at 0x4, after `MAGIC_NUM = 0x5f495357`, `WSI_`) |
-| DTI id | `0x14a7b5c9` |
+| [DTI](../../glossary.md#dti) id | `0x14a7b5c9` |
 | Base chain | `rWeatherStageInfo : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rWeatherInfo.h` |
@@ -23,14 +23,14 @@ A stage's sky: the sky resources, the model scheduler, the star model, texture a
 | --- | --- |
 | In scope | yes: no layout difference recorded |
 | Files | 299 loose files; 299 archive entries |
-| Load and save code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 299 of 299 files |
 | Save | 299 of 299 round-trip through its own save |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-`rWeatherStageInfo::load` (0x715d10, a recorded body) reads through an `MtDataReader`:
+`rWeatherStageInfo::load` (0x715d10, a [recorded body](../../glossary.md#body)) reads through an `MtDataReader`:
 
 1. `u32` magic and `u32` version, compared with `MAGIC_NUM` and `DATA_VERSION` (7).
 2. Six resource references, each a 64-character class name and, when it is not empty, a 64-character path that the load creates at once with `sResource::create`: `mpSkyRes` and `mpRefSkyRes` ([rSky](rSky.md)), `mpModelScheduler` ([rScheduler](../event-and-camera/rScheduler.md)), `mpStarModel` ([rModel](../model-and-mesh/rModel.md)), `mpStarTex` ([rTexture](../texture-and-material/rTexture.md)), `mpStarCatalog` ([rStarCatalog](rStarCatalog.md)).

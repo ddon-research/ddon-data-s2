@@ -4,7 +4,7 @@ icon: lucide/person-standing
 
 # Animation and motion
 
-Motion lists and their parameters and filters, joints ([rJointInfo](../animation-and-motion/rJointInfo.md), [rJointOrder](../animation-and-motion/rJointOrder.md), [rJointEx2](../animation-and-motion/rJointEx2.md), [rBakeJoint](../animation-and-motion/rBakeJoint.md)), constraints and inverse kinematics ([rCnsIK](../animation-and-motion/rCnsIK.md), [rFullbodyIKHuman2](../animation-and-motion/rFullbodyIKHuman2.md), [rIKCtrl](../animation-and-motion/rIKCtrl.md), [rLegCtrl](../animation-and-motion/rLegCtrl.md), [rHeadCtrl](../animation-and-motion/rHeadCtrl.md)), facial presets, emotes and the NPCs' motion sets. 20 classes (resource graph, 2026-11-28).
+Motion lists and their parameters and filters, joints ([rJointInfo](../animation-and-motion/rJointInfo.md), [rJointOrder](../animation-and-motion/rJointOrder.md), [rJointEx2](../animation-and-motion/rJointEx2.md), [rBakeJoint](../animation-and-motion/rBakeJoint.md)), constraints and inverse kinematics ([rCnsIK](../animation-and-motion/rCnsIK.md), [rFullbodyIKHuman2](../animation-and-motion/rFullbodyIKHuman2.md), [rIKCtrl](../animation-and-motion/rIKCtrl.md), [rLegCtrl](../animation-and-motion/rLegCtrl.md), [rHeadCtrl](../animation-and-motion/rHeadCtrl.md)), facial presets, emotes and the NPCs' motion sets. 20 classes ([resource graph](../../glossary.md#resource-graph)).
 
 | Class | Extension | Status | Purpose |
 | --- | --- | --- | --- |

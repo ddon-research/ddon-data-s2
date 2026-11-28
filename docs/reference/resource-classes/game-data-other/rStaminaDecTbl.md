@@ -4,7 +4,7 @@ status: reconstructed
 
 # rStaminaDecTbl
 
-How actions use up stamina for one job or for every job: a table of lists, each with its stamina type, how the value is given, whether it is spent once or continuously and when it is applied, and the amounts *(inferred from the members, their enum types in `nStamina` and the file names)*.
+How actions use up stamina for one job or for every job: a table of lists, each with its stamina type, how the value is given, whether it is spent once or continuously and when it is applied, and the amounts *([inferred](../../glossary.md#inferred) from the members, their enum types in `nStamina` and the file names)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ How actions use up stamina for one job or for every job: a table of lists, each 
 | --- | --- |
 | Extension | `.sdt` |
 | Version | 5: `u32` at 0x4 after the magic `sdt\0` (0x746473); 5 in 11 of 11 files |
-| DTI id | `0x0f985e6b` |
+| [DTI](../../glossary.md#dti) id | `0x0f985e6b` |
 | Base chain | `rStaminaDecTbl : cResource : MtObject` |
 | Category | [Game data (other)](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rStaminaDecTbl.h` |
@@ -23,10 +23,10 @@ How actions use up stamina for one job or for every job: a table of lists, each 
 | --- | --- |
 | In scope | yes: no whole-root line in `format-census.txt` |
 | Files | 11 loose; 11 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: out-of-line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 11 of 11 |
 | Save | own 11 of 11 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

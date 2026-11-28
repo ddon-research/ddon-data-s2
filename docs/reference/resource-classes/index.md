@@ -4,7 +4,7 @@ One page per resource class: what its files are for, its extension and version, 
 
 ## The categories
 
-The counts are the resource census's 291 roots (the classes the reconstruction starts from) and, of those, the roots whose every file loads and round-trips (`whole`). The resource graph of 2026-11-28 assigns each root a category from its extension, its type chain and the folders its files sit in; a few categories also hold classes that are not roots but live inside other files.
+The counts are the [resource census](../glossary.md#census)'s 291 [roots](../glossary.md#root) (the classes the reconstruction starts from) and, of those, the roots whose every file loads and round-trips (`whole`). The [resource graph](../glossary.md#resource-graph) assigns each root a category from its extension, its type chain and the folders its files sit in; a few categories also hold classes that are not roots but live inside other files.
 
 | Category | Roots | Whole | Also holds |
 | --- | --- | --- | --- |

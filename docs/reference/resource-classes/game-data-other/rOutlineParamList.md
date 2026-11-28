@@ -4,7 +4,7 @@ status: reconstructed
 
 # rOutlineParamList
 
-The outline effects drawn around characters: per entry its priority, length and looping, weather rate, blend and colour types, key-framed outer and inner colours and balance, and optional shader parameters *(inferred from the members of `cOutlineParam` and the file name `outline.olp`)*.
+The outline effects drawn around characters: per entry its priority, length and looping, weather rate, blend and colour types, key-framed outer and inner colours and balance, and optional shader parameters *([inferred](../../glossary.md#inferred) from the members of `cOutlineParam` and the file name `outline.olp`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The outline effects drawn around characters: per entry its priority, length and 
 | --- | --- |
 | Extension | `.olp` |
 | Version | XFS 15, minor version 1 (`DATA_VERSION = 1`); `u16` at 0x6 is 1 in the one file |
-| DTI id | `0x069a1911` |
+| [DTI](../../glossary.md#dti) id | `0x069a1911` |
 | Base chain | `rOutlineParamList : cResource : MtObject` |
 | Category | [Game data (other)](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rOutlineParamList.h` |
@@ -23,10 +23,10 @@ The outline effects drawn around characters: per entry its priority, length and 
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit XFS, `xfs::to_ps4`) |
 | Files | 1 loose; 1 archive entry, with a loose twin |
-| Load and save code | load: out-of-line; save: out-of-line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 1 of 1 |
 | Save | own 1 of 1 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

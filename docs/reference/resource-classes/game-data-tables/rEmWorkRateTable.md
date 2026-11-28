@@ -4,7 +4,7 @@ status: reconstructed
 
 # rEmWorkRateTable
 
-An enemy's work rates: each record pairs a rate with the status it applies in *(inferred from the member names)*. Most sampled files hold two records.
+An enemy's work rates: each record pairs a rate with the status it applies in *([inferred](../../glossary.md#inferred) from the member names)*. Most sampled files hold two records.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ An enemy's work rates: each record pairs a rate with the status it applies in *(
 | --- | --- |
 | Extension | `.ewk` |
 | Version | `u32` at 0x0 = 258 (`getDataVersion()`, `cEmWorkRateTable::DATA_VERSION`) |
-| DTI id | `0x599e3aea` |
+| [DTI](../../glossary.md#dti) id | `0x599e3aea` |
 | Base chain | `rEmWorkRateTable : rTbl2<cEmWorkRateTable> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rEmWorkRateTable.h` |
@@ -23,10 +23,10 @@ An enemy's work rates: each record pairs a rate with the status it applies in *(
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 165 loose files; 165 archive entries, each with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 165 of 165 files (all-roots run t649) |
 | Save | own 0; derived 165 of 165 round trips |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

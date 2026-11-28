@@ -4,7 +4,7 @@ status: reconstructed
 
 # rHumanEnemyEquip
 
-The equipment lists of human enemies: each list has an id and the item ids of the main and sub weapon, the top and bottom wear, head, armour, hands, legs, an accessory and jewellery *(inferred from the member and file names)*. A [rHumanEnemyPreset](rHumanEnemyPreset.md) names a list by `mEquipListId`. One file, `game_common/param/hmem/equiplist.hmeq`.
+The equipment lists of human enemies: each list has an id and the item ids of the main and sub weapon, the top and bottom wear, head, armour, hands, legs, an accessory and jewellery *([inferred](../../glossary.md#inferred) from the member and file names)*. A [rHumanEnemyPreset](rHumanEnemyPreset.md) names a list by `mEquipListId`. One file, `game_common/param/hmem/equiplist.hmeq`.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ The equipment lists of human enemies: each list has an id and the item ids of th
 | --- | --- |
 | Extension | `.hmeq` |
 | Version | `u32` at 0x0 = 3 (`getDataVersion()`, `cHumanEnemyEquip::DATA_VERSION`) |
-| DTI id | `0x1f533df3` |
+| [DTI](../../glossary.md#dti) id | `0x1f533df3` |
 | Base chain | `rHumanEnemyEquip : rTbl2<cHumanEnemyEquip> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rHumanEnemyEquip.h` |
@@ -23,10 +23,10 @@ The equipment lists of human enemies: each list has an id and the item ids of th
 | --- | --- |
 | In scope | yes: no whole-root line in the format census |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
-| Load and save code | load: out-of-line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 1 of 1 file (all-roots run t649) |
 | Save | own 0; derived 1 of 1 round trip |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

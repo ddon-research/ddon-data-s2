@@ -19,17 +19,17 @@ The base class of the sound sources: a wave held in a buffer or read from its fi
 ## Status
 
 !!! warning "Partial"
-    Not one of the 291 resource roots, so the census has no row for it, and its load is not reconstructed: `rSoundSource::load` (0x1373130) is still a stub in the golden bundle. The PC client's sources are [rSoundSourceMSADPCM](../sound/rSoundSourceMSADPCM.md) files, which the PS4 build has no class for.
+    Not one of the 291 resource roots, so the census has no row for it, and its load is not reconstructed: `rSoundSource::load` (0x1373130) is still a stub in the reconstruction. The PC client's sources are [rSoundSourceMSADPCM](../sound/rSoundSourceMSADPCM.md) files, which the PS4 build has no class for.
 
 | | |
 | --- | --- |
 | In scope | not a root (reached through `rSoundBank::Element::mpSource` and `rSoundStreamRequest::mSourceResourceList`) |
-| Load and save code | load: out of line, a stub in the reconstruction; save: none recorded |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line, a stub in the reconstruction; save: none recorded |
 | Status | not counted by the census |
 
 ## Inner workings
 
-`rSoundSource::read` (0x1373710, an approximate body) serves reads while the source is open (`mOpenCtr`): from `mpBuffer` when the wave is buffered, clamped to `mBufferLength`, otherwise from `mpFile`, seeking first when the requested position differs from `mFilePosition`. The position kept per caller (`pid`) or in `mGlobalID` advances by the bytes read. `rSoundSource::loadBuffer` (0x1bbc4b0) returns false in the base class.
+`rSoundSource::read` (0x1373710, an [approximate body](../../glossary.md#body)) serves reads while the source is open (`mOpenCtr`): from `mpBuffer` when the wave is buffered, clamped to `mBufferLength`, otherwise from `mpFile`, seeking first when the requested position differs from `mFilePosition`. The position kept per caller (`pid`) or in `mGlobalID` advances by the bytes read. `rSoundSource::loadBuffer` (0x1bbc4b0) returns false in the base class.
 
 ## References
 

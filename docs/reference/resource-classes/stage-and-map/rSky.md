@@ -12,7 +12,7 @@ The parameters of a physically based sky: sun colour and scattering, atmosphere 
 | --- | --- |
 | Extension | `.sky` |
 | Version | `DATA_VERSION` 6 (`u32` at 0x4, after the magic `SKY `) |
-| DTI id | `0x5ea7a3e9` |
+| [DTI](../../glossary.md#dti) id | `0x5ea7a3e9` |
 | Base chain | `rSky : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
 | Header | `recompilation/src/XFramework/rSky.h` |
@@ -23,14 +23,14 @@ The parameters of a physically based sky: sun colour and scattering, atmosphere 
 | --- | --- |
 | In scope | yes: no layout difference recorded |
 | Files | 64 loose files; 64 archive entries |
-| Load and save code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 64 of 64 files |
 | Save | 64 of 64 round-trip through its own save |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 
-`rSky::load` (0x11e0780, a recorded body) releases a previous sun texture, then reads through an `MtDataReader`:
+`rSky::load` (0x11e0780, a [recorded body](../../glossary.md#body)) releases a previous sun texture, then reads through an `MtDataReader`:
 
 1. `s32` magic, 0x20594b53 (`SKY `), and `u32` version, 6.
 2. The sun and atmosphere: `mSunColor`, `mRayleighScatteringBase`, `mRamda`, `mStarryAmbientColor`, `mObliquity`, `mSpinDirection`, `mEclipticLongitude`, `mLatitude`, `mSunMultiplier`, `mEarthRadius`, `mAtmosphereHeight`, `mAtmosphereAverageDensityHeight`, `mAerosolHeight`, `mAerosolAverageDensityHeight`, `mSecondaryScattering`, `mSunBodySize`, `mSunRadius`, `mSunDistance`.

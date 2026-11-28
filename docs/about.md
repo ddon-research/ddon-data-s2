@@ -43,7 +43,7 @@ The reconstruction is not complete, so a page or section whose subsystem is only
     What is reconstructed, with its count; what is not; and whether the section rests on bodies or only on names and structure.
 ```
 
-- **The counts** come from the reconstruction bundle of 2026-11-28 (`output_2026-11-28_031_merge661`): `metrics.json` for the totals, and per subsystem the bundle's sources, counted by `research/docs-client-arch-1/subsystem_counts.py` (a method with code carries an `// Address:` line; a stub carries `DDON_STUB`). The subsystem grouping is the docs' own, by file name.
+- **The counts** come from the reconstruction: `metrics.json` for the totals, and per subsystem the reconstruction's sources (a method with code carries an `// Address:` line; a stub carries `DDON_STUB`). The subsystem grouping is the docs' own, by file name.
 - **The bundle's scope.** It holds the type closure of the 291 resource classes: every class their headers need, which reaches most frameworks, but not every class of the executable. A subsystem outside that closure appears only through the compile units and symbols.
 - **Names and structure.** A section whose bodies are mostly stubs says that it rests on declarations (classes, members, enumerators, vtable slots) and not on code.
 

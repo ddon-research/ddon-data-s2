@@ -12,7 +12,7 @@ The sound setup of one stage area: its stage and area numbers, the ambience and 
 | --- | --- |
 | Extension | `.sar` |
 | Version | `DATA_VERSION` 15 (`u32` at 0x4, after the magic `sar\0`) |
-| DTI id | `0x2243c1dc` |
+| [DTI](../../glossary.md#dti) id | `0x2243c1dc` |
 | Base chain | `rSoundAreaInfo : cResource : MtObject` |
 | Category | [Sound](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rSoundAreaInfo.h` |
@@ -23,10 +23,10 @@ The sound setup of one stage area: its stage and area numbers, the ambience and 
 | --- | --- |
 | In scope | yes: no layout difference recorded |
 | Files | 596 loose files; 596 archive entries |
-| Load and save code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 596 of 596 files |
 | Save | own 596 of 596 |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

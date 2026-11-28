@@ -12,7 +12,7 @@ The game's one set of sound sub-mixers: lists of the sub-mixer resources the sou
 | --- | --- |
 | Extension | `.sms` |
 | Version | `DATA_VERSION` 1, the XFS minor version (`u16` at 0x6) |
-| DTI id | `0x39a0d1d6` |
+| [DTI](../../glossary.md#dti) id | `0x39a0d1d6` |
 | Base chain | `rSoundSubMixerSet : cResource : MtObject` |
 | Category | [Sound](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rSoundSubMixerSet.h` |
@@ -23,10 +23,10 @@ The game's one set of sound sub-mixers: lists of the sub-mixer resources the sou
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit XFS, `xfs::to_ps4`) |
 | Files | 1 loose file; 1 archive entry |
-| Load and save code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
 | Load | 1 of 1 files |
 | Save | own 0, derived 1 of 1 (a written derived save) |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

@@ -4,7 +4,7 @@ icon: lucide/layout-dashboard
 
 # GUI and text
 
-The screens and what they show: GUI layouts ([rGUI](../gui-and-text/rGUI.md)), fonts, icons, messages and message sets, menu tables, loading screens, achievements, the skill and ability data the menus list (the [rAcquirement](../gui-and-text/rAcquirement.md) tables), and the help and tutorial texts ([GUI](../../../explanation/architecture/gui.md)). 31 pages: the graph's 30 classes and the [rAcquirement](../gui-and-text/rAcquirement.md) namespace (resource graph, 2026-11-28).
+The screens and what they show: GUI layouts ([rGUI](../gui-and-text/rGUI.md)), fonts, icons, messages and message sets, menu tables, loading screens, achievements, the skill and ability data the menus list (the [rAcquirement](../gui-and-text/rAcquirement.md) tables), and the help and tutorial texts ([GUI](../../../explanation/architecture/gui.md)). 31 pages: the graph's 30 classes and the [rAcquirement](../gui-and-text/rAcquirement.md) namespace ([resource graph](../../glossary.md#resource-graph)).
 
 | Class | Extension | Status | Purpose |
 | --- | --- | --- | --- |

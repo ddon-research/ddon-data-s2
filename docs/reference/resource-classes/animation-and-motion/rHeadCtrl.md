@@ -4,7 +4,7 @@ status: reconstructed
 
 # rHeadCtrl
 
-How a character or enemy turns its head toward a target: the base joint's turn speed and limits, a safe range, and per joint its share of the yaw and pitch and their limits *(inferred from the members `mBaseAngleSpeed`, `mBasePitchLimit`, `mSafeRange` and the record fields `mAngleBlend`, `mPitchLimit`, and the files' folder `ik`)*.
+How a character or enemy turns its head toward a target: the base joint's turn speed and limits, a safe range, and per joint its share of the yaw and pitch and their limits *([inferred](../../glossary.md#inferred) from the members `mBaseAngleSpeed`, `mBasePitchLimit`, `mSafeRange` and the record fields `mAngleBlend`, `mPitchLimit`, and the files' folder `ik`)*.
 
 ## At a glance
 
@@ -12,7 +12,7 @@ How a character or enemy turns its head toward a target: the base joint's turn s
 | --- | --- |
 | Extension | `.head_ctrl` |
 | Version | 1 (`u32` at 0x0, the rTbl2 version) |
-| DTI id | `0x481bb632` |
+| [DTI](../../glossary.md#dti) id | `0x481bb632` |
 | Base chain | `rHeadCtrl : rTbl2Base : cResource : MtObject` |
 | Category | [Animation and motion](index.md) |
 | Header | `recompilation/src/DD_ONLINE/prog/rHeadCtrl.h` |
@@ -23,10 +23,10 @@ How a character or enemy turns its head toward a target: the base joint's turn s
 | --- | --- |
 | In scope | yes: no layout difference recorded |
 | Files | 266 loose files; 266 archive entries |
-| Load and save code | load: out of line; save: absent (only `cResource::save`) |
+| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent (only `cResource::save`) |
 | Load | 266 of 266 files |
 | Save | derived 266 of 266 (an inverted derived save) |
-| Status | whole |
+| [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
 

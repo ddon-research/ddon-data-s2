@@ -1,0 +1,48 @@
+---
+status: reconstructed
+---
+
+# rSoundReverb
+
+A list of reverb settings: per entry an id, an output level and an `sSound::ReverbParameter` block, shared by the game and copied into the stages that override it *(from the load; the use is inferred from the class name, the file name `snd_reverb_list.revr` in `sound/set/rv` and in the stages, and the zones that name it)*.
+
+## At a glance
+
+| | |
+| --- | --- |
+| Extension | `.revr` |
+| Version | `NativeFileVersion`, in the header after the magic `REVR` (the `u32` at 0x4 reads 0x4b0001 in 64 of 64 sampled files) |
+| DTI id | `0x232e228c` |
+| Base chain | `rSoundReverb : cResource : MtObject` |
+| Category | [Sound](index.md) |
+| Header | `recompilation/src/XFramework/rSoundReverb.h` |
+
+## Status
+
+| | |
+| --- | --- |
+| In scope | yes: no layout difference recorded |
+| Files | 354 loose files; 354 archive entries |
+| Load and save code | load: out of line; save: absent (only `cResource::save`) |
+| Load | 354 of 354 files |
+| Save | derived 354 of 354 (a written derived save) |
+| Status | whole |
+
+## Inner workings
+
+`rSoundReverb::load` (0x1201a20, a harness-verified approximate body) checks the object's current `mHeader` magic and version, reads the whole file into a temporary buffer and checks the file's `HEADER` too; any mismatch fails. It copies the header into `mHeader`, deletes the previous `mReverb` entries and, for each of `ArrayNum` entries, reads a `u32` id, an `f32` output level and an `sSound::ReverbParameter`, adding a `cSoundReverbData` that copies them under the name `NONE`. `createIdToIndexTbl` builds the id lookup. There is no own save; a written derived save makes the round trip.
+
+## References
+
+| Direction | Class | Kind |
+| --- | --- | --- |
+| loaded by | [rSoundAreaInfo](rSoundAreaInfo.md), `rZone`, `rStageInfo` | inner resources (353, 353 and 261 loads); 15 paths in 5 of 24 sampled `.zon` |
+| held by | [rArchive](../../formats/archive.md) | entries such as `sound/sound_common.arc` and the stages' `.arc` |
+
+## Sample files
+
+| File | Bytes | Folder |
+| --- | --- | --- |
+| `nativePC/rom/sound/sound_common/sound/set/rv/snd_reverb_list.revr` | 4,812 | `sound/sound_common/sound/set/rv` |
+| `nativePC/rom/stage/st0306/st0306/sound/set/rv/snd_reverb_list.revr` | 4,812 | `stage/st0306/st0306/sound/set/rv` |
+| `stage/pd000/pd000_00.arc:sound\set\rv\snd_reverb_list` | 840 packed, 4,812 unpacked | `nativePC/rom/stage/pd000` |

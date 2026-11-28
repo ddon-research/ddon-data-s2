@@ -1,0 +1,55 @@
+---
+status: reconstructed
+---
+
+# rEffectStrip
+
+A strip (ribbon) effect's geometry: parts, joints, vertices and indices in one parameter block, used for range strips of effect lists *(inferred from the members `mPartsNum`, `mJointNum`, `mTotalVertexNum`, `mTotalIndexNum`, its use by `rEffectList::ResourceInfo::mpRangeStrip`, and the files' folder `effect/efs`)*.
+
+## At a glance
+
+| | |
+| --- | --- |
+| Extension | `.efs` |
+| Version | 0x20080912 (`u32` at 0x4, after the magic `EFS\0`), a constant in the load |
+| DTI id | `0x02833703` |
+| Base chain | `rEffectStrip : cResource : MtObject` |
+| Category | [Effect](index.md) |
+| Header | `recompilation/src/XFramework/rEffectStrip.h` |
+
+## Status
+
+| | |
+| --- | --- |
+| In scope | yes: no layout difference recorded |
+| Files | 72 loose files; 72 archive entries |
+| Load and save code | load: out of line; save: out of line |
+| Load | 72 of 72 files |
+| Save | own 72 of 72 |
+| Status | whole |
+
+## Inner workings
+
+`rEffectStrip::load` (0x11f4860, an approximate body) reads the whole file into a temporary buffer and checks its 32-byte `EFS_HEADER`:
+
+1. `Magic` must be 0x534645 (`EFS\0`) and `Version` 0x20080912; a `ParamBuffSize` of 0 fails the load.
+2. It frees any previous `mpParamBuff`, allocates and clears `ParamBuffSize` bytes (`mParamBuffSize`).
+3. `mPartsNum`, `mJointNum`, `mTotalVertexNum` and `mTotalIndexNum` come from the header, and the data after it is copied into `mpParamBuff`.
+
+`rEffectStrip::save` (0x11f49d0) writes the 32-byte header (magic, version, `ParamBuffSize`, a zero word, the four counts) and `mpParamBuff`, and succeeds when every byte is written.
+
+## References
+
+| Direction | Class | Kind |
+| --- | --- | --- |
+| held by | [rEffectList](rEffectList.md) | member `ResourceInfo::mpRangeStrip` at 0x30; created in `createGeneratorResources` (0x11f2e90); 97 inner loads |
+| loaded by | [rEffectProvider](rEffectProvider.md), `rStageInfo` | inner resources (72 and 19 loads) |
+| held by | [rArchive](../../formats/archive.md) | entries such as `job06_cs11.arc` and `SHL/SHL_job06_GR13.arc` |
+
+## Sample files
+
+| File | Bytes | Folder |
+| --- | --- | --- |
+| `nativePC/rom/SHL/SHL_job06_GR13/effect/efs/cm/r_cm000_10.efs` | 332 | `SHL/SHL_job06_GR13/effect/efs/cm` |
+| `nativePC/rom/stage/pd002/pd002_ver2_09/effect/efs/st/r_st0406_00.efs` | 300 | `stage/pd002/pd002_ver2_09/effect/efs/st` |
+| `job06_cs11.arc:effect\efs\cm\r_cm000_10` | 152 packed, 332 unpacked | `nativePC/rom` |

@@ -1,0 +1,55 @@
+---
+status: reconstructed
+---
+
+# rWeatherParamEfcInfo
+
+A stage's weather effects: per weather id, the weather effect parameters to load *(from the record field `mWeatherID` and the load, which creates an `rWeatherEffectParam` per record)*.
+
+## At a glance
+
+| | |
+| --- | --- |
+| Extension | `.wte` |
+| Version | 1 (`u32` at 0x0, the rTbl2 version) |
+| DTI id | `0x418ee289` |
+| Base chain | `rWeatherParamEfcInfo : rTbl2Base : cResource : MtObject` |
+| Category | [Effect](index.md) |
+| Header | `recompilation/src/DD_ONLINE/prog/rWeatherInfo.h` (declared beside the weather classes) |
+
+## Status
+
+| | |
+| --- | --- |
+| In scope | yes: no layout difference recorded |
+| Files | 65 loose files; 65 archive entries |
+| Load and save code | load: out of line; save: absent (only `cResource::save`) |
+| Load | 65 of 65 files |
+| Save | derived 65 of 65 (an inverted derived save) |
+| Status | whole |
+
+## Inner workings
+
+An [rTbl2](../../formats/rtbl2.md) table of `cWeatherParamEfcInfo` records, read by `rTbl2<cWeatherParamEfcInfo>::load` (0x1abaa40) and `loadCore` (0x1abab50). `rWeatherParamEfcInfo::loadData` (0x714e60, a recorded body) reads per record:
+
+1. `mWeatherID`.
+2. A 64-byte class name. When it is not empty, the class is looked up with `MtDTI::from(name, cResource::DTI)`, a 64-byte path follows, and `mpEfcParam` becomes the resource created from both through `sResource::create`: in every sampled file an [rWeatherEffectParam](rWeatherEffectParam.md).
+
+Every sampled file holds 3 records (`u32` at 0x4 in 64 of 64).
+
+## References
+
+| Direction | Class | Kind |
+| --- | --- | --- |
+| loads | [rWeatherEffectParam](rWeatherEffectParam.md) | load-call in `loadData` (a class named in the file); 72 paths in 24 of 24 sampled files; 194 inner loads |
+| held by | `rStageInfo` | member `mpWeatherParamEfcInfo` at 0x1c8; 61 inner loads; 4 paths in 4 of 24 sampled `.sti` |
+| named by | `rLanguageResIDConverter` | 3 DTI ids |
+| held by | [rArchive](../../formats/archive.md) | entries such as `title.arc` and the stages' `.arc` |
+
+## Sample files
+
+| File | Bytes | Folder |
+| --- | --- | --- |
+| `nativePC/rom/stage/edit/character_edit_000/effect/wep/w_st0201.wte` | 146 | `stage/edit/character_edit_000/effect/wep` |
+| `nativePC/rom/stage/st0400/st0400/effect/wep/w_sky_rm105.wte` | 143 | `stage/st0400/st0400/effect/wep` |
+| `title.arc:effect\wep\w_ui004_00` | 72 packed, 109 unpacked | `nativePC/rom` |

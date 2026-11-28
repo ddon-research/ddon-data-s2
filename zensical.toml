@@ -1,9 +1,19 @@
 [project]
 site_name = "DDON client (season 2)"
 site_description = "The architecture of the Dragon's Dogma Online PS4 client, build 02020005, and its resource machinery, as reconstructed from the ELF's DWARF."
+repo_url = "https://github.com/ddon-research/ddon-data-s2"
+repo_name = "ddon-research/ddon-data-s2"
 docs_dir = "docs"
 site_dir = "tools/docs/site"
 strict = true
+# The class-page template is a source for writers, not a page.
+exclude_docs = """
+_template.md
+"""
+extra_css = ["stylesheets/ddon-palette.css"]
+# The Mermaid the site renders with: the version tools/docs's mmdc lock holds (validate-mermaid.mjs
+# fails when they differ). Zensical's bundle skips its own CDN fetch when this one is loaded.
+extra_javascript = ["https://unpkg.com/mermaid@12.4.0/dist/mermaid.min.js"]
 nav = [
   { "Home" = "index.md" },
   { "About these docs" = "about.md" },
@@ -29,7 +39,22 @@ nav = [
     { "XFS" = "reference/formats/xfs.md" },
     { "rTbl2" = "reference/formats/rtbl2.md" },
     { "Versions and extensions" = "reference/versions-and-extensions.md" },
-    { "Resource classes" = "reference/resource-classes/index.md" },
+    { "Resource classes" = [
+      { "Resource classes" = "reference/resource-classes/index.md" },
+      { "Stage and map" = "reference/resource-classes/stage-and-map/index.md" },
+      { "Collision and physics" = "reference/resource-classes/collision-and-physics/index.md" },
+      { "Model and mesh" = "reference/resource-classes/model-and-mesh/index.md" },
+      { "Texture and material" = "reference/resource-classes/texture-and-material/index.md" },
+      { "Archive and container" = "reference/resource-classes/archive-and-container/index.md" },
+      { "Sound" = "reference/resource-classes/sound/index.md" },
+      { "Animation and motion" = "reference/resource-classes/animation-and-motion/index.md" },
+      { "Effect" = "reference/resource-classes/effect/index.md" },
+      { "Event and camera" = "reference/resource-classes/event-and-camera/index.md" },
+      { "GUI and text" = "reference/resource-classes/gui-and-text/index.md" },
+      { "AI and FSM" = "reference/resource-classes/ai-and-fsm/index.md" },
+      { "Game data (other)" = "reference/resource-classes/game-data-other/index.md" },
+      { "Game data tables" = "reference/resource-classes/game-data-tables/index.md" },
+    ] },
     { "Glossary" = "reference/glossary.md" },
   ] },
   { "How-to" = [
@@ -43,19 +68,57 @@ nav = [
 invalid_links = true
 invalid_link_anchors = true
 
+# Setting this table replaces Zensical's default extensions, so the ones these pages use are
+# listed back here.
 [project.markdown_extensions]
+abbr = {}
 admonition = {}
-pymdownx.details = {}
+attr_list = {}
+def_list = {}
+footnotes = {}
+md_in_html = {}
 tables = {}
 toc = { permalink = true }
+pymdownx.details = {}
+pymdownx.highlight = { anchor_linenums = true, line_spans = "__span", pygments_lang_class = true }
+pymdownx.inlinehilite = {}
+pymdownx.keys = {}
+# The acronyms and class prefixes, explained on hover on every page.
+pymdownx.snippets = { auto_append = ["includes/abbreviations.md"] }
 pymdownx.superfences.custom_fences = [
   { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
 ]
+pymdownx.tabbed = { alternate_style = true, combine_header_slug = true }
+pymdownx.tasklist = { custom_checkbox = true }
 
 [project.theme]
 language = "en"
+# A list: a TOML table here is silently reduced to its top-level keys.
+features = [
+  "navigation.sections", "navigation.indexes", "navigation.path", "navigation.footer",
+  "navigation.top", "toc.follow", "search.highlight", "content.code.copy",
+  "content.tooltips", "content.footnote.tooltips",
+]
 
-[project.theme.features]
-navigation.sections = true
-navigation.path = true
-content.code.copy = true
+[[project.theme.palette]]
+media = "(prefers-color-scheme)"
+toggle = { icon = "lucide/sun-moon", name = "Switch to light mode" }
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+primary = "indigo"
+accent = "indigo"
+toggle = { icon = "lucide/sun", name = "Switch to dark mode" }
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+primary = "indigo"
+accent = "indigo"
+toggle = { icon = "lucide/moon", name = "Switch to system preference" }
+
+# Page markers in the navigation; each class page sets one in its front matter.
+[project.extra.status]
+partial = "Partial: out of scope, harness-verified only, or not every file loads"
+reconstructed = "Reconstructed: every file loads and round-trips"

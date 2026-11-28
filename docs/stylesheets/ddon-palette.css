@@ -1,0 +1,38 @@
+/* The diagram categories (DIAGRAM-AUDIT-0) as fill, stroke and text tokens, light and dark,
+   and the icons of the page statuses. Mermaid 12.4.0 refuses var(...) in a classDef (a parse
+   error, measured with mmdc), so the diagrams write the light hex values of this table; the
+   tokens serve the page's own HTML and the draw.io pictures. */
+:root {
+  --ddon-foundation-fill: #ede9fe; --ddon-foundation-stroke: #6d28d9; --ddon-foundation-text: #1e1b4b;
+  --ddon-framework-fill: #dbeafe; --ddon-framework-stroke: #1d4ed8; --ddon-framework-text: #0c1a3d;
+  --ddon-application-fill: #dcfce7; --ddon-application-stroke: #15803d; --ddon-application-text: #052e16;
+  --ddon-external-fill: #f1f5f9; --ddon-external-stroke: #64748b; --ddon-external-text: #0f172a;
+  --ddon-data-fill: #fef3c7; --ddon-data-stroke: #b45309; --ddon-data-text: #451a03;
+  --ddon-host-fill: #fce7f3; --ddon-host-stroke: #be185d; --ddon-host-text: #500724;
+  --ddon-refused-fill: #fee2e2; --ddon-refused-stroke: #b91c1c; --ddon-refused-text: #450a0a;
+
+  /* A half-filled circle: partial. */
+  --md-status--partial: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2a8 8 0 0 1 0 16z"/></svg>');
+  /* A check mark in a circle: reconstructed. */
+  --md-status--reconstructed: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.5 14.5-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4z"/></svg>');
+}
+
+[data-md-color-scheme="slate"] {
+  --ddon-foundation-fill: #2e1065; --ddon-foundation-stroke: #a78bfa; --ddon-foundation-text: #ede9fe;
+  --ddon-framework-fill: #172554; --ddon-framework-stroke: #60a5fa; --ddon-framework-text: #dbeafe;
+  --ddon-application-fill: #052e16; --ddon-application-stroke: #4ade80; --ddon-application-text: #dcfce7;
+  --ddon-external-fill: #1e293b; --ddon-external-stroke: #94a3b8; --ddon-external-text: #f1f5f9;
+  --ddon-data-fill: #451a03; --ddon-data-stroke: #fbbf24; --ddon-data-text: #fef3c7;
+  --ddon-host-fill: #500724; --ddon-host-stroke: #f472b6; --ddon-host-text: #fce7f3;
+  --ddon-refused-fill: #450a0a; --ddon-refused-stroke: #f87171; --ddon-refused-text: #fee2e2;
+}
+
+.md-status--partial::after {
+  mask-image: var(--md-status--partial);
+  -webkit-mask-image: var(--md-status--partial);
+}
+
+.md-status--reconstructed::after {
+  mask-image: var(--md-status--reconstructed);
+  -webkit-mask-image: var(--md-status--reconstructed);
+}

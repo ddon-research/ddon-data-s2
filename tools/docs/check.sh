@@ -13,3 +13,9 @@ node "$here/validate-nav.mjs"
 node "$here/validate-mermaid.mjs"
 cd "$root"
 uv run --project "$here" --locked zensical build --strict --clean -f zensical.toml
+# The theme's features must reach the built page: a TOML table in their place is silently
+# reduced to its keys, which drops every feature without an error.
+grep -q '"features":\["navigation.sections"' "$here/site/index.html" || {
+  echo "check.sh: the built site lost zensical.toml's theme features (keep them a list)" >&2
+  exit 1
+}

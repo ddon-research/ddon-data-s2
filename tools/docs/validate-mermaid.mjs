@@ -4,7 +4,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
-import { dependencies, extractFences, markdownPaths, relativeName } from "./markdown.mjs";
+import { dependencies, extractFences, markdownPaths, relativeName, repositoryDirectory } from "./markdown.mjs";
 
 const directory = mkdtempSync(join(tmpdir(), "ddon-data-s2-mermaid-"));
 const config = {};
@@ -42,4 +42,11 @@ const mermaidVersion = JSON.parse(readFileSync(join(dependencies, "mermaid/packa
 const cliVersion = JSON.parse(readFileSync(join(dependencies, "@mermaid-js/mermaid-cli/package.json"), "utf8")).version;
 console.log(`Rendered ${diagrams} Mermaid diagrams with mermaid-cli ${cliVersion} (mermaid ${mermaidVersion}); ${failures} failed.`);
 console.log(`Diagram types: ${[...kinds].map(([k, n]) => `${k} ${n}`).join(", ")}`);
+// The site loads the Mermaid that zensical.toml pins; it must be the one mmdc checked with.
+const toml = readFileSync(join(repositoryDirectory, "zensical.toml"), "utf8");
+const pinned = /mermaid@([0-9][^/"]*)\/dist\/mermaid\.min\.js/.exec(toml)?.[1];
+if (pinned !== mermaidVersion) {
+  console.error(`zensical.toml pins Mermaid ${pinned ?? "nowhere"} but mmdc checks with ${mermaidVersion}: move the extra_javascript URL with the lock`);
+  failures += 1;
+}
 process.exitCode = failures ? 1 : 0;

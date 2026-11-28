@@ -56,6 +56,8 @@ No `save` of its own; the reconstruction's derived save writes the two fields, t
 
 ## Data model
 
+An `rEnemyGroup` (`game_common/param/enemy_group.emg`) is the enemy name list: 292 groups, each an id, a message index into the enemy names and the enemy ids that carry the name (group 2, "Goblin Fighter", holds 65793 and its variants). `sEnemyManager::getEnemyGroupId` and `getMsgIndexFromEnemyId` search it; ddon-extractor uses it to name every enemy id.
+
 <!-- data-model:generated begin -->
 The classes `rEnemyGroup` holds its data in, from the DWARF layout records: 3 types with 4 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -69,9 +71,9 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cEnemyGroup`](../../data-classes/game-data-tables/cEnemyGroup.md) |  | `MtObject` | 3 |
-| [`cEnemyGroup::cEmList`](../../data-classes/game-data-tables/cEnemyGroup.cEmList.md) |  | `MtObject` | 1 |
-| `rEnemyGroup::MyDTI` |  | `MtDTI` | 0 |
+| [`cEnemyGroup`](../../data-classes/game-data-tables/cEnemyGroup.md) | A group of enemy ids that share one display name. | `MtObject` | 3 |
+| [`cEnemyGroup::cEmList`](../../data-classes/game-data-tables/cEnemyGroup.cEmList.md) | One enemy id of the group. | `MtObject` | 1 |
+| `rEnemyGroup::MyDTI` | The class's run-time type record (`MtDTI`); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rEnemyGroup`
 

@@ -57,6 +57,8 @@ No `save` of its own; the reconstruction's derived save writes the same fields b
 
 ## Data model
 
+An `rCharacterEditColorDef` is a colour palette of the character editor: `color_hair`, `color_makeup` and `color_skin` (`character_edit_common/obj/pl/pl000000/edit/palette/common/`), 130, 90 and 95 entries. Each entry is offered (`mUse`), and holds the colour as floats for the model and as a packed colour for the swatch, beside the palette base's icon, release version and flags ([cCharacterEditPaletteBase](../../data-classes/game-data-tables/cCharacterEditPaletteBase.md)). [Character edit palettes](../../../explanation/resources/character-edit-palettes.md) explains the family.
+
 <!-- data-model:generated begin -->
 The classes `rCharacterEditColorDef` holds its data in, from the DWARF layout records: 3 types with 6 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -70,8 +72,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cCharacterEditColorDef`](../../data-classes/game-data-tables/cCharacterEditColorDef.md) |  | `cCharacterEditPaletteBase` | 3 |
-| `rCharacterEditColorDef::MyDTI` |  | `MtDTI` | 0 |
+| [`cCharacterEditColorDef`](../../data-classes/game-data-tables/cCharacterEditColorDef.md) | One colour of the edit screen's palette: the model colour and its swatch. | `cCharacterEditPaletteBase` | 3 |
+| `rCharacterEditColorDef::MyDTI` | The class's run-time type record (`MtDTI`); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rCharacterEditColorDef`
 

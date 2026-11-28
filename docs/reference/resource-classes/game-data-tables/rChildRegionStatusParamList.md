@@ -51,6 +51,8 @@ So on disk each record is a whole child-region table followed by 12 bytes. No `s
 
 ## Data model
 
+An `rChildRegionStatusParamList` (`.rsl`, 317 files, one or more per enemy) says which region set an enemy uses in which status: each record a status number, a `REGION_C_STATUS_TYPE` (script, normal, rage, shaken, chance-down, the enemy's own) and a pointer to an [rChildRegionStatusParam](rChildRegionStatusParam.md). An enemy that changes its regions when it rages lists two sets.
+
 <!-- data-model:generated begin -->
 The classes `rChildRegionStatusParamList` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -64,8 +66,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cChildRegionStatusParamList`](../../data-classes/game-data-tables/cChildRegionStatusParamList.md) |  | `MtObject` | 4 |
-| `rChildRegionStatusParamList::MyDTI` |  | `MtDTI` | 0 |
+| [`cChildRegionStatusParamList`](../../data-classes/game-data-tables/cChildRegionStatusParamList.md) | One region set and the status in which it applies. | `MtObject` | 4 |
+| `rChildRegionStatusParamList::MyDTI` | The class's run-time type record (`MtDTI`); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rChildRegionStatusParamList`
 

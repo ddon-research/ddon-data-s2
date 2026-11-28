@@ -14,9 +14,9 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mEnemyGroupId` | `u32` |  |  |
-| 0xc | `mMsgIndex` | `u32` |  |  |
-| 0x10 | `mEmList` | `MtTypedArray<cEnemyGroup::cEmList>` | 32 |  |
+| 0x8 | `mEnemyGroupId` | `u32` |  | The group's id, 1 to 313 (292 groups), that `getEnemyGroupId(em_id)` returns for any enemy in `mEmList`. |
+| 0xc | `mMsgIndex` | `u32` |  | The group's name, a message index (0 to 291) into the enemy name text: group 1 is "Goblin", 2 "Goblin Fighter" (`getMsgIndexFromEnemyId`; ddon-extractor's name lookup). |
+| 0x10 | `mEmList` | `MtTypedArray<cEnemyGroup::cEmList>` | 32 | The enemies that share the group's name, an array of `cEnemyGroup::cEmList`: group 2 "Goblin Fighter" holds 65793 and its variants 544784 to 544793. |
 
 ## Where the code reads it
 

@@ -52,6 +52,8 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Data model
 
+An `rDamageSaveEmLvParam` (`DamageSaveEm.damage_save`) holds the damage reduction high-level enemies get: one row, from level 61, with three terms (210, 3, 30). `sObjCollision::getDamageSaveEmLvParam(lv)` picks the row; [combat](../../../explanation/features/combat.md#how-a-hit-resolves) names it as `calcFinalAttack`'s `damageEmLvAdj`.
+
 <!-- data-model:generated begin -->
 The classes `rDamageSaveEmLvParam` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -65,8 +67,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cDamageSaveEmLvParam`](../../data-classes/game-data-tables/cDamageSaveEmLvParam.md) |  | `MtObject` | 4 |
-| `rDamageSaveEmLvParam::MyDTI` |  | `MtDTI` | 0 |
+| [`cDamageSaveEmLvParam`](../../data-classes/game-data-tables/cDamageSaveEmLvParam.md) | From which enemy level damage is reduced, and the three terms of the reduction. | `MtObject` | 4 |
+| `rDamageSaveEmLvParam::MyDTI` | The class's run-time type record (`MtDTI`); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rDamageSaveEmLvParam`
 

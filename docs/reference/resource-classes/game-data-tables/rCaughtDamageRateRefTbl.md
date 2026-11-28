@@ -54,6 +54,8 @@ ddon-extractor's JSON agrees on all 22 values compared.
 
 ## Data model
 
+An `rCaughtDamageRateRefTbl` (`caughtdamageratereftbl.cdrr`) maps each of the 22 catch types to a row of [rCaughtDamageRateTbl](rCaughtDamageRateTbl.md); `sObjCollision::getCaughtDamageRate` reads both. Two catch types point elsewhere than row 1: `HUMAN_BEARDOWN` (row 2, 1.1) and `BIND_ANCHOR` (row 3, 1.5).
+
 <!-- data-model:generated begin -->
 The classes `rCaughtDamageRateRefTbl` holds its data in, from the DWARF layout records: 2 types with 1 field, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -67,8 +69,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cCaughtDamageRateReference`](../../data-classes/game-data-tables/cCaughtDamageRateReference.md) |  | `MtObject` | 1 |
-| `rCaughtDamageRateRefTbl::MyDTI` |  | `MtDTI` | 0 |
+| [`cCaughtDamageRateReference`](../../data-classes/game-data-tables/cCaughtDamageRateReference.md) | For one catch type, which row of the caught-damage table applies. | `MtObject` | 1 |
+| `rCaughtDamageRateRefTbl::MyDTI` | The class's run-time type record (`MtDTI`); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rCaughtDamageRateRefTbl`
 

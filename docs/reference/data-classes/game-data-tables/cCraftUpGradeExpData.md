@@ -14,7 +14,7 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mExpMax` | `u64` |  |  |
+| 0x8 | `mExpMax` | `u64` |  | The experience an equipment upgrade needs at rank `i`, row `i`: `sCraftManager::getCraftUpGradeExpMax(rank)`. In file order 0, 350, 700, 1000, 1500, 800. |
 
 ## Enums
 
@@ -22,7 +22,7 @@
 
 | Enumerator | Value | Meaning |
 | --- | --- | --- |
-| `DATA_VERSION` | 1 |  |
+| `DATA_VERSION` | 1 | The file version: `load` fails unless the `u32` at offset 0 equals it (`getDataVersion()`, [rTbl2](../../formats/rtbl2.md)). |
 
 ## Where the code reads it
 

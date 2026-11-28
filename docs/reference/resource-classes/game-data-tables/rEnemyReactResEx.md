@@ -62,6 +62,8 @@ ddon-extractor's JSON names none of the printed members: not compared.
 
 ## Data model
 
+An `rEnemyReactResEx` (`.era`, 69 files such as `em010300_01.era`) lists an enemy's counted reactions to attacks: a start and an end hit count and a chance in percent (`cpEnemyReact::checkCountConditions` reads the attack side) *(inferred from the names)*.
+
 <!-- data-model:generated begin -->
 The classes `rEnemyReactResEx` holds its data in, from the DWARF layout records: 2 types with 5 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -75,8 +77,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cEnemyReactRes`](../../data-classes/game-data-tables/cEnemyReactRes.md) |  | `MtObject` | 5 |
-| `rEnemyReactResEx::MyDTI` |  | `MtDTI` | 0 |
+| [`cEnemyReactRes`](../../data-classes/game-data-tables/cEnemyReactRes.md) | A counted reaction: from which hit count, to which, and its chance. | `MtObject` | 5 |
+| `rEnemyReactResEx::MyDTI` | The class's run-time type record (`MtDTI`); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rEnemyReactResEx`
 

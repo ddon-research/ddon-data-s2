@@ -48,6 +48,8 @@ Every member (3) is a type the dump does not print, and no extractor JSON names 
 
 ## Data model
 
+An `rCharacterEditMuscle` (`human_f_muscle`, `human_m_muscle`, 22 records each) holds, per joint, the scale the body takes as the editor's fat slider rises or falls and as the muscle slider rises *(inferred from the members' names; no reader beyond the load)*.
+
 <!-- data-model:generated begin -->
 The classes `rCharacterEditMuscle` holds its data in, from the DWARF layout records: 2 types with 3 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -61,8 +63,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cCharacterEditMuscle`](../../data-classes/game-data-tables/cCharacterEditMuscle.md) |  | `MtObject` | 3 |
-| `rCharacterEditMuscle::MyDTI` |  | `MtDTI` | 0 |
+| [`cCharacterEditMuscle`](../../data-classes/game-data-tables/cCharacterEditMuscle.md) | One joint's scale under the fat and muscle sliders. | `MtObject` | 3 |
+| `rCharacterEditMuscle::MyDTI` | The class's run-time type record (`MtDTI`); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rCharacterEditMuscle`
 

@@ -14,9 +14,9 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mKeyLv` | `u32` |  |  |
-| 0xc | `mLvAdjRateBase` | `f32` |  |  |
-| 0x10 | `mLvAdjRateWep` | `f32` |  |  |
+| 0x8 | `mKeyLv` | `u32` |  | The pawn's level, 1 to 80, one row each; `getDmLvPawnAdjParam(lv)` finds the row by it. |
+| 0xc | `mLvAdjRateBase` | `f32` |  | A pawn's level multiplier on base stats; 2 to 10 *(inferred from the name)*. |
+| 0x10 | `mLvAdjRateWep` | `f32` |  | A pawn's level multiplier on weapon stats; 2 to 10. |
 
 ## Enums
 
@@ -24,7 +24,7 @@
 
 | Enumerator | Value | Meaning |
 | --- | --- | --- |
-| `DATA_VERSION` | 2 |  |
+| `DATA_VERSION` | 2 | The file version: `load` fails unless the `u32` at offset 0 equals it (`getDataVersion()`, [rTbl2](../../formats/rtbl2.md)). |
 
 ## Where the code reads it
 

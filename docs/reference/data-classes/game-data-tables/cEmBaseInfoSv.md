@@ -14,8 +14,8 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mEnemyID` | `u32` |  |  |
-| 0xc | `mEmCategory` | `u32` |  |  |
+| 0x8 | `mEnemyID` | `u32` |  | The enemy, an enemy id of `enemy_group.emg` (65792 "Goblin", 65793 "Goblin Fighter", ...): 388 ids. |
+| 0xc | `mEmCategory` | `u32` |  | The enemy's categories, bit `1 << nEnemy::EM_CATEGORY`: 2 demi-human (Goblin), 4 beast, 4096 human, 65536 erosion, ... (the enum; ddon-extractor's decode agrees). |
 
 ## Where the code reads it
 

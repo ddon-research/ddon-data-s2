@@ -14,7 +14,7 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mItemId` | `u32` |  |  |
+| 0x8 | `mItemId` | `u32` |  | One equipment piece of the preset, an item id of `itemlist.ipa` (0 for an empty slot): `job01` holds 9873 "Benefit Sword", 9874 "Benefit Shield", 9887 "Benefit Helm"; `coordinate02` 499 "Tunic", 9584 "Emblem Belt". 210 slots in 21 files. |
 
 ## Where the code reads it
 

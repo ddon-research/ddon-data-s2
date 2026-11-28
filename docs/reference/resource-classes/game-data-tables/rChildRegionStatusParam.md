@@ -61,6 +61,8 @@ The first 8 of 18 printed members; 14 members the dump does not print are left o
 
 ## Data model
 
+An `rChildRegionStatusParam` (`.crs`) describes the body regions of a unit, the parts a hit can strike: for each, its number and its two parent regions, its resistance to the four physical attack types and to the seven elements, multipliers on stagger, knock-back, knock-down, conditions, shake and hit stop, the damage those reactions take per attack type and element, the surface it is made of (`RESION_SURFACE_TYPE`), the core point it carries, and whether it is a climbing or down weak point. `cChildRegionStatus::setParamFromRes` copies every field into the live region. 57 files, the human enemies' (`hmem_child_region*.crs`) and `HumanChildRegionParam.crs`; the enemies' own come through [rChildRegionStatusParamList](rChildRegionStatusParamList.md).
+
 <!-- data-model:generated begin -->
 The classes `rChildRegionStatusParam` holds its data in, from the DWARF layout records: 2 types with 32 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -74,8 +76,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cChildRegionStatusParam`](../../data-classes/game-data-tables/cChildRegionStatusParam.md) |  | `MtObject` | 32 |
-| `rChildRegionStatusParam::MyDTI` |  | `MtDTI` | 0 |
+| [`cChildRegionStatusParam`](../../data-classes/game-data-tables/cChildRegionStatusParam.md) | One body region (a child region) of a unit: its resistances, reaction multipliers, surface and core point. | `MtObject` | 32 |
+| `rChildRegionStatusParam::MyDTI` | The class's run-time type record (`MtDTI`); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rChildRegionStatusParam`
 

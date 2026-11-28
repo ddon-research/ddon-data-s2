@@ -56,6 +56,8 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Data model
 
+An `rEmStatusAdj` (`.esa`, 96 files by enemy kind: `EM_GRIFFIN_phy`, `EM_CYCLOPS_ma`) holds what a raging enemy adds to its damage, stagger, knock-back, stamina damage and condition attack adjustments: `uEnemy::makeDamageStatusAdj` adds them when `mIsRage` is set.
+
 <!-- data-model:generated begin -->
 The classes `rEmStatusAdj` holds its data in, from the DWARF layout records: 2 types with 5 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -69,8 +71,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cEmStatusAdj`](../../data-classes/game-data-tables/cEmStatusAdj.md) |  | `MtObject` | 5 |
-| `rEmStatusAdj::MyDTI` |  | `MtDTI` | 0 |
+| [`cEmStatusAdj`](../../data-classes/game-data-tables/cEmStatusAdj.md) | What an enemy adds to its attack while it rages. | `MtObject` | 5 |
+| `rEmStatusAdj::MyDTI` | The class's run-time type record (`MtDTI`); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rEmStatusAdj`
 

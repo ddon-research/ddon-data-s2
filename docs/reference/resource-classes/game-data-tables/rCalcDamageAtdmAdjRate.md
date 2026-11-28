@@ -54,6 +54,8 @@ ddon-extractor's JSON agrees on all 8 values compared.
 
 ## Data model
 
+An `rCalcDamageAtdmAdjRate` (`calcDamageAtdmAdjRate.cdarate`) holds four rows, keys 100 to 400, each with rate 1: a scale on [rCalcDamageAtdmAdj](rCalcDamageAtdmAdj.md)'s curve that changes nothing in this build *(inferred from the names)*.
+
 <!-- data-model:generated begin -->
 The classes `rCalcDamageAtdmAdjRate` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -67,8 +69,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cCalcDamageAtdmAdjRate`](../../data-classes/game-data-tables/cCalcDamageAtdmAdjRate.md) |  | `MtObject` | 2 |
-| `rCalcDamageAtdmAdjRate::MyDTI` |  | `MtDTI` | 0 |
+| [`cCalcDamageAtdmAdjRate`](../../data-classes/game-data-tables/cCalcDamageAtdmAdjRate.md) | A key and the scale of the attack-to-defence adjustment there. | `MtObject` | 2 |
+| `rCalcDamageAtdmAdjRate::MyDTI` | The class's run-time type record (`MtDTI`); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rCalcDamageAtdmAdjRate`
 

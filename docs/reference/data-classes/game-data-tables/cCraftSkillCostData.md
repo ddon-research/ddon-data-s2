@@ -14,11 +14,11 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mTotal` | `u32` |  |  |
-| 0xc | `mCostRate1` | `f32` |  |  |
-| 0x10 | `mCostRate2` | `f32` |  |  |
-| 0x14 | `mCostRate3` | `f32` |  |  |
-| 0x18 | `mCostRate4` | `f32` |  |  |
+| 0x8 | `mTotal` | `u32` |  | The pawn's total craft skill points, the row's key: rows 0 to 181 *(inferred from the name)*. |
+| 0xc | `mCostRate1` | `f32` |  | The cost rate in percent at that total, for cost level 1: 100 falling to 6.2 *(inferred from the name)*. |
+| 0x10 | `mCostRate2` | `f32` |  | The same for level 2: 95 to 4.2. |
+| 0x14 | `mCostRate3` | `f32` |  | The same for level 3: 85 to 2.7. |
+| 0x18 | `mCostRate4` | `f32` |  | The same for level 4: 84.5 to 2.6. |
 
 ## Enums
 
@@ -26,7 +26,7 @@
 
 | Enumerator | Value | Meaning |
 | --- | --- | --- |
-| `DATA_VERSION` | 2 |  |
+| `DATA_VERSION` | 2 | The file version: `load` fails unless the `u32` at offset 0 equals it (`getDataVersion()`, [rTbl2](../../formats/rtbl2.md)). |
 
 ## Where the code reads it
 

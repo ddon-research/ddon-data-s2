@@ -66,6 +66,8 @@ The first 8 of 10 members. ddon-extractor's JSON agrees on all 9 values compared
 
 ## Data model
 
+An `rCatchInfoParam` (`.cip`, 80 files: one per catching enemy, such as `em015000.cip`, and `humanenemy.cip`) lists the catches a unit makes. Each record names the catch (`nCatch::CATCH_TYPE`, from `HUMAN_BEARDOWN` to `BLACK_KNIGHT`), the action table it plays, how the caught unit is held (fixed at a joint, reversed, scale ignored, a distance check), how long the hold loops, and how many struggle points free the caught player (50 to 999,999).
+
 <!-- data-model:generated begin -->
 The classes `rCatchInfoParam` holds its data in, from the DWARF layout records: 2 types with 10 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -79,8 +81,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cCatchInfoParam`](../../data-classes/game-data-tables/cCatchInfoParam.md) |  | `MtObject` | 10 |
-| `rCatchInfoParam::MyDTI` |  | `MtDTI` | 0 |
+| [`cCatchInfoParam`](../../data-classes/game-data-tables/cCatchInfoParam.md) | One catch a unit can make: the catch type, its action table, the holding joint, the loop time and the struggle points to escape. | `MtObject` | 10 |
+| `rCatchInfoParam::MyDTI` | The class's run-time type record (`MtDTI`); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rCatchInfoParam`
 

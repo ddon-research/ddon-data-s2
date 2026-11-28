@@ -52,6 +52,8 @@ ddon-extractor's JSON agrees on all 4 values compared.
 
 ## Data model
 
+An `rEmDmgTimerTbl` (`.dtt`, 302 files, one per enemy) lists an enemy's damage timers, each a kind (1 to 5) and a duration in frames (60 to 750) *(inferred from the names; no reader beyond the load)*.
+
 <!-- data-model:generated begin -->
 The classes `rEmDmgTimerTbl` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -65,8 +67,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cEmDmgTimerTbl`](../../data-classes/game-data-tables/cEmDmgTimerTbl.md) |  | `MtObject` | 2 |
-| `rEmDmgTimerTbl::MyDTI` |  | `MtDTI` | 0 |
+| [`cEmDmgTimerTbl`](../../data-classes/game-data-tables/cEmDmgTimerTbl.md) | One damage timer: its kind and duration. | `MtObject` | 2 |
+| `rEmDmgTimerTbl::MyDTI` | The class's run-time type record (`MtDTI`); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rEmDmgTimerTbl`
 

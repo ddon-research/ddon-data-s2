@@ -14,8 +14,8 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mKeyValue` | `f32` |  |  |
-| 0xc | `mAtdmAdjRate` | `f32` |  |  |
+| 0x8 | `mKeyValue` | `f32` |  | A key, 100 to 400 in steps of 100 *(inferred from the name)*. |
+| 0xc | `mAtdmAdjRate` | `f32` |  | The scale of the attack-to-defence adjustment at that key; 1 in all four rows *(inferred from the name)*. |
 
 ## Enums
 
@@ -23,7 +23,7 @@
 
 | Enumerator | Value | Meaning |
 | --- | --- | --- |
-| `DATA_VERSION` | 1 |  |
+| `DATA_VERSION` | 1 | The file version: `load` fails unless the `u32` at offset 0 equals it (`getDataVersion()`, [rTbl2](../../formats/rtbl2.md)). |
 
 ## Where the code reads it
 

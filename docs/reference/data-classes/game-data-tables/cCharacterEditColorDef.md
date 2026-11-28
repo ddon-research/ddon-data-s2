@@ -14,9 +14,9 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x14 | `mUse` | `bool` |  |  |
-| 0x20 | `mColor` | `MtVector4` | 16 |  |
-| 0x30 | `mUIColor` | `MtColor` | 4 |  |
+| 0x14 | `mUse` | `bool` |  | The colour is offered *(inferred from the name)*; true in all 315 rows. |
+| 0x20 | `mColor` | `MtVector4` | 16 | The colour applied to the model, RGBA as floats *(inferred: the name and type)*. |
+| 0x30 | `mUIColor` | `MtColor` | 4 | The colour of the swatch in the edit screen *(inferred from the name)*. |
 
 ## Where the code reads it
 

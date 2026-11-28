@@ -52,6 +52,8 @@ ddon-extractor's JSON agrees on all 2 values compared.
 
 ## Data model
 
+An `rBlowSaveEmLvParam` (`BlowDamageSave.blow_save`) holds the level-based knock-back resistance of high-level enemies: one row, key level 61 and rate 1. `cBlowShrinkDmInfo::calcSaveShrinkBlowAttack` uses it for enemies only: job factor × `BLOW_SAVE_BASE_ADJ` × rate × (level − 61 + 1).
+
 <!-- data-model:generated begin -->
 The classes `rBlowSaveEmLvParam` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -65,8 +67,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cBlowSaveEmLvParam`](../../data-classes/game-data-tables/cBlowSaveEmLvParam.md) |  | `MtObject` | 2 |
-| `rBlowSaveEmLvParam::MyDTI` |  | `MtDTI` | 0 |
+| [`cBlowSaveEmLvParam`](../../data-classes/game-data-tables/cBlowSaveEmLvParam.md) | From which enemy level knock-back resistance grows, and by how much per level. | `MtObject` | 2 |
+| `rBlowSaveEmLvParam::MyDTI` | The class's run-time type record (`MtDTI`); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rBlowSaveEmLvParam`
 

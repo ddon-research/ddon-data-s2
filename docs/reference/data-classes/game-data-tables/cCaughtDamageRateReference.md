@@ -14,7 +14,7 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mReferenceIndex` | `u32` |  |  |
+| 0x8 | `mReferenceIndex` | `u32` |  | The row of [rCaughtDamageRateTbl](../../resource-classes/game-data-tables/rCaughtDamageRateTbl.md) for the catch type that is this row's number (22 rows = `nCatch::CATCH_TYPE_NUM`): 2 for row 1 `HUMAN_BEARDOWN`, 3 for row 10 `BIND_ANCHOR`, 1 for the rest *(the indexing: inferred from `getCaughtDamageRate`'s locals and the counts)*. |
 
 ## Where the code reads it
 

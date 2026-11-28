@@ -14,13 +14,13 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mBloodStainType` | `s32` |  |  |
-| 0xc | `mHpRateLv1` | `f32` |  |  |
-| 0x10 | `mHpRateLv2` | `f32` |  |  |
-| 0x14 | `mHpRateLv3` | `f32` |  |  |
-| 0x18 | `mRegionNoLv1` | `s32` |  |  |
-| 0x1c | `mRegionNoLv2` | `s32` |  |  |
-| 0x20 | `mRegionNoLv3` | `s32` |  |  |
+| 0x8 | `mBloodStainType` | `s32` |  | The kind of blood stain, 1 or 2 *(inferred from the name)*. |
+| 0xc | `mHpRateLv1` | `f32` |  | The HP fraction below which stain level 1 shows; 0.7 *(inferred from the name)*. |
+| 0x10 | `mHpRateLv2` | `f32` |  | The HP fraction for level 2; 0.5. |
+| 0x14 | `mHpRateLv3` | `f32` |  | The HP fraction for level 3; 0.3. |
+| 0x18 | `mRegionNoLv1` | `s32` |  | The body region that shows level 1; 7 *(inferred from the name)*. |
+| 0x1c | `mRegionNoLv2` | `s32` |  | The region for level 2; 8. |
+| 0x20 | `mRegionNoLv3` | `s32` |  | The region for level 3; 9. |
 
 ## Where the code reads it
 

@@ -58,6 +58,8 @@ ddon-extractor's JSON agrees on all 7 values compared.
 
 ## Data model
 
+An `rEnemyBloodStain` (`.ebs`, four files) holds the blood-stain levels: three HP fractions (0.7, 0.5, 0.3) and the regions that show each level *(inferred from the names)*.
+
 <!-- data-model:generated begin -->
 The classes `rEnemyBloodStain` holds its data in, from the DWARF layout records: 2 types with 7 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -71,8 +73,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cEnemyBloodStain`](../../data-classes/game-data-tables/cEnemyBloodStain.md) |  | `MtObject` | 7 |
-| `rEnemyBloodStain::MyDTI` |  | `MtDTI` | 0 |
+| [`cEnemyBloodStain`](../../data-classes/game-data-tables/cEnemyBloodStain.md) | When an enemy shows its three levels of blood stain, and on which regions. | `MtObject` | 7 |
+| `rEnemyBloodStain::MyDTI` | The class's run-time type record (`MtDTI`); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rEnemyBloodStain`
 

@@ -14,8 +14,8 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x14 | `mUID` | `u32` |  |  |
-| 0x18 | `mPath` | `cResPath<rFacialEditJointPreset>` | 8 |  |
+| 0x14 | `mUID` | `u32` |  | The preset's id, 0 to 35 *(inferred from the name)*. |
+| 0x18 | `mPath` | `cResPath<rFacialEditJointPreset>` | 8 | The eye, nose or mouth preset, a joint preset of the facial editor (`rFacialEditJointPreset`). |
 
 ## Where the code reads it
 

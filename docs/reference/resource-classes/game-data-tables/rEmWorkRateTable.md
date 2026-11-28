@@ -52,6 +52,8 @@ ddon-extractor's JSON agrees on all 4 values compared.
 
 ## Data model
 
+An `rEmWorkRateTable` (`.ewk`, 165 files) holds an enemy's speed multiplier per status: `cEmWorkRateCtrl::changeWorkRateNo(statusNo)` takes row `statusNo` and sets the work rate (`cpWorkRate::setSpeed`), the row's status type one of script, normal or rage.
+
 <!-- data-model:generated begin -->
 The classes `rEmWorkRateTable` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -65,8 +67,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cEmWorkRateTable`](../../data-classes/game-data-tables/cEmWorkRateTable.md) |  | `MtObject` | 2 |
-| `rEmWorkRateTable::MyDTI` |  | `MtDTI` | 0 |
+| [`cEmWorkRateTable`](../../data-classes/game-data-tables/cEmWorkRateTable.md) | An enemy's speed in one status. | `MtObject` | 2 |
+| `rEmWorkRateTable::MyDTI` | The class's run-time type record (`MtDTI`); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rEmWorkRateTable`
 

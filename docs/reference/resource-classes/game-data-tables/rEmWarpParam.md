@@ -54,6 +54,8 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Data model
 
+An `rEmWarpParam` (`.ewp`, the two warping enemies em020700 and em020403) holds three warp distances and how far the warp looks for ground *(inferred from the names)*.
+
 <!-- data-model:generated begin -->
 The classes `rEmWarpParam` holds its data in, from the DWARF layout records: 2 types with 3 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -67,8 +69,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cEmWarpParam`](../../data-classes/game-data-tables/cEmWarpParam.md) |  | `MtObject` | 3 |
-| `rEmWarpParam::MyDTI` |  | `MtDTI` | 0 |
+| [`cEmWarpParam`](../../data-classes/game-data-tables/cEmWarpParam.md) | An enemy's warp distances and ground check. | `MtObject` | 3 |
+| `rEmWarpParam::MyDTI` | The class's run-time type record (`MtDTI`); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rEmWarpParam`
 

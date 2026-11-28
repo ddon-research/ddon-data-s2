@@ -14,10 +14,10 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mStatusNo` | `u32` |  |  |
-| 0xc | `mStatusType` | `u32` |  |  |
-| 0x10 | `mStatusPrio` | `s32` |  |  |
-| 0x18 | `mpChildRegion` | `rChildRegionStatusParam*` |  |  |
+| 0x8 | `mStatusNo` | `u32` |  | The region set's number in the list, 1 to 6 *(inferred from the name)*. |
+| 0xc | `mStatusType` | `u32` |  | When the set applies, `nRegionStatus::REGION_C_STATUS_TYPE`: 2 script (711 of 760), 3 normal, 4 rage, 5 shaken, 6 chance-down, 7 and 8 the enemy's own *(the enum: name and range)*. |
+| 0x10 | `mStatusPrio` | `s32` |  | The set's priority; 0 in every record, so the enum's per-type defaults (`REGION_C_STATUS_PRIO`) apply *(inferred)*. |
+| 0x18 | `mpChildRegion` | `rChildRegionStatusParam*` |  | The region set itself, a loaded [rChildRegionStatusParam](../../resource-classes/game-data-tables/rChildRegionStatusParam.md). |
 
 ## Where the code reads it
 

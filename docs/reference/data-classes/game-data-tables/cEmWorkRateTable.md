@@ -14,8 +14,8 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mWorkRate` | `f32` |  |  |
-| 0xc | `mWorkRateStatus` | `u32` |  |  |
+| 0x8 | `mWorkRate` | `f32` |  | The enemy's animation and action speed multiplier in that status (`cpWorkRate::setSpeed(getWorkRate(), STATUS_CHEANGE)` in `cEmWorkRateCtrl::changeWorkRateNo`); 0.5 to 1.5. |
+| 0xc | `mWorkRateStatus` | `u32` |  | The status the row belongs to, `nStatusEnemy::WORKRATE_STATUS_TYPE`: 2 script (311), 3 normal, 4 rage; `changeWorkRateNo` casts it to that enum and skips `WORKRATE_STATUS_INVALID`. |
 
 ## Where the code reads it
 

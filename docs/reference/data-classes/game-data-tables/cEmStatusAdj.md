@@ -14,11 +14,11 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mDamageAtkAdj` | `f32` |  |  |
-| 0xc | `mShrinkAtkAdj` | `f32` |  |  |
-| 0x10 | `mBlowAtkAdj` | `f32` |  |  |
-| 0x14 | `mStaminaDamageAtkAdj` | `f32` |  |  |
-| 0x18 | `mOcdAtkAdj` | `f32` |  |  |
+| 0x8 | `mDamageAtkAdj` | `f32` |  | Added to the enemy's status HP damage adjustment while it rages: `uEnemy::makeDamageStatusAdj` adds it under `HP_DAMAGE_ATTACK_ADJ_STATUS` when `mIsRage`. 0.1 to 0.2. |
+| 0xc | `mShrinkAtkAdj` | `f32` |  | Added to the status shrink attack adjustment while raging; 0.2. |
+| 0x10 | `mBlowAtkAdj` | `f32` |  | Added to the status blow attack adjustment while raging; 0.2. |
+| 0x14 | `mStaminaDamageAtkAdj` | `f32` |  | The stamina damage adjustment while raging, 0.4 to 1.3 (read by `makeGuardAttackInfo`) *(inferred: the name)*. |
+| 0x18 | `mOcdAtkAdj` | `f32` |  | Added to the status ocd attack adjustment of each of the 31 conditions while raging (`makeDamageStatusAdj`); 0.15 to 0.5. |
 
 ## Where the code reads it
 

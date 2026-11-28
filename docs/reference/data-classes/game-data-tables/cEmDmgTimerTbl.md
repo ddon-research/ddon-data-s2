@@ -14,8 +14,8 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mType` | `u32` |  |  |
-| 0xc | `mTimer` | `f32` |  |  |
+| 0x8 | `mType` | `u32` |  | The kind of damage timer, 1 to 5 *(inferred from the name)*. |
+| 0xc | `mTimer` | `f32` |  | Its duration in frames; 60, 150, 300 and 600 most often *(inferred from the name)*. |
 
 ## Where the code reads it
 

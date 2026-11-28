@@ -57,6 +57,8 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`. The 
 
 ## Data model
 
+An `rCharacterEditTexturePalette` lists textures the editor paints on the face: `eyebrow`, `pl_makeup`, `pl_scar` and their NPC twins, 186 entries, each a number, a texture path and the random flag.
+
 <!-- data-model:generated begin -->
 The classes `rCharacterEditTexturePalette` holds its data in, from the DWARF layout records: 3 types with 6 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -70,8 +72,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cCharacterEditTexturePalette`](../../data-classes/game-data-tables/cCharacterEditTexturePalette.md) |  | `cCharacterEditPaletteBase` | 3 |
-| `rCharacterEditTexturePalette::MyDTI` |  | `MtDTI` | 0 |
+| [`cCharacterEditTexturePalette`](../../data-classes/game-data-tables/cCharacterEditTexturePalette.md) | One make-up, scar or eyebrow texture. | `cCharacterEditPaletteBase` | 3 |
+| `rCharacterEditTexturePalette::MyDTI` | The class's run-time type record (`MtDTI`); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rCharacterEditTexturePalette`
 

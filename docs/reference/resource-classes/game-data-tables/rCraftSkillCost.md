@@ -55,6 +55,8 @@ ddon-extractor's JSON agrees on all 910 values compared.
 
 ## Data model
 
+An `rCraftSkillCost` (`craftskill_cost.ckc`) holds, for each total of a pawn's craft skill points (0 to 181), four cost rates in percent, falling from 100 to about 6 *(inferred from the names)*.
+
 <!-- data-model:generated begin -->
 The classes `rCraftSkillCost` holds its data in, from the DWARF layout records: 2 types with 5 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -68,8 +70,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cCraftSkillCostData`](../../data-classes/game-data-tables/cCraftSkillCostData.md) |  | `MtObject` | 5 |
-| `rCraftSkillCost::MyDTI` |  | `MtDTI` | 0 |
+| [`cCraftSkillCostData`](../../data-classes/game-data-tables/cCraftSkillCostData.md) | The cost rates at one total of craft skill points. | `MtObject` | 5 |
+| `rCraftSkillCost::MyDTI` | The class's run-time type record (`MtDTI`); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rCraftSkillCost`
 

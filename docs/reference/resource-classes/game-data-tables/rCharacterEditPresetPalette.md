@@ -56,6 +56,8 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Data model
 
+An `rCharacterEditPresetPalette` lists the face presets: `preset_eye` (36 entries), `preset_nose` and `preset_mouth` (24 each), each a number and a facial joint preset (`rFacialEditJointPreset`).
+
 <!-- data-model:generated begin -->
 The classes `rCharacterEditPresetPalette` holds its data in, from the DWARF layout records: 3 types with 5 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -69,8 +71,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cCharacterEditPresetPalette`](../../data-classes/game-data-tables/cCharacterEditPresetPalette.md) |  | `cCharacterEditPaletteBase` | 2 |
-| `rCharacterEditPresetPalette::MyDTI` |  | `MtDTI` | 0 |
+| [`cCharacterEditPresetPalette`](../../data-classes/game-data-tables/cCharacterEditPresetPalette.md) | One eye, nose or mouth preset. | `cCharacterEditPaletteBase` | 2 |
+| `rCharacterEditPresetPalette::MyDTI` | The class's run-time type record (`MtDTI`); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rCharacterEditPresetPalette`
 

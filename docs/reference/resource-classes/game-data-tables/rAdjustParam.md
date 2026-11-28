@@ -54,6 +54,8 @@ ddon-extractor's JSON agrees on all 172 values compared.
 
 ## Data model
 
+An `rAdjustParam` is a list of single floats, and its meaning is the position: the reader asks for entry `i` by an enum of its own (`sEnemyManager::getEmAdjustParam(nEnemy::EM_ADJUST_PARAM)`, `sGame::getBaseParam`, `sObjCollision::getSystemParam`, `sPlayerManager::getWeightMax` takes entry 23 of the human adjust file). 98 files use it: the job files (`job09param.ajp`), the human and enemy common files (`hm_com.ajp`, `emAdjustParam.ajp`), the base status, the damage parameters (`calcDamageParam.ajp`) and the condition parameters (`ocdCommomParam.ajp`).
+
 <!-- data-model:generated begin -->
 The classes `rAdjustParam` holds its data in, from the DWARF layout records: 2 types with 1 field, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -67,8 +69,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cAdjustParam`](../../data-classes/game-data-tables/cAdjustParam.md) |  | `MtObject` | 1 |
-| `rAdjustParam::MyDTI` |  | `MtDTI` | 0 |
+| [`cAdjustParam`](../../data-classes/game-data-tables/cAdjustParam.md) | One tuning value; the file's entries are read by number, each number an enum of the reader. | `MtObject` | 1 |
+| `rAdjustParam::MyDTI` | The class's run-time type record (`MtDTI`); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rAdjustParam`
 

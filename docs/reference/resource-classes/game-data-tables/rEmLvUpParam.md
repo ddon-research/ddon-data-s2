@@ -57,6 +57,8 @@ The first 8 of 18 members. † ddon-extractor's value: the dump does not print t
 
 ## Data model
 
+An `rEmLvUpParam` (`.lup`, 316 files) is an enemy growth curve: 21 rows at levels 1, 5, 10, 20 ... 100, each with multipliers on HP, stagger and knock-back resistance (per region kind), conditions, attack and defence (base and weapon, physical and magic) and power. The file names say the curve's shape, by size and grade: `s_phy_b_ma_c` (small, physical grade b, magic grade c), `l_phy_a_ma_b` *(inferred from the names and the values)*. `cpEmLvUpCtrl` holds one row (`mpLvUpParam`).
+
 <!-- data-model:generated begin -->
 The classes `rEmLvUpParam` holds its data in, from the DWARF layout records: 2 types with 18 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -70,8 +72,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cEmLvUpParam`](../../data-classes/game-data-tables/cEmLvUpParam.md) |  | `MtObject` | 18 |
-| `rEmLvUpParam::MyDTI` |  | `MtDTI` | 0 |
+| [`cEmLvUpParam`](../../data-classes/game-data-tables/cEmLvUpParam.md) | An enemy's stat multipliers at one level. | `MtObject` | 18 |
+| `rEmLvUpParam::MyDTI` | The class's run-time type record (`MtDTI`); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rEmLvUpParam`
 

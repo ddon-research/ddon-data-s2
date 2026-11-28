@@ -14,11 +14,11 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mCountStart` | `u32` |  |  |
-| 0xc | `mCountEnd` | `u32` |  |  |
-| 0x10 | `mPercent` | `f32` |  |  |
-| 0x14 | `mParam0` | `s32` |  |  |
-| 0x18 | `mParam1` | `s32` |  |  |
+| 0x8 | `mCountStart` | `u32` |  | The hit count from which the reaction may fire *(inferred: `cpEnemyReact::checkCountConditions` reads the attack's table)*; 1 to 31. |
+| 0xc | `mCountEnd` | `u32` |  | The hit count at which it stops; 0 for no end *(inferred from the name)*. |
+| 0x10 | `mPercent` | `f32` |  | The chance it fires, in percent *(inferred from the name)*; 0 to 100. |
+| 0x14 | `mParam0` | `s32` |  | A parameter; 0 in every record. |
+| 0x18 | `mParam1` | `s32` |  | A parameter; 0 in every record. |
 
 ## Where the code reads it
 

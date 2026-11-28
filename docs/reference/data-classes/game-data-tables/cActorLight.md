@@ -14,14 +14,14 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mStageNo` | `s32` |  |  |
-| 0x10 | `mName` | `MtString` | 8 |  |
-| 0x20 | `mColor` | `MtVector3` | 16 |  |
-| 0x30 | `mBalance` | `f32` |  |  |
-| 0x34 | `mShadowAtten` | `MtFloat2` | 8 |  |
-| 0x40 | `mPos` | `MtVector3` | 16 |  |
-| 0x50 | `mStart` | `f32` |  |  |
-| 0x54 | `mEnd` | `f32` |  |  |
+| 0x8 | `mStageNo` | `s32` |  | The stage the light belongs to, a stage number of `stage_list.slt` *(inferred from the name; the two `actorlight.alix` files' values are not decoded yet)*. |
+| 0x10 | `mName` | `MtString` | 8 | The light's name *(inferred from the name)*. |
+| 0x20 | `mColor` | `MtVector3` | 16 | The light's colour, RGB in x, y, z *(inferred from the name and type)*. |
+| 0x30 | `mBalance` | `f32` |  | A blend weight of the light against the stage's own lighting *(inferred from the name)*. |
+| 0x34 | `mShadowAtten` | `MtFloat2` | 8 | Two shadow attenuation values *(inferred from the name)*. |
+| 0x40 | `mPos` | `MtVector3` | 16 | The light's position in the stage, world units *(inferred from the name)*. |
+| 0x50 | `mStart` | `f32` |  | The distance at which the light starts to fade *(inferred: paired with `mEnd`)*. |
+| 0x54 | `mEnd` | `f32` |  | The distance at which the light has faded out *(inferred: paired with `mStart`)*. |
 
 ## Where the code reads it
 

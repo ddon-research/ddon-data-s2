@@ -14,8 +14,8 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mLvDiff` | `s16` |  |  |
-| 0xc | `mLvAdj` | `f32[6]` |  |  |
+| 0x8 | `mLvDiff` | `s16` |  | The level difference (attacker minus defender) up to which the row applies; the six rows are -999, -20, -6, 6, 20, 999 *(inferred: the name and `sObjCollision::getLvAdjData(attacker, defender)`'s local `s32 diff`)*. |
+| 0xc | `mLvAdj` | `f32[6]` |  | The multipliers at that difference, one per `nObjCollision::LV_ADJ_TYPE`: damage, shrink, blow, ocd, down, stamina damage (`LV_ADJ_NUM` = 6). |
 
 ## Enums
 
@@ -23,7 +23,7 @@
 
 | Enumerator | Value | Meaning |
 | --- | --- | --- |
-| `DATA_VERSION` | 17 |  |
+| `DATA_VERSION` | 17 | The file version: `load` fails unless the `u32` at offset 0 equals it (`getDataVersion()`, [rTbl2](../../formats/rtbl2.md)). |
 
 ## Where the code reads it
 

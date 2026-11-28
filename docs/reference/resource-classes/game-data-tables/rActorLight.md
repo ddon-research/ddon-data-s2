@@ -46,6 +46,8 @@ A record, `cActorLight`, as DWARF lays it out in memory: `mStageNo` (`s32`, 0x8)
 
 ## Data model
 
+An `rActorLight` is a list of `cActorLight` records, each one light that a stage adds for its characters: the stage number, a name, an RGB colour, a balance against the stage light, shadow attenuation, a position and a start and end distance *(inferred from the members' names)*. The values of the two `actorlight.alix` files are not decoded yet, and no code beyond the load reads a field, so the names are all the evidence there is.
+
 <!-- data-model:generated begin -->
 The classes `rActorLight` holds its data in, from the DWARF layout records: 2 types with 8 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -59,8 +61,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cActorLight`](../../data-classes/game-data-tables/cActorLight.md) |  | `MtObject` | 8 |
-| `rActorLight::MyDTI` |  | `MtDTI` | 0 |
+| [`cActorLight`](../../data-classes/game-data-tables/cActorLight.md) | A light placed for an actor in a stage: its stage, colour, position and fade distances. | `MtObject` | 8 |
+| `rActorLight::MyDTI` | The class's run-time type record (`MtDTI`); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rActorLight`
 

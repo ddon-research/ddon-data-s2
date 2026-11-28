@@ -14,14 +14,14 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mEmCategory` | `u32` |  |  |
-| 0xc | `mDmReactionType` | `u32` |  |  |
-| 0x10 | `mDirJudgeType` | `u32` |  |  |
-| 0x14 | `mIsAdjustDir` | `bool` |  |  |
-| 0x15 | `mIsWeightSpeedXZ` | `bool` |  |  |
-| 0x16 | `mIsWeightSpeedY` | `bool` |  |  |
-| 0x17 | `mIsWeightAccXZ` | `bool` |  |  |
-| 0x18 | `mIsWeightAccY` | `bool` |  |  |
+| 0x8 | `mEmCategory` | `u32` |  | The enemy's body class, `nEnemy::EM_CLASS_TYPE`: 0 two-legged, 4 four-legged, 7 floating, 10 human, ... 12 weak aggressive (`getEmDamageDirBlowInfo(emType, …)` takes that enum). |
+| 0xc | `mDmReactionType` | `u32` |  | The reaction, `nObjCollision::SHRINK_BLOW_TYPE`: 0 small stagger to 6 wind, and +256 for the airborne variant (`_AIR`, 256 to 262) *(the enum: its values match)*. |
+| 0x10 | `mDirJudgeType` | `u32` |  | How the reaction's direction is judged, 0, 1 or 3 *(inferred from the name)*. |
+| 0x14 | `mIsAdjustDir` | `bool` |  | The enemy turns to the hit's direction *(inferred from the name)*. |
+| 0x15 | `mIsWeightSpeedXZ` | `bool` |  | The horizontal speed scales with weight ([rDmVecWeightParam](../../resource-classes/game-data-tables/rDmVecWeightParam.md)'s `mWeightAdjSpeedXZ`) *(inferred: the names match)*. |
+| 0x16 | `mIsWeightSpeedY` | `bool` |  | The vertical speed scales with weight (`mWeightAdjSpeedY`). |
+| 0x17 | `mIsWeightAccXZ` | `bool` |  | The horizontal acceleration scales with weight (`mWeightAdjAccXZ`). |
+| 0x18 | `mIsWeightAccY` | `bool` |  | The vertical acceleration scales with weight (`mWeightAdjAccY`). |
 
 ## Enums
 
@@ -29,7 +29,7 @@
 
 | Enumerator | Value | Meaning |
 | --- | --- | --- |
-| `DATA_VERSION` | 2 |  |
+| `DATA_VERSION` | 2 | The file version: `load` fails unless the `u32` at offset 0 equals it (`getDataVersion()`, [rTbl2](../../formats/rtbl2.md)). |
 
 ## Where the code reads it
 

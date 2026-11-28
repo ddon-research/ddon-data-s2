@@ -61,6 +61,8 @@ The first 8 of 16 members.
 
 ## Data model
 
+An `rDmJobAdjParam` (`dmJobAdj.dja`) holds one row per job (Fighter to Spirit Lancer, `nHuman::JOB_ENUM`) with that job's multipliers on damage, stamina damage, knock-back by abilities, conditions on human enemies, damage to tired targets and in openings, the caps of its attack-to-defence rate, the healing terms and the level-based knock-back resistance. `sObjCollision::getDmJobAdjParam(jobID)` finds the row, and `calcDamagePrepare` takes it first ([combat](../../../explanation/features/combat.md#how-a-hit-resolves)); [jobs](../../../explanation/features/jobs.md).
+
 <!-- data-model:generated begin -->
 The classes `rDmJobAdjParam` holds its data in, from the DWARF layout records: 2 types with 16 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -74,8 +76,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cDmJobAdjParam`](../../data-classes/game-data-tables/cDmJobAdjParam.md) |  | `MtObject` | 16 |
-| `rDmJobAdjParam::MyDTI` |  | `MtDTI` | 0 |
+| [`cDmJobAdjParam`](../../data-classes/game-data-tables/cDmJobAdjParam.md) | One job's damage adjustments. | `MtObject` | 16 |
+| `rDmJobAdjParam::MyDTI` | The class's run-time type record (`MtDTI`); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rDmJobAdjParam`
 

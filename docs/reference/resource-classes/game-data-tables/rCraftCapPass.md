@@ -59,6 +59,8 @@ ddon-extractor's JSON agrees on all 48 values compared.
 
 ## Data model
 
+An `rCraftCapPass` (`craft_common/craft/craf_cap.ccp`, with copies in two UI archives) holds the steps of the crafting level cap: 8 rows, each a recipe number (the server's), the level the step starts at, the cap it sets (16, 21, 26, ... 51, each cap the next row's start), the game version that raised it (1.0 to 2.3) and its order. `sCraftManager::getCraftCapDataFromStartLv` and `getCraftCapDataFromCapLv` find a row by either level. [Crafting tables](../../../explanation/resources/crafting-tables.md); the crafting feature: [Items, equipment and crafting](../../../explanation/features/items.md).
+
 <!-- data-model:generated begin -->
 The classes `rCraftCapPass` holds its data in, from the DWARF layout records: 2 types with 6 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
 
@@ -72,8 +74,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
-| [`cCraftCapPassData`](../../data-classes/game-data-tables/cCraftCapPassData.md) |  | `MtObject` | 6 |
-| `rCraftCapPass::MyDTI` |  | `MtDTI` | 0 |
+| [`cCraftCapPassData`](../../data-classes/game-data-tables/cCraftCapPassData.md) | One raise of the craft level cap: the recipe, the level it starts at, the new cap and the version that raised it. | `MtObject` | 6 |
+| `rCraftCapPass::MyDTI` | The class's run-time type record (`MtDTI`); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rCraftCapPass`
 

@@ -14,8 +14,8 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mSpdRate1` | `u32` |  |  |
-| 0xc | `mSpdRate2` | `u32` |  |  |
+| 0x8 | `mSpdRate1` | `u32` |  | The craft time rate of kind 0, per mille, at the row's level: `cCraftSkill::getSpdRate(type, Lv)` takes row `Lv`, and `cCraftSkillSpdData::getRate(type)` returns `mSpdRate1` for type 0. 1000 at level 0 falling to 400 at 120. |
+| 0xc | `mSpdRate2` | `u32` |  | The rate of kind 1 (`getRate(1)`): 995 falling to 40. |
 
 ## Enums
 
@@ -23,7 +23,7 @@
 
 | Enumerator | Value | Meaning |
 | --- | --- | --- |
-| `DATA_VERSION` | 3 |  |
+| `DATA_VERSION` | 3 | The file version: `load` fails unless the `u32` at offset 0 equals it (`getDataVersion()`, [rTbl2](../../formats/rtbl2.md)). |
 
 ## Where the code reads it
 

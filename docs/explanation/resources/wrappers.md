@@ -14,6 +14,14 @@ Most resource files are built on one of three shared formats: the archive, which
 | rTbl2 | `rTbl2<T> : rTbl2Base : cResource` (`DD_ONLINE/prog/rTbl2.h`) | a version, then a count and an array of records of one type | 160 of the 291 resource classes: the game's parameter tables |
 | Own layout | a direct `cResource` subclass with its own `load` | anything: textures, models, motions, collision, sound banks | the framework's media classes and a few game files |
 
+The question the diagram answers: how does a class join a family? A solid arrow with a hollow head points from a class to its base (DWARF inheritance); the dashed arrow is a call in a rendered body. Archives and tables join by deriving, XFS by a call from the class's own `load`, and an own-layout class derives straight from `cResource`. `rAdjustParam`, `rAIFSM`, `rTexture` and `rModel` are examples of their families.
+
+```mermaid
+--8<-- "diagrams/resources-wrapper-families.mmd"
+```
+
+Legend: violet, MT; blue, XFramework; green, the game (`DD_ONLINE/prog`). Parameters are drawn without their `&` and `*`.
+
 ## Archives
 
 An archive exists so that many small files travel as one, and so that one area or menu can be loaded with one request. An entry is a complete resource file under its own path and type; loading the archive creates each entry as a resource of that type ([Inner resources](lifecycle.md#inner-resources-archives)). The variant with ids instead of entries, ARCS, adds no data: it names resources another archive already loaded, so that a set can be held together. The archive gives each entry a quality offset and lets a path filter skip entries.

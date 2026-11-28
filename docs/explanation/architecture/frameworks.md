@@ -17,6 +17,23 @@ The DWARF compile units fall into three trees by their `DW_AT_comp_dir` and name
 
 `capdev200` holding MT and XFramework beside `DD_ONLINE` suggests a framework shared across Capcom titles and dropped into the game's tree *(inferred from the paths)*. MT has no class of its own outside `Mt*`, and none of MT's reconstructed headers names an XFramework or game type: the dependency runs one way.
 
+## Which tree includes which
+
+The question the table answers: how much do the trees' files include from each other? A cell counts the quoted `#include` lines of the reconstruction's export from the row's tree to the column's, with the number of files that have at least one such line in brackets. These are the export's includes, which the reconstructor writes for the declarations each file needs; the original source's includes are not in the ELF, so the table shows how the reconstructed declarations depend on each other, not how Capcom's files did.
+
+| From \ to | MT | XFramework | Game |
+| --- | --- | --- | --- |
+| MT (171 files) | 752 (146) | 16 (3) | 320 (3) |
+| XFramework (723 files) | 3,900 (659) | 2,373 (658) | 1 (1) |
+| Game (2,030 files) | 10,319 (1,966) | 4,529 (1,023) | 12,691 (1,793) |
+
+Below the diagonal, a tree includes the one under it: the game reads MT in almost every file (1,966 of 2,030) and XFramework in half of them. Above it, 337 lines come from four `.cpp` files, and no header of MT or XFramework includes upward:
+
+- `MT/MtCollection.instances.cpp` holds 294 explicit instantiations of `MtTypedArray<T>` for 293 element types, 279 of them the protocol's `CData*` structures. 52 of its 190 upward includes define a type the file names; the others name none of their types in it.
+- `MT/MtCollection.cpp` (141 upward includes), `MT/MtCollisionUtil.cpp` (5) and `XFramework/cInstancing.cpp` (1, `uOmSwingModel.h`) name none of the types those headers define. The lines come from the reconstruction, not from a use in the file.
+
+The 113 headers of `generated/`, which the reconstructor writes for types without one owning header, and ZLIB's one file are outside the table; no include is left unresolved. The counts are `include_dsm.py`'s and the uses `upward_uses.py`'s, over the export's `recompilation/src` (`specs/031-hybrid-reconstruction/research/scripts/arch-views-client-1/` in the reconstructor's repository).
+
 ## Who owns what
 
 | Concern | MT | XFramework | Game (`DD_ONLINE`) |

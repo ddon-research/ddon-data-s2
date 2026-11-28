@@ -137,8 +137,9 @@ __attribute__((weak)) MtVector2 sEnemyManager::getLosDistDataParam(u32 num) {
 }
 
 __attribute__((weak)) void sEnemyManager::setLODDist(uBaseModel* bm) {
-    DDON_STUB("sEnemyManager::setLODDist")
-    /* stub */
+    sUnitManager::cLODDistData* pLodData = getLodDistData(getLodDistDataKind(bm));
+    *reinterpret_cast<f32*>(reinterpret_cast<char*>(bm) + 0x190) = pLodData->getLow();
+    *reinterpret_cast<f32*>(reinterpret_cast<char*>(bm) + 0x194) = pLodData->getMed();
 }
 
 f32 sEnemyManager::getShakeChanceAdjust(u32 index) const {

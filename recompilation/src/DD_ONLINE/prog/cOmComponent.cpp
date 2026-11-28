@@ -123,8 +123,35 @@ void cOmComponent::reqKill() {
 }
 
 __attribute__((weak)) void cOmComponent::updatePtr() {
-    DDON_STUB("cOmComponent::updatePtr")
-    /* stub */
+    if (mpuCatchOld != nullptr) {
+        if (!mpuCatchOld->isEnable()) {
+            mpuCatchOld = nullptr;
+        }
+    }
+    if (mpOmControl != nullptr) {
+        if (mpOmControl->mRnoState != cOmControl::RNO_STATE_ENABLE) {
+            mpOmControl = nullptr;
+            return;
+        }
+        uBaseModel*& t1 = mpOmControl->mpuModel;
+        if (t1 != nullptr) {
+            if (!t1->isEnable()) {
+                t1 = nullptr;
+            }
+        }
+        uOmSimple*& t2 = mpOmControl->mpuModel2;
+        if (t2 != nullptr) {
+            if (!t2->isEnable()) {
+                t2 = nullptr;
+            }
+        }
+        uSoundGenerator*& t3 = mpOmControl->mpuSndGen;
+        if (t3 != nullptr) {
+            if (!t3->isEnable()) {
+                t3 = nullptr;
+            }
+        }
+    }
 }
 
 __attribute__((weak)) void cOmComponent::createComponent(cpComponent* pRootCP, MtObject* pOwner, u32 questNo) {

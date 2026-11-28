@@ -1306,8 +1306,17 @@ __attribute__((weak)) bool rItemList::rEquipParamS32::load(MtDataReader& in) {
 }
 
 __attribute__((weak)) bool rItemList::rEquipParamS32::save(MtDataWriter& out) {
-    DDON_STUB("rItemList::rEquipParamS32::save")
-    return {};
+    out.writeU8(mKindType);
+    out.writeU8(mForm);
+    switch (mForm) {
+    case FORM_TYPE_S32:
+        out.writeS32(mValue.mValueS32);
+        break;
+    case FORM_TYPE_U32:
+        out.writeU32(mValue.mValueU32);
+        break;
+    }
+    return true;
 }
 
 inline rItemList::rEquipParamS32::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

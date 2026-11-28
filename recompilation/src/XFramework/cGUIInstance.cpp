@@ -31,9 +31,7 @@ void* cGUIInstAnimControl::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-cGUIInstAnimControl::cGUIInstAnimControl() {
-    DDON_STUB("cGUIInstAnimControl::cGUIInstAnimControl")
-    /* stub */
+cGUIInstAnimControl::cGUIInstAnimControl() : mAnimSectionNum(0), mNowValue(-1), mSectionCurrentFrame(0.0f), mUseSequence(false), mpAnimSection(nullptr), mpNowAnimSection(nullptr) {
 }
 
 cGUIInstAnimControl::~cGUIInstAnimControl() {
@@ -97,8 +95,8 @@ __attribute__((weak)) void cGUIInstAnimControl::playSequence(f32 delta) {
 }
 
 __attribute__((weak)) void cGUIInstAnimControl::setExtendData(void* pData) {
-    DDON_STUB("cGUIInstAnimControl::setExtendData")
-    /* stub */
+    mAnimSectionNum = *static_cast<u32*>(pData);
+    mpAnimSection = reinterpret_cast<nGUI::ANIM_SECTION*>(static_cast<u32*>(pData) + 1);
 }
 
 void cGUIInstAnimControl::copyExtendData(cGUIInstance* pInstance) {
@@ -112,8 +110,8 @@ inline cGUIInstAnimControl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 cGUIInstAnimControl::MyDTI cGUIInstAnimControl::DTI("cGUIInstAnimControl", &::cGUIInstAnimVariable::DTI, 320ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* cGUIInstAnimControl::MyDTI::newInstance() const {
-    DDON_STUB("cGUIInstAnimControl::MyDTI::newInstance")
-    return nullptr;
+    // workaround
+    return new (MtMemoryAllocator::getAllocator(cGUIInstAnimControl::DTI)->memAlloc(sizeof(cGUIInstAnimControl), 16u, cGUIInstAnimControl::DTI.getID())) cGUIInstAnimControl;
 }
 
 const MtDTI& cGUIInstAnimVariable::getDTI() const {
@@ -124,9 +122,7 @@ void* cGUIInstAnimVariable::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-cGUIInstAnimVariable::cGUIInstAnimVariable() {
-    DDON_STUB("cGUIInstAnimVariable::cGUIInstAnimVariable")
-    /* stub */
+cGUIInstAnimVariable::cGUIInstAnimVariable() : mVariableId(0xffffffff), mpVariable(nullptr) {
 }
 
 cGUIInstAnimVariable::~cGUIInstAnimVariable() {
@@ -171,8 +167,8 @@ inline cGUIInstAnimVariable::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t
 cGUIInstAnimVariable::MyDTI cGUIInstAnimVariable::DTI("cGUIInstAnimVariable", &::cGUIInstAnimation::DTI, 288ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* cGUIInstAnimVariable::MyDTI::newInstance() const {
-    DDON_STUB("cGUIInstAnimVariable::MyDTI::newInstance")
-    return nullptr;
+    // workaround
+    return new (MtMemoryAllocator::getAllocator(cGUIInstAnimVariable::DTI)->memAlloc(sizeof(cGUIInstAnimVariable), 16u, cGUIInstAnimVariable::DTI.getID())) cGUIInstAnimVariable;
 }
 
 const MtDTI& cGUIInstAnimation::getDTI() const {
@@ -183,9 +179,10 @@ void* cGUIInstAnimation::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-cGUIInstAnimation::cGUIInstAnimation() {
-    DDON_STUB("cGUIInstAnimation::cGUIInstAnimation")
-    /* stub */
+cGUIInstAnimation::cGUIInstAnimation() : mCurrentFrame(0.0f), mStopFrame(-1.0f), mMaskType(0), mBillboard(0), mFoundation(0), mSpeed(1.0f), mResourceId(0xffffffff), mAnimationId(0xffffffff), mpObject(nullptr), mpObjRoot(nullptr) {
+    mAttr |= ATTR_PLAYABLE;
+    mDeleteGUIObject = 1;
+    mDelete_pObjectBuffer = 1;
 }
 
 cGUIInstAnimation::~cGUIInstAnimation() {
@@ -616,8 +613,8 @@ inline cGUIInstAnimation::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 cGUIInstAnimation::MyDTI cGUIInstAnimation::DTI("cGUIInstAnimation", &::cGUIInstNull::DTI, 272ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* cGUIInstAnimation::MyDTI::newInstance() const {
-    DDON_STUB("cGUIInstAnimation::MyDTI::newInstance")
-    return nullptr;
+    // workaround
+    return new (MtMemoryAllocator::getAllocator(cGUIInstAnimation::DTI)->memAlloc(sizeof(cGUIInstAnimation), 16u, cGUIInstAnimation::DTI.getID())) cGUIInstAnimation;
 }
 
 const MtDTI& cGUIInstNull::getDTI() const {
@@ -629,8 +626,31 @@ void* cGUIInstNull::operator new(size_t sz, void* p_addr) {
 }
 
 cGUIInstNull::cGUIInstNull() {
-    DDON_STUB("cGUIInstNull::cGUIInstNull")
-    /* stub */
+    mDrawPass = 0;
+    mDepthState = 0;
+    mAlignment = 0;
+    mColorControl = 2;
+    mResolutionAdjust = 0;
+    mParentResolutionAdjust = 1;
+    mReferencePosition = 1;
+    mReferenceRotation = 1;
+    mReferenceScaleX = 3;
+    mReferenceScaleY = 3;
+    mReferenceScaleZ = 3;
+    mAmbientColor.rgba = 0;
+    mColorScale = MtVector4(1.0f, 1.0f, 1.0f, 1.0f);
+    mPosition.x = 0.0f;
+    mPosition.y = 0.0f;
+    mPosition.z = 0.0f;
+    mPosition.w = 0.0f;
+    mScale.x = 1.0f;
+    mScale.y = 1.0f;
+    mScale.z = 1.0f;
+    mScale.w = 0.0f;
+    mRotation.x = 0.0f;
+    mRotation.y = 0.0f;
+    mRotation.z = 0.0f;
+    mRotation.w = 0.0f;
 }
 
 cGUIInstNull::~cGUIInstNull() {
@@ -641,8 +661,34 @@ MtUI* cGUIInstNull::createUI(MtProperty& prop) {
 }
 
 __attribute__((weak)) void cGUIInstNull::createProperty(MtPropertyList& s) {
-    DDON_STUB("cGUIInstNull::createProperty")
-    /* stub */
+    this->cGUIInstance::createProperty(s);
+    if (cGUIInstNull::DTI == getDTI()) {
+        s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "DrawPass", reinterpret_cast<MT_MFUNC>(&::cGUIInstNull::getDrawPass), reinterpret_cast<MT_MFUNC>(&::cGUIInstNull::setDrawPass), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+        s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "DepthState", reinterpret_cast<MT_MFUNC>(&::cGUIInstNull::getDepthState), reinterpret_cast<MT_MFUNC>(&::cGUIInstNull::setDepthState), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    }
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "Alignment", reinterpret_cast<MT_MFUNC>(&::cGUIInstNull::getAlignment), reinterpret_cast<MT_MFUNC>(&::cGUIInstNull::setAlignment), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    if (getDTI().getID() == cGUIInstNull::DTI.getID()) {
+        s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "ResolutionAdjust", reinterpret_cast<MT_MFUNC>(&::cGUIInstNull::getResolutionAdjust), reinterpret_cast<MT_MFUNC>(&::cGUIInstNull::setResolutionAdjust), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    }
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_BOOL, "ReferencePosition", reinterpret_cast<MT_MFUNC>(&::cGUIInstNull::isReferencePosition), reinterpret_cast<MT_MFUNC>(&::cGUIInstNull::setReferencePosition), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_BOOL, "ReferenceRotation", reinterpret_cast<MT_MFUNC>(&::cGUIInstNull::isReferenceRotation), reinterpret_cast<MT_MFUNC>(&::cGUIInstNull::setReferenceRotation), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "ReferenceScaleX", reinterpret_cast<MT_MFUNC>(&::cGUIInstNull::getReferenceScaleX), reinterpret_cast<MT_MFUNC>(&::cGUIInstNull::setReferenceScaleX), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "ReferenceScaleY", reinterpret_cast<MT_MFUNC>(&::cGUIInstNull::getReferenceScaleY), reinterpret_cast<MT_MFUNC>(&::cGUIInstNull::setReferenceScaleY), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "ReferenceScaleZ", reinterpret_cast<MT_MFUNC>(&::cGUIInstNull::getReferenceScaleZ), reinterpret_cast<MT_MFUNC>(&::cGUIInstNull::setReferenceScaleZ), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_F32, "PosX", reinterpret_cast<MT_MFUNC>(&::cGUIInstNull::getPositionX), reinterpret_cast<MT_MFUNC>(&::cGUIInstNull::setPositionX), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_F32, "PosY", reinterpret_cast<MT_MFUNC>(&::cGUIInstNull::getPositionY), reinterpret_cast<MT_MFUNC>(&::cGUIInstNull::setPositionY), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_F32, "PosZ", reinterpret_cast<MT_MFUNC>(&::cGUIInstNull::getPositionZ), reinterpret_cast<MT_MFUNC>(&::cGUIInstNull::setPositionZ), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_F32, "SclX", reinterpret_cast<MT_MFUNC>(&::cGUIInstNull::getScaleX), reinterpret_cast<MT_MFUNC>(&::cGUIInstNull::setScaleX), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_F32, "SclY", reinterpret_cast<MT_MFUNC>(&::cGUIInstNull::getScaleY), reinterpret_cast<MT_MFUNC>(&::cGUIInstNull::setScaleY), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_F32, "SclZ", reinterpret_cast<MT_MFUNC>(&::cGUIInstNull::getScaleZ), reinterpret_cast<MT_MFUNC>(&::cGUIInstNull::setScaleZ), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_F32, "RotationX", reinterpret_cast<MT_MFUNC>(&::cGUIInstNull::getRotationX), reinterpret_cast<MT_MFUNC>(&::cGUIInstNull::setRotationX), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_F32, "RotationY", reinterpret_cast<MT_MFUNC>(&::cGUIInstNull::getRotationY), reinterpret_cast<MT_MFUNC>(&::cGUIInstNull::setRotationY), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_F32, "RotationZ", reinterpret_cast<MT_MFUNC>(&::cGUIInstNull::getRotationZ), reinterpret_cast<MT_MFUNC>(&::cGUIInstNull::setRotationZ), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_F32, "Rotation", reinterpret_cast<MT_MFUNC>(&::cGUIInstNull::getRotationZ), reinterpret_cast<MT_MFUNC>(&::cGUIInstNull::setRotationZ), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_U32, "ColorControl", reinterpret_cast<MT_MFUNC>(&::cGUIInstNull::getColorControl), reinterpret_cast<MT_MFUNC>(&::cGUIInstNull::setColorControl), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_VECTOR4, "ColorScale", reinterpret_cast<MT_MFUNC>(&::cGUIInstNull::getColorScale), reinterpret_cast<MT_MFUNC>(&::cGUIInstNull::setColorScale), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_COLOR, "AmbientColor", reinterpret_cast<MT_MFUNC>(&::cGUIInstNull::getAmbientColor), reinterpret_cast<MT_MFUNC>(&::cGUIInstNull::setAmbientColor), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
+    s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_F32, "Saturation", reinterpret_cast<MT_MFUNC>(&::cGUIInstNull::getSaturation), reinterpret_cast<MT_MFUNC>(&::cGUIInstNull::setSaturation), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
 }
 
 static auto ddon_emit_0x01b71640 __attribute__((used)) = &cGUIInstNull::setDrawPass;
@@ -694,8 +740,11 @@ __attribute__((weak)) void cGUIInstNull::setReferencePosition(bool v) {
 static auto ddon_emit_0x01b716b0 __attribute__((used)) = &cGUIInstNull::isReferencePosition;
 
 __attribute__((weak)) void cGUIInstNull::setReferenceRotation(bool v) {
-    DDON_STUB("cGUIInstNull::setReferenceRotation")
-    /* stub */
+    if (isReferenceRotation() == v) {
+        return;
+    }
+    mReferenceRotation = v;
+    *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 0x5a) |= 1;
 }
 
 static auto ddon_emit_0x01b716c0 __attribute__((used)) = &cGUIInstNull::isReferenceRotation;
@@ -938,8 +987,8 @@ inline cGUIInstNull::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u
 cGUIInstNull::MyDTI cGUIInstNull::DTI("cGUIInstNull", &::cGUIInstance::DTI, 224ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* cGUIInstNull::MyDTI::newInstance() const {
-    DDON_STUB("cGUIInstNull::MyDTI::newInstance")
-    return nullptr;
+    // workaround
+    return new (MtMemoryAllocator::getAllocator(cGUIInstNull::DTI)->memAlloc(sizeof(cGUIInstNull), 16u, cGUIInstNull::DTI.getID())) cGUIInstNull;
 }
 
 const MtDTI& cGUIInstRoot::getDTI() const {
@@ -951,8 +1000,7 @@ void* cGUIInstRoot::operator new(size_t sz, u32 align) {
 }
 
 cGUIInstRoot::cGUIInstRoot() {
-    DDON_STUB("cGUIInstRoot::cGUIInstRoot")
-    /* stub */
+    mAttr |= ATTR_EXECUTE;
 }
 
 cGUIInstRoot::~cGUIInstRoot() {
@@ -965,8 +1013,35 @@ MtUI* cGUIInstRoot::createUI(MtProperty& prop) {
 }
 
 __attribute__((weak)) void cGUIInstRoot::createProperty(MtPropertyList& s) {
-    DDON_STUB("cGUIInstRoot::createProperty")
-    /* stub */
+    this->cGUIInstance::createProperty(s);
+    if (MtProperty* t1 = s.find("Mouse Reaction")) {
+        t1->mAttr |= MtProperty::ATTR_READONLY;
+    }
+    if (MtProperty* t4 = s.find("Play")) {
+        t4->mAttr |= MtProperty::ATTR_READONLY;
+    }
+    if (MtProperty* t7 = s.find("Priority")) {
+        t7->mAttr |= MtProperty::ATTR_READONLY;
+    }
+    if (MtProperty* t10 = s.find("Visible")) {
+        t10->mAttr |= MtProperty::ATTR_READONLY;
+    }
+    s << MtProperty(static_cast<MtObject*>(this), "Event00", reinterpret_cast<MT_MFUNC32>(&cGUIInstRoot::triggerEvent), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "Event01", reinterpret_cast<MT_MFUNC32>(&cGUIInstRoot::triggerEvent), 0u, 1u);
+    s << MtProperty(static_cast<MtObject*>(this), "Event02", reinterpret_cast<MT_MFUNC32>(&cGUIInstRoot::triggerEvent), 0u, 2u);
+    s << MtProperty(static_cast<MtObject*>(this), "Event03", reinterpret_cast<MT_MFUNC32>(&cGUIInstRoot::triggerEvent), 0u, 3u);
+    s << MtProperty(static_cast<MtObject*>(this), "Event04", reinterpret_cast<MT_MFUNC32>(&cGUIInstRoot::triggerEvent), 0u, 4u);
+    s << MtProperty(static_cast<MtObject*>(this), "Event05", reinterpret_cast<MT_MFUNC32>(&cGUIInstRoot::triggerEvent), 0u, 5u);
+    s << MtProperty(static_cast<MtObject*>(this), "Event06", reinterpret_cast<MT_MFUNC32>(&cGUIInstRoot::triggerEvent), 0u, 6u);
+    s << MtProperty(static_cast<MtObject*>(this), "Event07", reinterpret_cast<MT_MFUNC32>(&cGUIInstRoot::triggerEvent), 0u, 7u);
+    s << MtProperty(static_cast<MtObject*>(this), "Event08", reinterpret_cast<MT_MFUNC32>(&cGUIInstRoot::triggerEvent), 0u, 8u);
+    s << MtProperty(static_cast<MtObject*>(this), "Event09", reinterpret_cast<MT_MFUNC32>(&cGUIInstRoot::triggerEvent), 0u, 9u);
+    s << MtProperty(static_cast<MtObject*>(this), "Event10", reinterpret_cast<MT_MFUNC32>(&cGUIInstRoot::triggerEvent), 0u, 10u);
+    s << MtProperty(static_cast<MtObject*>(this), "Event11", reinterpret_cast<MT_MFUNC32>(&cGUIInstRoot::triggerEvent), 0u, 11u);
+    s << MtProperty(static_cast<MtObject*>(this), "Event12", reinterpret_cast<MT_MFUNC32>(&cGUIInstRoot::triggerEvent), 0u, 12u);
+    s << MtProperty(static_cast<MtObject*>(this), "Event13", reinterpret_cast<MT_MFUNC32>(&cGUIInstRoot::triggerEvent), 0u, 13u);
+    s << MtProperty(static_cast<MtObject*>(this), "Event14", reinterpret_cast<MT_MFUNC32>(&cGUIInstRoot::triggerEvent), 0u, 14u);
+    s << MtProperty(static_cast<MtObject*>(this), "Event15", reinterpret_cast<MT_MFUNC32>(&cGUIInstRoot::triggerEvent), 0u, 15u);
 }
 
 void cGUIInstRoot::calcMatrix(const MtMatrix& wmat) {
@@ -1008,8 +1083,7 @@ inline cGUIInstRoot::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u
 cGUIInstRoot::MyDTI cGUIInstRoot::DTI("cGUIInstRoot", &::cGUIInstance::DTI, 144ul, 0u, 2u);
 
 __attribute__((weak)) MtObject* cGUIInstRoot::MyDTI::newInstance() const {
-    DDON_STUB("cGUIInstRoot::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) cGUIInstRoot;
 }
 
 const MtDTI& cGUIInstScissorMask::getDTI() const {
@@ -1020,9 +1094,8 @@ void* cGUIInstScissorMask::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-cGUIInstScissorMask::cGUIInstScissorMask() {
-    DDON_STUB("cGUIInstScissorMask::cGUIInstScissorMask")
-    /* stub */
+cGUIInstScissorMask::cGUIInstScissorMask() : mSize(128, 128) {
+    *reinterpret_cast<volatile u32*>(reinterpret_cast<u8*>(this) + 0xe0) |= 3u;
 }
 
 cGUIInstScissorMask::~cGUIInstScissorMask() {
@@ -1088,8 +1161,8 @@ inline cGUIInstScissorMask::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 cGUIInstScissorMask::MyDTI cGUIInstScissorMask::DTI("cGUIInstScissorMask", &::cGUIInstNull::DTI, 272ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* cGUIInstScissorMask::MyDTI::newInstance() const {
-    DDON_STUB("cGUIInstScissorMask::MyDTI::newInstance")
-    return nullptr;
+    // workaround
+    return new (MtMemoryAllocator::getAllocator(cGUIInstScissorMask::DTI)->memAlloc(sizeof(cGUIInstScissorMask), 16u, cGUIInstScissorMask::DTI.getID())) cGUIInstScissorMask;
 }
 
 const MtDTI& cGUIInstance::getDTI() const {
@@ -1188,8 +1261,14 @@ bool cGUIInstance::isVisible() const {
 }
 
 __attribute__((weak)) void cGUIInstance::setVisible(bool v) {
-    DDON_STUB("cGUIInstance::setVisible")
-    /* stub */
+    if (static_cast<bool>(mAttr & ATTR_VISIBLE) == v) {
+        return;
+    }
+    if (v) {
+        mAttr |= ATTR_VISIBLE;
+    } else {
+        mAttr &= ~ATTR_VISIBLE;
+    }
 }
 
 bool cGUIInstance::isPlay() const {
@@ -1205,8 +1284,14 @@ bool cGUIInstance::isMouseReaction() const {
 static auto ddon_emit_0x01b715e0 __attribute__((used)) = &cGUIInstance::setMouseReaction;
 
 __attribute__((weak)) void cGUIInstance::setExecute(bool v) {
-    DDON_STUB("cGUIInstance::setExecute")
-    /* stub */
+    if (static_cast<bool>(mAttr & ATTR_EXECUTE) == v) {
+        return;
+    }
+    if (v) {
+        mAttr |= ATTR_EXECUTE;
+    } else {
+        mAttr &= ~ATTR_EXECUTE;
+    }
 }
 
 bool cGUIInstance::isAnimationEnd() const {
@@ -1315,5 +1400,21 @@ cGUIInstance::MyDTI cGUIInstance::DTI("cGUIInstance", &::MtObject::DTI, 144ul, 0
 
 MtObject* cGUIInstance::MyDTI::newInstance() const {
     return nullptr;
+}
+
+inline cGUIInstance::cGUIInstance() {
+    mId = 0xffffffff;
+    mPriority = 0;
+    mDuplicateId = 0xffffffff;
+    mDrawView = 0xf;
+    mInitParamNum = 0;
+    mpInitParam = nullptr;
+    mpChild = nullptr;
+    mpNext = nullptr;
+    mpParent = nullptr;
+    mpUnit = nullptr;
+    mpResource = nullptr;
+    mAttr = ATTR_VISIBLE | ATTR_PLAY | ATTR_UPDATE_MATRIX | ATTR_UPDATE_PRIORITY;
+    mIsDeleteChild = true;
 }
 

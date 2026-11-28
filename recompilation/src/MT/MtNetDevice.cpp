@@ -220,8 +220,16 @@ __attribute__((weak)) MtObject* MtNetServiceError::MyDTI::newInstance() const {
 }
 
 __attribute__((weak)) void MtNetTime::updateTime() {
-    DDON_STUB("MtNetTime::updateTime")
-    /* stub */
+    mCS.lock();
+    SceKernelTimespec tp;
+    sceKernelClockGettime(4, &tp);
+    time_t now_time = tp.tv_sec * 1000 + tp.tv_nsec / u64(1000000);
+    time_t diff_time = now_time - mBaseMsecs;
+    if (diff_time > 0) {
+        mTotalTime += diff_time;
+    }
+    mBaseMsecs = now_time;
+    mCS.unlock();
 }
 
 MtNetTime::Total MtNetTime::getTotalTime() const {

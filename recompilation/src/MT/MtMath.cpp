@@ -72,8 +72,17 @@ __attribute__((weak)) void MtMatrix::setLookAtLH(const MtVector3& eye, const MtV
 }
 
 __attribute__((weak)) void MtMatrix::setPerspectiveFovRH(f32 near_plane, f32 far_plane, f32 fov, f32 aspect) {
-    DDON_STUB("MtMatrix::setPerspectiveFovRH")
-    /* stub */
+    f32 h = 1.0f / tanf(fov * 0.5f);
+    f32 w = h / aspect;
+    f32 q = far_plane / (far_plane - near_plane);
+    
+    *this = MtMatrix::Identity;
+    m[0].x = w;
+    m[1].y = h;
+    m[2].z = -q;
+    m[2].w = -1.0f;
+    m[3].w = 0.0f;
+    m[3].z = -q * near_plane;
 }
 
 void MtMatrix::setPerspectiveFovLH(f32 near_plane, f32 far_plane, f32 fov, f32 aspect) {

@@ -450,7 +450,7 @@ inline cAITreeBase::Node::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 cAITreeBase::Node::MyDTI cAITreeBase::Node::DTI("cAITreeBase::Node", &::MtObject::DTI, 24ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* cAITreeBase::Node::MyDTI::newInstance() const {
-    DDON_STUB("cAITreeBase::Node::MyDTI::newInstance")
-    return nullptr;
+    // workaround
+    return new (MtMemoryAllocator::getAllocator(cAITreeBase::Node::DTI)->memAlloc(sizeof(cAITreeBase::Node), 16u, cAITreeBase::Node::DTI.getID())) cAITreeBase::Node;
 }
 

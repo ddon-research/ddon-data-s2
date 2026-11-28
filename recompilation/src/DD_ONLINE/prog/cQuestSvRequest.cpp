@@ -512,8 +512,7 @@ inline cQuestSvReqSendLeaderQuestOrderConditionInfo::MyDTI::MyDTI(MT_CTSTR class
 cQuestSvReqSendLeaderQuestOrderConditionInfo::MyDTI cQuestSvReqSendLeaderQuestOrderConditionInfo::DTI("cQuestSvReqSendLeaderQuestOrderConditionInfo", &::cQuestSvRequest::DTI, 72ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* cQuestSvReqSendLeaderQuestOrderConditionInfo::MyDTI::newInstance() const {
-    DDON_STUB("cQuestSvReqSendLeaderQuestOrderConditionInfo::MyDTI::newInstance")
-    return nullptr;
+    return new (MtMemoryAllocator::getAllocator(cQuestSvReqSendLeaderQuestOrderConditionInfo::DTI)->memAlloc(sizeof(cQuestSvReqSendLeaderQuestOrderConditionInfo), 16u, cQuestSvReqSendLeaderQuestOrderConditionInfo::DTI.getID())) cQuestSvReqSendLeaderQuestOrderConditionInfo;
 }
 
 const MtDTI& cQuestSvReqSendLeaderWaitOrderQuestList::getDTI() const {

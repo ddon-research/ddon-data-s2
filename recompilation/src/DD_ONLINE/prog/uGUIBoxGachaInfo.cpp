@@ -849,8 +849,21 @@ inline uGUIBoxGachaInfo::cListInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps,
 uGUIBoxGachaInfo::cListInfo::MyDTI uGUIBoxGachaInfo::cListInfo::DTI("uGUIBoxGachaInfo::cListInfo", &::uGUIBase::cScrollListInfoBase::DTI, 72ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUIBoxGachaInfo::cListInfo::MyDTI::newInstance() const {
-    DDON_STUB("uGUIBoxGachaInfo::cListInfo::MyDTI::newInstance")
-    return nullptr;
+    uGUIBoxGachaInfo::cListInfo* t1 = static_cast<uGUIBoxGachaInfo::cListInfo*>(MtMemoryAllocator::getAllocator(uGUIBoxGachaInfo::cListInfo::DTI)->memAlloc(sizeof(uGUIBoxGachaInfo::cListInfo), 16u, uGUIBoxGachaInfo::cListInfo::DTI.getID()));
+    t1->mIsMouseCheck = false;
+    t1->mItemType = 0;
+    t1->mIsVisible = false;
+    t1->mMouseTopPos = 0.0f;
+    t1->mMouseBottomPos = 0.0f;
+    t1->mTopPos = 0.0f;
+    t1->mBottomPos = 0.0f;
+    t1->mpItem = nullptr;
+    t1->mIsCheckScroll = true;
+    t1->mIsDisable = false;
+    // workaround
+    new (t1) uGUIBoxGachaInfo::cListInfo(*t1);
+    new (&t1->mItemInfo) uGUIBoxGachaInfo::cItemInfo();
+    return t1;
 }
 
 const MtDTI& uGUIBoxGachaInfo::cItemInfo::getDTI() const {

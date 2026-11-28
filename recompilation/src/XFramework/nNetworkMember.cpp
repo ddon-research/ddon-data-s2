@@ -262,7 +262,7 @@ inline nNetwork::Member::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t siz
 nNetwork::Member::MyDTI nNetwork::Member::DTI("nNetwork::Member", &::MtObject::DTI, 272ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* nNetwork::Member::MyDTI::newInstance() const {
-    DDON_STUB("nNetwork::Member::MyDTI::newInstance")
-    return nullptr;
+    // workaround
+    return new (MtMemoryAllocator::getAllocator(nNetwork::Member::DTI)->memAlloc(sizeof(nNetwork::Member), 16u, nNetwork::Member::DTI.getID())) nNetwork::Member;
 }
 

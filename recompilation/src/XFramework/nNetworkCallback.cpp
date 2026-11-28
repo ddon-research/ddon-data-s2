@@ -146,7 +146,15 @@ MtObject* nNetwork::Callback::Queue::MyDTI::newInstance() const {
 }
 
 __attribute__((weak)) bool nNetwork::Callback::SelfQueue::push(const void* data_ptr, u32 data_size, const nNetwork::Callback::SelfHeader& header) {
-    DDON_STUB("nNetwork::Callback::SelfQueue::push")
-    return {};
+    // workaround
+    mCS.lock();
+    bool t0 = false;
+    if (adjust(data_size + sizeof(header), 2)) {
+        nNetwork::BlockQueue::push(&header, sizeof(header));
+        nNetwork::BlockQueue::push(data_ptr, data_size);
+        t0 = true;
+    }
+    mCS.unlock();
+    return t0;
 }
 

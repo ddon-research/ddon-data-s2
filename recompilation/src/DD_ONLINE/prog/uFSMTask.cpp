@@ -67,8 +67,9 @@ __attribute__((weak)) uFSMTask* cFSMTaskCtrl::createFSMTask() {
 }
 
 cFSMTaskCtrl::cFSMTaskCtrl() {
-    DDON_STUB("cFSMTaskCtrl::cFSMTaskCtrl")
-    /* stub */
+    mIsStopFSM = false;
+    mIsStopFSM_mix = false;
+    mpStage = nullptr;
 }
 
 cFSMTaskCtrl::~cFSMTaskCtrl() {
@@ -85,9 +86,8 @@ inline cFSMTaskCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u
 
 cFSMTaskCtrl::MyDTI cFSMTaskCtrl::DTI("cFSMTaskCtrl", &::MtObject::DTI, 56ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cFSMTaskCtrl::MyDTI::newInstance() const {
-    DDON_STUB("cFSMTaskCtrl::MyDTI::newInstance")
-    return nullptr;
+MtObject* cFSMTaskCtrl::MyDTI::newInstance() const {
+    return new (16u) cFSMTaskCtrl;
 }
 
 const MtDTI& uFSMTask::getDTI() const {

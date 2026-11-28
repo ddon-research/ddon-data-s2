@@ -72,8 +72,14 @@ void nCaplink::NotifyDeviceSettingModifyReqCtx::JsonParser::fieldName(MT_CTSTR c
 }
 
 __attribute__((weak)) void nCaplink::NotifyDeviceSettingModifyReqCtx::JsonParser::string(MT_CTSTR chars, const u32 length) {
-    DDON_STUB("nCaplink::NotifyDeviceSettingModifyReqCtx::JsonParser::string")
-    /* stub */
+    if (!mbDetailMessage) {
+        return;
+    }
+    
+    NotifyDeviceSettingModifyReqCtx* t1 = mpParent;
+    char t2[256];
+    MtCharset::convertUTF8toSJIS(chars, -1, t2, sizeof(t2));
+    t1->mDetailMessage = t2;
 }
 
 __attribute__((weak)) void nCaplink::NotifyDeviceSettingModifyReqCtx::JsonParser::number(u64 value) {

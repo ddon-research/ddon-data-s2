@@ -411,9 +411,15 @@ void sSetManager::releaseCmnResource() {
     mNamed_ID2IdxMax = 0;
 }
 
-__attribute__((weak)) cNamedParam* sSetManager::getNamedData(u32 namedId) {
-    DDON_STUB("sSetManager::getNamedData")
-    return nullptr;
+cNamedParam* sSetManager::getNamedData(u32 namedId) {
+    cNamedParam* param = nullptr;
+    if (namedId <= mNamed_ID2IdxMax) {
+        s16 index = mpNamed_ID2Idx[namedId].param_idx;
+        if (index >= 0 && index < mpNamedParam->getDataNum()) {
+            param = mpNamedParam->getData(index);
+        }
+    }
+    return param;
 }
 
 __attribute__((weak)) bool sSetManager::getNamedMessage(u32 namedId, u32& mesType, u32& mesId) {

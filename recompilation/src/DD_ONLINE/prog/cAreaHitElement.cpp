@@ -71,8 +71,23 @@ bool AHShapeBox::hitCheck(const MtVector3& pos) const {
 }
 
 __attribute__((weak)) bool AHShapeBox::calcIntersectionLine(cAreaHit* pArea, const MtVector3& pos0, const MtVector3& pos1, MtVector3& pos_out) const {
-    DDON_STUB("AHShapeBox::calcIntersectionLine")
-    return {};
+    MtVector3 pos[4];
+    for (s32 i = 0; i < 4; ++i) {
+        pos[i] = mPos[i];
+    }
+    if (calcIntersectionLine2Line2D(pos0, pos1, pos[0], pos[1], pos_out)) {
+        return true;
+    }
+    if (calcIntersectionLine2Line2D(pos0, pos1, pos[1], pos[2], pos_out)) {
+        return true;
+    }
+    if (calcIntersectionLine2Line2D(pos0, pos1, pos[2], pos[3], pos_out)) {
+        return true;
+    }
+    if (calcIntersectionLine2Line2D(pos0, pos1, pos[3], pos[0], pos_out)) {
+        return true;
+    }
+    return false;
 }
 
 __attribute__((weak)) void AHShapeBox::makeCircle() {
@@ -419,8 +434,14 @@ inline AHShapePolygon::PosUnit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, siz
 AHShapePolygon::PosUnit::MyDTI AHShapePolygon::PosUnit::DTI("AHShapePolygon::PosUnit", &::MtObject::DTI, 48ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* AHShapePolygon::PosUnit::MyDTI::newInstance() const {
-    DDON_STUB("AHShapePolygon::PosUnit::MyDTI::newInstance")
-    return nullptr;
+    void* t1 = MtMemoryAllocator::getAllocator(AHShapePolygon::PosUnit::DTI)->memAlloc(sizeof(AHShapePolygon::PosUnit), 16u, AHShapePolygon::PosUnit::DTI.getID());
+    // workaround
+    AHShapePolygon::PosUnit* t2 = new (t1) AHShapePolygon::PosUnit(*static_cast<AHShapePolygon::PosUnit*>(t1));
+    t2->mpOwner = nullptr;
+    t2->mPos = MtVector3::Zero;
+    t2->mChildPosIndex[0] = 0;
+    t2->mChildPosIndex[1] = 0;
+    return t2;
 }
 
 const MtDTI& AHShapeSphere::getDTI() const {

@@ -10,8 +10,10 @@
 #endif
 
 __attribute__((weak)) bool nDDOMath::checkFloat(f32 value) {
-    DDON_STUB("nDDOMath::checkFloat")
-    return {};
+    if (!isfinite(value)) {
+        return false;
+    }
+    return !isnan(value);
 }
 
 __attribute__((weak)) f32 nDDOMath::getLength(const MtVector3& v0, const MtVector3& v1) {
@@ -240,14 +242,22 @@ __attribute__((weak)) bool nDDOMath::calcRotateVectorZY(MtMatrix& mat, const MtV
     return {};
 }
 
-__attribute__((weak)) bool nDDOMath::calcRotateVectorYZ(MtQuaternion& q, const MtVector3& DirY, const MtVector3& UpZ) {
-    DDON_STUB("nDDOMath::calcRotateVectorYZ")
-    return {};
+bool nDDOMath::calcRotateVectorYZ(MtQuaternion& q, const MtVector3& DirY, const MtVector3& UpZ) {
+    MtMatrix mat;
+    bool t0 = nDDOMath::calcRotateVectorYZ(mat, DirY, UpZ, MtVector3::Zero, MtVector3::Zero);
+    if (t0) {
+        q.setRotationMatrix(mat);
+    }
+    return t0;
 }
 
-__attribute__((weak)) bool nDDOMath::calcRotateVectorZY(MtQuaternion& q, const MtVector3& DirZ, const MtVector3& UpY) {
-    DDON_STUB("nDDOMath::calcRotateVectorZY")
-    return {};
+bool nDDOMath::calcRotateVectorZY(MtQuaternion& q, const MtVector3& DirZ, const MtVector3& UpY) {
+    MtMatrix mat;
+    bool t0 = nDDOMath::calcRotateVectorZY(mat, DirZ, UpY, MtVector3::Zero, MtVector3::Zero);
+    if (t0) {
+        q.setRotationMatrix(mat);
+    }
+    return t0;
 }
 
 __attribute__((weak)) bool nDDOMath::isOppositeVec(const MtVector3& vec1, const MtVector3& vec2, f32 angle) {

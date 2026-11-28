@@ -113,8 +113,14 @@ __attribute__((weak)) void cpInput::restartRendaCheck(f32 TimeLimit, u32 now_cou
 }
 
 __attribute__((weak)) void cpInput::endRendaCheck() {
-    DDON_STUB("cpInput::endRendaCheck")
-    /* stub */
+    *reinterpret_cast<bool*>(reinterpret_cast<char*>(&mRendaInfo) + 0x0) = false;
+    *reinterpret_cast<f32*>(reinterpret_cast<char*>(&mRendaInfo) + 0x4) = 0.0f;
+    *reinterpret_cast<f32*>(reinterpret_cast<char*>(&mRendaInfo) + 0x8) = 0.0f;
+    *reinterpret_cast<f32*>(reinterpret_cast<char*>(&mRendaInfo) + 0xc) = 1.0f;
+    *reinterpret_cast<cpInput::cRendaInfo::DECISION_TYPE*>(reinterpret_cast<char*>(&mRendaInfo) + 0x20) = cpInput::cRendaInfo::DEC_NONE;
+    *reinterpret_cast<u64*>(reinterpret_cast<char*>(&mRendaInfo) + 0x18) = 0;
+    *reinterpret_cast<u32*>(reinterpret_cast<char*>(&mRendaInfo) + 0x10) = 0;
+    *reinterpret_cast<u32*>(reinterpret_cast<char*>(&mRendaInfo) + 0x14) = 0;
 }
 
 __attribute__((weak)) void cpInput::resetPadOnTrg() {

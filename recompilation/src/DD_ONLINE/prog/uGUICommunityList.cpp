@@ -607,8 +607,26 @@ inline uGUICommunityList::cScrollItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtD
 uGUICommunityList::cScrollItemList::MyDTI uGUICommunityList::cScrollItemList::DTI("uGUICommunityList::cScrollItemList", &::uGUIBase::cScrollListInfoBase::DTI, 48ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUICommunityList::cScrollItemList::MyDTI::newInstance() const {
-    DDON_STUB("uGUICommunityList::cScrollItemList::MyDTI::newInstance")
-    return nullptr;
+    uGUICommunityList::cScrollItemList* t1 = static_cast<uGUICommunityList::cScrollItemList*>(
+        MtMemoryAllocator::getAllocator(uGUICommunityList::cScrollItemList::DTI)->memAlloc(
+            sizeof(uGUICommunityList::cScrollItemList),
+            16u,
+            uGUICommunityList::cScrollItemList::DTI.getID()));
+    // workaround
+    t1->mIsMouseCheck = false;
+    t1->mItemType = 0;
+    t1->mIsVisible = false;
+    t1->mMouseTopPos = 0.0f;
+    t1->mMouseBottomPos = 0.0f;
+    t1->mTopPos = 0.0f;
+    t1->mBottomPos = 0.0f;
+    t1->mpItem = nullptr;
+    t1->mIsCheckScroll = true;
+    t1->mIsDisable = false;
+    new (t1) uGUICommunityList::cScrollItemList(*t1);
+    t1->mIndex = 0;
+    t1->mListType = 0;
+    return t1;
 }
 
 const MtDTI& uGUICommunityList::cTabDataFriendList::getDTI() const {

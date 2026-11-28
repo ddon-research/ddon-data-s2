@@ -20,9 +20,12 @@ const MtDTI& cComponentManager::getDTI() const {
     return cComponentManager::DTI;
 }
 
-cComponentManager::cComponentManager() {
-    DDON_STUB("cComponentManager::cComponentManager")
-    /* stub */
+__attribute__((noinline)) cComponentManager::cComponentManager() {
+    mpRootComponent = new (16u) cpRootComponent();
+    if (mpRootComponent != nullptr) {
+        mpRootComponent->setOwner(this);
+    }
+    mpOwner = nullptr;
 }
 
 cComponentManager::~cComponentManager() {

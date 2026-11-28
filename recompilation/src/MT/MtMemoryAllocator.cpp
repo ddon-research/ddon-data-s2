@@ -107,8 +107,18 @@ __attribute__((weak)) s32 MtMemoryAllocator::Initializer::createAllocatorInfo(u3
 }
 
 __attribute__((weak)) s32 MtMemoryAllocator::Initializer::addAllocatorInfo(MT_CTSTR name, u32 alloc_id) {
-    DDON_STUB("MtMemoryAllocator::Initializer::addAllocatorInfo")
-    return {};
+    if (mEntryNum == mMaxEntryNum) {
+        return -1;
+    }
+    // workaround
+    MtMemoryAllocator::Initializer::Entry* p_entry = static_cast<MtMemoryAllocator::Initializer::Entry*>((*::MtMemory::mpAllocatorType)->memAlloc(sizeof(MtMemoryAllocator::Initializer::Entry), 16u));
+    p_entry->len = strlen(name);
+    p_entry->alloc_id = alloc_id;
+    p_entry->obj_name = static_cast<MT_STR>((*::MtMemory::mpAllocatorType)->memAlloc(p_entry->len + 1, 16u));
+    strcpy(p_entry->obj_name, name);
+    u32 ret = mEntryNum++;
+    mAllocIdTable[ret] = p_entry;
+    return ret;
 }
 
 u32 MtMemoryAllocator::Initializer::getAllocatorID(MT_CTSTR obj_name) const {

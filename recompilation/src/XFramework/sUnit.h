@@ -463,6 +463,9 @@ inline void* sUnit::UnitGroup::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline sUnit::UnitGroup::UnitGroup() {
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
@@ -477,6 +480,10 @@ inline void* sUnit::MoveLine::operator new(size_t sz, u32 align) {
 
 inline void sUnit::MoveLine::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sUnit::MoveLine::DTI)->memFree(p_addr);
+}
+
+inline void* sUnit::UnitGroup::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::sUnit::UnitGroup::DTI)->memAlloc(sz, align, ::sUnit::UnitGroup::DTI.::MtDTI::mID);
 }
 
 inline void sUnit::UnitGroup::operator delete(void* p_addr) {

@@ -519,8 +519,22 @@ __attribute__((weak)) bool uGUIGameMenu::startMenuFromInfo(u32 info_flag, u32 in
 }
 
 __attribute__((weak)) void uGUIGameMenu::updateJoinPartyWait() {
-    DDON_STUB("uGUIGameMenu::updateJoinPartyWait")
-    /* stub */
+    switch (mSubMenuRno) {
+    case 0:
+        sMenu::getInstance()->mReadyCheck.initReadyCheck(cMenuReadyCheck::CHECK_TYPE_PARTY_INVITED);
+        mSubMenuRno = mSubMenuRno + 1u;
+        break;
+    case 1:
+        switch (sMenu::getInstance()->mReadyCheck.moveReadyCheck()) {
+        case 2:
+        case 3:
+            mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIGameMenu::updateExit);
+            break;
+        default:
+            break;
+        }
+        break;
+    }
 }
 
 __attribute__((weak)) void uGUIGameMenu::updateQuickReadyWait() {
@@ -529,8 +543,19 @@ __attribute__((weak)) void uGUIGameMenu::updateQuickReadyWait() {
 }
 
 __attribute__((weak)) void uGUIGameMenu::updateEntryBoardReadyWait() {
-    DDON_STUB("uGUIGameMenu::updateEntryBoardReadyWait")
-    /* stub */
+    switch (mSubMenuRno) {
+    case 0:
+        sMenu::getInstance()->mReadyCheck.initReadyCheck(2u);
+        mSubMenuRno++;
+        break;
+    case 1: {
+        nMenu::MENU_RET t0 = sMenu::getInstance()->mReadyCheck.moveReadyCheck();
+        if (t0 == nMenu::MENU_RET_CANCEL || t0 == nMenu::MENU_RET_EXIT) {
+            mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIGameMenu::updateExit);
+        }
+        break;
+    }
+    }
 }
 
 void uGUIGameMenu::updateInviteEntry() {

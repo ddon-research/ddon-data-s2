@@ -708,8 +708,33 @@ inline uGUIRimWarp::cListInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size
 uGUIRimWarp::cListInfo::MyDTI uGUIRimWarp::cListInfo::DTI("uGUIRimWarp::cListInfo", &::uGUIBase::cScrollListInfoBase::DTI, 72ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUIRimWarp::cListInfo::MyDTI::newInstance() const {
-    DDON_STUB("uGUIRimWarp::cListInfo::MyDTI::newInstance")
-    return nullptr;
+    void* t1 = MtMemoryAllocator::getAllocator(uGUIRimWarp::cListInfo::DTI)->memAlloc(sizeof(uGUIRimWarp::cListInfo), 16u, uGUIRimWarp::cListInfo::DTI.getID());
+    uGUIRimWarp::cListInfo* t2 = static_cast<uGUIRimWarp::cListInfo*>(t1);
+    // workaround
+    t2->mpItem = nullptr;
+    t2->mTopPos = 0.0f;
+    t2->mBottomPos = 0.0f;
+    t2->mMouseTopPos = 0.0f;
+    t2->mMouseBottomPos = 0.0f;
+    t2->mItemType = 0;
+    t2->mIsVisible = false;
+    t2->mIsMouseCheck = false;
+    t2->mIsCheckScroll = true;
+    t2->mIsDisable = false;
+    t2->mId = 0;
+    t2->mIndex = 0;
+    t2->mLandId = 0;
+    t2->mSortId = 0;
+    t2->mPrice = 0;
+    t2->mSlot = 0;
+    t2->mPos = 0;
+    t2->mIsLobby = false;
+    t2->mIsPartyWarp = false;
+    t2->mIsRegist = false;
+    t2->mIsDisableClanBase = false;
+    uGUIRimWarp::cListInfo* t3 = new (t1) uGUIRimWarp::cListInfo(*t2);
+    t3->mItemType = 1;
+    return t3;
 }
 
 const MtDTI& uGUIRimWarp::cHeaderInfo::getDTI() const {

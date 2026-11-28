@@ -293,9 +293,10 @@ __attribute__((weak)) bool MtCollision::intersect(const MtTriangle& tri, const M
     return {};
 }
 
-__attribute__((weak)) bool MtCollision::intersect(const MtTriangle& tri, const MtLine& line) {
-    DDON_STUB("MtCollision::intersect")
-    return {};
+bool MtCollision::intersect(const MtTriangle& tri, const MtLine& line) {
+    MtVector3 pos;
+    f32 t;
+    return MtCollision::intersect(tri, line, pos, t);
 }
 
 __attribute__((weak)) bool MtCollision::intersect(const MtTriangle& tri, const MtLine& line, MtVector3& pos, f32& t) {
@@ -303,9 +304,10 @@ __attribute__((weak)) bool MtCollision::intersect(const MtTriangle& tri, const M
     return {};
 }
 
-__attribute__((weak)) bool MtCollision::intersect(const MtTriangle& tri, const MtRay& ray) {
-    DDON_STUB("MtCollision::intersect")
-    return {};
+bool MtCollision::intersect(const MtTriangle& tri, const MtRay& ray) {
+    MtVector3 pos;
+    f32 t;
+    return MtCollision::intersect(tri, ray, pos, t);
 }
 
 __attribute__((weak)) bool MtCollision::intersect(const MtTriangle& tri, const MtRay& ray, MtVector3& pos, f32& t) {
@@ -313,9 +315,10 @@ __attribute__((weak)) bool MtCollision::intersect(const MtTriangle& tri, const M
     return {};
 }
 
-__attribute__((weak)) bool MtCollision::intersect(const MtTriangle& tri, const MtLineSegment& ls) {
-    DDON_STUB("MtCollision::intersect")
-    return {};
+bool MtCollision::intersect(const MtTriangle& tri, const MtLineSegment& ls) {
+    MtVector3 pos;
+    f32 frame28;
+    return MtCollision::intersect(tri, ls, pos, frame28);
 }
 
 bool MtCollision::intersect(const MtTriangle& tri, const MtSphere& s) {
@@ -1168,9 +1171,13 @@ __attribute__((weak)) bool MtCollision::find(const MtAABB& aabb, const MtPlane& 
     return {};
 }
 
-__attribute__((weak)) bool MtCollision::find(const MtAABB& aabb, const MtPlaneXZ& planeXZ, const MtVector3& v0, f32* pAABB_t, MtContact* pAABBContact, MtContact* pPlaneContact) {
-    DDON_STUB("MtCollision::find")
-    return {};
+bool MtCollision::find(const MtAABB& aabb, const MtPlaneXZ& planeXZ, const MtVector3& v0, f32* pAABB_t, MtContact* pAABBContact, MtContact* pPlaneContact) {
+    MtPlane plane;
+    plane.normal.x = MtVector3::AxisY.x;
+    plane.normal.y = MtVector3::AxisY.y;
+    plane.normal.z = MtVector3::AxisY.z;
+    plane.dist = planeXZ.dist;
+    return MtCollision::find(aabb, plane, v0, pAABB_t, pAABBContact, pPlaneContact);
 }
 
 __attribute__((weak)) bool MtCollision::find(const MtAABB& aabb, const MtTriangle& tri, const MtVector3& v0, f32* pAABB_t, MtContact* pAABBContact, MtContact* pTriangleContact, f32 epsilon, f32 GjkSolverEpsilon) {

@@ -470,19 +470,52 @@ __attribute__((weak)) void nPhysics::System::calculate_variance_function(const u
     /* stub */
 }
 
-__attribute__((weak)) void nPhysics::System::quantize_aabb_function(const u32 index) {
-    DDON_STUB("nPhysics::System::quantize_aabb_function")
-    /* stub */
+void nPhysics::System::quantize_aabb_function(const u32 index) {
+    if (mQuantizeAABB[index].MaxVariance != 2) {
+        if (mQuantizeAABB[index].MaxVariance == 1) {
+            this->::nPhysics::System::quantize_aabb_function<1>(mQuantizeAABB[index]);
+        } else {
+            if (mQuantizeAABB[index].MaxVariance == 0) {
+                this->::nPhysics::System::quantize_aabb_function<0>(mQuantizeAABB[index]);
+            } else {
+                ::MtDebug::mInstance.abort("quantize aabb function variance error = %d.\n", mQuantizeAABB[index].MaxVariance);
+            }
+        }
+    } else {
+        this->::nPhysics::System::quantize_aabb_function<2>(mQuantizeAABB[index]);
+    }
 }
 
-__attribute__((weak)) void nPhysics::System::detect_phantom_pair_function(const u32 index) {
-    DDON_STUB("nPhysics::System::detect_phantom_pair_function")
-    /* stub */
+void nPhysics::System::detect_phantom_pair_function(const u32 index) {
+    if (mDetectPhantomPair[index].MaxVariance != 2) {
+        if (mDetectPhantomPair[index].MaxVariance == 1) {
+            this->::nPhysics::System::detect_phantom_pair_function<1>(mDetectPhantomPair[index]);
+        } else {
+            if (mDetectPhantomPair[index].MaxVariance == 0) {
+                this->::nPhysics::System::detect_phantom_pair_function<0>(mDetectPhantomPair[index]);
+            } else {
+                ::MtDebug::mInstance.abort("detect phantom pair function variance error = %d.\n", mDetectPhantomPair[index].MaxVariance);
+            }
+        }
+    } else {
+        this->::nPhysics::System::detect_phantom_pair_function<2>(mDetectPhantomPair[index]);
+    }
 }
 
-__attribute__((weak)) void nPhysics::System::detect_pair_function(const u32 index) {
-    DDON_STUB("nPhysics::System::detect_pair_function")
-    /* stub */
+void nPhysics::System::detect_pair_function(const u32 index) {
+    if (mDetectPair[index].MaxVariance != 2) {
+        if (mDetectPair[index].MaxVariance == 1) {
+            this->::nPhysics::System::detect_pair_function<1>(mDetectPair[index]);
+        } else {
+            if (mDetectPair[index].MaxVariance == 0) {
+                this->::nPhysics::System::detect_pair_function<0>(mDetectPair[index]);
+            } else {
+                ::MtDebug::mInstance.abort("detect pair function variance error = %d.\n", mDetectPair[index].MaxVariance);
+            }
+        }
+    } else {
+        this->::nPhysics::System::detect_pair_function<2>(mDetectPair[index]);
+    }
 }
 
 __attribute__((weak)) void nPhysics::System::detect_collision_with_scroll_function(const u32 index) {

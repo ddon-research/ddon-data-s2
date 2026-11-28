@@ -105,7 +105,6 @@ inline uGUIEventSkip::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 uGUIEventSkip::MyDTI uGUIEventSkip::DTI("uGUIEventSkip", &::uGUIBase::DTI, 2448ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUIEventSkip::MyDTI::newInstance() const {
-    DDON_STUB("uGUIEventSkip::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uGUIEventSkip(uGUIEventSkip::EVENT_SKIP_MODE);
 }
 

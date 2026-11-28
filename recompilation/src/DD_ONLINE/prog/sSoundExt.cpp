@@ -1263,14 +1263,20 @@ __attribute__((weak)) ARC_TAGID sSoundExt::createPawnTalkVoiceArcTag(u32 type, u
     return {};
 }
 
-__attribute__((weak)) void sSoundExt::createPlVoiceArcStr(MtString& rStr, u32 type, u32 no) {
-    DDON_STUB("sSoundExt::createPlVoiceArcStr")
-    /* stub */
+void sSoundExt::createPlVoiceArcStr(MtString& rStr, u32 type, u32 no) {
+    if (type != 0) {
+        rStr.format("snd_common_pl_voice_f%02d", (no == 0) ? 1u : no);
+    } else {
+        rStr.format("snd_common_pl_voice_m%02d", (no == 0) ? 1u : no);
+    }
 }
 
-__attribute__((weak)) void sSoundExt::createPawnVoiceArcStr(MtString& rStr, u32 type, u32 no, u32 personality) {
-    DDON_STUB("sSoundExt::createPawnVoiceArcStr")
-    /* stub */
+void sSoundExt::createPawnVoiceArcStr(MtString& rStr, u32 type, u32 no, u32 personality) {
+    if (type != 0) {
+        rStr.format("pw_f%02d_%02d", (no == 0) ? 1u : no, personality);
+    } else {
+        rStr.format("pw_m%02d_%02d", (no == 0) ? 1u : no, personality);
+    }
 }
 
 __attribute__((weak)) void sSoundExt::loadBgmSplitAreaResource(rSoundAreaInfo* pRes, s8 AreaNo, uintptr thisId) {

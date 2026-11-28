@@ -677,8 +677,15 @@ __attribute__((weak)) bool sNpcManager::isHaveEnableFunction(u32 NpcId) {
 }
 
 __attribute__((weak)) u32 sNpcManager::getFunctionId(u32 NpcId, u32 Idx) {
-    DDON_STUB("sNpcManager::getFunctionId")
-    return {};
+    if (mpLedgerList != nullptr) {
+        const rNpcLedgerList::cItem* pNpcInfo = mpLedgerList->searchNpcInfo(NpcId);
+        if (pNpcInfo != nullptr) {
+            if (Idx < pNpcInfo->getInstitutionList().length()) {
+                return pNpcInfo->getInstitutionList()[Idx]->mInstitutionId;
+            }
+        }
+    }
+    return 0;
 }
 
 __attribute__((weak)) u32 sNpcManager::getFunctionParam(u32 NpcId, u32 FunctionId) {

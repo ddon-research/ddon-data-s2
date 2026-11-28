@@ -68,8 +68,12 @@ void nCaplink::ChatGroupMemberRejectReqCtx::JsonParser::fieldName(MT_CTSTR chars
 }
 
 __attribute__((weak)) void nCaplink::ChatGroupMemberRejectReqCtx::JsonParser::string(MT_CTSTR chars, const u32 length) {
-    DDON_STUB("nCaplink::ChatGroupMemberRejectReqCtx::JsonParser::string")
-    /* stub */
+    if (mbDetailMessage) {
+        nCaplink::ChatGroupMemberRejectReqCtx* t1 = mpParent;
+        char t0[256];
+        MtCharset::convertUTF8toSJIS(chars, -1, t0, 256);
+        t1->mDetailMessage = t0;
+    }
 }
 
 __attribute__((weak)) void nCaplink::ChatGroupMemberRejectReqCtx::JsonParser::number(u64 value) {

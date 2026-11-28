@@ -57,9 +57,238 @@ bool rGUI::load(MtStream& in) {
     return false;
 }
 
+template <>
+inline MtStlAllocator<rGUI::AnimationSearch>::MtStlAllocator() {
+}
+template <>
+inline MtStlAllocator<rGUI::AnimationSearch>::pointer MtStlAllocator<rGUI::AnimationSearch>::allocate(size_type num) {
+    return static_cast<pointer>(MtMemory::getAllocator(3)->memAlloc(num * sizeof(rGUI::AnimationSearch), 16u));
+}
+template <>
+inline void MtStlAllocator<rGUI::AnimationSearch>::deallocate(pointer block, size_type) {
+    MtMemory::getAllocator(3)->memFree(block);
+}
+template <>
+inline MtStlVector<rGUI::AnimationSearch, MtStlAllocator<rGUI::AnimationSearch> >::MtStlVector() {
+}
+template <>
+inline MtStlAllocator<rGUI::ObjectSearch>::MtStlAllocator() {
+}
+template <>
+inline MtStlAllocator<rGUI::ObjectSearch>::pointer MtStlAllocator<rGUI::ObjectSearch>::allocate(size_type num) {
+    return static_cast<pointer>(MtMemory::getAllocator(3)->memAlloc(num * sizeof(rGUI::ObjectSearch), 16u));
+}
+template <>
+inline void MtStlAllocator<rGUI::ObjectSearch>::deallocate(pointer block, size_type) {
+    MtMemory::getAllocator(3)->memFree(block);
+}
+template <>
+inline MtStlVector<rGUI::ObjectSearch, MtStlAllocator<rGUI::ObjectSearch> >::MtStlVector() {
+}
+
 __attribute__((weak)) bool rGUI::loadEnd() {
-    DDON_STUB("rGUI::loadEnd")
-    return {};
+        MtStlVector<rGUI::AnimationSearch, MtStlAllocator<rGUI::AnimationSearch> > FoundAnimationIdArray;
+        FoundAnimationIdArray.reserve(mpHeader->objectNum);
+        nGUI::INSTANCE* pInstance = mpHeader->pInstance;
+        if (pInstance != nullptr && mpHeader->instanceNum != 0) {
+            for (u32 i = 0; i < mpHeader->instanceNum; ++i, ++pInstance) {
+                const nGUI::CLASS_INFO* pClassInfo = sGUI::getInstance()->getInstanceClassInfo(pInstance->pDti->getID());
+                nGUI::INIT_PARAM* pInitParam = pInstance->pInitParam;
+                rGUI::AnimationSearch SearchData = { 0xffffffffu, 0xffffffffu, 0u };
+                bool IsRegister = false;
+                for (u32 j = 0; j < pInstance->initParamNum; ++j, ++pInitParam) {
+                    pInitParam->pFunc = sGUI::getInstance()->getPropSetter(pClassInfo, pInitParam->propName);
+                    if (pInstance->pInitParam[j].pFunc->func == reinterpret_cast<MT_MFUNC>(&::cGUIInstAnimation::setResourceId)) {
+                        SearchData.ResourceID = *reinterpret_cast<u32*>(pInstance->pInitParam[j].pValue);
+                        IsRegister = true;
+                    } else if (pInstance->pInitParam[j].pFunc->func == reinterpret_cast<MT_MFUNC>(&::cGUIInstAnimation::setAnimationId)) {
+                        SearchData.AnimationID = *reinterpret_cast<u32*>(pInstance->pInitParam[j].pValue);
+                        IsRegister = true;
+                    }
+                }
+                if (IsRegister) {
+                    SearchData.InstanceIndex = i;
+                    FoundAnimationIdArray.push_back(SearchData);
+                }
+            }
+        }
+        MtStlVector<rGUI::ObjectSearch, MtStlAllocator<rGUI::ObjectSearch> > IncludeAnimationList;
+        if (mpHeader->instanceNum != 0) {
+            mpInstanceNeedObjectInfo = static_cast<InstanceNeedObjectInfo*>(memAlloc(sizeof(InstanceNeedObjectInfo) * mpHeader->instanceNum));
+            if (mpInstanceNeedObjectInfo == nullptr) {
+                clear();
+                return false;
+            }
+            memset(mpInstanceNeedObjectInfo, 0, sizeof(InstanceNeedObjectInfo) * mpHeader->instanceNum);
+            while (!FoundAnimationIdArray.empty()) {
+                const u32 InstanceIndex = FoundAnimationIdArray.at(FoundAnimationIdArray.size() - 1).InstanceIndex;
+                if (InstanceIndex >= mpHeader->instanceNum) {
+                    continue;
+                }
+                const u32 ResourceID = FoundAnimationIdArray.at(FoundAnimationIdArray.size() - 1).ResourceID;
+                const u32 AnimationId = FoundAnimationIdArray.at(FoundAnimationIdArray.size() - 1).AnimationID;
+                FoundAnimationIdArray.pop_back();
+                if (ResourceID != 0xffffffffu) {
+                    nGUI::GUIRESOURCE* pGUIResource = nullptr;
+                    if (mpHeader->pGUIResource != nullptr) {
+                        nGUI::GUIRESOURCE* p = mpHeader->pGUIResource;
+                        for (u32 k = 0; k < mpHeader->guiResourceNum; ++k, ++p) {
+                            if (p->id == ResourceID) {
+                                pGUIResource = p;
+                                break;
+                            }
+                        }
+                    }
+                    if (pGUIResource == nullptr) {
+                        continue;
+                    }
+                    rGUI* pIncludeGUI = static_cast<rGUI*>(pGUIResource->pResource);
+                    if (pIncludeGUI == nullptr) {
+                        continue;
+                    }
+                    rGUI::ObjectSearch IncludeData;
+                    IncludeData.InstanceIndex = InstanceIndex;
+                    IncludeData.pGUI = pIncludeGUI;
+                    IncludeData.AnimationID = AnimationId;
+                    IncludeAnimationList.push_back(IncludeData);
+                    continue;
+                }
+                nGUI::ANIMATION* prAnimation = nullptr;
+                nGUI::ANIMATION* p = mpHeader->pAnimation;
+                for (u32 k = 0; k < mpHeader->animationNum; ++k, ++p) {
+                    if (p->id == AnimationId) {
+                        prAnimation = p;
+                        break;
+                    }
+                }
+                if (prAnimation == nullptr) {
+                    continue;
+                }
+                InstanceNeedObjectInfo& NowNeedObjInfo = mpInstanceNeedObjectInfo[InstanceIndex];
+                NowNeedObjInfo.createAnimationBufferSize += prAnimation->objectNum * 8u;
+                NowNeedObjInfo.objRootNeedSetObjectBufferSize += prAnimation->animateParamNum * 0x18u;
+                NowNeedObjInfo.objRootNeedSetObjectBufferSize += prAnimation->drawableObjectNum * 0x20u + 0x10u;
+                const u32 objectIndex = prAnimation->objectIndex;
+                for (u32 k = 0; k < prAnimation->objectNum; ++k) {
+                    nGUI::OBJECT* prObject = &mpHeader->pObject[k + objectIndex];
+                    if (prObject->pDti == nullptr) {
+                        ++mGUIObjNullNeedNum;
+                        continue;
+                    }
+                    const u32 NowDtiID = prObject->pDti->getID();
+                    if (NowDtiID == cGUIObjText::DTI.getID()) {
+                        ++mGUIObjTextNeedNum;
+                        ++NowNeedObjInfo.objTextNeedNum;
+                    } else if (NowDtiID == cGUIObjMessage::DTI.getID()) {
+                        ++mGUIObjMessageNeedNum;
+                        ++NowNeedObjInfo.objMessageNeedNum;
+                    } else if (NowDtiID == cGUIObjChildAnimationRoot::DTI.getID()) {
+                        ++mGUIObjChildAnimationRootNeedNum;
+                        ++NowNeedObjInfo.objChildAnimationRootNeedNum;
+                    } else if (NowDtiID == cGUIObjNull::DTI.getID()) {
+                        ++mGUIObjNullNeedNum;
+                        ++NowNeedObjInfo.objNullNeedNum;
+                    } else if (NowDtiID == cGUIObjTextureSet::DTI.getID()) {
+                        ++mGUIObjTextureSetNeedNum;
+                        ++NowNeedObjInfo.objTextureSetNeedNum;
+                    } else if (NowDtiID == cGUIObjTexture::DTI.getID()) {
+                        ++mGUIObjTextureNeedNum;
+                        ++NowNeedObjInfo.objTextureNeedNum;
+                    } else if (NowDtiID == cGUIObjPolygon::DTI.getID()) {
+                        ++mGUIObjPolygonNeedNum;
+                        ++NowNeedObjInfo.objPolygonNeedNum;
+                    } else if (NowDtiID == cGUIObjScissorMask::DTI.getID()) {
+                        ++mGUIObjScissorMaskNeedNum;
+                        ++NowNeedObjInfo.objScissorMaskNeedNum;
+                    } else if (NowDtiID == cGUIObjColorAdjust::DTI.getID()) {
+                        ++mGUIObjColorAdjustNeedNum;
+                        ++NowNeedObjInfo.objColorAdjustNeedNum;
+                    } else if (NowDtiID == cGUIObjRoot::DTI.getID()) {
+                        ++mGUIObjRootNeedNum;
+                        ++NowNeedObjInfo.objRootNeedNum;
+                    }
+                    if (NowDtiID == cGUIObjChildAnimationRoot::DTI.getID() && prObject->pExtendData != nullptr) {
+                        const u32 ChildAnimID = *static_cast<u32*>(prObject->pExtendData);
+                        rGUI::AnimationSearch NewData = { InstanceIndex, 0xffffffffu, ChildAnimID };
+                        FoundAnimationIdArray.push_back(NewData);
+                    }
+                }
+            }
+            while (!IncludeAnimationList.empty()) {
+                const u32 InstanceIndex = IncludeAnimationList.at(IncludeAnimationList.size() - 1).InstanceIndex;
+                rGUI* pIncludeGUI = IncludeAnimationList.at(IncludeAnimationList.size() - 1).pGUI;
+                nGUI::ANIMATION* pIncludeAnim = nullptr;
+                nGUI::ANIMATION* p = pIncludeGUI->mpHeader->pAnimation;
+                for (u32 k = 0; k < pIncludeGUI->mpHeader->animationNum; ++k, ++p) {
+                    if (p->id == IncludeAnimationList.at(IncludeAnimationList.size() - 1).AnimationID) {
+                        pIncludeAnim = p;
+                        break;
+                    }
+                }
+                IncludeAnimationList.pop_back();
+                if (pIncludeAnim == nullptr) {
+                    continue;
+                }
+                InstanceNeedObjectInfo& NowNeedObjInfo = mpInstanceNeedObjectInfo[InstanceIndex];
+                NowNeedObjInfo.createAnimationBufferSize += pIncludeAnim->objectNum * 8u;
+                NowNeedObjInfo.objRootNeedSetObjectBufferSize += pIncludeAnim->animateParamNum * 0x18u;
+                NowNeedObjInfo.objRootNeedSetObjectBufferSize += pIncludeAnim->drawableObjectNum * 0x20u + 0x10u;
+                const u32 objectIndex = pIncludeAnim->objectIndex;
+                for (u32 k = 0; k < pIncludeAnim->objectNum; ++k) {
+                    nGUI::OBJECT* pIncludeObj = &pIncludeGUI->mpHeader->pObject[k + objectIndex];
+                    if (pIncludeObj->pDti == nullptr) {
+                        ++mGUIObjNullNeedNum;
+                        continue;
+                    }
+                    const u32 NowDtiID = pIncludeObj->pDti->getID();
+                    if (NowDtiID == cGUIObjText::DTI.getID()) {
+                        ++mGUIObjTextNeedNum;
+                        ++NowNeedObjInfo.objTextNeedNum;
+                    } else if (NowDtiID == cGUIObjMessage::DTI.getID()) {
+                        ++mGUIObjMessageNeedNum;
+                        ++NowNeedObjInfo.objMessageNeedNum;
+                    } else if (NowDtiID == cGUIObjChildAnimationRoot::DTI.getID()) {
+                        ++mGUIObjChildAnimationRootNeedNum;
+                        ++NowNeedObjInfo.objChildAnimationRootNeedNum;
+                    } else if (NowDtiID == cGUIObjNull::DTI.getID()) {
+                        ++mGUIObjNullNeedNum;
+                        ++NowNeedObjInfo.objNullNeedNum;
+                    } else if (NowDtiID == cGUIObjTextureSet::DTI.getID()) {
+                        ++mGUIObjTextureSetNeedNum;
+                        ++NowNeedObjInfo.objTextureSetNeedNum;
+                    } else if (NowDtiID == cGUIObjTexture::DTI.getID()) {
+                        ++mGUIObjTextureNeedNum;
+                        ++NowNeedObjInfo.objTextureNeedNum;
+                    } else if (NowDtiID == cGUIObjPolygon::DTI.getID()) {
+                        ++mGUIObjPolygonNeedNum;
+                        ++NowNeedObjInfo.objPolygonNeedNum;
+                    } else if (NowDtiID == cGUIObjScissorMask::DTI.getID()) {
+                        ++mGUIObjScissorMaskNeedNum;
+                        ++NowNeedObjInfo.objScissorMaskNeedNum;
+                    } else if (NowDtiID == cGUIObjColorAdjust::DTI.getID()) {
+                        ++mGUIObjColorAdjustNeedNum;
+                        ++NowNeedObjInfo.objColorAdjustNeedNum;
+                    } else if (NowDtiID == cGUIObjRoot::DTI.getID()) {
+                        ++mGUIObjRootNeedNum;
+                        ++NowNeedObjInfo.objRootNeedNum;
+                    }
+                    if (NowDtiID == cGUIObjChildAnimationRoot::DTI.getID() && pIncludeObj->pExtendData != nullptr) {
+                        rGUI::ObjectSearch IncludeData;
+                        IncludeData.InstanceIndex = InstanceIndex;
+                        IncludeData.pGUI = pIncludeGUI;
+                        IncludeData.AnimationID = *static_cast<u32*>(pIncludeObj->pExtendData);
+                        IncludeAnimationList.push_back(IncludeData);
+                    }
+                }
+            }
+        } else {
+            mpInstanceNeedObjectInfo = nullptr;
+        }
+        for (u32 i = 0; i < mpHeader->instanceNum; ++i) {
+            mCreateAnimationBufferSize += mpInstanceNeedObjectInfo[i].createAnimationBufferSize;
+            mObjRootNeedSetObjectBufferSize += mpInstanceNeedObjectInfo[i].objRootNeedSetObjectBufferSize;
+        }
+        return true;
 }
 
 bool rGUI::save(MtStream& out) {
@@ -172,21 +401,6 @@ __attribute__((weak)) void rGUI::clear() {
             mpVertexBuffer->release();
             mpVertexBuffer = nullptr;
         }
-}
-
-template <>
-inline MtStlAllocator<rGUI::AnimationSearch>::MtStlAllocator() {
-}
-template <>
-inline MtStlAllocator<rGUI::AnimationSearch>::pointer MtStlAllocator<rGUI::AnimationSearch>::allocate(size_type num) {
-    return static_cast<pointer>(MtMemory::getAllocator(3)->memAlloc(num * sizeof(rGUI::AnimationSearch), 16u));
-}
-template <>
-inline void MtStlAllocator<rGUI::AnimationSearch>::deallocate(pointer block, size_type) {
-    MtMemory::getAllocator(3)->memFree(block);
-}
-template <>
-inline MtStlVector<rGUI::AnimationSearch, MtStlAllocator<rGUI::AnimationSearch> >::MtStlVector() {
 }
 
 __attribute__((weak)) bool rGUI::setData() {

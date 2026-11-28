@@ -162,8 +162,19 @@ void nCaplink::HttpRequestContext::HttpClientListener::onReceiveHeader(const cHt
 }
 
 __attribute__((weak)) void nCaplink::HttpRequestContext::HttpClientListener::onReceiveData(void* pData, s32 cData) {
-    DDON_STUB("nCaplink::HttpRequestContext::HttpClientListener::onReceiveData")
-    /* stub */
+    if (cData > 0) {
+        mpStream->write(pData, cData);
+    } else {
+        if (mCode == 200) {
+            mStatus = STATUS_FIN;
+        } else if (mCode == 291) {
+            mStatus = STATUS_MAINTENANCE;
+        } else {
+            mStatus = STATUS_ERROR;
+        }
+        char fin[2] = {0, 0};
+        mpStream->write(fin, 2u);
+    }
 }
 
 void nCaplink::HttpRequestContext::HttpClientListener::onErrorEncounterd(s32 error) {

@@ -58,8 +58,9 @@ __attribute__((weak)) void rKeyConfigTextTable::createSortedArray() {
 }
 
 __attribute__((weak)) void rKeyConfigTextTable::sort(rKeyConfigTextTable::Predicate predicate) {
-    DDON_STUB("rKeyConfigTextTable::sort")
-    /* stub */
+    if (predicate != nullptr) {
+        mSortedArray.MtArray::sort(reinterpret_cast<bool(*)(const MtObject*, const MtObject*, u32)>(predicate), 0);
+    }
 }
 
 const nKeyConfigTextTable::cKeyText* rKeyConfigTextTable::getSortedData(u32 index) const {

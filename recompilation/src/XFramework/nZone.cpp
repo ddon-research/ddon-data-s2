@@ -1278,25 +1278,58 @@ __attribute__((weak)) void nZone::ShapeInfoBase::rotationAngle(nZone::ShapeInfoB
     /* stub */
 }
 
-__attribute__((weak)) void nZone::ShapeInfoBase::mulMatrixByRotTransXYZ(const MtVector3& RotateRadianXYZ, const MtVector3& Translate) {
-    DDON_STUB("nZone::ShapeInfoBase::mulMatrixByRotTransXYZ")
-    /* stub */
+void nZone::ShapeInfoBase::mulMatrixByRotTransXYZ(const MtVector3& RotateRadianXYZ, const MtVector3& Translate) {
+    MtMatrix mat;
+    mat.setRotTransXYZ(RotateRadianXYZ, Translate);
+    mulMatrix(mat);
 }
 
-__attribute__((weak)) void nZone::ShapeInfoBase::mulMatrixByRotTransXYZ(nZone::ShapeInfoBase& OutputShape, const MtVector3& RotateRadianXYZ, const MtVector3& Translate) const {
+void nZone::ShapeInfoBase::mulMatrixByRotTransXYZ(nZone::ShapeInfoBase& OutputShape, const MtVector3& RotateRadianXYZ, const MtVector3& Translate) const {
     MtMatrix mat;
     mat.setRotTransXYZ(RotateRadianXYZ, Translate);
     mulMatrix(OutputShape, mat);
 }
 
-__attribute__((weak)) void nZone::ShapeInfoBase::mulMatrixByRotTransQuaternion(const MtQuaternion& qt, const MtVector3& Translate) {
-    DDON_STUB("nZone::ShapeInfoBase::mulMatrixByRotTransQuaternion")
-    /* stub */
+void nZone::ShapeInfoBase::mulMatrixByRotTransQuaternion(const MtQuaternion& qt, const MtVector3& Translate) {
+    MtMatrix mat;
+    mat.m[0].x = 1.0f - ((qt.y * (qt.y + qt.y)) + (qt.z * (qt.z + qt.z)));
+    mat.m[0].y = (qt.x * (qt.y + qt.y)) + (qt.w * (qt.z + qt.z));
+    mat.m[0].z = (qt.x * (qt.z + qt.z)) - (qt.w * (qt.y + qt.y));
+    mat.m[0].w = 0.0f;
+    mat.m[1].x = (qt.x * (qt.y + qt.y)) - (qt.w * (qt.z + qt.z));
+    mat.m[1].y = 1.0f - ((qt.x * (qt.x + qt.x)) + (qt.z * (qt.z + qt.z)));
+    mat.m[1].z = (qt.y * (qt.z + qt.z)) + (qt.w * (qt.x + qt.x));
+    mat.m[1].w = 0.0f;
+    mat.m[2].x = (qt.x * (qt.z + qt.z)) + (qt.w * (qt.y + qt.y));
+    mat.m[2].y = (qt.y * (qt.z + qt.z)) - (qt.w * (qt.x + qt.x));
+    mat.m[2].z = 1.0f - ((qt.x * (qt.x + qt.x)) + (qt.y * (qt.y + qt.y)));
+    mat.m[2].w = 0.0f;
+    mat.m[3].x = Translate.x;
+    mat.m[3].y = Translate.y;
+    mat.m[3].z = Translate.z;
+    mat.m[3].w = 1.0f;
+    mulMatrix(mat);
 }
 
-__attribute__((weak)) void nZone::ShapeInfoBase::mulMatrixByRotTransQuaternion(nZone::ShapeInfoBase& OutputShape, const MtQuaternion& qt, const MtVector3& Translate) const {
-    DDON_STUB("nZone::ShapeInfoBase::mulMatrixByRotTransQuaternion")
-    /* stub */
+void nZone::ShapeInfoBase::mulMatrixByRotTransQuaternion(nZone::ShapeInfoBase& OutputShape, const MtQuaternion& qt, const MtVector3& Translate) const {
+    MtMatrix mat;
+    mat.m[0].x = 1.0f - ((qt.y * (qt.y + qt.y)) + (qt.z * (qt.z + qt.z)));
+    mat.m[0].y = (qt.x * (qt.y + qt.y)) + (qt.w * (qt.z + qt.z));
+    mat.m[0].z = (qt.x * (qt.z + qt.z)) - (qt.w * (qt.y + qt.y));
+    mat.m[0].w = 0.0f;
+    mat.m[1].x = (qt.x * (qt.y + qt.y)) - (qt.w * (qt.z + qt.z));
+    mat.m[1].y = 1.0f - ((qt.x * (qt.x + qt.x)) + (qt.z * (qt.z + qt.z)));
+    mat.m[1].z = (qt.y * (qt.z + qt.z)) + (qt.w * (qt.x + qt.x));
+    mat.m[1].w = 0.0f;
+    mat.m[2].x = (qt.x * (qt.z + qt.z)) + (qt.w * (qt.y + qt.y));
+    mat.m[2].y = (qt.y * (qt.z + qt.z)) - (qt.w * (qt.x + qt.x));
+    mat.m[2].z = 1.0f - ((qt.x * (qt.x + qt.x)) + (qt.y * (qt.y + qt.y)));
+    mat.m[2].w = 0.0f;
+    mat.m[3].x = Translate.x;
+    mat.m[3].y = Translate.y;
+    mat.m[3].z = Translate.z;
+    mat.m[3].w = 1.0f;
+    mulMatrix(OutputShape, mat);
 }
 
 f32 nZone::ShapeInfoBase::calcWeight(const MtVector3& pos) const {

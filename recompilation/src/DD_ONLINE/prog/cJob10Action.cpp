@@ -96,8 +96,8 @@ void cJob10ExecuteBoost::final() {
 }
 
 __attribute__((weak)) MtObject* cJob10ExecuteBoost::MyDTI::newInstance() const {
-    DDON_STUB("cJob10ExecuteBoost::MyDTI::newInstance")
-    return nullptr;
+    // workaround
+    return new (MtMemoryAllocator::getAllocator(cJob10ExecuteBoost::DTI)->memAlloc(sizeof(cJob10ExecuteBoost), 16u, cJob10ExecuteBoost::DTI.getID())) cJob10ExecuteBoost;
 }
 
 const MtDTI& cJob10NormalAttackBase::getDTI() const {

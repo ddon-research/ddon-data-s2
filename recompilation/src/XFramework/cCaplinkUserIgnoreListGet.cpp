@@ -77,9 +77,8 @@ inline nCaplink::UserIgnoreListGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDT
 
 nCaplink::UserIgnoreListGetReqCtx::MyDTI nCaplink::UserIgnoreListGetReqCtx::DTI("UserIgnoreListGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 152ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nCaplink::UserIgnoreListGetReqCtx::MyDTI::newInstance() const {
-    DDON_STUB("nCaplink::UserIgnoreListGetReqCtx::MyDTI::newInstance")
-    return nullptr;
+MtObject* nCaplink::UserIgnoreListGetReqCtx::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::UserIgnoreListGetReqCtx;
 }
 
 void nCaplink::UserIgnoreListGetReqCtx::JsonParser::beginArray() {

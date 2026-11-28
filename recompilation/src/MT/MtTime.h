@@ -6,6 +6,7 @@
 // Forward declarations
 class MtNetStorageInfo;
 class MtString;
+class cGUIUtility;
 class cQuestTaskParam;
 class sCaplinkManager;
 class sNetworkExt;
@@ -28,6 +29,7 @@ using t64 = time_t;
 class MtTime
 {
     friend class MtNetStorageInfo;
+    friend class cGUIUtility;
     friend class cQuestTaskParam;
     friend class sCaplinkManager;
     friend class sNetworkExt;

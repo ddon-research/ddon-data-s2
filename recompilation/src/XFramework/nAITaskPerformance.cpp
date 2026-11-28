@@ -59,8 +59,13 @@ __attribute__((weak)) void nAI::TaskPerformanceInfo::setName(MtString& s) {
 }
 
 __attribute__((weak)) void nAI::TaskPerformanceInfo::destroyLODList() {
-    DDON_STUB("nAI::TaskPerformanceInfo::destroyLODList")
-    /* stub */
+    nAI::TaskPerformanceInfo::LOD* t1 = mLODList;
+    if (t1 != nullptr) {
+        // workaround
+        MtMemoryAllocator::getAllocator(nAI::TaskPerformanceInfo::LOD::DTI)->memFree(reinterpret_cast<char*>(t1) - 8);
+    }
+    mLODNum = 0;
+    mLODList = nullptr;
 }
 
 __attribute__((weak)) void nAI::TaskPerformanceInfo::setLOD(nAI::TaskPerformanceInfo::LOD* pl, u32 level) {

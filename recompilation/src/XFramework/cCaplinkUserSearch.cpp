@@ -76,9 +76,8 @@ inline nCaplink::UserSearchReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, 
 
 nCaplink::UserSearchReqCtx::MyDTI nCaplink::UserSearchReqCtx::DTI("UserSearchReqCtx", &::nCaplink::HttpRequestContext::DTI, 168ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nCaplink::UserSearchReqCtx::MyDTI::newInstance() const {
-    DDON_STUB("nCaplink::UserSearchReqCtx::MyDTI::newInstance")
-    return nullptr;
+MtObject* nCaplink::UserSearchReqCtx::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::UserSearchReqCtx;
 }
 
 void nCaplink::UserSearchReqCtx::JsonParser::beginArray() {

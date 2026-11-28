@@ -15,9 +15,8 @@ MtBigInt::MtBigInt(s64 num) {
     /* stub */
 }
 
-MtBigInt::MtBigInt(const MtBigInt& bi) {
-    DDON_STUB("MtBigInt::MtBigInt")
-    /* stub */
+__attribute__((noinline)) MtBigInt::MtBigInt(const MtBigInt& bi) {
+    memcpy(mNumArray, bi.mNumArray, sizeof(mNumArray));
 }
 
 MtBigInt::operator unsigned int() const {

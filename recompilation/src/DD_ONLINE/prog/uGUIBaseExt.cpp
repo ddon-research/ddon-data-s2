@@ -302,8 +302,29 @@ void uGUIBaseExtHud::onHide() {
 }
 
 __attribute__((weak)) void uGUIBaseExtHud::onUpdateHide() {
-    DDON_STUB("uGUIBaseExtHud::onUpdateHide")
-    /* stub */
+    if (mAlpha > 0.0f) {
+        f32 alpha = mAlpha * 0.6f;
+        if (alpha < 0.1f) {
+            cGUIInstNull* t0 = mpInstNullBase;
+            if (t0 != nullptr) {
+                t0->setVisible(false);
+                t0->setExecute(false);
+            }
+            mIsDrawable = false;
+            alpha = 0.0f;
+        } else {
+            cGUIInstNull* const inst_null_design = mpInstNullDesign;
+            MtVector4 t1;
+            t1.x = 1.0f;
+            t1.y = 1.0f;
+            t1.z = 1.0f;
+            t1.w = alpha;
+            if (inst_null_design != nullptr) {
+                inst_null_design->setColorScale(t1);
+            }
+        }
+        mAlpha = alpha;
+    }
 }
 
 __attribute__((weak)) bool uGUIBaseExtHud::isDrawable() const {

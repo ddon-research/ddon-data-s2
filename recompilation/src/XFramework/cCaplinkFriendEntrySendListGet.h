@@ -134,6 +134,9 @@ inline void* nCaplink::FriendEntrySendListGetReqCtx::operator new(size_t sz, voi
     return p_addr;
 }
 
+inline nCaplink::FriendEntrySendListGetReqCtx::FriendEntrySendListGetReqCtx() {
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"

@@ -14,8 +14,8 @@ __attribute__((weak)) bool io::directory::exist(MT_CTSTR src) {
 }
 
 __attribute__((weak)) bool io::directory::create(MT_CTSTR src) {
-    DDON_STUB("io::directory::create")
-    return {};
+    MtFile::createDirectoryEx(via::path::getMtFitDirectory(src).ptr());
+    return MtFile::createDirectory(src);
 }
 
 __attribute__((weak)) bool io::directory::remove(MT_CTSTR src) {

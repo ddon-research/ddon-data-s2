@@ -384,7 +384,7 @@ void cpObjCollisionBase::allHangedRemove() {
 
 __attribute__((weak)) void cpObjCollisionBase::setLayerOn(u32 no, bool on) {
         u64 layer = mLayer;
-        u64 bit = 1ul << no;
+        u64 bit = u64(1) << no;
         if (on) {
             layer |= bit;
         } else {

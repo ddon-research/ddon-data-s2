@@ -52,14 +52,14 @@ __attribute__((weak)) bool rSoundDirectionalSet::load(MtStream& in) {
     mpLists = reinterpret_cast<List*>(header + 1);
     mpCurves = reinterpret_cast<DirectionalCurve*>(mpLists + mListNum);
     for (u32 i = 0; i < mListNum; i++) {
-        if (reinterpret_cast<size_t>(mpLists[i].mpCurve) == ~0ul) {
+        if (reinterpret_cast<size_t>(mpLists[i].mpCurve) == ~size_t(0)) {
             mpLists[i].mpCurve = nullptr;
         } else {
             mpLists[i].mpCurve = reinterpret_cast<DirectionalCurve*>(reinterpret_cast<size_t>(mpLists[i].mpCurve) + reinterpret_cast<size_t>(mpRawData));
         }
     }
     for (u32 i = 0; i < mCurveNum; i++) {
-        if (reinterpret_cast<size_t>(mpCurves[i].mpElementData) == ~0ul) {
+        if (reinterpret_cast<size_t>(mpCurves[i].mpElementData) == ~size_t(0)) {
             mpCurves[i].mpElementData = nullptr;
         } else {
             mpCurves[i].mpElementData = reinterpret_cast<Element*>(reinterpret_cast<size_t>(mpCurves[i].mpElementData) + reinterpret_cast<size_t>(mpRawData));

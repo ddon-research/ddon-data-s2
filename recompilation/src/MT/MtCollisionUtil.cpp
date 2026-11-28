@@ -235,8 +235,9 @@ inline MtCollisionUtil::MtDtiObject::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps
 MtCollisionUtil::MtDtiObject::MyDTI MtCollisionUtil::MtDtiObject::DTI("MtCollisionUtil::MtDtiObject", &::MtObject::DTI, 16ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* MtCollisionUtil::MtDtiObject::MyDTI::newInstance() const {
-    DDON_STUB("MtCollisionUtil::MtDtiObject::MyDTI::newInstance")
-    return nullptr;
+    // workaround
+    void* t0 = MtMemoryAllocator::getAllocator(MtCollisionUtil::MtDtiObject::DTI)->memAlloc(sizeof(MtCollisionUtil::MtDtiObject), 16, MtCollisionUtil::MtDtiObject::DTI.getID());
+    return new(t0) MtCollisionUtil::MtDtiObject(nullptr);
 }
 
 const MtDTI& MtCollisionUtil::MtDtiSelecter::getDTI() const {

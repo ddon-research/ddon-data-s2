@@ -59,8 +59,10 @@ class MtVariable;
 class MtVector2;
 class MtVector3;
 class MtVector4;
+class cGUIInstRoot;
 class cGUIObjTextureSet;
 class sApp;
+class sGUI;
 class uCharacterEdit;
 
 // Declarations
@@ -90,8 +92,10 @@ class MtProperty
 
     friend class MtSerializer;
     friend class MtPropertyList;
+    friend class cGUIInstRoot;
     friend class cGUIObjTextureSet;
     friend class sApp;
+    friend class sGUI;
     friend class uCharacterEdit;
 public:
     enum TYPE

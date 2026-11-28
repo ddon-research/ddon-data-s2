@@ -51,8 +51,7 @@ __attribute__((weak)) void MtGeomLine::createProperty(MtPropertyList& s) {
 }
 
 __attribute__((weak)) void MtGeomLine::copy(const MtGeometry& input) {
-    DDON_STUB("MtGeomLine::copy")
-    /* stub */
+    mLine = static_cast<const MtGeomLine&>(input).mLine;
 }
 
 bool MtGeomLine::isIntersect(const MtVector3& pos) const {
@@ -219,8 +218,29 @@ __attribute__((weak)) bool MtGeomLine::getClosest(const MtAABB& aabb, MtContact*
 }
 
 __attribute__((weak)) bool MtGeomLine::getClosest(const MtOBB& obb, MtContact* pContact) const {
-    DDON_STUB("MtGeomLine::getClosest")
-    return {};
+    f32 t;
+    bool ret = MtCollision::closest(obb, mLine, static_cast<MtContact*>(nullptr), &t);
+    if (pContact != nullptr) {
+        f32 t1 = t;
+        const f32 t2 = MtVector3::Zero.x;
+        pContact->pos.x = t2;
+        const f32 t3 = MtVector3::Zero.y;
+        pContact->pos.y = t3;
+        const f32 t4 = MtVector3::Zero.z;
+        pContact->pos.z = t4;
+        pContact->pos.pad_ = 0.0f;
+        const f32 t5 = MtVector3::Zero.x;
+        pContact->normal.x = t5;
+        const f32 t6 = MtVector3::Zero.y;
+        pContact->normal.y = t6;
+        const f32 t7 = MtVector3::Zero.z;
+        pContact->normal.z = t7;
+        pContact->normal.pad_ = 0.0f;
+        pContact->distance = 0.0f;
+        pContact->toi = t1;
+        pContact->bFind = ret;
+    }
+    return ret;
 }
 
 bool MtGeomLine::getClosest(const MtPlane& plane, MtContact* pContact) const {
@@ -256,8 +276,29 @@ bool MtGeomLine::getClosest(const MtPlaneXZ& planeXZ, MtContact* pContact) const
 }
 
 __attribute__((weak)) bool MtGeomLine::getClosest(const MtTriangle& tri, MtContact* pContact) const {
-    DDON_STUB("MtGeomLine::getClosest")
-    return {};
+    f32 t;
+    bool ret = MtCollision::closest(tri, mLine, static_cast<MtContact*>(nullptr), &t);
+    if (pContact != nullptr) {
+        f32 t1 = t;
+        const f32 t2 = MtVector3::Zero.x;
+        pContact->pos.x = t2;
+        const f32 t3 = MtVector3::Zero.y;
+        pContact->pos.y = t3;
+        const f32 t4 = MtVector3::Zero.z;
+        pContact->pos.z = t4;
+        pContact->pos.pad_ = 0.0f;
+        const f32 t5 = MtVector3::Zero.x;
+        pContact->normal.x = t5;
+        const f32 t6 = MtVector3::Zero.y;
+        pContact->normal.y = t6;
+        const f32 t7 = MtVector3::Zero.z;
+        pContact->normal.z = t7;
+        pContact->normal.pad_ = 0.0f;
+        pContact->distance = 0.0f;
+        pContact->toi = t1;
+        pContact->bFind = ret;
+    }
+    return ret;
 }
 
 bool MtGeomLine::isFind(const MtSphere& sphere, const MtVector3& v, MtContact* pContact) const {

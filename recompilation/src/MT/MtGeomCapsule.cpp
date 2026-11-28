@@ -68,8 +68,16 @@ __attribute__((weak)) void MtGeomCapsule::transform(const MtGeometry& input, con
 }
 
 __attribute__((weak)) void MtGeomCapsule::copy(const MtGeometry& input) {
-    DDON_STUB("MtGeomCapsule::copy")
-    /* stub */
+    const MtGeomCapsule& t1 = static_cast<const MtGeomCapsule&>(input);
+    mCapsule.p0.x = t1.mCapsule.p0.x;
+    mCapsule.p0.y = t1.mCapsule.p0.y;
+    mCapsule.p0.z = t1.mCapsule.p0.z;
+    mCapsule.p0.pad_ = 0.0f;
+    mCapsule.p1.x = t1.mCapsule.p1.x;
+    mCapsule.p1.y = t1.mCapsule.p1.y;
+    mCapsule.p1.z = t1.mCapsule.p1.z;
+    mCapsule.p1.pad_ = 0.0f;
+    mCapsule.r = t1.mCapsule.r;
 }
 
 bool MtGeomCapsule::isIntersect(const MtVector3& pos) const {
@@ -258,7 +266,10 @@ inline MtGeomCapsule::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 MtGeomCapsule::MyDTI MtGeomCapsule::DTI("MtGeomCapsule", &::MtGeomConvex::DTI, 64ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* MtGeomCapsule::MyDTI::newInstance() const {
-    DDON_STUB("MtGeomCapsule::MyDTI::newInstance")
-    return nullptr;
+    MtGeomCapsule* t1 = static_cast<MtGeomCapsule*>(MtGeomCapsule::operator new(sizeof(MtGeomCapsule), 16));
+    t1->mType = MtGeometry::TYPE_CAPSULE;
+    t1->mMargin = MtGeomConvex::DISTANCE_DEFAULT_MARGIN;
+    // workaround
+    return new (t1) MtGeomCapsule(*t1);
 }
 

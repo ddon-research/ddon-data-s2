@@ -75,7 +75,14 @@ int ddon_inner_rerun(int (*rerun)(void* context), void* context);
 // its archive's directory, as a read-only stream; null when the corpus holds
 // none there. Closed by `ddon_inner_file_close`. `*staged`, unless null, is
 // whether the stage gave the file, in the form its own root reads it in.
+// A request that misses it is resolved in the archives the game keeps resident
+// (`ddon_resident_directories`), in their order.
 MtStream* ddon_inner_file(const char* path, const char* ext, bool* staged);
+// The resident archives' directories as the file lists name them, null
+// terminated: what `aBase::load` (0x210) loads and keeps until `aBase::final`,
+// read from the data's archive lists. The root's driver defines it where the
+// data holds any.
+extern const char* const ddon_resident_directories[] __attribute__((weak));
 void ddon_inner_file_close(MtStream* stream);
 // Whether the stage translates the files of a class's root (the format
 // census): what the PC client wrote for it is no image its load reads.
@@ -164,4 +171,4 @@ void ddon_fixtures_init();
 // a list line is `<file>\t<game path>`; a line with no tab,
 // or no `place_path`, gives none.
 int ddon_runner_main(int argc, char** argv, const DdonRoot& root,
-                      void (*place_path)(void* root, const char* path) = nullptr);
+                     void (*place_path)(void* root, const char* path) = nullptr);

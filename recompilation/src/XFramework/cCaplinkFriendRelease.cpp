@@ -88,8 +88,12 @@ void nCaplink::FriendReleaseReqCtx::JsonParser::fieldName(MT_CTSTR chars, const 
 }
 
 __attribute__((weak)) void nCaplink::FriendReleaseReqCtx::JsonParser::string(MT_CTSTR chars, const u32 length) {
-    DDON_STUB("nCaplink::FriendReleaseReqCtx::JsonParser::string")
-    /* stub */
+    if (mbDetailMessage) {
+        nCaplink::FriendReleaseReqCtx* t2 = mpParent;
+        char t1[256];
+        MtCharset::convertUTF8toSJIS(chars, -1, t1, 256);
+        t2->mDetailMessage = t1;
+    }
 }
 
 __attribute__((weak)) void nCaplink::FriendReleaseReqCtx::JsonParser::number(u64 value) {

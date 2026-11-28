@@ -111,8 +111,34 @@ void uDDOActorModelPl::draw(cDraw* pDraw) {
 }
 
 __attribute__((weak)) void uDDOActorModelPl::createComponent() {
-    DDON_STUB("uDDOActorModelPl::createComponent")
-    /* stub */
+    cpCharacterEdit* pEditComp = new(16) cpCharacterEdit();
+    if (pEditComp) {
+        pEditComp->setParent(mComponentMgr.getRootComponent());
+        pEditComp->setOwner(this);
+    }
+    cpEquip* pEquipComp = new(16) cpEquip();
+    if (pEquipComp) {
+        pEquipComp->setParent(mComponentMgr.getRootComponent());
+        pEquipComp->setOwner(this);
+        if (pEditComp) {
+            pEditComp->setEquipComponent(pEquipComp);
+        }
+    }
+    cpComponent* pComp = new(16) cpTinyChain();
+    if (pComp) {
+        pComp->setParent(mComponentMgr.getRootComponent());
+        pComp->setOwner(this);
+    }
+    pComp = new(16) cpBakeJointHuman();
+    if (pComp) {
+        pComp->setParent(mComponentMgr.getRootComponent());
+        pComp->setOwner(this);
+    }
+    pComp = new(16) cpJointOrder();
+    if (pComp) {
+        pComp->setParent(mComponentMgr.getRootComponent());
+        pComp->setOwner(this);
+    }
 }
 
 __attribute__((weak)) void uDDOActorModelPl::initCharacterEdit() {

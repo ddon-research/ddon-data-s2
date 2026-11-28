@@ -240,6 +240,10 @@ inline rGrassWind::cParams::cParams() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline void* rGrassWind::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::rGrassWind::DTI)->memAlloc(sz, align, ::rGrassWind::DTI.::MtDTI::mID);
+}
+
 inline void rGrassWind::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::rGrassWind::DTI)->memFree(p_addr);
 }

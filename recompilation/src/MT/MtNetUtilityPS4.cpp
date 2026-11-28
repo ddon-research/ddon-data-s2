@@ -157,8 +157,12 @@ inline MtNet::Utility::PS4::Match::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, 
 MtNet::Utility::PS4::Match::MyDTI MtNet::Utility::PS4::Match::DTI("Match", &::MtNetObject::DTI, 120ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* MtNet::Utility::PS4::Match::MyDTI::newInstance() const {
-    DDON_STUB("MtNet::Utility::PS4::Match::MyDTI::newInstance")
-    return nullptr;
+    void* t1 = ::MtNet::Utility::PS4::Match::operator new(sizeof(::MtNet::Utility::PS4::Match), 16u);
+    // workaround
+    new (t1) ::MtNetObject();
+    alignas(::MtNet::Utility::PS4::Match) unsigned char t2[sizeof(::MtNet::Utility::PS4::Match)];
+    *static_cast<void**>(t1) = *reinterpret_cast<void**>(new (t2) ::MtNet::Utility::PS4::Match(*static_cast<::MtNet::Utility::PS4::Match*>(t1)));
+    return static_cast<::MtObject*>(t1);
 }
 
 const MtDTI& MtNet::Utility::PS4::MtNetString::getDTI() const {

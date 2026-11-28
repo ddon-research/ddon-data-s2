@@ -205,8 +205,9 @@ bool cOcdBase::isEffective() const {
 }
 
 __attribute__((weak)) void cOcdBase::setStatusParamRes(const cOcdStatusParamRes& data) {
-    DDON_STUB("cOcdBase::setStatusParamRes")
-    /* stub */
+    mStatusParamRes.copyParam(data);
+    mStatusParam.setParamFromRes(&data);
+    mStatusParamOrignal.setParamFromRes(&data);
 }
 
 void cOcdBase::setImuuneParamRes(const cOcdImmuneParamRes& data) {

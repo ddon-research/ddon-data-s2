@@ -149,7 +149,6 @@ inline cBlowShrinkDmInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 cBlowShrinkDmInfo::MyDTI cBlowShrinkDmInfo::DTI("cBlowShrinkDmInfo", &::MtObject::DTI, 304ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* cBlowShrinkDmInfo::MyDTI::newInstance() const {
-    DDON_STUB("cBlowShrinkDmInfo::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) cBlowShrinkDmInfo;
 }
 

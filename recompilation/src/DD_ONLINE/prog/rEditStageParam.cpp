@@ -377,7 +377,6 @@ inline rEditStageParam::List::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_
 rEditStageParam::List::MyDTI rEditStageParam::List::DTI("rEditStageParam::List", &::MtObject::DTI, 16ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* rEditStageParam::List::MyDTI::newInstance() const {
-    DDON_STUB("rEditStageParam::List::MyDTI::newInstance")
-    return nullptr;
+    return new (MtMemoryAllocator::getAllocator(rEditStageParam::List::DTI)->memAlloc(sizeof(rEditStageParam::List), 16u, rEditStageParam::List::DTI.getID())) rEditStageParam::List;
 }
 

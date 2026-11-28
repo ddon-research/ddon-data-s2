@@ -265,8 +265,16 @@ void uGUIGiveAndTake::moveEvent() {
 }
 
 __attribute__((weak)) void uGUIGiveAndTake::addItemInfo(u32 uItemNo, u32 uItemNum) {
-    DDON_STUB("uGUIGiveAndTake::addItemInfo")
-    /* stub */
+    if (mItemInfoList.size() >= ITEMLIST_NUM) {
+        return;
+    }
+    
+    cItemInfoList* pInfo = new (16u) cItemInfoList;
+    if (pInfo != nullptr) {
+        pInfo->mItemNo = uItemNo;
+        pInfo->mItemNum = uItemNum;
+        mItemInfoList.add(pInfo);
+    }
 }
 
 __attribute__((weak)) void uGUIGiveAndTake::resetItemInfo() {

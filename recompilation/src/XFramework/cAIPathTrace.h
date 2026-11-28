@@ -334,6 +334,14 @@ inline void* cAIPathTrace::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline u32 cAIPathTrace::getCurrentNode() {
+    if (this->mSearchState == 2) {
+        return (this->mIndex == 0) ? this->mIndex : (this->mIndex - 1u);
+    } else {
+        return 0;
+    }
+}
+
 inline u32 cAIPathTrace::getNumberOfTracePoint() {
     return this->mTracePoint.mLength;
 }

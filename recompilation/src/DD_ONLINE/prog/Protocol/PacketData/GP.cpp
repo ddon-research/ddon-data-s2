@@ -89,9 +89,8 @@ inline CDataGPCourseInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 
 CDataGPCourseInfo::MyDTI CDataGPCourseInfo::DTI("CDataGPCourseInfo", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* CDataGPCourseInfo::MyDTI::newInstance() const {
-    DDON_STUB("CDataGPCourseInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* CDataGPCourseInfo::MyDTI::newInstance() const {
+    return new (16u) CDataGPCourseInfo;
 }
 
 const MtDTI& CDataGPCourseValid::getDTI() const {
@@ -131,8 +130,16 @@ inline CDataGPDetail::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 CDataGPDetail::MyDTI CDataGPDetail::DTI("CDataGPDetail", &::CPacketDataBase::DTI, 40ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* CDataGPDetail::MyDTI::newInstance() const {
-    DDON_STUB("CDataGPDetail::MyDTI::newInstance")
-    return nullptr;
+    // workaround
+    CDataGPDetail* t1 = static_cast<CDataGPDetail*>(CDataGPDetail::operator new(sizeof(CDataGPDetail), 16u));
+    new (t1) CDataGPDetail(*t1);
+    t1->m_unGP = 0;
+    t1->m_unMax = 0;
+    t1->m_bIsFree = false;
+    t1->m_unGetType = 0;
+    t1->m_ullExpire = 0;
+    t1->m_ullCreated = 0;
+    return t1;
 }
 
 const MtDTI& CDataGPEditVoiceBuyHistory::getDTI() const {

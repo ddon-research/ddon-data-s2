@@ -116,8 +116,36 @@ __attribute__((weak)) void sBakingJointOrder::returnBakeQueue(const sBakingJoint
 }
 
 __attribute__((weak)) bool sBakingJointOrder::setBakeModel(const sBakingJointOrder::BAKE_HANDLE handle, rModel* pBaseModel) {
-    DDON_STUB("sBakingJointOrder::setBakeModel")
-    return {};
+    if (handle == INVALID_BAKE_HANDLE) {
+        return false;
+    }
+    BakedQueue* pbq = &mBakeModelQueue[handle];
+    if (pbq->mLock != BakedQueue::LOCK_FLAG::LOCK) {
+        return false;
+    }
+    cBakeModel* t1 = &pbq->mBakingBaseModel;
+    u8* t2 = reinterpret_cast<u8*>(t1);
+    // workaround
+    *reinterpret_cast<volatile u32*>(t2 + 0x8) = 0;
+    *reinterpret_cast<rModel::PRIMITIVE_INFO* volatile*>(t2 + 0x38) = nullptr;
+    *reinterpret_cast<volatile u32*>(t2 + 0x40) = 0;
+    u8* t3 = t2 + 0x1a0;
+    u8* t4 = t2 + 0x5a8;
+    u8* t5 = t2 + 0xa28;
+    *reinterpret_cast<volatile u32*>(t2 + 0x30) = 0;
+    *reinterpret_cast<u8* volatile*>(t2 + 0x28) = nullptr;
+    *reinterpret_cast<nDraw::IndexBuffer* volatile*>(t2 + 0x20) = nullptr;
+    *reinterpret_cast<nDraw::VertexBuffer* volatile*>(t2 + 0x18) = nullptr;
+    *reinterpret_cast<rModel* volatile*>(t2 + 0x10) = nullptr;
+    *reinterpret_cast<volatile u32*>(t2 + 0x58) = 0;
+    *reinterpret_cast<nDraw::Material** volatile*>(t2 + 0x50) = nullptr;
+    *reinterpret_cast<nDraw::Material** volatile*>(t2 + 0x48) = nullptr;
+    memset(t3, 0, 0x401);
+    memset(t4, 0, 0x480);
+    memset(t5, 0xff, 0x180);
+    *reinterpret_cast<f32*>(t2 + 0x80) = 1.0f;
+    t1->setModel(pBaseModel, true);
+    return true;
 }
 
 __attribute__((weak)) bool sBakingJointOrder::setBakeSolidModels(const sBakingJointOrder::BAKE_HANDLE handle, uModel* pCallerUnit, rModel* * mpaSolidModels, const u32 models_num) {

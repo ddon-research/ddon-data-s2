@@ -3341,8 +3341,16 @@ bool uGUIBase::cVerticalList::execute() {
 }
 
 __attribute__((weak)) void uGUIBase::cVerticalList::checkLoop(u32 uKeyOnF, s32 sMoveDir, nGUIExt::MSG_REASON Reason, s32& sAddPos) {
-    DDON_STUB("uGUIBase::cVerticalList::checkLoop")
-    /* stub */
+    cControl::checkLoop(uKeyOnF, sMoveDir, Reason, sAddPos);
+    if (mIsScrollList && sMoveDir != 0 && (Reason == nGUIExt::TRG_LEFT || Reason == nGUIExt::TRG_RIGHT)) {
+        s32 current_pos = mCurrentPos;
+        s32 item_num = mItemNum;
+        if (sAddPos + current_pos >= item_num) {
+            sAddPos = item_num - current_pos - 1;
+        } else if (sAddPos + current_pos < 0) {
+            sAddPos = -current_pos;
+        }
+    }
 }
 
 __attribute__((weak)) s32 uGUIBase::cVerticalList::getInputDirection(nGUIExt::MSG_REASON Reason) const {

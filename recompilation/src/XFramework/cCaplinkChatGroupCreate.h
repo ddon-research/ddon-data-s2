@@ -143,6 +143,9 @@ inline void* nCaplink::ChatGroupCreateReqCtx::operator new(size_t sz, void* p_ad
     return p_addr;
 }
 
+inline nCaplink::ChatGroupCreateReqCtx::ChatGroupCreateReqCtx() {
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"

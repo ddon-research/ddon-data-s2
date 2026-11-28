@@ -84,8 +84,7 @@ __attribute__((weak)) void uEfCam::updateWorldMatrix() {
 }
 
 __attribute__((weak)) uEffect* uEfCam::openEffect() {
-    DDON_STUB("uEfCam::openEffect")
-    return nullptr;
+    return new (16u) uEfCam;
 }
 
 __attribute__((weak)) void uEfCam::repeatParticlePos() {

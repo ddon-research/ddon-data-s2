@@ -7,6 +7,7 @@
 #include "../MT/MtDTI.h"
 #include "../MT/MtJsonReader.h"
 #include "../MT/MtMemoryAllocator.h"
+#include "../MT/MtObject.h"
 #include "../MT/MtStream.h"
 #include "../MT/MtString.h"
 #include "cCaplink.h"
@@ -49,9 +50,8 @@ inline nCaplink::ChatListGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps,
 
 nCaplink::ChatListGetReqCtx::MyDTI nCaplink::ChatListGetReqCtx::DTI("ChatListGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 200ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nCaplink::ChatListGetReqCtx::MyDTI::newInstance() const {
-    DDON_STUB("nCaplink::ChatListGetReqCtx::MyDTI::newInstance")
-    return nullptr;
+MtObject* nCaplink::ChatListGetReqCtx::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::ChatListGetReqCtx;
 }
 
 void nCaplink::ChatListGetReqCtx::JsonParser::beginArray() {

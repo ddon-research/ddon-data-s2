@@ -207,8 +207,7 @@ inline nDraw::Animation::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t siz
 nDraw::Animation::MyDTI nDraw::Animation::DTI("nDraw::Animation", &::nDraw::Resource::DTI, 40ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* nDraw::Animation::MyDTI::newInstance() const {
-    DDON_STUB("nDraw::Animation::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) nDraw::Animation(nullptr);
 }
 
 const MtDTI& nDraw::CBuffer::getDTI() const {

@@ -68,8 +68,20 @@ void sWorldOffset::clear() {
 }
 
 __attribute__((weak)) void sWorldOffset::InitEdit(const MtVector3& targetPos) {
-    DDON_STUB("sWorldOffset::InitEdit")
-    /* stub */
+    f32 startX = 300000.0f;
+    f32 startZ = 500000.0f;
+    f32 lengthX = 10000.0f;
+    f32 lengthZ = 10000.0f;
+    s32 nowX = (s32)((targetPos.x + startX) / lengthX);
+    s32 nowZ = (s32)((targetPos.z + startZ) / lengthZ);
+    MtVector3 offset(startX - (f32)nowX * lengthX, 0.0f, startZ - (f32)nowZ * lengthZ);
+    mWorldOffset = offset;
+    mWorldAbsoluteOffset = offset;
+    mIdX = nowX;
+    mIdZ = nowZ;
+    mEnabelWorldOffset = true;
+    sMain::getInstance()->applyWorldOffset(MtVector3(offset), MtVector3(offset));
+    mStatus = 2;
 }
 
 void sWorldOffset::clearEdit() {

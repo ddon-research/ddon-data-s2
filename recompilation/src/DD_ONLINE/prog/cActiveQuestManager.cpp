@@ -208,8 +208,15 @@ inline cActiveQuestManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 cActiveQuestManager::MyDTI cActiveQuestManager::DTI("cActiveQuestManager", &::cQuestFunctionManagerBase::DTI, 24ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* cActiveQuestManager::MyDTI::newInstance() const {
-    DDON_STUB("cActiveQuestManager::MyDTI::newInstance")
-    return nullptr;
+    cActiveQuestManager* t1 = new (16u) cActiveQuestManager;
+    // workaround
+    size_t* t2 = static_cast<size_t*>(MtMemoryAllocator::getAllocator(cActiveQuestData::DTI)->memAlloc(
+        sizeof(size_t) + 8 * sizeof(cActiveQuestData), 16u, cActiveQuestData::DTI.getID()));
+    *t2 = 8;
+    t1->mpActiveQuestList = ::new (t2 + 1) cActiveQuestData[8];
+    t1->mIsRequestEnable = true;
+    t1->mRequestNum = 0;
+    return t1;
 }
 
 const MtDTI& cActiveQuestManager::cActiveQuestData::getDTI() const {

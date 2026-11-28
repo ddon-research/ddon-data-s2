@@ -68,8 +68,12 @@ void nCaplink::ChatGroupResignReqCtx::JsonParser::fieldName(MT_CTSTR chars, cons
 }
 
 __attribute__((weak)) void nCaplink::ChatGroupResignReqCtx::JsonParser::string(MT_CTSTR chars, const u32 length) {
-    DDON_STUB("nCaplink::ChatGroupResignReqCtx::JsonParser::string")
-    /* stub */
+    if (mbDetailMessage) {
+        nCaplink::ChatGroupResignReqCtx* t1 = mpParent;
+        char t2[256];
+        MtCharset::convertUTF8toSJIS(chars, -1, t2, 256);
+        t1->mDetailMessage = t2;
+    }
 }
 
 __attribute__((weak)) void nCaplink::ChatGroupResignReqCtx::JsonParser::number(u64 value) {

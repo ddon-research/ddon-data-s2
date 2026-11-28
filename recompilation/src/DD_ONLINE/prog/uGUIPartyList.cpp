@@ -72,8 +72,13 @@ void uGUIPartyList::SetSearchSettingParty(uGUIBase* base, cCharacterData::stSear
 }
 
 __attribute__((weak)) void uGUIPartyList::SetSearchSettingPlayer(uGUIBase* base, cCharacterData::stSearchFilterSetting& settingPlayer) {
-    DDON_STUB("uGUIPartyList::SetSearchSettingPlayer")
-    /* stub */
+    uGUIPartyList* const party_list = static_cast<uGUIPartyList*>(base);
+    if (party_list == nullptr) {
+        return;
+    }
+    party_list->mSettingPlayerName.clearName();
+    snprintf(party_list->mSettingPlayerName.mFirstName, sizeof(party_list->mSettingPlayerName.mFirstName), "%s", settingPlayer.mCharacterName.mFirstName);
+    snprintf(party_list->mSettingPlayerName.mLastName, sizeof(party_list->mSettingPlayerName.mLastName), "%s", settingPlayer.mCharacterName.mLastName);
 }
 
 __attribute__((noinline)) uGUIPartyList::~uGUIPartyList() {

@@ -36,7 +36,12 @@ __attribute__((weak)) void via::path::setDrivePath(via::path::DriveType type, MT
 }
 
 __attribute__((weak)) bool via::path::formatMountPoint(const via::path::DriveType mount_type, MT_CTSTR path_str, u32 mount_no) {
-    DDON_STUB("via::path::formatMountPoint")
-    return {};
+    MtString format_path = getDrivePath(mount_type, mount_no);
+    format_path.concat(path_str);
+    MT_CTSTR t1 = format_path.ptr();
+    if (!io::directory::remove(t1)) {
+        return false;
+    }
+    return io::directory::create(t1);
 }
 

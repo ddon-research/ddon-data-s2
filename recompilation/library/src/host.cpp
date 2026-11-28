@@ -28,9 +28,13 @@ ddon::TrapHandler g_trap_handler = nullptr;
 ddon::session::Entry* g_entry = nullptr;
 bool g_set_up = false;
 // Built on first use: a static initializer of another unit may reach a stub
-// before this unit's own initializers run.
+// before this unit's own initializers run. Never destroyed: a static object
+// built before it (the fixtures' allocator, the bundle's own) is destroyed
+// after it at exit, and its destructor may still reach a stub (031
+// plan-EXPORT-WIN-1: `MtAllocator::~MtAllocator` wrote into the freed list,
+// and Windows's heap failed the process at exit).
 std::vector<std::string>& setup_stubs_list() {
-    static std::vector<std::string> list;
+    static std::vector<std::string>& list = *new std::vector<std::string>;
     return list;
 }
 // The resources the manager's table holds: built for a request, less those a
@@ -159,9 +163,9 @@ namespace {
 // The game's live allocations, by start: what `sResource`'s
 // release of a game-built resource may take.
 // Built on first use, as the set-up's stubs: a static initializer may
-// allocate.
+// allocate. Never destroyed, as they are: a static destructor may free.
 std::unordered_set<std::uintptr_t>& game_allocations() {
-    static std::unordered_set<std::uintptr_t> set;
+    static std::unordered_set<std::uintptr_t>& set = *new std::unordered_set<std::uintptr_t>;
     return set;
 }
 }  // namespace

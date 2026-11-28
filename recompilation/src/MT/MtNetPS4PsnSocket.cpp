@@ -85,8 +85,38 @@ __attribute__((weak)) s32 MtNet::PS4Psn::Socket::receive(MtNetAddress* peer, voi
 }
 
 __attribute__((weak)) s32 MtNet::PS4Psn::Socket::send(const MtNetAddress* peer, const void* data_ptr, s32 data_size) {
-    DDON_STUB("MtNet::PS4Psn::Socket::send")
-    return {};
+    s32 ret = -1;
+    if (mType == TYPE_UDP) {
+        if (!peer) {
+            setFatal(MtNetError::SOCKET_INVALID_ARGUMENT, MtNetError::ECAUSE_NONE, MtNetError::GENERAL);
+            return MtNetError::SOCKET_INVALID_ARGUMENT;
+        }
+    
+        SceNetSockaddrIn inet_addr = {};
+        inet_addr.sin_family = 2;
+        __builtin_memcpy(&inet_addr.sin_addr, peer->mIpAddress.mData, sizeof(inet_addr.sin_addr));
+        inet_addr.sin_port = MtNetByteOrder::hostToNet16(peer->mPort.mData);
+        ret = ::sceNetSendto(mSocket, data_ptr, data_size, 0,
+                             reinterpret_cast<const SceNetSockaddr*>(&inet_addr), sizeof(inet_addr));
+    }
+    if (mType == TYPE_TCP) {
+        ret = ::sceNetSend(mSocket, data_ptr, data_size, 0);
+    }
+    
+    if (ret < 0) {
+        switch (*::sceNetErrnoLoc()) {
+        case 0x23:
+            return 0;
+        case 0x33:
+        case 0x40:
+            setFatal(MtNetError::SOCKET_SEND_PEER, *::sceNetErrnoLoc(), ret);
+            return MtNetError::SOCKET_SEND_PEER;
+        default:
+            setFatal(MtNetError::SOCKET_SEND_SELF, *::sceNetErrnoLoc(), ret);
+            return MtNetError::SOCKET_SEND_SELF;
+        }
+    }
+    return ret;
 }
 
 MtNet::PS4Psn::Socket::Socket(s32 type, u32 option) {

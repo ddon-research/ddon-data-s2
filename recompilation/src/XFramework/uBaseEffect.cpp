@@ -287,8 +287,9 @@ __attribute__((weak)) void uBaseEffect::doKeepHoldOff() {
 static auto ddon_emit_0x01b660c0 __attribute__((used)) = &uBaseEffect::getTransparency;
 
 __attribute__((weak)) void uBaseEffect::setTransparency(f32 Rate) {
-    DDON_STUB("uBaseEffect::setTransparency")
-    /* stub */
+    for (u32 t1 = 0; t1 < 8u; t1++) {
+        mTransparencyParam.mTransparency[t1] = Rate;
+    }
 }
 
 __attribute__((weak)) u32 uBaseEffect::getPrimAttribute(rEffectList::EFL_PARTICLE_COMMON* pParticleParam) const {

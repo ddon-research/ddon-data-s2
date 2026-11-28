@@ -282,8 +282,7 @@ sLightExt::MyDTI sLightExt::DTI("sLightExt", &::cSystem::DTI, 96ul, 0u, 0u);
 sLightExt* sLightExt::mpInstance;
 
 __attribute__((weak)) MtObject* sLightExt::MyDTI::newInstance() const {
-    DDON_STUB("sLightExt::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) sLightExt;
 }
 
 template MtTypedArray<cStateTransitionFromGameInfo>::~MtTypedArray();

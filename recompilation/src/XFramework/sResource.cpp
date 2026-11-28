@@ -161,8 +161,80 @@ __attribute__((weak)) cResource* sResource::entryDecode(MT_CTSTR path, const MtD
 }
 
 __attribute__((weak)) bool sResource::executeDecode(rArchive* parc) {
-    DDON_STUB("sResource::executeDecode")
-    return {};
+    bool result = true;
+    mDecodeWork.parc = parc;
+    mDecodeWork.datasize = parc->getSize();
+    // workaround
+    mDecodeWork.orgsize = *reinterpret_cast<const u32*>(reinterpret_cast<const u8*>(parc) + 0x84);
+    for (u32 i = 0; i < mDecodeThreadNum; ++i) {
+        nWin32Detour::setEvent(mDecodeEvent[i]);
+    }
+    
+    DECODEWORK* pwk = &mpInstance->mDecodeWork;
+    u32 readsize = rArchive::DecompressStream::MAX_INBUF;
+    pwk->pin->read(pwk->pbuf + pwk->writept % pwk->bufsize, readsize);
+    u32 readmax = pwk->pin->getLength();
+    for (;;) {
+        pwk->pin->readWait();
+        sceKernelUsleep(1000u);
+    
+        pwk->cs.lock();
+        pwk->cancel = (parc->mState & cResource::STATE_CANCEL) != 0;
+        pwk->writept += readsize;
+        u32 start = pwk->rcomplete != 0 ? pwk->rcomplete - 1 : 0;
+        for (u32 i = start; i < pwk->rnum; ++i) {
+            pwk->readpt = pwk->rwork[i].offset + pwk->rwork[i].readsize;
+            if (!pwk->rwork[i].complete) {
+                break;
+            }
+            pwk->rcomplete = i + 1;
+            if (pwk->rwork[i].presource->mState & cResource::STATE_FAILED) {
+                result = false;
+            }
+        }
+        u32 emptysize = pwk->writept > pwk->readpt ? pwk->writept - pwk->readpt : 0;
+        if (pwk->cancel && pwk->rrequest == pwk->rcomplete) {
+            result = false;
+        }
+        bool complete = pwk->rnum == pwk->rcomplete;
+        pwk->cs.unlock();
+    
+        if (!result || complete) {
+            break;
+        }
+        if (pwk->writept >= readmax || emptysize >= pwk->bufsize - 2u * rArchive::DecompressStream::MAX_INBUF) {
+            sceKernelUsleep(1000u);
+            readsize = 0;
+        } else {
+            if (pwk->readpt > pwk->writept) {
+                u32 skip = (pwk->readpt - pwk->writept) & ~(rArchive::DecompressStream::MAX_INBUF - 1u);
+                if (skip != 0) {
+                    pwk->pin->seek(skip, MtStream::ORG_CURRENT);
+                    pwk->writept += skip;
+                }
+            }
+            readsize = rArchive::DecompressStream::MAX_INBUF;
+            pwk->pin->read(pwk->pbuf + pwk->writept % pwk->bufsize, readsize);
+        }
+    }
+    
+    for (u32 i = 0; i < mDecodeThreadNum; ++i) {
+        nWin32Detour::waitForSingleObject(mDecodeSync[i]);
+    }
+    if (result) {
+        for (u32 i = 0; i < mDecodeWork.rnum; ++i) {
+            RESOURCEWORK* prwk = &mDecodeWork.rwork[i];
+            cResource* pr = prwk->presource;
+            if (pr != nullptr && prwk->loaded) {
+                if (!pr->loadEnd()) {
+                    result = false;
+                    break;
+                }
+                pr->mState |= cResource::STATE_USAGE;
+            }
+        }
+    }
+    return result;
 }
 
 __attribute__((weak)) void sResource::getFullPath(MT_STR dst, cResource* pr) {

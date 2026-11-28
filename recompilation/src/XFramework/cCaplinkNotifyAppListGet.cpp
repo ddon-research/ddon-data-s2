@@ -77,9 +77,8 @@ inline nCaplink::NotifyAppListGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI
 
 nCaplink::NotifyAppListGetReqCtx::MyDTI nCaplink::NotifyAppListGetReqCtx::DTI("NotifyAppListGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 160ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nCaplink::NotifyAppListGetReqCtx::MyDTI::newInstance() const {
-    DDON_STUB("nCaplink::NotifyAppListGetReqCtx::MyDTI::newInstance")
-    return nullptr;
+MtObject* nCaplink::NotifyAppListGetReqCtx::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::NotifyAppListGetReqCtx;
 }
 
 void nCaplink::NotifyAppListGetReqCtx::JsonParser::beginArray() {

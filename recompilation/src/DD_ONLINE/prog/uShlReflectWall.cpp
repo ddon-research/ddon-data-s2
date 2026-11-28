@@ -48,8 +48,40 @@ void cShlParamReflectWall::createPropertyEffect(MtPropertyList& s) {
 }
 
 __attribute__((weak)) void cShlParamReflectWall::copy(const cShlParamBase* pParamBase) {
-    DDON_STUB("cShlParamReflectWall::copy")
-    /* stub */
+    // workaround
+    this->cShlParamSpeed::copy(pParamBase);
+    const cShlParamReflectWall* pParam = static_cast<const cShlParamReflectWall*>(pParamBase);
+    this->isSpecifyTargetPos = pParam->isSpecifyTargetPos;
+    this->hmgRad = pParam->hmgRad;
+    this->hmgRadFrame = pParam->hmgRadFrame;
+    this->hmgBgnDist = pParam->hmgBgnDist;
+    this->hmgEndTargetDist = pParam->hmgEndTargetDist;
+    this->hmgEndRad = pParam->hmgEndRad;
+    this->hmgEndFrame = pParam->hmgEndFrame;
+    this->hmgEndWaitHmgRad = pParam->hmgEndWaitHmgRad;
+    this->hmgEndWaitSpdMax = pParam->hmgEndWaitSpdMax;
+    this->hmgEndWaitEndFrame = pParam->hmgEndWaitEndFrame;
+    this->hmgEndHmgRad = pParam->hmgEndHmgRad;
+    this->hmgEndSpdMax = pParam->hmgEndSpdMax;
+    this->hmgType = pParam->hmgType;
+    this->hmInitSpd = pParam->hmInitSpd;
+    this->hmAccel = pParam->hmAccel;
+    this->hmMaxSpped = pParam->hmMaxSpped;
+    this->hmHmgRad = pParam->hmHmgRad;
+    this->hmEndTargetDist = pParam->hmEndTargetDist;
+    this->hmEndRad = pParam->hmEndRad;
+    this->hmRotate = pParam->hmRotate;
+    this->hmIsRotateRndFlip = pParam->hmIsRotateRndFlip;
+    this->seNoHoming = pParam->seNoHoming;
+    this->homingSeDeg = pParam->homingSeDeg;
+    if (this->hmgEndFrame <= 0.0f) {
+        this->hmgEndFrame = -1.0f;
+    }
+    this->isReflectWall = pParam->isReflectWall;
+    this->reflectCheckRadius = pParam->reflectCheckRadius;
+    this->reflectCnt = pParam->reflectCnt;
+    this->shlNoReflectWall = pParam->shlNoReflectWall;
+    this->epvNoReflectWall = pParam->epvNoReflectWall;
 }
 
 inline cShlParamReflectWall::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

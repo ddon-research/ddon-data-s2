@@ -9,8 +9,22 @@
 #endif
 
 __attribute__((weak)) via::module::ModuleError_Type via::HttpPatchModule::initialize() {
-    DDON_STUB("via::HttpPatchModule::initialize")
-    return {};
+    if (::via::module::http_patch::HttpPatchManager::mpInstance == nullptr) {
+        ::via::module::http_patch::HttpPatchManager* t0 = new (16u) ::via::module::http_patch::HttpPatchManager;
+        ::via::module::http_patch::HttpPatchManager::mpInstance = t0;
+        if (t0 == nullptr) {
+            return ::via::module::ModuleError_CreateFailed;
+        }
+    }
+    ::via::module::network::utility::HttpDownloadManager* t1 = ::via::module::network::utility::HttpDownloadManager::mpInstance;
+    if (t1 == nullptr) {
+        t1 = new ::via::module::network::utility::HttpDownloadManager;
+        ::via::module::network::utility::HttpDownloadManager::mpInstance = t1;
+    }
+    if (t1 == nullptr) {
+        return ::via::module::ModuleError_CreateFailed;
+    }
+    return ::via::module::ModuleError_None;
 }
 
 via::module::ModuleError_Type via::HttpPatchModule::terminate() {

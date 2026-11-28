@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <sce_atomic.h>
+#include <stdio.h>
 #include <string.h>
 #include "sSavedataExt.h"
 #include "../../MT/MtAllocator.h"
@@ -192,9 +193,11 @@ MtObject* cStorageDataBase::MyDTI::newInstance() const {
     return new (16u) cStorageDataBase;
 }
 
-cStorageDataBase::UserHeader::UserHeader() {
-    DDON_STUB("cStorageDataBase::UserHeader::UserHeader")
-    /* stub */
+__attribute__((noinline)) cStorageDataBase::UserHeader::UserHeader() {
+    snprintf(playerName, sizeof(playerName), "%s", "");
+    snprintf(comment, sizeof(comment), "%s", "");
+    createTime = MtTime::getCurrent().getTime();
+    bodyType = 0;
 }
 
 const MtDTI& cStorageDataEdit::getDTI() const {

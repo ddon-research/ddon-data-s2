@@ -743,8 +743,14 @@ const MtDTI& uGUICaplinkProfileEdit::cListInfo::getDTI() const {
 }
 
 __attribute__((weak)) void uGUICaplinkProfileEdit::cListInfo::addMouseTouchList(cControl* pCtrl, s32 pos) {
-    DDON_STUB("uGUICaplinkProfileEdit::cListInfo::addMouseTouchList")
-    /* stub */
+    if (pCtrl == nullptr || mpItem == nullptr) {
+        return;
+    }
+    if (mKind == KIND_PULLDOWN) {
+        static_cast<uGUICaplinkProfileEdit::cPulldownContent*>(mpItem)->mPullDown.addMouseTouchList(pCtrl, pos, -1, true);
+    } else if (mKind == KIND_BUTTON) {
+        static_cast<uGUICaplinkProfileEdit::cBtnContent*>(mpItem)->mButton.addMouseTouchList(pCtrl, pos, -1, true);
+    }
 }
 
 inline uGUICaplinkProfileEdit::cListInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

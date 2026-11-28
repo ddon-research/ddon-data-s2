@@ -378,7 +378,6 @@ sMyRoom::MyDTI sMyRoom::DTI("sMyRoom", &::cSystem::DTI, 64ul, 0u, 0u);
 sMyRoom* sMyRoom::mpInstance;
 
 __attribute__((weak)) MtObject* sMyRoom::MyDTI::newInstance() const {
-    DDON_STUB("sMyRoom::MyDTI::newInstance")
-    return nullptr;
+    return new(16) sMyRoom();
 }
 

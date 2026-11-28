@@ -72,8 +72,12 @@ __attribute__((weak)) void cSetQuestManager::callbackGetSetQuestList(u32 charact
 }
 
 __attribute__((weak)) void cSetQuestManager::resetPartyMemberInfo() {
-    DDON_STUB("cSetQuestManager::resetPartyMemberInfo")
-    /* stub */
+    for (u32 i = 0; i < 8u; ++i) {
+        if (mpMemberInfo[i].mCharacterId != static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getCharacterId()) {
+            mpMemberInfo[i].mCharacterId = 0;
+            mpMemberInfo[i].mSetQuestDistributeId = 0;
+        }
+    }
 }
 
 void cSetQuestManager::resetPartyMemberInfo(u32 characterId) {

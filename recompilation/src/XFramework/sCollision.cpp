@@ -470,31 +470,19 @@ __attribute__((weak)) bool sCollision::reserveMatrixByIndexWithIndex(u32 SbcInde
     return {};
 }
 
-__attribute__((weak)) bool sCollision::reserveMatrixByIndexWithIndexRotTransQt(u32 SbcIndex, u32 PartsIndex, const MtVector3& trans, const MtQuaternion& qt, bool reset) {
+bool sCollision::reserveMatrixByIndexWithIndexRotTransQt(u32 SbcIndex, u32 PartsIndex, const MtVector3& trans, const MtQuaternion& qt, bool reset) {
     MtMatrix mat;
-    f32 t1 = qt.x + qt.x;
-    f32 t2 = qt.y + qt.y;
-    f32 t3 = qt.z + qt.z;
-    f32 t4 = t1 * qt.w;
-    f32 t5 = t2 * qt.w;
-    f32 t6 = t3 * qt.w;
-    f32 t7 = qt.x * t1;
-    f32 t8 = qt.x * t2;
-    f32 t9 = qt.x * t3;
-    f32 t10 = qt.y * t2;
-    f32 t11 = qt.y * t3;
-    f32 t12 = qt.z * t3;
-    mat.m[0].x = 1.0f - (t10 + t12);
-    mat.m[0].y = t8 + t6;
-    mat.m[0].z = t9 - t5;
+    mat.m[0].x = 1.0f - ((qt.y * (qt.y + qt.y)) + (qt.z * (qt.z + qt.z)));
+    mat.m[0].y = (qt.x * (qt.y + qt.y)) + (qt.w * (qt.z + qt.z));
+    mat.m[0].z = (qt.x * (qt.z + qt.z)) - (qt.w * (qt.y + qt.y));
     mat.m[0].w = 0.0f;
-    mat.m[1].x = t8 - t6;
-    mat.m[1].y = 1.0f - (t7 + t12);
-    mat.m[1].z = t11 + t4;
+    mat.m[1].x = (qt.x * (qt.y + qt.y)) - (qt.w * (qt.z + qt.z));
+    mat.m[1].y = 1.0f - ((qt.x * (qt.x + qt.x)) + (qt.z * (qt.z + qt.z)));
+    mat.m[1].z = (qt.y * (qt.z + qt.z)) + (qt.w * (qt.x + qt.x));
     mat.m[1].w = 0.0f;
-    mat.m[2].x = t9 + t5;
-    mat.m[2].y = t11 - t4;
-    mat.m[2].z = 1.0f - (t7 + t10);
+    mat.m[2].x = (qt.x * (qt.z + qt.z)) + (qt.w * (qt.y + qt.y));
+    mat.m[2].y = (qt.y * (qt.z + qt.z)) - (qt.w * (qt.x + qt.x));
+    mat.m[2].z = 1.0f - ((qt.x * (qt.x + qt.x)) + (qt.y * (qt.y + qt.y)));
     mat.m[2].w = 0.0f;
     mat.m[3].x = trans.x;
     mat.m[3].y = trans.y;
@@ -507,9 +495,25 @@ bool sCollision::reserveMatrixAll(sCollision::SBC_HANDLE SbcHandle, const MtMatr
     return reserveMatrixAllByIndex(SbcHandle, MoveMat, reset);
 }
 
-__attribute__((weak)) bool sCollision::reserveMatrixAllRotTransQt(sCollision::SBC_HANDLE SbcHandle, const MtVector3& trans, const MtQuaternion& qt, bool reset) {
-    DDON_STUB("sCollision::reserveMatrixAllRotTransQt")
-    return {};
+bool sCollision::reserveMatrixAllRotTransQt(sCollision::SBC_HANDLE SbcHandle, const MtVector3& trans, const MtQuaternion& qt, bool reset) {
+    MtMatrix SetMat;
+    SetMat.m[0].x = 1.0f - ((qt.y * (qt.y + qt.y)) + (qt.z * (qt.z + qt.z)));
+    SetMat.m[0].y = (qt.x * (qt.y + qt.y)) + (qt.w * (qt.z + qt.z));
+    SetMat.m[0].z = (qt.x * (qt.z + qt.z)) - (qt.w * (qt.y + qt.y));
+    SetMat.m[0].w = 0.0f;
+    SetMat.m[1].x = (qt.x * (qt.y + qt.y)) - (qt.w * (qt.z + qt.z));
+    SetMat.m[1].y = 1.0f - ((qt.x * (qt.x + qt.x)) + (qt.z * (qt.z + qt.z)));
+    SetMat.m[1].z = (qt.y * (qt.z + qt.z)) + (qt.w * (qt.x + qt.x));
+    SetMat.m[1].w = 0.0f;
+    SetMat.m[2].x = (qt.x * (qt.z + qt.z)) + (qt.w * (qt.y + qt.y));
+    SetMat.m[2].y = (qt.y * (qt.z + qt.z)) - (qt.w * (qt.x + qt.x));
+    SetMat.m[2].z = 1.0f - ((qt.x * (qt.x + qt.x)) + (qt.y * (qt.y + qt.y)));
+    SetMat.m[2].w = 0.0f;
+    SetMat.m[3].x = trans.x;
+    SetMat.m[3].y = trans.y;
+    SetMat.m[3].z = trans.z;
+    SetMat.m[3].w = 1.0f;
+    return reserveMatrixAllByIndex(SbcHandle, SetMat, reset);
 }
 
 __attribute__((weak)) bool sCollision::reserveMatrixAllByIndex(u32 SbcIndex, const MtMatrix& MoveMat, bool reset) {
@@ -2573,9 +2577,12 @@ void* sCollision::Node::operator new(size_t sz, u32 align) {
     return MtMemoryAllocator::getAllocator(sCollision::Node::DTI)->memAlloc(sz, align, sCollision::Node::DTI.mID);
 }
 
-sCollision::Node::Node(MtGeomConvex* pGeometry, u32 GeometryAttribute, u32 GeometryUserID, MtObject* pGeometryUserPtr) {
-    DDON_STUB("sCollision::Node::Node")
-    /* stub */
+__attribute__((noinline)) sCollision::Node::Node(MtGeomConvex* pGeometry, u32 GeometryAttribute, u32 GeometryUserID, MtObject* pGeometryUserPtr) {
+    if (pGeometry != nullptr) {
+        setGeometry(pGeometry, 0, GeometryAttribute, GeometryUserID, pGeometryUserPtr, false, false);
+    }
+    mGroup = static_cast<u32>(reinterpret_cast<uintptr>(this));
+    mpCallbackFromRequest = nullptr;
 }
 
 void sCollision::Node::createProperty(MtPropertyList& s) {

@@ -605,6 +605,10 @@ inline void* uGUIMyRoomPopup::cList::cItem::operator new(size_t sz, void* p_addr
     return p_addr;
 }
 
+inline uGUIMyRoomPopup::cList::cItem::cItem() : mpOBJ_msg_poppulldown_m_poppulldowm(static_cast<cGUIObjMessage*>(nullptr)), mpOBJ_msg_popcheck_m_popcheck(static_cast<cGUIObjMessage*>(nullptr)), mpInstRootPulldown(static_cast<cGUIInstAnimation*>(nullptr)), mpInstRootCheckbox(static_cast<cGUIInstAnimation*>(nullptr)), mpINST_Null_list03(static_cast<cGUIInstNull*>(nullptr)), mMode(static_cast<uGUIMyRoomPopup::cList::cItem::MODE>(0)), mDefaultNullPriority(0u) {
+    this->mDefaultItemSpacing = 0.0f;
+}
+
 inline uGUIMyRoomPopup::cList::cItem::~cItem() {
 }
 
@@ -649,6 +653,10 @@ inline void uGUIMyRoomPopup::cList::resetDisp() {
     this->mScrollList.::uGUIBase::cScrollList::setupList(this->mMaskHeight, this->mMaskHeight, false);
     this->mScrollList.::uGUIBase::cScrollCtrl::setSliderPos(this->mScrollList.::uGUIBase::cScrollCtrl::getSliderPos(), true);
     this->mScrollList.::uGUIBase::cScrollList::setListPos(true);
+}
+
+inline void* uGUIMyRoomPopup::cList::cItem::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIMyRoomPopup::cList::cItem::DTI)->memAlloc(sz, align, ::uGUIMyRoomPopup::cList::cItem::DTI.::MtDTI::getID());
 }
 
 inline void uGUIMyRoomPopup::cList::cItem::operator delete(void* p_addr) {

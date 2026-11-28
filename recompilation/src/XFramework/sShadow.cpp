@@ -599,8 +599,8 @@ sShadow::MyDTI sShadow::DTI("sShadow", &::cSystem::DTI, 7968ul, 0u, 0u);
 sShadow* sShadow::mpInstance;
 
 __attribute__((weak)) MtObject* sShadow::MyDTI::newInstance() const {
-    DDON_STUB("sShadow::MyDTI::newInstance")
-    return nullptr;
+    // workaround
+    return new (MtMemoryAllocator::getAllocator(sShadow::DTI)->memAlloc(sizeof(sShadow), 16u, sShadow::DTI.getID())) sShadow(64u);
 }
 
 const MtDTI& sShadow::ResourceGroup::getDTI() const {

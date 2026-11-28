@@ -163,8 +163,20 @@ inline nNetwork::nAchievement::Object::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* 
 nNetwork::nAchievement::Object::MyDTI nNetwork::nAchievement::Object::DTI("nNetwork::nAchievement::Object", &::MtObject::DTI, 184ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* nNetwork::nAchievement::Object::MyDTI::newInstance() const {
-    DDON_STUB("nNetwork::nAchievement::Object::MyDTI::newInstance")
-    return nullptr;
+    Object* t1 = new (16u) Object();
+    // workaround
+    *reinterpret_cast<Object**>(static_cast<MtNetAchievement::Listener*>(&t1->mDriverListener) + 1) = t1;
+    MtNetAchievement::mpInstance->addListener(&t1->mDriverListener);
+    for (s32 t2 = 0; t2 < Object::MAX_NUM_LISTENER; ++t2) {
+        t1->mpListener[t2] = nullptr;
+    }
+    for (s32 t3 = 0; t3 < Object::MAX_NUM_LISTENER; ++t3) {
+        t1->mListenerUse[t3] = false;
+    }
+    t1->mListenerNum = 0;
+    MtNetAchievement::mpInstance->reqInit(nullptr);
+    t1->mState = Object::STATE_SYSTEM_WAIT;
+    return t1;
 }
 
 __attribute__((weak)) void nNetwork::nAchievement::Object::DriverListener::onNtcDestruct() {

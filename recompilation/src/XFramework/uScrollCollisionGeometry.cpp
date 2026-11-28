@@ -133,7 +133,10 @@ __attribute__((weak)) void uScrollCollisionGeometry::setGeometryInfoNum(u32 NewG
 }
 
 __attribute__((weak)) rCollision::MaterialInfo* uScrollCollisionGeometry::getGeometryMaterial(u32 GeometryIndex) {
-    DDON_STUB("uScrollCollisionGeometry::getGeometryMaterial")
+    if (GeometryIndex < mColliderGeometryArray.mLength) {
+        cGeometryInfo& GeomInfo = *static_cast<cGeometryInfo*>(mColliderGeometryArray.mpArray[static_cast<s32>(GeometryIndex)]);
+        return &GeomInfo.getGeomConvexMaterial();
+    }
     return nullptr;
 }
 
@@ -434,8 +437,7 @@ const rCollision::MaterialInfo& uScrollCollisionGeometry::cGeometryInfo::getGeom
 }
 
 __attribute__((weak)) void uScrollCollisionGeometry::cGeometryInfo::setGeomConvexMaterial(const rCollision::MaterialInfo& Material) {
-    DDON_STUB("uScrollCollisionGeometry::cGeometryInfo::setGeomConvexMaterial")
-    /* stub */
+    mGeomMaterialInfo = Material;
 }
 
 bool uScrollCollisionGeometry::cGeometryInfo::isActive() const {

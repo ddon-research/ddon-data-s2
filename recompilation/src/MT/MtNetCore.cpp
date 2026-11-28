@@ -18,8 +18,9 @@
 #endif
 
 __attribute__((weak)) void MtNetCore::onGuideInviteAccepted(s32 user_index, void* data_ptr) {
-    DDON_STUB("MtNetCore::onGuideInviteAccepted")
-    /* stub */
+    if (MtNetMediator::mpInstance != nullptr) {
+        MtNetMediator::mpInstance->acceptNpInvitation(static_cast<SceNpSessionInvitationEventParam*>(data_ptr));
+    }
 }
 
 __attribute__((weak)) void MtNetCore::onGuideAppShutdown() {

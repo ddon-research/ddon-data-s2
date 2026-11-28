@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "cHitGeom.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -76,17 +77,27 @@ __attribute__((weak)) void cHitGeom::createProperty(MtPropertyList& s) {
 }
 
 __attribute__((weak)) const MtSphere* cHitGeom::getSphere() const {
-    DDON_STUB("cHitGeom::getSphere")
+    if (mpSrcGeom->mShape == 0) {
+        // workaround
+        return reinterpret_cast<const MtSphere*>(mpGeom + 1);
+    }
     return nullptr;
 }
 
-__attribute__((weak)) void cHitGeom::setSphere(const MtSphere& sphere) {
-    DDON_STUB("cHitGeom::setSphere")
-    /* stub */
+void cHitGeom::setSphere(const MtSphere& sphere) {
+    if (mpSrcGeom->mShape == 0) {
+        // workaround
+        MtSphere& DstSphere = *reinterpret_cast<MtSphere*>(mpGeom + 1);
+        // workaround
+        memcpy(&DstSphere, &sphere, sizeof(MtSphere));
+    }
 }
 
-__attribute__((weak)) const MtCapsule* cHitGeom::getInterpolateCapsule() const {
-    DDON_STUB("cHitGeom::getInterpolateCapsule")
+const MtCapsule* cHitGeom::getInterpolateCapsule() const {
+    if (mpSrcGeom->mShape == 0 && mInterpolate != 0) {
+        // workaround
+        return reinterpret_cast<const MtCapsule*>(mpGeomInter + 1);
+    }
     return nullptr;
 }
 

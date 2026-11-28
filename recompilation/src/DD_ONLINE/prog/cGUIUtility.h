@@ -397,10 +397,6 @@ public:
 // Included after the classes: the generic bodies below need these complete.
 #include "../../XFramework/cGUIObject.h"
 
-inline f32 cGUIUtility::getPosY(const cGUIObj2D* p) {
-    return p->mPosition.y;
-}
-
 inline void cGUIUtility::setColor(cGUIObjPolygon* pObj, const MtColor& color) {
     if (pObj == nullptr) {
         return;

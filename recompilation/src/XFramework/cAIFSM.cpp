@@ -189,8 +189,8 @@ inline cAIFSM::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id,
 cAIFSM::MyDTI cAIFSM::DTI("cAIFSM", &::cAIObject::DTI, 112ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* cAIFSM::MyDTI::newInstance() const {
-    DDON_STUB("cAIFSM::MyDTI::newInstance")
-    return nullptr;
+    // workaround
+    return new (MtMemoryAllocator::getAllocator(cAIFSM::DTI)->memAlloc(sizeof(cAIFSM), 16u, cAIFSM::DTI.getID())) cAIFSM;
 }
 
 const MtDTI& cAIFSM::Core::getDTI() const {

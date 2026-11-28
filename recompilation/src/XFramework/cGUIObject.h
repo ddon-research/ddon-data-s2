@@ -33,7 +33,6 @@ class MtVector3;
 class MtVector4;
 class cGUIFontFilter;
 class cGUIInstAnimation;
-class cGUIUtility;
 namespace nDraw { class VertexBuffer; }
 namespace nGUI { struct ANIMATION; }
 namespace nGUI { struct BufferObject; }
@@ -247,7 +246,6 @@ private:
 
 class cGUIObj2D : public cGUIObject
 {
-    friend class cGUIUtility;
     friend class uGUIBase;
 public:
     class MyDTI;

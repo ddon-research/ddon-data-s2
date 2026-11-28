@@ -1,14 +1,14 @@
 {
   "bundle": {
-    "golden": "golden/031-t643",
-    "name": "output_2026-11-27_031_merge643",
-    "rendered": 54573
+    "golden": "golden/031-t669",
+    "name": "output_2026-11-28_031_merge669",
+    "rendered": 54974
   },
   "census": {
-    "approximate": 6379,
+    "approximate": 6415,
     "includes_to_regroup": 0,
-    "proven": 26918,
-    "stubs": 17298
+    "proven": 26964,
+    "stubs": 16941
   },
   "files": [
     {
@@ -10356,6 +10356,12 @@
       "src": "DD_ONLINE/prog/ctl_typetraits.h"
     },
     {
+      "bundle": "shared/d3d11typesPS4.h",
+      "detail": "PS4ENV/src/d3d11typesPS4.h",
+      "origin": "dwarf",
+      "src": "PS4ENV/src/d3d11typesPS4.h"
+    },
+    {
       "bundle": "shared/dataformats.cpp",
       "detail": "declared outside the sources: C:/Program Files (x86)/SCE/ORBIS SDKs/2.500/target/include_common/gnm/dataformats.h",
       "origin": "generated",
@@ -18240,7 +18246,7 @@
       "src": "ZLIB/1.2.8/zlib.h"
     }
   ],
-  "from_dwarf": 2925,
+  "from_dwarf": 2926,
   "generated": 113,
   "notes": "stripped",
   "originals_with_several_headers": {},
@@ -18250,30 +18256,30 @@
       "functions": 81692
     },
     "classes": {
-      "complete": 5851,
-      "left": 1944,
-      "partial": 2902,
+      "complete": 5887,
+      "left": 1911,
+      "partial": 2899,
       "with_methods": 10697
     },
     "methods": {
-      "approximate": 6379,
-      "defined": 72426,
+      "approximate": 6415,
+      "defined": 72468,
       "empty": 2415,
-      "no_code": 17763,
+      "no_code": 17805,
       "no_code_by_source": {
         "derived_save": 147,
-        "inline": 17616
+        "inline": 17658
       },
-      "not_written": 555,
-      "proven": 26918,
-      "recorded": 1098,
+      "not_written": 553,
+      "proven": 26964,
+      "recorded": 1375,
       "recorded_by_source": {
-        "by_load": 158,
+        "by_load": 157,
         "generic": 47,
         "inline": 3,
-        "proven": 890
+        "proven": 1168
       },
-      "rendered": 54573,
+      "rendered": 54974,
       "rendered_sums": [
         "proven",
         "approximate",
@@ -18281,54 +18287,54 @@
         "empty",
         "no_code"
       ],
-      "stubs": 17298,
-      "without_body": 17853
+      "stubs": 16941,
+      "without_body": 17494
     },
     "resources": {
-      "derived_round_trips": 41847,
-      "files": 60638,
-      "files_ok": 60626,
+      "derived_round_trips": 171074,
+      "files": 198051,
+      "files_ok": 197652,
       "roots": 291,
-      "roots_load": 92,
-      "roots_tested": 93,
-      "round_trips": 20551
+      "roots_load": 128,
+      "roots_tested": 129,
+      "round_trips": 32273
     }
   },
   "rendered": {
-    "approximate": 6379,
-    "definitions": 72426,
+    "approximate": 6415,
+    "definitions": 72468,
     "derived_save": 147,
     "empty": 2415,
-    "inline_no_code": 17616,
+    "inline_no_code": 17658,
     "methods_with_code": 54663,
-    "proven": 26918,
-    "recorded": 890,
-    "recorded_by_load": 158,
+    "proven": 26964,
+    "recorded": 1168,
+    "recorded_by_load": 157,
     "recorded_generic": 47,
     "recorded_inline": 3,
-    "rendered": 54573,
-    "stubs": 17298,
-    "undefined": 555
+    "rendered": 54974,
+    "stubs": 16941,
+    "undefined": 553
   },
   "verification": {
     "canary": {
       "file": "base/scr/stage_list.slt",
       "root": "rStageList"
     },
-    "date": "2026-11-27",
+    "date": "2026-11-28",
     "elf_sha256": "4236f598acc8f15893181455ed195e39dfa4dbfda4eeda8b56fcbd82312c63c0",
-    "generator_commit": "14bb11164e303ce65d44eb13e4b80d9803af3ef8",
-    "golden": "golden/031-t643",
+    "generator_commit": "a2f5c8ca90da5da9e1b1b988190f5ce6c19855a0",
+    "golden": "golden/031-t669",
     "routes": [
       {
-        "compiler": "Clang 23.1.5 (C:/msys64/clang64/bin/clang++.exe)",
+        "compiler": "Clang 23.1.6 (C:/msys64/clang64/bin/clang++.exe)",
         "exit": 0,
         "route": "openorbis",
         "tests": null
       },
       {
         "canary": "passed",
-        "compiler": "Clang 23.1.5 (C:/msys64/clang64/bin/clang++.exe)",
+        "compiler": "Clang 23.1.6 (C:/msys64/clang64/bin/clang++.exe)",
         "exit": 0,
         "route": "windows",
         "tests": {

@@ -104,8 +104,15 @@ __attribute__((weak)) void uUIMockUp::kill() {
 }
 
 __attribute__((weak)) void uUIMockUp::updatePtr() {
-    DDON_STUB("uUIMockUp::updatePtr")
-    /* stub */
+    // workaround
+    mCS.lock();
+    if (mpLight != nullptr && !reinterpret_cast<cUnit*>(mpLight)->isEnable()) {
+        mpLight = nullptr;
+    }
+    if (mpModel != nullptr && !mpModel->isEnable()) {
+        mpModel = nullptr;
+    }
+    mCS.unlock();
 }
 
 void uUIMockUp::setup() {
@@ -207,9 +214,19 @@ __attribute__((weak)) bool uUIMockUp::isComplete() {
     return {};
 }
 
-__attribute__((weak)) void uUIMockUp::setDisp(bool isDisp) {
-    DDON_STUB("uUIMockUp::setDisp")
-    /* stub */
+void uUIMockUp::setDisp(bool isDisp) {
+    // workaround
+        mCS.lock();
+        if (mpModel) {
+            if (mIsActive && isDisp != mModelInfo.mIsDisp) {
+                mpModel->setDisp(isDisp);
+                mModelInfo.mIsDisp = isDisp;
+            }
+        } else {
+            mIsInitDisp = isDisp;
+        }
+        mLocalInfo.mIsDisp = isDisp;
+        mCS.unlock();
 }
 
 __attribute__((weak)) void uUIMockUp::setMannequinEquip(u32 itemId, s32 color, cItemParam* pParam) {

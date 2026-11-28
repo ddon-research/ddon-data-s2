@@ -40,8 +40,11 @@ void cShlParamNotifyCatch::createProperty(MtPropertyList& s) {
 }
 
 __attribute__((weak)) void cShlParamNotifyCatch::copy(const cShlParamBase* pParamBase) {
-    DDON_STUB("cShlParamNotifyCatch::copy")
-    /* stub */
+    cShlParamSpeed::copy(pParamBase);
+    const cShlParamNotifyCatch* pParam = static_cast<const cShlParamNotifyCatch*>(pParamBase);
+    mIsOwnerCatch = pParam->mIsOwnerCatch;
+    mNotifyAttrFlag = pParam->mNotifyAttrFlag;
+    mShlReqInfo.copyParam(pParam->mShlReqInfo);
 }
 
 inline cShlParamNotifyCatch::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

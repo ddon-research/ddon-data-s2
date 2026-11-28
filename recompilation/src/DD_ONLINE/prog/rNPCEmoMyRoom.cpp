@@ -44,7 +44,7 @@ __attribute__((weak)) bool rNPCEmoMyRoom::load(MtStream& in) {
     const u32 nSizeBinary = r.readU32();
     void* pBinaryInfo = MtMemoryAllocator::getAllocator(rNPCEmoMyRoom::DTI)->memAlloc(nSizeBinary, 16);
     u8* pBinaryCursor = static_cast<u8*>(pBinaryInfo) + nInfoNum * sizeof(InfoBinary);
-    pBinaryCursor = reinterpret_cast<u8*>((reinterpret_cast<size_t>(pBinaryCursor) + 15) & ~15ul);
+    pBinaryCursor = reinterpret_cast<u8*>((reinterpret_cast<size_t>(pBinaryCursor) + 15) & ~size_t(15));
     for (u32 i = 0; i < nInfoNum; ++i) {
         InfoBinary* pBinary = new (&static_cast<InfoBinary*>(pBinaryInfo)[i]) InfoBinary;
         pBinary->mTransOff = r.readU8() == 1;
@@ -52,7 +52,7 @@ __attribute__((weak)) bool rNPCEmoMyRoom::load(MtStream& in) {
         const u32 nMotDataNum = r.readU32();
         void* pMotData = pBinaryCursor;
         pBinaryCursor += nMotDataNum * sizeof(InfoBinary::MotDataBinary);
-        pBinaryCursor = reinterpret_cast<u8*>((reinterpret_cast<size_t>(pBinaryCursor) + 15) & ~15ul);
+        pBinaryCursor = reinterpret_cast<u8*>((reinterpret_cast<size_t>(pBinaryCursor) + 15) & ~size_t(15));
         for (u32 e = 0; e < nMotDataNum; ++e) {
             InfoBinary::MotDataBinary* pBinary = new (&static_cast<InfoBinary::MotDataBinary*>(pMotData)[e]) InfoBinary::MotDataBinary;
             pBinary->mMotNoM = r.readS16();

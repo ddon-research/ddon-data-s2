@@ -77,9 +77,8 @@ inline nCaplink::ContentListGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* 
 
 nCaplink::ContentListGetReqCtx::MyDTI nCaplink::ContentListGetReqCtx::DTI("ContentListGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 152ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nCaplink::ContentListGetReqCtx::MyDTI::newInstance() const {
-    DDON_STUB("nCaplink::ContentListGetReqCtx::MyDTI::newInstance")
-    return nullptr;
+MtObject* nCaplink::ContentListGetReqCtx::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::ContentListGetReqCtx;
 }
 
 void nCaplink::ContentListGetReqCtx::JsonParser::beginArray() {

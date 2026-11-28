@@ -576,8 +576,23 @@ void cSeedLoginSvConnection::onHandshakeDone(bool result) {
 }
 
 __attribute__((weak)) void cSeedLoginSvConnection::reqLoginError(s32 errCode) {
-    DDON_STUB("cSeedLoginSvConnection::reqLoginError")
-    /* stub */
+    CPacket packet;
+    
+    if (nPacket::Write(packet, static_cast<u16>(0)) == 0 ||
+        nPacket::Write(packet, static_cast<u16>(2)) == 0 ||
+        nPacket::Write(packet, static_cast<u16>(0)) == 0 ||
+        nPacket::Write(packet, errCode) == 0 ||
+        nPacket::Write(packet, "") == 0) {
+        return;
+    }
+    
+    *reinterpret_cast<u16*>(packet.m_pReader) = __builtin_bswap16(static_cast<u16>(packet.m_pWriter - packet.m_pReader));
+    
+    unsigned char* t1 = packet.m_pReader + 4;
+    if (t1 <= packet.m_pWriter) {
+        packet.m_pReader = t1;
+    }
+    OnPacket_L2C_LOGIN_RES(&packet);
 }
 
 u32 cSeedLoginSvConnection::getHandShakeSendCommandNo() {

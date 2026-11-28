@@ -234,9 +234,38 @@ __attribute__((weak)) u32 uGUIActionPalette::getBtnIdFromPadBtn(sPadExt::PAD_BTN
     return {};
 }
 
-__attribute__((weak)) void uGUIActionPalette::setSeal(u32 index, bool isSeal) {
-    DDON_STUB("uGUIActionPalette::setSeal")
-    /* stub */
+void uGUIActionPalette::setSeal(u32 index, bool isSeal) {
+    switch (index) {
+    case 0:
+    case 2: {
+        uGUIActionPalette::stGuideBtn& guide = mGuideBtn[index];
+        const bool isRU = index == 0;
+        uGUIActionPalette::stSeal& seal = isRU ? mSealRU : mSealRL;
+        if (isSeal) {
+            const f32 width = guide.mpObjMsg != nullptr ? guide.mpObjMsg->getMessageWidth() : 0.0f;
+            if (seal.mpObjTexCenter != nullptr) {
+                const f32 t2 = seal.mpObjTexCenter->getSize().y;
+                MtFloat2 t1;
+                t1.x = width;
+                t1.y = t2;
+                seal.mpObjTexCenter->setSize(t1);
+            }
+            if (seal.mpObjTexLeft != nullptr) {
+                seal.mpObjTexLeft->setPositionX(-width);
+            }
+            setObjectMessage(guide.mpObjBtn, "S", 0, false);
+            if (seal.mpObjTexRight != nullptr) {
+                seal.mpObjTexRight->setVisible(true);
+            }
+        } else {
+            setObjectMessage(guide.mpObjBtn, cGUIUtility::getIconRCFromBtn(isRU ? sPadExt::UI_RU : sPadExt::UI_RL, false), 0, false);
+            if (seal.mpObjTexRight != nullptr) {
+                seal.mpObjTexRight->setVisible(false);
+            }
+        }
+        break;
+    }
+    }
 }
 
 __attribute__((weak)) void uGUIActionPalette::setupKeyIcon() {

@@ -386,8 +386,16 @@ void uShadow::kill() {
 }
 
 __attribute__((weak)) void uShadow::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
-    DDON_STUB("uShadow::applyWorldOffset")
-    /* stub */
+    MtOBB obb;
+    if (getLimitRangeOBB(&obb)) {
+        MtVector4 t1(offset, 0.0f);
+        MtVector4 t2(obb.coord.m[3]);
+        t2.x = t1.x + t2.x;
+        t2.y = t1.y + t2.y;
+        t2.z = t1.z + t2.z;
+        t2.w = t1.w + t2.w;
+        obb.coord.m[3] = t2;
+    }
 }
 
 u64 uShadow::getSystemUnitGroup() const {
@@ -712,8 +720,44 @@ void uShadow::getDrawUnitState(u32& type, u32& priority) const {
 }
 
 __attribute__((weak)) void uShadow::reflectSystemValueUpdateMapSize() {
-    DDON_STUB("uShadow::reflectSystemValueUpdateMapSize")
-    /* stub */
+    const f32 t1 = static_cast<f32>(mMapSizeOriginal);
+    u32 size = static_cast<u32>(t1 * sShadow::mpInstance->getShadowSizeMulValue());
+    size = size < 0x800u ? size : 0x800u;
+    const u32 t2 = (size + 0x1fu) & ~0x1fu;
+    size = size > 0x10u ? t2 : 0x20u;
+    
+    if (mMapSize == size) {
+        return;
+    }
+    mMapSize = size;
+    
+    if (mpDepthMap != nullptr) {
+        mpDepthMap->release();
+        mpDepthMap = nullptr;
+    }
+    if (mpTempMap != nullptr) {
+        mpTempMap->release();
+        mpTempMap = nullptr;
+    }
+    if (mpDepthTempMap != nullptr) {
+        mpDepthTempMap->release();
+        mpDepthTempMap = nullptr;
+    }
+    if (mpDepthStencil != nullptr) {
+        mpDepthStencil->release();
+        mpDepthStencil = nullptr;
+    }
+    if (mpDepthMapCache != nullptr) {
+        mpDepthMapCache->release();
+        mpDepthMapCache = nullptr;
+    }
+    if (mpDepthStencilCache != nullptr) {
+        mpDepthStencilCache->release();
+        mpDepthStencilCache = nullptr;
+    }
+    releaseShadowMapSub();
+    createShadowMap();
+    setBlurParam();
 }
 
 __attribute__((weak)) void uShadow::reflectSystemValueUpdateShadowViewDistance() {

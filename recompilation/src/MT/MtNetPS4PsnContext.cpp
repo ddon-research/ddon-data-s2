@@ -164,8 +164,14 @@ __attribute__((weak)) s32 MtNet::PS4Psn::Context::npCountryCode2MtNetCountry(con
 }
 
 __attribute__((weak)) void MtNet::PS4Psn::Context::webApiNormalPushCallback(int32_t user_ctx_id, int32_t callback_id, const SceNpPeerAddress* to_ptr, const SceNpPeerAddress* from_ptr, const SceNpWebApiPushEventDataType* normal_push_type_ptr, const char* data_ptr, size_t data_size, void* arg_ptr) {
-    DDON_STUB("MtNet::PS4Psn::Context::webApiNormalPushCallback")
-    /* stub */
+    // workaround
+    if (::strcmp("np:service:friendlist:friend", reinterpret_cast<const char*>(normal_push_type_ptr)) == 0) {
+        MtNet::PS4Psn::Context* context_ptr = static_cast<MtNet::PS4Psn::Context*>(arg_ptr);
+        context_ptr->mFriendUpdateFlag = true;
+    } else if (::strcmp("np:service:blocklist", reinterpret_cast<const char*>(normal_push_type_ptr)) == 0) {
+        MtNet::PS4Psn::Context* context_ptr = static_cast<MtNet::PS4Psn::Context*>(arg_ptr);
+        context_ptr->mBlockUpdateFlag = true;
+    }
 }
 
 __attribute__((weak)) void MtNet::PS4Psn::Context::webApiServicePushCallback(int32_t user_ctx_id, int32_t callback_id, const char* np_service_name_ptr, SceNpServiceLabel np_service_label, const SceNpPeerAddress* to_ptr, const SceNpPeerAddress* from_ptr, const SceNpWebApiPushEventDataType* service_push_type_ptr, const char* data_ptr, size_t data_size, void* arg_ptr) {

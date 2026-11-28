@@ -58,7 +58,7 @@ inline cRemoteCall::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u3
 cRemoteCall::MyDTI cRemoteCall::DTI("cRemoteCall", &::MtObject::DTI, 16ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* cRemoteCall::MyDTI::newInstance() const {
-    DDON_STUB("cRemoteCall::MyDTI::newInstance")
-    return nullptr;
+    // workaround
+    return new (MtMemoryAllocator::getAllocator(cRemoteCall::DTI)->memAlloc(sizeof(cRemoteCall), 16u, cRemoteCall::DTI.getID())) cRemoteCall;
 }
 

@@ -218,7 +218,6 @@ u32 MtPropertyList::mMaxUsed;
 MtCriticalSection MtPropertyList::mCS;
 
 __attribute__((weak)) MtObject* MtPropertyList::MyDTI::newInstance() const {
-    DDON_STUB("MtPropertyList::MyDTI::newInstance")
-    return nullptr;
+    return new (MtMemoryAllocator::getAllocator(MtPropertyList::DTI)->memAlloc(sizeof(MtPropertyList), 16u, MtPropertyList::DTI.getID())) MtPropertyList;
 }
 

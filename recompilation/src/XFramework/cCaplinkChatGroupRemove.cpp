@@ -68,8 +68,12 @@ void nCaplink::ChatGroupRemoveReqCtx::JsonParser::fieldName(MT_CTSTR chars, cons
 }
 
 __attribute__((weak)) void nCaplink::ChatGroupRemoveReqCtx::JsonParser::string(MT_CTSTR chars, const u32 length) {
-    DDON_STUB("nCaplink::ChatGroupRemoveReqCtx::JsonParser::string")
-    /* stub */
+    if (mbDetailMessage) {
+        nCaplink::ChatGroupRemoveReqCtx* t0 = mpParent;
+        char t1[256];
+        MtCharset::convertUTF8toSJIS(chars, -1, t1, 256);
+        t0->mDetailMessage = t1;
+    }
 }
 
 __attribute__((weak)) void nCaplink::ChatGroupRemoveReqCtx::JsonParser::number(u64 value) {

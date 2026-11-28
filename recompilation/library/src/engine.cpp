@@ -2035,12 +2035,17 @@ void host_sound_init() {
 //   the constructor builds (0x1241feb, 0x1242048) with `buildClassInfo`
 //   (0x12446a0): one entry per class under cGUIObject and cGUIInstance whose
 //   descriptor is not abstract (its attribute's bit 0), depth first, then an
-//   entry of id 0. The host walks the registry the same way, but
-//   `createClassInfo` (0x1244710) fills an entry's setters from a new object's
-//   property list, through constructors and `createProperty` bodies the bundle
-//   does not have: the host's entries hold no setter, so `getPropSetter`
-//   answers null and every `pFunc` the load stores is null. Exit: those bodies
-//   in the bundle, then the ELF's own `createClassInfo`; until then catalogued.
+//   entry of id 0. The host walks the registry the same way. Each instance
+//   class's entry is then filled by the bundle's own `createClassInfo`
+//   (0x1244710, recorded): its id, and the setters of a new object's property
+//   list, through the class's `newInstance`, `createProperty` and deleting
+//   destructor, and `memAlloc` (vtable slot 19, the bundle's 0x1ac49c0) for
+//   the setters' block. A stub it reaches is a fixture stub, reported, never a
+//   file's: a `newInstance` stub answers null and leaves the entry without
+//   setters, as the ELF does for an allocation that failed. The object
+//   classes' entries hold no setter yet, so `getPropSetter` answers null for
+//   them. Exit: their bodies in the bundle, then the ELF's `createClassInfo`
+//   for every entry; until then catalogued.
 #if __has_include("sGUI.h") && __has_include("cGUIObject.h") && __has_include("cGUIInstance.h")
 #include "cGUIInstance.h"
 #include "cGUIObject.h"
@@ -2052,6 +2057,7 @@ DDON_GRANT(GuiObjectInfoOf, &sGUI::mpObjectClassInfo);
 DDON_GRANT(GuiInstanceInfoOf, &sGUI::mpInstanceClassInfo);
 DDON_GRANT(DtiChildOf, &MtDTI::mpChild);
 DDON_GRANT(DtiNextOf, &MtDTI::mpNext);
+DDON_GRANT(GuiCreateClassInfoOf, &sGUI::createClassInfo);
 
 [[noreturn]] void host_gui_other(sGUI*) {
     ddon_trap("sGUI (host): a virtual of the GUI manager, which the host does not answer");
@@ -2125,6 +2131,9 @@ void host_gui_classes(const MtDTI& parent, nGUI::CLASS_INFO (&table)[kGuiClasses
 }  // namespace
 
 extern sGUI* ddon_gui_instance __asm__("_ZN4sGUI10mpInstanceE");
+// The bundle's `sGUI::memAlloc` (0x1ac49c0, protected and virtual): the host
+// table's slot 19 is the function itself, called as the vtable calls it.
+extern void* ddon_gui_mem_alloc(sGUI*, u32) __asm__("_ZN4sGUI8memAllocEj");
 
 namespace {
 
@@ -2132,6 +2141,8 @@ void host_gui_init() {
     for (unsigned long i = 0; i < kHostSlots; ++i) {
         host_gui_vtable[2 + i] = reinterpret_cast<void*>(&host_gui_other);
     }
+    constexpr unsigned long mem_alloc_slot = 19;
+    host_gui_vtable[2 + mem_alloc_slot] = reinterpret_cast<void*>(&ddon_gui_mem_alloc);
     void* vptr = &host_gui_vtable[2];
     __builtin_memcpy(host_gui, &vptr, sizeof vptr);
     constexpr u32 font_filter = 0x134935e4u;  // cGUIFontFilter
@@ -2146,12 +2157,35 @@ void host_gui_init() {
     u32 instances = 0;
     host_gui_classes(cGUIInstance::DTI, host_gui_instances, instances);
     sGUI* gui = reinterpret_cast<sGUI*>(host_gui);
+    for (u32 i = 0; i < instances; ++i) {
+        (gui->*member(GuiCreateClassInfoOf{}))(MtDTI::from(host_gui_instances[i].dtiId),
+                                               host_gui_instances[i]);
+    }
     gui->*member(GuiObjectInfoOf{}) = host_gui_objects;
     gui->*member(GuiInstanceInfoOf{}) = host_gui_instances;
     ddon_gui_instance = gui;
 }
 
 }  // namespace
+
+// cGUIInstAnimation's, cGUIInstAnimVariable's and cGUIInstAnimControl's
+// `operator delete(void*)`: no code of their own in the ELF, which inlines
+// each into its deleting destructor as the class allocator's free
+// (cGUIInstAnimation's D0, 0x1071222: getAllocator(DTI), then memFree, slot
+// 14). The bundle declares them only: the renderer infers the operator from
+// a rendered deleting destructor (Null's, Root's and ScissorMask's are in
+// cGUIInstance.h), and these three classes' destructors are stubs, their D1
+// and D2 folded at one address (0x10710b0). `createClassInfo` deletes the
+// object it builds through that destructor. Exit: the destructors rendered,
+// whose inferred operators then replace these.
+#define DDON_GUI_INSTANCE_DELETE(Class)                               \
+    void Class::operator delete(void* p_addr) {                       \
+        MtMemoryAllocator::getAllocator(Class::DTI)->memFree(p_addr); \
+    }
+DDON_GUI_INSTANCE_DELETE(cGUIInstAnimation)
+DDON_GUI_INSTANCE_DELETE(cGUIInstAnimVariable)
+DDON_GUI_INSTANCE_DELETE(cGUIInstAnimControl)
+#undef DDON_GUI_INSTANCE_DELETE
 #define DDON_HOST_GUI 1
 #endif
 #undef DDON_GRANT

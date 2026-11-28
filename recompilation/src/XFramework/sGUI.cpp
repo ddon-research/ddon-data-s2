@@ -515,13 +515,75 @@ void sGUI::buildClassInfo(const MtDTI* pDti, nGUI::CLASS_INFO* pInfo, u32& index
 }
 
 __attribute__((weak)) u32 sGUI::getClassNum(const MtDTI* pDti) {
-    DDON_STUB("sGUI::getClassNum")
-    return {};
+        u32 num = 0;
+        for (const MtDTI* pChild = pDti->mpChild; pChild != nullptr; pChild = pChild->mpNext) {
+            if ((pChild->mAttr & MtDTI::ATTR_ABSTRACT) == 0) {
+                num++;
+            }
+            num += getClassNum(pChild);
+        }
+        return num;
 }
 
 __attribute__((weak)) void sGUI::createClassInfo(const MtDTI* pDti, nGUI::CLASS_INFO& info) {
-    DDON_STUB("sGUI::createClassInfo")
-    /* stub */
+        info.dtiId = pDti->getID();
+        info.setterNum = 0;
+        info.pPropSetter = nullptr;
+        MtObject* pObject = pDti->newInstance();
+        if (pObject == nullptr) {
+            return;
+        }
+        MtPropertyList s;
+        pObject->createProperty(s);
+        MtProperty* pTop = s[0];
+        for (MtProperty* pProperty = pTop; pProperty != nullptr; pProperty = pProperty->mpNext) {
+            switch (pProperty->getType()) {
+            case MtProperty::TYPE_GROUP:
+            case MtProperty::TYPE_PAGE_BEGIN:
+            case MtProperty::TYPE_PAGE_END:
+            case MtProperty::TYPE_GROUP_END:
+                continue;
+            default:
+                break;
+            }
+            if ((pProperty->getAttr() & (MtProperty::ATTR_READONLY | MtProperty::ATTR_DEVELOP)) != 0) {
+                continue;
+            }
+            info.setterNum++;
+        }
+        if (info.setterNum != 0) {
+            nGUI::PROP_SETTER* pSetter = static_cast<nGUI::PROP_SETTER*>(memAlloc(sizeof(nGUI::PROP_SETTER) * info.setterNum));
+            info.pPropSetter = pSetter;
+            if (pSetter == nullptr) {
+                info.setterNum = 0;
+            } else {
+                for (MtProperty* pProperty = pTop; pProperty != nullptr; pProperty = pProperty->mpNext) {
+                    switch (pProperty->getType()) {
+                    case MtProperty::TYPE_GROUP:
+                    case MtProperty::TYPE_PAGE_BEGIN:
+                    case MtProperty::TYPE_PAGE_END:
+                    case MtProperty::TYPE_GROUP_END:
+                        continue;
+                    default:
+                        break;
+                    }
+                    if ((pProperty->getAttr() & (MtProperty::ATTR_READONLY | MtProperty::ATTR_DEVELOP)) != 0) {
+                        continue;
+                    }
+                    pSetter->type = pProperty->getType();
+                    pSetter->name = pProperty->mName;
+                    pSetter->func = nullptr;
+                    if (pProperty->getType() == MtProperty::TYPE_EVENT || pProperty->getType() == MtProperty::TYPE_EVENT32) {
+                        pSetter->func = pProperty->mpGetter;
+                        pSetter->callNo = pProperty->getCount();
+                    } else {
+                        pSetter->func = pProperty->mpSetter;
+                    }
+                    ++pSetter;
+                }
+            }
+        }
+        delete pObject;
 }
 
 __attribute__((weak)) const nGUI::CLASS_INFO* sGUI::getClassInfo(const nGUI::CLASS_INFO* pInfo, const u32 dtiId) const {

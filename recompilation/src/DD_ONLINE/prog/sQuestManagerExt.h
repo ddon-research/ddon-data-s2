@@ -1523,6 +1523,10 @@ inline void* sQuestManagerExt::cTimer::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline t64 sQuestManagerExt::cTimer::getFinishTime() const {
+    return this->mFinishTime;
+}
+
 inline f32 sQuestManagerExt::cTimer::getMeasuringTime() const {
     return this->mMeasuringTime;
 }

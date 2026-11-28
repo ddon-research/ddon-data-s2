@@ -62,8 +62,13 @@ cCamExParamMot::~cCamExParamMot() {
 }
 
 __attribute__((weak)) cCamImpBase* cCamExParamMot::createCamImpInstance(uCameraGame* pCamera) const {
-    DDON_STUB("cCamExParamMot::createCamImpInstance")
-    return nullptr;
+    // workaround
+    cCamImpBase* pImp = new (::MtMemoryAllocator::getAllocator(::cCamImpMot::DTI)->memAlloc(sizeof(cCamImpMot), 16u, ::cCamImpMot::DTI.getID())) cCamImpMot();
+    // workaround
+    *reinterpret_cast<const cCamExParam**>(reinterpret_cast<char*>(pImp) + 0x20) = this;
+    // workaround
+    *reinterpret_cast<uCameraGame**>(reinterpret_cast<char*>(pImp) + 0x8) = pCamera;
+    return pImp;
 }
 
 __attribute__((weak)) void cCamExParamMot::copy(const cCamExParam* pParam) {

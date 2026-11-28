@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <_kernel.h>
 #include <_pthread.h>
 #include <stdlib.h>
 #include "MtNetContext.h"
@@ -89,19 +90,44 @@ void MtNetContext::addListener(MtNetContext::Listener* listener) {
     }
 }
 
-__attribute__((weak)) void MtNetContext::reqStart(u32* req_seq, s32 sign_in_level) {
-    DDON_STUB("MtNetContext::reqStart")
-    /* stub */
+void MtNetContext::reqStart(u32* req_seq, s32 sign_in_level) {
+    mRequestController.add(req_seq, 257, 1u, 1, static_cast<unsigned int>(sign_in_level));
 }
 
-__attribute__((weak)) void MtNetContext::reqFinalize(u32* req_seq) {
-    DDON_STUB("MtNetContext::reqFinalize")
-    /* stub */
+void MtNetContext::reqFinalize(u32* req_seq) {
+    (MtNetServiceError::mpInstance)->MtNetServiceError::removeTarget(static_cast<const void*>(this));
+    mRequestController.add(req_seq, 258, 3u, 0);
 }
 
-__attribute__((weak)) void MtNetContext::beginDestruct() {
-    DDON_STUB("MtNetContext::beginDestruct")
-    /* stub */
+void MtNetContext::beginDestruct() {
+    mIsDestructor = true;
+    if (mRequestController.isExist()) {
+        setFatal(-2147483626, 0, static_cast<s32>(-2147483648));
+        if (mRequestController.isExist()) {
+            for (;;) {
+                (MtNetCore::mpInstance)->MtNetCore::move();
+                move();
+                sceKernelUsleep(17000u);
+                if (!mRequestController.isExist()) {
+                    break;
+                }
+            }
+        }
+    }
+    (MtNetServiceError::mpInstance)->MtNetServiceError::removeTarget(static_cast<const void*>(this));
+    if (mIsNeedFinalize) {
+        mRequestController.add(static_cast<u32*>(nullptr), 258, 2u, 0);
+        if (mRequestController.isExist()) {
+            for (;;) {
+                (MtNetCore::mpInstance)->MtNetCore::move();
+                move();
+                sceKernelUsleep(17000u);
+                if (!mRequestController.isExist()) {
+                    break;
+                }
+            }
+        }
+    }
 }
 
 __attribute__((weak)) void MtNetContext::beginMove() {

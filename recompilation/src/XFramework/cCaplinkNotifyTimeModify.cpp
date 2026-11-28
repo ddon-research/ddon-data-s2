@@ -70,8 +70,12 @@ void nCaplink::NotifyTimeModifyReqCtx::JsonParser::fieldName(MT_CTSTR chars, con
 }
 
 __attribute__((weak)) void nCaplink::NotifyTimeModifyReqCtx::JsonParser::string(MT_CTSTR chars, const u32 length) {
-    DDON_STUB("nCaplink::NotifyTimeModifyReqCtx::JsonParser::string")
-    /* stub */
+    if (mbDetailMessage) {
+        NotifyTimeModifyReqCtx* t1 = mpParent;
+        MT_CHAR t2[256];
+        MtCharset::convertUTF8toSJIS(chars, -1, t2, sizeof(t2));
+        t1->mDetailMessage = t2;
+    }
 }
 
 __attribute__((weak)) void nCaplink::NotifyTimeModifyReqCtx::JsonParser::number(u64 value) {

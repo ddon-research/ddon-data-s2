@@ -31,7 +31,8 @@ inline cZoneExtendObject::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 cZoneExtendObject::MyDTI cZoneExtendObject::DTI("cZoneExtendObject", &::nZone::cAllocaterIntermediate::DTI, 16ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* cZoneExtendObject::MyDTI::newInstance() const {
-    DDON_STUB("cZoneExtendObject::MyDTI::newInstance")
-    return nullptr;
+    // workaround
+    void* t1 = MtMemoryAllocator::getAllocator(cZoneExtendObject::DTI)->memAlloc(sizeof(cZoneExtendObject), 16, cZoneExtendObject::DTI.getID());
+    return new (t1) cZoneExtendObject;
 }
 

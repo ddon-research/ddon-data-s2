@@ -215,8 +215,20 @@ MtUI* cZCEffectColorControl::createUI(MtProperty& prop) {
 }
 
 __attribute__((weak)) void cZCEffectColorControl::setDefaultColor() {
-    DDON_STUB("cZCEffectColorControl::setDefaultColor")
-    /* stub */
+    MtColorHLS SetCol;
+    SetCol.h = 0.0f;
+    SetCol.l = 0.5f;
+    SetCol.s = 1.0f;
+    SetCol.a = 1.0f;
+    MtColorF t1 = SetCol.toRGB();
+    MtColor t2;
+    t2.r = t1.r > 1.0f ? 255 : (u8)(t1.r * 255.0f);
+    t2.g = t1.g > 1.0f ? 255 : (u8)(t1.g * 255.0f);
+    t2.b = t1.b > 1.0f ? 255 : (u8)(t1.b * 255.0f);
+    t2.a = t1.a > 1.0f ? 255 : (u8)(t1.a * 255.0f);
+    mColor.rgba = t2.rgba;
+    mColorBlend = 0.6f;
+    mIntensity = 0.0f;
 }
 
 void cZCEffectColorControl::copyColorToShadowColor() {

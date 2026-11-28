@@ -301,3 +301,15 @@ inline void cpDDMrlMgr::setDDShadingState() {
         i3 += 1u;
     } while (i3 != 16);
 }
+
+inline void* cpDDMrlMgr::cMaterialAnimationRequestData::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cpDDMrlMgr::cMaterialAnimationRequestData::DTI)->memAlloc(sz, align, ::cpDDMrlMgr::cMaterialAnimationRequestData::DTI.::MtDTI::getID());
+}
+
+inline cpDDMrlMgr::cMaterialAnimationRequestData::cMaterialAnimationRequestData() {
+    this->mName.::MtString::format("");
+    this->mMaterialId = 0;
+    this->mIsMaintenance = false;
+    this->mSupFrame = 60.0f;
+    this->mReqFrame = 0.0f;
+}

@@ -108,7 +108,7 @@ inline nNetwork::TagChecker::RpcSyncAns::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI
 nNetwork::TagChecker::RpcSyncAns::MyDTI nNetwork::TagChecker::RpcSyncAns::DTI("nNetwork::TagChecker::RpcSyncAns", &::nNetwork::TagChecker::RpcSyncReq::DTI, 24ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* nNetwork::TagChecker::RpcSyncAns::MyDTI::newInstance() const {
-    DDON_STUB("nNetwork::TagChecker::RpcSyncAns::MyDTI::newInstance")
-    return nullptr;
+    // workaround
+    return new (::MtMemoryAllocator::getAllocator(::nNetwork::TagChecker::RpcSyncAns::DTI)->memAlloc(sizeof(::nNetwork::TagChecker::RpcSyncAns), 16u, ::nNetwork::TagChecker::RpcSyncAns::DTI.::MtDTI::mID)) ::nNetwork::TagChecker::RpcSyncAns;
 }
 

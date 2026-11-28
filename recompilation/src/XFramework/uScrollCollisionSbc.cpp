@@ -102,8 +102,30 @@ bool uScrollCollisionSbc::isSbcActive() const {
 }
 
 __attribute__((weak)) bool uScrollCollisionSbc::setSbcActive(bool flag) {
-    DDON_STUB("uScrollCollisionSbc::setSbcActive")
-    return {};
+    if (mSbcHandle == sCollision::INVALID_HANDLE) {
+        return false;
+    }
+    if (mFlgEnableActiveLink) {
+        return false;
+    }
+    if (sCollision::getInstance()->isSbcActiveFromHandle(mSbcHandle) != flag) {
+        switch (mMoveTargetLimitMode) {
+            case MODE_ALL:
+                sCollision::getInstance()->setSbcActiveFromHandle(flag, mSbcHandle);
+                break;
+            case MODE_TARGET_PARTS_INDEX_ONLY:
+                sCollision::getInstance()->setPartsActiveByIndex(mSbcHandle, mMoveTargetPartsIndex, flag);
+                break;
+            case MODE_TARGET_PARTS_ID_ONLY:
+                sCollision::getInstance()->setPartsActive(mSbcHandle, mMoveTargetPartsID, flag);
+                break;
+        }
+        if (flag) {
+            mFlgNextForceUpdate = true;
+            mFlgNextForceResetset = true;
+        }
+    }
+    return true;
 }
 
 bool uScrollCollisionSbc::isRegistConnectJointByIndex() {

@@ -140,7 +140,6 @@ sAIPawnNotice::MyDTI sAIPawnNotice::DTI("sAIPawnNotice", &::cSystem::DTI, 2088ul
 sAIPawnNotice* sAIPawnNotice::mpInstance;
 
 __attribute__((weak)) MtObject* sAIPawnNotice::MyDTI::newInstance() const {
-    DDON_STUB("sAIPawnNotice::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) sAIPawnNotice;
 }
 

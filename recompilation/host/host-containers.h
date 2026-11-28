@@ -14,14 +14,22 @@
 // allocator is allowed ([namespace.std]).
 //
 // Their API is the one the bundle's units use, which is the vector's `reserve`
-// and its release (rGUI::setData) and nothing else (the census of
-// the units: no unit calls another member of an MtStlVector, MtStlMap or
-// MtStlSet, nor reads one of these data members): a container is built empty
-// and destroyed. The PS4's map and set allocate
+// and its release (rGUI::setData), and its `size`, `empty`, `at`, `push_back`
+// and `pop_back` (rGUI::loadEnd's body), and
+// nothing else (the census of the units: no unit calls another member of an
+// MtStlVector, MtStlMap or MtStlSet, nor reads one of these data members): a
+// map or set is built empty and destroyed. The PS4's map and set allocate
 // their head node on construction; here `_Myhead` stays null, as no unit
 // reaches it. A member function a unit comes to call is added here, its
 // storage behind these members.
+//
+// The SDK's containers and `<memory>` reach `<cstdio>` (`<xutility>` →
+// `<utility>` → `<iosfwd>` → `<cstdio>`, orbis-clang++ -H over
+// uGUIPartyList.cpp), so a unit that includes
+// `MtStlAllocator.h` calls `snprintf` with no `<stdio.h>` of its own;
+// libstdc++'s do not, so it is included here beside them.
 #include <cstddef>
+#include <cstdio>
 #include <functional>
 #include <map>
 #include <set>
@@ -67,7 +75,8 @@ public:
     }
 
     // Over an empty vector, the one state the units leave one in
-    // (rGUI::setData): no element moves. Anything else is refused at run time.
+    // (rGUI::setData, rGUI::loadEnd): no element moves. Anything else is
+    // refused at run time.
     void reserve(size_type _Count) {
         if (_Myfirst != nullptr) {
             __builtin_trap();
@@ -77,6 +86,52 @@ public:
             _Mylast = _Myfirst;
             _Myend = _Myfirst + _Count;
         }
+    }
+
+    // rGUI::loadEnd's work lists: a stack of
+    // trivially copyable records, `at(size() - 1)` then `pop_back`.
+    size_type size() const { return static_cast<size_type>(_Mylast - _Myfirst); }
+    bool empty() const { return _Myfirst == _Mylast; }
+
+    // The SDK's `at` calls `_Xran` (throws out_of_range) past the end; the
+    // host has no exceptions, so it traps.
+    reference at(size_type _Pos) {
+        if (_Pos >= size()) {
+            __builtin_trap();
+        }
+        return _Myfirst[_Pos];
+    }
+
+    // Grows as the SDK's `_Grow_to` does: by half the capacity, at least to
+    // the count asked. The elements are trivially copyable (asserted), so
+    // they move by bytes.
+    void push_back(const _Ty& _Val) {
+        static_assert(__is_trivially_copyable(_Ty),
+                      "host vector: trivially copyable elements only");
+        if (_Mylast == _Myend) {
+            const size_type _Count = size() + 1;
+            const size_type _Capacity = static_cast<size_type>(_Myend - _Myfirst);
+            const size_type _Grown =
+                _Capacity + _Capacity / 2 < _Count ? _Count : _Capacity + _Capacity / 2;
+            pointer _Ptr = MtStlAllocator<_Ty>().allocate(_Grown);
+            if (_Myfirst != nullptr) {
+                __builtin_memcpy(static_cast<void*>(_Ptr), static_cast<const void*>(_Myfirst),
+                                 size() * sizeof(_Ty));
+                MtStlAllocator<_Ty>().deallocate(_Myfirst, _Capacity);
+            }
+            _Mylast = _Ptr + (_Count - 1);
+            _Myfirst = _Ptr;
+            _Myend = _Ptr + _Grown;
+        }
+        *_Mylast = _Val;
+        ++_Mylast;
+    }
+
+    void pop_back() {
+        if (empty()) {
+            __builtin_trap();
+        }
+        --_Mylast;
     }
 
     _Container_proxy* _Myproxy = nullptr;  // 0x00 (DIE 0x5d85)

@@ -180,7 +180,6 @@ inline uDDOActorModel::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 uDDOActorModel::MyDTI uDDOActorModel::DTI("uDDOActorModel", &::uActorModel::DTI, 9696ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uDDOActorModel::MyDTI::newInstance() const {
-    DDON_STUB("uDDOActorModel::MyDTI::newInstance")
-    return nullptr;
+    return new (MtMemoryAllocator::getAllocator(uDDOActorModel::DTI)->memAlloc(sizeof(uDDOActorModel), 16u, uDDOActorModel::DTI.getID())) uDDOActorModel;
 }
 

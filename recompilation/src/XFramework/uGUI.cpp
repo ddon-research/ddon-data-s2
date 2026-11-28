@@ -643,8 +643,15 @@ __attribute__((weak)) bool uGUI::moveFlowSwitch(const nGUI::FLOW* pFlow) {
 }
 
 __attribute__((weak)) bool uGUI::moveFlowFunction(const nGUI::FLOW* pFlow) {
-    DDON_STUB("uGUI::moveFlowFunction")
-    return {};
+        nGUI::FLOW_FUNCTION* pFunction = pFlow->functionAdrs;
+        if (this->mStackCount >= 8) {
+            return this->setPlayingFlow(pFunction->nextAdrs, true);
+        }
+        if (this->setPlayingFlow(pFunction->startAdrs, true)) {
+            this->mpStack[this->mStackCount++] = const_cast<nGUI::FLOW*>(pFlow);
+            return true;
+        }
+        return false;
 }
 
 u32 uGUI::getProcessEndCondition(u32 id) const {

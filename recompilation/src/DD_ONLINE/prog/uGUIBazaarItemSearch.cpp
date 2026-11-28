@@ -632,8 +632,17 @@ void uGUIBazaarItemSearch::moveEvent() {
 }
 
 __attribute__((weak)) void uGUIBazaarItemSearch::adjustScale() {
-    DDON_STUB("uGUIBazaarItemSearch::adjustScale")
-    /* stub */
+    const f32 fScaleRate = getScaleForDefaultResolution(1.0f);
+    cGUIInstNull* t0 = mpInstNullBase;
+    if (t0 != nullptr) {
+        t0->setScaleX(fScaleRate);
+        t0->setScaleY(fScaleRate);
+        t0->setScaleZ(fScaleRate);
+    }
+    MtVector2 pointerOfs;
+    pointerOfs.x = mPointerOfs.x * fScaleRate;
+    pointerOfs.y = mPointerOfs.y * fScaleRate;
+    mItemSelCursor.setPointerPosOfs(pointerOfs);
 }
 
 __attribute__((weak)) void uGUIBazaarItemSearch::updateInit() {

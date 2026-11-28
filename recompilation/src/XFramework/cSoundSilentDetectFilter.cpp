@@ -6,9 +6,12 @@
 #define DDON_STUB(name)
 #endif
 
-cSoundSilentDetectFilter::cSoundSilentDetectFilter() {
-    DDON_STUB("cSoundSilentDetectFilter::cSoundSilentDetectFilter")
-    /* stub */
+__attribute__((noinline)) cSoundSilentDetectFilter::cSoundSilentDetectFilter() {
+    mEnable = false;
+    mIsInitialize = false;
+    mChannelNum = 0;
+    mpRms300 = nullptr;
+    mpRms300 = new cSoundMeterRms;
 }
 
 cSoundSilentDetectFilter::~cSoundSilentDetectFilter() {

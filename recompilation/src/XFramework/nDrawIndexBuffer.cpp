@@ -56,7 +56,6 @@ inline nDraw::IndexBuffer::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 nDraw::IndexBuffer::MyDTI nDraw::IndexBuffer::DTI("nDraw::IndexBuffer", &::nDraw::Buffer::DTI, 56ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* nDraw::IndexBuffer::MyDTI::newInstance() const {
-    DDON_STUB("nDraw::IndexBuffer::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) nDraw::IndexBuffer(0u, nDraw::USAGE_DEFAULT, nullptr);
 }
 

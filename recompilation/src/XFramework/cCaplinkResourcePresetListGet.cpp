@@ -76,9 +76,8 @@ inline nCaplink::ResourcePresetListGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, 
 
 nCaplink::ResourcePresetListGetReqCtx::MyDTI nCaplink::ResourcePresetListGetReqCtx::DTI("ResourcePresetListGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 152ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nCaplink::ResourcePresetListGetReqCtx::MyDTI::newInstance() const {
-    DDON_STUB("nCaplink::ResourcePresetListGetReqCtx::MyDTI::newInstance")
-    return nullptr;
+MtObject* nCaplink::ResourcePresetListGetReqCtx::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::ResourcePresetListGetReqCtx;
 }
 
 void nCaplink::ResourcePresetListGetReqCtx::JsonParser::beginArray() {

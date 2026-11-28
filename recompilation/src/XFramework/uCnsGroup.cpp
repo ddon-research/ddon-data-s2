@@ -375,8 +375,9 @@ inline uCnsGroup::cNode::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t siz
 uCnsGroup::cNode::MyDTI uCnsGroup::cNode::DTI("uCnsGroup::cNode", &::MtObject::DTI, 16ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uCnsGroup::cNode::MyDTI::newInstance() const {
-    DDON_STUB("uCnsGroup::cNode::MyDTI::newInstance")
-    return nullptr;
+    // workaround
+    void* t1 = MtMemoryAllocator::getAllocator(uCnsGroup::cNode::DTI)->memAlloc(sizeof(uCnsGroup::cNode), 16, uCnsGroup::cNode::DTI.getID());
+    return new (t1) uCnsGroup::cNode;
 }
 
 const MtDTI& uCnsGroup::cCnsChild::getDTI() const {

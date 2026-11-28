@@ -86,8 +86,44 @@ MtDTI& cShlParamMgcArrowErosion::getShlDTI() const {
 }
 
 __attribute__((weak)) void cShlParamMgcArrowErosion::copy(const cShlParamBase* pParamBase) {
-    DDON_STUB("cShlParamMgcArrowErosion::copy")
-    /* stub */
+    // workaround
+    this->cShlParamSpeed::copy(pParamBase);
+    const cShlParamMgcArrowErosion* pParam = static_cast<const cShlParamMgcArrowErosion*>(pParamBase);
+    isSpecifyTargetPos = pParam->isSpecifyTargetPos;
+    hmgRad = pParam->hmgRad;
+    hmgRadFrame = pParam->hmgRadFrame;
+    hmgBgnDist = pParam->hmgBgnDist;
+    hmgEndTargetDist = pParam->hmgEndTargetDist;
+    hmgEndRad = pParam->hmgEndRad;
+    hmgEndFrame = pParam->hmgEndFrame;
+    hmgEndWaitHmgRad = pParam->hmgEndWaitHmgRad;
+    hmgEndWaitSpdMax = pParam->hmgEndWaitSpdMax;
+    hmgEndWaitEndFrame = pParam->hmgEndWaitEndFrame;
+    hmgEndHmgRad = pParam->hmgEndHmgRad;
+    hmgEndSpdMax = pParam->hmgEndSpdMax;
+    hmgType = pParam->hmgType;
+    hmInitSpd = pParam->hmInitSpd;
+    hmAccel = pParam->hmAccel;
+    hmMaxSpped = pParam->hmMaxSpped;
+    hmHmgRad = pParam->hmHmgRad;
+    hmEndTargetDist = pParam->hmEndTargetDist;
+    hmEndRad = pParam->hmEndRad;
+    hmRotate = pParam->hmRotate;
+    hmIsRotateRndFlip = pParam->hmIsRotateRndFlip;
+    seNoHoming = pParam->seNoHoming;
+    homingSeDeg = pParam->homingSeDeg;
+    if (hmgEndFrame <= 0.0f) {
+        hmgEndFrame = -1.0f;
+    }
+    mUpdateKill = pParam->mUpdateKill;
+    mLandEffect = pParam->mLandEffect;
+    mLandEffectNo = pParam->mLandEffectNo;
+    mLandEffectTimer = pParam->mLandEffectTimer;
+    mOnlyAttackLockOnTarget = pParam->mOnlyAttackLockOnTarget;
+    mIsConstLockOnTarget = pParam->mIsConstLockOnTarget;
+    mScrCheckHeight = pParam->mScrCheckHeight;
+    mLandSeNo = pParam->mLandSeNo;
+    mEffectTimesPerLandSe = pParam->mEffectTimesPerLandSe;
 }
 
 void cShlParamMgcArrowErosion::createProperty(MtPropertyList& s) {

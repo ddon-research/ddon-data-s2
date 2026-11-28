@@ -247,8 +247,16 @@ __attribute__((weak)) void cDraw::endQuery(nDraw::Query* pquery) {
 }
 
 __attribute__((weak)) u32 cDraw::beginDraw() {
-    DDON_STUB("cDraw::beginDraw")
-    return {};
+    if ((mES & ES_MATERIAL_CANCEL) == 0) {
+        const nDraw::TECHNIQUE* ptech = static_cast<const nDraw::TECHNIQUE*>(mDefaultStates[mContext.technique & 0xfff].pvalue);
+        if (setupDraw(ptech, (mContext.techpass == 0xff) ? 0u : mContext.techpass)) {
+            mES |= ES_DRAW;
+        } else {
+            mES |= ES_DRAW_CANCEL;
+        }
+        mDrawTagPt = mTagNum;
+    }
+    return 0;
 }
 
 __attribute__((weak)) void cDraw::endDraw() {

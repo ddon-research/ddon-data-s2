@@ -313,7 +313,6 @@ inline sAreaHit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 i
 sAreaHit::MyDTI sAreaHit::DTI("sAreaHit", &::cSystem::DTI, 8352ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* sAreaHit::MyDTI::newInstance() const {
-    DDON_STUB("sAreaHit::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) sAreaHit;
 }
 

@@ -70,7 +70,8 @@ inline nPhysics::Mass::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 nPhysics::Mass::MyDTI nPhysics::Mass::DTI("nPhysics::Mass", &::MtObject::DTI, 16ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* nPhysics::Mass::MyDTI::newInstance() const {
-    DDON_STUB("nPhysics::Mass::MyDTI::newInstance")
-    return nullptr;
+    // workaround
+    void* t0 = MtMemoryAllocator::getAllocator(nPhysics::Mass::DTI)->memAlloc(sizeof(nPhysics::Mass), 16, nPhysics::Mass::DTI.getID());
+    return new(t0) nPhysics::Mass;
 }
 

@@ -705,8 +705,32 @@ u32 uEffect::getCollFinishMaterialFlag(sCollision::TriangleInfo* pTriangleInfo) 
 }
 
 __attribute__((weak)) void uEffect::requestSoundSe(cParticleManager* pManager) {
-    DDON_STUB("uEffect::requestSoundSe")
-    /* stub */
+    rSoundRequest* pSoundRequest = pManager->getSoundRequest();
+    if (pSoundRequest != nullptr) {
+        if ((pManager->mSeOptionFlag & rEffectList::SE_OPTION_FLAG_FOLLOW_OFF) != 0) {
+            MtVector3 t1;
+            sSound::getInstance()->requestSe(
+                pSoundRequest,
+                pManager->mSeReqNo,
+                reinterpret_cast<uintptr>(pManager),
+                (t1.x = pManager->mpJoint->mWmat.m[3].x,
+                 t1.y = pManager->mpJoint->mWmat.m[3].y,
+                 t1.z = pManager->mpJoint->mWmat.m[3].z,
+                 t1.pad_ = pManager->mpJoint->mWmat.m[3].w,
+                 t1),
+                nullptr,
+                nullptr);
+        } else {
+            sSound::getInstance()->requestSe(
+                pSoundRequest,
+                pManager->mSeReqNo,
+                reinterpret_cast<uintptr>(pManager),
+                this,
+                pManager->getJointNo(),
+                nullptr,
+                nullptr);
+        }
+    }
 }
 
 __attribute__((weak)) void uEffect::stopSoundSe(cParticleManager* pManager) {

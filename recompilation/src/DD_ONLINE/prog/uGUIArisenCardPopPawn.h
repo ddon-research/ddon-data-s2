@@ -133,6 +133,10 @@ inline MtAllocator* uGUIArisenCardPopPawn::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUIArisenCardPopPawn::DTI);
 }
 
+inline void uGUIArisenCardPopPawn::setInitComment(MT_CTSTR pStr) {
+    this->mInitComment.::MtString::format("%s", pStr);
+}
+
 inline void uGUIArisenCardPopPawn::startEditText() {
     this->mTextBox.::uGUIBase::cReferenceUITextBox::wakeupKeyboard();
     this->mIsModeKeyboard = true;

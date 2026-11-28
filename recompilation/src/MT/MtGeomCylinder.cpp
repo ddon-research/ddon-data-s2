@@ -162,8 +162,7 @@ __attribute__((weak)) void MtGeomCylinder::transform(const MtGeometry& input, co
 }
 
 __attribute__((weak)) void MtGeomCylinder::copy(const MtGeometry& input) {
-    DDON_STUB("MtGeomCylinder::copy")
-    /* stub */
+    this->mCylinder = static_cast<const MtGeomCylinder&>(input).mCylinder;
 }
 
 __attribute__((weak)) MtVector3 MtGeomCylinder::getSupportConst(const MtVector3& v) const {

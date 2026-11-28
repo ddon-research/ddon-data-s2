@@ -246,8 +246,23 @@ __attribute__((weak)) bool MtGeomRay::getClosest(const MtAABB& aabb, MtContact* 
 }
 
 __attribute__((weak)) bool MtGeomRay::getClosest(const MtOBB& obb, MtContact* pContact) const {
-    DDON_STUB("MtGeomRay::getClosest")
-    return {};
+    f32 t;
+    bool ret = MtCollision::closest(obb, mRay, nullptr, &t);
+    if (pContact != nullptr) {
+        f32 t0 = t;
+        pContact->pos.x = MtVector3::Zero.x;
+        pContact->pos.y = MtVector3::Zero.y;
+        pContact->pos.z = MtVector3::Zero.z;
+        pContact->pos.pad_ = 0.0f;
+        pContact->normal.x = MtVector3::Zero.x;
+        pContact->normal.y = MtVector3::Zero.y;
+        pContact->normal.z = MtVector3::Zero.z;
+        pContact->normal.pad_ = 0.0f;
+        pContact->distance = 0.0f;
+        pContact->toi = t0;
+        pContact->bFind = ret;
+    }
+    return ret;
 }
 
 bool MtGeomRay::getClosest(const MtPlane& plane, MtContact* pContact) const {
@@ -355,8 +370,7 @@ void MtGeomRayY::createProperty(MtPropertyList& s) {
 }
 
 __attribute__((weak)) void MtGeomRayY::copy(const MtGeometry& input) {
-    DDON_STUB("MtGeomRayY::copy")
-    /* stub */
+    mRayY = static_cast<const MtGeomRayY&>(input).mRayY;
 }
 
 bool MtGeomRayY::isIntersect(const MtVector3& pos) const {

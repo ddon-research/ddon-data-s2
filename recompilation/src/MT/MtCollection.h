@@ -206,6 +206,7 @@ namespace nQuest { class cDeliveredItemInfo; }
 namespace nQuest { class cEndContentsGroupQuestInfo; }
 namespace nQuest { class cGUIEventBoardData; }
 namespace nQuest { class cGUINewspaperSetQuestInfo; }
+namespace nQuest { class cQuestDeliverRequestInfo; }
 namespace nQuest { class cQuestMarker; }
 namespace nSessionManager { class cNetSessionManager; }
 namespace nZone { class cContentsPool; }
@@ -615,6 +616,7 @@ class MtArray : public MtObject
     friend class nQuest::cDeliveredItemInfo;
     friend class nQuest::cEndContentsGroupQuestInfo;
     friend class nQuest::cGUINewspaperSetQuestInfo;
+    friend class nQuest::cQuestDeliverRequestInfo;
     friend class nQuest::cQuestMarker;
     friend class nSessionManager::cNetSessionManager;
     friend class nZone::cContentsPool;

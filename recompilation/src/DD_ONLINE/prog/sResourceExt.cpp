@@ -96,7 +96,6 @@ inline sResourceExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u
 sResourceExt::MyDTI sResourceExt::DTI("sResourceExt", &::sResource::DTI, 0x4A1D0ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* sResourceExt::MyDTI::newInstance() const {
-    DDON_STUB("sResourceExt::MyDTI::newInstance")
-    return nullptr;
+    return new (MtMemoryAllocator::getAllocator(sResourceExt::DTI)->memAlloc(sizeof(sResourceExt), 16u, sResourceExt::DTI.getID())) sResourceExt(0x1000000u);
 }
 

@@ -93,8 +93,7 @@ __attribute__((weak)) void MtGeomOBB::transform(const MtGeometry& input, const M
 }
 
 __attribute__((weak)) void MtGeomOBB::copy(const MtGeometry& input) {
-    DDON_STUB("MtGeomOBB::copy")
-    /* stub */
+    mOBB = static_cast<const MtGeomOBB&>(input).mOBB;
 }
 
 bool MtGeomOBB::isIntersect(const MtVector3& pos) const {

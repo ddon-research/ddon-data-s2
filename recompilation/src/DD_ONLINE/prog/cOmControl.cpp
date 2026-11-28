@@ -537,8 +537,20 @@ __attribute__((weak)) void cOmTreeControl::createInsUnit() {
 }
 
 __attribute__((weak)) void cOmTreeControl::killInsUnit() {
-    DDON_STUB("cOmTreeControl::killInsUnit")
-    /* stub */
+    if (!mbOmInsAdd) {
+        return;
+    }
+    mCS.lock();
+    uOmSwingInstancing* puins = sOmManager::getInstance()->getTreeInsUnit(mOmID);
+    if (puins != nullptr) {
+        bool remain = puins->delInstance(mUniqueId);
+        if (!remain) {
+            sOmManager::getInstance()->deleteTreeInsUnit(puins);
+        }
+    }
+    mCS.unlock();
+    eraseSbc();
+    mbOmInsAdd = false;
 }
 
 __attribute__((weak)) void cOmTreeControl::initSbc() {

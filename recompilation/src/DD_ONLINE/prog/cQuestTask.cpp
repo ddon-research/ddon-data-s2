@@ -738,9 +738,14 @@ bool cQuestTask::mustCheckTouchNpc() const {
     return static_cast<const cQuestTaskParam&>(mTaskParam).checkTaskState(7u);
 }
 
-__attribute__((weak)) void cQuestTask::setLeaderQuest(bool isLeaderQuest) {
-    DDON_STUB("cQuestTask::setLeaderQuest")
-    /* stub */
+void cQuestTask::setLeaderQuest(bool isLeaderQuest) {
+    if (mTaskParam.checkTaskState(cQuestTaskParam::TASK_STATE_LEADER_QUEST) != isLeaderQuest) {
+        if (isLeaderQuest) {
+            mTaskParam.onTaskState(cQuestTaskParam::TASK_STATE_LEADER_QUEST);
+        } else {
+            mTaskParam.offTaskState(cQuestTaskParam::TASK_STATE_LEADER_QUEST);
+        }
+    }
 }
 
 bool cQuestTask::isLeaderQuest() const {
@@ -1426,9 +1431,14 @@ __attribute__((weak)) u32 cQuestTask::getPrtUniqueId() const {
     return {};
 }
 
-__attribute__((weak)) void cQuestTask::setIsDistEnable(bool isEnable) {
-    DDON_STUB("cQuestTask::setIsDistEnable")
-    /* stub */
+void cQuestTask::setIsDistEnable(bool isEnable) {
+    if (((mBoolMember.toArrayPtr()[0] >> BOOL_IS_DIST_ENABLE) & 1u) != static_cast<u32>(isEnable)) {
+        if (isEnable) {
+            mBoolMember.toArrayPtr()[0] |= 1u << BOOL_IS_DIST_ENABLE;
+        } else {
+            mBoolMember.toArrayPtr()[0] &= ~(1u << BOOL_IS_DIST_ENABLE);
+        }
+    }
 }
 
 bool cQuestTask::createTargetEnemyInfo() {

@@ -301,8 +301,7 @@ __attribute__((weak)) void cStateLiveReturnTerritory::final() {
 }
 
 __attribute__((weak)) void cStateLiveReturnTerritory::createProperty(MtPropertyList& s) {
-    DDON_STUB("cStateLiveReturnTerritory::createProperty")
-    /* stub */
+    cState::createProperty(s);
 }
 
 inline cStateLiveReturnTerritory::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

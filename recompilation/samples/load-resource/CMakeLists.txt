@@ -1,5 +1,5 @@
 # The load-resource sample: a program that loads one resource file with the
-# load/save library (library/, README.md "Load a resource file"). Built on
+# load/save library (library/). Built on
 # the Linux and Windows hosts; a PS4 build has no host to run it on.
 
 add_library(load_resource_objects OBJECT main.cpp)

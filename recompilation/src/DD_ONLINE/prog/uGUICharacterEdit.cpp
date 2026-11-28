@@ -332,8 +332,11 @@ __attribute__((weak)) s32 uGUICharacterEdit::getEditImageOffset(nCharacterEdit::
 }
 
 __attribute__((weak)) void uGUICharacterEdit::updateGpUI() {
-    DDON_STUB("uGUICharacterEdit::updateGpUI")
-    /* stub */
+    if (mObj.msg_stone_m_number != nullptr) {
+        MtString str;
+        cGUIUtility::makeNumberString(str, static_cast<s32>(sItemManager::getInstance()->getGp()), false);
+        setObjectMessage(mObj.msg_stone_m_number, str.ptr(), 0u, false);
+    }
 }
 
 __attribute__((weak)) void uGUICharacterEdit::saveEquipIcon() {

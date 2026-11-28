@@ -128,8 +128,10 @@ s32 rStageCustom::getAreaNo(s32 index) const {
 }
 
 __attribute__((weak)) void rStageCustom::getPartsName(MtString& fname) const {
-    DDON_STUB("rStageCustom::getPartsName")
-    /* stub */
+    if (this->mprParts != nullptr) {
+        MtFilePath filePath(this->mprParts->getPath());
+        fname = filePath.getFileTitle();
+    }
 }
 
 inline rStageCustom::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

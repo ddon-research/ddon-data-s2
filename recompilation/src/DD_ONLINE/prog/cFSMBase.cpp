@@ -123,8 +123,17 @@ u32 cFSMBase::stateUpdateGameGlobalFlagOff(MtObject* pParam, MtObject* pCaller) 
 }
 
 __attribute__((weak)) u32 cFSMBase::stateUpdateMainQuestFlagOn(MtObject* pParam, MtObject* pCaller) {
-    DDON_STUB("cFSMBase::stateUpdateMainQuestFlagOn")
-    return {};
+    if (pParam != nullptr) {
+        cFSMOrderParamFlagQuest* pParamFlag = static_cast<cFSMOrderParamFlagQuest*>(pParam);
+        sFlag::getInstance()->setFlag(1u, pParamFlag->mQuestNo * 64u + static_cast<u32>(pParamFlag->mFlagNo), true, true, false);
+        cQuestTask* pTask = sQuestManagerExt::getInstance()->getQuestTask(nQuest::QUEST_ID(pParamFlag->mQuestNo));
+        if (pTask != nullptr) {
+            sQuestManagerExt::getInstance()->csLock();
+            pTask->onFlagFsm(static_cast<u32>(pParamFlag->mFlagNo));
+            sQuestManagerExt::getInstance()->csUnlock();
+        }
+    }
+    return 0;
 }
 
 u32 cFSMBase::stateUpdateSceFlagOn(MtObject* pParam, MtObject* pCaller) {

@@ -474,8 +474,34 @@ __attribute__((weak)) void uGUIAreaMaster::setupQuestInfo() {
 }
 
 __attribute__((weak)) void uGUIAreaMaster::setupCaptionPos(s32& top_pos, s32& list_pos, bool isClient, bool isAddInfo) {
-    DDON_STUB("uGUIAreaMaster::setupCaptionPos")
-    /* stub */
+    setInstanceVisible(mQuestInfo.mpInstNullCaption, true);
+    if (mQuestInfo.mpInstNullCaption) {
+        mQuestInfo.mpInstNullCaption->setPositionY(static_cast<f32>(list_pos));
+    }
+    
+    const s32 line_num = mQuestInfo.mpObjMsgCaption ? mQuestInfo.mpObjMsgCaption->getLineNum(0) : 0;
+    const s32 add_height = (line_num + (isClient ? 0 : -1)) * mVar.mParam_ofst_caption;
+    const s32 t1 = mVar.mParam_size_caption;
+    cGUIObjTexture* const t2 = mQuestInfo.mpObjTexCaptionBg;
+    const f32 t3 = static_cast<f32>(add_height);
+    
+    if (t2) {
+        const f32 t4 = t3 + mQuestInfo.mCaptionBgDefSize;
+        MtFloat2 t5;
+        t5.x = t2->getSize().x;
+        t5.y = t4;
+        t2->setSize(t5);
+    }
+    if (mQuestInfo.mpObjTexCaptionBottom) {
+        mQuestInfo.mpObjTexCaptionBottom->setPositionY(t3 + mQuestInfo.mCaptionBottomDefPos);
+    }
+    
+    const s32 height = t1 + add_height;
+    if (isAddInfo) {
+        addInfo(nullptr, mQuestInfo.mpObjNullCaption, top_pos, list_pos + height, -1);
+    }
+    list_pos += height;
+    top_pos = list_pos;
 }
 
 __attribute__((weak)) void uGUIAreaMaster::setupMonsterPos(u32 lv, MT_CTSTR name, s32& top_pos, s32& list_pos) {

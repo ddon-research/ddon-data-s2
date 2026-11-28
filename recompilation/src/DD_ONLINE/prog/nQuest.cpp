@@ -521,9 +521,8 @@ void* nQuest::cQuestDeliverRequestInfo::operator new(size_t sz, u32 align) {
     return ::nQuest::cQuestDeliverRequestInfo::getAllocator()->memAlloc(sz, align, ::nQuest::cQuestDeliverRequestInfo::DTI.getID());
 }
 
-nQuest::cQuestDeliverRequestInfo::cQuestDeliverRequestInfo() {
-    DDON_STUB("nQuest::cQuestDeliverRequestInfo::cQuestDeliverRequestInfo")
-    /* stub */
+nQuest::cQuestDeliverRequestInfo::cQuestDeliverRequestInfo() : mScheduleId(::nQuest::INVALID_SCHEDULE_ID) {
+    mItemList.mAutoDelete = true;
 }
 
 nQuest::cQuestDeliverRequestInfo::cQuestDeliverRequestInfo(const nQuest::cQuestDeliverRequestInfo& obj) {
@@ -543,9 +542,8 @@ inline nQuest::cQuestDeliverRequestInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI
 
 nQuest::cQuestDeliverRequestInfo::MyDTI nQuest::cQuestDeliverRequestInfo::DTI("nQuest::cQuestDeliverRequestInfo", &::nQuest::cQuestInfoBase::DTI, 56ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nQuest::cQuestDeliverRequestInfo::MyDTI::newInstance() const {
-    DDON_STUB("nQuest::cQuestDeliverRequestInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* nQuest::cQuestDeliverRequestInfo::MyDTI::newInstance() const {
+    return new (16u) ::nQuest::cQuestDeliverRequestInfo;
 }
 
 const MtDTI& nQuest::cDeliveredItemInfo::getDTI() const {
@@ -2187,9 +2185,7 @@ bool nQuest::cGUIListData::isClanClear() const {
     }
 }
 
-nQuest::cGUIListData::cGUIListData(nQuest::SCHEDULE_ID scheduleId) {
-    DDON_STUB("nQuest::cGUIListData::cGUIListData")
-    /* stub */
+nQuest::cGUIListData::cGUIListData(nQuest::SCHEDULE_ID scheduleId) : mScheduleId(scheduleId) {
 }
 
 nQuest::cGUIListData::~cGUIListData() {
@@ -2540,13 +2536,9 @@ void nQuest::cGUIInfoData::resetInfoData() {
 }
 
 nQuest::cGUIInfoData::cGUIInfoData() {
-    DDON_STUB("nQuest::cGUIInfoData::cGUIInfoData")
-    /* stub */
 }
 
-nQuest::cGUIInfoData::cGUIInfoData(nQuest::SCHEDULE_ID scheduleId) {
-    DDON_STUB("nQuest::cGUIInfoData::cGUIInfoData")
-    /* stub */
+nQuest::cGUIInfoData::cGUIInfoData(nQuest::SCHEDULE_ID scheduleId) : mScheduleId(scheduleId) {
 }
 
 nQuest::cGUIInfoData::~cGUIInfoData() {
@@ -2561,9 +2553,8 @@ inline nQuest::cGUIInfoData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t
 
 nQuest::cGUIInfoData::MyDTI nQuest::cGUIInfoData::DTI("nQuest::cGUIInfoData", &::nQuest::cQuestInfoBase::DTI, 32ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nQuest::cGUIInfoData::MyDTI::newInstance() const {
-    DDON_STUB("nQuest::cGUIInfoData::MyDTI::newInstance")
-    return nullptr;
+MtObject* nQuest::cGUIInfoData::MyDTI::newInstance() const {
+    return new (16u) ::nQuest::cGUIInfoData;
 }
 
 const MtDTI& nQuest::cGUIBoardData::getDTI() const {
@@ -2637,9 +2628,7 @@ u32 nQuest::cGUIBoardData::getClanPointOrigin() const {
     }
 }
 
-nQuest::cGUIBoardData::cGUIBoardData(nQuest::SCHEDULE_ID scheduleId) {
-    DDON_STUB("nQuest::cGUIBoardData::cGUIBoardData")
-    /* stub */
+nQuest::cGUIBoardData::cGUIBoardData(nQuest::SCHEDULE_ID scheduleId) : mScheduleId(scheduleId) {
 }
 
 nQuest::cGUIBoardData::~cGUIBoardData() {
@@ -2684,9 +2673,8 @@ __attribute__((weak)) bool nQuest::cGUIDeliveryData::checkComplete() const {
     return {};
 }
 
-nQuest::cGUIDeliveryData::cGUIDeliveryData(nQuest::SCHEDULE_ID scheduleId, s32 blockNo) {
-    DDON_STUB("nQuest::cGUIDeliveryData::cGUIDeliveryData")
-    /* stub */
+nQuest::cGUIDeliveryData::cGUIDeliveryData(nQuest::SCHEDULE_ID scheduleId, s32 blockNo) : mScheduleId(scheduleId) {
+    mBlockNo = blockNo;
 }
 
 nQuest::cGUIDeliveryData::~cGUIDeliveryData() {
@@ -3028,13 +3016,9 @@ u32 nQuest::cGUIAreaMasterData::getDeliveryItemNum(u32 idx) const {
 }
 
 nQuest::cGUIAreaMasterData::cGUIAreaMasterData() {
-    DDON_STUB("nQuest::cGUIAreaMasterData::cGUIAreaMasterData")
-    /* stub */
 }
 
-nQuest::cGUIAreaMasterData::cGUIAreaMasterData(nQuest::SCHEDULE_ID scheduleId) {
-    DDON_STUB("nQuest::cGUIAreaMasterData::cGUIAreaMasterData")
-    /* stub */
+nQuest::cGUIAreaMasterData::cGUIAreaMasterData(nQuest::SCHEDULE_ID scheduleId) : mScheduleId(scheduleId) {
 }
 
 nQuest::cGUIAreaMasterData::~cGUIAreaMasterData() {
@@ -3049,9 +3033,8 @@ inline nQuest::cGUIAreaMasterData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, 
 
 nQuest::cGUIAreaMasterData::MyDTI nQuest::cGUIAreaMasterData::DTI("nQuest::cGUIAreaMasterData", &::nQuest::cQuestInfoBase::DTI, 32ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nQuest::cGUIAreaMasterData::MyDTI::newInstance() const {
-    DDON_STUB("nQuest::cGUIAreaMasterData::MyDTI::newInstance")
-    return nullptr;
+MtObject* nQuest::cGUIAreaMasterData::MyDTI::newInstance() const {
+    return new (16u) ::nQuest::cGUIAreaMasterData;
 }
 
 const MtDTI& nQuest::cGUIActiveData::getDTI() const {
@@ -3071,9 +3054,7 @@ bool nQuest::cGUIActiveData::isOrder() const {
     return ::sQuestManagerExt::getInstance()->isOrderQuest(mScheduleId);
 }
 
-nQuest::cGUIActiveData::cGUIActiveData(nQuest::SCHEDULE_ID scheduleId) {
-    DDON_STUB("nQuest::cGUIActiveData::cGUIActiveData")
-    /* stub */
+nQuest::cGUIActiveData::cGUIActiveData(nQuest::SCHEDULE_ID scheduleId) : mScheduleId(scheduleId) {
 }
 
 nQuest::cGUIActiveData::~cGUIActiveData() {
@@ -3282,9 +3263,7 @@ __attribute__((weak)) void nQuest::cEndContentsGroupQuestInfo::loadOrderConditio
     /* stub */
 }
 
-nQuest::cEndContentsGroupQuestInfo::cEndContentsGroupQuestInfo(nQuest::QUEST_ID questId, nQuest::SCHEDULE_ID scheduleId) {
-    DDON_STUB("nQuest::cEndContentsGroupQuestInfo::cEndContentsGroupQuestInfo")
-    /* stub */
+nQuest::cEndContentsGroupQuestInfo::cEndContentsGroupQuestInfo(nQuest::QUEST_ID questId, nQuest::SCHEDULE_ID scheduleId) : mScheduleId(scheduleId), mQuestId(questId) {
 }
 
 nQuest::cEndContentsGroupQuestInfo::~cEndContentsGroupQuestInfo() {
@@ -3357,14 +3336,10 @@ __attribute__((weak)) nQuest::SCHEDULE_ID nQuest::cScheduleInfo::getScheduleId()
     __builtin_unreachable();
 }
 
-nQuest::cScheduleInfo::cScheduleInfo() {
-    DDON_STUB("nQuest::cScheduleInfo::cScheduleInfo")
-    /* stub */
+nQuest::cScheduleInfo::cScheduleInfo() : mQuestId(::nQuest::INVALID_QUEST_ID), mScheduleId(::nQuest::INVALID_SCHEDULE_ID) {
 }
 
-nQuest::cScheduleInfo::cScheduleInfo(nQuest::QUEST_ID questId, nQuest::SCHEDULE_ID scheduleId) {
-    DDON_STUB("nQuest::cScheduleInfo::cScheduleInfo")
-    /* stub */
+nQuest::cScheduleInfo::cScheduleInfo(nQuest::QUEST_ID questId, nQuest::SCHEDULE_ID scheduleId) : mQuestId(questId), mScheduleId(scheduleId) {
 }
 
 nQuest::cScheduleInfo::~cScheduleInfo() {
@@ -3377,9 +3352,8 @@ inline nQuest::cScheduleInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_
 
 nQuest::cScheduleInfo::MyDTI nQuest::cScheduleInfo::DTI("nQuest::cScheduleInfo", &::MtObject::DTI, 40ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nQuest::cScheduleInfo::MyDTI::newInstance() const {
-    DDON_STUB("nQuest::cScheduleInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* nQuest::cScheduleInfo::MyDTI::newInstance() const {
+    return new (16u) ::nQuest::cScheduleInfo;
 }
 
 const MtDTI& nQuest::cPartyBonusInfo::getDTI() const {

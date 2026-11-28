@@ -437,6 +437,10 @@ inline f32 uCameraBase::getFovAim() {
     return this->mFovAim;
 }
 
+inline void uCameraBase::setRoll(const f32 roll) {
+    this->mRoll = roll;
+}
+
 inline f32 uCameraBase::getRoll() {
     return this->mRoll;
 }

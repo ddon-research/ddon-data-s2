@@ -55,7 +55,6 @@ inline nDraw::VertexBuffer::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 nDraw::VertexBuffer::MyDTI nDraw::VertexBuffer::DTI("nDraw::VertexBuffer", &::nDraw::Buffer::DTI, 56ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* nDraw::VertexBuffer::MyDTI::newInstance() const {
-    DDON_STUB("nDraw::VertexBuffer::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) nDraw::VertexBuffer(0u, nDraw::USAGE_DEFAULT, nullptr);
 }
 

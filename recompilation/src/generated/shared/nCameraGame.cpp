@@ -24,7 +24,24 @@ __attribute__((weak)) void nCameraGame::calcCameraPos(MtVector3& out, const MtVe
 }
 
 __attribute__((weak)) bool nCameraGame::addAnlgAngle(f32& outA, f32 anlg, f32 maxDeg, bool isRev, f32 fTime) {
-    DDON_STUB("nCameraGame::addAnlgAngle")
-    return {};
+    bool ctrl = false;
+    f32 t1 = anlg;
+    *reinterpret_cast<u32*>(&t1) &= 0x7fffffff;
+    if (t1 > 0.205f) {
+        if (anlg > 0.85f) {
+            anlg = 1.0f;
+        } else if (anlg < -0.85f) {
+            anlg = -1.0f;
+        }
+        if (isRev) {
+            anlg = -anlg;
+        }
+        ctrl = true;
+    }
+    if (ctrl) {
+        f32 rad = maxDeg * 0.017453294f;
+        outA = nDDOMath::clampRadian(outA + rad * anlg * fTime);
+    }
+    return ctrl;
 }
 

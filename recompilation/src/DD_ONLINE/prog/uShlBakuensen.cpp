@@ -149,8 +149,13 @@ void uBakuenseSpark::updatePtr() {
 }
 
 __attribute__((weak)) void uBakuenseSpark::createComponent() {
-    DDON_STUB("uBakuenseSpark::createComponent")
-    /* stub */
+    cpComponent* pComp;
+    uShlBase::createComponent();
+    pComp = new(16) cpRotateCtrl();
+    if (pComp != nullptr) {
+        pComp->setParent(mComponentMgr.getRootComponent());
+        pComp->setOwner(this);
+    }
 }
 
 inline uBakuenseSpark::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

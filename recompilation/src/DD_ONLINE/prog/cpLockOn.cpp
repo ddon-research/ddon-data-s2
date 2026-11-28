@@ -356,8 +356,7 @@ inline cpLockOn::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 i
 cpLockOn::MyDTI cpLockOn::DTI("cpLockOn", &::cpComponent::DTI, 136ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* cpLockOn::MyDTI::newInstance() const {
-    DDON_STUB("cpLockOn::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) cpLockOn;
 }
 
 const MtDTI& cpLockOn::cLockOnTarget::getDTI() const {

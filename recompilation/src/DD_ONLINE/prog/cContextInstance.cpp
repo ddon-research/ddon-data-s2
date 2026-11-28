@@ -222,14 +222,14 @@ void cContextInstChar::setIsDead(bool isDead, u32 i) {
     mIsDeadCheatCheck_pri[i] = mIsDead_pri[i];
 }
 
-__attribute__((weak)) void cContextInstChar::setHp(HP_DATATYPE hp, u32 i) {
-    DDON_STUB("cContextInstChar::setHp")
-    /* stub */
+void cContextInstChar::setHp(HP_DATATYPE hp, u32 i) {
+    mHp_pri[i] = hp;
+    mHpCheatCheck_pri[i] = ~hp;
 }
 
-__attribute__((weak)) void cContextInstChar::setHpMax(HP_DATATYPE hpMax, u32 i) {
-    DDON_STUB("cContextInstChar::setHpMax")
-    /* stub */
+void cContextInstChar::setHpMax(HP_DATATYPE hpMax, u32 i) {
+    mHpMax_pri[i] = hpMax;
+    mHpMaxCheatCheck_pri[i] = ~hpMax;
 }
 
 bool cContextInstChar::getIsDeadCheatCheck(u32 i) const {

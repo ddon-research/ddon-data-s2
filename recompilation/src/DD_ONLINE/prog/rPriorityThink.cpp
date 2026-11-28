@@ -1915,8 +1915,12 @@ const MtDTI& cPrioThkCmdIsDanger::getDTI() const {
 }
 
 __attribute__((weak)) u32 cPrioThkCmdIsDanger::check(cPrioThkIO& io, uDDOModel& owner, cPrioThkCode& code) {
-    DDON_STUB("cPrioThkCmdIsDanger::check")
-    return {};
+    cAIGrid* p_grid = io.mpGridDanger;
+    if (p_grid) {
+        bool ret = isDangerGridCheck(io, owner, code, p_grid);
+        return ret != isRet();
+    }
+    return !isRet();
 }
 
 __attribute__((weak)) bool cPrioThkCmdIsDanger::isDangerGridCheck(cPrioThkIO& io, uDDOModel& owner, cPrioThkCode& code, cAIGrid* pGrid) {
@@ -2697,8 +2701,16 @@ const MtDTI& cPrioThkCmdIsStatus::getDTI() const {
 }
 
 __attribute__((weak)) u32 cPrioThkCmdIsStatus::check(cPrioThkIO& io, uDDOModel& owner, cPrioThkCode& code) {
-    DDON_STUB("cPrioThkCmdIsStatus::check")
-    return {};
+    bool ret = false;
+    uDDOModel* p_target = &owner;
+    if (mCheckTargetMaster) {
+        p_target = io.mpMasterCharacter;
+    }
+    if (p_target == nullptr) {
+        return !isRet();
+    }
+    ret = isEnablePrioThkStatusFlag(mPrioThkStatusFlag, *p_target);
+    return ret == isRet();
 }
 
 __attribute__((weak)) void cPrioThkCmdIsStatus::load(MtDataReader& r) {
@@ -2814,8 +2826,8 @@ const MtDTI& cPrioThkCmdIsTalkWithPl::getDTI() const {
 }
 
 __attribute__((weak)) u32 cPrioThkCmdIsTalkWithPl::check(cPrioThkIO& io, uDDOModel& owner, cPrioThkCode& code) {
-    DDON_STUB("cPrioThkCmdIsTalkWithPl::check")
-    return {};
+    bool ret = sTalkManager::getInstance()->isPawnTalk(&owner);
+    return ret == isRet();
 }
 
 inline cPrioThkCmdIsTalkWithPl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

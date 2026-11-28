@@ -691,8 +691,7 @@ inline uGUIMyRoomPopup::cList::cItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* p
 
 uGUIMyRoomPopup::cList::cItem::MyDTI uGUIMyRoomPopup::cList::cItem::DTI("uGUIMyRoomPopup::cList::cItem", &::uGUIBase::cScrollListItemBase::DTI, 1792ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIMyRoomPopup::cList::cItem::MyDTI::newInstance() const {
-    DDON_STUB("uGUIMyRoomPopup::cList::cItem::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIMyRoomPopup::cList::cItem::MyDTI::newInstance() const {
+    return new (16u) uGUIMyRoomPopup::cList::cItem;
 }
 

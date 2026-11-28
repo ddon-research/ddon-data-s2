@@ -1688,8 +1688,12 @@ __attribute__((weak)) void sQuestManagerExt::saveEntrySearchFilter(const cCharac
 }
 
 __attribute__((weak)) void sQuestManagerExt::loadEntrySearchFilter(cCharacterData::stSearchFilterSetting& info) {
-    DDON_STUB("sQuestManagerExt::loadEntrySearchFilter")
-    /* stub */
+    // workaround
+        memcpy(&info, &mEntrySearchFilterSave, (char*)&info.mCharacterName - (char*)&info);
+        info.mCharacterName.clearName();
+        snprintf(info.mCharacterName.mFirstName, sizeof(info.mCharacterName.mFirstName), "%s", mEntrySearchFilterSave.mCharacterName.mFirstName);
+        snprintf(info.mCharacterName.mLastName, sizeof(info.mCharacterName.mLastName), "%s", mEntrySearchFilterSave.mCharacterName.mLastName);
+        memcpy(info.mPawnName, mEntrySearchFilterSave.mPawnName, (char*)(&info.mIgnoreName + 1) - info.mPawnName);
 }
 
 __attribute__((weak)) MT_CTSTR sQuestManagerExt::getCycleContentsName(nQuest::CYCLE_CONTENTS_CATEGORY category, nQuest::CYCLE_CONTENTS_SUB_CATEGORY subCategory) const {
@@ -4035,9 +4039,64 @@ bool sQuestManagerExt::isUpdateWaypoint() const {
     return mIsUpdateWaypoint;
 }
 
-__attribute__((weak)) bool sQuestManagerExt::getSetQuestList() {
-    DDON_STUB("sQuestManagerExt::getSetQuestList")
-    return {};
+bool sQuestManagerExt::getSetQuestList() {
+    uPlayer* pPl = sPlayerManager::getInstance()->getMyPlayer();
+    bool b3_3;
+    if (pPl != nullptr) {
+        if (static_cast<sAreaExt*>(sArea::getInstance())->isStage()) {
+            MtVector3 pos;
+            pos.x = pPl->mPos.x;
+            pos.y = pPl->mPos.y;
+            pos.z = pPl->mPos.z;
+            const u32 newAreaId = sGame::getInstance()->getArea(&pos);
+            if (newAreaId != 0) {
+                if (mNowSetQuestDistId == newAreaId) {
+                    b3_3 = false;
+                } else {
+                    mNowSetQuestDistId = newAreaId;
+                    u32 v0_1 = sQuestManagerExt::getInstance()->mManagerInfo.mLength;
+                    uPlayer* v2_3;
+                    cQuestManagerBase* v2_5;
+                    if (v0_1 == 0) {
+                        v2_3 = pPl;
+                        v2_5 = nullptr;
+                    } else {
+                        MtObject* * v0_2 = sQuestManagerExt::getInstance()->mManagerInfo.mpArray;
+                        for (unsigned int i0_4 = 0;;) {
+                            MtObject* v1_0 = v0_2[i0_4];
+                            if (v1_0 != nullptr) {
+                                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v1_0) + 8)) == 1) {
+                                    v2_3 = static_cast<uPlayer*>(v1_0);
+                                    v2_5 = static_cast<sQuestManagerExt::cManagerInfo*>(v1_0)->getQuestManager();
+                                    break;
+                                }
+                            }
+                            if ((i0_4 + 1u) < v0_1) {
+                                i0_4 = i0_4 + 1u;
+                            } else {
+                                v2_3 = static_cast<uPlayer*>(v1_0);
+                                v2_5 = nullptr;
+                                break;
+                            }
+                        }
+                    }
+                    static_cast<cSetQuestManager*>(v2_5)->cSetQuestManager::getQuestList(newAreaId);
+                    cQuestSvRequest* pReq = cQuestSvRequestManager::pushRequest(cQuestSvReqGetAreaBonusList::DTI);
+                    if (pReq != nullptr) {
+                        pReq->setFromClass(static_cast<MtObject*>(this)).setCallbackFunc(static_cast<cQuestSvRequest::PCallbackFunc>(&::sQuestManagerExt::callbackGetAreaBonusList));
+                    }
+                    b3_3 = true;
+                }
+            } else {
+                b3_3 = false;
+            }
+        } else {
+            b3_3 = false;
+        }
+    } else {
+        b3_3 = false;
+    }
+    return b3_3;
 }
 
 void sQuestManagerExt::forceGetSetQuestList() {
@@ -4130,8 +4189,19 @@ void sQuestManagerExt::requestRepairMyQuestInfo() {
 }
 
 __attribute__((weak)) void sQuestManagerExt::setTutorialInvincible(uCharacter* pCharacter) {
-    DDON_STUB("sQuestManagerExt::setTutorialInvincible")
-    /* stub */
+    if (pCharacter == nullptr || sGame::getInstance()->getStageNo() != 0x226) {
+        return;
+    }
+    
+    auto* t1 = static_cast<uDDOModel*>(pCharacter);
+    if (t1->getLayoutId().mGroup == 0 || t1->getLayoutId().mGroup == 1) {
+        // workaround
+        if ((reinterpret_cast<const u8*>(sFlag::getInstance())[0x14] & 0x8) != 0) {
+            t1->addInvType(static_cast<nObjCollision::UNIT_INV_TYPE>(0xb));
+        } else {
+            t1->removeInvType(static_cast<nObjCollision::UNIT_INV_TYPE>(0xb));
+        }
+    }
 }
 
 __attribute__((weak)) void sQuestManagerExt::endDistributionQuestCancel() {

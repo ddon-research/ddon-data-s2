@@ -136,8 +136,32 @@ void uGUIBazaarPopPriceSetting::setFocus(bool isFocus) {
 }
 
 __attribute__((weak)) void uGUIBazaarPopPriceSetting::moveInput() {
-    DDON_STUB("uGUIBazaarPopPriceSetting::moveInput")
-    /* stub */
+    if (!mFocus) {
+        return;
+    }
+    
+    mGoldBoxBtn.moveInput();
+    mNumBoxBtn.moveInput();
+    
+    if (mpMenuCtrl != nullptr && mpMenuCtrl->getFocus()) {
+        mpMenuCtrl->execute();
+    }
+    if (mpDecToCanCtrl != nullptr && mpDecToCanCtrl->getFocus()) {
+        mpDecToCanCtrl->execute();
+    }
+    
+    static_cast<cReferenceUIBase*>(&mDecideBtn)->update();
+    static_cast<cReferenceUIBase*>(&mCancelBtn)->update();
+    
+    s32 nowGold = mGoldBoxBtn.getNum();
+    s32 nowItemNum = mNumBoxBtn.getNum();
+    if (mPrice != nowGold || mItemNum != nowItemNum) {
+        MtString strNum;
+        cGUIUtility::makeNumberString(strNum, nowGold * nowItemNum, false);
+        setObjectMessage(mpObjMsgTotalPriceNum, strNum.ptr(), 0u, false);
+        mPrice = mGoldBoxBtn.getNum();
+        mItemNum = mNumBoxBtn.getNum();
+    }
 }
 
 void uGUIBazaarPopPriceSetting::moveEvent() {

@@ -61,8 +61,11 @@ u64 uLight::getSystemUnitGroup() const {
 }
 
 __attribute__((weak)) void uLight::applyWorldOffset(const MtVector3& offset, const MtVector3& absolute_offset) {
-    DDON_STUB("uLight::applyWorldOffset")
-    /* stub */
+        MtOBB obb;
+        if (this->getLimitRangeOBB(&obb)) {
+    // workaround
+            obb.coord.m[3] = MtVector4(obb.coord.m[3].x + offset.x, obb.coord.m[3].y + offset.y, obb.coord.m[3].z + offset.z, obb.coord.m[3].w + 0.0f);
+        }
 }
 
 void uLight::move() {

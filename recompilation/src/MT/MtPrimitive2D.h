@@ -498,3 +498,10 @@ inline MtRect::MtRect(s32 sl, s32 st, s32 sr, s32 sb) {
     this->r = sr;
     this->b = sb;
 }
+
+inline MtRect::MtRect() {
+    this->l = 0;
+    this->t = 0;
+    this->r = 0;
+    this->b = 0;
+}

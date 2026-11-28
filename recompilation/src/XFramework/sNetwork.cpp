@@ -512,8 +512,11 @@ __attribute__((weak)) void sNetwork::bootupSessionEx(u32 session_num, const MtDT
 }
 
 __attribute__((weak)) void sNetwork::bootupRanking() {
-    DDON_STUB("sNetwork::bootupRanking")
-    /* stub */
+    if (mpRanking != nullptr) {
+        return;
+    }
+    mpRanking = new (16u) nNetwork::nRanking::Object;
+    mpRanking->setup();
 }
 
 void sNetwork::shutdownRanking() {
@@ -580,8 +583,10 @@ void sNetwork::shutdownVoiceChat() {
 }
 
 __attribute__((weak)) void sNetwork::bootupSharedMemory(s32 type) {
-    DDON_STUB("sNetwork::bootupSharedMemory")
-    /* stub */
+    if (type > 1 || mpSharedMemory[type] == nullptr) {
+        mpSharedMemory[type] = new(16) nNetwork::nSharedMemory2::Object();
+        mpSharedMemory[type]->init(type);
+    }
 }
 
 void sNetwork::shutdownSharedMemory(s32 type) {

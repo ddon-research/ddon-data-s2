@@ -44,6 +44,7 @@ class rSoundRequest;
 class uBaseModel;
 class uCoord;
 class uShlAlchemyObj;
+class uShlAlchemyTrap;
 class uShlArrowRainCtrl;
 class uShlBakuensen;
 class uShlBreath;
@@ -344,6 +345,7 @@ class uShlBase : public uDDOModel
 {
     friend class cpJob09;
     friend class uShlAlchemyObj;
+    friend class uShlAlchemyTrap;
     friend class uShlArrowRainCtrl;
     friend class uShlBakuensen;
     friend class uShlBreath;

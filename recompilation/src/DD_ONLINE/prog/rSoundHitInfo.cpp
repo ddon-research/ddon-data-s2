@@ -73,7 +73,32 @@ MT_CTSTR rSoundHitInfo::getExt() const {
 }
 
 __attribute__((weak)) rSoundHitInfo::cSoundHitInfo* rSoundHitInfo::getHitInfo(u32 AttackType, u32 AttackLevel, u32 AttackReaction, bool isThrust) {
-    DDON_STUB("rSoundHitInfo::getHitInfo")
+    u32 base = 26;
+    if (AttackType == 3) {
+        base = AttackReaction == 0 ? 25 : 24;
+    } else if (AttackReaction == 0 || AttackReaction == 1) {
+        if (AttackType == 0) {
+            base = isThrust ? 6 : 2;
+        } else if (AttackType == 1) {
+            base = isThrust ? 14 : 10;
+        } else if (AttackType == 2) {
+            base = 20;
+        }
+        if (AttackReaction == 0) {
+            base += 3;
+        } else {
+            base += AttackLevel < 5 ? AttackLevel : 0;
+        }
+    } else if (AttackReaction == 2) {
+        base = AttackType == 2 ? 19 : 1;
+    } else if (AttackReaction == 4) {
+        base = 0;
+    } else if (AttackReaction == 3) {
+        base = AttackType == 2 ? 18 : 0;
+    }
+    if (base < mArrayDataNum) {
+        return &mpArrayData[base];
+    }
     return nullptr;
 }
 

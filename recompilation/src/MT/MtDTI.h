@@ -313,6 +313,7 @@ class rGUI;
 class rGUIIconInfo;
 class rGUIMessage;
 class rGeometry2;
+class rGrassWind;
 class rMaterial;
 class rModel;
 class rMotionList;
@@ -751,6 +752,7 @@ class MtDTI
     friend class rGUIIconInfo;
     friend class rGUIMessage;
     friend class rGeometry2;
+    friend class rGrassWind;
     friend class rMaterial;
     friend class rModel;
     friend class rMotionList;

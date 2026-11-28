@@ -125,8 +125,7 @@ inline MtScalableAllocator::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 MtScalableAllocator::MyDTI MtScalableAllocator::DTI("MtScalableAllocator", &::MtAllocator::DTI, 1304ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* MtScalableAllocator::MyDTI::newInstance() const {
-    DDON_STUB("MtScalableAllocator::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) MtScalableAllocator;
 }
 
 void MtScalableAllocator::CTRLLIST::addSort(MtScalableAllocator::CTRL* p_ctrl) {

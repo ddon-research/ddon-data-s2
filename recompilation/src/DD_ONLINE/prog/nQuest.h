@@ -584,8 +584,16 @@ namespace nQuest {
     {
         friend class ::cCycleQuestSubCategoryManager;
         friend class ::cQuestSyncDataManager;
+        friend class nQuest::cEndContentsGroupQuestInfo;
+        friend class nQuest::cGUIActiveData;
+        friend class nQuest::cGUIAreaMasterData;
+        friend class nQuest::cGUIBoardData;
+        friend class nQuest::cGUIDeliveryData;
         friend class nQuest::cGUIInfoData;
+        friend class nQuest::cGUIListData;
+        friend class nQuest::cQuestDeliverRequestInfo;
         friend class nQuest::cQuestMarker;
+        friend class nQuest::cScheduleInfo;
         friend class ::sQuestManagerExt;
         friend class ::sTalkManager;
         friend class ::uGUIAreaMaster;
@@ -610,10 +618,12 @@ namespace nQuest {
     class QUEST_ID : public ::MtObject
     {
         friend class ::cEndContentsManager;
+        friend class nQuest::cEndContentsGroupQuestInfo;
         friend class nQuest::cGUIInfoData;
         friend class nQuest::cGUIListData;
         friend class nQuest::cGUINewspaperSetQuestInfo;
         friend class nQuest::cQuestMarker;
+        friend class nQuest::cScheduleInfo;
         friend class ::sQuestManagerExt;
     public:
         operator unsigned int() const;
@@ -3101,6 +3111,10 @@ inline MtAllocator* nQuest::cGUIListData::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::nQuest::cGUIListData::DTI);
 }
 
+inline void* nQuest::cGUIInfoData::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nQuest::cGUIInfoData::DTI)->memAlloc(sz, align, ::nQuest::cGUIInfoData::DTI.::MtDTI::getID());
+}
+
 inline MtAllocator* nQuest::cGUIBoardData::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::nQuest::cGUIBoardData::DTI);
 }
@@ -3159,6 +3173,10 @@ inline MtAllocator* nQuest::cTargetEnemyInfo::getAllocator() {
 
 inline void nQuest::cTargetEnemyInfo::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nQuest::cTargetEnemyInfo::DTI)->memFree(p_addr);
+}
+
+inline void* nQuest::cScheduleInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nQuest::cScheduleInfo::DTI)->memAlloc(sz, align, ::nQuest::cScheduleInfo::DTI.::MtDTI::getID());
 }
 
 inline void nQuest::cScheduleInfo::operator delete(void* p_addr) {

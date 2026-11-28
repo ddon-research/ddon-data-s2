@@ -103,8 +103,13 @@ void cpKeyCommand::move() {
 }
 
 __attribute__((weak)) u32 cpKeyCommand::callbackGetAction() {
-    DDON_STUB("cpKeyCommand::callbackGetAction")
-    return {};
+        this->mCtrlFlag = 0;
+        u32 ActNo = this->checkCommand();
+        if (ActNo != 0xffffffffu) {
+            this->callbackGetQuat(ActNo);
+        }
+        this->mCtrlFlag = 0;
+        return ActNo;
 }
 
 __attribute__((weak)) MtQuaternion cpKeyCommand::callbackGetQuat(u32 actNo) {

@@ -425,7 +425,25 @@ inline uGUICaplinkProfile::cListInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* p
 uGUICaplinkProfile::cListInfo::MyDTI uGUICaplinkProfile::cListInfo::DTI("uGUICaplinkProfile::cListInfo", &::uGUIBase::cScrollListInfoBase::DTI, 832ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUICaplinkProfile::cListInfo::MyDTI::newInstance() const {
-    DDON_STUB("uGUICaplinkProfile::cListInfo::MyDTI::newInstance")
-    return nullptr;
+    uGUICaplinkProfile::cListInfo* t1 = static_cast<uGUICaplinkProfile::cListInfo*>(MtMemoryAllocator::getAllocator(uGUICaplinkProfile::cListInfo::DTI)->memAlloc(sizeof(uGUICaplinkProfile::cListInfo), 16u, uGUICaplinkProfile::cListInfo::DTI.getID()));
+    t1->mpItem = nullptr;
+    t1->mTopPos = 0.0f;
+    t1->mBottomPos = 0.0f;
+    t1->mMouseTopPos = 0.0f;
+    t1->mMouseBottomPos = 0.0f;
+    t1->mItemType = 0;
+    t1->mIsVisible = false;
+    t1->mIsMouseCheck = false;
+    t1->mIsCheckScroll = true;
+    t1->mIsDisable = false;
+    // workaround
+    new (static_cast<void*>(t1)) uGUICaplinkProfile::cListInfo(*t1);
+    t1->mContentName.mStr[0] = 0;
+    t1->mContentName.mLength = 0;
+    t1->mCharacterName.mStr[0] = 0;
+    t1->mCharacterName.mLength = 0;
+    t1->mIsOnline = false;
+    t1->mItemType = 1;
+    return t1;
 }
 

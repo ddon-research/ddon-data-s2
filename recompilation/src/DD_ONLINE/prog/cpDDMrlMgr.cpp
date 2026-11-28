@@ -605,9 +605,8 @@ inline cpDDMrlMgr::cMaterialAnimationRequestData::MyDTI::MyDTI(MT_CTSTR class_na
 
 cpDDMrlMgr::cMaterialAnimationRequestData::MyDTI cpDDMrlMgr::cMaterialAnimationRequestData::DTI("cpDDMrlMgr::cMaterialAnimationRequestData", &::MtObject::DTI, 32ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cpDDMrlMgr::cMaterialAnimationRequestData::MyDTI::newInstance() const {
-    DDON_STUB("cpDDMrlMgr::cMaterialAnimationRequestData::MyDTI::newInstance")
-    return nullptr;
+MtObject* cpDDMrlMgr::cMaterialAnimationRequestData::MyDTI::newInstance() const {
+    return new (16u) cpDDMrlMgr::cMaterialAnimationRequestData;
 }
 
 template MtTypedArray<cpDDMrlMgr::cMaterialAnimationRequestData>::~MtTypedArray();

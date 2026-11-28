@@ -125,8 +125,9 @@ sPad::MyDTI sPad::DTI("sPad", &::cSystem::DTI, 4816ul, 0u, 0u);
 sPad* sPad::mpInstance;
 
 __attribute__((weak)) MtObject* sPad::MyDTI::newInstance() const {
-    DDON_STUB("sPad::MyDTI::newInstance")
-    return nullptr;
+    u32 t0;
+    // workaround
+    return new (MtMemoryAllocator::getAllocator(sPad::DTI)->memAlloc(sizeof(sPad), 16u, sPad::DTI.getID())) sPad(t0);
 }
 
 const MtDTI& sPad::Pad::getDTI() const {

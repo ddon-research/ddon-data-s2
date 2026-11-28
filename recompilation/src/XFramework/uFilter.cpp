@@ -228,8 +228,8 @@ __attribute__((weak)) void uColorCorrectFilter::setAttenuationStartZ(f32 StartZ)
 static auto ddon_emit_0x01b5ebb0 __attribute__((used)) = &uColorCorrectFilter::getAttenuationEndZ;
 
 __attribute__((weak)) void uColorCorrectFilter::setAttenuationEndZ(f32 EndZ) {
-    DDON_STUB("uColorCorrectFilter::setAttenuationEndZ")
-    /* stub */
+    mParam.mEndZ = EndZ;
+    mParam.mAttenuationEnable = (*reinterpret_cast<u32*>(&mParam.mStartZ) | *reinterpret_cast<u32*>(&mParam.mEndZ)) != 0;
 }
 
 __attribute__((weak)) void uColorCorrectFilter::drawColorCorrect(cDraw* pdraw, uFilter* pOwner, const uColorCorrectFilter::ColorCorrectParam& Param, f32 Transparency) {
@@ -320,8 +320,9 @@ bool uColorCorrectFilter::ColorCorrectParam::isTexturesCreated() const {
 }
 
 __attribute__((weak)) void uColorCorrectFilter::ColorCorrectParam::setAttenuation(f32 StartZ, f32 EndZ) {
-    DDON_STUB("uColorCorrectFilter::ColorCorrectParam::setAttenuation")
-    /* stub */
+    mStartZ = StartZ;
+    mEndZ = EndZ;
+    mAttenuationEnable = (*reinterpret_cast<u32*>(&mStartZ) | *reinterpret_cast<u32*>(&mEndZ)) != 0;
 }
 
 __attribute__((weak)) void uColorCorrectFilter::ColorCorrectParam::updateMatrix() {
@@ -1113,8 +1114,14 @@ __attribute__((weak)) void uRadialBlurFilter::RadialBlurParam::init() {
 }
 
 __attribute__((weak)) void uRadialBlurFilter::RadialBlurParam::update(const uRadialBlurFilter::RadialBlurParam& Param) {
-    DDON_STUB("uRadialBlurFilter::RadialBlurParam::update")
-    /* stub */
+    rTexture* pMaskTexture = mpMaskTexture;
+    nDraw::Texture* pOcclusionFactor = mpOcclusionFactor;
+    nDraw::Texture* pLinearRTexture = mpLinearRTexture;
+    // workaround
+    memcpy(this, &Param, sizeof(uRadialBlurFilter::RadialBlurParam));
+    mpMaskTexture = pMaskTexture;
+    mpOcclusionFactor = pOcclusionFactor;
+    mpLinearRTexture = pLinearRTexture;
 }
 
 __attribute__((weak)) void uRadialBlurFilter::RadialBlurParam::createTextures(uFilter* pOwner) {

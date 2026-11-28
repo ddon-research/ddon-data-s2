@@ -68,8 +68,12 @@ void nCaplink::UserIgnoreRemoveReqCtx::JsonParser::fieldName(MT_CTSTR chars, con
 }
 
 __attribute__((weak)) void nCaplink::UserIgnoreRemoveReqCtx::JsonParser::string(MT_CTSTR chars, const u32 length) {
-    DDON_STUB("nCaplink::UserIgnoreRemoveReqCtx::JsonParser::string")
-    /* stub */
+    if (mbDetailMessage) {
+        nCaplink::UserIgnoreRemoveReqCtx* t2 = mpParent;
+        char t1[256];
+        MtCharset::convertUTF8toSJIS(chars, -1, t1, 256);
+        t2->mDetailMessage = t1;
+    }
 }
 
 __attribute__((weak)) void nCaplink::UserIgnoreRemoveReqCtx::JsonParser::number(u64 value) {

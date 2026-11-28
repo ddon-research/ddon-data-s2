@@ -101,8 +101,35 @@ void cShlParamJob08CS12Npc::createProperty(MtPropertyList& s) {
 }
 
 __attribute__((weak)) void cShlParamJob08CS12Npc::copy(const cShlParamBase* pParamBase) {
-    DDON_STUB("cShlParamJob08CS12Npc::copy")
-    /* stub */
+    this->cShlParamSpeed::copy(pParamBase);
+    const cShlParamJob08CS12Npc* pParam = static_cast<const cShlParamJob08CS12Npc*>(pParamBase);
+    isSpecifyTargetPos = pParam->isSpecifyTargetPos;
+    hmgRad = pParam->hmgRad;
+    hmgRadFrame = pParam->hmgRadFrame;
+    hmgBgnDist = pParam->hmgBgnDist;
+    hmgEndTargetDist = pParam->hmgEndTargetDist;
+    hmgEndRad = pParam->hmgEndRad;
+    hmgEndFrame = pParam->hmgEndFrame;
+    hmgEndWaitHmgRad = pParam->hmgEndWaitHmgRad;
+    hmgEndWaitSpdMax = pParam->hmgEndWaitSpdMax;
+    hmgEndWaitEndFrame = pParam->hmgEndWaitEndFrame;
+    hmgEndHmgRad = pParam->hmgEndHmgRad;
+    hmgEndSpdMax = pParam->hmgEndSpdMax;
+    hmgType = pParam->hmgType;
+    hmInitSpd = pParam->hmInitSpd;
+    hmAccel = pParam->hmAccel;
+    hmMaxSpped = pParam->hmMaxSpped;
+    hmHmgRad = pParam->hmHmgRad;
+    hmEndTargetDist = pParam->hmEndTargetDist;
+    hmEndRad = pParam->hmEndRad;
+    hmRotate = pParam->hmRotate;
+    hmIsRotateRndFlip = pParam->hmIsRotateRndFlip;
+    seNoHoming = pParam->seNoHoming;
+    homingSeDeg = pParam->homingSeDeg;
+    if (hmgEndFrame <= 0.0f) {
+        hmgEndFrame = -1.0f;
+    }
+    objHitShlNo = pParam->objHitShlNo;
 }
 
 inline cShlParamJob08CS12Npc::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

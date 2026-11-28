@@ -434,8 +434,8 @@ inline rFieldAreaList::cFieldAreaInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* 
 rFieldAreaList::cFieldAreaInfo::MyDTI rFieldAreaList::cFieldAreaInfo::DTI("rFieldAreaList::cFieldAreaInfo", &::MtObject::DTI, 88ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* rFieldAreaList::cFieldAreaInfo::MyDTI::newInstance() const {
-    DDON_STUB("rFieldAreaList::cFieldAreaInfo::MyDTI::newInstance")
-    return nullptr;
+    return new (::MtMemoryAllocator::getAllocator(cFieldAreaInfo::DTI)->memAlloc(
+        sizeof(cFieldAreaInfo), 16u, cFieldAreaInfo::DTI.::MtDTI::getID())) cFieldAreaInfo;
 }
 
 const MtDTI& rFieldAreaList::cFieldAreaInfo::cStageNo::getDTI() const {

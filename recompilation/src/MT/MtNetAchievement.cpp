@@ -72,14 +72,12 @@ void MtNetAchievement::move() {
     nativeMove();
 }
 
-__attribute__((weak)) void MtNetAchievement::reqInit(u32* req_seq) {
-    DDON_STUB("MtNetAchievement::reqInit")
-    /* stub */
+void MtNetAchievement::reqInit(u32* req_seq) {
+    mRequestController.add(req_seq, 1025, 1u, 0);
 }
 
-__attribute__((weak)) void MtNetAchievement::reqStart(u32* req_seq) {
-    DDON_STUB("MtNetAchievement::reqStart")
-    /* stub */
+void MtNetAchievement::reqStart(u32* req_seq) {
+    mRequestController.add(req_seq, 1026, 1u, 0);
 }
 
 __attribute__((weak)) void MtNetAchievement::reqAward(u32* req_seq, s32 user_index, s32 id) {

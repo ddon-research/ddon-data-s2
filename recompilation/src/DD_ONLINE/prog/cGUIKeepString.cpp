@@ -25,9 +25,10 @@ cGUIKeepString::cGUIKeepString() {
 cGUIKeepString::~cGUIKeepString() {
 }
 
-__attribute__((weak)) void cGUIKeepString::saveString(u32 Type, MT_CTSTR pString, u32 Arg) {
-    DDON_STUB("cGUIKeepString::saveString")
-    /* stub */
+void cGUIKeepString::saveString(u32 Type, MT_CTSTR pString, u32 Arg) {
+    mType = Type;
+    mArg = Arg;
+    mStr.format(pString);
 }
 
 inline cGUIKeepString::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

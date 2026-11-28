@@ -405,8 +405,11 @@ __attribute__((weak)) MtSphere rGeometry2::cGeometry::getAttachGeometryByLineSwe
 }
 
 __attribute__((weak)) void rGeometry2::cGeometry::setAttachGeometryByLineSweptSpherePos1Sphere(const MtSphere& sphere) {
-    DDON_STUB("rGeometry2::cGeometry::setAttachGeometryByLineSweptSpherePos1Sphere")
-    /* stub */
+    MtCapsule SetCapsule;
+    SetCapsule.p0 = MtVector3(sphere.pos.x, sphere.pos.y, sphere.pos.z);
+    SetCapsule.p1 = MtVector3(sphere.pos.x, sphere.pos.y, sphere.pos.z);
+    SetCapsule.r = sphere.r;
+    setAttachGeometryByLineSweptSphere(SetCapsule);
 }
 
 __attribute__((weak)) MtMatrix rGeometry2::cGeometry::getAttachMatrix(u8 JointIndex) {

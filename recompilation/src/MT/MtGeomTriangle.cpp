@@ -77,8 +77,7 @@ __attribute__((weak)) void MtGeomTriangle::transform(const MtGeometry& input, co
 }
 
 __attribute__((weak)) void MtGeomTriangle::copy(const MtGeometry& input) {
-    DDON_STUB("MtGeomTriangle::copy")
-    /* stub */
+    mTriangle = static_cast<const MtGeomTriangle&>(input).mTriangle;
 }
 
 bool MtGeomTriangle::isIntersect(const MtVector3& pos) const {

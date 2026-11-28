@@ -76,9 +76,8 @@ inline nCaplink::ChatGroupListGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI
 
 nCaplink::ChatGroupListGetReqCtx::MyDTI nCaplink::ChatGroupListGetReqCtx::DTI("ChatGroupListGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 200ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nCaplink::ChatGroupListGetReqCtx::MyDTI::newInstance() const {
-    DDON_STUB("nCaplink::ChatGroupListGetReqCtx::MyDTI::newInstance")
-    return nullptr;
+MtObject* nCaplink::ChatGroupListGetReqCtx::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::ChatGroupListGetReqCtx;
 }
 
 void nCaplink::ChatGroupListGetReqCtx::JsonParser::beginArray() {

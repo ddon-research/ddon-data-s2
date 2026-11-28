@@ -70,8 +70,15 @@ __attribute__((weak)) void MtGeomLineSegment::transform(const MtGeometry& input,
 }
 
 __attribute__((weak)) void MtGeomLineSegment::copy(const MtGeometry& input) {
-    DDON_STUB("MtGeomLineSegment::copy")
-    /* stub */
+    const MtGeomLineSegment& t1 = static_cast<const MtGeomLineSegment&>(input);
+    mLineSegment.p0.x = t1.mLineSegment.p0.x;
+    mLineSegment.p0.y = t1.mLineSegment.p0.y;
+    mLineSegment.p0.z = t1.mLineSegment.p0.z;
+    mLineSegment.p0.pad_ = 0.0f;
+    mLineSegment.p1.x = t1.mLineSegment.p1.x;
+    mLineSegment.p1.y = t1.mLineSegment.p1.y;
+    mLineSegment.p1.z = t1.mLineSegment.p1.z;
+    mLineSegment.p1.pad_ = 0.0f;
 }
 
 bool MtGeomLineSegment::isIntersect(const MtVector3& pos) const {
@@ -294,8 +301,29 @@ bool MtGeomLineSegment::getClosest(const MtPlaneXZ& planeXZ, MtContact* pContact
 }
 
 __attribute__((weak)) bool MtGeomLineSegment::getClosest(const MtTriangle& tri, MtContact* pContact) const {
-    DDON_STUB("MtGeomLineSegment::getClosest")
-    return {};
+    f32 t;
+    bool ret = MtCollision::closest(tri, mLineSegment, static_cast<MtContact*>(nullptr), &t);
+    if (pContact != nullptr) {
+        f32 t1 = t;
+        const f32 t2 = MtVector3::Zero.x;
+        pContact->pos.x = t2;
+        const f32 t3 = MtVector3::Zero.y;
+        pContact->pos.y = t3;
+        const f32 t4 = MtVector3::Zero.z;
+        pContact->pos.z = t4;
+        pContact->pos.pad_ = 0.0f;
+        const f32 t5 = MtVector3::Zero.x;
+        pContact->normal.x = t5;
+        const f32 t6 = MtVector3::Zero.y;
+        pContact->normal.y = t6;
+        const f32 t7 = MtVector3::Zero.z;
+        pContact->normal.z = t7;
+        pContact->normal.pad_ = 0.0f;
+        pContact->distance = 0.0f;
+        pContact->toi = t1;
+        pContact->bFind = ret;
+    }
+    return ret;
 }
 
 bool MtGeomLineSegment::isFind(const MtSphere& sphere, const MtVector3& v, MtContact* pContact) const {

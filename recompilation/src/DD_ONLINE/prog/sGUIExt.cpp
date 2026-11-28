@@ -1050,8 +1050,13 @@ __attribute__((weak)) MT_CTSTR sGUIExt::getCustomSkillName(u32 job_id, u32 skill
 }
 
 __attribute__((weak)) MT_CTSTR sGUIExt::getAbilityName(u32 ability_id) {
-    DDON_STUB("sGUIExt::getAbilityName")
-    return {};
+    const cGUIExtNetMgr::BasicAbilityInfo& info = static_cast<sGUIExt*>(sGUI::getInstance())->mNetMgr.getAbilityParam(ability_id);
+    if (mpMsgAbility != nullptr) {
+        if (info.mMsgIndex < mpMsgAbility->mMessageNum) {
+            return mpMsgAbility->getMessage(info.mMsgIndex);
+        }
+    }
+    return "";
 }
 
 __attribute__((weak)) MT_CTSTR sGUIExt::getAbilityExplain(rGUIMessage* pRes, u32 ability_id) {
@@ -3276,8 +3281,44 @@ __attribute__((weak)) void sGUIExt::createNoLeaderAnnounce(MT_CTSTR msg) {
 }
 
 __attribute__((weak)) void sGUIExt::createEntryReadyAnnounce(MT_CTSTR msg) {
-    DDON_STUB("sGUIExt::createEntryReadyAnnounce")
-    /* stub */
+    if (mpGUIEntryBoardReadyAnnounce != nullptr) {
+        return;
+    }
+    uGUIAnnounce* const gui_announce = new (16u) uGUIAnnounce;
+    if (gui_announce == nullptr) {
+        return;
+    }
+    mpGUIEntryBoardReadyAnnounce = gui_announce;
+    // workaround
+    MT_CHAR* const t1 = reinterpret_cast<MT_CHAR*>(gui_announce);
+    *reinterpret_cast<u32*>(t1 + 0xa9c) = uGUIAnnounce::TYPE_ENTRYBOARD_READY;
+    // workaround
+    alignas(size_t) MT_CHAR t2[sizeof(AnnounceString)];
+    MT_CHAR* const t3 = t2 + sizeof(u32);
+    if (msg != nullptr) {
+        if (t3 != msg) {
+            s32 t4 = static_cast<s32>(strlen(msg));
+            if (t4 > static_cast<s32>(sizeof(AnnounceString) - sizeof(u32) - 1)) {
+                t4 = sizeof(AnnounceString) - sizeof(u32) - 1;
+            }
+            *reinterpret_cast<u32*>(t2) = t4;
+            if (t4 != 0) {
+                memcpy(t3, msg, static_cast<u32>(t4));
+                *reinterpret_cast<MT_CHAR*>(reinterpret_cast<size_t>(t2) + static_cast<u32>(t4) + sizeof(u32)) = 0;
+            } else {
+                t3[0] = 0;
+            }
+        }
+    } else {
+        t3[0] = 0;
+        *reinterpret_cast<u32*>(t2) = 0;
+    }
+    memcpy(t1 + 0x998, t2, sizeof(AnnounceString));
+    *reinterpret_cast<u32*>(t1 + 0xaa0) = uGUIAnnounce::COLOR_BLUE;
+    *reinterpret_cast<f32*>(t1 + 0xaa4) = 90.0f;
+    *reinterpret_cast<bool*>(t1 + 0xaa8) = true;
+    *reinterpret_cast<bool*>(t1 + 0xaa9) = false;
+    sUnit::getInstance()->addBottom(LINE_17, gui_announce, sUnitExt::GPT_UI_MAIN);
 }
 
 __attribute__((weak)) void sGUIExt::createEntryDepartAnnounce(MT_CTSTR msg) {

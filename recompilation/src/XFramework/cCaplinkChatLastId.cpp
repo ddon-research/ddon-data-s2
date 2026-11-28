@@ -77,8 +77,12 @@ void nCaplink::ChatLastIdReqCtx::JsonParser::fieldName(MT_CTSTR chars, const u32
 }
 
 __attribute__((weak)) void nCaplink::ChatLastIdReqCtx::JsonParser::string(MT_CTSTR chars, const u32 length) {
-    DDON_STUB("nCaplink::ChatLastIdReqCtx::JsonParser::string")
-    /* stub */
+    if (mbDetailMessage) {
+        nCaplink::ChatLastIdReqCtx* t1 = mpParent;
+        char t0[256];
+        MtCharset::convertUTF8toSJIS(chars, -1, t0, 256);
+        t1->mDetailMessage = t0;
+    }
 }
 
 __attribute__((weak)) void nCaplink::ChatLastIdReqCtx::JsonParser::number(u64 value) {

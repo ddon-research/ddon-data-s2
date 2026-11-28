@@ -72,7 +72,7 @@ inline MtDtiSelecter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 MtDtiSelecter::MyDTI MtDtiSelecter::DTI("MtDtiSelecter", &::MtObject::DTI, 16ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* MtDtiSelecter::MyDTI::newInstance() const {
-    DDON_STUB("MtDtiSelecter::MyDTI::newInstance")
-    return nullptr;
+    // workaround
+    return new (MtMemoryAllocator::getAllocator(MtDtiSelecter::DTI)->memAlloc(sizeof(MtDtiSelecter), 16u, MtDtiSelecter::DTI.getID())) MtDtiSelecter;
 }
 

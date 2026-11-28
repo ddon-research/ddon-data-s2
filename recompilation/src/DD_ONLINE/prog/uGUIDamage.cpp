@@ -196,8 +196,48 @@ __attribute__((weak)) void uGUIDamage::stInstInfo::updateValue() {
 }
 
 __attribute__((weak)) void uGUIDamage::stInstInfo::update(uGUIDamage& guiDamage, f32 dispTime, f32 fadeInTime, f32 fadeOutTime, f32 deltaTime) {
-    DDON_STUB("uGUIDamage::stInstInfo::update")
-    /* stub */
+    if (!mEnable) {
+        return;
+    }
+    switch (mStep) {
+    case STEP_FADEIN: {
+        MtVector4 t1(1.0f, 1.0f, 1.0f, 1.0f);
+        f32 t2 = mElapsedTime + deltaTime;
+        if (t2 >= fadeInTime) {
+            mStep = STEP_DISP;
+        } else {
+            t1.w = t2 / fadeInTime;
+        }
+        mElapsedTime = t2;
+        if (mpOBJ_msg_ColorAdjust) {
+            mpOBJ_msg_ColorAdjust->setColorScale(t1);
+        }
+        if (mpINST_Null_status) {
+            mpINST_Null_status->setColorScale(t1);
+        }
+        break;
+    }
+    case STEP_DISP: {
+        f32 t3 = mElapsedTime + deltaTime;
+        if (t3 >= fadeInTime + dispTime) {
+            mStep = STEP_FADEOUT;
+        }
+        mElapsedTime = t3;
+        break;
+    }
+    case STEP_FADEOUT:
+        updateFadeOut(guiDamage, fadeInTime, dispTime, fadeOutTime, deltaTime);
+        break;
+    default:
+        break;
+    }
+    if (mType != 0) {
+        if (mType >= 2) {
+            mPosMoveY = mElapsedTime * 96.0f / (dispTime + fadeInTime + fadeOutTime) + 75.0f;
+        }
+    } else if (!(mFlags & 0x25)) {
+        mPosMoveY = mElapsedTime * -32.0f / (dispTime + fadeInTime + fadeOutTime);
+    }
 }
 
 __attribute__((weak)) void uGUIDamage::stInstInfo::updateFadeOut(uGUIDamage& guiDamage, f32 fadeInTime, f32 dispTime, f32 fadeOutTime, f32 deltaTime) {

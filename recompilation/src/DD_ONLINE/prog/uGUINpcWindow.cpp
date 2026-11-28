@@ -321,8 +321,45 @@ __attribute__((weak)) void uGUINpcWindow::updateQuestGuide() {
 }
 
 __attribute__((weak)) void uGUINpcWindow::updateScrollListDisp(uGUIBase::cScrollListItemBase* pDispItem, uGUIBase::cScrollListInfoBase* pListItem, u32 Index) {
-    DDON_STUB("uGUINpcWindow::updateScrollListDisp")
-    /* stub */
+    if (pDispItem == nullptr || pListItem == nullptr) {
+        return;
+    }
+    
+    u32 dispIndex = mScrollList.getDispIndex(pDispItem);
+    if (mpInstAnimChoice[dispIndex] == nullptr) {
+        return;
+    }
+    
+    cPageInfo* pPage = mArrayPageInfo[mCurrentPage];
+    if (pPage == nullptr) {
+        return;
+    }
+    
+    cChoiceInfo* pChoiceInfo = pPage->mArrayChoiceInfo[Index];
+    if (pChoiceInfo == nullptr) {
+        return;
+    }
+    
+    pDispItem->mpInstBase->setPositionY(pListItem->mTopPos + mListOfs);
+    // workaround
+    pChoiceInfo->mMAWMsg.setObjectMessage(this, mpObjMsgChoiceInfo[dispIndex],
+                                         reinterpret_cast<MT_CTSTR>(pChoiceInfo) + 0xc0, 0u, false);
+    
+    if (mIconQuest[dispIndex].getInstance() != nullptr) {
+        mIconQuest[dispIndex].getInstance()->setVisible(false);
+    }
+    if (mIconJob[dispIndex].getInstance() != nullptr) {
+        mIconJob[dispIndex].getInstance()->setVisible(false);
+    }
+    
+    if (pChoiceInfo->mSdlId != 0u) {
+        mIconQuest[dispIndex].setSdlId(pChoiceInfo->mSdlId, cReferenceUIIconQuest::DISPMODE_CHOICE, nullptr);
+    } else if (pChoiceInfo->mJobId != 0u && pChoiceInfo->mJobId != 0xffu) {
+        mIconJob[dispIndex].set(pChoiceInfo->mJobId);
+        if (mIconJob[dispIndex].getInstance() != nullptr) {
+            mIconJob[dispIndex].getInstance()->setVisible(true);
+        }
+    }
 }
 
 __attribute__((weak)) void uGUINpcWindow::updateScrollListHide(uGUIBase::cScrollListItemBase* pDispItem) {

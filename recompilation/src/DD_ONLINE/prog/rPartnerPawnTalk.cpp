@@ -45,13 +45,13 @@ __attribute__((weak)) bool rPartnerPawnTalk::load(MtStream& in) {
     const u32 nSizeBinary = r.readU32();
     void* pBinaryInfo = MtMemoryAllocator::getAllocator(rPartnerPawnTalk::DTI)->memAlloc(nSizeBinary, 16);
     u8* pBinaryCursor = static_cast<u8*>(pBinaryInfo) + nInfoNum * sizeof(InfoBinary);
-    pBinaryCursor = reinterpret_cast<u8*>((reinterpret_cast<size_t>(pBinaryCursor) + 15) & ~15ul);
+    pBinaryCursor = reinterpret_cast<u8*>((reinterpret_cast<size_t>(pBinaryCursor) + 15) & ~size_t(15));
     for (u32 i = 0; i < nInfoNum; ++i) {
         InfoBinary* pBinary = new (&static_cast<InfoBinary*>(pBinaryInfo)[i]) InfoBinary;
         const u32 nTalkDataNum = r.readU32();
         void* pTalkData = pBinaryCursor;
         pBinaryCursor += nTalkDataNum * sizeof(InfoBinary::TalkDataBinary);
-        pBinaryCursor = reinterpret_cast<u8*>((reinterpret_cast<size_t>(pBinaryCursor) + 15) & ~15ul);
+        pBinaryCursor = reinterpret_cast<u8*>((reinterpret_cast<size_t>(pBinaryCursor) + 15) & ~size_t(15));
         for (u32 e = 0; e < nTalkDataNum; ++e) {
             InfoBinary::TalkDataBinary* pBinary = new (&static_cast<InfoBinary::TalkDataBinary*>(pTalkData)[e]) InfoBinary::TalkDataBinary;
             pBinary->mTalk = r.readU16();

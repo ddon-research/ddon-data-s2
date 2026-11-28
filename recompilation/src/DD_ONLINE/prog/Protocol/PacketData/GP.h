@@ -623,6 +623,14 @@ inline void* CDataGPCourseInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline CDataGPCourseInfo::CDataGPCourseInfo() {
+    this->m_unCourseID = 0;
+    this->m_bDoubleCourseTarget = false;
+    this->m_ucPrioGroup = 0;
+    this->m_ucPrioSameTime = 0;
+    this->m_ucAnnounceType = 0;
+}
+
 inline void* CDataGPCourseValid::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }

@@ -7,6 +7,7 @@
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCharSet.h"
 #include "../../MT/MtCollection.h"
+#include "../../MT/MtColor.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
 #include "../../MT/MtMemory.h"
@@ -103,9 +104,23 @@ __attribute__((weak)) void cGUIUtility::makeDateString(u64 time, MtString& rStr)
     /* stub */
 }
 
-__attribute__((weak)) void cGUIUtility::makeDateString(MtTime& rTime, MtString& rStr) {
-    DDON_STUB("cGUIUtility::makeDateString")
-    /* stub */
+void cGUIUtility::makeDateString(MtTime& rTime, MtString& rStr) {
+    if (rTime.mTime == (MtTime::mTmTime)) {
+        rStr.format("%04d/%02d/%02d", (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(&MtTime::mTm) + 20)) + 1900u, (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(&MtTime::mTm) + 16)) + 1u, *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(&MtTime::mTm) + 12));
+    } else {
+        rTime.updateDate(rTime.mTime);
+        unsigned int t1 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(&MtTime::mTm) + 20);
+        if (rTime.mTime == (MtTime::mTmTime)) {
+            rStr.format("%04d/%02d/%02d", t1 + 1900u, (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(&MtTime::mTm) + 16)) + 1u, *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(&MtTime::mTm) + 12));
+        } else {
+            rTime.updateDate(rTime.mTime);
+            unsigned int t3 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(&MtTime::mTm) + 16);
+            if (rTime.mTime != (MtTime::mTmTime)) {
+                rTime.updateDate(rTime.mTime);
+            }
+            rStr.format("%04d/%02d/%02d", t1 + 1900u, t3 + 1u, *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(&MtTime::mTm) + 12));
+        }
+    }
 }
 
 __attribute__((weak)) void cGUIUtility::makeDateTimeString(u64 time, MtString& rStr, u8 uType) {
@@ -129,8 +144,14 @@ __attribute__((weak)) void cGUIUtility::makePastTime(u64 time, MtString& rStr) {
 }
 
 __attribute__((weak)) void cGUIUtility::makeFutureTimeLimit(u64 time, MtString& rStr) {
-    DDON_STUB("cGUIUtility::makeFutureTimeLimit")
-    /* stub */
+    const u64 t1 = static_cast<u64>(reinterpret_cast<const MtTime*>(
+        reinterpret_cast<const char*>(static_cast<const sNetworkExt*>(sNetwork::getInstance())) + 0x1120)->getTime());
+    u64 futureTime = time > t1 ? time - t1 : 0;
+    MtStringEx<32> time_str;
+    makeTimeUnitString(time_str, futureTime, false);
+    sGUIExt* const t2 = static_cast<sGUIExt*>(sGUI::getInstance());
+    rStr.format("%s%s", t2->getMsgFromIdxInfo(t2->getMsgCommonMessage(), 0x4a),
+        reinterpret_cast<const char*>(&time_str) + 4);
 }
 
 __attribute__((weak)) void cGUIUtility::makeNumberString(MtString& rStr, s32 num, bool bSigned) {
@@ -287,9 +308,8 @@ __attribute__((weak)) void cGUIUtility::convertEditNameString(MtString& str, MT_
     /* stub */
 }
 
-__attribute__((weak)) void cGUIUtility::makeColorTag(MtString& rStr, const MtColor& col) {
-    DDON_STUB("cGUIUtility::makeColorTag")
-    /* stub */
+void cGUIUtility::makeColorTag(MtString& rStr, const MtColor& col) {
+    rStr.format("<COL %08X>", ((((col.rgba & 255u) * 0x1000000u) | (((col.rgba >> 8) & 255u) * 0x10000u)) | (((col.rgba >> 16) & 255u) * 256u)) | ((col.rgba >> 24) & 255u));
 }
 
 __attribute__((weak)) bool cGUIUtility::SetFitString(MT_STR buffer, u32 bufferSize, MT_CTSTR str, const cGUIObjMessage* targetObjMessage, MT_CTSTR ellipsis) {
@@ -1324,9 +1344,20 @@ __attribute__((weak)) void cGUIUtility::setURL(MtString& Str, u32 Type, MT_CTSTR
     /* stub */
 }
 
-__attribute__((weak)) void cGUIUtility::setItemAddURL(MtString& Str, u32 Type, u32 LineupID, u32 ItemID) {
-    DDON_STUB("cGUIUtility::setItemAddURL")
-    /* stub */
+void cGUIUtility::setItemAddURL(MtString& Str, u32 Type, u32 LineupID, u32 ItemID) {
+    if (LineupID != 0) {
+        Str.format("lineupid=%d", LineupID);
+    } else {
+        if (Type <= 9u) {
+            if (((910ul >> static_cast<unsigned long>(Type & 31u)) & 1ul) != 0) {
+                Str.format("category=%d&id=%d", Type, ItemID);
+            } else {
+                Str.format("");
+            }
+        } else {
+            Str.format("");
+        }
+    }
 }
 
 __attribute__((weak)) bool cGUIUtility::replaceNGWord(MtString& DestStr, MT_CTSTR pSrcStr, u32 Length) {

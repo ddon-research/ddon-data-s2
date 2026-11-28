@@ -193,8 +193,18 @@ MtUI* rGUIMapSetting::cData::createUI(MtProperty& prop) {
 }
 
 __attribute__((weak)) void rGUIMapSetting::cData::setShapeType(s32 n) {
-    DDON_STUB("rGUIMapSetting::cData::setShapeType")
-    /* stub */
+    if (mpShape != nullptr) {
+        ZShape* pzs = nullptr;
+        if (n == 1) {
+            pzs = new (16u) nZone::ShapeInfoArea;
+        } else if (n == 9) {
+            pzs = new (16u) nZone::ShapeInfoOBB;
+        }
+        MtVector3 vCenter = mpShape->getCenter();
+        mpShape->setZone(pzs);
+        mpShape->setCenter(vCenter);
+        mShapeType = n;
+    }
 }
 
 static auto ddon_emit_0x01a93250 __attribute__((used)) = &rGUIMapSetting::cData::getShapeType;

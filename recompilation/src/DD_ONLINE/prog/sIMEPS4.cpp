@@ -29,8 +29,9 @@ void nIMEPS4::CandidateDispInfo::clear() {
 }
 
 __attribute__((weak)) void nIMEPS4::CandidateDispInfo::setDispString(u32 dispIndex, MT_CWSTR str) {
-    DDON_STUB("nIMEPS4::CandidateDispInfo::setDispString")
-    /* stub */
+    if (dispIndex < 10u && str != nullptr) {
+        nUnicode::Copy(mDispList[dispIndex], str, 55u);
+    }
 }
 
 __attribute__((weak)) MT_CWSTR nIMEPS4::CandidateDispInfo::getDispString(u32 dispIndex) const {

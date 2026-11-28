@@ -8,6 +8,7 @@
 #include "../MT/MtDTI.h"
 #include "../MT/MtJsonReader.h"
 #include "../MT/MtMemoryAllocator.h"
+#include "../MT/MtObject.h"
 #include "../MT/MtStream.h"
 #include "../MT/MtString.h"
 #include "cCaplink.h"
@@ -49,9 +50,8 @@ inline nCaplink::TagModifyReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, s
 
 nCaplink::TagModifyReqCtx::MyDTI nCaplink::TagModifyReqCtx::DTI("TagModifyReqCtx", &::nCaplink::HttpRequestContext::DTI, 136ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nCaplink::TagModifyReqCtx::MyDTI::newInstance() const {
-    DDON_STUB("nCaplink::TagModifyReqCtx::MyDTI::newInstance")
-    return nullptr;
+MtObject* nCaplink::TagModifyReqCtx::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::TagModifyReqCtx;
 }
 
 void nCaplink::TagModifyReqCtx::JsonParser::fieldName(MT_CTSTR chars, const u32 length) {
@@ -70,8 +70,12 @@ void nCaplink::TagModifyReqCtx::JsonParser::fieldName(MT_CTSTR chars, const u32 
 }
 
 __attribute__((weak)) void nCaplink::TagModifyReqCtx::JsonParser::string(MT_CTSTR chars, const u32 length) {
-    DDON_STUB("nCaplink::TagModifyReqCtx::JsonParser::string")
-    /* stub */
+    if (mbDetailMessage) {
+        nCaplink::TagModifyReqCtx* t1 = mpParent;
+        char t0[256];
+        MtCharset::convertUTF8toSJIS(chars, -1, t0, 256);
+        t1->mDetailMessage = t0;
+    }
 }
 
 __attribute__((weak)) void nCaplink::TagModifyReqCtx::JsonParser::number(u64 value) {

@@ -62,9 +62,9 @@ void* uStageMyRoom::operator new(size_t sz, u32 align) {
     return uStageMyRoom::getAllocator()->memAlloc(sz, align, uStageMyRoom::DTI.getID());
 }
 
-uStageMyRoom::uStageMyRoom() {
-    DDON_STUB("uStageMyRoom::uStageMyRoom")
-    /* stub */
+uStageMyRoom::uStageMyRoom() : mPartnerPawnId(0u), mPartnerPawnSlot(0u), mPawnEva(static_cast<u8>(0xFF)), mIsUnitFade(false), mIsWarpIn(false), mIsPawnInParty(false), mIsRewardEditOK(false), mIsLikabilityMax(false), mIsAlreadyPass(false), mIsLayoutFurniture(false), mIsCraftFurniture(false), mpFurniture(static_cast<cFurniture*>(nullptr)), mpFurnitureLayoutName(static_cast<rGUIMessage*>(nullptr)), mpFurnitureGroupName(static_cast<rGUIMessage*>(nullptr)), mpFurnitureItem(static_cast<rFurnitureItem*>(nullptr)), mpFurnitureLayout(static_cast<rFurnitureLayout*>(nullptr)), mpFurnitureGroup(static_cast<rFurnitureGroup*>(nullptr)), mpFurnitureData(static_cast<rFurnitureData*>(nullptr)), mIsMoveMenu(false), mPlayBgmAcquirementNo(0u), mpAnimalData(static_cast<rAnimalData*>(nullptr)) {
+    mPatternId = 5;
+    mAnimalList.mAutoDelete = false;
 }
 
 __attribute__((noinline)) uStageMyRoom::~uStageMyRoom() {
@@ -366,9 +366,8 @@ inline uStageMyRoom::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u
 
 uStageMyRoom::MyDTI uStageMyRoom::DTI("uStageMyRoom", &::cUnit::DTI, 2400ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uStageMyRoom::MyDTI::newInstance() const {
-    DDON_STUB("uStageMyRoom::MyDTI::newInstance")
-    return nullptr;
+MtObject* uStageMyRoom::MyDTI::newInstance() const {
+    return new (16u) uStageMyRoom;
 }
 
 template MtTypedArray<uAnimal>::~MtTypedArray();

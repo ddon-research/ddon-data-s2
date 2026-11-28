@@ -368,8 +368,7 @@ __attribute__((weak)) void sGame::startEndContents(u32 questId) {
 }
 
 __attribute__((weak)) bool sGame::isPlayPrologue() {
-    DDON_STUB("sGame::isPlayPrologue")
-    return {};
+    return sQuestManagerExt::getInstance()->isPlayMainQuest(nQuest::QUEST_ID(1));
 }
 
 __attribute__((weak)) uHuman* sGame::createPlayerUnit_Lobby(uControl* pCtrl) {
@@ -968,8 +967,13 @@ __attribute__((weak)) void sGame::fadeOut(f32 frame, u32 type) {
 }
 
 __attribute__((weak)) void sGame::fadeIn(f32 frame, u32 type) {
-    DDON_STUB("sGame::fadeIn")
-    /* stub */
+    if (mpFade) {
+        mpFade->kill();
+        mpFade = nullptr;
+    }
+    u32 fade_type = (type == 1) ? uFade::TYPE_WHITE_IN : uFade::TYPE_FADE_IN;
+    mpFade = new (16u) uFade(fade_type, frame);
+    sUnit::getInstance()->addBottom(LINE_24, mpFade, u64(0));
 }
 
 bool sGame::isFadeEnd() {

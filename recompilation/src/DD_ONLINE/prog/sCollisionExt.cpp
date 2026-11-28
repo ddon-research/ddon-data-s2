@@ -78,7 +78,6 @@ inline sCollisionExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 sCollisionExt::MyDTI sCollisionExt::DTI("sCollisionExt", &::sCollision::DTI, 0x11660ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* sCollisionExt::MyDTI::newInstance() const {
-    DDON_STUB("sCollisionExt::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) sCollisionExt(nullptr);
 }
 

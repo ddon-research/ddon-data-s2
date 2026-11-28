@@ -402,8 +402,7 @@ inline cTalkMsgData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u
 cTalkMsgData::MyDTI cTalkMsgData::DTI("cTalkMsgData", &::MtObject::DTI, 80ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* cTalkMsgData::MyDTI::newInstance() const {
-    DDON_STUB("cTalkMsgData::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) cTalkMsgData;
 }
 
 cVoiceReqTbl::~cVoiceReqTbl() {

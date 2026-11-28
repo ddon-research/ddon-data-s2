@@ -9,7 +9,7 @@
 #endif
 
 __attribute__((weak)) uint32_t sce::Gnm::Texture::getBaseAddress256ByteBlocks() const {
-    return (m_regs[0] & 0xFFFFFFFFL) >> 0;
+    return (m_regs[0] & static_cast<long>(0xFFFFFFFF)) >> 0;
 }
 
 __attribute__((weak)) void* sce::Gnm::Texture::getBaseAddress() const {
@@ -17,7 +17,7 @@ __attribute__((weak)) void* sce::Gnm::Texture::getBaseAddress() const {
 }
 
 __attribute__((weak)) uint32_t sce::Gnm::Texture::getPitchMinus1() const {
-    return (m_regs[4] & 0x07FFE000L) >> 13;
+    return (m_regs[4] & static_cast<long>(0x07FFE000)) >> 13;
 }
 
 __attribute__((weak)) uint32_t sce::Gnm::Texture::getWidthMinus1() const {
@@ -25,7 +25,7 @@ __attribute__((weak)) uint32_t sce::Gnm::Texture::getWidthMinus1() const {
 }
 
 __attribute__((weak)) uint32_t sce::Gnm::Texture::getHeightMinus1() const {
-    return (m_regs[2] & 0x0FFFC000L) >> 14;
+    return (m_regs[2] & static_cast<long>(0x0FFFC000)) >> 14;
 }
 
 __attribute__((weak)) uint32_t sce::Gnm::Texture::getWidth() const {

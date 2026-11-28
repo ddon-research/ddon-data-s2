@@ -68,8 +68,12 @@ void nCaplink::UserProfileModifyReqCtx::JsonParser::fieldName(MT_CTSTR chars, co
 }
 
 __attribute__((weak)) void nCaplink::UserProfileModifyReqCtx::JsonParser::string(MT_CTSTR chars, const u32 length) {
-    DDON_STUB("nCaplink::UserProfileModifyReqCtx::JsonParser::string")
-    /* stub */
+    if (mbDetailMessage) {
+        UserProfileModifyReqCtx* t1 = mpParent;
+        char t2[256];
+        MtCharset::convertUTF8toSJIS(chars, -1, t2, sizeof(t2));
+        t1->mDetailMessage = t2;
+    }
 }
 
 __attribute__((weak)) void nCaplink::UserProfileModifyReqCtx::JsonParser::number(u64 value) {

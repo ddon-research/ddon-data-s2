@@ -161,6 +161,10 @@ inline void* uGUIsMenuBase::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline uGUIsMenuBase::EXIT_TYPE uGUIsMenuBase::getExitType() {
+    return this->mExitType;
+}
+
 inline void* uGUIsMenuBase::cPulldown::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }

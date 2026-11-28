@@ -8,6 +8,7 @@
 #include "../MT/MtDTI.h"
 #include "../MT/MtJsonReader.h"
 #include "../MT/MtMemoryAllocator.h"
+#include "../MT/MtObject.h"
 #include "../MT/MtStream.h"
 #include "../MT/MtString.h"
 #include "cCaplink.h"
@@ -50,9 +51,8 @@ inline nCaplink::FriendTagFreeReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* p
 
 nCaplink::FriendTagFreeReqCtx::MyDTI nCaplink::FriendTagFreeReqCtx::DTI("FriendTagFreeReqCtx", &::nCaplink::HttpRequestContext::DTI, 152ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nCaplink::FriendTagFreeReqCtx::MyDTI::newInstance() const {
-    DDON_STUB("nCaplink::FriendTagFreeReqCtx::MyDTI::newInstance")
-    return nullptr;
+MtObject* nCaplink::FriendTagFreeReqCtx::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::FriendTagFreeReqCtx;
 }
 
 void nCaplink::FriendTagFreeReqCtx::JsonParser::fieldName(MT_CTSTR chars, const u32 length) {

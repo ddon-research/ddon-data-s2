@@ -77,9 +77,8 @@ inline nCaplink::FriendTagContentListGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name
 
 nCaplink::FriendTagContentListGetReqCtx::MyDTI nCaplink::FriendTagContentListGetReqCtx::DTI("FriendTagContentListGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 160ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nCaplink::FriendTagContentListGetReqCtx::MyDTI::newInstance() const {
-    DDON_STUB("nCaplink::FriendTagContentListGetReqCtx::MyDTI::newInstance")
-    return nullptr;
+MtObject* nCaplink::FriendTagContentListGetReqCtx::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::FriendTagContentListGetReqCtx;
 }
 
 void nCaplink::FriendTagContentListGetReqCtx::JsonParser::beginArray() {

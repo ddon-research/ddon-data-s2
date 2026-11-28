@@ -131,6 +131,9 @@ inline void* nCaplink::UserIgnoreListGetReqCtx::operator new(size_t sz, void* p_
     return p_addr;
 }
 
+inline nCaplink::UserIgnoreListGetReqCtx::UserIgnoreListGetReqCtx() {
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"

@@ -24,8 +24,12 @@ __attribute__((weak)) void nNetwork::Coder::writeU16(u16 n) {
 }
 
 __attribute__((weak)) void nNetwork::Coder::writeU32(u32 n) {
-    DDON_STUB("nNetwork::Coder::writeU32")
-    /* stub */
+    u32 val = MtNetByteOrder::hostToNet32(n);
+    if (!mIsOverflow && mStream.getLength() < mStream.getPosition() + 4) {
+        mIsOverflow = true;
+    } else {
+        mStream.write(&val, 4);
+    }
 }
 
 __attribute__((weak)) void nNetwork::Coder::writeU64(u64 n) {
@@ -39,8 +43,12 @@ __attribute__((weak)) void nNetwork::Coder::writeF32(f32 n) {
 }
 
 __attribute__((weak)) void nNetwork::Coder::writeF64(f64 n) {
-    DDON_STUB("nNetwork::Coder::writeF64")
-    /* stub */
+    u64 val = MtNetByteOrder::hostToNet64(*reinterpret_cast<u64*>(&n));
+    if (!mIsOverflow && mStream.getLength() < mStream.getPosition() + static_cast<u32>(sizeof(val))) {
+        mIsOverflow = true;
+        return;
+    }
+    mStream.write(&val, sizeof(val));
 }
 
 __attribute__((weak)) void nNetwork::Coder::writeU32V(u32 val) {
@@ -76,8 +84,11 @@ __attribute__((weak)) u16 nNetwork::Decoder::readU16() {
 }
 
 __attribute__((weak)) u32 nNetwork::Decoder::readU32() {
-    DDON_STUB("nNetwork::Decoder::readU32")
-    return {};
+    u32 val = 0;
+    if (mStream.read(&val, sizeof(val)) != sizeof(val)) {
+        mIsDrain = true;
+    }
+    return MtNetByteOrder::netToHost32(val);
 }
 
 __attribute__((weak)) u64 nNetwork::Decoder::readU64() {
@@ -91,8 +102,13 @@ __attribute__((weak)) f32 nNetwork::Decoder::readF32() {
 }
 
 __attribute__((weak)) f64 nNetwork::Decoder::readF64() {
-    DDON_STUB("nNetwork::Decoder::readF64")
-    return {};
+    u64 val = 0;
+    if (mStream.read(&val, sizeof(val)) != sizeof(val)) {
+        mIsDrain = true;
+    }
+    val = MtNetByteOrder::netToHost64(val);
+    f64 fval = *reinterpret_cast<f64*>(&val);
+    return fval;
 }
 
 __attribute__((weak)) u32 nNetwork::Decoder::readU32V() {

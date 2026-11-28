@@ -890,8 +890,33 @@ __attribute__((weak)) void uGUISkill::setupCustomItem(uGUISkill::cListItem* pIte
 }
 
 __attribute__((weak)) void uGUISkill::setupNormalItem(uGUISkill::cListItem* pItem, uGUISkill::cListInfo* pInfo, u32 index) {
-    DDON_STUB("uGUISkill::setupNormalItem")
-    /* stub */
+    if (pItem == nullptr) {
+        return;
+    }
+    if (pInfo == nullptr) {
+        return;
+    }
+    
+    applyListOriginal(pItem);
+    cGUIInstNull* t1 = pItem->mpInstNull;
+    if (t1 != nullptr) {
+        t1->setPositionY(pInfo->mBottomPos - static_cast<f32>(mVar.param_spacing_list00_y));
+        t1 = pItem->mpInstNull;
+    }
+    const u32 pos_x = pInfo->mPosX != 0 ? mVar.param_spacing_list00_x : 0;
+    if (t1 != nullptr) {
+        t1->setPositionX(static_cast<f32>(static_cast<s32>(pos_x)));
+    }
+    setObjectMessage(pItem->mMsg.mpObjMsgName,
+                     static_cast<sGUIExt*>(sGUI::getInstance())->getNormalSkillName(mJobId, pInfo->mIndex),
+                     0, false);
+    *reinterpret_cast<cReferenceUIIconSkill::TYPE*>(reinterpret_cast<u8*>(&pItem->mIcon) + 0x4c) = cReferenceUIIconSkill::TYPE_SKILL;
+    
+    const bool isFocus = mpPullDownCtrl != nullptr && mpPullDownCtrl->getCurrentPos() != 0
+                         && mList.mListCtrl.getListPos() == index;
+    const bool isLeft = mpListLRCtrl == nullptr || (mpListLRCtrl->getCurrentPos() & ~2) == 0;
+    u32 t2;
+    setupItemCommon(pItem, pInfo, t2, isFocus, isLeft);
 }
 
 __attribute__((weak)) void uGUISkill::setupAbilityItem(uGUISkill::cListItem* pItem, uGUISkill::cListInfo* pInfo, u32 index) {

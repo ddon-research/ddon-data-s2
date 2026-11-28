@@ -38,7 +38,10 @@ __attribute__((weak)) void* nPhysics::StackMemory::push(const u32 size, const u3
 }
 
 __attribute__((weak)) void nPhysics::StackMemory::pop(void* address) {
-    DDON_STUB("nPhysics::StackMemory::pop")
-    /* stub */
+    --mCurrentMemoryBlock;
+    mUsedMemorySize -= mCurrentMemoryBlock->UsedSize;
+    mCurrentMemoryBlock->UsedSize = 0;
+    mCurrentMemoryBlock->ResultSize = 0;
+    mCurrentMemoryBlock->ResultAddress = nullptr;
 }
 

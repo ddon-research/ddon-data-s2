@@ -106,8 +106,20 @@ void cFurnitureMenuFlow::onListInputEventSelect(uGUIMyRoom& guiMyRoom, u32 itemI
 }
 
 __attribute__((weak)) void cFurnitureMenuFlow::onListInputEventDecide(uGUIMyRoom& guiMyRoom, u32 itemIndex) {
-    DDON_STUB("cFurnitureMenuFlow::onListInputEventDecide")
-    /* stub */
+    uGUIMyRoomPopup* const gui_my_room_popup = new (16u) uGUIMyRoomPopup();
+    if (gui_my_room_popup == nullptr) {
+        return;
+    }
+    
+    const u32 move_line = sUnit::getInstance()->getNextMoveLineId(guiMyRoom.getMoveLine());
+    const u64 unit_group = guiMyRoom.getUnitGroup();
+    // workaround
+    const u32 next_base_pointer_priority = guiMyRoom.getBasePointerPriority() - *reinterpret_cast<const u32*>(reinterpret_cast<const unsigned char*>(static_cast<const uGUIBase*>(&guiMyRoom)) + 0x6a0);
+    sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(move_line), gui_my_room_popup, unit_group);
+    *reinterpret_cast<u32*>(reinterpret_cast<unsigned char*>(static_cast<uGUIBase*>(gui_my_room_popup)) + 0x69c) = next_base_pointer_priority;
+    mGUIMyRoomPopup = gui_my_room_popup;
+    guiMyRoom.pauseInput(true);
+    mStateId = STATE_ID_MYROOM_POPUP_LOAD;
 }
 
 void cFurnitureMenuFlow::onListInputEventCancel(uGUIMyRoom& guiMyRoom) {

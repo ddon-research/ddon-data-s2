@@ -75,9 +75,9 @@ __attribute__((weak)) void MtNetSession::clearSearchResultList(MtNetSession::Sea
     /* stub */
 }
 
-__attribute__((weak)) void MtNetSession::reqFinalize(u32* req_seq) {
-    DDON_STUB("MtNetSession::reqFinalize")
-    /* stub */
+void MtNetSession::reqFinalize(u32* req_seq) {
+    (MtNetServiceError::mpInstance)->MtNetServiceError::removeTarget(static_cast<const void*>(this));
+    mRequestController.add(req_seq, 772, 3u, 0);
 }
 
 void MtNetSession::abortRequest(u32 req_seq) {

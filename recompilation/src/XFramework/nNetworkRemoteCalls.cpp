@@ -108,8 +108,12 @@ inline nNetwork::RpcNetSystem_HealthCheck::MyDTI::MyDTI(MT_CTSTR class_name, MtD
 nNetwork::RpcNetSystem_HealthCheck::MyDTI nNetwork::RpcNetSystem_HealthCheck::DTI("nNetwork::RpcNetSystem_HealthCheck", &::cRemoteCall::DTI, 16ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* nNetwork::RpcNetSystem_HealthCheck::MyDTI::newInstance() const {
-    DDON_STUB("nNetwork::RpcNetSystem_HealthCheck::MyDTI::newInstance")
-    return nullptr;
+    void* t1 = MtMemoryAllocator::getAllocator(nNetwork::RpcNetSystem_HealthCheck::DTI)->memAlloc(sizeof(nNetwork::RpcNetSystem_HealthCheck), 16u, nNetwork::RpcNetSystem_HealthCheck::DTI.getID());
+    // workaround
+    new (t1) cRemoteCall();
+    nNetwork::RpcNetSystem_HealthCheck* t2 = new (t1) nNetwork::RpcNetSystem_HealthCheck(*static_cast<nNetwork::RpcNetSystem_HealthCheck*>(t1));
+    t2->setAttribute();
+    return t2;
 }
 
 const MtDTI& nNetwork::RpcNetSystem_LinkState::getDTI() const {

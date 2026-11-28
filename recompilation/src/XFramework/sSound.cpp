@@ -534,8 +534,7 @@ __attribute__((weak)) void sSound::setSeEffectVolumeRel(rSoundRequest* pRequest,
 }
 
 __attribute__((weak)) void sSound::setSeEffectVolumeRatio(rSoundRequest* pRequest, const u32 reqNo, const uintptr thisId, f32 volume, bool isLink) {
-    DDON_STUB("sSound::setSeEffectVolumeRatio")
-    /* stub */
+    setSeEntry(pRequest, reqNo, thisId, reinterpret_cast<ControlParam&>(volume), isLink, ENTRY_COMMAND_CONTROL, CONTROL_TYPE_EFFECT_VOLUME_RATIO, nullptr, nullptr, nullptr);
 }
 
 __attribute__((weak)) void sSound::setSeVolumeOfAllRatio(rSoundRequest* pRequest, const u32 reqNo, const uintptr thisId, f32 volume, bool isLink) {
@@ -549,13 +548,12 @@ __attribute__((weak)) void sSound::setSePitchAbs(rSoundRequest* pRequest, const 
 }
 
 __attribute__((weak)) void sSound::setSePitchRel(rSoundRequest* pRequest, const u32 reqNo, const uintptr thisId, s32 pitch, bool isLink) {
-    DDON_STUB("sSound::setSePitchRel")
-    /* stub */
+    setSeEntry(pRequest, reqNo, thisId, reinterpret_cast<ControlParam&>(pitch),
+        isLink, static_cast<ENTRY_COMMAND>(6), 11, nullptr, nullptr, nullptr);
 }
 
 __attribute__((weak)) void sSound::setSeMultiListeningIndex(rSoundRequest* pRequest, const u32 reqNo, const uintptr thisId, u32 indexBit, bool isLink) {
-    DDON_STUB("sSound::setSeMultiListeningIndex")
-    /* stub */
+    setSeEntry(pRequest, reqNo, thisId, reinterpret_cast<ControlParam&>(indexBit), isLink, ENTRY_COMMAND_CONTROL, CONTROL_TYPE_MULTI_LISTENING, nullptr, nullptr, nullptr);
 }
 
 __attribute__((weak)) void sSound::setSeWorkArea(rSoundRequest* pRequest, const u32 reqNo, const uintptr thisId, u32 no, intptr val, bool isLink) {

@@ -76,9 +76,8 @@ inline nCaplink::ContentInviteListGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, M
 
 nCaplink::ContentInviteListGetReqCtx::MyDTI nCaplink::ContentInviteListGetReqCtx::DTI("ContentInviteListGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 160ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nCaplink::ContentInviteListGetReqCtx::MyDTI::newInstance() const {
-    DDON_STUB("nCaplink::ContentInviteListGetReqCtx::MyDTI::newInstance")
-    return nullptr;
+MtObject* nCaplink::ContentInviteListGetReqCtx::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::ContentInviteListGetReqCtx;
 }
 
 void nCaplink::ContentInviteListGetReqCtx::JsonParser::beginArray() {

@@ -192,8 +192,47 @@ __attribute__((weak)) void uControl::sync() {
 }
 
 __attribute__((weak)) void uControl::kill() {
-    DDON_STUB("uControl::kill")
-    /* stub */
+    uDDOModel* t1 = mpModel;
+    if (t1 != nullptr) {
+        if (t1->isEnable()) {
+            t1->kill();
+            t1 = mpModel;
+        }
+        t1->mpCtrl = nullptr;
+        t1->mContextInterface.mpContextInstance = t1->getContextInst();
+        t1->mContextInterface.mpContextCharacter = t1->getContext();
+    }
+    mpModel = nullptr;
+    
+    u32 t2 = *reinterpret_cast<u32*>(reinterpret_cast<char*>(this) + 0x10);
+    if ((t2 & (UATTR_FIX << 10)) == 0 && ((t2 & 7u) - 1u) <= 1u) {
+        *reinterpret_cast<u32*>(reinterpret_cast<char*>(this) + 0x10) = (t2 & ~7u) | BEFLAG_PRE_DELETE;
+    }
+    
+    cContextInterface::getPlayerLoadMgr(mContextInterface.mpContextInstance).returnTicket();
+    *reinterpret_cast<s32*>(reinterpret_cast<char*>(&cContextInterface::getPlayerLoadMgr(mContextInterface.mpContextInstance)) + 0xc) = 0;
+    cContextInterface::setPlayerLoadStatus(mContextInterface.mpContextInstance, 0);
+    
+    if (mpContext != nullptr) {
+        delete mpContext;
+        mpContext = nullptr;
+    }
+    if (mIsSelfDeleteContextInst) {
+        sContextManager::getInstance()->removeContext(static_cast<cContext*>(static_cast<void*>(mpContextInst)));
+        if (mpContextInst != nullptr) {
+            delete static_cast<cContext*>(static_cast<void*>(mpContextInst));
+            mpContextInst = nullptr;
+        }
+    }
+    
+    mArcLoadMgr.releaseArc();
+    mIsArcLoadEnd = false;
+    mIsArcLoadRequest = false;
+    
+    if (mpNetRpc != nullptr) {
+        delete mpNetRpc;
+        mpNetRpc = nullptr;
+    }
 }
 
 void uControl::updatePtr() {

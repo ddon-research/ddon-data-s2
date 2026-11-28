@@ -375,8 +375,24 @@ __attribute__((weak)) void uGUIQuestDelivery::updateDeliveryWait() {
 }
 
 __attribute__((weak)) void uGUIQuestDelivery::setupDeliveryComplete() {
-    DDON_STUB("uGUIQuestDelivery::setupDeliveryComplete")
-    /* stub */
+    if (mpIndexData != nullptr) {
+        if (mpGUISystemMsg != nullptr) {
+            mpGUISystemMsg->kill();
+            mpGUISystemMsg = nullptr;
+        }
+        uGUISystemMsg* t0 = new (16u) uGUISystemMsg(0u, 0u, false);
+        mpGUISystemMsg = t0;
+        *reinterpret_cast<u32*>(reinterpret_cast<char*>(t0) + 0x1d64) = uGUISystemMsg::MODE_DEFAULT;
+        t0->mMsgAnalyzeAutoClear = false;
+        t0->setMsgAnalyzerWork(0u, mpIndexData->getQuestName());
+        mpGUISystemMsg->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDDeliveryRes, 7u), -1);
+        uGUISystemMsg* t2 = mpGUISystemMsg;
+        *reinterpret_cast<u32*>(reinterpret_cast<char*>(t2) + 0x1da4) = mBasePointerPrio - mPointerPrioRange;
+        sUnit* t1 = sUnit::getInstance();
+        t1->addBottom(static_cast<MOVE_LINE>(t1->getNextMoveLineId(getMoveLine())), mpGUISystemMsg, getUnitGroup());
+        uGUISystemMsg* t3 = mpGUISystemMsg;
+        t3->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+    }
 }
 
 __attribute__((weak)) u32 uGUIQuestDelivery::getDeliveryNum(u32 itemId) {

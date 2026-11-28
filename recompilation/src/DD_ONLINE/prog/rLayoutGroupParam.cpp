@@ -467,9 +467,8 @@ __attribute__((weak)) bool cGroupParam::isWaitRepop(u32 posId) const {
     return {};
 }
 
-__attribute__((weak)) bool cGroupParam::isQuestLayoutFlag() const {
-    DDON_STUB("cGroupParam::isQuestLayoutFlag")
-    return {};
+bool cGroupParam::isQuestLayoutFlag() const {
+    return sQuestManagerExt::getInstance()->isQuestLayoutFlag(mGuardData.mLayoutFlagNo, nQuest::QUEST_ID(getQuestNoPrivate()));
 }
 
 void cGroupParam::setLoadLotFlag(bool b) {

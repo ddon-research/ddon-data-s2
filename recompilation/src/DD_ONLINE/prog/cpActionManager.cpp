@@ -182,8 +182,25 @@ u32 cpActionManager::getActionNo_PreInit() const {
 }
 
 __attribute__((weak)) const cActParam* cpActionManager::getActParam_PreInit() {
-    DDON_STUB("cpActionManager::getActParam_PreInit")
-    return nullptr;
+    u32 ActNo = mActNo_PreInit;
+    if (ActNo == 0xFFFFFFFFu) {
+        return nullptr;
+    }
+    if (mActExParam.mReplaceActParam) {
+        // workaround
+        reinterpret_cast<u32*>(&mActExParamActList)[0] = mActExParam.mUParam[0];
+        reinterpret_cast<u32*>(&mActExParamActList)[1] = mActExParam.mUParam[1];
+        reinterpret_cast<u32*>(&mActExParamActList)[2] = mActExParam.mUParam[2];
+        reinterpret_cast<u32*>(&mActExParamActList)[3] = mActExParam.mUParam[3];
+        reinterpret_cast<f32*>(&mActExParamActList)[4] = mActExParam.mFParam[0];
+        reinterpret_cast<f32*>(&mActExParamActList)[5] = mActExParam.mFParam[1];
+        reinterpret_cast<f32*>(&mActExParamActList)[6] = mActExParam.mFParam[2];
+        reinterpret_cast<f32*>(&mActExParamActList)[7] = mActExParam.mFParam[3];
+        return &mActExParamActList;
+    }
+    u32 bank = (ActNo >> 12) & 15u;
+    u32 index = ActNo & 0xFFFF0FFFu;
+    return &mpActList[bank][index].mParam;
 }
 
 __attribute__((weak)) bool cpActionManager::checkPriority(nAction::ACT_PRIO prio, cHitInfoAfter* pHitInfo, bool eqFaild) {

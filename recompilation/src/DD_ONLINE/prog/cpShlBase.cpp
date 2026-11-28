@@ -26,8 +26,8 @@ inline cShlParamComponent::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 cShlParamComponent::MyDTI cShlParamComponent::DTI("cShlParamComponent", &::MtObject::DTI, 8ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* cShlParamComponent::MyDTI::newInstance() const {
-    DDON_STUB("cShlParamComponent::MyDTI::newInstance")
-    return nullptr;
+    // workaround
+    return new (MtMemoryAllocator::getAllocator(cShlParamComponent::DTI)->memAlloc(sizeof(cShlParamComponent), 16u, cShlParamComponent::DTI.getID())) cShlParamComponent;
 }
 
 const MtDTI& cpShlBase::getDTI() const {

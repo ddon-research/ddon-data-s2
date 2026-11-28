@@ -298,8 +298,7 @@ sTutorialGuide::MyDTI sTutorialGuide::DTI("sTutorialGuide", &::cSystem::DTI, 104
 sTutorialGuide* sTutorialGuide::mpInstance;
 
 __attribute__((weak)) MtObject* sTutorialGuide::MyDTI::newInstance() const {
-    DDON_STUB("sTutorialGuide::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) sTutorialGuide;
 }
 
 const MtDTI& sTutorialGuide::cOpenGuideNo::getDTI() const {

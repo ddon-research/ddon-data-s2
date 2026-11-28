@@ -22,8 +22,7 @@ cStateMachineBase::~cStateMachineBase() {
 }
 
 __attribute__((weak)) void cStateMachineBase::registerStateFactory(cStateMachineBase::StateKey key, cStateMachineBase::StateBase* state) {
-    DDON_STUB("cStateMachineBase::registerStateFactory")
-    /* stub */
+    mStateFactoryMap.add<StateKey>(&key, state);
 }
 
 __attribute__((weak)) void cStateMachineBase::updateParallel() {

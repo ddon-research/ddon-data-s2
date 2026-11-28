@@ -87,8 +87,21 @@ __attribute__((weak)) void uGUIQuestActive::contentSetup(uGUIQuestActive::Conten
 }
 
 __attribute__((weak)) void uGUIQuestActive::contentSetPoint(uGUIQuestActive::Content& content, u32 point) {
-    DDON_STUB("uGUIQuestActive::contentSetPoint")
-    /* stub */
+    if (content.mpINST_msg_point == nullptr || content.mpINST_msg_point->getSequenceId() != 1000003u) {
+        cGUIObjMessage* const t1 = content.mpOBJ_msg_point_m_point;
+        MtString str;
+        cGUIUtility::makeNumberString(str, static_cast<s32>(point > 9999999u ? 9999999u : point), false);
+        if (t1 != nullptr) {
+            t1->setMessage(str.ptr(), str.length());
+        }
+    } else {
+        cGUIObjMessage* const t2 = content.mpOBJ_msg_point_m_point01;
+        MtString str;
+        cGUIUtility::makeNumberString(str, static_cast<s32>(point > 9999999u ? 9999999u : point), false);
+        if (t2 != nullptr) {
+            t2->setMessage(str.ptr(), str.length());
+        }
+    }
 }
 
 __attribute__((weak)) void uGUIQuestActive::contentSetTime(uGUIQuestActive::Content& content, f32 time) {

@@ -1809,8 +1809,21 @@ inline cDDMaterialCtrl::cShaderDataMaterialColor::MyDTI::MyDTI(MT_CTSTR class_na
 cDDMaterialCtrl::cShaderDataMaterialColor::MyDTI cDDMaterialCtrl::cShaderDataMaterialColor::DTI("cDDMaterialCtrl::cShaderDataMaterialColor", &::cDDMaterialCtrl::cShaderDataMaterial::DTI, 96ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* cDDMaterialCtrl::cShaderDataMaterialColor::MyDTI::newInstance() const {
-    DDON_STUB("cDDMaterialCtrl::cShaderDataMaterialColor::MyDTI::newInstance")
-    return nullptr;
+    cDDMaterialCtrl::cShaderDataMaterialColor* t1 = static_cast<cDDMaterialCtrl::cShaderDataMaterialColor*>(
+        MtMemoryAllocator::getAllocator(cDDMaterialCtrl::cShaderDataMaterialColor::DTI)->memAlloc(
+            sizeof(cDDMaterialCtrl::cShaderDataMaterialColor), 16u, cDDMaterialCtrl::cShaderDataMaterialColor::DTI.getID()));
+    t1->mpOwner = nullptr;
+    t1->mpBakeModel = nullptr;
+    t1->mpMaterialCtrl = nullptr;
+    t1->mIsCacheNone = false;
+    t1->mIsEnd = false;
+    new (t1) cDDMaterialCtrl::cShaderDataMaterialColor(*t1);
+    t1->mTargetAll = true;
+    t1->mDiffuseColorRate = 0.0f;
+    t1->mSpecularColorRate = 0.0f;
+    t1->mDiffuseColor = MtVector4(MtVector3::Zero, 1.0f);
+    t1->mSpecularColor = MtVector4(MtVector3::Zero, 1.0f);
+    return t1;
 }
 
 const MtDTI& cDDMaterialCtrl::cShaderDataMaterialDead::getDTI() const {

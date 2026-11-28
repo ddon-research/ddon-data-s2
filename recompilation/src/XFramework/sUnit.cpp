@@ -487,8 +487,14 @@ __attribute__((weak)) void sUnit::setUnitGroupMove(u32 group, bool flag) {
 }
 
 __attribute__((weak)) void sUnit::setUnitGroupDraw(u32 group, bool flag) {
-    DDON_STUB("sUnit::setUnitGroupDraw")
-    /* stub */
+    if (group < mGroupCount) {
+        const u64 t1 = static_cast<u64>(1) << static_cast<unsigned char>(group);
+        if (flag) {
+            mGroupDrawFlag |= t1;
+        } else {
+            mGroupDrawFlag &= ~t1;
+        }
+    }
 }
 
 MT_CTSTR sUnit::getGroupName(u32 group) {
@@ -633,13 +639,17 @@ __attribute__((weak)) void sUnit::removeUnitGroup(cUnit* punit, u32 group) {
 }
 
 __attribute__((weak)) bool sUnit::isGroupDraw(const cUnit* punit) const {
-    DDON_STUB("sUnit::isGroupDraw")
-    return {};
+    if (punit == nullptr) {
+        return false;
+    }
+    return (punit->mUnitGroup & ~mGroupDrawFlag) == 0;
 }
 
 __attribute__((weak)) bool sUnit::isGroupMove(const cUnit* punit) const {
-    DDON_STUB("sUnit::isGroupMove")
-    return {};
+    if (punit == nullptr) {
+        return false;
+    }
+    return (punit->mUnitGroup & ~mGroupMoveFlag) == 0;
 }
 
 bool sUnit::isGroupMove(u32 group) const {
@@ -922,8 +932,7 @@ inline sUnit::UnitGroup::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t siz
 
 sUnit::UnitGroup::MyDTI sUnit::UnitGroup::DTI("sUnit::UnitGroup", &::MtObject::DTI, 48ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* sUnit::UnitGroup::MyDTI::newInstance() const {
-    DDON_STUB("sUnit::UnitGroup::MyDTI::newInstance")
-    return nullptr;
+MtObject* sUnit::UnitGroup::MyDTI::newInstance() const {
+    return new (16u) sUnit::UnitGroup;
 }
 

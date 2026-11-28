@@ -1349,8 +1349,27 @@ void uDDOModel::makeOcdAttackInfo(cHitInfoAfter* pHitInfo) {
 }
 
 __attribute__((weak)) void uDDOModel::makeOcdAttackInfoCom(cHitInfoAfter* pHitInfo) {
-    DDON_STUB("uDDOModel::makeOcdAttackInfoCom")
-    /* stub */
+    if (pHitInfo == nullptr) {
+        return;
+    }
+    const cAttackParam* pAttackParam = pHitInfo->mCommonInfo.mpAttackParam;
+    if (pAttackParam == nullptr) {
+        return;
+    }
+    
+    addOcdDamageParam(pHitInfo, pAttackParam->mBadOcdUID_1, pAttackParam->mOcdEndurance_1);
+    addOcdDamageParam(pHitInfo, pAttackParam->mBadOcdUID_2, pAttackParam->mOcdEndurance_2);
+    addOcdDamageParam(pHitInfo, pAttackParam->mBadOcdUID_3, pAttackParam->mOcdEndurance_3);
+    addOcdDamageParam(pHitInfo, pAttackParam->mBadOcdUID_4, pAttackParam->mOcdEndurance_4);
+    addOcdDamageParam(pHitInfo, pAttackParam->mBadOcdUID_5, pAttackParam->mOcdEndurance_5);
+    
+    const nDDOGame::ELEMENT_TYPE type = static_cast<nDDOGame::ELEMENT_TYPE>(pAttackParam->mElementType2);
+    if (type >= 2) {
+        cOcdDamageInfo::stDamageData* pData = pHitInfo->mOcdDamageInfo.getOcdDataEnchantTarget(type);
+        if (pData != nullptr) {
+            pData->mSkillAttack = pAttackParam->mElement;
+        }
+    }
 }
 
 void uDDOModel::addOcdDamageParam(cHitInfoAfter* pHitInfo, u32 OcdUID, f32 endurance) {

@@ -480,8 +480,36 @@ void uNpc::setupComponentPtr() {
 }
 
 __attribute__((weak)) void uNpc::changeThinkToDefault() {
-    DDON_STUB("uNpc::changeThinkToDefault")
-    /* stub */
+    cpPawnThink* p_pt = static_cast<cpPawnThink*>(mComponentMgr.getRootComponent()->find(cpPawnThink::DTI, true, true));
+    if (p_pt == nullptr) {
+        return;
+    }
+    cpAISensor* p_sensor = static_cast<cpAISensor*>(mComponentMgr.getRootComponent()->find(cpAISensor::DTI, true, true));
+    if (p_sensor == nullptr) {
+        return;
+    }
+    p_pt->setActive(false);
+    p_sensor->setActive(false);
+    p_pt->setModeOff();
+    if (!isAttend()) {
+        if (mGuardComponent.mpScrCollision != nullptr) {
+            mGuardComponent.mpScrCollision->mFilter = 0x20070404u;
+        }
+        if (mGuardComponent.mpObjCollision != nullptr) {
+            mGuardComponent.mpObjCollision->mHitGroup = 3u;
+            mGuardComponent.mpObjCollision->mPushGroup = 5u;
+            mGuardComponent.mpObjCollision->killNode(15u, 1u);
+            mGuardComponent.mpObjCollision->killNode(15u, 10u);
+            mGuardComponent.mpObjCollision->createNodeFromIndex(15u, 10, false, 0xffffffffu);
+        }
+    }
+    cpInput* p_input = mGuardComponent.mpInput;
+    if (p_input != nullptr) {
+        p_input->resetPadOnTrg();
+        p_input->mMoveInfo.type = 0;
+        p_input->mMoveInfo.speed = 0.0f;
+    }
+    setGpCategory(1);
 }
 
 __attribute__((weak)) void uNpc::changeThinkToPlayer() {

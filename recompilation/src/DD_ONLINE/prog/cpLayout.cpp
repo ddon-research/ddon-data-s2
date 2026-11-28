@@ -124,13 +124,19 @@ __attribute__((weak)) bool cpLayout::isInsideLifeArea() {
 }
 
 __attribute__((weak)) bool cpLayout::isInsideLifeArea(const MtVector3& pos) {
-    DDON_STUB("cpLayout::isInsideLifeArea")
-    return {};
+    if (mpGroupParam == nullptr) {
+        return true;
+    }
+    MtVector3 real_pos = sWorldOffset::getInstance()->getRealPos(pos);
+    return mpGroupParam->isLifeAreaInside(real_pos);
 }
 
 __attribute__((weak)) f32 cpLayout::distNearLifeAreaCenter(const MtVector3& pos) {
-    DDON_STUB("cpLayout::distNearLifeAreaCenter")
-    return {};
+    if (mpGroupParam == nullptr) {
+        return 3.40282347e+38f;
+    }
+    MtVector3 real_pos = sWorldOffset::getInstance()->getRealPos(pos);
+    return mpGroupParam->distNearLifeAreaCenter(real_pos);
 }
 
 inline cpLayout::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

@@ -12758,8 +12758,71 @@ __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_SET_OFF_PAWN_ABIL
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_GET_SET_SKILL_LIST_RES(CPacket* pPacket) {
-    DDON_STUB("cSeedGameSvConnection::OnPacket_S2C_GET_SET_SKILL_LIST_RES")
-    return {};
+    if (mpGetSetSkillListPacket != nullptr) {
+        delete mpGetSetSkillListPacket;
+        mpGetSetSkillListPacket = nullptr;
+    }
+    
+    nUserSession::CPacket_S2C_GET_SET_SKILL_LIST_RES& packet = *new (16u) nUserSession::CPacket_S2C_GET_SET_SKILL_LIST_RES;
+    auto* t2 = reinterpret_cast<unsigned char*>(&packet);
+    auto& t3 = *reinterpret_cast<u16*>(t2 + 0x8);
+    auto& t4 = *reinterpret_cast<s32*>(t2 + 0xc);
+    auto& t5 = *reinterpret_cast<MtTypedArray<CDataSetAcquirementParam>*>(t2 + 0x10);
+    auto& t6 = *reinterpret_cast<bool*>(t2 + 0x30);
+    new (static_cast<void*>(&t5)) MtTypedArray<CDataSetAcquirementParam>;
+    t6 = false;
+    mpGetSetSkillListPacket = &packet;
+    s32 tmpErr;
+    
+    if (nPacket::Read(*pPacket, t3)) {
+        do {
+            u16 t12;
+            if (nPacket::Read(*pPacket, t4) && nPacket::Read(*pPacket, t5)) {
+                t6 = true;
+                t12 = t3;
+                if (t12 == 0) {
+                    tmpErr = t4;
+                    break;
+                }
+            } else {
+                t12 = t3;
+                if (t12 == 0) {
+                    if (mpGetSetSkillListPacket != nullptr) {
+                        delete mpGetSetSkillListPacket;
+                        mpGetSetSkillListPacket = nullptr;
+                    }
+                    return 0;
+                }
+            }
+            tmpErr = t12;
+        } while (false);
+        cNetGameServer* t1 = mpManager;
+        auto* t7 = reinterpret_cast<unsigned char*>(t1);
+        auto* t8 = reinterpret_cast<nError::ERROR_CODE*>(t7 + 0x8d4);
+        auto* t9 = reinterpret_cast<sNetworkExt::NET_STAT*>(t7 + 0x8);
+        auto* t10 = reinterpret_cast<bool*>(t7 + 0x1a70);
+        auto* t11 = reinterpret_cast<bool*>(t7 + 0x1ca3);
+        t8[cNetGameServer::COM_GET_SET_SKILL_LIST] = static_cast<nError::ERROR_CODE>(tmpErr);
+        if (tmpErr == 0) {
+            t9[cNetGameServer::COM_GET_SET_SKILL_LIST] = sNetworkExt::NET_STAT_SUCCESS;
+        } else {
+            t9[cNetGameServer::COM_GET_SET_SKILL_LIST] = sNetworkExt::NET_STAT_ERROR;
+            if (!t10[cNetGameServer::COM_GET_SET_SKILL_LIST]) {
+                if (t11[cNetGameServer::COM_GET_SET_SKILL_LIST]) {
+                    t11[cNetGameServer::COM_GET_SET_SKILL_LIST] = false;
+                } else {
+                    static_cast<sNetworkExt*>(sNetwork::getInstance())->requestNetworkErrorDialog(tmpErr);
+                }
+            }
+        }
+        t11[cNetGameServer::COM_GET_SET_SKILL_LIST] = false;
+        return 1;
+    }
+    if (mpGetSetSkillListPacket != nullptr) {
+        delete mpGetSetSkillListPacket;
+        mpGetSetSkillListPacket = nullptr;
+    }
+    return 0;
 }
 
 __attribute__((weak)) BOOL cSeedGameSvConnection::OnPacket_S2C_GET_SET_ABILITY_LIST_RES(CPacket* pPacket) {

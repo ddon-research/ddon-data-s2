@@ -826,7 +826,7 @@ __attribute__((weak)) void uGUIShopBuy::updateMoney() {
         if (mpSellItemInfo != nullptr) {
             mNowSelectNum = mNumBox0.mCurrentNum;
             const rItemList::rItemParam* t1 = const_cast<nGUIItem::cItem*>(mpSellItemInfo)->getResourceParam();
-            mNowMoney = static_cast<u64>(mNowSelectNum) * ((t1 != nullptr) ? static_cast<u64>(*reinterpret_cast<const u32*>(reinterpret_cast<const char*>(t1) + 0x14)) : 0ul);
+            mNowMoney = static_cast<u64>(mNowSelectNum) * ((t1 != nullptr) ? static_cast<u64>(*reinterpret_cast<const u32*>(reinterpret_cast<const char*>(t1) + 0x14)) : u64(0));
             break;
         }
         mNowSelectNum = 0;

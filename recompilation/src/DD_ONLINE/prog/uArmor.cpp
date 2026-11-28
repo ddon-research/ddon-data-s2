@@ -130,8 +130,12 @@ void uArmor::updatePtr() {
 }
 
 __attribute__((weak)) void uArmor::createComponent() {
-    DDON_STUB("uArmor::createComponent")
-    /* stub */
+    uDDOModel::createComponent();
+    cpComponent* pComp = new (16u) cpSoftBody;
+    if (pComp != nullptr) {
+        pComp->setParent(mComponentMgr.getRootComponent());
+        pComp->setOwner(this);
+    }
 }
 
 void uArmor::callbackUpdateMatrix() {

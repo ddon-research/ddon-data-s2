@@ -112,8 +112,44 @@ u32 uGUIPopPartyMember::evCtrlCancel(cControl::Message* msg) {
 }
 
 __attribute__((weak)) void uGUIPopPartyMember::partyMemberSetup(uGUIPopPartyMember::PartyMember& partyMember, cGUIInstNull* pINST_Null_list, f32 offsetY) {
-    DDON_STUB("uGUIPopPartyMember::partyMemberSetup")
-    /* stub */
+    cGUIInstNull* inst_null_list;
+    if (pINST_Null_list != nullptr) {
+        inst_null_list = static_cast<cGUIInstNull*>(ManageDuplicate(pINST_Null_list, pINST_Null_list->getParent()));
+        cGUIUtility::setExecuteTree(inst_null_list, true);
+    } else {
+        inst_null_list = static_cast<cGUIInstNull*>(getInstance(36u, false));
+    }
+    
+    partyMember.mpINST_Null_list = inst_null_list;
+    if (inst_null_list == nullptr) {
+        return;
+    }
+    
+    inst_null_list->setPositionY(offsetY);
+    cGUIInstAnimation* inst_msg_list = static_cast<cGUIInstAnimation*>(
+        inst_null_list->getDuplicateId() != static_cast<u32>(-1)
+            ? inst_null_list->getDuplicateInstanceFromId(14u)
+            : inst_null_list->getInstanceFromId(14u));
+    if (inst_msg_list != nullptr) {
+        partyMember.mpOBJ_msg_list_m_name = static_cast<cGUIObjMessage*>(getObjectFromId(inst_msg_list, 2u));
+        partyMember.mpOBJ_msg_list_m_num = static_cast<cGUIObjMessage*>(getObjectFromId(inst_msg_list, 5u));
+    }
+    
+    cGUIInstAnimation* inst_fix_icon_online = static_cast<cGUIInstAnimation*>(
+        inst_null_list->getDuplicateId() != static_cast<u32>(-1)
+            ? inst_null_list->getDuplicateInstanceFromId(123u)
+            : inst_null_list->getInstanceFromId(123u));
+    if (inst_fix_icon_online != nullptr) {
+        partyMember.mIconOnlineStatus.setup(this, inst_fix_icon_online);
+    }
+    
+    cGUIInstAnimation* inst_fix_job = static_cast<cGUIInstAnimation*>(
+        inst_null_list->getDuplicateId() != static_cast<u32>(-1)
+            ? inst_null_list->getDuplicateInstanceFromId(122u)
+            : inst_null_list->getInstanceFromId(122u));
+    if (inst_fix_job != nullptr) {
+        partyMember.mIconJob.setup(this, inst_fix_job);
+    }
 }
 
 __attribute__((weak)) void uGUIPopPartyMember::partyMemberSetParam(uGUIPopPartyMember::PartyMember& partyMember, const CDataPartyMember& dataPartyMember) {

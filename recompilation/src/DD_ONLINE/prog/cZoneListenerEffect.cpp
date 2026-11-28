@@ -95,9 +95,12 @@ const MtDTI& cZoneListenerEffectEFL::getDTI() const {
     return cZoneListenerEffectEFL::DTI;
 }
 
-cZoneListenerEffectEFL::cZoneListenerEffectEFL() {
-    DDON_STUB("cZoneListenerEffectEFL::cZoneListenerEffectEFL")
-    /* stub */
+__attribute__((noinline)) cZoneListenerEffectEFL::cZoneListenerEffectEFL() {
+    mpElement = nullptr;
+    mCheckPos = MtVector3::Zero;
+    for (u32 i = 0; i < 32; ++i) {
+        mpResourceSet[i] = nullptr;
+    }
 }
 
 cZoneListenerEffectEFL::~cZoneListenerEffectEFL() {

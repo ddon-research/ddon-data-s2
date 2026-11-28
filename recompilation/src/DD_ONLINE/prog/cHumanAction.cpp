@@ -567,8 +567,16 @@ __attribute__((weak)) f32 nHumanActUtility::getAttackAngleY3(uHuman& human, f32 
 }
 
 __attribute__((weak)) f32 nHumanActUtility::getAttackAngleY4(uHuman& human, f32 range) {
-    DDON_STUB("nHumanActUtility::getAttackAngleY4")
-    return {};
+    f32 dist = human.getComAdjustParam(4);
+    f32 angle = range;
+    if (range < 0.0f) {
+        angle = human.getComAdjustParam(3) * 0.017453294f;
+    }
+    cpLockOn::cLockOnTarget* pLock = sLockOnManager::mpInstance->searchLockOnTarget(&human, cpLockOn::MODE_NEAREST, dist, angle, 0, 0.0f, nullptr);
+    if (pLock != nullptr) {
+        return nDDOMath::getTargetRadianY(pLock->mPos, human.mPos);
+    }
+    return human.mpRotateCtrl->getFinalAngleY();
 }
 
 __attribute__((weak)) bool nHumanActUtility::reqSetSynchronizeEffect(uHuman* pHuman, u32 epvType, u64 syncFlag, u32 endType, s32 indexNo, s32 elementNo, s32 JointNo, const MtVector3& offset) {

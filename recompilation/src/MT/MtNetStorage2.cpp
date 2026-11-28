@@ -51,9 +51,8 @@ void MtNetStorage2::removeListener(MtNetStorage2::Listener* listener) {
     }
 }
 
-__attribute__((weak)) void MtNetStorage2::reqFinalize(u32* req_seq) {
-    DDON_STUB("MtNetStorage2::reqFinalize")
-    /* stub */
+void MtNetStorage2::reqFinalize(u32* req_seq) {
+    mRequestController.add(req_seq, 1284, 3u, 0);
 }
 
 void MtNetStorage2::abortRequest(u32 req_seq) {

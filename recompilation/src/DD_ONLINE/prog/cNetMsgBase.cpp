@@ -74,8 +74,9 @@ __attribute__((weak)) nNetMsg::cNetMsgBase* nNetMsg::cNetMsgBase::createNetMsg(u
 }
 
 __attribute__((weak)) bool nNetMsg::cNetMsgBase::sendMessageCore() {
-    DDON_STUB("nNetMsg::cNetMsgBase::sendMessageCore")
-    return {};
+    MtMemoryStream* t1 = mpStream;
+    mCod.mpCod = new nNetwork::Coder(*t1);
+    return true;
 }
 
 __attribute__((weak)) bool nNetMsg::cNetMsgBase::receiveMessageCore() {

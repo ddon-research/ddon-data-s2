@@ -12,7 +12,9 @@
 class MtAllocator;
 class MtCriticalSection;
 class MtDTI;
+class MtNetContext;
 struct MtNetError;
+class MtNetSession;
 class MtObject;
 class cNetGameServer;
 class cNetLoginServer;
@@ -128,6 +130,8 @@ public:
 
 class MtNetServiceError : public MtNetObject
 {
+    friend class MtNetContext;
+    friend class MtNetSession;
 public:
     enum
     {

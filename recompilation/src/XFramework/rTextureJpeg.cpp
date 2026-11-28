@@ -52,7 +52,14 @@ inline rTextureJpeg::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u
 rTextureJpeg::MyDTI rTextureJpeg::DTI("rTextureJpeg", &::rTexture::DTI, 280ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* rTextureJpeg::MyDTI::newInstance() const {
-    DDON_STUB("rTextureJpeg::MyDTI::newInstance")
-    return nullptr;
+    void* t1 = MtMemoryAllocator::getAllocator(rTextureJpeg::DTI)->memAlloc(sizeof(rTextureJpeg), 16u, rTextureJpeg::DTI.getID());
+    // workaround
+    new (t1) rTexture();
+    rTextureJpeg* t2 = new (t1) rTextureJpeg(*static_cast<rTextureJpeg*>(t1));
+    t2->mpJpegBuffer = nullptr;
+    t2->mJpegBufferSize = 0;
+    t2->mIsJpegDecodedFailed = false;
+    t2->mAttr = 16;
+    return t2;
 }
 

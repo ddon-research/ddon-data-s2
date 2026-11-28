@@ -134,8 +134,7 @@ inline cOnceRequestEffectTypeData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, 
 cOnceRequestEffectTypeData::MyDTI cOnceRequestEffectTypeData::DTI("cOnceRequestEffectTypeData", &::MtObject::DTI, 24ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* cOnceRequestEffectTypeData::MyDTI::newInstance() const {
-    DDON_STUB("cOnceRequestEffectTypeData::MyDTI::newInstance")
-    return nullptr;
+    return new (MtMemoryAllocator::getAllocator(cOnceRequestEffectTypeData::DTI)->memAlloc(sizeof(cOnceRequestEffectTypeData), 16u, cOnceRequestEffectTypeData::DTI.getID())) cOnceRequestEffectTypeData;
 }
 
 const MtDTI& cOnceRequestEffectTypeSuperErosionCam::getDTI() const {

@@ -76,9 +76,8 @@ inline nCaplink::FriendEntrySendListGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name,
 
 nCaplink::FriendEntrySendListGetReqCtx::MyDTI nCaplink::FriendEntrySendListGetReqCtx::DTI("FriendEntrySendListGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 152ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nCaplink::FriendEntrySendListGetReqCtx::MyDTI::newInstance() const {
-    DDON_STUB("nCaplink::FriendEntrySendListGetReqCtx::MyDTI::newInstance")
-    return nullptr;
+MtObject* nCaplink::FriendEntrySendListGetReqCtx::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::FriendEntrySendListGetReqCtx;
 }
 
 void nCaplink::FriendEntrySendListGetReqCtx::JsonParser::beginArray() {

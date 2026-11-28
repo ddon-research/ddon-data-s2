@@ -2597,6 +2597,10 @@ inline f32 cDDMaterialCtrl::cShaderDataStatusAilments::getResetFactorS() {
     return this->mResetFactorS;
 }
 
+inline f32 cDDMaterialCtrl::cShaderDataStatusAilments::getUVScale() {
+    return this->mUVScale;
+}
+
 inline void cDDMaterialCtrl::cShaderDataStatusAilments::setFactorS(f32 set) {
     this->mFactorS = set;
 }

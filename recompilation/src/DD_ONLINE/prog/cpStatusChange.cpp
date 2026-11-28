@@ -309,8 +309,21 @@ void cpStatusChange::setSyncBit(rBitTable* pRes) {
 }
 
 __attribute__((weak)) void cpStatusChange::changeCollisionBitProg(u32 no, bool flag, bool isToContext) {
-    DDON_STUB("cpStatusChange::changeCollisionBitProg")
-    /* stub */
+    if (no < 64) {
+        BitData t0 = 1ull << no;
+        if (flag) {
+            this->mCollsionBitProg |= t0;
+        } else {
+            this->mCollsionBitProg &= ~t0;
+        }
+        uDDOModel* t1 = static_cast<uDDOModel*>(this->mpOwner);
+        cpObjCollisionBase* t2 = t1->getObjCollisionPtr();
+        t2->mBitCtrl.mCurrentBitData = (t2->mBitCtrl.mCurrentBitData & ~this->mCollsionBitProgMask) | (this->mCollsionBitProg & this->mCollsionBitProgMask);
+        t2->setLayerBit(t2->mBitCtrl.mCurrentBitData);
+        if (isToContext) {
+            this->setToContextAllBit();
+        }
+    }
 }
 
 void cpStatusChange::setCollisionBitProgMask(BitData mask) {

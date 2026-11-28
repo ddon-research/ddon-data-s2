@@ -297,6 +297,10 @@ inline void uShlAlchemyTrap::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uShlAlchemyTrap::DTI)->memFree(p_addr);
 }
 
+inline const cShlParamAlchemyTrap* uShlAlchemyTrap::getShlParam() const {
+    return static_cast<const cShlParamAlchemyTrap*>(this->::uShlBase::mpShlParam2);
+}
+
 inline void* uShlAlchemyTrapAttack::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uShlAlchemyTrapAttack::DTI)->memAlloc(sz, align, ::uShlAlchemyTrapAttack::DTI.::MtDTI::getID());
 }

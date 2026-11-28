@@ -250,8 +250,10 @@ u32 uGUIStorage::getToggleSwitchMsg() {
 }
 
 __attribute__((weak)) uGUIItemBase01* uGUIStorage::createShareUnit() {
-    DDON_STUB("uGUIStorage::createShareUnit")
-    return nullptr;
+    uGUIItem01* pUnit = new (16u) uGUIItem01(0u);
+    mpShareUnit = pUnit;
+    mIsShareSameUnit = false;
+    return pUnit;
 }
 
 u8 uGUIStorage::getRowEx() {

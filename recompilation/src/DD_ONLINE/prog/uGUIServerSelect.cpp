@@ -433,8 +433,23 @@ inline uGUIServerSelectBase::cScrollInfoList::MyDTI::MyDTI(MT_CTSTR class_name, 
 uGUIServerSelectBase::cScrollInfoList::MyDTI uGUIServerSelectBase::cScrollInfoList::DTI("uGUIServerSelectBase::cScrollInfoList", &::uGUIBase::cScrollListInfoBase::DTI, 72ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUIServerSelectBase::cScrollInfoList::MyDTI::newInstance() const {
-    DDON_STUB("uGUIServerSelectBase::cScrollInfoList::MyDTI::newInstance")
-    return nullptr;
+    void* t1 = MtMemoryAllocator::getAllocator(uGUIServerSelectBase::cScrollInfoList::DTI)->memAlloc(sizeof(uGUIServerSelectBase::cScrollInfoList), 16u, uGUIServerSelectBase::cScrollInfoList::DTI.getID());
+    uGUIServerSelectBase::cScrollInfoList* t2 = static_cast<uGUIServerSelectBase::cScrollInfoList*>(t1);
+    // workaround
+    t2->mpItem = nullptr;
+    t2->mTopPos = 0.0f;
+    t2->mBottomPos = 0.0f;
+    t2->mMouseTopPos = 0.0f;
+    t2->mMouseBottomPos = 0.0f;
+    t2->mItemType = 0;
+    t2->mIsVisible = false;
+    t2->mIsMouseCheck = false;
+    t2->mIsCheckScroll = true;
+    t2->mIsDisable = false;
+    new (&t2->mNames.elems[0]) MtString();
+    new (&t2->mNames.elems[1]) MtString();
+    new (&t2->mNames.elems[2]) MtString();
+    return new (t1) uGUIServerSelectBase::cScrollInfoList(*t2);
 }
 
 const MtDTI& uGUIServerSelectSMENU::getDTI() const {

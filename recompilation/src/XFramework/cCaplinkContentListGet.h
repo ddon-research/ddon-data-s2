@@ -136,6 +136,9 @@ inline void* nCaplink::ContentListGetReqCtx::operator new(size_t sz, void* p_add
     return p_addr;
 }
 
+inline nCaplink::ContentListGetReqCtx::ContentListGetReqCtx() {
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"

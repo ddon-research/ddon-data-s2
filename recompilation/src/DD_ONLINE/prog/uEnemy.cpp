@@ -603,8 +603,56 @@ __attribute__((weak)) void uEnemy::callbackBlow(cHitInfoAfter* pHitInfo) {
 }
 
 __attribute__((weak)) bool uEnemy::callbackDown(cHitInfoAfter* pHitInfo) {
-    DDON_STUB("uEnemy::callbackDown")
-    return {};
+    if (!uCharacter::callbackDown(pHitInfo)) {
+        return false;
+    }
+    if (getActMgrPtr() == nullptr) {
+        return false;
+    }
+    if (getActionRequestPtr() == nullptr) {
+        return false;
+    }
+    bool ret = false;
+    if (!getActMgrPtr()->checkPriority(static_cast<nAction::ACT_PRIO>(18), pHitInfo, false)) {
+        return ret;
+    }
+    const cAttackParam* pAttackParam = pHitInfo->mCommonInfo.mpAttackParam;
+    if (pAttackParam == nullptr) {
+        return false;
+    }
+    
+    u32 ActNo = mpReaction != nullptr ? mpReaction->callbackDown(pHitInfo) : static_cast<u32>(-1);
+    // workaround
+    if (ActNo == static_cast<u32>(-1)) {
+        ActNo = subActSelectDmgChanceDown(pHitInfo);
+    } else if ((reinterpret_cast<const u8*>(mpReaction)[0x70] & cpReaction::FLG_TURN_TO_ATTAKER) != 0) {
+        decideDamageReactionOnlyFront(pHitInfo, ActNo, true);
+    }
+    getActionRequestPtr()->mDamageAction = ActNo;
+    getActionRequestPtr()->mDamageActionReq = ActNo;
+    getOcdCtrlPtr()->reqOcdCure(0x1003u);
+    
+    cpHpDamageCtrl* pHpDamageCtrl = getHpDamageCtrlPtr();
+    if (pHpDamageCtrl != nullptr) {
+        if (mpCharParamEnemy != nullptr) {
+            if (mpCharParamEnemy->getCharParamEnemy() != nullptr) {
+                if ((mpCharParamEnemy->getCharParamEnemy()->mDamageBounisFlag & 2u) != 0) {
+                    pHpDamageCtrl->cancelShrinkBounusInfo(pHitInfo, nObjCollision::RESULT_BONOUS_PRIORITY_OTHER_DAMAGE);
+                    getOcdCtrlPtr()->reqOcdCure(0x4003u);
+                }
+            }
+        }
+        pHpDamageCtrl->mRageShrinkInfo.reset();
+    }
+    if (mpEnemyThink == nullptr) {
+        return false;
+    }
+    mpEnemyThink->mcThink.startMainThinkTbl();
+    ret = true;
+    if (mpEnemyReact != nullptr) {
+        mpEnemyReact->checkReaction(3u, this, pHitInfo, nullptr);
+    }
+    return ret;
 }
 
 __attribute__((weak)) bool uEnemy::callbackShake(cHitInfoAfter* pHitInfo) {

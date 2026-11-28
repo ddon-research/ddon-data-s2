@@ -836,9 +836,10 @@ __attribute__((weak)) void uCharacterEdit::setFirstName(MT_CTSTR str) {
     /* stub */
 }
 
-__attribute__((weak)) void uCharacterEdit::setLastName(MT_CTSTR str) {
-    DDON_STUB("uCharacterEdit::setLastName")
-    /* stub */
+void uCharacterEdit::setLastName(MT_CTSTR str) {
+    MtString tmp;
+    cGUIUtility::convertEditNameString(tmp, str);
+    snprintf(mName.mLastName, sizeof(mName.mLastName), "%s", tmp.ptr());
 }
 
 cEditParam* uCharacterEdit::getEditParam() {

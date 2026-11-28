@@ -126,7 +126,6 @@ inline uGUIServerUIDialog::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 uGUIServerUIDialog::MyDTI uGUIServerUIDialog::DTI("uGUIServerUIDialog", &::uGUIServerUIBase::DTI, 2416ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uGUIServerUIDialog::MyDTI::newInstance() const {
-    DDON_STUB("uGUIServerUIDialog::MyDTI::newInstance")
-    return nullptr;
+    return new(16) uGUIServerUIDialog(0);
 }
 

@@ -26,7 +26,14 @@ inline CDataItemSort::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 CDataItemSort::MyDTI CDataItemSort::DTI("CDataItemSort", &::CPacketDataBase::DTI, 1040ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* CDataItemSort::MyDTI::newInstance() const {
-    DDON_STUB("CDataItemSort::MyDTI::newInstance")
-    return nullptr;
+    void* t1 = CDataItemSort::getAllocator()->memAlloc(sizeof(CDataItemSort), 16u, CDataItemSort::DTI.getID());
+    // workaround
+    new (t1) CPacketDataBase();
+    CDataItemSort* t2 = new (t1) CDataItemSort(*static_cast<CDataItemSort*>(t1));
+    t2->m_ucStorageType = 0;
+    for (u32 t3 = 0; t3 < sizeof(t2->m_ucBin); ++t3) {
+        t2->m_ucBin[t3] = 0;
+        }
+    return t2;
 }
 

@@ -5,6 +5,7 @@
 #include "../../MT/MtCollection.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../MT/MtObject.h"
 #include "../../MT/MtString.h"
 #include "cControl.h"
 #include "../../XFramework/cResource.h"
@@ -25,6 +26,13 @@ const MtDTI& uGUIArisenCardPopPawn::getDTI() const {
 
 void* uGUIArisenCardPopPawn::operator new(size_t sz, u32 align) {
     return uGUIArisenCardPopPawn::getAllocator()->memAlloc(sz, align, uGUIArisenCardPopPawn::DTI.getID());
+}
+
+uGUIArisenCardPopPawn::uGUIArisenCardPopPawn() : uGUIBase(1u, false), mSelectButton(0u), mpCtrl(static_cast<uGUIBase::cVerticalList*>(nullptr)), mpGMDRes(static_cast<rGUIMessage*>(nullptr)), mpGUIRes(static_cast<rGUI*>(nullptr)) {
+    mIsModeKeyboard = false;
+    mEndType = 1;
+    mInitComment.format("");
+    setArcTag(rArchiveListArray::convTagId("uGUIArisenCardPopPawn"), 0u, false);
 }
 
 uGUIArisenCardPopPawn::~uGUIArisenCardPopPawn() {
@@ -228,8 +236,7 @@ inline uGUIArisenCardPopPawn::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_
 
 uGUIArisenCardPopPawn::MyDTI uGUIArisenCardPopPawn::DTI("uGUIArisenCardPopPawn", &::uGUIBase::DTI, 3456ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIArisenCardPopPawn::MyDTI::newInstance() const {
-    DDON_STUB("uGUIArisenCardPopPawn::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIArisenCardPopPawn::MyDTI::newInstance() const {
+    return new (16u) uGUIArisenCardPopPawn;
 }
 

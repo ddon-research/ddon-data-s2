@@ -37,6 +37,7 @@ class rGUIIconInfo;
 class rGUIMessage;
 class rGeometry2;
 class rGrass;
+class rGrassWind;
 class rMaterial;
 class rModel;
 class rMotionList;
@@ -115,6 +116,7 @@ class cResource : public MtObject
     friend class rGUIMessage;
     friend class rGeometry2;
     friend class rGrass;
+    friend class rGrassWind;
     friend class rMaterial;
     friend class rModel;
     friend class rMotionList;

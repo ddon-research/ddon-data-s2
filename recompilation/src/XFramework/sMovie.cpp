@@ -46,7 +46,6 @@ sMovie::MyDTI sMovie::DTI("sMovie", &::cSystem::DTI, 24ul, 0u, 0u);
 sMovie* sMovie::mpInstance;
 
 __attribute__((weak)) MtObject* sMovie::MyDTI::newInstance() const {
-    DDON_STUB("sMovie::MyDTI::newInstance")
-    return nullptr;
+    return new(16) sMovie(nullptr, 0);
 }
 

@@ -125,8 +125,31 @@ s32 cHttpClient::move() {
 }
 
 __attribute__((weak)) s32 cHttpClient::sendRequest(cHttpClient::Listener* pListener, MT_CTSTR pUrn, MT_CTSTR pUrl, s32 method, MT_CTSTR pHeader, MT_CTSTR pData, s32 cData) {
-    DDON_STUB("cHttpClient::sendRequest")
-    return {};
+    if (mState != STATUS_DONE) {
+        return ERROR_GENERAL;
+    }
+    
+    mpListener = pListener;
+    mRequestMethod = method;
+    mpHeader = pHeader;
+    
+    u32 url_len = static_cast<u32>(strlen(pUrl));
+    mpRequestUrl = static_cast<MT_STR>(MtMemoryAllocator::getAllocator(DTI)->memAlloc(url_len + 1, 16));
+    if (mpRequestUrl != nullptr) {
+        strcpy(mpRequestUrl, pUrl);
+        if (pData != nullptr && cData > 0) {
+            mpRequestData = pData;
+            mRequestDataSize = static_cast<u32>(cData);
+        } else {
+            mpRequestData = nullptr;
+            mRequestDataSize = 0;
+        }
+        mRequestDataSent = 0;
+        return nativeSend(pUrn, pUrl, method, pHeader, pData, cData);
+    }
+    
+    cbErrorEncounterd(ERROR_GENERAL);
+    return ERROR_GENERAL;
 }
 
 void cHttpClient::cbErrorEncounterd(s32 error) {

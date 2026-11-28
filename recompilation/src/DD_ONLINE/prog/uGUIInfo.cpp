@@ -100,8 +100,36 @@ __attribute__((weak)) u32 uGUIInfo::setFlagList(uGUIInfo::stList* pList) {
 }
 
 __attribute__((weak)) void uGUIInfo::updateMove() {
-    DDON_STUB("uGUIInfo::updateMove")
-    /* stub */
+    if (mFlowId == FLOW_SINGLE || mFlowId == FLOW_LIST) {
+        checkListUpdate();
+    }
+    
+    if (mFlowId != FLOW_LIST) {
+        if (mFlowId == FLOW_ANNOUNCE) {
+            updateAnnounce();
+        }
+    } else {
+        mList.mListCtrl.update(getDeltaTime());
+        if (static_cast<sGUIExt*>(sGUI::getInstance())->mMouse.isMouseMode()) {
+            setInstanceVisible(mList.mpInstAnimSmallIcon, true);
+        }
+    }
+    
+    if (mInputGuideMonitor.checkUpdate()) {
+        nGUIExt::StringKeyCustomIconTag t1;
+        cGUIUtility::getIconTag(t1, static_cast<nKeyCustom::KB_CUSTOM>(0x3e),
+                               cGUIUtility::ICON_TAG_OUT_TYPE_ALL,
+                               cGUIUtility::ICON_TAG_JOINT_TYPE_PLUS,
+                               cGUIUtility::ICON_TAG_FLAG_NONE);
+        // workaround
+        setObjectMessage(mMain.mpObjMsgBtn,
+                         reinterpret_cast<const char*>(&t1) + sizeof(u32), 0u, false);
+    }
+    
+    if (static_cast<sGUIExt*>(sGUI::getInstance())->getSingletonMenu() == nullptr &&
+        (mFlowId == FLOW_SINGLE || mFlowId == FLOW_LIST)) {
+        setFlowId(FLOW_NONE);
+    }
 }
 
 __attribute__((weak)) void uGUIInfo::setFlowId(u32 flow_id) {

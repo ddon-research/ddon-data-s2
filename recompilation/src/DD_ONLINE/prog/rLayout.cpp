@@ -978,7 +978,6 @@ inline rLayout::SetInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t siz
 rLayout::SetInfo::MyDTI rLayout::SetInfo::DTI("rLayout::SetInfo", &::MtObject::DTI, 32ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* rLayout::SetInfo::MyDTI::newInstance() const {
-    DDON_STUB("rLayout::SetInfo::MyDTI::newInstance")
-    return nullptr;
+    return new (MtMemoryAllocator::getAllocator(SetInfo::DTI)->memAlloc(sizeof(SetInfo), 16u, SetInfo::DTI.getID())) SetInfo;
 }
 

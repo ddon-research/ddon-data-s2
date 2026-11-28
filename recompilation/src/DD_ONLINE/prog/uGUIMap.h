@@ -724,7 +724,7 @@ public:
     void setFuncF(u32);
     void orFuncF(u32 uFlag);
     void xorFuncF(u32);
-    void clrFuncF(u32 uFlag);
+    void clrFuncF(u32 uFlag = 4);
     bool isFuncF(u32 uFlag);
     u32 getFuncF();
     bool isOnSCM();
@@ -948,6 +948,10 @@ protected:
 
 inline void* uGUIMap::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline void uGUIMap::clrFuncF(u32 uFlag) {
+    this->mFuncF = this->mFuncF & 0xFFFFFFFBu;
 }
 
 inline s32 uGUIMap::getLandType() {

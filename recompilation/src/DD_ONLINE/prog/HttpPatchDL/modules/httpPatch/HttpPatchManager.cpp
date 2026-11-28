@@ -33,8 +33,7 @@ __attribute__((weak)) bool via::module::http_patch::HttpPatchManager::abort() {
 }
 
 __attribute__((weak)) via::module::http_patch::RequestParam* via::module::http_patch::HttpPatchManager::createRequestParam() {
-    DDON_STUB("via::module::http_patch::HttpPatchManager::createRequestParam")
-    return nullptr;
+    return new via::module::http_patch::RequestParam;
 }
 
 void via::module::http_patch::HttpPatchManager::deleteRequestParam(via::module::http_patch::RequestParam* result) {

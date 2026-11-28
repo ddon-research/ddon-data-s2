@@ -492,8 +492,35 @@ __attribute__((weak)) bool sEffectExt::setWaterRippleEffect(uDDOModel* pParent, 
 }
 
 __attribute__((weak)) void sEffectExt::setScrEffect(rEffectProvider* pResource, MtVector3& pos, s32 indexNo, MtTypedArray<cEfcHandle>* pEffects) {
-    DDON_STUB("sEffectExt::setScrEffect")
-    /* stub */
+    if (pResource != nullptr) {
+        // workaround
+        alignas(16) u8 t0[sizeof(EfcParam)];
+        EfcParam* t1 = reinterpret_cast<EfcParam*>(t0);
+        t1->mPosition = MtVector3::Zero;
+        t1->mDirection = MtVector3::Zero;
+        t1->mMaterialFlag = 0u;
+        t1->mScale = MtVector3::One;
+        t1->mJointNo = -1;
+        t1->mMoveLine = LINE_21;
+        t1->mpParent = nullptr;
+        t1->mCorrectColor.rgba = 0u;
+        t1->mLoopFrame = -1;
+        t1->mAxisType = 6u;
+        t1->mOrder = 4u;
+        t1->mExclusionTraits = 0u;
+        t1->mMotSync = 0u;
+        t1->mMotSyncLeave = 0u;
+        t1->mMotSyncFreeSpeed = 0u;
+        t1->__Reserve__ = 0u;
+        t1->mMotSyncStartFrame = 0.0f;
+        t1->mMotSyncEndFrame = 0.0f;
+        t1->mMotSyncMotionNo = 0xffffu;
+        t1->mMotSyncBlendIndex = 0xffu;
+        t1->mDispCtrlFlag = 0u;
+        t1->mOptionFlag = EfcParam::EFC_OPTION_WORLD_ABSOLUTE_POS;
+        t1->mPosition = pos;
+        setTypeEffect(pResource, indexNo, 20u, *t1, nullptr, pEffects);
+    }
 }
 
 __attribute__((weak)) void sEffectExt::setEnchantEffect(uDDOModel* pUsePlayer, uDDOModel* pTargetWeapon, u32 elemType, bool isSub, MtTypedArray<cEfcHandle>* pEffects) {

@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <string.h>
 #include "uGUIPhotoUpload.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -37,6 +38,17 @@ const MtDTI& uGUIPhotoUpload::getDTI() const {
 
 void* uGUIPhotoUpload::operator new(size_t sz, u32 align) {
     return uGUIPhotoUpload::getAllocator()->memAlloc(sz, align, uGUIPhotoUpload::DTI.getID());
+}
+
+uGUIPhotoUpload::uGUIPhotoUpload() : uGUIBase(0u, false) {
+    mProc = PR_NONE;
+    mTimer = 0.0f;
+    memset(static_cast<void*>(&mpGUIRes), 0, 300ul);
+    mCateIdArray.mAutoDelete = true;
+    mErrMsg.format("");
+    mBaseF = mBaseF | 80u;
+    mEndType = 1;
+    setArcTag(rArchiveListArray::convTagId("uGUIPhotoUpload"), 0u, false);
 }
 
 __attribute__((noinline)) uGUIPhotoUpload::~uGUIPhotoUpload() {
@@ -359,9 +371,8 @@ inline uGUIPhotoUpload::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 
 uGUIPhotoUpload::MyDTI uGUIPhotoUpload::DTI("uGUIPhotoUpload", &::uGUIBase::DTI, 5728ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIPhotoUpload::MyDTI::newInstance() const {
-    DDON_STUB("uGUIPhotoUpload::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIPhotoUpload::MyDTI::newInstance() const {
+    return new (16u) uGUIPhotoUpload;
 }
 
 const MtDTI& uGUIPhotoUpload::cCate::getDTI() const {

@@ -17,7 +17,26 @@ __attribute__((weak)) bool MtCollisionUtil::MtLocalBlockAllocator::extendAlloc(v
 }
 
 __attribute__((weak)) void MtCollisionUtil::MtLocalBlockAllocator::memFree(void* padr) {
-    DDON_STUB("MtCollisionUtil::MtLocalBlockAllocator::memFree")
-    /* stub */
+    if (padr == nullptr) {
+        return;
+    }
+    mCS.lock();
+    const size_t AddressOffset = static_cast<u8*>(padr) - mpBuffer;
+    const size_t BlockIndex = AddressOffset / mBlockSize;
+    MtCollisionUtil::MtLocalBlockAllocator::BlockInfo& NowBlockInfo = mpBlockInfo[BlockIndex];
+    NowBlockInfo.Used = 0;
+    const size_t NextBlockIndex = BlockIndex + NowBlockInfo.BlockNum;
+    if (NextBlockIndex >= mBlockNum) {
+        mCS.unlock();
+        return;
+    }
+    MtCollisionUtil::MtLocalBlockAllocator::BlockInfo& NextBlockInfo = mpBlockInfo[NextBlockIndex];
+    if (NextBlockInfo.Used == 1) {
+        mCS.unlock();
+        return;
+    }
+    NowBlockInfo.BlockNum += NextBlockInfo.BlockNum;
+    NowBlockInfo.AvailSize = NowBlockInfo.BlockNum * mBlockSize;
+    mCS.unlock();
 }
 

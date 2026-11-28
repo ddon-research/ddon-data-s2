@@ -60,6 +60,7 @@ using u64 = __uint64_t;
 class MtNetCore : public MtNetObject
 {
     friend class MtNet::PS4Psn::Context;
+    friend class MtNetContext;
     friend class nNetwork::nRanking::Object;
 public:
     enum

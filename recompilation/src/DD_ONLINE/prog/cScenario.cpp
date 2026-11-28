@@ -242,8 +242,7 @@ inline cScenario::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 
 cScenario::MyDTI cScenario::DTI("cScenario", &::MtObject::DTI, 72ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* cScenario::MyDTI::newInstance() const {
-    DDON_STUB("cScenario::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) cScenario(SCENARIO_PRIO_04_DEF);
 }
 
 const MtDTI& cScenarioArg::getDTI() const {
@@ -285,8 +284,8 @@ inline cScenarioArg::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u
 cScenarioArg::MyDTI cScenarioArg::DTI("cScenarioArg", &::MtObject::DTI, 56ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* cScenarioArg::MyDTI::newInstance() const {
-    DDON_STUB("cScenarioArg::MyDTI::newInstance")
-    return nullptr;
+    // workaround
+    return new (::MtMemoryAllocator::getAllocator(::cScenarioArg::DTI)->memAlloc(sizeof(cScenarioArg), 16u, ::cScenarioArg::DTI.getID())) cScenarioArg(nullptr);
 }
 
 const MtDTI& cScenarioParam::getDTI() const {

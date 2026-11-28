@@ -11,9 +11,15 @@
 // The thread calls (MtThread, nPhysicsSystem) take `ScePthread` written out
 // the same way, as the `pthread*` the bundle's `pthread_t` names;
 // `SceKernelCpumask` is the SDK's `_types.h` alias.
+// The SDK's `_pthread.h` includes `pthread.h`, which includes `kernel.h`, so
+// a unit that includes `_pthread.h` alone calls the kernel's services too
+// (MtNetDevice.cpp's `sceKernelClockGettime`, orbis-clang++ -H); this one
+// includes the stand-in `kernel.h` the same way.
 #pragma once
 
 #include <cstdint>
+
+#include "kernel.h"
 
 struct pthread;
 struct pthread_mutex;

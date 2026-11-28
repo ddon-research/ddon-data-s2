@@ -206,8 +206,31 @@ void uGUICaplinkTalk::updateExit() {
 }
 
 __attribute__((weak)) void uGUICaplinkTalk::updateGroupData() {
-    DDON_STUB("uGUICaplinkTalk::updateGroupData")
-    /* stub */
+    sCaplinkManager* t1 = sCaplinkManager::getInstance();
+    const sCaplinkManager::cGroupChatData* pData =
+        t1->mGroupChatData.at(t1->getGroupChatIndex(mGroupData.mIdType, mGroupData.mId));
+    if (pData == nullptr) {
+        return;
+    }
+    
+    snprintf(mGroupData.mId, sizeof(mGroupData.mId), "%s", pData->mId);
+    snprintf(mGroupData.mGroupName, sizeof(mGroupData.mGroupName), "%s", pData->mGroupName);
+    snprintf(mGroupData.mOwnerUniqueId, sizeof(mGroupData.mOwnerUniqueId), "%s", pData->mOwnerUniqueId);
+    snprintf(mGroupData.mOwnerNickname, sizeof(mGroupData.mOwnerNickname), "%s", pData->mOwnerNickname);
+    mGroupData.mOwnerIconIndex = pData->mOwnerIconIndex;
+    mGroupData.mUpdatedAt.mYear = pData->mUpdatedAt.mYear;
+    mGroupData.mUpdatedAt.mMonth = pData->mUpdatedAt.mMonth;
+    mGroupData.mUpdatedAt.mDay = pData->mUpdatedAt.mDay;
+    mGroupData.mUpdatedAt.mHour = pData->mUpdatedAt.mHour;
+    mGroupData.mUpdatedAt.mMin = pData->mUpdatedAt.mMin;
+    mGroupData.mUpdatedAt.mSec = pData->mUpdatedAt.mSec;
+    mGroupData.mGroupSkinId = pData->mGroupSkinId;
+    mGroupData.mLastChatId = pData->mLastChatId;
+    mGroupData.mReadChatId = pData->mReadChatId;
+    mGroupData.mMemberTotal = pData->mMemberTotal;
+    mGroupData.mMemberLimit = pData->mMemberLimit;
+    mGroupData.mIdType = pData->mIdType;
+    mGroupData.mStatus = pData->mStatus;
 }
 
 __attribute__((weak)) void uGUICaplinkTalk::initTalkList() {

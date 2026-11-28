@@ -35,17 +35,147 @@ void* uGUITutorialPop::operator new(size_t sz, u32 align) {
 }
 
 __attribute__((noinline)) uGUITutorialPop::~uGUITutorialPop() {
-    DDON_STUB("uGUITutorialPop::~uGUITutorialPop")
-    /* stub */
+    const TICKET t1 = mImgArcTicket;
+    const TICKET t2 = sArchiveManager::INVALID_TICKET;
+    if (t1 != t2) {
+        sArchiveManager::getInstance()->returnTicket(t1);
+        mImgArcTicket = t2;
+    }
+    if (mpTexImg != nullptr) {
+        mpTexImg->release();
+        mpTexImg = nullptr;
+    }
+    if (mpGUIRes != nullptr) {
+        mpGUIRes->release();
+        mpGUIRes = nullptr;
+    }
+    if (mpGUIMsg != nullptr) {
+        mpGUIMsg->release();
+        mpGUIMsg = nullptr;
+    }
 }
 
 void uGUITutorialPop::createProperty(MtPropertyList& s) {
     this->uGUI::createProperty(s);
 }
 
-__attribute__((weak)) bool uGUITutorialPop::loadResource() {
-    DDON_STUB("uGUITutorialPop::loadResource")
-    return {};
+bool uGUITutorialPop::loadResource() {
+    if (sTutorialGuide::getInstance()->isFinishLoadGuideData(mGuideNo)) {
+        if (mImgArcTicket == (sArchiveManager::INVALID_TICKET)) {
+            sTutorialGuide::cOpenGuideNo* pOpenGude = sTutorialGuide::getInstance()->getOpenGuideData(mGuideNo);
+            if (pOpenGude != nullptr) {
+                u32 t0 = pOpenGude->getImageId(0u);
+                mImgNo = t0;
+                mTagName.format("tu%06d_ID", t0);
+                TICKET t2 = sArchiveManager::getInstance()->IssueTicket();
+                mImgArcTicket = t2;
+                sArchiveManager* t3 = sArchiveManager::getInstance();
+                t3->addTagEx(t2, rArchiveListArray::convTagId(mTagName.ptr()));
+                sArchiveManager::getInstance()->attestationTicket(mImgArcTicket);
+                if (!mIsCreateGuideRequest) {
+                    mIsCreateGuideRequest = true;
+                    sTutorialGuide::getInstance()->createGuideData(mGuideNo);
+                }
+                if (mpGUIRes == nullptr) {
+                    u32 t4 = getArcTag(0u);
+                    if ((mpGUIRes = static_cast<rGUI*>(uiCreateResource(t4, rArchiveListArray::convSearchId("RES_ID_POP_TUTORIAL_GUI"), 129u, 1448850860l))) != nullptr) {
+                        if (mpGUIMsg == nullptr) {
+                            u32 t5 = getArcTag(0u);
+                            if ((mpGUIMsg = static_cast<rGUIMessage*>(uiCreateResource(t5, rArchiveListArray::convSearchId("RES_ID_TUTORIAL_GMD"), 129u, 0l))) != nullptr) {
+                                return true;
+                            } else {
+                                return false;
+                            }
+                        } else {
+                            return true;
+                        }
+                    } else {
+                        return false;
+                    }
+                } else {
+                    if (mpGUIMsg == nullptr) {
+                        u32 t5 = getArcTag(0u);
+                        if ((mpGUIMsg = static_cast<rGUIMessage*>(uiCreateResource(t5, rArchiveListArray::convSearchId("RES_ID_TUTORIAL_GMD"), 129u, 0l))) != nullptr) {
+                            return true;
+                        } else {
+                            return false;
+                        }
+                    } else {
+                        return true;
+                    }
+                }
+            } else {
+                if (!mIsCreateGuideRequest) {
+                    mIsCreateGuideRequest = true;
+                    sTutorialGuide::getInstance()->createGuideData(mGuideNo);
+                }
+                if (mpGUIRes == nullptr) {
+                    u32 t4 = getArcTag(0u);
+                    if ((mpGUIRes = static_cast<rGUI*>(uiCreateResource(t4, rArchiveListArray::convSearchId("RES_ID_POP_TUTORIAL_GUI"), 129u, 1448850860l))) != nullptr) {
+                        if (mpGUIMsg == nullptr) {
+                            u32 t5 = getArcTag(0u);
+                            if ((mpGUIMsg = static_cast<rGUIMessage*>(uiCreateResource(t5, rArchiveListArray::convSearchId("RES_ID_TUTORIAL_GMD"), 129u, 0l))) != nullptr) {
+                                return true;
+                            } else {
+                                return false;
+                            }
+                        } else {
+                            return true;
+                        }
+                    } else {
+                        return false;
+                    }
+                } else {
+                    if (mpGUIMsg == nullptr) {
+                        u32 t5 = getArcTag(0u);
+                        if ((mpGUIMsg = static_cast<rGUIMessage*>(uiCreateResource(t5, rArchiveListArray::convSearchId("RES_ID_TUTORIAL_GMD"), 129u, 0l))) != nullptr) {
+                            return true;
+                        } else {
+                            return false;
+                        }
+                    } else {
+                        return true;
+                    }
+                }
+            }
+        } else {
+            if (!mIsCreateGuideRequest) {
+                mIsCreateGuideRequest = true;
+                sTutorialGuide::getInstance()->createGuideData(mGuideNo);
+            }
+            if (mpGUIRes == nullptr) {
+                u32 t4 = getArcTag(0u);
+                if ((mpGUIRes = static_cast<rGUI*>(uiCreateResource(t4, rArchiveListArray::convSearchId("RES_ID_POP_TUTORIAL_GUI"), 129u, 1448850860l))) != nullptr) {
+                    if (mpGUIMsg == nullptr) {
+                        u32 t5 = getArcTag(0u);
+                        if ((mpGUIMsg = static_cast<rGUIMessage*>(uiCreateResource(t5, rArchiveListArray::convSearchId("RES_ID_TUTORIAL_GMD"), 129u, 0l))) != nullptr) {
+                            return true;
+                        } else {
+                            return false;
+                        }
+                    } else {
+                        return true;
+                    }
+                } else {
+                    return false;
+                }
+            } else {
+                if (mpGUIMsg == nullptr) {
+                    u32 t5 = getArcTag(0u);
+                    if ((mpGUIMsg = static_cast<rGUIMessage*>(uiCreateResource(t5, rArchiveListArray::convSearchId("RES_ID_TUTORIAL_GMD"), 129u, 0l))) != nullptr) {
+                        return true;
+                    } else {
+                        return false;
+                    }
+                } else {
+                    return true;
+                }
+            }
+        }
+    } else {
+        sTutorialGuide::getInstance()->loadGuideArc(mGuideNo);
+        return false;
+    }
 }
 
 __attribute__((weak)) void uGUITutorialPop::setup() {

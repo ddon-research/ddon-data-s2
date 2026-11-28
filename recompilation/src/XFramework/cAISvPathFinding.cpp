@@ -181,8 +181,17 @@ __attribute__((weak)) bool cAISvNavPathFinding::intersectNode(cAIGraph::Node* pN
 }
 
 __attribute__((weak)) bool cAISvNavPathFinding::intersectNode(cAIGraph::Node* pNode, const MtOBB& o, bool useWorldOffset) {
-    DDON_STUB("cAISvNavPathFinding::intersectNode")
-    return {};
+    const navCell* t1 = &mpNavCell[pNode->mID];
+    MtVector3 t2 = mpVertex[t1->mpVertexIndex[0]];
+    MtVector3 t3 = mpVertex[t1->mpVertexIndex[1]];
+    MtVector3 t4 = mpVertex[t1->mpVertexIndex[2]];
+        if (useWorldOffset && mEnableWorldOffset) {
+            t2 = t2 + mWorldOffset;
+            t3 = t3 + mWorldOffset;
+            t4 = t4 + mWorldOffset;
+        }
+    MtTriangle tri(t2, t3, t4);
+    return MtCollision::intersect(tri, o);
 }
 
 inline cAISvNavPathFinding::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

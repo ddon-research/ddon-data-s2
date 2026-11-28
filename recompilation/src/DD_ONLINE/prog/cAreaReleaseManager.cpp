@@ -132,8 +132,15 @@ void cAreaReleaseManager::disableReleaseInfoRequest() {
 }
 
 __attribute__((weak)) void cAreaReleaseManager::callbackInstanceAreaReset() {
-    DDON_STUB("cAreaReleaseManager::callbackInstanceAreaReset")
-    /* stub */
+    for (u32 i = 0; i < 8; ++i) {
+        mResetStageNoPt[i] = -1;
+        cContextInstance* pInst = sContextManager::getInstance()->getContextPartyPlayerIndex(i, true);
+        if (pInst != nullptr) {
+            mResetStageNoPt[i] = cContextInterface::getStageNo(pInst, nullptr);
+        }
+    }
+    mIsRequested = false;
+    mResetStageNo = sGame::getInstance()->getStageNo();
 }
 
 bool cAreaReleaseManager::isEnableSendMsg() {

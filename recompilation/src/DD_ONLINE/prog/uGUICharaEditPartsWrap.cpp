@@ -2041,8 +2041,23 @@ void uGUICharaEditPartsWrap::cPartsMyName::evInputPartsDecide() {
 }
 
 __attribute__((weak)) void uGUICharaEditPartsWrap::cPartsMyName::evInputPartsClose() {
-    DDON_STUB("uGUICharaEditPartsWrap::cPartsMyName::evInputPartsClose")
-    /* stub */
+    if (mpCharacterEdit == nullptr) {
+        return;
+    }
+    cPartsBase::evInputPartsClose();
+    mTextFirst.closeKeyboard(true);
+    mTextLast.closeKeyboard(true);
+    MtString str;
+    cGUIUtility::convertEditNameString(str, mTextFirst.mMsg.ptr());
+    mTextFirst.setMessage(str.ptr());
+    cGUIUtility::convertEditNameString(str, mTextLast.mMsg.ptr());
+    mTextLast.setMessage(str.ptr());
+    uGUICharacterEdit* pEdit = mpGuiCharacterEdit;
+    if (pEdit != nullptr) {
+        pEdit->setFirstName(mTextFirst.mMsg.ptr());
+        pEdit->setLastName(mTextLast.mMsg.ptr());
+    }
+    checkNameInvalid();
 }
 
 __attribute__((weak)) void uGUICharaEditPartsWrap::cPartsMyName::evInputNameInputCancel() {

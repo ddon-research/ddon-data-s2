@@ -44,8 +44,21 @@ u32 nInputText::CandidateList::getCandidateListSelectIndex() const {
 }
 
 nInputText::Context::Context() {
-    DDON_STUB("nInputText::Context::Context")
-    /* stub */
+    mState = 0;
+    mInputString.mIndex = 0;
+    mInputString.mSelectIndex = 0xFFFFFFFF;
+    mInputString.mBuffer[0] = static_cast<wchar_t>(0);
+    mInputString.mBufferUtf8[0] = 0;
+    mConvertInfo.mString.mIndex = 0;
+    mConvertInfo.mString.mSelectIndex = 0xFFFFFFFF;
+    mConvertInfo.mString.mBuffer[0] = static_cast<wchar_t>(0);
+    mConvertInfo.mString.mBufferUtf8[0] = 0;
+    mConvertInfo.mInputInfo.::nIMEPS4::InputInfo::clear();
+    mCandidateList.mCandidateDispInfo.::nIMEPS4::CandidateDispInfo::clear();
+    mCaretDisp = false;
+    mIsImeAvailable = false;
+    mIsImeOn = false;
+    mConversionMode = 0;
 }
 
 void nInputText::Context::clear() {
@@ -67,8 +80,15 @@ void nInputText::Context::clear() {
 }
 
 __attribute__((weak)) void nInputText::Context::copy(const nInputText::Context& other) {
-    DDON_STUB("nInputText::Context::copy")
-    /* stub */
+    mState = other.mState;
+    mInputString.copy(other.mInputString);
+    mConvertInfo.mString.copy(other.mConvertInfo.mString);
+    mConvertInfo.mInputInfo = other.mConvertInfo.mInputInfo;
+    mCandidateList.mCandidateDispInfo = other.mCandidateList.mCandidateDispInfo;
+    mCaretDisp = other.mCaretDisp;
+    mIsImeAvailable = other.mIsImeAvailable;
+    mIsImeOn = other.mIsImeOn;
+    mConversionMode = other.mConversionMode;
 }
 
 void nInputText::Context::clearComp() {
@@ -80,13 +100,16 @@ void nInputText::Context::clearComp() {
 }
 
 nInputText::ConvertInfo::ConvertInfo() {
-    DDON_STUB("nInputText::ConvertInfo::ConvertInfo")
-    /* stub */
+    mString.mIndex = 0;
+    mString.mSelectIndex = 0xFFFFFFFF;
+    mString.mBuffer[0] = static_cast<wchar_t>(0);
+    mString.mBufferUtf8[0] = 0;
+    mInputInfo.::nIMEPS4::InputInfo::clear();
 }
 
-__attribute__((weak)) void nInputText::ConvertInfo::copy(const nInputText::ConvertInfo& other) {
-    DDON_STUB("nInputText::ConvertInfo::copy")
-    /* stub */
+void nInputText::ConvertInfo::copy(const nInputText::ConvertInfo& other) {
+    mString.copy(other.mString);
+    mInputInfo = other.mInputInfo;
 }
 
 u32 nInputText::ConvertInfo::getCaretPos() const {

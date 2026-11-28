@@ -8,9 +8,8 @@
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) void MtNetP2p::reqPeerConnect(u32* req_seq, const MtNetP2pConnectInfo* info) {
-    DDON_STUB("MtNetP2p::reqPeerConnect")
-    /* stub */
+void MtNetP2p::reqPeerConnect(u32* req_seq, const MtNetP2pConnectInfo* info) {
+    mRequestController.add(req_seq, 513, 5u, 1, info);
 }
 
 void MtNetP2p::abortRequest(u32 req_seq) {

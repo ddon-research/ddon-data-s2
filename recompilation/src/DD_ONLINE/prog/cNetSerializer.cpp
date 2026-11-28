@@ -69,8 +69,11 @@ __attribute__((weak)) void BitWriter::writeU16(u16 n) {
 }
 
 __attribute__((weak)) void BitWriter::writeU8(u8 n) {
-    DDON_STUB("BitWriter::writeU8")
-    /* stub */
+    if (mIsEliasDelta) {
+        deltaEncode<u16>(n);
+    } else {
+        writeBytes(&n, 1);
+    }
 }
 
 __attribute__((weak)) void BitWriter::writeS32(s32 n) {

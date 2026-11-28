@@ -41,8 +41,7 @@ __attribute__((weak)) void MtGeomPlane::createProperty(MtPropertyList& s) {
 }
 
 __attribute__((weak)) void MtGeomPlane::copy(const MtGeometry& input) {
-    DDON_STUB("MtGeomPlane::copy")
-    /* stub */
+    mPlane = static_cast<const MtGeomPlane&>(input).mPlane;
 }
 
 inline MtGeomPlane::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

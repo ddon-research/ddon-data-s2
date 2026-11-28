@@ -111,8 +111,13 @@ cCamExParamAnim::~cCamExParamAnim() {
 }
 
 __attribute__((weak)) cCamImpBase* cCamExParamAnim::createCamImpInstance(uCameraGame* pCamera) const {
-    DDON_STUB("cCamExParamAnim::createCamImpInstance")
-    return nullptr;
+    // workaround
+    cCamImpBase* pImp = new (::MtMemoryAllocator::getAllocator(::cCamImpAnim::DTI)->memAlloc(sizeof(cCamImpAnim), 16u, ::cCamImpAnim::DTI.getID())) cCamImpAnim();
+    // workaround
+    *reinterpret_cast<const cCamExParam**>(reinterpret_cast<char*>(pImp) + 0x20) = this;
+    // workaround
+    *reinterpret_cast<uCameraGame**>(reinterpret_cast<char*>(pImp) + 0x8) = pCamera;
+    return pImp;
 }
 
 __attribute__((weak)) void cCamExParamAnim::copy(const cCamExParam* pParam) {
@@ -148,8 +153,13 @@ cCamExParamAnim2::~cCamExParamAnim2() {
 }
 
 __attribute__((weak)) cCamImpBase* cCamExParamAnim2::createCamImpInstance(uCameraGame* pCamera) const {
-    DDON_STUB("cCamExParamAnim2::createCamImpInstance")
-    return nullptr;
+    // workaround
+    cCamImpBase* pImp = new (::MtMemoryAllocator::getAllocator(::cCamImpAnim::DTI)->memAlloc(sizeof(cCamImpAnim), 16u, ::cCamImpAnim::DTI.getID())) cCamImpAnim();
+    // workaround
+    *reinterpret_cast<const cCamExParam**>(reinterpret_cast<char*>(pImp) + 0x20) = this;
+    // workaround
+    *reinterpret_cast<uCameraGame**>(reinterpret_cast<char*>(pImp) + 0x8) = pCamera;
+    return pImp;
 }
 
 __attribute__((weak)) void cCamExParamAnim2::copy(const cCamExParam* pParam) {

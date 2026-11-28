@@ -505,6 +505,10 @@ inline void* cControl::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline void cControl::setSpdUpChk(u32 uValue) {
+    this->mSpdUpChk = uValue;
+}
+
 inline bool cControl::isExecuteMsgEvent() {
     return this->mIsExecuteMsgEvent;
 }

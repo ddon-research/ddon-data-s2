@@ -18,6 +18,7 @@
 #include "cOcdBase.h"
 #include "cOcdCustomReqInfo.h"
 #include "../../XFramework/cResource.h"
+#include "cShlNotifyInfo.h"
 #include "../../XFramework/cUnit.h"
 #include "cpActionManager.h"
 #include "cpActionRequest.h"
@@ -359,8 +360,12 @@ void cpJob02::callbackAttack(cHitInfo* pHitInfo) {
 }
 
 __attribute__((weak)) void cpJob02::callbackAttackTest(cHitInfo* pHitInfo) {
-    DDON_STUB("cpJob02::callbackAttackTest")
-    /* stub */
+    if (mpHuman != nullptr) {
+        uDDOModel* pDfdModel = pHitInfo->mpDfdModel;
+        const cAttackParam* pAtkParam = pHitInfo->mpAtkNode->getAttackParam();
+        MtVector3 hitPos(pHitInfo->mHitPos);
+        callbackCatch_sub(pAtkParam, pDfdModel, hitPos);
+    }
 }
 
 void cpJob02::callbackDamageTest(cHitInfo* pHitInfo) {
@@ -826,8 +831,14 @@ inline cpJob02::cPullUpInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t
 cpJob02::cPullUpInfo::MyDTI cpJob02::cPullUpInfo::DTI("cpJob02::cPullUpInfo", &::MtObject::DTI, 128ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* cpJob02::cPullUpInfo::MyDTI::newInstance() const {
-    DDON_STUB("cpJob02::cPullUpInfo::MyDTI::newInstance")
-    return nullptr;
+    void* t1 = MtMemoryAllocator::getAllocator(cpJob02::cPullUpInfo::DTI)->memAlloc(sizeof(cpJob02::cPullUpInfo), 16u, cpJob02::cPullUpInfo::DTI.getID());
+    // workaround
+    cpJob02::cPullUpInfo* t2 = new (t1) cpJob02::cPullUpInfo(*static_cast<cpJob02::cPullUpInfo*>(t1));
+    t2->mCheckPhase = 0;
+    t2->mInfoArray.elems[0].mIsEnable = false;
+    t2->mInfoArray.elems[1].mIsEnable = false;
+    t2->mInfoArray.elems[2].mIsEnable = false;
+    return t2;
 }
 
 const MtDTI& cpJob02::cKaenKoromoInfo::getDTI() const {

@@ -77,9 +77,8 @@ inline nCaplink::UserProfileContentListGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_na
 
 nCaplink::UserProfileContentListGetReqCtx::MyDTI nCaplink::UserProfileContentListGetReqCtx::DTI("UserProfileContentListGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 160ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nCaplink::UserProfileContentListGetReqCtx::MyDTI::newInstance() const {
-    DDON_STUB("nCaplink::UserProfileContentListGetReqCtx::MyDTI::newInstance")
-    return nullptr;
+MtObject* nCaplink::UserProfileContentListGetReqCtx::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::UserProfileContentListGetReqCtx;
 }
 
 void nCaplink::UserProfileContentListGetReqCtx::JsonParser::beginArray() {

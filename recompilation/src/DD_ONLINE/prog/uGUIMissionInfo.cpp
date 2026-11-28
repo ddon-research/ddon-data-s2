@@ -402,8 +402,21 @@ __attribute__((weak)) void uGUIMissionInfo::eventCursorBtn(bool noneFocus) {
 }
 
 __attribute__((weak)) void uGUIMissionInfo::eventCursorItem() {
-    DDON_STUB("uGUIMissionInfo::eventCursorItem")
-    /* stub */
+    for (u32 i = 0; i < 7; i++) {
+        mItemArray[i]->mRefItem.setFocus(false);
+    }
+    mRefButtonDecide.setEnable(mIsEnableOrder);
+    mRefButtonSolo.setEnable(mIsEnableOrder);
+    mRefButtonDecide.setFocus(false);
+    mRefButtonSolo.setFocus(false);
+    mRefButtonCancel.setFocus(false);
+    u32 pos = 0;
+    if (mpItemHCtrl != nullptr) {
+        pos = mpItemHCtrl->getCurrentPos();
+    }
+    if (pos < 7) {
+        mItemArray[pos]->mRefItem.setFocus(true);
+    }
 }
 
 inline uGUIMissionInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

@@ -62,6 +62,7 @@ namespace nInputText {
     class cUnicodeString
     {
         friend struct nInputText::Context;
+        friend struct nInputText::ConvertInfo;
     public:
         cUnicodeString();
         ~cUnicodeString();

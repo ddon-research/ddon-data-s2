@@ -451,8 +451,19 @@ cAIConditionTree::ConstEnumWorkNode::~ConstEnumWorkNode() {
 }
 
 __attribute__((weak)) void cAIConditionTree::ConstEnumWorkNode::setup() {
-    DDON_STUB("cAIConditionTree::ConstEnumWorkNode::setup")
-    /* stub */
+    rAIConditionTree::ConstEnumNode* pRes = static_cast<rAIConditionTree::ConstEnumNode*>(mpResource);
+    if (pRes != nullptr) {
+        alignas(nAI::EnumProp) unsigned char t1[sizeof(nAI::EnumProp)];
+        // workaround
+        nAI::EnumProp* prop = new (t1) nAI::EnumProp(pRes->mValue);
+        prop->open();
+        mValue = prop->mValue;
+        alignas(nAI::EnumProp) unsigned char t2[sizeof(nAI::EnumProp)];
+        // workaround
+        *reinterpret_cast<void**>(t1) = *reinterpret_cast<void**>(new (t2) nAI::EnumProp());
+        reinterpret_cast<MtString*>(t1 + 0x18)->~MtString();
+        reinterpret_cast<MtString*>(t1 + 0x10)->~MtString();
+    }
 }
 
 bool cAIConditionTree::ConstEnumWorkNode::operate(cAIConditionTree* pOwner) {
@@ -490,8 +501,21 @@ __attribute__((noinline)) cAIConditionTree::VariableWorkNode::~VariableWorkNode(
 }
 
 __attribute__((weak)) void cAIConditionTree::VariableWorkNode::setup() {
-    DDON_STUB("cAIConditionTree::VariableWorkNode::setup")
-    /* stub */
+    rAIConditionTree::VariableNode* pRes = static_cast<rAIConditionTree::VariableNode*>(mpResource);
+    if (pRes != nullptr) {
+        if (*reinterpret_cast<bool*>(reinterpret_cast<char*>(pRes) + 0x88)) {
+            alignas(nAI::EnumProp) unsigned char t1[sizeof(nAI::EnumProp)];
+            // workaround
+            nAI::EnumProp* prop = new (t1) nAI::EnumProp(*reinterpret_cast<nAI::EnumProp*>(reinterpret_cast<char*>(pRes) + 0x90));
+            prop->open();
+            mIndexFromEnum = prop->mValue;
+            alignas(nAI::EnumProp) unsigned char t2[sizeof(nAI::EnumProp)];
+            // workaround
+            *reinterpret_cast<void**>(t1) = *reinterpret_cast<void**>(new (t2) nAI::EnumProp());
+            reinterpret_cast<MtString*>(t1 + 0x18)->~MtString();
+            reinterpret_cast<MtString*>(t1 + 0x10)->~MtString();
+        }
+    }
 }
 
 __attribute__((weak)) bool cAIConditionTree::VariableWorkNode::operate(cAIConditionTree* pOwner) {

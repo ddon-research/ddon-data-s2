@@ -471,8 +471,8 @@ void cQuestTaskParam::resetOrderCondition() {
 }
 
 __attribute__((weak)) void cQuestTaskParam::addOrderCondition(u32 Type, s32 Param1, s32 Param2) {
-    DDON_STUB("cQuestTaskParam::addOrderCondition")
-    /* stub */
+    nQuest::cOrderCondition* pCondition = new (16u) nQuest::cOrderCondition(Type, Param1, Param2);
+    mOrderConditions.add(pCondition);
 }
 
 void cQuestTaskParam::updateOrderConditionMsg() {

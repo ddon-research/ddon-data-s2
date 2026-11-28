@@ -1,8 +1,8 @@
 // An inner load's isolation: each inner load
 // first runs in a child of its own, so whatever it reaches (a stub, a trap,
 // a crash) stays there, and only a clean one reruns in the caller's process.
-// The load/save library's host (`host.cpp`) runs it: `isolate_posix.cpp` forks; `isolate_other.cpp`, for
-// a host without `fork`, isolates nothing (`supported()` is false).
+// The load/save library's host (`host.cpp`) runs it: `isolate_posix.cpp` forks;
+// `isolate_other.cpp`, for a host without `fork`, isolates nothing (`supported()` is false).
 //
 // The rerun of a clean trial replays it: the same code from the same state,
 // so it asks the same inner requests in the same order. The child sends back

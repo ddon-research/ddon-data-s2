@@ -57,8 +57,77 @@ __attribute__((weak)) void sReward::reset() {
 }
 
 __attribute__((weak)) void sReward::move() {
-    DDON_STUB("sReward::move")
-    /* stub */
+    moveReceiveReward();
+    
+    switch (mStatusAvailableList) {
+    case 1:
+        static_cast<sNetworkExt*>(sNetwork::mpInstance)->mpGameServer->getPawnLikabilityRewardList();
+        mStatusAvailableList = 0;
+        break;
+    case 0:
+        switch (static_cast<sNetworkExt*>(sNetwork::mpInstance)->mpGameServer->mStatus[cNetGameServer::COM_PAWN_LIKABILITY_REWARD_LIST_GET]) {
+        case sNetworkExt::NET_STAT_SUCCESS:
+            mStatusAvailableList = 3;
+            break;
+        case sNetworkExt::NET_STAT_ERROR:
+            mStatusAvailableList = 4;
+            break;
+        default:
+            break;
+        }
+        break;
+    default:
+        break;
+    }
+    
+    switch (mStatusReleaseList) {
+    case 1:
+        static_cast<sNetworkExt*>(sNetwork::mpInstance)->mpGameServer->getPawnLikabilityReleasedRewardList();
+        mStatusReleaseList = 0;
+        break;
+    case 0:
+        switch (static_cast<sNetworkExt*>(sNetwork::mpInstance)->mpGameServer->mStatus[cNetGameServer::COM_PAWN_LIKABILITY_RELEASED_REWARD_LIST_GET]) {
+        case sNetworkExt::NET_STAT_SUCCESS:
+            mStatusReleaseList = 3;
+            break;
+        case sNetworkExt::NET_STAT_ERROR:
+            mStatusReleaseList = 4;
+            break;
+        default:
+            break;
+        }
+        break;
+    default:
+        break;
+    }
+    
+    switch (mStatusAvailableAchieve) {
+    case 1:
+        static_cast<sNetworkExt*>(sNetwork::mpInstance)->mpGameServer->getAchievementReceivableReward();
+        mStatusAvailableAchieve = 0;
+        break;
+    case 0:
+        switch (static_cast<sNetworkExt*>(sNetwork::mpInstance)->mpGameServer->mStatus[cNetGameServer::COM_ACHIEVEMENT_GET_RECEIVABLE_REWARD_LIST]) {
+        case sNetworkExt::NET_STAT_SUCCESS: {
+            mStatusAvailableAchieve = 3;
+            mIsAvailableAchieve = false;
+            auto* t1 = static_cast<sNetworkExt*>(sNetwork::mpInstance)->mpGameServer->getAchievementGetReceiveableRewardListPacket();
+            if (t1 && *reinterpret_cast<const u32*>(reinterpret_cast<const char*>(t1) + 0x18) != 0) {
+                mIsAvailableAchieve = true;
+            }
+            static_cast<sNetworkExt*>(sNetwork::mpInstance)->mpGameServer->clearAchievementGetReceiveableRewardListPacket();
+            break;
+        }
+        case sNetworkExt::NET_STAT_ERROR:
+            mStatusAvailableAchieve = 4;
+            break;
+        default:
+            break;
+        }
+        break;
+    default:
+        break;
+    }
 }
 
 bool sReward::isAvailableReward() {

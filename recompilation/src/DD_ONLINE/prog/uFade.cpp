@@ -81,7 +81,6 @@ inline uFade::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, 
 uFade::MyDTI uFade::DTI("uFade", &::cUnit::DTI, 96ul, 0u, 0u);
 
 __attribute__((weak)) MtObject* uFade::MyDTI::newInstance() const {
-    DDON_STUB("uFade::MyDTI::newInstance")
-    return nullptr;
+    return new (16u) uFade(0, 30.0f);
 }
 

@@ -144,8 +144,46 @@ __attribute__((weak)) bool sCapture::begin() {
 }
 
 __attribute__((weak)) bool sCapture::end() {
-    DDON_STUB("sCapture::end")
-    return {};
+    mCapture = false;
+    sMain::getInstance()->setFrameWait(mFrameWait);
+    
+    MT_CHAR* t1 = reinterpret_cast<MT_CHAR*>(sCamera::getInstance());
+    // workaround
+    *reinterpret_cast<f32*>(t1 + 0x1c) = 0.0f;
+    *reinterpret_cast<f32*>(t1 + 0x20) = 0.0f;
+    *reinterpret_cast<f32*>(t1 + 0x14) = 0.0f;
+    *reinterpret_cast<f32*>(t1 + 0x18) = 0.0f;
+    *reinterpret_cast<MtColor*>(t1 + 0xd54) = mMemBGColor;
+    
+    sMain* t2 = sMain::getInstance();
+    // workaround
+    *reinterpret_cast<bool*>(reinterpret_cast<MT_CHAR*>(t2) + 0x5c) = mFramePause;
+    sRender* t3 = sRender::getInstance();
+    t3->mMipLODBias = mMipLODBias;
+    
+    if (mpAccBuf)
+        MtMemory::getAllocator(MtAllocator::TYPE_SHARED)->memFree(mpAccBuf);
+    if (mpTempBuf)
+        MtMemory::getAllocator(MtAllocator::TYPE_SHARED)->memFree(mpTempBuf);
+    if (mpScanLine)
+        MtMemory::getAllocator(MtAllocator::TYPE_SHARED)->memFree(mpScanLine);
+    mpScanLine = nullptr;
+    mpAccBuf = nullptr;
+    mpTempBuf = nullptr;
+    
+    if (mpAccStream) {
+        delete mpAccStream;
+        mpAccStream = nullptr;
+    }
+    if (mpFile) {
+        MT_CHAR path[1024];
+        // workaround
+        strcpy(path, reinterpret_cast<const MT_CHAR*>(mpFile) + 0x18);
+        delete mpFile;
+        MtFile::remove(path);
+        mpFile = nullptr;
+    }
+    return true;
 }
 
 u32 sCapture::getAlphaType() {

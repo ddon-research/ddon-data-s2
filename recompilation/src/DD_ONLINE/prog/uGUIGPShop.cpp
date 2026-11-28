@@ -1788,8 +1788,31 @@ __attribute__((weak)) bool uGUIGPShop::manageGPDialog() {
 }
 
 __attribute__((weak)) void uGUIGPShop::updateShopMenuPointer() {
-    DDON_STUB("uGUIGPShop::updateShopMenuPointer")
-    /* stub */
+    if (mIsWindowActive) {
+        cGUIInstAnimation* t0 = mShopMenuCursor.mpInstance;
+        if (t0 == nullptr || (*reinterpret_cast<u32*>(reinterpret_cast<char*>(t0) + 0x58) & 1u) == 0u) {
+            MtVector2 vec;
+            f32 t1;
+            s32 t2 = mShopControl.getCurrentPos(0u);
+            if (t2 == 0) {
+                t1 = -15.0f;
+            } else if (t2 == 2) {
+                t1 = -10.0f;
+            } else {
+                return;
+            }
+            MtVector2 t3 = mShopMenuCursor.getPointerPos();
+            f32 t6 = 0.0f + t3.x;
+            f32 t7 = t1 + t3.y;
+            f32 t8 = t6 + mPos.x;
+            f32 t9 = t7 + mPos.y;
+            vec.x = t8;
+            vec.y = t9;
+            u32 t4 = mBasePointerPrio - mPointerPrioRange;
+            sGUI* t5 = sGUI::getInstance();
+            static_cast<sGUIExt*>(t5)->setPointerPosReq(static_cast<uGUIBase*>(this), vec, t4, static_cast<sGUIExt*>(t5)->getPrioGrpFromIssueIdx(mPrioIssueIdx), static_cast<const MtVector2*>(nullptr));
+        }
+    }
 }
 
 __attribute__((weak)) void uGUIGPShop::updateStatusMenuPointer() {
@@ -1797,9 +1820,32 @@ __attribute__((weak)) void uGUIGPShop::updateStatusMenuPointer() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIGPShop::setPointerPos(cGUIObject* pObj, const MtVector2& Ofs) {
-    DDON_STUB("uGUIGPShop::setPointerPos")
-    /* stub */
+void uGUIGPShop::setPointerPos(cGUIObject* pObj, const MtVector2& Ofs) {
+    MtVector3 pos;
+    pos.x = mPos.x + Ofs.x;
+    pos.y = mPos.y + Ofs.y;
+    pos.z = mPos.z;
+    if (pObj != nullptr) {
+        MtVector2 t1 = getObjectScreenPos(pObj, pos);
+        u32 t2 = mBasePointerPrio - mPointerPrioRange;
+        static_cast<sGUIExt*>(sGUI::getInstance())->setPointerPosReq(
+            static_cast<uGUIBase*>(this),
+            t1,
+            t2,
+            static_cast<sGUIExt*>(sGUI::getInstance())->getPrioGrpFromIssueIdx(mPrioIssueIdx),
+            nullptr);
+    } else {
+        MtVector2 t3;
+        t3.x = pos.x;
+        t3.y = pos.y;
+        u32 t4 = mBasePointerPrio - mPointerPrioRange;
+        static_cast<sGUIExt*>(sGUI::getInstance())->setPointerPosReq(
+            static_cast<uGUIBase*>(this),
+            t3,
+            t4,
+            static_cast<sGUIExt*>(sGUI::getInstance())->getPrioGrpFromIssueIdx(mPrioIssueIdx),
+            nullptr);
+    }
 }
 
 __attribute__((weak)) void uGUIGPShop::initDetail(uGUIGPShop::_ItemDetail& Detail, u32 NullInstId, u32 InfoInstId, u32 FrameInstId, u32 IconId) {

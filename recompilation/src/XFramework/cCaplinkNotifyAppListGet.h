@@ -143,6 +143,9 @@ inline void* nCaplink::NotifyAppListGetReqCtx::operator new(size_t sz, void* p_a
     return p_addr;
 }
 
+inline nCaplink::NotifyAppListGetReqCtx::NotifyAppListGetReqCtx() {
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"

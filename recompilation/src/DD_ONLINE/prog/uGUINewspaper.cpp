@@ -1356,8 +1356,51 @@ void uGUINewspaper::checkStrToEnd3Dots(MtString& rStr, MT_CTSTR pStr, u32 num) {
 }
 
 __attribute__((weak)) void uGUINewspaper::setupDialog() {
-    DDON_STUB("uGUINewspaper::setupDialog")
-    /* stub */
+    if (mpGUIDialog != nullptr) {
+        mpGUIDialog->kill();
+        mpGUIDialog = nullptr;
+    }
+    
+    uGUISystemMsg* t1 = new (16u) uGUISystemMsg(uGUISystemMsg::ERRTYPE_NONE, 0u, false);
+    mpGUIDialog = t1;
+    if (t1 == nullptr) {
+        return;
+    }
+    
+    const u32 t2 = uGUISystemMsg::MODE_DEFAULT;
+    // workaround
+    memcpy(reinterpret_cast<u8*>(t1) + 0x1d64, &t2, sizeof(t2));
+    t1->mMsgAnalyzeAutoClear = false;
+    t1->setMsgAnalyzerWork(0u, static_cast<s32>(mPartyBonusNum));
+    
+    const bool t3 = sQuestManagerExt::getInstance()->isPartyBonusOrb();
+    MT_CTSTR t4;
+    uGUISystemMsg* t5 = mpGUIDialog;
+    sGUIExt* t6 = static_cast<sGUIExt*>(sGUI::getInstance());
+    const rGUIMessage* t7 = mpGMDRes;
+    if (t3) {
+        t4 = t6->getMsgFromIdxInfo(t7, 60u);
+    } else {
+        t4 = t6->getMsgFromIdxInfo(t7, 59u);
+    }
+    t5->setText(t4, -1);
+    mpGUIDialog->setPointerPosPrio(8u);
+    
+    sUnit* t8 = sUnit::getInstance();
+    t8->addBottom(static_cast<MOVE_LINE>(t8->getNextMoveLineId(getMoveLine())), mpGUIDialog, getUnitGroup());
+    
+    uGUISystemMsg* t9 = mpGUIDialog;
+    t9->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+    // workaround
+    u8* t10 = reinterpret_cast<u8*>(t9) + 0x10;
+    u32 t11;
+    memcpy(&t11, t10, sizeof(t11));
+    const bool t12 = (t11 & 0x4807u) == 0x4802u;
+    t11 &= ~0x4000u;
+    memcpy(t10, &t11, sizeof(t11));
+    if (t12) {
+        t9->callbackChangeVisibleTrueToFalse();
+    }
 }
 
 __attribute__((weak)) void uGUINewspaper::setVisibleRewardIcons(uGUINewspaper::_QuestInfo& QuestInfo, bool visible) {

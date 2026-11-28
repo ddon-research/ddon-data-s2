@@ -68,8 +68,13 @@ MT_CTSTR rDDOModelMontage::getExt() const {
 }
 
 __attribute__((weak)) u32 rDDOModelMontage::applyMontage(uModel* pmod, u32 no) {
-    DDON_STUB("rDDOModelMontage::applyMontage")
-    return {};
+    MONTAGE* pmtg = &mpHeader->montage[no];
+    COLOR_INFO* pclr = (pmtg->modelColor >= 0) ? &mpHeader->color[pmtg->modelColor * mpHeader->material_num] : nullptr;
+    applyCoreParts(pmod, pmtg);
+    if (pclr != nullptr) {
+        applyCoreColor(pmod, pclr);
+    }
+    return no;
 }
 
 __attribute__((weak)) bool rDDOModelMontage::isModelTypeNP(u32 no) {
@@ -121,8 +126,73 @@ bool rDDOModelMontage::isBodyShakeBust(u32 no) {
 }
 
 __attribute__((weak)) u32 rDDOModelMontage::getHideInfo(u32 no) {
-    DDON_STUB("rDDOModelMontage::getHideInfo")
-    return {};
+    u32 hideInfo = 0;
+    switch (mpHeader->modelType) {
+    case 0:
+        hideInfo |= mpHeader->hide[no].mustacheOut << 0;
+        hideInfo |= mpHeader->hide[no].mustacheIn << 1;
+        hideInfo |= mpHeader->hide[no].hair << 2;
+        hideInfo |= mpHeader->hide[no].face << 3;
+        hideInfo |= mpHeader->hide[no].head << 4;
+        hideInfo |= mpHeader->hide[no].ear << 5;
+        hideInfo |= mpHeader->hide[no].neck << 6;
+        hideInfo |= mpHeader->hide[no].collar << 7;
+        break;
+    case 1:
+        hideInfo |= mpHeader->hide[no].neck << 6;
+        hideInfo |= mpHeader->hide[no].body << 8;
+        hideInfo |= mpHeader->hide[no].arm << 9;
+        hideInfo |= mpHeader->hide[no].shoulderPlate << 12;
+        hideInfo |= mpHeader->hide[no].exceptWBHand << 13;
+        break;
+    case 2:
+        hideInfo |= mpHeader->hide[no].waist << 15;
+        hideInfo |= mpHeader->hide[no].leg << 16;
+        hideInfo |= mpHeader->hide[no].foot << 17;
+        hideInfo |= mpHeader->hide[no].exceptWLFoot << 18;
+        hideInfo |= mpHeader->hide[no].WLFoot << 19;
+        break;
+    case 3:
+        hideInfo |= mpHeader->hide[no].arm << 9;
+        hideInfo |= mpHeader->hide[no].hand << 10;
+        hideInfo |= mpHeader->hide[no].WBHand << 14;
+        break;
+    case 4:
+        hideInfo |= mpHeader->hide[no].neck << 6;
+        hideInfo |= mpHeader->hide[no].body << 8;
+        hideInfo |= mpHeader->hide[no].arm << 9;
+        hideInfo |= mpHeader->hide[no].waist << 15;
+        break;
+    case 5:
+        hideInfo |= mpHeader->hide[no].waist << 15;
+        hideInfo |= mpHeader->hide[no].leg << 16;
+        hideInfo |= mpHeader->hide[no].foot << 17;
+        break;
+    case 6:
+        hideInfo |= mpHeader->hide[no].collar << 7;
+        hideInfo |= mpHeader->hide[no].shoulderPad << 11;
+        hideInfo |= mpHeader->hide[no].shoulderPlate << 12;
+        break;
+    case 7:
+    case 9:
+        hideInfo |= mpHeader->hide[no].mustacheOut << 0;
+        hideInfo |= mpHeader->hide[no].mustacheIn << 1;
+        hideInfo |= mpHeader->hide[no].hair << 2;
+        hideInfo |= mpHeader->hide[no].face << 3;
+        hideInfo |= mpHeader->hide[no].head << 4;
+        hideInfo |= mpHeader->hide[no].ear << 5;
+        hideInfo |= mpHeader->hide[no].neck << 6;
+        hideInfo |= mpHeader->hide[no].body << 8;
+        hideInfo |= mpHeader->hide[no].arm << 9;
+        hideInfo |= mpHeader->hide[no].hand << 10;
+        hideInfo |= mpHeader->hide[no].waist << 15;
+        hideInfo |= mpHeader->hide[no].leg << 16;
+        hideInfo |= mpHeader->hide[no].foot << 17;
+        break;
+    default:
+        break;
+    }
+    return hideInfo;
 }
 
 bool rDDOModelMontage::isPlayExpression(u32 no) {

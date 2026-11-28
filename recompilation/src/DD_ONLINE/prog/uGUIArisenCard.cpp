@@ -988,8 +988,31 @@ __attribute__((weak)) u32 uGUIArisenCard::startEditPose(MtObject* pDummy, MtObje
 }
 
 __attribute__((weak)) u32 uGUIArisenCard::startEditTitle(MtObject* pDummy, MtObject* pUnit) {
-    DDON_STUB("uGUIArisenCard::startEditTitle")
-    return {};
+    if (mpCardPop != nullptr) {
+        mpCardPop->mEndType = ENDTYPE_KILL;
+        mpCardPop->end();
+    }
+    mpCardPop = nullptr;
+    mpCardPop = new (16u) uGUIArisenCardPop();
+    if (mpCardPop != nullptr) {
+        mpCardPop->setMode(uGUIArisenCardPop::MODE_ACHIEVE);
+        MtVector4 pos(getInstancePositionRoot(mpItemDetailNull, nullptr));
+        uGUIArisenCardPop* t1 = mpCardPop;
+        f32 t2 = pos.x;
+        f32 t3 = pos.y;
+        f32 t4 = pos.z;
+        t1->mPos.x = t2;
+        t1->mPos.y = t3;
+        t1->mPos.z = t4;
+        t1->mPos.pad_ = 0.0f;
+        t1->setArisenCard(this);
+        sUnit* t5 = sUnit::getInstance();
+        u32 t6 = t5->getNextMoveLineId(getMoveLine());
+        uGUIArisenCardPop* t7 = mpCardPop;
+        u64 t8 = getUnitGroup();
+        t5->addBottom(static_cast<MOVE_LINE>(t6), t7, t8);
+    }
+    return 0;
 }
 
 __attribute__((weak)) void uGUIArisenCard::initOrb(cGUIInstAnimation* pInst, f32 PosY, const u16* pOrbRelease) {

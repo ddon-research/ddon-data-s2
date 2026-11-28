@@ -67,8 +67,12 @@ void nCaplink::NotifyAppReadReqCtx::JsonParser::fieldName(MT_CTSTR chars, const 
 }
 
 __attribute__((weak)) void nCaplink::NotifyAppReadReqCtx::JsonParser::string(MT_CTSTR chars, const u32 length) {
-    DDON_STUB("nCaplink::NotifyAppReadReqCtx::JsonParser::string")
-    /* stub */
+    if (mbDetailMessage) {
+        nCaplink::NotifyAppReadReqCtx* t1 = mpParent;
+        MT_CHAR t0[256];
+        MtCharset::convertUTF8toSJIS(chars, -1, t0, 256);
+        t1->mDetailMessage = t0;
+    }
 }
 
 __attribute__((weak)) void nCaplink::NotifyAppReadReqCtx::JsonParser::number(u64 value) {

@@ -8,6 +8,7 @@
 #include "../MT/MtDTI.h"
 #include "../MT/MtJsonReader.h"
 #include "../MT/MtMemoryAllocator.h"
+#include "../MT/MtObject.h"
 #include "../MT/MtStream.h"
 #include "../MT/MtString.h"
 #include "cCaplink.h"
@@ -49,9 +50,8 @@ inline nCaplink::ChatGroupMemberAddReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtD
 
 nCaplink::ChatGroupMemberAddReqCtx::MyDTI nCaplink::ChatGroupMemberAddReqCtx::DTI("ChatGroupMemberAddReqCtx", &::nCaplink::HttpRequestContext::DTI, 152ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nCaplink::ChatGroupMemberAddReqCtx::MyDTI::newInstance() const {
-    DDON_STUB("nCaplink::ChatGroupMemberAddReqCtx::MyDTI::newInstance")
-    return nullptr;
+MtObject* nCaplink::ChatGroupMemberAddReqCtx::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::ChatGroupMemberAddReqCtx;
 }
 
 void nCaplink::ChatGroupMemberAddReqCtx::JsonParser::fieldName(MT_CTSTR chars, const u32 length) {

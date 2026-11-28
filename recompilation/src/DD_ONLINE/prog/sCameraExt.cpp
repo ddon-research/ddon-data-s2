@@ -115,8 +115,31 @@ void sCameraExt::applyWorldOffset(const MtVector3& offset, const MtVector3& abso
 }
 
 __attribute__((weak)) void sCameraExt::setGameCamera(u32 id) {
-    DDON_STUB("sCameraExt::setGameCamera")
-    /* stub */
+    if (mpGameCamera == nullptr) {
+        mpGameCamera = new (16u) uCameraGame;
+        if (mpGameCamera != nullptr) {
+            sUnit::getInstance()->addBottom(LINE_15, mpGameCamera, sUnitExt::GPT_CAMERA);
+            sCamera::getInstance()->reset();
+            sCamera* t1 = sCamera::getInstance();
+            uCameraGame* t2 = mpGameCamera;
+            if (t1->mThreadSafe || cSystem::mJobSafe) {
+                if (scePthreadMutexLock(&t1->mCS.mCSection) != 0) {
+                    abort();
+                }
+            }
+            (t1->*&sCameraExt::mViewport)[0].mpCamera = t2;
+            if (t1->mThreadSafe || cSystem::mJobSafe) {
+                if (scePthreadMutexUnlock(&t1->mCS.mCSection) != 0) {
+                    abort();
+                }
+            }
+            (sCamera::getInstance()->*&sCameraExt::mBGColor) = MtColor(0xff404040u);
+            mpGameCamera->init();
+        }
+    }
+    if (mpPlayerCamera == nullptr) {
+        mpPlayerCamera = new (16u) uCameraGame;
+    }
 }
 
 void sCameraExt::setMotionCamera(uCamera* pCam) {

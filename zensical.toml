@@ -42,6 +42,8 @@ nav = [
       { "Quests" = "explanation/features/quests.md" },
       { "Stages, travel and the area master" = "explanation/features/world.md" },
       { "Weather and time" = "explanation/features/weather.md" },
+      { "Jobs, skills and abilities" = "explanation/features/jobs.md" },
+      { "Items, equipment and crafting" = "explanation/features/items.md" },
     ] },
   ] },
   { "Reference" = [
@@ -53,6 +55,14 @@ nav = [
     { "World" = [
       { "Stages, areas and warp points" = "reference/world/stages.md" },
       { "World and weather enums" = "reference/world/enums.md" },
+    ] },
+    { "Jobs" = [
+      { "Job files" = "reference/jobs/files.md" },
+      { "Job enums" = "reference/jobs/enums.md" },
+    ] },
+    { "Items" = [
+      { "Item ids and the catalogue" = "reference/items/ids.md" },
+      { "Item enums" = "reference/items/enums.md" },
     ] },
     { "Archive (ARC, ARCC, ARCS)" = "reference/formats/archive.md" },
     { "XFS" = "reference/formats/xfs.md" },

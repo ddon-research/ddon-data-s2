@@ -1,0 +1,18 @@
+flowchart TD
+    files["client tables: job%02d.jlt2, base.jobbase,<br/>custom_skill_data_%02d, normal_skill_data_%02d,<br/>ability_data.abd, dgmorbres_*.dgm"]:::data
+    login["S2C at login: job data per job,<br/>learned and set skills and abilities,<br/>orb devotion (GET_*_LIST_RES, *_NTC)"]:::external
+    state["stCharacterData::mJobInfo[10], mCurrentJob<br/>cContextPlayerInfo: skill levels, palettes, abilities"]:::application
+    change["job change: sItemManager::changeJobReq<br/>(cChangeJob: mPawnId, mJob)"]:::application
+    chres["S2C_CHANGE_JOB_RES: CCharacterJobData,<br/>equipment, bag and storage items,<br/>set skills, abilities, job items"]:::external
+    comp["uHuman runs cpJobNN<br/>its archive job%02d: shells, jumps,<br/>stamina, chants"]:::application
+    exp["S2C_CHARACTER_JOB_EXP_UP_NOTICE<br/>S2C_CHARACTER_JOB_LEVEL_UP_NOTICE<br/>(job, level, job points)"]:::external
+    learn["learn or set a skill or ability<br/>C2S LEARN_*, SET_* requests"]:::external
+    lres["S2C_LEARN_SKILL_RES (job, new JP, skill id)<br/>S2C_SET_SKILL_RES, SET_ABILITY_RES"]:::external
+    orb["release an orb element<br/>S2C_RELEASE_ORB_ELEMENT_RES<br/>(rest orbs, gained parameter)"]:::external
+    files -.-> state
+    login --> state
+    state --> change --> chres --> state
+    state --> comp
+    exp --> state
+    state --> learn --> lres --> state
+    orb --> state

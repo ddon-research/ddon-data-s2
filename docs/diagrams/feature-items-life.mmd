@@ -1,0 +1,17 @@
+flowchart TD
+    load["sItemManager::loadResource<br/>base: RES_ID_ITEM_PARAM (itemlist.ipa)<br/>createIndexTable: id to record"]:::application
+    names["loadItemNameGmd<br/>gui_cmn: RES_ID_ITEM_NAME_GMD"]:::application
+    list["S2C_GET_STORAGE_ITEM_LIST_RES<br/>CDataItemList: storage, slot, UID,<br/>item id, number, colour, elements"]:::external
+    bag["cItemBag: cItemParam per slot<br/>mpItemResParam = getItemParam(id)"]:::application
+    use["useItemReq, moveItemsReq,<br/>setEquipItemReq, deleteItemReq"]:::application
+    req["C2S request<br/>(stRequest in mRequest)"]:::external
+    upd["S2C ..._RES / _NOTICE<br/>CDataItemUpdateResult:<br/>the item and its count change"]:::external
+    craft["sCraftManager: recipe, pawns, materials<br/>startCraftReq"]:::application
+    recipe["S2C_GET_CRAFT_RECIPE_RES<br/>CDataMDataCraftRecipe"]:::external
+    done["S2C_FINISH_CRAFT_NOTICE<br/>then the product's receipt"]:::external
+    load --> bag
+    names -.-> bag
+    list --> bag
+    bag --> use --> req --> upd --> bag
+    recipe --> craft --> req
+    req -.-> done -.-> upd

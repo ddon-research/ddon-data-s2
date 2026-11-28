@@ -1,0 +1,51 @@
+classDiagram
+    direction LR
+    class stCharacterData:::application {
+        mJobInfo : cJobInfo[10]
+        mBaseInfo : cHumanBaseInfo
+        mCurrentJob : u8
+        mMaxAbilityCost
+        mCardDogmaOrb, mCardJobOrbTree
+        mJobMasterInfo
+    }
+    class cJobInfo:::application {
+        mLv_pri, mExp_pri, mJobPoint_pri
+        mAtk_pri, mDef_pri, mMAtk_pri, mMDef_pri
+        resistances
+    }
+    class cContextPlayerInfo:::application {
+        mBaseInfo : cHumanBaseInfo
+        mCustomSkillLv_pri : HM_SKILL_LV[10][20]
+        mNormalSkillLv_pri : HM_SKILL_LV[10][10]
+        mCustomSkillPalletL, mCustomSkillPalletR
+        mAbilityInfoList, mAbilityLevelList[471]
+    }
+    class uHuman:::application
+    class cpJobBase:::application {
+        mpHuman : uHuman*
+    }
+    class cpJob01_to_cpJob10:::application
+    class rJobBaseParam:::data
+    class rJobLevelUpTbl2:::data {
+        cIncreaseParam2 : mLv, mAtk, mDef, mMAtk, mMDef
+    }
+    class rAcquirement:::data {
+        rCustomSkillData, rNormalSkillData
+        rAbilityData, rAbilityAddData
+    }
+    class rGUIDogmaOrb:::data {
+        cGUIDogmaOrbRes : mElementId, mParamType
+        mParamId, mParamValue, mRequireOrb
+    }
+    class rJobMasterCtrl:::data {
+        cJobMasterCtrl : mJobId, mStartJobLevel
+        mJobTutorialQuestId, mAreaId, mAreaRank
+    }
+    stCharacterData "1" *-- "10" cJobInfo : one per JOB_ID
+    rJobBaseParam ..> cJobInfo : rTbl2 of cJobInfo
+    rJobLevelUpTbl2 ..> cJobInfo : per-level gains
+    uHuman --> cpJobBase : the current job's component
+    cpJobBase <|-- cpJob01_to_cpJob10
+    cContextPlayerInfo ..> rAcquirement : skill and ability ids
+    stCharacterData ..> rGUIDogmaOrb : orb boards
+    stCharacterData ..> rJobMasterCtrl : job masters

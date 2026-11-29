@@ -130,12 +130,14 @@ Each run of digits is `#`.
 
 | Field | Offset | Values | Distinct | Least | Greatest | Commonest |
 | --- | --- | --- | --- | --- | --- | --- |
-| `AreaId` |  | 293 | 17 | `1` | `17` | `1` (39), `5` (32), `15` (27) |
+| `AreaId` |  | 293 | 17 | `1` (Hidell Plains) | `17` (Kingal Canyon) | `1` (Hidell Plains) (39), `5` (Dowe Valley) (32), `15` (Farana Plains) (27) |
 | `AreaName.En` |  | 293 | 17 |  |  | `"Hidell Plains"` (39), `"Dowe Valley"` (32), `"Farana Plains"` (27) |
 | `AreaName.Jp` |  | 293 | 17 |  |  | `"Hidell Plains"` (39), `"Dowe Valley"` (32), `"Farana Plains"` (27) |
 | `StageName.En` |  | 286 | 248 |  |  | `"House"` (15), `"Ancient Place of Rituals"` (4), `"Gritten Fort"` (4) |
 | `StageName.Jp` |  | 286 | 248 |  |  | `"House"` (15), `"Ancient Place of Rituals"` (4), `"Gritten Fort"` (4) |
-| `StageNo` |  | 293 | 291 | `100` | `960` | `511` (2), `864` (2), `100` (1) |
+| `StageNo` |  | 293 | 291 | `100` (Lestania) | `960` (The Foreigner's Cave) | `511` (Miners' Secret Route) (2), `864` (2), `100` (Lestania) (1) |
+
+Names from [`names.tsv`](../../names/names.tsv), the game's message files: `ui/gui_cmn/ui/00_message/common/area_list.gmd` (`AREA_NAME_1`, `AREA_NAME_15`, `AREA_NAME_17`, `AREA_NAME_5`); `ui/gui_cmn/ui/00_message/common/stage_list.gmd` (`STAGE_NAME_1`, `STAGE_NAME_446`, `STAGE_NAME_96`).
 
 #### Classes the extractor names
 

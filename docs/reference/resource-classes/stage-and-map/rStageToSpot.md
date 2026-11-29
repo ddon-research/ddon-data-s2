@@ -126,8 +126,10 @@ Each run of digits is `#`.
 | Field | Offset | Values | Distinct | Least | Greatest | Commonest |
 | --- | --- | --- | --- | --- | --- | --- |
 | `mStageNo` | 0x8 | 191 | 158 | `110` | `952` | `121` (7), `123` (6), `110` (4) |
-| `mSpotId` | 0xc | 191 | 190 | `450` | `825` | `480` (2), `450` (1), `456` (1) |
+| `mSpotId` | 0xc | 191 | 190 | `450` (The White Dragon Temple) | `825` (The Rift's Inner Depths) | `480` (Mergoda Ruins) (2), `450` (The White Dragon Temple) (1), `456` (Hobolic Cave) (1) |
 | `mRecommendLevel` | 0x10 | 191 | 63 | `1` | `79` | `60` (13), `70` (12), `72` (9) |
+
+Names from [`names.tsv`](../../names/names.tsv), the game's message files: `ui/gui_cmn/ui/00_message/common/spot_name.gmd` (`SPOT_NAME_450`, `SPOT_NAME_456`, `SPOT_NAME_480`, `SPOT_NAME_825`).
 
 #### Decoded sample
 

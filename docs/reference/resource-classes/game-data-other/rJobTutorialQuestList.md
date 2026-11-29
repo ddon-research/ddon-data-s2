@@ -154,9 +154,11 @@ Each run of digits is `#`.
 
 | Field | Offset | Values | Distinct | Least | Greatest | Commonest |
 | --- | --- | --- | --- | --- | --- | --- |
-| `QuestId` |  | 14 | 14 | `60000001` | `60200050` | `60000001` (1), `60000003` (1), `60000004` (1) |
+| `QuestId` |  | 14 | 14 | `60000001` (Fighter Tactics Trial: Break Attack) | `60200050` (Spirit Lancer Tactics Trial: A Spirit Lance) | `60000001` (Fighter Tactics Trial: Break Attack) (1), `60000003` (Fighter Tactics Trial: A Stubborn Shield) (1), `60000004` (Priest Tactics Trial: Purification) (1) |
 | `QuestName.En` |  | 14 | 14 |  |  | `"Alchemist Tactics Trial: Alchemy"` (1), `"Element Archer Tactics Trial: A Magick B…"` (1), `"Fighter Tactics Trial: A Stubborn Shield"` (1) |
 | `QuestName.Jp` |  | 14 | 14 |  |  | `"Alchemist Tactics Trial: Alchemy"` (1), `"Element Archer Tactics Trial: A Magick B…"` (1), `"Fighter Tactics Trial: A Stubborn Shield"` (1) |
+
+Names from [`names.tsv`](../../names/names.tsv), the game's message files: `quest/q60000001/ui/00_message/quest_info/q60000001_00.gmd` (`q60000001_00_19`); `quest/q60000003/ui/00_message/quest_info/q60000003_00.gmd` (`q60000003_00_20`); `quest/q60000004/ui/00_message/quest_info/q60000004_00.gmd` (`q60000004_00_21`); `quest/q60200050/ui/00_message/quest_info/q60200050_00.gmd` (`q60200050_00_172`).
 
 #### Classes the extractor names
 

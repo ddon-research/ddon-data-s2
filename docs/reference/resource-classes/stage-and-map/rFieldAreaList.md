@@ -163,7 +163,7 @@ Each run of digits is `#`.
 
 | Field | Offset | Values | Distinct | Least | Greatest | Commonest |
 | --- | --- | --- | --- | --- | --- | --- |
-| `AreaId` |  | 5 | 2 | `0` | `12` | `0` (3), `12` (2) |
+| `AreaId` |  | 5 | 2 | `0` | `12` (Mergoda Ruins) | `0` (3), `12` (Mergoda Ruins) (2) |
 | `BelongStageNoList` |  | 3 | 1 |  |  | `[]` (3) |
 | `FieldAreaId` |  | 5 | 5 | `1` | `5` | `1` (1), `2` (1), `3` (1) |
 | `FieldAreaName.En` |  | 5 | 5 |  |  | `"Bloodbane Isle"` (1), `"Lestania"` (1), `"Mergoda Lower Level"` (1) |
@@ -180,6 +180,8 @@ Each run of digits is `#`.
 | `BelongStageNoList[].StageName.En` |  | 8 | 7 |  |  | `"Mergodan Residence"` (2), `"An Alchemist's Home"` (1), `"Elixir Refining Chamber"` (1) |
 | `BelongStageNoList[].StageName.Jp` |  | 8 | 7 |  |  | `"Mergodan Residence"` (2), `"An Alchemist's Home"` (1), `"Elixir Refining Chamber"` (1) |
 | `BelongStageNoList[].StageNo` |  | 9 | 9 | `578` | `843` | `578` (1), `602` (1), `611` (1) |
+
+Names from [`names.tsv`](../../names/names.tsv), the game's message files: `ui/gui_cmn/ui/00_message/common/area_list.gmd` (`AREA_NAME_12`).
 
 #### Classes the extractor names
 

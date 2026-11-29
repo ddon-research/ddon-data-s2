@@ -133,9 +133,11 @@ Each run of digits is `#`.
 
 | Field | Offset | Values | Distinct | Least | Greatest | Commonest |
 | --- | --- | --- | --- | --- | --- | --- |
-| `mItemId` | 0x8 | 90 | 90 | `11760` | `17105` | `11760` (1), `13225` (1), `13226` (1) |
+| `mItemId` | 0x8 | 90 | 90 | `11760` (Arisen's Desk) | `17105` (PlayStation® Awards Trophy) | `11760` (Arisen's Desk) (1), `13225` (Mini Table) (1), `13226` (Cabinet) (1) |
 | `mLayoutId` | 0xc | 90 | 34 | `1` | `38` | `17` (8), `4` (8), `14` (5) |
 | `mOmId` | 0x10 | 90 | 79 | `502930` | `999999` | `999999` (12), `502930` (1), `502931` (1) |
+
+Names from [`names.tsv`](../../names/names.tsv), the game's message files: `ui/gui_cmn/ui/00_message/common/item_name.gmd` (`ITEM_NAME_13277`, `ITEM_NAME_13278`, `ITEM_NAME_13279`, `ITEM_NAME_13366`).
 
 #### Decoded sample
 

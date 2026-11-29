@@ -132,7 +132,9 @@ Each run of digits is `#`.
 
 | Field | Offset | Values | Distinct | Least | Greatest | Commonest |
 | --- | --- | --- | --- | --- | --- | --- |
-| `mSpotId` | 0x8 | 246 | 246 | `460` | `953` | `460` (1), `461` (1), `462` (1) |
+| `mSpotId` | 0x8 | 246 | 246 | `460` (Hidell Plains) | `953` (円形舞踊場〈953〉) | `460` (Hidell Plains) (1), `461` (Breya Coast) (1), `462` (Betland Plains) (1) |
+
+Names from [`names.tsv`](../../names/names.tsv), the game's message files: `ui/gui_cmn/ui/00_message/common/spot_name.gmd` (`SPOT_NAME_460`, `SPOT_NAME_461`, `SPOT_NAME_462`, `SPOT_NAME_953`).
 
 #### Decoded sample
 

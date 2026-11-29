@@ -131,8 +131,10 @@ Each run of digits is `#`.
 
 | Field | Offset | Values | Distinct | Least | Greatest | Commonest |
 | --- | --- | --- | --- | --- | --- | --- |
-| `mItemNo` | 0x8 | 24 | 9 | `57` | `9406` | `9404` (6), `9401` (4), `9405` (3) |
+| `mItemNo` | 0x8 | 24 | 9 | `57` (Pickaxe) | `9406` (All-Purpose Lockpick) | `9404` (Artisan's Pickaxe) (6), `9401` (Enhanced Pickaxe) (4), `9405` (Artisan's Lumber Knife) (3) |
 | `mType` | 0xc | 24 | 12 | `1` | `14` | `1` (3), `12` (3), `5` (3) |
+
+Names from [`names.tsv`](../../names/names.tsv), the game's message files: `ui/gui_cmn/ui/00_message/common/item_name.gmd` (`ITEM_NAME_21`, `ITEM_NAME_76`, `ITEM_NAME_79`, `ITEM_NAME_80`, `ITEM_NAME_81`).
 
 #### Decoded sample
 

@@ -80,7 +80,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 | Field | Offset | Values | Distinct | Least | Greatest | Commonest |
 | --- | --- | --- | --- | --- | --- | --- |
 | `mType` | 0x8 | 235 | 3 | `0` | `2` | `2` (188), `0` (35), `1` (12) |
-| `mStage` | 0xa | 235 | 62 | `100` | `940` | `201` (48), `100` (25), `120` (11) |
+| `mStage` | 0xa | 235 | 62 | `100` (Lestania) | `940` (Leo's Hideout) | `201` (Audience Chamber) (48), `100` (Lestania) (25), `120` (Farana Plains) (11) |
 | `mEvNo` | 0xc | 235 | 53 | `0` | `300` | `0` (55), `5` (43), `10` (22) |
 | `mFlag` | 0xe | 235 | 7 | `0` | `80` | `0` (155), `8` (42), `16` (29) |
 | `mQuestId` | 0x18 | 235 | 1 | `0` | `0` | `0` (235) |
@@ -91,6 +91,8 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 | `mSubMixerAfter` | 0x24 | 235 | 3 | `-1` | `86` | `-1` (198), `82` (36), `86` (1) |
 | `mOmAQCScale` | 0x48 | 235 | 12 | `0.1` | `1` | `1` (166), `0.4` (14), `0.5` (14) |
 | `mVersion` | 0x4c | 235 | 1 | `0` | `0` | `0` (235) |
+
+Names from [`names.tsv`](../../names/names.tsv), the game's message files: `ui/gui_cmn/ui/00_message/common/stage_list.gmd` (`STAGE_NAME_1`, `STAGE_NAME_3`, `STAGE_NAME_342`, `STAGE_NAME_371`).
 
 ## Where the code reads it
 

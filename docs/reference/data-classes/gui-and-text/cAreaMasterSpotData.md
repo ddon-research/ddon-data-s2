@@ -35,10 +35,10 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 | Field | Offset | Values | Distinct | Least | Greatest | Commonest |
 | --- | --- | --- | --- | --- | --- | --- |
-| `mSpotId` | 0x8 | 289 | 289 | `450` | `959` | `450` (1), `451` (1), `452` (1) |
+| `mSpotId` | 0x8 | 289 | 289 | `450` (The White Dragon Temple) | `959` (イヴァノスの塔〈959〉) | `450` (The White Dragon Temple) (1), `451` (Tel) (1), `452` (Rotes) (1) |
 | `mCategoryNo` | 0xc | 289 | 4 | `1` | `4` | `4` (135), `3` (96), `2` (38) |
 | `mMessageId` | 0x10 | 289 | 24 | `0` | `23` | `0` (17), `1` (17), `10` (17) |
-| `mStageNoMap` | 0x14 | 289 | 10 | `100` | `418` | `100` (182), `120` (24), `121` (18) |
+| `mStageNoMap` | 0x14 | 289 | 10 | `100` (Lestania) | `418` (Mergoda Ruins: Royal Palace Level) | `100` (Lestania) (182), `120` (Farana Plains) (24), `121` (Elan Water Grove) (18) |
 | `mPosX` | 0x18 | 289 | 262 | `-280677` | `112189` | `-10618` (6), `-146592` (3), `-220959` (3) |
 | `mPosY` | 0x1c | 289 | 261 | `-2092` | `41602` | `1285` (6), `0` (3), `10210` (3) |
 | `mPosZ` | 0x20 | 289 | 263 | `-361707` | `197784` | `-35606` (6), `-261172` (3), `-52284` (3) |
@@ -47,6 +47,8 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 | `mKeyType` | 0x27 | 289 | 5 | `0` | `4` | `0` (265), `2` (8), `1` (6) |
 | `mMaskType` | 0x28 | 289 | 2 | `1` | `2` | `1` (226), `2` (63) |
 | `mPosHide` | 0x29 | 289 | 2 |  |  | `false` (285), `true` (4) |
+
+Names from [`names.tsv`](../../names/names.tsv), the game's message files: `ui/gui_cmn/ui/00_message/common/spot_name.gmd` (`SPOT_NAME_450`, `SPOT_NAME_451`, `SPOT_NAME_452`, `SPOT_NAME_959`); `ui/gui_cmn/ui/00_message/common/stage_list.gmd` (`STAGE_NAME_1`, `STAGE_NAME_371`, `STAGE_NAME_372`, `STAGE_NAME_84`).
 
 ## Where the code reads it
 

@@ -31,11 +31,13 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 | Field | Offset | Values | Distinct | Least | Greatest | Commonest |
 | --- | --- | --- | --- | --- | --- | --- |
-| `mJob` | 0x8 | 230 | 11 | `1` | `255` | `2` (27), `9` (26), `1` (24) |
+| `mJob` | 0x8 | 230 | 11 | `1` (Fighter) | `255` | `2` (Seeker) (27), `9` (Alchemist) (26), `1` (Fighter) (24) |
 | `mActNo` | 0xc | 230 | 86 | `-1` | `8231` | `4096` (11), `8192` (8), `8193` (8) |
 | `mNormalSkillId` | 0x10 | 230 | 2 | `1` | `255` | `255` (223), `1` (7) |
 | `mInputInfo` | 0x24 | 230 | 13 | `0` | `13` | `3` (133), `1` (48), `2` (18) |
 | `mInputInfoReady` | 0x28 | 230 | 3 | `0` | `6` | `0` (193), `6` (32), `5` (5) |
+
+Names from [`names.tsv`](../../names/names.tsv), the game's message files: `ui/gui_cmn/ui/00_message/common/job_name.gmd` (`JOB_NAME_1`, `JOB_NAME_2`, `JOB_NAME_9`).
 
 ## Where the code reads it
 

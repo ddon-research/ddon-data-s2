@@ -24,7 +24,9 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 | Field | Offset | Values | Distinct | Least | Greatest | Commonest |
 | --- | --- | --- | --- | --- | --- | --- |
-| `mItemId` | 0x8 | 210 | 70 | `0` | `9902` | `0` (65), `997` (7), `1012` (4) |
+| `mItemId` | 0x8 | 210 | 70 | `0` | `9902` (Benefit Cloak) | `0` (65), `997` (Limber Metal Hose) (7), `1012` (Wiseman Cloak) (4) |
+
+Names from [`names.tsv`](../../names/names.tsv), the game's message files: `ui/gui_cmn/ui/00_message/common/item_name.gmd` (`ITEM_NAME_12055`, `ITEM_NAME_12431`, `ITEM_NAME_12676`).
 
 ## Where the code reads it
 

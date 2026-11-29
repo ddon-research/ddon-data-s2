@@ -488,10 +488,6 @@
 
 *[Materials]: a file of materials and the textures they sample: each material is a shader with its blend, depth and rasterizer states and its switches
 
-*[material]: a file of materials and the textures they sample: each material is a shader with its blend, depth and rasterizer states and its switches
-
-*[materials]: a file of materials and the textures they sample: each material is a shader with its blend, depth and rasterizer states and its switches
-
 *[Mip level]: one of a texture's copies, each half the size of the one before; the load can skip up to five of the largest for the scene's texture detail
 
 *[Mip levels]: one of a texture's copies, each half the size of the one before; the load can skip up to five of the largest for the scene's texture detail

@@ -52,9 +52,6 @@ DATED = {
 # Files a running rewrite still holds; each entry goes when that rewrite lands.
 PENDING = {
     "docs/explanation/": "the explanation pages' style rewrite removes these mentions",
-    "docs/reference/data-classes/": "the data-model pages' generator rewrite removes these mentions",
-    "docs/reference/resource-classes/stage-and-map/rLayout.md": "its Data model section names the decoder's "
-    "private path; the data-model rewrite removes it",
 }
 
 

@@ -58,9 +58,10 @@ function stripIndent(line, indent) {
   return line.slice(Math.min(leading, indent));
 }
 
-// Class pages sit under reference/resource-classes/<category>/ and are reached from their
-// category's index page, which the nav lists; the nav does not list each class.
-const classPage = /^reference\/resource-classes\/[^/]+\/(?!index\.md$)[^/]+\.md$/;
+// Class pages sit under reference/resource-classes/<category>/ and reference/data-classes/<category>/
+// and are reached from their category's index page, which the nav lists; the nav does not list
+// each class (one rule for both class trees).
+const classPage = /^reference\/(?:resource|data)-classes\/[^/]+\/(?!index\.md$)[^/]+\.md$/;
 
 function linkedFromIndex(page) {
   const index = join(repositoryDirectory, "docs", dirname(page), "index.md");

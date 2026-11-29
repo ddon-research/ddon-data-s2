@@ -1,9 +1,9 @@
 # Item names: Craft recipes
 
 !!! note "Where the text comes from"
-    *Name (JP)* is the game's own Japanese text, read from the message files of an unpatched client (build 02030010 for the stage, area, spot, land, job and item names, build 01010004, [season](../../glossary.md#season) 1, for the enemy, NPC and [quest](../../glossary.md#quest) names; a name that a table row points at comes through that build's own copy of the table, so it is the same id's). *Name (EN)* is the text the documented client, build 02030004, carries in the same message file under the same key: a translation patch wrote it there (the community's riftcrystal DDON-Translation data, which has no licence file), so it is that client's text as it stands, not the game's. How the names resolve: [Names](../index.md).
+    *Name (JP)* is the game's own Japanese text, read from the message files of an unpatched client (build 02030010 for the stage, area, spot, land, job and item names, build 01010004, [season](../../glossary.md#season) 1, for the enemy, NPC and [quest](../../glossary.md#quest) names; a name that a table row points at comes through that build's own copy of the table, so it is the same id's). *Name (EN)* is the text the documented client, build 02030004, carries in the same message file under the same key: a translation patch wrote it there (the community's riftcrystal DDON-Translation data, which has no licence file), so it is that client's text as it stands, not the game's. A name the patch left in Japanese (often with its message index after it, `〈231〉`) has no *Name (EN)*: it is the game's Japanese, so it is *Name (JP)* where neither unpatched build gives the id one. How the names resolve: [Names](../index.md).
 
-The items whose record's `mCategory` is 7, `CATEGORY_CRAFT_RECIPE` ([all categories](index.md)). 58 ids; 58 with a name, 58 with the Japanese.
+The items whose record's `mCategory` is 7, `CATEGORY_CRAFT_RECIPE` ([all categories](index.md)). 58 ids; 55 with a name, 58 with the Japanese.
 
 | Item id | Key | Name (EN) | Name (JP) |
 | --- | --- | --- | --- |
@@ -30,7 +30,7 @@ The items whose record's `mCategory` is 7, `CATEGORY_CRAFT_RECIPE` ([all categor
 | 13370 | ITEM_NAME_13387 | Bath - Vitality Hot Tub | お風呂・活力の湯 |
 | 16202 | ITEM_NAME_13388 | Room Light - Sunrise | ルームライト・サンライズ |
 | 16203 | ITEM_NAME_13389 | Room Light - Ocean | ルームライト・オーシャン |
-| 16204 | ITEM_NAME_13390 | 風格のある机〈16204〉 | 風格のある机 |
+| 16204 | ITEM_NAME_13390 |  | 風格のある机 |
 | 16205 | ITEM_NAME_13391 | Jukebox | ジュークボックス |
 | 16206 | ITEM_NAME_13392 | Elegant Carpet | エレガントなカーペット |
 | 16207 | ITEM_NAME_13393 | Exotic Carpet | エキゾチックなカーペット |
@@ -48,7 +48,7 @@ The items whose record's `mCategory` is 7, `CATEGORY_CRAFT_RECIPE` ([all categor
 | 16219 | ITEM_NAME_13405 | Table - Ocean | テーブル・オーシャン |
 | 16220 | ITEM_NAME_13406 | Table - Flower Pot | テーブル・フラワーポット |
 | 16221 | ITEM_NAME_13407 | Sealed Crystal Tree | 封印された樹晶 |
-| 16222 | ITEM_NAME_13408 | 解放された樹晶〈16222〉 | 解放された樹晶 |
+| 16222 | ITEM_NAME_13408 |  | 解放された樹晶 |
 | 16223 | ITEM_NAME_13409 | Arisen's Loungewear (Type 1) | 覚者の部屋着・タイプ１ |
 | 16224 | ITEM_NAME_13410 | Arisen's Loungewear (Type 2) | 覚者の部屋着・タイプ２ |
 | 16225 | ITEM_NAME_13411 | Arisen's Loungewear (Type 3) | 覚者の部屋着・タイプ３ |
@@ -62,6 +62,6 @@ The items whose record's `mCategory` is 7, `CATEGORY_CRAFT_RECIPE` ([all categor
 | 16233 | ITEM_NAME_13419 | Servant's Sleepwear (Type 2) | 従者の寝巻き・タイプ２ |
 | 16234 | ITEM_NAME_13420 | Servant's Sleepwear (Type 3) | 従者の寝巻き・タイプ３ |
 | 16235 | ITEM_NAME_13421 | Puppet - Giant Mandragora | パペット・マンドラゴラ大 |
-| 16236 | ITEM_NAME_13422 | パペット・埋もれマンドラゴラ大〈16236〉 | パペット・埋もれマンドラゴラ大 |
+| 16236 | ITEM_NAME_13422 |  | パペット・埋もれマンドラゴラ大 |
 | 16631 | ITEM_NAME_13423 | Mandragora Lantern | マンドラゴランタン |
 | 17108 | ITEM_NAME_13424 | Special Chocolate | 特製チョコレート |

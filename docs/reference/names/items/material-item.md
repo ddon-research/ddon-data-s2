@@ -1,9 +1,9 @@
 # Item names: Material items
 
 !!! note "Where the text comes from"
-    *Name (JP)* is the game's own Japanese text, read from the message files of an unpatched client (build 02030010 for the stage, area, spot, land, job and item names, build 01010004, [season](../../glossary.md#season) 1, for the enemy, NPC and [quest](../../glossary.md#quest) names; a name that a table row points at comes through that build's own copy of the table, so it is the same id's). *Name (EN)* is the text the documented client, build 02030004, carries in the same message file under the same key: a translation patch wrote it there (the community's riftcrystal DDON-Translation data, which has no licence file), so it is that client's text as it stands, not the game's. How the names resolve: [Names](../index.md).
+    *Name (JP)* is the game's own Japanese text, read from the message files of an unpatched client (build 02030010 for the stage, area, spot, land, job and item names, build 01010004, [season](../../glossary.md#season) 1, for the enemy, NPC and [quest](../../glossary.md#quest) names; a name that a table row points at comes through that build's own copy of the table, so it is the same id's). *Name (EN)* is the text the documented client, build 02030004, carries in the same message file under the same key: a translation patch wrote it there (the community's riftcrystal DDON-Translation data, which has no licence file), so it is that client's text as it stands, not the game's. A name the patch left in Japanese (often with its message index after it, `〈231〉`) has no *Name (EN)*: it is the game's Japanese, so it is *Name (JP)* where neither unpatched build gives the id one. How the names resolve: [Names](../index.md).
 
-The items whose record's `mCategory` is 2, `CATEGORY_MATERIAL_ITEM` ([all categories](index.md)). 1,224 ids; 1,224 with a name, 1,224 with the Japanese.
+The items whose record's `mCategory` is 2, `CATEGORY_MATERIAL_ITEM` ([all categories](index.md)). 1,224 ids; 1,176 with a name, 1,224 with the Japanese.
 
 | Item id | Key | Name (EN) | Name (JP) |
 | --- | --- | --- | --- |
@@ -11,8 +11,8 @@ The items whose record's `mCategory` is 2, `CATEGORY_MATERIAL_ITEM` ([all catego
 | 1054 | ITEM_NAME_331 | Low Level XP Up | 低LV時獲得XPアップ |
 | 1074 | ITEM_NAME_332 | Beast-Steak•1074 | ケモノ生肉 |
 | 1316 | ITEM_NAME_333 | Glowworm•1316 | 燐光虫 |
-| 1359 | ITEM_NAME_335 | 昇格試験Ｂ〈1359〉 | 昇格試験Ｂ |
-| 5723 | ITEM_NAME_334 | 昇格試験Ａ〈5723〉 | 昇格試験Ａ |
+| 1359 | ITEM_NAME_335 |  | 昇格試験Ｂ |
+| 5723 | ITEM_NAME_334 |  | 昇格試験Ａ |
 | 7551 | ITEM_NAME_336 | Large Beast-Steak•7551 | 大きなケモノ生肉 |
 | 7726 | ITEM_NAME_337 | Marbled Beast-Steak•7726 | 霜降りケモノ生肉 |
 | 7727 | ITEM_NAME_338 | Ambrosial Beast-Steak•7727 | 幻のケモノ生肉 |
@@ -297,7 +297,7 @@ The items whose record's `mCategory` is 2, `CATEGORY_MATERIAL_ITEM` ([all catego
 | 8029 | ITEM_NAME_617 | Dirty Sheet Metal•8029 | 汚れた謎板金 |
 | 8030 | ITEM_NAME_618 | Exquisite Metal Plate•8030 | 精緻な金属板 |
 | 8031 | ITEM_NAME_619 | Alchemized Armor Plate•8031 | 錬魔の装甲板 |
-| 8032 | ITEM_NAME_620 | 金竜王の楔〈8032〉 | 金竜王の楔 |
+| 8032 | ITEM_NAME_620 |  | 金竜王の楔 |
 | 8033 | ITEM_NAME_621 | Aliment Extractant•8033 | 精分抽出剤 |
 | 8034 | ITEM_NAME_622 | Goblin Gunpowder•8034 | ゴブリンの火薬 |
 | 8035 | ITEM_NAME_623 | Attack Upgrade Rock•8035 | 攻錬石 |
@@ -892,46 +892,46 @@ The items whose record's `mCategory` is 2, `CATEGORY_MATERIAL_ITEM` ([all catego
 | 15971 | ITEM_NAME_1212 | Murky Dragon Fang•15971 | 濁った竜牙 |
 | 15973 | ITEM_NAME_1213 | Demon Envoy's Horn•15973 | 使者の魔角 |
 | 15974 | ITEM_NAME_1214 | Envoy's Loathsome Tail•15974 | 使者の忌み尾 |
-| 15975 | ITEM_NAME_1215 | 厚い貝殻〈15975〉 | 厚い貝殻 |
-| 15976 | ITEM_NAME_1216 | 巨大な貝化石〈15976〉 | 巨大な貝化石 |
-| 15977 | ITEM_NAME_1217 | 瘤だらけの枝〈15977〉 | 瘤だらけの枝 |
-| 15978 | ITEM_NAME_1218 | 病み枝のリース〈15978〉 | 病み枝のリース |
-| 15979 | ITEM_NAME_1219 | 図入りの古布〈15979〉 | 図入りの古布 |
-| 15980 | ITEM_NAME_1220 | スピリッツタペストリー〈15980〉 | スピリッツタペストリー |
-| 15981 | ITEM_NAME_1221 | 古代ソテツ〈15981〉 | 古代ソテツ |
-| 15982 | ITEM_NAME_1222 | 最古の緑葉〈15982〉 | 最古の緑葉 |
-| 15983 | ITEM_NAME_1223 | 透明な粗砂〈15983〉 | 透明な粗砂 |
-| 15984 | ITEM_NAME_1224 | 透き通る水砂〈15984〉 | 透き通る水砂 |
-| 15985 | ITEM_NAME_1225 | いびつな木の実〈15985〉 | いびつな木の実 |
-| 15986 | ITEM_NAME_1226 | 奇妙な新芽〈15986〉 | 奇妙な新芽 |
-| 15987 | ITEM_NAME_1227 | 漆黒の獣毛〈15987〉 | 漆黒の獣毛 |
-| 15988 | ITEM_NAME_1228 | 侵食魔の骨片〈15988〉 | 侵食魔の骨片 |
-| 15989 | ITEM_NAME_1229 | 小妖精の宝冠〈15989〉 | 小妖精の宝冠 |
-| 15990 | ITEM_NAME_1230 | サンクトサップ〈15990〉 | サンクトサップ |
-| 15991 | ITEM_NAME_1231 | 怪しげな獣皮〈15991〉 | 怪しげな獣皮 |
-| 15992 | ITEM_NAME_1232 | 肉が抜けた獣皮〈15992〉 | 肉が抜けた獣皮 |
-| 15993 | ITEM_NAME_1233 | 結晶化した樹液〈15993〉 | 結晶化した樹液 |
-| 15994 | ITEM_NAME_1234 | 穢れの小羽根〈15994〉 | 穢れの小羽根 |
+| 15975 | ITEM_NAME_1215 |  | 厚い貝殻 |
+| 15976 | ITEM_NAME_1216 |  | 巨大な貝化石 |
+| 15977 | ITEM_NAME_1217 |  | 瘤だらけの枝 |
+| 15978 | ITEM_NAME_1218 |  | 病み枝のリース |
+| 15979 | ITEM_NAME_1219 |  | 図入りの古布 |
+| 15980 | ITEM_NAME_1220 |  | スピリッツタペストリー |
+| 15981 | ITEM_NAME_1221 |  | 古代ソテツ |
+| 15982 | ITEM_NAME_1222 |  | 最古の緑葉 |
+| 15983 | ITEM_NAME_1223 |  | 透明な粗砂 |
+| 15984 | ITEM_NAME_1224 |  | 透き通る水砂 |
+| 15985 | ITEM_NAME_1225 |  | いびつな木の実 |
+| 15986 | ITEM_NAME_1226 |  | 奇妙な新芽 |
+| 15987 | ITEM_NAME_1227 |  | 漆黒の獣毛 |
+| 15988 | ITEM_NAME_1228 |  | 侵食魔の骨片 |
+| 15989 | ITEM_NAME_1229 |  | 小妖精の宝冠 |
+| 15990 | ITEM_NAME_1230 |  | サンクトサップ |
+| 15991 | ITEM_NAME_1231 |  | 怪しげな獣皮 |
+| 15992 | ITEM_NAME_1232 |  | 肉が抜けた獣皮 |
+| 15993 | ITEM_NAME_1233 |  | 結晶化した樹液 |
+| 15994 | ITEM_NAME_1234 |  | 穢れの小羽根 |
 | 15995 | ITEM_NAME_1235 | Griffin Spinel•15995 | グリフィンスピネル |
-| 15996 | ITEM_NAME_1236 | 災厄を招く黒爪〈15996〉 | 災厄を招く黒爪 |
-| 15997 | ITEM_NAME_1237 | 大海の希晶〈15997〉 | 大海の希晶 |
+| 15996 | ITEM_NAME_1236 |  | 災厄を招く黒爪 |
+| 15997 | ITEM_NAME_1237 |  | 大海の希晶 |
 | 15998 | ITEM_NAME_1238 | Blue Opal | ブルーオパール |
-| 15999 | ITEM_NAME_1239 | 蒼空のブルーオパール〈15999〉 | 蒼空のブルーオパール |
-| 16000 | ITEM_NAME_1240 | 竜空のブルーオパール〈16000〉 | 竜空のブルーオパール |
-| 16001 | ITEM_NAME_1241 | 灰花岩〈16001〉 | 灰花岩 |
-| 16002 | ITEM_NAME_1242 | 滑らかな白泥〈16002〉 | 滑らかな白泥 |
-| 16003 | ITEM_NAME_1243 | モローラワン材〈16003〉 | モローラワン材 |
-| 16004 | ITEM_NAME_1244 | アダマス鉱〈16004〉 | アダマス鉱 |
-| 16005 | ITEM_NAME_1245 | 銀雪鋼のインゴット〈16005〉 | 銀雪鋼のインゴット |
-| 16006 | ITEM_NAME_1246 | エレメンタルレース〈16006〉 | エレメンタルレース |
-| 16007 | ITEM_NAME_1247 | 実影のスクロール〈16007〉 | 実影のスクロール |
-| 16008 | ITEM_NAME_1248 | か細い大腿骨〈16008〉 | か細い大腿骨 |
-| 16009 | ITEM_NAME_1249 | 護獣の緑毛〈16009〉 | 護獣の緑毛 |
-| 16010 | ITEM_NAME_1250 | 脈打つ心臓〈16010〉 | 脈打つ心臓 |
-| 16011 | ITEM_NAME_1251 | 海妖鳥の鳴管〈16011〉 | 海妖鳥の鳴管 |
-| 16012 | ITEM_NAME_1252 | 千年苔〈16012〉 | 千年苔 |
-| 16013 | ITEM_NAME_1253 | 災厄の歪み角〈16013〉 | 災厄の歪み角 |
-| 16014 | ITEM_NAME_1254 | 滅びの鷲爪〈16014〉 | 滅びの鷲爪 |
+| 15999 | ITEM_NAME_1239 |  | 蒼空のブルーオパール |
+| 16000 | ITEM_NAME_1240 |  | 竜空のブルーオパール |
+| 16001 | ITEM_NAME_1241 |  | 灰花岩 |
+| 16002 | ITEM_NAME_1242 |  | 滑らかな白泥 |
+| 16003 | ITEM_NAME_1243 |  | モローラワン材 |
+| 16004 | ITEM_NAME_1244 |  | アダマス鉱 |
+| 16005 | ITEM_NAME_1245 |  | 銀雪鋼のインゴット |
+| 16006 | ITEM_NAME_1246 |  | エレメンタルレース |
+| 16007 | ITEM_NAME_1247 |  | 実影のスクロール |
+| 16008 | ITEM_NAME_1248 |  | か細い大腿骨 |
+| 16009 | ITEM_NAME_1249 |  | 護獣の緑毛 |
+| 16010 | ITEM_NAME_1250 |  | 脈打つ心臓 |
+| 16011 | ITEM_NAME_1251 |  | 海妖鳥の鳴管 |
+| 16012 | ITEM_NAME_1252 |  | 千年苔 |
+| 16013 | ITEM_NAME_1253 |  | 災厄の歪み角 |
+| 16014 | ITEM_NAME_1254 |  | 滅びの鷲爪 |
 | 16017 | ITEM_NAME_1255 | Soldier's Loyalty | 戦徒の忠心 |
 | 16018 | ITEM_NAME_1256 | Abrasive | 研磨剤 |
 | 16019 | ITEM_NAME_1257 | Rusty Iron Lump | 錆びた鉄塊 |
@@ -1006,10 +1006,10 @@ The items whose record's `mCategory` is 2, `CATEGORY_MATERIAL_ITEM` ([all catego
 | 16115 | ITEM_NAME_1326 | Rainbow Feather•16115 | 虹色の羽 |
 | 16116 | ITEM_NAME_1327 | Discolored Organs•16116 | 変色した臓器 |
 | 16117 | ITEM_NAME_1328 | Armored Scale•16117 | 装甲状の鱗 |
-| 16118 | ITEM_NAME_1329 | 漆黒の毛皮〈16118〉 | 漆黒の毛皮 |
-| 16119 | ITEM_NAME_1330 | 蝕まれた背骨〈16119〉 | 蝕まれた背骨 |
-| 16120 | ITEM_NAME_1331 | 結晶入りの小枝〈16120〉 | 結晶入りの小枝 |
-| 16121 | ITEM_NAME_1332 | 穢れのグリフィンブラッド〈16121〉 | 穢れのグリフィンブラッド |
+| 16118 | ITEM_NAME_1329 |  | 漆黒の毛皮 |
+| 16119 | ITEM_NAME_1330 |  | 蝕まれた背骨 |
+| 16120 | ITEM_NAME_1331 |  | 結晶入りの小枝 |
+| 16121 | ITEM_NAME_1332 |  | 穢れのグリフィンブラッド |
 | 16239 | ITEM_NAME_1333 | Agile Motion LV.3 | 敏動 LV.3 |
 | 16240 | ITEM_NAME_1334 | Agile Motion LV.4 | 敏動 LV.4 |
 | 16241 | ITEM_NAME_1335 | Agile Motion LV.5 | 敏動 LV.5 |
@@ -1206,7 +1206,7 @@ The items whose record's `mCategory` is 2, `CATEGORY_MATERIAL_ITEM` ([all catego
 | 16629 | ITEM_NAME_1526 | Heaven Engraving | 天の刻印 |
 | 16630 | ITEM_NAME_1527 | Dark Engraving | 冥の刻印 |
 | 16632 | ITEM_NAME_1528 | No Engraving | 無の刻印 |
-| 16698 | ITEM_NAME_1529 | 黒騎士の思念〈16698〉 | 黒騎士の思念 |
+| 16698 | ITEM_NAME_1529 |  | 黒騎士の思念 |
 | 16699 | ITEM_NAME_1530 | Extension LV.3 | 延臨 LV.3 |
 | 16700 | ITEM_NAME_1531 | Extension LV.4 | 延臨 LV.4 |
 | 16701 | ITEM_NAME_1532 | Extension LV.5 | 延臨 LV.5 |
@@ -1229,5 +1229,5 @@ The items whose record's `mCategory` is 2, `CATEGORY_MATERIAL_ITEM` ([all catego
 | 16721 | ITEM_NAME_1549 | Evasive Spirit LV.6 | 避霊 LV.6 |
 | 16725 | ITEM_NAME_1550 | Unidentified Dragon Trinket (Spirit Lancer) | 竜彫りの秘装具【Ｓランサー】 |
 | 16800 | ITEM_NAME_1551 | 2017 New Year Jumbo Draw Ticket | 2017新春ジャンボ抽選券 |
-| 16833 | ITEM_NAME_1552 | 銀の宝珠認証〈16833〉 | 銀の宝珠認証 |
-| 16834 | ITEM_NAME_1553 | 金の宝珠認証〈16834〉 | 金の宝珠認証 |
+| 16833 | ITEM_NAME_1552 |  | 銀の宝珠認証 |
+| 16834 | ITEM_NAME_1553 |  | 金の宝珠認証 |

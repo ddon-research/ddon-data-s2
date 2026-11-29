@@ -196,7 +196,7 @@ Each run of digits is `#`.
 | `NameId` |  | 704 | 704 | `0` | `703` | `0` (1), `1` (1), `10` (1) |
 | `NpcClassName.En` |  | 704 | 61 |  |  | `"(No Title)"` (554), `"Adventure Organizer"` (16), `"Inn / Arts Support"` (16) |
 | `NpcClassName.Jp` |  | 704 | 61 |  |  | `"(No Title)"` (554), `"Adventure Organizer"` (16), `"Inn / Arts Support"` (16) |
-| `NpcId` |  | 704 | 704 | `0` | `9012` (共闘セット用NPC〈823〉) | `0` (1), `1` (The White Dragon) (1), `10` (Theodor) (1) |
+| `NpcId` |  | 704 | 704 | `0` | `9012` (共闘セット用NPC *(JP)*) | `0` (1), `1` (The White Dragon) (1), `10` (Theodor) (1) |
 | `NpcName.En` |  | 704 | 659 |  |  | `"Arisen Corps Regimental Soldier"` (13), `"Lifeless Villager"` (5), `""` (4) |
 | `NpcName.Jp` |  | 704 | 659 |  |  | `"Arisen Corps Regimental Soldier"` (13), `"Lifeless Villager"` (5), `""` (4) |
 | `Sex` |  | 704 | 4 | `0` | `3` | `1` (273), `0` (148), `2` (144) |

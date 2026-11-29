@@ -1,9 +1,9 @@
 # NPC names
 
 !!! note "Where the text comes from"
-    *Name (JP)* is the game's own Japanese text, read from the message files of an unpatched client (build 02030010 for the stage, area, spot, land, job and item names, build 01010004, [season](../glossary.md#season) 1, for the enemy, NPC and [quest](../glossary.md#quest) names; a name that a table row points at comes through that build's own copy of the table, so it is the same id's). *Name (EN)* is the text the documented client, build 02030004, carries in the same message file under the same key: a translation patch wrote it there (the community's riftcrystal DDON-Translation data, which has no licence file), so it is that client's text as it stands, not the game's. How the names resolve: [Names](index.md).
+    *Name (JP)* is the game's own Japanese text, read from the message files of an unpatched client (build 02030010 for the stage, area, spot, land, job and item names, build 01010004, [season](../glossary.md#season) 1, for the enemy, NPC and [quest](../glossary.md#quest) names; a name that a table row points at comes through that build's own copy of the table, so it is the same id's). *Name (EN)* is the text the documented client, build 02030004, carries in the same message file under the same key: a translation patch wrote it there (the community's riftcrystal DDON-Translation data, which has no licence file), so it is that client's text as it stands, not the game's. A name the patch left in Japanese (often with its message index after it, `〈231〉`) has no *Name (EN)*: it is the game's Japanese, so it is *Name (JP)* where neither unpatched build gives the id one. How the names resolve: [Names](index.md).
 
-Every NPC of the ledger (`npc/npc_common/etc/npc/npc.nll`, rNpcLedgerList): `mNameId` is the index of the name in `npc/npc_common/ui/00_message/npc/npc_name.gmd`, `mClassNameId` of the title in `npc_class_name.gmd`, `mJobId` the vocation (`job_name.gmd`) ([NPC numbers](../npcs/numbers.md)). The Japanese names come from build 01010004 (season 1), so the NPCs season 2 added have none here. 704 ids; 700 with a name, 519 with the Japanese.
+Every NPC of the ledger (`npc/npc_common/etc/npc/npc.nll`, rNpcLedgerList): `mNameId` is the index of the name in `npc/npc_common/ui/00_message/npc/npc_name.gmd`, `mClassNameId` of the title in `npc_class_name.gmd`, `mJobId` the vocation (`job_name.gmd`) ([NPC numbers](../npcs/numbers.md)). The Japanese names come from build 01010004 (season 1), so the NPCs season 2 added have none here. 704 ids; 405 with a name, 562 with the Japanese.
 
 | NPC number | Key | Name (EN) | Name (JP) | Title (EN) | Title (JP) | Job |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -257,179 +257,179 @@ Every NPC of the ledger (`npc/npc_common/etc/npc/npc.nll`, rNpcLedgerList): `mNa
 | 4507 | NPC_NAME_498 | Dian |  | Area Master / Inn |  | Priest |
 | 5000 | NPC_NAME_499 |  |  | (No Title) | （肩書なし） | None |
 | 5001 | NPC_NAME_500 |  |  | (No Title) | （肩書なし） | None |
-| 6000 | NPC_NAME_501 | 自分中心　デモ枠1〈501〉 | 自分中心　デモ枠1 | (No Title) | （肩書なし） | None |
-| 6001 | NPC_NAME_502 | 自分中心　デモ枠2〈502〉 | 自分中心　デモ枠2 | (No Title) | （肩書なし） | None |
-| 6002 | NPC_NAME_503 | 自分中心　デモ枠3〈503〉 | 自分中心　デモ枠3 | (No Title) | （肩書なし） | None |
-| 6003 | NPC_NAME_504 | 自分中心　デモ枠4〈504〉 | 自分中心　デモ枠4 | (No Title) | （肩書なし） | None |
-| 6004 | NPC_NAME_505 | 自分中心　デモ枠5〈505〉 | 自分中心　デモ枠5 | (No Title) | （肩書なし） | None |
-| 6005 | NPC_NAME_506 | 自分中心　デモ枠6〈506〉 | 自分中心　デモ枠6 | (No Title) | （肩書なし） | None |
-| 6006 | NPC_NAME_507 | 自分中心　デモ枠7〈507〉 | 自分中心　デモ枠7 | (No Title) | （肩書なし） | None |
-| 6007 | NPC_NAME_508 | 自分中心　デモ枠8〈508〉 | 自分中心　デモ枠8 | (No Title) | （肩書なし） | None |
-| 6100 | NPC_NAME_509 | メンバー共通　デモ枠1〈509〉 | メンバー共通　デモ枠1 | (No Title) | （肩書なし） | None |
-| 6101 | NPC_NAME_510 | メンバー共通　デモ枠2〈510〉 | メンバー共通　デモ枠2 | (No Title) | （肩書なし） | None |
-| 6102 | NPC_NAME_511 | メンバー共通　デモ枠3〈511〉 | メンバー共通　デモ枠3 | (No Title) | （肩書なし） | None |
-| 6103 | NPC_NAME_512 | メンバー共通　デモ枠4〈512〉 | メンバー共通　デモ枠4 | (No Title) | （肩書なし） | None |
-| 6104 | NPC_NAME_513 | メンバー共通　デモ枠5〈513〉 | メンバー共通　デモ枠5 | (No Title) | （肩書なし） | None |
-| 6105 | NPC_NAME_514 | メンバー共通　デモ枠6〈514〉 | メンバー共通　デモ枠6 | (No Title) | （肩書なし） | None |
-| 6106 | NPC_NAME_515 | メンバー共通　デモ枠7〈515〉 | メンバー共通　デモ枠7 | (No Title) | （肩書なし） | None |
-| 6107 | NPC_NAME_516 | メンバー共通　デモ枠8〈516〉 | メンバー共通　デモ枠8 | (No Title) | （肩書なし） | None |
-| 7000 | NPC_NAME_517 | クラフトリーダー1〈517〉 | クラフトリーダー1 | (No Title) | （肩書なし） | None |
-| 7001 | NPC_NAME_518 | クラフトリーダー2〈518〉 | クラフトリーダー2 | (No Title) | （肩書なし） | None |
-| 7002 | NPC_NAME_519 | クラフトリーダー3〈519〉 | クラフトリーダー3 | (No Title) | （肩書なし） | None |
-| 7003 | NPC_NAME_520 | クラフトリーダー4〈520〉 | クラフトリーダー4 | (No Title) | （肩書なし） | None |
-| 7004 | NPC_NAME_521 | クラフトリーダー5〈521〉 | クラフトリーダー5 | (No Title) | （肩書なし） | None |
-| 7005 | NPC_NAME_522 | クラフトリーダー6〈522〉 | クラフトリーダー6 | (No Title) | （肩書なし） | None |
-| 7006 | NPC_NAME_523 | クラフトサポート1〈523〉 | クラフトサポート1 | (No Title) | （肩書なし） | None |
-| 7007 | NPC_NAME_524 | クラフトサポート2〈524〉 | クラフトサポート2 | (No Title) | （肩書なし） | None |
-| 7008 | NPC_NAME_525 | クラフトサポート3〈525〉 | クラフトサポート3 | (No Title) | （肩書なし） | None |
-| 7009 | NPC_NAME_526 | クラフトサポート4〈526〉 | クラフトサポート4 | (No Title) | （肩書なし） | None |
-| 7010 | NPC_NAME_527 | クラフトサポート5〈527〉 | クラフトサポート5 | (No Title) | （肩書なし） | None |
-| 7011 | NPC_NAME_528 | クラフトサポート6〈528〉 | クラフトサポート6 | (No Title) | （肩書なし） | None |
-| 7012 | NPC_NAME_529 | クラフトサポート7〈529〉 | クラフトサポート7 | (No Title) | （肩書なし） | None |
-| 7013 | NPC_NAME_530 | クラフトサポート8〈530〉 | クラフトサポート8 | (No Title) | （肩書なし） | None |
-| 7014 | NPC_NAME_531 | クラフトサポート9〈531〉 | クラフトサポート9 | (No Title) | （肩書なし） | None |
-| 7015 | NPC_NAME_532 | クラフトサポート10〈532〉 | クラフトサポート10 | (No Title) | （肩書なし） | None |
-| 7016 | NPC_NAME_533 | クラフトサポート11〈533〉 | クラフトサポート11 | (No Title) | （肩書なし） | None |
-| 7017 | NPC_NAME_534 | クラフトサポート12〈534〉 | クラフトサポート12 | (No Title) | （肩書なし） | None |
-| 7018 | NPC_NAME_535 | クラフトサポート13〈535〉 | クラフトサポート13 | (No Title) | （肩書なし） | None |
-| 7019 | NPC_NAME_536 | クラフトサポート14〈536〉 | クラフトサポート14 | (No Title) | （肩書なし） | None |
-| 8000 | NPC_NAME_537 | 野良ポーン1〈537〉 | 野良ポーン1 | (No Title) | （肩書なし） | None |
-| 8001 | NPC_NAME_538 | 野良ポーン2〈538〉 | 野良ポーン2 | (No Title) | （肩書なし） | None |
-| 8002 | NPC_NAME_539 | 野良ポーン3〈539〉 | 野良ポーン3 | (No Title) | （肩書なし） | None |
-| 8003 | NPC_NAME_540 | 野良ポーン4〈540〉 | 野良ポーン4 | (No Title) | （肩書なし） | None |
-| 8004 | NPC_NAME_541 | 野良ポーン5〈541〉 | 野良ポーン5 | (No Title) | （肩書なし） | None |
-| 8005 | NPC_NAME_542 | 野良ポーン6〈542〉 | 野良ポーン6 | (No Title) | （肩書なし） | None |
-| 8006 | NPC_NAME_543 | 野良ポーン7〈543〉 | 野良ポーン7 | (No Title) | （肩書なし） | None |
-| 8007 | NPC_NAME_544 | 野良ポーン8〈544〉 | 野良ポーン8 | (No Title) | （肩書なし） | None |
-| 8008 | NPC_NAME_545 | 野良ポーン9〈545〉 | 野良ポーン9 | (No Title) | （肩書なし） | None |
-| 8009 | NPC_NAME_546 | 野良ポーン10〈546〉 | 野良ポーン10 | (No Title) | （肩書なし） | None |
-| 8010 | NPC_NAME_547 | 野良ポーン11〈547〉 | 野良ポーン11 | (No Title) | （肩書なし） | None |
-| 8011 | NPC_NAME_548 | 野良ポーン12〈548〉 | 野良ポーン12 | (No Title) | （肩書なし） | None |
-| 8012 | NPC_NAME_549 | 野良ポーン13〈549〉 | 野良ポーン13 | (No Title) | （肩書なし） | None |
-| 8013 | NPC_NAME_550 | 野良ポーン14〈550〉 | 野良ポーン14 | (No Title) | （肩書なし） | None |
-| 8014 | NPC_NAME_551 | 野良ポーン15〈551〉 | 野良ポーン15 | (No Title) | （肩書なし） | None |
-| 8015 | NPC_NAME_552 | 野良ポーン16〈552〉 | 野良ポーン16 | (No Title) | （肩書なし） | None |
-| 8016 | NPC_NAME_553 | 野良ポーン17〈553〉 | 野良ポーン17 | (No Title) | （肩書なし） | None |
-| 8017 | NPC_NAME_554 | 野良ポーン18〈554〉 | 野良ポーン18 | (No Title) | （肩書なし） | None |
-| 8018 | NPC_NAME_555 | 野良ポーン19〈555〉 | 野良ポーン19 | (No Title) | （肩書なし） | None |
-| 8019 | NPC_NAME_556 | 野良ポーン20〈556〉 | 野良ポーン20 | (No Title) | （肩書なし） | None |
-| 8020 | NPC_NAME_557 | 野良ポーン21〈557〉 | 野良ポーン21 | (No Title) | （肩書なし） | None |
-| 8021 | NPC_NAME_558 | 野良ポーン22〈558〉 | 野良ポーン22 | (No Title) | （肩書なし） | None |
-| 8022 | NPC_NAME_559 | 野良ポーン23〈559〉 | 野良ポーン23 | (No Title) | （肩書なし） | None |
-| 8023 | NPC_NAME_560 | 野良ポーン24〈560〉 | 野良ポーン24 | (No Title) | （肩書なし） | None |
-| 8024 | NPC_NAME_561 | 野良ポーン25〈561〉 | 野良ポーン25 | (No Title) | （肩書なし） | None |
-| 8025 | NPC_NAME_562 | 野良ポーン26〈562〉 | 野良ポーン26 | (No Title) | （肩書なし） | None |
-| 8026 | NPC_NAME_563 | 野良ポーン27〈563〉 | 野良ポーン27 | (No Title) | （肩書なし） | None |
-| 8027 | NPC_NAME_564 | 野良ポーン28〈564〉 | 野良ポーン28 | (No Title) | （肩書なし） | None |
-| 8028 | NPC_NAME_565 | 野良ポーン29〈565〉 | 野良ポーン29 | (No Title) | （肩書なし） | None |
-| 8029 | NPC_NAME_566 | 野良ポーン30〈566〉 | 野良ポーン30 | (No Title) | （肩書なし） | None |
-| 8030 | NPC_NAME_567 | 野良ポーン31〈567〉 | 野良ポーン31 | (No Title) | （肩書なし） | None |
-| 8031 | NPC_NAME_568 | 野良ポーン32〈568〉 | 野良ポーン32 | (No Title) | （肩書なし） | None |
-| 8032 | NPC_NAME_569 | 野良ポーン33〈569〉 | 野良ポーン33 | (No Title) | （肩書なし） | None |
-| 8033 | NPC_NAME_570 | 野良ポーン34〈570〉 | 野良ポーン34 | (No Title) | （肩書なし） | None |
-| 8034 | NPC_NAME_571 | 野良ポーン35〈571〉 | 野良ポーン35 | (No Title) | （肩書なし） | None |
-| 8035 | NPC_NAME_572 | 野良ポーン36〈572〉 | 野良ポーン36 | (No Title) | （肩書なし） | None |
-| 8036 | NPC_NAME_573 | 野良ポーン37〈573〉 | 野良ポーン37 | (No Title) | （肩書なし） | None |
-| 8037 | NPC_NAME_574 | 野良ポーン38〈574〉 | 野良ポーン38 | (No Title) | （肩書なし） | None |
-| 8038 | NPC_NAME_575 | 野良ポーン39〈575〉 | 野良ポーン39 | (No Title) | （肩書なし） | None |
-| 8039 | NPC_NAME_576 | 野良ポーン40〈576〉 | 野良ポーン40 | (No Title) | （肩書なし） | None |
-| 8040 | NPC_NAME_577 | 野良ポーン41〈577〉 | 野良ポーン41 | (No Title) | （肩書なし） | None |
-| 8041 | NPC_NAME_578 | 野良ポーン42〈578〉 | 野良ポーン42 | (No Title) | （肩書なし） | None |
-| 8042 | NPC_NAME_579 | 野良ポーン43〈579〉 | 野良ポーン43 | (No Title) | （肩書なし） | None |
-| 8043 | NPC_NAME_580 | 野良ポーン44〈580〉 | 野良ポーン44 | (No Title) | （肩書なし） | None |
-| 8044 | NPC_NAME_581 | 野良ポーン45〈581〉 | 野良ポーン45 | (No Title) | （肩書なし） | None |
-| 8045 | NPC_NAME_582 | 野良ポーン46〈582〉 | 野良ポーン46 | (No Title) | （肩書なし） | None |
-| 8046 | NPC_NAME_583 | 野良ポーン47〈583〉 | 野良ポーン47 | (No Title) | （肩書なし） | None |
-| 8047 | NPC_NAME_584 | 野良ポーン48〈584〉 | 野良ポーン48 | (No Title) | （肩書なし） | None |
-| 8048 | NPC_NAME_585 | 野良ポーン49〈585〉 | 野良ポーン49 | (No Title) | （肩書なし） | None |
-| 8049 | NPC_NAME_586 | 野良ポーン50〈586〉 | 野良ポーン50 | (No Title) | （肩書なし） | None |
-| 8050 | NPC_NAME_587 | 野良ポーン51〈587〉 | 野良ポーン51 | (No Title) | （肩書なし） | None |
-| 8051 | NPC_NAME_588 | 野良ポーン52〈588〉 | 野良ポーン52 | (No Title) | （肩書なし） | None |
-| 8052 | NPC_NAME_589 | 野良ポーン53〈589〉 | 野良ポーン53 | (No Title) | （肩書なし） | None |
-| 8053 | NPC_NAME_590 | 野良ポーン54〈590〉 | 野良ポーン54 | (No Title) | （肩書なし） | None |
-| 8054 | NPC_NAME_591 | 野良ポーン55〈591〉 | 野良ポーン55 | (No Title) | （肩書なし） | None |
-| 8055 | NPC_NAME_592 | 野良ポーン56〈592〉 | 野良ポーン56 | (No Title) | （肩書なし） | None |
-| 8056 | NPC_NAME_593 | 野良ポーン57〈593〉 | 野良ポーン57 | (No Title) | （肩書なし） | None |
-| 8057 | NPC_NAME_594 | 野良ポーン58〈594〉 | 野良ポーン58 | (No Title) | （肩書なし） | None |
-| 8058 | NPC_NAME_595 | 野良ポーン59〈595〉 | 野良ポーン59 | (No Title) | （肩書なし） | None |
-| 8059 | NPC_NAME_596 | 野良ポーン60〈596〉 | 野良ポーン60 | (No Title) | （肩書なし） | None |
-| 8060 | NPC_NAME_597 | 野良ポーン61〈597〉 | 野良ポーン61 | (No Title) | （肩書なし） | None |
-| 8061 | NPC_NAME_598 | 野良ポーン62〈598〉 | 野良ポーン62 | (No Title) | （肩書なし） | None |
-| 8062 | NPC_NAME_599 | 野良ポーン63〈599〉 | 野良ポーン63 | (No Title) | （肩書なし） | None |
-| 8063 | NPC_NAME_600 | 野良ポーン64〈600〉 | 野良ポーン64 | (No Title) | （肩書なし） | None |
-| 8064 | NPC_NAME_601 | 野良ポーン65〈601〉 | 野良ポーン65 | (No Title) | （肩書なし） | None |
-| 8065 | NPC_NAME_602 | 野良ポーン66〈602〉 | 野良ポーン66 | (No Title) | （肩書なし） | None |
-| 8066 | NPC_NAME_603 | 野良ポーン67〈603〉 | 野良ポーン67 | (No Title) | （肩書なし） | None |
-| 8067 | NPC_NAME_604 | 野良ポーン68〈604〉 | 野良ポーン68 | (No Title) | （肩書なし） | None |
-| 8068 | NPC_NAME_605 | 野良ポーン69〈605〉 | 野良ポーン69 | (No Title) | （肩書なし） | None |
-| 8069 | NPC_NAME_606 | 野良ポーン70〈606〉 | 野良ポーン70 | (No Title) | （肩書なし） | None |
-| 8070 | NPC_NAME_607 | 野良ポーン71〈607〉 | 野良ポーン71 | (No Title) | （肩書なし） | None |
-| 8071 | NPC_NAME_608 | 野良ポーン72〈608〉 | 野良ポーン72 | (No Title) | （肩書なし） | None |
-| 8072 | NPC_NAME_609 | 野良ポーン73〈609〉 | 野良ポーン73 | (No Title) | （肩書なし） | None |
-| 8073 | NPC_NAME_610 | 野良ポーン74〈610〉 | 野良ポーン74 | (No Title) | （肩書なし） | None |
-| 8074 | NPC_NAME_611 | 野良ポーン75〈611〉 | 野良ポーン75 | (No Title) | （肩書なし） | None |
-| 8075 | NPC_NAME_612 | 野良ポーン76〈612〉 | 野良ポーン76 | (No Title) | （肩書なし） | None |
-| 8076 | NPC_NAME_613 | 野良ポーン77〈613〉 | 野良ポーン77 | (No Title) | （肩書なし） | None |
-| 8077 | NPC_NAME_614 | 野良ポーン78〈614〉 | 野良ポーン78 | (No Title) | （肩書なし） | None |
-| 8078 | NPC_NAME_615 | 野良ポーン79〈615〉 | 野良ポーン79 | (No Title) | （肩書なし） | None |
-| 8079 | NPC_NAME_616 | 野良ポーン80〈616〉 | 野良ポーン80 | (No Title) | （肩書なし） | None |
-| 8080 | NPC_NAME_617 | 野良ポーン81〈617〉 | 野良ポーン81 | (No Title) | （肩書なし） | None |
-| 8081 | NPC_NAME_618 | 野良ポーン82〈618〉 | 野良ポーン82 | (No Title) | （肩書なし） | None |
-| 8082 | NPC_NAME_619 | 野良ポーン83〈619〉 | 野良ポーン83 | (No Title) | （肩書なし） | None |
-| 8083 | NPC_NAME_620 | 野良ポーン84〈620〉 | 野良ポーン84 | (No Title) | （肩書なし） | None |
-| 8084 | NPC_NAME_621 | 野良ポーン85〈621〉 | 野良ポーン85 | (No Title) | （肩書なし） | None |
-| 8085 | NPC_NAME_622 | 野良ポーン86〈622〉 | 野良ポーン86 | (No Title) | （肩書なし） | None |
-| 8086 | NPC_NAME_623 | 野良ポーン87〈623〉 | 野良ポーン87 | (No Title) | （肩書なし） | None |
-| 8087 | NPC_NAME_624 | 野良ポーン88〈624〉 | 野良ポーン88 | (No Title) | （肩書なし） | None |
-| 8088 | NPC_NAME_625 | 野良ポーン89〈625〉 | 野良ポーン89 | (No Title) | （肩書なし） | None |
-| 8089 | NPC_NAME_626 | 野良ポーン90〈626〉 | 野良ポーン90 | (No Title) | （肩書なし） | None |
-| 8090 | NPC_NAME_627 | 野良ポーン91〈627〉 | 野良ポーン91 | (No Title) | （肩書なし） | None |
-| 8091 | NPC_NAME_628 | 野良ポーン92〈628〉 | 野良ポーン92 | (No Title) | （肩書なし） | None |
-| 8092 | NPC_NAME_629 | 野良ポーン93〈629〉 | 野良ポーン93 | (No Title) | （肩書なし） | None |
-| 8093 | NPC_NAME_630 | 野良ポーン94〈630〉 | 野良ポーン94 | (No Title) | （肩書なし） | None |
-| 8094 | NPC_NAME_631 | 野良ポーン95〈631〉 | 野良ポーン95 | (No Title) | （肩書なし） | None |
-| 8095 | NPC_NAME_632 | 野良ポーン96〈632〉 | 野良ポーン96 | (No Title) | （肩書なし） | None |
-| 8096 | NPC_NAME_633 | 野良ポーン97〈633〉 | 野良ポーン97 | (No Title) | （肩書なし） | None |
-| 8097 | NPC_NAME_634 | 野良ポーン98〈634〉 | 野良ポーン98 | (No Title) | （肩書なし） | None |
-| 8098 | NPC_NAME_635 | 野良ポーン99〈635〉 | 野良ポーン99 | (No Title) | （肩書なし） | None |
-| 8099 | NPC_NAME_636 | 野良ポーン100〈636〉 | 野良ポーン100 | (No Title) | （肩書なし） | None |
-| 9000 | NPC_NAME_637 | 救出ポーン1〈637〉 | 救出ポーン1 | (No Title) | （肩書なし） | None |
-| 9001 | NPC_NAME_638 | 救出ポーン2〈638〉 | 救出ポーン2 | (No Title) | （肩書なし） | None |
-| 9002 | NPC_NAME_639 | 救出ポーン3〈639〉 | 救出ポーン3 | (No Title) | （肩書なし） | None |
-| 9003 | NPC_NAME_640 | 救出ポーン4〈640〉 | 救出ポーン4 | (No Title) | （肩書なし） | None |
-| 9004 | NPC_NAME_641 | 救出ポーン5〈641〉 | 救出ポーン5 | (No Title) | （肩書なし） | None |
-| 9005 | NPC_NAME_642 | 救出ポーン6〈642〉 | 救出ポーン6 | (No Title) | （肩書なし） | None |
-| 9006 | NPC_NAME_643 | 救出ポーン7〈643〉 | 救出ポーン7 | (No Title) | （肩書なし） | None |
-| 9007 | NPC_NAME_644 | 救出ポーン8〈644〉 | 救出ポーン8 | (No Title) | （肩書なし） | None |
-| 9008 | NPC_NAME_645 | 救出ポーン9〈645〉 | 救出ポーン9 | (No Title) | （肩書なし） | None |
-| 9009 | NPC_NAME_646 | 救出ポーン10〈646〉 | 救出ポーン10 | (No Title) | （肩書なし） | None |
-| 9010 | NPC_NAME_647 | 共闘ポーン1〈647〉 | 共闘ポーン1 | (No Title) | （肩書なし） | None |
+| 6000 | NPC_NAME_501 |  | 自分中心　デモ枠1 | (No Title) | （肩書なし） | None |
+| 6001 | NPC_NAME_502 |  | 自分中心　デモ枠2 | (No Title) | （肩書なし） | None |
+| 6002 | NPC_NAME_503 |  | 自分中心　デモ枠3 | (No Title) | （肩書なし） | None |
+| 6003 | NPC_NAME_504 |  | 自分中心　デモ枠4 | (No Title) | （肩書なし） | None |
+| 6004 | NPC_NAME_505 |  | 自分中心　デモ枠5 | (No Title) | （肩書なし） | None |
+| 6005 | NPC_NAME_506 |  | 自分中心　デモ枠6 | (No Title) | （肩書なし） | None |
+| 6006 | NPC_NAME_507 |  | 自分中心　デモ枠7 | (No Title) | （肩書なし） | None |
+| 6007 | NPC_NAME_508 |  | 自分中心　デモ枠8 | (No Title) | （肩書なし） | None |
+| 6100 | NPC_NAME_509 |  | メンバー共通　デモ枠1 | (No Title) | （肩書なし） | None |
+| 6101 | NPC_NAME_510 |  | メンバー共通　デモ枠2 | (No Title) | （肩書なし） | None |
+| 6102 | NPC_NAME_511 |  | メンバー共通　デモ枠3 | (No Title) | （肩書なし） | None |
+| 6103 | NPC_NAME_512 |  | メンバー共通　デモ枠4 | (No Title) | （肩書なし） | None |
+| 6104 | NPC_NAME_513 |  | メンバー共通　デモ枠5 | (No Title) | （肩書なし） | None |
+| 6105 | NPC_NAME_514 |  | メンバー共通　デモ枠6 | (No Title) | （肩書なし） | None |
+| 6106 | NPC_NAME_515 |  | メンバー共通　デモ枠7 | (No Title) | （肩書なし） | None |
+| 6107 | NPC_NAME_516 |  | メンバー共通　デモ枠8 | (No Title) | （肩書なし） | None |
+| 7000 | NPC_NAME_517 |  | クラフトリーダー1 | (No Title) | （肩書なし） | None |
+| 7001 | NPC_NAME_518 |  | クラフトリーダー2 | (No Title) | （肩書なし） | None |
+| 7002 | NPC_NAME_519 |  | クラフトリーダー3 | (No Title) | （肩書なし） | None |
+| 7003 | NPC_NAME_520 |  | クラフトリーダー4 | (No Title) | （肩書なし） | None |
+| 7004 | NPC_NAME_521 |  | クラフトリーダー5 | (No Title) | （肩書なし） | None |
+| 7005 | NPC_NAME_522 |  | クラフトリーダー6 | (No Title) | （肩書なし） | None |
+| 7006 | NPC_NAME_523 |  | クラフトサポート1 | (No Title) | （肩書なし） | None |
+| 7007 | NPC_NAME_524 |  | クラフトサポート2 | (No Title) | （肩書なし） | None |
+| 7008 | NPC_NAME_525 |  | クラフトサポート3 | (No Title) | （肩書なし） | None |
+| 7009 | NPC_NAME_526 |  | クラフトサポート4 | (No Title) | （肩書なし） | None |
+| 7010 | NPC_NAME_527 |  | クラフトサポート5 | (No Title) | （肩書なし） | None |
+| 7011 | NPC_NAME_528 |  | クラフトサポート6 | (No Title) | （肩書なし） | None |
+| 7012 | NPC_NAME_529 |  | クラフトサポート7 | (No Title) | （肩書なし） | None |
+| 7013 | NPC_NAME_530 |  | クラフトサポート8 | (No Title) | （肩書なし） | None |
+| 7014 | NPC_NAME_531 |  | クラフトサポート9 | (No Title) | （肩書なし） | None |
+| 7015 | NPC_NAME_532 |  | クラフトサポート10 | (No Title) | （肩書なし） | None |
+| 7016 | NPC_NAME_533 |  | クラフトサポート11 | (No Title) | （肩書なし） | None |
+| 7017 | NPC_NAME_534 |  | クラフトサポート12 | (No Title) | （肩書なし） | None |
+| 7018 | NPC_NAME_535 |  | クラフトサポート13 | (No Title) | （肩書なし） | None |
+| 7019 | NPC_NAME_536 |  | クラフトサポート14 | (No Title) | （肩書なし） | None |
+| 8000 | NPC_NAME_537 |  | 野良ポーン1 | (No Title) | （肩書なし） | None |
+| 8001 | NPC_NAME_538 |  | 野良ポーン2 | (No Title) | （肩書なし） | None |
+| 8002 | NPC_NAME_539 |  | 野良ポーン3 | (No Title) | （肩書なし） | None |
+| 8003 | NPC_NAME_540 |  | 野良ポーン4 | (No Title) | （肩書なし） | None |
+| 8004 | NPC_NAME_541 |  | 野良ポーン5 | (No Title) | （肩書なし） | None |
+| 8005 | NPC_NAME_542 |  | 野良ポーン6 | (No Title) | （肩書なし） | None |
+| 8006 | NPC_NAME_543 |  | 野良ポーン7 | (No Title) | （肩書なし） | None |
+| 8007 | NPC_NAME_544 |  | 野良ポーン8 | (No Title) | （肩書なし） | None |
+| 8008 | NPC_NAME_545 |  | 野良ポーン9 | (No Title) | （肩書なし） | None |
+| 8009 | NPC_NAME_546 |  | 野良ポーン10 | (No Title) | （肩書なし） | None |
+| 8010 | NPC_NAME_547 |  | 野良ポーン11 | (No Title) | （肩書なし） | None |
+| 8011 | NPC_NAME_548 |  | 野良ポーン12 | (No Title) | （肩書なし） | None |
+| 8012 | NPC_NAME_549 |  | 野良ポーン13 | (No Title) | （肩書なし） | None |
+| 8013 | NPC_NAME_550 |  | 野良ポーン14 | (No Title) | （肩書なし） | None |
+| 8014 | NPC_NAME_551 |  | 野良ポーン15 | (No Title) | （肩書なし） | None |
+| 8015 | NPC_NAME_552 |  | 野良ポーン16 | (No Title) | （肩書なし） | None |
+| 8016 | NPC_NAME_553 |  | 野良ポーン17 | (No Title) | （肩書なし） | None |
+| 8017 | NPC_NAME_554 |  | 野良ポーン18 | (No Title) | （肩書なし） | None |
+| 8018 | NPC_NAME_555 |  | 野良ポーン19 | (No Title) | （肩書なし） | None |
+| 8019 | NPC_NAME_556 |  | 野良ポーン20 | (No Title) | （肩書なし） | None |
+| 8020 | NPC_NAME_557 |  | 野良ポーン21 | (No Title) | （肩書なし） | None |
+| 8021 | NPC_NAME_558 |  | 野良ポーン22 | (No Title) | （肩書なし） | None |
+| 8022 | NPC_NAME_559 |  | 野良ポーン23 | (No Title) | （肩書なし） | None |
+| 8023 | NPC_NAME_560 |  | 野良ポーン24 | (No Title) | （肩書なし） | None |
+| 8024 | NPC_NAME_561 |  | 野良ポーン25 | (No Title) | （肩書なし） | None |
+| 8025 | NPC_NAME_562 |  | 野良ポーン26 | (No Title) | （肩書なし） | None |
+| 8026 | NPC_NAME_563 |  | 野良ポーン27 | (No Title) | （肩書なし） | None |
+| 8027 | NPC_NAME_564 |  | 野良ポーン28 | (No Title) | （肩書なし） | None |
+| 8028 | NPC_NAME_565 |  | 野良ポーン29 | (No Title) | （肩書なし） | None |
+| 8029 | NPC_NAME_566 |  | 野良ポーン30 | (No Title) | （肩書なし） | None |
+| 8030 | NPC_NAME_567 |  | 野良ポーン31 | (No Title) | （肩書なし） | None |
+| 8031 | NPC_NAME_568 |  | 野良ポーン32 | (No Title) | （肩書なし） | None |
+| 8032 | NPC_NAME_569 |  | 野良ポーン33 | (No Title) | （肩書なし） | None |
+| 8033 | NPC_NAME_570 |  | 野良ポーン34 | (No Title) | （肩書なし） | None |
+| 8034 | NPC_NAME_571 |  | 野良ポーン35 | (No Title) | （肩書なし） | None |
+| 8035 | NPC_NAME_572 |  | 野良ポーン36 | (No Title) | （肩書なし） | None |
+| 8036 | NPC_NAME_573 |  | 野良ポーン37 | (No Title) | （肩書なし） | None |
+| 8037 | NPC_NAME_574 |  | 野良ポーン38 | (No Title) | （肩書なし） | None |
+| 8038 | NPC_NAME_575 |  | 野良ポーン39 | (No Title) | （肩書なし） | None |
+| 8039 | NPC_NAME_576 |  | 野良ポーン40 | (No Title) | （肩書なし） | None |
+| 8040 | NPC_NAME_577 |  | 野良ポーン41 | (No Title) | （肩書なし） | None |
+| 8041 | NPC_NAME_578 |  | 野良ポーン42 | (No Title) | （肩書なし） | None |
+| 8042 | NPC_NAME_579 |  | 野良ポーン43 | (No Title) | （肩書なし） | None |
+| 8043 | NPC_NAME_580 |  | 野良ポーン44 | (No Title) | （肩書なし） | None |
+| 8044 | NPC_NAME_581 |  | 野良ポーン45 | (No Title) | （肩書なし） | None |
+| 8045 | NPC_NAME_582 |  | 野良ポーン46 | (No Title) | （肩書なし） | None |
+| 8046 | NPC_NAME_583 |  | 野良ポーン47 | (No Title) | （肩書なし） | None |
+| 8047 | NPC_NAME_584 |  | 野良ポーン48 | (No Title) | （肩書なし） | None |
+| 8048 | NPC_NAME_585 |  | 野良ポーン49 | (No Title) | （肩書なし） | None |
+| 8049 | NPC_NAME_586 |  | 野良ポーン50 | (No Title) | （肩書なし） | None |
+| 8050 | NPC_NAME_587 |  | 野良ポーン51 | (No Title) | （肩書なし） | None |
+| 8051 | NPC_NAME_588 |  | 野良ポーン52 | (No Title) | （肩書なし） | None |
+| 8052 | NPC_NAME_589 |  | 野良ポーン53 | (No Title) | （肩書なし） | None |
+| 8053 | NPC_NAME_590 |  | 野良ポーン54 | (No Title) | （肩書なし） | None |
+| 8054 | NPC_NAME_591 |  | 野良ポーン55 | (No Title) | （肩書なし） | None |
+| 8055 | NPC_NAME_592 |  | 野良ポーン56 | (No Title) | （肩書なし） | None |
+| 8056 | NPC_NAME_593 |  | 野良ポーン57 | (No Title) | （肩書なし） | None |
+| 8057 | NPC_NAME_594 |  | 野良ポーン58 | (No Title) | （肩書なし） | None |
+| 8058 | NPC_NAME_595 |  | 野良ポーン59 | (No Title) | （肩書なし） | None |
+| 8059 | NPC_NAME_596 |  | 野良ポーン60 | (No Title) | （肩書なし） | None |
+| 8060 | NPC_NAME_597 |  | 野良ポーン61 | (No Title) | （肩書なし） | None |
+| 8061 | NPC_NAME_598 |  | 野良ポーン62 | (No Title) | （肩書なし） | None |
+| 8062 | NPC_NAME_599 |  | 野良ポーン63 | (No Title) | （肩書なし） | None |
+| 8063 | NPC_NAME_600 |  | 野良ポーン64 | (No Title) | （肩書なし） | None |
+| 8064 | NPC_NAME_601 |  | 野良ポーン65 | (No Title) | （肩書なし） | None |
+| 8065 | NPC_NAME_602 |  | 野良ポーン66 | (No Title) | （肩書なし） | None |
+| 8066 | NPC_NAME_603 |  | 野良ポーン67 | (No Title) | （肩書なし） | None |
+| 8067 | NPC_NAME_604 |  | 野良ポーン68 | (No Title) | （肩書なし） | None |
+| 8068 | NPC_NAME_605 |  | 野良ポーン69 | (No Title) | （肩書なし） | None |
+| 8069 | NPC_NAME_606 |  | 野良ポーン70 | (No Title) | （肩書なし） | None |
+| 8070 | NPC_NAME_607 |  | 野良ポーン71 | (No Title) | （肩書なし） | None |
+| 8071 | NPC_NAME_608 |  | 野良ポーン72 | (No Title) | （肩書なし） | None |
+| 8072 | NPC_NAME_609 |  | 野良ポーン73 | (No Title) | （肩書なし） | None |
+| 8073 | NPC_NAME_610 |  | 野良ポーン74 | (No Title) | （肩書なし） | None |
+| 8074 | NPC_NAME_611 |  | 野良ポーン75 | (No Title) | （肩書なし） | None |
+| 8075 | NPC_NAME_612 |  | 野良ポーン76 | (No Title) | （肩書なし） | None |
+| 8076 | NPC_NAME_613 |  | 野良ポーン77 | (No Title) | （肩書なし） | None |
+| 8077 | NPC_NAME_614 |  | 野良ポーン78 | (No Title) | （肩書なし） | None |
+| 8078 | NPC_NAME_615 |  | 野良ポーン79 | (No Title) | （肩書なし） | None |
+| 8079 | NPC_NAME_616 |  | 野良ポーン80 | (No Title) | （肩書なし） | None |
+| 8080 | NPC_NAME_617 |  | 野良ポーン81 | (No Title) | （肩書なし） | None |
+| 8081 | NPC_NAME_618 |  | 野良ポーン82 | (No Title) | （肩書なし） | None |
+| 8082 | NPC_NAME_619 |  | 野良ポーン83 | (No Title) | （肩書なし） | None |
+| 8083 | NPC_NAME_620 |  | 野良ポーン84 | (No Title) | （肩書なし） | None |
+| 8084 | NPC_NAME_621 |  | 野良ポーン85 | (No Title) | （肩書なし） | None |
+| 8085 | NPC_NAME_622 |  | 野良ポーン86 | (No Title) | （肩書なし） | None |
+| 8086 | NPC_NAME_623 |  | 野良ポーン87 | (No Title) | （肩書なし） | None |
+| 8087 | NPC_NAME_624 |  | 野良ポーン88 | (No Title) | （肩書なし） | None |
+| 8088 | NPC_NAME_625 |  | 野良ポーン89 | (No Title) | （肩書なし） | None |
+| 8089 | NPC_NAME_626 |  | 野良ポーン90 | (No Title) | （肩書なし） | None |
+| 8090 | NPC_NAME_627 |  | 野良ポーン91 | (No Title) | （肩書なし） | None |
+| 8091 | NPC_NAME_628 |  | 野良ポーン92 | (No Title) | （肩書なし） | None |
+| 8092 | NPC_NAME_629 |  | 野良ポーン93 | (No Title) | （肩書なし） | None |
+| 8093 | NPC_NAME_630 |  | 野良ポーン94 | (No Title) | （肩書なし） | None |
+| 8094 | NPC_NAME_631 |  | 野良ポーン95 | (No Title) | （肩書なし） | None |
+| 8095 | NPC_NAME_632 |  | 野良ポーン96 | (No Title) | （肩書なし） | None |
+| 8096 | NPC_NAME_633 |  | 野良ポーン97 | (No Title) | （肩書なし） | None |
+| 8097 | NPC_NAME_634 |  | 野良ポーン98 | (No Title) | （肩書なし） | None |
+| 8098 | NPC_NAME_635 |  | 野良ポーン99 | (No Title) | （肩書なし） | None |
+| 8099 | NPC_NAME_636 |  | 野良ポーン100 | (No Title) | （肩書なし） | None |
+| 9000 | NPC_NAME_637 |  | 救出ポーン1 | (No Title) | （肩書なし） | None |
+| 9001 | NPC_NAME_638 |  | 救出ポーン2 | (No Title) | （肩書なし） | None |
+| 9002 | NPC_NAME_639 |  | 救出ポーン3 | (No Title) | （肩書なし） | None |
+| 9003 | NPC_NAME_640 |  | 救出ポーン4 | (No Title) | （肩書なし） | None |
+| 9004 | NPC_NAME_641 |  | 救出ポーン5 | (No Title) | （肩書なし） | None |
+| 9005 | NPC_NAME_642 |  | 救出ポーン6 | (No Title) | （肩書なし） | None |
+| 9006 | NPC_NAME_643 |  | 救出ポーン7 | (No Title) | （肩書なし） | None |
+| 9007 | NPC_NAME_644 |  | 救出ポーン8 | (No Title) | （肩書なし） | None |
+| 9008 | NPC_NAME_645 |  | 救出ポーン9 | (No Title) | （肩書なし） | None |
+| 9009 | NPC_NAME_646 |  | 救出ポーン10 | (No Title) | （肩書なし） | None |
+| 9010 | NPC_NAME_647 |  | 共闘ポーン1 | (No Title) | （肩書なし） | None |
 | 1040 | NPC_NAME_648 | Hicks | ヒックス | (No Title) | （肩書なし） | Fighter |
 | 1312 | NPC_NAME_649 | Donnell | ドネル | (No Title) | （肩書なし） | Fighter |
-| 7020 | NPC_NAME_650 | クラフトサポート15〈650〉 | クラフトサポート15 | (No Title) | （肩書なし） | None |
-| 7021 | NPC_NAME_651 | クラフトサポート16〈651〉 | クラフトサポート16 | (No Title) | （肩書なし） | None |
-| 7022 | NPC_NAME_652 | クラフトサポート17〈652〉 | クラフトサポート17 | (No Title) | （肩書なし） | None |
-| 7023 | NPC_NAME_653 | クラフトサポート18〈653〉 | クラフトサポート18 | (No Title) | （肩書なし） | None |
-| 7024 | NPC_NAME_654 | 待機ポーン１〈654〉 | 待機ポーン１ | (No Title) | （肩書なし） | None |
-| 7025 | NPC_NAME_655 | 待機ポーン2〈655〉 | 待機ポーン2 | (No Title) | （肩書なし） | None |
-| 7026 | NPC_NAME_656 | 待機ポーン3〈656〉 | 待機ポーン3 | (No Title) | （肩書なし） | None |
-| 7027 | NPC_NAME_657 | 待機ポーン4〈657〉 | 待機ポーン4 | (No Title) | （肩書なし） | None |
-| 7028 | NPC_NAME_658 | 待機ポーン5〈658〉 | 待機ポーン5 | (No Title) | （肩書なし） | None |
-| 7029 | NPC_NAME_659 | 待機ポーン6〈659〉 | 待機ポーン6 | (No Title) | （肩書なし） | None |
-| 7030 | NPC_NAME_660 | 待機ポーン7〈660〉 | 待機ポーン7 | (No Title) | （肩書なし） | None |
-| 7031 | NPC_NAME_661 | 待機ポーン8〈661〉 | 待機ポーン8 | (No Title) | （肩書なし） | None |
-| 7032 | NPC_NAME_662 | 待機ポーン9〈662〉 | 待機ポーン9 | (No Title) | （肩書なし） | None |
-| 7033 | NPC_NAME_663 | 待機ポーン10〈663〉 | 待機ポーン10 | (No Title) | （肩書なし） | None |
-| 7034 | NPC_NAME_664 | 待機ポーン11〈664〉 | 待機ポーン11 | (No Title) | （肩書なし） | None |
-| 7035 | NPC_NAME_665 | 待機ポーン12〈665〉 | 待機ポーン12 | (No Title) | （肩書なし） | None |
-| 7036 | NPC_NAME_666 | 待機ポーン13〈666〉 | 待機ポーン13 | (No Title) | （肩書なし） | None |
-| 7037 | NPC_NAME_667 | 待機ポーン14〈667〉 | 待機ポーン14 | (No Title) | （肩書なし） | None |
-| 7038 | NPC_NAME_668 | 待機ポーン15〈668〉 | 待機ポーン15 | (No Title) | （肩書なし） | None |
-| 7039 | NPC_NAME_669 | 待機ポーン16〈669〉 | 待機ポーン16 | (No Title) | （肩書なし） | None |
-| 7040 | NPC_NAME_670 | 待機ポーン17〈670〉 | 待機ポーン17 | (No Title) | （肩書なし） | None |
-| 7041 | NPC_NAME_671 | 待機ポーン18〈671〉 | 待機ポーン18 | (No Title) | （肩書なし） | None |
-| 7042 | NPC_NAME_672 | 待機ポーン19〈672〉 | 待機ポーン19 | (No Title) | （肩書なし） | None |
-| 7043 | NPC_NAME_673 | 待機ポーン20〈673〉 | 待機ポーン20 | (No Title) | （肩書なし） | None |
+| 7020 | NPC_NAME_650 |  | クラフトサポート15 | (No Title) | （肩書なし） | None |
+| 7021 | NPC_NAME_651 |  | クラフトサポート16 | (No Title) | （肩書なし） | None |
+| 7022 | NPC_NAME_652 |  | クラフトサポート17 | (No Title) | （肩書なし） | None |
+| 7023 | NPC_NAME_653 |  | クラフトサポート18 | (No Title) | （肩書なし） | None |
+| 7024 | NPC_NAME_654 |  | 待機ポーン１ | (No Title) | （肩書なし） | None |
+| 7025 | NPC_NAME_655 |  | 待機ポーン2 | (No Title) | （肩書なし） | None |
+| 7026 | NPC_NAME_656 |  | 待機ポーン3 | (No Title) | （肩書なし） | None |
+| 7027 | NPC_NAME_657 |  | 待機ポーン4 | (No Title) | （肩書なし） | None |
+| 7028 | NPC_NAME_658 |  | 待機ポーン5 | (No Title) | （肩書なし） | None |
+| 7029 | NPC_NAME_659 |  | 待機ポーン6 | (No Title) | （肩書なし） | None |
+| 7030 | NPC_NAME_660 |  | 待機ポーン7 | (No Title) | （肩書なし） | None |
+| 7031 | NPC_NAME_661 |  | 待機ポーン8 | (No Title) | （肩書なし） | None |
+| 7032 | NPC_NAME_662 |  | 待機ポーン9 | (No Title) | （肩書なし） | None |
+| 7033 | NPC_NAME_663 |  | 待機ポーン10 | (No Title) | （肩書なし） | None |
+| 7034 | NPC_NAME_664 |  | 待機ポーン11 | (No Title) | （肩書なし） | None |
+| 7035 | NPC_NAME_665 |  | 待機ポーン12 | (No Title) | （肩書なし） | None |
+| 7036 | NPC_NAME_666 |  | 待機ポーン13 | (No Title) | （肩書なし） | None |
+| 7037 | NPC_NAME_667 |  | 待機ポーン14 | (No Title) | （肩書なし） | None |
+| 7038 | NPC_NAME_668 |  | 待機ポーン15 | (No Title) | （肩書なし） | None |
+| 7039 | NPC_NAME_669 |  | 待機ポーン16 | (No Title) | （肩書なし） | None |
+| 7040 | NPC_NAME_670 |  | 待機ポーン17 | (No Title) | （肩書なし） | None |
+| 7041 | NPC_NAME_671 |  | 待機ポーン18 | (No Title) | （肩書なし） | None |
+| 7042 | NPC_NAME_672 |  | 待機ポーン19 | (No Title) | （肩書なし） | None |
+| 7043 | NPC_NAME_673 |  | 待機ポーン20 | (No Title) | （肩書なし） | None |
 | 2010 | NPC_NAME_674 | Goblin | ゴブリン | (No Title) | （肩書なし） | None |
 | 1313 | NPC_NAME_675 | Alfred | アルフレド | Area Master | エリアマスター | Hunter |
 | 1412 | NPC_NAME_683 | Patricia | パトリシア | Area Master | エリアマスター | Hunter |
@@ -439,30 +439,30 @@ Every NPC of the ledger (`npc/npc_common/etc/npc/npc.nll`, rNpcLedgerList): `mNa
 | 19 | NPC_NAME_688 | Golgorran |  | (No Title) |  | Fighter |
 | 1041 | NPC_NAME_689 | Ellen | エリン | Item Shop | 道具屋 | Priest |
 | 4700 | NPC_NAME_690 | Harvey | ハーヴェイ | (No Title) | （肩書なし） | Priest |
-| 4701 | NPC_NAME_691 | 禁域守の神官〈691〉 | 神殿男：予備枠 | (No Title) | （肩書なし） | Priest |
+| 4701 | NPC_NAME_691 |  | 神殿男：予備枠 | (No Title) | （肩書なし） | Priest |
 | 4702 | NPC_NAME_692 | Ophelia | オフィリア | Revival Power / Login Stamp | 復活力・ログインスタンプ | Priest |
-| 4703 | NPC_NAME_693 | 神殿女：予備枠〈693〉 | 神殿女：予備枠 | (No Title) | （肩書なし） | Priest |
-| 4707 | NPC_NAME_694 | 文化Ａ：男4〈694〉 | 文化Ａ：男4 | (No Title) | （肩書なし） | Fighter |
+| 4703 | NPC_NAME_693 |  | 神殿女：予備枠 | (No Title) | （肩書なし） | Priest |
+| 4707 | NPC_NAME_694 |  | 文化Ａ：男4 | (No Title) | （肩書なし） | Fighter |
 | 4706 | NPC_NAME_695 | Gregory | グレゴリー | Appraisal Exchange | 鑑定交換 | Fighter |
 | 4705 | NPC_NAME_696 | Carl | カール | General Shop | よろず屋 | Fighter |
 | 4704 | NPC_NAME_697 | Luchino | 文化Ａ：男1 | (No Title) | （肩書なし） | Fighter |
 | 4711 | NPC_NAME_698 | Shelly | 文化Ａ：女3 | (No Title) | （肩書なし） | Hunter |
 | 4710 | NPC_NAME_699 | Natalia | 文化Ａ：女2 | (No Title) | （肩書なし） | Hunter |
 | 4709 | NPC_NAME_700 | Sally | サリー | General Shop | よろず屋 | Hunter |
-| 4708 | NPC_NAME_701 | 文化Ａ：男5〈701〉 | 文化Ａ：男5 | (No Title) | （肩書なし） | Fighter |
-| 4713 | NPC_NAME_702 | 文化Ａ：女5〈702〉 | 文化Ａ：女5 | (No Title) | （肩書なし） | Hunter |
-| 4712 | NPC_NAME_703 | 文化Ａ：女4〈703〉 | 文化Ａ：女4 | (No Title) | （肩書なし） | Hunter |
+| 4708 | NPC_NAME_701 |  | 文化Ａ：男5 | (No Title) | （肩書なし） | Fighter |
+| 4713 | NPC_NAME_702 |  | 文化Ａ：女5 | (No Title) | （肩書なし） | Hunter |
+| 4712 | NPC_NAME_703 |  | 文化Ａ：女4 | (No Title) | （肩書なし） | Hunter |
 | 4714 | NPC_NAME_704 | Angelo | 文化Ｂ：男1　きこり系 | (No Title) | （肩書なし） | Hunter |
-| 4715 | NPC_NAME_705 | 文化Ｂ：男2　きこり系〈705〉 | 文化Ｂ：男2　きこり系 | (No Title) | （肩書なし） | Hunter |
-| 4716 | NPC_NAME_706 | 文化Ｂ：男3　鉱山系〈706〉 | 文化Ｂ：男3　鉱山系 | (No Title) | （肩書なし） | Fighter |
-| 4717 | NPC_NAME_707 | 文化Ｃ：男1　海系〈707〉 | 文化Ｃ：男1　海系 | (No Title) | （肩書なし） | Fighter |
-| 4718 | NPC_NAME_708 | 文化Ｃ：男2　海系〈708〉 | 文化Ｃ：男2　海系 | (No Title) | （肩書なし） | Fighter |
-| 4719 | NPC_NAME_709 | 文化Ｃ：男3　半裸系〈709〉 | 文化Ｃ：男3　半裸系 | (No Title) | （肩書なし） | Fighter |
-| 4720 | NPC_NAME_710 | 貴族1〈710〉 | 貴族1 | (No Title) | （肩書なし） | Fighter |
-| 4721 | NPC_NAME_711 | 貴族2〈711〉 | 貴族2 | (No Title) | （肩書なし） | Fighter |
-| 4722 | NPC_NAME_712 | 貴族3〈712〉 | 貴族3 | (No Title) | （肩書なし） | Fighter |
-| 4723 | NPC_NAME_713 | お水系1〈713〉 | お水系1 | (No Title) | （肩書なし） | Hunter |
-| 4724 | NPC_NAME_714 | お水系2〈714〉 | お水系2 | (No Title) | （肩書なし） | Hunter |
+| 4715 | NPC_NAME_705 |  | 文化Ｂ：男2　きこり系 | (No Title) | （肩書なし） | Hunter |
+| 4716 | NPC_NAME_706 |  | 文化Ｂ：男3　鉱山系 | (No Title) | （肩書なし） | Fighter |
+| 4717 | NPC_NAME_707 |  | 文化Ｃ：男1　海系 | (No Title) | （肩書なし） | Fighter |
+| 4718 | NPC_NAME_708 |  | 文化Ｃ：男2　海系 | (No Title) | （肩書なし） | Fighter |
+| 4719 | NPC_NAME_709 |  | 文化Ｃ：男3　半裸系 | (No Title) | （肩書なし） | Fighter |
+| 4720 | NPC_NAME_710 |  | 貴族1 | (No Title) | （肩書なし） | Fighter |
+| 4721 | NPC_NAME_711 |  | 貴族2 | (No Title) | （肩書なし） | Fighter |
+| 4722 | NPC_NAME_712 |  | 貴族3 | (No Title) | （肩書なし） | Fighter |
+| 4723 | NPC_NAME_713 |  | お水系1 | (No Title) | （肩書なし） | Hunter |
+| 4724 | NPC_NAME_714 |  | お水系2 | (No Title) | （肩書なし） | Hunter |
 | 4725 | NPC_NAME_715 | Marisa | お水系3 | (No Title) | （肩書なし） | Hunter |
 | 4726 | NPC_NAME_716 | Julia | お水系4 | Room Management | （肩書なし） | Hunter |
 | 4733 | NPC_NAME_717 | Arisen Corps Regimental Soldier | 覚者隊の隊士 | (No Title) | （肩書なし） | Element Archer |
@@ -471,31 +471,31 @@ Every NPC of the ledger (`npc/npc_common/etc/npc/npc.nll`, rNpcLedgerList): `mNa
 | 4730 | NPC_NAME_720 | Arisen Corps Regimental Soldier | 覚者隊の隊士 | (No Title) | （肩書なし） | Shield Sage |
 | 4729 | NPC_NAME_721 | White Knights 3 | 白衛騎士団3 | (No Title) | （肩書なし） | Fighter |
 | 4728 | NPC_NAME_722 | Charles | 白衛騎士団2 | Warfare Practice | （肩書なし） | Fighter |
-| 4727 | NPC_NAME_723 | 不在伝言係〈723〉 | 不在伝言係 | (No Title) | （肩書なし） | None |
+| 4727 | NPC_NAME_723 |  | 不在伝言係 | (No Title) | （肩書なし） | None |
 | 4734 | NPC_NAME_724 | Arisen Corps Regimental Soldier | 覚者隊の隊士 | (No Title) | （肩書なし） | Shield Sage |
 | 4735 | NPC_NAME_725 | Ludovika | 覚者隊の隊士 | (No Title) | （肩書なし） | Element Archer |
-| 4739 | NPC_NAME_726 | 術士　女2〈726〉 | 術士　女2 | (No Title) | （肩書なし） | Sorcerer |
-| 4738 | NPC_NAME_727 | 術士　女1〈727〉 | 術士　女1 | (No Title) | （肩書なし） | Priest |
-| 4737 | NPC_NAME_728 | 術士　男2〈728〉 | 術士　男2 | (No Title) | （肩書なし） | Sorcerer |
+| 4739 | NPC_NAME_726 |  | 術士　女2 | (No Title) | （肩書なし） | Sorcerer |
+| 4738 | NPC_NAME_727 |  | 術士　女1 | (No Title) | （肩書なし） | Priest |
+| 4737 | NPC_NAME_728 |  | 術士　男2 | (No Title) | （肩書なし） | Sorcerer |
 | 4736 | NPC_NAME_729 | Arisen Corps Regimental Soldier | 覚者隊の隊士 | (No Title) | （肩書なし） | Alchemist |
-| 4743 | NPC_NAME_730 | 妖艶な錬金術師〈730〉 |  | (No Title) |  | Alchemist |
+| 4743 | NPC_NAME_730 |  | 妖艶な錬金術師 | (No Title) |  | Alchemist |
 | 4742 | NPC_NAME_731 | Eunike |  | (No Title) |  | Alchemist |
-| 4741 | NPC_NAME_732 | 亡都の民〈732〉 |  | (No Title) |  | Alchemist |
-| 4740 | NPC_NAME_733 | 亡都の錬金術師〈733〉 |  | (No Title) |  | Alchemist |
-| 4747 | NPC_NAME_738 | 薄着　女2〈738〉 | 薄着　女2 | (No Title) | （肩書なし） | Priest |
-| 4746 | NPC_NAME_739 | 薄着　女1〈739〉 | 薄着　女1 | (No Title) | （肩書なし） | Priest |
-| 4745 | NPC_NAME_740 | 薄着　男2〈740〉 | 薄着　男2 | (No Title) | （肩書なし） | Fighter |
+| 4741 | NPC_NAME_732 |  | 亡都の民 | (No Title) |  | Alchemist |
+| 4740 | NPC_NAME_733 |  | 亡都の錬金術師 | (No Title) |  | Alchemist |
+| 4747 | NPC_NAME_738 |  | 薄着　女2 | (No Title) | （肩書なし） | Priest |
+| 4746 | NPC_NAME_739 |  | 薄着　女1 | (No Title) | （肩書なし） | Priest |
+| 4745 | NPC_NAME_740 |  | 薄着　男2 | (No Title) | （肩書なし） | Fighter |
 | 4744 | NPC_NAME_741 | Abram | エイブラム | (No Title) | （肩書なし） | Fighter |
 | 4748 | NPC_NAME_742 | Suspicious Goblin | ゴブリン | (No Title) | （肩書なし） | None |
 | 4749 | NPC_NAME_743 | Orc | オーク | (No Title) | （肩書なし） | None |
-| 5107 | NPC_NAME_744 | ポーン会話用セクシー〈744〉 | ポーン会話用セクシー | (No Title) | （肩書なし） | None |
-| 5106 | NPC_NAME_745 | ポーン会話用ワイルド〈745〉 | ポーン会話用ワイルド | (No Title) | （肩書なし） | None |
-| 5105 | NPC_NAME_746 | ポーン会話用ピュア〈746〉 | ポーン会話用ピュア | (No Title) | （肩書なし） | None |
-| 5104 | NPC_NAME_747 | ポーン会話用クール〈747〉 | ポーン会話用クール | (No Title) | （肩書なし） | None |
-| 5103 | NPC_NAME_748 | ポーン会話用スマート〈748〉 | ポーン会話用スマート | (No Title) | （肩書なし） | None |
-| 5102 | NPC_NAME_749 | ポーン会話用アクティブ〈749〉 | ポーン会話用アクティブ | (No Title) | （肩書なし） | None |
-| 5101 | NPC_NAME_750 | ポーン会話用シャイ〈750〉 | ポーン会話用シャイ | (No Title) | （肩書なし） | None |
-| 5100 | NPC_NAME_751 | ポーン会話用ノーマル〈751〉 | ポーン会話用ノーマル | (No Title) | （肩書なし） | None |
+| 5107 | NPC_NAME_744 |  | ポーン会話用セクシー | (No Title) | （肩書なし） | None |
+| 5106 | NPC_NAME_745 |  | ポーン会話用ワイルド | (No Title) | （肩書なし） | None |
+| 5105 | NPC_NAME_746 |  | ポーン会話用ピュア | (No Title) | （肩書なし） | None |
+| 5104 | NPC_NAME_747 |  | ポーン会話用クール | (No Title) | （肩書なし） | None |
+| 5103 | NPC_NAME_748 |  | ポーン会話用スマート | (No Title) | （肩書なし） | None |
+| 5102 | NPC_NAME_749 |  | ポーン会話用アクティブ | (No Title) | （肩書なし） | None |
+| 5101 | NPC_NAME_750 |  | ポーン会話用シャイ | (No Title) | （肩書なし） | None |
+| 5100 | NPC_NAME_751 |  | ポーン会話用ノーマル | (No Title) | （肩書なし） | None |
 | 1042 | NPC_NAME_752 | Seabell | シーベル | (No Title) | （肩書なし） | Hunter |
 | 1213 | NPC_NAME_753 | Mario | マリオ | (No Title) | （肩書なし） | Fighter |
 | 1621 | NPC_NAME_754 | Lucy | ルーシー | Receptionist | 受付 | Hunter |
@@ -503,61 +503,61 @@ Every NPC of the ledger (`npc/npc_common/etc/npc/npc.nll`, rNpcLedgerList): `mNa
 | 1814 | NPC_NAME_756 | Lara |  | (No Title) |  | Sorcerer |
 | 2008 | NPC_NAME_757 | Buggu | ブッグ | (No Title) | （肩書なし） | None |
 | 2009 | NPC_NAME_758 | Gogo | ゴーゴ | (No Title) | （肩書なし） | None |
-| 8100 | NPC_NAME_767 | 男性〈767〉 | 男性 | (No Title) | （肩書なし） | None |
-| 8101 | NPC_NAME_770 | 女性〈770〉 | 女性 | (No Title) | （肩書なし） | None |
-| 8108 | NPC_NAME_771 | 鉱員〈771〉 | 鉱員 | (No Title) | （肩書なし） | None |
-| 8107 | NPC_NAME_772 | 農夫〈772〉 | 農夫 | (No Title) | （肩書なし） | None |
-| 8106 | NPC_NAME_773 | 老夫婦〈773〉 | 老夫婦 | (No Title) | （肩書なし） | None |
-| 8105 | NPC_NAME_774 | 子供連れの女性〈774〉 | 子供連れの女性 | (No Title) | （肩書なし） | None |
-| 8104 | NPC_NAME_775 | おびえた様子の女性〈775〉 | おびえた様子の女性 | (No Title) | （肩書なし） | None |
-| 8103 | NPC_NAME_776 | 酔っぱらった男〈776〉 | 酔っぱらった男 | (No Title) | （肩書なし） | None |
-| 8102 | NPC_NAME_777 | 負傷した男性〈777〉 | 負傷した男性 | (No Title) | （肩書なし） | None |
-| 8122 | NPC_NAME_778 | 音楽家〈778〉 | 音楽家 | (No Title) | （肩書なし） | None |
-| 8121 | NPC_NAME_779 | 通りすがりの旅人〈779〉 | 通りすがりの旅人 | (No Title) | （肩書なし） | None |
-| 8120 | NPC_NAME_780 | 旅人〈780〉 | 旅人 | (No Title) | （肩書なし） | None |
+| 8100 | NPC_NAME_767 |  | 男性 | (No Title) | （肩書なし） | None |
+| 8101 | NPC_NAME_770 |  | 女性 | (No Title) | （肩書なし） | None |
+| 8108 | NPC_NAME_771 |  | 鉱員 | (No Title) | （肩書なし） | None |
+| 8107 | NPC_NAME_772 |  | 農夫 | (No Title) | （肩書なし） | None |
+| 8106 | NPC_NAME_773 |  | 老夫婦 | (No Title) | （肩書なし） | None |
+| 8105 | NPC_NAME_774 |  | 子供連れの女性 | (No Title) | （肩書なし） | None |
+| 8104 | NPC_NAME_775 |  | おびえた様子の女性 | (No Title) | （肩書なし） | None |
+| 8103 | NPC_NAME_776 |  | 酔っぱらった男 | (No Title) | （肩書なし） | None |
+| 8102 | NPC_NAME_777 |  | 負傷した男性 | (No Title) | （肩書なし） | None |
+| 8122 | NPC_NAME_778 |  | 音楽家 | (No Title) | （肩書なし） | None |
+| 8121 | NPC_NAME_779 |  | 通りすがりの旅人 | (No Title) | （肩書なし） | None |
+| 8120 | NPC_NAME_780 |  | 旅人 | (No Title) | （肩書なし） | None |
 | 8119 | NPC_NAME_781 | Sorcerer | 魔術師 | (No Title) | （肩書なし） | None |
-| 8118 | NPC_NAME_782 | 負傷した戦士〈782〉 | 負傷した戦士 | (No Title) | （肩書なし） | None |
+| 8118 | NPC_NAME_782 |  | 負傷した戦士 | (No Title) | （肩書なし） | None |
 | 8117 | NPC_NAME_783 | Soldier | 戦士 | (No Title) | （肩書なし） | None |
-| 8116 | NPC_NAME_784 | 貴族〈784〉 | 貴族 | (No Title) | （肩書なし） | None |
-| 8115 | NPC_NAME_785 | 商人〈785〉 | 商人 | (No Title) | （肩書なし） | None |
-| 8114 | NPC_NAME_786 | 見習い覚者〈786〉 | 見習い覚者 | (No Title) | （肩書なし） | None |
-| 8113 | NPC_NAME_787 | 覚者〈787〉 | 覚者 | (No Title) | （肩書なし） | None |
-| 8112 | NPC_NAME_788 | 賞金稼ぎ〈788〉 | 賞金稼ぎ | (No Title) | （肩書なし） | None |
-| 8111 | NPC_NAME_789 | 冒険者〈789〉 | 冒険者 | (No Title) | （肩書なし） | None |
+| 8116 | NPC_NAME_784 |  | 貴族 | (No Title) | （肩書なし） | None |
+| 8115 | NPC_NAME_785 |  | 商人 | (No Title) | （肩書なし） | None |
+| 8114 | NPC_NAME_786 |  | 見習い覚者 | (No Title) | （肩書なし） | None |
+| 8113 | NPC_NAME_787 |  | 覚者 | (No Title) | （肩書なし） | None |
+| 8112 | NPC_NAME_788 |  | 賞金稼ぎ | (No Title) | （肩書なし） | None |
+| 8111 | NPC_NAME_789 |  | 冒険者 | (No Title) | （肩書なし） | None |
 | 8110 | NPC_NAME_790 | Priest | 神官 | (No Title) | （肩書なし） | None |
-| 8109 | NPC_NAME_791 | 村人〈791〉 | 村人 | (No Title) | （肩書なし） | None |
-| 8123 | NPC_NAME_792 | 少年〈792〉 | 少年 | (No Title) | （肩書なし） | None |
-| 8124 | NPC_NAME_793 | 少女〈793〉 | 少女 | (No Title) | （肩書なし） | None |
-| 8125 | NPC_NAME_794 | 騎士〈794〉 | 騎士 | (No Title) | （肩書なし） | None |
-| 8126 | NPC_NAME_795 | 見習い騎士〈795〉 | 見習い騎士 | (No Title) | （肩書なし） | None |
-| 8127 | NPC_NAME_796 | 古参の騎士〈796〉 | 古参の騎士 | (No Title) | （肩書なし） | None |
-| 8128 | NPC_NAME_797 | 歴戦の戦士〈797〉 | 歴戦の戦士 | (No Title) | （肩書なし） | None |
-| 8129 | NPC_NAME_798 | 古参の覚者〈798〉 | 古参の覚者 | (No Title) | （肩書なし） | None |
-| 8130 | NPC_NAME_799 | 老婦〈799〉 | 老婦 | (No Title) | （肩書なし） | None |
-| 8131 | NPC_NAME_800 | 酔っぱらった女〈800〉 | 酔っぱらった女 | (No Title) | （肩書なし） | None |
-| 8132 | NPC_NAME_801 | 狩人〈801〉 | 狩人 | (No Title) | （肩書なし） | None |
-| 8133 | NPC_NAME_802 | 木こり〈802〉 | 木こり | (No Title) | （肩書なし） | None |
+| 8109 | NPC_NAME_791 |  | 村人 | (No Title) | （肩書なし） | None |
+| 8123 | NPC_NAME_792 |  | 少年 | (No Title) | （肩書なし） | None |
+| 8124 | NPC_NAME_793 |  | 少女 | (No Title) | （肩書なし） | None |
+| 8125 | NPC_NAME_794 |  | 騎士 | (No Title) | （肩書なし） | None |
+| 8126 | NPC_NAME_795 |  | 見習い騎士 | (No Title) | （肩書なし） | None |
+| 8127 | NPC_NAME_796 |  | 古参の騎士 | (No Title) | （肩書なし） | None |
+| 8128 | NPC_NAME_797 |  | 歴戦の戦士 | (No Title) | （肩書なし） | None |
+| 8129 | NPC_NAME_798 |  | 古参の覚者 | (No Title) | （肩書なし） | None |
+| 8130 | NPC_NAME_799 |  | 老婦 | (No Title) | （肩書なし） | None |
+| 8131 | NPC_NAME_800 |  | 酔っぱらった女 | (No Title) | （肩書なし） | None |
+| 8132 | NPC_NAME_801 |  | 狩人 | (No Title) | （肩書なし） | None |
+| 8133 | NPC_NAME_802 |  | 木こり | (No Title) | （肩書なし） | None |
 | 8134 | NPC_NAME_803 | Thief | 盗賊 | (No Title) | （肩書なし） | None |
-| 8135 | NPC_NAME_804 | 酒場の女〈804〉 | 酒場の女 | (No Title) | （肩書なし） | None |
-| 8136 | NPC_NAME_805 | 詩人〈805〉 | 詩人 | (No Title) | （肩書なし） | None |
-| 8137 | NPC_NAME_806 | 鍛冶職人〈806〉 | 鍛冶職人 | (No Title) | （肩書なし） | None |
-| 8138 | NPC_NAME_807 | ボロをまとった男〈807〉 | ボロをまとった男 | (No Title) | （肩書なし） | None |
-| 8139 | NPC_NAME_808 | 女戦士〈808〉 | 女戦士 | (No Title) | （肩書なし） | None |
-| 8140 | NPC_NAME_809 | 目撃者予備枠18〈809〉 | 目撃者予備枠18 | (No Title) | （肩書なし） | None |
-| 8141 | NPC_NAME_810 | 目撃者予備枠19〈810〉 | 目撃者予備枠19 | (No Title) | （肩書なし） | None |
-| 8142 | NPC_NAME_811 | 目撃者予備枠20〈811〉 | 目撃者予備枠20 | (No Title) | （肩書なし） | None |
-| 8143 | NPC_NAME_812 | 目撃者予備枠21〈812〉 | 目撃者予備枠21 | (No Title) | （肩書なし） | None |
-| 8144 | NPC_NAME_813 | 目撃者予備枠22〈813〉 | 目撃者予備枠22 | (No Title) | （肩書なし） | None |
-| 8145 | NPC_NAME_814 | 目撃者予備枠23〈814〉 | 目撃者予備枠23 | (No Title) | （肩書なし） | None |
-| 8146 | NPC_NAME_815 | 目撃者予備枠24〈815〉 | 目撃者予備枠24 | (No Title) | （肩書なし） | None |
-| 8147 | NPC_NAME_816 | 目撃者予備枠25〈816〉 | 目撃者予備枠25 | (No Title) | （肩書なし） | None |
-| 8148 | NPC_NAME_817 | 目撃者予備枠26〈817〉 | 目撃者予備枠26 | (No Title) | （肩書なし） | None |
-| 8149 | NPC_NAME_818 | 目撃者予備枠27〈818〉 | 目撃者予備枠27 | (No Title) | （肩書なし） | None |
-| 8150 | NPC_NAME_819 | 目撃者予備枠28〈819〉 | 目撃者予備枠28 | (No Title) | （肩書なし） | None |
-| 8151 | NPC_NAME_820 | 目撃者予備枠29〈820〉 | 目撃者予備枠29 | (No Title) | （肩書なし） | None |
-| 8152 | NPC_NAME_821 | 目撃者予備枠30〈821〉 | 目撃者予備枠30 | (No Title) | （肩書なし） | None |
-| 9011 | NPC_NAME_822 | Second Pawn | セカンドポーン | 現れしポーン〈#111〉 | 現れしポーン | None |
-| 9012 | NPC_NAME_823 | 共闘セット用NPC〈823〉 | 共闘セット用NPC | (No Title) | （肩書なし） | None |
+| 8135 | NPC_NAME_804 |  | 酒場の女 | (No Title) | （肩書なし） | None |
+| 8136 | NPC_NAME_805 |  | 詩人 | (No Title) | （肩書なし） | None |
+| 8137 | NPC_NAME_806 |  | 鍛冶職人 | (No Title) | （肩書なし） | None |
+| 8138 | NPC_NAME_807 |  | ボロをまとった男 | (No Title) | （肩書なし） | None |
+| 8139 | NPC_NAME_808 |  | 女戦士 | (No Title) | （肩書なし） | None |
+| 8140 | NPC_NAME_809 |  | 目撃者予備枠18 | (No Title) | （肩書なし） | None |
+| 8141 | NPC_NAME_810 |  | 目撃者予備枠19 | (No Title) | （肩書なし） | None |
+| 8142 | NPC_NAME_811 |  | 目撃者予備枠20 | (No Title) | （肩書なし） | None |
+| 8143 | NPC_NAME_812 |  | 目撃者予備枠21 | (No Title) | （肩書なし） | None |
+| 8144 | NPC_NAME_813 |  | 目撃者予備枠22 | (No Title) | （肩書なし） | None |
+| 8145 | NPC_NAME_814 |  | 目撃者予備枠23 | (No Title) | （肩書なし） | None |
+| 8146 | NPC_NAME_815 |  | 目撃者予備枠24 | (No Title) | （肩書なし） | None |
+| 8147 | NPC_NAME_816 |  | 目撃者予備枠25 | (No Title) | （肩書なし） | None |
+| 8148 | NPC_NAME_817 |  | 目撃者予備枠26 | (No Title) | （肩書なし） | None |
+| 8149 | NPC_NAME_818 |  | 目撃者予備枠27 | (No Title) | （肩書なし） | None |
+| 8150 | NPC_NAME_819 |  | 目撃者予備枠28 | (No Title) | （肩書なし） | None |
+| 8151 | NPC_NAME_820 |  | 目撃者予備枠29 | (No Title) | （肩書なし） | None |
+| 8152 | NPC_NAME_821 |  | 目撃者予備枠30 | (No Title) | （肩書なし） | None |
+| 9011 | NPC_NAME_822 | Second Pawn | セカンドポーン |  | 現れしポーン | None |
+| 9012 | NPC_NAME_823 |  | 共闘セット用NPC | (No Title) | （肩書なし） | None |
 | 0 | NPC_NAME_824 |  |  | (No Title) | （肩書なし） | None |
 | 912 | NPC_NAME_827 | Grand Ent | グランエント | (No Title) | （肩書なし） | None |
 | 20 | NPC_NAME_828 | Cecily |  | (No Title) |  | Fighter |
@@ -572,9 +572,9 @@ Every NPC of the ledger (`npc/npc_common/etc/npc/npc.nll`, rNpcLedgerList): `mNa
 | 548 | NPC_NAME_838 | Luka |  | (No Title) |  | Sorcerer |
 | 549 | NPC_NAME_839 | Bertrand |  | Area Master |  | Warrior |
 | 550 | NPC_NAME_840 | Isaac |  | Extreme Missions |  | Seeker |
-| 551 | NPC_NAME_841 | エンド誘導予備1〈841〉 |  | (No Title) |  | None |
-| 552 | NPC_NAME_842 | エンド誘導予備2〈842〉 |  | (No Title) |  | None |
-| 553 | NPC_NAME_843 | エンド誘導予備3〈843〉 |  | (No Title) |  | None |
+| 551 | NPC_NAME_841 |  | エンド誘導予備1 | (No Title) |  | None |
+| 552 | NPC_NAME_842 |  | エンド誘導予備2 | (No Title) |  | None |
+| 553 | NPC_NAME_843 |  | エンド誘導予備3 | (No Title) |  | None |
 | 554 | NPC_NAME_844 | Inataya |  | (No Title) |  | Fighter |
 | 555 | NPC_NAME_845 | Braden |  | (No Title) |  | None |
 | 556 | NPC_NAME_846 | Enna |  | (No Title) |  | None |
@@ -585,7 +585,7 @@ Every NPC of the ledger (`npc/npc_common/etc/npc/npc.nll`, rNpcLedgerList): `mNa
 | 561 | NPC_NAME_851 | Sullivan |  | (No Title) |  | Fighter |
 | 562 | NPC_NAME_852 | Glenis |  | (No Title) |  | Spirit Lancer |
 | 563 | NPC_NAME_853 | Ifa |  | (No Title) |  | Priest |
-| 913 | NPC_NAME_854 | 助けを求める男〈854〉 |  | (No Title) |  | None |
+| 913 | NPC_NAME_854 |  | 助けを求める男 | (No Title) |  | None |
 | 914 | NPC_NAME_855 | Caradoc |  | (No Title) |  | None |
 | 915 | NPC_NAME_856 | Hefina |  | (No Title) |  | None |
 | 916 | NPC_NAME_857 | Eluned |  | (No Title) |  | None |
@@ -593,7 +593,7 @@ Every NPC of the ledger (`npc/npc_common/etc/npc/npc.nll`, rNpcLedgerList): `mNa
 | 918 | NPC_NAME_859 | Glenner |  | (No Title) |  | Hunter |
 | 1043 | NPC_NAME_863 | Sebastian |  | Clan Officer |  | None |
 | 1044 | NPC_NAME_864 | Mary |  | Clan Officer |  | None |
-| 1045 | NPC_NAME_865 | パリスハルト〈865〉 |  | Clan Dungeon |  | None |
+| 1045 | NPC_NAME_865 |  | パリスハルト | Clan Dungeon |  | None |
 | 1046 | NPC_NAME_866 | Lluvia |  | Inn / Vocation / Arts Support |  | None |
 | 2400 | NPC_NAME_867 | Clarissa |  | Inn / Arts Support |  | Hunter |
 | 2401 | NPC_NAME_868 | Gunther |  | General Shop |  | Hunter |
@@ -642,7 +642,7 @@ Every NPC of the ledger (`npc/npc_common/etc/npc/npc.nll`, rNpcLedgerList): `mNa
 | 2555 | NPC_NAME_919 | Darin |  | (No Title) |  | None |
 | 2556 | NPC_NAME_920 | Henin |  | (No Title) |  | None |
 | 2756 | NPC_NAME_921 | Videlia |  | (No Title) |  | None |
-| 2750 | NPC_NAME_922 | グェネイラ〈922〉 |  | Inn / Arts Support |  | None |
+| 2750 | NPC_NAME_922 |  | グェネイラ | Inn / Arts Support |  | None |
 | 2751 | NPC_NAME_923 | Gilroy |  | General Shop |  | None |
 | 2752 | NPC_NAME_924 | Oona |  | Item Shop |  | None |
 | 2753 | NPC_NAME_925 | Berenas |  | (No Title) |  | None |
@@ -659,7 +659,7 @@ Every NPC of the ledger (`npc/npc_common/etc/npc/npc.nll`, rNpcLedgerList): `mNa
 | 4756 | NPC_NAME_938 | Fergal |  | (No Title) |  | Hunter |
 | 4757 | NPC_NAME_939 | Diadora |  | Recover Revival Power |  | None |
 | 4758 | NPC_NAME_940 | Ide |  | (No Title) |  | Hunter |
-| 4759 | NPC_NAME_941 | フィンダム女予備3〈941〉 |  | (No Title) |  | None |
+| 4759 | NPC_NAME_941 |  | フィンダム女予備3 | (No Title) |  | None |
 | 5002 | NPC_NAME_942 |  |  | (No Title) |  | None |
 | 4511 | NPC_NAME_943 | Morgana |  | (No Title) |  | None |
 | 7100 | NPC_NAME_944 | Partner Pawn |  | (No Title) |  | None |
@@ -668,41 +668,41 @@ Every NPC of the ledger (`npc/npc_common/etc/npc/npc.nll`, rNpcLedgerList): `mNa
 | 4762 | NPC_NAME_947 | Cana |  | (No Title) |  | Spirit Lancer |
 | 564 | NPC_NAME_986 | Toreasa |  | (No Title) |  | None |
 | 4763 | NPC_NAME_987 | Garada's Escort Guard |  | (No Title) |  | None |
-| 5003 | NPC_NAME_988 | クラン管理人枠〈988〉 |  | (No Title) |  | None |
-| 7150 | NPC_NAME_989 | 自宅用ポーン枠２〈989〉 |  | Pawn Expedition Corps |  | None |
-| 7200 | NPC_NAME_990 | クラン拠点用ポーン枠1〈990〉 |  | (No Title) |  | None |
+| 5003 | NPC_NAME_988 |  | クラン管理人枠 | (No Title) |  | None |
+| 7150 | NPC_NAME_989 |  | 自宅用ポーン枠２ | Pawn Expedition Corps |  | None |
+| 7200 | NPC_NAME_990 |  | クラン拠点用ポーン枠1 | (No Title) |  | None |
 | 2512 | NPC_NAME_991 | Riagan |  | Grand Mission: 呼び覚まされし竜 |  | None |
 | 2513 | NPC_NAME_992 | Deleen |  | Grand Mission: Ancient Temple's Death Struggle |  | None |
-| 5110 | NPC_NAME_993 | クラン他人ポーン_ノーマル〈993〉 |  | (No Title) |  | None |
-| 5111 | NPC_NAME_994 | クラン他人ポーン_シャイ〈994〉 |  | (No Title) |  | None |
-| 5112 | NPC_NAME_995 | クラン他人ポーン_アクティブ〈995〉 |  | (No Title) |  | None |
-| 5117 | NPC_NAME_998 | クラン他人ポーン_セクシー〈998〉 |  | (No Title) |  | None |
-| 5113 | NPC_NAME_999 | クラン他人ポーン_スマート〈999〉 |  | (No Title) |  | None |
-| 5114 | NPC_NAME_1000 | クラン他人ポーン_クール〈1000〉 |  | (No Title) |  | None |
-| 5115 | NPC_NAME_1001 | クラン他人ポーン_ピュア〈1001〉 |  | (No Title) |  | None |
-| 5116 | NPC_NAME_1002 | クラン他人ポーン_ワイルド〈1002〉 |  | (No Title) |  | None |
-| 5118 | NPC_NAME_1003 | クラン自分ポーン_ノーマル〈1003〉 |  | (No Title) |  | None |
-| 5119 | NPC_NAME_1004 | クラン自分ポーン_シャイ〈1004〉 |  | (No Title) |  | None |
-| 5120 | NPC_NAME_1005 | クラン自分ポーン_アクティブ〈1005〉 |  | (No Title) |  | None |
-| 5121 | NPC_NAME_1006 | クラン自分ポーン_スマート〈1006〉 |  | (No Title) |  | None |
-| 5122 | NPC_NAME_1007 | クラン自分ポーン_クール〈1007〉 |  | (No Title) |  | None |
-| 5123 | NPC_NAME_1008 | クラン自分ポーン_ピュア〈1008〉 |  | (No Title) |  | None |
-| 5124 | NPC_NAME_1009 | クラン自分ポーン_ワイルド〈1009〉 |  | (No Title) |  | None |
-| 5125 | NPC_NAME_1010 | クラン自分ポーン_セクシー〈1010〉 |  | (No Title) |  | None |
-| 7201 | NPC_NAME_1011 | クラン拠点用ポーン枠2〈1011〉 |  | (No Title) |  | None |
-| 7202 | NPC_NAME_1012 | クラン拠点用ポーン枠3〈1012〉 |  | (No Title) |  | None |
-| 7203 | NPC_NAME_1013 | クラン拠点用ポーン枠4〈1013〉 |  | (No Title) |  | None |
-| 7204 | NPC_NAME_1014 | クラン拠点用ポーン枠5〈1014〉 |  | (No Title) |  | None |
-| 7205 | NPC_NAME_1015 | クラン拠点用ポーン枠6〈1015〉 |  | (No Title) |  | None |
-| 7206 | NPC_NAME_1016 | クラン拠点用ポーン枠7〈1016〉 |  | (No Title) |  | None |
-| 7207 | NPC_NAME_1017 | クラン拠点用ポーン枠8〈1017〉 |  | (No Title) |  | None |
-| 7208 | NPC_NAME_1018 | クラン拠点用ポーン枠9〈1018〉 |  | (No Title) |  | None |
-| 7209 | NPC_NAME_1019 | クラン拠点用ポーン枠10〈1019〉 |  | (No Title) |  | None |
-| 7210 | NPC_NAME_1026 | クラン拠点用ポーン枠11〈1026〉 |  | (No Title) |  | None |
-| 7211 | NPC_NAME_1027 | クラン拠点用ポーン枠12〈1027〉 |  | (No Title) |  | None |
-| 7212 | NPC_NAME_1028 | クラン拠点用ポーン枠13〈1028〉 |  | (No Title) |  | None |
-| 7213 | NPC_NAME_1029 | クラン拠点用ポーン枠14〈1029〉 |  | (No Title) |  | None |
-| 7214 | NPC_NAME_1030 | クラン拠点用ポーン枠15〈1030〉 |  | (No Title) |  | None |
+| 5110 | NPC_NAME_993 |  | クラン他人ポーン_ノーマル | (No Title) |  | None |
+| 5111 | NPC_NAME_994 |  | クラン他人ポーン_シャイ | (No Title) |  | None |
+| 5112 | NPC_NAME_995 |  | クラン他人ポーン_アクティブ | (No Title) |  | None |
+| 5117 | NPC_NAME_998 |  | クラン他人ポーン_セクシー | (No Title) |  | None |
+| 5113 | NPC_NAME_999 |  | クラン他人ポーン_スマート | (No Title) |  | None |
+| 5114 | NPC_NAME_1000 |  | クラン他人ポーン_クール | (No Title) |  | None |
+| 5115 | NPC_NAME_1001 |  | クラン他人ポーン_ピュア | (No Title) |  | None |
+| 5116 | NPC_NAME_1002 |  | クラン他人ポーン_ワイルド | (No Title) |  | None |
+| 5118 | NPC_NAME_1003 |  | クラン自分ポーン_ノーマル | (No Title) |  | None |
+| 5119 | NPC_NAME_1004 |  | クラン自分ポーン_シャイ | (No Title) |  | None |
+| 5120 | NPC_NAME_1005 |  | クラン自分ポーン_アクティブ | (No Title) |  | None |
+| 5121 | NPC_NAME_1006 |  | クラン自分ポーン_スマート | (No Title) |  | None |
+| 5122 | NPC_NAME_1007 |  | クラン自分ポーン_クール | (No Title) |  | None |
+| 5123 | NPC_NAME_1008 |  | クラン自分ポーン_ピュア | (No Title) |  | None |
+| 5124 | NPC_NAME_1009 |  | クラン自分ポーン_ワイルド | (No Title) |  | None |
+| 5125 | NPC_NAME_1010 |  | クラン自分ポーン_セクシー | (No Title) |  | None |
+| 7201 | NPC_NAME_1011 |  | クラン拠点用ポーン枠2 | (No Title) |  | None |
+| 7202 | NPC_NAME_1012 |  | クラン拠点用ポーン枠3 | (No Title) |  | None |
+| 7203 | NPC_NAME_1013 |  | クラン拠点用ポーン枠4 | (No Title) |  | None |
+| 7204 | NPC_NAME_1014 |  | クラン拠点用ポーン枠5 | (No Title) |  | None |
+| 7205 | NPC_NAME_1015 |  | クラン拠点用ポーン枠6 | (No Title) |  | None |
+| 7206 | NPC_NAME_1016 |  | クラン拠点用ポーン枠7 | (No Title) |  | None |
+| 7207 | NPC_NAME_1017 |  | クラン拠点用ポーン枠8 | (No Title) |  | None |
+| 7208 | NPC_NAME_1018 |  | クラン拠点用ポーン枠9 | (No Title) |  | None |
+| 7209 | NPC_NAME_1019 |  | クラン拠点用ポーン枠10 | (No Title) |  | None |
+| 7210 | NPC_NAME_1026 |  | クラン拠点用ポーン枠11 | (No Title) |  | None |
+| 7211 | NPC_NAME_1027 |  | クラン拠点用ポーン枠12 | (No Title) |  | None |
+| 7212 | NPC_NAME_1028 |  | クラン拠点用ポーン枠13 | (No Title) |  | None |
+| 7213 | NPC_NAME_1029 |  | クラン拠点用ポーン枠14 | (No Title) |  | None |
+| 7214 | NPC_NAME_1030 |  | クラン拠点用ポーン枠15 | (No Title) |  | None |
 | 4764 | NPC_NAME_1054 | Nicholas |  | (No Title) |  | None |
 | 4765 | NPC_NAME_1055 | Marco |  | (No Title) |  | None |
 | 4766 | NPC_NAME_1056 | Mia |  | (No Title) |  | None |

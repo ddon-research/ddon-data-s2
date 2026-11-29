@@ -1,9 +1,9 @@
 # Quest names
 
 !!! note "Where the text comes from"
-    *Name (JP)* is the game's own Japanese text, read from the message files of an unpatched client (build 02030010 for the stage, area, spot, land, job and item names, build 01010004, [season](../glossary.md#season) 1, for the enemy, NPC and [quest](../glossary.md#quest) names; a name that a table row points at comes through that build's own copy of the table, so it is the same id's). *Name (EN)* is the text the documented client, build 02030004, carries in the same message file under the same key: a translation patch wrote it there (the community's riftcrystal DDON-Translation data, which has no licence file), so it is that client's text as it stands, not the game's. How the names resolve: [Names](index.md).
+    *Name (JP)* is the game's own Japanese text, read from the message files of an unpatched client (build 02030010 for the stage, area, spot, land, job and item names, build 01010004, [season](../glossary.md#season) 1, for the enemy, NPC and [quest](../glossary.md#quest) names; a name that a table row points at comes through that build's own copy of the table, so it is the same id's). *Name (EN)* is the text the documented client, build 02030004, carries in the same message file under the same key: a translation patch wrote it there (the community's riftcrystal DDON-Translation data, which has no licence file), so it is that client's text as it stands, not the game's. A name the patch left in Japanese (often with its message index after it, `〈231〉`) has no *Name (EN)*: it is the game's Japanese, so it is *Name (JP)* where neither unpatched build gives the id one. How the names resolve: [Names](index.md).
 
-Every quest whose archive holds its name package `quest/q<8>/ui/00_message/quest_info/q<8>_00.gmd`: message 0 is the quest's name ([ddon-extractor](../glossary.md#ddon-extractor)'s `getQuestName`). The Japanese names come from build 01010004 (season 1), so only the season-1 quests have one ([quest numbers](../quests/numbers.md)). 1,355 ids; 1,355 with a name, 406 with the Japanese.
+Every quest whose archive holds its name package `quest/q<8>/ui/00_message/quest_info/q<8>_00.gmd`: message 0 is the quest's name ([ddon-extractor](../glossary.md#ddon-extractor)'s `getQuestName`). The Japanese names come from build 01010004 (season 1), so only the season-1 quests have one ([quest numbers](../quests/numbers.md)). 1,355 ids; 929 with a name, 826 with the Japanese.
 
 | Quest | Name (EN) | Name (JP) |
 | --- | --- | --- |
@@ -14,7 +14,7 @@ Every quest whose archive holds its name package `quest/q<8>/ui/00_message/quest
 | 00000005 | The Dull Grey Ark | 鈍色のアーク |
 | 00000006 | The Girl in the Forest | 森の中の少女 |
 | 00000007 | The House of Steam | 湯煙の館 |
-| 00000008 | 惑いの森の香ー未使用 | 惑いの森の香ー未使用 |
+| 00000008 |  | 惑いの森の香ー未使用 |
 | 00000009 | The Assailed Fort | 狙われた砦 |
 | 00000010 | The Castle of Dusk | 黄昏の城 |
 | 00000011 | The God's Awakening | 神の目覚め |
@@ -86,11 +86,11 @@ Every quest whose archive holds its name package `quest/q<8>/ui/00_message/quest
 | 20005002 | Ambush in the Well's Depths |  |
 | 20005003 | Dweller in the Darkness |  |
 | 20005004 | Whispers of the Dark |  |
-| 20005006 | 忌むべき番人 | 忌むべき番人 |
+| 20005006 |  | 忌むべき番人 |
 | 20005010 | The Knights' Bitter Enemy |  |
 | 20005011 | A Man-Eating Ogre Appears! |  |
 | 20005012 | Urgent Inspection: Hidell Plains Treasure Expedition |  |
-| 20005013 | 【怪盗乱魔】狂騒の兆し |  |
+| 20005013 |  | 【怪盗乱魔】狂騒の兆し |
 | 20010000 | Beach Bandits |  |
 | 20010001 | Boat's Buddy |  |
 | 20010002 | The Waterfall of Mystery | 神秘の滝に |
@@ -138,8 +138,8 @@ Every quest whose archive holds its name package `quest/q<8>/ui/00_message/quest
 | 20030006 | The Incapable Courier | 運べぬ運び屋 |
 | 20030007 | The Spectator | 高みの見物 |
 | 20030008 | No Unexpected Guests | 珍客お断り |
-| 20030009 | 風鳴りと共に | 風鳴りと共に |
-| 20035000 | 古城の魔女 | 古城の魔女 |
+| 20030009 |  | 風鳴りと共に |
+| 20035000 |  | 古城の魔女 |
 | 20035001 | The Sleeping Giant | まどろみの巨人 |
 | 20035002 | The Footsteps in the Halls | 石廊に響く足音 |
 | 20035003 | The Glowing Horn | 輝く一本角 |
@@ -168,8 +168,8 @@ Every quest whose archive holds its name package `quest/q<8>/ui/00_message/quest
 | 20045005 | Trapped in a Nightmare |  |
 | 20045006 | Seeking Riese Extract |  |
 | 20045007 | Urgent Inspection: Volden Mines Treasure Expedition |  |
-| 20045008 | 【怪盗乱魔】情念の追跡隊 |  |
-| 20050000 | 迫る敵意 | 迫る敵意 |
+| 20045008 |  | 【怪盗乱魔】情念の追跡隊 |
+| 20050000 |  | 迫る敵意 |
 | 20050001 | In the Darkness |  |
 | 20050002 | Crisis within a Cave |  |
 | 20050003 | Defending Lynwood |  |
@@ -186,7 +186,7 @@ Every quest whose archive holds its name package `quest/q<8>/ui/00_message/quest
 | 20055004 | The Abductors' True Nature |  |
 | 20055005 | Fluttering Calls of Death |  |
 | 20055006 | Urgent Inspection: Mysree Grove Treasure Expedition |  |
-| 20055007 | 【怪盗乱魔】粗暴なる思慕 |  |
+| 20055007 |  | 【怪盗乱魔】粗暴なる思慕 |
 | 20060000 | The Remains of Green | 翠緑の遺構 |
 | 20060001 | The Inias Monster | イニアスの怪物 |
 | 20060002 | The Grieving Underling | 嘆きの下っぱ冒険者 |
@@ -229,28 +229,28 @@ Every quest whose archive holds its name package `quest/q<8>/ui/00_message/quest
 | 20085004 | The Obstructing Evil Statue |  |
 | 20085005 | The Barren Black Wings |  |
 | 20085006 | The Attacking Bite |  |
-| 20085007 | 空っぽの名誉 |  |
+| 20085007 |  | 空っぽの名誉 |
 | 20085008 | The Dead Lord's Retainers |  |
 | 20085009 | An Ancient Perseverance |  |
 | 20085010 | Urgent Inspection: Eastern Zandora Treasure Expedition |  |
 | 20090000 | The Dead City's Chronicles |  |
 | 20090001 | The One Called "Knight-Devourer" |  |
-| 20090002 | 禁じられし知識 |  |
-| 20090003 | 帰りを祈って―― |  |
+| 20090002 |  | 禁じられし知識 |
+| 20090003 |  | 帰りを祈って―― |
 | 20095000 | The Fiery Titan |  |
 | 20095001 | A Thirst for Knowledge |  |
 | 20095002 | The Dark Shadow Covering the Sky |  |
 | 20095003 | The Sinister Beasts |  |
 | 20095004 | The Forgotten Guardian |  |
-| 20095005 | 地下水道の血戦 |  |
-| 20095006 | 殺戮の魔道鉄騎 |  |
+| 20095005 |  | 地下水道の血戦 |
+| 20095006 |  | 殺戮の魔道鉄騎 |
 | 20095007 | The Accursed Wanderer |  |
 | 20095008 | The Accursed Deserted Home |  |
-| 20095009 | よみがえる古戦士 |  |
+| 20095009 |  | よみがえる古戦士 |
 | 20095010 | A Clash with the Orc Elite Corps |  |
-| 20095011 | 虚ろなる剣戟 |  |
-| 20095012 | 溶熱に燃える巨躯 |  |
-| 20095013 | 禁域の処刑人 |  |
+| 20095011 |  | 虚ろなる剣戟 |
+| 20095012 |  | 溶熱に燃える巨躯 |
+| 20095013 |  | 禁域の処刑人 |
 | 20095014 | Urgent Inspection: Zandora Wastelands Treasure Expedition |  |
 | 20100000 | Expedition Preparations | 探索の下ごしらえ |
 | 20100001 | The Gourmand's Mushroom Hunt | 美食家のキノコ狩り |
@@ -265,20 +265,20 @@ Every quest whose archive holds its name package `quest/q<8>/ui/00_message/quest
 | 20105006 | The Old Witch of the Woods | 森の老魔女 |
 | 20105007 | A Sudden Urge to Kill | 不意に迫る殺意 |
 | 20105008 | Urgent Inspection: Deenan Woods Treasure Expedition |  |
-| 20990000 | おそるべき被造物 |  |
+| 20990000 |  | おそるべき被造物 |
 | 20990001 | Separation and Completion |  |
 | 20990002 | A Deathly Wisdom |  |
 | 20990003 | Inherited Experience |  |
 | 20990004 | The Lost Golden Child |  |
 | 20995000 | Seeking Alchemical Extract |  |
-| 20995001 | 翼ある番兵 |  |
+| 20995001 |  | 翼ある番兵 |
 | 20995002 | The Blue Dragon's Shadow |  |
-| 20995003 | 炎と岩よりい出し者 |  |
+| 20995003 |  | 炎と岩よりい出し者 |
 | 20995004 | The Abandoned Giant Warrior |  |
 | 20995005 | An Altered Beast Attacks! |  |
 | 20995006 | A Training Requirement |  |
 | 20995007 | Mergoda's Resource Issue |  |
-| 20995008 | 狂える竜脈 |  |
+| 20995008 |  | 狂える竜脈 |
 | 20995009 | The Experiment Strikes Back |  |
 | 20995010 | The Misguided Soldiers |  |
 | 20995011 | The Shadow That Roams the Dead City |  |
@@ -287,45 +287,45 @@ Every quest whose archive holds its name package `quest/q<8>/ui/00_message/quest
 | 21000001 | Dancing Phantoms down Below |  |
 | 21000002 | Hometown Concerns |  |
 | 21000003 | A Monstrous Rampage |  |
-| 21000004 | 魔女の噂 |  |
+| 21000004 |  | 魔女の噂 |
 | 21000005 | High Difficulty: Forest Patrol |  |
 | 21000006 | A Thief's Whereabouts |  |
 | 21000007 | Expected Results |  |
 | 21000008 | The Tyrant of the Cave |  |
 | 21000009 | The Wandering Light |  |
-| 21000010 | 届かぬ気持ち |  |
+| 21000010 |  | 届かぬ気持ち |
 | 21000011 | High Difficulty: The Source of Commotion |  |
-| 21000012 | 村に光を |  |
+| 21000012 |  | 村に光を |
 | 21000013 | The Forgotten Evil Image |  |
 | 21000014 | The Lighthouse Keeper's Favor |  |
 | 21000015 | High Difficulty: A Silence-Breaking Roar |  |
-| 21000016 | 大人への憧憬 |  |
-| 21000017 | 墓荒しを罰せよ |  |
+| 21000016 |  | 大人への憧憬 |
+| 21000017 |  | 墓荒しを罰せよ |
 | 21000018 | Heavily Occupied |  |
 | 21000019 | High Difficulty: Demon Eradication |  |
 | 21000020 | A Lakeside Danger |  |
 | 21000021 | The Lonesome Hunter |  |
-| 21000022 | 騎士の誇りに懸けて |  |
+| 21000022 |  | 騎士の誇りに懸けて |
 | 21000023 | A Path Hardened by Cold Winds |  |
 | 21000024 | High Difficulty: The Demon's Nest |  |
 | 21000025 | Door of Treasures: Bloodlust |  |
 | 21000026 | Door of Jewelry: Emerged Colossus |  |
 | 21000027 | Door of Dragon Force: Call of Vengeful Spirits |  |
 | 21000028 | Door of Jewelry: The Source of the Nightmare |  |
-| 21000029 | 棄てられた獲物 |  |
+| 21000029 |  | 棄てられた獲物 |
 | 21000030 | Prized Knowledge |  |
 | 21000031 | High Difficulty: To Rest, Once More |  |
-| 21000032 | 悠久にて佇む |  |
+| 21000032 |  | 悠久にて佇む |
 | 21000033 | A Gush of Wickedness |  |
-| 21000034 | 小童との取引 |  |
+| 21000034 |  | 小童との取引 |
 | 21000035 | High Difficulty: An Uncertain Pride |  |
 | 21000036 | No Regrets |  |
 | 21000037 | Within This Beautiful Scenery |  |
-| 21000038 | 一人の戦士として |  |
+| 21000038 |  | 一人の戦士として |
 | 21000039 | Door of Jewelry: Truth behind the Legend |  |
 | 21000040 | The Cursed Sanctuary |  |
 | 21000041 | Door of Gemstones: Away, Foul Things! |  |
-| 21000042 | 職人気質 |  |
+| 21000042 |  | 職人気質 |
 | 21000043 | High Difficulty: Thank You for Your Trouble |  |
 | 21000044 | A Merchant's Pride |  |
 | 21000045 | Door of Treasures: Dark and Depressing Thoughts |  |
@@ -333,187 +333,187 @@ Every quest whose archive holds its name package `quest/q<8>/ui/00_message/quest
 | 21000047 | High Difficulty: 滴る気配 |  |
 | 21000048 | A Forbidden Disclosure |  |
 | 21000049 | Door of Dragon Force: The Beast's Lair |  |
-| 21000050 | 郷土愛の痛み |  |
+| 21000050 |  | 郷土愛の痛み |
 | 21000051 | A Situation in the Waterway |  |
-| 21000052 | 分不相応の相手 |  |
+| 21000052 |  | 分不相応の相手 |
 | 21000053 | Menace of the Ruins |  |
 | 21000054 | High Difficulty: 危機迫る古跡 |  |
-| 21000055 | 引きつける影 |  |
+| 21000055 |  | 引きつける影 |
 | 21000056 | High Difficulty: 野望集めし魔物 |  |
-| 21000057 | 新天地へ向けて |  |
-| 21000058 | 身近に潜みし魔 |  |
+| 21000057 |  | 新天地へ向けて |
+| 21000058 |  | 身近に潜みし魔 |
 | 21000059 | Friends to the End |  |
-| 21000060 | 騎士として |  |
-| 21000061 | 洞窟に満ちる悪 |  |
+| 21000060 |  | 騎士として |
+| 21000061 |  | 洞窟に満ちる悪 |
 | 21000062 | A Trial of Strength's Outcome |  |
 | 21000063 | High Difficulty: Save the Island |  |
 | 21000064 | High Difficulty: Desolate Land |  |
 | 21000065 | Door of Jewelry: 無鉄砲もいいところ |  |
 | 21000066 | A Deathly Black Shadow |  |
 | 21000067 | Guardian of Ancient Remains |  |
-| 21000068 | 噂の尾ひれ |  |
-| 21000069 | 猪突猛進 |  |
-| 21000070 | この世の地獄 |  |
+| 21000068 |  | 噂の尾ひれ |
+| 21000069 |  | 猪突猛進 |
+| 21000070 |  | この世の地獄 |
 | 21000071 | High Difficulty: 漏れ聞こえる声 |  |
-| 21000072 | 立ちはだかる壁 |  |
+| 21000072 |  | 立ちはだかる壁 |
 | 21000073 | Secure the Outpost |  |
 | 21000074 | High Difficulty: 若き力のために |  |
 | 21000075 | What Lies beneath the Waters |  |
 | 21000076 | Door of Jewelry: 新米の見せ場 |  |
 | 21000077 | Door of Treasures: 愚者葬られし場 |  |
 | 21000078 | Door of Jewelry: 異物排除 |  |
-| 21000079 | 珠玉を求む |  |
-| 21000080 | あの日と今 |  |
+| 21000079 |  | 珠玉を求む |
+| 21000080 |  | あの日と今 |
 | 21000081 | High Difficulty: 封ぜられた闇 |  |
-| 21000082 | 呪われし巨影 |  |
-| 21000083 | 命知らずの地 |  |
-| 21000084 | 水網の財宝 |  |
+| 21000082 |  | 呪われし巨影 |
+| 21000083 |  | 命知らずの地 |
+| 21000084 |  | 水網の財宝 |
 | 21000085 | The Stolen Valuables |  |
 | 21000086 | High Difficulty: 油断大敵 |  |
 | 21000087 | Door of Dragon Force: A Monstrous Encounter |  |
-| 21000088 | 懐かしき日 |  |
-| 21000089 | 亡者の誘い声 |  |
+| 21000088 |  | 懐かしき日 |
+| 21000089 |  | 亡者の誘い声 |
 | 21000090 | A Place of Regrets |  |
 | 21000091 | Door of Gemstones: Absolutely No Entry! |  |
-| 21000092 | 強欲の結末 |  |
-| 21000093 | 孤独の主 |  |
+| 21000092 |  | 強欲の結末 |
+| 21000093 |  | 孤独の主 |
 | 21000094 | High Difficulty: ただならぬ気配 |  |
 | 21000095 | Door of Treasures: 轟きし咆哮 |  |
 | 21000096 | A Sign of Nightmares |  |
 | 21000097 | Secret Dealings |  |
 | 21000098 | High Difficulty: 海岸沿いの死闘 |  |
 | 21000099 | Door of Dragon Force: Raging Horned Demon |  |
-| 21013000 | 【2.2WQ】孤島 |  |
+| 21013000 |  | 【2.2WQ】孤島 |
 | 21014000 | Protecting the Protectors |  |
 | 21014001 | Fount of Nostalgia |  |
 | 21014002 | High Difficulty: 密林の潜伏者 |  |
-| 21014003 | 富と力 |  |
-| 21014004 | 通商の先駆け |  |
+| 21014003 |  | 富と力 |
+| 21014004 |  | 通商の先駆け |
 | 21014005 | Time Restriction: Late Night Harvest |  |
 | 21014006 | Time Restriction: Rainy Collection |  |
 | 21014007 | Door of Treasures: The Green over Rainbow |  |
 | 21014008 | A Suspicious Eyewitness |  |
 | 21014009 | Heartache's Cause |  |
-| 21014010 | 振り向いてはいけない |  |
+| 21014010 |  | 振り向いてはいけない |
 | 21014011 | The Warm Night Outlaw |  |
 | 21014012 | Searching for a Partner! |  |
-| 21014013 | 覚者隊の失態 |  |
+| 21014013 |  | 覚者隊の失態 |
 | 21014014 | Water Grove Wayfarers |  |
-| 21014015 | 見せしめの勲章 |  |
-| 21014016 | 類猿の血族 |  |
-| 21014017 | 密林に輝く純白 |  |
-| 21014018 | エラニック・コントラスト |  |
-| 21014019 | 毒秘めし同胞 |  |
-| 21014020 | 蔦覆い隠す呼び声 |  |
-| 21014021 | 踏み砕かれた心 |  |
+| 21014015 |  | 見せしめの勲章 |
+| 21014016 |  | 類猿の血族 |
+| 21014017 |  | 密林に輝く純白 |
+| 21014018 |  | エラニック・コントラスト |
+| 21014019 |  | 毒秘めし同胞 |
+| 21014020 |  | 蔦覆い隠す呼び声 |
+| 21014021 |  | 踏み砕かれた心 |
 | 21014022 | High Difficulty: 駆けゆく野生 |  |
 | 21014023 | Time Restriction: 暁の採泥道 |  |
 | 21014024 | Door of Gemstones: 野獣たちの咆哮 |  |
 | 21015000 | The Store Girl's Trials |  |
-| 21015001 | 殊勝なる若輩者 |  |
+| 21015001 |  | 殊勝なる若輩者 |
 | 21015002 | High Difficulty: 魔影の侵攻 |  |
 | 21015003 | To the Faraway Child |  |
-| 21015004 | 未来を見据える瞳 |  |
+| 21015004 |  | 未来を見据える瞳 |
 | 21015005 | Time Restriction: Midday Harvest |  |
 | 21015006 | Time Restriction: Cloudy Mining |  |
 | 21015007 | Door of Gemstones: Cruel Steel Claws |  |
 | 21015008 | Pride of the Weak |  |
-| 21015009 | 弱腰の試練 |  |
-| 21015010 | 昔取った槍柄 |  |
-| 21015011 | 寡黙な師弟愛 |  |
+| 21015009 |  | 弱腰の試練 |
+| 21015010 |  | 昔取った槍柄 |
+| 21015011 |  | 寡黙な師弟愛 |
 | 21015012 | A Foreign Investigation |  |
 | 21015013 | The Troubled Fortification |  |
-| 21015014 | 消えた僚友 |  |
-| 21015015 | かの日の強者 |  |
-| 21015016 | 水路を焦がす稲妻 |  |
-| 21015017 | 好奇が呼ぶ不穏 |  |
-| 21015018 | 残酷なる翼影 |  |
-| 21015019 | 猛き尾と芳しき翼 |  |
-| 21015020 | 無縫の墓荒らし |  |
-| 21015021 | 小妖精の王 |  |
+| 21015014 |  | 消えた僚友 |
+| 21015015 |  | かの日の強者 |
+| 21015016 |  | 水路を焦がす稲妻 |
+| 21015017 |  | 好奇が呼ぶ不穏 |
+| 21015018 |  | 残酷なる翼影 |
+| 21015019 |  | 猛き尾と芳しき翼 |
+| 21015020 |  | 無縫の墓荒らし |
+| 21015021 |  | 小妖精の王 |
 | 21015022 | High Difficulty: 猛き王者の咆哮 |  |
 | 21015023 | Time Restriction: 真夜中の採岩道 |  |
 | 21015024 | Door of Treasures: 氷河裂く爪 |  |
 | 21016000 | Source of Disturbance |  |
-| 21016001 | 噂の検証 |  |
+| 21016001 |  | 噂の検証 |
 | 21016002 | High Difficulty: 終止符を打つために |  |
 | 21016003 | A Kind Reward |  |
 | 21016004 | The Young Custodian |  |
 | 21016005 | Time Restriction: 夕暮の採木道 |  |
 | 21016006 | Time Restriction: Fine Weather Harvest |  |
 | 21016007 | Door of Dragon Force: 侵緑の暴虐者 |  |
-| 21016008 | 蝕鳥たちの舞 |  |
-| 21016009 | 蒼き死路 |  |
+| 21016008 |  | 蝕鳥たちの舞 |
+| 21016009 |  | 蒼き死路 |
 | 21016010 | Guardian of the Diseased Forest |  |
-| 21016011 | 理解への茨道 |  |
+| 21016011 |  | 理解への茨道 |
 | 21016012 | Rampage of Old Soldiers |  |
-| 21016013 | 鈍腕の好学者 |  |
+| 21016013 |  | 鈍腕の好学者 |
 | 21016014 | Assault of Demons |  |
-| 21016015 | 賢者の眠る地 |  |
-| 21016016 | 侵鬼の手招き |  |
-| 21016017 | 緑園のために |  |
-| 21016018 | 異形の二本足 |  |
-| 21016019 | 跋扈する狂獣たち |  |
-| 21016020 | 彷徨う傀儡 |  |
-| 21016021 | 淀みの狂翼 |  |
+| 21016015 |  | 賢者の眠る地 |
+| 21016016 |  | 侵鬼の手招き |
+| 21016017 |  | 緑園のために |
+| 21016018 |  | 異形の二本足 |
+| 21016019 |  | 跋扈する狂獣たち |
+| 21016020 |  | 彷徨う傀儡 |
+| 21016021 |  | 淀みの狂翼 |
 | 21016022 | High Difficulty: 再来の緑魔 |  |
 | 21016023 | Time Restriction: 雨天の採木道 |  |
 | 21016024 | Door of Jewelry: 穢れし森の宝守り |  |
 | 21017000 | Dining Danger |  |
-| 21017001 | 竜魔事変 |  |
+| 21017001 |  | 竜魔事変 |
 | 21017002 | High Difficulty: 深淵の伏魔殿 |  |
-| 21017003 | 支援の対価 |  |
-| 21017004 | 先見の明 |  |
+| 21017003 |  | 支援の対価 |
+| 21017004 |  | 先見の明 |
 | 21017005 | Time Restriction: Daybreak Mining |  |
 | 21017006 | Time Restriction: Fine Weather Treasure Hunt |  |
 | 21017007 | Door of Jewelry: Elegy of the Grotesque |  |
-| 21017008 | 長考の種 |  |
-| 21017009 | 明日を担う瞳 |  |
-| 21017010 | 冷徹なる獣道 |  |
+| 21017008 |  | 長考の種 |
+| 21017009 |  | 明日を担う瞳 |
+| 21017010 |  | 冷徹なる獣道 |
 | 21017011 | Just Reparations |  |
-| 21017012 | 蝕みの足音 |  |
-| 21017013 | 消えた足音に気付く時 |  |
+| 21017012 |  | 蝕みの足音 |
+| 21017013 |  | 消えた足音に気付く時 |
 | 21017014 | Concealed Kindliness |  |
 | 21017015 | An Evil Gaze |  |
-| 21017016 | スクラップ・メイカー |  |
-| 21017017 | いにしえの復讐鬼 |  |
-| 21017018 | 闇獣使いの魔女 |  |
-| 21017019 | 凍て付きし業炎 |  |
-| 21017020 | 旧知の宿敵 |  |
-| 21017021 | 防疫の証明 |  |
+| 21017016 |  | スクラップ・メイカー |
+| 21017017 |  | いにしえの復讐鬼 |
+| 21017018 |  | 闇獣使いの魔女 |
+| 21017019 |  | 凍て付きし業炎 |
+| 21017020 |  | 旧知の宿敵 |
+| 21017021 |  | 防疫の証明 |
 | 21017022 | High Difficulty: 邂逅の厄災 |  |
 | 21017023 | Time Restriction: 曇天の採掘道 |  |
 | 21017024 | Door of Dragon Force: 招かれざる侵翼 |  |
-| 29999989 | クエスト検証用ID１ |  |
-| 29999990 | クエスト検証用ID２ |  |
-| 29999991 | 須田テスト突発！ |  |
-| 29999992 | 須田テスト用納品 |  |
-| 29999993 | クエスト検証用ID５ |  |
-| 29999994 | 須田テスト用クエスト |  |
-| 29999995 | クエスト検証用ID７ |  |
-| 29999996 | クエスト検証用ID８ |  |
-| 29999997 | クエスト検証用ID９ |  |
-| 29999998 | 2.2GM戦闘仮組 |  |
-| 29999999 | 2.3ダンジョンクエスト検証用 |  |
-| 30200001 | 執務官からの依頼 |  |
-| 30200002 | お願いがあります |  |
-| 30200003 | 増えすぎた魔物 |  |
-| 30200004 | 魔物征伐 |  |
-| 30200005 | 執務官からの頼み事 |  |
-| 30200006 | 執務官からの討伐依頼 |  |
-| 30200007 | 力試しをしてみませんか？ |  |
-| 30200008 | 治安維持のため |  |
-| 30200009 | 脅威排除 |  |
-| 30200010 | レスタニア平安のため |  |
-| 30200011 | 欲しがりさんからの納品依頼 |  |
-| 30200012 | これが欲しいの！ |  |
-| 30200013 | 欲しがりさんからの頼まれ事 |  |
-| 30200014 | あれが欲しいの！ |  |
-| 30200015 | モノ好きさんからの納品依頼 |  |
-| 30200016 | 備蓄のために |  |
-| 30200017 | モノ好きさんからの頼まれ事 |  |
-| 30200018 | お友達からの相談 |  |
-| 30200019 | 我儘娘の頼み事 |  |
+| 29999989 |  | クエスト検証用ID１ |
+| 29999990 |  | クエスト検証用ID２ |
+| 29999991 |  | 須田テスト突発！ |
+| 29999992 |  | 須田テスト用納品 |
+| 29999993 |  | クエスト検証用ID５ |
+| 29999994 |  | 須田テスト用クエスト |
+| 29999995 |  | クエスト検証用ID７ |
+| 29999996 |  | クエスト検証用ID８ |
+| 29999997 |  | クエスト検証用ID９ |
+| 29999998 |  | 2.2GM戦闘仮組 |
+| 29999999 |  | 2.3ダンジョンクエスト検証用 |
+| 30200001 |  | 執務官からの依頼 |
+| 30200002 |  | お願いがあります |
+| 30200003 |  | 増えすぎた魔物 |
+| 30200004 |  | 魔物征伐 |
+| 30200005 |  | 執務官からの頼み事 |
+| 30200006 |  | 執務官からの討伐依頼 |
+| 30200007 |  | 力試しをしてみませんか？ |
+| 30200008 |  | 治安維持のため |
+| 30200009 |  | 脅威排除 |
+| 30200010 |  | レスタニア平安のため |
+| 30200011 |  | 欲しがりさんからの納品依頼 |
+| 30200012 |  | これが欲しいの！ |
+| 30200013 |  | 欲しがりさんからの頼まれ事 |
+| 30200014 |  | あれが欲しいの！ |
+| 30200015 |  | モノ好きさんからの納品依頼 |
+| 30200016 |  | 備蓄のために |
+| 30200017 |  | モノ好きさんからの頼まれ事 |
+| 30200018 |  | お友達からの相談 |
+| 30200019 |  | 我儘娘の頼み事 |
 | 30200020 | Resupply Help |  |
 | 30200021 | High Difficulty: 討伐命令 |  |
 | 30200022 | High Difficulty: 忌避すべき魔物 |  |
@@ -621,7 +621,7 @@ Every quest whose archive holds its name package `quest/q<8>/ui/00_message/quest
 | 40000084 | Peddlers and Miners | 行商人と鉱員の敵 |
 | 40000085 | Costly Service | 高くつくと教えてあげたいの |
 | 40000086 | Shining Skill | 輝く戦技 |
-| 40000087 | どっから湧いてきたんだい | どっから湧いてきたんだい |
+| 40000087 |  | どっから湧いてきたんだい |
 | 40000088 | White Wings: Cooperation (Volden Mines) | 白翼覚者隊・協力要請　ボルド鉱山 |
 | 40000089 | White Wings: Elimination (Volden Mines) | 白翼覚者隊・討伐任務　ボルド鉱山 |
 | 40000090 | Area Order: Volden Demon Extermination | 白翼覚者隊・緊急任務　ボルド鉱山 |
@@ -718,18 +718,18 @@ Every quest whose archive holds its name package `quest/q<8>/ui/00_message/quest
 | 40000181 | Those Bothersome Things |  |
 | 40000182 | No One-on-Ones |  |
 | 40000183 | How Tiresome! |  |
-| 40000184 | 剛の者求むッ！！ |  |
-| 40000185 | 手が空いてたら |  |
-| 40000186 | 試させて貰うわ |  |
-| 40000187 | ゾマに安全を！ |  |
+| 40000184 |  | 剛の者求むッ！！ |
+| 40000185 |  | 手が空いてたら |
+| 40000186 |  | 試させて貰うわ |
+| 40000187 |  | ゾマに安全を！ |
 | 40000188 | White Wings: Cooperation (Eastern Zandora) |  |
 | 40000189 | White Wings: Elimination (Eastern Zandora) |  |
 | 40000190 | Area Order: Eastern Zandora Demon Extermination |  |
-| 40000191 | ザンドラ産地品の取引 |  |
+| 40000191 |  | ザンドラ産地品の取引 |
 | 40000192 | Buying Materials! |  |
-| 40000193 | 掘り出し物ある？ |  |
+| 40000193 |  | 掘り出し物ある？ |
 | 40000194 | A Lively Zoma! |  |
-| 40000195 | 入手経路は何でもＯＫ！ |  |
+| 40000195 |  | 入手経路は何でもＯＫ！ |
 | 40000196 | Blend Cocktail |  |
 | 40000197 | Eastern Zandora Materials Request |  |
 | 40000198 | White Wings: Collection (Eastern Zandora) |  |
@@ -776,24 +776,24 @@ Every quest whose archive holds its name package `quest/q<8>/ui/00_message/quest
 | 40000239 | White Wings: Delivery (Mysree Forest) | 白翼覚者隊・納品依頼　ミスリウ森林 |
 | 40000240 | Area Order: Pawn Cathedral Resupply | 白翼覚者隊・手配要請　ミスリウ森林 |
 | 40000241 | Imminent Threat |  |
-| 40000242 | 錬魔注意報告 |  |
+| 40000242 |  | 錬魔注意報告 |
 | 40000243 | A Pitiful Puppet |  |
 | 40000244 | The Source of the Noise |  |
-| 40000245 | 恐るべき傀儡 |  |
-| 40000246 | 錬魔警戒警報 |  |
-| 40000247 | 遺された脅威 |  |
-| 40000248 | 排除すべき者 |  |
-| 40000249 | 錬魔の兵 |  |
+| 40000245 |  | 恐るべき傀儡 |
+| 40000246 |  | 錬魔警戒警報 |
+| 40000247 |  | 遺された脅威 |
+| 40000248 |  | 排除すべき者 |
+| 40000249 |  | 錬魔の兵 |
 | 40000250 | Area Order: Mergoda Demon Extermination |  |
 | 40000251 | Potion Raw Materials |  |
-| 40000252 | 限られたメルゴダ |  |
-| 40000253 | 最大限有効利用する |  |
+| 40000252 |  | 限られたメルゴダ |
+| 40000253 |  | 最大限有効利用する |
 | 40000254 | Essence Extraction |  |
-| 40000255 | 失われし秘物 |  |
-| 40000256 | メルガンの糧 |  |
-| 40000257 | 調達しておけよ |  |
-| 40000258 | 資源の増補 |  |
-| 40000259 | 錬成の媒介 |  |
+| 40000255 |  | 失われし秘物 |
+| 40000256 |  | メルガンの糧 |
+| 40000257 |  | 調達しておけよ |
+| 40000258 |  | 資源の増補 |
+| 40000259 |  | 錬成の媒介 |
 | 40000260 | Area Order: Mergoda Resupply |  |
 | 40000261 | Best to Reduce Their Numbers | 減らした方がいいね |
 | 40000262 | To the Hunt | 狩っておくよ |
@@ -820,219 +820,219 @@ Every quest whose archive holds its name package `quest/q<8>/ui/00_message/quest
 | 40000283 | Come No Closer |  |
 | 40000284 | No Trespassers!!! |  |
 | 40000285 | Zandora Enemy Investigation |  |
-| 40000286 | 禁域生物の調査依頼 |  |
+| 40000286 |  | 禁域生物の調査依頼 |
 | 40000287 | A Trial |  |
-| 40000288 | 禁域探訪者への連絡：敵遭遇に関して |  |
-| 40000289 | 禁域探訪者への指示：敵遭遇に関して |  |
+| 40000288 |  | 禁域探訪者への連絡：敵遭遇に関して |
+| 40000289 |  | 禁域探訪者への指示：敵遭遇に関して |
 | 40000290 | Area Order: Zandora Demon Extermination |  |
 | 40000291 | Hoping for This |  |
 | 40000292 | Of Great Interest |  |
-| 40000293 | 大いに調べ究明すべき物 |  |
-| 40000294 | 美食家のスパイス探し |  |
-| 40000295 | 相当のモノ好き仲間へ |  |
+| 40000293 |  | 大いに調べ究明すべき物 |
+| 40000294 |  | 美食家のスパイス探し |
+| 40000295 |  | 相当のモノ好き仲間へ |
 | 40000296 | A Favor to Ask |  |
-| 40000297 | 頼まれてくれるかい？ |  |
-| 40000298 | 禁域探訪者への連絡：取得物に関して |  |
+| 40000297 |  | 頼まれてくれるかい？ |
+| 40000298 |  | 禁域探訪者への連絡：取得物に関して |
 | 40000299 | To Wasteland Explorers: About Finds |  |
 | 40000300 | Area Order: Zandora Resupply |  |
-| 40200001 | こらしめてやってください |  |
-| 40200002 | 清潔なベッドシーツのため |  |
-| 40200003 | 火種泥棒 |  |
-| 40200004 | 花の敵討ち |  |
-| 40200005 | 物資運搬路の安全確保 |  |
-| 40200006 | 魔赤島生物の行動調査 |  |
-| 40200007 | 群れの半数 |  |
-| 40200008 | 討伐協力依頼 |  |
-| 40200009 | 衛生環境の維持のため |  |
+| 40200001 |  | こらしめてやってください |
+| 40200002 |  | 清潔なベッドシーツのため |
+| 40200003 |  | 火種泥棒 |
+| 40200004 |  | 花の敵討ち |
+| 40200005 |  | 物資運搬路の安全確保 |
+| 40200006 |  | 魔赤島生物の行動調査 |
+| 40200007 |  | 群れの半数 |
+| 40200008 |  | 討伐協力依頼 |
+| 40200009 |  | 衛生環境の維持のため |
 | 40200010 | Area Order: Bloodbane Isle Demon Extermination |  |
-| 40200011 | 薬効検証のため |  |
-| 40200012 | 土産の材料 |  |
-| 40200013 | 仕事終わりの一風呂 |  |
-| 40200014 | どこにあるんだ |  |
-| 40200015 | 裏マーケット需要 |  |
-| 40200016 | 調査を手伝いたくて |  |
-| 40200017 | 魔赤島調査隊のモノ好き仲間へ |  |
-| 40200018 | 礼はするって話だぜ |  |
-| 40200019 | 魔赤島の珍味 |  |
+| 40200011 |  | 薬効検証のため |
+| 40200012 |  | 土産の材料 |
+| 40200013 |  | 仕事終わりの一風呂 |
+| 40200014 |  | どこにあるんだ |
+| 40200015 |  | 裏マーケット需要 |
+| 40200016 |  | 調査を手伝いたくて |
+| 40200017 |  | 魔赤島調査隊のモノ好き仲間へ |
+| 40200018 |  | 礼はするって話だぜ |
+| 40200019 |  | 魔赤島の珍味 |
 | 40200020 | Area Order: Bloodbane Isle Resupply |  |
-| 40200021 | 静かな休息時間のため |  |
-| 40200022 | 歯型付きのふくらはぎ |  |
-| 40200023 | 散歩道での遭遇 |  |
-| 40200024 | たまには手伝ってほしい |  |
-| 40200025 | 良心の呵責 |  |
-| 40200026 | 大掃除の準備 |  |
-| 40200027 | 腰痛の原因 |  |
-| 40200028 | 息抜きも必要 |  |
-| 40200029 | 努力を無にしたくない |  |
+| 40200021 |  | 静かな休息時間のため |
+| 40200022 |  | 歯型付きのふくらはぎ |
+| 40200023 |  | 散歩道での遭遇 |
+| 40200024 |  | たまには手伝ってほしい |
+| 40200025 |  | 良心の呵責 |
+| 40200026 |  | 大掃除の準備 |
+| 40200027 |  | 腰痛の原因 |
+| 40200028 |  | 息抜きも必要 |
+| 40200029 |  | 努力を無にしたくない |
 | 40200030 | Area Order: Bloodbane Isle Demon Extermination |  |
-| 40200031 | 自給自足も健康のため |  |
-| 40200032 | 余っていたらでいい |  |
-| 40200033 | 今回は仕方ねぇな |  |
-| 40200034 | 報告に添えるサンプル分 |  |
-| 40200035 | 湿布の代用品 |  |
-| 40200036 | 買い取り強化中 |  |
-| 40200037 | 魔赤島での楽しみ |  |
-| 40200038 | クセになる味 |  |
-| 40200039 | 内密に調達してほしい |  |
+| 40200031 |  | 自給自足も健康のため |
+| 40200032 |  | 余っていたらでいい |
+| 40200033 |  | 今回は仕方ねぇな |
+| 40200034 |  | 報告に添えるサンプル分 |
+| 40200035 |  | 湿布の代用品 |
+| 40200036 |  | 買い取り強化中 |
+| 40200037 |  | 魔赤島での楽しみ |
+| 40200038 |  | クセになる味 |
+| 40200039 |  | 内密に調達してほしい |
 | 40200040 | Area Order: Bloodbane Isle Resupply |  |
-| 40200041 | 旅人たちへの注意勧告 |  |
-| 40200042 | 洗濯物泥棒 |  |
-| 40200043 | ちょっと気になってさ |  |
-| 40200044 | 住まいを追われて |  |
-| 40200045 | 木陰から飛び出すもの |  |
-| 40200046 | 手負いの魔物 |  |
-| 40200047 | 不穏な視線 |  |
-| 40200048 | 書物荒らしを懲らしめて |  |
-| 40200049 | 風の噂で |  |
+| 40200041 |  | 旅人たちへの注意勧告 |
+| 40200042 |  | 洗濯物泥棒 |
+| 40200043 |  | ちょっと気になってさ |
+| 40200044 |  | 住まいを追われて |
+| 40200045 |  | 木陰から飛び出すもの |
+| 40200046 |  | 手負いの魔物 |
+| 40200047 |  | 不穏な視線 |
+| 40200048 |  | 書物荒らしを懲らしめて |
+| 40200049 |  | 風の噂で |
 | 40200050 | Area Order: Elan Demon Extermination |  |
-| 40200051 | 次回買い物メモ |  |
-| 40200052 | 特製の装具 |  |
-| 40200053 | 困らせたくないのに |  |
-| 40200054 | 庵の修理品 |  |
-| 40200055 | 鹿狩りの罠 |  |
-| 40200056 | 燻製の隠し味 |  |
-| 40200057 | 磨いてビーズに |  |
-| 40200058 | 新たな試作物 |  |
-| 40200059 | 安請け合いしたみたい |  |
+| 40200051 |  | 次回買い物メモ |
+| 40200052 |  | 特製の装具 |
+| 40200053 |  | 困らせたくないのに |
+| 40200054 |  | 庵の修理品 |
+| 40200055 |  | 鹿狩りの罠 |
+| 40200056 |  | 燻製の隠し味 |
+| 40200057 |  | 磨いてビーズに |
+| 40200058 |  | 新たな試作物 |
+| 40200059 |  | 安請け合いしたみたい |
 | 40200060 | Area Order: Elan Resupply |  |
-| 40200061 | 本日の記録 |  |
-| 40200062 | 万が一のための駆除 |  |
-| 40200063 | 食糧庫を守れ！ |  |
-| 40200064 | 仕入れの邪魔者 |  |
-| 40200065 | 食材調達の邪魔者 |  |
-| 40200066 | 思惑が外れて |  |
-| 40200067 | 小さな監視人 |  |
-| 40200068 | 古兵の主張 |  |
-| 40200069 | 鹿が減った理由 |  |
+| 40200061 |  | 本日の記録 |
+| 40200062 |  | 万が一のための駆除 |
+| 40200063 |  | 食糧庫を守れ！ |
+| 40200064 |  | 仕入れの邪魔者 |
+| 40200065 |  | 食材調達の邪魔者 |
+| 40200066 |  | 思惑が外れて |
+| 40200067 |  | 小さな監視人 |
+| 40200068 |  | 古兵の主張 |
+| 40200069 |  | 鹿が減った理由 |
 | 40200070 | Area Order: Farana Demon Extermination |  |
-| 40200071 | ついでのおつかい |  |
-| 40200072 | 負けが込んでな |  |
-| 40200073 | 少女の探究心 |  |
-| 40200074 | 美味し酒を求めて |  |
-| 40200075 | 取扱いの無い品 |  |
-| 40200076 | 突然の入り用 |  |
-| 40200077 | 遠出準備 |  |
-| 40200078 | すぐに棚が空になってね |  |
-| 40200079 | 魔物避けのお香 |  |
+| 40200071 |  | ついでのおつかい |
+| 40200072 |  | 負けが込んでな |
+| 40200073 |  | 少女の探究心 |
+| 40200074 |  | 美味し酒を求めて |
+| 40200075 |  | 取扱いの無い品 |
+| 40200076 |  | 突然の入り用 |
+| 40200077 |  | 遠出準備 |
+| 40200078 |  | すぐに棚が空になってね |
+| 40200079 |  | 魔物避けのお香 |
 | 40200080 | Area Order: Farana Resupply |  |
-| 40200081 | 毎日の疲労度調査 |  |
-| 40200082 | 一人歩きの不安 |  |
-| 40200083 | 騒ぐ野生の血 |  |
-| 40200084 | 畑の実りを狙う輩 |  |
-| 40200085 | 日頃の討伐努力 |  |
-| 40200086 | 憎きハーブ泥棒 |  |
-| 40200087 | 子供たちの安全確保 |  |
-| 40200088 | よみがえる記憶 |  |
-| 40200089 | みんなの無事を祈って |  |
+| 40200081 |  | 毎日の疲労度調査 |
+| 40200082 |  | 一人歩きの不安 |
+| 40200083 |  | 騒ぐ野生の血 |
+| 40200084 |  | 畑の実りを狙う輩 |
+| 40200085 |  | 日頃の討伐努力 |
+| 40200086 |  | 憎きハーブ泥棒 |
+| 40200087 |  | 子供たちの安全確保 |
+| 40200088 |  | よみがえる記憶 |
+| 40200089 |  | みんなの無事を祈って |
 | 40200090 | Area Order: Morrow Demon Extermination |  |
-| 40200091 | 在庫管理は万全に |  |
-| 40200092 | 多忙な見張り番 |  |
-| 40200093 | 見るのも嫌なヤツらの影 |  |
-| 40200094 | 虫寄らずの――？ |  |
-| 40200095 | 香油が切れる前に |  |
-| 40200096 | 秘密のペット |  |
-| 40200097 | アナタにお願い |  |
-| 40200098 | 旅人の土産物 |  |
-| 40200099 | 畑にならないアレ |  |
+| 40200091 |  | 在庫管理は万全に |
+| 40200092 |  | 多忙な見張り番 |
+| 40200093 |  | 見るのも嫌なヤツらの影 |
+| 40200094 |  | 虫寄らずの――？ |
+| 40200095 |  | 香油が切れる前に |
+| 40200096 |  | 秘密のペット |
+| 40200097 |  | アナタにお願い |
+| 40200098 |  | 旅人の土産物 |
+| 40200099 |  | 畑にならないアレ |
 | 40200100 | Area Order: Morrow Resupply |  |
-| 40200101 | ママの説得材料 |  |
-| 40200102 | 武器さえ持っていれば―― |  |
-| 40200103 | 戦士の直感 |  |
-| 40200104 | 村の警戒は自分たちで |  |
-| 40200105 | ハーブ採取の穴場 |  |
-| 40200106 | 何かの呪い？ |  |
-| 40200107 | 軽い片付け事 |  |
-| 40200108 | 牛を襲ったのは |  |
-| 40200109 | 門は村の顔 |  |
+| 40200101 |  | ママの説得材料 |
+| 40200102 |  | 武器さえ持っていれば―― |
+| 40200103 |  | 戦士の直感 |
+| 40200104 |  | 村の警戒は自分たちで |
+| 40200105 |  | ハーブ採取の穴場 |
+| 40200106 |  | 何かの呪い？ |
+| 40200107 |  | 軽い片付け事 |
+| 40200108 |  | 牛を襲ったのは |
+| 40200109 |  | 門は村の顔 |
 | 40200110 | Area Order: Kingal Demon Extermination |  |
-| 40200111 | 遊んでみたいだけ |  |
-| 40200112 | 釣り餌の代替品 |  |
-| 40200113 | 独自の火種レシピ |  |
-| 40200114 | 明日のミルクの素 |  |
-| 40200115 | みんな大好きミートパイ！ |  |
-| 40200116 | 採取のためであっても |  |
-| 40200117 | グルメな家畜たち |  |
-| 40200118 | 壁の補修材 |  |
-| 40200119 | シェナのキッチン事情 |  |
+| 40200111 |  | 遊んでみたいだけ |
+| 40200112 |  | 釣り餌の代替品 |
+| 40200113 |  | 独自の火種レシピ |
+| 40200114 |  | 明日のミルクの素 |
+| 40200115 |  | みんな大好きミートパイ！ |
+| 40200116 |  | 採取のためであっても |
+| 40200117 |  | グルメな家畜たち |
+| 40200118 |  | 壁の補修材 |
+| 40200119 |  | シェナのキッチン事情 |
 | 40200120 | Area Order: Kingal Resupply |  |
-| 40200121 | 強いヒトへ |  |
-| 40200122 | やつらを怖がらせてやれ |  |
-| 40200123 | うろつく足音 |  |
-| 40200124 | 怖いの、なくそう |  |
-| 40200125 | 怖くて眠れナイ |  |
-| 40200126 | きっとまた来る魔物 |  |
-| 40200127 | この稀有なる集落 |  |
-| 40200128 | ちゃんと支払う |  |
-| 40200129 | ギョロギョロ覗いてた |  |
+| 40200121 |  | 強いヒトへ |
+| 40200122 |  | やつらを怖がらせてやれ |
+| 40200123 |  | うろつく足音 |
+| 40200124 |  | 怖いの、なくそう |
+| 40200125 |  | 怖くて眠れナイ |
+| 40200126 |  | きっとまた来る魔物 |
+| 40200127 |  | この稀有なる集落 |
+| 40200128 |  | ちゃんと支払う |
+| 40200129 |  | ギョロギョロ覗いてた |
 | 40200130 | Area Order: Manun Demon Extermination |  |
-| 40200131 | ダリンのお願い |  |
-| 40200132 | 見張り番は忙しい |  |
-| 40200133 | ハフの秘密の畑 |  |
-| 40200134 | 寄る年波には |  |
-| 40200135 | 集落を守る罠作り |  |
-| 40200136 | ヴォーラのいじわる |  |
-| 40200137 | 最近のお気に入り |  |
-| 40200138 | 独自の修理材 |  |
-| 40200139 | ここにあった袋は？ |  |
+| 40200131 |  | ダリンのお願い |
+| 40200132 |  | 見張り番は忙しい |
+| 40200133 |  | ハフの秘密の畑 |
+| 40200134 |  | 寄る年波には |
+| 40200135 |  | 集落を守る罠作り |
+| 40200136 |  | ヴォーラのいじわる |
+| 40200137 |  | 最近のお気に入り |
+| 40200138 |  | 独自の修理材 |
+| 40200139 |  | ここにあった袋は？ |
 | 40200140 | Area Order: Manun Resupply |  |
-| 40200141 | 今の話を聞かせて |  |
-| 40200142 | 塔にまで響く騒ぎ声 |  |
-| 40200143 | 収穫量減少の訳 |  |
-| 40200144 | 壊された籠 |  |
-| 40200145 | 若者の身を案じて |  |
-| 40200146 | さざめく塔内 |  |
-| 40200147 | せめてもの安全確保 |  |
-| 40200148 | 長老の独り言 |  |
-| 40200149 | 塔攻略の打ち合わせ？ |  |
+| 40200141 |  | 今の話を聞かせて |
+| 40200142 |  | 塔にまで響く騒ぎ声 |
+| 40200143 |  | 収穫量減少の訳 |
+| 40200144 |  | 壊された籠 |
+| 40200145 |  | 若者の身を案じて |
+| 40200146 |  | さざめく塔内 |
+| 40200147 |  | せめてもの安全確保 |
+| 40200148 |  | 長老の独り言 |
+| 40200149 |  | 塔攻略の打ち合わせ？ |
 | 40200150 | Area Order: イヴァノスの塔近郊 Demon Extermination |  |
-| 40200151 | 遠路持ち帰った資材 |  |
-| 40200152 | 後回しの伝言 |  |
-| 40200153 | いたずら者の提案 |  |
-| 40200154 | 調達時の携行品 |  |
-| 40200155 | 取引上の戦略 |  |
-| 40200156 | 磨かれしタイル |  |
-| 40200157 | 楽天家の提案 |  |
-| 40200158 | 節約を重ねて |  |
-| 40200159 | 心もとない蓄え |  |
+| 40200151 |  | 遠路持ち帰った資材 |
+| 40200152 |  | 後回しの伝言 |
+| 40200153 |  | いたずら者の提案 |
+| 40200154 |  | 調達時の携行品 |
+| 40200155 |  | 取引上の戦略 |
+| 40200156 |  | 磨かれしタイル |
+| 40200157 |  | 楽天家の提案 |
+| 40200158 |  | 節約を重ねて |
+| 40200159 |  | 心もとない蓄え |
 | 40200160 | Area Order: イヴァノスの塔 Resupply |  |
-| 40201001 | 【週期要請】ハイデル平原：治安維持討伐 |  |
-| 40201002 | 【週期要請】ハイデル平原：物資供給 |  |
-| 40201003 | 【週期要請】ブリア海岸：治安維持討伐 |  |
-| 40201004 | 【週期要請】ブリア海岸：物資供給 |  |
-| 40201005 | 【週期要請】ミスリウ森林：治安維持討伐 |  |
-| 40201006 | 【週期要請】ミスリウ森林：物資供給 |  |
-| 40201007 | 【週期要請】ボルド鉱山：治安維持討伐 |  |
-| 40201008 | 【週期要請】ボルド鉱山：物資供給 |  |
-| 40201009 | 【週期要請】ミスリウ森林深部：治安維持討伐 |  |
-| 40201010 | 【週期要請】ミスリウ森林深部：物資供給 |  |
-| 40201011 | 【週期要請】バートランド平原：治安維持討伐 |  |
-| 40201012 | 【週期要請】バートランド平原：物資供給 |  |
-| 40201013 | 【週期要請】ダウ渓谷：治安維持討伐 |  |
-| 40201014 | 【週期要請】ダウ渓谷：物資供給 |  |
-| 40201015 | 【週期要請】ディナン深層林：治安維持討伐 |  |
-| 40201016 | 【週期要請】ディナン深層林：物資供給 |  |
-| 40201017 | 【週期要請】バートランド平原北部：治安維持討伐 |  |
-| 40201018 | 【週期要請】バートランド平原北部：物資供給 |  |
-| 40201019 | 【週期要請】ザンドラ東部：治安維持討伐 |  |
-| 40201020 | 【週期要請】ザンドラ東部：物資供給 |  |
-| 40201021 | 【週期要請】ザンドラ禁域：治安維持討伐 |  |
-| 40201022 | 【週期要請】ザンドラ禁域：物資供給 |  |
-| 40201023 | 【週期要請】亡都メルゴダ：治安維持討伐 |  |
-| 40201024 | 【週期要請】亡都メルゴダ：物資供給 |  |
-| 40201025 | 【週期要請】魔赤島①：定点調査討伐 |  |
-| 40201026 | 【週期要請】魔赤島①：物資供給 |  |
-| 40201027 | 【週期要請】魔赤島②：定点調査討伐 |  |
-| 40201028 | 【週期要請】魔赤島②：物資供給 |  |
-| 40201039 | ＜ウィークリー＞長期魔物討伐：テル村 |  |
-| 40201040 | ＜ウィークリー＞物資供給：テル村 |  |
-| 40201041 | 【週期要請】ミスリウ森林（リンウッド）：治安維持討伐 |  |
-| 40201042 | 【週期要請】ミスリウ森林（リンウッド）：物資供給 |  |
-| 40201043 | 【週期要請】ボルド鉱山（ホボリック）：治安維持討伐 |  |
-| 40201044 | 【週期要請】ボルド鉱山（ホボリック）：物資供給 |  |
-| 40201045 | ＜ウィークリー＞長期魔物討伐：テル村 |  |
-| 40201046 | ＜ウィークリー＞物資供給：テル村 |  |
-| 40201047 | ＜ウィークリー＞長期魔物討伐：テル村 |  |
-| 40201048 | ＜ウィークリー＞物資供給：テル村 |  |
+| 40201001 |  | 【週期要請】ハイデル平原：治安維持討伐 |
+| 40201002 |  | 【週期要請】ハイデル平原：物資供給 |
+| 40201003 |  | 【週期要請】ブリア海岸：治安維持討伐 |
+| 40201004 |  | 【週期要請】ブリア海岸：物資供給 |
+| 40201005 |  | 【週期要請】ミスリウ森林：治安維持討伐 |
+| 40201006 |  | 【週期要請】ミスリウ森林：物資供給 |
+| 40201007 |  | 【週期要請】ボルド鉱山：治安維持討伐 |
+| 40201008 |  | 【週期要請】ボルド鉱山：物資供給 |
+| 40201009 |  | 【週期要請】ミスリウ森林深部：治安維持討伐 |
+| 40201010 |  | 【週期要請】ミスリウ森林深部：物資供給 |
+| 40201011 |  | 【週期要請】バートランド平原：治安維持討伐 |
+| 40201012 |  | 【週期要請】バートランド平原：物資供給 |
+| 40201013 |  | 【週期要請】ダウ渓谷：治安維持討伐 |
+| 40201014 |  | 【週期要請】ダウ渓谷：物資供給 |
+| 40201015 |  | 【週期要請】ディナン深層林：治安維持討伐 |
+| 40201016 |  | 【週期要請】ディナン深層林：物資供給 |
+| 40201017 |  | 【週期要請】バートランド平原北部：治安維持討伐 |
+| 40201018 |  | 【週期要請】バートランド平原北部：物資供給 |
+| 40201019 |  | 【週期要請】ザンドラ東部：治安維持討伐 |
+| 40201020 |  | 【週期要請】ザンドラ東部：物資供給 |
+| 40201021 |  | 【週期要請】ザンドラ禁域：治安維持討伐 |
+| 40201022 |  | 【週期要請】ザンドラ禁域：物資供給 |
+| 40201023 |  | 【週期要請】亡都メルゴダ：治安維持討伐 |
+| 40201024 |  | 【週期要請】亡都メルゴダ：物資供給 |
+| 40201025 |  | 【週期要請】魔赤島①：定点調査討伐 |
+| 40201026 |  | 【週期要請】魔赤島①：物資供給 |
+| 40201027 |  | 【週期要請】魔赤島②：定点調査討伐 |
+| 40201028 |  | 【週期要請】魔赤島②：物資供給 |
+| 40201039 |  | ＜ウィークリー＞長期魔物討伐：テル村 |
+| 40201040 |  | ＜ウィークリー＞物資供給：テル村 |
+| 40201041 |  | 【週期要請】ミスリウ森林（リンウッド）：治安維持討伐 |
+| 40201042 |  | 【週期要請】ミスリウ森林（リンウッド）：物資供給 |
+| 40201043 |  | 【週期要請】ボルド鉱山（ホボリック）：治安維持討伐 |
+| 40201044 |  | 【週期要請】ボルド鉱山（ホボリック）：物資供給 |
+| 40201045 |  | ＜ウィークリー＞長期魔物討伐：テル村 |
+| 40201046 |  | ＜ウィークリー＞物資供給：テル村 |
+| 40201047 |  | ＜ウィークリー＞長期魔物討伐：テル村 |
+| 40201048 |  | ＜ウィークリー＞物資供給：テル村 |
 | 50000001 | The Call of the Catacombs |  |
 | 50000002 | Drawn to Ancient Power |  |
 | 50000003 | The Ancient City's Legacy |  |
@@ -1047,18 +1047,18 @@ Every quest whose archive holds its name package `quest/q<8>/ui/00_message/quest
 | 50103010 | The Ancient City's Legacy |  |
 | 50103020 | The Ancient City's Legacy |  |
 | 50104000 | The Shining Gate |  |
-| 50105000 | レスタニア追懐戦記 |  |
+| 50105000 |  | レスタニア追懐戦記 |
 | 50201000 | Agent of Corruption |  |
-| 50201001 | 歪みの執行人・限界域 |  |
+| 50201001 |  | 歪みの執行人・限界域 |
 | 50202000 | Phantasmic Great Dragon |  |
-| 50202001 | 淀みし大竜力・限界域 |  |
-| 50202002 | 戦技闘会・竜伐戦 |  |
-| 50202003 | 戦徒と共に |  |
-| 50203000 | 大地の怒り |  |
-| 50203001 | 大地の怒り・限界域 |  |
-| 50204000 | 闇の再動 |  |
-| 50204001 | 降臨せし闇・限界域 |  |
-| 50204002 | 降臨せし闇 |  |
+| 50202001 |  | 淀みし大竜力・限界域 |
+| 50202002 |  | 戦技闘会・竜伐戦 |
+| 50202003 |  | 戦徒と共に |
+| 50203000 |  | 大地の怒り |
+| 50203001 |  | 大地の怒り・限界域 |
+| 50204000 |  | 闇の再動 |
+| 50204001 |  | 降臨せし闇・限界域 |
+| 50204002 |  | 降臨せし闇 |
 | 50205000 | The Foreigner's Remains |  |
 | 50205001 | The Foreigner's Cave |  |
 | 50205002 | The Foreigner's Underground Tomb |  |
@@ -1130,7 +1130,7 @@ Every quest whose archive holds its name package `quest/q<8>/ui/00_message/quest
 | 60200008 | The Treasure Lying in the Frontier 3 |  |
 | 60200009 | The Treasure Lying in the Frontier 4 |  |
 | 60200010 | The Stirring Ground |  |
-| 60200011 | 蠢きし影 |  |
+| 60200011 |  | 蠢きし影 |
 | 60200012 | The Treasure Sleeping in the Ark |  |
 | 60200013 | Singing Praises of Success |  |
 | 60200014 | Road to Mastery |  |
@@ -1141,7 +1141,7 @@ Every quest whose archive holds its name package `quest/q<8>/ui/00_message/quest
 | 60200019 | Path to Miracles (3) |  |
 | 60200020 | With Great Desire to Gift (Upper) |  |
 | 60200021 | With Great Desire to Gift (Lower) |  |
-| 60200022 | クリスマスイベントNPCセット用 |  |
+| 60200022 |  | クリスマスイベントNPCセット用 |
 | 60200024 | Shape of Love for Someone (1) |  |
 | 60200025 | Shape of Love for Someone (2) |  |
 | 60200026 | Shape of Love for Someone |  |
@@ -1154,47 +1154,47 @@ Every quest whose archive holds its name package `quest/q<8>/ui/00_message/quest
 | 60200100 | Skill Augmentation: Fighter Trial 1 |  |
 | 60200101 | Skill Augmentation: Fighter Trial 2 |  |
 | 60200102 | Skill Augmentation: Fighter Trial 3 |  |
-| 60200103 | 戦技の継承　ファイター求道試練４ |  |
+| 60200103 |  | 戦技の継承　ファイター求道試練４ |
 | 60200104 | Skill Augmentation: Priest Trial 1 |  |
 | 60200105 | Skill Augmentation: Priest Trial 2 |  |
 | 60200106 | Skill Augmentation: Priest Trial 3 |  |
-| 60200107 | 戦技の継承　プリースト求道試練４ |  |
+| 60200107 |  | 戦技の継承　プリースト求道試練４ |
 | 60200108 | Skill Augmentation: Hunter Trial 1 |  |
 | 60200109 | Skill Augmentation: Hunter Trial 2 |  |
 | 60200110 | Skill Augmentation: Hunter Trial 3 |  |
-| 60200111 | 戦技の継承　ハンター求道試練４ |  |
+| 60200111 |  | 戦技の継承　ハンター求道試練４ |
 | 60200112 | Skill Augmentation: Shield Sage Trial 1 |  |
 | 60200113 | Skill Augmentation: Shield Sage Trial 2 |  |
 | 60200114 | Skill Augmentation: Shield Sage Trial 3 |  |
-| 60200115 | 戦技の継承　シールドセージ求道試練４ |  |
+| 60200115 |  | 戦技の継承　シールドセージ求道試練４ |
 | 60200116 | Skill Augmentation: Seeker Trial 1 |  |
 | 60200117 | Skill Augmentation: Seeker Trial 2 |  |
 | 60200118 | Skill Augmentation: Seeker Trial 3 |  |
-| 60200119 | 戦技の継承　シーカー求道試練４ |  |
+| 60200119 |  | 戦技の継承　シーカー求道試練４ |
 | 60200120 | Skill Augmentation: Sorcerer Trial 1 |  |
 | 60200121 | Skill Augmentation: Sorcerer Trial 2 |  |
 | 60200122 | Skill Augmentation: Sorcerer Trial 3 |  |
-| 60200123 | 戦技の継承　ソーサラー求道試練４ |  |
+| 60200123 |  | 戦技の継承　ソーサラー求道試練４ |
 | 60200124 | Skill Augmentation: Element Archer Trial 1 |  |
 | 60200125 | Skill Augmentation: Element Archer Trial 2 |  |
 | 60200126 | Skill Augmentation: Element Archer Trial 3 |  |
-| 60200127 | 戦技の継承　エレメントアーチャ―求道試練４ |  |
+| 60200127 |  | 戦技の継承　エレメントアーチャ―求道試練４ |
 | 60200128 | Skill Augmentation: Warrior Trial 1 |  |
 | 60200129 | Skill Augmentation: Warrior Trial 2 |  |
 | 60200130 | Skill Augmentation: Warrior Trial 3 |  |
-| 60200131 | 戦技の継承　ウォリアー求道試練４ |  |
+| 60200131 |  | 戦技の継承　ウォリアー求道試練４ |
 | 60200132 | Skill Augmentation: Alchemist Trial 1 |  |
 | 60200133 | Skill Augmentation: Alchemist Trial 2 |  |
 | 60200134 | Skill Augmentation: Alchemist Trial 3 |  |
-| 60200135 | 戦技の継承　アルケミスト求道試練４ |  |
+| 60200135 |  | 戦技の継承　アルケミスト求道試練４ |
 | 60200136 | Skill Augmentation: Spirit Lancer Trial 1 |  |
 | 60200137 | Skill Augmentation: Spirit Lancer Trial 2 |  |
 | 60200138 | Skill Augmentation: Spirit Lancer Trial 3 |  |
-| 60200139 | 戦技の継承　スピリットランサー求道試練４ |  |
-| 60200200 | 誰が一番？ |  |
-| 60200201 | メイリーフと小鳥の報せ |  |
-| 60200202 | クラウスとジョゼフ |  |
-| 60200203 | レオの遺せし物 |  |
+| 60200139 |  | 戦技の継承　スピリットランサー求道試練４ |
+| 60200200 |  | 誰が一番？ |
+| 60200201 |  | メイリーフと小鳥の報せ |
+| 60200202 |  | クラウスとジョゼフ |
+| 60200203 |  | レオの遺せし物 |
 | 60201000 | Hidell Plains Trial: A Gush of Misfortune |  |
 | 60201001 | Hidell Plains Trial: The Ark's Guardian |  |
 | 60202000 | Breya Coast Trial: A Bright Blue Glow |  |
@@ -1246,62 +1246,62 @@ Every quest whose archive holds its name package `quest/q<8>/ui/00_message/quest
 | 60217003 | Kingal Canyon Trial: 置き去りの記憶 |  |
 | 60217004 | Kingal Canyon Trial: 望まれし変革 |  |
 | 80200000 | Elementary Vegetable Dish |  |
-| 80200001 | キノコ料理初級編 |  |
-| 80200002 | 肉料理初級編 |  |
-| 80200003 | 野菜料理中級編 |  |
+| 80200001 |  | キノコ料理初級編 |
+| 80200002 |  | 肉料理初級編 |
+| 80200003 |  | 野菜料理中級編 |
 | 80200004 | Intermediate Mushroom Dish |  |
-| 80200005 | 肉料理中級編 |  |
-| 80201000 | 駐労感謝の日 |  |
-| 80201001 | 始まりの扉 |  |
-| 80201002 | 禁断のスプラッシュ！ |  |
-| 80201003 | 名も無き墓標 |  |
-| 80201004 | 青空キャンプ |  |
-| 80201005 | 不思議なかたち |  |
-| 80201006 | 蒼き神樹 |  |
-| 80201007 | 楽園の扉 |  |
-| 80201008 | 端正なる鋭槍 |  |
-| 80201009 | 湖畔の涼地 |  |
-| 80201010 | 賢者の墓参り |  |
-| 80201011 | 本の虫？ |  |
-| 80201012 | 動かぬ番人 |  |
-| 80201013 | 厳かなる泉 |  |
-| 80201014 | 君を想う |  |
-| 80201015 | 写っているのは――？ |  |
-| 80201016 | 改めて敬意を |  |
-| 80201017 | 悩める右腕 |  |
-| 80201018 | 青田買い？ |  |
+| 80200005 |  | 肉料理中級編 |
+| 80201000 |  | 駐労感謝の日 |
+| 80201001 |  | 始まりの扉 |
+| 80201002 |  | 禁断のスプラッシュ！ |
+| 80201003 |  | 名も無き墓標 |
+| 80201004 |  | 青空キャンプ |
+| 80201005 |  | 不思議なかたち |
+| 80201006 |  | 蒼き神樹 |
+| 80201007 |  | 楽園の扉 |
+| 80201008 |  | 端正なる鋭槍 |
+| 80201009 |  | 湖畔の涼地 |
+| 80201010 |  | 賢者の墓参り |
+| 80201011 |  | 本の虫？ |
+| 80201012 |  | 動かぬ番人 |
+| 80201013 |  | 厳かなる泉 |
+| 80201014 |  | 君を想う |
+| 80201015 |  | 写っているのは――？ |
+| 80201016 |  | 改めて敬意を |
+| 80201017 |  | 悩める右腕 |
+| 80201018 |  | 青田買い？ |
 | 80201019 | The Hidden Chamber |  |
 | 80201020 | The Light of Defense |  |
-| 80201021 | 燐光に包まれて |  |
-| 80201022 | 遺風残香 |  |
-| 80201023 | ご機嫌を伺いに |  |
-| 80201024 | 和みの湯 |  |
-| 80201025 | 光るガラクタ |  |
-| 80201026 | 豪奢な隠れ家 |  |
-| 80201027 | 古城の眺望 |  |
-| 80201028 | お邪魔はしません |  |
-| 80201029 | イニアスの猟奇 |  |
-| 80201030 | 密猟駆逐作戦 |  |
+| 80201021 |  | 燐光に包まれて |
+| 80201022 |  | 遺風残香 |
+| 80201023 |  | ご機嫌を伺いに |
+| 80201024 |  | 和みの湯 |
+| 80201025 |  | 光るガラクタ |
+| 80201026 |  | 豪奢な隠れ家 |
+| 80201027 |  | 古城の眺望 |
+| 80201028 |  | お邪魔はしません |
+| 80201029 |  | イニアスの猟奇 |
+| 80201030 |  | 密猟駆逐作戦 |
 | 80201031 | The Lovely Archer |  |
-| 80201032 | 秘境の温泉 |  |
-| 80201033 | 華麗な遺風 |  |
-| 80201034 | 湖畔の神殿 |  |
-| 80201035 | 華麗なる戦士 |  |
-| 80201036 | 砦の威光 |  |
-| 80201037 | 堅牢の砦 |  |
-| 80201038 | 立ち塞がるは仁王 |  |
-| 80201039 | 万年床 |  |
-| 80201040 | 赤々しき球 |  |
-| 80201041 | 灯台鎮魂歌 |  |
-| 80201042 | 奇妙な屍竜 |  |
-| 80201043 | 秘めし豪運 |  |
-| 80201044 | とある錬金実験室 |  |
-| 80201045 | ドラゴンフォール |  |
-| 80201046 | 遺りし噴水 |  |
-| 80201047 | 巨大機兵と共に |  |
-| 80201048 | 王宮の面影 |  |
-| 80201049 | 安眠の虜 |  |
-| 80201050 | ポーンクエスト-撮影50 |  |
+| 80201032 |  | 秘境の温泉 |
+| 80201033 |  | 華麗な遺風 |
+| 80201034 |  | 湖畔の神殿 |
+| 80201035 |  | 華麗なる戦士 |
+| 80201036 |  | 砦の威光 |
+| 80201037 |  | 堅牢の砦 |
+| 80201038 |  | 立ち塞がるは仁王 |
+| 80201039 |  | 万年床 |
+| 80201040 |  | 赤々しき球 |
+| 80201041 |  | 灯台鎮魂歌 |
+| 80201042 |  | 奇妙な屍竜 |
+| 80201043 |  | 秘めし豪運 |
+| 80201044 |  | とある錬金実験室 |
+| 80201045 |  | ドラゴンフォール |
+| 80201046 |  | 遺りし噴水 |
+| 80201047 |  | 巨大機兵と共に |
+| 80201048 |  | 王宮の面影 |
+| 80201049 |  | 安眠の虜 |
+| 80201050 |  | ポーンクエスト-撮影50 |
 | 90000100 | Battle for Gritten Fort | グリッテン砦攻防戦 |
 | 90000101 | Battle for Gritten Fort | グリッテン砦攻防戦 |
 | 90000102 | Battle for Gritten Fort | グリッテン砦攻防戦 |
@@ -1358,7 +1358,7 @@ Every quest whose archive holds its name package `quest/q<8>/ui/00_message/quest
 | 90020303 | Ancient Temple's Death Struggle: Minor |  |
 | 90020304 | Ancient Temple's Death Struggle: Severe |  |
 | 90020305 | Ancient Temple's Death Struggle: Peril |  |
-| 90020400 | 呼び覚まされし竜 |  |
-| 90020401 | 呼び覚まされし竜 |  |
-| 90020402 | 呼び覚まされし竜 |  |
-| 90020403 | 呼び覚まされし竜 |  |
+| 90020400 |  | 呼び覚まされし竜 |
+| 90020401 |  | 呼び覚まされし竜 |
+| 90020402 |  | 呼び覚まされし竜 |
+| 90020403 |  | 呼び覚まされし竜 |

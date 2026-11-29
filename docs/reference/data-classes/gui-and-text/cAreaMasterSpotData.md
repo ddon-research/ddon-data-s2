@@ -35,7 +35,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 | Field | Offset | Values | Distinct | Least | Greatest | Commonest |
 | --- | --- | --- | --- | --- | --- | --- |
-| `mSpotId` | 0x8 | 289 | 289 | `450` (The White Dragon Temple) | `959` (イヴァノスの塔〈959〉) | `450` (The White Dragon Temple) (1), `451` (Tel) (1), `452` (Rotes) (1) |
+| `mSpotId` | 0x8 | 289 | 289 | `450` (The White Dragon Temple) | `959` (イヴァノスの塔 *(JP)*) | `450` (The White Dragon Temple) (1), `451` (Tel) (1), `452` (Rotes) (1) |
 | `mCategoryNo` | 0xc | 289 | 4 | `1` | `4` | `4` (135), `3` (96), `2` (38) |
 | `mMessageId` | 0x10 | 289 | 24 | `0` | `23` | `0` (17), `1` (17), `10` (17) |
 | `mStageNoMap` | 0x14 | 289 | 10 | `100` (Lestania) | `418` (Mergoda Ruins: Royal Palace Level) | `100` (Lestania) (182), `120` (Farana Plains) (24), `121` (Elan Water Grove) (18) |

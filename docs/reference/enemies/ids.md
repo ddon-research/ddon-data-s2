@@ -171,8 +171,8 @@ The ranges `nEnemy::ENEMY_ID` marks with `_START` and `_END` enumerators.
 | 131 | `EM_EROSION_BIRD_HEAD_HARPY` | `0x010614` | `EM010614` (210) | `2LEG_FLYS` | EROSION_SUPER_SMALL+USE_FLIGHT | yes | 216 | Severely Infected Stymphalídes |  |
 | 132 | `EM_WORM` | `0x010800` | `EM010800` (116) | `WEAK_AGGRESSIVE` | - | yes | 69 | Worm | ワーム |
 | 133 | `EM_HILL` | `0x010810` | `EM010810` (117) | `WEAK_AGGRESSIVE` | - | yes | 68 | Leech | リーチ |
-| 134 | `EM_DANGOMUSHI` | `0x010820` | `EM010820` (69) | `WEAK_AGGRESSIVE` | - | yes | 217 | ヨロイムシ |  |
-| 135 | `EM_DANGOMUSHI_2` | `0x010821` | `EM010821` (71) | `WEAK_AGGRESSIVE` | - | yes | 217 | ヨロイムシ |  |
+| 134 | `EM_DANGOMUSHI` | `0x010820` | `EM010820` (69) | `WEAK_AGGRESSIVE` | - | yes | 217 | ヨロイムシ | ヨロイムシ |
+| 135 | `EM_DANGOMUSHI_2` | `0x010821` | `EM010821` (71) | `WEAK_AGGRESSIVE` | - | yes | 217 | ヨロイムシ | ヨロイムシ |
 | 136 | `EM_SLIME` | `0x010900` | `EM010900` (125) | `WEAK_AGGRESSIVE` | - | yes | 16 | Slime | スライム |
 | 137 | `EM_SLIME_LARGE` | `0x010901` | `EM010901` (125) | `WEAK_AGGRESSIVE` | - | yes | 17 | Deep Slime | ディープスライム |
 | 138 | `EM_SLIME2` | `0x010902` | `EM010902` (127) | `WEAK_AGGRESSIVE` | - | yes | 20 | Ooze | ウーズ |
@@ -421,5 +421,5 @@ The ranges `nEnemy::ENEMY_ID` marks with `_START` and `_END` enumerators.
 | 381 | `EM_SPIRIT_DRAGON_NPC_2` | `0x100105` | `EM100105` (438) | `4LEG_FLYL` climbed | EST_EX+USE_FLIGHT | yes | 276 | Spirit Dragon Willmia |  |
 | 382 | `EM_MEAT_BOLUS` | `0x030100` | `EM030100` (64) | `OM` | - | yes | 174 | Unspeakable Meat | 謎の肉塊 |
 | 383 | `EM_MEAT_BOLUS_BIG` | `0x030101` | `EM030101` (64) | `OM` | - | yes | 173 | Giant Unspeakable Meat | 巨大な謎の肉塊 |
-| 384 | `EM_DRAGON_AMPLIFIER` | `0x030104` | `EM030104` (165) | `OM` | - | yes | 310 | 祈りの竜晶 |  |
-| 385 | `EM_SPIRIT_DRAGON_ATTAKER_OM` | `0x030105` | `EM030105` (124) | `OM` | - | yes | 311 | うめきの竜晶 |  |
+| 384 | `EM_DRAGON_AMPLIFIER` | `0x030104` | `EM030104` (165) | `OM` | - | yes | 310 | 祈りの竜晶 | 祈りの竜晶 |
+| 385 | `EM_SPIRIT_DRAGON_ATTAKER_OM` | `0x030105` | `EM030105` (124) | `OM` | - | yes | 311 | うめきの竜晶 | うめきの竜晶 |

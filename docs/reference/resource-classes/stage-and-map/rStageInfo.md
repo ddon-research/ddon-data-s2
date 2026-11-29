@@ -230,7 +230,7 @@ Each run of digits is `#`.
 | `StageFlagType` |  | 293 | 23 |  |  | `["STAGE_FLAG_CUSTOM"]` (99), `["STAGE_FLAG_WIND_OFF"]` (48), `["STAGE_FLAG_CUSTOM", "STAGE_FLAG_WIND_OFF"]` (29) |
 | `StageName.En` |  | 289 | 247 |  |  | `"House"` (16), `"Ancient Place of Rituals"` (4), `"Gritten Fort"` (4) |
 | `StageName.Jp` |  | 289 | 247 |  |  | `"House"` (16), `"Ancient Place of Rituals"` (4), `"Gritten Fort"` (4) |
-| `StageNo` |  | 293 | 285 | `-1` | `9001` (クラン拠点ボードクエスト用検証部屋〈460〉) | `360` (House) (5), `370` (Singing Winds Inn) (3), `900` (2) |
+| `StageNo` |  | 293 | 285 | `-1` | `9001` (クラン拠点ボードクエスト用検証部屋 *(JP)*) | `360` (House) (5), `370` (Singing Winds Inn) (3), `900` (2) |
 | `StartPosStartPos.Path` |  | 289 | 283 |  |  | `"scr\st0360\etc\st0360"` (5), `"scr\st0370\etc\st0370"` (3), `"scr\st0100\etc\st0100"` (1) |
 | `StartPosStartPos.Type` |  | 289 | 1 |  |  | `"rStartPos"` (289) |
 | `WeatherParamEfcInfo.Path` |  | 61 | 16 |  |  | `"effect\wep\w_sky_def"` (19), `"effect\wep\w_sky_pd002"` (15), `"effect\wep\w_sky_rm105"` (4) |

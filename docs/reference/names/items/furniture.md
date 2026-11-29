@@ -1,9 +1,9 @@
 # Item names: Furniture
 
 !!! note "Where the text comes from"
-    *Name (JP)* is the game's own Japanese text, read from the message files of an unpatched client (build 02030010 for the stage, area, spot, land, job and item names, build 01010004, [season](../../glossary.md#season) 1, for the enemy, NPC and [quest](../../glossary.md#quest) names; a name that a table row points at comes through that build's own copy of the table, so it is the same id's). *Name (EN)* is the text the documented client, build 02030004, carries in the same message file under the same key: a translation patch wrote it there (the community's riftcrystal DDON-Translation data, which has no licence file), so it is that client's text as it stands, not the game's. How the names resolve: [Names](../index.md).
+    *Name (JP)* is the game's own Japanese text, read from the message files of an unpatched client (build 02030010 for the stage, area, spot, land, job and item names, build 01010004, [season](../../glossary.md#season) 1, for the enemy, NPC and [quest](../../glossary.md#quest) names; a name that a table row points at comes through that build's own copy of the table, so it is the same id's). *Name (EN)* is the text the documented client, build 02030004, carries in the same message file under the same key: a translation patch wrote it there (the community's riftcrystal DDON-Translation data, which has no licence file), so it is that client's text as it stands, not the game's. A name the patch left in Japanese (often with its message index after it, `〈231〉`) has no *Name (EN)*: it is the game's Japanese, so it is *Name (JP)* where neither unpatched build gives the id one. How the names resolve: [Names](../index.md).
 
-The items whose record's `mCategory` is 6, `CATEGORY_FURNITURE` ([all categories](index.md)). 90 ids; 90 with a name, 90 with the Japanese.
+The items whose record's `mCategory` is 6, `CATEGORY_FURNITURE` ([all categories](index.md)). 90 ids; 86 with a name, 90 with the Japanese.
 
 | Item id | Key | Name (EN) | Name (JP) |
 | --- | --- | --- | --- |
@@ -11,7 +11,7 @@ The items whose record's `mCategory` is 6, `CATEGORY_FURNITURE` ([all categories
 | 13225 | ITEM_NAME_13278 | Mini Table | ミニテーブル |
 | 13226 | ITEM_NAME_13279 | Cabinet | キャビネット |
 | 13227 | ITEM_NAME_13280 | Crimson Carpet | 深紅の絨毯 |
-| 13228 | ITEM_NAME_13281 | 単品の椅子〈13228〉 | 単品の椅子 |
+| 13228 | ITEM_NAME_13281 |  | 単品の椅子 |
 | 13229 | ITEM_NAME_13282 | Bookshelves | 本棚 |
 | 13230 | ITEM_NAME_13283 | Dining Table | ダイニングテーブル |
 | 13231 | ITEM_NAME_13284 | Brick Cooking Station | レンガ造りの調理設備 |
@@ -67,7 +67,7 @@ The items whose record's `mCategory` is 6, `CATEGORY_FURNITURE` ([all categories
 | 16171 | ITEM_NAME_13334 | Exotic Carpet | エキゾチックなカーペット |
 | 16172 | ITEM_NAME_13335 | Gorgeous Carpet | ゴージャスなカーペット |
 | 16173 | ITEM_NAME_13336 | Classic Carpet | クラシックなカーペット |
-| 16174 | ITEM_NAME_13337 | 風格のある机〈16174〉 | 風格のある机 |
+| 16174 | ITEM_NAME_13337 |  | 風格のある机 |
 | 16175 | ITEM_NAME_13338 | Dining Table - Rose | ダイニングテーブル・ローズ |
 | 16176 | ITEM_NAME_13339 | Dining Table - Ocean | ダイニングテーブル・オーシャン |
 | 16177 | ITEM_NAME_13340 | Dining - Flower Pot | ダイニング・フラワーポット |
@@ -76,9 +76,9 @@ The items whose record's `mCategory` is 6, `CATEGORY_FURNITURE` ([all categories
 | 16180 | ITEM_NAME_13343 | Gorgeous Bed - Mint | ゴージャスベッド・ミント |
 | 16181 | ITEM_NAME_13344 | Puppet - Mandragora | パペット・マンドラゴラ |
 | 16182 | ITEM_NAME_13345 | Puppet - Giant Mandragora | パペット・マンドラゴラ大 |
-| 16183 | ITEM_NAME_13346 | パペット・埋もれマンドラゴラ大〈16183〉 | パペット・埋もれマンドラゴラ大 |
+| 16183 | ITEM_NAME_13346 |  | パペット・埋もれマンドラゴラ大 |
 | 16184 | ITEM_NAME_13347 | Sealed Crystal Tree | 封印された樹晶 |
-| 16185 | ITEM_NAME_13348 | 解放された樹晶〈16185〉 | 解放された樹晶 |
+| 16185 | ITEM_NAME_13348 |  | 解放された樹晶 |
 | 16186 | ITEM_NAME_13349 | Moody Lamp - Mint | ムーディーランプ・ミント |
 | 16187 | ITEM_NAME_13350 | Table - Rose | テーブル・ローズ |
 | 16188 | ITEM_NAME_13351 | Table - Ocean | テーブル・オーシャン |

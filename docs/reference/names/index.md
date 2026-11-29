@@ -2,15 +2,15 @@
 
 The game names its [stages](../glossary.md#stage), items, enemies, NPCs, [quests](../glossary.md#quest) and jobs in message files, never in the tables that hold them: a table row carries a number, and the number leads to a message. This page says how each kind of id finds its name, which files and fields carry the join, and how many ids each join resolves. The tables are one page per id space, the items one page per item category:
 
-| Id space | Page | Ids | With a name | With the Japanese |
-| --- | --- | --- | --- | --- |
-| Stage numbers | [Stage names](stages.md) | 371 | 371 | 371 |
-| Areas, lands, map spots | [Area, land and spot names](world-map.md) | 17, 3, 497 | all | all |
-| Jobs | [Job names](jobs.md) | 11 | 11 | 11 |
-| Items | [Item names](items/index.md) | 13,459 | 13,459 | 13,449 |
-| Enemy ids and enemy groups | [Enemy names](enemies.md) | 367 ids, 292 groups | all | 166, 118 |
-| NPCs | [NPC names](npcs.md) | 704 | 700 | 519 |
-| Quests | [Quest names](quests.md) | 1,355 | 1,355 | 406 |
+| Id space | Page | Ids | With a name | With an English name | With the Japanese |
+| --- | --- | --- | --- | --- | --- |
+| Stage numbers | [Stage names](stages.md) | 371 | 371 | 257 | 371 |
+| Areas, lands, map spots | [Area, land and spot names](world-map.md) | 17, 3, 497 | all | 17, 3, 409 | all |
+| Jobs | [Job names](jobs.md) | 11 | 11 | 11 | 11 |
+| Items | [Item names](items/index.md) | 13,459 | 13,459 | 12,455 | 13,449 |
+| Enemy ids and enemy groups | [Enemy names](enemies.md) | 367 ids, 292 groups | all | 363, 289 | 170, 121 |
+| NPCs | [NPC names](npcs.md) | 704 | 700 | 405 | 562 |
+| Quests | [Quest names](quests.md) | 1,355 | 1,355 | 929 | 826 |
 
 Every table is also in [`names.tsv`](names.tsv) (space, id, key, file, EN, JP, the build the Japanese comes from), one row per id, for tools that join it.
 
@@ -49,9 +49,20 @@ DDON was published in Japanese only. The documented client, build 02030004, carr
 - **build 02030010**, [season](../glossary.md#season) 2 like the documented build, has `ui/gui_cmn`, the stage list and the item list unpacked: it gives the Japanese of the stage, area, spot, land, job and item names;
 - **build 01010004**, season 1, gives the Japanese of the enemy group (and so the enemy), NPC and quest names, through its own enemy group table and NPC ledger, so the groups, NPCs and quests season 2 added have none; where that build already holds a patch's English (a text with no kana or kanji), the cell is empty.
 
-A JP text belongs to the same id as its EN text, never to the same position alone. Where a table row points at the message (a stage's `mMessageId`, an item's `mNameId`, an enemy group's `mMsgIndex`, an NPC's `mNameId` and `mClassNameId`), the Japanese comes through the unpatched build's own copy of that table, since the builds number their messages differently (the two `item_name.gmd` files part from message 1,554 on). Where the key or the file carries the id (areas, spots, jobs, lands, quests), the join is by the file's path and the key. A build that holds a table only packed (02030010's enemy group table and NPC ledger) or in another layout (01010004's item list and stage list) gives that table's ids no Japanese: 10 items, 174 enemy groups and 201 enemy ids have none.
+A JP text belongs to the same id as its EN text, never to the same position alone. Where a table row points at the message (a stage's `mMessageId`, an item's `mNameId`, an enemy group's `mMsgIndex`, an NPC's `mNameId` and `mClassNameId`), the Japanese comes through the unpatched build's own copy of that table, since the builds number their messages differently (the two `item_name.gmd` files part from message 1,554 on). Where the key or the file carries the id (areas, spots, jobs, lands, quests), the join is by the file's path and the key. A build that holds a table only packed (02030010's enemy group table and NPC ledger) or in another layout (01010004's item list and stage list) gives that table's ids no Japanese from an unpatched build (10 items, 174 enemy groups and 201 enemy ids); a name the patch left in Japanese fills some of them, below, so 10 items, 171 enemy groups and 197 enemy ids have none.
 
-A name the patch left untranslated shows the Japanese in both columns, which checks the join: every EN cell wholly in Japanese that has a JP cell equals it (34 stages, 88 spots, 519 items, 250 NPCs, 6 quests) but one, NPC 4701, whose season-1 name is another (神殿男：予備枠). The patch also marks some names with a number (`〈232〉`).
+A name the patch left untranslated is the game's Japanese, not an English name, so its *Name (EN)* is empty. The patch marks most of them with the message's index after the text (`旧水汲み場〈231〉`); some of those are the developers' labels, with an id or file token in them (`st0000 テストステージ〈174〉`, `人敵用_wp311024_28〈11392〉`). The quests and a few enemies hold the Japanese without the mark (`古城の魔女`). A text with an English word in it is the patch's English, partly translated (`High Difficulty: 滴る気配`, `Catacombs（カスタム）01`), and stays. The EN cells of the 02030004 client:
+
+| Id space | English | Partly translated | Japanese, marked | Developers' labels, marked | Japanese, unmarked |
+| --- | --- | --- | --- | --- | --- |
+| Stages | 257 | 0 | 34 | 80 | 0 |
+| Map spots | 403 | 6 | 88 | 0 | 0 |
+| Items | 12,455 | 0 | 289 | 715 | 0 |
+| Enemy groups (enemy ids) | 289 (363) | 0 | 0 | 0 | 3 (4) |
+| NPCs | 405 | 0 | 278 | 17 | 0 |
+| Quests | 847 | 82 | 0 | 0 | 426 |
+
+The areas, lands and jobs are all English; one NPC title (`npc_class_name.gmd`) is unmarked Japanese. Without its mark, the text checks the join: every such EN cell wholly in Japanese that has a JP cell equals it (34 stages, 88 spots, 519 items, 250 NPCs, 6 quests) but one, NPC 4701, whose season-1 name is another (神殿男：予備枠). Where no unpatched build gives the id a Japanese name, *Name (JP)* is that text of 02030004, and `names.tsv` names 02030004 as its build: 3 enemy groups (4 enemy ids), 43 NPCs and 420 quests.
 
 ## What the names settle
 

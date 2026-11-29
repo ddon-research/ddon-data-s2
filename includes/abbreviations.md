@@ -292,9 +292,9 @@
 
 *[move-lines]: one of sUnit's 64 lists of units, stepped in order each frame
 
-*[MT]: Capcom's base library (capdev200\MT): objects, types, memory, streams, maths
+*[MT]: Capcom's base library: objects, types, memory, streams, maths
 
-*[MTs]: Capcom's base library (capdev200\MT): objects, types, memory, streams, maths
+*[MTs]: Capcom's base library: objects, types, memory, streams, maths
 
 *[MtObject]: the root of nearly every class, with a DTI and properties
 
@@ -352,9 +352,9 @@
 
 *[vtable-slots]: an entry of a class's virtual function table, counted from 0: "vtable slot 21" is the 22nd entry…
 
-*[XFramework]: Capcom's application framework (capdev200\XFramework) on top of MT
+*[XFramework]: Capcom's application framework on top of MT
 
-*[XFrameworks]: Capcom's application framework (capdev200\XFramework) on top of MT
+*[XFrameworks]: Capcom's application framework on top of MT
 
 *[Archive]: a file that holds many resource files: an entry table and each entry's bytes as a zlib stream
 

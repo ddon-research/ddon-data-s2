@@ -171,3 +171,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | `nativePC/rom/character_edit_select/etc/wepCateResTbl.wcrt` | 386 | `character_edit_select/etc` |
 | `nativePC/rom/wep_res_table/etc/wepCateResTbl.wcrt` | 386 | `wep_res_table/etc` |
 | `wep_res_table.arc:etc\wepCateResTbl` | 248 packed, 386 unpacked | rom root |
+
+**See also:** how the game uses this class in [Items, equipment and crafting](../../../explanation/features/items.md).

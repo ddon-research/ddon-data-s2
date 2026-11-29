@@ -49,3 +49,5 @@ No `nLayout::stLayoutID` record is stored by the reconstruction's own `load`, ru
 - The resource: [`rQuestList`](../../resource-classes/game-data-other/rQuestList.md)
 
 <!-- data-model:generated end -->
+
+**See also:** how the game uses this class in [Quests](../../../explanation/features/quests.md) and [Stages, travel and the area master](../../../explanation/features/world.md).

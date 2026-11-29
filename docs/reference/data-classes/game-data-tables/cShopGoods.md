@@ -77,3 +77,5 @@ No `cShopGoods` record is stored by the reconstruction's own `load`, run over th
 - The resource: [`rShopGoods`](../../resource-classes/game-data-tables/rShopGoods.md)
 
 <!-- data-model:generated end -->
+
+**See also:** how the game uses this class in [Shops, the bazaar, the gacha and GP](../../../explanation/features/shops.md).

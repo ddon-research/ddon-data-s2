@@ -30,3 +30,5 @@ No function outside these classes' own methods names them.
 - The resource: [`rAIPawnEmParam`](../../resource-classes/ai-and-fsm/rAIPawnEmParam.md)
 
 <!-- data-model:generated end -->
+
+**See also:** how the game uses this class in [Enemies and spawning](../../../explanation/features/enemies.md).

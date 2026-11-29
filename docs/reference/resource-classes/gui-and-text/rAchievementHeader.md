@@ -155,3 +155,5 @@ The [rTbl2](../../glossary.md#rtbl2) family ([rTbl2](../../formats/rtbl2.md)).
 | `nativePC/rom/ui/uGUIArisenCard/ui/00_param/AchievementTotalInfo.ach` | 28 | `ui/uGUIArisenCard/ui/00_param` |
 | `nativePC/rom/ui/uGUIArisenCardPop/ui/00_param/AchievementTotalInfo.ach` | 28 | `ui/uGUIArisenCardPop/ui/00_param` |
 | `ui/uGUIArisenCard.arc:ui\00_param\AchievementTotalInfo` | 32 packed, 28 unpacked | `ui` |
+
+**See also:** how the game uses this class in [Achievements, stamps and rankings](../../../explanation/features/achievements.md).

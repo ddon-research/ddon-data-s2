@@ -42,3 +42,5 @@ No `cTbl2ChatMacro` record is stored by the reconstruction's own `load`, run ove
 - The resource: [`rTbl2ChatMacro`](../../resource-classes/gui-and-text/rTbl2ChatMacro.md)
 
 <!-- data-model:generated end -->
+
+**See also:** how the game uses this class in [Friends, mail, chat and the Caplink](../../../explanation/features/social.md).

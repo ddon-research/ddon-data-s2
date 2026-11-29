@@ -158,3 +158,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/ui/
 | --- | --- | --- |
 | `nativePC/rom/ui/gui_cmn/param/stage_map.smp` | 17,313 | `ui/gui_cmn/param` |
 | `ui/gui_cmn.arc:param\stage_map` | 2,936 packed, 17,313 unpacked | `nativePC/rom/ui` |
+
+**See also:** how the game uses this class in [Stages, travel and the area master](../../../explanation/features/world.md).

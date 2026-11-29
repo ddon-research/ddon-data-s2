@@ -153,3 +153,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/ui/
 | --- | --- | --- |
 | `nativePC/rom/ui/gui_cmn/scr/msd/mapSpotStageList.msl` | 64 | `ui/gui_cmn/scr/msd` |
 | `ui/gui_cmn.arc:scr\msd\mapSpotStageList` | 56 packed, 64 unpacked | `nativePC/rom/ui` |
+
+**See also:** how the game uses this class in [Stages, travel and the area master](../../../explanation/features/world.md).

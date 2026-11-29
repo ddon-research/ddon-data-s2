@@ -154,3 +154,5 @@ The [rTbl2](../../glossary.md#rtbl2) family ([rTbl2](../../formats/rtbl2.md)).
 | `nativePC/rom/EM/EM010100/obj/catchparam/em_goblin_s.caip` | 104 | `EM/EM010100/obj/catchparam` |
 | `nativePC/rom/EM/EM011072/obj/catchparam/humanenemy.caip` | 104 | `EM/EM011072/obj/catchparam` |
 | `Human.arc:obj\catchparam\pl000000` | 208 packed, 552 unpacked | `.` |
+
+**See also:** how the game uses this class in [Enemies and spawning](../../../explanation/features/enemies.md) and [Combat](../../../explanation/features/combat.md).

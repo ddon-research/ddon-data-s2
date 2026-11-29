@@ -39,3 +39,5 @@ No `stEffectColorParam` record is stored by the reconstruction's own `load`, run
 - The resource: [`rWeatherEffectParam`](../../resource-classes/effect/rWeatherEffectParam.md)
 
 <!-- data-model:generated end -->
+
+**See also:** how the game uses this class in [Weather and time](../../../explanation/features/weather.md).

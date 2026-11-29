@@ -37,3 +37,5 @@ No `cMagicCommandList` record is stored by the reconstruction's own `load`, run 
 - The resource: [`rMagicCommandList`](../../resource-classes/game-data-other/rMagicCommandList.md)
 
 <!-- data-model:generated end -->
+
+**See also:** how the game uses this class in [Jobs, skills and abilities](../../../explanation/features/jobs.md).

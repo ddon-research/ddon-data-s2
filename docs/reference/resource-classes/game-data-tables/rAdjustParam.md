@@ -181,3 +181,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row: a `u32` version compared with `
 | `nativePC/rom/Human/obj/pl/pl000000/param/adjustparam/hm_com.ajp` | 696 | `Human/obj/pl/pl000000/param/adjustparam` |
 | `nativePC/rom/job04_cs04/obj/pl/pl000000/param/arcdummy/dummy.ajp` | 12 | `job04_cs04/obj/pl/pl000000/param/arcdummy` |
 | `Human.arc:obj\pl\pl000000\param\adjustparam\hm_com` | 376 packed, 696 unpacked | rom root |
+
+**See also:** how the game uses this class in [Jobs, skills and abilities](../../../explanation/features/jobs.md), [Enemies and spawning](../../../explanation/features/enemies.md) and [Combat](../../../explanation/features/combat.md).

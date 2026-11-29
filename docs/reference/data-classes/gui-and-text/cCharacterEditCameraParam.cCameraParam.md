@@ -35,3 +35,5 @@ No `cCharacterEditCameraParam::cCameraParam` record is stored by the reconstruct
 - The resource: [`rCharacterEditCameraParam`](../../resource-classes/gui-and-text/rCharacterEditCameraParam.md)
 
 <!-- data-model:generated end -->
+
+**See also:** how the game uses this class in [Character creation](../../../explanation/features/character-creation.md).

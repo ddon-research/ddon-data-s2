@@ -177,3 +177,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | --- | --- | --- |
 | `nativePC/rom/MyRoom/etc/npc/roomwear.rwr` | 512 | `MyRoom/etc/npc` |
 | `MyRoom.arc:etc\npc\roomwear` | 288 packed, 512 unpacked | rom root |
+
+**See also:** how the game uses this class in [My Room](../../../explanation/features/my-room.md).

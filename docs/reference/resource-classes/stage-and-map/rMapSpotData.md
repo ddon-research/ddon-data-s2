@@ -161,3 +161,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/scr
 | `nativePC/rom/scr/msd/st0200/scr/msd/st0200.msd` | 212 | `scr/msd/st0200/scr/msd` |
 | `nativePC/rom/scr/msd/st0412/scr/msd/st0412.msd` | 37 | `scr/msd/st0412/scr/msd` |
 | `scr/msd/st0200.arc:scr\msd\st0200` | 120 packed, 212 unpacked | `nativePC/rom/scr/msd` |
+
+**See also:** how the game uses this class in [Stages, travel and the area master](../../../explanation/features/world.md).

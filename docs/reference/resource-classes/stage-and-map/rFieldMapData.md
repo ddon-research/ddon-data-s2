@@ -176,3 +176,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/scr
 | `nativePC/rom/scr/lm/landMarkField01/scr/lm/landMarkField01.fmd` | 8,499 | `scr/lm/landMarkField01/scr/lm` |
 | `nativePC/rom/ui/02_map/map/field003/field003_m00_0100_0000/ui/02_map/map/field003/field003_m00_0100_0000.fmd` | 381 | `ui/02_map/map/field003/…` |
 | `ui/gui_cmn.arc:scr\st0100\etc\st0100` | 2,560 packed, 4,194 unpacked | `nativePC/rom/ui` |
+
+**See also:** how the game uses this class in [Stages, travel and the area master](../../../explanation/features/world.md).

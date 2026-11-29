@@ -237,4 +237,4 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/npc
 | `nativePC/rom/npc/npc_common/etc/npc/npc.nll` | 20,496 | `npc/npc_common/etc/npc` |
 | `npc/npc_common.arc:etc\npc\npc` | 6,152 packed, 20,496 unpacked | `npc` |
 
-How NPCs use this class: [NPCs and dialogue](../../../explanation/features/npcs.md).
+**See also:** how the game uses this class in [NPCs and dialogue](../../../explanation/features/npcs.md).

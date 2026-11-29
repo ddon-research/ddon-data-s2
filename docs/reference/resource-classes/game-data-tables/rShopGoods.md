@@ -198,3 +198,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/sg3
 | `nativePC/rom/sg300000/etc/goods_general.spg_tbl` | 747 | `sg300000/etc` |
 | `nativePC/rom/sg300000/etc/goods_dogma01.spg_tbl` | 292 | `sg300000/etc` |
 | `sg300000.arc:etc\goods_general` | 112 packed, 747 unpacked | rom root |
+
+**See also:** how the game uses this class in [Shops, the bazaar, the gacha and GP](../../../explanation/features/shops.md).

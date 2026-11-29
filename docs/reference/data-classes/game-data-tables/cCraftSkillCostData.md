@@ -61,3 +61,5 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 - The resource: [`rCraftSkillCost`](../../resource-classes/game-data-tables/rCraftSkillCost.md)
 
 <!-- data-model:generated end -->
+
+**See also:** how the game uses this class in [Items, equipment and crafting](../../../explanation/features/items.md).

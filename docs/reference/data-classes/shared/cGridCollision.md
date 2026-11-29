@@ -70,3 +70,5 @@ No `cGridCollision` record is stored by the reconstruction's own `load`, run ove
 - The resource: [`rZone`](../../resource-classes/stage-and-map/rZone.md)
 
 <!-- data-model:generated end -->
+
+**See also:** how the game uses this class in [Stages, travel and the area master](../../../explanation/features/world.md) and [Weather and time](../../../explanation/features/weather.md).

@@ -159,3 +159,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/sta
 | `nativePC/rom/stage/edit/character_edit_000/effect/wep/w_st0201.wte` | 146 | `stage/edit/character_edit_000/effect/wep` |
 | `nativePC/rom/stage/st0400/st0400/effect/wep/w_sky_rm105.wte` | 143 | `stage/st0400/st0400/effect/wep` |
 | `title.arc:effect\wep\w_ui004_00` | 72 packed, 109 unpacked | `nativePC/rom` |
+
+**See also:** how the game uses this class in [Weather and time](../../../explanation/features/weather.md).

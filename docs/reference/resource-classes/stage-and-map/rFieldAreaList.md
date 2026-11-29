@@ -208,3 +208,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/gam
 | --- | --- | --- |
 | `nativePC/rom/game_common/etc/FieldArea/field_area_list.fal` | 204 | `game_common/etc/FieldArea` |
 | `game_common.arc:etc\FieldArea\field_area_list` | 112 packed, 204 unpacked | `nativePC/rom` |
+
+**See also:** how the game uses this class in [Stages, travel and the area master](../../../explanation/features/world.md).

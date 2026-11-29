@@ -158,3 +158,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | --- | --- | --- |
 | `nativePC/rom/game_common/param/PlayerExpTable.exp` | 648 | `game_common/param` |
 | `game_common.arc:param\PlayerExpTable` | 424 packed, 648 unpacked | rom root |
+
+**See also:** how the game uses this class in [Jobs, skills and abilities](../../../explanation/features/jobs.md).

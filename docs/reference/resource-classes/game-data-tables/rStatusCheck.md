@@ -166,3 +166,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | `nativePC/rom/EM/EM010509/obj/em/em010509/params/em010509.sck` | 62 | `EM/EM010509/obj/em/em010509/params` |
 | `nativePC/rom/EM/EM015700/obj/em/em015700/params/em015700.sck` | 251 | `EM/EM015700/obj/em/em015700/params` |
 | `EM/EM010509.arc:obj\em\em010509\params\em010509` | 40 packed, 62 unpacked | `EM` |
+
+**See also:** how the game uses this class in [Combat](../../../explanation/features/combat.md).

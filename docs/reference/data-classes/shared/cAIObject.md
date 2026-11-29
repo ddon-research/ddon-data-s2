@@ -29,3 +29,5 @@ No `cAIObject` record is stored by the reconstruction's own `load`, run over the
 - The resource: [`rNavigationMesh`](../../resource-classes/stage-and-map/rNavigationMesh.md)
 
 <!-- data-model:generated end -->
+
+**See also:** how the game uses this class in [Quests](../../../explanation/features/quests.md) and [Events, cutscenes and the scenario](../../../explanation/features/events.md).

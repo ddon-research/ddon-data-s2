@@ -161,3 +161,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/ui/
 | `nativePC/rom/ui/gui_cmn/ui/03_warp/warpLocationList.wal` | 1,777 | `ui/gui_cmn/ui/03_warp` |
 | `nativePC/rom/ui/uGUIRimWarp/ui/03_warp/lobbyWarpLocationList.wal` | 269 | `ui/uGUIRimWarp/ui/03_warp` |
 | `ui/gui_cmn.arc:ui\03_warp\warpLocationList` | 912 packed, 1,777 unpacked | `nativePC/rom/ui` |
+
+**See also:** how the game uses this class in [Stages, travel and the area master](../../../explanation/features/world.md).

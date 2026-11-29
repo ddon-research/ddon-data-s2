@@ -218,4 +218,4 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/EM/
 | `nativePC/rom/EM/EM015850/obj/em/em015850/params/em015850.cpe` | 289 | `EM/EM015850/obj/em/em015850/params` |
 | `EM/EM010100.arc:obj\em\em010100\params\em010100` | 96 packed, 289 unpacked | `EM` |
 
-How enemies use this class: [Enemies and spawning](../../../explanation/features/enemies.md).
+**See also:** how the game uses this class in [Enemies and spawning](../../../explanation/features/enemies.md).

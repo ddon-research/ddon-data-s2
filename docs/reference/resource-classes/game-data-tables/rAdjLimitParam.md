@@ -168,3 +168,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row: `u32` version, `u32` record cou
 | --- | --- | --- |
 | `nativePC/rom/game_common/etc/dmAdjLimitParam.alp` | 812 | `game_common/etc` |
 | `game_common.arc:etc\dmAdjLimitParam` | 40 packed, 812 unpacked | rom root |
+
+**See also:** how the game uses this class in [Combat](../../../explanation/features/combat.md).

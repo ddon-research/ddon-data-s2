@@ -179,3 +179,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/EM/
 | `nativePC/rom/EM/EM010100/obj/em/em010100/params/em0101.sn2` | 236 | `EM/EM010100/obj/em/em010100/params` |
 | `nativePC/rom/EM/EM011013/pw/sensor.sn2` | 124 | `EM/EM011013/pw` |
 | `pawn.arc:pw\sensor` | 56 packed, 124 unpacked | `.` |
+
+**See also:** how the game uses this class in [Enemies and spawning](../../../explanation/features/enemies.md).

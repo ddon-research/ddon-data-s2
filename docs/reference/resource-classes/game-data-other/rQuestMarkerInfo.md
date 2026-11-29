@@ -174,4 +174,4 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/mar
 | `nativePC/rom/quest/q20080001/quest/20080001/st0508_marker_om.qmi` | 36 | `quest/q20080001/quest/20080001` |
 | `quest/q00000001.arc:quest\00000001\st0101_marker_npc` | 56 packed, 56 unpacked | `quest` |
 
-How quests use this class: [Quests](../../../explanation/features/quests.md).
+**See also:** how the game uses this class in [Quests](../../../explanation/features/quests.md) and [Stages, travel and the area master](../../../explanation/features/world.md).

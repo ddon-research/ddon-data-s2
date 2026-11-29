@@ -221,3 +221,5 @@ The request tables hold pointer-sized offsets and pointers: 4 bytes on the PC, 8
 | `nativePC/rom/EM/EM010100/sound/se/em/em010100/se/em010100.srqr` | 3,264 | `EM/EM010100/sound/se/em/em010100/se` |
 | `nativePC/rom/stage/st0200/st0200/sound/se/mt/mt_grass/mt_grass.srqr` | 1,984 | `stage/st0200/st0200/sound/se/mt/mt_grass` |
 | `Human.arc:sound\se\hm\hm_com\hm_com` | 1,456 packed, 15,504 unpacked | `nativePC/rom` |
+
+**See also:** how the game uses this class in [NPCs and dialogue](../../../explanation/features/npcs.md).

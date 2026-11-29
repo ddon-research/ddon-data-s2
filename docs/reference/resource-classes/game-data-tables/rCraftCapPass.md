@@ -171,3 +171,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | `nativePC/rom/craft_common/craft/craf_cap.ccp` | 104 | `craft_common/craft` |
 | `nativePC/rom/ui/uGUICharacter/craft/craf_cap.ccp` | 104 | `ui/uGUICharacter/craft` |
 | `ui/uGUICharacter.arc:craft\craf_cap` | 96 packed, 104 unpacked | `ui` |
+
+**See also:** how the game uses this class in [Items, equipment and crafting](../../../explanation/features/items.md).

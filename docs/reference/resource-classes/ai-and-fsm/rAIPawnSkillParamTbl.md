@@ -161,3 +161,5 @@ The [rTbl2](../../glossary.md#rtbl2) family ([rTbl2](../../formats/rtbl2.md)).
 | --- | --- | --- |
 | `nativePC/rom/game_common/pw/pw_skl_prm.aps` | 24,852 | `game_common/pw` |
 | `game_common.arc:pw\pw_skl_prm` | 1,864 packed, 24,852 unpacked | `.` |
+
+**See also:** how the game uses this class in [Pawns](../../../explanation/features/pawns.md).

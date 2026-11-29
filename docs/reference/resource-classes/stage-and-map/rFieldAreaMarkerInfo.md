@@ -182,3 +182,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/Fie
 | `nativePC/rom/FieldArea/FieldArea001_marker/etc/FieldArea/FieldArea001_marker_ect.fmi` | 11,848 | `FieldArea/FieldArea001_marker/etc/FieldArea` |
 | `nativePC/rom/quest/q20000002/quest/20000002/fa001_marker_npc.fmi` | 40 | `quest/q20000002/quest/20000002` |
 | `quest/q00000003.arc:quest\00000003\fa001_marker_npc` | 96 packed, 136 unpacked | `nativePC/rom/quest` |
+
+**See also:** how the game uses this class in [Quests](../../../explanation/features/quests.md) and [Stages, travel and the area master](../../../explanation/features/world.md).

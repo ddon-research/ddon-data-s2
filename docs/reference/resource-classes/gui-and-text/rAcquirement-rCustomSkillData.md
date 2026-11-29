@@ -80,3 +80,5 @@ The [rTbl2](../../glossary.md#rtbl2) family ([rTbl2](../../formats/rtbl2.md)).
 | `nativePC/rom/skill/custom_skill_data_01/ui/00_param/skill_ability/costom_skill_data_01.csd` | 1,268 | `skill/custom_skill_data_01/ui/00_param/skill_ability` |
 | `nativePC/rom/skill/custom_skill_data_07/ui/00_param/skill_ability/costom_skill_data_07.csd` | 1,268 | `skill/custom_skill_data_07/ui/00_param/skill_ability` |
 | `skill/custom_skill_data_01.arc:ui\00_param\skill_ability\costom_skill_data_01` | 552 packed, 1,268 unpacked | `skill` |
+
+**See also:** how the game uses this class in [Jobs, skills and abilities](../../../explanation/features/jobs.md).

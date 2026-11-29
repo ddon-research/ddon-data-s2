@@ -235,3 +235,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/mar
 | `nativePC/rom/marker/st0100_marker/scr/st0100/etc/st0100_adjoin.sal` | 6,403 | `marker/st0100_marker/scr/st0100/etc` |
 | `nativePC/rom/marker/st0704_marker/scr/st0704/etc/st0704_adjoin.sal` | 1,566 | `marker/st0704_marker/scr/st0704/etc` |
 | `marker/st0100_marker.arc:scr\st0100\etc\st0100_adjoin` | 3,408 packed, 6,403 unpacked | `nativePC/rom/marker` |
+
+**See also:** how the game uses this class in [Stages, travel and the area master](../../../explanation/features/world.md).

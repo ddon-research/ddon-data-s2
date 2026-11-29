@@ -201,3 +201,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | `nativePC/rom/EM/EM011000/obj/hmem/region/hmem_child_region.crs` | 332 | `EM/EM011000/obj/hmem/region` |
 | `nativePC/rom/EM/EM011025/obj/hmem/region/hmem_child_region2.crs` | 332 | `EM/EM011025/obj/hmem/region` |
 | `Human.arc:obj\pl\pl000000\param\region\HumanChildRegionParam` | 96 packed, 2,600 unpacked | rom root |
+
+**See also:** how the game uses this class in [Stages, travel and the area master](../../../explanation/features/world.md).

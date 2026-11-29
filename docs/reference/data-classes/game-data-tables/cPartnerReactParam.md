@@ -63,3 +63,5 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 - The resource: [`rPartnerReactParam`](../../resource-classes/game-data-tables/rPartnerReactParam.md)
 
 <!-- data-model:generated end -->
+
+**See also:** how the game uses this class in [Pawns](../../../explanation/features/pawns.md).

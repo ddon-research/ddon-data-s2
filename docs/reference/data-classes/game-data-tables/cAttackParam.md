@@ -216,3 +216,5 @@ And 35 fields more.
 - The resource: [`rAttackParam`](../../resource-classes/game-data-tables/rAttackParam.md)
 
 <!-- data-model:generated end -->
+
+**See also:** how the game uses this class in [Combat](../../../explanation/features/combat.md).

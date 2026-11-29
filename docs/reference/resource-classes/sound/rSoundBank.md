@@ -266,3 +266,5 @@ A `Program`'s `mpElements` is pointer-sized: the PC file holds 4-byte slots, the
 | `nativePC/rom/EM/EM010100/sound/se/em/em010100/se/em010100.sbkr` | 3,389 | `EM/EM010100/sound/se/em/em010100/se` |
 | `nativePC/rom/stage/st0120/st0120/sound/se/mt/mt_stone/mt_stone.sbkr` | 2,928 | `stage/st0120/st0120/sound/se/mt/mt_stone` |
 | `Human.arc:sound\se\hm\hm_com\hm_com` | 1,192 packed, 8,537 unpacked | `nativePC/rom` |
+
+**See also:** how the game uses this class in [NPCs and dialogue](../../../explanation/features/npcs.md).

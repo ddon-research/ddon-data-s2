@@ -50,3 +50,5 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 - The resource: [`rLayoutPreset`](../../resource-classes/stage-and-map/rLayoutPreset.md)
 
 <!-- data-model:generated end -->
+
+**See also:** how the game uses this class in [Enemies and spawning](../../../explanation/features/enemies.md).

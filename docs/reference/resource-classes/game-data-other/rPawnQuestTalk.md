@@ -191,4 +191,4 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/MyR
 | `nativePC/rom/quest/q80201012/quest/80201012/q80201012.pqt` | 68 | `quest/q80201012/quest/80201012` |
 | `quest/q80200000.arc:quest\80200000\q80200000` | 56 packed, 68 unpacked | `quest` |
 
-How quests use this class: [Quests](../../../explanation/features/quests.md).
+**See also:** how the game uses this class in [Quests](../../../explanation/features/quests.md) and [Pawns](../../../explanation/features/pawns.md).

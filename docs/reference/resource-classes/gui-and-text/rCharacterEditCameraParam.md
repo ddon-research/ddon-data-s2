@@ -149,3 +149,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/cha
 | --- | --- | --- |
 | `nativePC/rom/character_edit_select/ui/05_edit/camera_param.cecp` | 2,403 | `character_edit_select/ui/05_edit` |
 | `character_edit_select.arc:ui\05_edit\camera_param` | 272 packed, 2,403 unpacked | `.` |
+
+**See also:** how the game uses this class in [Character creation](../../../explanation/features/character-creation.md).

@@ -196,3 +196,5 @@ Green: game classes (`DD_ONLINE` headers); amber: the file. An arrow points from
 | `nativePC/rom/stage/st0500/st0500/scr/st0500/etc/st0500.sca` | 96 | `stage/st0500/st0500/scr/st0500/etc` |
 | `nativePC/rom/stage/st0810/st0810/scr/st0810/etc/st0810.sca` | 72 | `stage/st0810/st0810/scr/st0810/etc` |
 | `stage/st0500/st0500.arc:scr\st0500\etc\st0500` | 80 packed, 96 unpacked | `nativePC/rom/stage/st0500` |
+
+**See also:** how the game uses this class in [Stages, travel and the area master](../../../explanation/features/world.md).

@@ -173,3 +173,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | `nativePC/rom/character_edit_common/obj/pl/pl000000/edit/palette/common/eyebrow.edt_tex_pal` | 792 | `character_edit_common/obj/pl/pl000000/edit/palette/common` |
 | `nativePC/rom/character_edit_common/obj/pl/pl000000/edit/palette/np/npc_scar.edt_tex_pal` | 792 | `character_edit_common/obj/pl/pl000000/edit/palette/np` |
 | `character_edit_common.arc:obj\pl\pl000000\edit\palette\common\eyebrow` | 272 packed, 792 unpacked | rom root |
+
+**See also:** how the game uses this class in [Character creation](../../../explanation/features/character-creation.md).

@@ -186,3 +186,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | --- | --- | --- |
 | `nativePC/rom/MyRoom/etc/npc/myRoomAct.mra` | 1,108 | `MyRoom/etc/npc` |
 | `MyRoom.arc:etc\npc\myRoomAct` | 472 packed, 1,108 unpacked | `.` |
+
+**See also:** how the game uses this class in [My Room](../../../explanation/features/my-room.md).

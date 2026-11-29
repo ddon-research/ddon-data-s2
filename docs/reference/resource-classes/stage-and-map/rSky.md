@@ -143,3 +143,5 @@ Blue: framework classes (`XFramework` headers); green: game classes (`DD_ONLINE`
 | `nativePC/rom/stage/edit/character_edit_000/scr/sky/st_all_sky_F.sky` | 264 | `stage/edit/character_edit_000/scr/sky` |
 | `nativePC/rom/stage/st0438/st0438/scr/sky/st_all_sky_F.sky` | 264 | `stage/st0438/st0438/scr/sky` |
 | `title.arc:scr\sky\st_all_sky_F` | 192 packed, 264 unpacked | `nativePC/rom` |
+
+**See also:** how the game uses this class in [Weather and time](../../../explanation/features/weather.md).

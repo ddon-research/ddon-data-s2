@@ -138,3 +138,5 @@ The [rTbl2](../../glossary.md#rtbl2) family ([rTbl2](../../formats/rtbl2.md)).
 | --- | --- | --- |
 | `nativePC/rom/pawn/pw/pwact_tbl.paa` | 79,044 | `pawn/pw` |
 | `pawn.arc:pw\pwact_tbl` | 8,488 packed, 79,044 unpacked | `.` |
+
+**See also:** how the game uses this class in [Pawns](../../../explanation/features/pawns.md).

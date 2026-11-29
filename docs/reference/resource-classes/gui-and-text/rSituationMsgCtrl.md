@@ -170,4 +170,4 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/cla
 | `nativePC/rom/npc/n1400/ui/00_message/npc/base/n1400.smc` | 68 | `npc/n1400/ui/00_message/npc/base` |
 | `npc/n0001.arc:ui\00_message\npc\base\n0001` | 240 packed, 670 unpacked | `npc` |
 
-How NPCs use this class: [NPCs and dialogue](../../../explanation/features/npcs.md#the-resources).
+**See also:** how the game uses this class in [NPCs and dialogue](../../../explanation/features/npcs.md#the-resources) and [Tutorials and guides](../../../explanation/features/tutorials.md).

@@ -207,3 +207,5 @@ The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)); the same on PC and PS4.
 | `nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100.prs` | 106 | `EM/EM010100/obj/em/em010100/params` |
 | `nativePC/rom/EM/EM015710/obj/em/em015710/params/em015710.prs` | 792 | `EM/EM015710/obj/em/em015710/params` |
 | `Human.arc:obj\pl\pl000000\param\region\HumanParentRegionParam` | 88 packed, 400 unpacked | rom root |
+
+**See also:** how the game uses this class in [Stages, travel and the area master](../../../explanation/features/world.md), [Enemies and spawning](../../../explanation/features/enemies.md) and [Combat](../../../explanation/features/combat.md).

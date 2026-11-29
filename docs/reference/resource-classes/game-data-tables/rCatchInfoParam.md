@@ -179,3 +179,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | `nativePC/rom/EM/EM010310/obj/catchparam/em010310.cip` | 36 | `EM/EM010310/obj/catchparam` |
 | `nativePC/rom/EM/EM015030/obj/catchparam/em015000.cip` | 36 | `EM/EM015030/obj/catchparam` |
 | `Human.arc:obj\catchparam\pl000000` | 48 packed, 120 unpacked | rom root |
+
+**See also:** how the game uses this class in [Combat](../../../explanation/features/combat.md).

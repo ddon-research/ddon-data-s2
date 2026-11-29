@@ -135,3 +135,5 @@ The PC file is 32-bit XFS; the host rewrites it to the PS4's 64-bit layout at st
 | --- | --- | --- |
 | `nativePC/rom/ui/gui_cmn/ui/00_param/LdParam.ldp` | 3,123 | `ui/gui_cmn/ui/00_param` |
 | `ui/gui_cmn.arc:ui\00_param\LdParam` | 880 packed, 3,123 unpacked | `ui` |
+
+**See also:** how the game uses this class in [Login, characters, servers and the lobby](../../../explanation/features/session.md).

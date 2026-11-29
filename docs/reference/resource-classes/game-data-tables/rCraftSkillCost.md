@@ -163,3 +163,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | `nativePC/rom/craft_common/craft/craftskill_cost.ckc` | 3,648 | `craft_common/craft` |
 | `nativePC/rom/ui/uGUICharacter/craft/craftskill_cost.ckc` | 3,648 | `ui/uGUICharacter/craft` |
 | `craft_common.arc:craft\craftskill_cost` | 1,864 packed, 3,648 unpacked | rom root |
+
+**See also:** how the game uses this class in [Items, equipment and crafting](../../../explanation/features/items.md).

@@ -186,3 +186,5 @@ The PC file is 32-bit XFS; the host rewrites it to the PS4's 64-bit layout at st
 | --- | --- | --- |
 | `nativePC/rom/om/om_game_common/obj/om/omkey.omk` | 3,591 | `om/om_game_common/obj/om` |
 | `om/om_game_common.arc:obj\om\omkey` | 920 packed, 3,591 unpacked | `om` |
+
+**See also:** how the game uses this class in [Stages, travel and the area master](../../../explanation/features/world.md).

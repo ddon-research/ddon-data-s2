@@ -259,3 +259,5 @@ The [census](../../glossary.md#census) records the PC files as 32-bit XFS, which
 | `nativePC/rom/om/om502530/obj/om/om502530/etc/tri_om502530.zon` | 2,843 | `om/om502530/obj/om/om502530/etc` |
 | `nativePC/rom/stage/st0401/st0401/scr/rm/rm101/etc/rm101_light00.zon` | 4,009 | `stage/st0401/st0401/scr/rm/rm101/etc` |
 | `stage/pd000/pd000_00.arc:scr\pd\pd000\etc\pd000_light00` | 440 packed, 1,049 unpacked | `nativePC/rom/stage/pd000` |
+
+**See also:** how the game uses this class in [Stages, travel and the area master](../../../explanation/features/world.md) and [Weather and time](../../../explanation/features/weather.md).

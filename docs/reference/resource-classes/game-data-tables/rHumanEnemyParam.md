@@ -178,3 +178,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | `nativePC/rom/EM/EM011000/obj/hmem/em011000/params/em011000.hmeparam` | 1,296 | `EM/EM011000/obj/hmem/em011000/params` |
 | `nativePC/rom/EM/EM011071/obj/hmem/em011001/params/em011001.hmeparam` | 1,572 | `EM/EM011071/obj/hmem/em011001/params` |
 | `npc/npc_common.arc:obj\npc\npcjob01` | 448 packed, 1,480 unpacked | `npc` |
+
+**See also:** how the game uses this class in [Enemies and spawning](../../../explanation/features/enemies.md).

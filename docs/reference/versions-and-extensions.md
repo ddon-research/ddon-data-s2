@@ -122,7 +122,6 @@ Every extension a resource class page names, with its class and the class's [DTI
 | `.ewk` | [`rEmWorkRateTable`](resource-classes/game-data-tables/rEmWorkRateTable.md) | `0x599e3aea` |
 | `.ewp` | [`rEmWarpParam`](resource-classes/game-data-tables/rEmWarpParam.md) | `0x16e3f85f` |
 | `.exp` | [`rPlayerExpTable`](resource-classes/game-data-tables/rPlayerExpTable.md) | `0x2ea55f30` |
-| `.ext` | [`_template`](resource-classes/_template.md) | `0x00000000` |
 | `.f2p` | [`rFreeF32Tbl`](resource-classes/ai-and-fsm/rFreeF32Tbl.md) | `0x239a4d3f` |
 | `.faa` | [`rFieldAreaAdjoinList`](resource-classes/stage-and-map/rFieldAreaAdjoinList.md) | `0x4c801568` |
 | `.fal` | [`rFieldAreaList`](resource-classes/stage-and-map/rFieldAreaList.md) | `0x4114ac4c` |

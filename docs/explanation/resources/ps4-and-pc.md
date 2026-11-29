@@ -29,7 +29,7 @@ Among the translated classes are the media types (`rTexture`, `rModel`, `rMateri
 
 ## Why the host translates
 
-The PS4 code is the evidence: its `load` methods are what the reconstruction reproduces, and they only read PS4 layouts. A class whose PC files differ is still a PS4 class with a PS4 layout known from DWARF. So the host converts each PC file to the PS4 layout when it [stages](../../reference/glossary.md#stage) the data, and then runs the unchanged PS4 load over it. A layout difference is therefore never a reason to leave a class out of the reconstruction; only a file the PS4 build itself cannot read is (the census counts 4 `rShlParamList` files that name a class missing from the ELF, refused by the game's own load).
+The PS4 code is the evidence: its `load` methods are what the reconstruction reproduces, and they only read PS4 layouts. A class whose PC files differ is still a PS4 class with a PS4 layout known from DWARF. So the host converts each PC file to the PS4 layout when it copies the files to the host, and then runs the unchanged PS4 load over it. A layout difference is therefore never a reason to leave a class out of the reconstruction; only a file the PS4 build itself cannot read is (the census counts 4 `rShlParamList` files that name a class missing from the ELF, refused by the game's own load).
 
 The diagram follows a PC file from the disk to the PS4 code that reads it; an arrow is the next step.
 

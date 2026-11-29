@@ -1,4 +1,4 @@
-# Enemy behaviour tables
+# Per-enemy status tables
 
 The per-enemy files that make one enemy act differently from another: its name group and categories, its growth with level, the status script that changes it mid-fight, the speeds, effects, materials, [shells](../../reference/glossary.md#shell) and bits those changes switch, and its catches and counted reactions. For readers who know [how an enemy spawns](../features/enemies.md); the damage side of the same files is in [Combat tables](combat-tables.md).
 
@@ -39,5 +39,7 @@ An enemy's fight is scripted in its `.est`: rows grouped by `mGroupNo` and stepp
 The bit command is one of `BIT_COMMAND_TYPE`'s set, or, cut, and, not; 3,217 of the 3,786 steps use 4 (`COMMAND_NOT`). The other per-enemy tables are what those status bits and numbers select: the work-rate row `statusNo` sets the enemy's speed (`cpWorkRate::setSpeed`), a region set applies in its `REGION_C_STATUS_TYPE`, the local-effect rows with status 10 fire on a visible part's bit (`mPartsDisp`), and the bit tables switch collisions, models and parts *(the bit tables' link to the script: inferred from the shared command numbering and the file names)*.
 
 ## Rage
+
+This section is what raging changes; when an enemy enrages, by bands of its HP, is on [Enemy behaviour tables](enemy-behaviour-tables.md#the-mind-rage-and-reactions).
 
 Rage shows how the pieces meet. A raging enemy (`cpEnemyThink::mIsRage`) adds its `.esa` row to its attack: 0.2 to the status HP damage, stagger and knock-back adjustments of 87 of the 96 files, and 0.3 to each of the 31 conditions' attack adjustment (`makeDamageStatusAdj`). Its work-rate table may hold a `WORKRATE_STATUS_RAGE` row (6 of 329 rows) and its region list a rage set, so the same enemy can grow faster and harder at once.

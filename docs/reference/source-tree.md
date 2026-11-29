@@ -41,7 +41,7 @@ A CU is named for its class, and the class's first letter tells its kind ([Frame
 | `n` | namespaces (enemy behaviours and others) | 162 |
 | `cp` | components | 140 |
 | `s` | systems | 94 |
-| `a` | applications (game modes) | 20 |
+| `a` | area scenes (the game's modes, such as the title and a stage) | 20 |
 | other | helpers, the patch client's files and the packet files | 35 |
 
 XFramework's: 161 `c`, 99 `n`, 99 `u`, 85 `r`, 67 `s`, 1 `cp`. MT's 99 all begin with `Mt`.

@@ -104,6 +104,7 @@ The words these pages use that a reader of the game's data cannot assume: the ga
 | <a id="closure"></a>Closure | the type closure of the [roots](#root): the roots and every class their declarations need, transitively. The reconstruction covers this closure, not the whole executable | |
 | <a id="cu"></a>CU | a compile unit: one `.cpp` file as DWARF records it | [Source tree](source-tree.md) |
 | <a id="ddon-extractor"></a>ddon-extractor | a community tool that parses the client's files and names their fields and values; these pages use its names and its JSON as leads, marked *inferred* | |
+| <a id="derived-save"></a>Derived save | a save the reconstruction writes for a resource class that has none of its own, by reading the class's load backwards; it lets the reconstruction write a file back and check the [round trip](#round-trip), and is not the game's code | [Resource lifecycle](../explanation/resources/lifecycle.md#saving) |
 | <a id="dwarf"></a>DWARF | the debug information in the PS4 ELF: the evidence for every class, member and offset | [About these docs](../about.md#the-evidence-rule) |
 | <a id="elf"></a>ELF | the PS4 executable, `DDOORBIS.elf`, build 02020005, which carries the code and the DWARF | |
 | <a id="harness"></a>Harness | the reconstructor's host program that runs the reconstructed `load` and `save` over the game's files; its results test the reconstruction, not the game | |

@@ -9,12 +9,12 @@ Most resource files are built on one of three shared formats: the archive, which
 
 | Family | Base or call | What a file holds | Classes |
 | --- | --- | --- | --- |
-| Archive | `rArchive : cResource` ([`XFramework/rArchive.h`](/recompilation/src/XFramework/rArchive.h)) | a table of entries, each a whole resource file, compressed and usually encrypted; or a list of resource ids | `rArchive` and the game's archive lists |
+| Archive | `rArchive : cResource` ([`XFramework/rArchive.h`](/recompilation/src/XFramework/rArchive.h)) | a table of entries, each a whole resource file, compressed and usually encrypted; or a list of resource ids | `rArchive` alone: no class derives from it ([Archives](archives.md)) |
 | XFS | `MtSerializer::deserializeBinary`, called from a class's own `load` | one object graph: objects named by type id, their properties by name | classes whose data is a tree of `MtObject`s: settings, AI, GUI and effect data among others |
 | [rTbl2](../../reference/glossary.md#rtbl2) | `rTbl2<T> : rTbl2Base : cResource` ([`DD_ONLINE/prog/rTbl2.h`](/recompilation/src/DD_ONLINE/prog/rTbl2.h)) | a version, then a count and an array of records of one type | 160 of the 291 resource classes: the game's parameter tables |
-| Own layout | a direct `cResource` subclass with its own `load` | anything: textures, models, motions, collision, sound banks | the framework's media classes and a few game files |
+| Own layout | a direct `cResource` subclass with its own `load` | anything: textures, models, motions, collision, sound banks | the framework's media classes and a few game files, among them the game's archive lists `rArchiveListArray` and `rLanguageResIDConverter`, which name archives but have no ARC layout ([Archives](archives.md)) |
 
-The diagram shows how a class joins a family. A solid arrow with a hollow head points from a class to its base ([DWARF](../../reference/glossary.md#dwarf) inheritance); the dashed arrow is a call in a rendered body. Archives and tables join by deriving, XFS by a call from the class's own `load`, and an own-layout class derives straight from `cResource`. `rAdjustParam`, `rAIFSM`, `rTexture` and `rModel` are examples of their families.
+The diagram shows how a class joins a family. A solid arrow with a hollow head points from a class to its base ([DWARF](../../reference/glossary.md#dwarf) inheritance); the dashed arrow is a call in a rendered body. The archive is one class of its own and the tables join by deriving, XFS by a call from the class's own `load`, and an own-layout class derives straight from `cResource`. `rAdjustParam`, `rAIFSM`, `rTexture` and `rModel` are examples of their families.
 
 ```mermaid
 --8<-- "diagrams/resources-wrapper-families.mmd"

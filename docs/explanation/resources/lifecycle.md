@@ -60,7 +60,9 @@ The diagram shows where an archive's entries end up and how an ARCS file reaches
 
 ## Saving
 
-Saving is a resource's own virtual, `save(MtStream&)`. The census counts 107 resource classes with an out-of-line save of their own; 184 have only `cResource::save`, which returns false. `sResource::getFullPathSave` names the file to write.
+Saving is a resource's own virtual, `save(MtStream&)`. The census counts 107 resource classes with an out-of-line save of their own; 184 have only `cResource::save`, which returns false, so the game cannot write their files. The reconstruction still writes most of those files back, through a [derived save](../../reference/glossary.md#derived-save) of its own; that is how a class page can call such a class whole, and it says nothing about what the game can do. `sResource::getFullPathSave` names the file to write.
+
+Each class's own load and save, file by file, is on its [class page](../../reference/resource-classes/index.md).
 
 ## Where this connects
 

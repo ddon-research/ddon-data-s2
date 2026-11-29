@@ -25,8 +25,10 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 | Field | Offset | Values | Distinct | Least | Greatest | Commonest |
 | --- | --- | --- | --- | --- | --- | --- |
-| `mEnemyID` | 0x8 | 388 | 388 | `65792` | `1048837` | `100096` (1), `100352` (1), `102400` (1) |
+| `mEnemyID` | 0x8 | 388 | 388 | `65792` (Goblin) | `1048837` (Spirit Dragon Willmia) | `100096` (1), `100352` (Spider) (1), `102400` (Chicken) (1) |
 | `mEmCategory` | 0xc | 388 | 17 | `2` | `131070` | `2` (50), `4096` (44), `4` (36) |
+
+Names from [`names.tsv`](../../names/names.tsv), the game's message files: `ui/gui_cmn/ui/00_message/enemy/enemy_name.gmd` (`ENEMY_NAME_1`, `ENEMY_NAME_107`, `ENEMY_NAME_264`, `ENEMY_NAME_276`).
 
 ## Where the code reads it
 

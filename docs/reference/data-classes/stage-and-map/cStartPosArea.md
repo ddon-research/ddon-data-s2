@@ -26,7 +26,9 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 | Field | Offset | Values | Distinct | Least | Greatest | Commonest |
 | --- | --- | --- | --- | --- | --- | --- |
 | `mStartPosNo` | 0x8 | 198 | 198 | `0` | `197` | `0` (1), `1` (1), `10` (1) |
-| `mAreaId` | 0xa | 198 | 11 | `1` | `11` | `5` (29), `1` (27), `4` (21) |
+| `mAreaId` | 0xa | 198 | 11 | `1` (Hidell Plains) | `11` (Eastern Zandora) | `5` (Dowe Valley) (29), `1` (Hidell Plains) (27), `4` (Volden Mines) (21) |
+
+Names from [`names.tsv`](../../names/names.tsv), the game's message files: `ui/gui_cmn/ui/00_message/common/area_list.gmd` (`AREA_NAME_1`, `AREA_NAME_11`, `AREA_NAME_4`, `AREA_NAME_5`).
 
 ## Where the code reads it
 

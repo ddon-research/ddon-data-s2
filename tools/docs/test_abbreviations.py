@@ -11,6 +11,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import markdown
+
 from tools.docs import abbreviations as ab
 
 MODULE = "tools.docs.abbreviations"
@@ -164,6 +166,36 @@ class Check(unittest.TestCase):
             self.assertIn("do not edit by hand", text.splitlines()[0])
             self.assertIn("*[stubs]: a refused body", text)
             self.assertNotIn("*[root]", text)
+
+
+class Build(unittest.TestCase):
+    """The build's abbr: the written file as its glossary marks a page's terms, outside code."""
+
+    CASES = [
+        ("a term", "A stub here.", '<abbr title="a refused body: its declaration and DDON_STUB(&quot;Q::f&quot;)">stub</abbr>'),
+        ("a plural and an acronym", "Stubs in DWARF.", ">Stubs</abbr> in <abbr"),
+        ("no hover inside code", "The `stub` call.", "<code>stub</code>"),
+        ("an excluded term", "A root.", "<p>A root.</p>"),
+        ("a page's own definition joins them", "A WIP.\n\n*[WIP]: work in progress", '<abbr title="work in progress">WIP</abbr>'),
+    ]
+
+    def test_build(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Check().site(directory)
+            with contextlib.redirect_stdout(io.StringIO()):
+                ab.main([], root, MODULE)
+            for name, page, html in self.CASES:
+                with self.subTest(name):
+                    found = markdown.markdown(page, extensions=[ab.extension(root, MODULE)])
+                    self.assertIn(html, found)
+
+    def test_the_build_reads_every_written_definition(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Check().site(directory)
+            with contextlib.redirect_stdout(io.StringIO()):
+                ab.main([], root, MODULE)
+            written = (root / "abbreviations.md").read_text(encoding="utf-8")
+            self.assertEqual(ab.definitions(written), ab.abbreviations(GLOSSARY, {"root": "plain"}))
 
 
 if __name__ == "__main__":

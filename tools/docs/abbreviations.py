@@ -5,8 +5,13 @@ of each of its names (the row's term split at ", ", a trailing "(...)" dropped):
 plural, the name with its first letter's case flipped, and a two-word name's hyphenated spelling.
 Each form becomes a Python-Markdown `abbr` definition, `*[form]: hover`, whose hover is the row's
 meaning flattened to plain text (links to their text, code marks and emphasis dropped) and cut to
-its first sentence, at most `LIMIT` characters. `pymdownx.snippets` appends the file to every
-page, so `abbr` marks each form, case-sensitively and outside code, with its hover.
+its first sentence, at most `LIMIT` characters. The build's `abbr` reads the written file as its
+`glossary` option, through this module's `makeExtension` (zensical.toml names the module in
+`abbr`'s place), so `abbr` marks each form on every page, case-sensitively and outside code, with
+its hover. The file was appended to every page by `pymdownx.snippets` before (031 B1335), and
+the parse of its 380 definitions on each of the client docs' 905 pages, in the build's one Python
+thread, took the fastest build from 48 s to 68 s; given as the glossary, it builds in 44 s
+(031 GLOSSARY-HOVER-2).
 
 A name holding code is left out (`abbr` matches no code), and so is a form two rows claim (its
 hover would name one of two meanings). The site's `abbreviations.toml`, beside this module, names
@@ -19,6 +24,8 @@ Run from the repository's root:
     python -m <module>            writes the abbreviations file from the glossary
     python -m <module> --check    fails, naming the file, when it differs from the glossary's
                                   (the docs check runs it)
+    "<module>" = {}               in zensical.toml's [project.markdown_extensions], in abbr's
+                                  place: abbr with the written file as its glossary
 
 The twin of this file is the other site's copy (the reconstructor's
 `tools/documentation/abbreviations.py`, the client docs' `tools/docs/abbreviations.py`); a change
@@ -33,11 +40,15 @@ import tomllib
 from dataclasses import dataclass
 from pathlib import Path
 
+from markdown.extensions.abbr import AbbrExtension
+
 # The hover's length at most, in characters, before the cut adds an ellipsis.
 LIMIT = 150
 # A cut shorter than this keeps words up to the limit instead of ending at a clause.
 SHORTEST_CLAUSE = 60
 
+# A written definition, `*[form]: hover`, as abbr's block processor reads one.
+DEFINITION = re.compile(r"^[*]\[(?P<form>[^\\]*?)\][ ]?:[ ]*(?P<hover>.*)$", re.MULTILINE)
 ROW = re.compile(r'^\|\s*<a id="(?P<anchor>[^"]+)"></a>')
 CELL_SPLIT = re.compile(r"(?<!\\)\|")
 ANCHOR = re.compile(r'<a id="[^"]*"></a>')
@@ -198,6 +209,24 @@ def load_config(root: Path, module: str) -> Config:
     """The site's `abbreviations.toml`."""
     data = tomllib.loads((root / config_path(module)).read_text(encoding="utf-8"))
     return Config(glossary=data["glossary"], output=data["output"], exclude=dict(data.get("exclude", {})))
+
+
+def definitions(written: str) -> dict[str, str]:
+    """The written file's definitions, each form with its hover, in the file's order."""
+    return {match["form"].strip(): match["hover"].strip() for match in DEFINITION.finditer(written)}
+
+
+def extension(root: Path, module: str, **options) -> AbbrExtension:
+    """abbr with the site's written file as its glossary: the definitions are read once per
+    Markdown instance, never parsed again on each page."""
+    config = load_config(root, module)
+    glossary = definitions((root / config.output).read_text(encoding="utf-8"))
+    return AbbrExtension(**{**options, "glossary": {**glossary, **options.get("glossary", {})}})
+
+
+def makeExtension(**options) -> AbbrExtension:  # noqa: N802 (Python-Markdown's entry point)
+    """The build's abbr, run from the repository's root as the build is."""
+    return extension(Path.cwd(), __name__, **options)
 
 
 def main(argv: list[str], root: Path, module: str) -> int:

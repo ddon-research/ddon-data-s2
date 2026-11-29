@@ -158,7 +158,7 @@ source_links() {
   uv run --project "$here" --no-sync python -m tools.docs.source_links check
 }
 
-# The hover abbreviations' cases, and the file every page appends against its glossary.
+# The hover abbreviations' cases, and the file the build's abbr reads against its glossary.
 abbreviations() {
   cd "$root"
   uv run --project "$here" --no-sync python -m unittest -q tools.docs.test_abbreviations

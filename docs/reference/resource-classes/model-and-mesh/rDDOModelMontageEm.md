@@ -15,7 +15,7 @@ The enemy form of [rDDOModelMontage](rDDOModelMontage.md): which parts of an ene
 | [DTI](../../glossary.md#dti) id | `0x1f789eec` |
 | [Base chain](../../glossary.md#base-chain) | `rDDOModelMontageEm : cResource : MtObject` |
 | Category | [Model and mesh](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rDDOModelMontageEm.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rDDOModelMontageEm.h`](/recompilation/src/DD_ONLINE/prog/rDDOModelMontageEm.h) |
 
 ## Status
 

@@ -15,7 +15,7 @@ Per-enemy damage timers: for each type, a time in seconds or frames, one small f
 | [DTI](../../glossary.md#dti) id | `0x5a266dd0` |
 | [Base chain](../../glossary.md#base-chain) | `rEmDmgTimerTbl : rTbl2<cEmDmgTimerTbl> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rEmDmgTimerTbl.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rEmDmgTimerTbl.h`](/recompilation/src/DD_ONLINE/prog/rEmDmgTimerTbl.h) |
 
 ## Status
 

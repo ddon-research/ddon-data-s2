@@ -4,7 +4,7 @@ The named enums of the feature's classes, its `PacketData` groups and the networ
 
 The column *Rendered bodies naming it* counts the functions of the reconstruction whose [rendered body](../glossary.md#rendered-body) names the enumerator (qualified, or bare inside the enum's own class). A [stub](../glossary.md#stub) names nothing and a value compared by number is not counted, so the count is a floor.
 
-### `LIST_TYPE` (cMenuFriendList, `DD_ONLINE/prog/cMenuBase.h`)
+### `LIST_TYPE` (cMenuFriendList, [`DD_ONLINE/prog/cMenuBase.h`](/recompilation/src/DD_ONLINE/prog/cMenuBase.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -12,7 +12,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `LIST_TYPE_APPROVING` | 1 | 1 | `cMenuFriendList::getListType` |
 | `LIST_TYPE_FRIEND` | 2 | 1 | `cMenuFriendList::getListType` |
 
-### `LIST_TYPE` (cMenuMail, `DD_ONLINE/prog/cMenuBase.h`)
+### `LIST_TYPE` (cMenuMail, [`DD_ONLINE/prog/cMenuBase.h`](/recompilation/src/DD_ONLINE/prog/cMenuBase.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -20,14 +20,14 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `LIST_TYPE_USER` | 1 | 0 |  |
 | `LIST_TYPE_SYSTEM` | 2 | 0 |  |
 
-### `INPUT_RNO` (sChat, `DD_ONLINE/prog/sChat.h`)
+### `INPUT_RNO` (sChat, [`DD_ONLINE/prog/sChat.h`](/recompilation/src/DD_ONLINE/prog/sChat.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
 | `INPUT_RNO_IDLE` | 0 | 0 |  |
 | `INPUT_RNO_MOVE` | 1 | 0 |  |
 
-### `CAPMN_FLOW` (uGUICaplinkMailNotice, `DD_ONLINE/prog/uGUICaplinkMailNotice.h`)
+### `CAPMN_FLOW` (uGUICaplinkMailNotice, [`DD_ONLINE/prog/uGUICaplinkMailNotice.h`](/recompilation/src/DD_ONLINE/prog/uGUICaplinkMailNotice.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -36,7 +36,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `FLOW_TIME` | 2 | 0 |  |
 | `FLOW_END` | 3 | 0 |  |
 
-### `CAPMN_BTN` (uGUICaplinkMailNotice, `DD_ONLINE/prog/uGUICaplinkMailNotice.h`)
+### `CAPMN_BTN` (uGUICaplinkMailNotice, [`DD_ONLINE/prog/uGUICaplinkMailNotice.h`](/recompilation/src/DD_ONLINE/prog/uGUICaplinkMailNotice.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -44,7 +44,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `BTN_CANCEL` | 1 | 0 |  |
 | `BTN_NUM` | 2 | 0 |  |
 
-### `CAPMN_LIST_NUM` (uGUICaplinkMailNotice, `DD_ONLINE/prog/uGUICaplinkMailNotice.h`)
+### `CAPMN_LIST_NUM` (uGUICaplinkMailNotice, [`DD_ONLINE/prog/uGUICaplinkMailNotice.h`](/recompilation/src/DD_ONLINE/prog/uGUICaplinkMailNotice.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -61,7 +61,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `TIME_NUM` | 4 | 0 |  |
 | `LIST_MAX` | 5 | 0 |  |
 
-### `FLOW_ID` (uGUICaplinkProfileEdit, `DD_ONLINE/prog/uGUICaplinkProfileEdit.h`)
+### `FLOW_ID` (uGUICaplinkProfileEdit, [`DD_ONLINE/prog/uGUICaplinkProfileEdit.h`](/recompilation/src/DD_ONLINE/prog/uGUICaplinkProfileEdit.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -82,21 +82,21 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `FLOW_SAVE_NOTIFY_TIME` | 14 | 0 |  |
 | `FLOW_END` | 15 | 0 |  |
 
-### `CPE_GUIDE_BIT` (uGUICaplinkProfileEdit, `DD_ONLINE/prog/uGUICaplinkProfileEdit.h`)
+### `CPE_GUIDE_BIT` (uGUICaplinkProfileEdit, [`DD_ONLINE/prog/uGUICaplinkProfileEdit.h`](/recompilation/src/DD_ONLINE/prog/uGUICaplinkProfileEdit.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
 | `CPE_DECIDE` | 1 | 0 |  |
 | `CPE_BIT_MAX` | 1 | 0 |  |
 
-### `CPLNK_PRF_EDIT_DEF` (uGUICaplinkProfileEdit, `DD_ONLINE/prog/uGUICaplinkProfileEdit.h`)
+### `CPLNK_PRF_EDIT_DEF` (uGUICaplinkProfileEdit, [`DD_ONLINE/prog/uGUICaplinkProfileEdit.h`](/recompilation/src/DD_ONLINE/prog/uGUICaplinkProfileEdit.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
 | `INVALID_NUM` | -1 | 0 |  |
 | `GMD_IDX_0` | 0 | 0 |  |
 
-### `CPLNK_BTN` (uGUICaplinkProfileEdit, `DD_ONLINE/prog/uGUICaplinkProfileEdit.h`)
+### `CPLNK_BTN` (uGUICaplinkProfileEdit, [`DD_ONLINE/prog/uGUICaplinkProfileEdit.h`](/recompilation/src/DD_ONLINE/prog/uGUICaplinkProfileEdit.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -104,7 +104,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `BUTTON_CANCEL` | 1 | 0 |  |
 | `BUTTON_NUM` | 2 | 0 |  |
 
-### `CPLNK_V` (uGUICaplinkProfileEdit, `DD_ONLINE/prog/uGUICaplinkProfileEdit.h`)
+### `CPLNK_V` (uGUICaplinkProfileEdit, [`DD_ONLINE/prog/uGUICaplinkProfileEdit.h`](/recompilation/src/DD_ONLINE/prog/uGUICaplinkProfileEdit.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -112,7 +112,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `V_BTN` | 1 | 0 |  |
 | `V_MAX` | 2 | 0 |  |
 
-### `CPLNK_H` (uGUICaplinkProfileEdit, `DD_ONLINE/prog/uGUICaplinkProfileEdit.h`)
+### `CPLNK_H` (uGUICaplinkProfileEdit, [`DD_ONLINE/prog/uGUICaplinkProfileEdit.h`](/recompilation/src/DD_ONLINE/prog/uGUICaplinkProfileEdit.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -120,7 +120,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `H_SCROLL` | 1 | 0 |  |
 | `H_MAX` | 2 | 0 |  |
 
-### `CPLNK_LIST` (uGUICaplinkProfileEdit, `DD_ONLINE/prog/uGUICaplinkProfileEdit.h`)
+### `CPLNK_LIST` (uGUICaplinkProfileEdit, [`DD_ONLINE/prog/uGUICaplinkProfileEdit.h`](/recompilation/src/DD_ONLINE/prog/uGUICaplinkProfileEdit.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -129,7 +129,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `LIST_COMMENT_TEXT` | 2 | 0 |  |
 | `LIST_MAX` | 3 | 0 |  |
 
-### `CPE_ITM_KIND_NUM` (uGUICaplinkProfileEdit, `DD_ONLINE/prog/uGUICaplinkProfileEdit.h`)
+### `CPE_ITM_KIND_NUM` (uGUICaplinkProfileEdit, [`DD_ONLINE/prog/uGUICaplinkProfileEdit.h`](/recompilation/src/DD_ONLINE/prog/uGUICaplinkProfileEdit.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -148,21 +148,21 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `BTN_MAIL_SETTING` | 1 | 0 |  |
 | `BTN_NUM` | 2 | 0 |  |
 
-### `CPLNK_DLG` (uGUICaplinkProfileEdit, `DD_ONLINE/prog/uGUICaplinkProfileEdit.h`)
+### `CPLNK_DLG` (uGUICaplinkProfileEdit, [`DD_ONLINE/prog/uGUICaplinkProfileEdit.h`](/recompilation/src/DD_ONLINE/prog/uGUICaplinkProfileEdit.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
 | `DLG_SAVE` | 0 | 0 |  |
 | `DLG_MAX` | 1 | 0 |  |
 
-### `GMD_ID` (uGUIChat, `DD_ONLINE/prog/uGUIChat.h`)
+### `GMD_ID` (uGUIChat, [`DD_ONLINE/prog/uGUIChat.h`](/recompilation/src/DD_ONLINE/prog/uGUIChat.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
 | `GMD_ID_DEFAULT` | 0 | 0 |  |
 | `GMD_ID_FILTER_NAME` | 1 | 0 |  |
 
-### `ROUTINE_NO` (uGUICommunityList, `DD_ONLINE/prog/uGUICommunityList.h`)
+### `ROUTINE_NO` (uGUICommunityList, [`DD_ONLINE/prog/uGUICommunityList.h`](/recompilation/src/DD_ONLINE/prog/uGUICommunityList.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -171,7 +171,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `R_NO_END` | 2 | 0 |  |
 | `R_NO_MAX` | 3 | 0 |  |
 
-### `EX_END_TYPE` (uGUICommunityList, `DD_ONLINE/prog/uGUICommunityList.h`)
+### `EX_END_TYPE` (uGUICommunityList, [`DD_ONLINE/prog/uGUICommunityList.h`](/recompilation/src/DD_ONLINE/prog/uGUICommunityList.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -180,7 +180,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `SUCCESS` | 2 | 0 |  |
 | `EX_END_TYPE_MAX` | 3 | 0 |  |
 
-### `MODE` (uGUICommunityList, `DD_ONLINE/prog/uGUICommunityList.h`)
+### `MODE` (uGUICommunityList, [`DD_ONLINE/prog/uGUICommunityList.h`](/recompilation/src/DD_ONLINE/prog/uGUICommunityList.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -190,7 +190,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `BLACK_LIST` | 3 | 0 |  |
 | `TAB_NUM` | 4 | 0 |  |
 
-### `ACTIVE_MODE_BIT` (uGUICommunityList, `DD_ONLINE/prog/uGUICommunityList.h`)
+### `ACTIVE_MODE_BIT` (uGUICommunityList, [`DD_ONLINE/prog/uGUICommunityList.h`](/recompilation/src/DD_ONLINE/prog/uGUICommunityList.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -200,7 +200,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `BLACK_LIST_BIT` | 8 | 0 |  |
 | `ALL_TAB_BIT` | 15 | 0 |  |
 
-### `ACTION_RSTRICT_BIT` (uGUICommunityList, `DD_ONLINE/prog/uGUICommunityList.h`)
+### `ACTION_RSTRICT_BIT` (uGUICommunityList, [`DD_ONLINE/prog/uGUICommunityList.h`](/recompilation/src/DD_ONLINE/prog/uGUICommunityList.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -209,7 +209,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `GET_CHAR_INFO_BIT` | 4 | 0 |  |
 | `NORMAL_BIT` | 0 | 0 |  |
 
-### `DISP_PATTERN` (uGUICommunityList::cTabDataInData, `DD_ONLINE/prog/uGUICommunityList.h`)
+### `DISP_PATTERN` (uGUICommunityList::cTabDataInData, [`DD_ONLINE/prog/uGUICommunityList.h`](/recompilation/src/DD_ONLINE/prog/uGUICommunityList.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -218,7 +218,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `CONFIRM` | 2 | 0 |  |
 | `CATEGORY` | 3 | 0 |  |
 
-### `ADD_INFO` (uGUICommunityList::cTabDataInData, `DD_ONLINE/prog/uGUICommunityList.h`)
+### `ADD_INFO` (uGUICommunityList::cTabDataInData, [`DD_ONLINE/prog/uGUICommunityList.h`](/recompilation/src/DD_ONLINE/prog/uGUICommunityList.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -226,7 +226,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `INFO_FRIEND` | 1 | 0 |  |
 | `INFO_CLAN` | 2 | 0 |  |
 
-### `FG_DM` (uGUIFreeGroupChat, `DD_ONLINE/prog/uGUIFreeGroupChat.h`)
+### `FG_DM` (uGUIFreeGroupChat, [`DD_ONLINE/prog/uGUIFreeGroupChat.h`](/recompilation/src/DD_ONLINE/prog/uGUIFreeGroupChat.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -234,13 +234,13 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `DM_COMMENT` | 1 | 0 |  |
 | `DM_MAX` | 2 | 0 |  |
 
-### `FGC_DEF` (uGUIFreeGroupChat, `DD_ONLINE/prog/uGUIFreeGroupChat.h`)
+### `FGC_DEF` (uGUIFreeGroupChat, [`DD_ONLINE/prog/uGUIFreeGroupChat.h`](/recompilation/src/DD_ONLINE/prog/uGUIFreeGroupChat.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
 | `FGC_GMD_IDX_0` | 0 | 0 |  |
 
-### `INPUTEVENT_FGC` (uGUIFreeGroupChat, `DD_ONLINE/prog/uGUIFreeGroupChat.h`)
+### `INPUTEVENT_FGC` (uGUIFreeGroupChat, [`DD_ONLINE/prog/uGUIFreeGroupChat.h`](/recompilation/src/DD_ONLINE/prog/uGUIFreeGroupChat.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -250,7 +250,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `INPUTEVENT_SWITCH` | 69 | 0 |  |
 | `INPUTEVENT_LIST_UPDATE` | 70 | 0 |  |
 
-### `MAIL_TAB` (uGUIMail, `DD_ONLINE/prog/uGUIMail.h`)
+### `MAIL_TAB` (uGUIMail, [`DD_ONLINE/prog/uGUIMail.h`](/recompilation/src/DD_ONLINE/prog/uGUIMail.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -259,7 +259,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `TAB_SYSTEM` | 2 | 0 |  |
 | `TAB_MAX` | 3 | 0 |  |
 
-### `MAIL_DEF` (uGUIMail, `DD_ONLINE/prog/uGUIMail.h`)
+### `MAIL_DEF` (uGUIMail, [`DD_ONLINE/prog/uGUIMail.h`](/recompilation/src/DD_ONLINE/prog/uGUIMail.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -267,7 +267,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `MAIL_SMENU_CREATE_GET` | 1 | 0 |  |
 | `MAIL_GMD_IDX_0` | 0 | 0 |  |
 
-### `BTN_CURSOR` (uGUIMail, `DD_ONLINE/prog/uGUIMail.h`)
+### `BTN_CURSOR` (uGUIMail, [`DD_ONLINE/prog/uGUIMail.h`](/recompilation/src/DD_ONLINE/prog/uGUIMail.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -275,7 +275,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `BTN_CREATE` | 1 | 0 |  |
 | `BTN_MAX` | 2 | 0 |  |
 
-### `GUIDE_BIT` (uGUIMail, `DD_ONLINE/prog/uGUIMail.h`)
+### `GUIDE_BIT` (uGUIMail, [`DD_ONLINE/prog/uGUIMail.h`](/recompilation/src/DD_ONLINE/prog/uGUIMail.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -283,7 +283,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `GUIDE_SUBMENU` | 2 | 0 |  |
 | `GUIDE_BIT_MAX` | 2 | 0 |  |
 
-### `V_CURSOR` (uGUIMail, `DD_ONLINE/prog/uGUIMail.h`)
+### `V_CURSOR` (uGUIMail, [`DD_ONLINE/prog/uGUIMail.h`](/recompilation/src/DD_ONLINE/prog/uGUIMail.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -291,13 +291,13 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `V_CURSOR_LIST` | 1 | 0 |  |
 | `V_CURSOR_MAX` | 2 | 0 |  |
 
-### `MAIL_DETAIL_DEF` (uGUIMailDetail, `DD_ONLINE/prog/uGUIMailDetail.h`)
+### `MAIL_DETAIL_DEF` (uGUIMailDetail, [`DD_ONLINE/prog/uGUIMailDetail.h`](/recompilation/src/DD_ONLINE/prog/uGUIMailDetail.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
 | `MAIL_DETAIL_GMD_IDX_0` | 0 | 0 |  |
 
-### `V_CURSOR` (uGUIMailDetail, `DD_ONLINE/prog/uGUIMailDetail.h`)
+### `V_CURSOR` (uGUIMailDetail, [`DD_ONLINE/prog/uGUIMailDetail.h`](/recompilation/src/DD_ONLINE/prog/uGUIMailDetail.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -305,14 +305,14 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `V_CURSOR_BTN` | 1 | 0 |  |
 | `V_CURSOR_MAX` | 2 | 0 |  |
 
-### `GUIDE_BIT` (uGUIMailDetail, `DD_ONLINE/prog/uGUIMailDetail.h`)
+### `GUIDE_BIT` (uGUIMailDetail, [`DD_ONLINE/prog/uGUIMailDetail.h`](/recompilation/src/DD_ONLINE/prog/uGUIMailDetail.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
 | `GUIDE_CHANGE_INFO` | 1 | 0 |  |
 | `GUIDE_BIT_MAX` | 1 | 0 |  |
 
-### `MAILDIALOG_INPUTEVENT` (uGUIMailDetail, `DD_ONLINE/prog/uGUIMailDetail.h`)
+### `MAILDIALOG_INPUTEVENT` (uGUIMailDetail, [`DD_ONLINE/prog/uGUIMailDetail.h`](/recompilation/src/DD_ONLINE/prog/uGUIMailDetail.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -325,7 +325,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `INPUTEVENT_ITEM_OVER` | 72 | 0 |  |
 | `INPUTEVENT_ITEM_OUT` | 73 | 0 |  |
 
-### `BTN_CURSOR` (uGUIMailDetail, `DD_ONLINE/prog/uGUIMailDetail.h`)
+### `BTN_CURSOR` (uGUIMailDetail, [`DD_ONLINE/prog/uGUIMailDetail.h`](/recompilation/src/DD_ONLINE/prog/uGUIMailDetail.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -334,7 +334,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `BTN_DELETE` | 2 | 0 |  |
 | `BTN_MAX` | 3 | 0 |  |
 
-### `PAWN_SHARE_RANGE` (nNet, `DD_ONLINE/prog/nNet.h`)
+### `PAWN_SHARE_RANGE` (nNet, [`DD_ONLINE/prog/nNet.h`](/recompilation/src/DD_ONLINE/prog/nNet.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -345,14 +345,14 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `PAWN_SHARE_RANGE_FRIEND_CRAN_ONLY` | 4 | 0 |  |
 | `PAWN_SHARE_RANGE_NOBODY` | 5 | 0 |  |
 
-### `E_MAIL_TYPE` (nNetSv, `DD_ONLINE/prog/nNet.h`)
+### `E_MAIL_TYPE` (nNetSv, [`DD_ONLINE/prog/nNet.h`](/recompilation/src/DD_ONLINE/prog/nNet.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
 | `MAIL_TYPE_USER` | 1 | 0 |  |
 | `MAIL_TYPE_OPERATION` | 2 | 0 |  |
 
-### `E_CHAT_MSG_TYPE` (nChatMsgType, `generated/shared/ChatMsgType.h`)
+### `E_CHAT_MSG_TYPE` (nChatMsgType, [`generated/shared/ChatMsgType.h`](/recompilation/src/generated/shared/ChatMsgType.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |

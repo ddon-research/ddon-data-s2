@@ -15,7 +15,7 @@ The button icons text can embed: a list of icon names, each with the character c
 | [DTI](../../glossary.md#dti) id | `0x07f768af` |
 | [Base chain](../../glossary.md#base-chain) | `rGUIIconInfo : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
-| Header | `recompilation/src/XFramework/rGUIIconInfo.h` |
+| Header | [`recompilation/src/XFramework/rGUIIconInfo.h`](/recompilation/src/XFramework/rGUIIconInfo.h) |
 
 ## Status
 

@@ -29,10 +29,10 @@ The table shows how much the trees' files include from each other. A cell counts
 
 Below the diagonal, a tree includes the one under it: the game reads MT in almost every file (1,966 of 2,030) and XFramework in half of them. Above it, 337 lines come from four `.cpp` files, and no header of MT or XFramework includes upward:
 
-- `MT/MtCollection.instances.cpp` holds 294 explicit instantiations of `MtTypedArray<T>` for 293 element types, 279 of them the protocol's `CData*` structures. 52 of its 190 upward includes define a type the file names; the others name none of their types in it.
-- `MT/MtCollection.cpp` (141 upward includes), `MT/MtCollisionUtil.cpp` (5) and `XFramework/cInstancing.cpp` (1, `uOmSwingModel.h`) name none of the types those headers define. The lines come from the reconstruction, not from a use in the file.
+- [`MT/MtCollection.instances.cpp`](/recompilation/src/MT/MtCollection.instances.cpp) holds 294 explicit instantiations of `MtTypedArray<T>` for 293 element types, 279 of them the protocol's `CData*` structures. 52 of its 190 upward includes define a type the file names; the others name none of their types in it.
+- [`MT/MtCollection.cpp`](/recompilation/src/MT/MtCollection.cpp) (141 upward includes), [`MT/MtCollisionUtil.cpp`](/recompilation/src/MT/MtCollisionUtil.cpp) (5) and [`XFramework/cInstancing.cpp`](/recompilation/src/XFramework/cInstancing.cpp) (1, `uOmSwingModel.h`) name none of the types those headers define. The lines come from the reconstruction, not from a use in the file.
 
-The 113 headers of `generated/`, which the reconstructor writes for types without one owning header, and ZLIB's one file are outside the table; no include is left unresolved. The counts are taken over the includes and uses of the exported sources, `recompilation/src`.
+The 113 headers of `generated/`, which the reconstructor writes for types without one owning header, and ZLIB's one file are outside the table; no include is left unresolved. The counts are taken over the includes and uses of the exported sources, [`recompilation/src`](/recompilation/src).
 
 ## Who owns what
 
@@ -52,7 +52,7 @@ The 113 headers of `generated/`, which the reconstructor writes for types withou
 | Physics and collision | `MtCollision*`, `MtGeom*` | `nPhysics`, `sCollision`, `rCollision` | `sPhysicsExt`, `sCollisionExt`, `sObjCollision` |
 | Input | | `sPad`, `sMouse`, `sKeyboard` | `sPadExt`, `sInputManager`, `sKeyboardInterface` |
 
-The counts of `uGUI*` and `cMenu*` classes are of classes with a base in the reconstructed headers under `recompilation/src/DD_ONLINE/prog/`.
+The counts of `uGUI*` and `cMenu*` classes are of classes with a base in the reconstructed headers under [`recompilation/src/DD_ONLINE/prog/`](/recompilation/src/DD_ONLINE/prog/).
 
 The same table as a map. The two pictures show where each tree holds its part of a concern. A column is a concern, a band is a source tree with the game on top and MT at the bottom, and a game class sits above the framework class it extends or uses. The first picture holds the core concerns, the second the media and devices.
 
@@ -68,9 +68,9 @@ The game seldom replaces a framework system. It subclasses it and adds the game'
 --8<-- "diagrams/architecture-system-extensions.mmd"
 ```
 
-Legend: violet, MT (`capdev200/MT`); blue, XFramework (`capdev200/XFramework`); green, the game (`DD_ONLINE/prog`).
+Legend: violet, MT (`capdev200/MT`); blue, XFramework (`capdev200/XFramework`); green, the game ([`DD_ONLINE/prog`](/recompilation/src/DD_ONLINE/prog)).
 
-The diagram shows three such pairs, for the GUI, the network and the resources. Fifteen more systems follow the same pattern, each in `DD_ONLINE/prog/` above its base in `XFramework/`: the scenes, AI, camera and collision (`sAreaExt`, `sAIExt`, `sCameraExt`, `sCollisionExt`), the effects, rendering, scene and sound (`sEffectExt`, `sRenderExt`, `sSceneExt`, `sSoundExt`), the devices (`sKeyboardExt`, `sMouseExt`, `sPadExt`, `sVibrationExt`), and the tools, units and saved data (`sToolExt`, `sUnitExt`, `sSavedataExt`). Units and areas follow it too (`cAreaExt : cArea`, `uEffectExt : uEffect`, `uGUIBaseExt : uGUIBase`). Two game systems take another base: `sPhysicsExt` derives from `nPhysics::System`, and `sLightExt` and `sQuestManagerExt` derive from `cSystem` directly.
+The diagram shows three such pairs, for the GUI, the network and the resources. Fifteen more systems follow the same pattern, each in [`DD_ONLINE/prog/`](/recompilation/src/DD_ONLINE/prog/) above its base in `XFramework/`: the scenes, AI, camera and collision (`sAreaExt`, `sAIExt`, `sCameraExt`, `sCollisionExt`), the effects, rendering, scene and sound (`sEffectExt`, `sRenderExt`, `sSceneExt`, `sSoundExt`), the devices (`sKeyboardExt`, `sMouseExt`, `sPadExt`, `sVibrationExt`), and the tools, units and saved data (`sToolExt`, `sUnitExt`, `sSavedataExt`). Units and areas follow it too (`cAreaExt : cArea`, `uEffectExt : uEffect`, `uGUIBaseExt : uGUIBase`). Two game systems take another base: `sPhysicsExt` derives from `nPhysics::System`, and `sLightExt` and `sQuestManagerExt` derive from `cSystem` directly.
 
 Other systems have no framework counterpart and are the game's own, most of them the managers of what a player meets in the world: `sPlayerManager`, `sEnemyManager`, `sNpcManager`, `sOmManager` and `sShlManager` (all `sUnitManager`), `sQuestManagerExt`, `sItemManager`, `sCraftManager`, `sBazaarManager`, `sChat`, `sMyRoom`, `sReward`, `sWeatherManager` and others among the 95 systems `sDDOMain` holds ([Main loop and threads](main-loop/index.md#the-application-object)).
 

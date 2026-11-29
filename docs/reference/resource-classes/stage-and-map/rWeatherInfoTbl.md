@@ -15,7 +15,7 @@ The game's list of weathers: per weather an id, a blend time, a water rate, attr
 | [DTI](../../glossary.md#dti) id | `0x7e7111a3` |
 | [Base chain](../../glossary.md#base-chain) | `rWeatherInfoTbl : rTbl2<cWeatherInfo> : rTbl2Base : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rWeatherInfo.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rWeatherInfo.h`](/recompilation/src/DD_ONLINE/prog/rWeatherInfo.h) |
 
 ## Status
 

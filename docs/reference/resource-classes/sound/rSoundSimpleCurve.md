@@ -14,7 +14,7 @@ A simple curve a sound sub-mixer uses, stored as an [XFS](../../glossary.md#xfs)
 | Version | 1, the XFS minor version the load passes |
 | [Base chain](../../glossary.md#base-chain) | `rSoundSimpleCurve : cResource : MtObject` |
 | Category | [Sound](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rSoundSimpleCurve.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rSoundSimpleCurve.h`](/recompilation/src/DD_ONLINE/prog/rSoundSimpleCurve.h) |
 
 ## Status
 

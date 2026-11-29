@@ -15,7 +15,7 @@ The hit sounds of a weapon or attack class, per surface it strikes: body, bone, 
 | [DTI](../../glossary.md#dti) id | `0x6c3842ed` |
 | [Base chain](../../glossary.md#base-chain) | `rSoundHitInfo : cResource : MtObject` |
 | Category | [Sound](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rSoundHitInfo.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rSoundHitInfo.h`](/recompilation/src/DD_ONLINE/prog/rSoundHitInfo.h) |
 
 ## Status
 

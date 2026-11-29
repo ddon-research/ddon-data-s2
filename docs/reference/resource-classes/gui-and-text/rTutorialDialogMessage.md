@@ -15,7 +15,7 @@ One tutorial guide's dialog: the message indexes of its title and category, and 
 | [DTI](../../glossary.md#dti) id | `0x7d8f00bd` |
 | [Base chain](../../glossary.md#base-chain) | `rTutorialDialogMessage : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rTutorialDialogMessage.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rTutorialDialogMessage.h`](/recompilation/src/DD_ONLINE/prog/rTutorialDialogMessage.h) |
 
 ## Status
 

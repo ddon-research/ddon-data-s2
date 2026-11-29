@@ -15,7 +15,7 @@ A short key-to-rate table that scales the [rCalcDamageAtdmAdj](rCalcDamageAtdmAd
 | [DTI](../../glossary.md#dti) id | `0x5ac4b200` |
 | [Base chain](../../glossary.md#base-chain) | `rCalcDamageAtdmAdjRate : rTbl2<cCalcDamageAtdmAdjRate> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rCalcDamage.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rCalcDamage.h`](/recompilation/src/DD_ONLINE/prog/rCalcDamage.h) |
 
 ## Status
 

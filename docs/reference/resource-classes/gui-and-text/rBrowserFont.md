@@ -15,7 +15,7 @@ A font for the launcher's built-in browser: a fixed header and one block of font
 | [DTI](../../glossary.md#dti) id | `0x42c59a8c` |
 | [Base chain](../../glossary.md#base-chain) | `rBrowserFont : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rBrowserFont.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rBrowserFont.h`](/recompilation/src/DD_ONLINE/prog/rBrowserFont.h) |
 
 ## Status
 

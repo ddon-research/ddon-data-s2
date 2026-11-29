@@ -15,7 +15,7 @@ The parameters of a physically based sky: sun colour and scattering, atmosphere 
 | [DTI](../../glossary.md#dti) id | `0x5ea7a3e9` |
 | [Base chain](../../glossary.md#base-chain) | `rSky : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
-| Header | `recompilation/src/XFramework/rSky.h` |
+| Header | [`recompilation/src/XFramework/rSky.h`](/recompilation/src/XFramework/rSky.h) |
 
 ## Status
 

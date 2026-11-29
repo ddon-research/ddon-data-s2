@@ -4,7 +4,7 @@ The named enums of the feature's classes, its `PacketData` groups and the networ
 
 The column *Rendered bodies naming it* counts the functions of the reconstruction whose [rendered body](../glossary.md#rendered-body) names the enumerator (qualified, or bare inside the enum's own class). A [stub](../glossary.md#stub) names nothing and a value compared by number is not counted, so the count is a floor.
 
-### `PR` (cGUIClanExecutor, `DD_ONLINE/prog/cGUIClanExecutor.h`)
+### `PR` (cGUIClanExecutor, [`DD_ONLINE/prog/cGUIClanExecutor.h`](/recompilation/src/DD_ONLINE/prog/cGUIClanExecutor.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -19,7 +19,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `PR_STARTEND` | 8 | 0 |  |
 | `PR_MAX` | 9 | 0 |  |
 
-### `MODE` (cMenuClanApplyManager, `DD_ONLINE/prog/cMenuBaseClan.h`)
+### `MODE` (cMenuClanApplyManager, [`DD_ONLINE/prog/cMenuBaseClan.h`](/recompilation/src/DD_ONLINE/prog/cMenuBaseClan.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -27,7 +27,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `MODE_LEADER` | 1 | 0 |  |
 | `MODE_USER` | 2 | 0 |  |
 
-### `MODE` (cMenuClanInfoManager, `DD_ONLINE/prog/cMenuBaseClan.h`)
+### `MODE` (cMenuClanInfoManager, [`DD_ONLINE/prog/cMenuBaseClan.h`](/recompilation/src/DD_ONLINE/prog/cMenuBaseClan.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -35,7 +35,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `MODE_LEADER` | 1 | 0 |  |
 | `MODE_SEARCH` | 2 | 0 |  |
 
-### `BUTTON_INDEX` (uGUIClanEditBase, `DD_ONLINE/prog/uGUIClanEdit.h`)
+### `BUTTON_INDEX` (uGUIClanEditBase, [`DD_ONLINE/prog/uGUIClanEdit.h`](/recompilation/src/DD_ONLINE/prog/uGUIClanEdit.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -43,27 +43,27 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `BUTTON_CANCEL` | 1 | 0 |  |
 | `BUTTON_NUM` | 2 | 0 |  |
 
-### `INPUTEVENT` (uGUIClanEditBase, `DD_ONLINE/prog/uGUIClanEdit.h`)
+### `INPUTEVENT` (uGUIClanEditBase, [`DD_ONLINE/prog/uGUIClanEdit.h`](/recompilation/src/DD_ONLINE/prog/uGUIClanEdit.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
 | `INPUTEVENT_MOVE` | 66 | 0 |  |
 | `INPUTEVENT_DECIDE` | 67 | 0 |  |
 
-### `CONTROL_ID` (uGUIClanEditInputNameBase, `DD_ONLINE/prog/uGUIClanEdit.h`)
+### `CONTROL_ID` (uGUIClanEditInputNameBase, [`DD_ONLINE/prog/uGUIClanEdit.h`](/recompilation/src/DD_ONLINE/prog/uGUIClanEdit.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
 | `CONTROL_POS_V` | 0 | 0 |  |
 | `CONTROL_BUTTON` | 1 | 0 |  |
 
-### `CONTROL_CATEGORY` (uGUIClanEditInputNameBase, `DD_ONLINE/prog/uGUIClanEdit.h`)
+### `CONTROL_CATEGORY` (uGUIClanEditInputNameBase, [`DD_ONLINE/prog/uGUIClanEdit.h`](/recompilation/src/DD_ONLINE/prog/uGUIClanEdit.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
 | `CONTROL_CATEGORY_DEFAULT` | 0 | 0 |  |
 
-### `POS_V` (uGUIClanEditInputNameBase, `DD_ONLINE/prog/uGUIClanEdit.h`)
+### `POS_V` (uGUIClanEditInputNameBase, [`DD_ONLINE/prog/uGUIClanEdit.h`](/recompilation/src/DD_ONLINE/prog/uGUIClanEdit.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -71,7 +71,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `POS_V_BUTTON` | 1 | 0 |  |
 | `POS_V_NUM` | 2 | 0 |  |
 
-### `EDITBUTTON_ID` (uGUIClanScoutEntry, `DD_ONLINE/prog/uGUIClanScout.h`)
+### `EDITBUTTON_ID` (uGUIClanScoutEntry, [`DD_ONLINE/prog/uGUIClanScout.h`](/recompilation/src/DD_ONLINE/prog/uGUIClanScout.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -80,7 +80,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `EDITBUTTON_FEATURE` | 2 | 0 |  |
 | `EDITBUTTON_NUM` | 3 | 0 |  |
 
-### `POS_V` (uGUIClanScoutEntry, `DD_ONLINE/prog/uGUIClanScout.h`)
+### `POS_V` (uGUIClanScoutEntry, [`DD_ONLINE/prog/uGUIClanScout.h`](/recompilation/src/DD_ONLINE/prog/uGUIClanScout.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -91,20 +91,20 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `POS_V_BUTTON` | 4 | 0 |  |
 | `POS_V_NUM` | 5 | 0 |  |
 
-### `CONTROL_ID` (uGUIClanScoutEntry, `DD_ONLINE/prog/uGUIClanScout.h`)
+### `CONTROL_ID` (uGUIClanScoutEntry, [`DD_ONLINE/prog/uGUIClanScout.h`](/recompilation/src/DD_ONLINE/prog/uGUIClanScout.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
 | `CONTROL_POS_V` | 0 | 0 |  |
 | `CONTROL_BUTTON` | 1 | 0 |  |
 
-### `CONTROL_CATEGORY` (uGUIClanScoutEntry, `DD_ONLINE/prog/uGUIClanScout.h`)
+### `CONTROL_CATEGORY` (uGUIClanScoutEntry, [`DD_ONLINE/prog/uGUIClanScout.h`](/recompilation/src/DD_ONLINE/prog/uGUIClanScout.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
 | `CONTROL_CATEGORY_DEFAULT` | 0 | 0 |  |
 
-### `BUTTON_ID` (uGUIClanScoutEntry, `DD_ONLINE/prog/uGUIClanScout.h`)
+### `BUTTON_ID` (uGUIClanScoutEntry, [`DD_ONLINE/prog/uGUIClanScout.h`](/recompilation/src/DD_ONLINE/prog/uGUIClanScout.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -112,14 +112,14 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `BUTTON_CANCEL` | 1 | 0 |  |
 | `BUTTON_NUM` | 2 | 0 |  |
 
-### `INPUTEVENT` (uGUIClanScoutEntry, `DD_ONLINE/prog/uGUIClanScout.h`)
+### `INPUTEVENT` (uGUIClanScoutEntry, [`DD_ONLINE/prog/uGUIClanScout.h`](/recompilation/src/DD_ONLINE/prog/uGUIClanScout.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
 | `INPUTEVENT_MOVE` | 66 | 0 |  |
 | `INPUTEVENT_DECIDE` | 67 | 0 |  |
 
-### `CHECKLIST_PAGE` (uGUIClanScoutEntry, `DD_ONLINE/prog/uGUIClanScout.h`)
+### `CHECKLIST_PAGE` (uGUIClanScoutEntry, [`DD_ONLINE/prog/uGUIClanScout.h`](/recompilation/src/DD_ONLINE/prog/uGUIClanScout.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -129,7 +129,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `CHECKLIST_PAGE_HOUR` | 1 | 0 |  |
 | `CHECKLIST_PAGE_MAX` | 2 | 0 |  |
 
-### `CONTROL_ID` (uGUIClanScout, `DD_ONLINE/prog/uGUIClanScout.h`)
+### `CONTROL_ID` (uGUIClanScout, [`DD_ONLINE/prog/uGUIClanScout.h`](/recompilation/src/DD_ONLINE/prog/uGUIClanScout.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -138,14 +138,14 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `CONTROL_SCOUT_ENTRY_PAGE` | 2 | 0 |  |
 | `CONTROL_INVALID` | 3 | 0 |  |
 
-### `CONTROL_CATEGORY` (uGUIClanScout, `DD_ONLINE/prog/uGUIClanScout.h`)
+### `CONTROL_CATEGORY` (uGUIClanScout, [`DD_ONLINE/prog/uGUIClanScout.h`](/recompilation/src/DD_ONLINE/prog/uGUIClanScout.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
 | `CONTROL_CATEGORY_DECIDE` | 0 | 0 |  |
 | `CONTROL_CATEGORY_SCOUT_ENTRY` | 1 | 0 |  |
 
-### `CONTROL_ID` (uGUIClanSearch, `DD_ONLINE/prog/uGUIClanSearch.h`)
+### `CONTROL_ID` (uGUIClanSearch, [`DD_ONLINE/prog/uGUIClanSearch.h`](/recompilation/src/DD_ONLINE/prog/uGUIClanSearch.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -155,7 +155,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `CONTROL_SEARCH_CLAN_PAGE` | 3 | 0 |  |
 | `CONTROL_INVALID` | 4 | 0 |  |
 
-### `CONTROL_LAYOUT` (uGUIClanSearch, `DD_ONLINE/prog/uGUIClanSearch.h`)
+### `CONTROL_LAYOUT` (uGUIClanSearch, [`DD_ONLINE/prog/uGUIClanSearch.h`](/recompilation/src/DD_ONLINE/prog/uGUIClanSearch.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -163,13 +163,13 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `CONTROL_LAYOUT_BUTTON` | 1 | 0 |  |
 | `CONTROL_LAYOUT_NUM` | 2 | 0 |  |
 
-### `CONTROL_CATEGORY` (uGUIClanSearch, `DD_ONLINE/prog/uGUIClanSearch.h`)
+### `CONTROL_CATEGORY` (uGUIClanSearch, [`DD_ONLINE/prog/uGUIClanSearch.h`](/recompilation/src/DD_ONLINE/prog/uGUIClanSearch.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
 | `CONTROL_CATEGORY_DEFAULT` | 0 | 0 |  |
 
-### `MEMBER_DISP_MODE` (uGUIClanStatusBase, `DD_ONLINE/prog/uGUIClanStatus.h`)
+### `MEMBER_DISP_MODE` (uGUIClanStatusBase, [`DD_ONLINE/prog/uGUIClanStatus.h`](/recompilation/src/DD_ONLINE/prog/uGUIClanStatus.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -178,7 +178,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `MEMBER_DISP_MODE_COMMENT` | 2 | 0 |  |
 | `MEMBER_DISP_MODE_NUM` | 3 | 0 |  |
 
-### `COLUMN_TYPE` (uGUIClanStatusBase, `DD_ONLINE/prog/uGUIClanStatus.h`)
+### `COLUMN_TYPE` (uGUIClanStatusBase, [`DD_ONLINE/prog/uGUIClanStatus.h`](/recompilation/src/DD_ONLINE/prog/uGUIClanStatus.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -186,7 +186,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `COLUMN_TYPE_MEMBER` | 1 | 0 |  |
 | `COLUMN_TYPE_HISTORY` | 2 | 0 |  |
 
-### `COLUMN_ID` (uGUIClanStatusBase, `DD_ONLINE/prog/uGUIClanStatus.h`)
+### `COLUMN_ID` (uGUIClanStatusBase, [`DD_ONLINE/prog/uGUIClanStatus.h`](/recompilation/src/DD_ONLINE/prog/uGUIClanStatus.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -201,14 +201,14 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `COLUMN_HISTORY_DETAIL` | 1 | 0 |  |
 | `COLUMN_NUM` | 6 | 0 |  |
 
-### `INPUTEVENT` (uGUIClanStatusBase, `DD_ONLINE/prog/uGUIClanStatus.h`)
+### `INPUTEVENT` (uGUIClanStatusBase, [`DD_ONLINE/prog/uGUIClanStatus.h`](/recompilation/src/DD_ONLINE/prog/uGUIClanStatus.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
 | `INPUTEVENT_DISP_CHANGE` | 66 | 0 |  |
 | `INPUTEVENT_INHERITANCE_START` | 67 | 0 |  |
 
-### `CONTROL_ID` (uGUIClanStatus, `DD_ONLINE/prog/uGUIClanStatus.h`)
+### `CONTROL_ID` (uGUIClanStatus, [`DD_ONLINE/prog/uGUIClanStatus.h`](/recompilation/src/DD_ONLINE/prog/uGUIClanStatus.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -219,7 +219,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `CONTROL_MEMBER` | 4 | 0 |  |
 | `CONTROL_HISTORY` | 5 | 0 |  |
 
-### `CONTROL_CATEGORY` (uGUIClanStatus, `DD_ONLINE/prog/uGUIClanStatus.h`)
+### `CONTROL_CATEGORY` (uGUIClanStatus, [`DD_ONLINE/prog/uGUIClanStatus.h`](/recompilation/src/DD_ONLINE/prog/uGUIClanStatus.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -228,7 +228,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `CONTROL_CATEGORY_MEMBER` | 2 | 0 |  |
 | `CONTROL_CATEGORY_HISTORY` | 3 | 0 |  |
 
-### `TAB_ID` (uGUIClanStatus, `DD_ONLINE/prog/uGUIClanStatus.h`)
+### `TAB_ID` (uGUIClanStatus, [`DD_ONLINE/prog/uGUIClanStatus.h`](/recompilation/src/DD_ONLINE/prog/uGUIClanStatus.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -239,7 +239,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `MY_CLAN_TAB_NUM` | 3 | 0 |  |
 | `TAB_NUM_MAX` | 3 | 0 |  |
 
-### `INPUTEVENT` (uGUIClanStatus, `DD_ONLINE/prog/uGUIClanStatus.h`)
+### `INPUTEVENT` (uGUIClanStatus, [`DD_ONLINE/prog/uGUIClanStatus.h`](/recompilation/src/DD_ONLINE/prog/uGUIClanStatus.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -247,7 +247,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `INPUTEVENT_EDIT_STATUS` | 68 | 0 |  |
 | `INPUTEVENT_AREA_INFO` | 69 | 0 |  |
 
-### `E_CLAN_PERMISSION` (nClan, `DD_ONLINE/prog/Protocol/PacketData/Clan.h`)
+### `E_CLAN_PERMISSION` (nClan, [`DD_ONLINE/prog/Protocol/PacketData/Clan.h`](/recompilation/src/DD_ONLINE/prog/Protocol/PacketData/Clan.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -264,7 +264,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `CLAN_PERMISSION_CONCIERGE_CHANGE` | 10 | 0 |  |
 | `CLAN_PERMISSION_BASE_RELEASE` | 11 | 0 |  |
 
-### `CLAN_DAY` (nNet, `DD_ONLINE/prog/nNet.h`)
+### `CLAN_DAY` (nNet, [`DD_ONLINE/prog/nNet.h`](/recompilation/src/DD_ONLINE/prog/nNet.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -277,7 +277,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `CLAN_DAY_DEFAULT` | 2 | 0 |  |
 | `CLAN_DAY_MAX` | 5 | 0 |  |
 
-### `CLAN_EMBLEM_BASE` (nNet, `DD_ONLINE/prog/nNet.h`)
+### `CLAN_EMBLEM_BASE` (nNet, [`DD_ONLINE/prog/nNet.h`](/recompilation/src/DD_ONLINE/prog/nNet.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -285,7 +285,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `CLAN_EMBLEM_BASE_DEFAULT` | 1 | 0 |  |
 | `CLAN_EMBLEM_BASE_MAX` | 20 | 0 |  |
 
-### `CLAN_EMBLEM_COLOR` (nNet, `DD_ONLINE/prog/nNet.h`)
+### `CLAN_EMBLEM_COLOR` (nNet, [`DD_ONLINE/prog/nNet.h`](/recompilation/src/DD_ONLINE/prog/nNet.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -294,7 +294,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `CLAN_EMBLEM_SUB_COLOR_DEFAULT` | 2 | 0 |  |
 | `CLAN_EMBLEM_COLOR_MAX` | 128 | 0 |  |
 
-### `CLAN_EMBLEM_MARK` (nNet, `DD_ONLINE/prog/nNet.h`)
+### `CLAN_EMBLEM_MARK` (nNet, [`DD_ONLINE/prog/nNet.h`](/recompilation/src/DD_ONLINE/prog/nNet.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -302,7 +302,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `CLAN_EMBLEM_MARK_DEFAULT` | 1 | 0 |  |
 | `CLAN_EMBLEM_MARK_MAX` | 20 | 0 |  |
 
-### `CLAN_FEATURE` (nNet, `DD_ONLINE/prog/nNet.h`)
+### `CLAN_FEATURE` (nNet, [`DD_ONLINE/prog/nNet.h`](/recompilation/src/DD_ONLINE/prog/nNet.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -311,7 +311,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `CLAN_FEATURE_DEFAULT` | 2 | 0 |  |
 | `CLAN_FEATURE_MAX` | 23 | 0 |  |
 
-### `CLAN_HOUR` (nNet, `DD_ONLINE/prog/nNet.h`)
+### `CLAN_HOUR` (nNet, [`DD_ONLINE/prog/nNet.h`](/recompilation/src/DD_ONLINE/prog/nNet.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -324,7 +324,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `CLAN_HOUR_DEFAULT` | 2 | 0 |  |
 | `CLAN_HOUR_MAX` | 5 | 0 |  |
 
-### `CLAN_MOTTO` (nNet, `DD_ONLINE/prog/nNet.h`)
+### `CLAN_MOTTO` (nNet, [`DD_ONLINE/prog/nNet.h`](/recompilation/src/DD_ONLINE/prog/nNet.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |

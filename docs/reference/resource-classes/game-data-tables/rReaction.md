@@ -15,7 +15,7 @@ An enemy's scripted reactions: each record gives a trigger, up to four condition
 | [DTI](../../glossary.md#dti) id | `0x7f20baca` |
 | [Base chain](../../glossary.md#base-chain) | `rReaction : rTbl2<cReaction> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rReaction.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rReaction.h`](/recompilation/src/DD_ONLINE/prog/rReaction.h) |
 
 ## Status
 

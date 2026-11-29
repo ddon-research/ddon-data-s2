@@ -9,6 +9,11 @@ repo_name = "ddon-research/ddon-data-s2"
 docs_dir = "docs"
 site_dir = "tools/docs/site"
 strict = true
+# The source links' inputs (the origin, the commit, the extension's text): a page Zensical has
+# rendered is kept until a watched file changes, so a new commit renders each page with its
+# links. The build writes it (`python -m tools.docs.source_links build`, which check.sh runs); a
+# plain `zensical build` stops on its absence.
+watch = ["tools/docs/.cache/source-links.stamp"]
 # The class-page template is a source for writers, not a page.
 exclude_docs = """
 _template.md
@@ -793,6 +798,14 @@ pymdownx.superfences.custom_fences = [
 ]
 pymdownx.tabbed = { alternate_style = true, combine_header_slug = true }
 pymdownx.tasklist = { custom_checkbox = true }
+# A link from the root (`/recompilation/src/MT/MtObject.h#L12`) to a source file, and a code span
+# naming a tracked file, become its GitHub address at the commit built (tools/docs/source_links.py;
+# its `build` command runs Zensical with the root on the import path, which is how this entry
+# finds the module). A short path is found under the root, then under recompilation/src/
+# (`MT/MtObject.h`). The reconstructor's repository is private, so nothing links into it.
+"tools.docs.source_links" = { roots = ["", "recompilation/src/"], others = [
+  { repo = "ddon-research/ddon-dwarf-reconstructor-rust", ref = "develop", mention = "ddon-dwarf-reconstructor-rust/", visibility = "private" },
+] }
 
 [project.theme]
 language = "en"

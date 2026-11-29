@@ -15,7 +15,7 @@ The bow actions' parameters for one job, as a serialized list: per action its ca
 | [DTI](../../glossary.md#dti) id | `0x5b334013` |
 | [Base chain](../../glossary.md#base-chain) | `rBowActParamList : cResource : MtObject` |
 | Category | [Game data (other)](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rBowActParamList.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rBowActParamList.h`](/recompilation/src/DD_ONLINE/prog/rBowActParamList.h) |
 
 ## Status
 

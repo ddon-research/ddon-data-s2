@@ -4,7 +4,7 @@ The named enums of the feature's classes, its `PacketData` groups and the networ
 
 The column *Rendered bodies naming it* counts the functions of the reconstruction whose [rendered body](../glossary.md#rendered-body) names the enumerator (qualified, or bare inside the enum's own class). A [stub](../glossary.md#stub) names nothing and a value compared by number is not counted, so the count is a floor.
 
-### `PARTY_MANAGER_TAB` (cMenuPartyManager, `DD_ONLINE/prog/cMenuBase.h`)
+### `PARTY_MANAGER_TAB` (cMenuPartyManager, [`DD_ONLINE/prog/cMenuBase.h`](/recompilation/src/DD_ONLINE/prog/cMenuBase.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -15,13 +15,13 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `PARTY_MANAGER_TAB_CHARACTER_SEARCH` | 4 | 0 |  |
 | `PARTY_MANAGER_TAB_MAX` | 5 | 0 |  |
 
-### `PARTY_MEMBER_LIST_TYPE` (cMenuPartyMemberList, `DD_ONLINE/prog/cMenuBase.h`)
+### `PARTY_MEMBER_LIST_TYPE` (cMenuPartyMemberList, [`DD_ONLINE/prog/cMenuBase.h`](/recompilation/src/DD_ONLINE/prog/cMenuBase.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
 | `PARTY_MEMBER_LIST_TYPE_IN_MANAGER` | 0 | 0 |  |
 
-### `SEARCH_TYPE` (cNetGameServer, `DD_ONLINE/prog/cNetGameServer.h`)
+### `SEARCH_TYPE` (cNetGameServer, [`DD_ONLINE/prog/cNetGameServer.h`](/recompilation/src/DD_ONLINE/prog/cNetGameServer.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -33,7 +33,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `SEARCH_TYPE_CLAN` | 5 | 0 |  |
 | `SEARCH_TYPE_ENTRY_BOARD` | 6 | 0 |  |
 
-### `E_CONTENT_TYPE` (nNetSv, `DD_ONLINE/prog/nNet.h`)
+### `E_CONTENT_TYPE` (nNetSv, [`DD_ONLINE/prog/nNet.h`](/recompilation/src/DD_ONLINE/prog/nNet.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -48,7 +48,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `CONTENT_TYPE_LARGE` | 8 | 0 |  |
 | `CONTENT_TYPE_MAX` | 9 | 0 |  |
 
-### `PARTY_SYNC_FLAG` (nNetSv, `DD_ONLINE/prog/nNet.h`)
+### `PARTY_SYNC_FLAG` (nNetSv, [`DD_ONLINE/prog/nNet.h`](/recompilation/src/DD_ONLINE/prog/nNet.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -61,7 +61,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `PARTY_SYNC_07` | 7 | 0 |  |
 | `PARTY_SYNC_NUM` | 8 | 1 | `cQuestSyncDataManager::reset` |
 
-### `MODE` (uGUIPartyList, `DD_ONLINE/prog/uGUIPartyList.h`)
+### `MODE` (uGUIPartyList, [`DD_ONLINE/prog/uGUIPartyList.h`](/recompilation/src/DD_ONLINE/prog/uGUIPartyList.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -84,7 +84,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `MODE_PLAYER_SEARCH_LIST` | 16 | 1 | `uGUIPartyList::getSMenuCursorX` |
 | `MODE_NUM` | 17 | 0 |  |
 
-### `TAB_ID` (uGUIPartyList, `DD_ONLINE/prog/uGUIPartyList.h`)
+### `TAB_ID` (uGUIPartyList, [`DD_ONLINE/prog/uGUIPartyList.h`](/recompilation/src/DD_ONLINE/prog/uGUIPartyList.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -95,7 +95,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `TAB_PLAYER_SEARCH` | 4 | 0 |  |
 | `TAB_NUM` | 5 | 0 |  |
 
-### `DISP_MODE` (uGUIPartyList, `DD_ONLINE/prog/uGUIPartyList.h`)
+### `DISP_MODE` (uGUIPartyList, [`DD_ONLINE/prog/uGUIPartyList.h`](/recompilation/src/DD_ONLINE/prog/uGUIPartyList.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -103,7 +103,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `DISP_MODE_COMMENT` | 1 | 0 |  |
 | `DISP_MODE_NUM` | 2 | 0 |  |
 
-### `CONTROL_ID` (uGUIPartyList, `DD_ONLINE/prog/uGUIPartyList.h`)
+### `CONTROL_ID` (uGUIPartyList, [`DD_ONLINE/prog/uGUIPartyList.h`](/recompilation/src/DD_ONLINE/prog/uGUIPartyList.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -119,7 +119,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `CONTROL_PLAYER_SEARCH_LIST` | 9 | 0 |  |
 | `CONTROL_PLAYER_SEARCH_PAGE` | 10 | 0 |  |
 
-### `CONTROL_LAYOUT` (uGUIPartyList, `DD_ONLINE/prog/uGUIPartyList.h`)
+### `CONTROL_LAYOUT` (uGUIPartyList, [`DD_ONLINE/prog/uGUIPartyList.h`](/recompilation/src/DD_ONLINE/prog/uGUIPartyList.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -127,7 +127,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `CONTROL_LAYOUT_BUTTON` | 1 | 0 |  |
 | `CONTROL_LAYOUT_NUM` | 2 | 0 |  |
 
-### `PAGER_ID` (uGUIPartyList, `DD_ONLINE/prog/uGUIPartyList.h`)
+### `PAGER_ID` (uGUIPartyList, [`DD_ONLINE/prog/uGUIPartyList.h`](/recompilation/src/DD_ONLINE/prog/uGUIPartyList.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -135,7 +135,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `PAGER_PLAYER_SEARCH` | 1 | 0 |  |
 | `PAGER_NUM` | 2 | 0 |  |
 
-### `BUTTON_ID` (uGUIPartyList, `DD_ONLINE/prog/uGUIPartyList.h`)
+### `BUTTON_ID` (uGUIPartyList, [`DD_ONLINE/prog/uGUIPartyList.h`](/recompilation/src/DD_ONLINE/prog/uGUIPartyList.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -144,7 +144,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `BUTTON_REQUEST` | 1 | 0 |  |
 | `BUTTON_NUM` | 2 | 0 |  |
 
-### `TITLE_ID` (uGUIPartyList, `DD_ONLINE/prog/uGUIPartyList.h`)
+### `TITLE_ID` (uGUIPartyList, [`DD_ONLINE/prog/uGUIPartyList.h`](/recompilation/src/DD_ONLINE/prog/uGUIPartyList.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -155,7 +155,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `TITLE_LOCATION` | 4 | 0 |  |
 | `TITLE_NUM` | 5 | 0 |  |
 
-### `PR` (uGUIPopPartyList, `DD_ONLINE/prog/uGUIPopPartyList.h`)
+### `PR` (uGUIPopPartyList, [`DD_ONLINE/prog/uGUIPopPartyList.h`](/recompilation/src/DD_ONLINE/prog/uGUIPopPartyList.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -166,14 +166,14 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `PR_QUICK_CANCEL` | 4 | 0 |  |
 | `PR_NUM` | 5 | 0 |  |
 
-### `PPL_GUIDE_BIT` (uGUIPopPartyList, `DD_ONLINE/prog/uGUIPopPartyList.h`)
+### `PPL_GUIDE_BIT` (uGUIPopPartyList, [`DD_ONLINE/prog/uGUIPopPartyList.h`](/recompilation/src/DD_ONLINE/prog/uGUIPopPartyList.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
 | `PPL_INP_NUM` | 1 | 0 |  |
 | `PPL_BIT_MAX` | 1 | 0 |  |
 
-### `PULLDOWN_ID` (uGUIPopPartyList, `DD_ONLINE/prog/uGUIPopPartyList.h`)
+### `PULLDOWN_ID` (uGUIPopPartyList, [`DD_ONLINE/prog/uGUIPopPartyList.h`](/recompilation/src/DD_ONLINE/prog/uGUIPopPartyList.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -181,7 +181,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `PULLDOWN_ID_PLAYER_SEARCH_PLAY_STYLE` | 1 | 0 |  |
 | `PULLDOWN_NUM` | 2 | 0 |  |
 
-### `NUMBOX_ID` (uGUIPopPartyList, `DD_ONLINE/prog/uGUIPopPartyList.h`)
+### `NUMBOX_ID` (uGUIPopPartyList, [`DD_ONLINE/prog/uGUIPopPartyList.h`](/recompilation/src/DD_ONLINE/prog/uGUIPopPartyList.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -189,7 +189,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `NUMBOX_ID_LEVEL_HIGH` | 1 | 0 |  |
 | `NUMBOX_NUM` | 2 | 0 |  |
 
-### `CHECKBOX_ID` (uGUIPopPartyList, `DD_ONLINE/prog/uGUIPopPartyList.h`)
+### `CHECKBOX_ID` (uGUIPopPartyList, [`DD_ONLINE/prog/uGUIPopPartyList.h`](/recompilation/src/DD_ONLINE/prog/uGUIPopPartyList.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -199,7 +199,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `CHECKBOX_ID_LEADER_OK` | 2 | 0 |  |
 | `CHECKBOX_NUM` | 3 | 0 |  |
 
-### `CONTROL_ID` (uGUIPopPartyList, `DD_ONLINE/prog/uGUIPopPartyList.h`)
+### `CONTROL_ID` (uGUIPopPartyList, [`DD_ONLINE/prog/uGUIPopPartyList.h`](/recompilation/src/DD_ONLINE/prog/uGUIPopPartyList.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -208,7 +208,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `CONTROL_BUTTON` | 2 | 0 |  |
 | `CONTROL_NUM` | 3 | 0 |  |
 
-### `VL_PR_PLAYER_SEARCH` (uGUIPopPartyList, `DD_ONLINE/prog/uGUIPopPartyList.h`)
+### `VL_PR_PLAYER_SEARCH` (uGUIPopPartyList, [`DD_ONLINE/prog/uGUIPopPartyList.h`](/recompilation/src/DD_ONLINE/prog/uGUIPopPartyList.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -221,7 +221,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `VL_PR_PLAYER_SEARCH_BUTTON` | 6 | 0 |  |
 | `VL_PR_PLAYER_SEARCH_NUM` | 7 | 0 |  |
 
-### `VL_PR_QUICK_PARTY` (uGUIPopPartyList, `DD_ONLINE/prog/uGUIPopPartyList.h`)
+### `VL_PR_QUICK_PARTY` (uGUIPopPartyList, [`DD_ONLINE/prog/uGUIPopPartyList.h`](/recompilation/src/DD_ONLINE/prog/uGUIPopPartyList.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -231,13 +231,13 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `VL_PR_QUICK_PARTY_BUTTON` | 3 | 0 |  |
 | `VL_PR_QUICK_PARTY_NUM` | 4 | 0 |  |
 
-### `CONTROL_CATEGORY` (uGUIPopPartyList, `DD_ONLINE/prog/uGUIPopPartyList.h`)
+### `CONTROL_CATEGORY` (uGUIPopPartyList, [`DD_ONLINE/prog/uGUIPopPartyList.h`](/recompilation/src/DD_ONLINE/prog/uGUIPopPartyList.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
 | `CONTROL_CATEGORY_DEFAULT` | 0 | 0 |  |
 
-### `BUTTON_ID` (uGUIPopPartyList, `DD_ONLINE/prog/uGUIPopPartyList.h`)
+### `BUTTON_ID` (uGUIPopPartyList, [`DD_ONLINE/prog/uGUIPopPartyList.h`](/recompilation/src/DD_ONLINE/prog/uGUIPopPartyList.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -245,7 +245,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `BUTTON_ID_RIGHT` | 1 | 0 |  |
 | `BUTTON_NUM` | 2 | 0 |  |
 
-### `E_JOIN_STATE` (nParty, `DD_ONLINE/prog/Protocol/PacketData/Party.h`)
+### `E_JOIN_STATE` (nParty, [`DD_ONLINE/prog/Protocol/PacketData/Party.h`](/recompilation/src/DD_ONLINE/prog/Protocol/PacketData/Party.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |

@@ -15,7 +15,7 @@ Offsets applied to sound-effect parameters: per entry a volume, pitch shift, pro
 | [DTI](../../glossary.md#dti) id | `0x58690ce8` |
 | [Base chain](../../glossary.md#base-chain) | `rSoundParamOfs : rTbl2Base : cResource : MtObject` |
 | Category | [Sound](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rSoundParamOfs.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rSoundParamOfs.h`](/recompilation/src/DD_ONLINE/prog/rSoundParamOfs.h) |
 
 ## Status
 

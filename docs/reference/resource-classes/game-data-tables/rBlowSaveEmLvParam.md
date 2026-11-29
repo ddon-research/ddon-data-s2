@@ -15,7 +15,7 @@ A rate per enemy level key that scales how much blow damage an enemy keeps (`Blo
 | [DTI](../../glossary.md#dti) id | `0x5e9971c1` |
 | [Base chain](../../glossary.md#base-chain) | `rBlowSaveEmLvParam : rTbl2<cBlowSaveEmLvParam> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rCalcDamage.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rCalcDamage.h`](/recompilation/src/DD_ONLINE/prog/rCalcDamage.h) |
 
 ## Status
 

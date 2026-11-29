@@ -15,7 +15,7 @@ The order of [quests](../../glossary.md#quest): each record pairs a sequence num
 | [DTI](../../glossary.md#dti) id | `0x317ba376` |
 | [Base chain](../../glossary.md#base-chain) | `rQuestSequenceList : rTbl2<cQuestSequence> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rQuestSequenceList.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rQuestSequenceList.h`](/recompilation/src/DD_ONLINE/prog/rQuestSequenceList.h) |
 
 ## Status
 

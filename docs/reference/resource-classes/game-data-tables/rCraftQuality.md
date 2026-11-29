@@ -15,7 +15,7 @@ Crafting quality bonuses: per item, a bonus, a rank limit and a level *([inferre
 | [DTI](../../glossary.md#dti) id | `0x5cb51b78` |
 | [Base chain](../../glossary.md#base-chain) | `rCraftQuality : rTbl2<cCraftQualityData> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rCraftQuality.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rCraftQuality.h`](/recompilation/src/DD_ONLINE/prog/rCraftQuality.h) |
 
 ## Status
 

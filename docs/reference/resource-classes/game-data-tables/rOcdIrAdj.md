@@ -15,7 +15,7 @@ An "Ocd" rank per level: each record maps a level to a rank factor *(the purpose
 | [DTI](../../glossary.md#dti) id | `0x575e584a` |
 | [Base chain](../../glossary.md#base-chain) | `rOcdIrAdj : rTbl2<cOcdIrAdj> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rOcdIrAdj.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rOcdIrAdj.h`](/recompilation/src/DD_ONLINE/prog/rOcdIrAdj.h) |
 
 ## Status
 

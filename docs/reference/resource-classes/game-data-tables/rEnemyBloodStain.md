@@ -15,7 +15,7 @@ When an enemy shows blood stains: a stain type, and for three stain levels the H
 | [DTI](../../glossary.md#dti) id | `0x5e708c5e` |
 | [Base chain](../../glossary.md#base-chain) | `rEnemyBloodStain : rTbl2<cEnemyBloodStain> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rEnemyBloodStain.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rEnemyBloodStain.h`](/recompilation/src/DD_ONLINE/prog/rEnemyBloodStain.h) |
 
 ## Status
 

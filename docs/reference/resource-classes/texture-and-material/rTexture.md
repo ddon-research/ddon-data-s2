@@ -15,7 +15,7 @@ A texture in [MT](../../glossary.md#mt) Framework's own container: a 16-byte hea
 | [DTI](../../glossary.md#dti) id | `0x241f5deb` |
 | [Base chain](../../glossary.md#base-chain) | `rTexture : cResource : MtObject` |
 | Category | [Texture and material](index.md) |
-| Header | `recompilation/src/XFramework/rTexture.h` |
+| Header | [`recompilation/src/XFramework/rTexture.h`](/recompilation/src/XFramework/rTexture.h) |
 
 ## Status
 

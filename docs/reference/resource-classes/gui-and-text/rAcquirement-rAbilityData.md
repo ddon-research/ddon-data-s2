@@ -15,7 +15,7 @@ The augments (abilities) the menus list: per ability its id, name and descriptio
 | [DTI](../../glossary.md#dti) id | `0x67c828fe` |
 | [Base chain](../../glossary.md#base-chain) | `rAcquirement::rAbilityData : rTbl2<rAcquirement::cAbilityData> : rTbl2Base : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rAcquirement.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rAcquirement.h`](/recompilation/src/DD_ONLINE/prog/rAcquirement.h) |
 
 ## Status
 

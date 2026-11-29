@@ -15,7 +15,7 @@ A bank of sound effects: programs that select elements, elements that each name 
 | [DTI](../../glossary.md#dti) id | `0x15d782fb` |
 | [Base chain](../../glossary.md#base-chain) | `rSoundBank : cResource : MtObject` |
 | Category | [Sound](index.md) |
-| Header | `recompilation/src/XFramework/rSoundBank.h` |
+| Header | [`recompilation/src/XFramework/rSoundBank.h`](/recompilation/src/XFramework/rSoundBank.h) |
 
 ## Status
 

@@ -15,7 +15,7 @@ Enemy terrain-collision ("scr") adjustments: per size class, the collision radiu
 | [DTI](../../glossary.md#dti) id | `0x5c7c2df7` |
 | [Base chain](../../glossary.md#base-chain) | `rEmScrAdjust : rTbl2<cEmScrAdjust> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rEmScrAdjust.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rEmScrAdjust.h`](/recompilation/src/DD_ONLINE/prog/rEmScrAdjust.h) |
 
 ## Status
 

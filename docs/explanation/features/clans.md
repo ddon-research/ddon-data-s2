@@ -105,6 +105,6 @@ Two exchanges make the rest concrete, each followed packet by packet.
 
 ## Sources and method
 
-- The classes, members, enums and parameter names: the exported headers under `recompilation/src/DD_ONLINE/prog/` (`cNetGameServer.h`, `cMenuBaseClan.h`, `cGUIClanExecutor.h`, `sClanKyoten.h`, `uGUIClan*.h`, `uGUIBase.h`, `nNet.h`, `rEmblemColorTable.h`, `Protocol/PacketData/Clan.h`, `Protocol/UserSession/S2C.h`); [the packets](../../reference/clans/packets.md) and [the enums](../../reference/clans/enums.md).
+- The classes, members, enums and parameter names: the exported headers under [`recompilation/src/DD_ONLINE/prog/`](/recompilation/src/DD_ONLINE/prog/) (`cNetGameServer.h`, `cMenuBaseClan.h`, `cGUIClanExecutor.h`, `sClanKyoten.h`, `uGUIClan*.h`, `uGUIBase.h`, `nNet.h`, `rEmblemColorTable.h`, `Protocol/PacketData/Clan.h`, `Protocol/UserSession/S2C.h`); [the packets](../../reference/clans/packets.md) and [the enums](../../reference/clans/enums.md).
 - The bodies and their counts: the reconstruction the [Home](../../index.md) page names. IDA 9.5's decompilation of the ELF on a private copy, read-only, for `initKyoten` and the join notice's reader.
 - The files: the raw client's file names.

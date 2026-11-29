@@ -15,7 +15,7 @@ The entries of a communication menu (emotes, [pawn](../../glossary.md#pawn) comm
 | [DTI](../../glossary.md#dti) id | `0x2ad9e88a` |
 | [Base chain](../../glossary.md#base-chain) | `rTblMenuComm : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rTblMenuComm.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rTblMenuComm.h`](/recompilation/src/DD_ONLINE/prog/rTblMenuComm.h) |
 
 ## Status
 

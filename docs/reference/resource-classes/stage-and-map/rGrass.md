@@ -15,7 +15,7 @@ A [stage](../../glossary.md#stage)'s grass: a vertex buffer of grass blades spli
 | [DTI](../../glossary.md#dti) id | `0x2739b57c` |
 | [Base chain](../../glossary.md#base-chain) | `rGrass : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
-| Header | `recompilation/src/XFramework/rGrass.h` |
+| Header | [`recompilation/src/XFramework/rGrass.h`](/recompilation/src/XFramework/rGrass.h) |
 
 ## Status
 

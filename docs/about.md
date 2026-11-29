@@ -43,17 +43,17 @@ The reconstruction is not complete, so a page or section whose subsystem is only
     What is reconstructed, with its count; what is not; and whether the section rests on bodies or only on names and structure.
 ```
 
-- **One reconstruction.** Every count on these pages comes from the same reconstruction of the client, made on 2026-11-28 and exported to `recompilation/src/`. This page and the [Home](index.md) page name that date once; no other page repeats it. The totals are the reconstruction's own; a subsystem's count is taken over its reconstructed sources, where a method with code carries an `// Address:` line and a [stub](reference/glossary.md#stub) carries `DDON_STUB`. The grouping into subsystems is the docs' own, by file name.
+- **One reconstruction.** Every count on these pages comes from the same reconstruction of the client, made on 2026-11-28 and exported to [`recompilation/src/`](/recompilation/src/). This page and the [Home](index.md) page name that date once; no other page repeats it. The totals are the reconstruction's own; a subsystem's count is taken over its reconstructed sources, where a method with code carries an `// Address:` line and a [stub](reference/glossary.md#stub) carries `DDON_STUB`. The grouping into subsystems is the docs' own, by file name.
 - **The reconstruction's scope.** It starts from the 291 resource classes, its *roots*, and holds their type closure: every class their headers need, which reaches most frameworks, but not every class of the executable. A subsystem outside that closure appears only through the compile units and symbols.
 - **Names and structure.** A section whose bodies are mostly stubs says that it rests on declarations (classes, members, enumerators, vtable slots) and not on code.
 
 ## The evidence rule
 
 - Every statement rests on something named: a DWARF compile unit or source path, a class or member from DWARF, a reconstructed body, a symbol, or a file on disk.
-- The authority is the PS4 ELF's DWARF, build 02020005, and the bodies rendered from its code. The reconstructed headers and sources under `recompilation/src/` carry those DWARF facts, grouped by the DWARF source path (`MT/`, `XFramework/`, `DD_ONLINE/prog/`).
+- The authority is the PS4 ELF's DWARF, build 02020005, and the bodies rendered from its code. The reconstructed headers and sources under [`recompilation/src/`](/recompilation/src/) carry those DWARF facts, grouped by the DWARF source path (`MT/`, `XFramework/`, [`DD_ONLINE/prog/`](/recompilation/src/DD_ONLINE/prog/)).
 - IDA's output, the [packet](reference/glossary.md#packet) list in `packets/` and the recompilation's host code corroborate only.
 - A claim that rests on a name alone, or on IDA, is marked *[inferred](reference/glossary.md#inferred)* in the text. The prefix conventions (`s` for a system, `u` for a unit, `r` for a resource) are such inferences wherever DWARF's inheritance does not confirm them.
-- Source paths are written as text: `XFramework/sResource.h` names the reconstructed header of that DWARF path.
+- Source paths are written as text: [`XFramework/sResource.h`](/recompilation/src/XFramework/sResource.h) names the reconstructed header of that DWARF path.
 
 ## Writing
 
@@ -61,5 +61,5 @@ The reconstruction is not complete, so a page or section whose subsystem is only
 
 - Plain words for reverse engineers and C++ programmers; a term used on two pages goes in the [glossary](reference/glossary.md).
 - No history of the reconstruction and no status chatter beyond the disclaimers.
-- Diagrams are Mermaid, checked by `tools/docs/validate-mermaid.mjs` with mermaid-cli and rendered on the site by the Mermaid that Zensical loads. Each stays small; a picture that needs hand-placed groups is a candidate for a later drawing.
+- Diagrams are Mermaid, checked by [`tools/docs/validate-mermaid.mjs`](/tools/docs/validate-mermaid.mjs) with mermaid-cli and rendered on the site by the Mermaid that Zensical loads. Each stays small; a picture that needs hand-placed groups is a candidate for a later drawing.
 - British spelling with -ize; ISO 8601 dates.

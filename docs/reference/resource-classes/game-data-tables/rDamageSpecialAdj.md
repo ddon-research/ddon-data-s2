@@ -15,7 +15,7 @@ A short list of special damage rates for enemies (`damageSpAdj`), one `f32` per 
 | [DTI](../../glossary.md#dti) id | `0x353bb82b` |
 | [Base chain](../../glossary.md#base-chain) | `rDamageSpecialAdj : rTbl2<cDamageSpecialAdj> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rCalcDamage.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rCalcDamage.h`](/recompilation/src/DD_ONLINE/prog/rCalcDamage.h) |
 
 ## Status
 

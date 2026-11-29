@@ -15,7 +15,7 @@ The ranks of one area's Area Master: per rank the message group, the points it n
 | [DTI](../../glossary.md#dti) id | `0x6fce0d46` |
 | [Base chain](../../glossary.md#base-chain) | `rAreaMasterRankData : rTbl2<cAreaMasterRankData> : rTbl2Base : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rAreaMasterSpotData.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rAreaMasterSpotData.h`](/recompilation/src/DD_ONLINE/prog/rAreaMasterSpotData.h) |
 
 ## Status
 

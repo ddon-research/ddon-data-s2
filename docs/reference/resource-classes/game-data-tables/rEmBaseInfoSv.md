@@ -15,7 +15,7 @@ The enemy catalogue's category column: for each enemy id, its enemy category (38
 | [DTI](../../glossary.md#dti) id | `0x48c6b0f2` |
 | [Base chain](../../glossary.md#base-chain) | `rEmBaseInfoSv : rTbl2<cEmBaseInfoSv> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rEmBaseInfoSv.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rEmBaseInfoSv.h`](/recompilation/src/DD_ONLINE/prog/rEmBaseInfoSv.h) |
 
 ## Status
 

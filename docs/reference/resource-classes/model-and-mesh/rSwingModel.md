@@ -15,7 +15,7 @@ The wind sway of an object's model: per primitive the quantization scale and off
 | [DTI](../../glossary.md#dti) id | `0x257d2f7c` |
 | [Base chain](../../glossary.md#base-chain) | `rSwingModel : cResource : MtObject` |
 | Category | [Model and mesh](index.md) |
-| Header | `recompilation/src/XFramework/rSwingModel.h` |
+| Header | [`recompilation/src/XFramework/rSwingModel.h`](/recompilation/src/XFramework/rSwingModel.h) |
 
 ## Status
 

@@ -15,7 +15,7 @@ A table that pairs a joint-area id with an area id: which area each joint area b
 | [DTI](../../glossary.md#dti) id | `0x61f41287` |
 | [Base chain](../../glossary.md#base-chain) | `rAreaInfoJointArea : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rAreaInfoJointArea.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rAreaInfoJointArea.h`](/recompilation/src/DD_ONLINE/prog/rAreaInfoJointArea.h) |
 
 ## Status
 

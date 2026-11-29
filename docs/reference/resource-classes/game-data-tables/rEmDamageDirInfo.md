@@ -15,7 +15,7 @@ How an enemy category turns when it takes a damage reaction: per category and re
 | [DTI](../../glossary.md#dti) id | `0x1424c8ef` |
 | [Base chain](../../glossary.md#base-chain) | `rEmDamageDirInfo : rTbl2<cEmDamageDirInfo> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rEmDamageDirInfo.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rEmDamageDirInfo.h`](/recompilation/src/DD_ONLINE/prog/rEmDamageDirInfo.h) |
 
 ## Status
 

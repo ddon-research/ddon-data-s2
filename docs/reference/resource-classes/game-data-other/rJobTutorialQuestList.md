@@ -15,7 +15,7 @@ The job tutorial [quests](../../glossary.md#quest): a list of quest ids *([infer
 | [DTI](../../glossary.md#dti) id | `0x39c5f515` |
 | [Base chain](../../glossary.md#base-chain) | `rJobTutorialQuestList : cResource : MtObject` |
 | Category | [Game data (other)](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rJobTutorialQuestList.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rJobTutorialQuestList.h`](/recompilation/src/DD_ONLINE/prog/rJobTutorialQuestList.h) |
 
 ## Status
 

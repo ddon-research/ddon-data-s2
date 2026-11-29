@@ -14,7 +14,7 @@ A table that maps an object's collision entries to their collision nodes and att
 | Version | 110 (`getDataVersion`, compared by `rTbl2<T>::loadRoot`) |
 | [Base chain](../../glossary.md#base-chain) | `rCollIndex : rTbl2<cCollIndex> : rTbl2Base : cResource : MtObject` |
 | Category | [Collision and physics](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rCollIndex.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rCollIndex.h`](/recompilation/src/DD_ONLINE/prog/rCollIndex.h) |
 
 ## Status
 

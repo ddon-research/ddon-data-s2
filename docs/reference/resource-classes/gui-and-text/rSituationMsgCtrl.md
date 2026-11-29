@@ -15,7 +15,7 @@ When an NPC's or [pawn](../../glossary.md#pawn)'s message groups apply: per grou
 | [DTI](../../glossary.md#dti) id | `0x11349ea6` |
 | [Base chain](../../glossary.md#base-chain) | `rSituationMsgCtrl : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rSituationMsgCtrl.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rSituationMsgCtrl.h`](/recompilation/src/DD_ONLINE/prog/rSituationMsgCtrl.h) |
 
 ## Status
 

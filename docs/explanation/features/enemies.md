@@ -152,7 +152,7 @@ How the enemies near the player choose the battle music, by their rank and dista
 
 ## Sources and method
 
-- The classes, members, enums and parameter names: the exported headers `recompilation/src/DD_ONLINE/prog/` (`sEnemyManager.h`, `uEnemy.h`, `uControlEnemy.h`, `cLayoutSetEnemy.h`, `cSetInfoEnemy.h`, `rLayoutGroupParam.h`, `rLayoutPreset.h`, `nEnemyID.h`, `Protocol/PacketData/Stage.h` and `Enemy.h`, `Protocol/UserSession/S2C.h` and `C2S.h`) and `generated/shared/nEnemy.h`.
+- The classes, members, enums and parameter names: the exported headers [`recompilation/src/DD_ONLINE/prog/`](/recompilation/src/DD_ONLINE/prog/) (`sEnemyManager.h`, `uEnemy.h`, `uControlEnemy.h`, `cLayoutSetEnemy.h`, `cSetInfoEnemy.h`, `rLayoutGroupParam.h`, `rLayoutPreset.h`, `nEnemyID.h`, `Protocol/PacketData/Stage.h` and `Enemy.h`, `Protocol/UserSession/S2C.h` and `C2S.h`) and [`generated/shared/nEnemy.h`](/recompilation/src/generated/shared/nEnemy.h).
 - The ELF: the table `nEnemy::EM_BASIC_INFO[386]` (386 entries of 16 bytes at 0x1befe40, read from the file), the strings `EM%06X` and the 122 `RES_ID_*` names. The bodies: the reconstruction the [Home](../../index.md) page names.
 - Corroboration only: IDA's decompilation of the PS4 ELF (`createResource`, `createUnit`, `findEnemyEnumID`, `makeAltPath`, `registResource`, `setLayoutUnitSever`, `createUnitEnemy`, `createControl`, `setEnemySetList`, `addEmSetInfo`, `getEnemySetTblIndex`, `enemyKilled`).
 - The files: the dump's index of every archive entry (`02030004.csv`) and ddon-extractor's JSON of the tables, PC build 02030004. Names of enemies are the extractor's reading of the message files, marked so.

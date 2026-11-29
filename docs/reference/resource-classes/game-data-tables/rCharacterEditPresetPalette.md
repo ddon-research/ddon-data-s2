@@ -15,7 +15,7 @@ The character editor's face-part presets (eyes, mouth, nose): each entry names a
 | [DTI](../../glossary.md#dti) id | `0x5b5257e6` |
 | [Base chain](../../glossary.md#base-chain) | `rCharacterEditPresetPalette : rTbl2<cCharacterEditPresetPalette> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rCharacterEditPresetPalette.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rCharacterEditPresetPalette.h`](/recompilation/src/DD_ONLINE/prog/rCharacterEditPresetPalette.h) |
 
 ## Status
 

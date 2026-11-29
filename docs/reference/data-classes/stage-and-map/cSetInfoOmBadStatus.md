@@ -11,7 +11,7 @@ An area that inflicts a bad status: a cylinder (radius, height) at an offset fro
 | Kind id | 21: its index in `nLayout::SetInfoDtiTable`, the `s32` after each record's `mID` |
 | Buffer | none: `rLayout::SetInfo::load` creates each one with `newInstance` and keeps it in `mSetInfoSingleNewArray` (`SET_INFO_ALLOC_OM_BADSTATUS` exists, but `load` sizes and fills slots 0 to 20 only, and every file holds 0 there) |
 | Records | 84 in 30 of the 13,648 `.lot` files; by file type `_p` (84) |
-| Header | `recompilation/src/DD_ONLINE/prog/cSetInfoOm.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/cSetInfoOm.h`](/recompilation/src/DD_ONLINE/prog/cSetInfoOm.h) |
 | Held by | [rLayout](../../resource-classes/stage-and-map/rLayout.md), each record's `rLayout::SetInfo::mpInfo`; [rQuestList](../../resource-classes/game-data-other/rQuestList.md), `cQuestSet::mpSetInfo` (a `cSetInfo*` of any kind) |
 
 ## Fields

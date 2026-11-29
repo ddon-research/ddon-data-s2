@@ -15,7 +15,7 @@ The [pawns](../../glossary.md#pawn)' action catalogue: per action, its group, li
 | [DTI](../../glossary.md#dti) id | `0x42307d4f` |
 | [Base chain](../../glossary.md#base-chain) | `rPawnAIAction : rTbl2<cPawnAIAction> : rTbl2Base : cResource : MtObject` |
 | Category | [AI and FSM](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rPawnAI.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rPawnAI.h`](/recompilation/src/DD_ONLINE/prog/rPawnAI.h) |
 
 ## Status
 

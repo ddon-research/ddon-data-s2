@@ -15,7 +15,7 @@ The upper and lower bounds of the damage formula's adjustments (guard, stamina, 
 | [DTI](../../glossary.md#dti) id | `0x4e5da7ff` |
 | [Base chain](../../glossary.md#base-chain) | `rAdjLimitParam : rTbl2<cAdjLimitParam> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rCalcDamage.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rCalcDamage.h`](/recompilation/src/DD_ONLINE/prog/rCalcDamage.h) |
 
 ## Status
 

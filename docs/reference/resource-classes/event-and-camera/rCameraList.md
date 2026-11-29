@@ -15,7 +15,7 @@ The camera cuts of one cut scene: per camera, the motion curves of its position,
 | [DTI](../../glossary.md#dti) id | `0x39c52040` |
 | [Base chain](../../glossary.md#base-chain) | `rCameraList : cResource : MtObject` |
 | Category | [Event and camera](index.md) |
-| Header | `recompilation/src/XFramework/rCameraList.h` |
+| Header | [`recompilation/src/XFramework/rCameraList.h`](/recompilation/src/XFramework/rCameraList.h) |
 
 ## Status
 

@@ -15,7 +15,7 @@ The attack parameters of a character's or enemy's hit collisions: physical and m
 | [DTI](../../glossary.md#dti) id | `0x6e45fabb` |
 | [Base chain](../../glossary.md#base-chain) | `rAttackParam : rTbl2<cAttackParam> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rAttackParam.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rAttackParam.h`](/recompilation/src/DD_ONLINE/prog/rAttackParam.h) |
 
 ## Status
 

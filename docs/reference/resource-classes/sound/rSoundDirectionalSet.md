@@ -15,7 +15,7 @@ The game's set of directional sound curves: per id a curve that gives a value fr
 | [DTI](../../glossary.md#dti) id | `0x0315e81f` |
 | [Base chain](../../glossary.md#base-chain) | `rSoundDirectionalSet : cResource : MtObject` |
 | Category | [Sound](index.md) |
-| Header | `recompilation/src/XFramework/rSoundDirectionalSet.h` |
+| Header | [`recompilation/src/XFramework/rSoundDirectionalSet.h`](/recompilation/src/XFramework/rSoundDirectionalSet.h) |
 
 ## Status
 

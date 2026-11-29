@@ -15,7 +15,7 @@ The camera presets of the character editor: per preset a name, its near and far 
 | [DTI](../../glossary.md#dti) id | `0x37dbf969` |
 | [Base chain](../../glossary.md#base-chain) | `rCharacterEditCameraParam : rTbl2<cCharacterEditCameraParam> : rTbl2Base : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rCharacterEditCameraParam.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rCharacterEditCameraParam.h`](/recompilation/src/DD_ONLINE/prog/rCharacterEditCameraParam.h) |
 
 ## Status
 

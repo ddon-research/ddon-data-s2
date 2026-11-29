@@ -15,7 +15,7 @@ The character editor's model palettes: for each choice (beards, hair, and so on,
 | [DTI](../../glossary.md#dti) id | `0x52637ee3` |
 | [Base chain](../../glossary.md#base-chain) | `rCharacterEditModelPalette : rTbl2<cCharacterEditModelPalette> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rCharacterEditModelPalette.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rCharacterEditModelPalette.h`](/recompilation/src/DD_ONLINE/prog/rCharacterEditModelPalette.h) |
 
 ## Status
 

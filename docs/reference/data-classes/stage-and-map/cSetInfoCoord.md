@@ -8,7 +8,7 @@ The placement every set-info shares: the unit's name, where it stands (position,
 | --- | --- |
 | [Base chain](../../glossary.md#base-chain) | `cSetInfoCoord : cSetInfo : MtObject` |
 | Size | 72 bytes (0x48), the size its [DTI](../../glossary.md#dti) records |
-| Header | `recompilation/src/DD_ONLINE/prog/cSetInfoCoord.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/cSetInfoCoord.h`](/recompilation/src/DD_ONLINE/prog/cSetInfoCoord.h) |
 | Held by | [rLayout](../../resource-classes/stage-and-map/rLayout.md), each record's `rLayout::SetInfo::mpInfo`; [rQuestList](../../resource-classes/game-data-other/rQuestList.md), `cQuestSet::mpSetInfo` (a `cSetInfo*` of any kind) |
 
 ## Fields

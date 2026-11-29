@@ -15,7 +15,7 @@ Extra joint rules of a model: joints that follow a reference joint's rotation at
 | [DTI](../../glossary.md#dti) id | `0x36c4af0b` |
 | [Base chain](../../glossary.md#base-chain) | `rJointEx2 : rTbl2Base : cResource : MtObject` |
 | Category | [Animation and motion](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rJointEx2.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rJointEx2.h`](/recompilation/src/DD_ONLINE/prog/rJointEx2.h) |
 
 ## Status
 

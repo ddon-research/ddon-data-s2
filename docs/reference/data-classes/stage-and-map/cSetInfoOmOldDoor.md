@@ -11,7 +11,7 @@ An older door kind that names up to three linked units by kind, group and id. *(
 | Kind id | 24: its index in `nLayout::SetInfoDtiTable`, the `s32` after each record's `mID` |
 | Buffer | none: `rLayout::SetInfo::load` creates each one with `newInstance` and keeps it in `mSetInfoSingleNewArray` |
 | Records | 9 in 6 of the 13,648 `.lot` files; by file type `_p` (9) |
-| Header | `recompilation/src/DD_ONLINE/prog/cSetInfoOm.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/cSetInfoOm.h`](/recompilation/src/DD_ONLINE/prog/cSetInfoOm.h) |
 | Held by | [rLayout](../../resource-classes/stage-and-map/rLayout.md), each record's `rLayout::SetInfo::mpInfo`; [rQuestList](../../resource-classes/game-data-other/rQuestList.md), `cQuestSet::mpSetInfo` (a `cSetInfo*` of any kind) |
 
 ## Fields

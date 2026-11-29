@@ -15,7 +15,7 @@ Where an enemy fires its shots from: each record picks a shot by group and index
 | [DTI](../../glossary.md#dti) id | `0x26c9e638` |
 | [Base chain](../../glossary.md#base-chain) | `rShotReqInfo : rTbl2<cShotReqInfo> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rShotReqInfo.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rShotReqInfo.h`](/recompilation/src/DD_ONLINE/prog/rShotReqInfo.h) |
 
 ## Status
 

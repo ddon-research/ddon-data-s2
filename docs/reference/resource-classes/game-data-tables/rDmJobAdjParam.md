@@ -15,7 +15,7 @@ The damage formula's per-job adjustments for players: for each job, action-rate,
 | [DTI](../../glossary.md#dti) id | `0x18aaf296` |
 | [Base chain](../../glossary.md#base-chain) | `rDmJobAdjParam : rTbl2<cDmJobAdjParam> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rCalcDamage.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rCalcDamage.h`](/recompilation/src/DD_ONLINE/prog/rCalcDamage.h) |
 
 ## Status
 

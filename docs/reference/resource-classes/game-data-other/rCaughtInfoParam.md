@@ -15,7 +15,7 @@ How a character is held when caught (grabbed): per catch type, the caught-action
 | [DTI](../../glossary.md#dti) id | `0x6aff2211` |
 | [Base chain](../../glossary.md#base-chain) | `rCaughtInfoParam : rTbl2<cCaughtInfoParam> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data (other)](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rCaughtInfoParam.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rCaughtInfoParam.h`](/recompilation/src/DD_ONLINE/prog/rCaughtInfoParam.h) |
 
 ## Status
 

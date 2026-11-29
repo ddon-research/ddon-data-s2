@@ -15,7 +15,7 @@ A list of equipment part numbers for the character editor, kept as one block *([
 | [DTI](../../glossary.md#dti) id | `0x346dc495` |
 | [Base chain](../../glossary.md#base-chain) | `rEquipPartsInfo : cResource : MtObject` |
 | Category | [Game data (other)](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rEquipPartsInfo.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rEquipPartsInfo.h`](/recompilation/src/DD_ONLINE/prog/rEquipPartsInfo.h) |
 
 ## Status
 

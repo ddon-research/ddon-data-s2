@@ -15,7 +15,7 @@ The [erosion](../../glossary.md#erosion) regions of an enemy: each record gives 
 | [DTI](../../glossary.md#dti) id | `0x084a77d5` |
 | [Base chain](../../glossary.md#base-chain) | `rErosionRegion : rTbl2<cErosionRegionRes> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rErosionRegion.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rErosionRegion.h`](/recompilation/src/DD_ONLINE/prog/rErosionRegion.h) |
 
 ## Status
 

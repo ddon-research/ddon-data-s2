@@ -15,7 +15,7 @@ The command words of chanted magic: each record is a fixed array of 32 integers,
 | [DTI](../../glossary.md#dti) id | `0x5d5d3fb6` |
 | [Base chain](../../glossary.md#base-chain) | `rMagicCommandWord : rTbl2<cMagicCommandWord> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rMagicCommandWord.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rMagicCommandWord.h`](/recompilation/src/DD_ONLINE/prog/rMagicCommandWord.h) |
 
 ## Status
 

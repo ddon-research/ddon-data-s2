@@ -15,7 +15,7 @@ The table for streamed sound, music and spoken lines: stream sources with their 
 | [DTI](../../glossary.md#dti) id | `0x167dbbff` |
 | [Base chain](../../glossary.md#base-chain) | `rSoundStreamRequest : cResource : MtObject` |
 | Category | [Sound](index.md) |
-| Header | `recompilation/src/XFramework/rSoundStreamRequest.h` |
+| Header | [`recompilation/src/XFramework/rSoundStreamRequest.h`](/recompilation/src/XFramework/rSoundStreamRequest.h) |
 
 ## Status
 

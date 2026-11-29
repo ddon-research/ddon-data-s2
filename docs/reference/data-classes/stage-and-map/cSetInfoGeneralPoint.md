@@ -11,7 +11,7 @@ A point with a radius and a group number. Every one of the 8,565 records names `
 | Kind id | 3: its index in `nLayout::SetInfoDtiTable`, the `s32` after each record's `mID` |
 | Buffer | slot 2 of `rLayout::SET_INFO_ALLOC`: `rLayout::load` allocates `mSetInfoNeedNums[2]` of them in one buffer |
 | Records | 8,565 in 2,576 of the 13,648 `.lot` files; by file type `_t` (8,565) |
-| Header | `recompilation/src/DD_ONLINE/prog/cSetInfoGeneralPoint.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/cSetInfoGeneralPoint.h`](/recompilation/src/DD_ONLINE/prog/cSetInfoGeneralPoint.h) |
 | Held by | [rLayout](../../resource-classes/stage-and-map/rLayout.md), each record's `rLayout::SetInfo::mpInfo`; [rQuestList](../../resource-classes/game-data-other/rQuestList.md), `cQuestSet::mpSetInfo` (a `cSetInfo*` of any kind) |
 
 ## Fields

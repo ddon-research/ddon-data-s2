@@ -15,7 +15,7 @@ The player's jump parameters: each record gives the vertical and forward speed, 
 | [DTI](../../glossary.md#dti) id | `0x00d156c3` |
 | [Base chain](../../glossary.md#base-chain) | `rJumpParamTbl : rTbl2<cJumpParam> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rJumpParamTbl.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rJumpParamTbl.h`](/recompilation/src/DD_ONLINE/prog/rJumpParamTbl.h) |
 
 ## Status
 

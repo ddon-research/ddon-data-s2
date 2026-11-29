@@ -15,7 +15,7 @@ The chat macros: per macro its text, the chat command it runs and its help messa
 | [DTI](../../glossary.md#dti) id | `0x6ed89a4a` |
 | [Base chain](../../glossary.md#base-chain) | `rTbl2ChatMacro : rTbl2<cTbl2ChatMacro> : rTbl2Base : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rTbl2ChatMacro.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rTbl2ChatMacro.h`](/recompilation/src/DD_ONLINE/prog/rTbl2ChatMacro.h) |
 
 ## Status
 

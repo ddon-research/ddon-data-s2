@@ -15,7 +15,7 @@ Key-binding presets: each record binds one command (`mKbc`) to a keyboard key an
 | [DTI](../../glossary.md#dti) id | `0x763b5c41` |
 | [Base chain](../../glossary.md#base-chain) | `rKeyCustomParam : rTbl2<cKeyCustomParam> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rKeyCustomParam.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rKeyCustomParam.h`](/recompilation/src/DD_ONLINE/prog/rKeyCustomParam.h) |
 
 ## Status
 

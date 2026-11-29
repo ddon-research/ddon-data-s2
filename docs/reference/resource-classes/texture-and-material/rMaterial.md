@@ -15,7 +15,7 @@ The material list of a model: per material its render states, shading flags (fog
 | [DTI](../../glossary.md#dti) id | `0x2749c8a8` |
 | [Base chain](../../glossary.md#base-chain) | `rMaterial : cResource : MtObject` |
 | Category | [Texture and material](index.md) |
-| Header | `recompilation/src/XFramework/rMaterial.h` |
+| Header | [`recompilation/src/XFramework/rMaterial.h`](/recompilation/src/XFramework/rMaterial.h) |
 
 ## Status
 

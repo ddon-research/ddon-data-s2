@@ -15,7 +15,7 @@ The rigid bodies of a breakable object: per body a joint, collision and part mas
 | [DTI](../../glossary.md#dti) id | `0x2a4f96a8` |
 | [Base chain](../../glossary.md#base-chain) | `rRigidBody : cResource : MtObject` |
 | Category | [Collision and physics](index.md) |
-| Header | `recompilation/src/XFramework/rRigidBody.h` |
+| Header | [`recompilation/src/XFramework/rRigidBody.h`](/recompilation/src/XFramework/rRigidBody.h) |
 
 ## Status
 

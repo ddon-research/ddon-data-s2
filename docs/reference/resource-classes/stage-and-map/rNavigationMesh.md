@@ -15,7 +15,7 @@ A [stage](../../glossary.md#stage) part's navigation mesh for the AI's path find
 | [DTI](../../glossary.md#dti) id | `0x4ef19843` |
 | [Base chain](../../glossary.md#base-chain) | `rNavigationMesh : rAIPathBase : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
-| Header | `recompilation/src/XFramework/rNavigationMesh.h` |
+| Header | [`recompilation/src/XFramework/rNavigationMesh.h`](/recompilation/src/XFramework/rNavigationMesh.h) |
 
 ## Status
 

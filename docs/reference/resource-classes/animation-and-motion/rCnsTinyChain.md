@@ -15,7 +15,7 @@ A chain constraint of a model: groups of chained nodes, the kind that swing behi
 | [DTI](../../glossary.md#dti) id | `0x535d969f` |
 | [Base chain](../../glossary.md#base-chain) | `rCnsTinyChain : rConstraint : cResource : MtObject` |
 | Category | [Animation and motion](index.md) |
-| Header | `recompilation/src/XFramework/rCnsTinyChain.h` |
+| Header | [`recompilation/src/XFramework/rCnsTinyChain.h`](/recompilation/src/XFramework/rCnsTinyChain.h) |
 
 ## Status
 

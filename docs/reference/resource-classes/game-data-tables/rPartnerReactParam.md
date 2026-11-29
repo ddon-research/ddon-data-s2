@@ -15,7 +15,7 @@ How a partner reacts in the player's room: each record gives whether an action i
 | [DTI](../../glossary.md#dti) id | `0x0875d1c5` |
 | [Base chain](../../glossary.md#base-chain) | `rPartnerReactParam : rTbl2<cPartnerReactParam> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rPartnerReactParam.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rPartnerReactParam.h`](/recompilation/src/DD_ONLINE/prog/rPartnerReactParam.h) |
 
 ## Status
 

@@ -15,7 +15,7 @@ A list of NPC placements, each a [stage](../../glossary.md#stage), a set group, 
 | [DTI](../../glossary.md#dti) id | `0x59c3614e` |
 | [Base chain](../../glossary.md#base-chain) | `rNpcIsUseJobParamEx : rTbl2<cNpcIsUseJobParamEx> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rNpcIsUseJobParamEx.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rNpcIsUseJobParamEx.h`](/recompilation/src/DD_ONLINE/prog/rNpcIsUseJobParamEx.h) |
 
 ## Status
 

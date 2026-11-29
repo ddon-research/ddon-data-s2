@@ -15,7 +15,7 @@ The idle motion routines of NPCs in the player's room: per entry a list of motio
 | [DTI](../../glossary.md#dti) id | `0x749e6d11` |
 | [Base chain](../../glossary.md#base-chain) | `rNPCMotMyRoom : cResource : MtObject` |
 | Category | [Animation and motion](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rNPCMotMyRoom.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rNPCMotMyRoom.h`](/recompilation/src/DD_ONLINE/prog/rNPCMotMyRoom.h) |
 
 ## Status
 

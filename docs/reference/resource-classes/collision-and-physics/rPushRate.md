@@ -15,7 +15,7 @@ How strongly one moving or fixed body pushes another: a table of rate rows, six 
 | [DTI](../../glossary.md#dti) id | `0x56bb00b0` |
 | [Base chain](../../glossary.md#base-chain) | `rPushRate : rTbl2<cPushRate> : rTbl2Base : cResource : MtObject` |
 | Category | [Collision and physics](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rPushRate.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rPushRate.h`](/recompilation/src/DD_ONLINE/prog/rPushRate.h) |
 
 ## Status
 

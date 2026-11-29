@@ -15,7 +15,7 @@ The parts a customizable [stage](../../glossary.md#stage) is built from: per par
 | [DTI](../../glossary.md#dti) id | `0x204334c9` |
 | [Base chain](../../glossary.md#base-chain) | `rStageCustomParts : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rStageCustomParts.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rStageCustomParts.h`](/recompilation/src/DD_ONLINE/prog/rStageCustomParts.h) |
 
 ## Status
 

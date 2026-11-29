@@ -15,7 +15,7 @@ The layout of an options menu: categories, tabs, captions and the settings under
 | [DTI](../../glossary.md#dti) id | `0x18b8fb84` |
 | [Base chain](../../glossary.md#base-chain) | `rTblMenuOption : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rTblMenuOption.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rTblMenuOption.h`](/recompilation/src/DD_ONLINE/prog/rTblMenuOption.h) |
 
 ## Status
 

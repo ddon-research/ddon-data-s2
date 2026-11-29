@@ -14,7 +14,7 @@ A table of an object's collision nodes: per node its collision geometry, a node 
 | Version | 110 (`getDataVersion`, compared by `rTbl2<T>::loadRoot`) |
 | [Base chain](../../glossary.md#base-chain) | `rCollNode : rTbl2<cCollNode> : rTbl2Base : cResource : MtObject` |
 | Category | [Collision and physics](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rCollNode.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rCollNode.h`](/recompilation/src/DD_ONLINE/prog/rCollNode.h) |
 
 ## Status
 

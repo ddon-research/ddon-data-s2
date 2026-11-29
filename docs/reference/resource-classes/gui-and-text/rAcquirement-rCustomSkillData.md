@@ -15,7 +15,7 @@ One job's custom skills: per skill its id, name message index, icon and a list o
 | [DTI](../../glossary.md#dti) id | `0x4ee7b155` |
 | [Base chain](../../glossary.md#base-chain) | `rAcquirement::rCustomSkillData : rTbl2<rAcquirement::cCustomSkillData> : rTbl2Base : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rAcquirement.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rAcquirement.h`](/recompilation/src/DD_ONLINE/prog/rAcquirement.h) |
 
 ## Status
 

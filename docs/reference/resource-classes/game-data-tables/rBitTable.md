@@ -15,7 +15,7 @@ Small per-enemy bit sets keyed by a command type (`collisionBit`, `scaleBit`, `m
 | [DTI](../../glossary.md#dti) id | `0x534cd42c` |
 | [Base chain](../../glossary.md#base-chain) | `rBitTable : rTbl2<cBitTable> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rBitTable.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rBitTable.h`](/recompilation/src/DD_ONLINE/prog/rBitTable.h) |
 
 ## Status
 

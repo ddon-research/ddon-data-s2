@@ -15,7 +15,7 @@ An enemy's character parameters: base and weapon attack and defence (physical an
 | [DTI](../../glossary.md#dti) id | `0x03c9db4e` |
 | [Base chain](../../glossary.md#base-chain) | `rCharParamEnemy : cResource : MtObject` |
 | Category | [Game data (other)](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rCharParamEnemy.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rCharParamEnemy.h`](/recompilation/src/DD_ONLINE/prog/rCharParamEnemy.h) |
 
 ## Status
 

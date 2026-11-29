@@ -15,7 +15,7 @@ The large body parts ("parent regions") of an enemy or human: per region, its ca
 | [DTI](../../glossary.md#dti) id | `0x25f75acf` |
 | [Base chain](../../glossary.md#base-chain) | `rParentRegionStatusParam : rTbl2<cParentRegionStatusParam> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rRegionStatusParam.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rRegionStatusParam.h`](/recompilation/src/DD_ONLINE/prog/rRegionStatusParam.h) |
 
 ## Status
 

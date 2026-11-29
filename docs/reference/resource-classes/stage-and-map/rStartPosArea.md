@@ -15,7 +15,7 @@ A table from start positions to area ids for one [stage](../../glossary.md#stage
 | [DTI](../../glossary.md#dti) id | `0x55b04125` |
 | [Base chain](../../glossary.md#base-chain) | `rStartPosArea : rTbl2<cStartPosArea> : rTbl2Base : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rStartPosArea.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rStartPosArea.h`](/recompilation/src/DD_ONLINE/prog/rStartPosArea.h) |
 
 ## Status
 

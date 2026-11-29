@@ -15,7 +15,7 @@ A list of damage rates for a character that is caught or held, indexed through [
 | [DTI](../../glossary.md#dti) id | `0x7daa553d` |
 | [Base chain](../../glossary.md#base-chain) | `rCaughtDamageRateTbl : rTbl2<cCaughtDamageRate> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rCaughtDamageRateTbl.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rCaughtDamageRateTbl.h`](/recompilation/src/DD_ONLINE/prog/rCaughtDamageRateTbl.h) |
 
 ## Status
 

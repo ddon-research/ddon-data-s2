@@ -15,7 +15,7 @@ A [stage](../../glossary.md#stage)'s waypoint graph: points with a radius, and r
 | [DTI](../../glossary.md#dti) id | `0x682be5bc` |
 | [Base chain](../../glossary.md#base-chain) | `rWaypoint : cResource : MtObject` |
 | Category | [AI and FSM](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rWaypoint.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rWaypoint.h`](/recompilation/src/DD_ONLINE/prog/rWaypoint.h) |
 
 ## Status
 

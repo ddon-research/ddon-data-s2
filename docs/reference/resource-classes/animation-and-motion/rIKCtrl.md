@@ -15,7 +15,7 @@ The inverse-kinematics setup of a character or enemy: which IK constraint drives
 | [DTI](../../glossary.md#dti) id | `0x1d44d227` |
 | [Base chain](../../glossary.md#base-chain) | `rIKCtrl : rTbl2Base : cResource : MtObject` |
 | Category | [Animation and motion](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rIKCtrl.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rIKCtrl.h`](/recompilation/src/DD_ONLINE/prog/rIKCtrl.h) |
 
 ## Status
 

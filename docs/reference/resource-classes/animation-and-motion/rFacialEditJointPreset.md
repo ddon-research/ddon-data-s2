@@ -15,7 +15,7 @@ A character-editor face preset: per face joint, a translation, rotation and scal
 | [DTI](../../glossary.md#dti) id | `0x06b6711a` |
 | [Base chain](../../glossary.md#base-chain) | `rFacialEditJointPreset : rTbl2Base : cResource : MtObject` |
 | Category | [Animation and motion](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rFacialEditJointPreset.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rFacialEditJointPreset.h`](/recompilation/src/DD_ONLINE/prog/rFacialEditJointPreset.h) |
 
 ## Status
 

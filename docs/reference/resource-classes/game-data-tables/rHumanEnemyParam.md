@@ -15,7 +15,7 @@ The stats of a human enemy (an enemy built like a player character, under `obj/h
 | [DTI](../../glossary.md#dti) id | `0x49da82ca` |
 | [Base chain](../../glossary.md#base-chain) | `rHumanEnemyParam : rTbl2<cHumanEnemyParam> : rTbl2Base : cResource : MtObject`; the record `cHumanEnemyParam : nJobParam::cJobInfo` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rHumanEnemyParam.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rHumanEnemyParam.h`](/recompilation/src/DD_ONLINE/prog/rHumanEnemyParam.h) |
 
 ## Status
 

@@ -15,7 +15,7 @@ The list of the world's areas, each with an id and a position on the world map *
 | [DTI](../../glossary.md#dti) id | `0x6ff78212` |
 | [Base chain](../../glossary.md#base-chain) | `rAreaInfo : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rAreaInfo.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rAreaInfo.h`](/recompilation/src/DD_ONLINE/prog/rAreaInfo.h) |
 
 ## Status
 

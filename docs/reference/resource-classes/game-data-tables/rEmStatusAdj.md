@@ -15,7 +15,7 @@ An enemy's attack adjustments in a raised state: damage, shrink, blow, stamina-d
 | [DTI](../../glossary.md#dti) id | `0x04fc5716` |
 | [Base chain](../../glossary.md#base-chain) | `rEmStatusAdj : rTbl2<cEmStatusAdj> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rEmStatusAdj.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rEmStatusAdj.h`](/recompilation/src/DD_ONLINE/prog/rEmStatusAdj.h) |
 
 ## Status
 

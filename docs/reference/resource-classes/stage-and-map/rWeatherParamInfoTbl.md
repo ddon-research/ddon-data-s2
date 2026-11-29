@@ -15,7 +15,7 @@ How each weather looks on one [stage](../../glossary.md#stage): per weather its 
 | [DTI](../../glossary.md#dti) id | `0x735d81fa` |
 | [Base chain](../../glossary.md#base-chain) | `rWeatherParamInfoTbl : rTbl2<cWeatherParamInfo> : rTbl2Base : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rWeatherInfo.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rWeatherInfo.h`](/recompilation/src/DD_ONLINE/prog/rWeatherInfo.h) |
 
 ## Status
 

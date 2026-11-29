@@ -15,7 +15,7 @@ Stat gains bought with dogma: each record gives the dogma needed and the amount 
 | [DTI](../../glossary.md#dti) id | `0x3a2f1717` |
 | [Base chain](../../glossary.md#base-chain) | `rStatusGainTable : rTbl2<cStatusGain> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rStatusGainTable.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rStatusGainTable.h`](/recompilation/src/DD_ONLINE/prog/rStatusGainTable.h) |
 
 ## Status
 

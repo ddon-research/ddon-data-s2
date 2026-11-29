@@ -15,7 +15,7 @@ The damage formula's level adjustment for [pawns](../../glossary.md#pawn): per l
 | [DTI](../../glossary.md#dti) id | `0x0e17edeb` |
 | [Base chain](../../glossary.md#base-chain) | `rDmLvPawnAdjParam : rTbl2<cDmLvPawnAdjParam> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rCalcDamage.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rCalcDamage.h`](/recompilation/src/DD_ONLINE/prog/rCalcDamage.h) |
 
 ## Status
 

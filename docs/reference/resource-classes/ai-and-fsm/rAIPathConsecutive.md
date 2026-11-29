@@ -13,7 +13,7 @@ A [stage](../../glossary.md#stage)'s grid of path cells for AI movement: a regio
 | Version | none recorded; client build 02020005 |
 | [Base chain](../../glossary.md#base-chain) | `rAIPathConsecutive : cResource : MtObject` |
 | Category | [AI and FSM](index.md) |
-| Header | `recompilation/src/XFramework/rAIPathConsecutive.h` |
+| Header | [`recompilation/src/XFramework/rAIPathConsecutive.h`](/recompilation/src/XFramework/rAIPathConsecutive.h) |
 
 ## Status
 

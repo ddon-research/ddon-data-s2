@@ -15,7 +15,7 @@ A dungeon [stage](../../glossary.md#stage)'s warp points: for each group of posi
 | [DTI](../../glossary.md#dti) id | `0x25169b11` |
 | [Base chain](../../glossary.md#base-chain) | `rDungeonMarker : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rDungeonMarker.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rDungeonMarker.h`](/recompilation/src/DD_ONLINE/prog/rDungeonMarker.h) |
 
 ## Status
 

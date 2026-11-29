@@ -15,7 +15,7 @@ A conversation script: groups of messages, each group naming its speaker (NPC) a
 | [DTI](../../glossary.md#dti) id | `0x133917ba` |
 | [Base chain](../../glossary.md#base-chain) | `rMsgSet : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rMsgSet.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rMsgSet.h`](/recompilation/src/DD_ONLINE/prog/rMsgSet.h) |
 
 ## Status
 

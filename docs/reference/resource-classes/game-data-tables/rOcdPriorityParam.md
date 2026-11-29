@@ -15,7 +15,7 @@ The rules between "Ocd" states: each record gives an Ocd id, its class and rank,
 | [DTI](../../glossary.md#dti) id | `0x2c526da6` |
 | [Base chain](../../glossary.md#base-chain) | `rOcdPriorityParam : rTbl2<cOcdPriorityParam> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rOcdPriority.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rOcdPriority.h`](/recompilation/src/DD_ONLINE/prog/rOcdPriority.h) |
 
 ## Status
 

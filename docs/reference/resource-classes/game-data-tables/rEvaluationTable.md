@@ -15,7 +15,7 @@ How enemies weigh their evaluation categories: each record gives a category, its
 | [DTI](../../glossary.md#dti) id | `0x331f8048` |
 | [Base chain](../../glossary.md#base-chain) | `rEvaluationTable : rTbl2<cEvaluationTable> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rEvaluationTable.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rEvaluationTable.h`](/recompilation/src/DD_ONLINE/prog/rEvaluationTable.h) |
 
 ## Status
 

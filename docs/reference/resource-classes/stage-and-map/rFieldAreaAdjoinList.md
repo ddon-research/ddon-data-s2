@@ -15,7 +15,7 @@ A field area's connections: for each exit, the [stage](../../glossary.md#stage) 
 | [DTI](../../glossary.md#dti) id | `0x4c801568` |
 | [Base chain](../../glossary.md#base-chain) | `rFieldAreaAdjoinList : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rFieldAreaAdjoinList.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rFieldAreaAdjoinList.h`](/recompilation/src/DD_ONLINE/prog/rFieldAreaAdjoinList.h) |
 
 ## Status
 

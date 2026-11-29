@@ -15,7 +15,7 @@ An "Ocd" rank per item rank, for the player side as the `PL` suffix suggests: ea
 | [DTI](../../glossary.md#dti) id | `0x2af779f8` |
 | [Base chain](../../glossary.md#base-chain) | `rOcdIrAdjPL : rTbl2<cOcdIrAdjPL> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rOcdIrAdj.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rOcdIrAdj.h`](/recompilation/src/DD_ONLINE/prog/rOcdIrAdj.h) |
 
 ## Status
 

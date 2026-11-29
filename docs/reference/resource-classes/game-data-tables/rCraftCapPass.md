@@ -15,7 +15,7 @@ The crafting level caps: per recipe, the level it starts at, its cap, the game v
 | [DTI](../../glossary.md#dti) id | `0x72490158` |
 | [Base chain](../../glossary.md#base-chain) | `rCraftCapPass : rTbl2<cCraftCapPassData> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rCraftCapPass.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rCraftCapPass.h`](/recompilation/src/DD_ONLINE/prog/rCraftCapPass.h) |
 
 ## Status
 

@@ -15,7 +15,7 @@ A GUI layout: one screen or widget, with its objects, animations and the resourc
 | [DTI](../../glossary.md#dti) id | `0x22948394` |
 | [Base chain](../../glossary.md#base-chain) | `rGUI : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
-| Header | `recompilation/src/XFramework/rGUI.h` |
+| Header | [`recompilation/src/XFramework/rGUI.h`](/recompilation/src/XFramework/rGUI.h) |
 
 ## Status
 

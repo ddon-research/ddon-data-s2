@@ -15,7 +15,7 @@ Per-enemy joint numbers for the electric "Ocd" state, one or two joints per enem
 | [DTI](../../glossary.md#dti) id | `0x06fabcc0` |
 | [Base chain](../../glossary.md#base-chain) | `rOcdElectricParam : rTbl2<cOcdElectricParam> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rOcdElectricParam.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rOcdElectricParam.h`](/recompilation/src/DD_ONLINE/prog/rOcdElectricParam.h) |
 
 ## Status
 

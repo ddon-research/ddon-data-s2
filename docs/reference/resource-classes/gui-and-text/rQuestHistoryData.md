@@ -15,7 +15,7 @@ The [quest](../../glossary.md#quest) history list: per quest its id, the image s
 | [DTI](../../glossary.md#dti) id | `0x3e6000f2` |
 | [Base chain](../../glossary.md#base-chain) | `rQuestHistoryData : rTbl2<cQuestHistoryData> : rTbl2Base : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rQuestHistoryData.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rQuestHistoryData.h`](/recompilation/src/DD_ONLINE/prog/rQuestHistoryData.h) |
 
 ## Status
 

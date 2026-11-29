@@ -15,7 +15,7 @@ How a character's or enemy's joints shake when it takes damage: a frame count, c
 | [DTI](../../glossary.md#dti) id | `0x3b6c453c` |
 | [Base chain](../../glossary.md#base-chain) | `rShakeCtrl : rTbl2Base : cResource : MtObject` |
 | Category | [Animation and motion](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rShakeCtrl.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rShakeCtrl.h`](/recompilation/src/DD_ONLINE/prog/rShakeCtrl.h) |
 
 ## Status
 

@@ -15,7 +15,7 @@ Resources shared by a weapon category: each record gives a category, an archive 
 | [DTI](../../glossary.md#dti) id | `0x410aa0f7` |
 | [Base chain](../../glossary.md#base-chain) | `rWepCateResTbl : rTbl2<cWepCateResTbl> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rWepCateResTbl.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rWepCateResTbl.h`](/recompilation/src/DD_ONLINE/prog/rWepCateResTbl.h) |
 
 ## Status
 

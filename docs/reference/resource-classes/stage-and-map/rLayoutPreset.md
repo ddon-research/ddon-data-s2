@@ -15,7 +15,7 @@ A table of layout presets: a keyword, a control type and an id per entry *([infe
 | [DTI](../../glossary.md#dti) id | `0x61300877` |
 | [Base chain](../../glossary.md#base-chain) | `rLayoutPreset : rTbl2<cLayoutPreset> : rTbl2Base : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rLayoutPreset.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rLayoutPreset.h`](/recompilation/src/DD_ONLINE/prog/rLayoutPreset.h) |
 
 ## Status
 

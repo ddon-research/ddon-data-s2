@@ -15,7 +15,7 @@ How the parts of a [stage](../../glossary.md#stage) connect: connector points (t
 | [DTI](../../glossary.md#dti) id | `0x170feb3e` |
 | [Base chain](../../glossary.md#base-chain) | `rStageConnect : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rStageConnect.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rStageConnect.h`](/recompilation/src/DD_ONLINE/prog/rStageConnect.h) |
 
 ## Status
 

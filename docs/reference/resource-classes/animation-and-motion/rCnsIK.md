@@ -15,7 +15,7 @@ An inverse-kinematics constraint for one limb, an arm or a leg, shared by the pl
 | [DTI](../../glossary.md#dti) id | `0x5a7fea62` |
 | [Base chain](../../glossary.md#base-chain) | `rCnsIK : rConstraint : cResource : MtObject` |
 | Category | [Animation and motion](index.md) |
-| Header | `recompilation/src/XFramework/rCnsIK.h` |
+| Header | [`recompilation/src/XFramework/rCnsIK.h`](/recompilation/src/XFramework/rCnsIK.h) |
 
 ## Status
 

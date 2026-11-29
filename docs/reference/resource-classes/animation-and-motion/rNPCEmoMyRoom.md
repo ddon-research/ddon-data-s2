@@ -15,7 +15,7 @@ The emotes NPCs perform in the player's room: per entry an id and a list of moti
 | [DTI](../../glossary.md#dti) id | `0x68ba0040` |
 | [Base chain](../../glossary.md#base-chain) | `rNPCEmoMyRoom : cResource : MtObject` |
 | Category | [Animation and motion](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rNPCEmoMyRoom.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rNPCEmoMyRoom.h`](/recompilation/src/DD_ONLINE/prog/rNPCEmoMyRoom.h) |
 
 ## Status
 

@@ -141,7 +141,7 @@ Two jobs make the rest concrete, each through the files that define it.
 
 ## Sources and method
 
-- The classes, members, enums and parameter names: the exported headers, `recompilation/src/DD_ONLINE/prog/` (`cCharacterData.h`, `nJobParam.h`, `cContextPlayerInfo.h`, `cpJobBase.h`, `cpJob01.h` to `cpjob10.h`, `cAcquirementData.h`, `rAcquirement.h`, `rGUIDogmaOrb.h`, `rJobMasterCtrl.h`, `rJobLevelUpTbl.h`, `sItemManager.h`, `Protocol/PacketData/JobMaster.h`, `JobOrbTree.h`, `Skill.h`, `Protocol/UserSession/S2C.h`), and `generated/shared/nHuman.h`.
+- The classes, members, enums and parameter names: the exported headers, [`recompilation/src/DD_ONLINE/prog/`](/recompilation/src/DD_ONLINE/prog/) (`cCharacterData.h`, `nJobParam.h`, `cContextPlayerInfo.h`, `cpJobBase.h`, `cpJob01.h` to `cpjob10.h`, `cAcquirementData.h`, `rAcquirement.h`, `rGUIDogmaOrb.h`, `rJobMasterCtrl.h`, `rJobLevelUpTbl.h`, `sItemManager.h`, `Protocol/PacketData/JobMaster.h`, `JobOrbTree.h`, `Skill.h`, `Protocol/UserSession/S2C.h`), and [`generated/shared/nHuman.h`](/recompilation/src/generated/shared/nHuman.h).
 - The bodies and their counts: the reconstruction the [Home](../../index.md) page names.
 - The files: the PC client's files (build 02030004) through [ddon-extractor](../../reference/glossary.md#ddon-extractor)'s JSON. The names of jobs, skills and abilities are the dump's messages.
 - The ELF's strings: the `RES_ID_` names and the formats `job%02d`, `custom_skill_data_%02d`, `normal_skill_data_%02d`, `job%02d_cs%02d`.

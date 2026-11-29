@@ -15,7 +15,7 @@ The catalogue of weapon resources: each record gives a tag, an archive tag, a se
 | [DTI](../../glossary.md#dti) id | `0x1c8557a3` |
 | [Base chain](../../glossary.md#base-chain) | `rWeaponResTable : rTbl2<cWeaponResTable> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rWeaponResTable.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rWeaponResTable.h`](/recompilation/src/DD_ONLINE/prog/rWeaponResTable.h) |
 
 ## Status
 

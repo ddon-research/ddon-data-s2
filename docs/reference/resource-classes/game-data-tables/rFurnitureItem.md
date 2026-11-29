@@ -15,7 +15,7 @@ Which item is which piece of furniture: each record maps an item id to a layout 
 | [DTI](../../glossary.md#dti) id | `0x027bc061` |
 | [Base chain](../../glossary.md#base-chain) | `rFurnitureItem : rTbl2<cFurnitureItem> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rFurnitureItem.h` (shared with [rFurnitureGroup](rFurnitureGroup.md) and [rFurnitureLayout](rFurnitureLayout.md)) |
+| Header | [`recompilation/src/DD_ONLINE/prog/rFurnitureItem.h`](/recompilation/src/DD_ONLINE/prog/rFurnitureItem.h) (shared with [rFurnitureGroup](rFurnitureGroup.md) and [rFurnitureLayout](rFurnitureLayout.md)) |
 
 ## Status
 

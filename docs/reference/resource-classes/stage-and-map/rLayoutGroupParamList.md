@@ -15,7 +15,7 @@ Parameters per layout group of a [stage](../../glossary.md#stage): up to 512 gro
 | [DTI](../../glossary.md#dti) id | `0x2a37242d` |
 | [Base chain](../../glossary.md#base-chain) | `rLayoutGroupParamList : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.h`](/recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.h) |
 
 ## Status
 

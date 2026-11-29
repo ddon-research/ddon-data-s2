@@ -15,7 +15,7 @@ Where a field [stage](../../glossary.md#stage) places its trees: per tree object
 | [DTI](../../glossary.md#dti) id | `0x3efa7724` |
 | [Base chain](../../glossary.md#base-chain) | `rPlantTree : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rPlantTree.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rPlantTree.h`](/recompilation/src/DD_ONLINE/prog/rPlantTree.h) |
 
 ## Status
 

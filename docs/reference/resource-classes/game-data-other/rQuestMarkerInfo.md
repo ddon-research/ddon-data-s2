@@ -15,7 +15,7 @@ Where [quest](../../glossary.md#quest) markers go on a [stage](../../glossary.md
 | [DTI](../../glossary.md#dti) id | `0x4a93202c` |
 | [Base chain](../../glossary.md#base-chain) | `rQuestMarkerInfo : cResource : MtObject` |
 | Category | [Game data (other)](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rQuestMarkerInfo.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rQuestMarkerInfo.h`](/recompilation/src/DD_ONLINE/prog/rQuestMarkerInfo.h) |
 
 ## Status
 

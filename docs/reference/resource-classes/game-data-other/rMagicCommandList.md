@@ -15,7 +15,7 @@ The chant commands of one magic job: per spell, three lists of stick directions 
 | [DTI](../../glossary.md#dti) id | `0x5a64b2bf` |
 | [Base chain](../../glossary.md#base-chain) | `rMagicCommandList : cResource : MtObject` |
 | Category | [Game data (other)](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rMagicCommand.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rMagicCommand.h`](/recompilation/src/DD_ONLINE/prog/rMagicCommand.h) |
 
 ## Status
 

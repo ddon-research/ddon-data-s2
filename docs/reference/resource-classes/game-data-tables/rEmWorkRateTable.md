@@ -15,7 +15,7 @@ An enemy's work rates: each record pairs a rate with the status it applies in *(
 | [DTI](../../glossary.md#dti) id | `0x599e3aea` |
 | [Base chain](../../glossary.md#base-chain) | `rEmWorkRateTable : rTbl2<cEmWorkRateTable> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rEmWorkRateTable.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rEmWorkRateTable.h`](/recompilation/src/DD_ONLINE/prog/rEmWorkRateTable.h) |
 
 ## Status
 

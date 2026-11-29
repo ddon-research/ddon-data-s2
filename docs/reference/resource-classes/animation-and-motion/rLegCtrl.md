@@ -15,7 +15,7 @@ The foot and hand placement on uneven ground for a character or enemy: how far t
 | [DTI](../../glossary.md#dti) id | `0x077c9d9a` |
 | [Base chain](../../glossary.md#base-chain) | `rLegCtrl : rTbl2Base : cResource : MtObject` |
 | Category | [Animation and motion](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rLegCtrl.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rLegCtrl.h`](/recompilation/src/DD_ONLINE/prog/rLegCtrl.h) |
 
 ## Status
 

@@ -15,7 +15,7 @@ Custom limits on shells (`shl`: projectiles and spawned attack objects): per lim
 | [DTI](../../glossary.md#dti) id | `0x65b7b85b` |
 | [Base chain](../../glossary.md#base-chain) | `rCustimShlLimit : rTbl2<cCustomShlLimit> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rShlLimit.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rShlLimit.h`](/recompilation/src/DD_ONLINE/prog/rShlLimit.h) |
 
 ## Status
 

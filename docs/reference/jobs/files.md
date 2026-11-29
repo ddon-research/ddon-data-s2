@@ -1,6 +1,6 @@
 # Job files
 
-Every file of the [PC client](../glossary.md#pc-client)'s dump (build 02030004, `client/02030004/`) that a job, skill, ability or dogma orb reads, per job, with what each holds. How the jobs are built: [Jobs, skills and abilities](../../explanation/features/jobs.md).
+Every file of the [PC client](../glossary.md#pc-client)'s dump (build 02030004, [`client/02030004/`](/client/02030004/)) that a job, skill, ability or dogma orb reads, per job, with what each holds. How the jobs are built: [Jobs, skills and abilities](../../explanation/features/jobs.md).
 
 !!! note "What is measured and what is inferred"
     The counts are measured over every file, through [ddon-extractor](../glossary.md#ddon-extractor)'s JSON (the field names in the tables are the extractor's). The job number is `nHuman::JOB_ENUM` (`JOB_ID_01` 1 to `JOB_ID_10` 10); the names are the messages of `job_name.gmd` (`JOB_NAME_1` "Fighter" to `JOB_NAME_10` "Spirit Lancer"), paired to the numbers by the keys' digits *([inferred](../glossary.md#inferred))*, which `jobMasterCtrl.jmc`'s `JobId` and `JobName` confirm for all ten.

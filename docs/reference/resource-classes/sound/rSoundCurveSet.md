@@ -15,7 +15,7 @@ The game's set of sound curves: lists that refer to curves, each curve a series 
 | [DTI](../../glossary.md#dti) id | `0x0ecd7df4` |
 | [Base chain](../../glossary.md#base-chain) | `rSoundCurveSet : cResource : MtObject` |
 | Category | [Sound](index.md) |
-| Header | `recompilation/src/XFramework/rSoundCurveSet.h` |
+| Header | [`recompilation/src/XFramework/rSoundCurveSet.h`](/recompilation/src/XFramework/rSoundCurveSet.h) |
 
 ## Status
 

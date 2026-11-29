@@ -15,7 +15,7 @@ The item catalogue: every item with its kind and parameters, and the weapon, arm
 | [DTI](../../glossary.md#dti) id | `0x157388d3` |
 | [Base chain](../../glossary.md#base-chain) | `rItemList : cResource : MtObject` |
 | Category | [Game data (other)](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rItemList.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rItemList.h`](/recompilation/src/DD_ONLINE/prog/rItemList.h) |
 
 ## Status
 

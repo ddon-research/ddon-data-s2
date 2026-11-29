@@ -15,7 +15,7 @@ A timeline: tracks of key frames that drive objects, properties and resources ov
 | [DTI](../../glossary.md#dti) id | `0x4c0db839` |
 | [Base chain](../../glossary.md#base-chain) | `rScheduler : cResource : MtObject` |
 | Category | [Event and camera](index.md) |
-| Header | `recompilation/src/XFramework/rScheduler.h` |
+| Header | [`recompilation/src/XFramework/rScheduler.h`](/recompilation/src/XFramework/rScheduler.h) |
 
 ## Status
 

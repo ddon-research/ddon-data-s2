@@ -15,7 +15,7 @@ What each Area Master spot holds: per spot id, the items found there (whether fe
 | [DTI](../../glossary.md#dti) id | `0x24edcc30` |
 | [Base chain](../../glossary.md#base-chain) | `rAreaMasterSpotDetailData : rTbl2<cAreaMasterSpotDetailData> : rTbl2Base : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rAreaMasterSpotData.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rAreaMasterSpotData.h`](/recompilation/src/DD_ONLINE/prog/rAreaMasterSpotData.h) |
 
 ## Status
 

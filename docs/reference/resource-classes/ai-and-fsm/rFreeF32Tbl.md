@@ -15,7 +15,7 @@ A free-form table of tagged float values, kept as one block in memory: [pawn](..
 | [DTI](../../glossary.md#dti) id | `0x239a4d3f` |
 | [Base chain](../../glossary.md#base-chain) | `rFreeF32Tbl : cResource : MtObject` |
 | Category | [AI and FSM](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rFreeF32Tbl.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rFreeF32Tbl.h`](/recompilation/src/DD_ONLINE/prog/rFreeF32Tbl.h) |
 
 ## Status
 

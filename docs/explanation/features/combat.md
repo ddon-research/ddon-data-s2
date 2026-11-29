@@ -14,7 +14,7 @@ Combat is the part of the game the client decides almost alone. When an attack l
 | Status conditions | `cpOcdCtrl` per unit; per enemy `_status.osp` and `.oIp`; the common tables of `em_common` and `Human` | the death penalty and the lantern apply a condition on the server's word |
 | Catching and being caught | `cpCatchCtrl`; `obj\catchparam\*.cip`, `*.caip`; the caught damage rates | |
 | An enemy's death | the client sees the region at 0 and reports | `C2S_ENEMY_KILL_REQ`, `S2C_ENEMY_KILL_RES`, `S2C_ENEMY_DIE_NTC` ([enemies](enemies.md#how-an-enemy-spawns)) |
-| A player's death and revival | `cPlDeadFlow`, the retry screen `uGUIRetry` | revive points, the three ways to revive, the death penalty: 21 [S2C](../../reference/glossary.md#packet-direction) packets |
+| A player's death and revival | `cPlDeadFlow`, the retry screen `uGUIRetry` | revive points, the three ways to revive, the death penalty: 22 [S2C](../../reference/glossary.md#packet-direction) packets, 27 with the lantern's ([combat packets](../../reference/combat/packets.md)) |
 
 So the client computes every hit, every condition and every catch itself; the server holds the stakes: the enemy's level and rates, whether a death costs a revive point or gold, and the penalty that follows.
 

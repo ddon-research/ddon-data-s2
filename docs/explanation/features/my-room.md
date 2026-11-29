@@ -22,7 +22,7 @@ So the client holds the room's whole catalogue and the places; the server holds 
 
 ## The construction
 
-The room is a stage with a unit of its own, which holds the furniture and its places. The diagram shows the objects involved.
+The room is a stage with a unit of its own, which holds the furniture and its places. The diagram answers how a piece of furniture comes to stand in the room and how a change reaches the server: an arrow goes from a step or a file to the step that reads it, and the server's packets are the external boxes.
 
 ```mermaid
 --8<-- "diagrams/feature-my-room-furniture.mmd"
@@ -82,7 +82,7 @@ The room's tables are small and join each other by id, so one piece of furniture
 | 10 | Loungewear | 128 | 4 | 12 |
 | 11 | Garden Furniture | 127 | 3 | 3 |
 
-Each group's camera is its own (120 to 128). 26 of the 35 slots are removable (`mIsRemovable`); 34 slots have items, 16 of them one item and two of them eight. The 90 items are item ids 11760 to 17105 with 79 objects; the 12 loungewear items (slots 29 to 32) name object 999999, no object: they are clothes, worn through the wear table, not placed *(inferred from the shared id and the names)*. Of the 114 places in `st0211.fnd` (objects 502930 to 525120), 78 hold an item's object, and 78 of the 79 item objects have a place (, reading the file through its DWARF layout: the extractor's JSON reads each record one `u32` early, as [its class page](../../reference/resource-classes/game-data-tables/rFurnitureData.md) shows).
+Each group's camera is its own (120 to 128). 26 of the 35 slots are removable (`mIsRemovable`); 34 slots have items, 16 of them one item and two of them eight. The 90 items are item ids 11760 to 17105 with 79 objects; the 12 loungewear items (slots 29 to 32) name object 999999, no object: they are clothes, worn through the wear table, not placed *(inferred from the shared id and the names)*. Of the 114 places in `st0211.fnd` (objects 502930 to 525120), 78 hold an item's object, and 78 of the 79 item objects have a place (reading the file through its DWARF layout: the extractor's JSON reads each record one `u32` early, as [its class page](../../reference/resource-classes/game-data-tables/rFurnitureData.md) shows).
 
 ## Types and categories
 

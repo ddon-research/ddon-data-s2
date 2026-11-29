@@ -13,7 +13,6 @@ As a player meets new parts of the game, the client opens tutorial guides: illus
 | A guide's pages, images and texts | `tguide/tutorial_guide_<n>.arc`: `.tdm` (rTutorialDialogMessage) and `.gmd` | |
 | Which guides a character has opened | the character's data, `cCharacterData::stTutorialGuide` (`mFinishTutorial[16]`, `mLatestTutorial[5]`) | where it is stored is not read *(below)* |
 | When a guide opens | the clear of its opening quest; a quest's `resultTutorialDialog` | the quests' clears and their commands ([Quests](quests.md)) |
-| What an NPC says at a point of the story | `npc/n<4>/ui/00_message/npc/base/n<4>.smc` (rSituationMsgCtrl), 577 files | |
 
 ## The construction
 
@@ -33,7 +32,7 @@ Three GUI units put the guides on screen. `uGUIMenuTutorial` is the menu that li
 
 ## How a guide opens
 
-This section follows a guide from the event that opens it to the page on the screen.
+This section follows a guide from the event that opens it to the page on the screen. The diagram answers what opens a guide and what then shows it: an arrow goes from a step or a file to the step that reads or calls it.
 
 ```mermaid
 --8<-- "diagrams/feature-tutorials-open.mmd"
@@ -52,9 +51,8 @@ This section follows a guide from the event that opens it to the page on the scr
 | [rTutorialList](../../reference/resource-classes/game-data-other/rTutorialList.md) | 1 | `tutorial_guide/ui/00_param/tutorial_guide/tutorial_guide_list.tlt` | `createResouce` (`RES_ID_TUTO_GUIDE_LIST`) |
 | [rGUIMessage](../../reference/resource-classes/gui-and-text/rGUIMessage.md) | 1, and one per guide | the names (`RES_ID_TUTO_GUIDE_NAME`); `tguide/tutorial_guide_<n>/ui/00_message/tutorial_guide/steps/tutorial_guide_step<n>.gmd` | `createResouce`; `createGuideData` (`RES_ID_TGUIDE_GMD`) |
 | [rTutorialDialogMessage](../../reference/resource-classes/gui-and-text/rTutorialDialogMessage.md) | 174 | `tguide/tutorial_guide_<n>/ui/00_param/tutorial_guide/tutorial_guide_<n>.tdm` | `cOpenGuideNo` (`mpDialogMsg`) |
-| [rSituationMsgCtrl](../../reference/resource-classes/gui-and-text/rSituationMsgCtrl.md) | 577 | `npc/n<4>/ui/00_message/npc/base/n<4>.smc` (553), `clankyoten/ui/00_message/pawn/clan/ppm<3>.smc`, `ppo<3>.smc` (8 each), `npc/npc_common/ui/00_message/pawn/p<4>.smc` (8) | the NPC's talk (`cpTalk::mpSituation`, `cTalkMsgData::mpSituation`) |
 
-The [file reference](../../reference/tutorials/files.md) has every count.
+The [file reference](../../reference/tutorials/files.md) has every count. The NPCs' situation windows (`rSituationMsgCtrl`, `.smc`), which follow the main quests' progress rather than the guides, belong to the NPCs' talk: [NPCs and dialogue](npcs.md) explains them.
 
 **Data classes.** Every class these files hold is nested in its resource class and documented in that class's data model: [`rGUIMessage::HASH_TABLE_NODE`](../../reference/resource-classes/gui-and-text/rGUIMessage.md#data-model), [`rGUIMessage::INDEX`](../../reference/resource-classes/gui-and-text/rGUIMessage.md#data-model), [`rSituationMsgCtrl::cSituationData`](../../reference/resource-classes/gui-and-text/rSituationMsgCtrl.md#data-model).
 
@@ -70,10 +68,6 @@ The guides are sorted in the menu by category, and the files say which guide fal
 - **The opening quest** groups the guides by the [quest number's leading places](quests.md#quest-numbers): main quests `0000` (52 guides) and `0002` (19), the [vocation](../../reference/glossary.md#job) trials `6000` (61), the region trials `6001` to `6005` (11), season 2's tutorials `6020` (14) and `6021` (1), end contents `5020` (4), and cycle contents `9000` (8) and `9002` (4): 74 different quests. The code's three checks name the main, end-contents and tutorial lists; how a `9000` quest's clear reaches one of them is not read.
 - **The pages:** 380 in the 174 files (43 files of one page, 82 of two, 32 of three, up to one of seven), with 243 different images.
 - The only enum the guide headers declare is `cOpenGuideNo`'s state, outside the GUI ([files and enums](../../reference/tutorials/files.md#enums)).
-
-## The situation talk
-
-`rSituationMsgCtrl` (`.smc`) belongs to an NPC's conversation more than to the guides: each file holds `cSituationData` records, a message group (`mGroupSerial`) bounded by a start quest (`mStartQuestId`, `mIsStartQuestIdStart`) and an end quest (`mEndQuestId`, `mIsEndQuestIdStart`). Of 3,987 records in the 577 files, 461 name a start and an end quest, all main quests (`0000` 234, `0002` 227); 42 mark the start as the quest's start rather than its clear, 53 the end *(inferred from the members' names)*. `cpTalk::getSituationTalkIdx` chooses the record (its locals: `isStart`, `isEnd`, `pTask : cQuestTask*`; a stub), and `isTalkedSituationTalk` remembers that it was said. So an NPC's line follows the story's progress. Its name groups the class here; [NPCs and dialogue](npcs.md) describes it with the NPCs' talk.
 
 ## Client side and server side
 

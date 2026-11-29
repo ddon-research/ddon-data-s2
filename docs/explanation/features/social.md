@@ -21,7 +21,7 @@ So the client holds the screens, the chat log and its filters; the game server h
 
 ## The construction
 
-The social features share one chat system and the game server's client, and the Caplink stands apart with a manager of its own. The diagram shows which object holds what.
+The social features share one chat system and the game server's client, and the Caplink stands apart with a manager of its own. The diagram answers which object holds each part of the social features: each box is a class with the members and calls that matter here, a solid arrow passes a message on, labelled with the call or the packet, a line with a diamond holds a list, and a dotted arrow reads a packet or a table.
 
 ```mermaid
 --8<-- "diagrams/feature-social-classes.mmd"

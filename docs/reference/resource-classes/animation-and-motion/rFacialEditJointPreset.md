@@ -156,3 +156,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/cha
 | `nativePC/rom/character_edit/obj/pl/pl000000/edit/preset/face/eye0.fedt_jntpreset` | 728 | `character_edit/obj/pl/pl000000/edit/preset/face` |
 | `nativePC/rom/edit/mouth12_fedt_jntpreset/obj/pl/pl000000/edit/preset/face/mouth12.fedt_jntpreset` | 648 | `edit/mouth12_fedt_jntpreset/obj/pl/pl000000/edit/preset/face` |
 | `character_edit_common.arc:obj\pl\pl000000\edit\preset\face\facial_normal_joint` | 904 packed, 2,608 unpacked | `nativePC/rom` |
+
+**See also:** how the game uses this class in [Character creation](../../../explanation/features/character-creation.md).

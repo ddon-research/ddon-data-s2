@@ -1093,3 +1093,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/bas
 | --- | --- | --- |
 | `nativePC/rom/base/etc/itemlist.ipa` | 1,257,310 | `base/etc` |
 | `base.arc:etc\itemlist` | 269,072 packed, 1,257,310 unpacked | `.` |
+
+**See also:** how the game uses this class in [Items, equipment and crafting](../../../explanation/features/items.md) and [Shops, the bazaar, the gacha and GP](../../../explanation/features/shops.md).

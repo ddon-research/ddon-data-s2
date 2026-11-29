@@ -145,3 +145,5 @@ The declared block size counts in-memory records that hold pointers, so the PC f
 | --- | --- | --- |
 | `nativePC/rom/MyRoom/etc/npc/NPCMotMyRoom.nmm` | 2,819 | `MyRoom/etc/npc` |
 | `MyRoom.arc:etc\npc\NPCMotMyRoom` | 632 packed, 2,819 unpacked | `nativePC/rom` |
+
+**See also:** how the game uses this class in [My Room](../../../explanation/features/my-room.md).

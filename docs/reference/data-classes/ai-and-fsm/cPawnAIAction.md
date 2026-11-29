@@ -84,3 +84,5 @@ No `cPawnAIAction` record is stored by the reconstruction's own `load`, run over
 - The resource: [`rPawnAIAction`](../../resource-classes/ai-and-fsm/rPawnAIAction.md)
 
 <!-- data-model:generated end -->
+
+**See also:** how the game uses this class in [Pawns](../../../explanation/features/pawns.md).

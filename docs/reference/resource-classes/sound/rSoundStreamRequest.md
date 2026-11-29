@@ -299,3 +299,5 @@ The request's offsets are pointer-sized: 4 bytes on the PC, 8 on the PS4. The ho
 | `nativePC/rom/event/st0100/st0100ev055/sound/stream/bgm/bgm_lobby/bgm_lobby.stqr` | 8,278 | `event/st0100/st0100ev055/sound/stream/bgm/bgm_lobby` |
 | `nativePC/rom/pw/pw_f03_04/sound/stream/note/jp/pw/pw_f03_04/pw_f03_04.stqr` | 23,080 | `pw/pw_f03_04/sound/stream/note/jp/pw/pw_f03_04` |
 | `menu.arc:sound\stream\ev\se\st0101\ev070\st0101ev070` | 176 packed, 849 unpacked | `nativePC/rom` |
+
+**See also:** how the game uses this class in [Quests](../../../explanation/features/quests.md), [NPCs and dialogue](../../../explanation/features/npcs.md) and [Events, cutscenes and the scenario](../../../explanation/features/events.md).

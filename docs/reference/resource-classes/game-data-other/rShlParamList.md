@@ -318,3 +318,5 @@ The PC files are 32-bit XFS; the host rewrites them to the PS4's 64-bit layout a
 | `nativePC/rom/EM/EM010103/obj/em/em010103/params/em_010103_00.shl` | 13,980 | `EM/EM010103/obj/em/em010103/params` |
 | `nativePC/rom/SHL/SHL_job03_GR7/obj/pl/pl000000/param/shellparam/job03.shl` | 116,311 | `SHL/SHL_job03_GR7/obj/pl/pl000000/param/shellparam` |
 | `base.arc:param\common` | 3,512 packed, 38,857 unpacked | `.` |
+
+**See also:** how the game uses this class in [Jobs, skills and abilities](../../../explanation/features/jobs.md).

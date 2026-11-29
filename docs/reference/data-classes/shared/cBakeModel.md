@@ -90,3 +90,5 @@ No `cBakeModel` record is stored by the reconstruction's own `load`, run over th
 - The resource: [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md)
 
 <!-- data-model:generated end -->
+
+**See also:** how the game uses this class in [Items, equipment and crafting](../../../explanation/features/items.md).

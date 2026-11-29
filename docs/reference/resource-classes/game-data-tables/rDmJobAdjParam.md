@@ -177,3 +177,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | --- | --- | --- |
 | `nativePC/rom/game_common/obj/pl/pl000000/param/etc/dmJobAdj.dja` | 648 | `game_common/obj/pl/pl000000/param/etc` |
 | `game_common.arc:obj\pl\pl000000\param\etc\dmJobAdj` | 160 packed, 648 unpacked | rom root |
+
+**See also:** how the game uses this class in [Jobs, skills and abilities](../../../explanation/features/jobs.md).

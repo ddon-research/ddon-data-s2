@@ -147,4 +147,4 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/bas
 | `nativePC/rom/base/param/preset.lop` | 6,570 | `base/param` |
 | `base.arc:param\preset` | 1,400 packed, 6,570 unpacked | `nativePC/rom` |
 
-How enemies use this class: [Enemies and spawning](../../../explanation/features/enemies.md).
+**See also:** how the game uses this class in [Enemies and spawning](../../../explanation/features/enemies.md).

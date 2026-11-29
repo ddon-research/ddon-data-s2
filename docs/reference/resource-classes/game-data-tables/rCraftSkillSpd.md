@@ -161,3 +161,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | `nativePC/rom/craft_common/craft/craftskill_spd.cks` | 976 | `craft_common/craft` |
 | `nativePC/rom/ui/uGUIWarehouseSelect/craft/craftskill_spd.cks` | 976 | `ui/uGUIWarehouseSelect/craft` |
 | `craft_common.arc:craft\craftskill_spd` | 464 packed, 976 unpacked | rom root |
+
+**See also:** how the game uses this class in [Items, equipment and crafting](../../../explanation/features/items.md).

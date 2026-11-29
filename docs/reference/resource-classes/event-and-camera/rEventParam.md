@@ -183,3 +183,5 @@ Blue: framework classes (`XFramework` headers); green: game classes (`DD_ONLINE`
 | --- | --- | --- |
 | `nativePC/rom/base/event/event_list.evp` | 15,479 | `base/event` |
 | `base.arc:event\event_list` | 2,792 packed, 15,479 unpacked | `nativePC/rom` |
+
+**See also:** how the game uses this class in [Events, cutscenes and the scenario](../../../explanation/features/events.md).

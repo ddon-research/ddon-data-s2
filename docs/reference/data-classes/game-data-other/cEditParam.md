@@ -139,3 +139,5 @@ No `cEditParam` record is stored by the reconstruction's own `load`, run over th
 - The resource: [`rCharacterEdit`](../../resource-classes/game-data-other/rCharacterEdit.md)
 
 <!-- data-model:generated end -->
+
+**See also:** how the game uses this class in [Character creation](../../../explanation/features/character-creation.md).

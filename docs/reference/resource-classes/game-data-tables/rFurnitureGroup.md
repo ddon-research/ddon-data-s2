@@ -163,3 +163,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | --- | --- | --- |
 | `nativePC/rom/MyRoom/param/furniture_group.fng` | 125 | `MyRoom/param` |
 | `MyRoom.arc:param\furniture_group` | 88 packed, 125 unpacked | `.` |
+
+**See also:** how the game uses this class in [My Room](../../../explanation/features/my-room.md).

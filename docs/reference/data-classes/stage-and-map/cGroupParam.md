@@ -115,3 +115,5 @@ No `cGroupParam` record is stored by the reconstruction's own `load`, run over t
 - The resource: [`rLayoutGroupParamList`](../../resource-classes/stage-and-map/rLayoutGroupParamList.md)
 
 <!-- data-model:generated end -->
+
+**See also:** how the game uses this class in [Stages, travel and the area master](../../../explanation/features/world.md) and [Enemies and spawning](../../../explanation/features/enemies.md).

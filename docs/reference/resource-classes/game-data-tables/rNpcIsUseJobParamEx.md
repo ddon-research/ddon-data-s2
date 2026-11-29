@@ -159,3 +159,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | --- | --- | --- |
 | `nativePC/rom/npc/npc_common/etc/npc/NPCUseJobParam.ujp` | 404 | `npc/npc_common/etc/npc` |
 | `npc/npc_common.arc:etc\npc\NPCUseJobParam` | 240 packed, 404 unpacked | `npc` |
+
+**See also:** how the game uses this class in [NPCs and dialogue](../../../explanation/features/npcs.md).

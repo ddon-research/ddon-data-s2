@@ -212,3 +212,5 @@ The PC files are 32-bit XFS databases; the host widens them with `xfs::to_ps4` a
 | `nativePC/rom/stage/st0100/st0100_00/scr/st0100/etc/st0100_door_00.sce` | 1,560 | `stage/st0100/st0100_00/scr/st0100/etc` |
 | `nativePC/rom/stage/st0210/st0210/scr/st0210/etc/st0210_fsm.sce` | 1,579 | `stage/st0210/st0210/scr/st0210/etc` |
 | `stage/st0100/st0100_00.arc:scr\st0100\etc\st0100_fsm_00` | 3,784 packed, 13,297 unpacked | `nativePC/rom/stage/st0100` |
+
+**See also:** how the game uses this class in [Events, cutscenes and the scenario](../../../explanation/features/events.md).

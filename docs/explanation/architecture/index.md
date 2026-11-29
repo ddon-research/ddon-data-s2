@@ -18,8 +18,8 @@ What is not recorded is why. The original team's quality goals, requirements and
 | Platform | PS4, ELF64 x86-64, `e_type` 0xFE10 (`ET_SCE_DYNEXEC`) | the [ELF](../../reference/glossary.md#elf) header |
 | Compiler | clang 3.5.0 (PS4 clang 2.50.0.2333), optimized | every compile unit's `DW_AT_producer` |
 | SDK | Orbis SDK 2.50.8.051 for every component | `.sceversion`, `.sce_process_param` |
-| Build tree | `D:\publishDDO_PS4_02_02_Master\DDO_02_02\` with `DD_ONLINE\`, `capdev200\MT\`, `capdev200\XFramework\` and `capdev200\Middleware\` | the compile units' `DW_AT_comp_dir` |
-| Third-party code | zlib 1.2.8 ([`ZLIB/1.2.8/`](/recompilation/src/ZLIB/1.2.8/)), Camellia (`capdev200\Middleware\Camellia\cCamellia.cpp`), an embedded browser SDK (`DD_ONLINE\middleware\snj_browser_ps3\`, 61 units) | source paths |
+| Build tree | `D:\publishDDO_PS4_02_02_Master\DDO_02_02\` with `DD_ONLINE\`, `capdev200\MT\`, `capdev200\XFramework\` and `capdev200\Middleware\`: the build machine's Windows paths, as the compile units record them. The reconstruction keeps the game and the two frameworks as [`recompilation/src/DD_ONLINE/`](/recompilation/src/DD_ONLINE/), [`recompilation/src/MT/`](/recompilation/src/MT/) and [`recompilation/src/XFramework/`](/recompilation/src/XFramework/) ([Source tree](../../reference/source-tree.md)) | the compile units' `DW_AT_comp_dir` |
+| Third-party code | zlib 1.2.8 ([`ZLIB/1.2.8/`](/recompilation/src/ZLIB/1.2.8/)), Camellia (`capdev200/Middleware/Camellia/cCamellia.cpp`, not reconstructed), an embedded browser SDK (`DD_ONLINE/middleware/snj_browser_ps3/`, 61 units, not reconstructed beyond the two headers the game's classes reach) | source paths |
 
 The resource files the reconstruction reads come from the [PC client](../../reference/glossary.md#pc-client), build 02030004, which is 32-bit; the PS4 code is 64-bit. [PS4 and PC layouts](../resources/ps4-and-pc.md) explains what that changes.
 
@@ -38,7 +38,7 @@ Legend: green, the client's own code; amber, the files it reads; grey, partners 
 | Login server | the login session: 14 C2L requests, 21 L2C replies ([`packets/all_packets_v02030004.txt`](/packets/all_packets_v02030004.txt), the PC build's list) | `cNetLoginServer`, `cSeedLoginSvConnection`, `Protocol/LoginSession/C2L.h`, `L2C.h` |
 | Game server | the user session: 528 [C2S](../../reference/glossary.md#packet-direction) and 781 S2C [packets](../../reference/glossary.md#packet) in the same list | `cNetGameServer`, `cSeedGameSvConnection`, `Protocol/UserSession/C2S.h`, `S2C.h` |
 | Caplink web services | friends, chat groups, notifications, profiles, content *(inferred from the class names)* | 71 `cCaplink*` units in `XFramework/`, `cHttpClient`, `cWebsocketClient`, `sCaplinkManager` |
-| Patch server | patch lists and files | `prog\HttpPatchDL\` (`httpPatch*`, `networkHttpDownloadManager`, `diffPatcher`) |
+| Patch server | patch lists and files | [`DD_ONLINE/prog/HttpPatchDL/`](/recompilation/src/DD_ONLINE/prog/HttpPatchDL/) (`httpPatch*`, `networkHttpDownloadManager`, `diffPatcher`) |
 | Platform services | sign-in, trophies, sessions, storage | `MtNetPS4PsnContext`, `MtNetPS4PsnSocket`, `sUserManager`, `nNetwork::nAchievement` |
 | Resource files | archives and loose files on disk | `sResource`, `rArchive`, `sFile` |
 
@@ -48,7 +48,7 @@ The network page covers the protocols: [Network](network/index.md).
 
 What the code shows, each point with the page that covers it:
 
-- **Three layers by source tree.** A shared engine library (`capdev200\MT`), a shared game framework on top of it (`capdev200\XFramework`), and the game itself (`DD_ONLINE\prog`). The game extends the framework by subclassing its systems (`sGUIExt : sGUI`, `sNetworkExt : sNetwork`). [Frameworks and their boundary](frameworks.md).
+- **Three layers by source tree.** A shared engine library ([`recompilation/src/MT/`](/recompilation/src/MT/)), a shared game framework on top of it ([`recompilation/src/XFramework/`](/recompilation/src/XFramework/)), and the game itself ([`recompilation/src/DD_ONLINE/prog/`](/recompilation/src/DD_ONLINE/prog/)). The game extends the framework by subclassing its systems (`sGUIExt : sGUI`, `sNetworkExt : sNetwork`). [Frameworks and their boundary](frameworks.md).
 - **Systems as singletons.** Each concern is one `cSystem` subclass with a static instance (`sUnit::getInstance`, `sResource::getInstance`), held by the application object `sDDOMain`. [Main loop and threads](main-loop/index.md).
 - **A fixed frame order.** `sDDOMain` declares 68 profiling phases, from `MOVE_PROFILE_000_MOVE_SMAIN` to `MOVE_PROFILE_660_CHECKBROKENMEMORY`, one per system step. [Main loop and threads](main-loop/index.md).
 - **Units on move lines.** Everything that lives in the world is a `cUnit` on one of 64 move lines, stepped in the phases move, sync, move-after and draw. [Game logic](game-logic.md).

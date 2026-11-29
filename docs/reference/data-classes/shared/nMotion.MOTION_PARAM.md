@@ -73,3 +73,5 @@ No `nMotion::MOTION_PARAM` record is stored by the reconstruction's own `load`, 
 - The resource: [`rMotionList`](../../resource-classes/animation-and-motion/rMotionList.md)
 
 <!-- data-model:generated end -->
+
+**See also:** how the game uses this class in [Events, cutscenes and the scenario](../../../explanation/features/events.md).

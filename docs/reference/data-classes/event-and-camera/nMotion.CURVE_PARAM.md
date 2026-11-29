@@ -55,3 +55,5 @@ No `nMotion::CURVE_PARAM` record is stored by the reconstruction's own `load`, r
 - The resource: [`rCameraList`](../../resource-classes/event-and-camera/rCameraList.md)
 
 <!-- data-model:generated end -->
+
+**See also:** how the game uses this class in [Events, cutscenes and the scenario](../../../explanation/features/events.md).

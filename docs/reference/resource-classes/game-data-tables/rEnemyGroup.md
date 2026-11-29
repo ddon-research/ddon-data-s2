@@ -166,4 +166,4 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | `nativePC/rom/game_common/param/enemy_group.emg` | 4,980 | `game_common/param` |
 | `game_common.arc:param\enemy_group` | 2,120 packed, 4,980 unpacked | `.` |
 
-How enemies use this class: [Enemies and spawning](../../../explanation/features/enemies.md).
+**See also:** how the game uses this class in [Enemies and spawning](../../../explanation/features/enemies.md).

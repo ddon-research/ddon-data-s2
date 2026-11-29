@@ -45,3 +45,5 @@ No `cQuestSet` record is stored by the reconstruction's own `load`, run over the
 - The resource: [`rQuestList`](../../resource-classes/game-data-other/rQuestList.md)
 
 <!-- data-model:generated end -->
+
+**See also:** how the game uses this class in [Quests](../../../explanation/features/quests.md).

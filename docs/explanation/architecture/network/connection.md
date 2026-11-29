@@ -23,7 +23,7 @@ What goes over the socket is a stream of records, each a 2-byte length followed 
 
 ## Encryption
 
-A connection carries a guard (`cGuardData`): a switch for the cipher (`mIsEnableCipher`) and a 49-byte common key (`mCommonKey`). The cipher is Camellia, the 128-bit block cipher standardized by ISO/IEC 18033-3 and RFC 3713 (`capdev200\Middleware\Camellia\cCamellia.cpp`), in CBC mode (cipher block chaining: each block is mixed with the one before) through MT's template `MtCipher::CBC<cCamellia, …, 16, 32>`. In IDA's decompilation both directions build it the same way: a 256-bit key (`cCamellia::setKeyBytes(key, 256)`) and a fixed 16-byte initialization vector, a string in the ELF. The key is one of two:
+A connection carries a guard (`cGuardData`): a switch for the cipher (`mIsEnableCipher`) and a 49-byte common key (`mCommonKey`). The cipher is Camellia, the 128-bit block cipher standardized by ISO/IEC 18033-3 and RFC 3713 (`capdev200/Middleware/Camellia/cCamellia.cpp`, not reconstructed), in CBC mode (cipher block chaining: each block is mixed with the one before) through MT's template `MtCipher::CBC<cCamellia, …, 16, 32>`. In IDA's decompilation both directions build it the same way: a 256-bit key (`cCamellia::setKeyBytes(key, 256)`) and a fixed 16-byte initialization vector, a string in the ELF. The key is one of two:
 
 - **before the session key exists**, a fixed key, also a string in the ELF, used only for the handshake's packets;
 - **after it**, the first 32 bytes of the common key that the handshake set (`setCommonKey`, `isHaveCommonKey`).

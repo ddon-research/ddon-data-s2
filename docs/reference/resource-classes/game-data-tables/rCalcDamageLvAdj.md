@@ -156,3 +156,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | --- | --- | --- |
 | `nativePC/rom/game_common/etc/calcDamageAdjLv.cdl` | 164 | `game_common/etc` |
 | `game_common.arc:etc\calcDamageAdjLv` | 48 packed, 164 unpacked | rom root |
+
+**See also:** how the game uses this class in [Combat](../../../explanation/features/combat.md).

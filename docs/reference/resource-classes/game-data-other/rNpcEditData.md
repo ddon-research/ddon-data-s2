@@ -114,3 +114,5 @@ No value source: the reconstruction's own `load`, run over the client's files, s
 | `nativePC/rom/npc/n0020/obj/np/np400000/edit/n0020_00.ned` | 80 | `npc/n0020/obj/np/np400000/edit` |
 | `nativePC/rom/event/st0100/st0100ev105/obj/np/np400000/edit/n0020_00.ned` | 80 | `event/st0100/st0100ev105/obj/np/np400000/edit` |
 | `npc/n0002.arc:obj\np\np400000\edit\n0002_00` | 32 packed, 80 unpacked | `npc` |
+
+**See also:** how the game uses this class in [NPCs and dialogue](../../../explanation/features/npcs.md).

@@ -154,3 +154,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | File | Bytes | Folder |
 | --- | --- | --- |
 | `nativePC/rom/game_common/etc/dmWeightParam.dvw` | 68 | `game_common/etc` |
+
+**See also:** how the game uses this class in [Combat](../../../explanation/features/combat.md).

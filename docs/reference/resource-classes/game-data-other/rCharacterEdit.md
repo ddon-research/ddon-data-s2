@@ -127,3 +127,5 @@ No value source: the reconstruction's own `load`, run over the client's files, s
 | `nativePC/rom/character_edit/obj/pl/pl000000/edit/preset/body/body_0000_00.edt` | 983 | `character_edit/obj/pl/pl000000/edit/preset/body` |
 | `nativePC/rom/npc/n1601/obj/np/np400000/edit/n1601_00.edt` | 983 | `npc/n1601/obj/np/np400000/edit` |
 | `nativePC/rom/human_enemy_edit_02/param/hmem/edit/02/hmem_m_04.edt` | 983 | `human_enemy_edit_02/param/hmem/edit/02` |
+
+**See also:** how the game uses this class in [NPCs and dialogue](../../../explanation/features/npcs.md) and [Character creation](../../../explanation/features/character-creation.md).

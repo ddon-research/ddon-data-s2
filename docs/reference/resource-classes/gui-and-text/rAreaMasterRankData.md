@@ -156,3 +156,5 @@ The [rTbl2](../../glossary.md#rtbl2) family ([rTbl2](../../formats/rtbl2.md)).
 | `nativePC/rom/ui/uGUIAreaMaster/ui/00_param/master/am_rank_01.amr` | 143 | `ui/uGUIAreaMaster/ui/00_param/master` |
 | `nativePC/rom/ui/uGUIAreaMaster/ui/00_param/master/am_rank_12.amr` | 143 | `ui/uGUIAreaMaster/ui/00_param/master` |
 | `ui/uGUIAreaMaster.arc:ui\00_param\master\am_rank_06` | 104 packed, 143 unpacked | `ui` |
+
+**See also:** how the game uses this class in [Stages, travel and the area master](../../../explanation/features/world.md).

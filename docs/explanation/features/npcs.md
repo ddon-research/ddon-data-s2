@@ -14,7 +14,7 @@ The game's people, from the shopkeepers to the [quest](../../reference/glossary.
 | Whether a function is open | the open conditions (a quest flag on or off) | the quest flags, the cycle contents' period, the clan's state, sent by other features |
 | What an NPC says | the base talk `nNNNN.mss` and `.gmd`, the quest and event conversations | none |
 | Which line fits the story so far | the situation control `nNNNN.smc` (`rSituationMsgCtrl`) | the cleared main quests (`sQuestManagerExt::mClearedMainQuestList`, from the quest packets) |
-| Where an NPC stands | a quest's `rQuestList` set, a [stage](../../reference/glossary.md#stage)'s layout, an event; `NpcMeetingPlace.nmp` for 13 | which layout flags are on (the quest packets) |
+| Where an NPC stands | a quest's [`rQuestList`](../../reference/resource-classes/game-data-other/rQuestList.md) set, a [stage](../../reference/glossary.md#stage)'s layout, an event; `NpcMeetingPlace.nmp` for 13 | which layout flags are on (the quest packets) |
 | How an NPC looks and moves | `nNNNN_NN.ned` (`rNpcEditData`), `NPCMotSet.nms`, `npccustom.ncs` | none |
 
 So everything about an NPC is the client's: its identity, its services, its words and when it says them. The server never names an NPC: no packet name in the exported headers contains `NPC` (a case-blind search for `S2C_` or `C2S_` names with `NPC` finds none), and an NPC's number reaches the server only inside other features' requests (a quest's `checkTalkNpc` progress, a shop's purchase).
@@ -71,7 +71,7 @@ An NPC's words come from message packages named after its number, and a few tabl
 | [rGUIMessage](../../reference/resource-classes/gui-and-text/rGUIMessage.md) | 553 base packages | `ui\00_message\npc\base\n<4>.gmd`, beside each `.mss` | `cTalkMsgData::mpMsgData` |
 | [rSituationMsgCtrl](../../reference/resource-classes/gui-and-text/rSituationMsgCtrl.md) | 577 | `ui\00_message\npc\base\n<4>.smc` (553), the stray and clan pawns' (24) | `cpTalk::mpSituation`, `cTalkMsgData::mpSituation` |
 
-The other 9 of rMsgSet's 15 path patterns (2,290 files) are the pawns' ([Pawns](pawns.md#the-resources)). `rNpcConstItem` is held by `sNpcManager` too (`mpNpcConstItem`); its file belongs to the items' feature.
+The other 9 of rMsgSet's 15 path patterns (2,290 files) are the pawns' ([Pawns](pawns.md#the-resources)). [`rNpcConstItem`](../../reference/resource-classes/game-data-tables/rNpcConstItem.md) is held by `sNpcManager` too (`mpNpcConstItem`); its file belongs to the items' feature.
 
 **Where rSituationMsgCtrl belongs.** By its name it could be the tutorials'; it belongs here. 553 of its 577 files sit in an NPC's archive beside its base `.mss` and `.gmd`, with the same name `n%04d`; the classes that hold it are the NPC's talk (`cpTalk::mpSituation`, `cTalkMsgData::mpSituation`); its entries name the groups of the same NPC's conversation (3,690 of 3,691 entries); and its windows are main-quest progress, not tutorial steps (all 922 window quest ids are `0000` or `0002` main quests). The tutorial link was the windows' quest ids; the file's owner and reader is the NPC.
 
@@ -119,9 +119,9 @@ The ledger: Leo, male, a Fighter (`JobId` 1), `UNIT_TYPE_HUMAN_SP`, voice `VOICE
 | Entry | Class |
 | --- | --- |
 | `ui\00_message\npc\base\n0005` | rGUIMessage (3,400 bytes), rMsgSet (2,024), rSituationMsgCtrl (404) |
-| `obj\np\np400000\edit\n0005_00`, `_01` | rNpcEditData (80 each); `n0005_00.edt` rCharacterEdit |
-| `sound\se\hm\np\n0005\vo\hm_vo_n0005` | rSoundBank, rSoundRequest, and 17 voice waves (attack, damage, breath, magic) |
-| `sound\stream\note\jp\n\n0005\n0005` | rSoundStreamRequest |
+| `obj\np\np400000\edit\n0005_00`, `_01` | rNpcEditData (80 each); `n0005_00.edt` [rCharacterEdit](../../reference/resource-classes/game-data-other/rCharacterEdit.md) |
+| `sound\se\hm\np\n0005\vo\hm_vo_n0005` | [rSoundBank](../../reference/resource-classes/sound/rSoundBank.md), [rSoundRequest](../../reference/resource-classes/sound/rSoundRequest.md), and 17 voice waves (attack, damage, breath, magic) |
+| `sound\stream\note\jp\n\n0005\n0005` | [rSoundStreamRequest](../../reference/resource-classes/sound/rSoundStreamRequest.md) |
 
 - **His talk:** 28 groups, 17 `REV_FINAL`, 10 `NONE`, 1 `NORMAL`; 28 situation entries, 17 with a window. The windows chain the main story: group 12911 ("覚者ひまなし――いつものことだ", "no rest for the Arisen, as always") holds from clearing main quest 1 to clearing quest 2, the next from 2 to 3, and so on through quest 29; five close when their end quest is only ordered (`mIsEndQuestIdStart`). Between two main quests, `getSituationTalkIdx` gives Leo one line, the story's.
 - **Elsewhere:** 48 event scripts (`event\st<4>\ev<3>\fsm\n0005`) and 15 quest scripts (`quest\<8>\npc\n0005[_st<3>]`), 17 looks and 13 stream requests in the events, 8 voiced quest lines (`q<8>_n0005`); main quest 1 places him on stage 101 with `quest\00000001\npc\n0005` ([Quests](quests.md#a-main-quest-00000001-resolutions-and-omens)).

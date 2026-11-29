@@ -132,3 +132,5 @@ No file holds a record.
 | --- | --- | --- |
 | `nativePC/rom/ui/gui_cmn/ui/00_param/chat_macro.tcm` | 8 | `ui/gui_cmn/ui/00_param` |
 | `ui/gui_cmn.arc:ui\00_param\chat_macro` | 16 packed, 8 unpacked | `ui` |
+
+**See also:** how the game uses this class in [Friends, mail, chat and the Caplink](../../../explanation/features/social.md).

@@ -273,3 +273,5 @@ On the PS4 `parts` is an 8-byte field at 0x10; the PC file stores it as a 32-bit
 | `nativePC/rom/character_edit_common/obj/pl/pl000000/param/etc/pl_parts.psi` | 242 | `character_edit_common/obj/pl/pl000000/param/etc` |
 | `nativePC/rom/game_common/obj/pl/pl000000/param/etc/pl_parts.psi` | 242 | `game_common/obj/pl/pl000000/param/etc` |
 | `game_common.arc:obj\pl\pl000000\param\etc\pl_parts` | 184 packed, 242 unpacked | `.` |
+
+**See also:** how the game uses this class in [Items, equipment and crafting](../../../explanation/features/items.md).

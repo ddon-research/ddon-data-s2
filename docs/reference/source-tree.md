@@ -1,6 +1,6 @@
 # Source tree
 
-The client's source tree as its [DWARF](glossary.md#dwarf) records it, and where each part sits in this repository's reconstruction under [`recompilation/src/`](/recompilation/src/). Counts are compile units (CUs) in the PS4 [ELF](glossary.md#elf), build 02020005: 2,305 in all. Each CU's `DW_AT_comp_dir` and `DW_AT_name` give its place; the build root was `D:\publishDDO_PS4_02_02_Master\DDO_02_02\`.
+The client's source tree as its [DWARF](glossary.md#dwarf) records it, and where each part sits in this repository's reconstruction under [`recompilation/src/`](/recompilation/src/). Counts are compile units (CUs) in the PS4 [ELF](glossary.md#elf), build 02020005: 2,305 in all. Each CU's `DW_AT_comp_dir` and `DW_AT_name` give its place; the build root was `D:\publishDDO_PS4_02_02_Master\DDO_02_02\`. These are the build machine's paths as the compile units record them, Windows paths with backslashes; they are not paths in this repository, so the table's first column keeps that spelling and its last column links the folder of the reconstruction that holds each tree.
 
 !!! warning "Partial"
     The reconstruction under [`recompilation/src/`](/recompilation/src/) covers the type closure of the 291 resource classes, not every CU: a CU's classes appear there when a resource class reaches them.
@@ -11,22 +11,22 @@ The client's source tree as its [DWARF](glossary.md#dwarf) records it, and where
 | --- | --- | --- | --- |
 | `DD_ONLINE\prog` | 1,601 | the game | [`DD_ONLINE/prog/`](/recompilation/src/DD_ONLINE/prog/) |
 | `DD_ONLINE\prog`'s subfolders | 31 | the web browser front (`Browser`), the patch downloader (`HttpPatchDL`), the [packet](glossary.md#packet) definitions (`Protocol`) | [`DD_ONLINE/prog/`](/recompilation/src/DD_ONLINE/prog/) |
-| `capdev200\XFramework` | 512 | Capcom's application framework | `XFramework/` |
-| `capdev200\MT` | 99 | [MT](glossary.md#mt), the base library | `MT/` |
-| `DD_ONLINE\middleware\snj_browser_ps3\sdk\wave\target\win32` | 61 | the embedded browser SDK, in C | not reconstructed |
+| `capdev200\XFramework` | 512 | Capcom's application framework | [`XFramework/`](/recompilation/src/XFramework/) |
+| `capdev200\MT` | 99 | [MT](glossary.md#mt), the base library | [`MT/`](/recompilation/src/MT/) |
+| `DD_ONLINE\middleware\snj_browser_ps3\sdk\wave\target\win32` | 61 | the embedded browser SDK, in C | not reconstructed: only the two headers the game's classes reach, in [`DD_ONLINE/middleware/snj_browser_ps3/sdk/wave/target/win32/`](/recompilation/src/DD_ONLINE/middleware/snj_browser_ps3/sdk/wave/target/win32/) |
 | `capdev200\Middleware\Camellia` | 1 | the Camellia cipher (`cCamellia.cpp`) | not reconstructed |
 
 zlib is linked in and its headers are reached from `rArchive`; the reconstruction keeps them under `ZLIB/`. `generated/` holds files the reconstruction derives rather than reads from a header.
 
-## Folders under `DD_ONLINE\prog`
+## Folders under `DD_ONLINE/prog`
 
 | Folder | CUs | Holds |
 | --- | --- | --- |
-| `.` (the folder itself) | 1,601 | the game's classes, one CU per class |
-| `HttpPatchDL\…` | 23 | the patch client: `httpPatch*`, `sha256`, `diffPatcher`, a download manager, small platform helpers |
-| `Browser` | 4 | `cBrowser*`, the game's side of the embedded browser |
-| `Protocol\LoginSession` | 2 | `C2L.cpp`, `L2C.cpp`: the login server's packets |
-| `Protocol\UserSession` | 2 | `C2S.cpp`, `S2C.cpp`: the game server's packets |
+| [`.`](/recompilation/src/DD_ONLINE/prog/) (the folder itself) | 1,601 | the game's classes, one CU per class |
+| [`HttpPatchDL/…`](/recompilation/src/DD_ONLINE/prog/HttpPatchDL/) | 23 | the patch client: `httpPatch*`, `sha256`, `diffPatcher`, a download manager, small platform helpers |
+| [`Browser/`](/recompilation/src/DD_ONLINE/prog/Browser/) | 4 | `cBrowser*`, the game's side of the embedded browser |
+| [`Protocol/LoginSession/`](/recompilation/src/DD_ONLINE/prog/Protocol/LoginSession/) | 2 | `C2L.cpp`, `L2C.cpp`: the login server's packets |
+| [`Protocol/UserSession/`](/recompilation/src/DD_ONLINE/prog/Protocol/UserSession/) | 2 | `C2S.cpp`, `S2C.cpp`: the game server's packets |
 
 ## File names
 
@@ -48,4 +48,4 @@ XFramework's: 161 `c`, 99 `n`, 99 `u`, 85 `r`, 67 `s`, 1 `cp`. MT's 99 all begin
 
 ## Where to find a class
 
-The reconstruction keeps the original folder of each class: a class declared in `XFramework\cResource.h` is in [`recompilation/src/XFramework/cResource.h`](/recompilation/src/XFramework/cResource.h). [Find a class](../how-to/find-a-class.md) gives the steps.
+The reconstruction keeps the original folder of each class: a class the build tree declared in `capdev200\XFramework\cResource.h` is in [`recompilation/src/XFramework/cResource.h`](/recompilation/src/XFramework/cResource.h). [Find a class](../how-to/find-a-class.md) gives the steps.

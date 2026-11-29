@@ -163,3 +163,5 @@ The [rTbl2](../../glossary.md#rtbl2) family: `u32` version, `u32` record count, 
 | `nativePC/rom/pawn/pw/pw_act_sw_00.pas` | 252 | `pawn/pw` |
 | `nativePC/rom/pawn/pw/pw_act_sw_03.pas` | 316 | `pawn/pw` |
 | `pawn.arc:pw\pw_act_sw_10` | 176 packed, 284 unpacked | `.` |
+
+**See also:** how the game uses this class in [Pawns](../../../explanation/features/pawns.md).

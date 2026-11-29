@@ -158,3 +158,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/wea
 | --- | --- | --- |
 | `nativePC/rom/weather/scr/sky/weathertbl.wta` | 6,312 | `weather/scr/sky` |
 | `weather.arc:scr\sky\weathertbl` | 504 packed, 6,312 unpacked | `nativePC/rom` |
+
+**See also:** how the game uses this class in [Weather and time](../../../explanation/features/weather.md).

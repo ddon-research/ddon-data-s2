@@ -175,3 +175,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | --- | --- | --- |
 | `nativePC/rom/MyRoom/scr/st0211/etc/st0211.fnd` | 3,200 | `MyRoom/scr/st0211/etc` |
 | `MyRoom.arc:scr\st0211\etc\st0211` | 840 packed, 3,200 unpacked | `.` |
+
+**See also:** how the game uses this class in [My Room](../../../explanation/features/my-room.md).

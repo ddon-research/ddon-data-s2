@@ -166,3 +166,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | `nativePC/rom/character_edit_common/obj/pl/pl000000/edit/palette/common/hm_f.edt_voice_pal` | 272 | `character_edit_common/obj/pl/pl000000/edit/palette/common` |
 | `nativePC/rom/character_edit_common/obj/pl/pl000000/edit/palette/common/pw_f.edt_voice_pal` | 206 | `character_edit_common/obj/pl/pl000000/edit/palette/common` |
 | `character_edit_common.arc:obj\pl\pl000000\edit\palette\common\pw_m` | 64 packed, 206 unpacked | rom root |
+
+**See also:** how the game uses this class in [Character creation](../../../explanation/features/character-creation.md).

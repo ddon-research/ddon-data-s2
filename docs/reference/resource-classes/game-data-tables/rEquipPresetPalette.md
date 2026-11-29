@@ -158,3 +158,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | `nativePC/rom/character_edit/obj/pl/pl000000/edit/palette/common/pl_equipPresetPalette.epp` | 80 | `character_edit/obj/pl/pl000000/edit/palette/common` |
 | `nativePC/rom/character_edit/obj/pl/pl000000/edit/palette/common/salon_equipPresetPalette.epp` | 32 | `character_edit/obj/pl/pl000000/edit/palette/common` |
 | `character_edit.arc:obj\pl\pl000000\edit\palette\common\salon_equipPresetPalette` | 24 packed, 32 unpacked | `.` |
+
+**See also:** how the game uses this class in [Items, equipment and crafting](../../../explanation/features/items.md).

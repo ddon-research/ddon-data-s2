@@ -154,3 +154,5 @@ The [rTbl2](../../glossary.md#rtbl2) family ([rTbl2](../../formats/rtbl2.md)).
 | --- | --- | --- |
 | `nativePC/rom/ui/gui_cmn/ui/00_param/achievement.acv` | 18,460 | `ui/gui_cmn/ui/00_param` |
 | `ui/gui_cmn.arc:ui\00_param\achievement` | 6,776 packed, 18,460 unpacked | `ui` |
+
+**See also:** how the game uses this class in [Achievements, stamps and rankings](../../../explanation/features/achievements.md).

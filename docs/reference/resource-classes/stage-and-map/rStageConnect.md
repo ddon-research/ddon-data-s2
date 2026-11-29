@@ -211,3 +211,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/sta
 | `nativePC/rom/stage/st0565/st0565/scr/st0565/etc/st0565.scc` | 2,160 | `stage/st0565/st0565/scr/st0565/etc` |
 | `nativePC/rom/stage/st0821/st0821/scr/st0821/etc/st0821.scc` | 1,780 | `stage/st0821/st0821/scr/st0821/etc` |
 | `stage/st0565/st0565.arc:scr\st0565\etc\st0565` | 184 packed, 2,160 unpacked | `nativePC/rom/stage/st0565` |
+
+**See also:** how the game uses this class in [Stages, travel and the area master](../../../explanation/features/world.md).

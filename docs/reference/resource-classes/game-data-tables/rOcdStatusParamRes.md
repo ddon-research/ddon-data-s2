@@ -198,4 +198,4 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | `Human.arc:obj\pl\pl000000\param\ocdparam\status_common` | 432 packed, 2,228 unpacked | rom root |
 | `em_common.arc:obj\em\emParams\ocdCommonParam` | 432 packed, 2,228 unpacked | rom root |
 
-How combat uses this class: [Combat](../../../explanation/features/combat.md#status-conditions).
+**See also:** how the game uses this class in [Enemies and spawning](../../../explanation/features/enemies.md) and [Combat](../../../explanation/features/combat.md#status-conditions).

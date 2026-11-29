@@ -52,3 +52,5 @@ A record is `rLayout::SetInfo`'s `s32 mID` and `s32` kind id 6, then its own rea
 - The resource: [rLayout](../../resource-classes/stage-and-map/rLayout.md), and its [data model](../../resource-classes/stage-and-map/rLayout.md#data-model)
 - How a stage uses it: [Stage layouts](../../../explanation/resources/stage-layouts.md)
 - All layout classes: [Layout data classes](layout.md)
+
+**See also:** how the game uses this class in [Stages, travel and the area master](../../../explanation/features/world.md).

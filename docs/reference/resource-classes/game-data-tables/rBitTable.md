@@ -166,3 +166,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row: `u32` version, `u32` record cou
 | `nativePC/rom/EM/EM010100/obj/em/em010100/params/collisionBit.btb` | 68 | `EM/EM010100/obj/em/em010100/params` |
 | `nativePC/rom/EM/EM015001/obj/em/em015001/params/scaleBit.btb` | 8 | `EM/EM015001/obj/em/em015001/params` |
 | `EM/EM010100.arc:obj\em\em010100\params\collisionBit` | 32 packed, 68 unpacked | `EM` |
+
+**See also:** how the game uses this class in [Enemies and spawning](../../../explanation/features/enemies.md).

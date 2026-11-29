@@ -158,3 +158,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | `nativePC/rom/EM/EM015017/obj/em/em015017/params/em015017.eroSuper_info` | 72 | `EM/EM015017/obj/em/em015017/params` |
 | `nativePC/rom/EM/EM015717/obj/em/em015717/params/em015317.eroSuper_info` | 72 | `EM/EM015717/obj/em/em015717/params` |
 | `EM/EM015017.arc:obj\em\em015017\params\em015017` | 56 packed, 72 unpacked | `EM` |
+
+**See also:** how the game uses this class in [Enemies and spawning](../../../explanation/features/enemies.md).

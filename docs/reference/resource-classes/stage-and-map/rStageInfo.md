@@ -309,3 +309,5 @@ Through those resources a stage on the harness also loads [rModel](../model-and-
 | `nativePC/rom/stage/st0100/st0100/scr/st0100/etc/st0100.sti` | 595 | `stage/st0100/st0100/scr/st0100/etc` |
 | `nativePC/rom/stage/st0433/st0433/scr/st0433/etc/st0433.sti` | 1,035 | `stage/st0433/st0433/scr/st0433/etc` |
 | `stage/st0100/st0100.arc:scr\st0100\etc\st0100` | 304 packed, 595 unpacked | `nativePC/rom/stage/st0100` |
+
+**See also:** how the game uses this class in [Stages, travel and the area master](../../../explanation/features/world.md).

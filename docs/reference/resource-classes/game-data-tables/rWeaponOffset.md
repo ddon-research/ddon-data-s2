@@ -171,3 +171,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | `nativePC/rom/Human/obj/pl/pl000000/param/weapon_offset/secondary.wpn_ofs` | 1,988 | `Human/obj/pl/pl000000/param/weapon_offset` |
 | `nativePC/rom/Human/obj/pl/pl000000/param/weapon_offset/other.wpn_ofs` | 1,592 | `Human/obj/pl/pl000000/param/weapon_offset` |
 | `Human.arc:obj\pl\pl000000\param\weapon_offset\primary` | 336 packed, 1,988 unpacked | rom root |
+
+**See also:** how the game uses this class in [Items, equipment and crafting](../../../explanation/features/items.md).

@@ -62,3 +62,5 @@ The whole class is PC-only ([PS4 and PC](../../../explanation/resources/ps4-and-
 | --- | --- | --- |
 | `Human.arc:sound\se\hm\hm_com\wave\hm_jump_01` | 4,416 packed, 7,384 unpacked | `nativePC/rom` |
 | `MyRoom.arc:sound\se\id\id_room\wave\id_room_present` | 43,648 packed, 77,104 unpacked | `nativePC/rom` |
+
+**See also:** how the game uses this class in [Enemies and spawning](../../../explanation/features/enemies.md).

@@ -255,3 +255,5 @@ Blue: framework classes (`XFramework` headers); green: game classes (`DD_ONLINE`
 | --- | --- | --- |
 | `nativePC/rom/character_edit_select/scr/ce/edit_stage.esp` | 1,171 | `character_edit_select/scr/ce` |
 | `character_edit_select.arc:scr\ce\edit_stage` | 384 packed, 1,171 unpacked | `nativePC/rom` |
+
+**See also:** how the game uses this class in [Character creation](../../../explanation/features/character-creation.md).

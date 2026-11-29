@@ -190,3 +190,5 @@ Blue: framework classes (`XFramework` headers); green: game classes (`DD_ONLINE`
 | `nativePC/rom/stage/st0211/st0211/scr/sky/w_param_def.wtl` | 648 | `stage/st0211/st0211/scr/sky` |
 | `nativePC/rom/stage/st0433/st0433/scr/sky/w_param_def_noSunny_m_fin.wtl` | 446 | `stage/st0433/st0433/scr/sky` |
 | `title.arc:scr\sky\w_param_def_mergoda` | 360 packed, 819 unpacked | `nativePC/rom` |
+
+**See also:** how the game uses this class in [Weather and time](../../../explanation/features/weather.md).

@@ -171,3 +171,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | `nativePC/rom/Human/obj/pl/pl000000/param/jump/commonjmpparam.jmp` | 1,008 | `Human/obj/pl/pl000000/param/jump` |
 | `nativePC/rom/job04/obj/pl/pl000000/param/jump/job04jmpparam.jmp` | 233 | `job04/obj/pl/pl000000/param/jump` |
 | `job01.arc:obj\pl\pl000000\param\jump\job01jmpparam` | 152 packed, 383 unpacked | `.` |
+
+**See also:** how the game uses this class in [Jobs, skills and abilities](../../../explanation/features/jobs.md).

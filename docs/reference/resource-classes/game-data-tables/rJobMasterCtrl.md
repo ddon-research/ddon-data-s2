@@ -171,3 +171,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | --- | --- | --- |
 | `nativePC/rom/game_common/etc/jobMasterCtrl.jmc` | 368 | `game_common/etc` |
 | `game_common.arc:etc\jobMasterCtrl` | 176 packed, 368 unpacked | `.` |
+
+**See also:** how the game uses this class in [Quests](../../../explanation/features/quests.md) and [Jobs, skills and abilities](../../../explanation/features/jobs.md).

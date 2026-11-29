@@ -185,4 +185,4 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/gam
 | `nativePC/rom/game_common/quest/jobTutorialQuestList.jtq` | 66 | `game_common/quest` |
 | `game_common.arc:quest\jobTutorialQuestList` | 56 packed, 66 unpacked | `.` |
 
-How quests use this class: [Quests](../../../explanation/features/quests.md).
+**See also:** how the game uses this class in [Quests](../../../explanation/features/quests.md).

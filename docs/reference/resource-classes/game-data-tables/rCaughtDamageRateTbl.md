@@ -154,3 +154,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | --- | --- | --- |
 | `nativePC/rom/game_common/param/caughtdamageratetbl.cdrt` | 52 | `game_common/param` |
 | `game_common.arc:param\caughtdamageratetbl` | 32 packed, 52 unpacked | rom root |
+
+**See also:** how the game uses this class in [Combat](../../../explanation/features/combat.md).

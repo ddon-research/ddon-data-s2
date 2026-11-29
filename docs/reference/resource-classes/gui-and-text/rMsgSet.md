@@ -231,3 +231,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/cla
 | `nativePC/rom/clankyoten/ui/00_message/pawn/clan/ppm001.mss` | 1,022 | `clankyoten/ui/00_message/pawn/clan` |
 | `nativePC/rom/quest/q00000022/ui/00_message/quest/q00000022.mss` | 4,540 | `quest/q00000022/ui/00_message/quest` |
 | `game_common.arc:ui\00_message\pw\pwtlk03` | 640 packed, 5,782 unpacked | `.` |
+
+**See also:** how the game uses this class in [Quests](../../../explanation/features/quests.md), [Pawns](../../../explanation/features/pawns.md), [NPCs and dialogue](../../../explanation/features/npcs.md) and [Events, cutscenes and the scenario](../../../explanation/features/events.md).

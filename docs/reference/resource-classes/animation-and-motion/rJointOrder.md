@@ -148,3 +148,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/EM/
 | `nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100.jnt_order` | 123 | `EM/EM010100/obj/em/em010100/params` |
 | `nativePC/rom/EM/EM015801/obj/em/em015800/params/em015800.jnt_order` | 125 | `EM/EM015801/obj/em/em015800/params` |
 | `Human.arc:obj\pl\pl000000\param\etc\pl` | 296 packed, 536 unpacked | `nativePC/rom` |
+
+**See also:** how the game uses this class in [Enemies and spawning](../../../explanation/features/enemies.md).

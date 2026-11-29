@@ -35,3 +35,5 @@ No `cUIResource` record is stored by the reconstruction's own `load`, run over t
 - The resource: [`rWarpLocation`](../../resource-classes/stage-and-map/rWarpLocation.md)
 
 <!-- data-model:generated end -->
+
+**See also:** how the game uses this class in [Quests](../../../explanation/features/quests.md) and [Achievements, stamps and rankings](../../../explanation/features/achievements.md).

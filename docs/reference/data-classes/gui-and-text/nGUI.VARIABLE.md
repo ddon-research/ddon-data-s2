@@ -47,3 +47,5 @@ No `nGUI::VARIABLE` record is stored by the reconstruction's own `load`, run ove
 - The resource: [`rGUI`](../../resource-classes/gui-and-text/rGUI.md)
 
 <!-- data-model:generated end -->
+
+**See also:** how the game uses this class in [Parties](../../../explanation/features/parties.md), [Entry board, quick party and raids](../../../explanation/features/entry-board.md), [Clans](../../../explanation/features/clans.md) and [Friends, mail, chat and the Caplink](../../../explanation/features/social.md).

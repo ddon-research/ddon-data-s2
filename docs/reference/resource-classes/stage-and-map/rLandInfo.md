@@ -177,3 +177,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/gam
 | --- | --- | --- |
 | `nativePC/rom/game_common/scr/land_list.lai` | 104 | `game_common/scr` |
 | `game_common.arc:scr\land_list` | 64 packed, 104 unpacked | `nativePC/rom` |
+
+**See also:** how the game uses this class in [Stages, travel and the area master](../../../explanation/features/world.md).

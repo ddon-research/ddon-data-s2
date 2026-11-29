@@ -149,3 +149,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/gam
 | --- | --- | --- |
 | `nativePC/rom/game_common/param/stage_to_spot.sts` | 1,727 | `game_common/param` |
 | `game_common.arc:param\stage_to_spot` | 936 packed, 1,727 unpacked | `nativePC/rom` |
+
+**See also:** how the game uses this class in [Stages, travel and the area master](../../../explanation/features/world.md).

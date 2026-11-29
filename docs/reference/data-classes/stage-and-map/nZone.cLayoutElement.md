@@ -71,3 +71,5 @@ No `nZone::cLayoutElement` record is stored by the reconstruction's own `load`, 
 - The resource: [`rZone`](../../resource-classes/stage-and-map/rZone.md)
 
 <!-- data-model:generated end -->
+
+**See also:** how the game uses this class in [Weather and time](../../../explanation/features/weather.md).

@@ -168,3 +168,5 @@ The word table beside it is [rAIPawnAutoWordTbl](rAIPawnAutoWordTbl.md) (same he
 | --- | --- | --- |
 | `nativePC/rom/game_common/pw/talk_m.pam` | 1,668 | `game_common/pw` |
 | `game_common.arc:pw\talk_m` | 360 packed, 1,668 unpacked | `.` |
+
+**See also:** how the game uses this class in [Pawns](../../../explanation/features/pawns.md).

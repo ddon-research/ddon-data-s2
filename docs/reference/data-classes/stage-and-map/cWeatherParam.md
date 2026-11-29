@@ -43,3 +43,5 @@ No `cWeatherParam` record is stored by the reconstruction's own `load`, run over
 - The resource: [`rWeatherParamInfoTbl`](../../resource-classes/stage-and-map/rWeatherParamInfoTbl.md)
 
 <!-- data-model:generated end -->
+
+**See also:** how the game uses this class in [Weather and time](../../../explanation/features/weather.md).

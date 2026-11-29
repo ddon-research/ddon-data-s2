@@ -176,3 +176,5 @@ The declared block size counts the PC's `InfoBinary`, which holds a 32-bit point
 | --- | --- | --- |
 | `nativePC/rom/MyRoom/etc/npc/PartnerPawnTalk.ppt` | 676 | `MyRoom/etc/npc` |
 | `MyRoom.arc:etc\npc\PartnerPawnTalk` | 128 packed, 676 unpacked | `.` |
+
+**See also:** how the game uses this class in [Pawns](../../../explanation/features/pawns.md).

@@ -3,7 +3,7 @@
 One editor makes every new character, every new [pawn](../../reference/glossary.md#pawn) and every change at the beauty parlour. The client offers the choices, from the palettes and presets in its files, and the server unlocks some of them and stores the result. This page explains the editor's classes and steps, the palettes and presets it offers, the files of the NPCs' and enemies' looks that share the editor's format, and which side decides what. It assumes the [game logic](../architecture/game-logic.md).
 
 !!! warning "Partial"
-    The classes, members, enums and parameter names come from the [ELF](../../reference/glossary.md#elf)'s debug information ([DWARF](../../reference/glossary.md#dwarf)), so they are facts. The editor's units (`aCharacterEdit`, `uCharacterEdit`, `cpCharacterEdit`, `nCharacterEdit`, `uGUICharacterEdit`, `uGUICharacterEditPopCard`, `uGUICharaEditPartsWrap`, `cCharacterEditPaletteBase`, the eleven resource classes and `Protocol/PacketData/CharacterEdit`) hold 763 methods with code: 485 have a [*rendered*](../../reference/glossary.md#rendered-body) body (code the reconstruction recovered) and 278 are [*stubs*](../../reference/glossary.md#stub) (a body not recovered). The step driver `aCharacterEditGame::moveMain` is a stub, as are 60 of `cpCharacterEdit`'s 77 methods; where this page tells what they do, it reads the enums and the members, and says so.
+    The classes, members, enums and parameter names come from the [ELF](../../reference/glossary.md#elf)'s debug information ([DWARF](../../reference/glossary.md#dwarf)), so they are facts. The editor's units (`aCharacterEdit`, `uCharacterEdit`, `cpCharacterEdit`, `nCharacterEdit`, `uGUICharacterEdit`, `uGUICharacterEditPopCard`, `uGUICharaEditPartsWrap`, [`cCharacterEditPaletteBase`](../../reference/data-classes/game-data-tables/cCharacterEditPaletteBase.md), the eleven resource classes and `Protocol/PacketData/CharacterEdit`) hold 763 methods with code: 485 have a [*rendered*](../../reference/glossary.md#rendered-body) body (code the reconstruction recovered) and 278 are [*stubs*](../../reference/glossary.md#stub) (a body not recovered). The step driver `aCharacterEditGame::moveMain` is a stub, as are 60 of `cpCharacterEdit`'s 77 methods; where this page tells what they do, it reads the enums and the members, and says so.
 
 ## At a glance
 
@@ -112,7 +112,7 @@ Two looks make the rest concrete: the player's hair, chosen in the editor, and a
 
 ### The player's hair
 
-`character_edit_common/obj/pl/pl000000/edit/palette/pl/pl_hair.edt_mod_pal`: version 34, 76 records of 28 bytes, each `mIconNo` 0, `mReleaseVersion` (48 at 256, 8 at 257, 6 at 258, 14 at 512), `mFlag` (72 at 0, 4 at `FLAG_IS_AVAILABLE_REWARD`), `mUID`, the model (`mPath`, 8 bytes on disk: a path and rModel's [DTI](../../reference/glossary.md#dti) id) and `mRandom`. The 4 reward hairs are offered only once the server lists them as unlocked *(inferred from the flag's name and the unlock packets)*.
+`character_edit_common/obj/pl/pl000000/edit/palette/pl/pl_hair.edt_mod_pal`: version 34, 76 records of 28 bytes, each `mIconNo` 0, `mReleaseVersion` (48 at 256, 8 at 257, 6 at 258, 14 at 512), `mFlag` (72 at 0, 4 at `FLAG_IS_AVAILABLE_REWARD`), `mUID`, the model (`mPath`, 8 bytes on disk: a path and [rModel](../../reference/resource-classes/model-and-mesh/rModel.md)'s [DTI](../../reference/glossary.md#dti) id) and `mRandom`. The 4 reward hairs are offered only once the server lists them as unlocked *(inferred from the flag's name and the unlock packets)*.
 
 ### An NPC: n0001
 

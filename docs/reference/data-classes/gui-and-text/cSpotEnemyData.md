@@ -37,3 +37,5 @@ No `cSpotEnemyData` record is stored by the reconstruction's own `load`, run ove
 - The resource: [`rAreaMasterSpotDetailData`](../../resource-classes/gui-and-text/rAreaMasterSpotDetailData.md)
 
 <!-- data-model:generated end -->
+
+**See also:** how the game uses this class in [Stages, travel and the area master](../../../explanation/features/world.md).

@@ -199,3 +199,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | `nativePC/rom/character_edit_select/etc/wepResTable.wrt` | 147,478 | `character_edit_select/etc` |
 | `nativePC/rom/wep_res_table/etc/wepResTable.wrt` | 147,478 | `wep_res_table/etc` |
 | `wep_res_table.arc:etc\wepResTable` | 28,632 packed, 147,478 unpacked | rom root |
+
+**See also:** how the game uses this class in [Items, equipment and crafting](../../../explanation/features/items.md).

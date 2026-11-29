@@ -157,3 +157,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | `nativePC/rom/craft_common/craft/craft_upgrade_exp.cuex` | 56 | `craft_common/craft` |
 | `nativePC/rom/ui/uGUICharacter/craft/craft_upgrade_exp.cuex` | 56 | `ui/uGUICharacter/craft` |
 | `craft_common.arc:craft\craft_upgrade_exp` | 40 packed, 56 unpacked | rom root |
+
+**See also:** how the game uses this class in [Items, equipment and crafting](../../../explanation/features/items.md).

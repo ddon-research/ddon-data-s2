@@ -154,3 +154,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | --- | --- | --- |
 | `nativePC/rom/em_common/obj/em/emParams/DamageSaveEm.damage_save` | 24 | `em_common/obj/em/emParams` |
 | `em_common.arc:obj\em\emParams\DamageSaveEm` | 32 packed, 24 unpacked | rom root |
+
+**See also:** how the game uses this class in [Combat](../../../explanation/features/combat.md).

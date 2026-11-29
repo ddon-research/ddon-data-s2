@@ -148,3 +148,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | --- | --- | --- |
 | `nativePC/rom/em_common/obj/em/emParams/damageSpAdj.damage_spAdj` | 16 | `em_common/obj/em/emParams` |
 | `em_common.arc:obj\em\emParams\damageSpAdj` | 24 packed, 16 unpacked | rom root |
+
+**See also:** how the game uses this class in [Combat](../../../explanation/features/combat.md).

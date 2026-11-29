@@ -100,3 +100,5 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 - The resource: [`rParentRegionStatusParam`](../../resource-classes/game-data-tables/rParentRegionStatusParam.md)
 
 <!-- data-model:generated end -->
+
+**See also:** how the game uses this class in [Enemies and spawning](../../../explanation/features/enemies.md) and [Combat](../../../explanation/features/combat.md).

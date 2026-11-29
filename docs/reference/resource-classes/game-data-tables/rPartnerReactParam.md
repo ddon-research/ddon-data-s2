@@ -160,3 +160,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | --- | --- | --- |
 | `nativePC/rom/MyRoom/etc/npc/partnerReact.ppr` | 918 | `MyRoom/etc/npc` |
 | `MyRoom.arc:etc\npc\partnerReact` | 360 packed, 918 unpacked | rom root |
+
+**See also:** how the game uses this class in [Pawns](../../../explanation/features/pawns.md).

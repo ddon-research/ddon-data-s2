@@ -409,3 +409,5 @@ Blue: framework classes (`XFramework` headers); green: game classes (`DD_ONLINE`
 | `nativePC/rom/stage/st0500/st0500/scr/pd/pd000/etc/pd000_ver2.scpx` | 7,429 | `stage/st0500/st0500/scr/pd/pd000/etc` |
 | `nativePC/rom/stage/st0812/st0812/scr/pd/pd001/etc/pd001_ver2.scpx` | 17,282 | `stage/st0812/st0812/scr/pd/pd001/etc` |
 | `stage/st0500/st0500.arc:scr\pd\pd000\etc\pd000_ver2` | 1,336 packed, 7,429 unpacked | `nativePC/rom/stage/st0500` |
+
+**See also:** how the game uses this class in [Stages, travel and the area master](../../../explanation/features/world.md).

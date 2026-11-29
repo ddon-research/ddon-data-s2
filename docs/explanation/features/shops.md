@@ -83,7 +83,7 @@ The bazaar follows the same pattern through `sBazaarManager`, whose requests are
 | --- | --- | --- | --- |
 | [rShopGoods](../../reference/resource-classes/game-data-tables/rShopGoods.md) | 7 | `sg300000: etc\goods_{item,equip,material,general,dogma01,dogma02,dogma03}.spg_tbl` | the archive, through `sItemManager::loadResource`'s ticket; no code of the shop reads them (below) |
 | [rGUIMessage](../../reference/resource-classes/gui-and-text/rGUIMessage.md) | | the menus' texts | `RES_ID_SHOP_GMD`, `RES_ID_SHOP_TITLE_GMD`, `RES_ID_BAZAAR_GMD`, `RES_ID_GACHA_GMD`, `RES_ID_GPSHOP_RES_GMD` |
-| rGUI | | the menus | `RES_ID_SHOP_GUI`, `RES_ID_SHOP_BUY_GUI`, `RES_ID_BOX_GACHA_INFO_GUI`, `RES_ID_GACHA_ANNOUNCE_GUI`, `RES_ID_GPSHOP_GUI`, `RES_ID_GPSHOP_DIALOG_GUI` |
+| [rGUI](../../reference/resource-classes/gui-and-text/rGUI.md) | | the menus | `RES_ID_SHOP_GUI`, `RES_ID_SHOP_BUY_GUI`, `RES_ID_BOX_GACHA_INFO_GUI`, `RES_ID_GACHA_ANNOUNCE_GUI`, `RES_ID_GPSHOP_GUI`, `RES_ID_GPSHOP_DIALOG_GUI` |
 
 The `RES_ID_` names are the ELF's strings. The seven tables are the feature's only data files; the whole feature has one resource class (`rShopGoods`, 7 files).
 

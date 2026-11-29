@@ -290,3 +290,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/sta
 | `nativePC/rom/stage/st0100/st0100/scr/st0100/etc/st0100_e.gpl` | 177,648 | `stage/st0100/st0100/scr/st0100/etc` |
 | `nativePC/rom/stage/st0809/st0809/scr/pd/pd001/etc/pd001_01_s.gpl` | 2,192 | `stage/st0809/st0809/scr/pd/pd001/etc` |
 | `stage/st0100/st0100.arc:scr\st0100\etc\st0100_s` | 1,808 packed, 15,532 unpacked | `nativePC/rom/stage/st0100` |
+
+**See also:** how the game uses this class in [Stages, travel and the area master](../../../explanation/features/world.md).

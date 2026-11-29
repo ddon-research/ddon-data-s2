@@ -156,3 +156,5 @@ Each declared block size counts in-memory records that hold pointers, so the PC 
 | --- | --- | --- |
 | `nativePC/rom/game_common/etc/npc/NPCMotSet.nms` | 21,397 | `game_common/etc/npc` |
 | `game_common.arc:etc\npc\NPCMotSet` | 4,032 packed, 21,397 unpacked | `nativePC/rom` |
+
+**See also:** how the game uses this class in [NPCs and dialogue](../../../explanation/features/npcs.md).

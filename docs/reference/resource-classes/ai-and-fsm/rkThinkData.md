@@ -118,3 +118,5 @@ The byte size before each list is the size of the PC's 32-bit records; the PS4 b
 | `nativePC/rom/EM/EM011016/obj/em/emParams/thinkhm_warrior.pen` | 40,328 | `EM/EM011016/obj/em/emParams` |
 | `nativePC/rom/EM/EM015721/obj/em/emParams/thinkVer2_015720.pen` | 64,760 | `EM/EM015721/obj/em/emParams` |
 | `pawn.arc:obj\npc\npcthink` | 216 packed, 4,048 unpacked | `.` |
+
+**See also:** how the game uses this class in [Enemies and spawning](../../../explanation/features/enemies.md).

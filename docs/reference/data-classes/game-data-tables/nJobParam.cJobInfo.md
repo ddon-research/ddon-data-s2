@@ -141,3 +141,5 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 - The resource: [`rJobBaseParam`](../../resource-classes/game-data-tables/rJobBaseParam.md)
 
 <!-- data-model:generated end -->
+
+**See also:** how the game uses this class in [Jobs, skills and abilities](../../../explanation/features/jobs.md).

@@ -59,7 +59,7 @@ No `save` of its own; the reconstruction's derived save writes the two fields, t
 An `rEnemyGroup` (`game_common/param/enemy_group.emg`) is the enemy name list: 292 groups, each an id, a message index into the enemy names and the enemy ids that carry the name (group 2, "Goblin Fighter", holds 65793 and its variants). `sEnemyManager::getEnemyGroupId` and `getMsgIndexFromEnemyId` search it; ddon-extractor uses it to name every enemy id.
 
 <!-- data-model:generated begin -->
-The classes `rEnemyGroup` holds its data in, from the DWARF layout records: 3 types with 4 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rEnemyGroup` holds its data in, from the DWARF layout records: 3 types with 4 fields, 3 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rEnemyGroup.mmd"
@@ -116,6 +116,35 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 292 records of `cEnemyGroup` in 1 file. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 584 values compared in 1 file.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 292 | 292 | 292 | 292 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/game_common/param/*.emg` | 1 | 292 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mEnemyGroupId` | 0x8 | 292 | 292 | `1` | `313` | `1` (1), `10` (1), `100` (1) |
+| `mMsgIndex` | 0xc | 292 | 292 | `0` | `291` | `0` (1), `1` (1), `10` (1) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/game_common/param/enemy_group.emg`.
+
 <!-- data-model:statistics end -->
 
 ## References

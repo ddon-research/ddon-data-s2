@@ -71,7 +71,7 @@ The first 8 of 18 members. † [ddon-extractor](../../glossary.md#ddon-extractor
 What the pawns do in the player's room: 20 [`cMyRoomActParam`](../../data-classes/game-data-tables/cMyRoomActParam.md) actions, each at a position and facing, with a waypoint, a motion, the room objects it needs (ids of the furniture objects), a message and a linked action. See [My room data](../../../explanation/resources/my-room-data.md).
 
 <!-- data-model:generated begin -->
-The classes `rMyRoomActParam` holds its data in, from the DWARF layout records: 2 types with 18 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rMyRoomActParam` holds its data in, from the DWARF layout records: 2 types with 18 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rMyRoomActParam.mmd"
@@ -122,6 +122,50 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 20 records of `cMyRoomActParam` in 1 file. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 340 values compared in 1 file.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 20 | 20 | 20 | 20 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/MyRoom/etc/npc/*.mra` | 1 | 20 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mAngleY` | 0x20 | 20 | 14 | `-141.81682` | `180` | `90` (3), `-90` (2), `0` (2) |
+| `mWaypoint` | 0x24 | 20 | 13 | `0` | `20` | `0` (5), `10` (2), `11` (2) |
+| `mNpcMotNo` | 0x26 | 20 | 12 | `2` | `20` | `2` (4), `16` (3), `20` (3) |
+| `mStartIdx` | 0x28 | 20 | 2 | `0` | `1` | `0` (12), `1` (8) |
+| `mNeedOM` | 0x2c | 20 | 6 | `0` | `502942` | `0` (12), `502938` (3), `502939` (2) |
+| `mMessage` | 0x30 | 20 | 2 | `-1` | `61` | `-1` (18), `61` (2) |
+| `mCondition` | 0x32 | 20 | 2 | `0` | `1` | `0` (17), `1` (3) |
+| `mLinkActNo` | 0x34 | 20 | 7 | `-1` | `18` | `-1` (14), `1` (1), `14` (1) |
+| `mLinkActLv` | 0x36 | 20 | 4 | `1` | `4` | `1` (14), `2` (4), `3` (1) |
+| `mChangeEquip` | 0x38 | 20 | 3 | `-1` | `1` | `-1` (17), `1` (2), `0` (1) |
+| `mIsGriffin` | 0x3a | 20 | 2 |  |  | `false` (19), `true` (1) |
+| `mIsNotAvoid` | 0x3b | 20 | 2 |  |  | `false` (18), `true` (2) |
+| `mIsSingle` | 0x3c | 20 | 2 |  |  | `false` (14), `true` (6) |
+| `mNeedOM2` | 0x40 | 20 | 2 | `0` | `503100` | `0` (19), `503100` (1) |
+| `mNeedOM3` | 0x44 | 20 | 2 | `0` | `503101` | `0` (19), `503101` (1) |
+| `mNeedOM4` | 0x48 | 20 | 2 | `0` | `503102` | `0` (19), `503102` (1) |
+| `mNeedOM5` | 0x4c | 20 | 1 | `0` | `0` | `0` (20) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/MyRoom/etc/npc/myRoomAct.mra`.
+
 <!-- data-model:statistics end -->
 
 ## References

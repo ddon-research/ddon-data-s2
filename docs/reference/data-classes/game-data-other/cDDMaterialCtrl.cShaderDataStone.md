@@ -18,6 +18,10 @@
 | 0x50 | `MAX_FRAME` | `f32` |  | The frames the change takes. *(inferred: the name)* |
 | 0x54 | `mPassageFrame` | `f32` |  | The frames since the mode began. *(inferred: the name)* |
 
+## Values
+
+No `cDDMaterialCtrl::cShaderDataStone` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 No function outside these classes' own methods names them.

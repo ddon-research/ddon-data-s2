@@ -51,7 +51,7 @@ How actions use up stamina for one job or for every job: a table of lists, each 
 The stamina an action costs or restores: rows by action, each a list of values with how they apply (a real value or a rate, always or once, a decrease or a recovery); 11 files, as the common one with 29 rows.
 
 <!-- data-model:generated begin -->
-The classes `rStaminaDecTbl` holds its data in, from the DWARF layout records: 3 types with 6 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rStaminaDecTbl` holds its data in, from the DWARF layout records: 3 types with 6 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rStaminaDecTbl.mmd"
@@ -124,6 +124,48 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 218 records in 11 files. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 11 | 218 | 13 | 20 | 29 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/job#/obj/pl/pl#/param/stamina/*.sdt` | 10 | 189 |
+| `nativePC/rom/Human/obj/pl/pl#/param/stamina/*.sdt` | 1 | 29 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `ContinuationType` |  | 218 | 43 | `0` | `1145569280` | `0` (51), `1125515264` (31), `1132068864` (22) |
+| `ContinuationTypeName` |  | 51 | 1 |  |  | `"TYPE_ALWAYS"` (51) |
+| `StaminaDecList` |  | 23 | 1 |  |  | `[]` (23) |
+| `StaminaType` |  | 218 | 43 | `0` | `1145569280` | `0` (38), `1125515264` (29), `1132068864` (23) |
+| `UpdateType` |  | 218 | 49 | `0` | `1145569280` | `1125515264` (30), `0` (25), `1120403456` (24) |
+| `UpdateTypeName` |  | 25 | 1 |  |  | `"TYPE_DECREASE"` (25) |
+| `ValueType` |  | 218 | 47 | `0` | `1145569280` | `0` (54), `1125515264` (29), `1132068864` (22) |
+| `ValueTypeName` |  | 56 | 2 |  |  | `"TYPE_REAL"` (54), `"TYPE_RATE"` (2) |
+| `StaminaDecList[].Stamina` |  | 1808 | 79 | `0.0` | `800.0` | `0.0` (544), `150.0` (179), `1.4e-45` (165) |
+
+#### Classes the extractor names
+
+| Class | Objects |
+| --- | --- |
+| `StaminaDecList` | 218 |
+| `StaminaDecParam` | 1808 |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/Human/obj/pl/pl000000/param/stamina/common.sdt`.
+
 <!-- data-model:statistics end -->
 
 ## References

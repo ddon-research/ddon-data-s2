@@ -59,7 +59,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 How the partner [pawn](../../glossary.md#pawn) reacts in the player's room: 70 [`cPartnerReactParam`](../../data-classes/game-data-tables/cPartnerReactParam.md) actions, each with up to four NPC motions. See [My room data](../../../explanation/resources/my-room-data.md).
 
 <!-- data-model:generated begin -->
-The classes `rPartnerReactParam` holds its data in, from the DWARF layout records: 2 types with 6 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rPartnerReactParam` holds its data in, from the DWARF layout records: 2 types with 6 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rPartnerReactParam.mmd"
@@ -109,6 +109,39 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 70 records of `cPartnerReactParam` in 1 file. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 420 values compared in 1 file.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 70 | 70 | 70 | 70 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/MyRoom/etc/npc/*.ppr` | 1 | 70 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mIsNmlAct` | 0x8 | 70 | 2 |  |  | `false` (69), `true` (1) |
+| `mActNo` | 0xc | 70 | 70 | `0` | `222` | `0` (1), `1` (1), `10` (1) |
+| `mNpcMotNo` | 0x10 | 70 | 5 | `0` | `60` | `15` (26), `59` (23), `60` (10) |
+| `mNpcMotNo2` | 0x12 | 70 | 8 | `0` | `21` | `20` (19), `14` (13), `6` (12) |
+| `mNpcMotNo3` | 0x14 | 70 | 10 | `0` | `18` | `18` (16), `10` (12), `7` (9) |
+| `mNpcMotNo4` | 0x16 | 70 | 41 | `0` | `58` | `5` (6), `0` (4), `22` (4) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/MyRoom/etc/npc/partnerReact.ppr`.
+
 <!-- data-model:statistics end -->
 
 ## References

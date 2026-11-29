@@ -33,6 +33,10 @@
 | `CONCAVE_CROSS_0312` | 2 | Concave: split along the diagonal 0-3-1-2 *(inferred: the name)*. |
 | `CONCAVE_CROSS_0123` | 3 | Concave: split along the diagonal 0-1-2-3 *(inferred: the name)*. |
 
+## Values
+
+No `nZone::ShapeInfoArea` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `AreaHitShape::load` (`shared/cAreaHit.cpp`)

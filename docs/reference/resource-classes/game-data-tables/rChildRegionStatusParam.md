@@ -64,7 +64,7 @@ The first 8 of 18 printed members; 14 members the dump does not print are left o
 An `rChildRegionStatusParam` (`.crs`) describes the body regions of a unit, the parts a hit can strike: for each, its number and its two parent regions, its resistance to the four physical attack types and to the seven elements, multipliers on stagger, knock-back, knock-down, conditions, shake and hit stop, the damage those reactions take per attack type and element, the surface it is made of (`RESION_SURFACE_TYPE`), the core point it carries, and whether it is a climbing or down weak point. `cChildRegionStatus::setParamFromRes` copies every field into the live region. 57 files, the human enemies' (`hmem_child_region*.crs`) and `HumanChildRegionParam.crs`; the enemies' own come through [rChildRegionStatusParamList](rChildRegionStatusParamList.md).
 
 <!-- data-model:generated begin -->
-The classes `rChildRegionStatusParam` holds its data in, from the DWARF layout records: 2 types with 32 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rChildRegionStatusParam` holds its data in, from the DWARF layout records: 2 types with 32 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rChildRegionStatusParam.mmd"
@@ -121,6 +121,65 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 64 records of `cChildRegionStatusParam` in 57 files. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON differs on 168 of 1088 values compared in 57 files; the dump's values stand (the first 10 listed):
+
+| File | Record | Field | Key | Dump | Extractor |
+| --- | --- | --- | --- | --- | --- |
+| `nativePC/rom/EM/EM011000/obj/hmem/region/hmem_child_region.crs` | 0 | `mBlowAdj` | `BlowAdj` | `1` | `0.0` |
+| `nativePC/rom/EM/EM011000/obj/hmem/region/hmem_child_region.crs` | 0 | `mDownAdj` | `DownAdj` | `0` | `1.0` |
+| `nativePC/rom/EM/EM011000/obj/hmem/region/hmem_child_region.crs` | 0 | `mShakeAdjShake` | `ShakeAdjShake` | `0` | `1.0` |
+| `nativePC/rom/EM/EM011001/obj/hmem/region/hmem_child_region.crs` | 0 | `mBlowAdj` | `BlowAdj` | `1` | `0.0` |
+| `nativePC/rom/EM/EM011001/obj/hmem/region/hmem_child_region.crs` | 0 | `mDownAdj` | `DownAdj` | `0` | `1.0` |
+| `nativePC/rom/EM/EM011001/obj/hmem/region/hmem_child_region.crs` | 0 | `mShakeAdjShake` | `ShakeAdjShake` | `0` | `1.0` |
+| `nativePC/rom/EM/EM011002/obj/hmem/region/hmem_child_region.crs` | 0 | `mBlowAdj` | `BlowAdj` | `1` | `0.0` |
+| `nativePC/rom/EM/EM011002/obj/hmem/region/hmem_child_region.crs` | 0 | `mDownAdj` | `DownAdj` | `0` | `1.0` |
+| `nativePC/rom/EM/EM011002/obj/hmem/region/hmem_child_region.crs` | 0 | `mShakeAdjShake` | `ShakeAdjShake` | `0` | `1.0` |
+| `nativePC/rom/EM/EM011003/obj/hmem/region/hmem_child_region.crs` | 0 | `mBlowAdj` | `BlowAdj` | `1` | `0.0` |
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 57 | 64 | 1 | 1 | 8 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/EM/EM#/obj/hmem/region/*.crs` | 56 | 56 |
+| `nativePC/rom/Human/obj/pl/pl#/param/region/*.crs` | 1 | 8 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mNo` | 0x8 | 64 | 8 | `0` | `7` | `0` (57), `1` (1), `2` (1) |
+| `mShrinkAdj` | 0x40 | 64 | 1 | `1` | `1` | `1` (64) |
+| `mBlowAdj` | 0x44 | 64 | 1 | `1` | `1` | `1` (64) |
+| `mDownAdj` | 0x48 | 64 | 2 | `0` | `1` | `0` (56), `1` (8) |
+| `mRageShrinkAdj` | 0xd0 | 64 | 1 | `1` | `1` | `1` (64) |
+| `mOcdAdj` | 0xd4 | 64 | 1 | `1` | `1` | `1` (64) |
+| `mShakeAdjShake` | 0x104 | 64 | 2 | `0` | `1` | `0` (56), `1` (8) |
+| `mHitStopAdj` | 0x108 | 64 | 1 | `1` | `1` | `1` (64) |
+| `mHitSlowAdj` | 0x10c | 64 | 1 | `1` | `1` | `1` (64) |
+| `mHitStopDefenceAttr` | 0x110 | 64 | 1 | `0` | `0` | `0` (64) |
+| `mCorePointType` | 0x114 | 64 | 1 | `0` | `0` | `0` (64) |
+| `mCorePointID` | 0x118 | 64 | 1 | `-1` | `-1` | `-1` (64) |
+| `mCoreJointNo` | 0x11c | 64 | 1 | `-1` | `-1` | `-1` (64) |
+| `mCoreEpvIndex` | 0x130 | 64 | 1 | `-1` | `-1` | `-1` (64) |
+| `mCoreEpvElementNo` | 0x134 | 64 | 1 | `-1` | `-1` | `-1` (64) |
+| `mSurface` | 0x138 | 64 | 1 | `1` | `1` | `1` (64) |
+| `mIsClimbBonus` | 0x13c | 64 | 1 |  |  | `false` (64) |
+| `mIsDownWeakRegion` | 0x13d | 64 | 1 |  |  | `false` (64) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/EM/EM011000/obj/hmem/region/hmem_child_region.crs`.
+
 <!-- data-model:statistics end -->
 
 ## References

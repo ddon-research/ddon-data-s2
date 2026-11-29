@@ -39,7 +39,7 @@ The game's set of directional sound curves: per id a curve that gives a value fr
 The directional set holds the curves that shape a sound by the angle between the source and the listener: each list an id that requests name and a curve of points from straight ahead (0) to straight behind (pi).
 
 <!-- data-model:generated begin -->
-The classes `rSoundDirectionalSet` holds its data in, from the DWARF layout records: 4 types with 10 fields, 1 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rSoundDirectionalSet` holds its data in, from the DWARF layout records: 4 types with 10 fields, 1 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rSoundDirectionalSet.mmd"
@@ -114,6 +114,8 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (1 file read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+
 <!-- data-model:statistics end -->
 
 ## References

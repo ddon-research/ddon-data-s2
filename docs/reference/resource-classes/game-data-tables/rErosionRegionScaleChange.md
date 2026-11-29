@@ -56,7 +56,7 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cErosionRegionScaleChange>::l
 How an eroded region's size changes: three [`cErosionRegionScaleChange`](../../data-classes/game-data-tables/cErosionRegionScaleChange.md) records, a starting scale and the frames the change takes, in one file all enemies share (`em_common/obj/em/emParams/emErosionScaleChange.scl_change`). See [Erosion](../../../explanation/resources/erosion.md).
 
 <!-- data-model:generated begin -->
-The classes `rErosionRegionScaleChange` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rErosionRegionScaleChange` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rErosionRegionScaleChange.mmd"
@@ -107,6 +107,32 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 3 records of `cErosionRegionScaleChange` in 1 file. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 3 | 3 | 3 | 3 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/em_common/obj/em/emParams/*.scl_change` | 1 | 3 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mChangeFrame` | 0x20 | 3 | 2 | `0` | `10` | `10` (2), `0` (1) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/em_common/obj/em/emParams/emErosionScaleChange.scl_change`.
+
 <!-- data-model:statistics end -->
 
 ## References

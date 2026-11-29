@@ -17,6 +17,10 @@
 | --- | --- | --- | --- | --- |
 | 0x38 | `mPhase` | `u32` |  | The stage of the blood stain. *(inferred: the name)* |
 
+## Values
+
+No `cDDMaterialCtrl::cShaderDataBloodStain` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cDDMaterialCtrl::cShaderDataBloodStain::MyDTI::newInstance` (`shared/cDDMaterialCtrl.cpp`)

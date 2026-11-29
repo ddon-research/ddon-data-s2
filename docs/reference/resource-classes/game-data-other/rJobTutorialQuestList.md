@@ -49,7 +49,7 @@ The job tutorial [quests](../../glossary.md#quest): a list of quest ids *([infer
 The list of the job tutorial quests: 14 quest ids, the jobs' Tactics Trials (60000001 is "Fighter Tactics Trial: Break Attack", 60000004 "Priest Tactics Trial: Purification", the names resolved through the quest list). [Tutorials and guides](../../../explanation/features/tutorials.md) explains how they open.
 
 <!-- data-model:generated begin -->
-The classes `rJobTutorialQuestList` holds its data in, from the DWARF layout records: 4 types with 2 fields, 4 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rJobTutorialQuestList` holds its data in, from the DWARF layout records: 4 types with 2 fields, 4 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rJobTutorialQuestList.mmd"
@@ -134,6 +134,40 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 14 records in 1 file. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 14 | 14 | 14 | 14 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/game_common/quest/*.jtq` | 1 | 14 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `QuestId` |  | 14 | 14 | `60000001` | `60200050` | `60000001` (1), `60000003` (1), `60000004` (1) |
+| `QuestName.En` |  | 14 | 14 |  |  | `"Alchemist Tactics Trial: Alchemy"` (1), `"Element Archer Tactics Trial: A Magick B…"` (1), `"Fighter Tactics Trial: A Stubborn Shield"` (1) |
+| `QuestName.Jp` |  | 14 | 14 |  |  | `"Alchemist Tactics Trial: Alchemy"` (1), `"Element Archer Tactics Trial: A Magick B…"` (1), `"Fighter Tactics Trial: A Stubborn Shield"` (1) |
+
+#### Classes the extractor names
+
+| Class | Objects |
+| --- | --- |
+| `QuestId` | 14 |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/game_common/quest/jobTutorialQuestList.jtq`.
+
 <!-- data-model:statistics end -->
 
 ## References

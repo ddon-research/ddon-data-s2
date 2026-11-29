@@ -16,6 +16,14 @@
 | --- | --- | --- | --- | --- |
 | 0x8 | `mRate` | `f32[6]` |  | Six rates, how strongly characters push each other *(inferred: the class's name; the six slots' meaning is not in DWARF)*. |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cPushRate` records: 18 records in 3 files. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+No field holds a printed value.
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

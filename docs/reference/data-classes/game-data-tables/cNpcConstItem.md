@@ -25,6 +25,17 @@
 | --- | --- | --- |
 | `DATA_VERSION` | 2 | The format version the load expects; the file carries it first. *(the enumerator; the r* page's At a glance)* |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cNpcConstItem` records: 26 records in 1 file. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mMTag` | 0x8 | 26 | 20 | `0` | `1089` | `1089` (3), `615` (3), `618` (3) |
+| `mOffset` | 0xc | 26 | 12 | `0` | `11` | `1` (13), `2` (3), `0` (1) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

@@ -21,6 +21,10 @@
 | 0x50 | `mDiffuseColorRate` | `f32` |  | How much of the diffuse colour to apply. *(inferred: the name)* |
 | 0x54 | `mSpecularColorRate` | `f32` |  | How much of the specular colour to apply. *(inferred: the name)* |
 
+## Values
+
+No `cDDMaterialCtrl::cShaderDataMaterialColor` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cDDMaterialCtrl::cShaderDataMaterialColor::MyDTI::newInstance` (`shared/cDDMaterialCtrl.cpp`)

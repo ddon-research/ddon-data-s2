@@ -61,7 +61,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 How an enemy rates what the players do to it, in seven categories: each [`cEvaluationTable`](../../data-classes/game-data-tables/cEvaluationTable.md) record is a category with its maximum, its decay and two corrections, in one file every enemy shares. Which deeds the categories count is not traced; see [Enemy behaviour tables](../../../explanation/resources/enemy-behaviour-tables.md).
 
 <!-- data-model:generated begin -->
-The classes `rEvaluationTable` holds its data in, from the DWARF layout records: 2 types with 5 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rEvaluationTable` holds its data in, from the DWARF layout records: 2 types with 5 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rEvaluationTable.mmd"
@@ -114,6 +114,38 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 7 records of `cEvaluationTable` in 1 file. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 35 values compared in 1 file.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 7 | 7 | 7 | 7 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/em_common/obj/em/emParams/*.evl` | 1 | 7 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mEvalutionCategory` | 0x8 | 7 | 7 | `1` | `14` | `1` (1), `12` (1), `13` (1) |
+| `mEvalutionCategoryMax` | 0xc | 7 | 4 | `50` | `500` | `100` (3), `50` (2), `150` (1) |
+| `mEvalutionCategoryDecPer` | 0x10 | 7 | 2 | `0` | `0.15` | `0` (5), `0.15` (2) |
+| `mEvalutionCategoryHosei` | 0x14 | 7 | 4 | `0.9` | `100` | `1` (4), `0.9` (1), `100` (1) |
+| `mEvalutionCategoryEizokuHosei` | 0x18 | 7 | 4 | `0.9` | `50` | `1` (4), `0.9` (1), `25` (1) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/em_common/obj/em/emParams/evaluation.evl`.
+
 <!-- data-model:statistics end -->
 
 ## References

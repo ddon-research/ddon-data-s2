@@ -44,7 +44,7 @@ One sub-mixer state: whether it is active, its priority, equalizer and reverb pr
 A sub-mixer is one state of the game's mix: while it is active, at its priority, its faders set the volume, equalizer and effect of the sends they name, each moving there over a transition time, holding and releasing. It also names the equalizer and reverb presets it uses. The 28 files are states such as the initial mix, the player's and the cut scenes' (`mix000_ini`, `mix307_pl`, `mix407_demo`). The members after the faders are the mixer's working state, not read from the file.
 
 <!-- data-model:generated begin -->
-The classes `rSoundSubMixer` holds its data in, from the DWARF layout records: 3 types with 11 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rSoundSubMixer` holds its data in, from the DWARF layout records: 3 types with 11 fields, 3 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rSoundSubMixer.mmd"
@@ -192,6 +192,8 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (28 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+
 <!-- data-model:statistics end -->
 
 ## References

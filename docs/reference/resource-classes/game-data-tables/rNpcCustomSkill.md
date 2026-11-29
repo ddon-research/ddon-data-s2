@@ -63,7 +63,7 @@ The first 8 of 10 members. [ddon-extractor](../../glossary.md#ddon-extractor)'s 
 The custom skills NPCs fight with: 48 [`cNpcCustomSkill`](../../data-classes/game-data-tables/cNpcCustomSkill.md) records keyed by think (AI) id, which `sNpcManager::getNpcCustomSkill` looks up; four skills with levels (255: none) and a mask of normal skills.
 
 <!-- data-model:generated begin -->
-The classes `rNpcCustomSkill` holds its data in, from the DWARF layout records: 2 types with 10 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rNpcCustomSkill` holds its data in, from the DWARF layout records: 2 types with 10 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rNpcCustomSkill.mmd"
@@ -114,6 +114,43 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 48 records of `cNpcCustomSkill` in 1 file. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 480 values compared in 1 file.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 48 | 48 | 48 | 48 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/npc/npc_common/obj/npc/*.ncs` | 1 | 48 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mThinkId` | 0x8 | 48 | 48 | `0` | `1080` | `0` (1), `100` (1), `1001` (1) |
+| `mCustomSkill1` | 0xc | 48 | 11 | `0` | `12` | `1` (18), `3` (7), `5` (6) |
+| `mCustomSkill2` | 0xe | 48 | 11 | `0` | `255` | `2` (9), `5` (9), `6` (7) |
+| `mCustomSkill3` | 0x10 | 48 | 11 | `0` | `255` | `255` (21), `5` (7), `10` (4) |
+| `mCustomSkill4` | 0x12 | 48 | 13 | `0` | `255` | `255` (28), `12` (3), `10` (2) |
+| `mCustomSkillLv1` | 0x14 | 48 | 7 | `0` | `10` | `3` (21), `7` (9), `10` (7) |
+| `mCustomSkillLv2` | 0x16 | 48 | 9 | `0` | `10` | `3` (14), `7` (9), `10` (7) |
+| `mCustomSkillLv3` | 0x18 | 48 | 9 | `0` | `10` | `1` (19), `7` (11), `8` (4) |
+| `mCustomSkillLv4` | 0x1a | 48 | 6 | `0` | `10` | `1` (23), `7` (10), `8` (5) |
+| `mNormalSkillBit` | 0x1c | 48 | 6 | `0` | `14` | `0` (13), `14` (13), `6` (10) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/npc/npc_common/obj/npc/npccustom.ncs`.
+
 <!-- data-model:statistics end -->
 
 ## References

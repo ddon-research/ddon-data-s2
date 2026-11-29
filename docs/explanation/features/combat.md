@@ -102,6 +102,8 @@ Combat reads per-enemy tables from each enemy's archive and a few common ones. T
 
 Every combat root with its counts and paths: [combat files](../../reference/combat/files.md).
 
+**Data classes.** The classes these files hold are under [Game data tables](../../reference/data-classes/game-data-tables/index.md) ([`cAttackParam`](../../reference/data-classes/game-data-tables/cAttackParam.md), [`cAdjLimitParam`](../../reference/data-classes/game-data-tables/cAdjLimitParam.md), [`cParentRegionStatusParam`](../../reference/data-classes/game-data-tables/cParentRegionStatusParam.md)) and [Game data (other)](../../reference/data-classes/game-data-other/index.md) ([`cCaughtInfoParam`](../../reference/data-classes/game-data-other/cCaughtInfoParam.md)).
+
 ## Types and categories
 
 The enums are DWARF's ([all of them, with their values and the code that names each](../../reference/combat/enums.md)):

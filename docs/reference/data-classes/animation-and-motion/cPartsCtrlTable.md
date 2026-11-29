@@ -17,6 +17,16 @@
 | 0x8 | `mPartsKeyNo` | `s32` |  | The parts key the record is for, 0 in the one loose file. *(inferred: the name)* |
 | 0xc | `mPartsDisp` | `u32[16]` |  | The display value of each of 16 parts. *(inferred: the name)* |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cPartsCtrlTable` records: 1 record in 1 file. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mPartsKeyNo` | 0x8 | 1 | 1 | `0` | `0` | `0` (1) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

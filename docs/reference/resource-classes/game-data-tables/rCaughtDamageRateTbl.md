@@ -57,7 +57,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 An `rCaughtDamageRateTbl` (`caughtdamageratetbl.cdrt`) holds 11 damage multipliers that a hit with `cAttackParam::mCatchFlag2` adds on a caught unit (`cpHpDamageCtrl::makeDamageAdj`); the reference table chooses the row per catch type.
 
 <!-- data-model:generated begin -->
-The classes `rCaughtDamageRateTbl` holds its data in, from the DWARF layout records: 2 types with 1 field, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rCaughtDamageRateTbl` holds its data in, from the DWARF layout records: 2 types with 1 field, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rCaughtDamageRateTbl.mmd"
@@ -108,6 +108,34 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 11 records of `cCaughtDamageRate` in 1 file. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 11 values compared in 1 file.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 11 | 11 | 11 | 11 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/game_common/param/*.cdrt` | 1 | 11 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mDamageRate` | 0x8 | 11 | 3 | `1` | `1.5` | `1` (9), `1.1` (1), `1.5` (1) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/game_common/param/caughtdamageratetbl.cdrt`.
+
 <!-- data-model:statistics end -->
 
 ## References

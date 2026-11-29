@@ -66,6 +66,8 @@ The matching reads no data file of its own: its screens are GUI archives ([rGUI]
 
 A grouping by name would put [rDungeonMarker](../../reference/resource-classes/stage-and-map/rDungeonMarker.md) (2 files) here, but its members are a dungeon [stage](../../reference/glossary.md#stage)'s warp groups (`mWarpStageNo`, `mTargetStageNo`, `mTargetGroupNo`), a stage's file, which [Stages, travel and the area master](world.md) lists.
 
+**Data classes.** The classes these files hold are under [GUI and text](../../reference/data-classes/gui-and-text/index.md) ([`nGUI::OBJECT`](../../reference/data-classes/gui-and-text/nGUI.OBJECT.md), [`nGUI::INSTANCE`](../../reference/data-classes/gui-and-text/nGUI.INSTANCE.md), [`nGUI::VARIABLE`](../../reference/data-classes/gui-and-text/nGUI.VARIABLE.md)).
+
 ## Types and categories
 
 The enums are DWARF's ([all of them, with the code that names each](../../reference/entry-board/enums.md)):

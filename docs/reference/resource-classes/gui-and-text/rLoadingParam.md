@@ -39,7 +39,7 @@ The one property, from `rLoadingParam::createProperty`, is `mArray`: the `cDataL
 The loading screens, by area: for each area number, a list of tips and pictures to show while a [stage](../../glossary.md#stage) loads. *(inferred: the names)*
 
 <!-- data-model:generated begin -->
-The classes `rLoadingParam` holds its data in, from the DWARF layout records: 5 types with 4 fields, 5 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rLoadingParam` holds its data in, from the DWARF layout records: 5 types with 4 fields, 5 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rLoadingParam.mmd"
@@ -111,6 +111,8 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (0 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+
 <!-- data-model:statistics end -->
 
 ## References

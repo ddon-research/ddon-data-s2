@@ -24,6 +24,10 @@
 | 0x40 | `mUserFlag` | `u32` |  | User flags. *(inferred: the name)* |
 | 0x44 | `mStatusFlag` | `u32` |  | Status flags (ddon-extractor's `AISensorStatusFlagType`). *(inferred)* |
 
+## Values
+
+No `cAISensorNodeRes` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cAISensorNodeRes::MyDTI::newInstance` (`shared/rAISensor.cpp`)

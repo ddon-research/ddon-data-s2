@@ -76,6 +76,8 @@ The party reads no data file of its own. Its screens are GUI archives, one per s
 | `uGUIPopPartyList` | `ui/uGUIPopPartyList.arc` | a `.gui` and a `.gmd` |
 | `uGUIPopPartyMember` | `ui/uGUIPopPartyMember.arc` | a `.gui` and a `.gmd` |
 
+**Data classes.** The classes these files hold are under [GUI and text](../../reference/data-classes/gui-and-text/index.md) ([`nGUI::OBJECT`](../../reference/data-classes/gui-and-text/nGUI.OBJECT.md), [`nGUI::INSTANCE`](../../reference/data-classes/gui-and-text/nGUI.INSTANCE.md), [`nGUI::VARIABLE`](../../reference/data-classes/gui-and-text/nGUI.VARIABLE.md)).
+
 ## Types and categories
 
 The enums are DWARF's ([all of them, with the code that names each](../../reference/parties/enums.md)):

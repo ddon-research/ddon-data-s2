@@ -17,6 +17,10 @@
 | 0x8 | `mContainerName` | `MtString` | 8 | The process container the node runs, by name: 58 names in the season-2 files, the most common `SetMotion` (10,941), `SetNeck` (3,065), `SetHeadCtrl` (2,797), `CallMessage` (2,379) and `EventFlagOn` (1,528) (over the 1,826 `.fsm` files; the property in `cAIFSMNodeProcess::createProperty`). |
 | 0x10 | `mCategoryName` | `MtString` | 8 | The container's category; `cAIFSMProcessContainer` on all 30,186 processes (over the 1,826 `.fsm` files). |
 
+## Values
+
+No `cAIUserProcessReference` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cAIUserProcessReference::MyDTI::newInstance` (`shared/cAIUserProcess.cpp`)

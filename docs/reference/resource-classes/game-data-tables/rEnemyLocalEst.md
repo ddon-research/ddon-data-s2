@@ -68,7 +68,7 @@ The first 8 of 9 members. [ddon-extractor](../../glossary.md#ddon-extractor)'s J
 An `rEnemyLocalEst` (`.ele`, 224 files) lists the local effects an enemy plays when a status or a visible part changes: an entry number, when it plays (`mStatus`; 10 is the parts check of `cpEnemyLocalEst::checkStatusPartsNo`), the parts bit tested, what it controls and how it changes a bit.
 
 <!-- data-model:generated begin -->
-The classes `rEnemyLocalEst` holds its data in, from the DWARF layout records: 2 types with 9 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rEnemyLocalEst` holds its data in, from the DWARF layout records: 2 types with 9 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rEnemyLocalEst.mmd"
@@ -121,6 +121,42 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 1349 records of `cEnemyLocalEstTable` in 223 files. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 12141 values compared in 223 files.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 223 | 1349 | 1 | 3 | 85 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/EM/EM#/obj/em/em#/params/*.ele` | 223 | 1349 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mIdx` | 0x8 | 1349 | 40 | `1` | `40` | `1` (524), `2` (229), `3` (153) |
+| `mSetUpOff` | 0xc | 1349 | 2 |  |  | `false` (767), `true` (582) |
+| `mStatus` | 0x10 | 1349 | 5 | `1` | `10` | `8` (582), `6` (547), `9` (209) |
+| `mBitNo` | 0x14 | 1349 | 22 | `0` | `102` | `0` (235), `1` (210), `2` (209) |
+| `mCheckBit` | 0x18 | 1349 | 2 |  |  | `true` (934), `false` (415) |
+| `mPlayAlways` | 0x19 | 1349 | 2 |  |  | `true` (752), `false` (597) |
+| `mControlType` | 0x1c | 1349 | 6 | `1` | `23` | `4` (533), `2` (504), `3` (249) |
+| `mControlIndex` | 0x20 | 1349 | 36 | `0` | `35` | `1` (358), `2` (270), `3` (253) |
+| `mBitContrlCommand` | 0x24 | 1349 | 4 | `0` | `4` | `4` (1241), `0` (95), `2` (11) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100.ele`.
+
 <!-- data-model:statistics end -->
 
 ## References

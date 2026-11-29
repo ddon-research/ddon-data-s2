@@ -19,6 +19,19 @@
 | 0x10 | `mFallLimit` | `f32` |  | The highest drop the enemy will walk off, 0 to 200 *(inferred from the name)*. |
 | 0x14 | `mNormalCheckRange` | `f32` |  | The range over which the ground's slope is checked; -1 for none *(inferred from the name)*. |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cEmScrAdjust` records: 7 records in 1 file. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mRadius` | 0x8 | 7 | 7 | `0` | `400` | `0` (1), `150` (1), `30` (1) |
+| `mHeight` | 0xc | 7 | 5 | `0` | `500` | `0` (2), `100` (2), `200` (1) |
+| `mFallLimit` | 0x10 | 7 | 5 | `0` | `200` | `50` (3), `0` (1), `130` (1) |
+| `mNormalCheckRange` | 0x14 | 7 | 2 | `-1` | `60` | `-1` (4), `60` (3) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

@@ -28,6 +28,20 @@
 | --- | --- | --- |
 | `DATA_VERSION` | 2 | The file version: `load` fails unless the `u32` at offset 0 equals it (`getDataVersion()`, [rTbl2](../../formats/rtbl2.md)). |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cCraftSkillCostData` records: 546 records in 3 files. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mTotal` | 0x8 | 546 | 182 | `0` | `181` | `0` (3), `1` (3), `10` (3) |
+| `mCostRate1` | 0xc | 546 | 182 | `6.2` | `100` | `10.1` (3), `10.4` (3), `10.7` (3) |
+| `mCostRate2` | 0x10 | 546 | 182 | `4.2` | `95` | `10` (3), `10.3` (3), `10.6` (3) |
+| `mCostRate3` | 0x14 | 546 | 181 | `2.7` | `85` | `65` (6), `10.2` (3), `10.5` (3) |
+| `mCostRate4` | 0x18 | 546 | 182 | `2.6` | `84.5` | `10.1` (3), `10.4` (3), `10.7` (3) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

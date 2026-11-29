@@ -18,6 +18,16 @@
 | 0x10 | `mRot` | `MtVector3` | 16 | The rotation applied from the threshold. *(inferred: the field name)* |
 | 0x20 | `mTrans` | `MtVector3` | 16 | The translation applied from the threshold. *(inferred: the field name)* |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cFatAdjust` records: 33 records in 3 files. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mThreshold` | 0x8 | 33 | 2 | `0` | `0.5` | `0.5` (29), `0` (4) |
+
 ## Where the code reads it
 
 - `allocData` (`rFatAdjust/rFatAdjust.cpp`)

@@ -25,6 +25,25 @@
 | 0x1c | `mLoopTimer` | `f32` |  | How long the hold loops, in frames; 0 to 452 *(inferred from the name)*. |
 | 0x20 | `mLeverGachaPoint` | `s32` |  | The struggle points the caught player must mash to escape; 50 to 999,999 (an unescapable hold) *(inferred: the name, "gacha" the Japanese word for mashing a lever)*. |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cCatchInfoParam` records: 83 records in 80 files. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mCatchType` | 0x8 | 83 | 20 | `1` | `21` | `2` (19), `3` (10), `13` (9) |
+| `mCatchActionTblNo` | 0xc | 83 | 9 | `1` | `9` | `2` (56), `3` (11), `5` (6) |
+| `mIsConst` | 0x10 | 83 | 2 |  |  | `true` (72), `false` (11) |
+| `mRevAdjust` | 0x11 | 83 | 2 |  |  | `false` (71), `true` (12) |
+| `mConstScaleOff` | 0x12 | 83 | 2 |  |  | `false` (69), `true` (14) |
+| `mIsCheckSlaveDist` | 0x13 | 83 | 2 |  |  | `false` (64), `true` (19) |
+| `mCheckSlaveDist` | 0x14 | 83 | 1 | `200` | `200` | `200` (83) |
+| `mConstJointNo` | 0x18 | 83 | 5 | `2` | `255` | `255` (39), `8` (32), `12` (10) |
+| `mLoopTimer` | 0x1c | 83 | 10 | `0` | `452` | `150` (39), `90` (12), `120` (9) |
+| `mLeverGachaPoint` | 0x20 | 83 | 12 | `50` | `999999` | `150` (23), `220` (10), `100` (9) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

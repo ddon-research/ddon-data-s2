@@ -17,6 +17,17 @@
 | 0x8 | `mEnemyID` | `u32` |  | The enemy, an enemy id of `enemy_group.emg` (65792 "Goblin", 65793 "Goblin Fighter", ...): 388 ids. |
 | 0xc | `mEmCategory` | `u32` |  | The enemy's categories, bit `1 << nEnemy::EM_CATEGORY`: 2 demi-human (Goblin), 4 beast, 4096 human, 65536 erosion, ... (the enum; ddon-extractor's decode agrees). |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cEmBaseInfoSv` records: 388 records in 1 file. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mEnemyID` | 0x8 | 388 | 388 | `65792` | `1048837` | `100096` (1), `100352` (1), `102400` (1) |
+| `mEmCategory` | 0xc | 388 | 17 | `2` | `131070` | `2` (50), `4096` (44), `4` (36) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

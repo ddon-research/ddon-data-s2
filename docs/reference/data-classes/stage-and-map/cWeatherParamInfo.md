@@ -35,6 +35,20 @@
 | --- | --- | --- |
 | `DATA_VERSION` | 12 | The version the load requires, 12. |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cWeatherParamInfo` records: 182 records in 64 files. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mWeatherID` | 0x70 | 182 | 3 | `1` | `3` | `2` (64), `3` (64), `1` (54) |
+| `mWeatherSoundVolume` | 0x74 | 182 | 3 | `0` | `1` | `0` (64), `0.5` (64), `1` (54) |
+| `mWeatherStarIntensity` | 0x78 | 182 | 2 | `1` | `30` | `30` (118), `1` (64) |
+| `mLightMainIntensityScale` | 0x7c | 182 | 4 | `1.26` | `3.6` | `1.26` (64), `3` (54), `3.6` (53) |
+| `mLightMainSatuationScale` | 0x80 | 182 | 1 | `1` | `1` | `1` (182) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

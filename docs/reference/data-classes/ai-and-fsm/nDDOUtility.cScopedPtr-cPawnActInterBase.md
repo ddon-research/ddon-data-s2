@@ -17,6 +17,10 @@
 | --- | --- | --- | --- | --- |
 | 0x0 | `mpInst` | `cPawnActInterBase*` |  | The owned object; the scoped pointer deletes it with itself. *(inferred: the name)* |
 
+## Values
+
+No `nDDOUtility::cScopedPtr<cPawnActInterBase>` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 No function outside these classes' own methods names them.

@@ -79,6 +79,8 @@ A palette entry carries when it is offered: `mFlag` has `FLAG_IS_AVAILABLE_PLAYE
 
 The palette folders: `common/` holds what every editor shares, `pl/` the player's, `np/` and `np_one/` two NPC sets *(inferred from the names; the reader of each folder is a stub)*. The voices are `hm_` (12 each, the player's, *inferred*) and `pw_` (9 each, the pawn's). [All paths and counts](../../reference/character-creation/files.md).
 
+**Data classes.** The classes these files hold are under [Game data tables](../../reference/data-classes/game-data-tables/index.md) ([`cCharacterEditColorDef`](../../reference/data-classes/game-data-tables/cCharacterEditColorDef.md), [`cCharacterEditModelPalette`](../../reference/data-classes/game-data-tables/cCharacterEditModelPalette.md), [`cCharacterEditMuscle`](../../reference/data-classes/game-data-tables/cCharacterEditMuscle.md)), [GUI and text](../../reference/data-classes/gui-and-text/index.md) ([`cCharacterEditCameraParam`](../../reference/data-classes/gui-and-text/cCharacterEditCameraParam.md), [`cCharacterEditCameraParam::cCameraParam`](../../reference/data-classes/gui-and-text/cCharacterEditCameraParam.cCameraParam.md), [`uCharacterEditCameraBase::cLimit`](../../reference/data-classes/gui-and-text/uCharacterEditCameraBase.cLimit.md)) and [Game data (other)](../../reference/data-classes/game-data-other/index.md) ([`cEditParam`](../../reference/data-classes/game-data-other/cEditParam.md), [`cEditValue`](../../reference/data-classes/game-data-other/cEditValue.md)), with classes in 2 more categories.
+
 ## Naming
 
 | Pattern | What | Files |

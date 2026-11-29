@@ -59,7 +59,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 Where 13 NPCs are met: each [`cNpcMeetingPlace`](../../data-classes/game-data-tables/cNpcMeetingPlace.md) names an NPC (Alan, Zerkin, Logan, Hancock, Cornelia, ...), a stage (The White Dragon Temple, Cave Harbor, Dana Centrum, Clan Hall) and a start position. See [NPCs](../../../explanation/features/npcs.md).
 
 <!-- data-model:generated begin -->
-The classes `rNpcMeetingPlace` holds its data in, from the DWARF layout records: 2 types with 3 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rNpcMeetingPlace` holds its data in, from the DWARF layout records: 2 types with 3 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rNpcMeetingPlace.mmd"
@@ -112,6 +112,36 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 13 records of `cNpcMeetingPlace` in 1 file. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 39 values compared in 1 file.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 13 | 13 | 13 | 13 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/npc/npc_common/etc/npc/*.nmp` | 1 | 13 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mNpcId` | 0x8 | 13 | 13 | `503` | `2513` | `1013` (1), `1016` (1), `1017` (1) |
+| `mStageNo` | 0xc | 13 | 4 | `200` | `930` | `200` (8), `203` (2), `930` (2) |
+| `mStartPosNo` | 0x10 | 13 | 12 | `1` | `71` | `6` (2), `1` (1), `2` (1) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/npc/npc_common/etc/npc/NpcMeetingPlace.nmp`.
+
 <!-- data-model:statistics end -->
 
 ## References

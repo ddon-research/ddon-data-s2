@@ -49,7 +49,7 @@ Where [quest](../../glossary.md#quest) markers go on a [stage](../../glossary.md
 The points a stage's quest markers can stand on *(inferred: the class name and the positions)*: one file per stage and marker set (1,086 files), each point a number and a world position. `st0100_marker_ect.qmi` holds 493 points of stage 100, [Lestania](../../glossary.md#lestania), the field (the name resolves through the stage list).
 
 <!-- data-model:generated begin -->
-The classes `rQuestMarkerInfo` holds its data in, from the DWARF layout records: 3 types with 3 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rQuestMarkerInfo` holds its data in, from the DWARF layout records: 3 types with 3 fields, 3 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rQuestMarkerInfo.mmd"
@@ -119,6 +119,43 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 4837 records in 1086 files. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1086 | 4837 | 0 | 2 | 493 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/quest/q#/quest/#/*.qmi` | 660 | 1542 |
+| `nativePC/rom/marker/st#_marker/scr/st#/etc/*.qmi` | 426 | 3295 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `GroupNo` |  | 4837 | 494 | `0` | `511` | `0` (875), `1` (809), `2` (417) |
+| `Pos.X` |  | 4837 | 4182 | `-286022.6` | `113337.56` | `0.0` (73), `-4508.9473` (48), `4545.232` (48) |
+| `Pos.Y` |  | 4837 | 3627 | `-16496.191` | `39982.83` | `0.0` (125), `-1500.0001` (102), `9166.5` (53) |
+| `Pos.Z` |  | 4837 | 4201 | `-355683.66` | `201108.06` | `0.0` (59), `-11998.544` (36), `6310.4004` (24) |
+| `UniqueId` |  | 4837 | 497 | `0` | `9010` | `0` (2798), `1` (887), `2` (220) |
+
+#### Classes the extractor names
+
+| Class | Objects |
+| --- | --- |
+| `QuestMarkerInfoInfo` | 4837 |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/marker/st0100_marker/scr/st0100/etc/st0100_marker_ect.qmi`.
+
 <!-- data-model:statistics end -->
 
 ## References

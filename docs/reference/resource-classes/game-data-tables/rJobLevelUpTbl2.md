@@ -61,7 +61,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`. The 
 What a job gains as it levels: [`cIncreaseParam2`](../../data-classes/game-data-tables/cIncreaseParam2.md) bands every ten levels with the attack, defence, magic attack and magic defence gained, one file per job. See [Human enemies and jobs](../../../explanation/resources/human-enemies-and-jobs.md).
 
 <!-- data-model:generated begin -->
-The classes `rJobLevelUpTbl2` holds its data in, from the DWARF layout records: 2 types with 5 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rJobLevelUpTbl2` holds its data in, from the DWARF layout records: 2 types with 5 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rJobLevelUpTbl2.mmd"
@@ -112,6 +112,38 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 198 records of `cIncreaseParam2` in 9 files. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 990 values compared in 9 files.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 9 | 198 | 22 | 22 | 22 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/base/obj/pl/pl#/param/jobleveluptbl/*.jlt2` | 9 | 198 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mLv` | 0x8 | 198 | 22 | `0` | `999` | `0` (9), `109` (9), `119` (9) |
+| `mAtk` | 0xc | 198 | 58 | `0` | `690` | `200` (27), `110` (13), `0` (9) |
+| `mDef` | 0x10 | 198 | 57 | `0` | `690` | `120` (28), `300` (16), `0` (9) |
+| `mMAtk` | 0x14 | 198 | 60 | `0` | `790` | `200` (27), `300` (15), `0` (9) |
+| `mMDef` | 0x18 | 198 | 61 | `0` | `690` | `110` (26), `300` (14), `0` (9) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/base/obj/pl/pl000000/param/jobleveluptbl/job01.jlt2`.
+
 <!-- data-model:statistics end -->
 
 ## References

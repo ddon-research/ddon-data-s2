@@ -57,7 +57,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`. Its 
 An `rDmLvPawnAdjParam` (`dmLvPawnAdj.cdl_pawn`) holds, for each pawn level 1 to 80, two multipliers, on base and on weapon stats. `getDmLvPawnAdjParam(lv)` finds the row.
 
 <!-- data-model:generated begin -->
-The classes `rDmLvPawnAdjParam` holds its data in, from the DWARF layout records: 2 types with 3 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rDmLvPawnAdjParam` holds its data in, from the DWARF layout records: 2 types with 3 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rDmLvPawnAdjParam.mmd"
@@ -109,6 +109,34 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 80 records of `cDmLvPawnAdjParam` in 1 file. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 80 | 80 | 80 | 80 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/game_common/obj/pl/pl#/param/etc/*.cdl_pawn` | 1 | 80 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mKeyLv` | 0x8 | 80 | 80 | `1` | `80` | `1` (1), `10` (1), `11` (1) |
+| `mLvAdjRateBase` | 0xc | 80 | 9 | `2` | `10` | `2` (45), `4` (15), `3` (10) |
+| `mLvAdjRateWep` | 0x10 | 80 | 9 | `2` | `10` | `4` (39), `3` (13), `5` (13) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/game_common/obj/pl/pl000000/param/etc/dmLvPawnAdj.cdl_pawn`.
+
 <!-- data-model:statistics end -->
 
 ## References

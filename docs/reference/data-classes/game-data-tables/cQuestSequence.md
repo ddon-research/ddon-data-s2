@@ -17,6 +17,17 @@
 | 0x8 | `mSeqNo` | `u32` |  | The quest's place in the order, 0 to 330. *(values)* |
 | 0xc | `mQstId` | `u32` |  | The quest ("Resolutions and Omens", "The Slumbering God", ...). *(names: the quest list through ddon-extractor)* |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cQuestSequence` records: 331 records in 1 file. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mSeqNo` | 0x8 | 331 | 331 | `0` | `330` | `0` (1), `1` (1), `10` (1) |
+| `mQstId` | 0xc | 331 | 331 | `1` | `90020401` | `1` (1), `10` (1), `11` (1) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

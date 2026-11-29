@@ -64,7 +64,7 @@ The first 8 of 11 members. [ddon-extractor](../../glossary.md#ddon-extractor)'s 
 What human enemies wear and wield: 57 [`cHumanEnemyEquip`](../../data-classes/game-data-tables/cHumanEnemyEquip.md) lists of ten item ids, one per equipment slot; the items are human-enemy entries of the item list (`人敵用`, "for human enemies", with the model's name, as 9910 `ab210060`). A [preset](rHumanEnemyPreset.md) names a list. See [Human enemies and jobs](../../../explanation/resources/human-enemies-and-jobs.md).
 
 <!-- data-model:generated begin -->
-The classes `rHumanEnemyEquip` holds its data in, from the DWARF layout records: 2 types with 11 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rHumanEnemyEquip` holds its data in, from the DWARF layout records: 2 types with 11 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rHumanEnemyEquip.mmd"
@@ -116,6 +116,44 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 57 records of `cHumanEnemyEquip` in 1 file. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 627 values compared in 1 file.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 57 | 57 | 57 | 57 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/game_common/param/hmem/*.hmeq` | 1 | 57 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mId` | 0x8 | 57 | 57 | `2` | `68` | `13` (1), `14` (1), `15` (1) |
+| `mMainWeaponId` | 0xc | 57 | 34 | `0` | `11392` | `0` (15), `10012` (2), `10017` (2) |
+| `mSubWeaponId` | 0x10 | 57 | 10 | `0` | `11387` | `0` (46), `10014` (2), `10019` (2) |
+| `mWearTopId` | 0x14 | 57 | 14 | `0` | `11203` | `0` (25), `9929` (9), `10041` (6) |
+| `mWearBottomId` | 0x18 | 57 | 11 | `0` | `11207` | `0` (28), `9932` (9), `9930` (8) |
+| `mHeadId` | 0x1c | 57 | 12 | `0` | `11184` | `0` (39), `11184` (4), `10003` (2) |
+| `mArmorId` | 0x20 | 57 | 28 | `0` | `11406` | `0` (21), `9910` (5), `9909` (4) |
+| `mHandId` | 0x24 | 57 | 15 | `0` | `11193` | `0` (31), `9872` (9), `9865` (2) |
+| `mLegId` | 0x28 | 57 | 15 | `0` | `11198` | `0` (28), `10067` (9), `9923` (4) |
+| `mAccessoryId` | 0x2c | 57 | 12 | `0` | `11209` | `0` (38), `9916` (5), `9911` (2) |
+| `mJewelry` | 0x30 | 57 | 1 | `0` | `0` | `0` (57) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/game_common/param/hmem/equiplist.hmeq`.
+
 <!-- data-model:statistics end -->
 
 ## References

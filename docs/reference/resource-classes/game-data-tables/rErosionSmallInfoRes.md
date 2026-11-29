@@ -59,7 +59,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 A smaller infected enemy's erosion in one [`cErosionSmallInfoRes`](../../data-classes/game-data-tables/cErosionSmallInfoRes.md) record: when it is cancelled and how much the enemy grows while eroded (14% to 30%) and shrinks back. Its 14 files all belong to infected kinds, from em010160, the Infected Hobgoblin, to em015910, the Severely Infected Demon. See [Erosion](../../../explanation/resources/erosion.md).
 
 <!-- data-model:generated begin -->
-The classes `rErosionSmallInfoRes` holds its data in, from the DWARF layout records: 2 types with 5 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rErosionSmallInfoRes` holds its data in, from the DWARF layout records: 2 types with 5 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rErosionSmallInfoRes.mmd"
@@ -110,6 +110,36 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 14 records of `cErosionSmallInfoRes` in 14 files. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 14 | 14 | 1 | 1 | 1 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/EM/EM#/obj/em/em#/params/*.eroSmall_info` | 14 | 14 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mCancelTimer` | 0x8 | 14 | 3 | `360` | `600` | `480` (6), `600` (5), `360` (3) |
+| `mCancelWaitTimer` | 0xc | 14 | 3 | `360` | `600` | `480` (6), `600` (5), `360` (3) |
+| `mScaleActiveRate` | 0x10 | 14 | 6 | `1.14` | `1.3` | `1.14` (6), `1.22` (3), `1.18` (2) |
+| `mScaleInActiveMax` | 0x14 | 14 | 5 | `0.88` | `1.07` | `0.92` (6), `0.88` (3), `0.9` (3) |
+| `mScaleInActiveMin` | 0x18 | 14 | 5 | `0.77` | `1` | `0.85` (6), `0.77` (3), `0.8` (3) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/EM/EM010160/obj/em/em010160/params/em010160.eroSmall_info`.
+
 <!-- data-model:statistics end -->
 
 ## References

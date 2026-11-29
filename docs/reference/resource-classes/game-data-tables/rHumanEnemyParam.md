@@ -58,7 +58,7 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cHumanEnemyParam>::load` (0x1
 A human enemy's stats by level: each [`cHumanEnemyParam`](../../data-classes/game-data-tables/cHumanEnemyParam.md) is a whole player-style [`nJobParam::cJobInfo`](../../data-classes/game-data-tables/nJobParam.cJobInfo.md) (attack, defence, every resistance) plus the enemy's HP, guard and weapon power. 76 files, 924 records. See [Human enemies and jobs](../../../explanation/resources/human-enemies-and-jobs.md).
 
 <!-- data-model:generated begin -->
-The classes `rHumanEnemyParam` holds its data in, from the DWARF layout records: 3 types with 52 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rHumanEnemyParam` holds its data in, from the DWARF layout records: 3 types with 52 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rHumanEnemyParam.mmd"
@@ -124,6 +124,39 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 924 records of `cHumanEnemyParam` in 76 files. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 76 | 924 | 3 | 12 | 17 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/EM/EM#/obj/hmem/em#/params/*.hmeparam` | 56 | 736 |
+| `nativePC/rom/npc/npc_common/obj/npc/*.hmeparam` | 20 | 188 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mMaxHp` | 0x70 | 924 | 264 | `162` | `65000` | `2976` (32), `4092` (23), `2884` (20) |
+| `mGuardDef` | 0x74 | 924 | 17 | `0` | `5000` | `5000` (736), `0` (155), `484` (6) |
+| `mWepAtk` | 0x78 | 924 | 109 | `23` | `3360` | `168` (58), `372` (58), `533` (58) |
+| `mWepMAtk` | 0x7c | 924 | 114 | `0` | `3319` | `231` (59), `168` (58), `372` (58) |
+| `mGuardCounterCnt` | 0x80 | 924 | 5 | `0` | `9` | `3` (803), `0` (56), `6` (41) |
+| `mReturnTerritoryContTime` | 0x84 | 924 | 1 | `5400` | `5400` | `5400` (924) |
+| `mBeardownEffective` | 0x88 | 924 | 1 | `0` | `0` | `0` (924) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/EM/EM011000/obj/hmem/em011000/params/em011000.hmeparam`.
+
 <!-- data-model:statistics end -->
 
 ## References

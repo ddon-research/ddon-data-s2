@@ -63,7 +63,7 @@ The first 8 of 19 members.
 Where [rLayout](rLayout.md) places a stage's enemies, NPCs and objects, the group parameter list says when each group of them appears. A file holds one `cGroupParam` per layout group of a stage (`st0100_e.gpl` holds [Lestania](../../glossary.md#lestania)'s enemy groups): the layouts it covers, by stage, group and split; when it loads (gated by a lot flag, a [quest](../../glossary.md#quest)'s layout flag, a random choice or a stage); when its units are set (when a player enters one of its area-hit shapes, or by a simple event, up to a maximum); and when it is removed. The shapes are the zone shapes of [Zones and navigation](../../../explanation/resources/stage-zones-and-navigation.md): boxes over four ground points, spheres, cylinders, cones and boxes, all loaded into one buffer the file's counts size. Most of `cGroupParam`'s 56 members are not in the file at all: they are the group's state at run time, its live units, the drops and named-enemy parameters the server sends.
 
 <!-- data-model:generated begin -->
-The classes `rLayoutGroupParamList` holds its data in, from the DWARF layout records: 23 types with 192 fields, 11 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rLayoutGroupParamList` holds its data in, from the DWARF layout records: 23 types with 192 fields, 11 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rLayoutGroupParamList.mmd"
@@ -165,6 +165,116 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 17384 records in 2054 files. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 2054 | 17384 | 1 | 1 | 512 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/stage/st#/st#/scr/st#/etc/*.gpl` | 1132 | 16462 |
+| `nativePC/rom/stage/st#/st#/scr/pd/pd#/etc/*.gpl` | 922 | 922 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `AllocInfo.AreaHitShapeArrayNum` |  | 2024 | 68 | `0` | `1100` | `0` (1602), `2` (65), `4` (44) |
+| `AllocInfo.IdArrayNum` |  | 2024 | 66 | `0` | `840` | `1` (685), `2` (354), `3` (174) |
+| `AllocInfo.LifeAreaArrayNum` |  | 2024 | 29 | `0` | `488` | `0` (1803), `1` (33), `9` (22) |
+| `AllocInfo.ShapeAllocInfo.ShapeAABBArrayNum` |  | 2024 | 1 | `0` | `0` | `0` (2024) |
+| `AllocInfo.ShapeAllocInfo.ShapeBoxArrayNum` |  | 2024 | 67 | `0` | `1100` | `0` (1604), `2` (65), `4` (44) |
+| `AllocInfo.ShapeAllocInfo.ShapeConeArrayNum` |  | 2024 | 1 | `0` | `0` | `0` (2024) |
+| `AllocInfo.ShapeAllocInfo.ShapeCylinderArrayNum` |  | 2024 | 7 | `0` | `16` | `0` (2013), `2` (3), `1` (2) |
+| `AllocInfo.ShapeAllocInfo.ShapeOBBArrayNum` |  | 2024 | 1 | `0` | `0` | `0` (2024) |
+| `AllocInfo.ShapeAllocInfo.ShapeSphereArrayNum` |  | 2024 | 1 | `0` | `0` | `0` (2024) |
+| `AreaId` |  | 2024 | 18 | `-1` | `17` | `1` (246), `15` (223), `5` (197) |
+| `AreaName.En` |  | 1996 | 17 |  |  | `"Hidell Plains"` (246), `"Farana Plains"` (223), `"Dowe Valley"` (197) |
+| `AreaName.Jp` |  | 1996 | 17 |  |  | `"Hidell Plains"` (246), `"Farana Plains"` (223), `"Dowe Valley"` (197) |
+| `GroupList` |  | 2024 | 61 |  |  | `[0, 1, 2, 3, 2147483652, 5, …]` (386), `[2147483648, 1, 2, 3, 4, 5, …]` (263), `[0, 1, 2, 3, 4, 5, …]` (162) |
+| `GroupParamBuff[].AreaHitShapeList` |  | 10388 | 1 |  |  | `[]` (10388) |
+| `GroupParamBuff[].DataCommon.Group` |  | 10412 | 507 | `0` | `511` | `4` (1121), `0` (783), `2` (768) |
+| `GroupParamBuff[].DataCommon.HasMarkerPos` |  | 10412 | 2 |  |  | `false` (10243), `true` (169) |
+| `GroupParamBuff[].DataCommon.IsDisableSplit` |  | 10412 | 2 |  |  | `false` (8565), `true` (1847) |
+| `GroupParamBuff[].DataCommon.IsParts` |  | 10412 | 1 |  |  | `false` (10412) |
+| `GroupParamBuff[].DataCommon.Priority` |  | 10412 | 1 | `0` | `0` | `0` (10412) |
+| `GroupParamBuff[].DataLotFlag.DataLotFlag` |  | 10412 | 72 | `3452764160` | `3452764290` | `3452764160` (10214), `3452764161` (30), `3452764162` (19) |
+| `GroupParamBuff[].DataLotFlag.LotFlagNo` |  | 10412 | 72 | `0` | `130` | `0` (10214), `1` (30), `2` (19) |
+| `GroupParamBuff[].DeleteCondition1.DeleteCondition` |  | 10412 | 2 | `0` | `1` | `0` (10225), `1` (187) |
+| `GroupParamBuff[].DeleteCondition1.LayoutFlag` |  | 10412 | 1 |  |  | `false` (10412) |
+| `GroupParamBuff[].DeleteCondition1.LotFlag` |  | 10412 | 2 |  |  | `false` (10225), `true` (187) |
+| `GroupParamBuff[].DeleteCondition2.DeleteCondition` |  | 10412 | 2 | `0` | `1` | `0` (10256), `1` (156) |
+| `GroupParamBuff[].DeleteCondition2.LayoutFlag` |  | 10412 | 1 |  |  | `false` (10412) |
+| `GroupParamBuff[].DeleteCondition2.LotFlag` |  | 10412 | 2 |  |  | `false` (10256), `true` (156) |
+| `GroupParamBuff[].GuardData.LayoutFlagNo` |  | 10412 | 324 | `0` | `5339` | `0` (9975), `5094` (8), `5095` (8) |
+| `GroupParamBuff[].GuardData.QuestNo` |  | 10412 | 100 | `0` | `90020403` | `0` (9998), `50204000` (70), `70022001` (18) |
+| `GroupParamBuff[].KillAreaList[].AngleFlag` |  | 4552 | 1 |  |  | `false` (4552) |
+| `GroupParamBuff[].KillAreaList[].CheckAngle` |  | 4552 | 1 | `0.0` | `0.0` | `0.0` (4552) |
+| `GroupParamBuff[].KillAreaList[].CheckRange` |  | 4552 | 1 | `0.0` | `0.0` | `0.0` (4552) |
+| `GroupParamBuff[].KillAreaList[].CheckToward` |  | 4552 | 1 | `0.0` | `0.0` | `0.0` (4552) |
+| `GroupParamBuff[].KillAreaList[].Name` |  | 4552 | 15 |  |  | `""` (4499), `"上空用１"` (4), `"上空用１０"` (4) |
+| `GroupParamBuff[].KillAreaList[].ShapeType` |  | 4552 | 2 | `1` | `3` | `1` (4538), `3` (14) |
+| `GroupParamBuff[].KillAreaList[].TowardFlag` |  | 4552 | 1 |  |  | `false` (4552) |
+| `GroupParamBuff[].KillAreaList[].Zone.Bottom` |  | 4538 | 1 | `0.0` | `0.0` | `0.0` (4538) |
+| `GroupParamBuff[].KillAreaList[].Zone.ConcaveCrossPos.X` |  | 4538 | 1 | `0.0` | `0.0` | `0.0` (4538) |
+| `GroupParamBuff[].KillAreaList[].Zone.ConcaveCrossPos.Y` |  | 4538 | 3822 | `-293018.16` | `106977.734` | `-7000.0` (16), `-8000.0` (16), `-1502.1459` (15) |
+| `GroupParamBuff[].KillAreaList[].Zone.ConcaveCrossPos.Z` |  | 4538 | 3505 | `-47533.516` | `40040.97` | `-1000.0` (104), `752.5747` (33), `-1508.9475` (24) |
+| `GroupParamBuff[].KillAreaList[].Zone.ConcaveStatus` |  | 4538 | 3 | `0` | `256` | `1` (4531), `0` (4), `256` (3) |
+| `GroupParamBuff[].KillAreaList[].Zone.Decay` |  | 4552 | 1 | `1.0` | `1.0` | `1.0` (4552) |
+| `GroupParamBuff[].KillAreaList[].Zone.FlgConvex` |  | 4538 | 1 |  |  | `false` (4538) |
+| `GroupParamBuff[].KillAreaList[].Zone.Height` |  | 4538 | 3435 | `479.6455` | `117397.41` | `2000.0` (363), `8000.0` (19), `7000.0` (16) |
+| `GroupParamBuff[].KillAreaList[].Zone.IsNativeData` |  | 4552 | 1 |  |  | `false` (4552) |
+| `GroupParamBuff[].KillAreaList[].Zone.Vertex[].X` |  | 18152 | over 10000 | `-344765.5` | `221256.7` | `-1000.0` (208), `752.5747` (66), `-1508.9475` (48) |
+| `GroupParamBuff[].KillAreaList[].Zone.Vertex[].Y` |  | 18152 | over 10000 | `-366671.88` | `216097.02` | `0.0` (4575), `-1000.0` (113), `752.5747` (33) |
+| `GroupParamBuff[].KillAreaList[].Zone.Vertex[].Z` |  | 18152 | over 10000 | `-373571.47` | `193173.72` | `0.0` (4548), `-1000.0` (106), `752.5747` (33) |
+| `GroupParamBuff[].KillAreaList[].ZoneBoundingBox.Maxpos.X` |  | 4552 | 3699 | `-431602080.0` | `40040.97` | `-1000.0` (102), `752.5747` (33), `-4000.0` (19) |
+| `GroupParamBuff[].KillAreaList[].ZoneBoundingBox.Maxpos.Y` |  | 4552 | 4084 | `-431602080.0` | `199976.27` | `50.00006` (43), `-431602080.0` (14), `-19786.463` (12) |
+| `GroupParamBuff[].KillAreaList[].ZoneBoundingBox.Maxpos.Z` |  | 4552 | 2 | `-431602080.0` | `0.0` | `0.0` (4538), `-431602080.0` (14) |
+| `GroupParamBuff[].KillAreaList[].ZoneBoundingBox.Minpos.X` |  | 4552 | 3990 | `-372951.25` | `213361.56` | `-21017.957` (15), `-26823.434` (14), `0.0` (14) |
+| `GroupParamBuff[].KillAreaList[].ZoneBoundingBox.Minpos.Y` |  | 4552 | 1 | `0.0` | `0.0` | `0.0` (4552) |
+| `GroupParamBuff[].KillAreaList[].ZoneBoundingBox.Minpos.Z` |  | 4552 | 3835 | `-282976.3` | `111364.51` | `0.0` (256), `-50.00006` (55), `-50.0` (44) |
+| `GroupParamBuff[].KillAreaType` |  | 10412 | 2 | `0` | `1` | `0` (7297), `1` (3115) |
+| `GroupParamBuff[].KillAreaTypeName` |  | 10412 | 2 |  |  | `"KILL_AREA_ALL"` (7297), `"KILL_AREA_SHAPE"` (3115) |
+| `GroupParamBuff[].LayoutIdArray[].LayoutID.Area` |  | 14392 | 292 | `0` | `960` | `100` (2143), `12` (595), `121` (452) |
+| `GroupParamBuff[].LayoutIdArray[].LayoutID.Group` |  | 14392 | 1 | `0` | `0` | `0` (14392) |
+| `GroupParamBuff[].LayoutIdArray[].LayoutID.LayoutId` |  | 14392 | 5460 | `0` | `2194728288356` | `17179869184` (233), `17179869196` (200), `17179869195` (182) |
+| `GroupParamBuff[].LayoutIdArray[].SplitID.SplitId` |  | 14392 | 733 | `0` | `176093659162` | `0` (4586), `1` (1455), `2` (1146) |
+
+And 118 fields more.
+
+#### Classes the extractor names
+
+| Class | Objects |
+| --- | --- |
+| `AreaHitShape` | 7491 |
+| `AreaHitShapeNativeAllocInfo` | 2024 |
+| `GroupParam` | 10412 |
+| `GroupParamDataCommon` | 10412 |
+| `GroupParamDataLotFlag` | 10412 |
+| `GroupParamDeleteCondition` | 20824 |
+| `GroupParamGuardData` | 10412 |
+| `GroupParamId` | 14392 |
+| `GroupParamLifeArea` | 2208 |
+| `GroupParamLoadCondition` | 41648 |
+| `GroupParamSetCondition` | 31236 |
+| `LayoutGroupParamList` | 2024 |
+| `LayoutGroupParamNativeAllocInfo` | 2024 |
+| `LayoutLayoutId` | 14392 |
+| `LayoutSplitId` | 14392 |
+| `ZoneShapeInfoArea` | 7444 |
+| `ZoneShapeInfoCylinder` | 47 |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/stage/st0100/st0100/scr/st0100/etc/st0100_e.gpl`.
+
 <!-- data-model:statistics end -->
 
 ## References

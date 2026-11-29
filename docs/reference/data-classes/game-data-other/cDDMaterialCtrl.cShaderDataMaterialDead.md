@@ -17,6 +17,10 @@
 | --- | --- | --- | --- | --- |
 | 0x30 | `mSubColor` | `MtVector3` | 16 | The colour of a dead body. *(inferred: the name)* |
 
+## Values
+
+No `cDDMaterialCtrl::cShaderDataMaterialDead` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cDDMaterialCtrl::cShaderDataMaterialDead::MyDTI::newInstance` (`shared/cDDMaterialCtrl.cpp`)

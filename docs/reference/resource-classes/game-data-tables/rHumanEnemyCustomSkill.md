@@ -62,7 +62,7 @@ The first 8 of 9 members. [ddon-extractor](../../glossary.md#ddon-extractor)'s J
 The custom skills human enemies fight with: 56 [`cHumanEnemyCustomSkill`](../../data-classes/game-data-tables/cHumanEnemyCustomSkill.md) lists of four skills and their levels, which a [preset](rHumanEnemyPreset.md) names. How a human enemy is assembled: [Human enemies and jobs](../../../explanation/resources/human-enemies-and-jobs.md).
 
 <!-- data-model:generated begin -->
-The classes `rHumanEnemyCustomSkill` holds its data in, from the DWARF layout records: 2 types with 9 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rHumanEnemyCustomSkill` holds its data in, from the DWARF layout records: 2 types with 9 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rHumanEnemyCustomSkill.mmd"
@@ -113,6 +113,42 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 56 records of `cHumanEnemyCustomSkill` in 1 file. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 504 values compared in 1 file.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 56 | 56 | 56 | 56 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/game_common/param/hmem/*.hmcs` | 1 | 56 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mId` | 0x8 | 56 | 56 | `1` | `57` | `1` (1), `10` (1), `11` (1) |
+| `mCustomSkill0` | 0xc | 56 | 11 | `0` | `12` | `1` (15), `2` (11), `4` (7) |
+| `mCustomSkill1` | 0x10 | 56 | 10 | `0` | `10` | `1` (9), `8` (9), `0` (8) |
+| `mCustomSkill2` | 0x14 | 56 | 9 | `0` | `11` | `0` (21), `8` (10), `5` (8) |
+| `mCustomSkill3` | 0x18 | 56 | 7 | `0` | `8` | `0` (34), `5` (7), `4` (6) |
+| `mCustomLevel0` | 0x1c | 56 | 5 | `0` | `10` | `3` (19), `5` (15), `7` (13) |
+| `mCustomLevel1` | 0x20 | 56 | 5 | `0` | `10` | `3` (17), `5` (14), `7` (13) |
+| `mCustomLevel2` | 0x24 | 56 | 5 | `0` | `10` | `0` (21), `5` (11), `3` (10) |
+| `mCustomLevel3` | 0x28 | 56 | 5 | `0` | `10` | `0` (35), `7` (9), `5` (5) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/game_common/param/hmem/customlist.hmcs`.
+
 <!-- data-model:statistics end -->
 
 ## References

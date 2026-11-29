@@ -58,7 +58,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 26 [`cNpcConstItem`](../../data-classes/game-data-tables/cNpcConstItem.md) pairs of a weapon model tag and an offset, in the shared NPC data. The tags fall in the range of [rWeaponResTable](rWeaponResTable.md)'s `mMTag`; what the offset selects is not traced.
 
 <!-- data-model:generated begin -->
-The classes `rNpcConstItem` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rNpcConstItem` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rNpcConstItem.mmd"
@@ -111,6 +111,35 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 26 records of `cNpcConstItem` in 1 file. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 52 values compared in 1 file.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 26 | 26 | 26 | 26 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/npc/npc_common/etc/npc/*.nci` | 1 | 26 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mMTag` | 0x8 | 26 | 20 | `0` | `1089` | `1089` (3), `615` (3), `618` (3) |
+| `mOffset` | 0xc | 26 | 12 | `0` | `11` | `1` (13), `2` (3), `0` (1) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/npc/npc_common/etc/npc/npcConstItem.nci`.
+
 <!-- data-model:statistics end -->
 
 ## References

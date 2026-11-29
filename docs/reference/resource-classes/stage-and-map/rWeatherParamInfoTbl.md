@@ -61,7 +61,7 @@ The first 8 of 9 members. † [ddon-extractor](../../glossary.md#ddon-extractor)
 A weather parameter table says how each weather looks in a stage: one record per weather (1 to 3) with the sky and cloud parameters, the light's scales and colours, the weather's sound and volume, the star brightness, the fog ([rWeatherFogInfo](rWeatherFogInfo.md)) and the cloud models. 64 tables, 182 records. See [Weather](../../../explanation/features/weather.md).
 
 <!-- data-model:generated begin -->
-The classes `rWeatherParamInfoTbl` holds its data in, from the DWARF layout records: 5 types with 32 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rWeatherParamInfoTbl` holds its data in, from the DWARF layout records: 5 types with 32 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rWeatherParamInfoTbl.mmd"
@@ -129,6 +129,40 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 182 records of `cWeatherParamInfo` in 64 files. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 910 values compared in 64 files.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 64 | 182 | 2 | 3 | 3 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/stage/st#/st#/scr/sky/*.wtl` | 58 | 164 |
+| `nativePC/rom/stage/edit/character_edit_#/scr/sky/*.wtl` | 5 | 15 |
+| `nativePC/rom/title/scr/sky/*.wtl` | 1 | 3 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mWeatherID` | 0x70 | 182 | 3 | `1` | `3` | `2` (64), `3` (64), `1` (54) |
+| `mWeatherSoundVolume` | 0x74 | 182 | 3 | `0` | `1` | `0` (64), `0.5` (64), `1` (54) |
+| `mWeatherStarIntensity` | 0x78 | 182 | 2 | `1` | `30` | `30` (118), `1` (64) |
+| `mLightMainIntensityScale` | 0x7c | 182 | 4 | `1.26` | `3.6` | `1.26` (64), `3` (54), `3.6` (53) |
+| `mLightMainSatuationScale` | 0x80 | 182 | 1 | `1` | `1` | `1` (182) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/stage/st0211/st0211/scr/sky/w_param_def.wtl`.
+
 <!-- data-model:statistics end -->
 
 ## References

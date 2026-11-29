@@ -24,6 +24,23 @@
 | 0x30 | `mLimitMin` | `f32` |  | The lowest angle, in degrees, 0 or -180. *(inferred: the name)* |
 | 0x34 | `mLimitMax` | `f32` |  | The highest angle, 0 or 180. *(inferred: the name)* |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cJointEx2` records: 1102 records in 120 files. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mJntNo` | 0x8 | 1102 | 33 | `54` | `251` | `58` (105), `54` (104), `57` (94) |
+| `mRefJntNo` | 0x9 | 1102 | 33 | `4` | `117` | `6` (116), `12` (110), `8` (110) |
+| `mAxis` | 0xa | 1102 | 6 | `1` | `7` | `7` (410), `1` (363), `2` (122) |
+| `mLimitAxis` | 0xb | 1102 | 2 | `0` | `3` | `0` (1098), `3` (4) |
+| `mRate` | 0xc | 1102 | 2 | `0.5` | `1` | `0.5` (1098), `1` (4) |
+| `mTwistRate` | 0x10 | 1102 | 3 | `0` | `0.8` | `0` (1031), `0.25` (62), `0.8` (9) |
+| `mLimitMin` | 0x30 | 1102 | 2 | `-180` | `0` | `0` (1100), `-180` (2) |
+| `mLimitMax` | 0x34 | 1102 | 2 | `0` | `180` | `0` (1100), `180` (2) |
+
 ## Where the code reads it
 
 - `allocData` (`rJointEx2/rJointEx2.cpp`)

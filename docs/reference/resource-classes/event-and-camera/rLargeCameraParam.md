@@ -51,7 +51,7 @@ An [rTbl2](../../formats/rtbl2.md) table of `cLargeCameraParam` records, read by
 `em_large_camera.lcp` tells the camera how to frame large enemies: per enemy id two distances, a camera kind and a group flag. Its 137 ids resolve through the enemy names for 132 of them, such as the Cyclops and its armoured kind (both 1,000 and 1,400), the Grand Ent (1,800 and 2,500) and the Troll.
 
 <!-- data-model:generated begin -->
-The classes `rLargeCameraParam` holds its data in, from the DWARF layout records: 2 types with 5 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rLargeCameraParam` holds its data in, from the DWARF layout records: 2 types with 5 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rLargeCameraParam.mmd"
@@ -102,6 +102,38 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 137 records of `cLargeCameraParam` in 1 file. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 685 values compared in 1 file.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 137 | 137 | 137 | 137 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/camera/param/*.lcp` | 1 | 137 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mEmId` | 0x8 | 137 | 137 | `66310` | `545044` | `132098` (1), `132099` (1), `132352` (1) |
+| `mRange1` | 0xc | 137 | 7 | `800` | `8000` | `800` (47), `1000` (37), `1200` (22) |
+| `mRange2` | 0x10 | 137 | 8 | `1000` | `10000` | `1000` (46), `1400` (37), `1600` (22) |
+| `mCamera` | 0x14 | 137 | 6 | `0` | `5` | `1` (49), `0` (44), `2` (27) |
+| `mGroup` | 0x18 | 137 | 2 |  |  | `false` (119), `true` (18) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/camera/param/em_large_camera.lcp`.
+
 <!-- data-model:statistics end -->
 
 ## References

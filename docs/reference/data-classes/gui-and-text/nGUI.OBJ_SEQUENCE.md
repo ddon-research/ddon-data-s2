@@ -27,6 +27,10 @@
 | 0x10 | `paramIndex` | `u32` |  | The index of the first animated parameter. |
 | 0x10 | `pParam` | `nGUI::PARAM*` |  | The first animated parameter (`setData`). |
 
+## Values
+
+No `nGUI::OBJ_SEQUENCE` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `rGUI::setData` (`rGUI/rGUI.cpp`)

@@ -60,7 +60,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 An `rCharacterEditVoicePalette` lists the voices: `hm_m`, `hm_f` for the player and `pw_m`, `pw_f` for pawns, voices 1 to 12, each with flags and a name message.
 
 <!-- data-model:generated begin -->
-The classes `rCharacterEditVoicePalette` holds its data in, from the DWARF layout records: 3 types with 6 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rCharacterEditVoicePalette` holds its data in, from the DWARF layout records: 3 types with 6 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rCharacterEditVoicePalette.mmd"
@@ -117,6 +117,36 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 42 records of `cCharacterEditVoicePalette` in 4 files. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 126 values compared in 4 files.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 4 | 42 | 9 | 12 | 12 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/character_edit_common/obj/pl/pl#/edit/palette/common/*.edt_voice_pal` | 4 | 42 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mUID` | 0x14 | 42 | 12 | `1` | `12` | `1` (4), `2` (4), `3` (4) |
+| `mVoiceFlag` | 0x18 | 42 | 2 | `0` | `3` | `0` (30), `3` (12) |
+| `mNameIndex` | 0x1c | 42 | 13 | `0` | `12` | `0` (30), `1` (1), `10` (1) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/character_edit_common/obj/pl/pl000000/edit/palette/common/hm_f.edt_voice_pal`.
+
 <!-- data-model:statistics end -->
 
 ## References

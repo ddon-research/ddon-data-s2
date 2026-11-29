@@ -18,6 +18,17 @@
 | 0x18 | `mPath` | `cResPath<rTexture>` | 8 | The make-up, scar or eyebrow texture, an [rTexture](../../resource-classes/texture-and-material/rTexture.md) path. |
 | 0x20 | `mRandom` | `u32` |  | Whether the random button may pick it (0 or 2) *(inferred from the name)*. |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cCharacterEditTexturePalette` records: 186 records in 7 files. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mUID` | 0x14 | 186 | 55 | `0` | `126` | `0` (7), `1` (4), `10` (4) |
+| `mRandom` | 0x20 | 186 | 2 | `0` | `2` | `0` (172), `2` (14) |
+
 ## Where the code reads it
 
 - `allocData` (`rCharacterEditTexturePalette/rCharacterEditTexturePalette.cpp`)

@@ -51,7 +51,7 @@ Which battle music plays against which enemy: per entry an enemy id, a music num
 `sound_boss_bgm.sbb` picks the battle music for an enemy: each of its 172 records an enemy id, a music number and the stream request that holds the music. 114 of the ids resolve through the enemy names, the Cyclops and its armoured kind among them (music 60) and the Troll (68); 53 records give music 0.
 
 <!-- data-model:generated begin -->
-The classes `rSoundBossBgm` holds its data in, from the DWARF layout records: 3 types with 3 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rSoundBossBgm` holds its data in, from the DWARF layout records: 3 types with 3 fields, 3 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rSoundBossBgm.mmd"
@@ -107,6 +107,46 @@ No function outside these classes' own methods names them.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 172 records in 1 file. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 172 | 172 | 172 | 172 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/sound/sound_game_common/sound/stream/bgm/bgm_battle/*.sbb` | 1 | 172 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `BgmNo` |  | 172 | 27 | `0` | `171` | `0` (53), `60` (15), `63` (14) |
+| `EnemyId` |  | 172 | 120 | `66320` | `4294967295` | `4294967295` (53), `132098` (1), `132099` (1) |
+| `EnemyName.En` |  | 114 | 69 |  |  | `"Cyclops"` (7), `"Bifrest"` (3), `"Black Knight"` (3) |
+| `EnemyName.Jp` |  | 114 | 69 |  |  | `"Cyclops"` (7), `"Bifrest"` (3), `"Black Knight"` (3) |
+| `SrqrId.PathCRC` |  | 172 | 2 | `0` | `1815401762` | `1815401762` (119), `0` (53) |
+| `SrqrId.ResourceID` |  | 172 | 2 | `0` | `1620658146629702946` | `1620658146629702946` (119), `0` (53) |
+| `SrqrId.Type` |  | 172 | 2 | `0` | `377338879` | `377338879` (119), `0` (53) |
+| `SrqrId.TypeName` |  | 172 | 2 |  |  | `"rSoundStreamRequest"` (119), `"0"` (53) |
+
+#### Classes the extractor names
+
+| Class | Objects |
+| --- | --- |
+| `ResourceInfoS` | 172 |
+| `SoundBossBgm` | 172 |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/sound/sound_game_common/sound/stream/bgm/bgm_battle/sound_boss_bgm.sbb`.
+
 <!-- data-model:statistics end -->
 
 ## References

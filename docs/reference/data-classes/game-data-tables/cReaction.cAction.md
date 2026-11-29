@@ -20,6 +20,10 @@
 | 0x10 | `mActNoAir` | `u32` |  | The action in the air. *(inferred: the field name)* |
 | 0x14 | `mActNoDown` | `u32` |  | The action while down. *(inferred: the field name)* |
 
+## Values
+
+No `cReaction::cAction` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cReaction::cAction::MyDTI::newInstance` (`shared/rReaction.cpp`)

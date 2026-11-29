@@ -17,6 +17,14 @@
 | 0x8 | `mRegenerateTimer` | `f32[4]` |  | Four regeneration timers of the erosion, one per stage of its regrowth; all four read per record. *(inferred: the field name; the unit is not traced)* |
 | 0x18 | `mCancelTimer` | `f32[5]` |  | Five timers after which the erosion is cancelled. *(inferred: the field name; the unit is not traced)* |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cErosionInfoRes` records: 35 records in 8 files. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+No field holds a printed value.
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

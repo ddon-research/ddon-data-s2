@@ -28,6 +28,20 @@
 | --- | --- | --- |
 | `DATA_VERSION` | 1 | The file version: `load` fails unless the `u32` at offset 0 equals it (`getDataVersion()`, [rTbl2](../../formats/rtbl2.md)). |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cDmVecWeightParam` records: 3 records in 1 file. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mWeight` | 0x8 | 3 | 3 | `0` | `90` | `0` (1), `40` (1), `90` (1) |
+| `mWeightAdjSpeedXZ` | 0xc | 3 | 1 | `1` | `1` | `1` (3) |
+| `mWeightAdjSpeedY` | 0x10 | 3 | 3 | `1` | `1.05` | `1` (1), `1.02` (1), `1.05` (1) |
+| `mWeightAdjAccXZ` | 0x14 | 3 | 3 | `1` | `1.2` | `1` (1), `1.1` (1), `1.2` (1) |
+| `mWeightAdjAccY` | 0x18 | 3 | 3 | `1` | `1.2` | `1` (1), `1.1` (1), `1.2` (1) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

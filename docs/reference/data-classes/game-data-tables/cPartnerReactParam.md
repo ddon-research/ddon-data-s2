@@ -29,6 +29,21 @@
 | --- | --- | --- |
 | `DATA_VERSION` | 4 | The format version the load expects; the file carries it first. *(the enumerator; the r* page's At a glance)* |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cPartnerReactParam` records: 70 records in 1 file. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mIsNmlAct` | 0x8 | 70 | 2 |  |  | `false` (69), `true` (1) |
+| `mActNo` | 0xc | 70 | 70 | `0` | `222` | `0` (1), `1` (1), `10` (1) |
+| `mNpcMotNo` | 0x10 | 70 | 5 | `0` | `60` | `15` (26), `59` (23), `60` (10) |
+| `mNpcMotNo2` | 0x12 | 70 | 8 | `0` | `21` | `20` (19), `14` (13), `6` (12) |
+| `mNpcMotNo3` | 0x14 | 70 | 10 | `0` | `18` | `18` (16), `10` (12), `7` (9) |
+| `mNpcMotNo4` | 0x16 | 70 | 41 | `0` | `58` | `5` (6), `0` (4), `22` (4) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

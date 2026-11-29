@@ -27,6 +27,19 @@
 | --- | --- | --- |
 | `DATA_VERSION` | 1 |  |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cSndPitchLimitData` records: 42 records in 2 files. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mVoiceType` | 0x8 | 42 | 12 | `1` | `12` | `1` (4), `2` (4), `3` (4) |
+| `mSex` | 0xc | 42 | 2 | `0` | `1` | `0` (21), `1` (21) |
+| `mLimitUpper` | 0x10 | 42 | 1 | `120` | `120` | `120` (42) |
+| `mLimitDowner` | 0x14 | 42 | 1 | `-120` | `-120` | `-120` (42) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

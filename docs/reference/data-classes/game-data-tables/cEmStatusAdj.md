@@ -20,6 +20,20 @@
 | 0x14 | `mStaminaDamageAtkAdj` | `f32` |  | The stamina damage adjustment while raging, 0.4 to 1.3 (read by `makeGuardAttackInfo`) *(inferred: the name)*. |
 | 0x18 | `mOcdAtkAdj` | `f32` |  | Added to the status ocd attack adjustment of each of the 31 conditions while raging (`makeDamageStatusAdj`); 0.15 to 0.5. |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cEmStatusAdj` records: 96 records in 96 files. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mDamageAtkAdj` | 0x8 | 96 | 3 | `0.1` | `0.2` | `0.2` (87), `0.1` (5), `0.15` (4) |
+| `mShrinkAtkAdj` | 0xc | 96 | 1 | `0.2` | `0.2` | `0.2` (96) |
+| `mBlowAtkAdj` | 0x10 | 96 | 1 | `0.2` | `0.2` | `0.2` (96) |
+| `mStaminaDamageAtkAdj` | 0x14 | 96 | 4 | `0.4` | `1.3` | `0.5` (87), `0.4` (4), `1` (4) |
+| `mOcdAtkAdj` | 0x18 | 96 | 3 | `0.15` | `0.5` | `0.3` (88), `0.15` (4), `0.5` (4) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

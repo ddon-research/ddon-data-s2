@@ -60,7 +60,7 @@ No `save` of its own; the reconstruction's derived save writes the same fields b
 An `rCharacterEditColorDef` is a colour palette of the character editor: `color_hair`, `color_makeup` and `color_skin` (`character_edit_common/obj/pl/pl000000/edit/palette/common/`), 130, 90 and 95 entries. Each entry is offered (`mUse`), and holds the colour as floats for the model and as a packed colour for the swatch, beside the palette base's icon, release version and flags ([cCharacterEditPaletteBase](../../data-classes/game-data-tables/cCharacterEditPaletteBase.md)). [Character edit palettes](../../../explanation/resources/character-edit-palettes.md) explains the family.
 
 <!-- data-model:generated begin -->
-The classes `rCharacterEditColorDef` holds its data in, from the DWARF layout records: 3 types with 6 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rCharacterEditColorDef` holds its data in, from the DWARF layout records: 3 types with 6 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rCharacterEditColorDef.mmd"
@@ -118,6 +118,34 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 315 records of `cCharacterEditColorDef` in 3 files. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 315 values compared in 3 files.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 3 | 315 | 90 | 95 | 130 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/character_edit_common/obj/pl/pl#/edit/palette/common/*.edt_color_def` | 3 | 315 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mUse` | 0x14 | 315 | 1 |  |  | `true` (315) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/character_edit_common/obj/pl/pl000000/edit/palette/common/color_hair.edt_color_def`.
+
 <!-- data-model:statistics end -->
 
 ## References

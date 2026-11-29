@@ -20,6 +20,10 @@
 | 0x10 | `mLevel` | `u16` |  | The enemy's level. *(inferred: the name)* |
 | 0x12 | `mRank` | `u8` |  | The enemy's rank. *(inferred: the name)* |
 
+## Values
+
+No `cSpotEnemyData` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cSpotEnemyData::MyDTI::newInstance` (`shared/rAreaMasterSpotData.cpp`)

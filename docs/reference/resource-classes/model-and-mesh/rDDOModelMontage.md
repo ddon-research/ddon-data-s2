@@ -42,7 +42,7 @@ A `PARTS` record holds `no`, `type` (`u16`), `group` and `flg` (`u32`). The game
 A montage puts a piece of equipment or a body together from parts: each montage, by id, lists eight part kinds and a colour set, and the file adds for each montage what it hides on the wearer (the hide bits: the hair under a helm, the hands under gloves), its sounds, the bust physics and the facial expressions. `getHideInfo` masks the hide bits by the file's `modelType`, so a leg piece can hide only the waist to the feet. `uArmor::createArmorModel` reads these when it builds an armour model ([Equipment parts](../../../explanation/resources/equipment-parts.md)).
 
 <!-- data-model:generated begin -->
-The classes `rDDOModelMontage` holds its data in, from the DWARF layout records: 13 types with 111 fields, 4 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rDDOModelMontage` holds its data in, from the DWARF layout records: 13 types with 111 fields, 4 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rDDOModelMontage.mmd"
@@ -302,6 +302,8 @@ A struct of 1 bytes (0x1); no base.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (2038 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+
 <!-- data-model:statistics end -->
 
 ## References

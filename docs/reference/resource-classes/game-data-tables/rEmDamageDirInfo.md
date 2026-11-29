@@ -61,7 +61,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 An `rEmDamageDirInfo` (`emDamageDirInfo.edv`, two copies) holds, per enemy body class (`nEnemy::EM_CLASS_TYPE`: two-legged, four-legged, flying, floating, human, ...) and per reaction (`SHRINK_BLOW_TYPE`, ground and air), how the reaction's direction is judged and whether its speed and acceleration scale with the unit's weight ([rDmVecWeightParam](rDmVecWeightParam.md)). `sObjCollision::getEmDamageDirBlowInfo`, `getEmDamageDirShrinkInfo` and `getEmDamageDirStormInfo` read it.
 
 <!-- data-model:generated begin -->
-The classes `rEmDamageDirInfo` holds its data in, from the DWARF layout records: 2 types with 8 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rEmDamageDirInfo` holds its data in, from the DWARF layout records: 2 types with 8 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rEmDamageDirInfo.mmd"
@@ -115,6 +115,42 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 306 records of `cEmDamageDirInfo` in 2 files. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 2448 values compared in 2 files.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 2 | 306 | 153 | 153 | 153 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/em_common/obj/em/emParams/*.edv` | 1 | 153 |
+| `nativePC/rom/game_common/obj/em/emParams/*.edv` | 1 | 153 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mEmCategory` | 0x8 | 306 | 11 | `0` | `12` | `0` (28), `1` (28), `2` (28) |
+| `mDmReactionType` | 0xc | 306 | 14 | `0` | `262` | `0` (22), `1` (22), `2` (22) |
+| `mDirJudgeType` | 0x10 | 306 | 3 | `0` | `3` | `0` (264), `1` (34), `3` (8) |
+| `mIsAdjustDir` | 0x14 | 306 | 2 |  |  | `false` (202), `true` (104) |
+| `mIsWeightSpeedXZ` | 0x15 | 306 | 2 |  |  | `false` (188), `true` (118) |
+| `mIsWeightSpeedY` | 0x16 | 306 | 2 |  |  | `false` (188), `true` (118) |
+| `mIsWeightAccXZ` | 0x17 | 306 | 2 |  |  | `false` (188), `true` (118) |
+| `mIsWeightAccY` | 0x18 | 306 | 2 |  |  | `false` (188), `true` (118) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/em_common/obj/em/emParams/emDamageDirInfo.edv`.
+
 <!-- data-model:statistics end -->
 
 ## References

@@ -61,7 +61,7 @@ The class has no `save`; the [round trip](../../glossary.md#round-trip) uses the
 The lines a pawn says without being asked, by situation: each entry names a situation, a gesture to play with the words, and one message and one voice number per pawn personality, so two pawns in the same situation can say different things. *(inferred: the names)*
 
 <!-- data-model:generated begin -->
-The classes `rAIPawnAutoWordTbl` holds its data in, from the DWARF layout records: 3 types with 5 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rAIPawnAutoWordTbl` holds its data in, from the DWARF layout records: 3 types with 5 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rAIPawnAutoWordTbl.mmd"
@@ -117,6 +117,36 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 106 records of `cAIPawnAutoWordNode` in 1 file. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 318 values compared in 1 file.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 106 | 106 | 106 | 106 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/game_common/pw/*.paw` | 1 | 106 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mAutoWordSituationID` | 0x8 | 106 | 106 | `1` | `106` | `1` (1), `10` (1), `100` (1) |
+| `mAutoCommonSituationID` | 0xc | 106 | 44 | `0` | `47` | `0` (34), `1` (6), `15` (3) |
+| `mLinkAutoMotionType` | 0x10 | 106 | 5 | `0` | `4` | `0` (94), `2` (4), `4` (4) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/game_common/pw/talk_w.paw`.
+
 <!-- data-model:statistics end -->
 
 ## References

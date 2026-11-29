@@ -23,6 +23,23 @@
 | 0x20 | `mEnv1` | `f32` |  | A first environment value, 0.1 to 0.9. *(inferred: the name)* |
 | 0x24 | `mEnv2` | `f32` |  | A second, 0.005 to 0.4. *(inferred: the name)* |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cVfxLightInfluence` records: 16 records in 1 file. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mLightIntensity` | 0x8 | 16 | 15 | `0` | `5` | `5` (2), `0` (1), `0.1` (1) |
+| `mCustom1` | 0xc | 16 | 13 | `0.07` | `0.99` | `0.08` (2), `0.5` (2), `0.55` (2) |
+| `mCustom2` | 0x10 | 16 | 12 | `0.1` | `0.98` | `0.5` (3), `0.12` (2), `0.45` (2) |
+| `mCustom3` | 0x14 | 16 | 13 | `0` | `1` | `0.9` (2), `0.93` (2), `1` (2) |
+| `mCustom4` | 0x18 | 16 | 13 | `0.04` | `0.5` | `0.45` (3), `0.4` (2), `0.04` (1) |
+| `mCustom6` | 0x1c | 16 | 14 | `0.05` | `0.85` | `0.06` (2), `0.4` (2), `0.05` (1) |
+| `mEnv1` | 0x20 | 16 | 13 | `0.1` | `0.9` | `0.16` (3), `0.17` (2), `0.1` (1) |
+| `mEnv2` | 0x24 | 16 | 14 | `0.005` | `0.4` | `0.4` (3), `0.005` (1), `0.024` (1) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

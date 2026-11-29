@@ -29,6 +29,20 @@
 | --- | --- | --- |
 | `DATA_VERSION` | 3 | The version the load requires, 3. |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cWeatherFogInfo` records: 546 records in 182 files. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mTime` | 0x8 | 546 | 3 | `14400000` | `73800000` | `14400000` (182), `43200000` (182), `73800000` (182) |
+| `mStart` | 0xc | 546 | 4 | `0` | `1000` | `1000` (342), `0` (165), `100` (27) |
+| `mEnd` | 0x10 | 546 | 12 | `8000` | `250000` | `70000` (186), `100000` (178), `60000` (108) |
+| `mExponentDensity` | 0x14 | 546 | 3 | `14` | `16` | `14` (192), `15` (192), `16` (162) |
+| `mChgMode` | 0x18 | 546 | 1 | `0` | `0` | `0` (546) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

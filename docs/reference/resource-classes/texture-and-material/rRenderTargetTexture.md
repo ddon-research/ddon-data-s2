@@ -59,7 +59,7 @@ The first 8 of 17 members.
 A render target described by a texture header alone: its size, absolute or a fraction of the screen, and its format. It holds no data of its own beyond the header.
 
 <!-- data-model:generated begin -->
-The classes `rRenderTargetTexture` holds its data in, from the DWARF layout records: 1 type with 0 fields, 1 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rRenderTargetTexture` holds its data in, from the DWARF layout records: 1 type with 0 fields, 1 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rRenderTargetTexture.mmd"
@@ -103,6 +103,66 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 1773 records in 1773 files. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1773 | 1773 | 1 | 1 | 1 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/wp/wp#/scr/sky/*.rtex` | 451 | 451 |
+| `nativePC/rom/EM/EM#/scr/sky/*.rtex` | 254 | 254 |
+| `nativePC/rom/armor/ah#_#/scr/sky/*.rtex` | 172 | 172 |
+| `nativePC/rom/armor/ab#_#/scr/sky/*.rtex` | 161 | 161 |
+| `nativePC/rom/armor/al#_#/scr/sky/*.rtex` | 148 | 148 |
+| `nativePC/rom/armor/aa#_#/scr/sky/*.rtex` | 144 | 144 |
+| `nativePC/rom/stage/st#/st#/scr/sky/*.rtex` | 70 | 70 |
+| `nativePC/rom/event/st#/st#ev#/scr/sky/*.rtex` | 49 | 49 |
+| `nativePC/rom/armor/ac#_#/scr/sky/*.rtex` | 42 | 42 |
+| `nativePC/rom/armor/wb#_#/scr/sky/*.rtex` | 37 | 37 |
+
+And 47 patterns more.
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `Header.ArrayCount` |  | 1773 | 2 | `1` | `6` | `6` (1740), `1` (33) |
+| `Header.Attr` |  | 1773 | 1 | `0` | `0` | `0` (1773) |
+| `Header.AutoResize` |  | 1773 | 1 |  |  | `false` (1773) |
+| `Header.Depth` |  | 1773 | 1 | `0` | `0` | `0` (1773) |
+| `Header.Format` |  | 1773 | 2 | `39` | `40` | `39` (1754), `40` (19) |
+| `Header.FormatName` |  | 1773 | 2 |  |  | `"FORMAT_B8G8R8A8_UNORM"` (1754), `"FORMAT_B8G8R8A8_UNORM_SRGB"` (19) |
+| `Header.HasSphericalHarmonicsFactors` |  | 1773 | 2 |  |  | `true` (1740), `false` (33) |
+| `Header.Height` |  | 1773 | 5 | `32` | `1024` | `32` (1740), `720` (16), `512` (12) |
+| `Header.LevelCount` |  | 1773 | 1 | `1` | `1` | `1` (1773) |
+| `Header.MipLevelCount` |  | 1773 | 2 | `1` | `6` | `6` (1740), `1` (33) |
+| `Header.PitchOrLinearSize` |  | 1773 | 1 | `0` | `0` | `0` (1773) |
+| `Header.Prebias` |  | 1773 | 1 | `0` | `0` | `0` (1773) |
+| `Header.RenderTarget` |  | 1773 | 1 |  |  | `true` (1773) |
+| `Header.Type` |  | 1773 | 2 | `2` | `6` | `6` (1740), `2` (33) |
+| `Header.TypeName` |  | 1773 | 2 |  |  | `"TEXTURE_TYPE_CUBE"` (1740), `"TEXTURE_TYPE_2D"` (33) |
+| `Header.UseVtf` |  | 1773 | 1 |  |  | `false` (1773) |
+| `Header.Width` |  | 1773 | 6 | `32` | `2048` | `32` (1740), `1280` (16), `256` (7) |
+
+#### Classes the extractor names
+
+| Class | Objects |
+| --- | --- |
+| `RenderTargetTexture` | 1773 |
+| `TextureHeader` | 1773 |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/EM/EM010100/scr/sky/DDCube0_CM.rtex`.
+
 <!-- data-model:statistics end -->
 
 ## References

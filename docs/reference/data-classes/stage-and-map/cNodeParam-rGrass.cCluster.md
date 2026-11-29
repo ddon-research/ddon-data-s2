@@ -19,6 +19,10 @@
 | 0x10 | `mAABB` | `MtAABB` | 32 | Its box. |
 | 0x30 | `mMode` | `u8` |  | The node's mode *(inferred: the name)*. |
 
+## Values
+
+No `cNodeParam<rGrass::cCluster>` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 No function outside these classes' own methods names them.

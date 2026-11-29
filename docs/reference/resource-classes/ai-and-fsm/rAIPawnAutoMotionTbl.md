@@ -54,7 +54,7 @@ The first 8 of 12 members.
 Pawns gesture on their own: they greet, bow, cheer or sulk when a [quest](../../glossary.md#quest) succeeds, a job levels up or the party waits in the [lobby](../../glossary.md#lobby). Each entry of this table is one such gesture, the group it belongs to, whether it is for male or female pawns, and the window of frames in which it may start. The situation and gesture names come from ddon-extractor; DWARF gives the field names only. *(inferred)*
 
 <!-- data-model:generated begin -->
-The classes `rAIPawnAutoMotionTbl` holds its data in, from the DWARF layout records: 4 types with 9 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rAIPawnAutoMotionTbl` holds its data in, from the DWARF layout records: 4 types with 9 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rAIPawnAutoMotionTbl.mmd"
@@ -109,6 +109,49 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 46 records in 1 file. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 46 | 46 | 46 | 46 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/game_common/pw/*.pam` | 1 | 46 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `AutoMotionGroupSelectType` |  | 46 | 1 |  |  | `"AIPAWN_AUTOMOT_GROUP_SEL_DEFAULT"` (46) |
+| `AutoMotionGroupType` |  | 46 | 42 |  |  | `"AIPAWN_AUTOMOT_GROUP_DANCE"` (2), `"AIPAWN_AUTOMOT_GROUP_RELAX"` (2), `"AIPAWN_AUTOMOT_GROUP_SLEEP"` (2) |
+| `AutoMotionType` |  | 46 | 5 |  |  | `"AIPAWN_AUTOMOT_TYPE_NONE"` (22), `"AIPAWN_AUTOMOT_TYPE_JOY"` (10), `"AIPAWN_AUTOMOT_TYPE_GREET"` (7) |
+| `BeginMaxFrame` |  | 46 | 3 | `180.0` | `600.0` | `180.0` (28), `300.0` (16), `600.0` (2) |
+| `BeginMinFrame` |  | 46 | 3 | `120.0` | `300.0` | `120.0` (28), `210.0` (16), `300.0` (2) |
+| `EmotActionNo` |  | 46 | 34 | `242` | `353` | `242` (12), `290` (2), `243` (1) |
+| `EnableSituation` |  | 46 | 13 |  |  | `[0]` (12), `[2]` (9), `[384]` (6) |
+| `EnableSituationTypes` |  | 46 | 13 |  |  | `["AIPAWN_AUTOMOT_SITUATION_NONE"]` (12), `["AIPAWN_AUTOMOT_SITUATION_PARTY"]` (9), `["AIPAWN_AUTOMOT_SITUATION_WAIT_LOBBY", "AIPAWN_AUTOMOT_SITUATION_WAIT_STAGE"]` (6) |
+| `GroupNo` |  | 46 | 42 | `2` | `43` | `35` (2), `36` (2), `38` (2) |
+| `GroupSelectType` |  | 46 | 1 | `1` | `1` | `1` (46) |
+| `MotType` |  | 46 | 5 | `0` | `4` | `0` (22), `2` (10), `1` (7) |
+| `WaitMoveType` |  | 46 | 6 | `0` | `5` | `0` (22), `2` (11), `1` (7) |
+
+#### Classes the extractor names
+
+| Class | Objects |
+| --- | --- |
+| `AIPawnAutoMotionNode` | 46 |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/game_common/pw/talk_m.pam`.
+
 <!-- data-model:statistics end -->
 
 ## References

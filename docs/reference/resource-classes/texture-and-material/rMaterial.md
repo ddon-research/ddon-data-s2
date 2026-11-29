@@ -52,7 +52,7 @@ The material list of a model: per material its render states, shading flags (fog
 The materials of a model: a table of textures, each loaded by its path or computed as a lookup table from a curve, and a table of materials, each a shader with its states and settings and the textures it samples. A model finds its materials here by name ([Models, materials and textures](../../../explanation/resources/models-and-materials.md)).
 
 <!-- data-model:generated begin -->
-The classes `rMaterial` holds its data in, from the DWARF layout records: 5 types with 50 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rMaterial` holds its data in, from the DWARF layout records: 5 types with 50 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rMaterial.mmd"
@@ -176,6 +176,8 @@ A struct of 88 bytes (0x58); no base.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (14122 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+
 <!-- data-model:statistics end -->
 
 ## References

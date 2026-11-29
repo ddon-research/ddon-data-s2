@@ -59,7 +59,7 @@ The class shares `rOcdParam.h` with [rOcdStatusParamRes](rOcdStatusParamRes.md).
 How a character builds up immunity to each condition: one [`cOcdImmuneParamRes`](../../data-classes/game-data-tables/cOcdImmuneParamRes.md) per condition id, a rate and a count; 315 files, one per enemy. See [Object conditions](../../../explanation/resources/object-conditions.md).
 
 <!-- data-model:generated begin -->
-The classes `rOcdImmuneParamRes` holds its data in, from the DWARF layout records: 2 types with 3 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rOcdImmuneParamRes` holds its data in, from the DWARF layout records: 2 types with 3 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rOcdImmuneParamRes.mmd"
@@ -112,6 +112,37 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 23288 records of `cOcdImmuneParamRes` in 315 files. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 69864 values compared in 315 files.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 315 | 23288 | 63 | 74 | 74 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/EM/EM#/obj/em/em#/params/*.oIp` | 302 | 22326 |
+| `nativePC/rom/EM/EM#/obj/em/emEnvCommon/params/*.oIp` | 13 | 962 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mOcdUID` | 0x8 | 23288 | 74 | `1` | `16387` | `1` (315), `10` (315), `11` (315) |
+| `mImmuneRate` | 0xc | 23288 | 9 | `1` | `7.5` | `1` (9994), `1.1` (6723), `1.5` (3770) |
+| `mImmuneNum` | 0x10 | 23288 | 2 | `0` | `5` | `5` (13034), `0` (10254) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100.oIp`.
+
 <!-- data-model:statistics end -->
 
 ## References

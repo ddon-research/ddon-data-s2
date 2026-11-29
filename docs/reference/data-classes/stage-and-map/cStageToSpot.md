@@ -18,6 +18,18 @@
 | 0xc | `mSpotId` | `u32` |  | The map spot the stage is shown at, 450 to 825 *(inferred: the name; the same ids as `cWarpLocation::mSpotId`, which ddon-extractor resolves to spot names)*. |
 | 0x10 | `mRecommendLevel` | `u8` |  | The recommended level, 1 to 79. |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cStageToSpot` records: 191 records in 1 file. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mStageNo` | 0x8 | 191 | 158 | `110` | `952` | `121` (7), `123` (6), `110` (4) |
+| `mSpotId` | 0xc | 191 | 190 | `450` | `825` | `480` (2), `450` (1), `456` (1) |
+| `mRecommendLevel` | 0x10 | 191 | 63 | `1` | `79` | `60` (13), `70` (12), `72` (9) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

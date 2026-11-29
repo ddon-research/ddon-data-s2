@@ -51,7 +51,7 @@ An [rTbl2](../../formats/rtbl2.md) table with the default `loadCore`: the versio
 The layout preset table lists 386 presets, each a keyword with a control type (always 32) and an id. The names show this much; what uses a preset is not traced here.
 
 <!-- data-model:generated begin -->
-The classes `rLayoutPreset` holds its data in, from the DWARF layout records: 2 types with 3 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rLayoutPreset` holds its data in, from the DWARF layout records: 2 types with 3 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rLayoutPreset.mmd"
@@ -103,6 +103,35 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 386 records of `cLayoutPreset` in 1 file. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 386 values compared in 1 file.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 386 | 386 | 386 | 386 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/base/param/*.lop` | 1 | 386 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mCtrlType` | 0x10 | 386 | 1 | `32` | `32` | `32` (386) |
+| `mID` | 0x14 | 386 | 386 | `65792` | `1048837` | `100096` (1), `100352` (1), `102400` (1) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/base/param/preset.lop`.
+
 <!-- data-model:statistics end -->
 
 ## References

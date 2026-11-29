@@ -44,7 +44,7 @@ A block layout like [rEmoteGroup](rEmoteGroup.md)'s, repeated for 8 types. `rNPC
 The motion sets of the NPCs in the world, in 8 kinds: each set has the motion played when the player talks to the NPC, a head control setting and a turn kind, and a list of steps, each a motion with its waits, start frame, chance, next step and flags for showing an item, playing music and blocking a cancel. Each kind is one block of sets followed by their steps.
 
 <!-- data-model:generated begin -->
-The classes `rNPCMotionSet` holds its data in, from the DWARF layout records: 5 types with 18 fields, 5 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rNPCMotionSet` holds its data in, from the DWARF layout records: 5 types with 18 fields, 5 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rNPCMotionSet.mmd"
@@ -136,6 +136,8 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (1 file read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+
 <!-- data-model:statistics end -->
 
 ## References

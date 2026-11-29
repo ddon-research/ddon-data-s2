@@ -56,7 +56,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 An `rEmScaleTable` (`.esl`, 95 files) lists joint scale changes of an enemy: which joint, over how many frames, to which scale *(inferred from the names)*.
 
 <!-- data-model:generated begin -->
-The classes `rEmScaleTable` holds its data in, from the DWARF layout records: 2 types with 3 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rEmScaleTable` holds its data in, from the DWARF layout records: 2 types with 3 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rEmScaleTable.mmd"
@@ -107,6 +107,35 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 82 records of `cEmScaleTable` in 24 files. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 164 values compared in 24 files.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 24 | 82 | 2 | 2 | 8 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/EM/EM#/obj/em/em#/params/*.esl` | 24 | 82 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mBoneNo` | 0x8 | 82 | 8 | `4` | `237` | `7` (24), `100` (16), `105` (16) |
+| `mFrame` | 0xc | 82 | 4 | `0` | `60` | `15` (38), `60` (20), `0` (12) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/EM/EM010300/obj/em/em010300/params/em010300.esl`.
+
 <!-- data-model:statistics end -->
 
 ## References

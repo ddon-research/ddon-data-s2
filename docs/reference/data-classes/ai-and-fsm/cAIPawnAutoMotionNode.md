@@ -24,6 +24,10 @@
 | 0x20 | `mEnableSituation` | `cAIPawnTalkMotSituationFlag` | 4 | The situations that allow the gesture (`cAIPawnTalkMotSituationFlag`): party, quest success, rank-in, job level-up, quest failed, player dead, waiting in the lobby or stage, battle end (ddon-extractor's `AIPawnAutoMotionSituationType`). *(inferred)* |
 | 0x24 | `mEMotActionNo` | `u32` |  | The emote action number the pawn plays. *(inferred: the name)* |
 
+## Values
+
+No `cAIPawnAutoMotionNode` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cAIPawnAutoMotionNode::MyDTI::newInstance` (`shared/rAIPawnAutoWordTbl.cpp`)

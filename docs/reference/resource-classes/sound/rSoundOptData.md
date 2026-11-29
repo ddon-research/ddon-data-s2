@@ -51,7 +51,7 @@ An [rTbl2](../../formats/rtbl2.md) table of `cSoundOptData` records, read by `rT
 `option.sot` maps the sound options to channels: each of its 15 records an option category (0 to 3) and item, and up to six channel numbers the item sets, the unused ones -1. Category 3 has five items and category 1 six; what the categories and the channel numbers name is not in the evidence.
 
 <!-- data-model:generated begin -->
-The classes `rSoundOptData` holds its data in, from the DWARF layout records: 2 types with 3 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rSoundOptData` holds its data in, from the DWARF layout records: 2 types with 3 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rSoundOptData.mmd"
@@ -101,6 +101,35 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 15 records of `cSoundOptData` in 1 file. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 30 values compared in 1 file.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 15 | 15 | 15 | 15 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/sound/sound_common/sound/set/*.sot` | 1 | 15 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mCategory` | 0x8 | 15 | 4 | `0` | `3` | `1` (6), `3` (5), `0` (2) |
+| `mItem` | 0xc | 15 | 6 | `0` | `5` | `0` (4), `1` (3), `2` (3) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/sound/sound_common/sound/set/option.sot`.
+
 <!-- data-model:statistics end -->
 
 ## References

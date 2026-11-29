@@ -147,6 +147,10 @@
 | `TARGET_TYPE_TEMP_A` | 9 |  |
 | `TARGET_TYPE_TEMP_B` | 10 |  |
 
+## Values
+
+No `cCamExParam` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `aStage::getCameraParamEvt` (`shared/aStage.cpp`)

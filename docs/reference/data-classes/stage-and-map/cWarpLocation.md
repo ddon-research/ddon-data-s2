@@ -24,6 +24,24 @@
 | 0x22 | `mMapPosY` | `u16` |  | The icon's Y, 8 to 421 *(inferred: the name and range)*. |
 | 0x24 | `mIconType` | `u8` |  | The icon shown, 0 to 3 (3 ×39, 2 ×21) *(inferred: the name)*. |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cWarpLocation` records: 70 records in 2 files. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mId` | 0x8 | 70 | 61 | `1` | `67` | `1` (2), `2` (2), `3` (2) |
+| `mSortNo` | 0xc | 70 | 62 | `0` | `210` | `0` (9), `10` (1), `100` (1) |
+| `mAreaId` | 0x10 | 70 | 18 | `0` | `17` | `0` (9), `1` (7), `15` (6) |
+| `mSpotId` | 0x14 | 70 | 70 | `450` | `1026` | `1025` (1), `1026` (1), `450` (1) |
+| `mStageNo` | 0x18 | 70 | 22 | `100` | `905` | `100` (33), `200` (8), `120` (4) |
+| `mPosNo` | 0x1c | 70 | 54 | `0` | `197` | `1` (7), `4` (4), `0` (3) |
+| `mMapPosX` | 0x20 | 70 | 58 | `60` | `309` | `134` (3), `269` (3), `150` (2) |
+| `mMapPosY` | 0x22 | 70 | 61 | `8` | `421` | `226` (3), `125` (2), `207` (2) |
+| `mIconType` | 0x24 | 70 | 4 | `0` | `3` | `3` (39), `2` (21), `0` (9) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

@@ -62,7 +62,7 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cJumpParam>::load` (0x1a97b70
 How the player jumps: [`cJumpParam`](../../data-classes/game-data-tables/cJumpParam.md) records of speed, gravity and damping, a common table and one per job. See [Human enemies and jobs](../../../explanation/resources/human-enemies-and-jobs.md).
 
 <!-- data-model:generated begin -->
-The classes `rJumpParamTbl` holds its data in, from the DWARF layout records: 2 types with 8 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rJumpParamTbl` holds its data in, from the DWARF layout records: 2 types with 8 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rJumpParamTbl.mmd"
@@ -115,6 +115,42 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 323 records of `cJumpParam` in 14 files. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 2261 values compared in 14 files.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 14 | 323 | 2 | 19 | 93 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/job#/obj/pl/pl#/param/jump/*.jmp` | 10 | 199 |
+| `nativePC/rom/job#_cs#/obj/pl/pl#/param/jump/*.jmp` | 3 | 84 |
+| `nativePC/rom/Human/obj/pl/pl#/param/jump/*.jmp` | 1 | 40 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mSpeedY` | 0x8 | 323 | 99 | `-20` | `73.36` | `0` (45), `9.92` (16), `23` (14) |
+| `mSpeedZ` | 0xc | 323 | 42 | `-52.375` | `70` | `0` (217), `6` (12), `13.95` (11) |
+| `mGravity` | 0x10 | 323 | 47 | `-70` | `0` | `-2.205` (180), `-3.3075` (26), `-1.65375` (13) |
+| `mDampingZ` | 0x14 | 323 | 22 | `0` | `5` | `0.3` (111), `1.5` (84), `0` (52) |
+| `mAddMoveSpeedXZ` | 0x18 | 323 | 14 | `0` | `13` | `4.25` (156), `2.125` (65), `0` (55) |
+| `mIsAwakening` | 0x1c | 323 | 2 |  |  | `false` (301), `true` (22) |
+| `mAwakeJumpAdd` | 0x20 | 323 | 6 | `0.8` | `3.95` | `3.95` (306), `2` (9), `0.8` (5) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/Human/obj/pl/pl000000/param/jump/commonjmpparam.jmp`.
+
 <!-- data-model:statistics end -->
 
 ## References

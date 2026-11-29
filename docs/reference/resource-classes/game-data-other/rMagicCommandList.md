@@ -49,7 +49,7 @@ The chant commands of one magic job: per spell, three lists of stick directions 
 The stick inputs of the chant commands *(inferred: the file `chantcommand.mgcc` in the job 6 folder and the member `mDegree`)*: 27 commands, each with its own list for easy, normal and hard (3, 5 and 7 directions for the second), each input a direction in degrees.
 
 <!-- data-model:generated begin -->
-The classes `rMagicCommandList` holds its data in, from the DWARF layout records: 3 types with 4 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rMagicCommandList` holds its data in, from the DWARF layout records: 3 types with 4 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rMagicCommandList.mmd"
@@ -97,6 +97,41 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 27 records in 1 file. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 27 | 27 | 27 | 27 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/job#/obj/pl/pl#/param/chantcommand/*.mgcc` | 1 | 27 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `Easy[].Degree` |  | 79 | 16 | `0.0` | `337.0` | `45.0` (10), `180.0` (8), `22.0` (7) |
+| `Hard[].Degree` |  | 183 | 16 | `0.0` | `337.0` | `315.0` (16), `45.0` (16), `0.0` (14) |
+| `Normal[].Degree` |  | 131 | 17 | `0.0` | `337.0` | `45.0` (14), `180.0` (12), `22.0` (11) |
+
+#### Classes the extractor names
+
+| Class | Objects |
+| --- | --- |
+| `MagicCommand` | 393 |
+| `MagicCommandList` | 27 |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/job06/obj/pl/pl000000/param/chantcommand/chantcommand.mgcc`.
+
 <!-- data-model:statistics end -->
 
 ## References

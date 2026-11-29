@@ -54,7 +54,7 @@ The first 8 of 11 members.
 The cycle contents: 10 entries, each with the NPC to meet and the stage to meet in, and its situations, each a set of texts. The ids resolve through the game's own tables: cycle content 1001 is met with Alan (NPC 1027) at The White Dragon Temple (stage 200), 1002 with Zerkin (1035) at Cave Harbor (203), as ddon-extractor's lookups of the NPC ledger and the stage list show.
 
 <!-- data-model:generated begin -->
-The classes `rCycleQuestInfo` holds its data in, from the DWARF layout records: 5 types with 13 fields, 5 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rCycleQuestInfo` holds its data in, from the DWARF layout records: 5 types with 13 fields, 5 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rCycleQuestInfo.mmd"
@@ -139,6 +139,54 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 10 records in 1 file. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 10 | 10 | 10 | 10 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/game_common/ui/#_param/cycle_quest/*.cqi` | 1 | 10 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `ContentInfoIdx` |  | 10 | 1 | `1` | `1` | `1` (10) |
+| `ContentNameIdx` |  | 10 | 1 | `0` | `0` | `0` (10) |
+| `CycleNo` |  | 10 | 2 | `1` | `3` | `3` (6), `1` (4) |
+| `CycleSubNo` |  | 10 | 10 | `1001` | `3007` | `1001` (1), `1002` (1), `1003` (1) |
+| `GatherInfoIdx` |  | 10 | 1 | `2` | `2` | `2` (10) |
+| `GatherNpcId` |  | 10 | 9 | `503` | `2513` | `1017` (2), `1016` (1), `1020` (1) |
+| `GatherNpcName.En` |  | 10 | 9 |  |  | `"Logan"` (2), `"Alan"` (1), `"Cornelia"` (1) |
+| `GatherNpcName.Jp` |  | 10 | 9 |  |  | `"Logan"` (2), `"Alan"` (1), `"Cornelia"` (1) |
+| `GatherStageName.En` |  | 10 | 3 |  |  | `"The White Dragon Temple"` (6), `"Cave Harbor"` (2), `"Dana Centrum"` (2) |
+| `GatherStageName.Jp` |  | 10 | 3 |  |  | `"The White Dragon Temple"` (6), `"Cave Harbor"` (2), `"Dana Centrum"` (2) |
+| `GatherStageNo` |  | 10 | 3 | `200` | `930` | `200` (6), `203` (2), `930` (2) |
+| `GatherStartPos` |  | 10 | 8 | `1` | `63` | `52` (2), `6` (2), `1` (1) |
+| `SituationInfo[].SituationDetailIdx` |  | 43 | 10 | `5` | `32` | `5` (10), `8` (10), `11` (6) |
+| `SituationInfo[].SituationNameIdx` |  | 43 | 10 | `3` | `30` | `3` (10), `6` (10), `12` (6) |
+| `SituationInfo[].SituationNo` |  | 43 | 10 | `1` | `12` | `3` (10), `6` (10), `1` (6) |
+| `SituationInfo[].SituationStateIdx` |  | 43 | 10 | `4` | `31` | `4` (10), `7` (10), `10` (6) |
+
+#### Classes the extractor names
+
+| Class | Objects |
+| --- | --- |
+| `CycleQuestInfo` | 10 |
+| `CycleQuestSituationInfo` | 43 |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/game_common/ui/00_param/cycle_quest/cycle_quest_info.cqi`.
+
 <!-- data-model:statistics end -->
 
 ## References

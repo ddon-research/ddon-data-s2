@@ -30,6 +30,10 @@
 | `TYPE_JOB` | 0 | A job to run. |
 | `TYPE_STOP_JOB` | 1 | A stop: the loop waits here *(inferred: the name)*. |
 
+## Values
+
+No `cAITaskJobPrim` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cAITaskJobPrimList::add` (`shared/cAITask.cpp`)

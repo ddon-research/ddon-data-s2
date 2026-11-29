@@ -49,7 +49,7 @@ An [rTbl2](../../formats/rtbl2.md) table of `cMotionParam` records, read by `rTb
 A motion parameter file goes with a motion list: one `cMotionParam` per motion number, 256 per file, giving the frames of the blend into the motion, whether it continues from the one before and which IK stays on while it plays. Over the 1,183 files nearly every record keeps the defaults (a blend of -1 frames, IK bits 4), so a file mostly marks the few motions that differ. [Character animation](../../../explanation/resources/character-animation.md) puts it beside the other files of a body.
 
 <!-- data-model:generated begin -->
-The classes `rMotionParam` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rMotionParam` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rMotionParam.mmd"
@@ -102,6 +102,46 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 302847 records of `cMotionParam` in 1183 files. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1183 | 302847 | 255 | 256 | 256 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/EM/EM#/obj/em/em#/motion/em#_co/*.motparam` | 303 | 77568 |
+| `nativePC/rom/EM/EM#/obj/em/em#/motion/em#_dm/*.motparam` | 298 | 76288 |
+| `nativePC/rom/EM/EM#/obj/em/em#/motion/em#_at/*.motparam` | 277 | 70912 |
+| `nativePC/rom/job#_cs#/obj/pl/pl#/motion/m#/m#_at/*.motparam` | 72 | 18432 |
+| `nativePC/rom/EM/EM#/obj/em/em#/motion/em#_at_#/*.motparam` | 69 | 17664 |
+| `nativePC/rom/EM/EM#/obj/pl/pl#/motion/m#/m#_em/*.motparam` | 56 | 14336 |
+| `nativePC/rom/EM/EM#/obj/em/em#/motion/em#_np/*.motparam` | 25 | 6400 |
+| `nativePC/rom/EM/EM#/obj/em/em#/motion/em#_ex/*.motparam` | 10 | 2560 |
+| `nativePC/rom/job#/obj/pl/pl#/motion/m#/m#_at/*.motparam` | 10 | 2559 |
+| `nativePC/rom/job#/obj/pl/pl#/motion/m#/m#_co/*.motparam` | 10 | 2560 |
+
+And 33 patterns more.
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mInterFrame` | 0x8 | 302847 | 8 | `-1` | `20` | `-1` (299655), `0` (3098), `10` (42) |
+| `mIsContinue` | 0xc | 302847 | 2 |  |  | `false` (286547), `true` (16300) |
+| `mIKFlag` | 0x10 | 302847 | 5 | `0` | `13` | `4` (300652), `12` (1999), `5` (137) |
+| `mIKFlagFSM` | 0x14 | 302847 | 7 | `4` | `15` | `4` (300744), `12` (1996), `7` (60) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/EM/EM010100/obj/em/em010100/motion/em010100_at/em010100_at.motparam`.
+
 <!-- data-model:statistics end -->
 
 ## References

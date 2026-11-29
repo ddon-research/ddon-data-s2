@@ -60,6 +60,25 @@
 | `PAD_FLAG_BIT_LONG_PRESS` | 16384 | On a long press. *(the enumerator)* |
 | `PAD_FLAG_BIT_BOTH_INPUT_MODE` | 32768 | In both input modes. *(the enumerator)* |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cKeyCustomParam` records: 244 records in 12 files. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mKbc` | 0x8 | 244 | 126 | `0` | `129` | `0` (119), `1` (1), `10` (1) |
+| `mOverlapGroup` | 0xa | 244 | 15 | `0` | `20` | `0` (129), `2` (26), `1` (24) |
+| `mGmdId` | 0xc | 244 | 1 | `0` | `0` | `0` (244) |
+| `mKbmFlags` | 0x10 | 244 | 18 | `0` | `33294` | `0` (147), `1` (20), `513` (20) |
+| `mKey` | 0x12 | 244 | 51 | `0` | `123` | `0` (121), `70` (13), `81` (13) |
+| `mBtn` | 0x14 | 244 | 6 | `0` | `8192` | `0` (153), `1` (40), `2` (38) |
+| `mPadFlags` | 0x16 | 244 | 11 | `0` | `32775` | `0` (162), `1` (25), `7` (17) |
+| `mPadFlags2` | 0x18 | 244 | 3 | `0` | `65` | `0` (239), `65` (3), `1` (2) |
+| `mPad` | 0x1c | 244 | 25 | `0` | `8388608` | `0` (162), `8192` (9), `4096` (8) |
+| `mPad2` | 0x20 | 244 | 4 | `0` | `16384` | `0` (239), `2048` (2), `8192` (2) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

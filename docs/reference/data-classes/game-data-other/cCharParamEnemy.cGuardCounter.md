@@ -18,6 +18,10 @@
 | 0x8 | `mTimes` | `u8` |  | The guards before a counter. *(inferred: the name)* |
 | 0x9 | `mPercent` | `u8` |  | The chance of the counter, percent. *(inferred: the name)* |
 
+## Values
+
+No `cCharParamEnemy::cGuardCounter` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cCharParamEnemy::cGuardCounter::MyDTI::newInstance` (`rCharParamEnemy/cCharParamEnemy.cpp`)

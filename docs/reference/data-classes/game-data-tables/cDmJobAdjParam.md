@@ -39,6 +39,31 @@
 | --- | --- | --- |
 | `DATA_VERSION` | 9 | The file version: `load` fails unless the `u32` at offset 0 equals it (`getDataVersion()`, [rTbl2](../../formats/rtbl2.md)). |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cDmJobAdjParam` records: 10 records in 1 file. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mJobType` | 0x8 | 10 | 10 | `1` | `10` | `1` (1), `10` (1), `2` (1) |
+| `mActionRateAdj` | 0xc | 10 | 1 | `1` | `1` | `1` (10) |
+| `mDamageAdj` | 0x10 | 10 | 1 | `1` | `1` | `1` (10) |
+| `mStaminaDamageAdj` | 0x14 | 10 | 2 | `1` | `1.2` | `1` (9), `1.2` (1) |
+| `mEnchantDamageAdj` | 0x18 | 10 | 1 | `1` | `1` | `1` (10) |
+| `mAbilityBlowAdj` | 0x1c | 10 | 4 | `0.5` | `1.5` | `1` (7), `0.5` (1), `1.25` (1) |
+| `mHumanEmOcdAdj` | 0x20 | 10 | 1 | `0.5` | `0.5` | `0.5` (10) |
+| `mTiredDamageAdj` | 0x24 | 10 | 5 | `0.5` | `2` | `0.75` (3), `1` (3), `1.5` (2) |
+| `mChanceDamageAdj` | 0x28 | 10 | 5 | `0.5` | `2` | `0.75` (3), `1` (3), `1.5` (2) |
+| `mAtDmRateMaxPhys` | 0x2c | 10 | 9 | `1` | `4.375` | `1` (2), `1.2` (1), `1.25` (1) |
+| `mAtDmRateMaxMagic` | 0x30 | 10 | 6 | `1` | `4.375` | `1` (5), `1.5` (1), `2.16` (1) |
+| `mHealBaseMagicAdjAdd` | 0x34 | 10 | 2 | `-30` | `0` | `0` (7), `-30` (3) |
+| `mHealBaseMagicAdjMulti` | 0x38 | 10 | 2 | `1` | `5` | `1` (8), `5` (2) |
+| `mHealWepMagicAdjAdd` | 0x3c | 10 | 2 | `-30` | `0` | `0` (9), `-30` (1) |
+| `mHealWepMagicAdjMulti` | 0x40 | 10 | 2 | `1` | `5` | `1` (8), `5` (2) |
+| `mShrinkBlowSaveAdj` | 0x44 | 10 | 5 | `0.5` | `1.75` | `1` (4), `0.75` (2), `1.5` (2) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rCalcDamage.cpp`)

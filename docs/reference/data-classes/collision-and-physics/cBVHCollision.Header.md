@@ -24,6 +24,10 @@
 | 0x38 | `FlgBasicAllocedMultiple` | `bool` |  | The basic nodes were allocated as one block *(inferred: the name)*. |
 | 0x39 | `FlgNodeOutsideAllocateMemory` | `bool` |  | The nodes live in memory the owner gave *(inferred: the name; `rCollision`'s one buffer)*. |
 
+## Values
+
+No `cBVHCollision::Header` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `save` (`derived/rCollision.save.cpp`)

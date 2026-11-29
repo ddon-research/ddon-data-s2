@@ -25,6 +25,17 @@
 | --- | --- | --- |
 | `DATA_VERSION` | 3 | The file version: `load` fails unless the `u32` at offset 0 equals it (`getDataVersion()`, [rTbl2](../../formats/rtbl2.md)). |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cCraftSkillSpdData` records: 363 records in 3 files. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mSpdRate1` | 0x8 | 363 | 121 | `400` | `1000` | `1000` (3), `400` (3), `406` (3) |
+| `mSpdRate2` | 0xc | 363 | 111 | `40` | `995` | `78` (6), `79` (6), `80` (6) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

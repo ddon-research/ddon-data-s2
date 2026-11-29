@@ -31,6 +31,10 @@
 | 0x109 | `mFlgEnableApplyOffset` | `bool` |  | Apply `mWorldOffset`. |
 | 0x10a | `mFlgEnableQuaternion` | `bool` |  | Apply `mQuaternion`. |
 
+## Values
+
+No `cZoneLayout` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cZoneListener::registerTargetZoneLayout` (`shared/cZoneListener.cpp`)

@@ -18,6 +18,16 @@
 | 0x10 | `mItemArray` | `MtTypedArray<cSpotItemData>` | 32 | The items found at the spot. |
 | 0x30 | `mEnemyArray` | `MtTypedArray<cSpotEnemyData>` | 32 | The enemies met at the spot. |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cAreaMasterSpotDetailData` records: 246 records in 17 files. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mSpotId` | 0x8 | 246 | 246 | `460` | `953` | `460` (1), `461` (1), `462` (1) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rAreaMasterSpotData.cpp`)

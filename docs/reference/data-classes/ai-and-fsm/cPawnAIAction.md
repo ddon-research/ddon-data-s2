@@ -45,6 +45,10 @@
 | 0xa8 | `mJustRangeActNo` | `s32` |  | The action used when the target is at just the right range. *(inferred: the name)* |
 | 0xac | `mJustRangeJob` | `s32` |  | The job that just-range action is for. *(inferred: the name)* |
 
+## Values
+
+No `cPawnAIAction` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `allocData` (`shared/rPawnAI.cpp`)

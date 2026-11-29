@@ -53,7 +53,7 @@ The list of lands, each with the areas it holds: the level above areas in the wo
 Land info is the top of the world's geography: three lands, [Lestania](../../glossary.md#lestania), Bloodbane Isle and Phindym, and the 17 areas that make them up, from Hidell Plains (1) to the later ones. The other tables name areas by these ids.
 
 <!-- data-model:generated begin -->
-The classes `rLandInfo` holds its data in, from the DWARF layout records: 5 types with 3 fields, 5 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rLandInfo` holds its data in, from the DWARF layout records: 5 types with 3 fields, 5 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rLandInfo.mmd"
@@ -125,6 +125,44 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 3 records in 1 file. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 3 | 3 | 3 | 3 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/game_common/scr/*.lai` | 1 | 3 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `AreaArray[].AreaId` |  | 17 | 17 | `1` | `17` | `1` (1), `10` (1), `11` (1) |
+| `AreaArray[].AreaName.En` |  | 17 | 17 |  |  | `"Betland Plains"` (1), `"Bloodbane Isle"` (1), `"Breya Coast"` (1) |
+| `AreaArray[].AreaName.Jp` |  | 17 | 17 |  |  | `"Betland Plains"` (1), `"Bloodbane Isle"` (1), `"Breya Coast"` (1) |
+| `LandId` |  | 3 | 3 | `1` | `3` | `1` (1), `2` (1), `3` (1) |
+| `LandName.En` |  | 3 | 3 |  |  | `"Bloodbane Isle"` (1), `"Lestania"` (1), `"Phindym"` (1) |
+| `LandName.Jp` |  | 3 | 3 |  |  | `"Bloodbane Isle"` (1), `"Lestania"` (1), `"Phindym"` (1) |
+
+#### Classes the extractor names
+
+| Class | Objects |
+| --- | --- |
+| `LandAreaInfo` | 17 |
+| `LandInfo` | 3 |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/game_common/scr/land_list.lai`.
+
 <!-- data-model:statistics end -->
 
 ## References

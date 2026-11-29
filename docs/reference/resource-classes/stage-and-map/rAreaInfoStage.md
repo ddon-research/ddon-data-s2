@@ -55,7 +55,7 @@ A table that assigns each [stage](../../glossary.md#stage) number to an area id:
 Area info stage pairs each stage with the area it lies in. The names show this much; the evidence stops at them.
 
 <!-- data-model:generated begin -->
-The classes `rAreaInfoStage` holds its data in, from the DWARF layout records: 3 types with 2 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rAreaInfoStage` holds its data in, from the DWARF layout records: 3 types with 2 fields, 3 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rAreaInfoStage.mmd"
@@ -110,6 +110,43 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 293 records in 1 file. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 293 | 293 | 293 | 293 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/game_common/scr/*.ars` | 1 | 293 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `AreaId` |  | 293 | 17 | `1` | `17` | `1` (39), `5` (32), `15` (27) |
+| `AreaName.En` |  | 293 | 17 |  |  | `"Hidell Plains"` (39), `"Dowe Valley"` (32), `"Farana Plains"` (27) |
+| `AreaName.Jp` |  | 293 | 17 |  |  | `"Hidell Plains"` (39), `"Dowe Valley"` (32), `"Farana Plains"` (27) |
+| `StageName.En` |  | 286 | 248 |  |  | `"House"` (15), `"Ancient Place of Rituals"` (4), `"Gritten Fort"` (4) |
+| `StageName.Jp` |  | 286 | 248 |  |  | `"House"` (15), `"Ancient Place of Rituals"` (4), `"Gritten Fort"` (4) |
+| `StageNo` |  | 293 | 291 | `100` | `960` | `511` (2), `864` (2), `100` (1) |
+
+#### Classes the extractor names
+
+| Class | Objects |
+| --- | --- |
+| `AreaInfoStage` | 293 |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/game_common/scr/area_stage_list.ars`.
+
 <!-- data-model:statistics end -->
 
 ## References

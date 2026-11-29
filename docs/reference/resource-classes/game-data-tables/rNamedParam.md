@@ -76,7 +76,7 @@ The first 8 of 24 members. [ddon-extractor](../../glossary.md#ddon-extractor)'s 
 The named variants of enemies ("Bounty", "Training", "Final Training", "Treasure Guard", "Mutated", "Dangerous"): each [`cNamedParam`](../../data-classes/game-data-tables/cNamedParam.md) gives the name, how it joins the enemy's own (`NAMED_TYPE`: prefix, suffix, replace) and the variant's stats as percentages of the enemy's, 100 being unchanged. `sSetManager::getNamedData` finds a record by its id. See [Enemy behaviour tables](../../../explanation/resources/enemy-behaviour-tables.md).
 
 <!-- data-model:generated begin -->
-The classes `rNamedParam` holds its data in, from the DWARF layout records: 2 types with 24 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rNamedParam` holds its data in, from the DWARF layout records: 2 types with 24 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rNamedParam.mmd"
@@ -131,6 +131,57 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 1174 records of `cNamedParam` in 1 file. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 28176 values compared in 1 file.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 1174 | 1174 | 1174 | 1174 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/game_common/param/*.ndp` | 1 | 1174 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mID` | 0x8 | 1174 | 1174 | `47` | `1713` | `1000` (1), `1001` (1), `1002` (1) |
+| `mType` | 0xc | 1174 | 4 | `1` | `4` | `2` (760), `4` (349), `3` (61) |
+| `mHpRate` | 0x10 | 1174 | 49 | `20` | `1000` | `100` (669), `110` (76), `80` (63) |
+| `mExperience` | 0x14 | 1174 | 16 | `0` | `1000` | `100` (679), `0` (267), `200` (155) |
+| `mAttackBasePhys` | 0x16 | 1174 | 37 | `0` | `380` | `100` (775), `110` (112), `120` (85) |
+| `mAttackWepPhys` | 0x18 | 1174 | 16 | `0` | `150` | `100` (1129), `120` (20), `110` (4) |
+| `mDefenceBasePhys` | 0x1a | 1174 | 30 | `25` | `1000` | `100` (994), `60` (37), `80` (28) |
+| `mDefenceWepPhys` | 0x1c | 1174 | 13 | `50` | `1000` | `100` (1146), `300` (8), `120` (4) |
+| `mAttackBaseMagic` | 0x1e | 1174 | 32 | `15` | `500` | `100` (887), `120` (75), `110` (49) |
+| `mAttackWepMagic` | 0x20 | 1174 | 14 | `45` | `150` | `100` (1140), `120` (15), `104` (3) |
+| `mDefenceBaseMagic` | 0x22 | 1174 | 28 | `25` | `1000` | `100` (975), `60` (37), `80` (31) |
+| `mDefenceWepMagic` | 0x24 | 1174 | 14 | `50` | `1000` | `100` (1142), `300` (11), `80` (6) |
+| `mPower` | 0x26 | 1174 | 1 | `100` | `100` | `100` (1174) |
+| `mGuardDefenceBase` | 0x28 | 1174 | 2 | `100` | `120` | `100` (1173), `120` (1) |
+| `mGuardDefenceWep` | 0x2a | 1174 | 1 | `100` | `100` | `100` (1174) |
+| `mShrinkEnduranceMain` | 0x2c | 1174 | 32 | `10` | `1000` | `100` (942), `200` (53), `150` (24) |
+| `mBlowEnduranceMain` | 0x2e | 1174 | 30 | `10` | `1000` | `100` (958), `200` (53), `150` (24) |
+| `mDownEnduranceMain` | 0x30 | 1174 | 30 | `5` | `1000` | `100` (956), `125` (26), `200` (25) |
+| `mShakeEnduranceMain` | 0x32 | 1174 | 32 | `10` | `1000` | `100` (934), `120` (37), `75` (36) |
+| `mHpSub` | 0x34 | 1174 | 37 | `0` | `1000` | `100` (913), `200` (43), `50` (29) |
+| `mShrinkEnduranceSub` | 0x36 | 1174 | 30 | `10` | `1000` | `100` (1019), `200` (46), `150` (17) |
+| `mBlowEnduranceSub` | 0x38 | 1174 | 30 | `10` | `1000` | `100` (1028), `200` (44), `150` (16) |
+| `mOcdEndurance` | 0x3a | 1174 | 29 | `10` | `700` | `100` (958), `150` (67), `200` (23) |
+| `mAilmentDamage` | 0x3c | 1174 | 22 | `10` | `350` | `100` (1007), `150` (57), `30` (39) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/game_common/param/named_param.ndp`.
+
 <!-- data-model:statistics end -->
 
 ## References

@@ -18,6 +18,18 @@
 | 0xc | `mPoint` | `u32` |  | The area points needed for the rank (100 for the first rank of `am_rank_01.amr`). *(inferred: the name)* |
 | 0x10 | `mBonusType` | `u8` |  | The bonus the rank gives (ddon-extractor's names: 1 `NEW_POWERFUL_ENEMY`, 3 `SUPPORT_GOODS`). *(inferred)* |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cAreaMasterRankData` records: 255 records in 17 files. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mMsgGroupSerial` | 0x8 | 255 | 251 | `0` | `16835` | `0` (5), `13814` (1), `13816` (1) |
+| `mPoint` | 0xc | 255 | 20 | `0` | `12000` | `0` (116), `5000` (20), `2000` (19) |
+| `mBonusType` | 0x10 | 255 | 5 | `1` | `6` | `2` (92), `1` (90), `3` (67) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

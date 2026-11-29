@@ -20,6 +20,20 @@
 | 0x14 | `mParam0` | `s32` |  | A parameter; 0 in every record. |
 | 0x18 | `mParam1` | `s32` |  | A parameter; 0 in every record. |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cEnemyReactRes` records: 82 records in 68 files. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mCountStart` | 0x8 | 82 | 14 | `1` | `31` | `2` (38), `4` (8), `5` (8) |
+| `mCountEnd` | 0xc | 82 | 9 | `0` | `30` | `0` (62), `5` (5), `11` (3) |
+| `mPercent` | 0x10 | 82 | 10 | `0` | `100` | `30` (31), `10` (9), `20` (9) |
+| `mParam0` | 0x14 | 82 | 1 | `0` | `0` | `0` (82) |
+| `mParam1` | 0x18 | 82 | 1 | `0` | `0` | `0` (82) |
+
 ## Where the code reads it
 
 - `allocData` (`rEnemyReactResEx/rEnemyReactResEx.cpp`)

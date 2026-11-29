@@ -51,7 +51,7 @@ An [rTbl2](../../formats/rtbl2.md) table of `cJointOrder` records. `rJointOrder:
 A joint order file holds ordered lists of joint numbers for one model, seven in nearly every file (1,705 over 243 files), each list a count and that many one-byte joint numbers. The evidence stops at the shape: no reader examined here says what each list orders.
 
 <!-- data-model:generated begin -->
-The classes `rJointOrder` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rJointOrder` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rJointOrder.mmd"
@@ -103,6 +103,35 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 1705 records of `cJointOrder` in 243 files. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 0 values compared in 243 files.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 243 | 1705 | 7 | 7 | 11 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/EM/EM#/obj/em/em#/params/*.jnt_order` | 242 | 1694 |
+| `nativePC/rom/Human/obj/pl/pl#/param/etc/*.jnt_order` | 1 | 11 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mNum` | 0x8 | 1705 | 34 | `0` | `196` | `1` (243), `11` (198), `10` (167) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100.jnt_order`.
+
 <!-- data-model:statistics end -->
 
 ## References

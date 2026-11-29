@@ -40,7 +40,7 @@ An [rTbl2](../../formats/rtbl2.md) table. After the version, `loadCore` (0x6d07a
 A pawn's priority thinking: a list of entries, each with a priority and the commands it runs, and the orders that switch it off. The pawn takes the highest entry that applies. *(inferred: the names)*
 
 <!-- data-model:generated begin -->
-The classes `rPriorityThink` holds its data in, from the DWARF layout records: 6 types with 8 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rPriorityThink` holds its data in, from the DWARF layout records: 6 types with 8 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rPriorityThink.mmd"
@@ -111,6 +111,8 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (1 file read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+
 <!-- data-model:statistics end -->
 
 ## References

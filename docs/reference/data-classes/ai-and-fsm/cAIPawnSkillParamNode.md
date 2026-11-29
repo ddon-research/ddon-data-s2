@@ -23,6 +23,20 @@
 | 0x2c | `mAIPawnSkillParamFlag` | `cAIPawnSkillParamFlag` | 4 | Flags of the entry (ddon-extractor's `AIPawnSkillParamFlagType`). *(inferred)* |
 | 0x30 | `mSkillOcd` | `cAIPawnOcdArray` |  | The conditions under which a pawn uses the skill (`cAIPawnOcdArray`). *(inferred: the name, `Ocd` read as occasion)* |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cAIPawnSkillParamNode` records: 230 records in 1 file. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mJob` | 0x8 | 230 | 11 | `1` | `255` | `2` (27), `9` (26), `1` (24) |
+| `mActNo` | 0xc | 230 | 86 | `-1` | `8231` | `4096` (11), `8192` (8), `8193` (8) |
+| `mNormalSkillId` | 0x10 | 230 | 2 | `1` | `255` | `255` (223), `1` (7) |
+| `mInputInfo` | 0x24 | 230 | 13 | `0` | `13` | `3` (133), `1` (48), `2` (18) |
+| `mInputInfoReady` | 0x28 | 230 | 3 | `0` | `6` | `0` (193), `6` (32), `5` (5) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rAIPawnSkillParam.cpp`)

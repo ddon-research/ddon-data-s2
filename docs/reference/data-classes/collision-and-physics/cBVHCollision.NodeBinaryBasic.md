@@ -20,6 +20,10 @@
 | 0x26 | `aFlgDelete` | `bool[2]` |  | Per child: free it with the node. |
 | 0x28 | `pChild` | `cBVHCollision::NodeBinaryBasic* [2]` |  | The two children. |
 
+## Values
+
+No `cBVHCollision::NodeBinaryBasic` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cBVHCollision::deleteNodeBinaryBaseCore` (`rCollision/cBVHCollision.cpp`)

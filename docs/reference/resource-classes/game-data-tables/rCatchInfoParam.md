@@ -69,7 +69,7 @@ The first 8 of 10 members. [ddon-extractor](../../glossary.md#ddon-extractor)'s 
 An `rCatchInfoParam` (`.cip`, 80 files: one per catching enemy, such as `em015000.cip`, and `humanenemy.cip`) lists the catches a unit makes. Each record names the catch (`nCatch::CATCH_TYPE`, from `HUMAN_BEARDOWN` to `BLACK_KNIGHT`), the action table it plays, how the caught unit is held (fixed at a joint, reversed, scale ignored, a distance check), how long the hold loops, and how many struggle points free the caught player (50 to 999,999).
 
 <!-- data-model:generated begin -->
-The classes `rCatchInfoParam` holds its data in, from the DWARF layout records: 2 types with 10 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rCatchInfoParam` holds its data in, from the DWARF layout records: 2 types with 10 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rCatchInfoParam.mmd"
@@ -120,6 +120,44 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 83 records of `cCatchInfoParam` in 80 files. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 747 values compared in 80 files.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 80 | 83 | 1 | 1 | 4 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/EM/EM#/obj/catchparam/*.cip` | 79 | 79 |
+| `nativePC/rom/Human/obj/catchparam/*.cip` | 1 | 4 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mCatchType` | 0x8 | 83 | 20 | `1` | `21` | `2` (19), `3` (10), `13` (9) |
+| `mCatchActionTblNo` | 0xc | 83 | 9 | `1` | `9` | `2` (56), `3` (11), `5` (6) |
+| `mIsConst` | 0x10 | 83 | 2 |  |  | `true` (72), `false` (11) |
+| `mRevAdjust` | 0x11 | 83 | 2 |  |  | `false` (71), `true` (12) |
+| `mConstScaleOff` | 0x12 | 83 | 2 |  |  | `false` (69), `true` (14) |
+| `mIsCheckSlaveDist` | 0x13 | 83 | 2 |  |  | `false` (64), `true` (19) |
+| `mCheckSlaveDist` | 0x14 | 83 | 1 | `200` | `200` | `200` (83) |
+| `mConstJointNo` | 0x18 | 83 | 5 | `2` | `255` | `255` (39), `8` (32), `12` (10) |
+| `mLoopTimer` | 0x1c | 83 | 10 | `0` | `452` | `150` (39), `90` (12), `120` (9) |
+| `mLeverGachaPoint` | 0x20 | 83 | 12 | `50` | `999999` | `150` (23), `220` (10), `100` (9) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/EM/EM010310/obj/catchparam/em010310.cip`.
+
 <!-- data-model:statistics end -->
 
 ## References

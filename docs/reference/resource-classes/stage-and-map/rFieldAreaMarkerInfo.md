@@ -56,7 +56,7 @@ Marker positions in a field area: each a position with its [stage](../../glossar
 Field area marker info lists, per field area, the positions of things the map can point at: NPCs, scenery hit areas, return areas and objects, the four `RES_TYPE` kinds. Each marker names its stage, its layout group and its unique id, so it ties a point on the map to a unit a layout places.
 
 <!-- data-model:generated begin -->
-The classes `rFieldAreaMarkerInfo` holds its data in, from the DWARF layout records: 3 types with 4 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rFieldAreaMarkerInfo` holds its data in, from the DWARF layout records: 3 types with 4 fields, 3 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rFieldAreaMarkerInfo.mmd"
@@ -127,6 +127,46 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 1471 records in 191 files. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 191 | 1471 | 1 | 1 | 493 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/quest/q#/quest/#/*.fmi` | 175 | 466 |
+| `nativePC/rom/FieldArea/FieldArea#_marker/etc/FieldArea/*.fmi` | 16 | 1005 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `GroupNo` |  | 1471 | 494 | `0` | `511` | `0` (261), `1` (204), `2` (86) |
+| `Pos.X` |  | 1471 | 1389 | `-286022.6` | `113337.56` | `0.0` (5), `-19091.836` (4), `-35872.195` (3) |
+| `Pos.Y` |  | 1471 | 1350 | `-16496.191` | `39982.83` | `0.0` (11), `15542.113` (5), `13242.279` (4) |
+| `Pos.Z` |  | 1471 | 1393 | `-355683.66` | `201108.06` | `0.0` (5), `-31072.521` (4), `-12936.214` (3) |
+| `StageName.En` |  | 1471 | 10 |  |  | `"Lestania"` (864), `"Farana Plains"` (165), `"Elan Water Grove"` (107) |
+| `StageName.Jp` |  | 1471 | 10 |  |  | `"Lestania"` (864), `"Farana Plains"` (165), `"Elan Water Grove"` (107) |
+| `StageNo` |  | 1471 | 14 | `100` | `421` | `100` (864), `120` (144), `121` (107) |
+| `UniqueId` |  | 1471 | 152 | `0` | `8067` | `0` (911), `1` (230), `2` (62) |
+
+#### Classes the extractor names
+
+| Class | Objects |
+| --- | --- |
+| `MarkerInfo` | 1471 |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/FieldArea/FieldArea001_marker/etc/FieldArea/FieldArea001_marker_ect.fmi`.
+
 <!-- data-model:statistics end -->
 
 ## References

@@ -50,7 +50,7 @@ A 3D model: joints with their local and inverse matrices, parts, primitives, bou
 A model: the skeleton (joints with their matrices), the mesh as primitives, each a draw call with its part, material and level of detail, the bounding volumes, and the vertex and index buffers. Two numbers tie it to the rest. A primitive's `parts_no` puts it in a part, the group that equipment shows or hides ([Equipment parts](../../../explanation/resources/equipment-parts.md)); its `material_no` picks one of the material names, which `initMaterial` finds in the [rMaterial](../texture-and-material/rMaterial.md) of the same path. [Models, materials and textures](../../../explanation/resources/models-and-materials.md) follows the chain.
 
 <!-- data-model:generated begin -->
-The classes `rModel` holds its data in, from the DWARF layout records: 8 types with 53 fields, 1 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rModel` holds its data in, from the DWARF layout records: 8 types with 53 fields, 1 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rModel.mmd"
@@ -255,6 +255,8 @@ A struct of 40 bytes (0x28); no base.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (14048 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+
 <!-- data-model:statistics end -->
 
 ## References

@@ -19,6 +19,10 @@
 | 0x54 | `mDefApplicateA` | `f32` |  | The default amount applied. *(inferred: the name)* |
 | 0x58 | `mDefFactorN` | `f32` |  | The default normal factor. *(inferred: the name)* |
 
+## Values
+
+No `cDDMaterialCtrl::cShaderDataWetOil` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 No function outside these classes' own methods names them.

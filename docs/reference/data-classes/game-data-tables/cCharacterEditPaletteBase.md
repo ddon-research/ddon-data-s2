@@ -18,6 +18,10 @@
 | 0xc | `mReleaseVersion` | `u32` |  | The game version in which the entry becomes available *(inferred from the name)*. |
 | 0x10 | `mFlag` | `u32` |  | Entry flags *(inferred from the name)*. |
 
+## Values
+
+No `cCharacterEditPaletteBase` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `save` (`derived/rCharacterEditModelPalette.save.cpp`)

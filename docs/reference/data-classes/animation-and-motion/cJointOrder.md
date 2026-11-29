@@ -17,6 +17,16 @@
 | 0x8 | `mNum` | `u32` |  | The number of joints in the list, 0 to 196; `loadData` allocates that many bytes. |
 | 0x10 | `mpJointTable` | `u8*` |  | The list's joint numbers, one byte each. |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cJointOrder` records: 1705 records in 243 files. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mNum` | 0x8 | 1705 | 34 | `0` | `196` | `1` (243), `11` (198), `10` (167) |
+
 ## Where the code reads it
 
 - `allocData` (`rJointOrder/rJointOrder.cpp`)

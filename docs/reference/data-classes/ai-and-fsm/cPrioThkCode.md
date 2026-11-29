@@ -21,6 +21,10 @@
 | 0x50 | `mDisableTypeFlag` | `cAIPawnOrderTypeFlag` | 4 | The order types that turn it off (`cAIPawnOrderTypeFlag`). *(inferred: the name)* |
 | 0x54 | `mCodeFlag` | `u32` |  | Flags of the entry. *(inferred: the name)* |
 
+## Values
+
+No `cPrioThkCode` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `allocData` (`shared/rPriorityThink.cpp`)

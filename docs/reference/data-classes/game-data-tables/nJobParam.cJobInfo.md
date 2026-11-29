@@ -60,6 +60,60 @@
 | 0x6b | `mErosionResist_pri` | `u8` |  | Resistance to erosion (`OCD_BAD_EROSION_LV*`). *(inferred: the field name and the enumerator)* |
 | 0x6c | `mItemSealResist_pri` | `u8` |  | Resistance to item seal (`OCD_BAD_ITEM_SEAL`). *(inferred: the field name and the enumerator)* |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `nJobParam::cJobInfo` records: 9 records in 1 file. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mLv_pri` | 0x8 | 9 | 1 | `0` | `0` | `0` (9) |
+| `mExp_pri` | 0x10 | 9 | 1 | `0` | `0` | `0` (9) |
+| `mAtk_pri` | 0x18 | 9 | 4 | `0` | `30` | `0` (3), `18` (2), `27` (2) |
+| `mDef_pri` | 0x1c | 9 | 5 | `3` | `30` | `3` (4), `6` (2), `27` (1) |
+| `mMAtk_pri` | 0x20 | 9 | 5 | `0` | `30` | `0` (5), `18` (1), `24` (1) |
+| `mMDef_pri` | 0x24 | 9 | 6 | `3` | `30` | `27` (2), `30` (2), `6` (2) |
+| `mStrength_pri` | 0x28 | 9 | 3 | `18` | `30` | `30` (5), `27` (3), `18` (1) |
+| `mDownPower_pri` | 0x2c | 9 | 1 | `30` | `30` | `30` (9) |
+| `mShakePower_pri` | 0x30 | 9 | 1 | `30` | `30` | `30` (9) |
+| `mStanPower_pri` | 0x34 | 9 | 3 | `1` | `10` | `1` (5), `10` (3), `9` (1) |
+| `mConstitution_pri` | 0x38 | 9 | 6 | `9` | `30` | `9` (4), `18` (1), `21` (1) |
+| `mGuts_pri` | 0x3c | 9 | 1 | `50` | `50` | `50` (9) |
+| `mJobPoint_pri` | 0x40 | 9 | 1 | `0` | `0` | `0` (9) |
+| `mFireResist_pri` | 0x48 | 9 | 1 | `0` | `0` | `0` (9) |
+| `mIceResist_pri` | 0x4a | 9 | 1 | `0` | `0` | `0` (9) |
+| `mThunderResist_pri` | 0x4c | 9 | 1 | `0` | `0` | `0` (9) |
+| `mHolyResist_pri` | 0x4e | 9 | 1 | `0` | `0` | `0` (9) |
+| `mDarkResist_pri` | 0x50 | 9 | 1 | `0` | `0` | `0` (9) |
+| `mSpreadResist_pri` | 0x52 | 9 | 1 | `0` | `0` | `0` (9) |
+| `mFreezeResist_pri` | 0x53 | 9 | 1 | `0` | `0` | `0` (9) |
+| `mShockResist_pri` | 0x54 | 9 | 1 | `0` | `0` | `0` (9) |
+| `mAbsorbResist_pri` | 0x55 | 9 | 1 | `0` | `0` | `0` (9) |
+| `mDarkElmResist_pri` | 0x56 | 9 | 1 | `0` | `0` | `0` (9) |
+| `mPoisonResist_pri` | 0x57 | 9 | 1 | `0` | `0` | `0` (9) |
+| `mSlowResist_pri` | 0x58 | 9 | 1 | `0` | `0` | `0` (9) |
+| `mSleepResist_pri` | 0x59 | 9 | 1 | `0` | `0` | `0` (9) |
+| `mStunResist_pri` | 0x5a | 9 | 3 | `3` | `10` | `10` (3), `3` (3), `5` (3) |
+| `mWetResist_pri` | 0x5b | 9 | 1 | `0` | `0` | `0` (9) |
+| `mOilResist_pri` | 0x5c | 9 | 1 | `0` | `0` | `0` (9) |
+| `mSealResist_pri` | 0x5d | 9 | 1 | `0` | `0` | `0` (9) |
+| `mCurseResist_pri` | 0x5e | 9 | 1 | `0` | `0` | `0` (9) |
+| `mSoftResist_pri` | 0x5f | 9 | 1 | `0` | `0` | `0` (9) |
+| `mStoneResist_pri` | 0x60 | 9 | 1 | `0` | `0` | `0` (9) |
+| `mGoldResist_pri` | 0x61 | 9 | 1 | `0` | `0` | `0` (9) |
+| `mFireReduceResist_pri` | 0x62 | 9 | 1 | `0` | `0` | `0` (9) |
+| `mIceReduceResist_pri` | 0x63 | 9 | 1 | `0` | `0` | `0` (9) |
+| `mThunderReduceResist_pri` | 0x64 | 9 | 1 | `0` | `0` | `0` (9) |
+| `mHolyReduceResist_pri` | 0x65 | 9 | 1 | `0` | `0` | `0` (9) |
+| `mDarkReduceResist_pri` | 0x66 | 9 | 1 | `0` | `0` | `0` (9) |
+| `mAtkDownResist_pri` | 0x67 | 9 | 1 | `0` | `0` | `0` (9) |
+| `mDefDownResist_pri` | 0x68 | 9 | 1 | `0` | `0` | `0` (9) |
+| `mMAtkDownResist_pri` | 0x69 | 9 | 1 | `0` | `0` | `0` (9) |
+| `mMDefDownResist_pri` | 0x6a | 9 | 1 | `0` | `0` | `0` (9) |
+| `mErosionResist_pri` | 0x6b | 9 | 1 | `0` | `0` | `0` (9) |
+| `mItemSealResist_pri` | 0x6c | 9 | 1 | `0` | `0` | `0` (9) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

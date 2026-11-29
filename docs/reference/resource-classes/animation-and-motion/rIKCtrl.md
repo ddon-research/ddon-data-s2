@@ -48,7 +48,7 @@ The file holds no record.
 An IK control file says which inverse-kinematics (IK, the bending of a limb so that its end reaches a point) setups a body uses: one [rCnsIK](rCnsIK.md) constraint for each arm and leg, one [rFullbodyIKHuman2](rFullbodyIKHuman2.md) for the whole body, and a kind per limb. The resource's own members hold all of this; its record type `cIKCtrl` is a placeholder and the 260 files hold no record.
 
 <!-- data-model:generated begin -->
-The classes `rIKCtrl` holds its data in, from the DWARF layout records: 2 types with 1 field, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rIKCtrl` holds its data in, from the DWARF layout records: 2 types with 1 field, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rIKCtrl.mmd"
@@ -115,6 +115,8 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (260 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+
 <!-- data-model:statistics end -->
 
 ## References

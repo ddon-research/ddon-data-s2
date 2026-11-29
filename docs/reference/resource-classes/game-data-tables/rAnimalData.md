@@ -58,7 +58,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 An `rAnimalData` lists positions and rotations of animals placed in a stage. The one file, `st0211.aml`, holds 14 records for stage 211, "Arisen's Room" (`stage_list.slt`); which animal stands there the file does not say *(inferred from the members' names)*.
 
 <!-- data-model:generated begin -->
-The classes `rAnimalData` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rAnimalData` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rAnimalData.mmd"
@@ -110,6 +110,32 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 14 records of `cAnimalData` in 1 file. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 0 values compared in 1 file.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 14 | 14 | 14 | 14 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/MyRoom/scr/st#/etc/*.aml` | 1 | 14 |
+
+#### Field values
+
+No field holds a printed value.
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/MyRoom/scr/st0211/etc/st0211.aml`.
+
 <!-- data-model:statistics end -->
 
 ## References

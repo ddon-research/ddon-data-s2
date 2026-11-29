@@ -51,7 +51,7 @@ A default [rTbl2](../../formats/rtbl2.md) table: version, record count (54), the
 The story history: the main quests in order, each with its picture. The first is quest 1, "Resolutions and Omens".
 
 <!-- data-model:generated begin -->
-The classes `rQuestHistoryData` holds its data in, from the DWARF layout records: 3 types with 3 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rQuestHistoryData` holds its data in, from the DWARF layout records: 3 types with 3 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rQuestHistoryData.mmd"
@@ -103,6 +103,36 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 54 records of `cQuestHistoryData` in 1 file. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 162 values compared in 1 file.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 54 | 54 | 54 | 54 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/ui/history/history_data_#/ui/#_param/history/*.qhd` | 1 | 54 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mQuestId` | 0x8 | 54 | 54 | `1` | `20250` | `1` (1), `10` (1), `11` (1) |
+| `mImageId` | 0xc | 54 | 30 | `0` | `29` | `0` (25), `1` (1), `10` (1) |
+| `mSortId` | 0xe | 54 | 54 | `1` | `54` | `1` (1), `10` (1), `11` (1) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/ui/history/history_data_001/ui/00_param/history/quest_history_001.qhd`.
+
 <!-- data-model:statistics end -->
 
 ## References

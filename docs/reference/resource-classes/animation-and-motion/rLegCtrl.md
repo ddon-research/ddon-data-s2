@@ -43,7 +43,7 @@ The file holds no record.
 A leg control file sets how a character or enemy places its feet (and an animal its front feet, the "hands") on uneven ground: how far a leg may rise or sink, how fast the legs and feet adjust and return, the heights and toe and heel offsets of feet and hands, how far the ground is looked for, and the leg kind. The resource's own members hold it all; the record type `cLegCtrl` is a placeholder and the 246 files hold no record.
 
 <!-- data-model:generated begin -->
-The classes `rLegCtrl` holds its data in, from the DWARF layout records: 2 types with 1 field, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rLegCtrl` holds its data in, from the DWARF layout records: 2 types with 1 field, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rLegCtrl.mmd"
@@ -134,6 +134,8 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (246 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+
 <!-- data-model:statistics end -->
 
 ## References

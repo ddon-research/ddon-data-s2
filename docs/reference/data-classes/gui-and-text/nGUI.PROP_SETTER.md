@@ -20,6 +20,10 @@
 | 0x8 | `name` | `MT_CTSTR` |  | The property's name, matched against `propName` (`sGUI::getPropSetter`). |
 | 0x10 | `func` | `MT_MFUNC` |  | The member function that sets the property, compared in `loadEnd` with `cGUIInstAnimation::setResourceId` and `setAnimationId`. |
 
+## Values
+
+No `nGUI::PROP_SETTER` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `sGUI::createClassInfo` (`shared/sGUI.cpp`)

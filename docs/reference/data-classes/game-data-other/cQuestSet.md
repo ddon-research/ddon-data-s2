@@ -26,6 +26,10 @@
 | 0x34 | `mLayoutId` | `nLayout::stLayoutID` | 4 | The layout id the unit is placed under. *(inferred: the name)* |
 | 0x38 | `mIsDisp` | `bool` |  | Shown. *(inferred: the name)* |
 
+## Values
+
+No `cQuestSet` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cQuestSet::MyDTI::newInstance` (`rQuestList/rQuestList.cpp`)

@@ -41,6 +41,10 @@
 | `T_FLOATKEY_8` | 5 |  |
 | `T_PARAM_TYPE_NUM` | 6 |  |
 
+## Values
+
+No `nMotion::CURVE_PARAM` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `nMotion::setupCurveParam` (`shared/nMotion.cpp`)

@@ -65,7 +65,7 @@ The first 8 of 45 members. [ddon-extractor](../../glossary.md#ddon-extractor)'s 
 The jobs' starting stats: nine [`nJobParam::cJobInfo`](../../data-classes/game-data-tables/nJobParam.cJobInfo.md) records, the class human enemies' stats build on. Every resistance is 0 and down, shake power and guts are the same for all nine. See [Human enemies and jobs](../../../explanation/resources/human-enemies-and-jobs.md).
 
 <!-- data-model:generated begin -->
-The classes `rJobBaseParam` holds its data in, from the DWARF layout records: 2 types with 45 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rJobBaseParam` holds its data in, from the DWARF layout records: 2 types with 45 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rJobBaseParam.mmd"
@@ -123,6 +123,78 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 9 records of `nJobParam::cJobInfo` in 1 file. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 0 values compared in 1 file.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 9 | 9 | 9 | 9 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/base/obj/pl/pl#/param/jobleveluptbl/*.jobbase` | 1 | 9 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mLv_pri` | 0x8 | 9 | 1 | `0` | `0` | `0` (9) |
+| `mExp_pri` | 0x10 | 9 | 1 | `0` | `0` | `0` (9) |
+| `mAtk_pri` | 0x18 | 9 | 4 | `0` | `30` | `0` (3), `18` (2), `27` (2) |
+| `mDef_pri` | 0x1c | 9 | 5 | `3` | `30` | `3` (4), `6` (2), `27` (1) |
+| `mMAtk_pri` | 0x20 | 9 | 5 | `0` | `30` | `0` (5), `18` (1), `24` (1) |
+| `mMDef_pri` | 0x24 | 9 | 6 | `3` | `30` | `27` (2), `30` (2), `6` (2) |
+| `mStrength_pri` | 0x28 | 9 | 3 | `18` | `30` | `30` (5), `27` (3), `18` (1) |
+| `mDownPower_pri` | 0x2c | 9 | 1 | `30` | `30` | `30` (9) |
+| `mShakePower_pri` | 0x30 | 9 | 1 | `30` | `30` | `30` (9) |
+| `mStanPower_pri` | 0x34 | 9 | 3 | `1` | `10` | `1` (5), `10` (3), `9` (1) |
+| `mConstitution_pri` | 0x38 | 9 | 6 | `9` | `30` | `9` (4), `18` (1), `21` (1) |
+| `mGuts_pri` | 0x3c | 9 | 1 | `50` | `50` | `50` (9) |
+| `mJobPoint_pri` | 0x40 | 9 | 1 | `0` | `0` | `0` (9) |
+| `mFireResist_pri` | 0x48 | 9 | 1 | `0` | `0` | `0` (9) |
+| `mIceResist_pri` | 0x4a | 9 | 1 | `0` | `0` | `0` (9) |
+| `mThunderResist_pri` | 0x4c | 9 | 1 | `0` | `0` | `0` (9) |
+| `mHolyResist_pri` | 0x4e | 9 | 1 | `0` | `0` | `0` (9) |
+| `mDarkResist_pri` | 0x50 | 9 | 1 | `0` | `0` | `0` (9) |
+| `mSpreadResist_pri` | 0x52 | 9 | 1 | `0` | `0` | `0` (9) |
+| `mFreezeResist_pri` | 0x53 | 9 | 1 | `0` | `0` | `0` (9) |
+| `mShockResist_pri` | 0x54 | 9 | 1 | `0` | `0` | `0` (9) |
+| `mAbsorbResist_pri` | 0x55 | 9 | 1 | `0` | `0` | `0` (9) |
+| `mDarkElmResist_pri` | 0x56 | 9 | 1 | `0` | `0` | `0` (9) |
+| `mPoisonResist_pri` | 0x57 | 9 | 1 | `0` | `0` | `0` (9) |
+| `mSlowResist_pri` | 0x58 | 9 | 1 | `0` | `0` | `0` (9) |
+| `mSleepResist_pri` | 0x59 | 9 | 1 | `0` | `0` | `0` (9) |
+| `mStunResist_pri` | 0x5a | 9 | 3 | `3` | `10` | `10` (3), `3` (3), `5` (3) |
+| `mWetResist_pri` | 0x5b | 9 | 1 | `0` | `0` | `0` (9) |
+| `mOilResist_pri` | 0x5c | 9 | 1 | `0` | `0` | `0` (9) |
+| `mSealResist_pri` | 0x5d | 9 | 1 | `0` | `0` | `0` (9) |
+| `mCurseResist_pri` | 0x5e | 9 | 1 | `0` | `0` | `0` (9) |
+| `mSoftResist_pri` | 0x5f | 9 | 1 | `0` | `0` | `0` (9) |
+| `mStoneResist_pri` | 0x60 | 9 | 1 | `0` | `0` | `0` (9) |
+| `mGoldResist_pri` | 0x61 | 9 | 1 | `0` | `0` | `0` (9) |
+| `mFireReduceResist_pri` | 0x62 | 9 | 1 | `0` | `0` | `0` (9) |
+| `mIceReduceResist_pri` | 0x63 | 9 | 1 | `0` | `0` | `0` (9) |
+| `mThunderReduceResist_pri` | 0x64 | 9 | 1 | `0` | `0` | `0` (9) |
+| `mHolyReduceResist_pri` | 0x65 | 9 | 1 | `0` | `0` | `0` (9) |
+| `mDarkReduceResist_pri` | 0x66 | 9 | 1 | `0` | `0` | `0` (9) |
+| `mAtkDownResist_pri` | 0x67 | 9 | 1 | `0` | `0` | `0` (9) |
+| `mDefDownResist_pri` | 0x68 | 9 | 1 | `0` | `0` | `0` (9) |
+| `mMAtkDownResist_pri` | 0x69 | 9 | 1 | `0` | `0` | `0` (9) |
+| `mMDefDownResist_pri` | 0x6a | 9 | 1 | `0` | `0` | `0` (9) |
+| `mErosionResist_pri` | 0x6b | 9 | 1 | `0` | `0` | `0` (9) |
+| `mItemSealResist_pri` | 0x6c | 9 | 1 | `0` | `0` | `0` (9) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/base/obj/pl/pl000000/param/jobleveluptbl/base.jobbase`.
+
 <!-- data-model:statistics end -->
 
 ## References

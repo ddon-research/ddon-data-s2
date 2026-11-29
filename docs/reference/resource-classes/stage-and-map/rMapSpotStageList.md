@@ -57,7 +57,7 @@ The game cannot write the file: the class inherits `cResource::save`.
 The map spot stage list names the 13 stages that have an [rMapSpotData](rMapSpotData.md) file, from 200 (The White Dragon Temple) to 905.
 
 <!-- data-model:generated begin -->
-The classes `rMapSpotStageList` holds its data in, from the DWARF layout records: 3 types with 1 field, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rMapSpotStageList` holds its data in, from the DWARF layout records: 3 types with 1 field, 3 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rMapSpotStageList.mmd"
@@ -111,6 +111,34 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 13 records of `rMapSpotStageList::Data` in 1 file. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 13 values compared in 1 file.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 13 | 13 | 13 | 13 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/ui/gui_cmn/scr/msd/*.msl` | 1 | 13 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mStageNo` | 0x8 | 13 | 13 | `200` | `905` | `200` (1), `407` (1), `408` (1) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/ui/gui_cmn/scr/msd/mapSpotStageList.msl`.
+
 <!-- data-model:statistics end -->
 
 ## References

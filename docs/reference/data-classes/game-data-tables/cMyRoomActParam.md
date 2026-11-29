@@ -41,6 +41,32 @@
 | --- | --- | --- |
 | `DATA_VERSION` | 14 | The format version the load expects; the file carries it first. *(the enumerator; the r* page's At a glance)* |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cMyRoomActParam` records: 20 records in 1 file. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mAngleY` | 0x20 | 20 | 14 | `-141.81682` | `180` | `90` (3), `-90` (2), `0` (2) |
+| `mWaypoint` | 0x24 | 20 | 13 | `0` | `20` | `0` (5), `10` (2), `11` (2) |
+| `mNpcMotNo` | 0x26 | 20 | 12 | `2` | `20` | `2` (4), `16` (3), `20` (3) |
+| `mStartIdx` | 0x28 | 20 | 2 | `0` | `1` | `0` (12), `1` (8) |
+| `mNeedOM` | 0x2c | 20 | 6 | `0` | `502942` | `0` (12), `502938` (3), `502939` (2) |
+| `mMessage` | 0x30 | 20 | 2 | `-1` | `61` | `-1` (18), `61` (2) |
+| `mCondition` | 0x32 | 20 | 2 | `0` | `1` | `0` (17), `1` (3) |
+| `mLinkActNo` | 0x34 | 20 | 7 | `-1` | `18` | `-1` (14), `1` (1), `14` (1) |
+| `mLinkActLv` | 0x36 | 20 | 4 | `1` | `4` | `1` (14), `2` (4), `3` (1) |
+| `mChangeEquip` | 0x38 | 20 | 3 | `-1` | `1` | `-1` (17), `1` (2), `0` (1) |
+| `mIsGriffin` | 0x3a | 20 | 2 |  |  | `false` (19), `true` (1) |
+| `mIsNotAvoid` | 0x3b | 20 | 2 |  |  | `false` (18), `true` (2) |
+| `mIsSingle` | 0x3c | 20 | 2 |  |  | `false` (14), `true` (6) |
+| `mNeedOM2` | 0x40 | 20 | 2 | `0` | `503100` | `0` (19), `503100` (1) |
+| `mNeedOM3` | 0x44 | 20 | 2 | `0` | `503101` | `0` (19), `503101` (1) |
+| `mNeedOM4` | 0x48 | 20 | 2 | `0` | `503102` | `0` (19), `503102` (1) |
+| `mNeedOM5` | 0x4c | 20 | 1 | `0` | `0` | `0` (20) |
+
 ## Where the code reads it
 
 - `allocData` (`rMyRoomActParam/rMyRoomActParam.cpp`)

@@ -18,6 +18,18 @@
 | 0xc | `mLimitType` | `u32` |  | The kind of limit, 0 or 1. *(inferred: the field name)* |
 | 0x10 | `mCustomShlLimitId` | `s32` |  | The custom limit in `rCustimShlLimit`; -1 none, 0 in six. *(inferred: the field name)* |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cShlLimit` records: 34 records in 1 file. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mShlMaxNum` | 0x8 | 34 | 8 | `1` | `12` | `1` (24), `3` (3), `2` (2) |
+| `mLimitType` | 0xc | 34 | 2 | `0` | `1` | `1` (32), `0` (2) |
+| `mCustomShlLimitId` | 0x10 | 34 | 2 | `-1` | `0` | `-1` (28), `0` (6) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

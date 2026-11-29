@@ -37,7 +37,7 @@ A free-form table of tagged float values, kept as one block in memory: [pawn](..
 A table of named float values: each tag names a value and its type. The names show this much; what the tags stand for is not decoded here.
 
 <!-- data-model:generated begin -->
-The classes `rFreeF32Tbl` holds its data in, from the DWARF layout records: 3 types with 6 fields, 1 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rFreeF32Tbl` holds its data in, from the DWARF layout records: 3 types with 6 fields, 1 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rFreeF32Tbl.mmd"
@@ -96,6 +96,8 @@ A struct of 16 bytes (0x10); no base.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (2 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+
 <!-- data-model:statistics end -->
 
 ## References

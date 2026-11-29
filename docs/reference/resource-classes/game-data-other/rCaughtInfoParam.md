@@ -49,7 +49,7 @@ A default [rTbl2](../../formats/rtbl2.md) table: version, record count (3 in 55 
 How an enemy can be grabbed. One file per enemy kind (197, as `em_goblin_s.caip`) lists the catch kinds that work on it, each `cCaughtInfoParam` naming them as a bit set (ddon-extractor's names: a human's bear-down, a cyclops's or an orc's grab), the caught-action row it plays and the fixed offset of the caught body from the catcher.
 
 <!-- data-model:generated begin -->
-The classes `rCaughtInfoParam` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rCaughtInfoParam` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rCaughtInfoParam.mmd"
@@ -101,6 +101,37 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 549 records of `cCaughtInfoParam` in 197 files. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 549 values compared in 197 files.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 197 | 549 | 1 | 3 | 17 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/EM/EM#/obj/catchparam/*.caip` | 168 | 504 |
+| `nativePC/rom/om/om#/obj/catchparam/*.caip` | 28 | 28 |
+| `nativePC/rom/Human/obj/catchparam/*.caip` | 1 | 17 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mCatchType` | 0x8 | 549 | 20 | `1` | `21` | `10` (169), `1` (168), `17` (168) |
+| `mCaughtActionTblNo` | 0xc | 549 | 8 | `0` | `7` | `2` (232), `3` (168), `6` (104) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/EM/EM010100/obj/catchparam/em_goblin_s.caip`.
+
 <!-- data-model:statistics end -->
 
 ## References

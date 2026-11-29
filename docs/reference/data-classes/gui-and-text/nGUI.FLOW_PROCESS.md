@@ -30,6 +30,10 @@
 | 0x28 | `actionIndex` | `u32` |  | The index of the first `ACTION`. |
 | 0x28 | `actionAdrs` | `nGUI::ACTION*` |  | The first action, `&pAction[actionIndex]` (`setData`). |
 
+## Values
+
+No `nGUI::FLOW_PROCESS` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `rGUI::setData` (`rGUI/rGUI.cpp`)

@@ -21,6 +21,10 @@
 | 0x20 | `mCkAndOR` | `u32` |  | How it joins the others: 0 or 1. *(inferred: the field name)* |
 | 0x24 | `mReverse` | `bool` |  | Whether the condition is negated: true in 24 of 428. *(inferred: the field name)* |
 
+## Values
+
+No `cReaction::cCondition` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cReaction::cCondition::MyDTI::newInstance` (`shared/rReaction.cpp`)

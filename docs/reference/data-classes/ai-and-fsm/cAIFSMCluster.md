@@ -21,6 +21,10 @@
 | 0x14 | `mNodeNum` | `u32` |  | The number of nodes in `mpNodeList`: 1 to 84 per file, 8 the median, counting sub-clusters (over the 1,826 `.fsm` files). |
 | 0x18 | `mpNodeList` | `cAIFSMNode* *` |  | The cluster's states: an array of `mNodeNum` node pointers, filled by the XFS load (`cAIFSMCluster::createNodeList`, `setNode`). |
 
+## Values
+
+No `cAIFSMCluster` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cAIFSM::Core::ClusterWork::setCluster` (`rAIFSM/cAIFSM.cpp`)

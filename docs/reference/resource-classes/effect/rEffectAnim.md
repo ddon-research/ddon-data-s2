@@ -43,7 +43,7 @@ The approximate body reaches the buffer pointer at 0x78 and the packed word at 0
 An effect animation is a texture animation for particles: sequences of patterns, each pattern a frame of a texture, either listed one by one or laid out in a grid of columns. The parameter block starts with one `SEQ_INDEX` per sequence. Effect lists and 2D effects play them on their particles, and the timelines create them too ([rScheduler](../event-and-camera/rScheduler.md) creates 5,868). 11,125 files.
 
 <!-- data-model:generated begin -->
-The classes `rEffectAnim` holds its data in, from the DWARF layout records: 2 types with 9 fields, 1 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rEffectAnim` holds its data in, from the DWARF layout records: 2 types with 9 fields, 1 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rEffectAnim.mmd"
@@ -125,6 +125,8 @@ A struct of 32 bytes (0x20); no base.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (0 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+
 <!-- data-model:statistics end -->
 
 ## References

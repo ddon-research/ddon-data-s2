@@ -21,6 +21,21 @@
 | 0x18 | `mSerialNumber` | `u32` |  | The row's serial number. *(inferred: the name)* |
 | 0x1c | `mCustomSortNo` | `u32` |  | The row's place in the custom list. *(inferred: the name)* |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `nKeyConfigTextTable::cKeyText` records: 79 records in 1 file. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mKeyCustom` | 0x8 | 79 | 79 | `1` | `129` | `1` (1), `10` (1), `105` (1) |
+| `mDetailMsgId` | 0xc | 79 | 79 | `0` | `80` | `0` (1), `1` (1), `10` (1) |
+| `mSortNo` | 0x10 | 79 | 79 | `1000` | `4403` | `1000` (1), `1001` (1), `1002` (1) |
+| `mGroupMsgId` | 0x14 | 79 | 4 | `0` | `3` | `2` (29), `0` (18), `1` (16) |
+| `mSerialNumber` | 0x18 | 79 | 1 | `0` | `0` | `0` (79) |
+| `mCustomSortNo` | 0x1c | 79 | 1 | `0` | `0` | `0` (79) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

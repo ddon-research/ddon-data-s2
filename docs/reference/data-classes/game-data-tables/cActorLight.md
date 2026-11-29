@@ -23,6 +23,10 @@
 | 0x50 | `mStart` | `f32` |  | The distance at which the light starts to fade *(inferred: paired with `mEnd`)*. |
 | 0x54 | `mEnd` | `f32` |  | The distance at which the light has faded out *(inferred: paired with `mStart`)*. |
 
+## Values
+
+No `cActorLight` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cActorLight::MyDTI::newInstance` (`shared/sLightExt.cpp`)

@@ -25,6 +25,17 @@
 | --- | --- | --- |
 | `DATA_VERSION` | 1 | The file version: `load` fails unless the `u32` at offset 0 equals it (`getDataVersion()`, [rTbl2](../../formats/rtbl2.md)). |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cCraftElementExpData` records: 615 records in 9 files. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mExp` | 0x8 | 615 | 62 | `0` | `186457` | `350` (399), `110` (6), `140` (6) |
+| `mPrice` | 0x10 | 615 | 18 | `0` | `30000` | `30000` (291), `1` (147), `21000` (30) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

@@ -51,7 +51,7 @@ An [rTbl2](../../formats/rtbl2.md) table. After the version, `loadCore` (0x640ae
 How a pawn uses a skill: for each job and action, the core skill it is, the range box in which the pawn uses it, the button input it stands for and the conditions that call for it. The skill's name resolves through `normal_skill_name_<job>.gmd` (see [rGUIMessage](../gui-and-text/rGUIMessage.md#data-model)). *(inferred)*
 
 <!-- data-model:generated begin -->
-The classes `rAIPawnSkillParamTbl` holds its data in, from the DWARF layout records: 5 types with 13 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rAIPawnSkillParamTbl` holds its data in, from the DWARF layout records: 5 types with 13 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rAIPawnSkillParamTbl.mmd"
@@ -109,6 +109,38 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 230 records of `cAIPawnSkillParamNode` in 1 file. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 1150 values compared in 1 file.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 230 | 230 | 230 | 230 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/game_common/pw/*.aps` | 1 | 230 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mJob` | 0x8 | 230 | 11 | `1` | `255` | `2` (27), `9` (26), `1` (24) |
+| `mActNo` | 0xc | 230 | 86 | `-1` | `8231` | `4096` (11), `8192` (8), `8193` (8) |
+| `mNormalSkillId` | 0x10 | 230 | 2 | `1` | `255` | `255` (223), `1` (7) |
+| `mInputInfo` | 0x24 | 230 | 13 | `0` | `13` | `3` (133), `1` (48), `2` (18) |
+| `mInputInfoReady` | 0x28 | 230 | 3 | `0` | `6` | `0` (193), `6` (32), `5` (5) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/game_common/pw/pw_skl_prm.aps`.
+
 <!-- data-model:statistics end -->
 
 ## References

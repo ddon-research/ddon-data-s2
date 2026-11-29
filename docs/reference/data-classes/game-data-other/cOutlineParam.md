@@ -32,6 +32,10 @@
 | 0x348 | `mShaderBlendRate` | `f32` |  | The shader's blend rate. *(inferred: the name)* |
 | 0x350 | `mShaderBasePower` | `nDDOUtility::cKeyFrameValueF32` |  | The shader's base power over time. *(inferred: the name)* |
 
+## Values
+
+No `cOutlineParam` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cOutlineCtrl::request` (`shared/rOutlineParamList.cpp`)

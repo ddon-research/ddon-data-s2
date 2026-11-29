@@ -53,7 +53,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 An `rEquipPreset` (`.equip_preset`, 21 files: `job01` to `job09`, `coordinate01` to `04`) is an outfit for the character editor's preview: ten item ids, one per slot (`job01` the Fighter's "Benefit Sword", "Benefit Shield", "Benefit Helm" ...). [Character edit palettes](../../../explanation/resources/character-edit-palettes.md).
 
 <!-- data-model:generated begin -->
-The classes `rEquipPreset` holds its data in, from the DWARF layout records: 2 types with 1 field, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rEquipPreset` holds its data in, from the DWARF layout records: 2 types with 1 field, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rEquipPreset.mmd"
@@ -105,6 +105,36 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 210 records of `cEquipPreset` in 21 files. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 210 values compared in 21 files.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 21 | 210 | 10 | 10 | 10 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/equip_preset_job#/obj/pl/pl#/edit/preset/equip/*.equip_preset` | 9 | 90 |
+| `nativePC/rom/character_edit/obj/pl/pl#/edit/preset/equip/*.equip_preset` | 8 | 80 |
+| `nativePC/rom/equip_preset_coordinate#/obj/pl/pl#/edit/preset/equip/*.equip_preset` | 4 | 40 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mItemId` | 0x8 | 210 | 70 | `0` | `9902` | `0` (65), `997` (7), `1012` (4) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/character_edit/obj/pl/pl000000/edit/preset/equip/coordinate01.equip_preset`.
+
 <!-- data-model:statistics end -->
 
 ## References

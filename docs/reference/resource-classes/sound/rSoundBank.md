@@ -48,7 +48,7 @@ A bank of sound effects: programs that select elements, elements that each name 
 A sound bank is the instrument behind a set of sound effects. Its programs are what a request plays: each program chooses among a run of elements, in turn or at random. Each element is one wave, a sound source the load creates from the element's path, with how to play it: its level, pan and pitch with random spreads, its volume and pitch envelopes, a filter, the key and velocity ranges it answers and a delay. The buses are the bank's outputs. A request table ([rSoundRequest](rSoundRequest.md)) names the bank and a program number. [Sound](../../../explanation/resources/sound.md) explains how requests, banks and sources fit together. 7,175 files.
 
 <!-- data-model:generated begin -->
-The classes `rSoundBank` holds its data in, from the DWARF layout records: 4 types with 65 fields, 4 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rSoundBank` holds its data in, from the DWARF layout records: 4 types with 65 fields, 4 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rSoundBank.mmd"
@@ -229,6 +229,8 @@ A struct of 24 bytes (0x18); no base.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (7175 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+
 <!-- data-model:statistics end -->
 
 ## References

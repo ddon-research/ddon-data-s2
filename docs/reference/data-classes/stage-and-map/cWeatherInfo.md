@@ -29,6 +29,18 @@
 | --- | --- | --- |
 | `DATA_VERSION` | 16 | The version the load requires, 16. |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cWeatherInfo` records: 4 records in 1 file. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mID` | 0x8 | 4 | 4 | `0` | `3` | `0` (1), `1` (1), `2` (1) |
+| `mToFrame` | 0xc | 4 | 1 | `200` | `200` | `200` (4) |
+| `mWaterLRate` | 0x10 | 4 | 3 | `0.25` | `1` | `1` (2), `0.25` (1), `0.5` (1) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

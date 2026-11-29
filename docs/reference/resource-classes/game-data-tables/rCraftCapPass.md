@@ -62,7 +62,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 An `rCraftCapPass` (`craft_common/craft/craf_cap.ccp`, with copies in two UI archives) holds the steps of the crafting level cap: 8 rows, each a recipe number (the server's), the level the step starts at, the cap it sets (16, 21, 26, ... 51, each cap the next row's start), the game version that raised it (1.0 to 2.3) and its order. `sCraftManager::getCraftCapDataFromStartLv` and `getCraftCapDataFromCapLv` find a row by either level. [Crafting tables](../../../explanation/resources/crafting-tables.md); the crafting feature: [Items, equipment and crafting](../../../explanation/features/items.md).
 
 <!-- data-model:generated begin -->
-The classes `rCraftCapPass` holds its data in, from the DWARF layout records: 2 types with 6 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rCraftCapPass` holds its data in, from the DWARF layout records: 2 types with 6 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rCraftCapPass.mmd"
@@ -117,6 +117,41 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 24 records of `cCraftCapPassData` in 3 files. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 144 values compared in 3 files.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 3 | 24 | 8 | 8 | 8 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/craft_common/craft/*.ccp` | 1 | 8 |
+| `nativePC/rom/ui/uGUICharacter/craft/*.ccp` | 1 | 8 |
+| `nativePC/rom/ui/uGUIWarehouseSelect/craft/*.ccp` | 1 | 8 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mRecipeId` | 0x8 | 24 | 8 | `1406` | `2283` | `1406` (3), `1488` (3), `1490` (3) |
+| `mStartLv` | 0xc | 24 | 8 | `8` | `46` | `16` (3), `21` (3), `26` (3) |
+| `mLvCap` | 0xe | 24 | 8 | `16` | `51` | `16` (3), `21` (3), `26` (3) |
+| `mVer` | 0x10 | 24 | 8 | `100` | `230` | `100` (3), `110` (3), `120` (3) |
+| `mRound` | 0x12 | 24 | 8 | `1` | `8` | `1` (3), `2` (3), `3` (3) |
+| `mType` | 0x13 | 24 | 1 | `1` | `1` | `1` (24) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/craft_common/craft/craf_cap.ccp`.
+
 <!-- data-model:statistics end -->
 
 ## References

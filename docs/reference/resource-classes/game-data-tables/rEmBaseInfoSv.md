@@ -58,7 +58,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 An `rEmBaseInfoSv` (`em_common/obj/em/emParams/emBaseInfo.ebi_sv`) lists the 388 enemy ids with their category bits (`1 << nEnemy::EM_CATEGORY`): 65792 "Goblin" is demi-human, beasts, dragons, the undead kinds, the [erosion](../../glossary.md#erosion) and so on. The names resolve through `enemy_group.emg` ([rEnemyGroup](rEnemyGroup.md)).
 
 <!-- data-model:generated begin -->
-The classes `rEmBaseInfoSv` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rEmBaseInfoSv` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rEmBaseInfoSv.mmd"
@@ -108,6 +108,35 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 388 records of `cEmBaseInfoSv` in 1 file. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 776 values compared in 1 file.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 388 | 388 | 388 | 388 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/em_common/obj/em/emParams/*.ebi_sv` | 1 | 388 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mEnemyID` | 0x8 | 388 | 388 | `65792` | `1048837` | `100096` (1), `100352` (1), `102400` (1) |
+| `mEmCategory` | 0xc | 388 | 17 | `2` | `131070` | `2` (50), `4096` (44), `4` (36) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/em_common/obj/em/emParams/emBaseInfo.ebi_sv`.
+
 <!-- data-model:statistics end -->
 
 ## References

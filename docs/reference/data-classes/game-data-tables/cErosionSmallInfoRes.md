@@ -20,6 +20,20 @@
 | 0x14 | `mScaleInActiveMax` | `f32` |  | The upper bound of the scale while the erosion is inactive: 0.88 to 1.07. *(inferred: the field name)* |
 | 0x18 | `mScaleInActiveMin` | `f32` |  | The lower bound of that scale: 0.77 to 1. *(inferred: the field name)* |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cErosionSmallInfoRes` records: 14 records in 14 files. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mCancelTimer` | 0x8 | 14 | 3 | `360` | `600` | `480` (6), `600` (5), `360` (3) |
+| `mCancelWaitTimer` | 0xc | 14 | 3 | `360` | `600` | `480` (6), `600` (5), `360` (3) |
+| `mScaleActiveRate` | 0x10 | 14 | 6 | `1.14` | `1.3` | `1.14` (6), `1.22` (3), `1.18` (2) |
+| `mScaleInActiveMax` | 0x14 | 14 | 5 | `0.88` | `1.07` | `0.92` (6), `0.88` (3), `0.9` (3) |
+| `mScaleInActiveMin` | 0x18 | 14 | 5 | `0.77` | `1` | `0.85` (6), `0.77` (3), `0.8` (3) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

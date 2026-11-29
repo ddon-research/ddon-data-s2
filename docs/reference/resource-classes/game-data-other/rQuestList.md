@@ -47,7 +47,7 @@ A [quest](../../glossary.md#quest)'s placements on one [stage](../../glossary.md
 A quest's placements: for each stage it uses, the groups of units the quest puts there, each `cQuestSet` holding a set-info of any kind, the same classes a [stage layout](../../../explanation/resources/stage-layouts.md) uses. In `q00000001_st0101.qst`, quest 1 places Leo (NPC 5) in stage 101 with the FSM script `quest\00000001\npc\n0005`; a group shows and disappears on its conditions. [Quests](../../../explanation/features/quests.md) explains the rest.
 
 <!-- data-model:generated begin -->
-The classes `rQuestList` holds its data in, from the DWARF layout records: 6 types with 22 fields, 1 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rQuestList` holds its data in, from the DWARF layout records: 6 types with 22 fields, 1 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rQuestList.mmd"
@@ -83,7 +83,7 @@ No data members.
 | `cQuestGroup` | 5 | 64 | [`cQuestGroup`](../../data-classes/game-data-other/cQuestGroup.md) |
 | `cQuestSet` | 10 | 64 | [`cQuestSet`](../../data-classes/game-data-other/cQuestSet.md) |
 | `cQuestStage` | 2 | 48 | [`cQuestStage`](../../data-classes/game-data-other/cQuestStage.md) |
-| `cSetInfo` | 0 | 8 | [`cSetInfo`](../../data-classes/layout/cSetInfo.md) |
+| `cSetInfo` | 0 | 8 | [`cSetInfo`](../../data-classes/stage-and-map/cSetInfo.md) |
 | `nLayout::stLayoutID` | 5 | 4 | [`nLayout::stLayoutID`](../../data-classes/shared/nLayout.stLayoutID.md) |
 
 ### Readers
@@ -120,6 +120,119 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 479 records in 479 files. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 479 | 479 | 1 | 1 | 1 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/quest/q#/quest/#/*.qst` | 479 | 479 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `QuestGrp[].Comment` |  | 1201 | 436 |  |  | `""` (487), `"OM"` (59), `"OMー証"` (14) |
+| `QuestGrp[].Condition` |  | 1201 | 1006 | `0` | `5420` | `0` (20), `1104` (8), `1098` (5) |
+| `QuestGrp[].EraseCondition` |  | 1201 | 726 | `0` | `5420` | `0` (330), `1104` (8), `1098` (5) |
+| `QuestGrp[].GroupNo` |  | 1201 | 16 | `0` | `15` | `1` (397), `2` (192), `0` (125) |
+| `QuestGrp[].QuestSet[].Comment` |  | 1517 | 97 |  |  | `"Npc"` (537), `"クエスト指定メッセージOM"` (330), `"お一人様用ワープ"` (96) |
+| `QuestGrp[].QuestSet[].Kind` |  | 1517 | 2 | `3` | `5` | `3` (780), `5` (737) |
+| `QuestGrp[].QuestSet[].OmID` |  | 1517 | 70 | `0` | `610000` | `0` (758), `522570` (330), `522157` (96) |
+| `QuestGrp[].QuestSet[].SetInfo.ClothType` |  | 737 | 2 | `0` | `1` | `0` (685), `1` (52) |
+| `QuestGrp[].QuestSet[].SetInfo.DefNPCMotCategory` |  | 737 | 6 | `0` | `6` | `0` (519), `4` (158), `1` (51) |
+| `QuestGrp[].QuestSet[].SetInfo.DefNPCMotNo` |  | 737 | 48 | `-1` | `120` | `-1` (522), `49` (27), `46` (26) |
+| `QuestGrp[].QuestSet[].SetInfo.DisableLedgerFinger` |  | 737 | 1 |  |  | `false` (737) |
+| `QuestGrp[].QuestSet[].SetInfo.DisableScrAdj` |  | 737 | 2 |  |  | `false` (725), `true` (12) |
+| `QuestGrp[].QuestSet[].SetInfo.DisableTouchAction` |  | 737 | 2 |  |  | `false` (731), `true` (6) |
+| `QuestGrp[].QuestSet[].SetInfo.DispElseQuestTalk` |  | 737 | 2 |  |  | `false` (625), `true` (112) |
+| `QuestGrp[].QuestSet[].SetInfo.FsmResource.Fsmname` |  | 737 | 226 |  |  | `""` (503), `"quest\00000014\npc\n0504"` (3), `"quest\00020130\npc\n0020"` (3) |
+| `QuestGrp[].QuestSet[].SetInfo.FsmResource.Fsmtype` |  | 737 | 1 | `0` | `0` | `0` (737) |
+| `QuestGrp[].QuestSet[].SetInfo.InfoCharacter.Angle.X` |  | 737 | 14 | `-1.110335` | `1.353329` | `-0.0` (595), `0.0` (130), `-0.004354` (1) |
+| `QuestGrp[].QuestSet[].SetInfo.InfoCharacter.Angle.Y` |  | 737 | 609 | `-3.141593` | `3.141593` | `0.0` (65), `-3.141593` (9), `-1.570796` (8) |
+| `QuestGrp[].QuestSet[].SetInfo.InfoCharacter.Angle.Z` |  | 737 | 10 | `-0.238002` | `3.141593` | `0.0` (727), `3.141593` (2), `-0.017698` (1) |
+| `QuestGrp[].QuestSet[].SetInfo.InfoCharacter.AreaHitNo` |  | 737 | 1 | `-1` | `-1` | `-1` (737) |
+| `QuestGrp[].QuestSet[].SetInfo.InfoCharacter.Name` |  | 737 | 2 |  |  | `""` (597), `"Npc"` (140) |
+| `QuestGrp[].QuestSet[].SetInfo.InfoCharacter.Position.X` |  | 737 | 667 | `-261864.9` | `103353.99` | `324.77448` (9), `-1996.47` (6), `797.5083` (6) |
+| `QuestGrp[].QuestSet[].SetInfo.InfoCharacter.Position.Y` |  | 737 | 482 | `-4530.759` | `37831.883` | `9166.5` (54), `9165.0` (38), `1.47292` (16) |
+| `QuestGrp[].QuestSet[].SetInfo.InfoCharacter.Position.Z` |  | 737 | 667 | `-348165.62` | `180670.66` | `-1199.8785` (9), `-1303.9055` (6), `-267.15128` (6) |
+| `QuestGrp[].QuestSet[].SetInfo.InfoCharacter.Scale.X` |  | 737 | 1 | `1.0` | `1.0` | `1.0` (737) |
+| `QuestGrp[].QuestSet[].SetInfo.InfoCharacter.Scale.Y` |  | 737 | 1 | `1.0` | `1.0` | `1.0` (737) |
+| `QuestGrp[].QuestSet[].SetInfo.InfoCharacter.Scale.Z` |  | 737 | 1 | `1.0` | `1.0` | `1.0` (737) |
+| `QuestGrp[].QuestSet[].SetInfo.InfoCharacter.UnitID` |  | 737 | 2 | `-1` | `0` | `-1` (597), `0` (140) |
+| `QuestGrp[].QuestSet[].SetInfo.InfoCharacter.Version` |  | 737 | 4 | `0` | `513` | `0` (729), `257` (6), `256` (1) |
+| `QuestGrp[].QuestSet[].SetInfo.IsAttand` |  | 737 | 1 |  |  | `false` (737) |
+| `QuestGrp[].QuestSet[].SetInfo.IsCommunicate` |  | 737 | 1 |  |  | `false` (737) |
+| `QuestGrp[].QuestSet[].SetInfo.IsForceListTalk` |  | 737 | 2 |  |  | `false` (731), `true` (6) |
+| `QuestGrp[].QuestSet[].SetInfo.JobLv` |  | 737 | 13 | `0` | `80` | `0` (624), `10` (36), `40` (16) |
+| `QuestGrp[].QuestSet[].SetInfo.Lantern` |  | 737 | 3 | `0` | `3` | `0` (706), `3` (28), `2` (3) |
+| `QuestGrp[].QuestSet[].SetInfo.NpcId` |  | 737 | 137 | `2` | `4954` | `13` (67), `21` (63), `20` (61) |
+| `QuestGrp[].QuestSet[].SetInfo.NpcName.En` |  | 737 | 118 |  |  | `"Lise"` (69), `"Elliot"` (65), `"Gurdolin"` (63) |
+| `QuestGrp[].QuestSet[].SetInfo.NpcName.Jp` |  | 737 | 118 |  |  | `"Lise"` (69), `"Elliot"` (65), `"Gurdolin"` (63) |
+| `QuestGrp[].QuestSet[].SetInfo.ThinkIndex` |  | 737 | 40 | `0` | `1080` | `0` (577), `109` (23), `106` (14) |
+| `QuestGrp[].QuestSet[].UnitNo` |  | 1517 | 16 | `0` | `15` | `1` (832), `0` (288), `2` (184) |
+| `StageName.En` |  | 477 | 132 |  |  | `"Lestania"` (93), `"Audience Chamber"` (51), `"Elan Water Grove"` (20) |
+| `StageName.Jp` |  | 477 | 132 |  |  | `"Lestania"` (93), `"Audience Chamber"` (51), `"Elan Water Grove"` (20) |
+| `StageNo` |  | 479 | 142 | `0` | `952` | `100` (93), `201` (51), `121` (20) |
+| `QuestGrp` |  | 17 | 1 |  |  | `[]` (17) |
+| `QuestGrp[].QuestSet[].SetInfo.AreaMasterNo` |  | 189 | 1 | `0` | `0` | `0` (189) |
+| `QuestGrp[].QuestSet[].SetInfo.AreaReleaseNo` |  | 189 | 1 | `0` | `0` | `0` (189) |
+| `QuestGrp[].QuestSet[].SetInfo.AreaReleaseOFF` |  | 189 | 1 |  |  | `false` (189) |
+| `QuestGrp[].QuestSet[].SetInfo.AreaReleaseON` |  | 189 | 1 |  |  | `false` (189) |
+| `QuestGrp[].QuestSet[].SetInfo.BreakGroup` |  | 189 | 1 | `0` | `0` | `0` (189) |
+| `QuestGrp[].QuestSet[].SetInfo.BreakID` |  | 189 | 1 | `0` | `0` | `0` (189) |
+| `QuestGrp[].QuestSet[].SetInfo.BreakKind` |  | 189 | 1 | `3` | `3` | `3` (189) |
+| `QuestGrp[].QuestSet[].SetInfo.DisableEffect` |  | 189 | 2 |  |  | `false` (188), `true` (1) |
+| `QuestGrp[].QuestSet[].SetInfo.DisableOnlyEffect` |  | 189 | 1 |  |  | `false` (189) |
+| `QuestGrp[].QuestSet[].SetInfo.EnableSyncLight` |  | 189 | 1 |  |  | `false` (189) |
+| `QuestGrp[].QuestSet[].SetInfo.EnableZone` |  | 189 | 2 |  |  | `true` (154), `false` (35) |
+| `QuestGrp[].QuestSet[].SetInfo.InfoCoord.Angle.X` |  | 189 | 12 | `-0.20944` | `1.5643` | `0.0` (94), `-0.0` (83), `-0.004372` (2) |
+| `QuestGrp[].QuestSet[].SetInfo.InfoCoord.Angle.Y` |  | 189 | 83 | `-3.141593` | `3.141592` | `0.0` (79), `-1.570796` (15), `-3.141593` (6) |
+| `QuestGrp[].QuestSet[].SetInfo.InfoCoord.Angle.Z` |  | 189 | 9 | `-1.075876` | `0.063756` | `0.0` (181), `-0.034886` (1), `-0.122162` (1) |
+| `QuestGrp[].QuestSet[].SetInfo.InfoCoord.AreaHitNo` |  | 189 | 1 | `-1` | `-1` | `-1` (189) |
+| `QuestGrp[].QuestSet[].SetInfo.InfoCoord.Name` |  | 189 | 24 |  |  | `""` (141), `"om510381"` (5), `"om522542"` (5) |
+| `QuestGrp[].QuestSet[].SetInfo.InfoCoord.Position.X` |  | 189 | 152 | `-222820.2` | `38108.715` | `0.0` (9), `-11.854336` (3), `-5543.2266` (3) |
+
+And 135 fields more.
+
+#### Classes the extractor names
+
+| Class | Objects |
+| --- | --- |
+| `FSMRelate` | 737 |
+| `QuestGroup` | 1201 |
+| `QuestSet` | 1517 |
+| `QuestSetInfoCoord` | 1517 |
+| `QuestSetInfoNpc` | 737 |
+| `QuestSetInfoOm` | 780 |
+| `QuestSetInfoOmBadStatus` | 31 |
+| `QuestSetInfoOmBowlOfLife` | 3 |
+| `QuestSetInfoOmBreakTarget` | 19 |
+| `QuestSetInfoOmCtrl` | 4 |
+| `QuestSetInfoOmCtrlLinkParam` | 16 |
+| `QuestSetInfoOmDoor` | 25 |
+| `QuestSetInfoOmHakuryuu` | 4 |
+| `QuestSetInfoOmHeal` | 6 |
+| `QuestSetInfoOmLever` | 4 |
+| `QuestSetInfoOmRange` | 4 |
+| `QuestSetInfoOmText` | 330 |
+| `QuestSetInfoOmTreasureBox` | 1 |
+| `QuestSetInfoOmWall` | 3 |
+| `QuestSetInfoOmWarp` | 157 |
+| `QuestStage` | 479 |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/quest/q00000001/quest/00000001/q00000001_st0101.qst`.
+
 <!-- data-model:statistics end -->
 
 ## References

@@ -59,7 +59,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 The character editor's body-fat correction: [`cFatAdjust`](../../data-classes/game-data-tables/cFatAdjust.md) records of a threshold and the rotation and translation applied above it, one file each for custom, event and job bodies. What the correction moves (a joint, a part) is not traced.
 
 <!-- data-model:generated begin -->
-The classes `rFatAdjust` holds its data in, from the DWARF layout records: 2 types with 3 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rFatAdjust` holds its data in, from the DWARF layout records: 2 types with 3 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rFatAdjust.mmd"
@@ -114,6 +114,32 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 33 records of `cFatAdjust` in 3 files. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 3 | 33 | 11 | 11 | 11 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/character_edit_common/obj/pl/pl#/edit/preset/body/*.fat_adjust` | 3 | 33 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mThreshold` | 0x8 | 33 | 2 | `0` | `0.5` | `0.5` (29), `0` (4) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/character_edit_common/obj/pl/pl000000/edit/preset/body/custom.fat_adjust`.
+
 <!-- data-model:statistics end -->
 
 ## References

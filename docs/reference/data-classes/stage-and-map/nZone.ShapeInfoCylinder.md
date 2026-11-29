@@ -17,6 +17,10 @@
 | --- | --- | --- | --- | --- |
 | 0x10 | `mCylinder` | `MtCylinder` | 48 | The cylinder: two end points and a radius. `AreaHitShape::load` first sets (0,0,0) to (0,100,0), radius 50, then the shape's own `loadBinary` reads it. |
 
+## Values
+
+No `nZone::ShapeInfoCylinder` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `AreaHitShape::load` (`shared/cAreaHit.cpp`)

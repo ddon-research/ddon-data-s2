@@ -54,7 +54,7 @@ So on disk each record is a whole child-region table followed by 12 bytes. No `s
 An `rChildRegionStatusParamList` (`.rsl`, 317 files, one or more per enemy) says which region set an enemy uses in which status: each record a status number, a `REGION_C_STATUS_TYPE` (script, normal, rage, shaken, chance-down, the enemy's own) and a pointer to an [rChildRegionStatusParam](rChildRegionStatusParam.md). An enemy that changes its regions when it rages lists two sets.
 
 <!-- data-model:generated begin -->
-The classes `rChildRegionStatusParamList` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rChildRegionStatusParamList` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rChildRegionStatusParamList.mmd"
@@ -111,6 +111,37 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 760 records of `cChildRegionStatusParamList` in 317 files. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 760 values compared in 317 files.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 317 | 760 | 1 | 2 | 6 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/EM/EM#/obj/em/em#/params/*.rsl` | 304 | 747 |
+| `nativePC/rom/EM/EM#/obj/em/emEnvCommon/params/*.rsl` | 13 | 13 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mStatusNo` | 0x8 | 760 | 7 | `0` | `6` | `1` (317), `2` (226), `3` (113) |
+| `mStatusType` | 0xc | 760 | 7 | `2` | `8` | `2` (711), `3` (15), `6` (13) |
+| `mStatusPrio` | 0x10 | 760 | 1 | `0` | `0` | `0` (760) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100.rsl`.
+
 <!-- data-model:statistics end -->
 
 ## References

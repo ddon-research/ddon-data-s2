@@ -18,6 +18,10 @@
 | 0x8 | `mpList` | `cAITaskJobPrim*` |  | The first job. |
 | 0x10 | `mpListBottom` | `cAITaskJobPrim*` |  | The last job. |
 
+## Values
+
+No `cAITaskJobPrimList` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cAIAStar::createJobList` (`shared/cAI.cpp`)

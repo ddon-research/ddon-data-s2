@@ -61,6 +61,57 @@
 | 0x198 | `mIsNoChantSe` | `bool` |  | Turns off the chant sound: true in 6. *(inferred: the field name)* |
 | 0x19c | `mAddHealHate` | `f32` |  | Hate (enemy attention) added when the spell heals: 100 or 150 in four records. *(inferred: the field name)* |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cMagicChantParam` records: 305 records in 23 files. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mChantMot` | 0x8 | 305 | 8 | `0` | `151` | `100` (182), `10` (26), `151` (26) |
+| `mChantTime_Gi` | 0xc | 305 | 14 | `0` | `540` | `90` (69), `210` (40), `120` (33) |
+| `mEndType` | 0x10 | 305 | 4 | `0` | `3` | `1` (189), `3` (74), `0` (36) |
+| `mIsChant2` | 0x14 | 305 | 2 |  |  | `false` (264), `true` (41) |
+| `mChant2Mot` | 0x18 | 305 | 5 | `0` | `189` | `0` (263), `152` (17), `155` (9) |
+| `mChant2Time_Gi` | 0x1c | 305 | 3 | `0` | `240` | `0` (263), `240` (41), `180` (1) |
+| `mIsSetCustomChantTime` | 0x20 | 305 | 2 |  |  | `false` (293), `true` (12) |
+| `mSetType` | 0x4c | 305 | 2 | `0` | `1` | `0` (226), `1` (79) |
+| `mIsConst` | 0x50 | 305 | 2 |  |  | `false` (272), `true` (33) |
+| `mJointNo` | 0x54 | 305 | 5 | `0` | `255` | `255` (183), `0` (79), `11` (18) |
+| `mShotOption` | 0x120 | 305 | 2 | `0` | `1` | `0` (266), `1` (39) |
+| `mShotMot` | 0x124 | 305 | 25 | `0` | `210` | `130` (33), `0` (30), `14` (25) |
+| `mIsMotLoop` | 0x128 | 305 | 2 |  |  | `false` (174), `true` (131) |
+| `mShotLoopingTime` | 0x12c | 305 | 24 | `0` | `181` | `0` (173), `60` (32), `30` (20) |
+| `mIsUseShotLimitXAngle` | 0x130 | 305 | 2 |  |  | `false` (262), `true` (43) |
+| `mShotLimitXAngle` | 0x134 | 305 | 5 | `0` | `75` | `0` (246), `15` (17), `30` (17) |
+| `mEndMotion` | 0x138 | 305 | 18 | `0` | `196` | `0` (165), `12` (17), `145` (12) |
+| `mChantCameraNumber` | 0x13c | 305 | 5 | `0` | `4294967295` | `0` (221), `4` (40), `111` (39) |
+| `mShotCameraNumber` | 0x140 | 305 | 12 | `0` | `4294967295` | `4294967295` (153), `0` (44), `17` (25) |
+| `mEndCameraNumber` | 0x144 | 305 | 12 | `0` | `4294967295` | `4294967295` (153), `0` (44), `17` (25) |
+| `mShlBornFrame` | 0x148 | 305 | 34 | `0` | `500000` | `20` (42), `0` (33), `30` (24) |
+| `mShlGroupNumber` | 0x14c | 305 | 18 | `0` | `17` | `0` (47), `3` (26), `5` (23) |
+| `mShlIndexNumber` | 0x150 | 305 | 5 | `0` | `4` | `0` (270), `1` (17), `4` (16) |
+| `mShlGroupNumberNext` | 0x154 | 305 | 18 | `0` | `17` | `0` (47), `3` (26), `5` (23) |
+| `mShlIndexNumberNext` | 0x158 | 305 | 8 | `0` | `8` | `1` (164), `0` (47), `3` (36) |
+| `mIsCanMove` | 0x15c | 305 | 2 |  |  | `false` (207), `true` (98) |
+| `mChantAttribute` | 0x160 | 305 | 6 | `0` | `6` | `5` (114), `0` (82), `2` (36) |
+| `mIsUseChantCommand` | 0x164 | 305 | 2 |  |  | `false` (182), `true` (123) |
+| `mChantCommandLevel` | 0x168 | 305 | 3 | `0` | `2` | `0` (246), `2` (43), `1` (16) |
+| `mMagocCommandNo` | 0x16c | 305 | 16 | `-1` | `14` | `-1` (182), `0` (18), `1` (9) |
+| `mIsUseAutoRock` | 0x170 | 305 | 2 |  |  | `false` (161), `true` (144) |
+| `mAutoRockRange` | 0x174 | 305 | 10 | `0` | `3500` | `0` (153), `1500` (50), `2000` (33) |
+| `mAutoRockAngle` | 0x178 | 305 | 6 | `0` | `60` | `0` (153), `15` (58), `20` (37) |
+| `mChant2EffectIndex` | 0x17c | 305 | 2 | `-1` | `0` | `-1` (270), `0` (35) |
+| `mChant2EffectNumber` | 0x180 | 305 | 3 | `-1` | `2` | `-1` (270), `0` (27), `2` (8) |
+| `mChant2EffectFrame` | 0x184 | 305 | 5 | `-1` | `59` | `0` (262), `59` (18), `39` (9) |
+| `mChant2SeFrame` | 0x188 | 305 | 4 | `-1` | `60` | `0` (262), `60` (26), `40` (9) |
+| `mIsAimTargetSpot` | 0x18c | 305 | 2 |  |  | `false` (227), `true` (78) |
+| `mAimTargetSpotMaxRange` | 0x190 | 305 | 5 | `0` | `2000` | `0` (227), `1500` (44), `2000` (17) |
+| `mAimTargetSpotMinRange` | 0x194 | 305 | 4 | `0` | `200` | `0` (227), `100` (62), `200` (8) |
+| `mIsNoChantSe` | 0x198 | 305 | 2 |  |  | `false` (299), `true` (6) |
+| `mAddHealHate` | 0x19c | 305 | 3 | `0` | `150` | `0` (301), `150` (3), `100` (1) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

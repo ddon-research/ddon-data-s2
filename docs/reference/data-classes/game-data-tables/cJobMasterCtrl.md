@@ -24,6 +24,24 @@
 | 0x24 | `mAreaId` | `u32` |  | The area the master stands in (1: Hidell Plains; 3: Mysree Forest). *(names: the area GMD through ddon-extractor)* |
 | 0x28 | `mAreaRank` | `u32` |  | The area rank needed: 0, 3, 5 or 6. *(inferred: the field name)* |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cJobMasterCtrl` records: 10 records in 1 file. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mJobId` | 0x8 | 10 | 10 | `1` | `10` | `1` (1), `10` (1), `2` (1) |
+| `mStartJobLevel` | 0xc | 10 | 1 | `18` | `18` | `18` (10) |
+| `mFirstTalkGrpSerial` | 0x10 | 10 | 10 | `13960` | `16886` | `13960` (1), `13961` (1), `13962` (1) |
+| `mTraningTalkGrpSerial` | 0x14 | 10 | 10 | `14055` | `16888` | `14055` (1), `14057` (1), `14059` (1) |
+| `mFirstOrderTalkGrpSerial` | 0x18 | 10 | 7 | `0` | `16889` | `0` (4), `14062` (1), `14065` (1) |
+| `mJobTutorialQuestId` | 0x1c | 10 | 10 | `60000003` | `60200050` | `60000003` (1), `60000004` (1), `60000005` (1) |
+| `mJobMasterTutorialQuestId` | 0x20 | 10 | 10 | `60000050` | `60200051` | `60000050` (1), `60000051` (1), `60000052` (1) |
+| `mAreaId` | 0x24 | 10 | 9 | `1` | `15` | `3` (2), `1` (1), `11` (1) |
+| `mAreaRank` | 0x28 | 10 | 4 | `0` | `6` | `0` (5), `5` (3), `3` (1) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

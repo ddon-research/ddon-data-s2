@@ -49,7 +49,7 @@ The [rTbl2](../../formats/rtbl2.md) table loads through `rTbl2<cWeatherFogInfo>:
 A weather's fog over the day: three settings per file, at 04:00, 12:00 and 20:30 of the game clock, each with the distance the fog starts and is full, its density curve and colour. 182 files, one per weather of a [stage](../../glossary.md#stage). See [Weather](../../../explanation/features/weather.md).
 
 <!-- data-model:generated begin -->
-The classes `rWeatherFogInfo` holds its data in, from the DWARF layout records: 3 types with 6 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rWeatherFogInfo` holds its data in, from the DWARF layout records: 3 types with 6 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rWeatherFogInfo.mmd"
@@ -103,6 +103,40 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 546 records of `cWeatherFogInfo` in 182 files. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 2184 values compared in 182 files.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 182 | 546 | 3 | 3 | 3 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/stage/st#/st#/scr/sky/*.wtf` | 164 | 492 |
+| `nativePC/rom/stage/edit/character_edit_#/scr/sky/*.wtf` | 15 | 45 |
+| `nativePC/rom/title/scr/sky/*.wtf` | 3 | 9 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mTime` | 0x8 | 546 | 3 | `14400000` | `73800000` | `14400000` (182), `43200000` (182), `73800000` (182) |
+| `mStart` | 0xc | 546 | 4 | `0` | `1000` | `1000` (342), `0` (165), `100` (27) |
+| `mEnd` | 0x10 | 546 | 12 | `8000` | `250000` | `70000` (186), `100000` (178), `60000` (108) |
+| `mExponentDensity` | 0x14 | 546 | 3 | `14` | `16` | `14` (192), `15` (192), `16` (162) |
+| `mChgMode` | 0x18 | 546 | 1 | `0` | `0` | `0` (546) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/stage/st0210/st0210/scr/sky/fog_def_m_f.wtf`.
+
 <!-- data-model:statistics end -->
 
 ## References

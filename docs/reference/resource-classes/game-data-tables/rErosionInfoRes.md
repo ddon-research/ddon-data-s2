@@ -50,7 +50,7 @@ Every member (2) is a type the dump does not print, and no extractor JSON names 
 The erosion timers of the enemies the game calls *Infected* and *Severely Infected*: one [`cErosionInfoRes`](../../data-classes/game-data-tables/cErosionInfoRes.md) record with four regrow timers and five cancel timers, in the enemy's own folder beside its [rErosionRegion](rErosionRegion.md). Eight enemies carry one, the large infected kinds such as em015012, the Infected Gorecyclops, and the Scourge (em020601); the [Erosion](../../../explanation/resources/erosion.md) page lists them all. The timers' units are not traced.
 
 <!-- data-model:generated begin -->
-The classes `rErosionInfoRes` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rErosionInfoRes` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rErosionInfoRes.mmd"
@@ -101,6 +101,30 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 35 records of `cErosionInfoRes` in 8 files. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 8 | 35 | 4 | 4 | 5 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/EM/EM#/obj/em/em#/params/*.reg_info` | 8 | 35 |
+
+#### Field values
+
+No field holds a printed value.
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/EM/EM015012/obj/em/em015012/params/em015012.reg_info`.
+
 <!-- data-model:statistics end -->
 
 ## References

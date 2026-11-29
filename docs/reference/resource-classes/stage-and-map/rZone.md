@@ -49,7 +49,7 @@ A set of shapes laid out in space, grouped and indexed for fast lookup, that the
 A zone file divides space into shapes that switch something by place: sound (the `occ_`, `seg_` and `tri_` files of a [stage](../../glossary.md#stage)'s sounds), light and fog, effects, indoor and outdoor, units. Each layout element is one shape (a box over four ground points, a sphere, a box and so on) with a priority and an id into the contents pool, which holds what the element carries; group managers let a set of elements be switched as one, and a grid makes finding them fast. The category name at the head of the file says what kind of contents it holds. [Zones and navigation](../../../explanation/resources/stage-zones-and-navigation.md) explains the shapes and their users.
 
 <!-- data-model:generated begin -->
-The classes `rZone` holds its data in, from the DWARF layout records: 22 types with 116 fields, 8 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rZone` holds its data in, from the DWARF layout records: 22 types with 116 fields, 8 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rZone.mmd"
@@ -229,6 +229,8 @@ A class of 4 bytes (0x4); no base.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (3141 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+
 <!-- data-model:statistics end -->
 
 ## References

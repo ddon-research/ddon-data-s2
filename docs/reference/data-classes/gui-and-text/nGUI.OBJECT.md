@@ -37,6 +37,10 @@
 | 0x30 | `extendDataOffset` | `u32` |  | The offset of its extra data in the extend-data pool, 0xffffffff for none; for a `cGUIObjChildAnimationRoot` the child animation's id. |
 | 0x30 | `pExtendData` | `void*` |  | Its extra data, or null. |
 
+## Values
+
+No `nGUI::OBJECT` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cGUIObject::setObjectInfo` (`shared/cGUIObject.cpp`)

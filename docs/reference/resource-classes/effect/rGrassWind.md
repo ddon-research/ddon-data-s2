@@ -43,7 +43,7 @@ A wind effect on grass, played by effect lists: a target class, a frame count, p
 A grass wind is a wind that effect lists play over grass: a target class, a length in frames, a priority, loop and self-ending flags, and named parameter sets, each a range and a series of key values (a frame and a value each) that drives one property of the target over time. 179 files.
 
 <!-- data-model:generated begin -->
-The classes `rGrassWind` holds its data in, from the DWARF layout records: 6 types with 18 fields, 4 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rGrassWind` holds its data in, from the DWARF layout records: 6 types with 18 fields, 4 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rGrassWind.mmd"
@@ -145,6 +145,8 @@ A class of 4 bytes (0x4); no base.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (179 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+
 <!-- data-model:statistics end -->
 
 ## References

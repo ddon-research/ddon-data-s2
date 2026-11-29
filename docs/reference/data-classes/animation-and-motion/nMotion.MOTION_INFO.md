@@ -52,6 +52,10 @@
 | `A_DIFF_MOTION` | 4 |  |
 | `A_NON_COMPRESS` | 128 |  |
 
+## Values
+
+No `nMotion::MOTION_INFO` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `rMotionList::getMotionInfo` (`shared/rMotionList.cpp`)

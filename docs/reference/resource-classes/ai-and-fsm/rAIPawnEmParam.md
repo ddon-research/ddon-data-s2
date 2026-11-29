@@ -67,7 +67,7 @@ The first 8 of 12 members. † [ddon-extractor](../../glossary.md#ddon-extractor
 What pawns know about enemies: per enemy status, the action groups that work well, the ones that do not work at all, the parts worth aiming at and the enemy's core (weak point). This is how a pawn "learns" to fight a monster; the file also sets the distance pawns keep. *(inferred: the names)*
 
 <!-- data-model:generated begin -->
-The classes `rAIPawnEmParam` holds its data in, from the DWARF layout records: 6 types with 15 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rAIPawnEmParam` holds its data in, from the DWARF layout records: 6 types with 15 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rAIPawnEmParam.mmd"
@@ -131,6 +131,56 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 4430 records of `cAIPawnEmNode` in 357 files. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON differs on 1628 of 31010 values compared in 357 files; the dump's values stand (the first 10 listed):
+
+| File | Record | Field | Key | Dump | Extractor |
+| --- | --- | --- | --- | --- | --- |
+| `nativePC/rom/EM/EM010150/obj/em/em010150/params/em010150.pep` | 0 | `mEmStatusNo` | `EmStatusNo` | `4294967295` | `-1` |
+| `nativePC/rom/EM/EM010150/obj/em/em010150/params/em010150.pep` | 1 | `mEmStatusNo` | `EmStatusNo` | `4294967295` | `-1` |
+| `nativePC/rom/EM/EM010150/obj/em/em010150/params/em010150.pep` | 2 | `mEmStatusNo` | `EmStatusNo` | `4294967295` | `-1` |
+| `nativePC/rom/EM/EM010150/obj/em/em010150/params/em010150.pep` | 3 | `mEmStatusNo` | `EmStatusNo` | `4294967295` | `-1` |
+| `nativePC/rom/EM/EM010150/obj/em/em010150/params/em010150.pep` | 4 | `mEmStatusNo` | `EmStatusNo` | `4294967295` | `-1` |
+| `nativePC/rom/EM/EM010150/obj/em/em010150/params/em010150.pep` | 5 | `mEmStatusNo` | `EmStatusNo` | `4294967295` | `-1` |
+| `nativePC/rom/EM/EM010151/obj/em/em010150/params/em010150.pep` | 0 | `mEmStatusNo` | `EmStatusNo` | `4294967295` | `-1` |
+| `nativePC/rom/EM/EM010151/obj/em/em010150/params/em010150.pep` | 1 | `mEmStatusNo` | `EmStatusNo` | `4294967295` | `-1` |
+| `nativePC/rom/EM/EM010151/obj/em/em010150/params/em010150.pep` | 2 | `mEmStatusNo` | `EmStatusNo` | `4294967295` | `-1` |
+| `nativePC/rom/EM/EM010151/obj/em/em010150/params/em010150.pep` | 3 | `mEmStatusNo` | `EmStatusNo` | `4294967295` | `-1` |
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 357 | 4430 | 1 | 6 | 59 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/EM/EM#/obj/em/em#/params/*.pep` | 300 | 4365 |
+| `nativePC/rom/EM/EM#/obj/hmem/em#/params/*.pep` | 56 | 64 |
+| `nativePC/rom/game_common/pw/*.pep` | 1 | 1 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mEmStatusNo` | 0x8 | 4430 | 8 | `0` | `4294967295` | `4294967295` (1628), `2` (1344), `4` (679) |
+| `mActiveCoreRegionNo` | 0x34 | 4430 | 32 | `-1` | `160` | `-1` (3978), `11` (56), `5` (52) |
+| `mAddPrio` | 0x38 | 4430 | 29 | `-2` | `37` | `13` (548), `14` (486), `3` (415) |
+| `mFlgDefaultAttr` | 0x40 | 4430 | 2 |  |  | `false` (3280), `true` (1150) |
+| `mAttackNoInterval` | 0x41 | 4430 | 2 |  |  | `false` (3109), `true` (1321) |
+| `mLayer` | 0x44 | 4430 | 31 | `-1` | `56` | `-1` (4123), `5` (24), `56` (24) |
+| `mActiveMaskEffectResionNo` | 0x48 | 4430 | 4 | `-1` | `6` | `-1` (4424), `1` (2), `4` (2) |
+| `mEmSpStatus` | 0x4c | 4430 | 2 | `0` | `3` | `0` (4292), `3` (138) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100.pep`.
+
 <!-- data-model:statistics end -->
 
 ## References

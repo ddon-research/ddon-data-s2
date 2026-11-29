@@ -45,7 +45,7 @@ Every member (1) is a type the dump does not print, and no extractor JSON names 
 The command words of chanted magic: 15 [`cMagicCommandWord`](../../data-classes/game-data-tables/cMagicCommandWord.md) records of 32 integers, which [ddon-extractor](../../glossary.md#ddon-extractor) names (RAGEDAGNI, JUPITERSPAIN, ABHORRENTFOG, ...). A spell of [rMagicChantParam](rMagicChantParam.md) points at one by `mMagocCommandNo`. How the integers spell a word is not traced.
 
 <!-- data-model:generated begin -->
-The classes `rMagicCommandWord` holds its data in, from the DWARF layout records: 2 types with 1 field, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rMagicCommandWord` holds its data in, from the DWARF layout records: 2 types with 1 field, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rMagicCommandWord.mmd"
@@ -96,6 +96,32 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 15 records of `cMagicCommandWord` in 1 file. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 0 values compared in 1 file.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 15 | 15 | 15 | 15 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/job#/obj/pl/pl#/param/chantcommand/*.mcw` | 1 | 15 |
+
+#### Field values
+
+No field holds a printed value.
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/job06/obj/pl/pl000000/param/chantcommand/magicword.mcw`.
+
 <!-- data-model:statistics end -->
 
 ## References

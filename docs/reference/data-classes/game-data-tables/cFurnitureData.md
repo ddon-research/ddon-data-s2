@@ -18,6 +18,16 @@
 | 0x10 | `mPos` | `MtVector3` | 16 | Where the piece stands in the room stage `st0211`, in world units. *(inferred: the field name)* |
 | 0x20 | `mAngle` | `MtVector3` | 16 | Its rotation; the second component is 0 in nearly all records, the third ±π/2 in 11. *(inferred: the field name and values; radians from the ±1.570796 values)* |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cFurnitureData` records: 114 records in 1 file. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mOmId` | 0x8 | 114 | 114 | `502930` | `525120` | `502930` (1), `502931` (1), `502932` (1) |
+
 ## Where the code reads it
 
 - `allocData` (`rFurnitureData/rFurnitureData.cpp`)

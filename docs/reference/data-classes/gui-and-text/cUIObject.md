@@ -14,6 +14,10 @@
 
 No data members.
 
+## Values
+
+No `cUIObject` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cUIObject::MyDTI::newInstance` (`shared/cUIObject.cpp`)

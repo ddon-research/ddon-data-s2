@@ -64,7 +64,7 @@ The first 8 of 9 members. [ddon-extractor](../../glossary.md#ddon-extractor)'s J
 The job masters: ten [`cJobMasterCtrl`](../../data-classes/game-data-tables/cJobMasterCtrl.md) records, one per job (Fighter, Seeker, Hunter, Priest, Shield Sage, Sorcerer, Warrior, Element Archer, ...), each with the level it opens at (18), the talk groups, the job's tactics trial ("Fighter Tactics Trial: A Stubborn Shield"), the quest that leads to the master ("Seeking the Master: Fighter") and the area it waits in (Hidell Plains, Mysree Forest, ...). The game's names come from its quest and area tables through ddon-extractor. See [Jobs](../../../explanation/features/jobs.md).
 
 <!-- data-model:generated begin -->
-The classes `rJobMasterCtrl` holds its data in, from the DWARF layout records: 2 types with 9 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rJobMasterCtrl` holds its data in, from the DWARF layout records: 2 types with 9 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rJobMasterCtrl.mmd"
@@ -117,6 +117,42 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 10 records of `cJobMasterCtrl` in 1 file. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 90 values compared in 1 file.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 10 | 10 | 10 | 10 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/game_common/etc/*.jmc` | 1 | 10 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mJobId` | 0x8 | 10 | 10 | `1` | `10` | `1` (1), `10` (1), `2` (1) |
+| `mStartJobLevel` | 0xc | 10 | 1 | `18` | `18` | `18` (10) |
+| `mFirstTalkGrpSerial` | 0x10 | 10 | 10 | `13960` | `16886` | `13960` (1), `13961` (1), `13962` (1) |
+| `mTraningTalkGrpSerial` | 0x14 | 10 | 10 | `14055` | `16888` | `14055` (1), `14057` (1), `14059` (1) |
+| `mFirstOrderTalkGrpSerial` | 0x18 | 10 | 7 | `0` | `16889` | `0` (4), `14062` (1), `14065` (1) |
+| `mJobTutorialQuestId` | 0x1c | 10 | 10 | `60000003` | `60200050` | `60000003` (1), `60000004` (1), `60000005` (1) |
+| `mJobMasterTutorialQuestId` | 0x20 | 10 | 10 | `60000050` | `60200051` | `60000050` (1), `60000051` (1), `60000052` (1) |
+| `mAreaId` | 0x24 | 10 | 9 | `1` | `15` | `3` (2), `1` (1), `11` (1) |
+| `mAreaRank` | 0x28 | 10 | 4 | `0` | `6` | `0` (5), `5` (3), `3` (1) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/game_common/etc/jobMasterCtrl.jmc`.
+
 <!-- data-model:statistics end -->
 
 ## References

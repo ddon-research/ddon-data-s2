@@ -40,7 +40,7 @@ The parameters of shells (projectiles and attack bodies) for one enemy or job: g
 The projectiles (shells, `shl`) of one user, a weapon, a skill or an enemy: 329 files, each a list of `cShlParamBase`, one per projectile kind. A kind says how the projectile moves and how long it lives, what it hits and how often, what it turns into when it dies or breaks, and which effects, sounds and pad vibrations it plays at each moment. The meanings below rest on the members' names: no load of these XFS lists is examined field by field.
 
 <!-- data-model:generated begin -->
-The classes `rShlParamList` holds its data in, from the DWARF layout records: 3 types with 88 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rShlParamList` holds its data in, from the DWARF layout records: 3 types with 88 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rShlParamList.mmd"
@@ -280,6 +280,8 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (329 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+
 <!-- data-model:statistics end -->
 
 ## References

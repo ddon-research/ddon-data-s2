@@ -57,7 +57,7 @@ The game cannot write these files: the class inherits `cResource::save`.
 Map spot data lists the named spots on a stage's map: a position, the message that names it and a floor. 35 spots over 13 stages; the floor and group numbers are always -9999 (none) in this client. [rMapSpotStageList](rMapSpotStageList.md) lists the stages that have such a file.
 
 <!-- data-model:generated begin -->
-The classes `rMapSpotData` holds its data in, from the DWARF layout records: 3 types with 5 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rMapSpotData` holds its data in, from the DWARF layout records: 3 types with 5 fields, 3 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rMapSpotData.mmd"
@@ -115,6 +115,37 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 35 records of `rMapSpotData::Data` in 13 files. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 140 values compared in 13 files.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 13 | 35 | 1 | 1 | 8 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/scr/msd/st#/scr/msd/*.msd` | 13 | 35 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mMessId` | 0x20 | 35 | 35 | `456` | `966` | `456` (1), `459` (1), `480` (1) |
+| `mFloorNo` | 0x24 | 35 | 1 | `-9999` | `-9999` | `-9999` (35) |
+| `mGroupNo` | 0x28 | 35 | 1 | `-9999` | `-9999` | `-9999` (35) |
+| `mFloorCheck` | 0x2c | 35 | 2 |  |  | `true` (21), `false` (14) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/scr/msd/st0200/scr/msd/st0200.msd`.
+
 <!-- data-model:statistics end -->
 
 ## References

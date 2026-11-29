@@ -23,6 +23,22 @@
 | 0x20 | `mAwakeJumpAdd` | `f32` |  | The extra height of an awakened jump: 3.95 in 306. *(inferred: the field name)* |
 | 0x28 | `mComment` | `MtString` | 8 | A designer's comment, a reflected property (`MtProperty`); not in the file. *(the load and save cover the other members only)* |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cJumpParam` records: 323 records in 14 files. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mSpeedY` | 0x8 | 323 | 99 | `-20` | `73.36` | `0` (45), `9.92` (16), `23` (14) |
+| `mSpeedZ` | 0xc | 323 | 42 | `-52.375` | `70` | `0` (217), `6` (12), `13.95` (11) |
+| `mGravity` | 0x10 | 323 | 47 | `-70` | `0` | `-2.205` (180), `-3.3075` (26), `-1.65375` (13) |
+| `mDampingZ` | 0x14 | 323 | 22 | `0` | `5` | `0.3` (111), `1.5` (84), `0` (52) |
+| `mAddMoveSpeedXZ` | 0x18 | 323 | 14 | `0` | `13` | `4.25` (156), `2.125` (65), `0` (55) |
+| `mIsAwakening` | 0x1c | 323 | 2 |  |  | `false` (301), `true` (22) |
+| `mAwakeJumpAdd` | 0x20 | 323 | 6 | `0.8` | `3.95` | `3.95` (306), `2` (9), `0.8` (5) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rJumpParamTbl.cpp`)

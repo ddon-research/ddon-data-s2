@@ -20,6 +20,20 @@
 | 0x14 | `mCategory` | `u8` |  | The category, the `ACHIEVEMENT_CATEGORY_<n>` key of `achievement_category.gmd` (1 is "Adventure"). *(inferred: the extractor's lookup)* |
 | 0x15 | `mTrophy` | `u8` |  | The trophy grade (4 in the first rows). *(inferred: the name)* |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cAchievementData` records: 1318 records in 1 file. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mID` | 0x8 | 1318 | 1318 | `450` | `2548` | `1000` (1), `1001` (1), `1002` (1) |
+| `mTargetNum` | 0xc | 1318 | 94 | `1` | `100000` | `100` (102), `10` (84), `50` (81) |
+| `mMessageIndex` | 0x10 | 1318 | 1318 | `0` | `1317` | `0` (1), `1` (1), `10` (1) |
+| `mCategory` | 0x14 | 1318 | 5 | `1` | `5` | `5` (825), `2` (280), `3` (98) |
+| `mTrophy` | 0x15 | 1318 | 4 | `0` | `4` | `0` (790), `4` (232), `2` (162) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

@@ -26,6 +26,21 @@
 | 0x5b | `mIsAnnihilateHumanOcd` | `bool[9]` |  | Which of the nine human conditions it removes. *(inferred: the field name; nine human ids)* |
 | 0x64 | `mIsAnnihilateEnemyOcd` | `bool[3]` |  | Which of the three enemy conditions it removes. *(inferred: the field name; three enemy ids)* |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cOcdPriorityParam` records: 75 records in 1 file. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mOcdUID` | 0x8 | 75 | 75 | `1` | `16387` | `1` (1), `10` (1), `11` (1) |
+| `mOcdClass` | 0xc | 75 | 5 | `0` | `4` | `4` (63), `0` (4), `3` (4) |
+| `mOcdLank` | 0x10 | 75 | 5 | `0` | `4` | `0` (47), `1` (18), `2` (4) |
+| `mIsMultiApply` | 0x14 | 75 | 2 |  |  | `true` (39), `false` (36) |
+| `mIsMultiNumLimit` | 0x15 | 75 | 2 |  |  | `false` (59), `true` (16) |
+| `mMultiApplyNum` | 0x18 | 75 | 3 | `0` | `4` | `0` (37), `4` (24), `1` (14) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

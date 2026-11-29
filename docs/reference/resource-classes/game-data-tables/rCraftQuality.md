@@ -60,7 +60,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 An `rCraftQuality` (`craft_quality.cqr`) lists the six upgrade rocks by item id (`itemlist.ipa`): "Attack Upgrade Rock", "Quality Attack Upgrade Rock" and "White Dragon Attack Upgrade Rock", and the three defence ones, each with a bonus, a rank limit and its quality level (1 or 2). `cCraftPlusItem::getQualityResource(itemID)` finds the row.
 
 <!-- data-model:generated begin -->
-The classes `rCraftQuality` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rCraftQuality` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rCraftQuality.mmd"
@@ -113,6 +113,37 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 6 records of `cCraftQualityData` in 1 file. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 24 values compared in 1 file.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 6 | 6 | 6 | 6 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/game_common/craft/*.cqr` | 1 | 6 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mItemNo` | 0x8 | 6 | 6 | `8035` | `8084` | `8035` (1), `8036` (1), `8052` (1) |
+| `mBonus` | 0xc | 6 | 1 | `0` | `0` | `0` (6) |
+| `mRankLimit` | 0x10 | 6 | 1 | `255` | `255` | `255` (6) |
+| `mLv` | 0x12 | 6 | 2 | `1` | `2` | `2` (4), `1` (2) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/game_common/craft/craft_quality.cqr`.
+
 <!-- data-model:statistics end -->
 
 ## References

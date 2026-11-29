@@ -48,7 +48,7 @@ A [stage](../../glossary.md#stage)'s scripted scenario objects, such as its door
 A scenario file holds a stage's trigger areas, as an XFS object database of `cScenarioData` records: each an area shape, its parameters and an argument, such as a door's jump to another stage and start position or the state machines a script area boots. The scenario system copies each record into a live area when the stage loads. [Events, cutscenes and the scenario](../../../explanation/features/events.md) explains how a scenario area starts an event.
 
 <!-- data-model:generated begin -->
-The classes `rScenario` holds its data in, from the DWARF layout records: 1 type with 0 fields, 1 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rScenario` holds its data in, from the DWARF layout records: 1 type with 0 fields, 1 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rScenario.mmd"
@@ -87,6 +87,110 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 436 records in 232 files. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 232 | 436 | 0 | 1 | 34 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/stage/st#/st#/scr/st#/etc/*.sce` | 164 | 284 |
+| `nativePC/rom/stage/st#/st#_#/scr/st#/etc/*.sce` | 68 | 152 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `Arg.PosNo` |  | 131 | 70 | `0` | `167` | `0` (24), `1` (13), `2` (4) |
+| `Arg.StageName.En` |  | 129 | 21 |  |  | `"Lestania"` (83), `"The White Dragon Temple"` (13), `"Dreed Castle"` (8) |
+| `Arg.StageName.Jp` |  | 129 | 21 |  |  | `"Lestania"` (83), `"The White Dragon Temple"` (13), `"Dreed Castle"` (8) |
+| `Arg.StageNo` |  | 131 | 22 | `0` | `851` | `100` (83), `200` (13), `403` (8) |
+| `Index` |  | 436 | 81 | `-1` | `79` | `-1` (284), `0` (11), `1` (9) |
+| `Param.BootType` |  | 436 | 5 | `0` | `6` | `3` (280), `4` (151), `0` (3) |
+| `Param.BootTypeName` |  | 436 | 5 |  |  | `"SCENARIO_BOOT_ONCE"` (280), `"SCENARIO_BOOT_TRIGGER"` (151), `"SCENARIO_BOOT_NO_AREA"` (3) |
+| `Param.CheckType` |  | 436 | 1 | `0` | `0` | `0` (436) |
+| `Param.CheckTypeName` |  | 436 | 1 |  |  | `"SCENARIO_CHECK_OR"` (436) |
+| `Param.DetectAttr` |  | 436 | 2 | `1` | `16` | `1` (433), `16` (3) |
+| `Param.Priority` |  | 436 | 1 | `4` | `4` | `4` (436) |
+| `Param.Status` |  | 436 | 2 | `0` | `4` | `0` (429), `4` (7) |
+| `Param.StatusType` |  | 436 | 2 |  |  | `["SCENARIO_STATUS_NONE"]` (429), `["SCENARIO_STATUS_SLEEP"]` (7) |
+| `Param.TaskType` |  | 436 | 3 | `1` | `5` | `2` (302), `1` (131), `5` (3) |
+| `Param.TaskTypeName` |  | 433 | 2 |  |  | `"SCENARIO_TASK_FSM"` (302), `"SCENARIO_TASK_DOOR"` (131) |
+| `Shape.AngleFlag` |  | 383 | 2 |  |  | `false` (373), `true` (10) |
+| `Shape.CheckAngle` |  | 383 | 13 | `-3.857178` | `6.265732` | `0.0` (366), `3.141593` (4), `-1.553343` (2) |
+| `Shape.CheckRange` |  | 383 | 7 | `0.0` | `3.036872` | `0.0` (362), `2.094395` (14), `2.286381` (2) |
+| `Shape.CheckToward` |  | 383 | 4 | `0.0` | `2.75762` | `0.0` (377), `2.094395` (3), `1.989675` (2) |
+| `Shape.Name` |  | 383 | 211 |  |  | `""` (88), `"チュートリアルガイド用"` (15), `"8末メインクエ用"` (9) |
+| `Shape.TowardFlag` |  | 383 | 1 |  |  | `false` (383) |
+| `Shape.Zone.Bottom` |  | 342 | 294 | `-55235.387` | `38081.082` | `550.0` (23), `400.0` (5), `850.0` (5) |
+| `Shape.Zone.ConcaveCrossPos.X` |  | 342 | 311 | `-223450.42` | `88158.91` | `96.098694` (12), `-62283.746` (4), `-0.00002` (2) |
+| `Shape.Zone.ConcaveCrossPos.Y` |  | 342 | 294 | `-55235.387` | `38081.082` | `550.0` (23), `400.0` (5), `850.0` (5) |
+| `Shape.Zone.ConcaveCrossPos.Z` |  | 342 | 320 | `-357100.88` | `178389.16` | `-367.018` (4), `131350.88` (4), `0.0` (3) |
+| `Shape.Zone.ConcaveStatus` |  | 342 | 1 | `0` | `0` | `0` (342) |
+| `Shape.Zone.Decay` |  | 383 | 1 | `1.0` | `1.0` | `1.0` (383) |
+| `Shape.Zone.FlgConvex` |  | 342 | 1 |  |  | `true` (342) |
+| `Shape.Zone.Height` |  | 342 | 286 | `100.0` | `129312.51` | `579.12573` (19), `463.81958` (11), `100.0` (9) |
+| `Shape.Zone.IsNativeData` |  | 383 | 1 |  |  | `false` (383) |
+| `Shape.Zone.Vertex[].X` |  | 1368 | 1207 | `-231440.28` | `92467.445` | `-11.703209` (5), `-46.592903` (5), `221.25186` (5) |
+| `Shape.Zone.Vertex[].Y` |  | 1368 | 294 | `-55235.387` | `38081.082` | `550.0` (92), `400.0` (20), `850.0` (20) |
+| `Shape.Zone.Vertex[].Z` |  | 1368 | 1195 | `-367070.22` | `188855.27` | `-105.296265` (4), `-2675.648` (4), `-2775.648` (4) |
+| `Shape.ZoneBoundingBox.Maxpos.X` |  | 383 | 364 | `-218719.53` | `92467.445` | `292.7557` (5), `-10765.327` (2), `-3330.944` (2) |
+| `Shape.ZoneBoundingBox.Maxpos.Y` |  | 383 | 338 | `-4434.4536` | `74077.125` | `1129.1257` (19), `1313.8196` (5), `863.8196` (4) |
+| `Shape.ZoneBoundingBox.Maxpos.Z` |  | 383 | 365 | `-345547.78` | `188855.27` | `-295.70407` (4), `-1989.5278` (2), `-2675.648` (2) |
+| `Shape.ZoneBoundingBox.Minpos.X` |  | 383 | 364 | `-231440.28` | `87783.26` | `-46.592903` (5), `-10088.572` (2), `-10333.115` (2) |
+| `Shape.ZoneBoundingBox.Minpos.Y` |  | 383 | 332 | `-55235.387` | `38081.082` | `550.0` (23), `400.0` (5), `850.0` (5) |
+| `Shape.ZoneBoundingBox.Minpos.Z` |  | 383 | 366 | `-367070.22` | `176217.83` | `-105.296265` (2), `-1500.354` (2), `-235.75739` (2) |
+| `Arg.Fsmlist` |  | 296 | 1 |  |  | `[]` (296) |
+| `Arg.TouchType` |  | 302 | 1 | `0` | `0` | `0` (302) |
+| `Shape.Zone.Sphere.Pos.X` |  | 3 | 3 | `-132138.9` | `-13374.125` | `-127696.9` (1), `-132138.9` (1), `-13374.125` (1) |
+| `Shape.Zone.Sphere.Pos.Y` |  | 3 | 3 | `-624.05664` | `4644.3213` | `-624.05664` (1), `3269.0564` (1), `4644.3213` (1) |
+| `Shape.Zone.Sphere.Pos.Z` |  | 3 | 3 | `-110769.4` | `4587.337` | `-110769.4` (1), `-84624.445` (1), `4587.337` (1) |
+| `Shape.Zone.Sphere.R` |  | 3 | 3 | `3500.0` | `6682.6006` | `3500.0` (1), `5953.0547` (1), `6682.6006` (1) |
+| `Shape.Zone.Aabb.Maxpos.X` |  | 35 | 32 | `-128687.67` | `5123.002` | `-3330.944` (2), `2664.4165` (2), `3345.245` (2) |
+| `Shape.Zone.Aabb.Maxpos.Y` |  | 35 | 32 | `-3302.6724` | `5264.4575` | `-1968.1898` (2), `-1983.0637` (2), `-2562.28` (2) |
+| `Shape.Zone.Aabb.Maxpos.Z` |  | 35 | 32 | `-103848.734` | `11672.626` | `-40.012894` (2), `11672.626` (2), `8408.398` (2) |
+| `Shape.Zone.Aabb.Minpos.X` |  | 35 | 32 | `-131058.71` | `3488.22` | `-1397.7152` (2), `-4869.863` (2), `837.3618` (2) |
+| `Shape.Zone.Aabb.Minpos.Y` |  | 35 | 32 | `-4074.7295` | `4546.376` | `-2268.3328` (2), `-2564.1848` (2), `-3273.0542` (2) |
+| `Shape.Zone.Aabb.Minpos.Z` |  | 35 | 32 | `-105415.64` | `9705.285` | `-1500.354` (2), `4219.8677` (2), `9705.285` (2) |
+| `Shape.Zone.DecayY` |  | 36 | 1 | `1.0` | `1.0` | `1.0` (36) |
+| `Shape.Zone.DecayZ` |  | 36 | 1 | `1.0` | `1.0` | `1.0` (36) |
+| `Shape.Zone.IsEnableExtendedDecay` |  | 36 | 1 |  |  | `false` (36) |
+| `Shape.Zone.Obb.Coord.M1.W` |  | 1 | 1 | `0.0` | `0.0` | `0.0` (1) |
+| `Shape.Zone.Obb.Coord.M1.X` |  | 1 | 1 | `0.978909` | `0.978909` | `0.978909` (1) |
+| `Shape.Zone.Obb.Coord.M1.Y` |  | 1 | 1 | `-0.011746` | `-0.011746` | `-0.011746` (1) |
+| `Shape.Zone.Obb.Coord.M1.Z` |  | 1 | 1 | `0.203958` | `0.203958` | `0.203958` (1) |
+| `Shape.Zone.Obb.Coord.M2.W` |  | 1 | 1 | `0.0` | `0.0` | `0.0` (1) |
+| `Shape.Zone.Obb.Coord.M2.X` |  | 1 | 1 | `0.0` | `0.0` | `0.0` (1) |
+
+And 22 fields more.
+
+#### Classes the extractor names
+
+| Class | Objects |
+| --- | --- |
+| `FSMRelate` | 6 |
+| `ScenarioAreaHitShape` | 383 |
+| `ScenarioArgAreaJump` | 131 |
+| `ScenarioArgBootFSM` | 302 |
+| `ScenarioData` | 436 |
+| `ScenarioParam` | 436 |
+| `ScenarioZoneShapeInfoAABB` | 35 |
+| `ScenarioZoneShapeInfoArea` | 342 |
+| `ScenarioZoneShapeInfoCylinder` | 2 |
+| `ScenarioZoneShapeInfoOBB` | 1 |
+| `ScenarioZoneShapeInfoSphere` | 3 |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/stage/st0100/st0100_00/scr/st0100/etc/st0100_door_00.sce`.
+
 <!-- data-model:statistics end -->
 
 ## References

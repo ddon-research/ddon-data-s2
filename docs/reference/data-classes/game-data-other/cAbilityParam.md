@@ -19,6 +19,10 @@
 | 0xc | `mCorrectType` | `s32` |  | How the value applies; ddon-extractor names 1 `CORRECT_TYPE_RATE` (a percentage). |
 | 0x10 | `mParamDataArray` | `MtTypedArray<cAbilityParam::cParamData>` | 32 | The value per augment level. |
 
+## Values
+
+No `cAbilityParam` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cAbilityData::getAbilityParam` (`rAbilityList/rAbilityList.cpp`)

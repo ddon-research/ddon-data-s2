@@ -28,6 +28,10 @@
 | 0x50 | `mEnvMapBaseScale` | `f32` |  | A scale on the environment map. |
 | 0x54 | `mFogDensity` | `f32` |  | The fog's density. |
 
+## Values
+
+No `cWeatherParam` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cWeatherParam::MyDTI::newInstance` (`shared/rWeatherInfo.cpp`)

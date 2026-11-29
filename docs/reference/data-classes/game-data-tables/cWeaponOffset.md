@@ -32,6 +32,24 @@
 | 0xb0 | `mOfsSpecial` | `MtVector3` | 16 | The offset in the special pose. *(inferred: the field name)* |
 | 0xc0 | `mFatSpecial` | `f32` |  | The fat value in the special pose. *(inferred: the field name)* |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cWeaponOffset` records: 42 records in 3 files. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mConstType` | 0x8 | 42 | 2 | `0` | `1` | `0` (41), `1` (1) |
+| `mJntNo` | 0xc | 42 | 9 | `0` | `152` | `0` (16), `2` (9), `13` (5) |
+| `mFat` | 0x30 | 42 | 2 | `0.5` | `1` | `1` (37), `0.5` (5) |
+| `mJntNoHold` | 0x34 | 42 | 9 | `0` | `152` | `0` (16), `150` (8), `151` (5) |
+| `mFatHold` | 0x60 | 42 | 2 | `0.5` | `1` | `1` (41), `0.5` (1) |
+| `mJntNoDamage` | 0x64 | 42 | 9 | `0` | `152` | `0` (16), `8` (12), `12` (5) |
+| `mFatDamage` | 0x90 | 42 | 2 | `0.5` | `1` | `1` (41), `0.5` (1) |
+| `mJntNoSpecial` | 0x94 | 42 | 7 | `0` | `152` | `0` (26), `150` (5), `8` (5) |
+| `mFatSpecial` | 0xc0 | 42 | 2 | `0.5` | `1` | `1` (41), `0.5` (1) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

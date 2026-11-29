@@ -44,7 +44,7 @@ A chain constraint of a model: groups of chained nodes, the kind that swing behi
 A chain constraint makes parts of a model swing, as hair, cloth tails or chains do: groups of nodes, each node a joint with a radius, a mass and an angle limit, each group with its gravity, damping, spring, wind and collision settings, and the solver's step and pass counts for the whole set. The file is read as raw blocks of groups and nodes after a small header. The meanings rest on the member names.
 
 <!-- data-model:generated begin -->
-The classes `rCnsTinyChain` holds its data in, from the DWARF layout records: 5 types with 56 fields, 1 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rCnsTinyChain` holds its data in, from the DWARF layout records: 5 types with 56 fields, 1 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rCnsTinyChain.mmd"
@@ -171,6 +171,8 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (47 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+
 <!-- data-model:statistics end -->
 
 ## References

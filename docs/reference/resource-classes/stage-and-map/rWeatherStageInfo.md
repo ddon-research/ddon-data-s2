@@ -61,7 +61,7 @@ The first 8 of 11 members.
 A stage's sky set-up: the sky ([rSky](rSky.md)) and a second one for reflections, the star model, texture and catalogue, and how the stars and the environment map look. Most stages use one of two files, `scr\sky\w_st_no_sky` (233 stages) or `w_st_def` (60). See [Weather](../../../explanation/features/weather.md).
 
 <!-- data-model:generated begin -->
-The classes `rWeatherStageInfo` holds its data in, from the DWARF layout records: 1 type with 0 fields, 1 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rWeatherStageInfo` holds its data in, from the DWARF layout records: 1 type with 0 fields, 1 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rWeatherStageInfo.mmd"
@@ -127,6 +127,59 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 299 records in 299 files. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 299 | 299 | 1 | 1 | 1 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/stage/st#/st#/scr/sky/*.wsi` | 293 | 293 |
+| `nativePC/rom/stage/edit/character_edit_#/scr/sky/*.wsi` | 5 | 5 |
+| `nativePC/rom/title/scr/sky/*.wsi` | 1 | 1 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `EnvMapBaseColor[].X` |  | 598 | 2 | `0.3` | `1.0` | `0.3` (299), `1.0` (299) |
+| `EnvMapBaseColor[].Y` |  | 598 | 2 | `0.3` | `1.0` | `0.3` (299), `1.0` (299) |
+| `EnvMapBaseColor[].Z` |  | 598 | 2 | `0.3` | `1.0` | `0.3` (299), `1.0` (299) |
+| `EnvMapBlendColorScale` |  | 299 | 1 |  |  | `[0.8, 0.05]` (299) |
+| `ModelScheduler.Path` |  | 64 | 2 |  |  | `"scr\sky\st_model_sdl"` (62), `"scr\sky\st_model_ce_sdl"` (2) |
+| `ModelScheduler.Type` |  | 64 | 1 |  |  | `"rScheduler"` (64) |
+| `RefSkyRes.Path` |  | 64 | 1 |  |  | `"scr\sky\st_all_sky_F"` (64) |
+| `RefSkyRes.Type` |  | 64 | 1 |  |  | `"rSky"` (64) |
+| `SkyRes.Path` |  | 64 | 1 |  |  | `"scr\sky\st_all_sky_F"` (64) |
+| `SkyRes.Type` |  | 64 | 1 |  |  | `"rSky"` (64) |
+| `StarCatalog.Path` |  | 64 | 1 |  |  | `"scr\sky\ddstar"` (64) |
+| `StarCatalog.Type` |  | 64 | 1 |  |  | `"rStarCatalog"` (64) |
+| `StarModel.Path` |  | 64 | 1 |  |  | `"scr\sky\star_all"` (64) |
+| `StarModel.Type` |  | 64 | 1 |  |  | `"rModel"` (64) |
+| `StarSize` |  | 299 | 2 | `4.0` | `4.5` | `4.0` (235), `4.5` (64) |
+| `StarTex.Path` |  | 299 | 1 |  |  | `"scr\sky\hoshi2_BM"` (299) |
+| `StarTex.Type` |  | 299 | 1 |  |  | `"rTexture"` (299) |
+| `StarTwinkleAmplitude` |  | 299 | 2 | `0.3` | `0.4` | `0.4` (235), `0.3` (64) |
+| `StarrySkyIntensity` |  | 299 | 1 | `3.0` | `3.0` | `3.0` (299) |
+
+#### Classes the extractor names
+
+| Class | Objects |
+| --- | --- |
+| `StageResourcePointer` | 619 |
+| `WeatherStageInfo` | 299 |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/stage/edit/character_edit_000/scr/sky/w_st_def.wsi`.
+
 <!-- data-model:statistics end -->
 
 ## References

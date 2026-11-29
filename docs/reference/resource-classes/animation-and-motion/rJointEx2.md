@@ -51,7 +51,7 @@ An [rTbl2](../../formats/rtbl2.md) table of `cJointEx2` records; `rJointEx2::loa
 A joint rule file lists a model's helper joints, the ones no animation moves directly: each `cJointEx2` names a joint, the joint it follows, which of its rotation axes it takes and at what rate (0.5 in nearly every record), with a share of the twist and optional limits. A twist joint of a forearm, which turns half as far as the wrist, is the kind of joint this describes *(inferred from the fields and the values)*. 120 files.
 
 <!-- data-model:generated begin -->
-The classes `rJointEx2` holds its data in, from the DWARF layout records: 2 types with 9 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rJointEx2` holds its data in, from the DWARF layout records: 2 types with 9 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rJointEx2.mmd"
@@ -103,6 +103,41 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 1102 records of `cJointEx2` in 120 files. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 120 | 1102 | 4 | 6 | 20 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/EM/EM#/obj/em/em#/model/*.jex2` | 115 | 1046 |
+| `nativePC/rom/EM/EM#/obj/em/em#/model_org/*.jex2` | 4 | 52 |
+| `nativePC/rom/Human/obj/pl/pl#/model/*.jex2` | 1 | 4 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mJntNo` | 0x8 | 1102 | 33 | `54` | `251` | `58` (105), `54` (104), `57` (94) |
+| `mRefJntNo` | 0x9 | 1102 | 33 | `4` | `117` | `6` (116), `12` (110), `8` (110) |
+| `mAxis` | 0xa | 1102 | 6 | `1` | `7` | `7` (410), `1` (363), `2` (122) |
+| `mLimitAxis` | 0xb | 1102 | 2 | `0` | `3` | `0` (1098), `3` (4) |
+| `mRate` | 0xc | 1102 | 2 | `0.5` | `1` | `0.5` (1098), `1` (4) |
+| `mTwistRate` | 0x10 | 1102 | 3 | `0` | `0.8` | `0` (1031), `0.25` (62), `0.8` (9) |
+| `mLimitMin` | 0x30 | 1102 | 2 | `-180` | `0` | `0` (1100), `-180` (2) |
+| `mLimitMax` | 0x34 | 1102 | 2 | `0` | `180` | `0` (1100), `180` (2) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/EM/EM010205/obj/em/em010204/model/em010204.jex2`.
+
 <!-- data-model:statistics end -->
 
 ## References

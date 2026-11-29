@@ -23,6 +23,21 @@
 | 0x30 | `mOffsetDir` | `MtVector3` | 16 | The direction offset, in degrees (15, 30, 90, 180). *(inferred: the field name and values)* |
 | 0x40 | `mIsLockOnTarget` | `bool` |  | Whether the shot locks on; false in every record. *(inferred: the field name)* |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cShotReqInfo` records: 2940 records in 137 files. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mShotGroup` | 0x8 | 2940 | 2 | `0` | `1` | `0` (2634), `1` (306) |
+| `mShotIndex` | 0xc | 2940 | 92 | `0` | `120` | `0` (1737), `1` (126), `6` (81) |
+| `mSetTarget` | 0x10 | 2940 | 2 | `0` | `1` | `0` (2832), `1` (108) |
+| `mJointNo` | 0x14 | 2940 | 28 | `0` | `255` | `255` (2329), `4` (225), `8` (82) |
+| `mIsConst` | 0x18 | 2940 | 2 |  |  | `false` (2845), `true` (95) |
+| `mIsLockOnTarget` | 0x40 | 2940 | 1 |  |  | `false` (2940) |
+
 ## Where the code reads it
 
 - `allocData` (`rShotReqInfo/rShotReqInfo.cpp`)

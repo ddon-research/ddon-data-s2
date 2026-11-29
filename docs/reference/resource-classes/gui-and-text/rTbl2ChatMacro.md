@@ -43,7 +43,7 @@ The file holds no record.
 The chat commands a player can type and their help texts. The one file of the season-2 client holds no records. *(inferred: the names)*
 
 <!-- data-model:generated begin -->
-The classes `rTbl2ChatMacro` holds its data in, from the DWARF layout records: 2 types with 3 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rTbl2ChatMacro` holds its data in, from the DWARF layout records: 2 types with 3 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rTbl2ChatMacro.mmd"
@@ -94,6 +94,30 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 0 records in 1 file. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 0 | 0 | 0 | 0 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/ui/gui_cmn/ui/#_param/*.tcm` | 1 | 0 |
+
+#### Field values
+
+No field holds a printed value.
+
+#### Decoded sample
+
+No file holds a record.
+
 <!-- data-model:statistics end -->
 
 ## References

@@ -19,6 +19,10 @@
 | 0xa | `mMonth` | `u8` |  | The month, 1 to 12; 0 unset. *(the field name; values)* |
 | 0xb | `mDay` | `u8` |  | The day of the month; 0 unset. *(the field name; values)* |
 
+## Values
+
+No `cShopGoods::rDate` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cShopGoods::rDate::MyDTI::newInstance` (`shared/rShopGoods.cpp`)

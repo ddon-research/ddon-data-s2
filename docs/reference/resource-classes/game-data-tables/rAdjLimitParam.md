@@ -68,7 +68,7 @@ The first 12 of 42 members. † [ddon-extractor](../../glossary.md#ddon-extracto
 An `rAdjLimitParam` (`game_common/etc/dmAdjLimitParam.alp`) holds one `cAdjLimitParam` record: for each kind of combat adjustment (guard, stamina damage, HP damage, stagger, knock-back, shake, knock-down, status condition, HP and stamina healing; attacker's side and defender's side), a maximum and a minimum per slot. The slots are the `nObjCollision::*_ADJ_TYPE` enums: ability, item, [quest](../../glossary.md#quest), status and their sum, and for HP damage also physical and magic. The record ends with the holy-absorption bounds and the damage cap of one hit (9999). The whole family is described in [Combat tables](../../../explanation/resources/combat-tables.md).
 
 <!-- data-model:generated begin -->
-The classes `rAdjLimitParam` holds its data in, from the DWARF layout records: 2 types with 42 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rAdjLimitParam` holds its data in, from the DWARF layout records: 2 types with 42 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rAdjLimitParam.mmd"
@@ -119,6 +119,37 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 1 record of `cAdjLimitParam` in 1 file. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 4 values compared in 1 file.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 1 | 1 | 1 | 1 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/game_common/etc/*.alp` | 1 | 1 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mHolyAbsorpMax` | 0x320 | 1 | 1 | `3000` | `3000` | `3000` (1) |
+| `mHolyAbsorpMin` | 0x322 | 1 | 1 | `0` | `0` | `0` (1) |
+| `mDamageMax` | 0x324 | 1 | 1 | `9999` | `9999` | `9999` (1) |
+| `mDamageMin` | 0x328 | 1 | 1 | `0` | `0` | `0` (1) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/game_common/etc/dmAdjLimitParam.alp`.
+
 <!-- data-model:statistics end -->
 
 ## References

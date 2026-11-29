@@ -44,7 +44,7 @@ One visual effect: a parameter block of units with their generators, movers and 
 An effect list is one visual effect, such as a spark, a trail of dust or a spell's glow. Its file is a header and one parameter block, and the block holds units: each unit a generator that sets particles (how many, how often, in what shape of range), a mover that moves them, and the particle's own settings (how it is drawn, blended, lit, coloured and scaled), with key-frame curves for values that change over the particle's life. Each unit also names the resources it needs, which the load creates: textures, a texture animation ([rEffectAnim](rEffectAnim.md)), a model, a strip ([rEffectStrip](rEffectStrip.md)), a vibration ([rVibration](rVibration.md)), a sound request, a grass wind ([rGrassWind](rGrassWind.md)) and other effect lists for a bounce or an end. [Visual effects](../../../explanation/resources/effects.md) explains the layers. 17,181 files, the most numerous of the effect classes.
 
 <!-- data-model:generated begin -->
-The classes `rEffectList` holds its data in, from the DWARF layout records: 5 types with 100 fields, 4 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rEffectList` holds its data in, from the DWARF layout records: 5 types with 100 fields, 4 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rEffectList.mmd"
@@ -904,6 +904,8 @@ A class of 120 bytes (0x78); no base.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (0 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+
 <!-- data-model:statistics end -->
 
 ## References

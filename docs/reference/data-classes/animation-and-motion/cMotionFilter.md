@@ -18,6 +18,18 @@
 | 0xc | `mMiddle` | `f32` |  | Its middle: 0, 0 and -0.5. *(inferred: the name)* |
 | 0x10 | `mMax` | `f32` |  | Its highest: 0.5, 0.5 and 0.25. *(inferred: the name)* |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cMotionFilter` records: 3 records in 1 file. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mMin` | 0x8 | 3 | 2 | `-1` | `-0.25` | `-1` (2), `-0.25` (1) |
+| `mMiddle` | 0xc | 3 | 2 | `-0.5` | `0` | `0` (2), `-0.5` (1) |
+| `mMax` | 0x10 | 3 | 2 | `0.25` | `0.5` | `0.5` (2), `0.25` (1) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

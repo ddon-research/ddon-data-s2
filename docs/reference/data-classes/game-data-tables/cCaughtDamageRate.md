@@ -16,6 +16,16 @@
 | --- | --- | --- | --- | --- |
 | 0x8 | `mDamageRate` | `f32` |  | The damage multiplier on a caught unit, chosen through the reference table: `sObjCollision::getCaughtDamageRate(CATCH_TYPE)` holds a `cCaughtDamageRateReference* pRefData` and a `cCaughtDamageRate* pDmRate` (a stub: its DWARF locals). Row 2 is 1.1 (used by `CATCH_TYPE_HUMAN_BEARDOWN`), row 3 is 1.5 (`CATCH_TYPE_BIND_ANCHOR`), the other 9 rows 1. |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cCaughtDamageRate` records: 11 records in 1 file. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mDamageRate` | 0x8 | 11 | 3 | `1` | `1.5` | `1` (9), `1.1` (1), `1.5` (1) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

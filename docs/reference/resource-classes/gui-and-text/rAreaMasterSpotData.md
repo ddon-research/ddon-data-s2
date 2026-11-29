@@ -54,7 +54,7 @@ The first 8 of 12 members. [ddon-extractor](../../glossary.md#ddon-extractor)'s 
 The spots an [area master](../../glossary.md#area-master)'s map shows: each spot's id and name, category, stage and position, picture, recommended level and description. One file per area. *(inferred: the names and ddon-extractor's lookups)*
 
 <!-- data-model:generated begin -->
-The classes `rAreaMasterSpotData` holds its data in, from the DWARF layout records: 3 types with 12 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rAreaMasterSpotData` holds its data in, from the DWARF layout records: 3 types with 12 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rAreaMasterSpotData.mmd"
@@ -106,6 +106,45 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 289 records of `cAreaMasterSpotData` in 17 files. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 3468 values compared in 17 files.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 17 | 289 | 13 | 16 | 24 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/ui/uGUIAreaMaster/ui/#_param/master/*.ams` | 17 | 289 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mSpotId` | 0x8 | 289 | 289 | `450` | `959` | `450` (1), `451` (1), `452` (1) |
+| `mCategoryNo` | 0xc | 289 | 4 | `1` | `4` | `4` (135), `3` (96), `2` (38) |
+| `mMessageId` | 0x10 | 289 | 24 | `0` | `23` | `0` (17), `1` (17), `10` (17) |
+| `mStageNoMap` | 0x14 | 289 | 10 | `100` | `418` | `100` (182), `120` (24), `121` (18) |
+| `mPosX` | 0x18 | 289 | 262 | `-280677` | `112189` | `-10618` (6), `-146592` (3), `-220959` (3) |
+| `mPosY` | 0x1c | 289 | 261 | `-2092` | `41602` | `1285` (6), `0` (3), `10210` (3) |
+| `mPosZ` | 0x20 | 289 | 263 | `-361707` | `197784` | `-35606` (6), `-261172` (3), `-52284` (3) |
+| `mImageId` | 0x24 | 289 | 1 | `0` | `0` | `0` (289) |
+| `mRecommendLevel` | 0x26 | 289 | 63 | `1` | `80` | `70` (32), `75` (19), `73` (12) |
+| `mKeyType` | 0x27 | 289 | 5 | `0` | `4` | `0` (265), `2` (8), `1` (6) |
+| `mMaskType` | 0x28 | 289 | 2 | `1` | `2` | `1` (226), `2` (63) |
+| `mPosHide` | 0x29 | 289 | 2 |  |  | `false` (285), `true` (4) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/ui/uGUIAreaMaster/ui/00_param/master/am_spot_01.ams`.
+
 <!-- data-model:statistics end -->
 
 ## References

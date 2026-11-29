@@ -18,6 +18,10 @@
 | 0x8 | `max` | `f32` |  | The upper limit. |
 | 0xc | `min` | `f32` |  | The lower limit. |
 
+## Values
+
+No `uCharacterEditCameraBase::cLimit` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `save` (`derived/rCharacterEditCameraParam.save.cpp`)

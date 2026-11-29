@@ -45,6 +45,10 @@
 | `CELLMODE_U16` | 1 |  |
 | `CELLMODE_NONE` | 2 |  |
 
+## Values
+
+No `cGridCollision` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `rCollision::bulkAllocateMemoryAll` (`shared/rCollision.cpp`)

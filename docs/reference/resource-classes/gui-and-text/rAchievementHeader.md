@@ -51,7 +51,7 @@ A default [rTbl2](../../formats/rtbl2.md) table: version, record count (5 in bot
 A short table of counts used by the achievement summary, one number per row (`AchievementTotalInfo.ach` holds five). *(inferred: the names and the file name)*
 
 <!-- data-model:generated begin -->
-The classes `rAchievementHeader` holds its data in, from the DWARF layout records: 3 types with 1 field, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rAchievementHeader` holds its data in, from the DWARF layout records: 3 types with 1 field, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rAchievementHeader.mmd"
@@ -105,6 +105,35 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 10 records of `cAchievementHeaderData` in 2 files. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 10 values compared in 2 files.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 2 | 10 | 5 | 5 | 5 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/ui/uGUIArisenCard/ui/#_param/*.ach` | 1 | 5 |
+| `nativePC/rom/ui/uGUIArisenCardPop/ui/#_param/*.ach` | 1 | 5 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mNum` | 0x8 | 10 | 5 | `35` | `280` | `280` (2), `35` (2), `45` (2) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/ui/uGUIArisenCard/ui/00_param/AchievementTotalInfo.ach`.
+
 <!-- data-model:statistics end -->
 
 ## References

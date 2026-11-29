@@ -20,6 +20,20 @@
 | 0x14 | `mEvalutionCategoryHosei` | `f32` |  | A correction factor (*hosei*, Japanese for correction): 0.9 to 100. *(inferred: the field name)* |
 | 0x18 | `mEvalutionCategoryEizokuHosei` | `f32` |  | A lasting correction (*eizoku*, continuing): 0.9 to 50. *(inferred: the field name)* |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cEvaluationTable` records: 7 records in 1 file. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mEvalutionCategory` | 0x8 | 7 | 7 | `1` | `14` | `1` (1), `12` (1), `13` (1) |
+| `mEvalutionCategoryMax` | 0xc | 7 | 4 | `50` | `500` | `100` (3), `50` (2), `150` (1) |
+| `mEvalutionCategoryDecPer` | 0x10 | 7 | 2 | `0` | `0.15` | `0` (5), `0.15` (2) |
+| `mEvalutionCategoryHosei` | 0x14 | 7 | 4 | `0.9` | `100` | `1` (4), `0.9` (1), `100` (1) |
+| `mEvalutionCategoryEizokuHosei` | 0x18 | 7 | 4 | `0.9` | `50` | `1` (4), `0.9` (1), `25` (1) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

@@ -49,7 +49,7 @@ The keys of set objects (doors, chests and the like) and the items that open the
 Which objects open with a key, and where the keyhole is: 53 locked objects by their object-model id (`om511000` …), each with the lock's kind and the keyhole's position, and the 21 key items with their colours.
 
 <!-- data-model:generated begin -->
-The classes `rOmKey` holds its data in, from the DWARF layout records: 5 types with 6 fields, 5 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rOmKey` holds its data in, from the DWARF layout records: 5 types with 6 fields, 5 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rOmKey.mmd"
@@ -123,6 +123,47 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 1 record in 1 file. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 1 | 1 | 1 | 1 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/om/om_game_common/obj/om/*.omk` | 1 | 1 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `ItemList[].Color` |  | 21 | 2 | `0` | `2` | `2` (15), `0` (6) |
+| `ItemList[].ItemIndex` |  | 21 | 20 | `1027` | `7591` | `1048` (2), `1027` (1), `1028` (1) |
+| `OmKeyList[].Horizontal` |  | 53 | 2 |  |  | `false` (52), `true` (1) |
+| `OmKeyList[].KeyType` |  | 53 | 4 | `0` | `3` | `1` (24), `3` (18), `0` (6) |
+| `OmKeyList[].OmId` |  | 53 | 53 | `510272` | `511282` | `510272` (1), `510273` (1), `510280` (1) |
+| `OmKeyList[].Pos.X` |  | 53 | 14 | `-440.0` | `232.7` | `0.0` (19), `-23.0` (8), `232.7` (7) |
+| `OmKeyList[].Pos.Y` |  | 53 | 19 | `10.0` | `900.0` | `180.0` (15), `167.05` (7), `150.0` (5) |
+| `OmKeyList[].Pos.Z` |  | 53 | 25 | `-535.0` | `1260.0` | `0.0` (25), `5.0` (3), `15.0` (2) |
+
+#### Classes the extractor names
+
+| Class | Objects |
+| --- | --- |
+| `OmKey` | 1 |
+| `OmKeyItem` | 21 |
+| `OmKeyOmKey` | 53 |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/om/om_game_common/obj/om/omkey.omk`.
+
 <!-- data-model:statistics end -->
 
 ## References

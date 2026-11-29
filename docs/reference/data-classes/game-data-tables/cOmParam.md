@@ -14,7 +14,7 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mOmID` | `s32` |  | The object's id, the `Om` number a layout's [`cSetInfoOm`](../layout/cSetInfoOm.md) places: 1,943 ids. *(inferred: the shared name)* |
+| 0x8 | `mOmID` | `s32` |  | The object's id, the `Om` number a layout's [`cSetInfoOm`](../stage-and-map/cSetInfoOm.md) places: 1,943 ids. *(inferred: the shared name)* |
 | 0xc | `mUnitDTIID` | `u32` |  | The unit class built, as a DTI id: `uOmModel` (3,524) or `uOmSwingModel` (362). *(names: ddon-extractor resolves the DTI)* |
 | 0x10 | `mUseComponent` | `u32` |  | The components the object uses, a bit mask. *(inferred: the field name)* |
 | 0x14 | `mOmSetType` | `u32` |  | How the layout sets it, `OM_LOT_SET_TYPE_NONE`, `_OM`, `_SM`, `_HM` (0 to 3); SM in 2,472. *(names: the enum through ddon-extractor)* |
@@ -69,6 +69,10 @@
 | 0x178 | `mrJointInfo` | `cResPath<rJointInfo>` | 8 | Its joint info. *(DWARF type)* |
 | 0x180 | `mFxIndex` | `s32[4]` |  | Four effect indices; -1 none. *(inferred: the field name)* |
 | 0x190 | `mSeIndex` | `s32[4]` |  | Four sound indices; -1 none. *(inferred: the field name)* |
+
+## Values
+
+No `cOmParam` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 

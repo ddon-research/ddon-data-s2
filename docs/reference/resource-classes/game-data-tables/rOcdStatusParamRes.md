@@ -70,7 +70,7 @@ The first 8 of 14 members. [ddon-extractor](../../glossary.md#ddon-extractor)'s 
 How each condition behaves on one character: one [`cOcdStatusParamRes`](../../data-classes/game-data-tables/cOcdStatusParamRes.md) per condition id, with whether it takes effect, its buildup, duration and cure; 376 files (each enemy, the player and the enemy commons). See [Object conditions](../../../explanation/resources/object-conditions.md).
 
 <!-- data-model:generated begin -->
-The classes `rOcdStatusParamRes` holds its data in, from the DWARF layout records: 2 types with 14 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rOcdStatusParamRes` holds its data in, from the DWARF layout records: 2 types with 14 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rOcdStatusParamRes.mmd"
@@ -130,6 +130,52 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 27893 records of `cOcdStatusParamRes` in 376 files. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 251037 values compared in 376 files.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 376 | 27893 | 74 | 74 | 75 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/EM/EM#/obj/em/em#/params/*.osp` | 302 | 22403 |
+| `nativePC/rom/EM/EM#/obj/hmem/ocd/*.osp` | 56 | 4144 |
+| `nativePC/rom/EM/EM#/obj/em/emEnvCommon/params/*.osp` | 13 | 975 |
+| `nativePC/rom/Human/obj/pl/pl#/param/ocdparam/*.osp` | 2 | 149 |
+| `nativePC/rom/em_common/obj/em/emParams/*.osp` | 2 | 148 |
+| `nativePC/rom/em_common/obj/hmem/ocd/*.osp` | 1 | 74 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mOcdUID` | 0x8 | 27893 | 75 | `1` | `16387` | `1` (376), `10` (376), `11` (376) |
+| `mIsEffective` | 0xc | 27893 | 2 |  |  | `false` (14822), `true` (13071) |
+| `mEndurance` | 0x10 | 27893 | 29 | `-1` | `100000` | `1000` (17974), `0` (2118), `2000` (1714) |
+| `mIsTimeRecover` | 0x14 | 27893 | 2 |  |  | `true` (18805), `false` (9088) |
+| `mActiveTime` | 0x18 | 27893 | 29 | `-9999` | `604800` | `60` (9235), `120` (7457), `0` (3263) |
+| `mCureWaitTime` | 0x1c | 27893 | 5 | `-1` | `10` | `5` (17134), `10` (6773), `0` (3168) |
+| `mCureValue` | 0x20 | 27893 | 4 | `-1` | `5` | `0.5` (23905), `0` (3613), `-1` (371) |
+| `mFreeParam0` | 0x24 | 27893 | 36 | `-9999` | `9999` | `0` (8466), `45` (2770), `0.5` (1572) |
+| `mFreeParam1` | 0x28 | 27893 | 27 | `-9999` | `9999` | `0` (17159), `1` (3624), `-9999` (1726) |
+| `mEnduranceCheatCheck` | 0x2c | 27893 | 29 | `-1` | `100000` | `1000` (17974), `0` (2118), `2000` (1714) |
+| `mActiveTimeCheatCheck` | 0x30 | 27893 | 29 | `-9999` | `604800` | `60` (9235), `120` (7457), `0` (3263) |
+| `mCureValueCheatCheck` | 0x34 | 27893 | 4 | `-1` | `5` | `0.5` (23905), `0` (3613), `-1` (371) |
+| `mFreeParam0CheatCheck` | 0x38 | 27893 | 36 | `-9999` | `9999` | `0` (8466), `45` (2770), `0.5` (1572) |
+| `mFreeParam1CheatCheck` | 0x3c | 27893 | 27 | `-9999` | `9999` | `0` (17159), `1` (3624), `-9999` (1726) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100_status.osp`.
+
 <!-- data-model:statistics end -->
 
 ## References

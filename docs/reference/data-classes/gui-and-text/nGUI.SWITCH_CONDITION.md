@@ -24,6 +24,10 @@
 | 0x10 | `operatorIndex` | `u32` |  | The index of the first `SWITCH_OPERATOR`, 0xffffffff for none. |
 | 0x10 | `operatorAdrs` | `nGUI::SWITCH_OPERATOR*` |  | The first operator (`setData`). |
 
+## Values
+
+No `nGUI::SWITCH_CONDITION` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `rGUI::setData` (`rGUI/rGUI.cpp`)

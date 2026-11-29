@@ -71,7 +71,7 @@ The first 8 of 11 members.
 An archive is how the game packs resources: a header, a table of entries (path, class, packed and unpacked size, quality, offset), and the entries' data, each a zlib stream. 16,923 of the 18,918 archives are `ARCC`, the table and data Blowfish-ciphered, read through `CipherStream`; the other 1,995 are `ARCS`, lists of resource ids. Loading an archive creates each entry's resource by its class and path and feeds it the inflated bytes, so one archive brings a whole set (a [stage](../../glossary.md#stage), an enemy, a piece of equipment) at once. [Archives](../../../explanation/resources/archives.md) explains how the archive lists find them.
 
 <!-- data-model:generated begin -->
-The classes `rArchive` holds its data in, from the DWARF layout records: 6 types with 32 fields, 4 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rArchive` holds its data in, from the DWARF layout records: 6 types with 32 fields, 4 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rArchive.mmd"
@@ -192,6 +192,61 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 335242 records in 18918 files. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 18918 | 335242 | 1 | 3 | 1452 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/pw_talk/*.arc` | 2258 | 4516 |
+| `nativePC/rom/ui/#_common/Item/*.arc` | 1794 | 1794 |
+| `nativePC/rom/om/*.arc` | 1711 | 21998 |
+| `nativePC/rom/stage/st#/lot/*.arc` | 1711 | 12379 |
+| `nativePC/rom/quest/*.arc` | 1380 | 7135 |
+| `nativePC/rom/armor/*.arc` | 1037 | 11529 |
+| `nativePC/rom/event/st#/st#ev#/rom/edit/*.arc` | 830 | 1893 |
+| `nativePC/rom/stage/st#/*.arc` | 761 | 65589 |
+| `nativePC/rom/ui/#_map/map/pd#/*.arc` | 622 | 622 |
+| `nativePC/rom/npc/*.arc` | 580 | 3529 |
+
+And 66 patterns more.
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `DataSize` |  | 319556 | over 10000 | `16` | `5072536` | `24` (4759), `240` (4541), `80` (3510) |
+| `Offset` |  | 319556 | over 10000 | `32768` | `212978800` | `32768` (16416), `33288` (326), `32848` (269) |
+| `OriginalSize` |  | 319556 | over 10000 | `8` | `8720636` | `699112` (9940), `1398168` (9313), `699128` (7132) |
+| `Path` |  | 319556 | over 10000 |  |  | `"obj\textures\obj_b_BM"` (1933), `"scr\sky\DDCube0_CM"` (1723), `"sound\se\mt\mt_deepwater\wave\mt_deepwat…"` (1460) |
+| `PathCRC` |  | 335242 | over 10000 | `172708` | `4294887093` | `2044962733` (2539), `3789389987` (2239), `3535067786` (1310) |
+| `Quality` |  | 319556 | 1 | `2` | `2` | `2` (319556) |
+| `QualityName` |  | 319556 | 1 |  |  | `"QUALITY_DEFAULT"` (319556) |
+| `ResourceId` |  | 319556 | over 10000 | `58923666106029961` | `9211996073981309830` | `2602902375587096493` (1933), `8649420442594803875` (1723), `2602902377681632675` (1269) |
+| `Type` |  | 335242 | 292 | `13719235` | `2144834975` | `1917712505` (91209), `606035435` (89115), `1834674260` (18138) |
+| `TypeExtension` |  | 319556 | 292 |  |  | `".xsew"` (90483), `".tex"` (81927), `".efl"` (17181) |
+| `TypeName` |  | 335242 | 292 |  |  | `"rSoundSourceMSADPCM"` (91209), `"rTexture"` (89115), `"rEffectList"` (18138) |
+| `ResourceID` |  | 15686 | 3093 | `303919248258726977` | `9145817616961450977` | `2602902375587096493` (606), `8649420442594803875` (516), `2602902374625578676` (447) |
+
+#### Classes the extractor names
+
+| Class | Objects |
+| --- | --- |
+| `ResourceInfo` | 319556 |
+| `ResourceInfoS` | 15686 |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/Human.arc`.
+
 <!-- data-model:statistics end -->
 
 ## References

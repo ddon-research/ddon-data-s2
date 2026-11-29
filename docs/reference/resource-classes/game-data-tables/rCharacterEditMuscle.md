@@ -51,7 +51,7 @@ Every member (3) is a type the dump does not print, and no extractor JSON names 
 An `rCharacterEditMuscle` (`human_f_muscle`, `human_m_muscle`, 22 records each) holds, per joint, the scale the body takes as the editor's fat slider rises or falls and as the muscle slider rises *(inferred from the members' names; no reader beyond the load)*.
 
 <!-- data-model:generated begin -->
-The classes `rCharacterEditMuscle` holds its data in, from the DWARF layout records: 2 types with 3 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rCharacterEditMuscle` holds its data in, from the DWARF layout records: 2 types with 3 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rCharacterEditMuscle.mmd"
@@ -103,6 +103,30 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 44 records of `cCharacterEditMuscle` in 2 files. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 2 | 44 | 22 | 22 | 22 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/character_edit_common/obj/pl/pl#/edit/preset/body/*.edt_muscle` | 2 | 44 |
+
+#### Field values
+
+No field holds a printed value.
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/character_edit_common/obj/pl/pl000000/edit/preset/body/human_f_muscle.edt_muscle`.
+
 <!-- data-model:statistics end -->
 
 ## References

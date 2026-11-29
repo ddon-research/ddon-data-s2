@@ -18,6 +18,10 @@
 | 0x8 | `mLifeFrame` | `f32` |  | How many frames the interruption stays active. *(inferred: the name)* |
 | 0xc | `mDisableNotice` | `u32` |  | Notices that turn the interruption off. *(inferred: the name)* |
 
+## Values
+
+No `cPawnActInterBase` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cPawnActInterBase::MyDTI::newInstance` (`shared/cPawnActInterface.cpp`)

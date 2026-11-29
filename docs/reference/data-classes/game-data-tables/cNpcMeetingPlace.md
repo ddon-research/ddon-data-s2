@@ -18,6 +18,18 @@
 | 0xc | `mStageNo` | `s32` |  | The stage where the NPC is met (200 The White Dragon Temple, 203 Cave Harbor, 210 Clan Hall, 930 Dana Centrum). *(names: the stage list)* |
 | 0x10 | `mStartPosNo` | `u32` |  | The start position in that stage. *(inferred: the field name)* |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cNpcMeetingPlace` records: 13 records in 1 file. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mNpcId` | 0x8 | 13 | 13 | `503` | `2513` | `1013` (1), `1016` (1), `1017` (1) |
+| `mStageNo` | 0xc | 13 | 4 | `200` | `930` | `200` (8), `203` (2), `930` (2) |
+| `mStartPosNo` | 0x10 | 13 | 12 | `1` | `71` | `6` (2), `1` (1), `2` (1) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

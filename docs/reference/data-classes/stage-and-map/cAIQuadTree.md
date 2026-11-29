@@ -20,6 +20,10 @@
 | 0xb0 | `mXZ` | `MtVector3` | 16 | Its extent in X and Z *(inferred: the name)*. |
 | 0xc0 | `mpTempRegion` | `MtAABB*` |  | A work box while building *(inferred: the name)*. |
 
+## Values
+
+No `cAIQuadTree` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cAISvNavPathFinding::setTree` (`shared/cAISvPathFinding.cpp`)

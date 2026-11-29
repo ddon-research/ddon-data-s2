@@ -57,7 +57,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 An `rEnemyLocalShelTable` (`em011150.esh`, one file) lists shells an enemy fires by entry number (`cpEnemyLocalShel::playResTableIdx`): shell 22, not when dead.
 
 <!-- data-model:generated begin -->
-The classes `rEnemyLocalShelTable` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rEnemyLocalShelTable` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rEnemyLocalShelTable.mmd"
@@ -110,6 +110,35 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 1 record of `cEnemyLocalShelTable` in 1 file. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 1 | 1 | 1 | 1 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/EM/EM#/obj/em/em#/params/*.esh` | 1 | 1 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mIdx` | 0x8 | 1 | 1 | `1` | `1` | `1` (1) |
+| `mShellNo` | 0xc | 1 | 1 | `22` | `22` | `22` (1) |
+| `mSyncFlagMax32` | 0x10 | 1 | 1 | `0` | `0` | `0` (1) |
+| `mDieIsNoCall` | 0x14 | 1 | 1 |  |  | `true` (1) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/EM/EM011150/obj/em/em011150/params/em011150.esh`.
+
 <!-- data-model:statistics end -->
 
 ## References

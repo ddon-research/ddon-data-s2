@@ -59,7 +59,7 @@ The record has the same fields as [rNpcIsUseJobParamEx](rNpcIsUseJobParamEx.md)'
 Four NPC placements the PS3 client leaves out: each [`cNpcIsNoSetPS3`](../../data-classes/game-data-tables/cNpcIsNoSetPS3.md) names a stage (120, Farana Plains), a layout set group and a unit. The stage names come from the stage list.
 
 <!-- data-model:generated begin -->
-The classes `rNpcIsNoSetPS3` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rNpcIsNoSetPS3` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rNpcIsNoSetPS3.mmd"
@@ -109,6 +109,37 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 4 records of `cNpcIsNoSetPS3` in 1 file. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 16 values compared in 1 file.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 4 | 4 | 4 | 4 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/npc/npc_common/etc/npc/*.nsp` | 1 | 4 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mStageNo` | 0x8 | 4 | 1 | `120` | `120` | `120` (4) |
+| `mGroupNo` | 0xa | 4 | 1 | `5` | `5` | `5` (4) |
+| `mUnitNo` | 0xc | 4 | 4 | `7` | `13` | `11` (1), `13` (1), `7` (1) |
+| `mQuestId` | 0x10 | 4 | 1 | `0` | `0` | `0` (4) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/npc/npc_common/etc/npc/NPCIsNoSetPS3.nsp`.
+
 <!-- data-model:statistics end -->
 
 ## References

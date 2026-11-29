@@ -51,7 +51,7 @@ A default [rTbl2](../../formats/rtbl2.md) table. `loadData` (0x645cd0) reads eac
 What each spot holds: the items found there and the enemies met, by item and enemy group id. In area 1, spot 460 "Hidell Plains" lists Clear Water and Thin Wood, Goblins and Goblin Fighters.
 
 <!-- data-model:generated begin -->
-The classes `rAreaMasterSpotDetailData` holds its data in, from the DWARF layout records: 5 types with 10 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rAreaMasterSpotDetailData` holds its data in, from the DWARF layout records: 5 types with 10 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rAreaMasterSpotDetailData.mmd"
@@ -110,6 +110,34 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 246 records of `cAreaMasterSpotDetailData` in 17 files. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 246 values compared in 17 files.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 17 | 246 | 10 | 15 | 20 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/ui/uGUIAreaMaster/ui/#_param/master/*.amsd` | 17 | 246 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mSpotId` | 0x8 | 246 | 246 | `460` | `953` | `460` (1), `461` (1), `462` (1) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/ui/uGUIAreaMaster/ui/00_param/master/am_spot_detail_01.amsd`.
+
 <!-- data-model:statistics end -->
 
 ## References

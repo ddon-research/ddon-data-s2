@@ -37,7 +37,7 @@ What an NPC wears and holds: sixteen equipment ids and one item id, one file per
 An NPC's equipment: one item id per slot (main and sub weapon, helm, body armour and clothing, arms, legs, accessory, five jewellery, lantern) and an item it holds; 585 files. The slot names are the evidence; no reader is examined.
 
 <!-- data-model:generated begin -->
-The classes `rNpcEditData` holds its data in, from the DWARF layout records: 1 type with 0 fields, 1 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rNpcEditData` holds its data in, from the DWARF layout records: 1 type with 0 fields, 1 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rNpcEditData.mmd"
@@ -94,6 +94,8 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (0 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+
 <!-- data-model:statistics end -->
 
 ## References

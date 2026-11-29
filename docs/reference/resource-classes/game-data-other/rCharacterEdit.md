@@ -37,7 +37,7 @@ A character's look as the character editor stores it: one edit parameter block p
 The limits of character creation: for each slider of the face and body, its default, range and step (`cEditValue`), with the preset and colour numbers; 610 files. The sliders keep their Japanese names (`mHanatakasa`, the height of the nose); the meanings translate them, and no reader of the fields is examined.
 
 <!-- data-model:generated begin -->
-The classes `rCharacterEdit` holds its data in, from the DWARF layout records: 3 types with 95 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rCharacterEdit` holds its data in, from the DWARF layout records: 3 types with 95 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rCharacterEdit.mmd"
@@ -107,6 +107,8 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (610 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+
 <!-- data-model:statistics end -->
 
 ## References

@@ -88,6 +88,10 @@
 | `KILL_AREA_ALL` | 0 | The whole stage is the kill area *(inferred: the name)*. |
 | `KILL_AREA_SHAPE` | 1 | Only `mKillAreaList`'s shapes are *(inferred: the name)*. |
 
+## Values
+
+No `cGroupParam` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cLayoutSetEnemy::addOmControlToDrop` (`shared/cLayoutSetEnemy.cpp`)

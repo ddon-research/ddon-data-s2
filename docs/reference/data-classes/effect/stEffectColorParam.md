@@ -25,6 +25,10 @@
 | 0x1c | `ShadowIntensity` | `f32` |  | The shadowed side's brightness. *(inferred: the name)* |
 | 0x20 | `ShadowIntensityBlend` | `f32` |  | How much of it is used. *(inferred: the name)* |
 
+## Values
+
+No `stEffectColorParam` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cEffectCorrectParam::lerpEffectColorParam` (`shared/rWeatherEffectParam.cpp`)

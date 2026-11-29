@@ -27,6 +27,27 @@
 | 0x28 | `mMaskType` | `u8` |  | How the spot is masked on the map until found. *(inferred: the name)* |
 | 0x29 | `mPosHide` | `bool` |  | Whether the spot's position is hidden. *(inferred: the name)* |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cAreaMasterSpotData` records: 289 records in 17 files. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mSpotId` | 0x8 | 289 | 289 | `450` | `959` | `450` (1), `451` (1), `452` (1) |
+| `mCategoryNo` | 0xc | 289 | 4 | `1` | `4` | `4` (135), `3` (96), `2` (38) |
+| `mMessageId` | 0x10 | 289 | 24 | `0` | `23` | `0` (17), `1` (17), `10` (17) |
+| `mStageNoMap` | 0x14 | 289 | 10 | `100` | `418` | `100` (182), `120` (24), `121` (18) |
+| `mPosX` | 0x18 | 289 | 262 | `-280677` | `112189` | `-10618` (6), `-146592` (3), `-220959` (3) |
+| `mPosY` | 0x1c | 289 | 261 | `-2092` | `41602` | `1285` (6), `0` (3), `10210` (3) |
+| `mPosZ` | 0x20 | 289 | 263 | `-361707` | `197784` | `-35606` (6), `-261172` (3), `-52284` (3) |
+| `mImageId` | 0x24 | 289 | 1 | `0` | `0` | `0` (289) |
+| `mRecommendLevel` | 0x26 | 289 | 63 | `1` | `80` | `70` (32), `75` (19), `73` (12) |
+| `mKeyType` | 0x27 | 289 | 5 | `0` | `4` | `0` (265), `2` (8), `1` (6) |
+| `mMaskType` | 0x28 | 289 | 2 | `1` | `2` | `1` (226), `2` (63) |
+| `mPosHide` | 0x29 | 289 | 2 |  |  | `false` (285), `true` (4) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

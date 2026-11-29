@@ -18,6 +18,10 @@
 | 0xc | `mType` | `nZone::ShapeInfoBase::SHAPE_TYPE` |  | Its `nZone::ShapeInfoBase::SHAPE_TYPE`. |
 | 0x10 | `mpZShape` | `nZone::ShapeInfoBase*` |  | The shape. |
 
+## Values
+
+No `sOccluderEx::Shape` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `rOccluderEx::getAreaShape` (`shared/rOccluderExt.cpp`)

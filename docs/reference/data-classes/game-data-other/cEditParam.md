@@ -105,6 +105,10 @@
 | 0x810 | `mMuscle` | `cEditValue` | 32 | Muscle. *(inferred: the name)* |
 | 0x830 | `mMotionFilter` | `cEditValue` | 32 | A filter on the motions for the body shape. *(inferred: the name)* |
 
+## Values
+
+No `cEditParam` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cEditParam::MyDTI::newInstance` (`shared/cEditParam.cpp`)

@@ -22,6 +22,19 @@
 | 0x12c | `mActPrio` | `u32` |  | The action's priority. *(inferred: the field name)* |
 | 0x130 | `mOptionFlg` | `u32` |  | Option flags: 0, 3 or 4. *(inferred: the field name)* |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cReaction` records: 107 records in 24 files. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mAllCondition` | 0xa8 | 107 | 2 |  |  | `false` (57), `true` (50) |
+| `mForceReaction` | 0x128 | 107 | 4 | `0` | `4` | `0` (50), `4` (28), `2` (27) |
+| `mActPrio` | 0x12c | 107 | 1 | `1` | `1` | `1` (107) |
+| `mOptionFlg` | 0x130 | 107 | 3 | `0` | `4` | `0` (96), `4` (8), `3` (3) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rReaction.cpp`)

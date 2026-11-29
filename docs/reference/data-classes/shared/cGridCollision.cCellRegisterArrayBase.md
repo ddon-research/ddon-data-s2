@@ -19,6 +19,10 @@
 | 0x8 | `mArrayRegisterNum` | `u16` |  |  |
 | 0xa | `mArrayBufferNum` | `u16` |  |  |
 
+## Values
+
+No `cGridCollision::cCellRegisterArrayBase` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 No function outside these classes' own methods names them.

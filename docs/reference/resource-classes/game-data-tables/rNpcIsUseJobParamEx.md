@@ -60,7 +60,7 @@ The record has the same fields as [rNpcIsNoSetPS3](rNpcIsNoSetPS3.md)'s. No `sav
 The NPCs that use the extended job parameters: 44 [`cNpcIsUseJobParamEx`](../../data-classes/game-data-tables/cNpcIsUseJobParamEx.md) placements, one per skill-augmentation trial ("Skill Augmentation: Fighter Trial 1" in Hidell Catacombs, ...), each a stage, set group, unit and quest. The NPC placements themselves are [Stage layouts](../../../explanation/resources/stage-layouts.md)'.
 
 <!-- data-model:generated begin -->
-The classes `rNpcIsUseJobParamEx` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rNpcIsUseJobParamEx` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rNpcIsUseJobParamEx.mmd"
@@ -110,6 +110,37 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 44 records of `cNpcIsUseJobParamEx` in 1 file. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 176 values compared in 1 file.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 44 | 44 | 44 | 44 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/npc/npc_common/etc/npc/*.ujp` | 1 | 44 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mStageNo` | 0x8 | 44 | 44 | `121` | `872` | `121` (1), `123` (1), `401` (1) |
+| `mGroupNo` | 0xa | 44 | 3 | `1` | `4` | `1` (40), `3` (3), `4` (1) |
+| `mUnitNo` | 0xc | 44 | 2 | `0` | `1` | `1` (40), `0` (4) |
+| `mQuestId` | 0x10 | 44 | 44 | `60200100` | `60217003` | `60200100` (1), `60200101` (1), `60200102` (1) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/npc/npc_common/etc/npc/NPCUseJobParam.ujp`.
+
 <!-- data-model:statistics end -->
 
 ## References

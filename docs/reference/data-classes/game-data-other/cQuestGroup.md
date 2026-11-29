@@ -21,6 +21,10 @@
 | 0x34 | `mCondition` | `s32` |  | The condition (a quest flag number, 284) that shows the group. *(inferred: the name and the value)* |
 | 0x38 | `mEraseCondition` | `s32` |  | The condition that removes it. *(inferred: the name)* |
 
+## Values
+
+No `cQuestGroup` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cQuestGroup::MyDTI::newInstance` (`rQuestList/rQuestList.cpp`)

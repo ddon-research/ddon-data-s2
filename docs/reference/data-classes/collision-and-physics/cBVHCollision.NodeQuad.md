@@ -17,6 +17,10 @@
 | --- | --- | --- | --- | --- |
 | 0x10 | `NodeAABB` | `MtAABB4` | 96 | The four children's boxes, in one `MtAABB4` for a four-wide test. |
 
+## Values
+
+No `cBVHCollision::NodeQuad` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `save` (`derived/rCollision.save.cpp`)

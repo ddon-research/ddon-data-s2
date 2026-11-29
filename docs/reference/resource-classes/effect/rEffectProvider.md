@@ -48,7 +48,7 @@ The effects an enemy, object, [stage](../../glossary.md#stage) or player model c
 An effect provider is the list of what an enemy, an object, a stage or the player's model can show and when. Its effects come in numbered groups (`EffectIndex`), and each group holds elements: an element is up to eight [rEffectList](rEffectList.md) effects and one [rEffect2D](rEffect2D.md) with one `EffectParam` that places and draws them, on which joint and at what offset, how they turn with the owner, their colour, opacity and scale, and the weathers and zones they appear in. Two trigger lists say when an element shows: motion triggers (a motion number and a frame range) and event triggers (an event work number). Other tables name an element by its group and number, as an enemy's effect table does ([rEmEffectTable](rEmEffectTable.md)). [Visual effects](../../../explanation/resources/effects.md) explains how the effect files build on one another. 1,882 files.
 
 <!-- data-model:generated begin -->
-The classes `rEffectProvider` holds its data in, from the DWARF layout records: 18 types with 69 fields, 17 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rEffectProvider` holds its data in, from the DWARF layout records: 18 types with 69 fields, 17 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rEffectProvider.mmd"
@@ -653,6 +653,8 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (1882 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+
 <!-- data-model:statistics end -->
 
 ## References

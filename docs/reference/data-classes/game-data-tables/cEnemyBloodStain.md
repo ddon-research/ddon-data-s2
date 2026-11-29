@@ -22,6 +22,22 @@
 | 0x1c | `mRegionNoLv2` | `s32` |  | The region for level 2; 8. |
 | 0x20 | `mRegionNoLv3` | `s32` |  | The region for level 3; 9. |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cEnemyBloodStain` records: 4 records in 4 files. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mBloodStainType` | 0x8 | 4 | 2 | `1` | `2` | `1` (3), `2` (1) |
+| `mHpRateLv1` | 0xc | 4 | 1 | `0.7` | `0.7` | `0.7` (4) |
+| `mHpRateLv2` | 0x10 | 4 | 1 | `0.5` | `0.5` | `0.5` (4) |
+| `mHpRateLv3` | 0x14 | 4 | 1 | `0.3` | `0.3` | `0.3` (4) |
+| `mRegionNoLv1` | 0x18 | 4 | 1 | `7` | `7` | `7` (4) |
+| `mRegionNoLv2` | 0x1c | 4 | 1 | `8` | `8` | `8` (4) |
+| `mRegionNoLv3` | 0x20 | 4 | 1 | `9` | `9` | `9` (4) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

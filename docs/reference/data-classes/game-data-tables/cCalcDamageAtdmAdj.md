@@ -25,6 +25,17 @@
 | --- | --- | --- |
 | `DATA_VERSION` | 1 | The file version: `load` fails unless the `u32` at offset 0 equals it (`getDataVersion()`, [rTbl2](../../formats/rtbl2.md)). |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cCalcDamageAtdmAdj` records: 802 records in 2 files. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mAtdmRate` | 0x8 | 802 | 401 | `-200` | `200` | `-1` (2), `-10` (2), `-100` (2) |
+| `mDamageAdj` | 0xc | 802 | 401 | `0.161506` | `6.191736` | `0.161506` (2), `0.162985` (2), `0.164477` (2) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

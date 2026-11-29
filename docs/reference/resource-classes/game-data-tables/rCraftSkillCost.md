@@ -58,7 +58,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 An `rCraftSkillCost` (`craftskill_cost.ckc`) holds, for each total of a [pawn](../../glossary.md#pawn)'s craft skill points (0 to 181), four cost rates in percent, falling from 100 to about 6 *(inferred from the names)*.
 
 <!-- data-model:generated begin -->
-The classes `rCraftSkillCost` holds its data in, from the DWARF layout records: 2 types with 5 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rCraftSkillCost` holds its data in, from the DWARF layout records: 2 types with 5 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rCraftSkillCost.mmd"
@@ -110,6 +110,40 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 546 records of `cCraftSkillCostData` in 3 files. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 2730 values compared in 3 files.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 3 | 546 | 182 | 182 | 182 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/craft_common/craft/*.ckc` | 1 | 182 |
+| `nativePC/rom/ui/uGUICharacter/craft/*.ckc` | 1 | 182 |
+| `nativePC/rom/ui/uGUIWarehouseSelect/craft/*.ckc` | 1 | 182 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mTotal` | 0x8 | 546 | 182 | `0` | `181` | `0` (3), `1` (3), `10` (3) |
+| `mCostRate1` | 0xc | 546 | 182 | `6.2` | `100` | `10.1` (3), `10.4` (3), `10.7` (3) |
+| `mCostRate2` | 0x10 | 546 | 182 | `4.2` | `95` | `10` (3), `10.3` (3), `10.6` (3) |
+| `mCostRate3` | 0x14 | 546 | 181 | `2.7` | `85` | `65` (6), `10.2` (3), `10.5` (3) |
+| `mCostRate4` | 0x18 | 546 | 182 | `2.6` | `84.5` | `10.1` (3), `10.4` (3), `10.7` (3) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/craft_common/craft/craftskill_cost.ckc`.
+
 <!-- data-model:statistics end -->
 
 ## References

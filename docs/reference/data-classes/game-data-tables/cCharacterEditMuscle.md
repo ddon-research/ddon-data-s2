@@ -18,6 +18,14 @@
 | 0x20 | `mFatM` | `MtVector3` | 16 | The scale as the fat slider falls *(inferred as `mFatP`)*. |
 | 0x30 | `mMuscle` | `MtVector3` | 16 | The scale as the muscle slider rises *(inferred from the name)*. |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cCharacterEditMuscle` records: 44 records in 2 files. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+No field holds a printed value.
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

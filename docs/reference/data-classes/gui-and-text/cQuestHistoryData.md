@@ -18,6 +18,18 @@
 | 0xc | `mImageId` | `u16` |  | The history picture. *(inferred: the name)* |
 | 0xe | `mSortId` | `u16` |  | The quest's place in the history. *(inferred: the name)* |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cQuestHistoryData` records: 54 records in 1 file. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mQuestId` | 0x8 | 54 | 54 | `1` | `20250` | `1` (1), `10` (1), `11` (1) |
+| `mImageId` | 0xc | 54 | 30 | `0` | `29` | `0` (25), `1` (1), `10` (1) |
+| `mSortId` | 0xe | 54 | 54 | `1` | `54` | `1` (1), `10` (1), `11` (1) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

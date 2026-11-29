@@ -20,6 +20,16 @@
 | 0x20 | `mpEffRes` | `cResPath<rEffectProvider>` | 8 | The category's shared effect provider. *(DWARF type)* |
 | 0x28 | `mpSndRes` | `cResPath<rSoundRequest>` | 8 | The category's shared sound request. *(DWARF type)* |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cWepCateResTbl` records: 28 records in 2 files. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mCategory` | 0x8 | 28 | 14 | `1` | `14` | `1` (2), `10` (2), `11` (2) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

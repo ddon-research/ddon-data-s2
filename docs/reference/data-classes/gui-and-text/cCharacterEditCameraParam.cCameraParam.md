@@ -20,6 +20,10 @@
 | 0x20 | `mCameraOffset` | `MtVector3` | 16 | The camera's offset from the joint. *(inferred: the name)* |
 | 0x30 | `mTargetOffset` | `MtVector3` | 16 | The look-at point's offset from the joint. *(inferred: the name)* |
 
+## Values
+
+No `cCharacterEditCameraParam::cCameraParam` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cCharacterEditCameraParam::cCameraParam::MyDTI::newInstance` (`rCharacterEditCameraParam/rCharacterEditCameraParam.cpp`)

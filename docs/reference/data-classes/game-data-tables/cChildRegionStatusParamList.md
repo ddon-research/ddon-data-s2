@@ -19,6 +19,18 @@
 | 0x10 | `mStatusPrio` | `s32` |  | The set's priority; 0 in every record, so the enum's per-type defaults (`REGION_C_STATUS_PRIO`) apply *(inferred)*. |
 | 0x18 | `mpChildRegion` | `rChildRegionStatusParam*` |  | The region set itself, a loaded [rChildRegionStatusParam](../../resource-classes/game-data-tables/rChildRegionStatusParam.md). |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cChildRegionStatusParamList` records: 760 records in 317 files. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mStatusNo` | 0x8 | 760 | 7 | `0` | `6` | `1` (317), `2` (226), `3` (113) |
+| `mStatusType` | 0xc | 760 | 7 | `2` | `8` | `2` (711), `3` (15), `6` (13) |
+| `mStatusPrio` | 0x10 | 760 | 1 | `0` | `0` | `0` (760) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rRegionStatusParam.cpp`)

@@ -19,6 +19,19 @@
 | 0xc | `mUnitNo` | `u8` |  | The unit in the group. *(inferred: the field name)* |
 | 0x10 | `mQuestId` | `u32` |  | The quest (60200100: "Skill Augmentation: Fighter Trial 1", and the other trials). *(names: the quest list through ddon-extractor)* |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cNpcIsUseJobParamEx` records: 44 records in 1 file. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mStageNo` | 0x8 | 44 | 44 | `121` | `872` | `121` (1), `123` (1), `401` (1) |
+| `mGroupNo` | 0xa | 44 | 3 | `1` | `4` | `1` (40), `3` (3), `4` (1) |
+| `mUnitNo` | 0xc | 44 | 2 | `0` | `1` | `1` (40), `0` (4) |
+| `mQuestId` | 0x10 | 44 | 44 | `60200100` | `60217003` | `60200100` (1), `60200101` (1), `60200102` (1) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

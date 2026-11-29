@@ -25,6 +25,17 @@
 | --- | --- | --- |
 | `DATA_VERSION` | 1 | The format version the load expects; the file carries it first. *(the enumerator; the r* page's At a glance)* |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cOcdIrAdj` records: 20 records in 1 file. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mLv` | 0x8 | 20 | 20 | `1` | `96` | `1` (1), `11` (1), `16` (1) |
+| `mOcdRank` | 0xc | 20 | 20 | `1` | `20` | `1` (1), `10` (1), `11` (1) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

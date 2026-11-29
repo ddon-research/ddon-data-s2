@@ -66,7 +66,7 @@ The first 8 of 17 members. [ddon-extractor](../../glossary.md#ddon-extractor)'s 
 The four characters of the prologue: [`cPrologueHmStatus`](../../data-classes/game-data-tables/cPrologueHmStatus.md) gives each job (Fighter, Hunter, Priest, Shield Sage) at level 15 its stats and skills. See [Human enemies and jobs](../../../explanation/resources/human-enemies-and-jobs.md).
 
 <!-- data-model:generated begin -->
-The classes `rPrologueHmStatus` holds its data in, from the DWARF layout records: 2 types with 17 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rPrologueHmStatus` holds its data in, from the DWARF layout records: 2 types with 17 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rPrologueHmStatus.mmd"
@@ -117,6 +117,50 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 4 records of `cPrologueHmStatus` in 1 file. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 24 values compared in 1 file.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 4 | 4 | 4 | 4 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/game_common/param/*.phs` | 1 | 4 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mJob` | 0x8 | 4 | 4 | `1` | `5` | `1` (1), `3` (1), `4` (1) |
+| `mLv` | 0x9 | 4 | 1 | `15` | `15` | `15` (4) |
+| `mAtk` | 0xa | 4 | 4 | `48` | `78` | `48` (1), `72` (1), `75` (1) |
+| `mDef` | 0xc | 4 | 4 | `9` | `31` | `20` (1), `24` (1), `31` (1) |
+| `mMAtk` | 0xe | 4 | 4 | `48` | `78` | `48` (1), `50` (1), `72` (1) |
+| `mMDef` | 0x10 | 4 | 4 | `19` | `31` | `19` (1), `20` (1), `24` (1) |
+| `mCustomId1` | 0x12 | 4 | 1 | `1` | `1` | `1` (4) |
+| `mCustomId2` | 0x13 | 4 | 3 | `3` | `8` | `3` (2), `6` (1), `8` (1) |
+| `mCustomId3` | 0x14 | 4 | 2 | `2` | `5` | `2` (2), `5` (2) |
+| `mCustomId4` | 0x15 | 4 | 2 | `5` | `7` | `5` (2), `7` (2) |
+| `mCustomId1Lv` | 0x16 | 4 | 1 | `1` | `1` | `1` (4) |
+| `mCustomId2Lv` | 0x17 | 4 | 1 | `1` | `1` | `1` (4) |
+| `mCustomId3Lv` | 0x18 | 4 | 1 | `1` | `1` | `1` (4) |
+| `mCustomId4Lv` | 0x19 | 4 | 1 | `1` | `1` | `1` (4) |
+| `mNormalId1` | 0x1a | 4 | 2 | `1` | `2` | `1` (3), `2` (1) |
+| `mNormalId2` | 0x1b | 4 | 2 | `2` | `3` | `3` (3), `2` (1) |
+| `mNormalId3` | 0x1c | 4 | 1 | `0` | `0` | `0` (4) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/game_common/param/prologue_status.phs`.
+
 <!-- data-model:statistics end -->
 
 ## References

@@ -58,7 +58,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 An `rEmWeakSafe` (`.wallmaria`, 127 files) places a sphere on an enemy's joint (a radius of 50 to 400 and an offset) *(inferred from the names; no reader beyond the load)*.
 
 <!-- data-model:generated begin -->
-The classes `rEmWeakSafe` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rEmWeakSafe` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rEmWeakSafe.mmd"
@@ -109,6 +109,34 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 127 records of `cEmWeakSafe` in 127 files. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 127 | 127 | 1 | 1 | 1 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/EM/EM#/obj/em/em#/params/*.wallmaria` | 127 | 127 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mParentJntNo` | 0x8 | 127 | 4 | `2` | `145` | `4` (108), `82` (9), `145` (7) |
+| `mKeepSphereRad` | 0xc | 127 | 7 | `50` | `400` | `100` (46), `150` (28), `50` (22) |
+| `mSafeJntNo` | 0x10 | 127 | 1 | `0` | `0` | `0` (127) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/EM/EM010508/obj/em/em010508/params/em010508.wallmaria`.
+
 <!-- data-model:statistics end -->
 
 ## References

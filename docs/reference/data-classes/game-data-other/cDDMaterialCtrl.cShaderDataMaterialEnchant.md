@@ -20,6 +20,10 @@
 | 0x60 | `mFoundationEmissionColor` | `MtVector3` | 16 | Its glow colour under the enchantment. *(inferred: the name)* |
 | 0x70 | `mPassageFrame` | `f32` |  | The frames since the mode began. *(inferred: the name)* |
 
+## Values
+
+No `cDDMaterialCtrl::cShaderDataMaterialEnchant` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 No function outside these classes' own methods names them.

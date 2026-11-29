@@ -47,7 +47,7 @@ An [rTbl2](../../formats/rtbl2.md) table of `cMotionFilter` records, read by `rT
 The player model's one motion filter holds three bands, each a lowest, middle and highest value (-1, 0 and 0.5 in two of them, -0.25, -0.5 and 0.25 in the third). What is filtered is not in the evidence.
 
 <!-- data-model:generated begin -->
-The classes `rMotionFilter` holds its data in, from the DWARF layout records: 2 types with 3 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rMotionFilter` holds its data in, from the DWARF layout records: 2 types with 3 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rMotionFilter.mmd"
@@ -100,6 +100,34 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 3 records of `cMotionFilter` in 1 file. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 3 | 3 | 3 | 3 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/Human/obj/pl/pl#/param/etc/*.mot_filter` | 1 | 3 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mMin` | 0x8 | 3 | 2 | `-1` | `-0.25` | `-1` (2), `-0.25` (1) |
+| `mMiddle` | 0xc | 3 | 2 | `-0.5` | `0` | `0` (2), `-0.5` (1) |
+| `mMax` | 0x10 | 3 | 2 | `0.25` | `0.5` | `0.5` (2), `0.25` (1) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/Human/obj/pl/pl000000/param/etc/motion_filter.mot_filter`.
+
 <!-- data-model:statistics end -->
 
 ## References

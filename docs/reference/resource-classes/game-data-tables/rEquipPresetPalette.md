@@ -56,7 +56,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 An `rEquipPresetPalette` (`pl_`, `pw_` and `salon_equipPresetPalette.epp`) lists the outfits offered in the editor: a tag, an option and an icon each.
 
 <!-- data-model:generated begin -->
-The classes `rEquipPresetPalette` holds its data in, from the DWARF layout records: 3 types with 6 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rEquipPresetPalette` holds its data in, from the DWARF layout records: 3 types with 6 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rEquipPresetPalette.mmd"
@@ -111,6 +111,34 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 7 records of `cEquipPresetPalette` in 3 files. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 3 | 7 | 1 | 3 | 3 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/character_edit/obj/pl/pl#/edit/palette/common/*.epp` | 3 | 7 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mPresetTagID` | 0x14 | 7 | 5 | `0` | `4284001112` | `2287967182` (2), `372969069` (2), `0` (1) |
+| `mPresetOption` | 0x18 | 7 | 3 | `0` | `2` | `0` (4), `1` (2), `2` (1) |
+| `mIconID` | 0x1c | 7 | 5 | `1` | `5` | `2` (2), `3` (2), `1` (1) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/character_edit/obj/pl/pl000000/edit/palette/common/pl_equipPresetPalette.epp`.
+
 <!-- data-model:statistics end -->
 
 ## References

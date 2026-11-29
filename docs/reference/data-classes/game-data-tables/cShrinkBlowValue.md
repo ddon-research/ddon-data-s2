@@ -29,6 +29,21 @@
 | --- | --- | --- |
 | `DATA_VERSION` | 2 | The format version the load expects; the file carries it first. *(the enumerator; the r* page's At a glance)* |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cShrinkBlowValue` records: 48 records in 1 file. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mDamageType` | 0x8 | 48 | 13 | `0` | `261` | `2` (4), `258` (4), `259` (4) |
+| `mLv` | 0xc | 48 | 4 | `1` | `4` | `1` (13), `2` (13), `3` (13) |
+| `mSpeedXZ` | 0x10 | 48 | 12 | `0` | `68.3` | `3` (14), `0` (13), `22.2` (6) |
+| `mAccelerateXZ` | 0x14 | 48 | 3 | `-3.25` | `0` | `-0.1` (26), `0` (13), `-3.25` (9) |
+| `mSpeedY` | 0x18 | 48 | 14 | `-100` | `68.25` | `0` (18), `15` (6), `24.9` (6) |
+| `mGravityY` | 0x1c | 48 | 2 | `-4` | `-3.25` | `-3.25` (36), `-4` (12) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

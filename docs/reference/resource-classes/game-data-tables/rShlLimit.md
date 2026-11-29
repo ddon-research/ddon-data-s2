@@ -57,7 +57,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 Limits on shells (attack objects): 34 [`cShlLimit`](../../data-classes/game-data-tables/cShlLimit.md) records of the most alive at once, a limit type and a custom limit ([rCustimShlLimit](rCustimShlLimit.md)).
 
 <!-- data-model:generated begin -->
-The classes `rShlLimit` holds its data in, from the DWARF layout records: 2 types with 3 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rShlLimit` holds its data in, from the DWARF layout records: 2 types with 3 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rShlLimit.mmd"
@@ -108,6 +108,34 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 34 records of `cShlLimit` in 1 file. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 34 | 34 | 34 | 34 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/game_common/param/*.slm` | 1 | 34 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mShlMaxNum` | 0x8 | 34 | 8 | `1` | `12` | `1` (24), `3` (3), `2` (2) |
+| `mLimitType` | 0xc | 34 | 2 | `0` | `1` | `1` (32), `0` (2) |
+| `mCustomShlLimitId` | 0x10 | 34 | 2 | `-1` | `0` | `-1` (28), `0` (6) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/game_common/param/shl_limit.slm`.
+
 <!-- data-model:statistics end -->
 
 ## References

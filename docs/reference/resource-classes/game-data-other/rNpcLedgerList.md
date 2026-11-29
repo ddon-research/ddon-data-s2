@@ -54,7 +54,7 @@ The first 8 of 16 members.
 The NPC ledger: who each of the 704 NPCs is. An entry, `cItem`, gives the NPC id that [stage](../../glossary.md#stage) layouts and [quests](../../glossary.md#quest) place, the name and title through their message numbers, sex, job, voice and the kind of unit; and the services it offers (`cInstitution`), each with the flags that open it. NPC 1 is the White Dragon, whose services include "Dragon Force Augmentation"; NPC 2 is Mysial, a Priest. Treating weakness, arts support, party organisation and the inn are the most common services. [NPCs and dialogue](../../../explanation/features/npcs.md) explains the ledger's use.
 
 <!-- data-model:generated begin -->
-The classes `rNpcLedgerList` holds its data in, from the DWARF layout records: 7 types with 15 fields, 7 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rNpcLedgerList` holds its data in, from the DWARF layout records: 7 types with 15 fields, 7 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rNpcLedgerList.mmd"
@@ -159,6 +159,67 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 704 records in 1 file. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 704 | 704 | 704 | 704 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/npc/npc_common/etc/npc/*.nll` | 1 | 704 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `ClassNameId` |  | 704 | 151 | `0` | `150` | `0` (554), `1` (1), `10` (1) |
+| `Finger` |  | 704 | 22 | `0` | `27` | `0` (392), `1` (145), `3` (56) |
+| `InstitutionList[].FunctionId` |  | 209 | 37 | `3` | `60` | `3` (25), `46` (23), `7` (23) |
+| `InstitutionList[].FunctionIdType` |  | 209 | 37 |  |  | `"FUNC_ID_SHOP_GENERAL"` (25), `"FUNC_ID_INN"` (23), `"FUNC_ID_RECOVER_WEAK"` (23) |
+| `InstitutionList[].FunctionName.En` |  | 209 | 34 |  |  | `"Shop"` (54), `"Inn"` (23), `"Treat Weakness"` (23) |
+| `InstitutionList[].FunctionName.Jp` |  | 209 | 34 |  |  | `"Shop"` (54), `"Inn"` (23), `"Treat Weakness"` (23) |
+| `InstitutionList[].FunctionOpenList[].FlagNo` |  | 47 | 19 | `657` | `2477` | `660` (11), `659` (10), `657` (7) |
+| `InstitutionList[].FunctionOpenList[].Type` |  | 47 | 2 | `0` | `1` | `1` (46), `0` (1) |
+| `InstitutionList[].FunctionOpenList[].TypeName` |  | 47 | 2 |  |  | `"INST_TYPE_OPEN"` (46), `"INST_TYPE_CLOSED"` (1) |
+| `InstitutionList[].FunctionParam` |  | 209 | 102 | `1` | `202` | `155` (23), `67` (17), `71` (16) |
+| `InstitutionList[].FunctionOpenList` |  | 162 | 1 |  |  | `[]` (162) |
+| `JobId` |  | 704 | 11 | `0` | `10` | `0` (390), `1` (143), `3` (66) |
+| `JobName.En` |  | 704 | 11 |  |  | `"None"` (390), `"Fighter"` (143), `"Hunter"` (66) |
+| `JobName.Jp` |  | 704 | 11 |  |  | `"None"` (390), `"Fighter"` (143), `"Hunter"` (66) |
+| `NameId` |  | 704 | 704 | `0` | `703` | `0` (1), `1` (1), `10` (1) |
+| `NpcClassName.En` |  | 704 | 61 |  |  | `"(No Title)"` (554), `"Adventure Organizer"` (16), `"Inn / Arts Support"` (16) |
+| `NpcClassName.Jp` |  | 704 | 61 |  |  | `"(No Title)"` (554), `"Adventure Organizer"` (16), `"Inn / Arts Support"` (16) |
+| `NpcId` |  | 704 | 704 | `0` | `9012` | `0` (1), `1` (1), `10` (1) |
+| `NpcName.En` |  | 704 | 659 |  |  | `"Arisen Corps Regimental Soldier"` (13), `"Lifeless Villager"` (5), `""` (4) |
+| `NpcName.Jp` |  | 704 | 659 |  |  | `"Arisen Corps Regimental Soldier"` (13), `"Lifeless Villager"` (5), `""` (4) |
+| `Sex` |  | 704 | 4 | `0` | `3` | `1` (273), `0` (148), `2` (144) |
+| `SexType` |  | 704 | 4 |  |  | `"SEX_MALE"` (273), `"SEX_NONE"` (148), `"SEX_FEMALE"` (144) |
+| `UnitType` |  | 704 | 18 | `0` | `19` | `0` (453), `6` (100), `2` (30) |
+| `UnitTypeName` |  | 704 | 18 |  |  | `"UNIT_TYPE_NONE"` (453), `"UNIT_TYPE_PAWN"` (100), `"UNIT_TYPE_HUMAN_SP"` (30) |
+| `UnitTypeParam` |  | 704 | 109 | `0` | `88112` | `0` (555), `65792` (11), `1` (4) |
+| `VoiceType` |  | 704 | 76 | `0` | `98` | `34` (173), `0` (124), `2` (48) |
+| `VoiceTypeName` |  | 704 | 76 |  |  | `"VOICE_TYPE_PAWN_0"` (173), `"VOICE_TYPE_NONE"` (124), `"VOICE_TYPE_M_02_0"` (48) |
+| `InstitutionList` |  | 554 | 1 |  |  | `[]` (554) |
+
+#### Classes the extractor names
+
+| Class | Objects |
+| --- | --- |
+| `NpcLedgerListItem` | 704 |
+| `NpcLedgerListItemInstitution` | 209 |
+| `NpcLedgerListItemInstitutionOpenData` | 47 |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/npc/npc_common/etc/npc/npc.nll`.
+
 <!-- data-model:statistics end -->
 
 ## References

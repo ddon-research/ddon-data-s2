@@ -29,6 +29,29 @@
 | 0x38 | `mFreeParam0CheatCheck` | `f32` |  | A copy of `mFreeParam0`, set with it. *(read in the code)* |
 | 0x3c | `mFreeParam1CheatCheck` | `f32` |  | A copy of `mFreeParam1`, set with it. *(read in the code)* |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cOcdStatusParamRes` records: 27893 records in 376 files. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mOcdUID` | 0x8 | 27893 | 75 | `1` | `16387` | `1` (376), `10` (376), `11` (376) |
+| `mIsEffective` | 0xc | 27893 | 2 |  |  | `false` (14822), `true` (13071) |
+| `mEndurance` | 0x10 | 27893 | 29 | `-1` | `100000` | `1000` (17974), `0` (2118), `2000` (1714) |
+| `mIsTimeRecover` | 0x14 | 27893 | 2 |  |  | `true` (18805), `false` (9088) |
+| `mActiveTime` | 0x18 | 27893 | 29 | `-9999` | `604800` | `60` (9235), `120` (7457), `0` (3263) |
+| `mCureWaitTime` | 0x1c | 27893 | 5 | `-1` | `10` | `5` (17134), `10` (6773), `0` (3168) |
+| `mCureValue` | 0x20 | 27893 | 4 | `-1` | `5` | `0.5` (23905), `0` (3613), `-1` (371) |
+| `mFreeParam0` | 0x24 | 27893 | 36 | `-9999` | `9999` | `0` (8466), `45` (2770), `0.5` (1572) |
+| `mFreeParam1` | 0x28 | 27893 | 27 | `-9999` | `9999` | `0` (17159), `1` (3624), `-9999` (1726) |
+| `mEnduranceCheatCheck` | 0x2c | 27893 | 29 | `-1` | `100000` | `1000` (17974), `0` (2118), `2000` (1714) |
+| `mActiveTimeCheatCheck` | 0x30 | 27893 | 29 | `-9999` | `604800` | `60` (9235), `120` (7457), `0` (3263) |
+| `mCureValueCheatCheck` | 0x34 | 27893 | 4 | `-1` | `5` | `0.5` (23905), `0` (3613), `-1` (371) |
+| `mFreeParam0CheatCheck` | 0x38 | 27893 | 36 | `-9999` | `9999` | `0` (8466), `45` (2770), `0.5` (1572) |
+| `mFreeParam1CheatCheck` | 0x3c | 27893 | 27 | `-9999` | `9999` | `0` (17159), `1` (3624), `-9999` (1726) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

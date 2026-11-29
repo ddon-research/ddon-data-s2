@@ -32,6 +32,10 @@
 | 0x18 | `functionIndex` | `u32` |  | For a function node, the index of its `FLOW_FUNCTION`, 0xffffffff for none. |
 | 0x18 | `functionAdrs` | `nGUI::FLOW_FUNCTION*` |  | Its `FLOW_FUNCTION` (`FLOW_TYPE_FUNCTION`). |
 
+## Values
+
+No `nGUI::FLOW` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cGUIInstRoot::triggerEvent` (`shared/cGUIInstance.cpp`)

@@ -25,6 +25,10 @@
 | 0x0 | `mOmit` | `u32` |  | A bit the load does not read *(inferred: the group may be left out, from the name)*. |
 | 0x0 | `mLoadCondition` | `u32` |  | The whole word; the load sets bits 0 to 3 through it. |
 
+## Values
+
+No `cGroupParam::stLoadCondition` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 No function outside these classes' own methods names them.

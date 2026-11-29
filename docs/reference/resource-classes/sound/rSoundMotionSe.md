@@ -37,7 +37,7 @@ The sound effects a character's or enemy's motions trigger, as an [XFS](../../gl
 A motion sound file lists the sounds a character's or enemy's motions trigger: each record has an id the motions name, the joint the sound plays at and an offset, up to three sound request numbers, and whether the sound depends on the ground under the joint, as a footstep does. It is stored as an XFS object, and the load builds a lookup by id. 483 files.
 
 <!-- data-model:generated begin -->
-The classes `rSoundMotionSe` holds its data in, from the DWARF layout records: 5 types with 15 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rSoundMotionSe` holds its data in, from the DWARF layout records: 5 types with 15 fields, 3 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rSoundMotionSe.mmd"
@@ -155,6 +155,8 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (483 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+
 <!-- data-model:statistics end -->
 
 ## References

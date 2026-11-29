@@ -54,7 +54,7 @@ An [rTbl2](../../formats/rtbl2.md) table with a header of its own. After the ver
 A head control file says how a character or enemy turns its head to look at something. The resource itself holds the whole turn's settings: the base joint, the speeds and limits of the turn sideways and up and down, and a safe range inside which a target is followed. Its `cHeadCtrl` records then share the turn out over the neck and head joints, each with its part of the turn and its own limits; 266 files hold 782 such joints. [Character animation](../../../explanation/resources/character-animation.md) places it among the body's control files.
 
 <!-- data-model:generated begin -->
-The classes `rHeadCtrl` holds its data in, from the DWARF layout records: 2 types with 7 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rHeadCtrl` holds its data in, from the DWARF layout records: 2 types with 7 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rHeadCtrl.mmd"
@@ -117,6 +117,39 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 782 records of `cHeadCtrl` in 266 files. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 266 | 782 | 2 | 3 | 6 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/EM/EM#/obj/em/em#/ik/*.head_ctrl` | 259 | 756 |
+| `nativePC/rom/npc/npc_common/obj/np/np#/ik/*.head_ctrl` | 5 | 17 |
+| `nativePC/rom/Human/obj/pl/pl#/ik/*.head_ctrl` | 1 | 4 |
+| `nativePC/rom/om/om#/obj/om/om#/etc/*.head_ctrl` | 1 | 5 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mJntNo` | 0x8 | 782 | 11 | `1` | `130` | `4` (257), `2` (187), `81` (61) |
+| `mAngleBlend` | 0xc | 782 | 14 | `0` | `1` | `0` (136), `0.15` (132), `0.5` (130) |
+| `mLocal` | 0x18 | 782 | 2 |  |  | `false` (662), `true` (120) |
+| `mLocalAxis` | 0x1c | 782 | 2 | `1` | `5` | `1` (726), `5` (56) |
+| `mPitchBlend` | 0x20 | 782 | 10 | `0` | `1` | `1` (287), `0` (227), `0.15` (112) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/EM/EM010100/obj/em/em010100/ik/em010100.head_ctrl`.
+
 <!-- data-model:statistics end -->
 
 ## References

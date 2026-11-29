@@ -19,6 +19,10 @@
 | 0xc | `mExistCondition` | `bool` |  | Whether the transition waits on a condition; true on all 19,053 links of the season-2 files (over the 1,826 `.fsm` files). |
 | 0x10 | `mConditionId` | `u32` |  | The condition that fires the transition: an index into the file's `rAIConditionTree` tree list (`mpConditionTree`), whose trees test FSM variables such as `cFSMUnit::IsEndSetMotion` or `cFSMEvent::IsEndMessage`. *(inferred: the name; the tree list's entries carry ids, `AIDEnum` in the extractor's export)* |
 
+## Values
+
+No `cAIFSMLink` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cAIFSMLink::MyDTI::newInstance` (`shared/rAIFSM.cpp`)

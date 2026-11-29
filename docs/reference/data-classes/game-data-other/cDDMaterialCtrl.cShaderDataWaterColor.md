@@ -19,6 +19,10 @@
 | 0x30 | `mpDefReflectiveColor` | `MtVector3*` |  | The default reflection colour. *(inferred: the name)* |
 | 0x38 | `mpDefWaterColorTop` | `MtVector3*` |  | The default colour at the water's top. *(inferred: the name)* |
 
+## Values
+
+No `cDDMaterialCtrl::cShaderDataWaterColor` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cDDMaterialCtrl::cShaderDataWaterColor::MyDTI::newInstance` (`shared/cDDMaterialCtrl.cpp`)

@@ -60,7 +60,7 @@ The first 8 of 10 members. † [ddon-extractor](../../glossary.md#ddon-extractor
 Field map data is what the field map draws on top of the terrain: text labels, caves, doors, area warps, water lines and other markers, 797 over 77 files. Each marker has a kind, a message, a position on the map and in the world, and a [quest](../../glossary.md#quest) that makes it appear; a door or cave can name the stage it leads to. Quest 1, which ddon-extractor names Resolutions and Omens through the quest [GMD](../../glossary.md#gmd), shows most of them.
 
 <!-- data-model:generated begin -->
-The classes `rFieldMapData` holds its data in, from the DWARF layout records: 3 types with 10 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rFieldMapData` holds its data in, from the DWARF layout records: 3 types with 10 fields, 3 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rFieldMapData.mmd"
@@ -123,6 +123,44 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 797 records of `rFieldMapData::Data` in 77 files. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 4782 values compared in 77 files.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 77 | 797 | 1 | 4 | 207 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/ui/#_map/map/field#/field#_m#_#_#/ui/#_map/map/field#/*.fmd` | 63 | 321 |
+| `nativePC/rom/ui/#_map/map/sfield#/sfield#_m#_#_#/ui/#_map/map/sfield#/*.fmd` | 10 | 53 |
+| `nativePC/rom/scr/lm/landMarkField#/scr/lm/*.fmd` | 3 | 321 |
+| `nativePC/rom/ui/gui_cmn/scr/st#/etc/*.fmd` | 1 | 102 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mType` | 0x8 | 797 | 12 | `0` | `18` | `7` (265), `11` (131), `17` (74) |
+| `mMessId` | 0xc | 797 | 274 | `-1` | `965` | `-1` (91), `497` (6), `499` (6) |
+| `mSpotMessId` | 0x10 | 797 | 1 | `0` | `0` | `0` (797) |
+| `mID` | 0x14 | 797 | 38 | `0` | `522781` | `0` (264), `522154` (69), `511150` (61) |
+| `mStageNo` | 0x18 | 797 | 7 | `-1` | `800` | `-1` (775), `406` (6), `200` (4) |
+| `mDispWideMap` | 0x40 | 797 | 2 |  |  | `false` (677), `true` (120) |
+| `mVersion` | 0x44 | 797 | 1 | `0` | `0` | `0` (797) |
+| `mQuestId` | 0x48 | 797 | 11 | `0` | `20220` | `1` (431), `0` (106), `20170` (56) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/scr/lm/landMarkField01/scr/lm/landMarkField01.fmd`.
+
 <!-- data-model:statistics end -->
 
 ## References

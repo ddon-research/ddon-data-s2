@@ -21,6 +21,10 @@
 | 0x4c | `mAnimationFrame` | `f32` |  | The length of the glow's cycle. *(inferred: the name)* |
 | 0x50 | `mInterpolateFrame` | `f32` |  | The frames of the blend in. *(inferred: the name)* |
 
+## Values
+
+No `cDDMaterialCtrl::cShaderDataMaterialElementEnemy` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cDDMaterialCtrl::cShaderDataMaterialElementEnemy::MyDTI::newInstance` (`shared/cDDMaterialCtrl.cpp`)

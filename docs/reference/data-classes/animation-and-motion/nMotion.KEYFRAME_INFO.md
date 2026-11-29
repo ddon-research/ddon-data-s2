@@ -24,6 +24,10 @@
 | 0x4 | `key_num` | `u32` |  | The number of keys at `key`. *(inferred: the name)* |
 | 0x8 | `key` | `nMotion::KEYINFO_U32*` |  | The keys, a file offset that `rMotionList::load` relocates unless the motion shares them (`D_KEYFRAME`). |
 
+## Values
+
+No `nMotion::KEYFRAME_INFO` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `rMotionList::load` (`shared/rMotionList.cpp`)

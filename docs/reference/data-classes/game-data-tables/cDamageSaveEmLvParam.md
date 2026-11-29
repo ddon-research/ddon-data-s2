@@ -27,6 +27,19 @@
 | --- | --- | --- |
 | `DATA_VERSION` | 2 | The file version: `load` fails unless the `u32` at offset 0 equals it (`getDataVersion()`, [rTbl2](../../formats/rtbl2.md)). |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cDamageSaveEmLvParam` records: 1 record in 1 file. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mKeyLv` | 0x8 | 1 | 1 | `61` | `61` | `61` (1) |
+| `mSaveParamA` | 0xc | 1 | 1 | `210` | `210` | `210` (1) |
+| `mSaveParamB` | 0x10 | 1 | 1 | `3` | `3` | `3` (1) |
+| `mSaveParamC` | 0x14 | 1 | 1 | `30` | `30` | `30` (1) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

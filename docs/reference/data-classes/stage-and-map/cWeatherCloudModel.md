@@ -24,6 +24,10 @@
 | 0x24 | `mFogAddRate` | `f32` |  | How much fog adds to it. |
 | 0x28 | `mViewType` | `u32` |  | How it is drawn relative to the camera *(inferred: the name)*. |
 
+## Values
+
+No `cWeatherCloudModel` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cWeatherCloudModel::MyDTI::newInstance` (`shared/rWeatherInfo.cpp`)

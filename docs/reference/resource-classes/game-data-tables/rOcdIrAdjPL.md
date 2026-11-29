@@ -56,7 +56,7 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cOcdIrAdjPL>::load` (0x1aa10e
 The condition rank by item rank, the player side's counterpart of [rOcdIrAdj](rOcdIrAdj.md): 28 [`cOcdIrAdjPL`](../../data-classes/game-data-tables/cOcdIrAdjPL.md) bands. See [Object conditions](../../../explanation/resources/object-conditions.md).
 
 <!-- data-model:generated begin -->
-The classes `rOcdIrAdjPL` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rOcdIrAdjPL` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rOcdIrAdjPL.mmd"
@@ -109,6 +109,33 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 28 records of `cOcdIrAdjPL` in 1 file. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 28 | 28 | 28 | 28 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/em_common/obj/em/emParams/*.ir_adj_pl` | 1 | 28 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mItemLank` | 0x8 | 28 | 28 | `1` | `236` | `1` (1), `10` (1), `101` (1) |
+| `mOcdRank` | 0xc | 28 | 28 | `1` | `28` | `1` (1), `10` (1), `11` (1) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/em_common/obj/em/emParams/ocdIrAdjPl.ir_adj_pl`.
+
 <!-- data-model:statistics end -->
 
 ## References

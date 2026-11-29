@@ -48,7 +48,7 @@ The texts a [quest](../../glossary.md#quest) shows: a short list of entries, eac
 A quest's texts: each entry is a kind (the name, the order, and the other `QUEST_TEXT_TYPE` kinds) and a message index into the quest's own `.gmd`. For quest 1 the first two are the name "Resolutions and Omens" and the order "Gritten Fort is being raided by the Orc army …".
 
 <!-- data-model:generated begin -->
-The classes `rQuestTextData` holds its data in, from the DWARF layout records: 3 types with 2 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rQuestTextData` holds its data in, from the DWARF layout records: 3 types with 2 fields, 3 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rQuestTextData.mmd"
@@ -103,6 +103,42 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 6816 records in 1355 files. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1355 | 6816 | 1 | 5 | 19 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/quest/q#/ui/#_param/quest_text/*.qtd` | 1355 | 6816 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `Message.En` |  | 6800 | 3703 |  |  | `"Defeat the enemy encountered"` (337), `"Report to the requester"` (169), `""` (120) |
+| `Message.Jp` |  | 6800 | 3703 |  |  | `"Defeat the enemy encountered"` (337), `"Report to the requester"` (169), `""` (120) |
+| `MsgGmdIdx` |  | 6816 | 19 | `0` | `18` | `0` (1355), `1` (1354), `2` (812) |
+| `Type` |  | 6816 | 9 | `0` | `8` | `2` (3105), `0` (1355), `1` (1323) |
+| `TypeName` |  | 6816 | 9 |  |  | `"QUEST_TEXT_TYPE_PURPOSE"` (3105), `"QUEST_TEXT_TYPE_NAME"` (1355), `"QUEST_TEXT_TYPE_ORDER"` (1323) |
+
+#### Classes the extractor names
+
+| Class | Objects |
+| --- | --- |
+| `QuestTextData` | 6816 |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/quest/q00000001/ui/00_param/quest_text/q00000001_00.qtd`.
+
 <!-- data-model:statistics end -->
 
 ## References

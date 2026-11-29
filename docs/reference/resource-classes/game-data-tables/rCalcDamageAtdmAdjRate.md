@@ -57,7 +57,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 An `rCalcDamageAtdmAdjRate` (`calcDamageAtdmAdjRate.cdarate`) holds four rows, keys 100 to 400, each with rate 1: a scale on [rCalcDamageAtdmAdj](rCalcDamageAtdmAdj.md)'s curve that changes nothing in this build *(inferred from the names)*.
 
 <!-- data-model:generated begin -->
-The classes `rCalcDamageAtdmAdjRate` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rCalcDamageAtdmAdjRate` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rCalcDamageAtdmAdjRate.mmd"
@@ -108,6 +108,35 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 4 records of `cCalcDamageAtdmAdjRate` in 1 file. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 8 values compared in 1 file.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 4 | 4 | 4 | 4 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/game_common/etc/*.cdarate` | 1 | 4 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mKeyValue` | 0x8 | 4 | 4 | `100` | `400` | `100` (1), `200` (1), `300` (1) |
+| `mAtdmAdjRate` | 0xc | 4 | 1 | `1` | `1` | `1` (4) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/game_common/etc/calcDamageAtdmAdjRate.cdarate`.
+
 <!-- data-model:statistics end -->
 
 ## References

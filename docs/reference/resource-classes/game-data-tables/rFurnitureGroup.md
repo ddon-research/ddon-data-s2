@@ -60,7 +60,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 The room's furniture menu by group: nine [`cFurnitureGroup`](../../data-classes/game-data-tables/cFurnitureGroup.md) records, Study, Kitchen, Bed, Table, Bath, Interior Decoration, Furniture, Loungewear and one more, each with the camera that shows it and its name's GMD index. Slots ([rFurnitureLayout](rFurnitureLayout.md)) belong to a group. See [My room data](../../../explanation/resources/my-room-data.md).
 
 <!-- data-model:generated begin -->
-The classes `rFurnitureGroup` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rFurnitureGroup` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rFurnitureGroup.mmd"
@@ -114,6 +114,37 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 9 records of `cFurnitureGroup` in 1 file. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 36 values compared in 1 file.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 9 | 9 | 9 | 9 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/MyRoom/param/*.fng` | 1 | 9 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mID` | 0x8 | 9 | 9 | `1` | `11` | `1` (1), `10` (1), `11` (1) |
+| `mCameraNo` | 0xc | 9 | 9 | `120` | `128` | `120` (1), `121` (1), `122` (1) |
+| `mGmdIdx` | 0x10 | 9 | 9 | `0` | `8` | `0` (1), `1` (1), `2` (1) |
+| `mSortNo` | 0x14 | 9 | 9 | `1` | `80` | `1` (1), `10` (1), `20` (1) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/MyRoom/param/furniture_group.fng`.
+
 <!-- data-model:statistics end -->
 
 ## References

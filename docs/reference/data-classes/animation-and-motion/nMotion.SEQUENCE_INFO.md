@@ -20,6 +20,10 @@
 | 0x44 | `padding` | `u32` |  | Padding. |
 | 0x48 | `seq` | `u32*` |  | The page's sequence words, flags per frame range that the game reads to time actions during the motion, relocated by `load` unless shared (`D_SEQUENCE`). *(inferred: the name, as `rHeadCtrl`'s `mSeqPage`)* |
 
+## Values
+
+No `nMotion::SEQUENCE_INFO` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `rMotionList::load` (`shared/rMotionList.cpp`)

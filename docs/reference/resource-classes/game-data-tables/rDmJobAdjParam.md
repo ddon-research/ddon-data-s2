@@ -64,7 +64,7 @@ The first 8 of 16 members.
 An `rDmJobAdjParam` (`dmJobAdj.dja`) holds one row per job (Fighter to Spirit Lancer, `nHuman::JOB_ENUM`) with that job's multipliers on damage, stamina damage, knock-back by abilities, conditions on human enemies, damage to tired targets and in openings, the caps of its attack-to-defence rate, the healing terms and the level-based knock-back resistance. `sObjCollision::getDmJobAdjParam(jobID)` finds the row, and `calcDamagePrepare` takes it first ([combat](../../../explanation/features/combat.md#how-a-hit-resolves)); [jobs](../../../explanation/features/jobs.md).
 
 <!-- data-model:generated begin -->
-The classes `rDmJobAdjParam` holds its data in, from the DWARF layout records: 2 types with 16 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rDmJobAdjParam` holds its data in, from the DWARF layout records: 2 types with 16 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rDmJobAdjParam.mmd"
@@ -118,6 +118,47 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 10 records of `cDmJobAdjParam` in 1 file. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 10 | 10 | 10 | 10 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/game_common/obj/pl/pl#/param/etc/*.dja` | 1 | 10 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mJobType` | 0x8 | 10 | 10 | `1` | `10` | `1` (1), `10` (1), `2` (1) |
+| `mActionRateAdj` | 0xc | 10 | 1 | `1` | `1` | `1` (10) |
+| `mDamageAdj` | 0x10 | 10 | 1 | `1` | `1` | `1` (10) |
+| `mStaminaDamageAdj` | 0x14 | 10 | 2 | `1` | `1.2` | `1` (9), `1.2` (1) |
+| `mEnchantDamageAdj` | 0x18 | 10 | 1 | `1` | `1` | `1` (10) |
+| `mAbilityBlowAdj` | 0x1c | 10 | 4 | `0.5` | `1.5` | `1` (7), `0.5` (1), `1.25` (1) |
+| `mHumanEmOcdAdj` | 0x20 | 10 | 1 | `0.5` | `0.5` | `0.5` (10) |
+| `mTiredDamageAdj` | 0x24 | 10 | 5 | `0.5` | `2` | `0.75` (3), `1` (3), `1.5` (2) |
+| `mChanceDamageAdj` | 0x28 | 10 | 5 | `0.5` | `2` | `0.75` (3), `1` (3), `1.5` (2) |
+| `mAtDmRateMaxPhys` | 0x2c | 10 | 9 | `1` | `4.375` | `1` (2), `1.2` (1), `1.25` (1) |
+| `mAtDmRateMaxMagic` | 0x30 | 10 | 6 | `1` | `4.375` | `1` (5), `1.5` (1), `2.16` (1) |
+| `mHealBaseMagicAdjAdd` | 0x34 | 10 | 2 | `-30` | `0` | `0` (7), `-30` (3) |
+| `mHealBaseMagicAdjMulti` | 0x38 | 10 | 2 | `1` | `5` | `1` (8), `5` (2) |
+| `mHealWepMagicAdjAdd` | 0x3c | 10 | 2 | `-30` | `0` | `0` (9), `-30` (1) |
+| `mHealWepMagicAdjMulti` | 0x40 | 10 | 2 | `1` | `5` | `1` (8), `5` (2) |
+| `mShrinkBlowSaveAdj` | 0x44 | 10 | 5 | `0.5` | `1.75` | `1` (4), `0.75` (2), `1.5` (2) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/game_common/obj/pl/pl000000/param/etc/dmJobAdj.dja`.
+
 <!-- data-model:statistics end -->
 
 ## References

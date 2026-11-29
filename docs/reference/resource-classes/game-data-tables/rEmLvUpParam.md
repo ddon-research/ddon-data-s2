@@ -60,7 +60,7 @@ The first 8 of 18 members. † [ddon-extractor](../../glossary.md#ddon-extractor
 An `rEmLvUpParam` (`.lup`, 316 files) is an enemy growth curve: 21 rows at levels 1, 5, 10, 20 ... 100, each with multipliers on HP, stagger and knock-back resistance (per region kind), conditions, attack and defence (base and weapon, physical and magic) and power. The file names say the curve's shape, by size and grade: `s_phy_b_ma_c` (small, physical grade b, magic grade c), `l_phy_a_ma_b` *(inferred from the names and the values)*. `cpEmLvUpCtrl` holds one row (`mpLvUpParam`).
 
 <!-- data-model:generated begin -->
-The classes `rEmLvUpParam` holds its data in, from the DWARF layout records: 2 types with 18 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rEmLvUpParam` holds its data in, from the DWARF layout records: 2 types with 18 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rEmLvUpParam.mmd"
@@ -112,6 +112,48 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 6513 records of `cEmLvUpParam` in 316 files. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 97695 values compared in 316 files.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 316 | 6513 | 20 | 21 | 21 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/EM/EM#/obj/em/EmLvUp/*.lup` | 316 | 6513 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mLv` | 0x8 | 6513 | 21 | `1` | `100` | `1` (316), `10` (316), `100` (316) |
+| `mOcd_Cor` | 0x84 | 6513 | 3 | `1` | `1.5` | `1` (4776), `1.5` (1544), `1.1` (193) |
+| `mAttackWepPhys_Cor` | 0x88 | 6513 | 21 | `1` | `27.66` | `1` (316), `1.4` (316), `1.92` (316) |
+| `mAttackWepMagic_Cor` | 0x8c | 6513 | 21 | `1` | `27.66` | `1` (316), `1.4` (316), `1.92` (316) |
+| `mDefenceWepPhys_Cor` | 0x90 | 6513 | 1 | `1` | `1` | `1` (6513) |
+| `mDefenceWepMagic_Cor` | 0x94 | 6513 | 1 | `1` | `1` | `1` (6513) |
+| `mAttackBasePhys_Cor` | 0x98 | 6513 | 21 | `1` | `5` | `1` (316), `1.22` (316), `1.45` (316) |
+| `mAttackBaseMagic_Cor` | 0x9c | 6513 | 21 | `1` | `5` | `1` (316), `1.22` (316), `1.45` (316) |
+| `mDefenceBasePhys_Cor` | 0xa0 | 6513 | 61 | `1` | `36.22` | `1` (316), `1.4` (175), `1.92` (175) |
+| `mDefenceBaseMagic_Cor` | 0xa4 | 6513 | 61 | `1` | `36.22` | `1` (316), `1.51` (166), `11.33` (166) |
+| `mPower_Cor` | 0xa8 | 6513 | 21 | `1` | `6.3` | `1` (316), `1.22` (316), `1.44` (316) |
+| `mGuardDefBase_Cor` | 0xac | 6513 | 1 | `1` | `1` | `1` (6513) |
+| `mGuardDefWep_Cor` | 0xb0 | 6513 | 1 | `1` | `1` | `1` (6513) |
+| `mDownP_Cor` | 0xb4 | 6513 | 1 | `1` | `1` | `1` (6513) |
+| `mShakeP_Cor` | 0xb8 | 6513 | 1 | `1` | `1` | `1` (6513) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/EM/EM010100/obj/em/EmLvUp/s_phy_b_ma_c.lup`.
+
 <!-- data-model:statistics end -->
 
 ## References

@@ -55,6 +55,10 @@
 | `T_SMALLEST3` | 17 |  |
 | `T_PARAM_TYPE_NUM` | 18 |  |
 
+## Values
+
+No `nMotion::MOTION_PARAM` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `nMotion::setupParam` (`shared/nMotion.cpp`)

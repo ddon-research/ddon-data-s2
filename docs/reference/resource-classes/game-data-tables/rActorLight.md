@@ -49,7 +49,7 @@ A record, `cActorLight`, as [DWARF](../../glossary.md#dwarf) lays it out in memo
 An `rActorLight` is a list of `cActorLight` records, each one light that a stage adds for its characters: the stage number, a name, an RGB colour, a balance against the stage light, shadow attenuation, a position and a start and end distance *(inferred from the members' names)*. The values of the two `actorlight.alix` files are not decoded yet, and no code beyond the load reads a field, so the names are all the evidence there is.
 
 <!-- data-model:generated begin -->
-The classes `rActorLight` holds its data in, from the DWARF layout records: 2 types with 8 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rActorLight` holds its data in, from the DWARF layout records: 2 types with 8 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rActorLight.mmd"
@@ -91,6 +91,8 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (2 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+
 <!-- data-model:statistics end -->
 
 ## References

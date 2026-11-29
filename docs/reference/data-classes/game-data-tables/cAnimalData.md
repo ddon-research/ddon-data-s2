@@ -17,6 +17,14 @@
 | 0x10 | `mPos` | `MtVector3` | 16 | Where an ambient animal stands in the stage, world units *(inferred from the name; the one file, `st0211.aml`, is stage 211, "Arisen's Room" in `stage_list.slt`)*. |
 | 0x20 | `mAngle` | `MtVector3` | 16 | The animal's rotation, Euler angles in radians *(inferred: the type and `cSetInfoCoord`'s `mAngle`)*. |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cAnimalData` records: 14 records in 1 file. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+No field holds a printed value.
+
 ## Where the code reads it
 
 - `allocData` (`rAnimalData/rAnimalData.cpp`)

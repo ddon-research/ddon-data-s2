@@ -51,7 +51,7 @@ A [stage](../../glossary.md#stage)'s waypoint graph: points with a radius, and r
 A network of waypoints that units walk along: each point is a position with a radius, and each point's route lists up to four next points with weights, so a walker picks its next point at random by weight. Quests use it through the FSM process `SetWaypoint(Quest)`. *(inferred: the names and the process name)*
 
 <!-- data-model:generated begin -->
-The classes `rWaypoint` holds its data in, from the DWARF layout records: 5 types with 4 fields, 5 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rWaypoint` holds its data in, from the DWARF layout records: 5 types with 4 fields, 5 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rWaypoint.mmd"
@@ -126,6 +126,45 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 1 record in 1 file. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 1 | 1 | 1 | 1 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/stage/st#/st#/scr/st#/etc/*.wpt` | 1 | 1 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `PointList[].Pos.X` |  | 195 | 194 | `-8410.096` | `7221.891` | `3419.7502` (2), `-1001.2306` (1), `-1261.7428` (1) |
+| `PointList[].Pos.Y` |  | 195 | 102 | `-897.894` | `1498.0964` | `0.109487` (16), `-897.8905` (14), `1182.106` (13) |
+| `PointList[].Pos.Z` |  | 195 | 193 | `-15469.955` | `2226.6462` | `-1704.1652` (2), `-3333.6516` (2), `-10301.171` (1) |
+| `PointList[].Radius` |  | 195 | 1 | `100.0` | `100.0` | `100.0` (195) |
+| `RouteList[].PointIdx` |  | 195 | 195 |  |  | `[-1, -1, -1, -1]` (1), `[-1, -1, 3, -1]` (1), `[-1, -1, 54, -1]` (1) |
+| `RouteList[].Weight` |  | 195 | 195 |  |  | `[0.0, 0.0, 0.0, 0.0]` (1), `[0.0, 0.0, 4.661379, 0.0]` (1), `[0.0, 0.0, 5.382665, 0.0]` (1) |
+
+#### Classes the extractor names
+
+| Class | Objects |
+| --- | --- |
+| `Waypoint` | 1 |
+| `WaypointPoint` | 195 |
+| `WaypointRoute` | 195 |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/stage/st0405/st0405/scr/st0405/etc/st0405_waypoint.wpt`.
+
 <!-- data-model:statistics end -->
 
 ## References

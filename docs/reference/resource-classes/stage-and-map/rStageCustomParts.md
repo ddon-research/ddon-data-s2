@@ -61,7 +61,7 @@ The first 8 of 29 members.
 The parts of a customizable stage: each part names the files that make it up (model, scenery and effect collisions, light, navigation mesh, effect provider, occluder) and the zones it uses, as [rStageInfo](rStageInfo.md) does for a whole stage, plus its area number, size and offset so the parts can be laid end to end. A list of filters follows. Only 5 stages still use this form; the rest use [rStageCustomPartsEx](rStageCustomPartsEx.md).
 
 <!-- data-model:generated begin -->
-The classes `rStageCustomParts` holds its data in, from the DWARF layout records: 9 types with 28 fields, 7 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rStageCustomParts` holds its data in, from the DWARF layout records: 9 types with 28 fields, 7 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rStageCustomParts.mmd"
@@ -188,6 +188,76 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 5 records in 5 files. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 5 | 5 | 1 | 1 | 1 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/stage/st#/st#/scr/pd/pd#/etc/*.scp` | 5 | 5 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `ArrayFilter[].Filter` |  | 5 | 1 |  |  | `"scr\pd\pd005\sdl\pd005_f00"` (5) |
+| `ArrayInfo[].AreaNo` |  | 20 | 4 | `0` | `3` | `0` (5), `1` (5), `2` (5) |
+| `ArrayInfo[].Color.A` |  | 20 | 1 | `255` | `255` | `255` (20) |
+| `ArrayInfo[].Color.B` |  | 20 | 2 | `0` | `255` | `255` (15), `0` (5) |
+| `ArrayInfo[].Color.G` |  | 20 | 2 | `0` | `255` | `0` (10), `255` (10) |
+| `ArrayInfo[].Color.R` |  | 20 | 4 | `6` | `255` | `112` (5), `115` (5), `255` (5) |
+| `ArrayInfo[].Comment` |  | 20 | 4 |  |  | `"つなぎ部屋1"` (5), `"つなぎ部屋2"` (5), `"入口"` (5) |
+| `ArrayInfo[].EfcColorZone` |  | 20 | 1 | `0` | `0` | `0` (20) |
+| `ArrayInfo[].EfcCtrlZone` |  | 20 | 1 | `0` | `0` | `0` (20) |
+| `ArrayInfo[].EffSbc1` |  | 20 | 4 |  |  | `"scr\pd\pd005\collision\pd005_00_e00"` (5), `"scr\pd\pd005\collision\pd005_01_e00"` (5), `"scr\pd\pd005\collision\pd005_02_e00"` (5) |
+| `ArrayInfo[].EffSbc2` |  | 20 | 1 |  |  | `""` (20) |
+| `ArrayInfo[].EffSbc3` |  | 20 | 1 |  |  | `""` (20) |
+| `ArrayInfo[].Epv` |  | 20 | 4 |  |  | `"effect\epv\st\pd\pd005\p_pd005_m00"` (5), `"effect\epv\st\pd\pd005\p_pd005_m01"` (5), `"effect\epv\st\pd\pd005\p_pd005_m02"` (5) |
+| `ArrayInfo[].EpvIndexAlways` |  | 20 | 1 | `0` | `0` | `0` (20) |
+| `ArrayInfo[].EpvIndexDay` |  | 20 | 1 | `1` | `1` | `1` (20) |
+| `ArrayInfo[].EpvIndexNight` |  | 20 | 1 | `2` | `2` | `2` (20) |
+| `ArrayInfo[].IndoorZoneEfc` |  | 20 | 1 | `0` | `0` | `0` (20) |
+| `ArrayInfo[].IndoorZoneScr` |  | 20 | 1 | `0` | `0` | `0` (20) |
+| `ArrayInfo[].Light` |  | 20 | 4 |  |  | `"scr\pd\pd005\sdl\pd005_l00"` (5), `"scr\pd\pd005\sdl\pd005_l01"` (5), `"scr\pd\pd005\sdl\pd005_l02"` (5) |
+| `ArrayInfo[].LightAndFogZone` |  | 20 | 1 | `0` | `0` | `0` (20) |
+| `ArrayInfo[].Model` |  | 20 | 4 |  |  | `"scr\pd\pd005\sdl\pd005_m00"` (5), `"scr\pd\pd005\sdl\pd005_m01"` (5), `"scr\pd\pd005\sdl\pd005_m02"` (5) |
+| `ArrayInfo[].NaviMesh` |  | 20 | 4 |  |  | `"scr\pd\pd005\etc\pd005_00_nav"` (5), `"scr\pd\pd005\etc\pd005_01_nav"` (5), `"scr\pd\pd005\etc\pd005_02_nav"` (5) |
+| `ArrayInfo[].Occluder` |  | 20 | 1 |  |  | `""` (20) |
+| `ArrayInfo[].OffsetZ` |  | 20 | 1 | `0.0` | `0.0` | `0.0` (20) |
+| `ArrayInfo[].ScrSbc1` |  | 20 | 4 |  |  | `"scr\pd\pd005\collision\pd005_00_h00"` (5), `"scr\pd\pd005\collision\pd005_01_h00"` (5), `"scr\pd\pd005\collision\pd005_02_h00"` (5) |
+| `ArrayInfo[].ScrSbc2` |  | 20 | 1 |  |  | `""` (20) |
+| `ArrayInfo[].ScrSbc3` |  | 20 | 1 |  |  | `""` (20) |
+| `ArrayInfo[].Size` |  | 20 | 4 | `24` | `68` | `24` (5), `34` (5), `43` (5) |
+| `ArrayInfo[].SoundAreaInfo` |  | 20 | 4 | `2469030172165140137` | `2469030174613671813` | `2469030172165140137` (5), `2469030172852543039` (5), `2469030174429462291` (5) |
+| `ArrayInfo[].Type` |  | 20 | 3 | `1` | `4` | `2` (10), `1` (5), `4` (5) |
+| `ArrayInfo[].ZoneStatus` |  | 20 | 1 | `0` | `0` | `0` (20) |
+| `ArrayInfo[].ZoneUnitCtrl` |  | 20 | 4 |  |  | `[1968648528529594665, 1968648530513210690, 0]` (5), `[1968648530324957631, 1968648528617184724, 0]` (5), `[1968648531096062099, 1968648532275297528, 0]` (5) |
+| `ArrayInfo[].AreaName.En` |  | 15 | 3 |  |  | `"Breya Coast"` (5), `"Hidell Plains"` (5), `"Mysree Forest"` (5) |
+| `ArrayInfo[].AreaName.Jp` |  | 15 | 3 |  |  | `"Breya Coast"` (5), `"Hidell Plains"` (5), `"Mysree Forest"` (5) |
+| `Param.Delta` |  | 5 | 1 | `-100.0` | `-100.0` | `-100.0` (5) |
+| `Param.OffsetY` |  | 5 | 1 | `0.0` | `0.0` | `0.0` (5) |
+
+#### Classes the extractor names
+
+| Class | Objects |
+| --- | --- |
+| `StageCustomParts` | 5 |
+| `StageCustomPartsFilter` | 5 |
+| `StageCustomPartsInfo` | 20 |
+| `StageCustomPartsParam` | 5 |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/stage/st0550/st0550/scr/pd/pd005/etc/pd005.scp`.
+
 <!-- data-model:statistics end -->
 
 ## References

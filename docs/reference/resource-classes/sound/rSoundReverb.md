@@ -37,7 +37,7 @@ A list of reverb settings: per entry an id, an output level and an `sSound::Reve
 A reverb list holds reverb presets, each an id, an output level and the reverb's settings (`sSound::ReverbParameter`, the room, decay, reflection and diffusion values of a standard reverb model). The game has one list in `sound/set/rv`, and 353 stage folders carry their own copy *(the override is inferred from the paths)*.
 
 <!-- data-model:generated begin -->
-The classes `rSoundReverb` holds its data in, from the DWARF layout records: 5 types with 21 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rSoundReverb` holds its data in, from the DWARF layout records: 5 types with 21 fields, 3 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rSoundReverb.mmd"
@@ -118,6 +118,8 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (354 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+
 <!-- data-model:statistics end -->
 
 ## References

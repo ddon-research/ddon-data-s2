@@ -18,6 +18,10 @@
 | 0x4 | `attr` | `u32[4]` |  | Four more attribute words *(inferred: the name)*. |
 | 0x14 | `pading` | `u32[3]` |  | Padding to 32 bytes. |
 
+## Values
+
+No `nCollision::ScrMaterialInfo` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cpScrCollision::callbackAdjustPosition` (`shared/cpScrCollision.cpp`)

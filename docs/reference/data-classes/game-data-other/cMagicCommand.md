@@ -17,6 +17,10 @@
 | --- | --- | --- | --- | --- |
 | 0x8 | `mDegree` | `f32` |  | One stick direction in degrees, 0 to 360 (337, 180, …). *(inferred: the name and the values)* |
 
+## Values
+
+No `cMagicCommand` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cMagicCommand::MyDTI::newInstance` (`rMagicCommandList/rMagicCommand.cpp`)

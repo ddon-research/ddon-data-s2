@@ -19,6 +19,10 @@
 | 0x28 | `mMagicCommandListNormal` | `MtTypedArray<cMagicCommand>` | 32 | The inputs on normal: 5. *(values)* |
 | 0x48 | `mMagicCommandListHard` | `MtTypedArray<cMagicCommand>` | 32 | The inputs on hard: 7. *(values)* |
 
+## Values
+
+No `cMagicCommandList` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cMagicCommandList::MyDTI::newInstance` (`rMagicCommandList/rMagicCommand.cpp`)

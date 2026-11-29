@@ -16,6 +16,16 @@
 | --- | --- | --- | --- | --- |
 | 0x8 | `mItemId` | `u32` |  | One equipment piece of the preset, an item id of `itemlist.ipa` (0 for an empty slot): `job01` holds 9873 "Benefit Sword", 9874 "Benefit Shield", 9887 "Benefit Helm"; `coordinate02` 499 "Tunic", 9584 "Emblem Belt". 210 slots in 21 files. |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cEquipPreset` records: 210 records in 21 files. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mItemId` | 0x8 | 210 | 70 | `0` | `9902` | `0` (65), `997` (7), `1012` (4) |
+
 ## Where the code reads it
 
 - `allocData` (`rEquipPreset/rEquipPreset.cpp`)

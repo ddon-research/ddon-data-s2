@@ -21,6 +21,10 @@
 | 0x30 | `mAlbedoBlendRate` | `f32` |  | How much the damage colour blends into the albedo. *(inferred: the name)* |
 | 0x34 | `mEmissionFactor` | `f32` |  | The emission strength. *(inferred: the name)* |
 
+## Values
+
+No `cDDMaterialCtrl::cShaderDataDamage` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cDDMaterialCtrl::cShaderDataDamage::MyDTI::newInstance` (`shared/cDDMaterialCtrl.cpp`)

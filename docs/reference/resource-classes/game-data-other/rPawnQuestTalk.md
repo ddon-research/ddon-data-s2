@@ -49,7 +49,7 @@ What [pawns](../../glossary.md#pawn) say about a [quest](../../glossary.md#quest
 What pawns say during quests: groups of messages, each for a moment of battle (ddon-extractor's names: an order given, no order, battle talk) and a pawn personality, with the message group's serial; 58 files.
 
 <!-- data-model:generated begin -->
-The classes `rPawnQuestTalk` holds its data in, from the DWARF layout records: 3 types with 4 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rPawnQuestTalk` holds its data in, from the DWARF layout records: 3 types with 4 fields, 3 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rPawnQuestTalk.mmd"
@@ -135,6 +135,45 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 544 records in 58 files. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 58 | 544 | 8 | 8 | 88 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/quest/q#/quest/#/*.pqt` | 57 | 456 |
+| `nativePC/rom/MyRoom/etc/npc/*.pqt` | 1 | 88 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `GroupSerial` |  | 544 | 544 | `2671` | `21050` | `20086` (1), `20088` (1), `20089` (1) |
+| `MsgType` |  | 544 | 13 | `1` | `13` | `9` (408), `4` (48), `1` (8) |
+| `MsgTypeName` |  | 544 | 13 |  |  | `"MSGTYPE_PHOTO_ORDER_UI"` (408), `"MSGTYPE_DELIVER_ORDER_UI"` (48), `"MSGTYPE_BATTLE_NO_ORDER"` (8) |
+| `Personality` |  | 544 | 8 | `1` | `8` | `1` (68), `2` (68), `3` (68) |
+| `PersonalityType` |  | 544 | 8 |  |  | `"AIPAWN_PERSONALITY_ACTIVE"` (68), `"AIPAWN_PERSONALITY_COOL"` (68), `"AIPAWN_PERSONALITY_NORMAL"` (68) |
+| `ResType` |  | 544 | 2 | `0` | `1` | `1` (456), `0` (88) |
+| `ResTypeName` |  | 544 | 2 |  |  | `"RESTYPE_QUEST"` (456), `"RESTYPE_PAWN_STAGE"` (88) |
+
+#### Classes the extractor names
+
+| Class | Objects |
+| --- | --- |
+| `TalkData` | 544 |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/MyRoom/etc/npc/PawnQuestTalk.pqt`.
+
 <!-- data-model:statistics end -->
 
 ## References

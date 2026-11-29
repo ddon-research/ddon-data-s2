@@ -51,7 +51,7 @@ A default [rTbl2](../../formats/rtbl2.md) table: version, record count (20), the
 The character editor's cameras: each one's limits for turning and zooming and its near and far placements relative to a joint of the character. *(inferred: the names)*
 
 <!-- data-model:generated begin -->
-The classes `rCharacterEditCameraParam` holds its data in, from the DWARF layout records: 4 types with 15 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rCharacterEditCameraParam` holds its data in, from the DWARF layout records: 4 types with 15 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rCharacterEditCameraParam.mmd"
@@ -107,6 +107,34 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 20 records of `cCharacterEditCameraParam` in 1 file. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 20 | 20 | 20 | 20 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/character_edit_select/ui/#_edit/*.cecp` | 1 | 20 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mUseFarParam` | 0x10 | 20 | 2 |  |  | `true` (19), `false` (1) |
+| `mNearFarParcent` | 0x14 | 20 | 1 | `0.5` | `0.5` | `0.5` (20) |
+| `mDefaultLength` | 0x18 | 20 | 4 | `70` | `370` | `70` (9), `200` (6), `370` (4) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/character_edit_select/ui/05_edit/camera_param.cecp`.
+
 <!-- data-model:statistics end -->
 
 ## References

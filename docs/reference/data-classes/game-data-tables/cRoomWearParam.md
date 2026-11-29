@@ -39,6 +39,31 @@
 | --- | --- | --- |
 | `DATA_VERSION` | 1 | The format version the load expects; the file carries it first. *(the enumerator; the r* page's At a glance)* |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cRoomWearParam` records: 14 records in 1 file. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mItem` | 0x8 | 14 | 13 | `0` | `16133` | `0` (2), `16122` (1), `16123` (1) |
+| `mType` | 0xc | 14 | 4 | `0` | `3` | `2` (4), `3` (4), `0` (3) |
+| `mAH_M` | 0x10 | 14 | 1 | `0` | `0` | `0` (14) |
+| `mAB_M` | 0x12 | 14 | 10 | `0` | `12741` | `0` (5), `12691` (1), `12741` (1) |
+| `mWB_M` | 0x14 | 14 | 9 | `0` | `13098` | `0` (5), `988` (2), `13078` (1) |
+| `mAA_M` | 0x16 | 14 | 2 | `0` | `815` | `0` (13), `815` (1) |
+| `mAL_M` | 0x18 | 14 | 11 | `0` | `12948` | `0` (2), `446` (2), `465` (2) |
+| `mWL_M` | 0x1a | 14 | 11 | `0` | `15524` | `0` (2), `1006` (2), `13128` (2) |
+| `mAC_M` | 0x1c | 14 | 1 | `0` | `0` | `0` (14) |
+| `mAH_W` | 0x1e | 14 | 1 | `0` | `0` | `0` (14) |
+| `mAB_W` | 0x20 | 14 | 10 | `0` | `10421` | `0` (5), `10421` (1), `492` (1) |
+| `mWB_W` | 0x22 | 14 | 12 | `0` | `13083` | `0` (3), `13083` (1), `499` (1) |
+| `mAA_W` | 0x24 | 14 | 3 | `0` | `813` | `0` (12), `812` (1), `813` (1) |
+| `mAL_W` | 0x26 | 14 | 7 | `0` | `9714` | `0` (7), `465` (2), `809` (1) |
+| `mWL_W` | 0x28 | 14 | 7 | `0` | `8763` | `0` (4), `1005` (2), `8723` (2) |
+| `mAC_W` | 0x2a | 14 | 1 | `0` | `0` | `0` (14) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

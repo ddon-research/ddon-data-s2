@@ -17,6 +17,10 @@
 | --- | --- | --- | --- | --- |
 | 0x8 | `mParamArray` | `MtTypedArray<cAbilityParam>` | 32 | The augment's effects, one `cAbilityParam` each (ability 1 has 2). |
 
+## Values
+
+No `cAbilityData` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cAbilityData::MyDTI::newInstance` (`rAbilityList/rAbilityList.cpp`)

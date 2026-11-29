@@ -23,9 +23,9 @@ A [stage](../../glossary.md#stage)'s exits: for each exit, the stage it leads to
 | --- | --- |
 | In scope | yes: only some files differ, and the host translates them |
 | Files | 297 loose files; 297 archive entries |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 297 of 297 files |
-| Save | 297 of 297 [round-trip](../../glossary.md#round-trip) through its own save |
+| Save | own 297 of 297 |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings

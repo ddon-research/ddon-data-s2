@@ -23,9 +23,9 @@ The enemy form of [rDDOModelMontage](rDDOModelMontage.md): which parts of an ene
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit montage offsets, `pc32`) |
 | Files | 336 loose files; 336 archive entries |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 336 of 336 files, after translation |
-| Save | 336 of 336 [round-trip](../../glossary.md#round-trip) through a derived save |
+| Save | derived 336 of 336 |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings

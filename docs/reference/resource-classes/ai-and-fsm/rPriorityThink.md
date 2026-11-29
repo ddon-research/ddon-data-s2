@@ -24,11 +24,11 @@ The [pawns](../../glossary.md#pawn)' priority thinking: coded rules, each a list
 
 | | |
 | --- | --- |
-| In scope | no: a whole-root line in `format-census.txt` (differs: a class the PS4 build lacks) |
+| In scope | no: a whole-root line in the format [census](../../glossary.md#census) (differs: a class the PS4 build lacks) |
 | Files | 1 loose; 1 archive entry, with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line (`loadCore`, `loadData`, `rTbl2<T>::load`; `loadRoot` inlined); save: absent |
-| Load | 0 of 1 |
-| Save | own 0; derived 0 of 1 |
+| Load | 0 of 1 file |
+| Save | own 0; derived 0 of 1 [round trips](../../glossary.md#round-trip) |
 | Status | out of scope; would be partial: load 0 of 1, [round trip](../../glossary.md#round-trip) 0 of 1 |
 
 ## Inner workings

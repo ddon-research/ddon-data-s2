@@ -21,9 +21,9 @@ The effects an enemy, object, [stage](../../glossary.md#stage) or player model c
 
 | | |
 | --- | --- |
-| In scope | yes: no layout difference recorded |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1,882 loose files; 1,882 archive entries |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 1,882 of 1,882 files |
 | Save | own 1,882 of 1,882 |
 | [Status](../../glossary.md#whole) | whole |
@@ -670,7 +670,7 @@ rEffectProvider has 17 resource neighbours, too many for one diagram; the catego
 | named by | [rStageCustomPartsEx](../stage-and-map/rStageCustomPartsEx.md), [rStageJoint](../stage-and-map/rStageJoint.md), [rStageCustomParts](../stage-and-map/rStageCustomParts.md) | 615, 72 and 20 paths |
 | named by | [rOmParam](../game-data-tables/rOmParam.md), [rWeatherInfoTbl](../stage-and-map/rWeatherInfoTbl.md), [rWepCateResTbl](../game-data-tables/rWepCateResTbl.md) | 220, 12 and 6 DTI ids |
 | named by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md), [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | 177 and 588 DTI ids |
-| held by | [rArchive](../../formats/archive.md) | entries such as `Human.arc` and `character_edit_select.arc` |
+| held by | [rArchive](../archive-and-container/rArchive.md) | entries such as `Human.arc` and `character_edit_select.arc` |
 
 ## Sample files
 

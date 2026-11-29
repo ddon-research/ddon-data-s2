@@ -21,9 +21,9 @@ Controller vibration patterns that effects and cut scenes play: a frame rate, a 
 
 | | |
 | --- | --- |
-| In scope | yes: no layout difference recorded |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 165 loose files; 165 archive entries |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 165 of 165 files |
 | Save | own 165 of 165 |
 | [Status](../../glossary.md#whole) | whole |
@@ -120,7 +120,7 @@ No value source: the reconstruction's own `load`, run over the client's files, s
 | held by | [rEffectList](rEffectList.md) | member `ResourceInfo::mpExtVibration` at 0x50; created in `createGeneratorResources` (0x11f2e90) |
 | loaded by | [rScheduler](../event-and-camera/rScheduler.md) | inner resource (33 loads); a path in its files |
 | named by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md), [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | 17 and 4 DTI ids |
-| held by | [rArchive](../../formats/archive.md) | entries such as `em_common.arc` and `game_common.arc` |
+| held by | [rArchive](../archive-and-container/rArchive.md) | entries such as `em_common.arc` and `game_common.arc` |
 
 ## Sample files
 

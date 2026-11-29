@@ -21,9 +21,9 @@ The hit sounds of a weapon or attack class, per surface it strikes: body, bone, 
 
 | | |
 | --- | --- |
-| In scope | yes: no layout difference recorded |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 17 loose files; 17 archive entries |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 17 of 17 files |
 | Save | own 17 of 17 |
 | [Status](../../glossary.md#whole) | whole |
@@ -120,7 +120,7 @@ No value source: the reconstruction's own `load`, run over the client's files, s
 | Direction | Class | Kind |
 | --- | --- | --- |
 | named by | [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | 17 DTI ids |
-| held by | [rArchive](../../formats/archive.md) | entries of `sound/sound_battle_common.arc` |
+| held by | [rArchive](../archive-and-container/rArchive.md) | entries of `sound/sound_battle_common.arc` |
 
 ## Sample files
 

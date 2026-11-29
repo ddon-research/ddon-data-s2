@@ -24,11 +24,11 @@ The [pawns](../../glossary.md#pawn)' action catalogue: per action, its group, li
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in `format-census.txt` |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose; 1 archive entry, with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line (`loadCore`, `loadData`, `rTbl2<T>::load`; `loadRoot` inlined); save: absent |
 | Load | 0 of 1 (trap in load: `cPawnAIAction::cPawnAIAction()`) |
-| Save | own 0; derived 0 of 1 |
+| Save | own 0; derived 0 of 1 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | partial: load 0 of 1; round trip 0 of 1 (no own or derived save) |
 
 ## Inner workings

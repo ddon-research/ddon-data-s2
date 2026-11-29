@@ -21,9 +21,9 @@ A list of reverb settings: per entry an id, an output level and an `sSound::Reve
 
 | | |
 | --- | --- |
-| In scope | yes: no layout difference recorded |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 354 loose files; 354 archive entries |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent (only `cResource::save`) |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent (only `cResource::save`) |
 | Load | 354 of 354 files |
 | Save | derived 354 of 354 (a written derived save) |
 | [Status](../../glossary.md#whole) | whole |
@@ -133,7 +133,7 @@ Blue: framework classes (`XFramework` headers); green: game classes (`DD_ONLINE`
 | Direction | Class | Kind |
 | --- | --- | --- |
 | loaded by | [rSoundAreaInfo](rSoundAreaInfo.md), [rZone](../stage-and-map/rZone.md), [rStageInfo](../stage-and-map/rStageInfo.md) | inner resources (353, 353 and 261 loads); 15 paths in 5 of 24 sampled `.zon` |
-| held by | [rArchive](../../formats/archive.md) | entries such as `sound/sound_common.arc` and the stages' `.arc` |
+| held by | [rArchive](../archive-and-container/rArchive.md) | entries such as `sound/sound_common.arc` and the stages' `.arc` |
 
 ## Sample files
 

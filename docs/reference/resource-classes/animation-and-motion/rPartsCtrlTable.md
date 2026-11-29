@@ -21,9 +21,9 @@ Which model parts an enemy shows in each state: per parts key, 16 display values
 
 | | |
 | --- | --- |
-| In scope | yes: no layout difference recorded |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 85 archive entries |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent (only `cResource::save`) |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent (only `cResource::save`) |
 | Load | 1 of 1 loose files; the [harness](../../glossary.md#harness) loads 85 as archive entries |
 | Save | derived 1 of 1 (an inverted derived save) |
 | [Status](../../glossary.md#whole) | whole |
@@ -134,7 +134,7 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/EM/
 | Direction | Class | Kind |
 | --- | --- | --- |
 | named by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md), [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | 10 and 97 DTI ids |
-| held by | [rArchive](../../formats/archive.md) | 85 entries of the enemies' `.arc` |
+| held by | [rArchive](../archive-and-container/rArchive.md) | 85 entries of the enemies' `.arc` |
 
 ## Sample files
 

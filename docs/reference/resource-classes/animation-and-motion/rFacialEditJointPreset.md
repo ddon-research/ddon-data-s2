@@ -21,9 +21,9 @@ A character-editor face preset: per face joint, a translation, rotation and scal
 
 | | |
 | --- | --- |
-| In scope | yes: no layout difference recorded |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 625 loose files; 625 archive entries |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent (only `cResource::save`) |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent (only `cResource::save`) |
 | Load | 625 of 625 files |
 | Save | derived 625 of 625 (an inverted derived save) |
 | [Status](../../glossary.md#whole) | whole |
@@ -147,7 +147,7 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/cha
 | --- | --- | --- |
 | named by | [rCharacterEditPresetPalette](../game-data-tables/rCharacterEditPresetPalette.md) | 84 DTI ids in 3 of 3 `.edt_pset_pal` |
 | named by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md), [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | 9 and 61 DTI ids |
-| held by | [rArchive](../../formats/archive.md) | entries such as `character_edit.arc` and `character_edit_common.arc` |
+| held by | [rArchive](../archive-and-container/rArchive.md) | entries such as `character_edit.arc` and `character_edit_common.arc` |
 
 ## Sample files
 

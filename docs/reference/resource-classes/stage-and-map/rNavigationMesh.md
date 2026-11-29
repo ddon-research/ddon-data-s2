@@ -21,11 +21,11 @@ A [stage](../../glossary.md#stage) part's navigation mesh for the AI's path find
 
 | | |
 | --- | --- |
-| In scope | yes: no layout difference recorded |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 438 loose files; 438 archive entries |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 438 of 438 files |
-| Save | 438 of 438 [round-trip](../../glossary.md#round-trip) through its own save |
+| Save | own 438 of 438 |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings

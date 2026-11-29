@@ -21,11 +21,11 @@ The list of every [stage](../../glossary.md#stage) in the game: per stage its nu
 
 | | |
 | --- | --- |
-| In scope | yes: no layout difference recorded |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 1 archive entry |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 1 of 1 file |
-| Save | 1 of 1 [round-trips](../../glossary.md#round-trip) through its own save |
+| Save | own 1 of 1 |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings

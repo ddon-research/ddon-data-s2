@@ -21,11 +21,11 @@ The warp destinations a player can choose: per destination an id, a sort order, 
 
 | | |
 | --- | --- |
-| In scope | yes: no layout difference recorded |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 2 loose files; 2 archive entries |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 2 of 2 files |
-| Save | 2 of 2 [round-trip](../../glossary.md#round-trip) through a derived save |
+| Save | derived 2 of 2 |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings

@@ -21,11 +21,11 @@ The achievement totals the Arisen card shows: a short list of counts *([inferred
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in `format-census.txt` |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 2 loose; 2 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line (`loadData`, `rTbl2<T>::load`, `rTbl2<T>::loadCore`; `loadRoot` inlined); save: absent |
-| Load | 2 of 2 |
-| Save | own 0; derived 2 of 2 |
+| Load | 2 of 2 files |
+| Save | own 0; derived 2 of 2 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings

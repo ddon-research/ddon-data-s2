@@ -21,10 +21,10 @@ What [pawns](../../glossary.md#pawn) say about a [quest](../../glossary.md#quest
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in `format-census.txt` |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 58 loose; 58 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
-| Load | 58 of 58 |
+| Load | 58 of 58 files |
 | Save | own 58 of 58 |
 | [Status](../../glossary.md#whole) | whole |
 

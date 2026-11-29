@@ -21,10 +21,10 @@ What an NPC wears and holds: sixteen equipment ids and one item id, one file per
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in `format-census.txt` |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 585 loose; 585 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
-| Load | 585 of 585 |
+| Load | 585 of 585 files |
 | Save | own 585 of 585 |
 | [Status](../../glossary.md#whole) | whole |
 

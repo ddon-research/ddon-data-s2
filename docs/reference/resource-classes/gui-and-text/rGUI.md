@@ -27,8 +27,8 @@ A GUI layout: one screen or widget, with its objects, animations and the resourc
 | In scope | yes: the host translates the PC layout at staging (32-bit GUI records, `pc32`) |
 | Files | 484 loose; 484 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line, but it returns false |
-| Load | 484 of 484 |
-| Save | own 0; derived 484 of 484 |
+| Load | 484 of 484 files |
+| Save | own 0; derived 484 of 484 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings

@@ -23,9 +23,9 @@ A texture in [MT](../../glossary.md#mt) Framework's own container: a 16-byte hea
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit texture offsets, `pc32`) |
 | Files | 81,927 loose files; 81,927 archive entries |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 81,927 of 81,927 files, after translation |
-| Save | 81,927 of 81,927 [round-trip](../../glossary.md#round-trip) through a derived save |
+| Save | derived 81,927 of 81,927 |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings

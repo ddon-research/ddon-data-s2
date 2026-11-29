@@ -21,10 +21,10 @@ A conversation script: groups of messages, each group naming its speaker (NPC) a
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in `format-census.txt` |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 4,655 loose; 4,655 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
-| Load | 4,655 of 4,655 |
+| Load | 4,655 of 4,655 files |
 | Save | own 4,655 of 4,655 |
 | [Status](../../glossary.md#whole) | whole |
 

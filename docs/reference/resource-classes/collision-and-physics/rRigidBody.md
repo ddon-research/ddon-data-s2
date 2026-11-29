@@ -23,9 +23,9 @@ The rigid bodies of a breakable object: per body a joint, collision and part mas
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit record tables, `pc32`) |
 | Files | 83 loose files; 83 archive entries |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 83 of 83 files, after translation |
-| Save | 83 of 83 [round-trip](../../glossary.md#round-trip) through its own save |
+| Save | own 83 of 83 |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings

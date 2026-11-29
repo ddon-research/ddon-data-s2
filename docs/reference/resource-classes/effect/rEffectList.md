@@ -21,9 +21,9 @@ One visual effect: a parameter block of units with their generators, movers and 
 
 | | |
 | --- | --- |
-| In scope | yes: no layout difference recorded |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 17,181 loose files; 17,181 archive entries |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 17,181 of 17,181 files |
 | Save | own 17,181 of 17,181 |
 | [Status](../../glossary.md#whole) | whole |
@@ -924,7 +924,7 @@ rEffectList has 12 resource neighbours, too many for one diagram; the category g
 | loads | rEffectList (itself) | load-call in `setupResourceInfo`; 1,163 inner loads |
 | held by | [rEffectProvider](rEffectProvider.md) | member `EffectElement::mpEffectList[8]` at 0x8; 442 paths in 24 of 24 sampled files |
 | loaded by | [rScheduler](../event-and-camera/rScheduler.md), [rStageInfo](../stage-and-map/rStageInfo.md) | inner resources (715 and 765 loads); 10 DTI ids in a scheduler file |
-| held by | [rArchive](../../formats/archive.md) | entries such as `Human.arc` and the enemies' `.arc` |
+| held by | [rArchive](../archive-and-container/rArchive.md) | entries such as `Human.arc` and the enemies' `.arc` |
 
 ## Sample files
 

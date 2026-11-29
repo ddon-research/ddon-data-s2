@@ -21,9 +21,9 @@ The sounds attached to an enemy: per entry which sound resource and number to pl
 
 | | |
 | --- | --- |
-| In scope | yes: no layout difference recorded |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 126 loose files; 126 archive entries |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent (only `cResource::save`) |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent (only `cResource::save`) |
 | Load | 126 of 126 files |
 | Save | derived 126 of 126 (an inverted derived save) |
 | [Status](../../glossary.md#whole) | whole |
@@ -142,7 +142,7 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/EM/
 | Direction | Class | Kind |
 | --- | --- | --- |
 | named by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md), [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | 16 and 103 DTI ids |
-| held by | [rArchive](../../formats/archive.md) | entries of the enemies' `.arc` |
+| held by | [rArchive](../archive-and-container/rArchive.md) | entries of the enemies' `.arc` |
 
 ## Sample files
 

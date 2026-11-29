@@ -21,11 +21,11 @@ How the map screen lays out one map: its centre and rectangle, the floor base, h
 
 | | |
 | --- | --- |
-| In scope | yes: no layout difference recorded |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 232 loose files; 232 archive entries |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 232 of 232 files |
-| Save | 232 of 232 [round-trip](../../glossary.md#round-trip) through its own save |
+| Save | own 232 of 232 |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings

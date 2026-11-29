@@ -25,7 +25,7 @@ A package holding the stream sources of one stream request, opened under the req
 | --- | --- |
 | In scope | not a root (reached through `rSoundStreamRequest::mpStreamSourcePackage`) |
 | Files | none in the corpus |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line (0x12f80e0), a stub in the reconstruction |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line (0x12f80e0), a stub in the reconstruction |
 | Status | not counted by the census |
 
 ## Inner workings

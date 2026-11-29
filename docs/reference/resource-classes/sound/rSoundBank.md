@@ -26,7 +26,7 @@ A bank of sound effects: programs that select elements, elements that each name 
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit sound programs, `pc32`) |
 | Files | 7,175 loose files; 7,175 archive entries, each with a loose twin |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 7,175 of 7,175 files |
 | Save | own 7,175 of 7,175 |
 | [Status](../../glossary.md#whole) | whole |
@@ -249,7 +249,7 @@ Blue: framework classes (`XFramework` headers); green: game classes (`DD_ONLINE`
 | loaded by | [rSoundAreaInfo](rSoundAreaInfo.md), [rSoundSequenceSe](rSoundSequenceSe.md) | inner resources; 98 and 19 paths |
 | loaded by | [rStageInfo](../stage-and-map/rStageInfo.md), [rZone](../stage-and-map/rZone.md), [rGUI](../gui-and-text/rGUI.md) | inner resources; 21 paths in `.zon` files |
 | named by | [rShlParamList](../game-data-other/rShlParamList.md) | 161 paths in 22 of 24 sampled `.shl` |
-| held by | [rArchive](../../formats/archive.md) | entries such as `Human.arc` and `MyRoom.arc` |
+| held by | [rArchive](../archive-and-container/rArchive.md) | entries such as `Human.arc` and `MyRoom.arc` |
 
 ## Algorithms
 

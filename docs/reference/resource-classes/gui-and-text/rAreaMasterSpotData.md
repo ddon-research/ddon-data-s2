@@ -21,11 +21,11 @@ The spots an area's Area Master menu shows on the map: per spot its id, category
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in `format-census.txt` |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 17 loose; 17 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line (`loadData`, `rTbl2<T>::load`, `rTbl2<T>::loadCore`; `loadRoot` inlined); save: absent |
-| Load | 17 of 17 |
-| Save | own 0; derived 17 of 17 |
+| Load | 17 of 17 files |
+| Save | own 0; derived 17 of 17 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings

@@ -23,9 +23,9 @@ A [stage](../../glossary.md#stage)'s scripted scenario objects, such as its door
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit XFS, `xfs::to_ps4`) |
 | Files | 232 loose files; 232 archive entries, each with a loose twin |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 232 of 232 files |
-| Save | own 5, derived 232 of 232 |
+| Save | own 5,; derived 232 of 232 |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -199,7 +199,7 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/sta
 | --- | --- | --- |
 | named by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md) | 23 DTI ids in 12 of 24 sampled `.ala` |
 | named by | [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | 154 DTI ids in `lng_jpn.lrc` |
-| held by | [rArchive](../../formats/archive.md) | entries of the stages' `.arc` |
+| held by | [rArchive](../archive-and-container/rArchive.md) | entries of the stages' `.arc` |
 
 ## Layout differences
 

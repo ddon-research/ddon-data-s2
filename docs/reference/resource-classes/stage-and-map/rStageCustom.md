@@ -21,11 +21,11 @@ Which set of parts a customizable [stage](../../glossary.md#stage) uses, and the
 
 | | |
 | --- | --- |
-| In scope | yes: no layout difference recorded |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 159 loose files; 159 archive entries |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 159 of 159 files |
-| Save | 159 of 159 [round-trip](../../glossary.md#round-trip) through its own save |
+| Save | own 159 of 159 |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings

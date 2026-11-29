@@ -21,11 +21,11 @@ A table of layout presets: a keyword, a control type and an id per entry *([infe
 
 | | |
 | --- | --- |
-| In scope | yes: no layout difference recorded |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 1 archive entry |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line (`loadData`; the [rTbl2](../../glossary.md#rtbl2) template's `load` and `loadCore`); save: absent |
-| Load | 1 of 1 files |
-| Save | 1 of 1 [round-trips](../../glossary.md#round-trip) through a derived save (the load inverted) |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line (`loadData`; the [rTbl2](../../glossary.md#rtbl2) template's `load` and `loadCore`); save: absent |
+| Load | 1 of 1 file |
+| Save | derived 1 of 1 (the load inverted) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings

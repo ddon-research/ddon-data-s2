@@ -24,7 +24,7 @@ What the loading screens show per area: for each area number a list of screens, 
 | In scope | yes: the host translates the PC layout at staging (32-bit XFS, `xfs::to_ps4`) |
 | Files | 1 loose; 1 archive entry, with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
-| Load | 1 of 1 |
+| Load | 1 of 1 file |
 | Save | own 1 of 1 |
 | [Status](../../glossary.md#whole) | whole |
 

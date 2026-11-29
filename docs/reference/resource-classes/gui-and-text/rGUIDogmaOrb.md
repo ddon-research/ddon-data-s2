@@ -21,11 +21,11 @@ One page of the Dogma Orb board: per element its parameter type, id and value, t
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in `format-census.txt` |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 40 loose; 40 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line (`loadData`, `rTbl2<T>::load`, `rTbl2<T>::loadCore`; `loadRoot` inlined); save: absent |
-| Load | 40 of 40 |
-| Save | own 0; derived 40 of 40 |
+| Load | 40 of 40 files |
+| Save | own 0; derived 40 of 40 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings

@@ -23,9 +23,9 @@ How a piece of equipment is assembled on a character model: its parts, the monta
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit montage offsets, `pc32`) |
 | Files | 2,038 loose files; 2,038 archive entries |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 2,038 of 2,038 files, after translation |
-| Save | 2,038 of 2,038 [round-trip](../../glossary.md#round-trip) through a derived save |
+| Save | derived 2,038 of 2,038 |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings

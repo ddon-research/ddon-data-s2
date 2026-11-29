@@ -26,9 +26,9 @@ The table for streamed sound, music and spoken lines: stream sources with their 
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit sound requests, `pc32`) |
 | Files | 1,323 loose files; 1,323 archive entries, each with a loose twin |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 1,323 of 1,323 files |
-| Save | own 1, derived 1,323 of 1,323 (a written derived save) |
+| Save | own 1,; derived 1,323 of 1,323 (a written derived save) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -286,7 +286,7 @@ Blue: framework classes (`XFramework` headers); green: game classes (`DD_ONLINE`
 | loaded by | [rScheduler](../event-and-camera/rScheduler.md) | inner resource (147 loads); 6 paths |
 | loaded by | [rStageInfo](../stage-and-map/rStageInfo.md), [rZone](../stage-and-map/rZone.md) | inner resources (601 and 15 loads); 20 paths in a `.zon` file |
 | named by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md), [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | 68 and 315 DTI ids |
-| held by | [rArchive](../../formats/archive.md) | entries such as `menu.arc` and the events' `.arc` |
+| held by | [rArchive](../archive-and-container/rArchive.md) | entries such as `menu.arc` and the events' `.arc` |
 
 ## Layout differences
 

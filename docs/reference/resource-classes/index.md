@@ -20,8 +20,10 @@ The counts are the [resource census](../glossary.md#census)'s 291 [roots](../glo
 | [GUI and text](gui-and-text/index.md) | 29 | 29 | [rGUIPhotoFrame](gui-and-text/rGUIPhotoFrame.md) |
 | [AI and FSM](ai-and-fsm/index.md) | 14 | 12 | [rAIConditionTree](ai-and-fsm/rAIConditionTree.md), [rAIPathConsecutive](ai-and-fsm/rAIPathConsecutive.md) |
 | [Game data (other)](game-data-other/index.md) | 23 | 22 | [rLinkageEnemy](game-data-other/rLinkageEnemy.md) |
-| [Game data tables](game-data-tables/index.md) | 110 | 109 | `rCraftRecipe`, `rRegionStatusCtrlTable` |
+| [Game data tables](game-data-tables/index.md) | 110 | 109 | `rCraftRecipe`, `rRegionStatusCtrlTable` (no page) |
 | All | 291 | 286 | 13 more classes |
+
+The Roots column counts the roots a category holds. Game data tables' 110 include `rAcquirement`, a namespace whose four tables have their pages under GUI and text; the category's page lists 109 classes and says what its other counts cover ([Game data tables](game-data-tables/index.md)).
 
 A root whose PC layout differs is in scope like any other: the reconstruction's host translates its files at staging (`xfs::to_ps4` or `pc32`) and the game's own load reads them ([PS4 and PC layouts](../../explanation/resources/ps4-and-pc.md)). Five roots are not whole: [rZone](stage-and-map/rZone.md) (2,742 of 3,141 files load) and [rShlParamList](game-data-other/rShlParamList.md) (four files name an [XFS](../glossary.md#xfs) class the [ELF](../glossary.md#elf) lacks) are partial; [rPawnAIAction](ai-and-fsm/rPawnAIAction.md) loads none of its files; and two are out of scope, [rPriorityThink](ai-and-fsm/rPriorityThink.md) (its one file names a class the PS4 build lacks) and [rAcquirement](gui-and-text/rAcquirement.md) (a namespace, with no class to load).
 

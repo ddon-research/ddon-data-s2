@@ -21,9 +21,9 @@ One sub-mixer state: whether it is active, its priority, equalizer and reverb pr
 
 | | |
 | --- | --- |
-| In scope | yes: no layout difference recorded |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 28 loose files; 28 archive entries |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 28 of 28 files |
 | Save | own 28 of 28 |
 | [Status](../../glossary.md#whole) | whole |
@@ -202,7 +202,7 @@ No value source: the reconstruction's own `load`, run over the client's files, s
 | --- | --- | --- |
 | holds | [rSoundSimpleCurve](rSoundSimpleCurve.md) | member `mpSimpleCurve[4]` at 0xf8 |
 | held by | [rSoundSubMixerSet](rSoundSubMixerSet.md) | members `BasicSubMixers::mpResource0` and its siblings; 110 paths in its file |
-| held by | [rArchive](../../formats/archive.md) | entries of `sound/sound_common.arc` |
+| held by | [rArchive](../archive-and-container/rArchive.md) | entries of `sound/sound_common.arc` |
 
 ## Sample files
 

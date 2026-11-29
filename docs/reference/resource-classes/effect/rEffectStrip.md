@@ -21,9 +21,9 @@ A strip (ribbon) effect's geometry: parts, joints, vertices and indices in one p
 
 | | |
 | --- | --- |
-| In scope | yes: no layout difference recorded |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 72 loose files; 72 archive entries |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 72 of 72 files |
 | Save | own 72 of 72 |
 | [Status](../../glossary.md#whole) | whole |
@@ -140,7 +140,7 @@ Blue: framework classes (`XFramework` headers); green: game classes (`DD_ONLINE`
 | --- | --- | --- |
 | held by | [rEffectList](rEffectList.md) | member `ResourceInfo::mpRangeStrip` at 0x30; created in `createGeneratorResources` (0x11f2e90); 97 inner loads |
 | loaded by | [rEffectProvider](rEffectProvider.md), [rStageInfo](../stage-and-map/rStageInfo.md) | inner resources (72 and 19 loads) |
-| held by | [rArchive](../../formats/archive.md) | entries such as `job06_cs11.arc` and `SHL/SHL_job06_GR13.arc` |
+| held by | [rArchive](../archive-and-container/rArchive.md) | entries such as `job06_cs11.arc` and `SHL/SHL_job06_GR13.arc` |
 
 ## Sample files
 

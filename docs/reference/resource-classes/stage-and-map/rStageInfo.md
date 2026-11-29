@@ -21,11 +21,11 @@ The root description of one [stage](../../glossary.md#stage): its number, the re
 
 | | |
 | --- | --- |
-| In scope | yes: no layout difference recorded |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 293 loose files; 293 archive entries |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 293 of 293 files |
-| Save | 293 of 293 [round-trip](../../glossary.md#round-trip) through its own save |
+| Save | own 293 of 293 |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings

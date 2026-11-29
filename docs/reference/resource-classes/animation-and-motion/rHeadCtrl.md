@@ -21,9 +21,9 @@ How a character or enemy turns its head toward a target: the base joint's turn s
 
 | | |
 | --- | --- |
-| In scope | yes: no layout difference recorded |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 266 loose files; 266 archive entries |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent (only `cResource::save`) |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent (only `cResource::save`) |
 | Load | 266 of 266 files |
 | Save | derived 266 of 266 (an inverted derived save) |
 | [Status](../../glossary.md#whole) | whole |
@@ -157,7 +157,7 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/EM/
 | Direction | Class | Kind |
 | --- | --- | --- |
 | named by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md), [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | 28 and 23 DTI ids |
-| held by | [rArchive](../../formats/archive.md) | entries of the enemies' `.arc` and `Human.arc` |
+| held by | [rArchive](../archive-and-container/rArchive.md) | entries of the enemies' `.arc` and `Human.arc` |
 
 ## Sample files
 

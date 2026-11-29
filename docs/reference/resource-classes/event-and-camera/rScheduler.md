@@ -23,7 +23,7 @@ A timeline: tracks of key frames that drive objects, properties and resources ov
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit scheduler offsets, `pc32`) |
 | Files | 2,476 loose files; 2,476 archive entries, each with a loose twin |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent (only `cResource::save`) |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent (only `cResource::save`) |
 | Load | 2,476 of 2,476 files |
 | Save | derived 2,476 of 2,476 (a written derived save) |
 | [Status](../../glossary.md#whole) | whole |
@@ -293,7 +293,7 @@ The resources a scheduler creates are whatever its resource tracks name; these a
 | named by | [rStageCustomPartsEx](../stage-and-map/rStageCustomPartsEx.md), [rStageJoint](../stage-and-map/rStageJoint.md), [rStageCustomParts](../stage-and-map/rStageCustomParts.md), [rEditStageParam](../stage-and-map/rEditStageParam.md) | 1,274, 56, 45 and 19 paths |
 | named by | [rEventParam](rEventParam.md) | 47 paths |
 | named by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md), [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | 130 and 617 DTI ids |
-| held by | [rArchive](../../formats/archive.md) | entries such as `base.arc` and `fade.arc` |
+| held by | [rArchive](../archive-and-container/rArchive.md) | entries such as `base.arc` and `fade.arc` |
 
 ## Layout differences
 

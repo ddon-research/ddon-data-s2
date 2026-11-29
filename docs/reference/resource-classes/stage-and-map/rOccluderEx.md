@@ -23,9 +23,9 @@ The game's list of occluder areas for a [stage](../../glossary.md#stage): an [XF
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit XFS, `xfs::to_ps4`) |
 | Files | 17 loose files; 17 archive entries |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 17 of 17 files, after translation |
-| Save | 17 of 17 [round-trip](../../glossary.md#round-trip) through its own save |
+| Save | own 17 of 17 |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings

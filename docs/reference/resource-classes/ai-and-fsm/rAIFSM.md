@@ -24,8 +24,8 @@ A finite-state machine: clusters of nodes, the links between them and the proces
 | In scope | yes: the host translates the PC layout at staging (32-bit XFS, `xfs::to_ps4`) |
 | Files | 1,826 loose; 1,826 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 1,826 of 1,826 |
-| Save | own 0; derived 1,826 of 1,826 |
+| Load | 1,826 of 1,826 files |
+| Save | own 0; derived 1,826 of 1,826 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings

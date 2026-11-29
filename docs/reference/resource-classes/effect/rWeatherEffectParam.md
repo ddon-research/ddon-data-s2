@@ -21,9 +21,9 @@ Effect correction parameters for one weather state of a [stage](../../glossary.m
 
 | | |
 | --- | --- |
-| In scope | yes: no layout difference recorded |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 412 loose files; 412 archive entries |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 412 of 412 files |
 | Save | own 412 of 412 |
 | [Status](../../glossary.md#whole) | whole |
@@ -98,7 +98,7 @@ No value source: the reconstruction's own `load`, run over the client's files, s
 | --- | --- | --- |
 | loaded by | [rWeatherParamEfcInfo](rWeatherParamEfcInfo.md) | load-call in its `loadData`; 72 paths in 24 of 24 sampled files |
 | held by | [rStageInfo](../stage-and-map/rStageInfo.md) | member `mpWep` at 0x1d0; 401 inner loads; 19 paths in 19 of 24 sampled `.sti` |
-| held by | [rArchive](../../formats/archive.md) | entries such as `title.arc` and the stages' `.arc` |
+| held by | [rArchive](../archive-and-container/rArchive.md) | entries such as `title.arc` and the stages' `.arc` |
 
 ## Sample files
 

@@ -21,9 +21,9 @@ The player model's joint baking sets for cut scenes and in-game, at high and low
 
 | | |
 | --- | --- |
-| In scope | yes: no layout difference recorded |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 4 loose files; 4 archive entries |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent (only `cResource::save`) |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent (only `cResource::save`) |
 | Load | 4 of 4 files |
 | Save | derived 4 of 4 (an inverted derived save) |
 | [Status](../../glossary.md#whole) | whole |
@@ -48,7 +48,7 @@ An [rTbl2](../../formats/rtbl2.md) table of `cBakeJoint` records. `rBakeJoint::l
 
 ## Data model
 
-A bake file lists, per joint of the player model, whether its pose is baked and the joint it is baked against: 256 entries per file, four files for cut scenes and play at high and low detail. The fields' use beyond their names is not in the evidence.
+A bake file lists, per joint of the player model, whether its pose is baked and the joint it is baked against: 256 entries per file, in four files: `bake_event_high` and `bake_event_low` for cut scenes, `bake_ingame_low` for play and `bake_ingame_npc` for the NPCs *(inferred from the file names)*. The fields' use beyond their names is not in the evidence.
 
 <!-- data-model:generated begin -->
 The classes `rBakeJoint` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
@@ -140,7 +140,7 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/Hum
 | Direction | Class | Kind |
 | --- | --- | --- |
 | named by | [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | 4 DTI ids in `lng_jpn.lrc` |
-| held by | [rArchive](../../formats/archive.md) | entries of `Human.arc` |
+| held by | [rArchive](../archive-and-container/rArchive.md) | entries of `Human.arc` |
 
 ## Sample files
 

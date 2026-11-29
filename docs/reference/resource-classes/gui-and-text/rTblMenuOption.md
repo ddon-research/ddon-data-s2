@@ -24,7 +24,7 @@ The layout of an options menu: categories, tabs, captions and the settings under
 | In scope | yes: the host translates the PC layout at staging (32-bit XFS, `xfs::to_ps4`) |
 | Files | 3 loose; 3 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
-| Load | 3 of 3 |
+| Load | 3 of 3 files |
 | Save | own 3 of 3 |
 | [Status](../../glossary.md#whole) | whole |
 

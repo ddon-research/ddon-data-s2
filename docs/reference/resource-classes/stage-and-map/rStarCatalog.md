@@ -21,11 +21,11 @@ The star field of the sky: a list of stars, each with a right ascension, a decli
 
 | | |
 | --- | --- |
-| In scope | yes: no layout difference recorded |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 64 loose files; 64 archive entries |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 64 of 64 files |
-| Save | 64 of 64 [round-trip](../../glossary.md#round-trip) through its own save |
+| Save | own 64 of 64 |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings

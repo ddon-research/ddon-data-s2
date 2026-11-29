@@ -23,7 +23,7 @@ A full-body inverse-kinematics setup for a humanoid skeleton, used by the player
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit XFS, `xfs::to_ps4`) |
 | Files | 2 loose files; 2 archive entries |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 2 of 2 files |
 | Save | own 2 of 2 |
 | [Status](../../glossary.md#whole) | whole |
@@ -134,7 +134,7 @@ No value source: the reconstruction's own `load`, run over the client's files, s
 | Direction | Class | Kind |
 | --- | --- | --- |
 | named by | [rIKCtrl](rIKCtrl.md) | member `mFullbodyIKResPath` at 0xa0 |
-| held by | [rArchive](../../formats/archive.md) | entries of `Human.arc` and `em_common.arc` |
+| held by | [rArchive](../archive-and-container/rArchive.md) | entries of `Human.arc` and `em_common.arc` |
 
 ## Layout differences
 

@@ -21,9 +21,9 @@ A screen-space (2D) effect drawn to render targets: a parameter block with a fra
 
 | | |
 | --- | --- |
-| In scope | yes: no layout difference recorded |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 92 loose files; 92 archive entries |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 92 of 92 files |
 | Save | own 92 of 92 |
 | [Status](../../glossary.md#whole) | whole |
@@ -387,7 +387,7 @@ Blue: framework classes (`XFramework` headers); green: game classes (`DD_ONLINE`
 | loads | [rModel](../model-and-mesh/rModel.md), [rMaterial](../texture-and-material/rMaterial.md) | load-call in `checkCreate`; 22 paths in 11 of 24 sampled files |
 | held by | [rEffectProvider](rEffectProvider.md) | member `EffectElement::mpEffect2D` at 0x48; created in its load (0x663650) |
 | loaded by | [rScheduler](../event-and-camera/rScheduler.md) | inner resource (3 loads) |
-| held by | [rArchive](../../formats/archive.md) | entries such as `effect_common.arc` and `em_common.arc` |
+| held by | [rArchive](../archive-and-container/rArchive.md) | entries such as `effect_common.arc` and `em_common.arc` |
 
 ## Sample files
 

@@ -23,7 +23,7 @@ An inverse-kinematics constraint for one limb, an arm or a leg, shared by the pl
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit XFS, `xfs::to_ps4`) |
 | Files | 12 loose files; 12 archive entries |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 12 of 12 files |
 | Save | own 12 of 12 |
 | [Status](../../glossary.md#whole) | whole |
@@ -148,7 +148,7 @@ No value source: the reconstruction's own `load`, run over the client's files, s
 | --- | --- | --- |
 | named by | [rIKCtrl](rIKCtrl.md) | four `cResPath<rCnsIK>` members (the first at 0x80); 70 DTI ids in 23 of 24 sampled `.ikctrl` |
 | named by | [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | 12 DTI ids |
-| held by | [rArchive](../../formats/archive.md) | entries of `Human.arc` and `em_common.arc` |
+| held by | [rArchive](../archive-and-container/rArchive.md) | entries of `Human.arc` and `em_common.arc` |
 
 ## Layout differences
 

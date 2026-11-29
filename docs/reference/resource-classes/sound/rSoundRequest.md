@@ -23,9 +23,9 @@ The table a game object plays its sound effects through: request elements that p
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit sound requests, `pc32`) |
 | Files | 5,811 loose files; 5,811 archive entries, each with a loose twin |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 5,811 of 5,811 files |
-| Save | own 63, derived 5,811 of 5,811 (a written derived save) |
+| Save | own 63,; derived 5,811 of 5,811 (a written derived save) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -208,7 +208,7 @@ rSoundRequest has 14 resource neighbours, too many for one diagram; the category
 | named by | [rShlParamList](../game-data-other/rShlParamList.md) | 163 paths in 23 of 24 sampled `.shl` |
 | named by | [rOmParam](../game-data-tables/rOmParam.md), [rWeatherInfoTbl](../stage-and-map/rWeatherInfoTbl.md), [rWeaponResTable](../game-data-tables/rWeaponResTable.md), [rWepCateResTbl](../game-data-tables/rWepCateResTbl.md) | 160, 32, 12 and 6 DTI ids |
 | named by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md), [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | 215 and 1,017 DTI ids |
-| held by | [rArchive](../../formats/archive.md) | entries such as `Human.arc` and `MyRoom.arc` |
+| held by | [rArchive](../archive-and-container/rArchive.md) | entries such as `Human.arc` and `MyRoom.arc` |
 
 ## Layout differences
 

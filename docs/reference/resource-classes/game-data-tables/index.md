@@ -4,7 +4,15 @@ icon: lucide/table
 
 # Game data tables
 
-The game's parameter tables, most of them `rTbl2` tables of one record type ([rTbl2](../../formats/rtbl2.md)): damage and level adjustments, crafting, character-editor palettes, enemy levels and scales, jobs, items and many more. 112 classes ([resource graph](../../glossary.md#resource-graph)), the largest category.
+The game's parameter tables, most of them `rTbl2` tables of one record type ([rTbl2](../../formats/rtbl2.md)): damage and level adjustments, crafting, character-editor palettes, enemy levels and scales, jobs, items and many more. It is the largest category.
+
+Five counts describe these tables, and each counts something else:
+
+- **110 roots** of the 291 ([root](../../glossary.md#root)): the 109 classes below and `rAcquirement`, a namespace of four tables with no files of its own, whose pages are under [GUI and text](../gui-and-text/rAcquirement.md), where their files sit;
+- **109 rows** below: the classes with a page here;
+- **112 classes** in the [resource graph](../../glossary.md#resource-graph): the 110 roots and two classes that only other files name by type id, `rCraftRecipe` and `rRegionStatusCtrlTable`, which have no page;
+- **114 data classes reached from 108** of these classes: the records the tables hold ([Game data tables data classes](../../data-classes/game-data-tables/index.md));
+- **160 classes** of the `rTbl2` family ([rTbl2](../../formats/rtbl2.md)), across categories, since a class's category comes from its extension, its type chain and the folders its files sit in, not from its base.
 
 | Class | Extension | Status | Purpose |
 | --- | --- | --- | --- |

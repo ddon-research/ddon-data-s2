@@ -26,9 +26,9 @@ The material list of a model: per material its render states, shading flags (fog
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit material records, `pc32`) |
 | Files | 14,122 loose files; 14,122 archive entries |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 14,122 of 14,122 files, after translation |
-| Save | 14,122 of 14,122 [round-trip](../../glossary.md#round-trip) through a derived save |
+| Save | derived 14,122 of 14,122 |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings

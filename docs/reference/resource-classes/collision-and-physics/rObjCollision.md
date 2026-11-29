@@ -21,11 +21,11 @@ The hit collision of a character or object: three tables in one file, the collis
 
 | | |
 | --- | --- |
-| In scope | yes: no layout difference recorded |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1,383 loose files; 1,383 archive entries |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 1,383 of 1,383 files |
-| Save | 1,383 of 1,383 [round-trip](../../glossary.md#round-trip) through a derived save |
+| Save | derived 1,383 of 1,383 |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -33,13 +33,13 @@ The hit collision of a character or object: three tables in one file, the collis
 `rObjCollision::load` (0x6b0f20, a [recorded body](../../glossary.md#recorded-body)) releases any old tables, creates a new [rCollIndex](../collision-and-physics/rCollIndex.md), [rCollNode](../collision-and-physics/rCollNode.md) and [rAttackParam](../game-data-tables/rAttackParam.md), and reads:
 
 1. `u32` magic, `u16` version and a `u16` that is not used.
-2. When magic and version match: `mpCollIndex->loadRoot`, `mpCollNode->loadRoot`, then `mpAttackParam->loadRoot`, one [rTbl2](../game-data-tables/index.md) table after another in the same stream.
+2. When magic and version match: `mpCollIndex->loadRoot`, `mpCollNode->loadRoot`, then `mpAttackParam->loadRoot`, one [rTbl2](../../formats/rtbl2.md) table after another in the same stream.
 
 `rObjCollision::save` (0x6b1230, rendered) writes only the magic, version 110 and a zero `u16`, not the tables, so the [census](../../glossary.md#census) round-trips the files through a derived save.
 
 ## Data model
 
-An object collision bundles an object's collision index, collision nodes and attack parameters. The names show this much; the class's own fields have no reader in the export, so the evidence stops there.
+An object collision bundles an object's collision index, collision nodes and attack parameters. The code that reads it is listed under *Readers* below: the object components' collision setup and the collision system's registration among others; `cpObjCollisionBase::setResource`, which takes the resource over, is a [stub](../../glossary.md#stub), so what each field does beyond its name and type is not in the evidence.
 
 <!-- data-model:generated begin -->
 The classes `rObjCollision` holds its data in, from the DWARF layout records: 1 type with 0 fields, 1 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
@@ -60,7 +60,7 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mpCollIndex` | `rCollIndex*` |  | The object's collision index (`rCollIndex`) *(inferred: the type; the class has no reader in the bundle)*. |
+| 0x70 | `mpCollIndex` | `rCollIndex*` |  | The object's collision index (`rCollIndex`) *(inferred: the type)*. |
 | 0x78 | `mpCollNode` | `rCollNode*` |  | Its collision nodes (`rCollNode`) *(inferred: the type)*. |
 | 0x80 | `mpAttackParam` | `rAttackParam*` |  | Its attack parameters (`rAttackParam`): what its hit shapes do *(inferred: the type)*. |
 

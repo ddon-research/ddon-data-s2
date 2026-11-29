@@ -21,11 +21,11 @@ Marker positions in a field area: each a position with its [stage](../../glossar
 
 | | |
 | --- | --- |
-| In scope | yes: no layout difference recorded |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 191 loose files; 191 archive entries |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 191 of 191 files |
-| Save | 191 of 191 [round-trip](../../glossary.md#round-trip) through its own save |
+| Save | own 191 of 191 |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings

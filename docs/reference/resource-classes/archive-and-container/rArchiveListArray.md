@@ -23,9 +23,9 @@ An index of archives and the resources in them: a list of tags, each with an arc
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit record tables, `pc32`) |
 | Files | 256 loose files; 256 archive entries |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 256 of 256 files, after translation |
-| Save | 256 of 256 [round-trip](../../glossary.md#round-trip) through a derived save |
+| Save | derived 256 of 256 |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings

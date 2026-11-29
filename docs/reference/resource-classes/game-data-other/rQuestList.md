@@ -24,7 +24,7 @@ A [quest](../../glossary.md#quest)'s placements on one [stage](../../glossary.md
 | In scope | yes: the host translates the PC layout at staging (32-bit XFS, `xfs::to_ps4`) |
 | Files | 479 loose; 479 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
-| Load | 479 of 479 |
+| Load | 479 of 479 files |
 | Save | own 476 of 479; derived 479 of 479 |
 | [Status](../../glossary.md#whole) | whole |
 

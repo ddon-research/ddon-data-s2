@@ -23,9 +23,9 @@ A set of animations (motions) for a character, enemy, object or cut scene: per m
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit motion offsets, `pc32`) |
 | Files | 1,818 loose files; 1,818 archive entries, each with a loose twin |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line, returns false |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line, returns false |
 | Load | 1,818 of 1,818 files |
-| Save | own 0, derived 1,818 of 1,818 (a written derived save) |
+| Save | own 0,; derived 1,818 of 1,818 (a written derived save) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -125,7 +125,7 @@ No value source: the reconstruction's own `load`, run over the client's files, s
 | loaded by | [rScheduler](../event-and-camera/rScheduler.md) | inner resource (429 loads); 26 paths and 10 DTI ids in its files |
 | named by | [rOmParam](../game-data-tables/rOmParam.md) | 56 DTI ids in 2 of 2 `.omp` |
 | named by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md), [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | 135 and 296 DTI ids |
-| held by | [rArchive](../../formats/archive.md) | entries such as `Human.arc`, `MyRoom.arc` and the enemies' and events' `.arc` |
+| held by | [rArchive](../archive-and-container/rArchive.md) | entries such as `Human.arc`, `MyRoom.arc` and the enemies' and events' `.arc` |
 
 ## Layout differences
 

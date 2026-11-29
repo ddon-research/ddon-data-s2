@@ -21,11 +21,11 @@ A character's senses: a list of sensor volumes, each a sphere with a direction a
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in `format-census.txt` |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 373 loose; 373 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 373 of 373 |
-| Save | own 0; derived 373 of 373 |
+| Load | 373 of 373 files |
+| Save | own 0; derived 373 of 373 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings

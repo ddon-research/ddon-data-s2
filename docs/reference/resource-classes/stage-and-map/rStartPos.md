@@ -23,9 +23,9 @@ The places a player can enter a [stage](../../glossary.md#stage): per start posi
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit XFS, `xfs::to_ps4`) |
 | Files | 289 loose files; 289 archive entries |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 289 of 289 files, after translation |
-| Save | 289 of 289 [round-trip](../../glossary.md#round-trip) through its own save |
+| Save | own 289 of 289 |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings

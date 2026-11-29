@@ -21,10 +21,10 @@ One tutorial guide's dialog: the message indexes of its title and category, and 
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in `format-census.txt` |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 174 loose; 174 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
-| Load | 174 of 174 |
+| Load | 174 of 174 files |
 | Save | own 174 of 174 |
 | [Status](../../glossary.md#whole) | whole |
 

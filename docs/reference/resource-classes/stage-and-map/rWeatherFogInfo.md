@@ -21,11 +21,11 @@ A fog curve over the day: per entry a time, the fog's start and end distances, a
 
 | | |
 | --- | --- |
-| In scope | yes: no layout difference recorded |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 182 loose files; 182 archive entries |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 182 of 182 files |
-| Save | 182 of 182 [round-trip](../../glossary.md#round-trip) through a derived save |
+| Save | derived 182 of 182 |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings

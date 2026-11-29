@@ -21,11 +21,11 @@ What a [stage](../../glossary.md#stage) places, and where: enemies, NPCs, genera
 
 | | |
 | --- | --- |
-| In scope | yes: no layout difference recorded |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 13,648 loose files; 13,648 archive entries |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 13,648 of 13,648 files |
-| Save | 13,648 of 13,648 [round-trip](../../glossary.md#round-trip) through a derived save; the class has no save of its own |
+| Save | derived 13,648 of 13,648; the class has no save of its own |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings

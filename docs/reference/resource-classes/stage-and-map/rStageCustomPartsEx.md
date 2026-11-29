@@ -21,11 +21,11 @@ The extended form of [rStageCustomParts](rStageCustomParts.md), used by most cus
 
 | | |
 | --- | --- |
-| In scope | yes: no layout difference recorded |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 154 loose files; 154 archive entries |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 154 of 154 files |
-| Save | 154 of 154 [round-trip](../../glossary.md#round-trip) through its own save |
+| Save | own 154 of 154 |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings

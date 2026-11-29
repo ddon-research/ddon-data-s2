@@ -21,11 +21,11 @@ A [stage](../../glossary.md#stage)'s sky: the sky resources, the model scheduler
 
 | | |
 | --- | --- |
-| In scope | yes: no layout difference recorded |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 299 loose files; 299 archive entries |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 299 of 299 files |
-| Save | 299 of 299 [round-trip](../../glossary.md#round-trip) through its own save |
+| Save | own 299 of 299 |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings

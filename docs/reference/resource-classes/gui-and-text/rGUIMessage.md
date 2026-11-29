@@ -24,7 +24,7 @@ A message package: the game's text for one screen, [quest](../../glossary.md#que
 | In scope | yes: no whole-root line in the [format census](../../glossary.md#census); the 2,144 files whose `u32` at 0x14 is not 0 have 32-bit message indices, which the host translates at staging, so they load and count with the rest |
 | Files | 6,840 loose; 6,840 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
-| Load | 6,840 of 6,840 |
+| Load | 6,840 of 6,840 files |
 | Save | own 6,840 of 6,840 |
 | [Status](../../glossary.md#whole) | whole |
 

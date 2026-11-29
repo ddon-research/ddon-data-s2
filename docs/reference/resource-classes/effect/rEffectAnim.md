@@ -21,9 +21,9 @@ A texture animation for effects: a parameter block of sequences that the effect 
 
 | | |
 | --- | --- |
-| In scope | yes: no layout difference recorded |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 11,125 loose files; 11,125 archive entries |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 11,125 of 11,125 files |
 | Save | own 11,125 of 11,125 |
 | [Status](../../glossary.md#whole) | whole |
@@ -142,7 +142,7 @@ Blue: framework classes (`XFramework` headers); green: game classes (`DD_ONLINE`
 | held by | [rEffectList](rEffectList.md) | member `ResourceInfo::mpAnim` at 0x20; created in `createParticleResources` (0x11f2fa0); 161 paths in 23 of 24 sampled files; 52,480 inner loads |
 | loaded by | [rEffect2D](rEffect2D.md) | load-call in `ResourceInfo::checkCreate`; 126 paths |
 | loaded by | [rEffectProvider](rEffectProvider.md), [rScheduler](../event-and-camera/rScheduler.md), [rStageInfo](../stage-and-map/rStageInfo.md) | inner resources (13,506, 318 and 529 loads) |
-| held by | [rArchive](../../formats/archive.md) | entries such as `Human.arc` and `character_edit_select.arc` |
+| held by | [rArchive](../archive-and-container/rArchive.md) | entries such as `Human.arc` and `character_edit_select.arc` |
 
 ## Sample files
 

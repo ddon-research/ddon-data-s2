@@ -21,10 +21,10 @@ The texts a [quest](../../glossary.md#quest) shows: a short list of entries, eac
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in `format-census.txt` |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1,355 loose; 1,355 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
-| Load | 1,355 of 1,355 |
+| Load | 1,355 of 1,355 files |
 | Save | own 1,355 of 1,355 |
 | [Status](../../glossary.md#whole) | whole |
 

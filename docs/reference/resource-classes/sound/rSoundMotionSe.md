@@ -23,7 +23,7 @@ The sound effects a character's or enemy's motions trigger, as an [XFS](../../gl
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit XFS, `xfs::to_ps4`) |
 | Files | 483 loose files; 483 archive entries |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 483 of 483 files |
 | Save | own 483 of 483 |
 | [Status](../../glossary.md#whole) | whole |
@@ -165,7 +165,7 @@ No value source: the reconstruction's own `load`, run over the client's files, s
 | --- | --- | --- |
 | named by | [rOmParam](../game-data-tables/rOmParam.md) | 58 DTI ids in 2 of 2 `.omp` |
 | named by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md), [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | 47 and 194 DTI ids |
-| held by | [rArchive](../../formats/archive.md) | entries such as `Human.arc` and the enemies' `.arc` |
+| held by | [rArchive](../archive-and-container/rArchive.md) | entries such as `Human.arc` and the enemies' `.arc` |
 
 ## Layout differences
 

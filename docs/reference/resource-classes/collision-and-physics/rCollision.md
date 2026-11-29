@@ -23,9 +23,9 @@ Static collision geometry: triangles and vertices in parts, each part with its b
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit collision parts, `pc32`) |
 | Files | 3,350 loose files; 3,350 archive entries |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 3,350 of 3,350 files, after translation |
-| Save | 3,350 of 3,350 [round-trip](../../glossary.md#round-trip) through a derived save |
+| Save | derived 3,350 of 3,350 |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings

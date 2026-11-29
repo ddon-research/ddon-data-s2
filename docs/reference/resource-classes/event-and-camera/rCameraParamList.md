@@ -23,9 +23,9 @@ A list of camera parameter sets for an enemy, an event or a [stage](../../glossa
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit XFS, `xfs::to_ps4`) |
 | Files | 326 loose files; 326 archive entries, each with a loose twin |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 326 of 326 files |
-| Save | own 32, derived 326 of 326 |
+| Save | own 32,; derived 326 of 326 |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -197,7 +197,7 @@ Blue: framework classes (`XFramework` headers); green: game classes (`DD_ONLINE`
 | named by | [rEventParam](rEventParam.md) | 116 paths in `event_list.evp` |
 | named by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md) | 27 DTI ids in 10 of 24 sampled `.ala` |
 | named by | [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | 73 DTI ids in `lng_jpn.lrc` |
-| held by | [rArchive](../../formats/archive.md) | archive entries such as `camera.arc` and `job01.arc` |
+| held by | [rArchive](../archive-and-container/rArchive.md) | archive entries such as `camera.arc` and `job01.arc` |
 
 ## Layout differences
 

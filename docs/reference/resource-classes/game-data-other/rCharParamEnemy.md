@@ -21,10 +21,10 @@ An enemy's character parameters: base and weapon attack and defence (physical an
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in `format-census.txt` |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 318 loose; 318 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
-| Load | 318 of 318 |
+| Load | 318 of 318 files |
 | Save | own 318 of 318 |
 | [Status](../../glossary.md#whole) | whole |
 

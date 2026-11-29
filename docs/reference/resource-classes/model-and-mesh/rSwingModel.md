@@ -21,11 +21,11 @@ The wind sway of an object's model: per primitive the quantization scale and off
 
 | | |
 | --- | --- |
-| In scope | yes: no layout difference recorded |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 206 loose files; 206 archive entries |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 206 of 206 files |
-| Save | 206 of 206 [round-trip](../../glossary.md#round-trip) through a derived save |
+| Save | derived 206 of 206 |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings

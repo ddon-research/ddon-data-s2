@@ -21,11 +21,11 @@ How strongly one moving or fixed body pushes another: a table of rate rows, six 
 
 | | |
 | --- | --- |
-| In scope | yes: no layout difference recorded |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 3 loose files; 3 archive entries |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 3 of 3 files |
-| Save | 3 of 3 [round-trip](../../glossary.md#round-trip) through a derived save |
+| Save | derived 3 of 3 |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings

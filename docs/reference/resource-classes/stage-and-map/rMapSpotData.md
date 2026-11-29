@@ -21,11 +21,11 @@ The spots a [stage](../../glossary.md#stage)'s map screen labels: each a positio
 
 | | |
 | --- | --- |
-| In scope | yes: no layout difference recorded |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 13 loose files; 13 archive entries |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 13 of 13 files |
-| Save | 13 of 13 [round-trip](../../glossary.md#round-trip) through a derived save |
+| Save | derived 13 of 13 |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings

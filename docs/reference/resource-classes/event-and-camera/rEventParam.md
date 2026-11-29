@@ -21,10 +21,10 @@ The list of the game's cut-scene events: per event its [stage](../../glossary.md
 
 | | |
 | --- | --- |
-| In scope | yes: no layout difference recorded |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 1 archive entry |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent (only `cResource::save`) |
-| Load | 1 of 1 files |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent (only `cResource::save`) |
+| Load | 1 of 1 file |
 | Save | derived 1 of 1 (a written derived save) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -175,7 +175,7 @@ Blue: framework classes (`XFramework` headers); green: game classes (`DD_ONLINE`
 | names | [rAIFSM](../ai-and-fsm/rAIFSM.md) | 187 paths (71 naming only this class) |
 | names | [rCameraParamList](rCameraParamList.md) | 116 paths |
 | names | [rScheduler](rScheduler.md) | 47 paths |
-| held by | [rArchive](../../formats/archive.md) | an entry of `base.arc` |
+| held by | [rArchive](../archive-and-container/rArchive.md) | an entry of `base.arc` |
 
 ## Sample files
 

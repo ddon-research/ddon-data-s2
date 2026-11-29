@@ -21,10 +21,10 @@ Offsets applied to sound-effect parameters: per entry a volume, pitch shift, pro
 
 | | |
 | --- | --- |
-| In scope | yes: no layout difference recorded |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 1 archive entry |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent (only `cResource::save`) |
-| Load | 1 of 1 files |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent (only `cResource::save`) |
+| Load | 1 of 1 file |
 | Save | derived 1 of 1 (an inverted derived save) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -152,7 +152,7 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/sou
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| held by | [rArchive](../../formats/archive.md) | an entry of `sound/sound_game_common.arc` |
+| held by | [rArchive](../archive-and-container/rArchive.md) | an entry of `sound/sound_game_common.arc` |
 
 ## Sample files
 

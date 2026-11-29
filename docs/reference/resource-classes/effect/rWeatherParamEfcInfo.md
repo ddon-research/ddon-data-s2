@@ -21,9 +21,9 @@ A [stage](../../glossary.md#stage)'s weather effects: per weather id, the weathe
 
 | | |
 | --- | --- |
-| In scope | yes: no layout difference recorded |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 65 loose files; 65 archive entries |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent (only `cResource::save`) |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent (only `cResource::save`) |
 | Load | 65 of 65 files |
 | Save | derived 65 of 65 (an inverted derived save) |
 | [Status](../../glossary.md#whole) | whole |
@@ -150,7 +150,7 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/sta
 | loads | [rWeatherEffectParam](rWeatherEffectParam.md) | load-call in `loadData` (a class named in the file); 72 paths in 24 of 24 sampled files; 194 inner loads |
 | held by | [rStageInfo](../stage-and-map/rStageInfo.md) | member `mpWeatherParamEfcInfo` at 0x1c8; 61 inner loads; 4 paths in 4 of 24 sampled `.sti` |
 | named by | [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | 3 DTI ids |
-| held by | [rArchive](../../formats/archive.md) | entries such as `title.arc` and the stages' `.arc` |
+| held by | [rArchive](../archive-and-container/rArchive.md) | entries such as `title.arc` and the stages' `.arc` |
 
 ## Sample files
 

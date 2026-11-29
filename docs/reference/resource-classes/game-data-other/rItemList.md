@@ -21,10 +21,10 @@ The item catalogue: every item with its kind and parameters, and the weapon, arm
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in `format-census.txt` |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose; 1 archive entry, with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
-| Load | 1 of 1 |
+| Load | 1 of 1 file |
 | Save | own 1 of 1 |
 | [Status](../../glossary.md#whole) | whole |
 

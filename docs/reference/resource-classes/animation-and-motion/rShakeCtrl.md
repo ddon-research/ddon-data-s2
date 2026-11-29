@@ -21,9 +21,9 @@ How a character's or enemy's joints shake when it takes damage: a frame count, c
 
 | | |
 | --- | --- |
-| In scope | yes: no layout difference recorded |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 405 loose files; 405 archive entries |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent (only `cResource::save`) |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent (only `cResource::save`) |
 | Load | 405 of 405 files |
 | Save | derived 405 of 405 (an inverted derived save) |
 | [Status](../../glossary.md#whole) | whole |
@@ -156,7 +156,7 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/EM/
 | Direction | Class | Kind |
 | --- | --- | --- |
 | named by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md), [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | 48 and 37 DTI ids |
-| held by | [rArchive](../../formats/archive.md) | entries of the enemies' `.arc` and `Human.arc` |
+| held by | [rArchive](../archive-and-container/rArchive.md) | entries of the enemies' `.arc` and `Human.arc` |
 
 ## Sample files
 

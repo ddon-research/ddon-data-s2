@@ -24,8 +24,8 @@ A list of the player model's part numbers, kept as one block; the same 242-byte 
 | In scope | yes: the host translates the PC layout at staging (32-bit record tables, `pc32`) |
 | Files | 2 loose; 2 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 2 of 2 |
-| Save | own 0; derived 2 of 2 |
+| Load | 2 of 2 files |
+| Save | own 0; derived 2 of 2 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings

@@ -21,11 +21,11 @@ The points the map screen shows for a field or a [stage](../../glossary.md#stage
 
 | | |
 | --- | --- |
-| In scope | yes: no layout difference recorded |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 77 loose files; 77 archive entries |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 77 of 77 files |
-| Save | 77 of 77 [round-trip](../../glossary.md#round-trip) through a derived save (the load inverted); the class has no save of its own |
+| Save | derived 77 of 77 (the load inverted); the class has no save of its own |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings

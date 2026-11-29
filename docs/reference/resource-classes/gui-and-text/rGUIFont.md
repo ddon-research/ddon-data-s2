@@ -21,10 +21,10 @@ A bitmap font for the GUI: its metrics, the glyph table (character code, texture
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in `format-census.txt` |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 88 loose; 88 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
-| Load | 88 of 88 |
+| Load | 88 of 88 files |
 | Save | own 88 of 88 |
 | [Status](../../glossary.md#whole) | whole |
 

@@ -21,9 +21,9 @@ The per-motion settings that go with a motion list: for each motion its blend fr
 
 | | |
 | --- | --- |
-| In scope | yes: no layout difference recorded |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1,183 loose files; 1,183 archive entries |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent (only `cResource::save`) |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent (only `cResource::save`) |
 | Load | 1,183 of 1,183 files |
 | Save | derived 1,183 of 1,183 (an inverted derived save) |
 | [Status](../../glossary.md#whole) | whole |
@@ -149,7 +149,7 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/EM/
 | Direction | Class | Kind |
 | --- | --- | --- |
 | named by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md), [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | 120 and 233 DTI ids |
-| held by | [rArchive](../../formats/archive.md) | entries of the enemies' `.arc`, `Human.arc` and `character_edit_select.arc` |
+| held by | [rArchive](../archive-and-container/rArchive.md) | entries of the enemies' `.arc`, `Human.arc` and `character_edit_select.arc` |
 
 ## Sample files
 

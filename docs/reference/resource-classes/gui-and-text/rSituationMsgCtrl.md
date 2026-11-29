@@ -21,10 +21,10 @@ When an NPC's or [pawn](../../glossary.md#pawn)'s message groups apply: per grou
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in `format-census.txt` |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 577 loose; 577 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
-| Load | 577 of 577 |
+| Load | 577 of 577 files |
 | Save | own 577 of 577 |
 | [Status](../../glossary.md#whole) | whole |
 

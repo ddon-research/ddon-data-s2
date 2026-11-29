@@ -21,9 +21,9 @@ The effects attached to an enemy: per entry which effect index and element of it
 
 | | |
 | --- | --- |
-| In scope | yes: no layout difference recorded |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 141 loose files; 141 archive entries |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 141 of 141 files |
 | Save | own 141 of 141 |
 | [Status](../../glossary.md#whole) | whole |
@@ -98,7 +98,7 @@ No value source: the reconstruction's own `load`, run over the client's files, s
 | Direction | Class | Kind |
 | --- | --- | --- |
 | named by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md), [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | 17 and 105 DTI ids |
-| held by | [rArchive](../../formats/archive.md) | entries of the enemies' `.arc` |
+| held by | [rArchive](../archive-and-container/rArchive.md) | entries of the enemies' `.arc` |
 
 ## Sample files
 

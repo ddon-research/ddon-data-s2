@@ -24,7 +24,7 @@ An enemy's thinking tables: lists of think records, each a table type, flags, di
 | In scope | yes: the host translates the PC layout at staging (32-bit declared sizes, `pc32`) |
 | Files | 381 loose; 381 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
-| Load | 381 of 381 |
+| Load | 381 of 381 files |
 | Save | own 381 of 381 |
 | [Status](../../glossary.md#whole) | whole |
 

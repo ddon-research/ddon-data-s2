@@ -23,9 +23,9 @@ The game's one set of sound sub-mixers: lists of the sub-mixer resources the sou
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit XFS, `xfs::to_ps4`) |
 | Files | 1 loose file; 1 archive entry |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
-| Load | 1 of 1 files |
-| Save | own 0, derived 1 of 1 (a written derived save) |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
+| Load | 1 of 1 file |
+| Save | own 0,; derived 1 of 1 (a written derived save) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -112,7 +112,7 @@ No value source: the reconstruction's own `load`, run over the client's files, s
 | Direction | Class | Kind |
 | --- | --- | --- |
 | loads | [rSoundSubMixer](rSoundSubMixer.md) | members `BasicSubMixers::mpResource0` (at 0x10) and its siblings; 110 paths in its file; 28 inner loads |
-| held by | [rArchive](../../formats/archive.md) | an entry of `sound/sound_common.arc` |
+| held by | [rArchive](../archive-and-container/rArchive.md) | an entry of `sound/sound_common.arc` |
 
 ## Layout differences
 

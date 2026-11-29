@@ -21,9 +21,9 @@ The sound setup of one [stage](../../glossary.md#stage) area: its stage and area
 
 | | |
 | --- | --- |
-| In scope | yes: no layout difference recorded |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 596 loose files; 596 archive entries |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 596 of 596 files |
 | Save | own 596 of 596 |
 | [Status](../../glossary.md#whole) | whole |
@@ -134,7 +134,7 @@ rSoundAreaInfo has 12 resource neighbours, too many for one diagram; the categor
 | named by | [rStageJoint](../stage-and-map/rStageJoint.md) | 28 paths in 3 of 8 `.sja` |
 | named by | [rStageCustomPartsEx](../stage-and-map/rStageCustomPartsEx.md), [rStageCustomParts](../stage-and-map/rStageCustomParts.md) | 194 and 15 DTI ids |
 | named by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md), [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | 51 and 131 DTI ids |
-| held by | [rArchive](../../formats/archive.md) | entries of the stages' `.arc` |
+| held by | [rArchive](../archive-and-container/rArchive.md) | entries of the stages' `.arc` |
 
 ## Sample files
 

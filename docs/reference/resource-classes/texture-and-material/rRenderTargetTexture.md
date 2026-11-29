@@ -21,9 +21,9 @@ A texture the game renders into at run time, such as the sky's cube map: the fil
 
 | | |
 | --- | --- |
-| In scope | yes: no layout difference recorded |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1,773 loose files; 1,773 archive entries |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 1,773 of 1,773 files |
 | Save | 1,772 [round-trip](../../glossary.md#round-trip) through its own save; 1,773 of 1,773 through the derived save |
 | [Status](../../glossary.md#whole) | whole |

@@ -21,11 +21,11 @@ How a character is held when caught (grabbed): per catch type, the caught-action
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in `format-census.txt` |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 197 loose; 197 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line (`loadData`, `rTbl2<T>::load`, `rTbl2<T>::loadCore`; `loadRoot` inlined); save: absent |
-| Load | 197 of 197 |
-| Save | own 0; derived 197 of 197 |
+| Load | 197 of 197 files |
+| Save | own 0; derived 197 of 197 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings

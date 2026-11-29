@@ -24,7 +24,7 @@ The bow actions' parameters for one job, as a serialized list: per action its ca
 | In scope | yes: the host translates the PC layout at staging (32-bit XFS, `xfs::to_ps4`) |
 | Files | 2 loose; 2 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
-| Load | 2 of 2 |
+| Load | 2 of 2 files |
 | Save | own 2 of 2 |
 | [Status](../../glossary.md#whole) | whole |
 

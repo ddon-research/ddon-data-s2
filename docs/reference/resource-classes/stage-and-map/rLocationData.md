@@ -21,11 +21,11 @@ A [stage](../../glossary.md#stage)'s named locations: each a position with a rad
 
 | | |
 | --- | --- |
-| In scope | yes: no layout difference recorded |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 33 loose files; 33 archive entries |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
 | Load | 33 of 33 files |
-| Save | 33 of 33 [round-trip](../../glossary.md#round-trip) through a derived save (the load inverted) |
+| Save | derived 33 of 33 (the load inverted) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings

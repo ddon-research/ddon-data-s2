@@ -21,11 +21,11 @@ A chain constraint of a model: groups of chained nodes, the kind that swing behi
 
 | | |
 | --- | --- |
-| In scope | yes: no layout difference recorded |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 47 loose files; 47 archive entries |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line, returns false |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line, returns false |
 | Load | 47 of 47 files |
-| Save | own 0, derived 47 of 47 (an inverted derived save) |
+| Save | own 0,; derived 47 of 47 (an inverted derived save) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -180,7 +180,7 @@ No value source: the reconstruction's own `load`, run over the client's files, s
 | Direction | Class | Kind |
 | --- | --- | --- |
 | named by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md), [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | 4 and 13 DTI ids |
-| held by | [rArchive](../../formats/archive.md) | entries of the enemies' `.arc` and `Human.arc` |
+| held by | [rArchive](../archive-and-container/rArchive.md) | entries of the enemies' `.arc` and `Human.arc` |
 
 ## Sample files
 

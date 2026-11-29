@@ -21,10 +21,10 @@ Which battle music plays against which enemy: per entry an enemy id, a music num
 
 | | |
 | --- | --- |
-| In scope | yes: no layout difference recorded |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 1 archive entry |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
-| Load | 1 of 1 files |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
+| Load | 1 of 1 file |
 | Save | own 1 of 1 |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -156,7 +156,7 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/sou
 | Direction | Class | Kind |
 | --- | --- | --- |
 | names | [rSoundStreamRequest](rSoundStreamRequest.md) | 119 DTI ids in its file, inside the records' `mSrqrId` |
-| held by | [rArchive](../../formats/archive.md) | an entry of `sound/sound_game_common.arc` |
+| held by | [rArchive](../archive-and-container/rArchive.md) | an entry of `sound/sound_game_common.arc` |
 
 ## Sample files
 

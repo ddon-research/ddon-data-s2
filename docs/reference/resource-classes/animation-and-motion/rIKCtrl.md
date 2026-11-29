@@ -21,9 +21,9 @@ The inverse-kinematics setup of a character or enemy: which IK constraint drives
 
 | | |
 | --- | --- |
-| In scope | yes: no layout difference recorded |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 260 loose files; 260 archive entries |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent (only `cResource::save`) |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent (only `cResource::save`) |
 | Load | 260 of 260 files |
 | Save | derived 260 of 260 (an inverted derived save) |
 | [Status](../../glossary.md#whole) | whole |
@@ -126,7 +126,7 @@ No value source: the reconstruction's own `load`, run over the client's files, s
 | names | [rCnsIK](rCnsIK.md) | four `cResPath<rCnsIK>` members (the first at 0x80); 70 DTI ids in 23 of 24 sampled files |
 | names | [rFullbodyIKHuman2](rFullbodyIKHuman2.md) | member `mFullbodyIKResPath` at 0xa0 |
 | named by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md), [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | 28 and 20 DTI ids |
-| held by | [rArchive](../../formats/archive.md) | entries of the enemies' `.arc` and `Human.arc` |
+| held by | [rArchive](../archive-and-container/rArchive.md) | entries of the enemies' `.arc` and `Human.arc` |
 
 ## Sample files
 

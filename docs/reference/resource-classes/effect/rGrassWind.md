@@ -21,9 +21,9 @@ A wind effect on grass, played by effect lists: a target class, a frame count, p
 
 | | |
 | --- | --- |
-| In scope | yes: no layout difference recorded |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 179 loose files; 179 archive entries |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 179 of 179 files |
 | Save | own 179 of 179 |
 | [Status](../../glossary.md#whole) | whole |
@@ -161,7 +161,7 @@ Blue: framework classes (`XFramework` headers); green: game classes (`DD_ONLINE`
 | --- | --- | --- |
 | loaded by | [rEffectList](rEffectList.md) | load-call in `ResourceInfo::createParticleResources` (0x11f2fa0); 186 inner loads |
 | loaded by | [rEffectProvider](rEffectProvider.md), [rScheduler](../event-and-camera/rScheduler.md) | inner resources (176 and 7 loads) |
-| held by | [rArchive](../../formats/archive.md) | entries such as `Human.arc` and `game_common.arc` |
+| held by | [rArchive](../archive-and-container/rArchive.md) | entries such as `Human.arc` and `game_common.arc` |
 
 ## Sample files
 

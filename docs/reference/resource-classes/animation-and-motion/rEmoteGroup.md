@@ -23,8 +23,8 @@ The groups of emotes for the NPCs of the player's room: each group a list of emo
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit declared sizes, `pc32`) |
 | Files | 1 loose file; 1 archive entry |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
-| Load | 1 of 1 files |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
+| Load | 1 of 1 file |
 | Save | own 1 of 1 |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -123,7 +123,7 @@ No value source: the reconstruction's own `load`, run over the client's files, s
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| held by | [rArchive](../../formats/archive.md) | an entry of `MyRoom.arc` |
+| held by | [rArchive](../archive-and-container/rArchive.md) | an entry of `MyRoom.arc` |
 
 ## Layout differences
 

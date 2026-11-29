@@ -23,9 +23,9 @@ The base table of ground-material sound effects, as an [XFS](../../glossary.md#x
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit XFS, `xfs::to_ps4`) |
 | Files | 2 loose files; 2 archive entries |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line, returns true without writing |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line, returns true without writing |
 | Load | 2 of 2 files |
-| Save | own 0, derived 2 of 2 (a written derived save) |
+| Save | own 0,; derived 2 of 2 (a written derived save) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -155,7 +155,7 @@ No value source: the reconstruction's own `load`, run over the client's files, s
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| held by | [rArchive](../../formats/archive.md) | an entry of `sound/sound_game_common.arc` |
+| held by | [rArchive](../archive-and-container/rArchive.md) | an entry of `sound/sound_game_common.arc` |
 
 ## Layout differences
 

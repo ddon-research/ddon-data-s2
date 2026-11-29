@@ -21,11 +21,11 @@ Parameters per layout group of a [stage](../../glossary.md#stage): up to 512 gro
 
 | | |
 | --- | --- |
-| In scope | yes: no layout difference recorded |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 2,054 loose files; 2,054 archive entries |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 2,054 of 2,054 files |
-| Save | 2,054 of 2,054 [round-trip](../../glossary.md#round-trip) through a derived save; its own save round-trips none |
+| Save | derived 2,054 of 2,054; its own save round-trips none |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings

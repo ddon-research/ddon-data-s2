@@ -23,9 +23,9 @@ Where a field [stage](../../glossary.md#stage) places its trees: per tree object
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit declared sizes, `pc32`) |
 | Files | 34 loose files; 34 archive entries |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 34 of 34 files, after translation |
-| Save | 34 of 34 [round-trip](../../glossary.md#round-trip) through its own save |
+| Save | own 34 of 34 |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings

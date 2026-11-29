@@ -21,9 +21,9 @@ Per-joint information of a character, enemy or object: a joint number, attribute
 
 | | |
 | --- | --- |
-| In scope | yes: no layout difference recorded |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 326 loose files; 326 archive entries |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent (only `cResource::save`) |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent (only `cResource::save`) |
 | Load | 326 of 326 files |
 | Save | derived 326 of 326 (an inverted derived save) |
 | [Status](../../glossary.md#whole) | whole |
@@ -141,7 +141,7 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/EM/
 | --- | --- | --- |
 | named by | [rOmParam](../game-data-tables/rOmParam.md) | 4 DTI ids in 2 of 2 `.omp` |
 | named by | [rArchiveListArray](../archive-and-container/rArchiveListArray.md), [rLanguageResIDConverter](../archive-and-container/rLanguageResIDConverter.md) | 34 and 139 DTI ids |
-| held by | [rArchive](../../formats/archive.md) | entries of the enemies' `.arc` and `Human.arc` |
+| held by | [rArchive](../archive-and-container/rArchive.md) | entries of the enemies' `.arc` and `Human.arc` |
 
 ## Sample files
 

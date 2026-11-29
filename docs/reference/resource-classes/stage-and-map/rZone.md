@@ -26,7 +26,7 @@ A set of shapes laid out in space, grouped and indexed for fast lookup, that the
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit [XFS](../../glossary.md#xfs), `xfs::to_ps4`) |
 | Files | 3,141 loose files; 3,141 archive entries |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 2,742 of 3,141 files, after translation; 399 end in an empty read |
 | Save | 2,687 round-trip through its own save; 3,141 of 3,141 through the derived save |
 | [Status](../../glossary.md#whole) | partial: 2,742 of 3,141 files load |

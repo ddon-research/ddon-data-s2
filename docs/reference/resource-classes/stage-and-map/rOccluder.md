@@ -21,11 +21,11 @@ Occlusion quads for a room or field part: four corners each, with active and ena
 
 | | |
 | --- | --- |
-| In scope | yes: no layout difference recorded |
+| In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 46 loose files; 46 archive entries |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 46 of 46 files |
-| Save | 46 of 46 [round-trip](../../glossary.md#round-trip) through its own save |
+| Save | own 46 of 46 |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings

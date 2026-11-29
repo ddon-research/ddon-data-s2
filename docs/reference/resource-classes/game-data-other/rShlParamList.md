@@ -27,7 +27,7 @@ The parameters of shells (projectiles and attack bodies) for one enemy or job: g
 | In scope | yes: the host translates the PC layout at staging (32-bit XFS, `xfs::to_ps4`) |
 | Files | 329 loose; 329 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
-| Load | 325 of 329 |
+| Load | 325 of 329 files |
 | Save | own 323 of 329; derived 325 of 329 |
 | [Status](../../glossary.md#whole) | partial: 325 of 329 files |
 

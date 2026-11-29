@@ -24,7 +24,7 @@ The base class of the sound sources: a wave held in a buffer or read from its fi
 | | |
 | --- | --- |
 | In scope | not a root (reached through `rSoundBank::Element::mpSource` and `rSoundStreamRequest::mSourceResourceList`) |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line, a stub in the reconstruction; save: none recorded |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line, a stub in the reconstruction; save: none recorded |
 | Status | not counted by the census |
 
 ## Inner workings

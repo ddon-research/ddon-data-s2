@@ -23,7 +23,7 @@ A sequenced ambient sound of a [stage](../../glossary.md#stage) area, such as di
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit XFS, `xfs::to_ps4`) |
 | Files | 670 loose files; 670 archive entries |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: absent (only `cResource::save`) |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent (only `cResource::save`) |
 | Load | 670 of 670 files |
 | Save | derived 670 of 670 (a written derived save) |
 | [Status](../../glossary.md#whole) | whole |
@@ -147,7 +147,7 @@ Blue: framework classes (`XFramework` headers); green: game classes (`DD_ONLINE`
 | loads | [rSoundRequest](rSoundRequest.md) | member `mpRequest` at 0x70; 24 paths in 24 of 24 sampled files; 670 inner loads |
 | loads | [rSoundBank](rSoundBank.md) | 19 paths in 19 of 24 sampled files (the request's bank) |
 | loaded by | [rSoundAreaInfo](rSoundAreaInfo.md), [rZone](../stage-and-map/rZone.md), [rStageInfo](../stage-and-map/rStageInfo.md) | inner resources (670, 670 and 461 loads); 2 paths in a `.zon` file |
-| held by | [rArchive](../../formats/archive.md) | entries of the stages' `.arc` |
+| held by | [rArchive](../archive-and-container/rArchive.md) | entries of the stages' `.arc` |
 
 ## Layout differences
 

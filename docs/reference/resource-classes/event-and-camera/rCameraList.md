@@ -23,9 +23,9 @@ The camera cuts of one cut scene: per camera, the motion curves of its position,
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit record tables, `pc32`) |
 | Files | 37 loose files; 37 archive entries, each with a loose twin |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line, returns false |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line, returns false |
 | Load | 37 of 37 files |
-| Save | own 0, derived 37 of 37 (a written derived save) |
+| Save | own 0,; derived 37 of 37 (a written derived save) |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings
@@ -131,7 +131,7 @@ No value source: the reconstruction's own `load`, run over the client's files, s
 | --- | --- | --- |
 | held by | [rCameraParamList](rCameraParamList.md) | member `mprCameraList` at 0x98 |
 | loaded by | [rScheduler](rScheduler.md) | inner resource in the [harness](../../glossary.md#harness) (37 loads); a path in its `.sdl` files |
-| held by | [rArchive](../../formats/archive.md) | an entry of each event's `.arc` |
+| held by | [rArchive](../archive-and-container/rArchive.md) | an entry of each event's `.arc` |
 
 ## Layout differences
 

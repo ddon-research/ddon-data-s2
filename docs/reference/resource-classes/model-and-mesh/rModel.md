@@ -23,9 +23,9 @@ A 3D model: joints with their local and inverse matrices, parts, primitives, bou
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit model offsets, `pc32`) |
 | Files | 14,048 loose files; 14,048 archive entries |
-| [Load and save](../../glossary.md#load-and-save) code | load: out of line; save: out of line |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 14,048 of 14,048 files, after translation |
-| Save | 14,048 of 14,048 [round-trip](../../glossary.md#round-trip) through a derived save |
+| Save | derived 14,048 of 14,048 |
 | [Status](../../glossary.md#whole) | whole |
 
 ## Inner workings

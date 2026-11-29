@@ -1,0 +1,14 @@
+flowchart TD
+  P[rEffectProvider] -->|element: up to 8| L[rEffectList]
+  P -->|element: 1| D[rEffect2D]
+  E[rEmEffectTable] -.->|group and element| P
+  L --> T[rTexture]
+  L --> A[rEffectAnim]
+  L --> M[rModel]
+  L --> S[rEffectStrip]
+  L --> V[rVibration]
+  L --> R[rSoundRequest]
+  L --> G[rGrassWind]
+  L -->|bounce, finish| L
+  D --> A
+  D --> M

@@ -1,0 +1,11 @@
+flowchart TD
+  ML[rMotionList] --> POSE[the animated pose]
+  MP[rMotionParam] -->|blend, IK bits per motion| POSE
+  POSE --> JX[rJointEx2: helper joints]
+  POSE --> CH[rCnsTinyChain: swinging joints]
+  POSE --> IK[rIKCtrl]
+  IK --> CIK[rCnsIK per limb]
+  IK --> FB[rFullbodyIKHuman2]
+  POSE --> LEG[rLegCtrl: feet on the ground]
+  POSE --> HEAD[rHeadCtrl: look at]
+  POSE --> SH[rShakeCtrl: hit shake]

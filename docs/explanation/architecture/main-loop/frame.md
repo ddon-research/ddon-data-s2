@@ -19,13 +19,13 @@ Then the frame opens its first [sync point](#the-units-three-passes) (`nSyncPoin
 
 ## The steps
 
-`sDDOMain::move` then steps the systems, each one a [system](../../../reference/glossary.md#system) whose `move` is its [vtable slot](../../../reference/glossary.md#vtable-slot) 7, the seventh entry of its class's table of virtual functions; slots 10 to 12 are each class's own, such as `setup`, `begin` or `end` (DWARF names each slot). The diagram shows the frame from top to bottom; a box with two steps is a place where the asynchronous thread runs one step while the main thread runs the other, and the main thread waits for it before going on.
+`sDDOMain::move` then steps the systems, each one a [system](../../../reference/glossary.md#system) whose `move` is its [vtable slot](../../../reference/glossary.md#vtable-slot) 7, the eighth entry, counting from 0, of its class's table of virtual functions; slots 10 to 12 are each class's own, such as `setup`, `begin` or `end` (DWARF names each slot). The diagram shows the frame from top to bottom; a box with two steps is a place where the asynchronous thread runs one step while the main thread runs the other, and the main thread waits for it before going on.
 
 ```mermaid
 --8<-- "diagrams/architecture-frame-order.mmd"
 ```
 
-In more detail, in the order of the calls:
+In more detail, in the order of the calls in IDA's decompilation of `sDDOMain::move` (each step *[inferred](../../../reference/glossary.md#inferred)* from it):
 
 1. **Begin.** The platform utilities and the coprocessor begin; the resource, effect and zone systems run their `setup`; the browser thread is woken for its frame's start; the world offset is applied; the world collision runs its `setup`; the physics system swaps its two contact arrays and runs its `setup` and `begin`; primitives, GPU particles and the GUI begin; rendering and the grass begin.
 2. **Input.** Vibration, the pads, the keyboard, the user manager, the platform's dialogs, saved data, the mouse and the input manager, so that everything after sees this frame's input ([Input](../input-camera-physics-animation/input.md)).

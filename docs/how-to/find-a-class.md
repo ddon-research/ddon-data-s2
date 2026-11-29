@@ -5,7 +5,7 @@ Find where a client class is declared, what it derives from, and whether its met
 1. **Find the declaration.** Search the reconstruction's headers for the class head:
 
     ```sh
-    rg -n "^class rTbl2Base\b" recompilation/src
+    rg -n "^class rTbl2Base\b[^;]*$" recompilation/src
     ```
 
     The file is named for the class and sits in its original tree: [`recompilation/src/DD_ONLINE/prog/rTbl2.h`](/recompilation/src/DD_ONLINE/prog/rTbl2.h) here ([Source tree](../reference/source-tree.md)). A nested class is declared inside its outer class: search for `class MtSerializer\b` to find `MtSerializer::HEADER`.

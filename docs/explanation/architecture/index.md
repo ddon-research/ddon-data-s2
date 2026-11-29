@@ -37,7 +37,7 @@ Legend: green, the client's own code; amber, the files it reads; grey, partners 
 | --- | --- | --- |
 | Login server | the login session: 14 C2L requests, 21 L2C replies ([`packets/all_packets_v02030004.txt`](/packets/all_packets_v02030004.txt), the PC build's list) | `cNetLoginServer`, `cSeedLoginSvConnection`, `Protocol/LoginSession/C2L.h`, `L2C.h` |
 | Game server | the user session: 528 [C2S](../../reference/glossary.md#packet-direction) and 781 S2C [packets](../../reference/glossary.md#packet) in the same list | `cNetGameServer`, `cSeedGameSvConnection`, `Protocol/UserSession/C2S.h`, `S2C.h` |
-| Caplink web services | friends, chat groups, notifications, profiles, content *(inferred from the class names)* | 71 `cCaplink*` units in `XFramework/`, `cHttpClient`, `cWebsocketClient`, `sCaplinkManager` |
+| Caplink web services | friends, chat groups, notifications, profiles, content *(inferred from the class names)* | 70 `cCaplink*` units in `XFramework/` (the base `cCaplink`, its context and data definitions, and one per request), `cHttpClient`, `cWebsocketClient`, `sCaplinkManager` |
 | Patch server | patch lists and files | [`DD_ONLINE/prog/HttpPatchDL/`](/recompilation/src/DD_ONLINE/prog/HttpPatchDL/) (`httpPatch*`, `networkHttpDownloadManager`, `diffPatcher`) |
 | Platform services | sign-in, trophies, sessions, storage | `MtNetPS4PsnContext`, `MtNetPS4PsnSocket`, `sUserManager`, `nNetwork::nAchievement` |
 | Resource files | archives and loose files on disk | `sResource`, `rArchive`, `sFile` |
@@ -83,11 +83,11 @@ One frame is the client's central scenario: [Main loop and threads](main-loop/in
 
 ## 7 Deployment
 
-The client runs as a single process on the console, reading its resources from the installed game data. Its threads (the main thread, up to six job threads and six delayed-job threads, the render thread, the resource loader and up to four decode threads) are described on [Main loop and threads](main-loop/threads-and-jobs.md#the-threads). The servers it connects to are outside this repository's evidence: only their protocol shows in the client.
+The client runs as a single process on the console, reading its resources from the installed game data. Its threads (the main thread, up to five job threads beside it and six delayed-job threads, the render thread, the resource loader and up to four decode threads) are described on [Main loop and threads](main-loop/threads-and-jobs.md#the-threads). The servers it connects to are outside this repository's evidence: only their protocol shows in the client.
 
 ## 8 Cross-cutting concepts
 
-[Cross-cutting concepts](concepts.md): the type registry (`MtDTI`), the object model (`MtObject`), properties (`MtProperty`), allocators and the prefix naming.
+[Cross-cutting concepts](concepts.md): the type registry (`MtDTI`), the object model (`MtObject`), properties (`MtProperty`) and allocators; the prefix naming is on [Frameworks and their boundary](frameworks.md#name-prefixes).
 
 ## 12 Glossary
 

@@ -85,3 +85,5 @@ The [rTbl2](../../glossary.md#rtbl2) family ([rTbl2](../../formats/rtbl2.md)).
 | `nativePC/rom/skill/normal_skill_data_01/ui/00_param/skill_ability/normal_skill_data_01.nsd` | 173 | `skill/normal_skill_data_01/ui/00_param/skill_ability` |
 | `nativePC/rom/skill/normal_skill_data_04/ui/00_param/skill_ability/normal_skill_data_04.nsd` | 143 | `skill/normal_skill_data_04/ui/00_param/skill_ability` |
 | `skill/normal_skill_data_01.arc:ui\00_param\skill_ability\normal_skill_data_01` | 96 packed, 173 unpacked | `skill` |
+
+**See also:** how the game uses this class in [Jobs, skills and abilities](../../../explanation/features/jobs.md).

@@ -32,7 +32,7 @@ The protocol is the game's own. A message is a [packet](../../../reference/gloss
 
 ## Web services and patching
 
-Beside the game protocol the client calls Capcom's web services through `sCaplinkManager`: one class per request (`cCaplinkLogin`, `cCaplinkFriendListGet`, `cCaplinkChatSend`, `cCaplinkNotifyAppListGet`), over `cHttpClient` and `cWebsocketClient` ([The Caplink](../../features/social.md#the-caplink)). The patcher in `prog\HttpPatchDL\` (`httpPatchManager`, `networkHttpDownloadManager`, `diffPatcher`, its own `sha256` and `hash`) fetches patches over HTTP. The embedded browser (`sBrowser`, `cBrowser*` and the `snj_browser_ps3` SDK) has its own network layer (`netif_impl_lan.c`, `wv_peer_net.c`).
+Beside the game protocol the client calls Capcom's web services through `sCaplinkManager`: one class per request (`cCaplinkLogin`, `cCaplinkFriendListGet`, `cCaplinkChatSend`, `cCaplinkNotifyAppListGet`), over `cHttpClient` and `cWebsocketClient` ([The Caplink](../../features/social.md#the-caplink)). The patcher in [`DD_ONLINE/prog/HttpPatchDL/`](/recompilation/src/DD_ONLINE/prog/HttpPatchDL/) (`httpPatchManager`, `networkHttpDownloadManager`, `diffPatcher`, its own `sha256` and `hash`) fetches patches over HTTP. The embedded browser (`sBrowser`, `cBrowser*` and the `snj_browser_ps3` SDK) has its own network layer (`netif_impl_lan.c`, `wv_peer_net.c`).
 
 ## What is still unknown
 

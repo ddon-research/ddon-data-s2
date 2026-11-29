@@ -77,3 +77,5 @@ The [rTbl2](../../glossary.md#rtbl2) family ([rTbl2](../../formats/rtbl2.md)).
 | `nativePC/rom/ui/uGUICharacter/ui/00_param/skill_ability/ability_add_data.aad` | 19,054 | `ui/uGUICharacter/ui/00_param/skill_ability` |
 | `nativePC/rom/ui/uGUISkill/ui/00_param/skill_ability/ability_add_data.aad` | 19,054 | `ui/uGUISkill/ui/00_param/skill_ability` |
 | `ui/uGUICharacter.arc:ui\00_param\skill_ability\ability_add_data` | 2,248 packed, 19,054 unpacked | `ui` |
+
+**See also:** how the game uses this class in [Jobs, skills and abilities](../../../explanation/features/jobs.md).

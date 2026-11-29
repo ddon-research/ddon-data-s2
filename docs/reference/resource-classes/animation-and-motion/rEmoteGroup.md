@@ -135,3 +135,5 @@ The binary block's size is computed from the in-memory records, which hold point
 | --- | --- | --- |
 | `nativePC/rom/MyRoom/etc/npc/EmoteGroup.peg` | 992 | `MyRoom/etc/npc` |
 | `MyRoom.arc:etc\npc\EmoteGroup` | 480 packed, 992 unpacked | `nativePC/rom` |
+
+**See also:** how the game uses this class in [Friends, mail, chat and the Caplink](../../../explanation/features/social.md).

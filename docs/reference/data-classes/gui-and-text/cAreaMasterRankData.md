@@ -49,3 +49,5 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 - The resource: [`rAreaMasterRankData`](../../resource-classes/gui-and-text/rAreaMasterRankData.md)
 
 <!-- data-model:generated end -->
+
+**See also:** how the game uses this class in [Stages, travel and the area master](../../../explanation/features/world.md).

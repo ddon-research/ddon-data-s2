@@ -167,3 +167,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | --- | --- | --- |
 | `nativePC/rom/game_common/param/hmem/preset.hmpre` | 1,091 | `game_common/param/hmem` |
 | `game_common.arc:param\hmem\preset` | 336 packed, 1,091 unpacked | `.` |
+
+**See also:** how the game uses this class in [Enemies and spawning](../../../explanation/features/enemies.md).

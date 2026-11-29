@@ -144,3 +144,5 @@ The file is a memory image whose offset slots are pointer-sized: 4 bytes on the 
 | `nativePC/rom/event/st0100/st0100ev055/event/st0100/ev055/list/camera/camera.lcm` | 11,508 | `event/st0100/st0100ev055/event/st0100/ev055/list/camera` |
 | `nativePC/rom/event/st0408/st0408ev005/event/st0408/ev005/list/camera/camera.lcm` | 57,268 | `event/st0408/st0408ev005/event/st0408/ev005/list/camera` |
 | `event/st0100/st0100ev055.arc:event\st0100\ev055\list\camera\camera` | 8,696 packed, 11,508 unpacked | `nativePC/rom/event/st0100` |
+
+**See also:** how the game uses this class in [Events, cutscenes and the scenario](../../../explanation/features/events.md).

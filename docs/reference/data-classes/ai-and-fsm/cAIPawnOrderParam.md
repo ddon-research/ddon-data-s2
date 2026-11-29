@@ -67,3 +67,5 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 - The resource: [`rAIPawnOrder`](../../resource-classes/ai-and-fsm/rAIPawnOrder.md)
 
 <!-- data-model:generated end -->
+
+**See also:** how the game uses this class in [Pawns](../../../explanation/features/pawns.md).

@@ -173,3 +173,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/sta
 | `nativePC/rom/stage/st0100/st0100/scr/st0100/etc/st0100.lcd` | 2,949 | `stage/st0100/st0100/scr/st0100/etc` |
 | `nativePC/rom/stage/st0407/st0407/scr/st0407/etc/st0407.lcd` | 111 | `stage/st0407/st0407/scr/st0407/etc` |
 | `stage/st0100/st0100.arc:scr\st0100\etc\st0100` | 1,952 packed, 2,949 unpacked | `nativePC/rom/stage/st0100` |
+
+**See also:** how the game uses this class in [Stages, travel and the area master](../../../explanation/features/world.md).

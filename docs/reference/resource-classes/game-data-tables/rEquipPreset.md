@@ -157,3 +157,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | `nativePC/rom/character_edit/obj/pl/pl000000/edit/preset/equip/coordinate01.equip_preset` | 48 | `character_edit/obj/pl/pl000000/edit/preset/equip` |
 | `nativePC/rom/equip_preset_job03/obj/pl/pl000000/edit/preset/equip/job03.equip_preset` | 48 | `equip_preset_job03/obj/pl/pl000000/edit/preset/equip` |
 | `equip_preset_coordinate01.arc:obj\pl\pl000000\edit\preset\equip\coordinate01` | 24 packed, 48 unpacked | `.` |
+
+**See also:** how the game uses this class in [Items, equipment and crafting](../../../explanation/features/items.md).

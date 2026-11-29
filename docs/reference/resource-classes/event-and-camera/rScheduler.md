@@ -306,3 +306,5 @@ The offsets in the PC file's header, tracks and key values are 4 bytes; the PS4 
 | `nativePC/rom/base/fade/fade_in.sdl` | 680 | `base/fade` |
 | `nativePC/rom/stage/pd002/pd002_ver2_13/scr/pd/pd002/sdl/pd002_m00.sdl` | 17,663 | `stage/pd002/pd002_ver2_13/scr/pd/pd002/sdl` |
 | `nativePC/rom/stage/st0424/st0424/scr/sky/st_model_sdl.sdl` | 7,635 | `stage/st0424/st0424/scr/sky` |
+
+**See also:** how the game uses this class in [Weather and time](../../../explanation/features/weather.md) and [Events, cutscenes and the scenario](../../../explanation/features/events.md).

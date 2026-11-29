@@ -75,3 +75,5 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 - The resource: [`rWeaponResTable`](../../resource-classes/game-data-tables/rWeaponResTable.md)
 
 <!-- data-model:generated end -->
+
+**See also:** how the game uses this class in [Items, equipment and crafting](../../../explanation/features/items.md).

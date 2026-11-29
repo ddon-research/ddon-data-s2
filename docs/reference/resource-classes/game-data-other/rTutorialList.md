@@ -164,3 +164,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/tut
 | --- | --- | --- |
 | `nativePC/rom/tutorial_guide/ui/00_param/tutorial_guide/tutorial_guide_list.tlt` | 3,492 | `tutorial_guide/ui/00_param/tutorial_guide` |
 | `tutorial_guide.arc:ui\00_param\tutorial_guide\tutorial_guide_list` | 1,584 packed, 3,492 unpacked | `.` |
+
+**See also:** how the game uses this class in [Quests](../../../explanation/features/quests.md) and [Tutorials and guides](../../../explanation/features/tutorials.md).

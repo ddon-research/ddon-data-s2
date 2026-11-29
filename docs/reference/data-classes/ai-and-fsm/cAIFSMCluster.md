@@ -38,3 +38,5 @@ No `cAIFSMCluster` record is stored by the reconstruction's own `load`, run over
 - The resource: [`rAIFSM`](../../resource-classes/ai-and-fsm/rAIFSM.md)
 
 <!-- data-model:generated end -->
+
+**See also:** how the game uses this class in [Quests](../../../explanation/features/quests.md) and [Events, cutscenes and the scenario](../../../explanation/features/events.md).

@@ -202,4 +202,4 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/gam
 | `nativePC/rom/game_common/ui/00_param/cycle_quest/cycle_quest_info.cqi` | 1,060 | `game_common/ui/00_param/cycle_quest` |
 | `game_common.arc:ui\00_param\cycle_quest\cycle_quest_info` | 224 packed, 1,060 unpacked | `.` |
 
-How quests use this class: [Quests](../../../explanation/features/quests.md).
+**See also:** how the game uses this class in [Quests](../../../explanation/features/quests.md) and [Entry board, quick party and raids](../../../explanation/features/entry-board.md).

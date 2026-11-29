@@ -158,3 +158,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | --- | --- | --- |
 | `nativePC/rom/npc/npc_common/etc/npc/npcConstItem.nci` | 216 | `npc/npc_common/etc/npc` |
 | `npc/npc_common.arc:etc\npc\npcConstItem` | 96 packed, 216 unpacked | `npc` |
+
+**See also:** how the game uses this class in [Items, equipment and crafting](../../../explanation/features/items.md) and [NPCs and dialogue](../../../explanation/features/npcs.md).

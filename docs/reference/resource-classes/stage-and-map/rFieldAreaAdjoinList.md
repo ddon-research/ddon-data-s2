@@ -192,3 +192,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/Fie
 | `nativePC/rom/FieldArea/FieldArea001_marker/etc/FieldArea/FieldArea001_adjoin.faa` | 9,227 | `FieldArea/FieldArea001_marker/etc/FieldArea` |
 | `nativePC/rom/FieldArea/FieldArea004_marker/etc/FieldArea/FieldArea004_adjoin.faa` | 12,091 | `FieldArea/FieldArea004_marker/etc/FieldArea` |
 | `FieldArea/FieldArea001_marker.arc:etc\FieldArea\FieldArea001_adjoin` | 3,144 packed, 9,227 unpacked | `nativePC/rom/FieldArea` |
+
+**See also:** how the game uses this class in [Stages, travel and the area master](../../../explanation/features/world.md).

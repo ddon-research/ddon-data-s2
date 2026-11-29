@@ -41,3 +41,5 @@ No `cCharacterEditPaletteBase` record is stored by the reconstruction's own `loa
 - The resource: [`rEquipPresetPalette`](../../resource-classes/game-data-tables/rEquipPresetPalette.md)
 
 <!-- data-model:generated end -->
+
+**See also:** how the game uses this class in [Character creation](../../../explanation/features/character-creation.md).

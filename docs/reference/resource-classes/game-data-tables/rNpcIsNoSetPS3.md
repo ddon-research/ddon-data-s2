@@ -158,3 +158,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | --- | --- | --- |
 | `nativePC/rom/npc/npc_common/etc/npc/NPCIsNoSetPS3.nsp` | 44 | `npc/npc_common/etc/npc` |
 | `npc/npc_common.arc:etc\npc\NPCIsNoSetPS3` | 32 packed, 44 unpacked | `npc` |
+
+**See also:** how the game uses this class in [NPCs and dialogue](../../../explanation/features/npcs.md).

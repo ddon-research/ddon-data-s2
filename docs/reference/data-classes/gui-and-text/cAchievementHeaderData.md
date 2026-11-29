@@ -45,3 +45,5 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 - The resource: [`rAchievementHeader`](../../resource-classes/gui-and-text/rAchievementHeader.md)
 
 <!-- data-model:generated end -->
+
+**See also:** how the game uses this class in [Achievements, stamps and rankings](../../../explanation/features/achievements.md).

@@ -146,3 +146,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/job
 | --- | --- | --- |
 | `nativePC/rom/job06/obj/pl/pl000000/param/chantcommand/chantcommand.mgcc` | 1,900 | `job06/obj/pl/pl000000/param/chantcommand` |
 | `job06.arc:obj\pl\pl000000\param\chantcommand\chantcommand` | 496 packed, 1,900 unpacked | `.` |
+
+**See also:** how the game uses this class in [Jobs, skills and abilities](../../../explanation/features/jobs.md).

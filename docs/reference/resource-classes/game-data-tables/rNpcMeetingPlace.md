@@ -160,3 +160,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | --- | --- | --- |
 | `nativePC/rom/npc/npc_common/etc/npc/NpcMeetingPlace.nmp` | 164 | `npc/npc_common/etc/npc` |
 | `npc/npc_common.arc:etc\npc\NpcMeetingPlace` | 104 packed, 164 unpacked | `npc` |
+
+**See also:** how the game uses this class in [NPCs and dialogue](../../../explanation/features/npcs.md).

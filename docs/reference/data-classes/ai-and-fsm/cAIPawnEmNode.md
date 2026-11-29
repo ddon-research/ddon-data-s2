@@ -68,3 +68,5 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 - The resource: [`rAIPawnEmParam`](../../resource-classes/ai-and-fsm/rAIPawnEmParam.md)
 
 <!-- data-model:generated end -->
+
+**See also:** how the game uses this class in [Enemies and spawning](../../../explanation/features/enemies.md) and [Pawns](../../../explanation/features/pawns.md).

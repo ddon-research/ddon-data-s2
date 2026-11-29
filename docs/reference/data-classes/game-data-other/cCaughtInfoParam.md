@@ -50,3 +50,5 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 - The resource: [`rCaughtInfoParam`](../../resource-classes/game-data-other/rCaughtInfoParam.md)
 
 <!-- data-model:generated end -->
+
+**See also:** how the game uses this class in [Combat](../../../explanation/features/combat.md).

@@ -162,3 +162,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | --- | --- | --- |
 | `nativePC/rom/game_common/craft/craft_quality.cqr` | 74 | `game_common/craft` |
 | `game_common.arc:craft\craft_quality` | 40 packed, 74 unpacked | rom root |
+
+**See also:** how the game uses this class in [Items, equipment and crafting](../../../explanation/features/items.md).

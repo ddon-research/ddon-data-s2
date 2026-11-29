@@ -55,3 +55,5 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 - The resource: [`rCalcDamageLvAdj`](../../resource-classes/game-data-tables/rCalcDamageLvAdj.md)
 
 <!-- data-model:generated end -->
+
+**See also:** how the game uses this class in [Combat](../../../explanation/features/combat.md).

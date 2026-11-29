@@ -51,3 +51,5 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 - The resource: [`rNpcIsNoSetPS3`](../../resource-classes/game-data-tables/rNpcIsNoSetPS3.md)
 
 <!-- data-model:generated end -->
+
+**See also:** how the game uses this class in [NPCs and dialogue](../../../explanation/features/npcs.md).

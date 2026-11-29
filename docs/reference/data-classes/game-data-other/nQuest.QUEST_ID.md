@@ -55,3 +55,5 @@ No `nQuest::QUEST_ID` record is stored by the reconstruction's own `load`, run o
 - The resource: [`rJobTutorialQuestList`](../../resource-classes/game-data-other/rJobTutorialQuestList.md)
 
 <!-- data-model:generated end -->
+
+**See also:** how the game uses this class in [Quests](../../../explanation/features/quests.md).

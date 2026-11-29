@@ -43,3 +43,5 @@ Counted over the 13,648 `.lot` files of build 02030004. A kind marked *([inferre
 | [cSetInfoOmWall](cSetInfoOmWall.md) | A wall object that cuts the navigation mesh with an oriented box. *(inferred)* | 7 | 4 | `_p` |
 | [cSetInfoOmHakuryuu](cSetInfoOmHakuryuu.md) | A Hakuryuu (white dragon) stone with its level. *(inferred)* | 0 | 0 | none |
 | [cSetInfoOmRange](cSetInfoOmRange.md) | A range trigger: a radius and the group it acts on. *(inferred)* | 0 | 0 | none |
+
+**See also:** how the game uses this class in [Stages, travel and the area master](../../../explanation/features/world.md).

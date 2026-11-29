@@ -153,3 +153,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/sta
 | `nativePC/rom/stage/st0210/st0210/scr/sky/fog_def_m_f.wtf` | 92 | `stage/st0210/st0210/scr/sky` |
 | `nativePC/rom/stage/st0433/st0433/scr/sky/fog_def_m_c_fin.wtf` | 92 | `stage/st0433/st0433/scr/sky` |
 | `title.arc:scr\sky\fog_def_s_f` | 72 packed, 92 unpacked | `nativePC/rom` |
+
+**See also:** how the game uses this class in [Weather and time](../../../explanation/features/weather.md).

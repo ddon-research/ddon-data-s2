@@ -254,3 +254,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row: `u32` version, `u32` record cou
 | `nativePC/rom/EM/EM010160/obj/em/em010160/collision/em010160_level0.atk` | 833 | `EM/EM010160/obj/em/em010160/collision` |
 | `nativePC/rom/job03_cs12/obj/pl/pl000000/collision/job03/cs012/cs12_01.atk` | 2,483 | `job03_cs12/obj/pl/pl000000/collision/job03/cs012` |
 | `job01_cs02.arc:obj\pl\pl000000\collision\job01\cs02\cs02_04` | 192 packed, 1,658 unpacked | rom root |
+
+**See also:** how the game uses this class in [Combat](../../../explanation/features/combat.md).

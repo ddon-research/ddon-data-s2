@@ -170,3 +170,5 @@ The [rTbl2](../../glossary.md#rtbl2) family ([rTbl2](../../formats/rtbl2.md)).
 | `nativePC/rom/ui/uGUIAreaMaster/ui/00_param/master/am_spot_01.ams` | 722 | `ui/uGUIAreaMaster/ui/00_param/master` |
 | `nativePC/rom/ui/uGUIAreaMaster/ui/00_param/master/am_spot_12.ams` | 450 | `ui/uGUIAreaMaster/ui/00_param/master` |
 | `ui/uGUIAreaMaster.arc:ui\00_param\master\am_spot_03` | 368 packed, 620 unpacked | `ui` |
+
+**See also:** how the game uses this class in [Stages, travel and the area master](../../../explanation/features/world.md).

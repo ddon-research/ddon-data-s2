@@ -207,3 +207,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/mar
 | `nativePC/rom/marker/st0830_marker/scr/st0830/etc/st0830_dungeon.dmi` | 64 | `marker/st0830_marker/scr/st0830/etc` |
 | `nativePC/rom/marker/st0840_marker/scr/st0840/etc/st0840_dungeon.dmi` | 86 | `marker/st0840_marker/scr/st0840/etc` |
 | `marker/st0830_marker.arc:scr\st0830\etc\st0830_dungeon` | 64 | `nativePC/rom/marker` |
+
+**See also:** how the game uses this class in [Stages, travel and the area master](../../../explanation/features/world.md) and [Entry board, quick party and raids](../../../explanation/features/entry-board.md).

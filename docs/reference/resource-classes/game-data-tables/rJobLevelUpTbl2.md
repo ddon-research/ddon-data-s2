@@ -164,3 +164,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | `nativePC/rom/base/obj/pl/pl000000/param/jobleveluptbl/job01.jlt2` | 448 | `base/obj/pl/pl000000/param/jobleveluptbl` |
 | `nativePC/rom/base/obj/pl/pl000000/param/jobleveluptbl/job07.jlt2` | 448 | `base/obj/pl/pl000000/param/jobleveluptbl` |
 | `base.arc:obj\pl\pl000000\param\jobleveluptbl\job02` | 152 packed, 448 unpacked | `.` |
+
+**See also:** how the game uses this class in [Jobs, skills and abilities](../../../explanation/features/jobs.md).

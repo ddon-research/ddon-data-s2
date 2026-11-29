@@ -33,7 +33,7 @@ Those screens are the Arisen card. **`uGUIArisenCard`** is the character's card,
 
 Beside the game's own achievements run the platform's. The layers `MtNetAchievement` and `MtNetRanking` of the [MT](../../reference/glossary.md#mt) framework, and `nNetwork` and `nCaplink` (`cCaplinkContentAchievementGet`, `...ListGet`, `...RelationGet`), carry the console's achievements and those of Capcom's site. They are a separate route from the game server's packets *(inferred from the namespaces; a grouping by class name puts them with the feature)*.
 
-Grouped by class name, the feature has 9 classes and 3 resource classes (`rAchievement`, `rAchievementHeader`, `rEvaluationTable`); `rEvaluationTable` is the enemies' evaluation table (`cEvaluation`, the hate of `uDDOModel`s), not an achievement, and this page leaves it out. Of its packets this page keeps 23 packets (19 [S2C](../../reference/glossary.md#packet-direction), 4 C2S) ([the table](../../reference/achievements/tables.md)).
+Grouped by class name, the feature has 9 classes and 3 resource classes (`rAchievement`, `rAchievementHeader`, [`rEvaluationTable`](../../reference/resource-classes/game-data-tables/rEvaluationTable.md)); `rEvaluationTable` is the enemies' evaluation table (`cEvaluation`, the hate of `uDDOModel`s), not an achievement, and this page leaves it out. Of its packets this page keeps 23 packets (19 [S2C](../../reference/glossary.md#packet-direction), 4 C2S) ([the table](../../reference/achievements/tables.md)).
 
 ## How an achievement advances
 

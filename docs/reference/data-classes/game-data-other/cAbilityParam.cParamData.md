@@ -33,3 +33,5 @@ No `cAbilityParam::cParamData` record is stored by the reconstruction's own `loa
 - The resource: [`rAbilityList`](../../resource-classes/game-data-other/rAbilityList.md)
 
 <!-- data-model:generated end -->
+
+**See also:** how the game uses this class in [Jobs, skills and abilities](../../../explanation/features/jobs.md).

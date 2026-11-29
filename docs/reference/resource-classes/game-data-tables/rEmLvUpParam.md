@@ -175,3 +175,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | `nativePC/rom/EM/EM010100/obj/em/EmLvUp/s_phy_b_ma_c.lup` | 3,788 | `EM/EM010100/obj/em/EmLvUp` |
 | `nativePC/rom/EM/EM010904/obj/em/EmLvUp/s_phy_c_ma_c_ver2.lup` | 3,608 | `EM/EM010904/obj/em/EmLvUp` |
 | `EM/EM010100.arc:obj\em\EmLvUp\s_phy_b_ma_c` | 632 packed, 3,788 unpacked | `EM` |
+
+**See also:** how the game uses this class in [Enemies and spawning](../../../explanation/features/enemies.md).

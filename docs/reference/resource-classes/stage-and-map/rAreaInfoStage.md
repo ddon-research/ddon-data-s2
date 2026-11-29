@@ -163,3 +163,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/gam
 | --- | --- | --- |
 | `nativePC/rom/game_common/scr/area_stage_list.ars` | 2,356 | `game_common/scr` |
 | `game_common.arc:scr\area_stage_list` | 632 packed, 2,356 unpacked | `nativePC/rom` |
+
+**See also:** how the game uses this class in [Stages, travel and the area master](../../../explanation/features/world.md).

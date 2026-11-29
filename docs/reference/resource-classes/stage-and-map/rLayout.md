@@ -142,3 +142,5 @@ The decoder and the statistics: `specs/031-hybrid-reconstruction/research/script
 | `nativePC/rom/stage/pd000/pd000_00/scr/pd/pd000/etc/pd000_00m00n_s04.lot` | 600 | `stage/pd000/pd000_00/scr/pd/pd000/etc` |
 | `nativePC/rom/stage/st0123/lot/st0123_16m19n/scr/st0123/etc/st0123_16m19n_p13.lot` | 700 | `stage/st0123/lot/st0123_16m19n/scr/st0123/etc` |
 | `stage/pd000/pd000_00.arc:scr\pd\pd000\etc\pd000_00m00n_s04` | 160 packed, 600 unpacked | `nativePC/rom/stage/pd000` |
+
+**See also:** how the game uses this class in [Stages, travel and the area master](../../../explanation/features/world.md) and [Enemies and spawning](../../../explanation/features/enemies.md).

@@ -179,3 +179,5 @@ The PC file is 32-bit XFS: 4-byte offsets and smaller property records. The host
 | --- | --- | --- |
 | `nativePC/rom/base/etc/ddo_texture_detail.tde` | 1,475 | `base/etc` |
 | `base.arc:etc\ddo_texture_detail` | 408 packed, 1,475 unpacked | `nativePC/rom` |
+
+**See also:** how the game uses this class in [Character creation](../../../explanation/features/character-creation.md).

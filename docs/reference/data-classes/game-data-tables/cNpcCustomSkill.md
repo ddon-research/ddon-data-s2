@@ -72,3 +72,5 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 - The resource: [`rNpcCustomSkill`](../../resource-classes/game-data-tables/rNpcCustomSkill.md)
 
 <!-- data-model:generated end -->
+
+**See also:** how the game uses this class in [NPCs and dialogue](../../../explanation/features/npcs.md).

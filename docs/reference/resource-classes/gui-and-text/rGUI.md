@@ -401,3 +401,5 @@ The PC files' records are 32-bit (pointer-sized fields of 4 bytes); the host rew
 | `nativePC/rom/event/st0110/st0110ev000/ui/04_event/event_title.gui` | 15,824 | `event/st0110/st0110ev000/ui/04_event` |
 | `nativePC/rom/ui/uGUIClanSearch/ui/02_clan/clansearch.gui` | 91,440 | `ui/uGUIClanSearch/ui/02_clan` |
 | `uGUIMenuTest.arc:ui\99_test\test_menu` | 960 packed, 2,976 unpacked | `.` |
+
+**See also:** how the game uses this class in [Parties](../../../explanation/features/parties.md), [Entry board, quick party and raids](../../../explanation/features/entry-board.md), [Clans](../../../explanation/features/clans.md), [Friends, mail, chat and the Caplink](../../../explanation/features/social.md), [Shops, the bazaar, the gacha and GP](../../../explanation/features/shops.md) and [Login, characters, servers and the lobby](../../../explanation/features/session.md).

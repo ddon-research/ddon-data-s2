@@ -157,4 +157,4 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/que
 | `nativePC/rom/quest/q21016024/ui/00_param/quest_text/q21016024_00.qtd` | 52 | `quest/q21016024/ui/00_param/quest_text` |
 | `quest/q00000001.arc:ui\00_param\quest_text\q00000001_00` | 32 packed, 44 unpacked | `quest` |
 
-How quests use this class: [Quests](../../../explanation/features/quests.md).
+**See also:** how the game uses this class in [Quests](../../../explanation/features/quests.md).

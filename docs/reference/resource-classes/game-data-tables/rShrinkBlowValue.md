@@ -166,3 +166,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | --- | --- | --- |
 | `nativePC/rom/game_common/etc/shrinkBlowValue.sbv` | 1,160 | `game_common/etc` |
 | `game_common.arc:etc\shrinkBlowValue` | 272 packed, 1,160 unpacked | rom root |
+
+**See also:** how the game uses this class in [Combat](../../../explanation/features/combat.md).

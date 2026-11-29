@@ -107,3 +107,5 @@ No value source: the reconstruction's own `load`, run over the client's files, s
 | `nativePC/rom/stage/edit/character_edit_000/effect/wep/w_st0201_c.wep` | 1,716 | `stage/edit/character_edit_000/effect/wep` |
 | `nativePC/rom/stage/st0571/st0571/effect/wep/w_pd007_f.wep` | 236 | `stage/st0571/st0571/effect/wep` |
 | `title.arc:effect\wep\w_ui004_00_f` | 800 packed, 2,596 unpacked | `nativePC/rom` |
+
+**See also:** how the game uses this class in [Weather and time](../../../explanation/features/weather.md).

@@ -212,3 +212,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | `nativePC/rom/EM/EM011003/obj/hmem/magic_chant/job04.chant` | 5,188 | `EM/EM011003/obj/hmem/magic_chant` |
 | `nativePC/rom/EM/EM011024/obj/hmem/magic_chant/job05.chant` | 2,968 | `EM/EM011024/obj/hmem/magic_chant` |
 | `job04.arc:obj\pl\pl000000\param\magicchantparam\job04` | 472 packed, 5,928 unpacked | `.` |
+
+**See also:** how the game uses this class in [Jobs, skills and abilities](../../../explanation/features/jobs.md).

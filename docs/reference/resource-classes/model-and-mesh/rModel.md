@@ -286,3 +286,5 @@ The section offsets of the PC files are 4 bytes wide, the PS4 layout's 8. The ho
 | `nativePC/rom/EM/EM010100/effect/mod/cm/m_cm01_00/m_cm01_00_00.mod` | 2,940 | `EM/EM010100/effect/mod/cm/m_cm01_00` |
 | `nativePC/rom/SHL/SHL_job10_GR10/effect/mod/cm/m_cm01_02/m_cm01_02_02.mod` | 297,352 | `SHL/SHL_job10_GR10/effect/mod/cm/m_cm01_02` |
 | `MyRoom.arc:obj\om\om602013\model\om602013` | 3,024 packed, 8,036 unpacked | `nativePC/rom` |
+
+**See also:** how the game uses this class in [Character creation](../../../explanation/features/character-creation.md).

@@ -157,4 +157,4 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | `nativePC/rom/game_common/quest/QuestSequence.qsq` | 2,656 | `game_common/quest` |
 | `game_common.arc:quest\QuestSequence` | 1,264 packed, 2,656 unpacked | rom root |
 
-How quests use this class: [Quests](../../../explanation/features/quests.md).
+**See also:** how the game uses this class in [Quests](../../../explanation/features/quests.md).

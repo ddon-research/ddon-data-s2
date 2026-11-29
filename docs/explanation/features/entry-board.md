@@ -57,7 +57,7 @@ The player registers for a main quest or an area (`nNet::QUICK_MATCH_TYPE`: `MAI
 
 ## The resources
 
-The matching reads no data file of its own: its screens are GUI archives ([rGUI](../../reference/resource-classes/gui-and-text/rGUI.md) layouts, [rGUIMessage](../../reference/resource-classes/gui-and-text/rGUIMessage.md) words), and the contents it recruits for are the quests' (`rCycleQuestInfo` and the quest lists: [Quests](quests.md)). Measured in the raw client:
+The matching reads no data file of its own: its screens are GUI archives ([rGUI](../../reference/resource-classes/gui-and-text/rGUI.md) layouts, [rGUIMessage](../../reference/resource-classes/gui-and-text/rGUIMessage.md) words), and the contents it recruits for are the quests' ([`rCycleQuestInfo`](../../reference/resource-classes/game-data-other/rCycleQuestInfo.md) and the quest lists: [Quests](quests.md)). Measured in the raw client:
 
 | Screen class | Archive | Files |
 | --- | --- | --- |

@@ -169,3 +169,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | --- | --- | --- |
 | `nativePC/rom/game_common/etc/ocdPriority.opp` | 6,983 | `game_common/etc` |
 | `game_common.arc:etc\ocdPriority` | 424 packed, 6,983 unpacked | rom root |
+
+**See also:** how the game uses this class in [Combat](../../../explanation/features/combat.md).

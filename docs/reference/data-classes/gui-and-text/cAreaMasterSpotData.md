@@ -69,3 +69,5 @@ Names from [`names.tsv`](../../names/names.tsv), the game's message files: `ui/g
 - The resource: [`rAreaMasterSpotData`](../../resource-classes/gui-and-text/rAreaMasterSpotData.md)
 
 <!-- data-model:generated end -->
+
+**See also:** how the game uses this class in [Stages, travel and the area master](../../../explanation/features/world.md).

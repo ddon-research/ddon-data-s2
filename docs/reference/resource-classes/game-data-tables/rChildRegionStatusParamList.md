@@ -164,3 +164,5 @@ The rTbl2 family row ([rTbl2](../../formats/rtbl2.md)), here nested one level; t
 | `nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100.rsl` | 676 | `EM/EM010100/obj/em/em010100/params` |
 | `nativePC/rom/EM/EM015850/obj/em/em015850/params/em015850.rsl` | 3,956 | `EM/EM015850/obj/em/em015850/params` |
 | `EM/EM010100.arc:obj\em\em010100\params\em010100` | 112 packed, 676 unpacked | `EM` |
+
+**See also:** how the game uses this class in [Enemies and spawning](../../../explanation/features/enemies.md) and [Combat](../../../explanation/features/combat.md).

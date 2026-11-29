@@ -283,3 +283,5 @@ The resource paths are DTI ids inside every sampled file (2 of 2):
 | `nativePC/rom/base/obj/om/pmparam.omp` | 682,005 | `base/obj/om` |
 | `nativePC/rom/game_common/obj/om/pmparam.omp` | 682,005 | `game_common/obj/om` |
 | `base.arc:obj\om\pmparam` | 47,088 packed, 682,005 unpacked | rom root |
+
+**See also:** how the game uses this class in [Stages, travel and the area master](../../../explanation/features/world.md).

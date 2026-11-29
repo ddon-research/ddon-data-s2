@@ -55,3 +55,4 @@ No value source: the reconstruction's own `load`, run over the client's files, s
 
 <!-- data-model:statistics end -->
 
+**See also:** how the game uses this class in [Jobs, skills and abilities](../../../explanation/features/jobs.md).

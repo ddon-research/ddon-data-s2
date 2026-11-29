@@ -55,3 +55,5 @@ No `CDataNamedEnemyParamClient` record is stored by the reconstruction's own `lo
 - The resource: [`rLayoutGroupParamList`](../../resource-classes/stage-and-map/rLayoutGroupParamList.md)
 
 <!-- data-model:generated end -->
+
+**See also:** how the game uses this class in [Stages, travel and the area master](../../../explanation/features/world.md) and [Combat](../../../explanation/features/combat.md).

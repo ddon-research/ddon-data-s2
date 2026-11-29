@@ -162,3 +162,5 @@ The [rTbl2](../../glossary.md#rtbl2) family row ([rTbl2](../../formats/rtbl2.md)
 | `nativePC/rom/craft_common/craft/craft_color_exp.cee` | 908 | `craft_common/craft` |
 | `nativePC/rom/ui/uGUICharacter/craft/craft_color_exp.cee` | 908 | `ui/uGUICharacter/craft` |
 | `craft_common.arc:craft\craft_exp` | 208 packed, 608 unpacked | rom root |
+
+**See also:** how the game uses this class in [Items, equipment and crafting](../../../explanation/features/items.md).

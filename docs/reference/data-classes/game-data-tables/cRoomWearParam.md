@@ -85,3 +85,5 @@ Names from [`names.tsv`](../../names/names.tsv), the game's message files: `ui/g
 - The resource: [`rRoomWearParam`](../../resource-classes/game-data-tables/rRoomWearParam.md)
 
 <!-- data-model:generated end -->
+
+**See also:** how the game uses this class in [My Room](../../../explanation/features/my-room.md).

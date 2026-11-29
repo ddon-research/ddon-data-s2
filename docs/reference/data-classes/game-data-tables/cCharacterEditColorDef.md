@@ -47,3 +47,5 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 - The resource: [`rCharacterEditColorDef`](../../resource-classes/game-data-tables/rCharacterEditColorDef.md)
 
 <!-- data-model:generated end -->
+
+**See also:** how the game uses this class in [Character creation](../../../explanation/features/character-creation.md).

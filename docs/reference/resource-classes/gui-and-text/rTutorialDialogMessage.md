@@ -159,3 +159,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/tgu
 | `nativePC/rom/tguide/tutorial_guide_100/ui/00_param/tutorial_guide/tutorial_guide_100.tdm` | 60 | `tguide/tutorial_guide_100/ui/00_param/tutorial_guide` |
 | `nativePC/rom/tguide/tutorial_guide_314/ui/00_param/tutorial_guide/tutorial_guide_314.tdm` | 52 | `tguide/tutorial_guide_314/ui/00_param/tutorial_guide` |
 | `tguide/tutorial_guide_100.arc:ui\00_param\tutorial_guide\tutorial_guide_100` | 48 packed, 60 unpacked | `tguide` |
+
+**See also:** how the game uses this class in [Tutorials and guides](../../../explanation/features/tutorials.md).

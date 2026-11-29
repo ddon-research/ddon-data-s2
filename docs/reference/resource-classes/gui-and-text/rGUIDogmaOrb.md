@@ -150,3 +150,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/ui/
 | `nativePC/rom/ui/uGUIDogmaOrb/ui/00_param/orb_devote/dgmorbres_pawn_1_br1.dgm` | 200 | `ui/uGUIDogmaOrb/ui/00_param/orb_devote` |
 | `nativePC/rom/ui/uGUIDogmaOrb/ui/00_param/orb_devote/dgmorbres_pl_2_br2.dgm` | 200 | `ui/uGUIDogmaOrb/ui/00_param/orb_devote` |
 | `ui/uGUIDogmaOrb.arc:ui\00_param\orb_devote\dgmorbres_pawn_2_br1` | 104 packed, 200 unpacked | `ui` |
+
+**See also:** how the game uses this class in [Jobs, skills and abilities](../../../explanation/features/jobs.md).

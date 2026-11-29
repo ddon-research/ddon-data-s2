@@ -67,3 +67,5 @@ No `kTHINKDATA` record is stored by the reconstruction's own `load`, run over th
 - The resource: [`rkThinkData`](../../resource-classes/ai-and-fsm/rkThinkData.md)
 
 <!-- data-model:generated end -->
+
+**See also:** how the game uses this class in [Enemies and spawning](../../../explanation/features/enemies.md).

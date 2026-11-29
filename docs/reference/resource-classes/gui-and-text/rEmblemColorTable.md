@@ -141,3 +141,5 @@ The hand-written [Sample values](#sample-values) section shows `nativePC/rom/ui/
 | --- | --- | --- |
 | `nativePC/rom/ui/menu_cmn/ui/02_clan/emblemColorTable.ect` | 520 | `ui/menu_cmn/ui/02_clan` |
 | `ui/menu_cmn.arc:ui\02_clan\emblemColorTable` | 208 packed, 520 unpacked | `ui` |
+
+**See also:** how the game uses this class in [Clans](../../../explanation/features/clans.md).

@@ -65,7 +65,7 @@ A server change runs steps 8 to 11 again from the game server (`reqChangeServer`
 | Class | Files | Path | Who loads it |
 | --- | --- | --- | --- |
 | [rLoadingParam](../../reference/resource-classes/gui-and-text/rLoadingParam.md) | 0 | none in the dump | the loading screen (`mArray : cDataList[]`, each `mAreaNo` and up to `LIST_MAX = 5` `cData`: `mMsgIdx`, `mImgId`) |
-| rGUI | | the loading screen | `RES_ID_LOADING00_GUI` |
+| [rGUI](../../reference/resource-classes/gui-and-text/rGUI.md) | | the loading screen | `RES_ID_LOADING00_GUI` |
 
 The session reads almost nothing from files: it has one resource class, `rLoadingParam`, with no file in the dump, and the server's loading schedules (`CDataLoadingInfoSchedule::m_unImageId`, `m_wstrText`) carry what its records would (an area's tips by message and image) *(inferred from the two sets of members)*. The title's weather, the character select's models and the lobby's stage are the [stages page](world.md)'s and the character editor's resources.
 

@@ -11,9 +11,9 @@ The DWARF compile units fall into three trees by their `DW_AT_comp_dir` and name
 
 | Tree | Units | What it holds |
 | --- | --- | --- |
-| `capdev200\MT` | 99 | `Mt*` classes only: the object and type system, memory, threads and synchronization, math and geometry, streams and files, the serializer, XML and JSON readers, ciphers and CRC, and the network core (`MtNet*`) |
-| `capdev200\XFramework` | 512 | the framework the game is written against: `cSystem` and the systems (`s*`), `cUnit` and the units (`u*`), `cResource` and the resource classes (`r*`), and namespaces for drawing (`nDraw`), physics (`nPhysics`), collision (`nCollision`), networking (`nNetwork`), the GUI (`nGUI`), motion (`nMotion`), effects (`nEffect`), primitives (`nPrim`) and AI (`nAI`) |
-| `DD_ONLINE\prog` | 1,601 | the game: areas (`a*`), game systems (`s*`), units (`u*`), components (`cp*`), menus (`cMenu*`), enemies (`nEnemy*`), tools (`t*`), its resource classes (`r*`), the protocol (`Protocol/`) and the patcher (`HttpPatchDL/`) |
+| MT, [`recompilation/src/MT/`](/recompilation/src/MT/) | 99 | `Mt*` classes only: the object and type system, memory, threads and synchronization, math and geometry, streams and files, the serializer, XML and JSON readers, ciphers and CRC, and the network core (`MtNet*`) |
+| XFramework, [`recompilation/src/XFramework/`](/recompilation/src/XFramework/) | 512 | the framework the game is written against: `cSystem` and the systems (`s*`), `cUnit` and the units (`u*`), `cResource` and the resource classes (`r*`), and namespaces for drawing (`nDraw`), physics (`nPhysics`), collision (`nCollision`), networking (`nNetwork`), the GUI (`nGUI`), motion (`nMotion`), effects (`nEffect`), primitives (`nPrim`) and AI (`nAI`) |
+| the game, [`recompilation/src/DD_ONLINE/prog/`](/recompilation/src/DD_ONLINE/prog/) | 1,601 | the game: areas (`a*`), game systems (`s*`), units (`u*`), components (`cp*`), menus (`cMenu*`), enemies (`nEnemy*`), tools (`t*`), its resource classes (`r*`), the protocol (`Protocol/`) and the patcher (`HttpPatchDL/`) |
 
 `capdev200` holding MT and XFramework beside `DD_ONLINE` suggests a framework shared across Capcom titles and dropped into the game's tree *([inferred](../../reference/glossary.md#inferred) from the paths)*. MT has no class of its own outside `Mt*`, and none of MT's reconstructed headers names an XFramework or game type: the dependency runs one way.
 
@@ -68,7 +68,7 @@ The game seldom replaces a framework system. It subclasses it and adds the game'
 --8<-- "diagrams/architecture-system-extensions.mmd"
 ```
 
-Legend: violet, MT (`capdev200/MT`); blue, XFramework (`capdev200/XFramework`); green, the game ([`DD_ONLINE/prog`](/recompilation/src/DD_ONLINE/prog)).
+Legend: violet, MT ([`recompilation/src/MT/`](/recompilation/src/MT/)); blue, XFramework ([`recompilation/src/XFramework/`](/recompilation/src/XFramework/)); green, the game ([`DD_ONLINE/prog`](/recompilation/src/DD_ONLINE/prog)).
 
 The diagram shows three such pairs, for the GUI, the network and the resources. Fifteen more systems follow the same pattern, each in [`DD_ONLINE/prog/`](/recompilation/src/DD_ONLINE/prog/) above its base in `XFramework/`: the scenes, AI, camera and collision (`sAreaExt`, `sAIExt`, `sCameraExt`, `sCollisionExt`), the effects, rendering, scene and sound (`sEffectExt`, `sRenderExt`, `sSceneExt`, `sSoundExt`), the devices (`sKeyboardExt`, `sMouseExt`, `sPadExt`, `sVibrationExt`), and the tools, units and saved data (`sToolExt`, `sUnitExt`, `sSavedataExt`). Units and areas follow it too (`cAreaExt : cArea`, `uEffectExt : uEffect`, `uGUIBaseExt : uGUIBase`). Two game systems take another base: `sPhysicsExt` derives from `nPhysics::System`, and `sLightExt` and `sQuestManagerExt` derive from `cSystem` directly.
 
@@ -80,7 +80,7 @@ The trees use one-letter prefixes for kinds of class. Where DWARF's inheritance 
 
 | Prefix | Kind | Confirmed by |
 | --- | --- | --- |
-| `Mt` | MT library class | the `capdev200\MT` tree |
+| `Mt` | MT library class | the MT tree, [`recompilation/src/MT/`](/recompilation/src/MT/) |
 | `s` | system, one instance | the `s*` classes in the reconstructed headers derive from `cSystem` (or from `sUnitManager` or `nPhysics::System`) |
 | `u` | unit, an object in the world | `uCoord`, `uCamera`, `uLight`, `uScheduler`, `uControl` derive from `cUnit` |
 | `r` | resource | the resource classes derive from `cResource`, directly or through `rTbl2Base` |

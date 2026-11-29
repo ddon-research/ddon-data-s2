@@ -38,7 +38,7 @@ The game's world objects all derive from the framework's unit, and the next diag
 --8<-- "diagrams/architecture-unit-hierarchy.mmd"
 ```
 
-Legend: blue, XFramework (`capdev200/XFramework`); green, the game ([`DD_ONLINE/prog`](/recompilation/src/DD_ONLINE/prog)).
+Legend: blue, XFramework ([`recompilation/src/XFramework/`](/recompilation/src/XFramework/)); green, the game ([`DD_ONLINE/prog`](/recompilation/src/DD_ONLINE/prog)).
 
 Each level down the tree adds one thing a world object needs. `uCoord` gives it a position in the world, and `uModel` a model to draw ([Rendering](rendering/index.md)). The game's own model unit, `uDDOModel`, is where the game takes over: below it are the characters, weapons and armour (`uWeapon`, `uArmor`), animals (`uAnimal`), [shells](../../reference/glossary.md#shell) and the objects in the world (`uOmModel`, `uOmSimple`). A shell is what a unit fires or casts, such as an arrow, a homing shot or a spell's effect; `uShlBase` is the base of most of the 68 `uShl*` classes.
 

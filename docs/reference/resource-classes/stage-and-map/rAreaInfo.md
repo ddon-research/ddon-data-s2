@@ -132,11 +132,13 @@ Each run of digits is `#`.
 
 | Field | Offset | Values | Distinct | Least | Greatest | Commonest |
 | --- | --- | --- | --- | --- | --- | --- |
-| `AreaId` |  | 17 | 17 | `1` | `17` | `1` (1), `10` (1), `11` (1) |
+| `AreaId` |  | 17 | 17 | `1` (Hidell Plains) | `17` (Kingal Canyon) | `1` (Hidell Plains) (1), `10` (Zandora Wastelands) (1), `11` (Eastern Zandora) (1) |
 | `AreaName.En` |  | 17 | 17 |  |  | `"Betland Plains"` (1), `"Bloodbane Isle"` (1), `"Breya Coast"` (1) |
 | `AreaName.Jp` |  | 17 | 17 |  |  | `"Betland Plains"` (1), `"Bloodbane Isle"` (1), `"Breya Coast"` (1) |
 | `PosX` |  | 17 | 16 | `-85` | `80` | `-55` (2), `-10` (1), `-2` (1) |
 | `PosY` |  | 17 | 17 | `-190` | `150` | `-12` (1), `-120` (1), `-15` (1) |
+
+Names from [`names.tsv`](../../names/names.tsv), the game's message files: `ui/gui_cmn/ui/00_message/common/area_list.gmd` (`AREA_NAME_1`, `AREA_NAME_10`, `AREA_NAME_11`, `AREA_NAME_17`).
 
 #### Classes the extractor names
 

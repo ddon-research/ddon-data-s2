@@ -51,11 +51,13 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 | Field | Offset | Values | Distinct | Least | Greatest | Commonest |
 | --- | --- | --- | --- | --- | --- | --- |
-| `mEmId` | 0x8 | 137 | 137 | `66310` | `545044` | `132098` (1), `132099` (1), `132352` (1) |
+| `mEmId` | 0x8 | 137 | 137 | `66310` (Living Armor) | `545044` (Cyclops) | `132098` (Zuhl) (1), `132099` (Altered Zuhl) (1), `132352` (Diamantes) (1) |
 | `mRange1` | 0xc | 137 | 7 | `800` | `8000` | `800` (47), `1000` (37), `1200` (22) |
 | `mRange2` | 0x10 | 137 | 8 | `1000` | `10000` | `1000` (46), `1400` (37), `1600` (22) |
 | `mCamera` | 0x14 | 137 | 6 | `0` | `5` | `1` (49), `0` (44), `2` (27) |
 | `mGroup` | 0x18 | 137 | 2 |  |  | `false` (119), `true` (18) |
+
+Names from [`names.tsv`](../../names/names.tsv), the game's message files: `ui/gui_cmn/ui/00_message/enemy/enemy_name.gmd` (`ENEMY_NAME_105`, `ENEMY_NAME_106`, `ENEMY_NAME_154`, `ENEMY_NAME_271`, `ENEMY_NAME_70`).
 
 ## Where the code reads it
 

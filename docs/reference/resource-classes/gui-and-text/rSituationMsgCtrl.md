@@ -134,11 +134,13 @@ Each run of digits is `#`.
 | `GroupSerial` |  | 3987 | 3987 | `8916` | `23166` | `10000` (1), `10001` (1), `10002` (1) |
 | `IsEndQuestIdStart` |  | 3987 | 2 |  |  | `false` (3934), `true` (53) |
 | `IsStartQuestIdStart` |  | 3987 | 2 |  |  | `false` (3945), `true` (42) |
-| `StartQuestId` |  | 3987 | 53 | `0` | `20240` | `0` (3526), `20170` (23), `20210` (17) |
+| `StartQuestId` |  | 3987 | 53 | `0` | `20240` (Reason and Bonds) | `0` (3526), `20170` (The Village of Soldiers) (23), `20210` (The Spirit Land) (17) |
 | `EndQuestName.En` |  | 461 | 53 |  |  | `"The Spirit Land"` (21), `"The Village of Soldiers"` (19), `"Be Forevermore, White Dragon"` (12) |
 | `EndQuestName.Jp` |  | 461 | 53 |  |  | `"The Spirit Land"` (21), `"The Village of Soldiers"` (19), `"Be Forevermore, White Dragon"` (12) |
 | `StartQuestName.En` |  | 461 | 52 |  |  | `"The Village of Soldiers"` (23), `"The Spirit Land"` (17), `"The Darkness of the Heart"` (13) |
 | `StartQuestName.Jp` |  | 461 | 52 |  |  | `"The Village of Soldiers"` (23), `"The Spirit Land"` (17), `"The Darkness of the Heart"` (13) |
+
+Names from [`names.tsv`](../../names/names.tsv), the game's message files: `quest/q00020170/ui/00_message/quest_info/q00020170_00.gmd` (`q00020170_00_49`); `quest/q00020210/ui/00_message/quest_info/q00020210_00.gmd` (`q00020210_00_53`); `quest/q00020240/ui/00_message/quest_info/q00020240_00.gmd` (`q00020240_00_56`).
 
 #### Classes the extractor names
 

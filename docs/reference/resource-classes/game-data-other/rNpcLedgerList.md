@@ -196,7 +196,7 @@ Each run of digits is `#`.
 | `NameId` |  | 704 | 704 | `0` | `703` | `0` (1), `1` (1), `10` (1) |
 | `NpcClassName.En` |  | 704 | 61 |  |  | `"(No Title)"` (554), `"Adventure Organizer"` (16), `"Inn / Arts Support"` (16) |
 | `NpcClassName.Jp` |  | 704 | 61 |  |  | `"(No Title)"` (554), `"Adventure Organizer"` (16), `"Inn / Arts Support"` (16) |
-| `NpcId` |  | 704 | 704 | `0` | `9012` | `0` (1), `1` (1), `10` (1) |
+| `NpcId` |  | 704 | 704 | `0` | `9012` (共闘セット用NPC〈823〉) | `0` (1), `1` (The White Dragon) (1), `10` (Theodor) (1) |
 | `NpcName.En` |  | 704 | 659 |  |  | `"Arisen Corps Regimental Soldier"` (13), `"Lifeless Villager"` (5), `""` (4) |
 | `NpcName.Jp` |  | 704 | 659 |  |  | `"Arisen Corps Regimental Soldier"` (13), `"Lifeless Villager"` (5), `""` (4) |
 | `Sex` |  | 704 | 4 | `0` | `3` | `1` (273), `0` (148), `2` (144) |
@@ -207,6 +207,8 @@ Each run of digits is `#`.
 | `VoiceType` |  | 704 | 76 | `0` | `98` | `34` (173), `0` (124), `2` (48) |
 | `VoiceTypeName` |  | 704 | 76 |  |  | `"VOICE_TYPE_PAWN_0"` (173), `"VOICE_TYPE_NONE"` (124), `"VOICE_TYPE_M_02_0"` (48) |
 | `InstitutionList` |  | 554 | 1 |  |  | `[]` (554) |
+
+Names from [`names.tsv`](../../names/names.tsv), the game's message files: `npc/npc_common/ui/00_message/npc/npc_name.gmd` (`NPC_NAME_251`, `NPC_NAME_260`, `NPC_NAME_823`).
 
 #### Classes the extractor names
 

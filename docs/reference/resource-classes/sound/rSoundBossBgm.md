@@ -128,13 +128,15 @@ Each run of digits is `#`.
 | Field | Offset | Values | Distinct | Least | Greatest | Commonest |
 | --- | --- | --- | --- | --- | --- | --- |
 | `BgmNo` |  | 172 | 27 | `0` | `171` | `0` (53), `60` (15), `63` (14) |
-| `EnemyId` |  | 172 | 120 | `66320` | `4294967295` | `4294967295` (53), `132098` (1), `132099` (1) |
+| `EnemyId` |  | 172 | 120 | `66320` (Death Knight) | `4294967295` | `4294967295` (53), `132098` (Zuhl) (1), `132099` (Altered Zuhl) (1) |
 | `EnemyName.En` |  | 114 | 69 |  |  | `"Cyclops"` (7), `"Bifrest"` (3), `"Black Knight"` (3) |
 | `EnemyName.Jp` |  | 114 | 69 |  |  | `"Cyclops"` (7), `"Bifrest"` (3), `"Black Knight"` (3) |
 | `SrqrId.PathCRC` |  | 172 | 2 | `0` | `1815401762` | `1815401762` (119), `0` (53) |
 | `SrqrId.ResourceID` |  | 172 | 2 | `0` | `1620658146629702946` | `1620658146629702946` (119), `0` (53) |
 | `SrqrId.Type` |  | 172 | 2 | `0` | `377338879` | `377338879` (119), `0` (53) |
 | `SrqrId.TypeName` |  | 172 | 2 |  |  | `"rSoundStreamRequest"` (119), `"0"` (53) |
+
+Names from [`names.tsv`](../../names/names.tsv), the game's message files: `ui/gui_cmn/ui/00_message/enemy/enemy_name.gmd` (`ENEMY_NAME_106`, `ENEMY_NAME_271`, `ENEMY_NAME_35`).
 
 #### Classes the extractor names
 

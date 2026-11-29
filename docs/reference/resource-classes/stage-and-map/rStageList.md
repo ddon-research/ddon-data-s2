@@ -140,10 +140,12 @@ Each run of digits is `#`.
 | `StageId` |  | 371 | 371 | `1` | `472` | `1` (1), `10` (1), `100` (1) |
 | `StageName.En` |  | 371 | 332 |  |  | `"House"` (15), `"Ancient Place of Rituals"` (4), `"Gritten Fort"` (4) |
 | `StageName.Jp` |  | 371 | 332 |  |  | `"House"` (15), `"Ancient Place of Rituals"` (4), `"Gritten Fort"` (4) |
-| `StageNo` |  | 371 | 371 | `0` | `9001` | `0` (1), `1` (1), `10` (1) |
+| `StageNo` |  | 371 | 371 | `0` (st0000 テストステージ〈174〉) | `9001` (クラン拠点ボードクエスト用検証部屋〈460〉) | `0` (st0000 テストステージ〈174〉) (1), `1` (st0001 裏読み検証ステージ〈175〉) (1), `10` (st0010 背景検証部屋〈184〉) (1) |
 | `Type` |  | 371 | 5 | `0` | `4` | `4` (292), `3` (55), `2` (11) |
 | `TypeName` |  | 371 | 5 |  |  | `"STAGE_TYPE_DUNGEON"` (292), `"STAGE_TYPE_SAFE_AREA"` (55), `"STAGE_TYPE_FIELD"` (11) |
 | `Version` |  | 371 | 8 | `256` | `8240` | `256` (178), `512` (37), `258` (36) |
+
+Names from [`names.tsv`](../../names/names.tsv), the game's message files: `ui/gui_cmn/ui/00_message/common/stage_list.gmd` (`STAGE_NAME_174`, `STAGE_NAME_175`, `STAGE_NAME_184`, `STAGE_NAME_460`).
 
 #### Classes the extractor names
 

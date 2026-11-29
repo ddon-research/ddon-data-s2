@@ -35,9 +35,9 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 | Field | Offset | Values | Distinct | Least | Greatest | Commonest |
 | --- | --- | --- | --- | --- | --- | --- |
 | `mId` | 0x8 | 57 | 57 | `2` | `68` | `13` (1), `14` (1), `15` (1) |
-| `mMainWeaponId` | 0xc | 57 | 34 | `0` | `11392` | `0` (15), `10012` (2), `10017` (2) |
-| `mSubWeaponId` | 0x10 | 57 | 10 | `0` | `11387` | `0` (46), `10014` (2), `10019` (2) |
-| `mWearTopId` | 0x14 | 57 | 14 | `0` | `11203` | `0` (25), `9929` (9), `10041` (6) |
+| `mMainWeaponId` | 0xc | 57 | 34 | `0` | `11392` (人敵用_wp311024_28〈11392〉) | `0` (15), `10012` (人敵用_wp300000_1〈10012〉) (2), `10017` (人敵用_wp303000_2〈10017〉) (2) |
+| `mSubWeaponId` | 0x10 | 57 | 10 | `0` | `11387` (人敵用_wp304021_28〈11387〉) | `0` (46), `10014` (人敵用_wp301000_4〈10014〉) (2), `10019` (人敵用_wp304000_1〈10019〉) (2) |
+| `mWearTopId` | 0x14 | 57 | 14 | `0` | `11203` (人敵用wb240020_1_1〈11203〉) | `0` (25), `9929` (人敵用wb240024_0_0〈9929〉) (9), `10041` (人敵用wb240003_0_0〈10041〉) (6) |
 | `mWearBottomId` | 0x18 | 57 | 11 | `0` | `11207` | `0` (28), `9932` (9), `9930` (8) |
 | `mHeadId` | 0x1c | 57 | 12 | `0` | `11184` | `0` (39), `11184` (4), `10003` (2) |
 | `mArmorId` | 0x20 | 57 | 28 | `0` | `11406` | `0` (21), `9910` (5), `9909` (4) |
@@ -45,6 +45,8 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 | `mLegId` | 0x28 | 57 | 15 | `0` | `11198` | `0` (28), `10067` (9), `9923` (4) |
 | `mAccessoryId` | 0x2c | 57 | 12 | `0` | `11209` | `0` (38), `9916` (5), `9911` (2) |
 | `mJewelry` | 0x30 | 57 | 1 | `0` | `0` | `0` (57) |
+
+Names from [`names.tsv`](../../names/names.tsv), the game's message files: `ui/gui_cmn/ui/00_message/common/item_name.gmd` (`ITEM_NAME_3189`, `ITEM_NAME_3192`, `ITEM_NAME_3696`, `ITEM_NAME_6007`, `ITEM_NAME_6009`, `ITEM_NAME_6145`, `ITEM_NAME_9584`, `ITEM_NAME_9586`, `ITEM_NAME_9613`).
 
 ## Where the code reads it
 

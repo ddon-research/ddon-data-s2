@@ -10,6 +10,8 @@
 #
 # Run from anywhere:
 #   bash tools/docs/check.sh           every check and the build: what a docs change and a merge run
+#   bash tools/docs/check.sh --quick   every check before the build (about 10 s once the tools
+#                                      are installed): what a docs agent runs before it hands over
 #   bash tools/docs/check.sh --build   the strict build alone: what the Pages workflow publishes
 #
 # Each step prints its wall time and runs under a bound that names it when it hangs
@@ -28,10 +30,11 @@ mode=all
 case "${1:-}" in
   "") ;;
   --build) mode=build ;;
-  *) echo "usage: bash tools/docs/check.sh [--build]" >&2; exit 2 ;;
+  --quick) mode=quick ;;
+  *) echo "usage: bash tools/docs/check.sh [--quick | --build]" >&2; exit 2 ;;
 esac
 needed=(uv git)
-[ "$mode" = all ] && needed+=(node npm)
+[ "$mode" != build ] && needed+=(node npm)
 for tool in "${needed[@]}"; do
   command -v "$tool" >/dev/null || { echo "check.sh: $tool not found on PATH" >&2; exit 1; }
 done
@@ -166,7 +169,7 @@ abbreviations() {
 }
 
 step "python environment" 600 python_env
-if [ "$mode" = all ]; then
+if [ "$mode" != build ]; then
   step "npm tools" 600 node_tools
   export DOCS_NODE_MODULES="$node_dir/node_modules"
   export DOCS_MERMAID_CACHE="$cache_root/mermaid-rendered"
@@ -177,4 +180,5 @@ if [ "$mode" = all ]; then
   step "source links" 120 source_links
   step "abbreviations" 60 abbreviations
 fi
+[ "$mode" = quick ] && exit 0
 step "zensical build" 600 zensical_build

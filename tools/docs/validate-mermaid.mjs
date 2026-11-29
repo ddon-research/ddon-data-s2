@@ -104,11 +104,20 @@ if (pending.length) {
         const timeout = new Promise((_, reject) => {
           timer = setTimeout(() => reject(new Error(`no result in ${timeoutMs / 1000} s`)), timeoutMs);
         });
+        const started = performance.now();
         try {
           await Promise.race([mermaidCli.renderMermaid(browser, content, "svg", { backgroundColor: "white", mermaidConfig: {} }), timeout]);
           recordPass(content);
         } catch (error) {
-          console.error(`${label}: ${String(error?.message || error || "Mermaid failed").trim()}`);
+          // A failure names itself even with no message: the error's kind (a browser that went
+          // away under load rejects with a bare TargetCloseError or ProtocolError), whether the
+          // browser is still connected, and how long the diagram ran.
+          const seconds = ((performance.now() - started) / 1000).toFixed(1);
+          const message = String(error?.message ?? "").trim();
+          const kind = error?.name || error?.constructor?.name || typeof error;
+          const said = message || `${kind} with no message (${JSON.stringify(error) ?? String(error)})`;
+          const connected = browser.connected === false ? "; the browser is no longer connected" : "";
+          console.error(`${label}: ${said}, after ${seconds} s${connected}`);
           failures += 1;
         } finally {
           clearTimeout(timer);

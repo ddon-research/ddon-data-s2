@@ -50,9 +50,7 @@ DATED = {
 }
 
 # Files a running rewrite still holds; each entry goes when that rewrite lands.
-PENDING = {
-    "docs/explanation/": "the explanation pages' style rewrite removes these mentions",
-}
+PENDING = {}
 
 
 def sources():

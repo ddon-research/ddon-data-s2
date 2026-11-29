@@ -69,8 +69,8 @@ A function id becomes a talk state through `nTalk::funcId2TalkState`, which walk
 | 5 | `TALK_STATE_SHOP_EQUIP` | `FUNC_ID_SHOP_EQUIP` | 10 | 1001 Colette, 1002 Ferguson, 1303 Eterna, 1401 Yanks |
 | 6 | `TALK_STATE_SHOP_MATERIAL` | `FUNC_ID_SHOP_MATERIAL` | 6 | 1005 Kittredge, 1032 Gilliam, 1200 Walter, 1400 Miranda |
 | 7 | `TALK_STATE_INN` | `FUNC_ID_INN` | 23 | 559 Dirith, 1024 Barton, 1046 Lluvia, 1202 Harold |
-| 8 | `TALK_STATE_SHOP_WEAPON` | `` | 0 |  |
-| 9 | `TALK_STATE_SHOP_ARMOR` | `` | 0 |  |
+| 8 | `TALK_STATE_SHOP_WEAPON` | - | 0 |  |
+| 9 | `TALK_STATE_SHOP_ARMOR` | - | 0 |  |
 | 10 | `TALK_STATE_SKILL_ABILITY` | `FUNC_ID_SKILL_ABILITY` | 17 | 1202 Harold, 1302 Federico, 1402 Barclay, 1500 Gray |
 | 11 | `TALK_STATE_JOB_CHANGE` | `FUNC_ID_JOB_CHANGE` | 3 | 1028 Archibald, 1046 Lluvia, 2502 Audran |
 | 12 | `TALK_STATE_GRAND_MISSION` | `FUNC_ID_GRAND_MISSION` | 9 | 503 Travers, 1016 Duke, 1017 Logan, 1020 Hancock |
@@ -85,22 +85,22 @@ A function id becomes a talk state through `nTalk::funcId2TalkState`, which walk
 | 21 | `TALK_STATE_AREA_MASTER` | `FUNC_ID_AREA_MASTER` | 17 | 549 Bertrand, 1205 O'Neill, 1313 Alfred, 1412 Patricia |
 | 22 | `TALK_STATE_JOB_MASTER` | `FUNC_ID_JOB_MASTER` | 10 | 10 Theodor, 11 Vanessa, 1809 Oliver, 2107 Camus |
 | 24 | `TALK_STATE_BAZAAR` | `FUNC_ID_BAZAAR` | 4 | 1007 Owen, 1008 Mel, 1009 Joanna, 1033 McCormick |
-| 25 | `TALK_STATE_ITEM_BOX` | `` | 0 |  |
-| 26 | `TALK_STATE_DELIVERY_BOX` | `` | 0 |  |
-| 27 | `TALK_STATE_RIM_STONE` | `` | 0 |  |
-| 28 | `TALK_STATE_WARP_AREA` | `` | 0 |  |
-| 29 | `TALK_STATE_WARP_STAGE` | `` | 0 |  |
-| 30 | `TALK_STATE_WARP_GOLD_DRAGON` | `` | 0 |  |
-| 31 | `TALK_STATE_BOARD_LIGHT_QUEST` | `` | 0 |  |
-| 32 | `TALK_STATE_BOARD_EVENT_QUEST` | `` | 0 |  |
-| 33 | `TALK_STATE_BOARD_RANKING` | `` | 0 |  |
-| 34 | `TALK_STATE_WARP_BOUTO` | `` | 0 |  |
-| 35 | `TALK_STATE_WARP_DANGEON` | `` | 0 |  |
+| 25 | `TALK_STATE_ITEM_BOX` | - | 0 |  |
+| 26 | `TALK_STATE_DELIVERY_BOX` | - | 0 |  |
+| 27 | `TALK_STATE_RIM_STONE` | - | 0 |  |
+| 28 | `TALK_STATE_WARP_AREA` | - | 0 |  |
+| 29 | `TALK_STATE_WARP_STAGE` | - | 0 |  |
+| 30 | `TALK_STATE_WARP_GOLD_DRAGON` | - | 0 |  |
+| 31 | `TALK_STATE_BOARD_LIGHT_QUEST` | - | 0 |  |
+| 32 | `TALK_STATE_BOARD_EVENT_QUEST` | - | 0 |  |
+| 33 | `TALK_STATE_BOARD_RANKING` | - | 0 |  |
+| 34 | `TALK_STATE_WARP_BOUTO` | - | 0 |  |
+| 35 | `TALK_STATE_WARP_DANGEON` | - | 0 |  |
 | 36 | `TALK_STATE_HISTORY` | `FUNC_ID_HISTORY` | 1 | 4 Joseph |
-| 37 | `TALK_STATE_PAWN_REVIVE` | `` | 0 |  |
+| 37 | `TALK_STATE_PAWN_REVIVE` | - | 0 |  |
 | 39 | `TALK_STATE_END_QUEST` | `FUNC_ID_END_QUEST` | 2 | 550 Isaac, 1013 Seneka |
 | 40 | `TALK_STATE_REVIVAL_RECOVER` | `FUNC_ID_REVIVAL_RECOVER` | 2 | 4702 Ophelia, 4757 Diadora |
-| 41 | `TALK_STATE_ITEM_BOX_EXT` | `` | 0 |  |
+| 41 | `TALK_STATE_ITEM_BOX_EXT` | - | 0 |  |
 | 42 | `TALK_STATE_STAMP_BONUS` | `FUNC_ID_STAMP_BONUS` | 1 | 4702 Ophelia |
 | 43 | `TALK_STATE_ACCEPT_REWARD` | `FUNC_ID_ACCEPT_REWARD` | 6 | 1017 Logan, 1020 Hancock, 1025 Cornelia, 1027 Alan |
 | 44 | `TALK_STATE_GACHA` | `FUNC_ID_GACHA` | 1 | 1030 Cameron |
@@ -108,10 +108,10 @@ A function id becomes a talk state through `nTalk::funcId2TalkState`, which walk
 | 46 | `TALK_STATE_RECOVER_WEAK` | `FUNC_ID_RECOVER_WEAK` | 23 | 559 Dirith, 1024 Barton, 1046 Lluvia, 1202 Harold |
 | 47 | `TALK_STATE_CREATE_MY_PAWN` | `FUNC_ID_CREATE_MY_PAWN` | 1 | 1 The White Dragon |
 | 48 | `TALK_STATE_APPRAISE` | `FUNC_ID_APPRAISE` | 1 | 4706 Gregory |
-| 49 | `TALK_STATE_PARTNER_PAWN` | `` | 0 |  |
+| 49 | `TALK_STATE_PARTNER_PAWN` | - | 0 |  |
 | 50 | `TALK_STATE_ORB_PL_POWER_UP2` | `FUNC_ID_ORB_PL_POWER_UP2` | 1 | 1 The White Dragon |
 | 51 | `TALK_STATE_ACHIEVEMENT` | `FUNC_ID_ACHIEVEMENT` | 1 | 4726 Julia |
-| 54 | `TALK_STATE_BOX_GACHA` | `` | 0 |  |
+| 54 | `TALK_STATE_BOX_GACHA` | - | 0 |  |
 | 55 | `TALK_STATE_PAWN_EXPEDITION_SALLY` | `FUNC_ID_PAWN_EXPEDITION_SALLY` | 1 | 7150 自宅用ポーン枠２ *(JP)* |
 | 56 | `TALK_STATE_PAWN_EXPEDITION_REWARD` | `FUNC_ID_PAWN_EXPEDITION_REWARD` | 1 | 7150 自宅用ポーン枠２ *(JP)* |
 | 57 | `TALK_STATE_PP_SHOP` | `FUNC_ID_PP_SHOP` | 1 | 1029 Renton |

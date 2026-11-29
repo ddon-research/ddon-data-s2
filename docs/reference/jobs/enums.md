@@ -6,13 +6,13 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 
 The job number itself is `nHuman::JOB_ENUM`: `JOB_ID_01` 1 to `JOB_ID_10` 10, `JOB_ID_NUM` 10, `JOB_ID_NONE` 255. The enums of the action components (`cpJob02` to `cpJob10`) name one vocation's own mechanics: the Priest's chant circles (`cpJob04::CUSTOM_WORK_*_CURCLE_TYPE`), the Shield Sage's element modes and walls (`cpJob05::CHANGE_ELEMENT_MODE`, `cSaintWallInfo::WALL_LEVEL`), the Alchemist's alchemy input (`cpJob09::SP_ALCHEMY_STAT`, `ELEMENT_BUTTON`), the Spirit Lancer's boost and spirits (`cpJob10::BOOST_MODE`, `cSpiritManager::SPIRIT_STATE`).
 
-Generated from the client's files; do not edit by hand.
+Generated from the export's headers and rendered bodies; do not edit by hand.
 
 <!-- generated: 28 enums, 406 enumerators -->
 
 ### `cpJob01::GUARD_COLL_INDEX`
 
-1 enumerators, 0 named by a rendered body; header `cpJob01.h`.
+1 enumerator, 0 named by a rendered body; header `cpJob01.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |

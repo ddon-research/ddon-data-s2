@@ -723,7 +723,7 @@ Generated from the client's files; do not edit by hand.
 
 ### `sCraftManager::ADD_EXP_RNO`
 
-1 enumerators, 0 named by a rendered body; header `sCraftManager.h`.
+1 enumerator, 0 named by a rendered body; header `sCraftManager.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |

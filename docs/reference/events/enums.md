@@ -4,7 +4,7 @@ Every enum the event and scenario headers declare (`sEventManager.h`, `cScenario
 
 The column *Rendered bodies naming it* counts the functions of the reconstruction whose [rendered body](../glossary.md#rendered-body) names the enumerator, qualified anywhere or bare in its own class's unit. A [stub](../glossary.md#stub) names nothing, and a value the code compares by number is not counted, so the count is a floor.
 
-Generated from the client's files; do not edit by hand.
+Generated from the export's headers and rendered bodies; do not edit by hand.
 
 ### `sEventManager::SYNC_FLAG`
 

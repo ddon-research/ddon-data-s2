@@ -63,4 +63,18 @@ The [packets](../glossary.md#packet) of the shops, the bazaar, the gacha and the
 | `S2C_GP_SHOP_GET_PAWN_LINEUP_RES` | `m_unResult`, `m_Items` | GP |
 | `S2C_SELL_ITEM_RES` | `m_nResult`, `m_ucPointType`, `m_unPoint` |  |
 
-Dropped, the name matched and the payload is another feature's: `C2S_JOB_VALUE_SHOP_BUY_ITEM_REQ` (-), `S2C_BUY_AREA_QUEST_HINT_RES` (-), `S2C_CLAN_SHOP_BUY_BUFF_ITEM_RES` (Common), `S2C_CLAN_SHOP_BUY_FUNCTION_ITEM_RES` (Common), `S2C_CLAN_SHOP_BUY_ITEM_NTC` (Clan), `S2C_CLAN_SHOP_GET_BUFF_ITEM_LIST_RES` (Clan), `S2C_CLAN_SHOP_GET_FUNCTION_ITEM_LIST_RES` (Clan), `S2C_JOB_VALUE_SHOP_BUY_ITEM_RES` (-), `S2C_JOB_VALUE_SHOP_GET_LINEUP_RES` (CharacterParam), `S2C_LIGHT_QUEST_GP_COMPLETE_RES` (Quest), `S2C_NETCAFE_ERROR_NTC` (-).
+Dropped: the name matched one of the broader tokens, but the payload is another feature's or carries no `CData`. A group of *none* means the packet carries no `CData` of a packet-data header; the last column names the page that lists it, or *none*.
+
+| Packet | Payload group | Listed on |
+| --- | --- | --- |
+| `C2S_JOB_VALUE_SHOP_BUY_ITEM_REQ` | none | none |
+| `S2C_BUY_AREA_QUEST_HINT_RES` | none | [other packets](../other-packets.md) |
+| `S2C_CLAN_SHOP_BUY_BUFF_ITEM_RES` | Common | [clans](../clans/packets.md) |
+| `S2C_CLAN_SHOP_BUY_FUNCTION_ITEM_RES` | Common | [clans](../clans/packets.md) |
+| `S2C_CLAN_SHOP_BUY_ITEM_NTC` | Clan | [clans](../clans/packets.md) |
+| `S2C_CLAN_SHOP_GET_BUFF_ITEM_LIST_RES` | Clan | [clans](../clans/packets.md) |
+| `S2C_CLAN_SHOP_GET_FUNCTION_ITEM_LIST_RES` | Clan | [clans](../clans/packets.md) |
+| `S2C_JOB_VALUE_SHOP_BUY_ITEM_RES` | none | [other packets](../other-packets.md) |
+| `S2C_JOB_VALUE_SHOP_GET_LINEUP_RES` | CharacterParam | [other packets](../other-packets.md) |
+| `S2C_LIGHT_QUEST_GP_COMPLETE_RES` | Quest | [other packets](../other-packets.md) |
+| `S2C_NETCAFE_ERROR_NTC` | none | [other packets](../other-packets.md) |

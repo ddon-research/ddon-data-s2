@@ -19,7 +19,7 @@ A [pawn](../../reference/glossary.md#pawn) is a companion the player recruits in
 | Lost and revived pawns | `mLostPawnList`; the rescue pawns' NPCs 9000 to 9009 | `S2C_PAWN_LOST_NOTICE` (`m_bIsLost`), `S2C_GET_LOST_PAWN_LIST_RES`, the revive answers |
 | Pawn expeditions, stats, history | NPC 7150's functions 55 and 56 | `S2C_PAWN_EXPEDITION_*`, `S2C_GET_PAWN_HISTORY_LIST_RES`, `S2C_GET_PAWN_TOTAL_SCORE_RES` |
 
-So the client holds how a pawn behaves and what it says, and the server holds which pawns exist, what each one is (its job, level, equipment, skills, looks and owner), who has hired it and what has happened to it. The exported headers name 137 pawn packets, 123 of them [S2C](../../reference/glossary.md#packet-direction) ([all of them, with their members](../../reference/pawns/files.md#the-packets)).
+So the client holds how a pawn behaves and what it says, and the server holds which pawns exist, what each one is (its job, level, equipment, skills, looks and owner), who has hired it and what has happened to it. The pawn reference lists 137 packet names, 123 [S2C](../../reference/glossary.md#packet-direction) and 14 C2S ([with their members](../../reference/pawns/files.md#the-packets)); the exported headers also declare 83 more pawn requests only as the game server's `Send_C2S_*` functions, 97 C2S names in all.
 
 ## The construction
 
@@ -104,7 +104,7 @@ Putting the pieces together, each side decides its own part of a pawn, as far as
 
 - **The client decides** how a pawn moves and fights (its action table and switches, the enemy's weak points from its `.pep`), which order it obeys (the order table), and what it says and when (the situation table and its personality's messages). The owner's client chooses its pawn's lines and sends them to the party; the others only show them.
 - **The server decides** which pawns a player owns and can hire, everything a pawn is (its `CDataPawnInfo`: level, jobs, equipment, skills, abilities, looks, owner, share range, likability), the hire and its price, whether a pawn is lost and how it is revived, which pawn talk is unlocked (`CDataUnlockPawnTalk`), the expeditions' rewards and the partner pawn's likability and presents. Its code is not in the ELF; the client only answers its packets.
-- **Where the evidence stops:** of the 123 S2C names, 26 are only mentioned in the exported headers (a handler, a forward declaration) and not defined, since the export reaches 86 of DWARF's 528 C2S classes and part of the S2C ones ([Network](../architecture/network/index.md)); and the order's transport to the party (`sGame::sendPawnOrder`) is not read here.
+- **Where the evidence stops:** of the 137 names the pawn reference lists, 26 (12 S2C, 14 C2S) are only mentioned in the exported headers (a handler, a forward declaration) and not defined, since the export reaches 86 of DWARF's 528 C2S classes and part of the S2C ones ([Network](../architecture/network/index.md)); and the order's transport to the party (`sGame::sendPawnOrder`) is not read here.
 
 ## Two pawn files, file by file
 

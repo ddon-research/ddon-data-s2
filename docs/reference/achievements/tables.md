@@ -35,25 +35,21 @@ The [packets](../glossary.md#packet) of the achievements, the stamp bonus and th
 
 ## The achievement table
 
-achievement.acv: 1318 records, ids 450 to 2548, 1318 distinct; MessageIndex == index for 1318
+`achievement.acv` holds 1,318 records with ids from 450 to 2,548, each id once, and every record's `MessageIndex` equals its index.
 
 | Category | Name (extractor) | Records | Trophy values | TargetNum range |
 | --- | --- | --- | --- | --- |
-| 1 | Adventure | 45 | 2: 10, 3: 7, 4: 28 | 1 to 3000 |
-| 2 | Combat | 280 | 2: 83, 3: 82, 4: 115 | 1 to 100000 |
+| 1 | Adventure | 45 | 2: 10, 3: 7, 4: 28 | 1 to 3,000 |
+| 2 | Combat | 280 | 2: 83, 3: 82, 4: 115 | 1 to 100,000 |
 | 3 | Growth | 98 | 2: 45, 3: 23, 4: 30 | 1 to 500 |
-| 4 | Collecting | 70 | 2: 24, 3: 21, 4: 25 | 1 to 1000 |
+| 4 | Collecting | 70 | 2: 24, 3: 21, 4: 25 | 1 to 1,000 |
 | 5 | Other | 825 | 0: 790, 3: 1, 4: 34 | 2 to 100 |
 
-`ui/uGUIArisenCardPop/ui/00_param/AchievementTotalInfo.ach`: 5 entries [45, 280, 98, 70, 35], sum 528
-
-`ui/uGUIArisenCard/ui/00_param/AchievementTotalInfo.ach`: 5 entries [45, 280, 98, 70, 35], sum 528
+The two header files, `ui/uGUIArisenCardPop/ui/00_param/AchievementTotalInfo.ach` and `ui/uGUIArisenCard/ui/00_param/AchievementTotalInfo.ach`, hold the same five entries, 45, 280, 98, 70 and 35 (528 in all): each category's count of records with a trophy, which is why Other's 825 records count 35 there ([Ids, categories and trophies](../../explanation/features/achievements.md#ids-categories-and-trophies)).
 
 The first record of each category:
 - 1: id 450, TargetNum 1, Trophy 4, "The Slumbering God": "Clear quest "The Slumbering God""
 - 2: id 582, TargetNum 100, Trophy 4, "100 War Veteran": "Kill 100 total enemies"
-- 3: id 1091, TargetNum 1, Trophy 4, "Seed of Life": "Get your first Health upgrade by
-
-offering Blood Orbs to the White Dragon"
+- 3: id 1091, TargetNum 1, Trophy 4, "Seed of Life": "Get your first Health upgrade by offering Blood Orbs to the White Dragon"
 - 4: id 1228, TargetNum 10, Trophy 4, "Treasure Beginner": "Open 10 chests"
 - 5: id 1073, TargetNum 5, Trophy 4, "Found a Rabbit!": "Hunt 5 Rabbits"

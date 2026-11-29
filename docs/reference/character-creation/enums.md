@@ -4,7 +4,7 @@ Every enum the editor's headers declare (`aCharacterEdit.h`, `uCharacterEdit.h`,
 
 The column *Rendered bodies naming it* counts the functions of the reconstruction whose [rendered body](../glossary.md#rendered-body) names the enumerator, qualified anywhere or bare in its own class's unit; a [stub](../glossary.md#stub) names nothing, so the count is a floor.
 
-Generated from the client's files; do not edit by hand.
+Generated from the export's headers and rendered bodies; do not edit by hand.
 
 ### `aCharacterEditGame::(unnamed)`
 

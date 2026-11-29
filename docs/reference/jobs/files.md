@@ -9,20 +9,20 @@ Generated from the client's files (do not edit by hand): 102 files of 13 classes
 
 ## Per job
 
-| Job | Name | Name (JP) | `job%02d` entries | `job%02d.jlt2` | Custom skills (`.csd`) | Core skills (`.nsd`) | Chant files | Master [quest](../glossary.md#quest), area (rank) |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Fighter | ファイター | 104 | 22 rows | 14 | 11 |  | 60000050, Hidell Plains (0) |
-| 2 | Seeker | シーカー | 92 | 22 rows | 14 | 14 |  | 60000054, Dowe Valley (5) |
-| 3 | Hunter | ハンター | 152 | 22 rows | 14 | 12 |  | 60000052, Volden Mines (0) |
-| 4 | Priest | プリースト | 138 | 22 rows | 14 | 9 | `job04.chant` | 60000051, Mysree Forest (0) |
-| 5 | Shield Sage | シールドセージ | 168 | 22 rows | 14 | 13 | `job05.chant` | 60000053, Breya Coast (0) |
-| 6 | Sorcerer | ソーサラー | 156 | 22 rows | 14 | 7 | `job06.chant`, `chantcommand.mgcc`, `magicword.mcw` | 60000055, Mysree Forest (5) |
-| 7 | Warrior | ウォリアー | 111 | 22 rows | 14 | 10 |  | 60000057, Eastern Zandora (3) |
-| 8 | Element Archer | エレメントアーチャー | 142 | 22 rows | 14 | 12 |  | 60000056, Deenan Woods (5) |
-| 9 | Alchemist | アルケミスト | 190 | 22 rows | 10 | 13 |  | 60000058, Mergoda Ruins (6) |
-| 10 | Spirit Lancer | スピリットランサー | 195 | none | 8 | 13 |  | 60200051, Farana Plains (0) |
+| Job | Name | Name (JP) | `job%02d` entries | `job%02d.jlt2` | Custom skills (`.csd`) | Core skills (`.nsd`) | Chant files | Master [quest](../glossary.md#quest), area (rank) | Trial (`JobTutorialQuestId`) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | Fighter | ファイター | 104 | 22 rows | 14 | 11 |  | 60000050, Hidell Plains (0) | 60000003 |
+| 2 | Seeker | シーカー | 92 | 22 rows | 14 | 14 |  | 60000054, Dowe Valley (5) | 60000005 |
+| 3 | Hunter | ハンター | 152 | 22 rows | 14 | 12 |  | 60000052, Volden Mines (0) | 60000007 |
+| 4 | Priest | プリースト | 138 | 22 rows | 14 | 9 | `job04.chant` | 60000051, Mysree Forest (0) | 60000004 |
+| 5 | Shield Sage | シールドセージ | 168 | 22 rows | 14 | 13 | `job05.chant` | 60000053, Breya Coast (0) | 60000006 |
+| 6 | Sorcerer | ソーサラー | 156 | 22 rows | 14 | 7 | `job06.chant`, `chantcommand.mgcc`, `magicword.mcw` | 60000055, Mysree Forest (5) | 60000008 |
+| 7 | Warrior | ウォリアー | 111 | 22 rows | 14 | 10 |  | 60000057, Eastern Zandora (3) | 60000010 |
+| 8 | Element Archer | エレメントアーチャー | 142 | 22 rows | 14 | 12 |  | 60000056, Deenan Woods (5) | 60000009 |
+| 9 | Alchemist | アルケミスト | 190 | 22 rows | 10 | 13 |  | 60000058, Mergoda Ruins (6) | 60000011 |
+| 10 | Spirit Lancer | スピリットランサー | 195 | none | 8 | 13 |  | 60200051, Farana Plains (0) | 60200050 |
 
-Every job starts at level 18 in `jobMasterCtrl.jmc` (`StartJobLevel`); the trials (`JobTutorialQuestId`) are 60000003 to 60000011 for jobs 1 to 9 and 60200050 for job 10. `base.jobbase` has nine rows, jobs 1 to 9; the Spirit Lancer has neither a row there nor a `.jlt2` in this dump.
+Every job starts at level 18 in `jobMasterCtrl.jmc` (`StartJobLevel`); the trials (`JobTutorialQuestId`, the table's last column) are 60000003 to 60000011 for jobs 1 to 9, in another order than the job numbers, and 60200050 for job 10. `base.jobbase` has nine rows, jobs 1 to 9; the Spirit Lancer has neither a row there nor a `.jlt2` in this dump.
 
 Each archive `job%02d` holds four tables under `obj\pl\pl000000\param\`: `adjustparam\job<2>param` (rAdjustParam), `jump\job<2>jmpparam` (rJumpParamTbl), `shellparam\job<2>` (rShlParamList) and `stamina\job<2>` (rStaminaDecTbl); job 4, 5 and 6 add `magicchantparam\job<2>` (rMagicChantParam), and job 6 `chantcommand\chantcommand` (rMagicCommandList, 27 entries) and `chantcommand\magicword` (rMagicCommandWord, 15). The rest of each archive is the job's effects, textures, models, motions and sounds.
 

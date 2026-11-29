@@ -22,17 +22,7 @@ Inverse kinematics (IK) bends a limb so that its end reaches a point, a foot ont
 Two further control files act on the finished pose. A head control file, [rHeadCtrl](../../reference/resource-classes/animation-and-motion/rHeadCtrl.md) (266 files), turns the head to look at a target and shares the turn out over the neck and head joints, two to four of them in most files. A shake control file, [rShakeCtrl](../../reference/resource-classes/animation-and-motion/rShakeCtrl.md) (405 files, most of them a body's `_damage` shake), makes a hit body shudder, joint by joint, each passing part of its shake on to the next.
 
 ```mermaid
-flowchart TD
-  ML[rMotionList] --> POSE[the animated pose]
-  MP[rMotionParam] -->|blend, IK bits per motion| POSE
-  POSE --> JX[rJointEx2: helper joints]
-  POSE --> CH[rCnsTinyChain: swinging joints]
-  POSE --> IK[rIKCtrl]
-  IK --> CIK[rCnsIK per limb]
-  IK --> FB[rFullbodyIKHuman2]
-  POSE --> LEG[rLegCtrl: feet on the ground]
-  POSE --> HEAD[rHeadCtrl: look at]
-  POSE --> SH[rShakeCtrl: hit shake]
+--8<-- "diagrams/resources-character-animation-pose.mmd"
 ```
 
 The diagram answers which files act on the pose a motion produces; an arrow points from what supplies a pose or a setting to what uses it. The order in which the game applies them is not examined here.

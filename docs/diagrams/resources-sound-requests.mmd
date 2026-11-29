@@ -1,0 +1,6 @@
+flowchart LR
+  G[the game: a request number] --> R[rSoundRequest]
+  R -->|element: bank and program| B[rSoundBank]
+  B -->|element: path| W[sound source, a wave]
+  G2[the game: a stream request number] --> S[rSoundStreamRequest]
+  S -->|element: source| W2[streamed wave]

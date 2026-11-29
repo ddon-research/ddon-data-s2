@@ -12,12 +12,7 @@ The game never names a wave. A character, an enemy or an object plays a sound by
 The bank, an [rSoundBank](../../reference/resource-classes/sound/rSoundBank.md) (7,175 files), is the instrument. Its program is the unit a request plays, and a program chooses among a run of elements, one after another or at random, which is how a footstep or a sword swing sounds a little different each time. An element is one wave with its playing settings: level, pan and pitch with random spreads, a volume and a pitch envelope, a filter, and the key and velocity ranges it answers. The wave itself is a sound source, created by the bank's load from the element's path: on the PS4 an ATRAC9 source, on the PC a Microsoft ADPCM wave ([rSoundSourceMSADPCM](../../reference/resource-classes/sound/rSoundSourceMSADPCM.md), 90,483 files).
 
 ```mermaid
-flowchart LR
-  G[the game: a request number] --> R[rSoundRequest]
-  R -->|element: bank and program| B[rSoundBank]
-  B -->|element: path| W[sound source, a wave]
-  G2[the game: a stream request number] --> S[rSoundStreamRequest]
-  S -->|element: source| W2[streamed wave]
+--8<-- "diagrams/resources-sound-requests.mmd"
 ```
 
 The diagram answers which file leads to the wave: an arrow points from what the game or a file names to what that name loads.

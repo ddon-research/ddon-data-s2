@@ -16,20 +16,7 @@ The middle layer says *what* the effect is. An [rEffectList](../../reference/res
 The bottom layer supplies the *material* the units draw with. When an effect list loads, `setupResourceInfo` walks its units and creates what each names: textures, a texture animation ([rEffectAnim](../../reference/resource-classes/effect/rEffectAnim.md), sequences of patterns cut from a texture, 11,125 files), a model, a ribbon's geometry ([rEffectStrip](../../reference/resource-classes/effect/rEffectStrip.md)), and, through the generator, a controller vibration ([rVibration](../../reference/resource-classes/effect/rVibration.md)) and a sound request ([rSoundRequest](../../reference/resource-classes/sound/rSoundRequest.md)). A unit can also name other effect lists to play when a particle bounces or ends, and a grass wind ([rGrassWind](../../reference/resource-classes/effect/rGrassWind.md)) that bends the grass around the effect.
 
 ```mermaid
-flowchart TD
-  P[rEffectProvider] -->|element: up to 8| L[rEffectList]
-  P -->|element: 1| D[rEffect2D]
-  E[rEmEffectTable] -.->|group and element| P
-  L --> T[rTexture]
-  L --> A[rEffectAnim]
-  L --> M[rModel]
-  L --> S[rEffectStrip]
-  L --> V[rVibration]
-  L --> R[rSoundRequest]
-  L --> G[rGrassWind]
-  L -->|bounce, finish| L
-  D --> A
-  D --> M
+--8<-- "diagrams/resources-effects-references.mmd"
 ```
 
 The diagram answers which file creates which when it loads: a solid arrow is a resource the load creates from a path; the dashed arrow is a reference by number into a provider that is already loaded.

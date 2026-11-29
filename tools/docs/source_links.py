@@ -439,20 +439,25 @@ def pages(root: Path, site: Site):
         yield path, path.relative_to(root / site.docs).as_posix()
 
 
-STAMP = Path(__file__).resolve().parent / ".cache" / "source-links.stamp"
+STAMP = "source-links.stamp"
 
 
 def stamp(root: Path) -> None:
-    """Writes the build's link inputs (the origin, the commit, this file's text) where
-    zensical.toml's `watch` names them, rewriting the file only when they change: Zensical keeps
-    each rendered page until a watched file's time changes, so a new commit renders every page
-    with its own links, and an unchanged one renders none again."""
+    """Writes the build's link inputs (the origin, the commit, this file's text) to the file
+    zensical.toml's `watch` names `source-links.stamp`, rewriting it only when they change:
+    Zensical keeps each rendered page until a watched file's time changes, so a new commit renders
+    every page with its own links, and an unchanged one renders none again."""
+    config = tomllib.loads((root / "zensical.toml").read_text(encoding="utf-8"))
+    watched = [name for name in config["project"].get("watch", []) if name.endswith(STAMP)]
+    if len(watched) != 1:
+        raise SystemExit(f"source_links: zensical.toml's watch must name one {STAMP}, the links' stamp")
+    path = root / watched[0]
     slug, commit = origin(root)
     digest = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
     text = f"{slug} {commit} {digest}\n"
-    if not STAMP.is_file() or STAMP.read_text(encoding="utf-8") != text:
-        STAMP.parent.mkdir(parents=True, exist_ok=True)
-        STAMP.write_text(text, encoding="utf-8", newline="")
+    if not path.is_file() or path.read_text(encoding="utf-8") != text:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8", newline="")
 
 
 def main(argv: list[str]) -> int:

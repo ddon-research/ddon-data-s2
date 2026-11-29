@@ -277,12 +277,15 @@ cSetInfoGeneralPoint	docs/reference/data-classes/stage-and-map/cSetInfoGeneralPo
 cSetInfoNpc	docs/reference/data-classes/stage-and-map/cSetInfoNpc.md	1	16	120	rLayout	extractor	13648
 cSetInfoOm	docs/reference/data-classes/stage-and-map/cSetInfoOm.md	1	20	112	rLayout	extractor	13648
 cSetInfoOmBadStatus	docs/reference/data-classes/stage-and-map/cSetInfoOmBadStatus.md	1	4	160	rLayout	extractor	13648
+cSetInfoOmBlock	docs/reference/data-classes/stage-and-map/cSetInfoOmBlock.md	1	1	120	rLayout	extractor	13648
 cSetInfoOmBoard	docs/reference/data-classes/stage-and-map/cSetInfoOmBoard.md	1	1	120	rLayout	extractor	13648
 cSetInfoOmBowlOfLife	docs/reference/data-classes/stage-and-map/cSetInfoOmBowlOfLife.md	1	9	128	rLayout	extractor	13648
+cSetInfoOmBreakTarget	docs/reference/data-classes/stage-and-map/cSetInfoOmBreakTarget.md	1	1	120	rLayout	extractor	13648
 cSetInfoOmCtrl	docs/reference/data-classes/stage-and-map/cSetInfoOmCtrl.md	1	6	296	rLayout	extractor	13648
 cSetInfoOmCtrl::cLinkParam	docs/reference/data-classes/stage-and-map/cSetInfoOmCtrl.cLinkParam.md	1	7	40	rLayout	extractor	13648
 cSetInfoOmDoor	docs/reference/data-classes/stage-and-map/cSetInfoOmDoor.md	1	7	160	rLayout	extractor	13648
 cSetInfoOmElfSW	docs/reference/data-classes/stage-and-map/cSetInfoOmElfSW.md	1	1	120	rLayout	extractor	13648
+cSetInfoOmEx	docs/reference/data-classes/stage-and-map/cSetInfoOmEx.md	1	1	120	rLayout	extractor	13648
 cSetInfoOmFall	docs/reference/data-classes/stage-and-map/cSetInfoOmFall.md	1	1	120	rLayout	extractor	13648
 cSetInfoOmGather	docs/reference/data-classes/stage-and-map/cSetInfoOmGather.md	1	4	128	rLayout	extractor	13648
 cSetInfoOmHakuryuu	docs/reference/data-classes/stage-and-map/cSetInfoOmHakuryuu.md	1	1	120	rLayout	extractor	13648
@@ -290,6 +293,8 @@ cSetInfoOmHeal	docs/reference/data-classes/stage-and-map/cSetInfoOmHeal.md	1	1	1
 cSetInfoOmLadder	docs/reference/data-classes/stage-and-map/cSetInfoOmLadder.md	1	1	120	rLayout	extractor	13648
 cSetInfoOmLever	docs/reference/data-classes/stage-and-map/cSetInfoOmLever.md	1	3	128	rLayout	extractor	13648
 cSetInfoOmNav	docs/reference/data-classes/stage-and-map/cSetInfoOmNav.md	1	1	128	rLayout	extractor	13648
+cSetInfoOmOldDoor	docs/reference/data-classes/stage-and-map/cSetInfoOmOldDoor.md	1	5	136	rLayout	extractor	13648
+cSetInfoOmOneWay	docs/reference/data-classes/stage-and-map/cSetInfoOmOneWay.md	1	1	192	rLayout	extractor	13648
 cSetInfoOmRange	docs/reference/data-classes/stage-and-map/cSetInfoOmRange.md	1	4	128	rLayout	extractor	13648
 cSetInfoOmText	docs/reference/data-classes/stage-and-map/cSetInfoOmText.md	1	3	128	rLayout	extractor	13648
 cSetInfoOmTreasureBox	docs/reference/data-classes/stage-and-map/cSetInfoOmTreasureBox.md	1	0	128	rLayout	extractor	13648

@@ -19,18 +19,16 @@
 
 ## Values
 
-No `cMagicCommand` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 1 file of the resource classes that hold `cMagicCommand`; no value of `cMagicCommand` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `cMagicCommand::MyDTI::newInstance` (`rMagicCommandList/rMagicCommand.cpp`)
-- `cMagicCommandList::exportBinary` (`rMagicCommandList/rMagicCommand.cpp`)
-- `cMagicCommandList::importBinary` (`rMagicCommandList/rMagicCommand.cpp`)
-- `~MtTypedArray` (`rMagicCommandList/rMagicCommand.cpp`)
+- `cMagicCommandList::exportBinary` (`recompilation/src/DD_ONLINE/prog/rMagicCommand.cpp`)
+- `cMagicCommandList::importBinary` (`recompilation/src/DD_ONLINE/prog/rMagicCommand.cpp`)
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rMagicCommandList`](../../resource-classes/game-data-other/rMagicCommandList.md)
+- The resource class: [`rMagicCommandList`](../../resource-classes/game-data-other/rMagicCommandList.md)
 
 <!-- data-model:generated end -->

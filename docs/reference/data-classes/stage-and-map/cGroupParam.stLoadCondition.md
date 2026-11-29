@@ -17,24 +17,24 @@
 | --- | --- | --- | --- | --- |
 | 0x0 | `(anonymous)` | `cGroupParam::stLoadCondition::anonymous_type` |  | The union of the bit-fields and their word `mLoadCondition`. |
 | 0x0 | `(anonymous)` | `anonymous_type` |  | The union of the bit-fields and their word `mLoadCondition`. |
-| 0x0 | `mLotFlag` | `u32` |  | Bit 0: the group loads only when its lot flag (`mLotFlagNo`) is set; the first `u32` boolean of `cGroupParam::load` *(the bit from the load; the meaning inferred: the name)*. |
-| 0x0 | `mLayoutFlag` | `u32` |  | Bit 1: gated by the layout flag of `mGuardData` *(the bit from the load; inferred: the name)*. |
-| 0x0 | `mRandomOnly` | `u32` |  | Bit 2: the group loads only by a random choice *(the bit from the load; inferred: the name)*. |
-| 0x0 | `mStage` | `u32` |  | Bit 3: gated by the stage `mLoadStageNo`, read right after *(the bit from the load; inferred: the name)*. |
-| 0x0 | `mVersion` | `u32` |  | A bit the load does not read: gated by `mLoadVersionNo` *(inferred: the name)*. |
-| 0x0 | `mOmit` | `u32` |  | A bit the load does not read *(inferred: the group may be left out, from the name)*. |
+| 0x0, bit 0 | `mLotFlag` | `u32 : 1` | 1 bits | Bit 0: the group loads only when its lot flag (`mLotFlagNo`) is set; the first `u32` boolean of `cGroupParam::load` *(the bit from the load; the meaning inferred: the name)*. |
+| 0x0, bit 1 | `mLayoutFlag` | `u32 : 1` | 1 bits | Bit 1: gated by the layout flag of `mGuardData` *(the bit from the load; inferred: the name)*. |
+| 0x0, bit 2 | `mRandomOnly` | `u32 : 1` | 1 bits | Bit 2: the group loads only by a random choice *(the bit from the load; inferred: the name)*. |
+| 0x0, bit 3 | `mStage` | `u32 : 1` | 1 bits | Bit 3: gated by the stage `mLoadStageNo`, read right after *(the bit from the load; inferred: the name)*. |
+| 0x0, bit 4 | `mVersion` | `u32 : 1` | 1 bits | A bit the load does not read: gated by `mLoadVersionNo` *(inferred: the name)*. |
+| 0x0, bit 5 | `mOmit` | `u32 : 1` | 1 bits | A bit the load does not read *(inferred: the group may be left out, from the name)*. |
 | 0x0 | `mLoadCondition` | `u32` |  | The whole word; the load sets bits 0 to 3 through it. |
 
 ## Values
 
-No `cGroupParam::stLoadCondition` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 2,054 files of the resource classes that hold `cGroupParam::stLoadCondition`; no value of `cGroupParam::stLoadCondition` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-No function outside these classes' own methods names them.
+No function outside the class's own methods names it.
 
 ## Related
 
-- The resource: [`rLayoutGroupParamList`](../../resource-classes/stage-and-map/rLayoutGroupParamList.md)
+- The resource class: [`rLayoutGroupParamList`](../../resource-classes/stage-and-map/rLayoutGroupParamList.md)
 
 <!-- data-model:generated end -->

@@ -24,7 +24,7 @@ Enemy terrain-collision ("scr") adjustments: per size class, the collision radiu
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 1 archive entry with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 1 of 1 file (all-roots run t649) |
+| Load | 1 of 1 file |
 | Save | own 0; derived 1 of 1 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -43,7 +43,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/em_common/obj/em/emParams/em.em_scr_adj` (120 bytes): 7 records of `cEmScrAdjust` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/em_common/obj/em/emParams/em.em_scr_adj` (120 bytes): 7 records of `cEmScrAdjust` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mRadius` | `mHeight` | `mFallLimit` | `mNormalCheckRange` |
 | --- | --- | --- | --- |
@@ -58,7 +58,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 An `rEmScrAdjust` (`em.em_scr_adj`) holds seven rows of a radius, a height, a fall limit and a slope check range *(inferred from the names; the rows are not keyed, and no reader beyond the load)*.
 
 <!-- data-model:generated begin -->
-The classes `rEmScrAdjust` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rEmScrAdjust` holds its data in: 2 types with 4 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rEmScrAdjust.mmd"
@@ -93,15 +93,7 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cEmScrAdjust::MyDTI::newInstance` (`rEmScrAdjust/rEmScrAdjust.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rEmScrAdjust/rEmScrAdjust.cpp`)
-- `getDataNum` (`rEmScrAdjust/rEmScrAdjust.cpp`)
-- `load` (`rEmScrAdjust/rEmScrAdjust.cpp`)
-- `loadCore` (`rEmScrAdjust/rEmScrAdjust.cpp`)
-- `save` (`derived/rEmScrAdjust.save.cpp`)
-- `~rTbl2` (`rEmScrAdjust/rEmScrAdjust.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rEmScrAdjust`, which the export leaves out
 
 <!-- data-model:generated end -->
 

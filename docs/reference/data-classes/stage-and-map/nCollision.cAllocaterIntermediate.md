@@ -16,15 +16,15 @@ No data members.
 
 ## Values
 
-No `nCollision::cAllocaterIntermediate` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 3,141 files of the resource classes that hold `nCollision::cAllocaterIntermediate`; no value of `nCollision::cAllocaterIntermediate` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-No function outside these classes' own methods names them.
+No function outside the class's own methods names it.
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rZone`](../../resource-classes/stage-and-map/rZone.md)
+- The resource class: [`rZone`](../../resource-classes/stage-and-map/rZone.md)
 
 <!-- data-model:generated end -->

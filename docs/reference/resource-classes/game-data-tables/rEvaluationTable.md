@@ -24,7 +24,7 @@ How enemies weigh their evaluation categories: each record gives a category, its
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 1 of 1 file (all-roots run t649) |
+| Load | 1 of 1 file |
 | Save | own 0; derived 1 of 1 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -44,7 +44,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/em_common/obj/em/emParams/evaluation.evl` (148 bytes): 7 records of `cEvaluationTable` (32 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/em_common/obj/em/emParams/evaluation.evl` (148 bytes): 7 records of `cEvaluationTable` (32 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mEvalutionCategory` | `mEvalutionCategoryMax` | `mEvalutionCategoryDecPer` | `mEvalutionCategoryHosei` | `mEvalutionCategoryEizokuHosei` |
 | --- | --- | --- | --- | --- |
@@ -61,7 +61,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 How an enemy rates what the players do to it, in seven categories: each [`cEvaluationTable`](../../data-classes/game-data-tables/cEvaluationTable.md) record is a category with its maximum, its decay and two corrections, in one file every enemy shares. Which deeds the categories count is not traced; see [Enemy behaviour tables](../../../explanation/resources/enemy-behaviour-tables.md).
 
 <!-- data-model:generated begin -->
-The classes `rEvaluationTable` holds its data in, from the DWARF layout records: 2 types with 5 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rEvaluationTable` holds its data in: 2 types with 5 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rEvaluationTable.mmd"
@@ -96,18 +96,10 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cEvaluationName::cEvaluation::getCategoryData` (`shared/cEvaluation.cpp`)
-- `cEvaluationName::cEvaluation::getCategoryMax` (`shared/cEvaluation.cpp`)
-- `cEvaluationName::cEvaluation::setResource` (`shared/cEvaluation.cpp`)
-- `cEvaluationTable::MyDTI::newInstance` (`rEvaluationTable/rEvaluationTable.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rEvaluationTable/rEvaluationTable.cpp`)
-- `getDataNum` (`rEvaluationTable/rEvaluationTable.cpp`)
-- `load` (`rEvaluationTable/rEvaluationTable.cpp`)
-- `loadCore` (`rEvaluationTable/rEvaluationTable.cpp`)
-- `save` (`derived/rEvaluationTable.save.cpp`)
-- `~rTbl2` (`rEvaluationTable/rEvaluationTable.cpp`)
+- `cEvaluationName::cEvaluation::getCategoryData` (`recompilation/src/DD_ONLINE/prog/cEvaluation.cpp`)
+- `cEvaluationName::cEvaluation::getCategoryMax` (`recompilation/src/DD_ONLINE/prog/cEvaluation.cpp`)
+- `cEvaluationName::cEvaluation::setResource` (`recompilation/src/DD_ONLINE/prog/cEvaluation.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rEvaluationTable`, which the export leaves out
 
 <!-- data-model:generated end -->
 

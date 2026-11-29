@@ -51,22 +51,14 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cWeatherParamInfo::MyDTI::newInstance` (`shared/rWeatherInfo.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rWeatherInfo.cpp`)
-- `getDataNum` (`shared/rWeatherInfo.cpp`)
-- `load` (`shared/rWeatherInfo.cpp`)
-- `loadCore` (`shared/rWeatherInfo.cpp`)
-- `rWeatherParamInfoTbl::loadData` (`shared/rWeatherInfo.cpp`)
-- `sWeatherManager::initWeatherCloudSub` (`rLayout/sWeatherManager.cpp`)
-- `sWeatherManager::setWeatherID` (`rLayout/sWeatherManager.cpp`)
-- `save` (`derived/rWeatherParamInfoTbl.save.cpp`)
-- `~rTbl2` (`shared/rWeatherInfo.cpp`)
+- `rWeatherParamInfoTbl::loadData` (`recompilation/src/DD_ONLINE/prog/rWeatherInfo.cpp`)
+- `sWeatherManager::initWeatherCloudSub` (`recompilation/src/DD_ONLINE/prog/sWeatherManager.cpp`)
+- `sWeatherManager::setWeatherID` (`recompilation/src/DD_ONLINE/prog/sWeatherManager.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rWeatherParamInfoTbl`, which the export leaves out
 
 ## Related
 
 - Base: [`cWeatherObjectRes`](../shared/cWeatherObjectRes.md)
-- The resource: [`rWeatherParamInfoTbl`](../../resource-classes/stage-and-map/rWeatherParamInfoTbl.md)
+- The resource class: [`rWeatherParamInfoTbl`](../../resource-classes/stage-and-map/rWeatherParamInfoTbl.md)
 
 <!-- data-model:generated end -->

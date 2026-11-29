@@ -26,20 +26,12 @@ No field holds a printed value.
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cPushRate::MyDTI::newInstance` (`rPushRate/rPushRate.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rPushRate/rPushRate.cpp`)
-- `getDataNum` (`rPushRate/rPushRate.cpp`)
-- `load` (`rPushRate/rPushRate.cpp`)
-- `loadCore` (`rPushRate/rPushRate.cpp`)
-- `rPushRate::loadData` (`rPushRate/rPushRate.cpp`)
-- `save` (`derived/rPushRate.save.cpp`)
-- `~rTbl2` (`rPushRate/rPushRate.cpp`)
+- `rPushRate::loadData` (`recompilation/src/DD_ONLINE/prog/rPushRate.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rPushRate`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rPushRate`](../../resource-classes/collision-and-physics/rPushRate.md)
+- The resource class: [`rPushRate`](../../resource-classes/collision-and-physics/rPushRate.md)
 
 <!-- data-model:generated end -->

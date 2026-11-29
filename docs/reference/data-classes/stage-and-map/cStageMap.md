@@ -35,23 +35,15 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cStageMap::MyDTI::newInstance` (`rStageMap/rStageMap.cpp`)
-- `deleteData` (`rStageMap/rStageMap.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rStageMap/rStageMap.cpp`)
-- `getDataNum` (`rStageMap/rStageMap.cpp`)
-- `load` (`rStageMap/rStageMap.cpp`)
-- `loadCore` (`rStageMap/rStageMap.cpp`)
-- `rStageMap::isField` (`rStageMap/rStageMap.cpp`)
-- `rStageMap::isPartsStage` (`rStageMap/rStageMap.cpp`)
-- `rStageMap::loadData` (`rStageMap/rStageMap.cpp`)
-- `save` (`derived/rStageMap.save.cpp`)
-- `~rTbl2` (`rStageMap/rStageMap.cpp`)
+- `rStageMap::isField` (`recompilation/src/DD_ONLINE/prog/rStageMap.cpp`)
+- `rStageMap::isPartsStage` (`recompilation/src/DD_ONLINE/prog/rStageMap.cpp`)
+- `rStageMap::loadData` (`recompilation/src/DD_ONLINE/prog/rStageMap.cpp`)
+- `rTbl2<cStageMap>::deleteData` (`recompilation/src/DD_ONLINE/prog/rStageMap.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rStageMap`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rStageMap`](../../resource-classes/stage-and-map/rStageMap.md)
+- The resource class: [`rStageMap`](../../resource-classes/stage-and-map/rStageMap.md)
 
 <!-- data-model:generated end -->

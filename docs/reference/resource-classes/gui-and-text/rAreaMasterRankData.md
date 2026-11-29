@@ -34,7 +34,7 @@ A default [rTbl2](../../formats/rtbl2.md) table: version, record count (15 in ev
 
 ## Sample values
 
-`nativePC/rom/ui/uGUIAreaMaster/ui/00_param/master/am_rank_01.amr` (143 bytes): 15 records of `cAreaMasterRankData` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/ui/uGUIAreaMaster/ui/00_param/master/am_rank_01.amr` (143 bytes): 15 records of `cAreaMasterRankData` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mMsgGroupSerial` | `mPoint` | `mBonusType` |
 | --- | --- | --- |
@@ -51,7 +51,7 @@ A default [rTbl2](../../formats/rtbl2.md) table: version, record count (15 in ev
 An [area master](../../glossary.md#area-master)'s ranks: for each rank, the area points needed, the bonus it unlocks (new strong enemies, support goods) and the talk the master gives. One file per area, 17 in all. *(inferred: the names and ddon-extractor's bonus names)*
 
 <!-- data-model:generated begin -->
-The classes `rAreaMasterRankData` holds its data in, from the DWARF layout records: 3 types with 3 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rAreaMasterRankData` holds its data in: 3 types with 3 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rAreaMasterRankData.mmd"
@@ -87,16 +87,7 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cAreaMasterRankData::MyDTI::newInstance` (`shared/rAreaMasterSpotData.cpp`)
-- `cUIResource::MyDTI::newInstance` (`shared/cUIObject.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rAreaMasterSpotData.cpp`)
-- `getDataNum` (`shared/rAreaMasterSpotData.cpp`)
-- `load` (`shared/rAreaMasterSpotData.cpp`)
-- `loadCore` (`shared/rAreaMasterSpotData.cpp`)
-- `save` (`derived/rAreaMasterRankData.save.cpp`)
-- `~rTbl2` (`shared/rAreaMasterSpotData.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rAreaMasterRankData`, which the export leaves out
 
 <!-- data-model:generated end -->
 

@@ -24,7 +24,7 @@ Per-enemy damage timers: for each type, a time in seconds or frames, one small f
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 302 loose files; 302 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 302 of 302 files (all-roots run t649) |
+| Load | 302 of 302 files |
 | Save | own 0; derived 302 of 302 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -41,7 +41,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100.dtt` (24 bytes): 2 records of `cEmDmgTimerTbl` (16 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100.dtt` (24 bytes): 2 records of `cEmDmgTimerTbl` (16 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mType` | `mTimer` |
 | --- | --- |
@@ -55,7 +55,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 An `rEmDmgTimerTbl` (`.dtt`, 302 files, one per enemy) lists an enemy's damage timers, each a kind (1 to 5) and a duration in frames (60 to 750) *(inferred from the names; no reader beyond the load)*.
 
 <!-- data-model:generated begin -->
-The classes `rEmDmgTimerTbl` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rEmDmgTimerTbl` holds its data in: 2 types with 2 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rEmDmgTimerTbl.mmd"
@@ -90,15 +90,7 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cEmDmgTimerTbl::MyDTI::newInstance` (`rEmDmgTimerTbl/rEmDmgTimerTbl.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rEmDmgTimerTbl/rEmDmgTimerTbl.cpp`)
-- `getDataNum` (`rEmDmgTimerTbl/rEmDmgTimerTbl.cpp`)
-- `load` (`rEmDmgTimerTbl/rEmDmgTimerTbl.cpp`)
-- `loadCore` (`rEmDmgTimerTbl/rEmDmgTimerTbl.cpp`)
-- `save` (`derived/rEmDmgTimerTbl.save.cpp`)
-- `~rTbl2` (`rEmDmgTimerTbl/rEmDmgTimerTbl.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rEmDmgTimerTbl`, which the export leaves out
 
 <!-- data-model:generated end -->
 
@@ -107,7 +99,7 @@ No data members.
 <!-- data-model:statistics begin -->
 From the reconstruction's own `load`, run over the client's files: 868 records of `cEmDmgTimerTbl` in 302 files. Generated from the client's files; do not edit by hand.
 
-ddon-extractor's JSON agrees on all 1736 values compared in 302 files.
+ddon-extractor's JSON agrees on all 1,736 values compared in 302 files.
 
 #### Records per file
 

@@ -34,7 +34,7 @@ An [rTbl2](../../formats/rtbl2.md) table; `loadCore` (0x6402a0) hands over to th
 
 ## Sample values
 
-`nativePC/rom/game_common/pw/pw_odr.pao` (2,416 bytes): 43 records of `cAIPawnOrderParam` (64 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/game_common/pw/pw_odr.pao` (2,416 bytes): 43 records of `cAIPawnOrderParam` (64 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
 | --- | --- | --- | --- | --- | --- |
@@ -54,7 +54,7 @@ The first 8 of 10 members. [ddon-extractor](../../glossary.md#ddon-extractor)'s 
 The orders a player gives a pawn and what each one does to the pawn's actions: how long it holds, which action groups it allows and which running actions it cancels. *(inferred: the names)*
 
 <!-- data-model:generated begin -->
-The classes `rAIPawnOrder` holds its data in, from the DWARF layout records: 4 types with 11 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rAIPawnOrder` holds its data in: 4 types with 11 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rAIPawnOrder.mmd"
@@ -91,21 +91,19 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rAIPawnOrder.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cAIFSM::Core::ClearTransitionFromAllOnceParam::MyDTI::newInstance` (`rAIFSM/cAIFSM.cpp`)
-- `cAIPawnOrderParam::MyDTI::newInstance` (`shared/rAIPawnOrder.cpp`)
-- `cAIResource::MyDTI::newInstance` (`shared/cAIObject.cpp`)
-- `cPrioThkCmdRetOrder::findPawnAIAction` (`shared/rPriorityThink.cpp`)
-- `cpPawnThink::isPawnOrderTargetOn` (`rPawnAIAction/cpPawnThink.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rAIPawnOrder.cpp`)
-- `getDataNum` (`shared/rAIPawnOrder.cpp`)
-- `load` (`shared/rAIPawnOrder.cpp`)
-- `loadCore` (`shared/rAIPawnOrder.cpp`)
-- `sAIPawnSys::getPawnOrderFormId` (`shared/sAIPawnSys.cpp`)
-- `save` (`derived/rAIPawnOrder.save.cpp`)
-- `~rTbl2` (`shared/rAIPawnOrder.cpp`)
+- `cAIFSM::Core::ClearTransitionFromAllOnceParam::MyDTI::newInstance` (`recompilation/src/XFramework/cAIFSM.cpp`)
+- `cPawnAIAction::findActInterfaceFromGroup` (`recompilation/src/DD_ONLINE/prog/rPawnAI.cpp`)
+- `cPawnAIAction::isActInterGroup` (`recompilation/src/DD_ONLINE/prog/rPawnAI.cpp`)
+- `cPawnAIAction::load` (`recompilation/src/DD_ONLINE/prog/rPawnAI.cpp`)
+- `cPrioThkCmd::addEnableActID` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmdRetOrder::findPawnAIAction` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cpPawnThink::isPawnOrderTargetOn` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
+- `cpPawnThink::isPawnOrderTargetPowerDnOcd` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
+- `rAIPawnEmParam::loadData` (`recompilation/src/DD_ONLINE/prog/rAIPawnEmParam.cpp`)
+- `rTbl2<cAIPawnOrderParam>::allocData` (`recompilation/src/DD_ONLINE/prog/rAIPawnOrder.cpp`)
+- `sAIPawnSys::getPawnOrderFormId` (`recompilation/src/DD_ONLINE/prog/sAIPawnSys.cpp`)
+- `sCaplinkManager::isContentDisp` (`recompilation/src/DD_ONLINE/prog/sCaplinkManager.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rAIPawnOrder`, which the export leaves out
 
 <!-- data-model:generated end -->
 

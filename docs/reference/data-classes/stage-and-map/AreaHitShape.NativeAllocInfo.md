@@ -36,14 +36,14 @@
 
 ## Values
 
-No `AreaHitShape::NativeAllocInfo` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 2,054 files of the resource classes that hold `AreaHitShape::NativeAllocInfo`; no value of `AreaHitShape::NativeAllocInfo` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `AreaHitShape::load` (`shared/cAreaHit.cpp`)
+- `AreaHitShape::load` (`recompilation/src/DD_ONLINE/prog/cAreaHit.cpp`)
 
 ## Related
 
-- The resource: [`rLayoutGroupParamList`](../../resource-classes/stage-and-map/rLayoutGroupParamList.md)
+- The resource class: [`rLayoutGroupParamList`](../../resource-classes/stage-and-map/rLayoutGroupParamList.md)
 
 <!-- data-model:generated end -->

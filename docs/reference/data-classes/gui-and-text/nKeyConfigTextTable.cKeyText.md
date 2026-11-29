@@ -38,28 +38,19 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rKeyConfigTextTable/rKeyConfigTextTable.cpp`)
-- `getDataNum` (`rKeyConfigTextTable/rKeyConfigTextTable.cpp`)
-- `load` (`rKeyConfigTextTable/rKeyConfigTextTable.cpp`)
-- `loadCore` (`rKeyConfigTextTable/rKeyConfigTextTable.cpp`)
-- `nKeyConfigTextTable::cKeyText::MyDTI::newInstance` (`rKeyConfigTextTable/rKeyConfigTextTable.cpp`)
-- `nMenuKeyConfig::KeyListItems::getDetail` (`shared/nMenuKeyConfig.cpp`)
-- `nMenuKeyConfig::KeyListItems::getGroupId` (`shared/nMenuKeyConfig.cpp`)
-- `nMenuKeyConfig::KeyListItems::getKeyCustom` (`shared/nMenuKeyConfig.cpp`)
-- `nMenuKeyConfig::KeyListItems::getKeyCustomData` (`shared/nMenuKeyConfig.cpp`)
-- `nMenuKeyConfig::KeyListItems::getSerialNumber` (`shared/nMenuKeyConfig.cpp`)
-- `rKeyConfigTextTable::getSortedData` (`rKeyConfigTextTable/rKeyConfigTextTable.cpp`)
-- `rKeyConfigTextTable::loadData` (`rKeyConfigTextTable/rKeyConfigTextTable.cpp`)
-- `rKeyConfigTextTable::setCustomSortNo` (`rKeyConfigTextTable/rKeyConfigTextTable.cpp`)
-- `save` (`derived/rKeyConfigTextTable.save.cpp`)
-- `~MtTypedArray` (`rKeyConfigTextTable/rKeyConfigTextTable.cpp`)
-- `~rTbl2` (`rKeyConfigTextTable/rKeyConfigTextTable.cpp`)
+- `nMenuKeyConfig::KeyListItems::getDetail` (`recompilation/src/DD_ONLINE/prog/nMenuKeyConfig.cpp`)
+- `nMenuKeyConfig::KeyListItems::getGroupId` (`recompilation/src/DD_ONLINE/prog/nMenuKeyConfig.cpp`)
+- `nMenuKeyConfig::KeyListItems::getKeyCustom` (`recompilation/src/DD_ONLINE/prog/nMenuKeyConfig.cpp`)
+- `nMenuKeyConfig::KeyListItems::getKeyCustomData` (`recompilation/src/DD_ONLINE/prog/nMenuKeyConfig.cpp`)
+- `nMenuKeyConfig::KeyListItems::getSerialNumber` (`recompilation/src/DD_ONLINE/prog/nMenuKeyConfig.cpp`)
+- `rKeyConfigTextTable::getSortedData` (`recompilation/src/DD_ONLINE/prog/rKeyConfigTextTable.cpp`)
+- `rKeyConfigTextTable::loadData` (`recompilation/src/DD_ONLINE/prog/rKeyConfigTextTable.cpp`)
+- `rKeyConfigTextTable::setCustomSortNo` (`recompilation/src/DD_ONLINE/prog/rKeyConfigTextTable.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rKeyConfigTextTable`, which the export leaves out
 
 ## Related
 
 - Base: [`cUIObject`](cUIObject.md)
-- The resource: [`rKeyConfigTextTable`](../../resource-classes/gui-and-text/rKeyConfigTextTable.md)
+- The resource class: [`rKeyConfigTextTable`](../../resource-classes/gui-and-text/rKeyConfigTextTable.md)
 
 <!-- data-model:generated end -->

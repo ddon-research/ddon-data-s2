@@ -51,7 +51,7 @@ How actions use up stamina for one job or for every job: a table of lists, each 
 The stamina an action costs or restores: rows by action, each a list of values with how they apply (a real value or a rate, always or once, a decrease or a recovery); 11 files, as the common one with 29 rows.
 
 <!-- data-model:generated begin -->
-The classes `rStaminaDecTbl` holds its data in, from the DWARF layout records: 3 types with 6 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rStaminaDecTbl` holds its data in: 3 types with 6 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rStaminaDecTbl.mmd"
@@ -112,19 +112,16 @@ No data members.
 
 ### Readers
 
-- `cStaminaDecList::MyDTI::newInstance` (`shared/rStaminaDecTbl.cpp`)
-- `cStaminaDecParam::MyDTI::newInstance` (`shared/rStaminaDecTbl.cpp`)
-- `cpJobBase::setStaminaParam` (`shared/cpJobBase.cpp`)
-- `uHuman::getStaminaDecList` (`shared/uHuman.cpp`)
-- `uHuman::setStaminaDecTbl` (`shared/uHuman.cpp`)
-- `~MtTypedArray` (`shared/rStaminaDecTbl.cpp`)
+- `cpJobBase::setStaminaParam` (`recompilation/src/DD_ONLINE/prog/cpJobBase.cpp`)
+- `uHuman::getStaminaDecList` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
+- `uHuman::setStaminaDecTbl` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 218 records in 11 files. Generated from the client's files; do not edit by hand.
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (no value of these files is recorded from the reconstruction's own `load`): 218 records in 11 files. The values below are the extractor's reading, which the reconstruction does not confirm: where its decoder slips, they are not the class's values. Generated from the client's files; do not edit by hand.
 
 #### Records per file
 
@@ -153,14 +150,14 @@ Each run of digits is `#`.
 | `UpdateTypeName` |  | 25 | 1 |  |  | `"TYPE_DECREASE"` (25) |
 | `ValueType` |  | 218 | 47 | `0` | `1145569280` | `0` (54), `1125515264` (29), `1132068864` (22) |
 | `ValueTypeName` |  | 56 | 2 |  |  | `"TYPE_REAL"` (54), `"TYPE_RATE"` (2) |
-| `StaminaDecList[].Stamina` |  | 1808 | 79 | `0.0` | `800.0` | `0.0` (544), `150.0` (179), `1.4e-45` (165) |
+| `StaminaDecList[].Stamina` |  | 1,808 | 79 | `0.0` | `800.0` | `0.0` (544), `150.0` (179), `1.4e-45` (165) |
 
 #### Classes the extractor names
 
 | Class | Objects |
 | --- | --- |
 | `StaminaDecList` | 218 |
-| `StaminaDecParam` | 1808 |
+| `StaminaDecParam` | 1,808 |
 
 #### Decoded sample
 

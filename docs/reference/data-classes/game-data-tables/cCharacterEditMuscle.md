@@ -28,21 +28,13 @@ No field holds a printed value.
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cCharacterEditMuscle::MyDTI::newInstance` (`rCharacterEditMuscle/rCharacterEditMuscle.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rCharacterEditMuscle/rCharacterEditMuscle.cpp`)
-- `getDataNum` (`rCharacterEditMuscle/rCharacterEditMuscle.cpp`)
-- `load` (`rCharacterEditMuscle/rCharacterEditMuscle.cpp`)
-- `loadCore` (`rCharacterEditMuscle/rCharacterEditMuscle.cpp`)
-- `rCharacterEditMuscle::loadData` (`rCharacterEditMuscle/rCharacterEditMuscle.cpp`)
-- `save` (`derived/rCharacterEditMuscle.save.cpp`)
-- `~rTbl2` (`rCharacterEditMuscle/rCharacterEditMuscle.cpp`)
+- `rCharacterEditMuscle::loadData` (`recompilation/src/DD_ONLINE/prog/rCharacterEditMuscle.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rCharacterEditMuscle`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rCharacterEditMuscle`](../../resource-classes/game-data-tables/rCharacterEditMuscle.md)
+- The resource class: [`rCharacterEditMuscle`](../../resource-classes/game-data-tables/rCharacterEditMuscle.md)
 
 <!-- data-model:generated end -->
 

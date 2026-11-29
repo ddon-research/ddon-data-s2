@@ -26,19 +26,18 @@
 
 ## Values
 
-No `cEmEffectTable` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 141 files of the resource classes that hold `cEmEffectTable`; no value of `cEmEffectTable` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `cEmEffectTable::MyDTI::newInstance` (`rEmEffectTable/rEmEffectTable.cpp`)
-- `cpEnemyEffect::playEffect` (`shared/cpEnemyEffect.cpp`)
-- `cpEnemyEffect::playEffectResTableIdx` (`shared/cpEnemyEffect.cpp`)
-- `rEmEffectTable::loadData` (`rEmEffectTable/rEmEffectTable.cpp`)
-- `rEmEffectTable::saveData` (`rEmEffectTable/rEmEffectTable.cpp`)
+- `cpEnemyEffect::playEffect` (`recompilation/src/DD_ONLINE/prog/cpEnemyEffect.cpp`)
+- `cpEnemyEffect::playEffectResTableIdx` (`recompilation/src/DD_ONLINE/prog/cpEnemyEffect.cpp`)
+- `rEmEffectTable::loadData` (`recompilation/src/DD_ONLINE/prog/rEmEffectTable.cpp`)
+- `rEmEffectTable::saveData` (`recompilation/src/DD_ONLINE/prog/rEmEffectTable.cpp`)
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rEmEffectTable`](../../resource-classes/effect/rEmEffectTable.md)
+- The resource class: [`rEmEffectTable`](../../resource-classes/effect/rEmEffectTable.md)
 
 <!-- data-model:generated end -->

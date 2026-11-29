@@ -52,7 +52,7 @@ The material list of a model: per material its render states, shading flags (fog
 The materials of a model: a table of textures, each loaded by its path or computed as a lookup table from a curve, and a table of materials, each a shader with its states and settings and the textures it samples. A model finds its materials here by name ([Models, materials and textures](../../../explanation/resources/models-and-materials.md)).
 
 <!-- data-model:generated begin -->
-The classes `rMaterial` holds its data in, from the DWARF layout records: 5 types with 50 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rMaterial` holds its data in: 5 types with 50 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rMaterial.mmd"
@@ -121,20 +121,20 @@ A struct of 72 bytes (0x48); no base.
 | 0x10 | `bsstate` | `SO_HANDLE` |  | The blend state. *(read: `loadEnd`)* |
 | 0x14 | `dsstate` | `SO_HANDLE` |  | The depth-stencil state. *(read: `loadEnd`)* |
 | 0x18 | `rsstate` | `SO_HANDLE` |  | The rasterizer state. *(read: `loadEnd`)* |
-| 0x1c | `state_num` | `u32` |  | The number of shader states. *(inferred: the name)* |
-| 0x1c | `reserved1` | `u32` |  | Unused. |
-| 0x1c | `id` | `u32` |  | The material's id. *(inferred: the name)* |
-| 0x1c | `fog` | `u32` |  | Fog is on. *(inferred: the name)* |
-| 0x1c | `tangent` | `u32` |  | The material uses tangents. *(inferred: the name)* |
-| 0x1c | `half_lambert` | `u32` |  | Half-Lambert lighting. *(inferred: the name)* |
-| 0x20 | `stencil_ref` | `u32` |  | The stencil reference value. *(inferred: the name)* |
-| 0x20 | `alphatest_ref` | `u32` |  | The alpha-test reference value. *(inferred: the name)* |
-| 0x20 | `polygon_offset` | `u32` |  | A polygon depth offset. *(inferred: the name)* |
-| 0x20 | `alphatest` | `u32` |  | Alpha test is on. *(inferred: the name)* |
-| 0x20 | `alphatest_func` | `u32` |  | The alpha-test comparison. *(inferred: the name)* |
-| 0x20 | `draw_pass` | `u32` |  | The draw pass. *(inferred: the name)* |
-| 0x20 | `layer_id` | `u32` |  | The draw layer. *(inferred: the name)* |
-| 0x20 | `deferred_lighting` | `u32` |  | Lit in the deferred pass. *(inferred: the name)* |
+| 0x1c, bit 0 | `state_num` | `u32 : 12` | 12 bits | The number of shader states. *(inferred: the name)* |
+| 0x1c, bit 12 | `reserved1` | `u32 : 1` | 1 bits | Unused. |
+| 0x1c, bit 13 | `id` | `u32 : 16` | 16 bits | The material's id. *(inferred: the name)* |
+| 0x1c, bit 29 | `fog` | `u32 : 1` | 1 bits | Fog is on. *(inferred: the name)* |
+| 0x1c, bit 30 | `tangent` | `u32 : 1` | 1 bits | The material uses tangents. *(inferred: the name)* |
+| 0x1c, bit 31 | `half_lambert` | `u32 : 1` | 1 bits | Half-Lambert lighting. *(inferred: the name)* |
+| 0x20, bit 0 | `stencil_ref` | `u32 : 8` | 8 bits | The stencil reference value. *(inferred: the name)* |
+| 0x20, bit 8 | `alphatest_ref` | `u32 : 8` | 8 bits | The alpha-test reference value. *(inferred: the name)* |
+| 0x20, bit 16 | `polygon_offset` | `u32 : 4` | 4 bits | A polygon depth offset. *(inferred: the name)* |
+| 0x20, bit 20 | `alphatest` | `u32 : 1` | 1 bits | Alpha test is on. *(inferred: the name)* |
+| 0x20, bit 21 | `alphatest_func` | `u32 : 3` | 3 bits | The alpha-test comparison. *(inferred: the name)* |
+| 0x20, bit 24 | `draw_pass` | `u32 : 5` | 5 bits | The draw pass. *(inferred: the name)* |
+| 0x20, bit 29 | `layer_id` | `u32 : 2` | 2 bits | The draw layer. *(inferred: the name)* |
+| 0x20, bit 31 | `deferred_lighting` | `u32 : 1` | 1 bits | Lit in the deferred pass. *(inferred: the name)* |
 | 0x24 | `blend_factor` | `MtFloat4` | 16 | The blend factor. *(read: `loadEnd`)* |
 | 0x34 | `animation_bufsize` | `u32` |  | The bytes of the animation list. *(inferred: the name)* |
 | 0x38 | `states` | `nDraw::Material::STATE*` |  | The shader states, made a pointer by the load. *(read: `loadEnd`)* |
@@ -166,17 +166,17 @@ A struct of 88 bytes (0x58); no base.
 
 ### Readers
 
-- `rModel::getMaterialResource` (`shared/rModel.cpp`)
-- `rModel::initMaterial` (`shared/rModel.cpp`)
-- `save` (`derived/rMaterial.save.cpp`)
-- `uBaseModel::setMaterialData` (`shared/uBaseModel.cpp`)
+- `rModel::getMaterialResource` (`recompilation/src/XFramework/rModel.cpp`)
+- `rModel::initMaterial` (`recompilation/src/XFramework/rModel.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rMaterial`, which the export leaves out
+- `uBaseModel::setMaterialData` (`recompilation/src/XFramework/uBaseModel.cpp`)
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (14122 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+No value source: the reconstruction's own `load` ran over 14,122 files of this class, and no value of them is recorded; ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
 
 <!-- data-model:statistics end -->
 

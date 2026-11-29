@@ -52,21 +52,13 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cWeaponOffset::MyDTI::newInstance` (`rWeaponOffset/rWeaponOffset.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rWeaponOffset/rWeaponOffset.cpp`)
-- `getDataNum` (`rWeaponOffset/rWeaponOffset.cpp`)
-- `load` (`rWeaponOffset/rWeaponOffset.cpp`)
-- `loadCore` (`rWeaponOffset/rWeaponOffset.cpp`)
-- `rWeaponOffset::loadData` (`rWeaponOffset/rWeaponOffset.cpp`)
-- `save` (`derived/rWeaponOffset.save.cpp`)
-- `~rTbl2` (`rWeaponOffset/rWeaponOffset.cpp`)
+- `rWeaponOffset::loadData` (`recompilation/src/DD_ONLINE/prog/rWeaponOffset.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rWeaponOffset`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rWeaponOffset`](../../resource-classes/game-data-tables/rWeaponOffset.md)
+- The resource class: [`rWeaponOffset`](../../resource-classes/game-data-tables/rWeaponOffset.md)
 
 <!-- data-model:generated end -->
 

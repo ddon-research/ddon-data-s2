@@ -46,7 +46,7 @@ A list of the player model's part numbers, kept as one block; the same 242-byte 
 Which meshes of the player's body show. The file is a header and, for each of 21 body parts, a list of the model part numbers that make it up, each list ended by -1. What it serves is the character's equipment component, `cpEquip`, and that is why the closure below is large: the component holds the weapon and armour slots, the archives they load, the models and the material controller (`cDDMaterialCtrl` and its shader modes) that draw them. `rPlPartsInfo::setParts` turns a body part on or off on the model by setting the bits of its part numbers in `uModel::mPartsDisp`, taking each bit from `cpEquip::mEquipPartsDisp` when equipment decides it. The shared classes are described here once and linked from [rEquipPartsInfo](rEquipPartsInfo.md); the whole path from item to drawn model is [Equipment parts](../../../explanation/resources/equipment-parts.md).
 
 <!-- data-model:generated begin -->
-The classes `rPlPartsInfo` holds its data in, from the DWARF layout records: 65 types with 352 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rPlPartsInfo` holds its data in: 65 types with 352 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rPlPartsInfo.mmd"
@@ -195,39 +195,39 @@ No data members.
 
 ### Readers
 
-- `aBase::final` (`shared/aBase.cpp`)
-- `aInit::final` (`shared/aInit.cpp`)
-- `aLobby::final` (`shared/aLobby.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cAcquirement::cSkillDataBase::release` (`shared/cAcquirementData.cpp`)
-- `cAcquirement::cSkillDataBase::updateLoad` (`shared/cAcquirementData.cpp`)
-- `cArcLoaderBase::MyDTI::newInstance` (`shared/cArcLoader.cpp`)
-- `cAsyncArc::cancelArc` (`shared/cArcLoader.cpp`)
-- `cBakeModel::MyDTI::newInstance` (`shared/cBakeModel.cpp`)
-- `cBakeModelEx::drawIndexedPolymorphic` (`shared/cBakeModel.cpp`)
-- `cBakeModelEx::setTransparencySortPolymorphic` (`shared/cBakeModel.cpp`)
-- `cComponentManager::find` (`shared/cComponentManager.cpp`)
-- `cComponentManager::getComponent` (`shared/cComponentManager.cpp`)
-- `cComponentManager::setComponent` (`shared/cComponentManager.cpp`)
-- `cDDMaterialCtrl::cShaderData::MyDTI::newInstance` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataAnimation::cAnimData::MyDTI::newInstance` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataBloodStain::MyDTI::newInstance` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataDamage::MyDTI::newInstance` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataDamageDrawOn::MyDTI::newInstance` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataDead::MyDTI::newInstance` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataEmission::MyDTI::newInstance` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataEmissionEye::MyDTI::newInstance` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataErosion::MyDTI::newInstance` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataFireDamage::MyDTI::newInstance` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataHakuryuStone::MyDTI::newInstance` (`shared/cDDMaterialCtrl.cpp`)
-- and 118 more
+- `aBase::final` (`recompilation/src/DD_ONLINE/prog/aBase.cpp`)
+- `aInit::final` (`recompilation/src/DD_ONLINE/prog/aInit.cpp`)
+- `aLobby::final` (`recompilation/src/DD_ONLINE/prog/aLobby.cpp`)
+- `cAcquirement::cSkillDataBase::release` (`recompilation/src/DD_ONLINE/prog/cAcquirementData.cpp`)
+- `cAcquirement::cSkillDataBase::updateLoad` (`recompilation/src/DD_ONLINE/prog/cAcquirementData.cpp`)
+- `cAsyncArc::cancelArc` (`recompilation/src/DD_ONLINE/prog/cArcLoader.cpp`)
+- `cBakeModelEx::drawIndexedPolymorphic` (`recompilation/src/DD_ONLINE/prog/cBakeModel.cpp`)
+- `cBakeModelEx::setTransparencySortPolymorphic` (`recompilation/src/DD_ONLINE/prog/cBakeModel.cpp`)
+- `cComponentManager::find` (`recompilation/src/DD_ONLINE/prog/cComponentManager.cpp`)
+- `cComponentManager::getComponent` (`recompilation/src/DD_ONLINE/prog/cComponentManager.cpp`)
+- `cComponentManager::setComponent` (`recompilation/src/DD_ONLINE/prog/cComponentManager.cpp`)
+- `cFSMUnit::getHp` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
+- `cFSMUnit::isTouchActionFromPlayer` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
+- `cFSMUnit::stateExitSetGoto` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
+- `cFSMUnit::stateExitSetNeck` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
+- `cFSMUnit::stateExitSetWaypoint` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
+- `cFSMUnit::stateSetCallSeUnit` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
+- `cFSMUnit::stateSetWait` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
+- `cFSMUnit::stateUpdateSetDispMiniMap` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
+- `cFSMUnit::stateUpdateSetDispWeapon` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
+- `cFSMUnit::stateUpdateSetEyeClose` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
+- `cFSMUnit::stateUpdateSetHeadCtrl` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
+- `cFSMUnit::stateUpdateSetIK` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
+- `cFSMUnit::stateUpdateSetShadowCast` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
+- `cGUIClanExecutor::start` (`recompilation/src/DD_ONLINE/prog/cGUIClanExecutor.cpp`)
+- and 102 more
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 42 records in 2 files. Generated from the client's files; do not edit by hand.
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (no value of these files is recorded from the reconstruction's own `load`): 42 records in 2 files. The values below are the extractor's reading, which the reconstruction does not confirm: where its decoder slips, they are not the class's values. Generated from the client's files; do not edit by hand.
 
 #### Records per file
 

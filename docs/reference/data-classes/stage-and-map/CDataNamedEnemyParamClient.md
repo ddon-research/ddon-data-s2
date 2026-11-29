@@ -42,17 +42,16 @@
 
 ## Values
 
-No `CDataNamedEnemyParamClient` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 2,054 files of the resource classes that hold `CDataNamedEnemyParamClient`; no value of `CDataNamedEnemyParamClient` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `CDataNamedEnemyParamClient::MyDTI::newInstance` (`shared/Enemy.cpp`)
-- `~MtTypedArray` (`shared/MtCollection.instances.cpp`)
+No function outside the class's own methods names it.
 
 ## Related
 
 - Base: [`CPacketDataBase`](CPacketDataBase.md)
-- The resource: [`rLayoutGroupParamList`](../../resource-classes/stage-and-map/rLayoutGroupParamList.md)
+- The resource class: [`rLayoutGroupParamList`](../../resource-classes/stage-and-map/rLayoutGroupParamList.md)
 
 <!-- data-model:generated end -->
 

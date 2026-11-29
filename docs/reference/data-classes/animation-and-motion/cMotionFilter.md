@@ -32,20 +32,12 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cMotionFilter::MyDTI::newInstance` (`rMotionFilter/rMotionFilter.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rMotionFilter/rMotionFilter.cpp`)
-- `getDataNum` (`rMotionFilter/rMotionFilter.cpp`)
-- `load` (`rMotionFilter/rMotionFilter.cpp`)
-- `loadCore` (`rMotionFilter/rMotionFilter.cpp`)
-- `rMotionFilter::loadData` (`rMotionFilter/rMotionFilter.cpp`)
-- `save` (`derived/rMotionFilter.save.cpp`)
-- `~rTbl2` (`rMotionFilter/rMotionFilter.cpp`)
+- `rMotionFilter::loadData` (`recompilation/src/DD_ONLINE/prog/rMotionFilter.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rMotionFilter`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rMotionFilter`](../../resource-classes/animation-and-motion/rMotionFilter.md)
+- The resource class: [`rMotionFilter`](../../resource-classes/animation-and-motion/rMotionFilter.md)
 
 <!-- data-model:generated end -->

@@ -29,21 +29,13 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cEmblemColorTable::MyDTI::newInstance` (`rEmblemColorTable/rEmblemColorTable.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rEmblemColorTable/rEmblemColorTable.cpp`)
-- `getDataNum` (`rEmblemColorTable/rEmblemColorTable.cpp`)
-- `load` (`rEmblemColorTable/rEmblemColorTable.cpp`)
-- `loadCore` (`rEmblemColorTable/rEmblemColorTable.cpp`)
-- `rEmblemColorTable::loadData` (`rEmblemColorTable/rEmblemColorTable.cpp`)
-- `save` (`derived/rEmblemColorTable.save.cpp`)
-- `~rTbl2` (`rEmblemColorTable/rEmblemColorTable.cpp`)
+- `rEmblemColorTable::loadData` (`recompilation/src/DD_ONLINE/prog/rEmblemColorTable.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rEmblemColorTable`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rEmblemColorTable`](../../resource-classes/gui-and-text/rEmblemColorTable.md)
+- The resource class: [`rEmblemColorTable`](../../resource-classes/gui-and-text/rEmblemColorTable.md)
 
 <!-- data-model:generated end -->
 

@@ -39,7 +39,7 @@ The one property, from `rCameraQuakeList::createProperty`, is `mQuakeList` (0x70
 `cam_quake.cql` is the game's one table of camera shakes, an XFS object database of named `cQuakeParam` entries (such as `EverFall` and `Dragon_0`): each a magnitude and a position, how far it reaches, its head, main and tail times and its fade curves. A camera setting picks a shake by number (`cCamExParam::mQuakeNo`); the code that plays the shakes is not examined here.
 
 <!-- data-model:generated begin -->
-The classes `rCameraQuakeList` holds its data in, from the DWARF layout records: 1 type with 0 fields, 1 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rCameraQuakeList` holds its data in: 1 type with 0 fields; of the types, its own code names 1 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rCameraQuakeList.mmd"
@@ -69,14 +69,14 @@ No data members.
 
 ### Readers
 
-- `sCameraExt::createQuakeList` (`shared/sCameraExt.cpp`)
+- `sCameraExt::createQuakeList` (`recompilation/src/DD_ONLINE/prog/sCameraExt.cpp`)
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (0 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+No value source: the reconstruction's own `load` ran over no file of this class, and ddon-extractor's JSON has none. Generated from the client's files; do not edit by hand.
 
 <!-- data-model:statistics end -->
 

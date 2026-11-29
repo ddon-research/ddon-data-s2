@@ -26,20 +26,12 @@ No field holds a printed value.
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cMagicCommandWord::MyDTI::newInstance` (`rMagicCommandWord/rMagicCommandWord.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rMagicCommandWord/rMagicCommandWord.cpp`)
-- `getDataNum` (`rMagicCommandWord/rMagicCommandWord.cpp`)
-- `load` (`rMagicCommandWord/rMagicCommandWord.cpp`)
-- `loadCore` (`rMagicCommandWord/rMagicCommandWord.cpp`)
-- `rMagicCommandWord::loadData` (`rMagicCommandWord/rMagicCommandWord.cpp`)
-- `save` (`derived/rMagicCommandWord.save.cpp`)
-- `~rTbl2` (`rMagicCommandWord/rMagicCommandWord.cpp`)
+- `rMagicCommandWord::loadData` (`recompilation/src/DD_ONLINE/prog/rMagicCommandWord.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rMagicCommandWord`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rMagicCommandWord`](../../resource-classes/game-data-tables/rMagicCommandWord.md)
+- The resource class: [`rMagicCommandWord`](../../resource-classes/game-data-tables/rMagicCommandWord.md)
 
 <!-- data-model:generated end -->

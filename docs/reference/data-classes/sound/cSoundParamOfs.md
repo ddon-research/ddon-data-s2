@@ -64,21 +64,13 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cSoundParamOfs::MyDTI::newInstance` (`rSoundParamOfs/rSoundParamOfs.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rSoundParamOfs/rSoundParamOfs.cpp`)
-- `getDataNum` (`rSoundParamOfs/rSoundParamOfs.cpp`)
-- `load` (`rSoundParamOfs/rSoundParamOfs.cpp`)
-- `loadCore` (`rSoundParamOfs/rSoundParamOfs.cpp`)
-- `rSoundParamOfs::loadData` (`rSoundParamOfs/rSoundParamOfs.cpp`)
-- `sSoundExt::getParamOfsData` (`shared/sSoundExt.cpp`)
-- `save` (`derived/rSoundParamOfs.save.cpp`)
-- `~rTbl2` (`rSoundParamOfs/rSoundParamOfs.cpp`)
+- `rSoundParamOfs::loadData` (`recompilation/src/DD_ONLINE/prog/rSoundParamOfs.cpp`)
+- `sSoundExt::getParamOfsData` (`recompilation/src/DD_ONLINE/prog/sSoundExt.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rSoundParamOfs`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rSoundParamOfs`](../../resource-classes/sound/rSoundParamOfs.md)
+- The resource class: [`rSoundParamOfs`](../../resource-classes/sound/rSoundParamOfs.md)
 
 <!-- data-model:generated end -->

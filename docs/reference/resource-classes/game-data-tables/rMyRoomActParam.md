@@ -24,7 +24,7 @@ What the NPCs ([pawns](../../glossary.md#pawn)) do in the player's room: each re
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 1 of 1 file (all-roots run t649) |
+| Load | 1 of 1 file |
 | Save | own 0; derived 1 of 1 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole; every load method proven |
 
@@ -51,7 +51,7 @@ All but the last two go through `nDDOIO::readData`. No `save` of its own; the re
 
 ## Sample values
 
-`nativePC/rom/MyRoom/etc/npc/myRoomAct.mra` (1,108 bytes): 20 records of `cMyRoomActParam` (80 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/MyRoom/etc/npc/myRoomAct.mra` (1,108 bytes): 20 records of `cMyRoomActParam` (80 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
 | --- | --- | --- | --- | --- | --- |
@@ -71,7 +71,7 @@ The first 8 of 18 members. † [ddon-extractor](../../glossary.md#ddon-extractor
 What the pawns do in the player's room: 20 [`cMyRoomActParam`](../../data-classes/game-data-tables/cMyRoomActParam.md) actions, each at a position and facing, with a waypoint, a motion, the room objects it needs (ids of the furniture objects), a message and a linked action. See [My room data](../../../explanation/resources/my-room-data.md).
 
 <!-- data-model:generated begin -->
-The classes `rMyRoomActParam` holds its data in, from the DWARF layout records: 2 types with 18 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rMyRoomActParam` holds its data in: 2 types with 18 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rMyRoomActParam.mmd"
@@ -106,16 +106,8 @@ No data members.
 
 ### Readers
 
-- `allocData` (`rMyRoomActParam/rMyRoomActParam.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cMyRoomActParam::MyDTI::newInstance` (`rMyRoomActParam/rMyRoomActParam.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rMyRoomActParam/rMyRoomActParam.cpp`)
-- `getDataNum` (`rMyRoomActParam/rMyRoomActParam.cpp`)
-- `load` (`rMyRoomActParam/rMyRoomActParam.cpp`)
-- `loadCore` (`rMyRoomActParam/rMyRoomActParam.cpp`)
-- `save` (`derived/rMyRoomActParam.save.cpp`)
-- `~rTbl2` (`rMyRoomActParam/rMyRoomActParam.cpp`)
+- `rTbl2<cMyRoomActParam>::allocData` (`recompilation/src/DD_ONLINE/prog/rMyRoomActParam.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rMyRoomActParam`, which the export leaves out
 
 <!-- data-model:generated end -->
 

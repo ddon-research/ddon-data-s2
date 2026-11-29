@@ -31,20 +31,12 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cTargetCursorOffset::MyDTI::newInstance` (`rTargetCursorOffset/rTargetCursorOffset.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rTargetCursorOffset/rTargetCursorOffset.cpp`)
-- `getDataNum` (`rTargetCursorOffset/rTargetCursorOffset.cpp`)
-- `load` (`rTargetCursorOffset/rTargetCursorOffset.cpp`)
-- `loadCore` (`rTargetCursorOffset/rTargetCursorOffset.cpp`)
-- `rTargetCursorOffset::loadData` (`rTargetCursorOffset/rTargetCursorOffset.cpp`)
-- `save` (`derived/rTargetCursorOffset.save.cpp`)
-- `~rTbl2` (`rTargetCursorOffset/rTargetCursorOffset.cpp`)
+- `rTargetCursorOffset::loadData` (`recompilation/src/DD_ONLINE/prog/rTargetCursorOffset.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rTargetCursorOffset`, which the export leaves out
 
 ## Related
 
 - Base: [`cUIResource`](../shared/cUIResource.md)
-- The resource: [`rTargetCursorOffset`](../../resource-classes/gui-and-text/rTargetCursorOffset.md)
+- The resource class: [`rTargetCursorOffset`](../../resource-classes/gui-and-text/rTargetCursorOffset.md)
 
 <!-- data-model:generated end -->

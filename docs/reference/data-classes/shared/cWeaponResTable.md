@@ -31,48 +31,38 @@
 
 ## Values
 
-Over every file in which the reconstruction's own `load`, run over the client's files, stored `cWeaponResTable` records: 3906 records in 2 files. Generated from the client's files; do not edit by hand.
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cWeaponResTable` records: 3,906 records in 2 files. Generated from the client's files; do not edit by hand.
 
 ### Field values
 
 | Field | Offset | Values | Distinct | Least | Greatest | Commonest |
 | --- | --- | --- | --- | --- | --- | --- |
-| `mResVer` | 0x8 | 3906 | 1 | `256` | `256` | `256` (3906) |
-| `mIsCheck` | 0xa | 3906 | 1 |  |  | `false` (3906) |
-| `mMTag` | 0xc | 3906 | 1367 | `0` | `1394` | `1` (4), `10` (4), `100` (4) |
-| `mSex` | 0x20 | 3906 | 3 | `0` | `2` | `0` (1488), `1` (1212), `2` (1206) |
+| `mResVer` | 0x8 | 3,906 | 1 | `256` | `256` | `256` (3,906) |
+| `mIsCheck` | 0xa | 3,906 | 1 |  |  | `false` (3,906) |
+| `mMTag` | 0xc | 3,906 | 1,367 | `0` | `1394` | `1` (4), `10` (4), `100` (4) |
+| `mSex` | 0x20 | 3,906 | 3 | `0` | `2` | `0` (1,488), `1` (1,212), `2` (1,206) |
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cPlayerLoadManager::createProtectorEx` (`shared/cPlayerLoadManager.cpp`)
-- `cPlayerLoadManager::createWeaponEx` (`shared/cPlayerLoadManager.cpp`)
-- `cPlayerLoadManager::getWeaponArcTagEx` (`shared/cPlayerLoadManager.cpp`)
-- `cWeaponResTable::MyDTI::newInstance` (`rWeaponResTable/rWeaponResTable.cpp`)
-- `cpEquip::changeWeapon` (`shared/cpEquip.cpp`)
-- `deleteData` (`rWeaponResTable/rWeaponResTable.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rWeaponResTable/rWeaponResTable.cpp`)
-- `getDataNum` (`rWeaponResTable/rWeaponResTable.cpp`)
-- `load` (`rWeaponResTable/rWeaponResTable.cpp`)
-- `loadCore` (`rWeaponResTable/rWeaponResTable.cpp`)
-- `rWeaponResTable::loadData` (`rWeaponResTable/rWeaponResTable.cpp`)
-- `sGame::getWepResData` (`shared/sGame.cpp`)
-- `sSoundExt::getSndWepResource` (`shared/sSoundExt.cpp`)
-- `save` (`derived/rWeaponResTable.save.cpp`)
-- `uArmor::createArmorModel` (`shared/uArmor.cpp`)
-- `uArmor::createArmorModelHumanEnemy` (`shared/uArmor.cpp`)
-- `uWeapon::createWeaponModel` (`shared/uWeapon.cpp`)
-- `uWeapon::createWeaponModelCore` (`shared/uWeapon.cpp`)
-- `uWeapon::getNpcItemArcTag` (`shared/uWeapon.cpp`)
-- `~rTbl2` (`rWeaponResTable/rWeaponResTable.cpp`)
+- `cPlayerLoadManager::createProtectorEx` (`recompilation/src/DD_ONLINE/prog/cPlayerLoadManager.cpp`)
+- `cPlayerLoadManager::createWeaponEx` (`recompilation/src/DD_ONLINE/prog/cPlayerLoadManager.cpp`)
+- `cPlayerLoadManager::getWeaponArcTagEx` (`recompilation/src/DD_ONLINE/prog/cPlayerLoadManager.cpp`)
+- `cpEquip::changeWeapon` (`recompilation/src/DD_ONLINE/prog/cpEquip.cpp`)
+- `rTbl2<cWeaponResTable>::deleteData` (`recompilation/src/DD_ONLINE/prog/rWeaponResTable.cpp`)
+- `rWeaponResTable::loadData` (`recompilation/src/DD_ONLINE/prog/rWeaponResTable.cpp`)
+- `sGame::getWepResData` (`recompilation/src/DD_ONLINE/prog/sGame.cpp`)
+- `sSoundExt::getSndWepResource` (`recompilation/src/DD_ONLINE/prog/sSoundExt.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rWeaponResTable`, which the export leaves out
+- `uArmor::createArmorModel` (`recompilation/src/DD_ONLINE/prog/uArmor.cpp`)
+- `uArmor::createArmorModelHumanEnemy` (`recompilation/src/DD_ONLINE/prog/uArmor.cpp`)
+- `uWeapon::createWeaponModel` (`recompilation/src/DD_ONLINE/prog/uWeapon.cpp`)
+- `uWeapon::createWeaponModelCore` (`recompilation/src/DD_ONLINE/prog/uWeapon.cpp`)
+- `uWeapon::getNpcItemArcTag` (`recompilation/src/DD_ONLINE/prog/uWeapon.cpp`)
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rEquipPartsInfo`](../../resource-classes/game-data-other/rEquipPartsInfo.md)
-- The resource: [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md)
-- The resource: [`rWeaponResTable`](../../resource-classes/game-data-tables/rWeaponResTable.md)
+- The resource classes: [`rEquipPartsInfo`](../../resource-classes/game-data-other/rEquipPartsInfo.md), [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md), [`rWeaponResTable`](../../resource-classes/game-data-tables/rWeaponResTable.md)
 
 <!-- data-model:generated end -->
 

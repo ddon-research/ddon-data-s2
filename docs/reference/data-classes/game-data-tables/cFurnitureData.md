@@ -30,24 +30,16 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`rFurnitureData/rFurnitureData.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cFurnitureData::MyDTI::newInstance` (`rFurnitureData/rFurnitureData.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rFurnitureData/rFurnitureData.cpp`)
-- `getDataNum` (`rFurnitureData/rFurnitureData.cpp`)
-- `load` (`rFurnitureData/rFurnitureData.cpp`)
-- `loadCore` (`rFurnitureData/rFurnitureData.cpp`)
-- `rFurnitureData::load` (`rFurnitureData/rFurnitureData.cpp`)
-- `rFurnitureData::loadData` (`rFurnitureData/rFurnitureData.cpp`)
-- `rFurnitureData::searchOmId` (`rFurnitureData/rFurnitureData.cpp`)
-- `save` (`derived/rFurnitureData.save.cpp`)
-- `~rTbl2` (`rFurnitureData/rFurnitureData.cpp`)
+- `rFurnitureData::load` (`recompilation/src/DD_ONLINE/prog/rFurnitureData.cpp`)
+- `rFurnitureData::loadData` (`recompilation/src/DD_ONLINE/prog/rFurnitureData.cpp`)
+- `rFurnitureData::searchOmId` (`recompilation/src/DD_ONLINE/prog/rFurnitureData.cpp`)
+- `rTbl2<cFurnitureData>::allocData` (`recompilation/src/DD_ONLINE/prog/rFurnitureData.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rFurnitureData`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rFurnitureData`](../../resource-classes/game-data-tables/rFurnitureData.md)
+- The resource class: [`rFurnitureData`](../../resource-classes/game-data-tables/rFurnitureData.md)
 
 <!-- data-model:generated end -->
 

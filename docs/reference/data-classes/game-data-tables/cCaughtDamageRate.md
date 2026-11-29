@@ -28,20 +28,12 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cCaughtDamageRate::MyDTI::newInstance` (`rCaughtDamageRateTbl/rCaughtDamageRateTbl.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rCaughtDamageRateTbl/rCaughtDamageRateTbl.cpp`)
-- `getDataNum` (`rCaughtDamageRateTbl/rCaughtDamageRateTbl.cpp`)
-- `load` (`rCaughtDamageRateTbl/rCaughtDamageRateTbl.cpp`)
-- `loadCore` (`rCaughtDamageRateTbl/rCaughtDamageRateTbl.cpp`)
-- `rCaughtDamageRateTbl::loadData` (`rCaughtDamageRateTbl/rCaughtDamageRateTbl.cpp`)
-- `save` (`derived/rCaughtDamageRateTbl.save.cpp`)
-- `~rTbl2` (`rCaughtDamageRateTbl/rCaughtDamageRateTbl.cpp`)
+- `rCaughtDamageRateTbl::loadData` (`recompilation/src/DD_ONLINE/prog/rCaughtDamageRateTbl.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rCaughtDamageRateTbl`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rCaughtDamageRateTbl`](../../resource-classes/game-data-tables/rCaughtDamageRateTbl.md)
+- The resource class: [`rCaughtDamageRateTbl`](../../resource-classes/game-data-tables/rCaughtDamageRateTbl.md)
 
 <!-- data-model:generated end -->

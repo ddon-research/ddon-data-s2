@@ -19,20 +19,17 @@
 
 ## Values
 
-No `cDDMaterialCtrl::cShaderDataMaterial` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over no file of the resource classes that hold `cDDMaterialCtrl::cShaderDataMaterial`, so no value of it is recorded. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `cDDMaterialCtrl::cShaderDataMaterial::MyDTI::newInstance` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::getMaterialData` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::setMaterialData` (`shared/cDDMaterialCtrl.cpp`)
-- `cpDDMrlMgr::isEndDeadShader` (`shared/cpDDMrlMgr.cpp`)
-- `~MtTypedArray` (`shared/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::getMaterialData` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::setMaterialData` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cpDDMrlMgr::isEndDeadShader` (`recompilation/src/DD_ONLINE/prog/cpDDMrlMgr.cpp`)
 
 ## Related
 
 - Base: [`cDDMaterialCtrl::cShaderData`](cDDMaterialCtrl.cShaderData.md)
-- The resource: [`rEquipPartsInfo`](../../resource-classes/game-data-other/rEquipPartsInfo.md)
-- The resource: [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md)
+- The resource classes: [`rEquipPartsInfo`](../../resource-classes/game-data-other/rEquipPartsInfo.md), [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md)
 
 <!-- data-model:generated end -->

@@ -55,7 +55,7 @@ How the map screen lays out one map: its centre and rectangle, the floor base, h
 A map setting tells the map screen how to draw one map: where its centre is, how its textures tile and scale onto the world, and which floor to show where. The floors are the part with depth: each is an `AreaHitShape`, in every one of the 232 files an oriented box named `floor 0` to `floor 6`, and the screen shows the floor whose box the player stands in. The shapes are the same zone shapes [rLayoutGroupParamList](rLayoutGroupParamList.md) uses; [Zones and navigation](../../../explanation/resources/stage-zones-and-navigation.md) explains them.
 
 <!-- data-model:generated begin -->
-The classes `rGUIMapSetting` holds its data in, from the DWARF layout records: 7 types with 25 fields, 6 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rGUIMapSetting` holds its data in: 7 types with 25 fields; of the types, its own code names 7 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rGUIMapSetting.mmd"
@@ -69,6 +69,7 @@ Green: game classes, the resource class and the classes its data is held in; blu
 | --- | --- | --- | --- |
 | [`AreaHitShape`](../../data-classes/stage-and-map/AreaHitShape.md) | The shape of a floor's region; in every file an OBB (type 9), named `floor 0` to `floor 6`. | `MtObject` | 9 |
 | [`nZone::ShapeInfoArea`](../../data-classes/stage-and-map/nZone.ShapeInfoArea.md) | The box kind; not used by the 232 files. | `nZone::ShapeInfoBase` | 6 |
+| [`nZone::ShapeInfoBase`](../../data-classes/stage-and-map/nZone.ShapeInfoBase.md) |  | `MtObject` | 2 |
 | [`nZone::ShapeInfoOBB`](../../data-classes/stage-and-map/nZone.ShapeInfoOBB.md) | The oriented box of a floor region. | `nZone::ShapeInfoBase` | 4 |
 | `rGUIMapSetting::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
 | `rGUIMapSetting::cData` | A floor of the map: the shape that selects it and whether it is shown. | `MtObject` | 4 |
@@ -126,39 +127,39 @@ No data members.
 
 ### Readers
 
-- `AHShapeBox::operator=` (`rGUIMapSetting/cAreaHitElement.cpp`)
-- `AHShapeBoxRotate::operator=` (`rGUIMapSetting/cAreaHitElement.cpp`)
-- `AHShapeCone::operator=` (`rGUIMapSetting/cAreaHitElement.cpp`)
-- `AHShapeCylinder::operator=` (`rGUIMapSetting/cAreaHitElement.cpp`)
-- `AHShapePolygon::operator=` (`rGUIMapSetting/cAreaHitElement.cpp`)
-- `AHShapeSphere::operator=` (`rGUIMapSetting/cAreaHitElement.cpp`)
-- `AHShapeTriangle::operator=` (`rGUIMapSetting/cAreaHitElement.cpp`)
-- `AreaHitShape::MyDTI::newInstance` (`shared/cAreaHit.cpp`)
-- `cAreaHit::copyShape` (`shared/cAreaHit.cpp`)
-- `cGUIFloorManager::add` (`shared/cGUIFloorManager.cpp`)
-- `cGUIFloorManager::cParam::setResource` (`shared/cGUIFloorManager.cpp`)
-- `cGroupParam::cLifeArea::load` (`shared/rLayoutGroupParam.cpp`)
-- `cGroupParam::cLifeArea::save` (`shared/rLayoutGroupParam.cpp`)
-- `cGroupParam::isKillAreaInside` (`shared/rLayoutGroupParam.cpp`)
-- `cGroupParam::load` (`shared/rLayoutGroupParam.cpp`)
-- `cScenario::copyData` (`shared/cScenario.cpp`)
-- `cScenario::getAreaShape` (`shared/cScenario.cpp`)
-- `cScenario::setAreaShape` (`shared/cScenario.cpp`)
-- `cSoundLayoutInfo::getOriginalShape` (`shared/uSoundZoneBase.cpp`)
-- `cZoneMultiStack::isContactShape` (`shared/cZoneListenerMulti.cpp`)
-- `nDDOIO::readMtArray` (`rGUIMapSetting/rGUIMapSetting.cpp`)
-- `nDDOIO::readMtArray` (`shared/rStageCustomPartsEx.cpp`)
-- `nSoundZone::getShapeFromZoneLayout` (`shared/nSoundZone.cpp`)
-- `nZone::ShapeInfoAABB::copy` (`shared/nZone.cpp`)
-- `nZone::ShapeInfoAABB::movePosition` (`shared/nZone.cpp`)
-- and 41 more
+- `AHShapeBox::operator=` (`recompilation/src/DD_ONLINE/prog/cAreaHitElement.cpp`)
+- `AHShapeBoxRotate::operator=` (`recompilation/src/DD_ONLINE/prog/cAreaHitElement.cpp`)
+- `AHShapeCone::operator=` (`recompilation/src/DD_ONLINE/prog/cAreaHitElement.cpp`)
+- `AHShapeCylinder::operator=` (`recompilation/src/DD_ONLINE/prog/cAreaHitElement.cpp`)
+- `AHShapePolygon::operator=` (`recompilation/src/DD_ONLINE/prog/cAreaHitElement.cpp`)
+- `AHShapeSphere::operator=` (`recompilation/src/DD_ONLINE/prog/cAreaHitElement.cpp`)
+- `AHShapeTriangle::operator=` (`recompilation/src/DD_ONLINE/prog/cAreaHitElement.cpp`)
+- `cAreaHit::copyShape` (`recompilation/src/DD_ONLINE/prog/cAreaHit.cpp`)
+- `cGUIFloorManager::add` (`recompilation/src/DD_ONLINE/prog/cGUIFloorManager.cpp`)
+- `cGUIFloorManager::cParam::setResource` (`recompilation/src/DD_ONLINE/prog/cGUIFloorManager.cpp`)
+- `cGroupParam::cLifeArea::load` (`recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.cpp`)
+- `cGroupParam::cLifeArea::save` (`recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.cpp`)
+- `cGroupParam::isKillAreaInside` (`recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.cpp`)
+- `cGroupParam::load` (`recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.cpp`)
+- `cScenario::copyData` (`recompilation/src/DD_ONLINE/prog/cScenario.cpp`)
+- `cScenario::getAreaShape` (`recompilation/src/DD_ONLINE/prog/cScenario.cpp`)
+- `cScenario::setAreaShape` (`recompilation/src/DD_ONLINE/prog/cScenario.cpp`)
+- `cSoundLayoutInfo::getOriginalShape` (`recompilation/src/DD_ONLINE/prog/uSoundZoneBase.cpp`)
+- `cZoneMultiStack::isContactShape` (`recompilation/src/DD_ONLINE/prog/cZoneListenerMulti.cpp`)
+- `nSoundZone::getShapeFromZoneLayout` (`recompilation/src/generated/shared/nSoundZone.cpp`)
+- `nZone::ShapeInfoAABB::copy` (`recompilation/src/XFramework/nZone.cpp`)
+- `nZone::ShapeInfoAABB::movePosition` (`recompilation/src/XFramework/nZone.cpp`)
+- `nZone::ShapeInfoAABB::mulMatrix` (`recompilation/src/XFramework/nZone.cpp`)
+- `nZone::ShapeInfoCapsule::copy` (`recompilation/src/XFramework/nZone.cpp`)
+- `nZone::ShapeInfoCapsule::movePosition` (`recompilation/src/XFramework/nZone.cpp`)
+- and 34 more
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 564 records in 232 files. Generated from the client's files; do not edit by hand.
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (no value of these files is recorded from the reconstruction's own `load`): 564 records in 232 files. The values below are the extractor's reading, which the reconstruction does not confirm: where its decoder slips, they are not the class's values. Generated from the client's files; do not edit by hand.
 
 #### Records per file
 

@@ -46,7 +46,7 @@ Groups of tutorial [quests](../../glossary.md#quest): per group its id and the q
 Groups of tutorial quests: two groups, the first with 10 Tactics Trials (60000001 "Fighter Tactics Trial: Break Attack", 60000017 "Priest Tactics Trial: Break Attack", …).
 
 <!-- data-model:generated begin -->
-The classes `rTutorialQuestGroup` holds its data in, from the DWARF layout records: 5 types with 3 fields, 5 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rTutorialQuestGroup` holds its data in: 5 types with 3 fields; of the types, its own code names 5 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rTutorialQuestGroup.mmd"
@@ -109,17 +109,15 @@ No data members.
 
 ### Readers
 
-- `cQuestResourceManager::getTutorialQuestGroup` (`shared/cQuestResourceManager.cpp`)
-- `cQuestResourceManager::initGame` (`shared/cQuestResourceManager.cpp`)
-- `nDDOIO::readMtArray` (`shared/rTutorialQuestGroup.cpp`)
-- `~MtTypedArray` (`shared/rTutorialQuestGroup.cpp`)
+- `cQuestResourceManager::getTutorialQuestGroup` (`recompilation/src/DD_ONLINE/prog/cQuestResourceManager.cpp`)
+- `cQuestResourceManager::initGame` (`recompilation/src/DD_ONLINE/prog/cQuestResourceManager.cpp`)
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 2 records in 1 file. Generated from the client's files; do not edit by hand.
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (no value of these files is recorded from the reconstruction's own `load`): 2 records in 1 file. The values below are the extractor's reading, which the reconstruction does not confirm: where its decoder slips, they are not the class's values. Generated from the client's files; do not edit by hand.
 
 #### Records per file
 

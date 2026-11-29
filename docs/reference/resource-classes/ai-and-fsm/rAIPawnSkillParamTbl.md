@@ -34,7 +34,7 @@ An [rTbl2](../../formats/rtbl2.md) table. After the version, `loadCore` (0x640ae
 
 ## Sample values
 
-`nativePC/rom/game_common/pw/pw_skl_prm.aps` (24,852 bytes): 230 records of `cAIPawnSkillParamNode` (112 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/game_common/pw/pw_skl_prm.aps` (24,852 bytes): 230 records of `cAIPawnSkillParamNode` (112 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mJob` | `mActNo` | `mNormalSkillId` | `mInputInfo` | `mInputInfoReady` | `mAIPawnSkillParamFlag` † | `mSkillOcd` † |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -51,7 +51,7 @@ An [rTbl2](../../formats/rtbl2.md) table. After the version, `loadCore` (0x640ae
 How a pawn uses a skill: for each job and action, the core skill it is, the range box in which the pawn uses it, the button input it stands for and the conditions that call for it. The skill's name resolves through `normal_skill_name_<job>.gmd` (see [rGUIMessage](../gui-and-text/rGUIMessage.md#data-model)). *(inferred)*
 
 <!-- data-model:generated begin -->
-The classes `rAIPawnSkillParamTbl` holds its data in, from the DWARF layout records: 5 types with 13 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rAIPawnSkillParamTbl` holds its data in: 5 types with 13 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rAIPawnSkillParamTbl.mmd"
@@ -89,20 +89,11 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rAIPawnSkillParam.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cAIFSM::Core::ClearTransitionFromAllOnceParam::MyDTI::newInstance` (`rAIFSM/cAIFSM.cpp`)
-- `cAIPawnSkillParamNode::MyDTI::newInstance` (`shared/rAIPawnSkillParam.cpp`)
-- `cAIResource::MyDTI::newInstance` (`shared/cAIObject.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rAIPawnSkillParam.cpp`)
-- `getDataNum` (`shared/rAIPawnSkillParam.cpp`)
-- `load` (`shared/rAIPawnSkillParam.cpp`)
-- `loadCore` (`shared/rAIPawnSkillParam.cpp`)
-- `sAIPawnSys::findAIPawnSkillParamNode` (`shared/sAIPawnSys.cpp`)
-- `save` (`derived/rAIPawnSkillParamTbl.save.cpp`)
-- `table_rAIPawnSkillParamTbl` (`derived/rAIPawnSkillParamTbl.save.cpp`)
-- `~rTbl2` (`shared/rAIPawnSkillParam.cpp`)
+- `cAIFSM::Core::ClearTransitionFromAllOnceParam::MyDTI::newInstance` (`recompilation/src/XFramework/cAIFSM.cpp`)
+- `rTbl2<cAIPawnSkillParamNode>::allocData` (`recompilation/src/DD_ONLINE/prog/rAIPawnSkillParam.cpp`)
+- `sAIPawnSys::findAIPawnSkillParamNode` (`recompilation/src/DD_ONLINE/prog/sAIPawnSys.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rAIPawnSkillParamTbl`, which the export leaves out
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rAIPawnSkillParamTbl`, which the export leaves out
 
 <!-- data-model:generated end -->
 
@@ -111,7 +102,7 @@ No data members.
 <!-- data-model:statistics begin -->
 From the reconstruction's own `load`, run over the client's files: 230 records of `cAIPawnSkillParamNode` in 1 file. Generated from the client's files; do not edit by hand.
 
-ddon-extractor's JSON agrees on all 1150 values compared in 1 file.
+ddon-extractor's JSON agrees on all 1,150 values compared in 1 file.
 
 #### Records per file
 
@@ -137,7 +128,7 @@ Each run of digits is `#`.
 | `mInputInfo` | 0x24 | 230 | 13 | `0` | `13` | `3` (133), `1` (48), `2` (18) |
 | `mInputInfoReady` | 0x28 | 230 | 3 | `0` | `6` | `0` (193), `6` (32), `5` (5) |
 
-Names from [`names.tsv`](../../names/names.tsv), the game's message files: `ui/gui_cmn/ui/00_message/common/job_name.gmd` (`JOB_NAME_1`, `JOB_NAME_2`, `JOB_NAME_9`).
+The names come from the game's message files (`job_name.gmd`), joined to the ids as the [name index](../../names/index.md) describes.
 
 #### Decoded sample
 

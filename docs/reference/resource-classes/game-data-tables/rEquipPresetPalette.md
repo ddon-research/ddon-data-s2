@@ -24,7 +24,7 @@ The character editor's palette of equipment presets: each entry is a palette ite
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 3 loose files; 3 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 3 of 3 files (all-roots run t649; golden t661 the same) |
+| Load | 3 of 3 files |
 | Save | own 0; derived 3 of 3 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -43,7 +43,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/character_edit/obj/pl/pl000000/edit/palette/common/pl_equipPresetPalette.epp` (80 bytes): 3 records of `cEquipPresetPalette` (32 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/character_edit/obj/pl/pl000000/edit/palette/common/pl_equipPresetPalette.epp` (80 bytes): 3 records of `cEquipPresetPalette` (32 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mPresetTagID` | `mPresetOption` | `mIconID` |
 | --- | --- | --- |
@@ -56,7 +56,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 An `rEquipPresetPalette` (`pl_`, `pw_` and `salon_equipPresetPalette.epp`) lists the outfits offered in the editor: a tag, an option and an icon each.
 
 <!-- data-model:generated begin -->
-The classes `rEquipPresetPalette` holds its data in, from the DWARF layout records: 3 types with 6 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rEquipPresetPalette` holds its data in: 3 types with 6 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rEquipPresetPalette.mmd"
@@ -92,19 +92,11 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cEquipPresetPalette::MyDTI::newInstance` (`rEquipPresetPalette/rEquipPresetPalette.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rEquipPresetPalette/rEquipPresetPalette.cpp`)
-- `getDataNum` (`rEquipPresetPalette/rEquipPresetPalette.cpp`)
-- `load` (`rEquipPresetPalette/rEquipPresetPalette.cpp`)
-- `loadCore` (`rEquipPresetPalette/rEquipPresetPalette.cpp`)
-- `save` (`derived/rCharacterEditModelPalette.save.cpp`)
-- `save` (`derived/rCharacterEditPresetPalette.save.cpp`)
-- `save` (`derived/rCharacterEditTexturePalette.save.cpp`)
-- `save` (`derived/rCharacterEditVoicePalette.save.cpp`)
-- `save` (`derived/rEquipPresetPalette.save.cpp`)
-- `~rTbl2` (`rEquipPresetPalette/rEquipPresetPalette.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rCharacterEditModelPalette`, which the export leaves out
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rCharacterEditPresetPalette`, which the export leaves out
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rCharacterEditTexturePalette`, which the export leaves out
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rCharacterEditVoicePalette`, which the export leaves out
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rEquipPresetPalette`, which the export leaves out
 
 <!-- data-model:generated end -->
 

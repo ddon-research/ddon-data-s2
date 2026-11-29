@@ -37,7 +37,7 @@ A font for the launcher's built-in browser: a fixed header and one block of font
 A font for the in-game web browser, held as raw bytes and a size. The names show only this much; the bytes are handed on whole. *(inferred)*
 
 <!-- data-model:generated begin -->
-The classes `rBrowserFont` holds its data in, from the DWARF layout records: 1 type with 0 fields, 1 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rBrowserFont` holds its data in: 1 type with 0 fields; of the types, its own code names 1 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rBrowserFont.mmd"
@@ -68,14 +68,14 @@ No data members.
 
 ### Readers
 
-- `save` (`derived/rBrowserFont.save.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rBrowserFont`, which the export leaves out
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (2 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+No value source: the reconstruction's own `load` ran over 2 files of this class, and no value of them is recorded; ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
 
 <!-- data-model:statistics end -->
 

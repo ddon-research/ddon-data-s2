@@ -24,7 +24,7 @@ How an enemy's stats grow with its level: per level, corrections to HP, shrink a
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 316 loose files; 316 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 316 of 316 files (all-roots run t649) |
+| Load | 316 of 316 files |
 | Save | own 0; derived 316 of 316 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -40,7 +40,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/EM/EM010100/obj/em/EmLvUp/s_phy_b_ma_c.lup` (3,788 bytes): 21 records of `cEmLvUpParam` (192 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/EM/EM010100/obj/em/EmLvUp/s_phy_b_ma_c.lup` (3,788 bytes): 21 records of `cEmLvUpParam` (192 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
 | --- | --- | --- | --- | --- | --- |
@@ -60,7 +60,7 @@ The first 8 of 18 members. † [ddon-extractor](../../glossary.md#ddon-extractor
 An `rEmLvUpParam` (`.lup`, 316 files) is an enemy growth curve: 21 rows at levels 1, 5, 10, 20 ... 100, each with multipliers on HP, stagger and knock-back resistance (per region kind), conditions, attack and defence (base and weapon, physical and magic) and power. The file names say the curve's shape, by size and grade: `s_phy_b_ma_c` (small, physical grade b, magic grade c), `l_phy_a_ma_b` *(inferred from the names and the values)*. `cpEmLvUpCtrl` holds one row (`mpLvUpParam`).
 
 <!-- data-model:generated begin -->
-The classes `rEmLvUpParam` holds its data in, from the DWARF layout records: 2 types with 18 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rEmLvUpParam` holds its data in: 2 types with 18 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rEmLvUpParam.mmd"
@@ -95,32 +95,25 @@ No data members.
 
 ### Readers
 
-- `allocData` (`rEmLvUpParam/rEmLvUpParam.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cpEmLvUpCtrl::cpEmLvUpCtrl` (`shared/cpEmLvUpCtrl.cpp`)
-- `cpEmLvUpCtrl::setResource` (`shared/cpEmLvUpCtrl.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rEmLvUpParam/rEmLvUpParam.cpp`)
-- `getDataNum` (`rEmLvUpParam/rEmLvUpParam.cpp`)
-- `load` (`rEmLvUpParam/rEmLvUpParam.cpp`)
-- `loadCore` (`rEmLvUpParam/rEmLvUpParam.cpp`)
-- `save` (`derived/rEmLvUpParam.save.cpp`)
-- `~rTbl2` (`rEmLvUpParam/rEmLvUpParam.cpp`)
+- `cpEmLvUpCtrl::cpEmLvUpCtrl` (`recompilation/src/DD_ONLINE/prog/cpEmLvUpCtrl.cpp`)
+- `cpEmLvUpCtrl::setResource` (`recompilation/src/DD_ONLINE/prog/cpEmLvUpCtrl.cpp`)
+- `rTbl2<cEmLvUpParam>::allocData` (`recompilation/src/DD_ONLINE/prog/rEmLvUpParam.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rEmLvUpParam`, which the export leaves out
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-From the reconstruction's own `load`, run over the client's files: 6513 records of `cEmLvUpParam` in 316 files. Generated from the client's files; do not edit by hand.
+From the reconstruction's own `load`, run over the client's files: 6,513 records of `cEmLvUpParam` in 316 files. Generated from the client's files; do not edit by hand.
 
-ddon-extractor's JSON agrees on all 97695 values compared in 316 files.
+ddon-extractor's JSON agrees on all 97,695 values compared in 316 files.
 
 #### Records per file
 
 | Files | Records | Fewest | Median | Most |
 | --- | --- | --- | --- | --- |
-| 316 | 6513 | 20 | 21 | 21 |
+| 316 | 6,513 | 20 | 21 | 21 |
 
 #### Records by path
 
@@ -128,27 +121,27 @@ Each run of digits is `#`.
 
 | Path | Files | Records |
 | --- | --- | --- |
-| `nativePC/rom/EM/EM#/obj/em/EmLvUp/*.lup` | 316 | 6513 |
+| `nativePC/rom/EM/EM#/obj/em/EmLvUp/*.lup` | 316 | 6,513 |
 
 #### Field values
 
 | Field | Offset | Values | Distinct | Least | Greatest | Commonest |
 | --- | --- | --- | --- | --- | --- | --- |
-| `mLv` | 0x8 | 6513 | 21 | `1` | `100` | `1` (316), `10` (316), `100` (316) |
-| `mOcd_Cor` | 0x84 | 6513 | 3 | `1` | `1.5` | `1` (4776), `1.5` (1544), `1.1` (193) |
-| `mAttackWepPhys_Cor` | 0x88 | 6513 | 21 | `1` | `27.66` | `1` (316), `1.4` (316), `1.92` (316) |
-| `mAttackWepMagic_Cor` | 0x8c | 6513 | 21 | `1` | `27.66` | `1` (316), `1.4` (316), `1.92` (316) |
-| `mDefenceWepPhys_Cor` | 0x90 | 6513 | 1 | `1` | `1` | `1` (6513) |
-| `mDefenceWepMagic_Cor` | 0x94 | 6513 | 1 | `1` | `1` | `1` (6513) |
-| `mAttackBasePhys_Cor` | 0x98 | 6513 | 21 | `1` | `5` | `1` (316), `1.22` (316), `1.45` (316) |
-| `mAttackBaseMagic_Cor` | 0x9c | 6513 | 21 | `1` | `5` | `1` (316), `1.22` (316), `1.45` (316) |
-| `mDefenceBasePhys_Cor` | 0xa0 | 6513 | 61 | `1` | `36.22` | `1` (316), `1.4` (175), `1.92` (175) |
-| `mDefenceBaseMagic_Cor` | 0xa4 | 6513 | 61 | `1` | `36.22` | `1` (316), `1.51` (166), `11.33` (166) |
-| `mPower_Cor` | 0xa8 | 6513 | 21 | `1` | `6.3` | `1` (316), `1.22` (316), `1.44` (316) |
-| `mGuardDefBase_Cor` | 0xac | 6513 | 1 | `1` | `1` | `1` (6513) |
-| `mGuardDefWep_Cor` | 0xb0 | 6513 | 1 | `1` | `1` | `1` (6513) |
-| `mDownP_Cor` | 0xb4 | 6513 | 1 | `1` | `1` | `1` (6513) |
-| `mShakeP_Cor` | 0xb8 | 6513 | 1 | `1` | `1` | `1` (6513) |
+| `mLv` | 0x8 | 6,513 | 21 | `1` | `100` | `1` (316), `10` (316), `100` (316) |
+| `mOcd_Cor` | 0x84 | 6,513 | 3 | `1` | `1.5` | `1` (4,776), `1.5` (1,544), `1.1` (193) |
+| `mAttackWepPhys_Cor` | 0x88 | 6,513 | 21 | `1` | `27.66` | `1` (316), `1.4` (316), `1.92` (316) |
+| `mAttackWepMagic_Cor` | 0x8c | 6,513 | 21 | `1` | `27.66` | `1` (316), `1.4` (316), `1.92` (316) |
+| `mDefenceWepPhys_Cor` | 0x90 | 6,513 | 1 | `1` | `1` | `1` (6,513) |
+| `mDefenceWepMagic_Cor` | 0x94 | 6,513 | 1 | `1` | `1` | `1` (6,513) |
+| `mAttackBasePhys_Cor` | 0x98 | 6,513 | 21 | `1` | `5` | `1` (316), `1.22` (316), `1.45` (316) |
+| `mAttackBaseMagic_Cor` | 0x9c | 6,513 | 21 | `1` | `5` | `1` (316), `1.22` (316), `1.45` (316) |
+| `mDefenceBasePhys_Cor` | 0xa0 | 6,513 | 61 | `1` | `36.22` | `1` (316), `1.4` (175), `1.92` (175) |
+| `mDefenceBaseMagic_Cor` | 0xa4 | 6,513 | 61 | `1` | `36.22` | `1` (316), `1.51` (166), `11.33` (166) |
+| `mPower_Cor` | 0xa8 | 6,513 | 21 | `1` | `6.3` | `1` (316), `1.22` (316), `1.44` (316) |
+| `mGuardDefBase_Cor` | 0xac | 6,513 | 1 | `1` | `1` | `1` (6,513) |
+| `mGuardDefWep_Cor` | 0xb0 | 6,513 | 1 | `1` | `1` | `1` (6,513) |
+| `mDownP_Cor` | 0xb4 | 6,513 | 1 | `1` | `1` | `1` (6,513) |
+| `mShakeP_Cor` | 0xb8 | 6,513 | 1 | `1` | `1` | `1` (6,513) |
 
 #### Decoded sample
 

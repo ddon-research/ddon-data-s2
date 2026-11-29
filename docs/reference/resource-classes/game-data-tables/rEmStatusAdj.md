@@ -24,7 +24,7 @@ An enemy's attack adjustments in a raised state: damage, shrink, blow, stamina-d
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 96 loose files; 96 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 96 of 96 files (all-roots run t649) |
+| Load | 96 of 96 files |
 | Save | own 0; derived 96 of 96 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -44,7 +44,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/EM/EM015000/obj/em/emStatus_rage/EM_CYCLOPS_phy.esa` (28 bytes): 1 record of `cEmStatusAdj` (32 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/EM/EM015000/obj/em/emStatus_rage/EM_CYCLOPS_phy.esa` (28 bytes): 1 record of `cEmStatusAdj` (32 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | Field | Record 0 |
 | --- | --- |
@@ -59,7 +59,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 An `rEmStatusAdj` (`.esa`, 96 files by enemy kind: `EM_GRIFFIN_phy`, `EM_CYCLOPS_ma`) holds what a raging enemy adds to its damage, stagger, knock-back, stamina damage and condition attack adjustments: `uEnemy::makeDamageStatusAdj` adds them when `mIsRage` is set.
 
 <!-- data-model:generated begin -->
-The classes `rEmStatusAdj` holds its data in, from the DWARF layout records: 2 types with 5 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rEmStatusAdj` holds its data in: 2 types with 5 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rEmStatusAdj.mmd"
@@ -94,18 +94,10 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cEmStatusAdj::MyDTI::newInstance` (`rEmStatusAdj/rEmStatusAdj.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rEmStatusAdj/rEmStatusAdj.cpp`)
-- `getDataNum` (`rEmStatusAdj/rEmStatusAdj.cpp`)
-- `load` (`rEmStatusAdj/rEmStatusAdj.cpp`)
-- `loadCore` (`rEmStatusAdj/rEmStatusAdj.cpp`)
-- `save` (`derived/rEmStatusAdj.save.cpp`)
-- `uEnemy::callbackGuard_make` (`shared/uEnemy.cpp`)
-- `uEnemy::makeDamageStatusAdj` (`shared/uEnemy.cpp`)
-- `uEnemy::makeGuardAttackInfo` (`shared/uEnemy.cpp`)
-- `~rTbl2` (`rEmStatusAdj/rEmStatusAdj.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rEmStatusAdj`, which the export leaves out
+- `uEnemy::callbackGuard_make` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
+- `uEnemy::makeDamageStatusAdj` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
+- `uEnemy::makeGuardAttackInfo` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
 
 <!-- data-model:generated end -->
 

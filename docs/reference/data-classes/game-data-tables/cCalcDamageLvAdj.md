@@ -37,22 +37,14 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cCalcDamageLvAdj::MyDTI::newInstance` (`shared/rCalcDamage.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rCalcDamage.cpp`)
-- `getDataNum` (`shared/rCalcDamage.cpp`)
-- `load` (`shared/rCalcDamage.cpp`)
-- `loadCore` (`shared/rCalcDamage.cpp`)
-- `rCalcDamageLvAdj::loadData` (`shared/rCalcDamage.cpp`)
-- `sObjCollision::getLvAdjData` (`shared/sObjCollision.cpp`)
-- `save` (`derived/rCalcDamageLvAdj.save.cpp`)
-- `~rTbl2` (`shared/rCalcDamage.cpp`)
+- `rCalcDamageLvAdj::loadData` (`recompilation/src/DD_ONLINE/prog/rCalcDamage.cpp`)
+- `sObjCollision::getLvAdjData` (`recompilation/src/DD_ONLINE/prog/sObjCollision.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rCalcDamageLvAdj`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rCalcDamageLvAdj`](../../resource-classes/game-data-tables/rCalcDamageLvAdj.md)
+- The resource class: [`rCalcDamageLvAdj`](../../resource-classes/game-data-tables/rCalcDamageLvAdj.md)
 
 <!-- data-model:generated end -->
 

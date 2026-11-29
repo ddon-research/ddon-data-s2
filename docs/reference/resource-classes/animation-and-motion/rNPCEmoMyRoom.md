@@ -39,7 +39,7 @@ The same block layout as [rEmoteGroup](rEmoteGroup.md). `rNPCEmoMyRoom::load` (0
 The emotes NPCs perform in the player's room: each entry an id and a list of motions, each motion with its number for male and for female NPCs, a finger pose and a loop setting. The one file's data is one block of entries followed by their motion lists. [My room data](../../../explanation/resources/my-room-data.md) covers the room's other files.
 
 <!-- data-model:generated begin -->
-The classes `rNPCEmoMyRoom` holds its data in, from the DWARF layout records: 5 types with 8 fields, 5 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rNPCEmoMyRoom` holds its data in: 5 types with 8 fields; of the types, its own code names 5 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rNPCEmoMyRoom.mmd"
@@ -108,19 +108,19 @@ No data members.
 
 ### Readers
 
-- `sNpcManager::getIndexFromUIDEmoMyRoom` (`rLayout/sNpcManager.cpp`)
-- `sNpcManager::getNPCEmoMyRoom` (`rLayout/sNpcManager.cpp`)
-- `sNpcManager::isMotionCancelEmoMyRoom` (`rLayout/sNpcManager.cpp`)
-- `sNpcManager::isMotionFinishEmoMyRoom` (`rLayout/sNpcManager.cpp`)
-- `sNpcManager::isTransOffEmoMyRoom` (`rLayout/sNpcManager.cpp`)
-- `sNpcManager::setNPCEmoMyRoomRes` (`rLayout/sNpcManager.cpp`)
+- `sNpcManager::getIndexFromUIDEmoMyRoom` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
+- `sNpcManager::getNPCEmoMyRoom` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
+- `sNpcManager::isMotionCancelEmoMyRoom` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
+- `sNpcManager::isMotionFinishEmoMyRoom` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
+- `sNpcManager::isTransOffEmoMyRoom` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
+- `sNpcManager::setNPCEmoMyRoomRes` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (1 file read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+No value source: the reconstruction's own `load` ran over 1 file of this class, and no value of them is recorded; ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
 
 <!-- data-model:statistics end -->
 

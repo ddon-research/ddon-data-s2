@@ -24,7 +24,7 @@ An enemy's set of region states: each record names a status (number, type, prior
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 317 loose files; 317 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 317 of 317 files (all-roots run t649) |
+| Load | 317 of 317 files |
 | Save | own 0; derived 317 of 317 [round trips](../../glossary.md#round-trip) (written route) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -39,7 +39,7 @@ So on disk each record is a whole child-region table followed by 12 bytes. No `s
 
 ## Sample values
 
-`nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100.rsl` (676 bytes): 1 record of `cChildRegionStatusParamList` (32 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100.rsl` (676 bytes): 1 record of `cChildRegionStatusParamList` (32 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | Field | Record 0 |
 | --- | --- |
@@ -54,7 +54,7 @@ So on disk each record is a whole child-region table followed by 12 bytes. No `s
 An `rChildRegionStatusParamList` (`.rsl`, 317 files, one or more per enemy) says which region set an enemy uses in which status: each record a status number, a `REGION_C_STATUS_TYPE` (script, normal, rage, shaken, chance-down, the enemy's own) and a pointer to an [rChildRegionStatusParam](rChildRegionStatusParam.md). An enemy that changes its regions when it rages lists two sets.
 
 <!-- data-model:generated begin -->
-The classes `rChildRegionStatusParamList` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rChildRegionStatusParamList` holds its data in: 2 types with 4 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rChildRegionStatusParamList.mmd"
@@ -93,18 +93,10 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rRegionStatusParam.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cChildRegionStatusParamList::MyDTI::newInstance` (`shared/rRegionStatusParam.cpp`)
-- `cpRegionStatusCtrl::setRegionStatusParamListRes` (`rPriorityThink/cpRegionStatusCtrl.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rRegionStatusParam.cpp`)
-- `getDataNum` (`shared/rRegionStatusParam.cpp`)
-- `load` (`shared/rRegionStatusParam.cpp`)
-- `loadCore` (`shared/rRegionStatusParam.cpp`)
-- `save` (`derived/rChildRegionStatusParamList.save.cpp`)
-- `table_rChildRegionStatusParamList` (`derived/rChildRegionStatusParamList.save.cpp`)
-- `~rTbl2` (`shared/rRegionStatusParam.cpp`)
+- `cpRegionStatusCtrl::setRegionStatusParamListRes` (`recompilation/src/DD_ONLINE/prog/cpRegionStatusCtrl.cpp`)
+- `rTbl2<cChildRegionStatusParamList>::allocData` (`recompilation/src/DD_ONLINE/prog/rRegionStatusParam.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rChildRegionStatusParamList`, which the export leaves out
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rChildRegionStatusParamList`, which the export leaves out
 
 <!-- data-model:generated end -->
 

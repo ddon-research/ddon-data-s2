@@ -31,20 +31,12 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cEmScaleTable::MyDTI::newInstance` (`rEmScaleTable/rEmScaleTable.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rEmScaleTable/rEmScaleTable.cpp`)
-- `getDataNum` (`rEmScaleTable/rEmScaleTable.cpp`)
-- `load` (`rEmScaleTable/rEmScaleTable.cpp`)
-- `loadCore` (`rEmScaleTable/rEmScaleTable.cpp`)
-- `rEmScaleTable::loadData` (`rEmScaleTable/rEmScaleTable.cpp`)
-- `save` (`derived/rEmScaleTable.save.cpp`)
-- `~rTbl2` (`rEmScaleTable/rEmScaleTable.cpp`)
+- `rEmScaleTable::loadData` (`recompilation/src/DD_ONLINE/prog/rEmScaleTable.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rEmScaleTable`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rEmScaleTable`](../../resource-classes/game-data-tables/rEmScaleTable.md)
+- The resource class: [`rEmScaleTable`](../../resource-classes/game-data-tables/rEmScaleTable.md)
 
 <!-- data-model:generated end -->

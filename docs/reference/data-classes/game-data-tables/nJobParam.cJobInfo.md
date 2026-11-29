@@ -116,29 +116,20 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cContextPlayerInfo::applyAbility` (`shared/cContextPlayerInfo.cpp`)
-- `cContextPlayerInfo::calcBadStatus` (`shared/cContextPlayerInfo.cpp`)
-- `cContextPlayerInfo::calcGoodStatus` (`shared/cContextPlayerInfo.cpp`)
-- `cNetGameServer::copyJobData` (`shared/cNetGameServer.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rTbl2.cpp`)
-- `getDataNum` (`shared/rTbl2.cpp`)
-- `load` (`shared/rTbl2.cpp`)
-- `loadCore` (`shared/rTbl2.cpp`)
-- `nJobParam::cJobInfo::MyDTI::newInstance` (`shared/nJobParam.cpp`)
-- `rJobBaseParam::loadData` (`shared/cContextPlayerInfo.cpp`)
-- `sNpcManager::calcJobParam` (`rLayout/sNpcManager.cpp`)
-- `save` (`derived/rJobBaseParam.save.cpp`)
-- `uGUIArisenCard::initStatus` (`shared/uGUIArisenCard.cpp`)
-- `uGUIBase::setExpGauge` (`shared/uGUIBase.cpp`)
-- `~rTbl2` (`shared/rTbl2.cpp`)
+- `cContextPlayerInfo::applyAbility` (`recompilation/src/DD_ONLINE/prog/cContextPlayerInfo.cpp`)
+- `cContextPlayerInfo::calcBadStatus` (`recompilation/src/DD_ONLINE/prog/cContextPlayerInfo.cpp`)
+- `cContextPlayerInfo::calcGoodStatus` (`recompilation/src/DD_ONLINE/prog/cContextPlayerInfo.cpp`)
+- `cNetGameServer::copyJobData` (`recompilation/src/DD_ONLINE/prog/cNetGameServer.cpp`)
+- `rJobBaseParam::loadData` (`recompilation/src/DD_ONLINE/prog/cContextPlayerInfo.cpp`)
+- `sNpcManager::calcJobParam` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rJobBaseParam`, which the export leaves out
+- `uGUIArisenCard::initStatus` (`recompilation/src/DD_ONLINE/prog/uGUIArisenCard.cpp`)
+- `uGUIBase::setExpGauge` (`recompilation/src/DD_ONLINE/prog/uGUIBase.cpp`)
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rHumanEnemyParam`](../../resource-classes/game-data-tables/rHumanEnemyParam.md)
-- The resource: [`rJobBaseParam`](../../resource-classes/game-data-tables/rJobBaseParam.md)
+- The resource classes: [`rHumanEnemyParam`](../../resource-classes/game-data-tables/rHumanEnemyParam.md), [`rJobBaseParam`](../../resource-classes/game-data-tables/rJobBaseParam.md)
 
 <!-- data-model:generated end -->
 

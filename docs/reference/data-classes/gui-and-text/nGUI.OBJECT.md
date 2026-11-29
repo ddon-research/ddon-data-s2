@@ -16,9 +16,9 @@
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
 | 0x0 | `id` | `u32` |  | The object's id. |
-| 0x4 | `initParamNum` | `u32` |  | A bit-field: the number of initial parameters. |
-| 0x4 | `animateParamNum` | `u32` |  | A bit-field: the number of animated parameters. *(inferred: the name)* |
-| 0x4 | `padding` | `u32` |  | Unused bits. |
+| 0x4, bit 0 | `initParamNum` | `u32 : 8` | 8 bits | A bit-field: the number of initial parameters. |
+| 0x4, bit 8 | `animateParamNum` | `u32 : 8` | 8 bits | A bit-field: the number of animated parameters. *(inferred: the name)* |
+| 0x4, bit 16 | `padding` | `u32 : 16` | 16 bits | Unused bits. |
 | 0x8 | `nextIndex` | `u32` |  | The index of the next sibling object. *(inferred: the name)* |
 | 0xc | `childIndex` | `u32` |  | The index of the first child object. *(inferred: the name)* |
 | 0x10 | `(anonymous)` | `nGUI::OBJECT::anonymous_type` |  | A union: an offset, index or id in the file, the pointer `setData` puts in its place. |
@@ -39,18 +39,18 @@
 
 ## Values
 
-No `nGUI::OBJECT` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 484 files of the resource classes that hold `nGUI::OBJECT`; no value of `nGUI::OBJECT` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `cGUIObject::setObjectInfo` (`shared/cGUIObject.cpp`)
-- `rGUI::loadEnd` (`rGUI/rGUI.cpp`)
-- `rGUI::setData` (`rGUI/rGUI.cpp`)
-- `save` (`derived/rGUI.save.cpp`)
+- `cGUIObject::setObjectInfo` (`recompilation/src/XFramework/cGUIObject.cpp`)
+- `rGUI::loadEnd` (`recompilation/src/XFramework/rGUI.cpp`)
+- `rGUI::setData` (`recompilation/src/XFramework/rGUI.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rGUI`, which the export leaves out
 
 ## Related
 
-- The resource: [`rGUI`](../../resource-classes/gui-and-text/rGUI.md)
+- The resource class: [`rGUI`](../../resource-classes/gui-and-text/rGUI.md)
 
 <!-- data-model:generated end -->
 

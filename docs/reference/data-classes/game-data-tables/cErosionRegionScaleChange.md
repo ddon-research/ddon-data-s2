@@ -29,20 +29,12 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cErosionRegionScaleChange::MyDTI::newInstance` (`rErosionRegionScaleChange/rErosionRegionScaleChange.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rErosionRegionScaleChange/rErosionRegionScaleChange.cpp`)
-- `getDataNum` (`rErosionRegionScaleChange/rErosionRegionScaleChange.cpp`)
-- `load` (`rErosionRegionScaleChange/rErosionRegionScaleChange.cpp`)
-- `loadCore` (`rErosionRegionScaleChange/rErosionRegionScaleChange.cpp`)
-- `rErosionRegionScaleChange::loadData` (`rErosionRegionScaleChange/rErosionRegionScaleChange.cpp`)
-- `save` (`derived/rErosionRegionScaleChange.save.cpp`)
-- `~rTbl2` (`rErosionRegionScaleChange/rErosionRegionScaleChange.cpp`)
+- `rErosionRegionScaleChange::loadData` (`recompilation/src/DD_ONLINE/prog/rErosionRegionScaleChange.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rErosionRegionScaleChange`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rErosionRegionScaleChange`](../../resource-classes/game-data-tables/rErosionRegionScaleChange.md)
+- The resource class: [`rErosionRegionScaleChange`](../../resource-classes/game-data-tables/rErosionRegionScaleChange.md)
 
 <!-- data-model:generated end -->

@@ -37,7 +37,7 @@ A character's look as the character editor stores it: one edit parameter block p
 The limits of character creation: for each slider of the face and body, its default, range and step (`cEditValue`), with the preset and colour numbers; 610 files. The sliders keep their Japanese names (`mHanatakasa`, the height of the nose); the meanings translate them, and no reader of the fields is examined.
 
 <!-- data-model:generated begin -->
-The classes `rCharacterEdit` holds its data in, from the DWARF layout records: 3 types with 95 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rCharacterEdit` holds its data in: 3 types with 95 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rCharacterEdit.mmd"
@@ -75,39 +75,39 @@ No data members.
 
 ### Readers
 
-- `cContextInterface::getCharacterEdit` (`shared/cContextInterface.cpp`)
-- `cEditParam::MyDTI::newInstance` (`shared/cEditParam.cpp`)
-- `cEditValue::MyDTI::newInstance` (`shared/cEditParam.cpp`)
-- `cNetGameServer::copyEditInfo` (`shared/cNetGameServer.cpp`)
-- `cNetGameServer::updateCharacterEditInfo` (`shared/cNetGameServer.cpp`)
-- `cNetGameServer::updatePawnEditInfo` (`shared/cNetGameServer.cpp`)
-- `cPlayerLoadManager::loadRequest` (`shared/cPlayerLoadManager.cpp`)
-- `cpCharacterEdit::createBodyPresetResource` (`shared/cpCharacterEdit.cpp`)
-- `cpCharacterEdit::setResource` (`shared/cpCharacterEdit.cpp`)
-- `sPlayerManager::playerSyncLoadCoreSub` (`shared/sPlayerManager.cpp`)
-- `sSavedataExt::saveEditData` (`shared/sSavedataExt.cpp`)
-- `uCharacterEdit::applyRedoUndo` (`shared/uCharacterEdit.cpp`)
-- `uCharacterEdit::checkDiffEditParam` (`shared/uCharacterEdit.cpp`)
-- `uCharacterEdit::checkGoldStoneSaveMove` (`shared/uCharacterEdit.cpp`)
-- `uCharacterEdit::getEditParam` (`shared/uCharacterEdit.cpp`)
-- `uCharacterEdit::getEditParameter` (`shared/uCharacterEdit.cpp`)
-- `uCharacterEdit::getEditValue` (`shared/uCharacterEdit.cpp`)
-- `uCharacterEdit::getEditValueParameter` (`shared/uCharacterEdit.cpp`)
-- `uCharacterEdit::getPropertyEditParameter` (`shared/uCharacterEdit.cpp`)
-- `uCharacterEdit::randamFace` (`shared/uCharacterEdit.cpp`)
-- `uCharacterEdit::searchDiffEditParam` (`shared/uCharacterEdit.cpp`)
-- `uCharacterEdit::setParlorEditParam` (`shared/uCharacterEdit.cpp`)
-- `uEditSaveLoadFlow::setEditParam` (`rCharacterEditCameraParam/uEditSaveLoadFlow.cpp`)
-- `uGUICharaEditPartsWrap::cPartsColorEye::evInputPartsOpen` (`rCharacterEditCameraParam/uGUICharaEditPartsWrap.cpp`)
-- `uGUICharacterEdit::evInputEditDefault` (`rCharacterEditCameraParam/uGUICharacterEdit.cpp`)
-- and 4 more
+- `cContextInterface::getCharacterEdit` (`recompilation/src/DD_ONLINE/prog/cContextInterface.cpp`)
+- `cNetGameServer::copyEditInfo` (`recompilation/src/DD_ONLINE/prog/cNetGameServer.cpp`)
+- `cNetGameServer::updateCharacterEditInfo` (`recompilation/src/DD_ONLINE/prog/cNetGameServer.cpp`)
+- `cNetGameServer::updatePawnEditInfo` (`recompilation/src/DD_ONLINE/prog/cNetGameServer.cpp`)
+- `cPlayerLoadManager::loadRequest` (`recompilation/src/DD_ONLINE/prog/cPlayerLoadManager.cpp`)
+- `cpCharacterEdit::createBodyPresetResource` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
+- `cpCharacterEdit::setResource` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
+- `sPlayerManager::playerSyncLoadCoreSub` (`recompilation/src/DD_ONLINE/prog/sPlayerManager.cpp`)
+- `sSavedataExt::saveEditData` (`recompilation/src/DD_ONLINE/prog/sSavedataExt.cpp`)
+- `uCharacterEdit::applyRedoUndo` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
+- `uCharacterEdit::checkDiffEditParam` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
+- `uCharacterEdit::checkGoldStoneSaveMove` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
+- `uCharacterEdit::getEditParam` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
+- `uCharacterEdit::getEditParameter` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
+- `uCharacterEdit::getEditValue` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
+- `uCharacterEdit::getEditValueParameter` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
+- `uCharacterEdit::getPropertyEditParameter` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
+- `uCharacterEdit::randamFace` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
+- `uCharacterEdit::searchDiffEditParam` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
+- `uCharacterEdit::setParlorEditParam` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
+- `uEditSaveLoadFlow::setEditParam` (`recompilation/src/DD_ONLINE/prog/uEditSaveLoadFlow.cpp`)
+- `uGUICharaEditPartsWrap::cPartsColorEye::evInputPartsOpen` (`recompilation/src/DD_ONLINE/prog/uGUICharaEditPartsWrap.cpp`)
+- `uGUICharacterEdit::evInputEditDefault` (`recompilation/src/DD_ONLINE/prog/uGUICharacterEdit.cpp`)
+- `uGUICharacterEdit::getSliderPosFromVal` (`recompilation/src/DD_ONLINE/prog/uGUICharacterEdit.cpp`)
+- `uGUICharacterEdit::moveSaveLoad` (`recompilation/src/DD_ONLINE/prog/uGUICharacterEdit.cpp`)
+- and 2 more
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (610 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+No value source: the reconstruction's own `load` ran over 610 files of this class, and no value of them is recorded; ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
 
 <!-- data-model:statistics end -->
 

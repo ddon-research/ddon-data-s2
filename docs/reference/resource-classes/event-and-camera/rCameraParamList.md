@@ -43,7 +43,7 @@ A list of camera parameter sets for an enemy, an event or a [stage](../../glossa
 A camera parameter list is a set of game-camera settings for an enemy, an event or a stage: each `cCamExParam` says which kind of camera to use (third person, talk, lock-on, an animated cut and others), what it follows, its distance, height and field of view, its limits, how it blends in and out, and its depth of field. The settings are stored as an XFS object database, so each entry is an object of its concrete kind, such as `cCamExParamTps` or `cCamExParamAnim`; an animated setting plays a cut of the [rCameraList](rCameraList.md) the file names. The 326 files are the cameras of enemies (`camera/cam`) and of events' scripts.
 
 <!-- data-model:generated begin -->
-The classes `rCameraParamList` holds its data in, from the DWARF layout records: 2 types with 55 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rCameraParamList` holds its data in: 2 types with 55 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rCameraParamList.mmd"
@@ -146,31 +146,31 @@ No data members.
 
 ### Readers
 
-- `aStage::getCameraParamEvt` (`shared/aStage.cpp`)
-- `aStage::getCameraParamFld` (`shared/aStage.cpp`)
-- `aStage::requestCameraEvt` (`shared/aStage.cpp`)
-- `cCamExParamAnim2::copy` (`rCameraParamList/cCameraGameAnim.cpp`)
-- `cCamExParamAnim2::createCamImpInstance` (`rCameraParamList/cCameraGameAnim.cpp`)
-- `cCamExParamAnim::copy` (`rCameraParamList/cCameraGameAnim.cpp`)
-- `cCamExParamAnim::createCamImpInstance` (`rCameraParamList/cCameraGameAnim.cpp`)
-- `cCamExParamLock::copy` (`rCameraParamList/cCameraGameLock.cpp`)
-- `cCamExParamMot::copy` (`rCameraParamList/cCameraGameMot.cpp`)
-- `cCamExParamMot::createCamImpInstance` (`rCameraParamList/cCameraGameMot.cpp`)
-- `cCamExParamNml2::copy` (`rCameraParamList/cCameraGameNml.cpp`)
-- `cCamExParamNml::copy` (`rCameraParamList/cCameraGameNml.cpp`)
-- `cCamExParamPhoto::copy` (`rCameraParamList/cCameraGamePhoto.cpp`)
-- `cCamExParamSdr::copy` (`shared/uCameraGame.cpp`)
-- `cCamExParamTarget::copy` (`shared/uCameraGame.cpp`)
-- `cCamExParamTemplate::copy` (`rCameraParamList/cCameraGameTemplate.cpp`)
-- `cCamExParamTps2::copy` (`rCameraParamList/cCameraGameTps.cpp`)
-- `cCamExParamTps::copy` (`rCameraParamList/cCameraGameTps.cpp`)
-- `cCamImpBase::getCameraTarget` (`shared/uCameraGame.cpp`)
-- `cCamImpBase::setEndInterporate` (`shared/uCameraGame.cpp`)
-- `cpJobBase::setCameraParam` (`shared/cpJobBase.cpp`)
-- `rStageInfo::setCmrPrmLstEvt` (`rStageInfo/rStageInfo.cpp`)
-- `rStageInfo::setCmrPrmLstFld` (`rStageInfo/rStageInfo.cpp`)
-- `sCameraExt::createParamList` (`shared/sCameraExt.cpp`)
-- `sCameraExt::getCameraParamCmnAct` (`shared/sCameraExt.cpp`)
+- `aStage::getCameraParamEvt` (`recompilation/src/DD_ONLINE/prog/aStage.cpp`)
+- `aStage::getCameraParamFld` (`recompilation/src/DD_ONLINE/prog/aStage.cpp`)
+- `aStage::requestCameraEvt` (`recompilation/src/DD_ONLINE/prog/aStage.cpp`)
+- `cCamExParamAnim2::copy` (`recompilation/src/DD_ONLINE/prog/cCameraGameAnim.cpp`)
+- `cCamExParamAnim2::createCamImpInstance` (`recompilation/src/DD_ONLINE/prog/cCameraGameAnim.cpp`)
+- `cCamExParamAnim::copy` (`recompilation/src/DD_ONLINE/prog/cCameraGameAnim.cpp`)
+- `cCamExParamAnim::createCamImpInstance` (`recompilation/src/DD_ONLINE/prog/cCameraGameAnim.cpp`)
+- `cCamExParamLock::copy` (`recompilation/src/DD_ONLINE/prog/cCameraGameLock.cpp`)
+- `cCamExParamMot::copy` (`recompilation/src/DD_ONLINE/prog/cCameraGameMot.cpp`)
+- `cCamExParamMot::createCamImpInstance` (`recompilation/src/DD_ONLINE/prog/cCameraGameMot.cpp`)
+- `cCamExParamNml2::copy` (`recompilation/src/DD_ONLINE/prog/cCameraGameNml.cpp`)
+- `cCamExParamNml::copy` (`recompilation/src/DD_ONLINE/prog/cCameraGameNml.cpp`)
+- `cCamExParamPhoto::copy` (`recompilation/src/DD_ONLINE/prog/cCameraGamePhoto.cpp`)
+- `cCamExParamSdr::copy` (`recompilation/src/DD_ONLINE/prog/uCameraGame.cpp`)
+- `cCamExParamTarget::copy` (`recompilation/src/DD_ONLINE/prog/uCameraGame.cpp`)
+- `cCamExParamTemplate::copy` (`recompilation/src/DD_ONLINE/prog/cCameraGameTemplate.cpp`)
+- `cCamExParamTps2::copy` (`recompilation/src/DD_ONLINE/prog/cCameraGameTps.cpp`)
+- `cCamExParamTps::copy` (`recompilation/src/DD_ONLINE/prog/cCameraGameTps.cpp`)
+- `cCamImpBase::getCameraTarget` (`recompilation/src/DD_ONLINE/prog/uCameraGame.cpp`)
+- `cCamImpBase::setEndInterporate` (`recompilation/src/DD_ONLINE/prog/uCameraGame.cpp`)
+- `cpJobBase::setCameraParam` (`recompilation/src/DD_ONLINE/prog/cpJobBase.cpp`)
+- `rStageInfo::setCmrPrmLstEvt` (`recompilation/src/DD_ONLINE/prog/rStageInfo.cpp`)
+- `rStageInfo::setCmrPrmLstFld` (`recompilation/src/DD_ONLINE/prog/rStageInfo.cpp`)
+- `sCameraExt::createParamList` (`recompilation/src/DD_ONLINE/prog/sCameraExt.cpp`)
+- `sCameraExt::getCameraParamCmnAct` (`recompilation/src/DD_ONLINE/prog/sCameraExt.cpp`)
 - and 13 more
 
 <!-- data-model:generated end -->
@@ -178,7 +178,7 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
-No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (326 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+No value source: the reconstruction's own `load` ran over 326 files of this class, and no value of them is recorded; ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
 
 <!-- data-model:statistics end -->
 

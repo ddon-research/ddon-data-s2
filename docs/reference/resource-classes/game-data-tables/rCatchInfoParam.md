@@ -24,7 +24,7 @@ How a character catches or grabs: the catch type, the catch-action table to use,
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 80 loose files; 80 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 80 of 80 files (all-roots run t649) |
+| Load | 80 of 80 files |
 | Save | own 0; derived 80 of 80 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -49,7 +49,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/EM/EM010310/obj/catchparam/em010310.cip` (36 bytes): 1 record of `cCatchInfoParam` (40 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/EM/EM010310/obj/catchparam/em010310.cip` (36 bytes): 1 record of `cCatchInfoParam` (40 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | Field | Record 0 |
 | --- | --- |
@@ -69,7 +69,7 @@ The first 8 of 10 members. [ddon-extractor](../../glossary.md#ddon-extractor)'s 
 An `rCatchInfoParam` (`.cip`, 80 files: one per catching enemy, such as `em015000.cip`, and `humanenemy.cip`) lists the catches a unit makes. Each record names the catch (`nCatch::CATCH_TYPE`, from `HUMAN_BEARDOWN` to `BLACK_KNIGHT`), the action table it plays, how the caught unit is held (fixed at a joint, reversed, scale ignored, a distance check), how long the hold loops, and how many struggle points free the caught player (50 to 999,999).
 
 <!-- data-model:generated begin -->
-The classes `rCatchInfoParam` holds its data in, from the DWARF layout records: 2 types with 10 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rCatchInfoParam` holds its data in: 2 types with 10 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rCatchInfoParam.mmd"
@@ -104,16 +104,8 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cCatchInfoParam::MyDTI::newInstance` (`rCatchInfoParam/rCatchInfoParam.cpp`)
-- `cpCatchCtrl::setResource` (`shared/cpCatchCtrl.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rCatchInfoParam/rCatchInfoParam.cpp`)
-- `getDataNum` (`rCatchInfoParam/rCatchInfoParam.cpp`)
-- `load` (`rCatchInfoParam/rCatchInfoParam.cpp`)
-- `loadCore` (`rCatchInfoParam/rCatchInfoParam.cpp`)
-- `save` (`derived/rCatchInfoParam.save.cpp`)
-- `~rTbl2` (`rCatchInfoParam/rCatchInfoParam.cpp`)
+- `cpCatchCtrl::setResource` (`recompilation/src/DD_ONLINE/prog/cpCatchCtrl.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rCatchInfoParam`, which the export leaves out
 
 <!-- data-model:generated end -->
 

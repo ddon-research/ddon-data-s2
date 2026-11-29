@@ -54,7 +54,7 @@ The first 8 of 12 members.
 Pawns gesture on their own: they greet, bow, cheer or sulk when a [quest](../../glossary.md#quest) succeeds, a job levels up or the party waits in the [lobby](../../glossary.md#lobby). Each entry of this table is one such gesture, the group it belongs to, whether it is for male or female pawns, and the window of frames in which it may start. The situation and gesture names come from ddon-extractor; DWARF gives the field names only. *(inferred)*
 
 <!-- data-model:generated begin -->
-The classes `rAIPawnAutoMotionTbl` holds its data in, from the DWARF layout records: 4 types with 9 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rAIPawnAutoMotionTbl` holds its data in: 4 types with 9 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rAIPawnAutoMotionTbl.mmd"
@@ -93,23 +93,21 @@ No data members.
 
 ### Readers
 
-- `cAIFSM::Core::ClearTransitionFromAllOnceParam::MyDTI::newInstance` (`rAIFSM/cAIFSM.cpp`)
-- `cAIPawnAutoMotionNode::MyDTI::newInstance` (`shared/rAIPawnAutoWordTbl.cpp`)
-- `cAIResource::MyDTI::newInstance` (`shared/cAIObject.cpp`)
-- `nDDOIO::readMtArray` (`shared/rAIPawnAutoWordTbl.cpp`)
-- `sAIPawnTalkMgr::lotAIPawnTalkMotioin` (`shared/sAIPawnTalkMgr.cpp`)
-- `sAIPawnTalkMgr::lotAIPawnTalkWaitFrame` (`shared/sAIPawnTalkMgr.cpp`)
-- `sAIPawnTalkMgr::lotPawnTalkMotNode` (`shared/sAIPawnTalkMgr.cpp`)
-- `sAIPawnTalkMgr::searchAIPawnTalkMotion` (`shared/sAIPawnTalkMgr.cpp`)
-- `save` (`derived/rAIPawnAutoMotionTbl.save.cpp`)
-- `~MtTypedArray` (`shared/rAIPawnAutoWordTbl.cpp`)
+- `cAIFSM::Core::ClearTransitionFromAllOnceParam::MyDTI::newInstance` (`recompilation/src/XFramework/cAIFSM.cpp`)
+- `cPawnAIAction::isEnableActInterPre` (`recompilation/src/DD_ONLINE/prog/rPawnAI.cpp`)
+- `cPawnAIAction::load` (`recompilation/src/DD_ONLINE/prog/rPawnAI.cpp`)
+- `sAIPawnTalkMgr::lotAIPawnTalkMotioin` (`recompilation/src/DD_ONLINE/prog/sAIPawnTalkMgr.cpp`)
+- `sAIPawnTalkMgr::lotAIPawnTalkWaitFrame` (`recompilation/src/DD_ONLINE/prog/sAIPawnTalkMgr.cpp`)
+- `sAIPawnTalkMgr::lotPawnTalkMotNode` (`recompilation/src/DD_ONLINE/prog/sAIPawnTalkMgr.cpp`)
+- `sAIPawnTalkMgr::searchAIPawnTalkMotion` (`recompilation/src/DD_ONLINE/prog/sAIPawnTalkMgr.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rAIPawnAutoMotionTbl`, which the export leaves out
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 46 records in 1 file. Generated from the client's files; do not edit by hand.
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (no value of these files is recorded from the reconstruction's own `load`): 46 records in 1 file. The values below are the extractor's reading, which the reconstruction does not confirm: where its decoder slips, they are not the class's values. Generated from the client's files; do not edit by hand.
 
 #### Records per file
 

@@ -32,16 +32,16 @@
 
 ## Values
 
-No `cAITaskJobPrim` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 438 files of the resource classes that hold `cAITaskJobPrim`; no value of `cAITaskJobPrim` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `cAITaskJobPrimList::add` (`shared/cAITask.cpp`)
-- `cAITaskJobPrimList::~cAITaskJobPrimList` (`shared/cAITask.cpp`)
+- `cAITaskJobPrimList::add` (`recompilation/src/XFramework/cAITask.cpp`)
+- `cAITaskJobPrimList::~cAITaskJobPrimList` (`recompilation/src/XFramework/cAITask.cpp`)
 
 ## Related
 
 - Base: [`cAIObject`](../shared/cAIObject.md)
-- The resource: [`rNavigationMesh`](../../resource-classes/stage-and-map/rNavigationMesh.md)
+- The resource class: [`rNavigationMesh`](../../resource-classes/stage-and-map/rNavigationMesh.md)
 
 <!-- data-model:generated end -->

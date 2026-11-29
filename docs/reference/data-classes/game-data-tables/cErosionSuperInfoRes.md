@@ -34,20 +34,12 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cErosionSuperInfoRes::MyDTI::newInstance` (`shared/rErosionRegion.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rErosionRegion.cpp`)
-- `getDataNum` (`shared/rErosionRegion.cpp`)
-- `load` (`shared/rErosionRegion.cpp`)
-- `loadCore` (`shared/rErosionRegion.cpp`)
-- `rErosionSuperInfoRes::loadData` (`shared/rErosionRegion.cpp`)
-- `save` (`derived/rErosionSuperInfoRes.save.cpp`)
-- `~rTbl2` (`shared/rErosionRegion.cpp`)
+- `rErosionSuperInfoRes::loadData` (`recompilation/src/DD_ONLINE/prog/rErosionRegion.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rErosionSuperInfoRes`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rErosionSuperInfoRes`](../../resource-classes/game-data-tables/rErosionSuperInfoRes.md)
+- The resource class: [`rErosionSuperInfoRes`](../../resource-classes/game-data-tables/rErosionSuperInfoRes.md)
 
 <!-- data-model:generated end -->

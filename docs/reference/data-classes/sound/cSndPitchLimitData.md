@@ -42,21 +42,13 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cSndPitchLimitData::MyDTI::newInstance` (`rSndPitchLimit/rSndPitchLimit.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rSndPitchLimit/rSndPitchLimit.cpp`)
-- `getDataNum` (`rSndPitchLimit/rSndPitchLimit.cpp`)
-- `load` (`rSndPitchLimit/rSndPitchLimit.cpp`)
-- `loadCore` (`rSndPitchLimit/rSndPitchLimit.cpp`)
-- `rSndPitchLimit::loadData` (`rSndPitchLimit/rSndPitchLimit.cpp`)
-- `sSoundExt::getSndPitchLimit` (`shared/sSoundExt.cpp`)
-- `save` (`derived/rSndPitchLimit.save.cpp`)
-- `~rTbl2` (`rSndPitchLimit/rSndPitchLimit.cpp`)
+- `rSndPitchLimit::loadData` (`recompilation/src/DD_ONLINE/prog/rSndPitchLimit.cpp`)
+- `sSoundExt::getSndPitchLimit` (`recompilation/src/DD_ONLINE/prog/sSoundExt.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rSndPitchLimit`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rSndPitchLimit`](../../resource-classes/sound/rSndPitchLimit.md)
+- The resource class: [`rSndPitchLimit`](../../resource-classes/sound/rSndPitchLimit.md)
 
 <!-- data-model:generated end -->

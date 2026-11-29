@@ -34,7 +34,7 @@ An [rTbl2](../../formats/rtbl2.md) table of `cJointInfo` records, read by `rTbl2
 
 ## Sample values
 
-`nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100_jnt.jnt_info` (52 bytes): 2 records of `cJointInfo` (48 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100_jnt.jnt_info` (52 bytes): 2 records of `cJointInfo` (48 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mJntNo` | `mAttr` | `mRadius` | `mOfsPos` † | `mJointInfoID` |
 | --- | --- | --- | --- | --- |
@@ -48,7 +48,7 @@ An [rTbl2](../../formats/rtbl2.md) table of `cJointInfo` records, read by `rTbl2
 A joint information file marks the joints of a character, enemy or object that the game asks for by id: each `cJointInfo` gives a joint number, an id from 0 up, attribute bits, a radius and an offset. What the game does with a marked joint, such as aiming at it or checking a hit around it, is not in the evidence. 1,488 records over 326 files.
 
 <!-- data-model:generated begin -->
-The classes `rJointInfo` holds its data in, from the DWARF layout records: 2 types with 5 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rJointInfo` holds its data in: 2 types with 5 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rJointInfo.mmd"
@@ -83,31 +83,23 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cJointInfo::MyDTI::newInstance` (`shared/rJointInfo.cpp`)
-- `cpLockOn::setResource` (`shared/cpLockOn.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rJointInfo.cpp`)
-- `getDataNum` (`shared/rJointInfo.cpp`)
-- `load` (`shared/rJointInfo.cpp`)
-- `loadCore` (`shared/rJointInfo.cpp`)
-- `save` (`derived/rJointInfo.save.cpp`)
-- `~rTbl2` (`shared/rJointInfo.cpp`)
+- `cpLockOn::setResource` (`recompilation/src/DD_ONLINE/prog/cpLockOn.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rJointInfo`, which the export leaves out
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-From the reconstruction's own `load`, run over the client's files: 1488 records of `cJointInfo` in 326 files. Generated from the client's files; do not edit by hand.
+From the reconstruction's own `load`, run over the client's files: 1,488 records of `cJointInfo` in 326 files. Generated from the client's files; do not edit by hand.
 
-ddon-extractor's JSON agrees on all 5952 values compared in 326 files.
+ddon-extractor's JSON agrees on all 5,952 values compared in 326 files.
 
 #### Records per file
 
 | Files | Records | Fewest | Median | Most |
 | --- | --- | --- | --- | --- |
-| 326 | 1488 | 1 | 2 | 20 |
+| 326 | 1,488 | 1 | 2 | 20 |
 
 #### Records by path
 
@@ -115,7 +107,7 @@ Each run of digits is `#`.
 
 | Path | Files | Records |
 | --- | --- | --- |
-| `nativePC/rom/EM/EM#/obj/em/em#/params/*.jnt_info` | 311 | 1473 |
+| `nativePC/rom/EM/EM#/obj/em/em#/params/*.jnt_info` | 311 | 1,473 |
 | `nativePC/rom/om/om#/obj/om/om#/etc/*.jnt_info` | 8 | 8 |
 | `nativePC/rom/EM/EM#/obj/em/emEnvCommon/params/*.jnt_info` | 6 | 6 |
 | `nativePC/rom/Human/obj/pl/pl#/param/etc/*.jnt_info` | 1 | 1 |
@@ -124,10 +116,10 @@ Each run of digits is `#`.
 
 | Field | Offset | Values | Distinct | Least | Greatest | Commonest |
 | --- | --- | --- | --- | --- | --- | --- |
-| `mJntNo` | 0x8 | 1488 | 98 | `0` | `253` | `2` (219), `4` (203), `13` (77) |
-| `mAttr` | 0xa | 1488 | 2 | `1` | `3` | `1` (1047), `3` (441) |
-| `mRadius` | 0xc | 1488 | 34 | `0` | `1000` | `60` (200), `50` (199), `30` (168) |
-| `mJointInfoID` | 0x20 | 1488 | 19 | `0` | `18` | `0` (368), `1` (245), `2` (145) |
+| `mJntNo` | 0x8 | 1,488 | 98 | `0` | `253` | `2` (219), `4` (203), `13` (77) |
+| `mAttr` | 0xa | 1,488 | 2 | `1` | `3` | `1` (1,047), `3` (441) |
+| `mRadius` | 0xc | 1,488 | 34 | `0` | `1000` | `60` (200), `50` (199), `30` (168) |
+| `mJointInfoID` | 0x20 | 1,488 | 19 | `0` | `18` | `0` (368), `1` (245), `2` (145) |
 
 #### Decoded sample
 

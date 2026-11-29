@@ -40,7 +40,7 @@ A GUI layout: one screen or widget, with its objects, animations and the resourc
 An `rGUI` is one screen or screen part: its objects (texts, messages, textures, polygons), the animations that move them, the flow that reacts to input, and the textures, fonts, message packages and other screens it uses. The file is one block that `rGUI::load` reads whole; `rGUI::setData` then turns each table's offset into a pointer, finds each named property's setter, and loads the resources the tables name. The data nests: an *instance* plays *animations*; an animation is a run of *objects*, each with one *object sequence* per sequence of the animation; an object sequence holds the *parameters* that change over time as *keys*. The *flow* is a graph of start, process, input, switch and function nodes that runs the screen. [GUI layouts](../../../explanation/resources/gui-layouts.md) explains the parts with an example; [About the GUI](../../../explanation/architecture/gui.md) explains how the game opens screens.
 
 <!-- data-model:generated begin -->
-The classes `rGUI` holds its data in, from the DWARF layout records: 32 types with 393 fields, 5 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rGUI` holds its data in: 32 types with 393 fields; of the types, its own code names 5 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rGUI.mmd"
@@ -64,11 +64,11 @@ Green: game classes, the resource class and the classes its data is held in; blu
 | --- | --- | --- | --- | --- |
 | 0x70 | `mpHeader` | `rGUI::HEADER*` |  | The whole file, read into one block by `rGUI::load`: the header, then the tables its offsets point to. |
 | 0x78 | `mAttr` | `u32` |  | The file's attribute word, copied from `HEADER::attr` by `load`. |
-| 0x7c | `mIsSetData` | `u32` |  | A bit-field: 1 once `setData` has turned the file's offsets into pointers. |
-| 0x7c | `mBaseZ` | `u32` |  | A bit-field: the screen's base depth layer (`setBaseZ`). *(inferred: the name)* |
-| 0x7c | `mFramerateMode` | `u32` |  | A bit-field: the frame rate the screen's frame counts assume. *(inferred: the name)* |
-| 0x7c | `mLanguageSettingNo` | `u32` |  | A bit-field: the language setting the screen uses (`setLanguageSettingNo`). |
-| 0x7c | `padding` | `u32` |  | Unused bits of the bit-field word. |
+| 0x7c, bit 0 | `mIsSetData` | `u32 : 1` | 1 bits | A bit-field: 1 once `setData` has turned the file's offsets into pointers. |
+| 0x7c, bit 1 | `mBaseZ` | `u32 : 2` | 2 bits | A bit-field: the screen's base depth layer (`setBaseZ`). *(inferred: the name)* |
+| 0x7c, bit 3 | `mFramerateMode` | `u32 : 1` | 1 bits | A bit-field: the frame rate the screen's frame counts assume. *(inferred: the name)* |
+| 0x7c, bit 4 | `mLanguageSettingNo` | `u32 : 2` | 2 bits | A bit-field: the language setting the screen uses (`setLanguageSettingNo`). |
+| 0x7c, bit 6 | `padding` | `u32 : 26` | 26 bits | Unused bits of the bit-field word. |
 | 0x80 | `mViewSize` | `MtSize` | 8 | The screen's view size in pixels. *(inferred: the name)* |
 | 0x88 | `mPreviewUnitName` | `MtString` | 8 | A unit name for the editor's preview. *(inferred: the name)* |
 | 0x90 | `mpFontFilter` | `cGUIFontFilter* *` |  | The font filters built from the file (`getFontFilterFromId`). |
@@ -148,10 +148,10 @@ A struct of 424 bytes (0x1a8); no base.
 | 0x88 | `cameraSettingNum` | `u32` |  | The number of `CAMERA_SETTING` records. |
 | 0x8c | `instExeParamNum` | `u32` |  | The number of instance execution parameters at `pInstExeParam`. *(inferred: the name)* |
 | 0x90 | `vertexBufferSize` | `u32` |  | The size in bytes of the vertex data at `pVertex`, which `setData` copies into `rGUI::mpVertexBuffer`. |
-| 0x94 | `baseZ` | `u32` |  | A bit-field: the screen's base depth layer. *(inferred: the name)* |
-| 0x94 | `framerateMode` | `u32` |  | A bit-field: the frame rate the frame counts assume. *(inferred: the name)* |
-| 0x94 | `languageSettingNo` | `u32` |  | A bit-field: the language setting. *(inferred: the name)* |
-| 0x94 | `padding` | `u32` |  | Unused bits. |
+| 0x94, bit 0 | `baseZ` | `u32 : 2` | 2 bits | A bit-field: the screen's base depth layer. *(inferred: the name)* |
+| 0x94, bit 2 | `framerateMode` | `u32 : 1` | 1 bits | A bit-field: the frame rate the frame counts assume. *(inferred: the name)* |
+| 0x94, bit 3 | `languageSettingNo` | `u32 : 2` | 2 bits | A bit-field: the language setting. *(inferred: the name)* |
+| 0x94, bit 5 | `padding` | `u32 : 27` | 27 bits | Unused bits. |
 | 0x98 | `viewSize` | `MtSize` | 8 | The screen's view size in pixels. *(inferred: the name)* |
 | 0xa0 | `(anonymous)` | `rGUI::HEADER::anonymous_type` |  | A union: in the file, the offset of a table from the header's start (or, for the start flow and the instance execution parameters, an index); after `setData`, the pointer it puts in its place, null for offset 0. |
 | 0xa0 | `startFlowIndex` | `u32` |  | The index in the flow table of the flow the screen starts with. |
@@ -328,39 +328,39 @@ A struct of 24 bytes (0x18); no base.
 
 ### Readers
 
-- `MtStlAllocator` (`rGUI/rGUI.cpp`)
-- `MtStlVector` (`rGUI/rGUI.cpp`)
-- `allocate` (`rGUI/rGUI.cpp`)
-- `cGUIInstAnimation::createAnimation` (`shared/cGUIInstance.cpp`)
-- `cGUIInstAnimation::init` (`shared/cGUIInstance.cpp`)
-- `cGUIInstAnimation::setAnimationId` (`shared/cGUIInstance.cpp`)
-- `cGUIInstRoot::triggerEvent` (`shared/cGUIInstance.cpp`)
-- `cGUIInstance::init` (`shared/cGUIInstance.cpp`)
-- `cGUIObjChildAnimationRoot::initProperty` (`shared/cGUIObject.cpp`)
-- `cGUIObjMessage::getFont` (`shared/cGUIObject.cpp`)
-- `cGUIObjRoot::setObject` (`shared/cGUIObject.cpp`)
-- `cGUIObjRoot::setSequence` (`shared/cGUIObject.cpp`)
-- `cGUIObjTexture::setTextureId` (`shared/cGUIObject.cpp`)
-- `cGUIObject::initProperty` (`shared/cGUIObject.cpp`)
-- `cGUIObject::setObjectInfo` (`shared/cGUIObject.cpp`)
-- `deallocate` (`rGUI/rGUI.cpp`)
-- `nGUI::Draw::setTexture` (`rCharacterEditCameraParam/nGUIDraw.cpp`)
-- `nGUI::initProperty` (`shared/nGUI.cpp`)
-- `sGUI::createClassInfo` (`shared/sGUI.cpp`)
-- `sGUI::getFontFilter` (`shared/sGUI.cpp`)
-- `sGUI::getPropSetter` (`shared/sGUI.cpp`)
-- `save` (`derived/rGUI.save.cpp`)
-- `uGUI::checkSwitchCondition` (`shared/uGUI.cpp`)
-- `uGUI::doAction` (`shared/uGUI.cpp`)
-- `uGUI::errorResourceCheck` (`shared/uGUI.cpp`)
-- and 171 more
+- `MtStlAllocator<rGUI::AnimationSearch>::MtStlAllocator` (`recompilation/src/XFramework/rGUI.cpp`)
+- `MtStlAllocator<rGUI::AnimationSearch>::deallocate` (`recompilation/src/XFramework/rGUI.cpp`)
+- `MtStlAllocator<rGUI::AnimationSearch>::pointer MtStlAllocator<rGUI::AnimationSearch>::allocate` (`recompilation/src/XFramework/rGUI.cpp`)
+- `MtStlAllocator<rGUI::ObjectSearch>::MtStlAllocator` (`recompilation/src/XFramework/rGUI.cpp`)
+- `MtStlAllocator<rGUI::ObjectSearch>::deallocate` (`recompilation/src/XFramework/rGUI.cpp`)
+- `MtStlAllocator<rGUI::ObjectSearch>::pointer MtStlAllocator<rGUI::ObjectSearch>::allocate` (`recompilation/src/XFramework/rGUI.cpp`)
+- `MtStlVector<rGUI::AnimationSearch, MtStlAllocator<rGUI::AnimationSearch> >::MtStlVector` (`recompilation/src/XFramework/rGUI.cpp`)
+- `MtStlVector<rGUI::ObjectSearch, MtStlAllocator<rGUI::ObjectSearch> >::MtStlVector` (`recompilation/src/XFramework/rGUI.cpp`)
+- `cGUIInstAnimation::createAnimation` (`recompilation/src/XFramework/cGUIInstance.cpp`)
+- `cGUIInstAnimation::init` (`recompilation/src/XFramework/cGUIInstance.cpp`)
+- `cGUIInstAnimation::setAnimationId` (`recompilation/src/XFramework/cGUIInstance.cpp`)
+- `cGUIInstRoot::triggerEvent` (`recompilation/src/XFramework/cGUIInstance.cpp`)
+- `cGUIInstance::init` (`recompilation/src/XFramework/cGUIInstance.cpp`)
+- `cGUIObjChildAnimationRoot::initProperty` (`recompilation/src/XFramework/cGUIObject.cpp`)
+- `cGUIObjMessage::getFont` (`recompilation/src/XFramework/cGUIObject.cpp`)
+- `cGUIObjRoot::setObject` (`recompilation/src/XFramework/cGUIObject.cpp`)
+- `cGUIObjRoot::setSequence` (`recompilation/src/XFramework/cGUIObject.cpp`)
+- `cGUIObjTexture::setTextureId` (`recompilation/src/XFramework/cGUIObject.cpp`)
+- `cGUIObject::initProperty` (`recompilation/src/XFramework/cGUIObject.cpp`)
+- `cGUIObject::setObjectInfo` (`recompilation/src/XFramework/cGUIObject.cpp`)
+- `nGUI::Draw::setTexture` (`recompilation/src/XFramework/nGUIDraw.cpp`)
+- `nGUI::initProperty` (`recompilation/src/XFramework/nGUI.cpp`)
+- `sGUI::createClassInfo` (`recompilation/src/XFramework/sGUI.cpp`)
+- `sGUI::getFontFilter` (`recompilation/src/XFramework/sGUI.cpp`)
+- `sGUI::getPropSetter` (`recompilation/src/XFramework/sGUI.cpp`)
+- and 175 more
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (484 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+No value source: the reconstruction's own `load` ran over 484 files of this class, and no value of them is recorded; ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
 
 <!-- data-model:statistics end -->
 

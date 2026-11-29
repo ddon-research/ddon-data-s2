@@ -34,7 +34,7 @@ A default [rTbl2](../../formats/rtbl2.md) table: version, record count (1,318), 
 
 ## Sample values
 
-`nativePC/rom/ui/gui_cmn/ui/00_param/achievement.acv` (18,460 bytes): 1318 records of `cAchievementData` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/ui/gui_cmn/ui/00_param/achievement.acv` (18,460 bytes): 1318 records of `cAchievementData` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mID` | `mTargetNum` | `mMessageIndex` | `mCategory` | `mTrophy` |
 | --- | --- | --- | --- | --- |
@@ -51,7 +51,7 @@ A default [rTbl2](../../formats/rtbl2.md) table: version, record count (1,318), 
 The achievements: each has an id, the count to reach, a category, a trophy grade and one message index that names it in `achievement_name.gmd` and describes it in `achievement_info.gmd`. The first of the 1,318 records is "The Slumbering God", "Clear quest "The Slumbering God"", in the category "Adventure". See [Achievements](../../../explanation/features/achievements.md).
 
 <!-- data-model:generated begin -->
-The classes `rAchievement` holds its data in, from the DWARF layout records: 3 types with 5 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rAchievement` holds its data in: 3 types with 5 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rAchievement.mmd"
@@ -87,32 +87,23 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cAchievementData::MyDTI::newInstance` (`shared/rAchievement.cpp`)
-- `cUIResource::MyDTI::newInstance` (`shared/cUIObject.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rAchievement.cpp`)
-- `getDataNum` (`shared/rAchievement.cpp`)
-- `load` (`shared/rAchievement.cpp`)
-- `loadCore` (`shared/rAchievement.cpp`)
-- `sGUIExt::getAchievementData` (`shared/sGUIExt.cpp`)
-- `save` (`derived/rAchievement.save.cpp`)
-- `~rTbl2` (`shared/rAchievement.cpp`)
+- `sGUIExt::getAchievementData` (`recompilation/src/DD_ONLINE/prog/sGUIExt.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rAchievement`, which the export leaves out
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-From the reconstruction's own `load`, run over the client's files: 1318 records of `cAchievementData` in 1 file. Generated from the client's files; do not edit by hand.
+From the reconstruction's own `load`, run over the client's files: 1,318 records of `cAchievementData` in 1 file. Generated from the client's files; do not edit by hand.
 
-ddon-extractor's JSON agrees on all 6590 values compared in 1 file.
+ddon-extractor's JSON agrees on all 6,590 values compared in 1 file.
 
 #### Records per file
 
 | Files | Records | Fewest | Median | Most |
 | --- | --- | --- | --- | --- |
-| 1 | 1318 | 1318 | 1318 | 1318 |
+| 1 | 1,318 | 1,318 | 1,318 | 1,318 |
 
 #### Records by path
 
@@ -120,17 +111,17 @@ Each run of digits is `#`.
 
 | Path | Files | Records |
 | --- | --- | --- |
-| `nativePC/rom/ui/gui_cmn/ui/#_param/*.acv` | 1 | 1318 |
+| `nativePC/rom/ui/gui_cmn/ui/#_param/*.acv` | 1 | 1,318 |
 
 #### Field values
 
 | Field | Offset | Values | Distinct | Least | Greatest | Commonest |
 | --- | --- | --- | --- | --- | --- | --- |
-| `mID` | 0x8 | 1318 | 1318 | `450` | `2548` | `1000` (1), `1001` (1), `1002` (1) |
-| `mTargetNum` | 0xc | 1318 | 94 | `1` | `100000` | `100` (102), `10` (84), `50` (81) |
-| `mMessageIndex` | 0x10 | 1318 | 1318 | `0` | `1317` | `0` (1), `1` (1), `10` (1) |
-| `mCategory` | 0x14 | 1318 | 5 | `1` | `5` | `5` (825), `2` (280), `3` (98) |
-| `mTrophy` | 0x15 | 1318 | 4 | `0` | `4` | `0` (790), `4` (232), `2` (162) |
+| `mID` | 0x8 | 1,318 | 1,318 | `450` | `2548` | `1000` (1), `1001` (1), `1002` (1) |
+| `mTargetNum` | 0xc | 1,318 | 94 | `1` | `100000` | `100` (102), `10` (84), `50` (81) |
+| `mMessageIndex` | 0x10 | 1,318 | 1,318 | `0` | `1317` | `0` (1), `1` (1), `10` (1) |
+| `mCategory` | 0x14 | 1,318 | 5 | `1` | `5` | `5` (825), `2` (280), `3` (98) |
+| `mTrophy` | 0x15 | 1,318 | 4 | `0` | `4` | `0` (790), `4` (232), `2` (162) |
 
 #### Decoded sample
 

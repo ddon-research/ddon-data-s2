@@ -24,7 +24,7 @@ The colour palettes of the character editor: one file each for hair, make-up and
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 3 loose files; 3 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 3 of 3 files (all-roots run t649; golden t661 the same) |
+| Load | 3 of 3 files |
 | Save | own 0; derived 3 of 3 [round trips](../../glossary.md#round-trip) (written route) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -43,7 +43,7 @@ No `save` of its own; the reconstruction's derived save writes the same fields b
 
 ## Sample values
 
-`nativePC/rom/character_edit_common/obj/pl/pl000000/edit/palette/common/color_hair.edt_color_def` (5,858 bytes): 130 records of `cCharacterEditColorDef` (64 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/character_edit_common/obj/pl/pl000000/edit/palette/common/color_hair.edt_color_def` (5,858 bytes): 130 records of `cCharacterEditColorDef` (64 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mUse` | `mUIColor` † |
 | --- | --- |
@@ -60,7 +60,7 @@ No `save` of its own; the reconstruction's derived save writes the same fields b
 An `rCharacterEditColorDef` is a colour palette of the character editor: `color_hair`, `color_makeup` and `color_skin` (`character_edit_common/obj/pl/pl000000/edit/palette/common/`), 130, 90 and 95 entries. Each entry is offered (`mUse`), and holds the colour as floats for the model and as a packed colour for the swatch, beside the palette base's icon, release version and flags ([cCharacterEditPaletteBase](../../data-classes/game-data-tables/cCharacterEditPaletteBase.md)). [Character edit palettes](../../../explanation/resources/character-edit-palettes.md) explains the family.
 
 <!-- data-model:generated begin -->
-The classes `rCharacterEditColorDef` holds its data in, from the DWARF layout records: 3 types with 6 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rCharacterEditColorDef` holds its data in: 3 types with 6 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rCharacterEditColorDef.mmd"
@@ -96,22 +96,14 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cCharacterEditColorDef::MyDTI::newInstance` (`rCharacterEditColorDef/rCharacterEditColorDef.cpp`)
-- `cpCharacterEdit::setColorDef` (`shared/cpCharacterEdit.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rCharacterEditColorDef/rCharacterEditColorDef.cpp`)
-- `getDataNum` (`rCharacterEditColorDef/rCharacterEditColorDef.cpp`)
-- `load` (`rCharacterEditColorDef/rCharacterEditColorDef.cpp`)
-- `loadCore` (`rCharacterEditColorDef/rCharacterEditColorDef.cpp`)
-- `save` (`derived/rCharacterEditColorDef.save.cpp`)
-- `save` (`derived/rCharacterEditModelPalette.save.cpp`)
-- `save` (`derived/rCharacterEditPresetPalette.save.cpp`)
-- `save` (`derived/rCharacterEditTexturePalette.save.cpp`)
-- `save` (`derived/rCharacterEditVoicePalette.save.cpp`)
-- `save` (`derived/rEquipPresetPalette.save.cpp`)
-- `uGUICharacterEdit::createPartsColorCore` (`rCharacterEditCameraParam/uGUICharacterEdit.cpp`)
-- `~rTbl2` (`rCharacterEditColorDef/rCharacterEditColorDef.cpp`)
+- `cpCharacterEdit::setColorDef` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rCharacterEditColorDef`, which the export leaves out
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rCharacterEditModelPalette`, which the export leaves out
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rCharacterEditPresetPalette`, which the export leaves out
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rCharacterEditTexturePalette`, which the export leaves out
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rCharacterEditVoicePalette`, which the export leaves out
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rEquipPresetPalette`, which the export leaves out
+- `uGUICharacterEdit::createPartsColorCore` (`recompilation/src/DD_ONLINE/prog/uGUICharacterEdit.cpp`)
 
 <!-- data-model:generated end -->
 

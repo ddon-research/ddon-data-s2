@@ -44,7 +44,7 @@ Where a field [stage](../../glossary.md#stage) places its trees: per tree object
 Plant tree places a stage's trees: per tree kind (an object model), the positions, angles and scales of every tree of that kind. The names show this much; no reader of the class's fields is in the export.
 
 <!-- data-model:generated begin -->
-The classes `rPlantTree` holds its data in, from the DWARF layout records: 5 types with 6 fields, 5 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rPlantTree` holds its data in: 5 types with 6 fields; of the types, its own code names 5 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rPlantTree.mmd"
@@ -111,15 +111,15 @@ No data members.
 
 ### Readers
 
-- `aStage::initPlantTree` (`shared/aStage.cpp`)
-- `uStageJointMdl::initPlantTree` (`shared/uStageJoint.cpp`)
+- `aStage::initPlantTree` (`recompilation/src/DD_ONLINE/prog/aStage.cpp`)
+- `uStageJointMdl::initPlantTree` (`recompilation/src/DD_ONLINE/prog/uStageJoint.cpp`)
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (34 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+No value source: the reconstruction's own `load` ran over 34 files of this class, and no value of them is recorded; ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
 
 <!-- data-model:statistics end -->
 

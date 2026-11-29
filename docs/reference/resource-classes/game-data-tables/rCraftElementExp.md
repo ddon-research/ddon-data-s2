@@ -24,7 +24,7 @@ Crafting experience curves: per level, the experience total and the price, in se
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 9 loose files; 9 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 9 of 9 files (all-roots run t649; golden t661 the same) |
+| Load | 9 of 9 files |
 | Save | own 0; derived 9 of 9 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -41,7 +41,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/craft_common/craft/craft_color_exp.cee` (908 bytes): 75 records of `cCraftElementExpData` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/craft_common/craft/craft_color_exp.cee` (908 bytes): 75 records of `cCraftElementExpData` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mExp` | `mPrice` |
 | --- | --- |
@@ -58,7 +58,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 An `rCraftElementExp` (`.cee`) is a rank curve: row `rank` holds the experience for the next rank and a price. Three files use the class: `craft_exp` (the [pawns](../../glossary.md#pawn)' craft rank, 50 rows up to 186,457), `craft_element_exp` (crests, 80 rows) and `craft_color_exp` (colours, 75 rows); `sCraftManager` holds them as `mpCraftExp`, `mpCraftElementExp` and `mpCraftColorExp`.
 
 <!-- data-model:generated begin -->
-The classes `rCraftElementExp` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rCraftElementExp` holds its data in: 2 types with 2 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rCraftElementExp.mmd"
@@ -93,18 +93,10 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cCraftElementExpData::MyDTI::newInstance` (`rCraftElementExp/rCraftElementExp.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rCraftElementExp/rCraftElementExp.cpp`)
-- `getDataNum` (`rCraftElementExp/rCraftElementExp.cpp`)
-- `load` (`rCraftElementExp/rCraftElementExp.cpp`)
-- `loadCore` (`rCraftElementExp/rCraftElementExp.cpp`)
-- `sCraftManager::getCraftColorExpData` (`shared/sCraftManager.cpp`)
-- `sCraftManager::getCraftElementExpData` (`shared/sCraftManager.cpp`)
-- `sCraftManager::getPawnCraftNextExp` (`shared/sCraftManager.cpp`)
-- `save` (`derived/rCraftElementExp.save.cpp`)
-- `~rTbl2` (`rCraftElementExp/rCraftElementExp.cpp`)
+- `sCraftManager::getCraftColorExpData` (`recompilation/src/DD_ONLINE/prog/sCraftManager.cpp`)
+- `sCraftManager::getCraftElementExpData` (`recompilation/src/DD_ONLINE/prog/sCraftManager.cpp`)
+- `sCraftManager::getPawnCraftNextExp` (`recompilation/src/DD_ONLINE/prog/sCraftManager.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rCraftElementExp`, which the export leaves out
 
 <!-- data-model:generated end -->
 
@@ -113,7 +105,7 @@ No data members.
 <!-- data-model:statistics begin -->
 From the reconstruction's own `load`, run over the client's files: 615 records of `cCraftElementExpData` in 9 files. Generated from the client's files; do not edit by hand.
 
-ddon-extractor's JSON agrees on all 1230 values compared in 9 files.
+ddon-extractor's JSON agrees on all 1,230 values compared in 9 files.
 
 #### Records per file
 

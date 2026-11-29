@@ -43,7 +43,7 @@ Controller vibration patterns that effects and cut scenes play: a frame rate, a 
 A vibration file holds controller vibration patterns at a frame rate: a header with the frame rate and the number of patterns, then one parameter block. Effect lists play a pattern by number (`EFL_GENERATOR::VibListNo`), and events carry one for their cut scenes (`event\event.vib`). What a pattern holds inside the block is not in the evidence. 165 files.
 
 <!-- data-model:generated begin -->
-The classes `rVibration` holds its data in, from the DWARF layout records: 1 type with 0 fields, 1 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rVibration` holds its data in: 1 type with 0 fields; of the types, its own code names 1 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rVibration.mmd"
@@ -96,20 +96,20 @@ No data members.
 
 ### Readers
 
-- `cpVibration::setVibration` (`shared/cpVibration.cpp`)
-- `rEffectList::ResourceInfo::createGeneratorResources` (`shared/rEffectList.cpp`)
-- `sEventManager::loadCmnResource` (`shared/sEventManager.cpp`)
-- `sVibration::VibControl::start` (`shared/sVibration.cpp`)
-- `sVibration::reqVib` (`shared/sVibration.cpp`)
-- `sVibration::setVibration` (`shared/sVibration.cpp`)
-- `sVibrationExt::reqVibration` (`shared/sVibrationExt.cpp`)
+- `cpVibration::setVibration` (`recompilation/src/DD_ONLINE/prog/cpVibration.cpp`)
+- `rEffectList::ResourceInfo::createGeneratorResources` (`recompilation/src/XFramework/rEffectList.cpp`)
+- `sEventManager::loadCmnResource` (`recompilation/src/DD_ONLINE/prog/sEventManager.cpp`)
+- `sVibration::VibControl::start` (`recompilation/src/XFramework/sVibration.cpp`)
+- `sVibration::reqVib` (`recompilation/src/XFramework/sVibration.cpp`)
+- `sVibration::setVibration` (`recompilation/src/XFramework/sVibration.cpp`)
+- `sVibrationExt::reqVibration` (`recompilation/src/DD_ONLINE/prog/sVibrationExt.cpp`)
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (165 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+No value source: the reconstruction's own `load` ran over 165 files of this class, and no value of them is recorded; ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
 
 <!-- data-model:statistics end -->
 

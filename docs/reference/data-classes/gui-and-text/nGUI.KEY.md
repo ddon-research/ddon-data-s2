@@ -15,8 +15,8 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `frame` | `u32` |  | A bit-field: the key's frame. *(inferred: the name)* |
-| 0x0 | `mode` | `u32` |  | A bit-field: how the value moves to the next key, an `nGUI::KEY::MODE` (constant, offset, trigger, linear, Hermite). |
+| 0x0, bit 0 | `frame` | `u32 : 24` | 24 bits | A bit-field: the key's frame. *(inferred: the name)* |
+| 0x0, bit 24 | `mode` | `u32 : 8` | 8 bits | A bit-field: how the value moves to the next key, an `nGUI::KEY::MODE` (constant, offset, trigger, linear, Hermite). |
 | 0x8 | `(anonymous)` | `nGUI::KEY::anonymous_type` |  | A union: the curve's offset in the file, the pointer `setData` puts in its place. |
 | 0x8 | `curveOffset` | `u32` |  | For a Hermite key, the offset of its curve in the extend-data pool. |
 | 0x8 | `pCurve` | `MtHermiteCurve*` |  | The key's Hermite curve (`setData`, `MODE_HERMITE2`). |
@@ -42,15 +42,15 @@
 
 ## Values
 
-No `nGUI::KEY` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 484 files of the resource classes that hold `nGUI::KEY`; no value of `nGUI::KEY` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `rGUI::setData` (`rGUI/rGUI.cpp`)
-- `save` (`derived/rGUI.save.cpp`)
+- `rGUI::setData` (`recompilation/src/XFramework/rGUI.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rGUI`, which the export leaves out
 
 ## Related
 
-- The resource: [`rGUI`](../../resource-classes/gui-and-text/rGUI.md)
+- The resource class: [`rGUI`](../../resource-classes/gui-and-text/rGUI.md)
 
 <!-- data-model:generated end -->

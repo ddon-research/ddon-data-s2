@@ -34,7 +34,7 @@ The [rTbl2](../../formats/rtbl2.md) table loads through `rTbl2<cStartPosArea>::l
 
 ## Sample values
 
-`nativePC/rom/ui/gui_cmn/scr/st0100/etc/st0100.sta` (800 bytes): 198 records of `cStartPosArea` (16 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/ui/gui_cmn/scr/st0100/etc/st0100.sta` (800 bytes): 198 records of `cStartPosArea` (16 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mStartPosNo` | `mAreaId` |
 | --- | --- |
@@ -51,7 +51,7 @@ The [rTbl2](../../formats/rtbl2.md) table loads through `rTbl2<cStartPosArea>::l
 Start-position areas say which area of the world each start position lies in: 198 start positions, each with an area id from 1 to 11. The area ids are those of [rLandInfo](rLandInfo.md), so 1 is Hidell Plains and 5 Dowe Valley.
 
 <!-- data-model:generated begin -->
-The classes `rStartPosArea` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rStartPosArea` holds its data in: 2 types with 2 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rStartPosArea.mmd"
@@ -86,15 +86,7 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cStartPosArea::MyDTI::newInstance` (`rStartPosArea/rStartPosArea.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rStartPosArea/rStartPosArea.cpp`)
-- `getDataNum` (`rStartPosArea/rStartPosArea.cpp`)
-- `load` (`rStartPosArea/rStartPosArea.cpp`)
-- `loadCore` (`rStartPosArea/rStartPosArea.cpp`)
-- `save` (`derived/rStartPosArea.save.cpp`)
-- `~rTbl2` (`rStartPosArea/rStartPosArea.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rStartPosArea`, which the export leaves out
 
 <!-- data-model:generated end -->
 
@@ -126,7 +118,7 @@ Each run of digits is `#`.
 | `mStartPosNo` | 0x8 | 198 | 198 | `0` | `197` | `0` (1), `1` (1), `10` (1) |
 | `mAreaId` | 0xa | 198 | 11 | `1` (Hidell Plains) | `11` (Eastern Zandora) | `5` (Dowe Valley) (29), `1` (Hidell Plains) (27), `4` (Volden Mines) (21) |
 
-Names from [`names.tsv`](../../names/names.tsv), the game's message files: `ui/gui_cmn/ui/00_message/common/area_list.gmd` (`AREA_NAME_1`, `AREA_NAME_11`, `AREA_NAME_4`, `AREA_NAME_5`).
+The names come from the game's message files (`area_list.gmd`), joined to the ids as the [name index](../../names/index.md) describes.
 
 #### Decoded sample
 

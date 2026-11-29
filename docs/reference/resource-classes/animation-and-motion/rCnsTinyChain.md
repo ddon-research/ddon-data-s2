@@ -44,7 +44,7 @@ A chain constraint of a model: groups of chained nodes, the kind that swing behi
 A chain constraint makes parts of a model swing, as hair, cloth tails or chains do: groups of nodes, each node a joint with a radius, a mass and an angle limit, each group with its gravity, damping, spring, wind and collision settings, and the solver's step and pass counts for the whole set. The file is read as raw blocks of groups and nodes after a small header. The meanings rest on the member names.
 
 <!-- data-model:generated begin -->
-The classes `rCnsTinyChain` holds its data in, from the DWARF layout records: 5 types with 56 fields, 1 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rCnsTinyChain` holds its data in: 5 types with 56 fields; of the types, its own code names 1 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rCnsTinyChain.mmd"
@@ -161,17 +161,17 @@ No data members.
 
 ### Readers
 
-- `cpTinyChain::setCnsTinyChain` (`shared/cpTinyChain.cpp`)
-- `save` (`derived/rCnsTinyChain.save.cpp`)
-- `uCnsTinyChain::setCnsTinyChainRes` (`shared/uCnsTinyChain.cpp`)
-- `uCnsTinyChain::setResource` (`shared/uCnsTinyChain.cpp`)
+- `cpTinyChain::setCnsTinyChain` (`recompilation/src/DD_ONLINE/prog/cpTinyChain.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rCnsTinyChain`, which the export leaves out
+- `uCnsTinyChain::setCnsTinyChainRes` (`recompilation/src/XFramework/uCnsTinyChain.cpp`)
+- `uCnsTinyChain::setResource` (`recompilation/src/XFramework/uCnsTinyChain.cpp`)
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (47 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+No value source: the reconstruction's own `load` ran over 47 files of this class, and no value of them is recorded; ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
 
 <!-- data-model:statistics end -->
 

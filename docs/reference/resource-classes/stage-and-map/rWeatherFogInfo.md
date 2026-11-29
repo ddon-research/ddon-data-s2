@@ -34,7 +34,7 @@ The [rTbl2](../../formats/rtbl2.md) table loads through `rTbl2<cWeatherFogInfo>:
 
 ## Sample values
 
-`nativePC/rom/stage/st0210/st0210/scr/sky/fog_def_m_f.wtf` (92 bytes): 3 records of `cWeatherFogInfo` (48 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/stage/st0210/st0210/scr/sky/fog_def_m_f.wtf` (92 bytes): 3 records of `cWeatherFogInfo` (48 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mTime` | `mStart` | `mEnd` | `mExponentDensity` | `mChgMode` | `mColor` † |
 | --- | --- | --- | --- | --- | --- |
@@ -49,7 +49,7 @@ The [rTbl2](../../formats/rtbl2.md) table loads through `rTbl2<cWeatherFogInfo>:
 A weather's fog over the day: three settings per file, at 04:00, 12:00 and 20:30 of the game clock, each with the distance the fog starts and is full, its density curve and colour. 182 files, one per weather of a [stage](../../glossary.md#stage). See [Weather](../../../explanation/features/weather.md).
 
 <!-- data-model:generated begin -->
-The classes `rWeatherFogInfo` holds its data in, from the DWARF layout records: 3 types with 6 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rWeatherFogInfo` holds its data in: 3 types with 6 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rWeatherFogInfo.mmd"
@@ -85,18 +85,9 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cCommonSkyFogData::initFromData` (`shared/uSkyFog.cpp`)
-- `cWeatherFogInfo::MyDTI::newInstance` (`shared/rWeatherInfo.cpp`)
-- `cWeatherObjectRes::MyDTI::newInstance` (`shared/nWeather.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rWeatherInfo.cpp`)
-- `getDataNum` (`shared/rWeatherInfo.cpp`)
-- `load` (`shared/rWeatherInfo.cpp`)
-- `loadCore` (`shared/rWeatherInfo.cpp`)
-- `rWeatherParamInfoTbl::loadData` (`shared/rWeatherInfo.cpp`)
-- `save` (`derived/rWeatherFogInfo.save.cpp`)
-- `~rTbl2` (`shared/rWeatherInfo.cpp`)
+- `cCommonSkyFogData::initFromData` (`recompilation/src/DD_ONLINE/prog/uSkyFog.cpp`)
+- `rWeatherParamInfoTbl::loadData` (`recompilation/src/DD_ONLINE/prog/rWeatherInfo.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rWeatherFogInfo`, which the export leaves out
 
 <!-- data-model:generated end -->
 
@@ -105,7 +96,7 @@ No data members.
 <!-- data-model:statistics begin -->
 From the reconstruction's own `load`, run over the client's files: 546 records of `cWeatherFogInfo` in 182 files. Generated from the client's files; do not edit by hand.
 
-ddon-extractor's JSON agrees on all 2184 values compared in 182 files.
+ddon-extractor's JSON agrees on all 2,184 values compared in 182 files.
 
 #### Records per file
 

@@ -19,15 +19,17 @@
 
 ## Values
 
-No `nDDOUtility::cBitSet<64>` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 357 files of the resource classes that hold `nDDOUtility::cBitSet<64>`; no value of `nDDOUtility::cBitSet<64>` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-No function outside these classes' own methods names them.
+- `cPrioThkCmd::isEnablePrioThkStatusFlag` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cQuestTask::notifyNoticeInfo` (`recompilation/src/DD_ONLINE/prog/cQuestTask.cpp`)
+- `rAIPawnEmParam::loadData` (`recompilation/src/DD_ONLINE/prog/rAIPawnEmParam.cpp`)
 
 ## Related
 
-- The resource: [`rAIPawnEmParam`](../../resource-classes/ai-and-fsm/rAIPawnEmParam.md)
+- The resource class: [`rAIPawnEmParam`](../../resource-classes/ai-and-fsm/rAIPawnEmParam.md)
 
 <!-- data-model:generated end -->
 

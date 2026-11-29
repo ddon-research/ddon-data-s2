@@ -24,7 +24,7 @@ The character editor's model palettes: for each choice (beards, hair, and so on,
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 6 loose files; 6 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 6 of 6 files (all-roots run t649) |
+| Load | 6 of 6 files |
 | Save | own 0; derived 6 of 6 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -43,7 +43,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/character_edit_common/obj/pl/pl000000/edit/palette/np/npc_beard.edt_mod_pal` (708 bytes): 25 records of `cCharacterEditModelPalette` (40 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/character_edit_common/obj/pl/pl000000/edit/palette/np/npc_beard.edt_mod_pal` (708 bytes): 25 records of `cCharacterEditModelPalette` (40 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mUID` | `mRandom` |
 | --- | --- |
@@ -60,7 +60,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 An `rCharacterEditModelPalette` lists the hair and beard models the editor offers: `pl_hair`, `pl_beard` for players and `npc_hair`, `npc_beard`, `npc_one_*` for NPCs, 268 entries (76 player hair styles, 25 player beards). Each is a number, a model path and whether the random button may pick it.
 
 <!-- data-model:generated begin -->
-The classes `rCharacterEditModelPalette` holds its data in, from the DWARF layout records: 3 types with 6 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rCharacterEditModelPalette` holds its data in: 3 types with 6 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rCharacterEditModelPalette.mmd"
@@ -100,20 +100,12 @@ No data members.
 
 ### Readers
 
-- `allocData` (`rCharacterEditModelPalette/rCharacterEditModelPalette.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cCharacterEditModelPalette::MyDTI::newInstance` (`rCharacterEditModelPalette/rCharacterEditModelPalette.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rCharacterEditModelPalette/rCharacterEditModelPalette.cpp`)
-- `getDataNum` (`rCharacterEditModelPalette/rCharacterEditModelPalette.cpp`)
-- `load` (`rCharacterEditModelPalette/rCharacterEditModelPalette.cpp`)
-- `loadCore` (`rCharacterEditModelPalette/rCharacterEditModelPalette.cpp`)
-- `save` (`derived/rCharacterEditModelPalette.save.cpp`)
-- `save` (`derived/rCharacterEditPresetPalette.save.cpp`)
-- `save` (`derived/rCharacterEditTexturePalette.save.cpp`)
-- `save` (`derived/rCharacterEditVoicePalette.save.cpp`)
-- `save` (`derived/rEquipPresetPalette.save.cpp`)
-- `~rTbl2` (`rCharacterEditModelPalette/rCharacterEditModelPalette.cpp`)
+- `rTbl2<cCharacterEditModelPalette>::allocData` (`recompilation/src/DD_ONLINE/prog/rCharacterEditModelPalette.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rCharacterEditModelPalette`, which the export leaves out
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rCharacterEditPresetPalette`, which the export leaves out
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rCharacterEditTexturePalette`, which the export leaves out
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rCharacterEditVoicePalette`, which the export leaves out
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rEquipPresetPalette`, which the export leaves out
 
 <!-- data-model:generated end -->
 

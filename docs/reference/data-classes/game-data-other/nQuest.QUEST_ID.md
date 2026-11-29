@@ -18,41 +18,41 @@
 
 ## Values
 
-No `nQuest::QUEST_ID` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over no file of the resource classes that hold `nQuest::QUEST_ID`, so no value of it is recorded. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `cCycleQuestManagerBase::getCycleContentsPeriodFromQuestId` (`shared/cCycleQuestManagerBase.cpp`)
-- `cCycleQuestManagerBase::getMainTaskQuestId` (`shared/cCycleQuestManagerBase.cpp`)
-- `cCycleQuestManagerBase::getQuestId` (`shared/cCycleQuestManagerBase.cpp`)
-- `cCycleQuestManagerBase::getQuestTask` (`shared/cCycleQuestManagerBase.cpp`)
-- `cCycleQuestManagerBase::registMainTask` (`shared/cCycleQuestManagerBase.cpp`)
-- `cCycleQuestSubCategoryManager::getQuestId` (`shared/cCycleQuestSubCategoryManager.cpp`)
-- `cCycleQuestSubCategoryManager::registMainTask` (`shared/cCycleQuestSubCategoryManager.cpp`)
-- `cEndContentsManager::getDistEndContentsQuestId` (`shared/cEndContentsManager.cpp`)
-- `cEndContentsManager::getMainTaskQuestId` (`shared/cEndContentsManager.cpp`)
-- `cEndContentsManager::registMainTask` (`shared/cEndContentsManager.cpp`)
-- `cEndContentsManager::setPlayStartQuestId` (`shared/cEndContentsManager.cpp`)
-- `cFSMBase::stateUpdateMainQuestFlagOn` (`rAIFSM/cFSMBase.cpp`)
-- `cGroupParam::isQuestLayoutFlag` (`shared/rLayoutGroupParam.cpp`)
-- `cLightQuestManager::addLightQuestInfo` (`shared/cLightQuestManager.cpp`)
-- `cLightQuestManager::getLightQuestInfo` (`shared/cLightQuestManager.cpp`)
-- `cQuestManagerBase::getQuestTask` (`shared/cQuestManagerBase.cpp`)
-- `cQuestManagerBase::newInstanceTask` (`shared/cQuestManagerBase.cpp`)
-- `cQuestManagerBase::registTask` (`shared/cQuestManagerBase.cpp`)
-- `cQuestMarkerManager::cMarkerTask::getTargetQuestId` (`shared/cQuestMarkerManager.cpp`)
-- `cQuestMarkerManager::hasMarkerNpc` (`shared/cQuestMarkerManager.cpp`)
-- `cQuestMarkerManager::loadQuestSetMarker` (`shared/cQuestMarkerManager.cpp`)
-- `cQuestMarkerManager::releaseQuestSetMarker` (`shared/cQuestMarkerManager.cpp`)
-- `cQuestResourceLoadManager::addQuestId` (`rCharacterEditCameraParam/cQuestResourceLoadManager.cpp`)
-- `cQuestResourceLoadManager::cLoadTask::addQuestId` (`rCharacterEditCameraParam/cQuestResourceLoadManager.cpp`)
-- `cQuestResourceManager::cQuestResource::init` (`shared/cQuestResourceManager.cpp`)
-- and 82 more
+- `cCycleQuestManagerBase::getCycleContentsPeriodFromQuestId` (`recompilation/src/DD_ONLINE/prog/cCycleQuestManagerBase.cpp`)
+- `cCycleQuestManagerBase::getMainTaskQuestId` (`recompilation/src/DD_ONLINE/prog/cCycleQuestManagerBase.cpp`)
+- `cCycleQuestManagerBase::getQuestId` (`recompilation/src/DD_ONLINE/prog/cCycleQuestManagerBase.cpp`)
+- `cCycleQuestManagerBase::getQuestTask` (`recompilation/src/DD_ONLINE/prog/cCycleQuestManagerBase.cpp`)
+- `cCycleQuestManagerBase::registMainTask` (`recompilation/src/DD_ONLINE/prog/cCycleQuestManagerBase.cpp`)
+- `cCycleQuestSubCategoryManager::getQuestId` (`recompilation/src/DD_ONLINE/prog/cCycleQuestSubCategoryManager.cpp`)
+- `cCycleQuestSubCategoryManager::registMainTask` (`recompilation/src/DD_ONLINE/prog/cCycleQuestSubCategoryManager.cpp`)
+- `cEndContentsManager::getDistEndContentsQuestId` (`recompilation/src/DD_ONLINE/prog/cEndContentsManager.cpp`)
+- `cEndContentsManager::getMainTaskQuestId` (`recompilation/src/DD_ONLINE/prog/cEndContentsManager.cpp`)
+- `cEndContentsManager::registMainTask` (`recompilation/src/DD_ONLINE/prog/cEndContentsManager.cpp`)
+- `cEndContentsManager::setPlayStartQuestId` (`recompilation/src/DD_ONLINE/prog/cEndContentsManager.cpp`)
+- `cFSMBase::stateUpdateMainQuestFlagOn` (`recompilation/src/DD_ONLINE/prog/cFSMBase.cpp`)
+- `cGroupParam::isQuestLayoutFlag` (`recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.cpp`)
+- `cLightQuestManager::addLightQuestInfo` (`recompilation/src/DD_ONLINE/prog/cLightQuestManager.cpp`)
+- `cLightQuestManager::getLightQuestInfo` (`recompilation/src/DD_ONLINE/prog/cLightQuestManager.cpp`)
+- `cQuestManagerBase::getQuestTask` (`recompilation/src/DD_ONLINE/prog/cQuestManagerBase.cpp`)
+- `cQuestManagerBase::newInstanceTask` (`recompilation/src/DD_ONLINE/prog/cQuestManagerBase.cpp`)
+- `cQuestManagerBase::registTask` (`recompilation/src/DD_ONLINE/prog/cQuestManagerBase.cpp`)
+- `cQuestMarkerManager::cMarkerTask::getTargetQuestId` (`recompilation/src/DD_ONLINE/prog/cQuestMarkerManager.cpp`)
+- `cQuestMarkerManager::hasMarkerNpc` (`recompilation/src/DD_ONLINE/prog/cQuestMarkerManager.cpp`)
+- `cQuestMarkerManager::loadQuestSetMarker` (`recompilation/src/DD_ONLINE/prog/cQuestMarkerManager.cpp`)
+- `cQuestMarkerManager::releaseQuestSetMarker` (`recompilation/src/DD_ONLINE/prog/cQuestMarkerManager.cpp`)
+- `cQuestResourceLoadManager::addQuestId` (`recompilation/src/DD_ONLINE/prog/cQuestResourceLoadManager.cpp`)
+- `cQuestResourceLoadManager::cLoadTask::addQuestId` (`recompilation/src/DD_ONLINE/prog/cQuestResourceLoadManager.cpp`)
+- `cQuestResourceManager::cQuestResource::init` (`recompilation/src/DD_ONLINE/prog/cQuestResourceManager.cpp`)
+- and 81 more
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rJobTutorialQuestList`](../../resource-classes/game-data-other/rJobTutorialQuestList.md)
+- The resource class: [`rJobTutorialQuestList`](../../resource-classes/game-data-other/rJobTutorialQuestList.md)
 
 <!-- data-model:generated end -->
 

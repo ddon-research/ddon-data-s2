@@ -54,7 +54,7 @@ The first 8 of 11 members.
 The cycle contents: 10 entries, each with the NPC to meet and the stage to meet in, and its situations, each a set of texts. The ids resolve through the game's own tables: cycle content 1001 is met with Alan (NPC 1027) at The White Dragon Temple (stage 200), 1002 with Zerkin (1035) at Cave Harbor (203), as ddon-extractor's lookups of the NPC ledger and the stage list show.
 
 <!-- data-model:generated begin -->
-The classes `rCycleQuestInfo` holds its data in, from the DWARF layout records: 5 types with 13 fields, 5 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rCycleQuestInfo` holds its data in: 5 types with 13 fields; of the types, its own code names 5 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rCycleQuestInfo.mmd"
@@ -127,19 +127,17 @@ No data members.
 
 ### Readers
 
-- `cQuestResourceManager::getCycleContentsInfo` (`shared/cQuestResourceManager.cpp`)
-- `cQuestResourceManager::getCycleContentsName` (`shared/cQuestResourceManager.cpp`)
-- `cQuestResourceManager::getCycleContentsOrderPlace` (`shared/cQuestResourceManager.cpp`)
-- `cQuestResourceManager::initGame` (`shared/cQuestResourceManager.cpp`)
-- `nDDOIO::readMtArray` (`shared/rCycleQuestInfo.cpp`)
-- `~MtTypedArray` (`shared/rCycleQuestInfo.cpp`)
+- `cQuestResourceManager::getCycleContentsInfo` (`recompilation/src/DD_ONLINE/prog/cQuestResourceManager.cpp`)
+- `cQuestResourceManager::getCycleContentsName` (`recompilation/src/DD_ONLINE/prog/cQuestResourceManager.cpp`)
+- `cQuestResourceManager::getCycleContentsOrderPlace` (`recompilation/src/DD_ONLINE/prog/cQuestResourceManager.cpp`)
+- `cQuestResourceManager::initGame` (`recompilation/src/DD_ONLINE/prog/cQuestResourceManager.cpp`)
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 10 records in 1 file. Generated from the client's files; do not edit by hand.
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (no value of these files is recorded from the reconstruction's own `load`): 10 records in 1 file. The values below are the extractor's reading, which the reconstruction does not confirm: where its decoder slips, they are not the class's values. Generated from the client's files; do not edit by hand.
 
 #### Records per file
 

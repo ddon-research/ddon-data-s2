@@ -24,7 +24,7 @@ The items that can be gathered: each record pairs an item number with a gatherin
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 1 of 1 file (all-roots run t649) |
+| Load | 1 of 1 file |
 | Save | own 0; derived 1 of 1 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -41,7 +41,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/game_common/param/gathering_item.gat` (200 bytes): 24 records of `cGatheringItem` (16 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/game_common/param/gathering_item.gat` (200 bytes): 24 records of `cGatheringItem` (16 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mItemNo` | `mType` |
 | --- | --- |
@@ -58,7 +58,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 Which tool opens which gathering point: [`cGatheringItem`](../../data-classes/game-data-tables/cGatheringItem.md) records pair a tool of the item list with a gathering type, the pickaxes (57, 9401, 9404), lumber knives (58, 9402, 9405) and lockpicks (9403, 9406) of the whole game.
 
 <!-- data-model:generated begin -->
-The classes `rGatheringItem` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rGatheringItem` holds its data in: 2 types with 2 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rGatheringItem.mmd"
@@ -93,16 +93,8 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cGatheringItem::MyDTI::newInstance` (`rGatheringItem/rGatheringItem.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rGatheringItem/rGatheringItem.cpp`)
-- `getDataNum` (`rGatheringItem/rGatheringItem.cpp`)
-- `load` (`rGatheringItem/rGatheringItem.cpp`)
-- `loadCore` (`rGatheringItem/rGatheringItem.cpp`)
-- `sOmManager::getGatheringItem` (`shared/sOmManager.cpp`)
-- `save` (`derived/rGatheringItem.save.cpp`)
-- `~rTbl2` (`rGatheringItem/rGatheringItem.cpp`)
+- `sOmManager::getGatheringItem` (`recompilation/src/DD_ONLINE/prog/sOmManager.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rGatheringItem`, which the export leaves out
 
 <!-- data-model:generated end -->
 
@@ -134,7 +126,7 @@ Each run of digits is `#`.
 | `mItemNo` | 0x8 | 24 | 9 | `57` (Pickaxe) | `9406` (All-Purpose Lockpick) | `9404` (Artisan's Pickaxe) (6), `9401` (Enhanced Pickaxe) (4), `9405` (Artisan's Lumber Knife) (3) |
 | `mType` | 0xc | 24 | 12 | `1` | `14` | `1` (3), `12` (3), `5` (3) |
 
-Names from [`names.tsv`](../../names/names.tsv), the game's message files: `ui/gui_cmn/ui/00_message/common/item_name.gmd` (`ITEM_NAME_21`, `ITEM_NAME_76`, `ITEM_NAME_79`, `ITEM_NAME_80`, `ITEM_NAME_81`).
+The names come from the game's message files (`item_name.gmd`), joined to the ids as the [name index](../../names/index.md) describes.
 
 #### Decoded sample
 

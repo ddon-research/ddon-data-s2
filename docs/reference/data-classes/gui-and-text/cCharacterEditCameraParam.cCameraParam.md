@@ -22,17 +22,16 @@
 
 ## Values
 
-No `cCharacterEditCameraParam::cCameraParam` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 1 file of the resource classes that hold `cCharacterEditCameraParam::cCameraParam`; no value of `cCharacterEditCameraParam::cCameraParam` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `cCharacterEditCameraParam::cCameraParam::MyDTI::newInstance` (`rCharacterEditCameraParam/rCharacterEditCameraParam.cpp`)
-- `save` (`derived/rCharacterEditCameraParam.save.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rCharacterEditCameraParam`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rCharacterEditCameraParam`](../../resource-classes/gui-and-text/rCharacterEditCameraParam.md)
+- The resource class: [`rCharacterEditCameraParam`](../../resource-classes/gui-and-text/rCharacterEditCameraParam.md)
 
 <!-- data-model:generated end -->
 

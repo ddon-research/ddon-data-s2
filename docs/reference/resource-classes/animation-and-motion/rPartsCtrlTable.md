@@ -34,7 +34,7 @@ An [rTbl2](../../formats/rtbl2.md) table of `cPartsCtrlTable` records, read by `
 
 ## Sample values
 
-`nativePC/rom/EM/EM010300/obj/em/em010300/params/em010300.ptc` (76 bytes): 1 record of `cPartsCtrlTable` (80 bytes). Decoded by the reconstruction's load (the harness's field dump, t663).
+`nativePC/rom/EM/EM010300/obj/em/em010300/params/em010300.ptc` (76 bytes): 1 record of `cPartsCtrlTable` (80 bytes). Decoded by the reconstruction's load (the harness's field dump).
 
 | Field | Record 0 |
 | --- | --- |
@@ -48,7 +48,7 @@ An [rTbl2](../../formats/rtbl2.md) table of `cPartsCtrlTable` records, read by `
 A parts control table gives, per parts key, a display value for each of 16 parts of an enemy model; the one loose file holds one record. The evidence stops at the names: which state a key stands for is not examined here.
 
 <!-- data-model:generated begin -->
-The classes `rPartsCtrlTable` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rPartsCtrlTable` holds its data in: 2 types with 2 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rPartsCtrlTable.mmd"
@@ -83,16 +83,8 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cPartsCtrlTable::MyDTI::newInstance` (`rPartsCtrlTable/rPartsCtrlTable.cpp`)
-- `cpPartsCtrl::setPartsCrtlTableRes` (`shared/cpPartsCtrl.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rPartsCtrlTable/rPartsCtrlTable.cpp`)
-- `getDataNum` (`rPartsCtrlTable/rPartsCtrlTable.cpp`)
-- `load` (`rPartsCtrlTable/rPartsCtrlTable.cpp`)
-- `loadCore` (`rPartsCtrlTable/rPartsCtrlTable.cpp`)
-- `save` (`derived/rPartsCtrlTable.save.cpp`)
-- `~rTbl2` (`rPartsCtrlTable/rPartsCtrlTable.cpp`)
+- `cpPartsCtrl::setPartsCrtlTableRes` (`recompilation/src/DD_ONLINE/prog/cpPartsCtrl.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rPartsCtrlTable`, which the export leaves out
 
 <!-- data-model:generated end -->
 

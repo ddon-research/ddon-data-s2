@@ -50,7 +50,7 @@ A 3D model: joints with their local and inverse matrices, parts, primitives, bou
 A model: the skeleton (joints with their matrices), the mesh as primitives, each a draw call with its part, material and level of detail, the bounding volumes, and the vertex and index buffers. Two numbers tie it to the rest. A primitive's `parts_no` puts it in a part, the group that equipment shows or hides ([Equipment parts](../../../explanation/resources/equipment-parts.md)); its `material_no` picks one of the material names, which `initMaterial` finds in the [rMaterial](../texture-and-material/rMaterial.md) of the same path. [Models, materials and textures](../../../explanation/resources/models-and-materials.md) follows the chain.
 
 <!-- data-model:generated begin -->
-The classes `rModel` holds its data in, from the DWARF layout records: 8 types with 53 fields, 1 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rModel` holds its data in: 8 types with 53 fields; of the types, its own code names 1 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rModel.mmd"
@@ -117,10 +117,10 @@ A struct of 24 bytes (0x18); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `no` | `u32` |  | The joint's number (the key of `mJointTable`). *(inferred: the name)* |
-| 0x0 | `parent` | `u32` |  | The parent joint's index, 255 for the root. *(inferred: the name)* |
-| 0x0 | `symmetry` | `u32` |  | The mirrored joint (left and right). *(inferred: the name)* |
-| 0x0 | `reserved` | `u32` |  | Unused. |
+| 0x0, bit 0 | `no` | `u32 : 8` | 8 bits | The joint's number (the key of `mJointTable`). *(inferred: the name)* |
+| 0x0, bit 8 | `parent` | `u32 : 8` | 8 bits | The parent joint's index, 255 for the root. *(inferred: the name)* |
+| 0x0, bit 16 | `symmetry` | `u32 : 8` | 8 bits | The mirrored joint (left and right). *(inferred: the name)* |
+| 0x0, bit 24 | `reserved` | `u32 : 8` | 8 bits | Unused. |
 | 0x4 | `radius` | `f32` |  | The joint's radius. *(inferred: the name)* |
 | 0x8 | `length` | `f32` |  | The bone's length. *(inferred: the name)* |
 | 0xc | `offset` | `MtFloat3` | 12 | The joint's offset from its parent. *(inferred: the name)* |
@@ -167,31 +167,31 @@ A struct of 56 bytes (0x38); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `draw_mode` | `u32` |  | The draw mode bits. *(inferred: the name)* |
-| 0x0 | `vertex_num` | `u32` |  | The primitive's vertex count. *(inferred: the name)* |
-| 0x4 | `parts_no` | `u32` |  | The part the primitive belongs to (its display group). *(inferred: the name)* |
-| 0x4 | `material_no` | `u32` |  | The material it draws with, an index into `mMaterialName`. *(inferred: the name)* |
-| 0x4 | `lod` | `u32` |  | The levels of detail it is drawn at. *(inferred: the name)* |
-| 0x8 | `disp` | `u32` |  | Shown by default. *(inferred: the name)* |
-| 0x8 | `shape` | `u32` |  | A shape flag. *(inferred: the name)* |
-| 0x8 | `sort` | `u32` |  | The draw sort order. *(inferred: the name)* |
-| 0x8 | `weight_num` | `u32` |  | The joints that weight each vertex. *(inferred: the name)* |
-| 0x8 | `alphapri` | `u32` |  | The alpha draw priority. *(inferred: the name)* |
-| 0x8 | `vertex_stride` | `u32` |  | The bytes of one vertex. *(inferred: the name)* |
-| 0x8 | `topology` | `u32` |  | The primitive topology (list or strip). *(inferred: the name)* |
-| 0x8 | `binormal_flip` | `u32` |  | The binormal is flipped. *(inferred: the name)* |
-| 0x8 | `bridge` | `u32` |  | A bridge flag. *(inferred: the name)* |
+| 0x0, bit 0 | `draw_mode` | `u32 : 16` | 16 bits | The draw mode bits. *(inferred: the name)* |
+| 0x0, bit 16 | `vertex_num` | `u32 : 16` | 16 bits | The primitive's vertex count. *(inferred: the name)* |
+| 0x4, bit 0 | `parts_no` | `u32 : 12` | 12 bits | The part the primitive belongs to (its display group). *(inferred: the name)* |
+| 0x4, bit 12 | `material_no` | `u32 : 12` | 12 bits | The material it draws with, an index into `mMaterialName`. *(inferred: the name)* |
+| 0x4, bit 24 | `lod` | `u32 : 8` | 8 bits | The levels of detail it is drawn at. *(inferred: the name)* |
+| 0x8, bit 0 | `disp` | `u32 : 1` | 1 bits | Shown by default. *(inferred: the name)* |
+| 0x8, bit 1 | `shape` | `u32 : 1` | 1 bits | A shape flag. *(inferred: the name)* |
+| 0x8, bit 2 | `sort` | `u32 : 1` | 1 bits | The draw sort order. *(inferred: the name)* |
+| 0x8, bit 3 | `weight_num` | `u32 : 5` | 5 bits | The joints that weight each vertex. *(inferred: the name)* |
+| 0x8, bit 8 | `alphapri` | `u32 : 8` | 8 bits | The alpha draw priority. *(inferred: the name)* |
+| 0x8, bit 16 | `vertex_stride` | `u32 : 8` | 8 bits | The bytes of one vertex. *(inferred: the name)* |
+| 0x8, bit 24 | `topology` | `u32 : 6` | 6 bits | The primitive topology (list or strip). *(inferred: the name)* |
+| 0x8, bit 30 | `binormal_flip` | `u32 : 1` | 1 bits | The binormal is flipped. *(inferred: the name)* |
+| 0x8, bit 31 | `bridge` | `u32 : 1` | 1 bits | A bridge flag. *(inferred: the name)* |
 | 0xc | `vertex_ofs` | `u32` |  | The first vertex in the buffer. *(inferred: the name)* |
 | 0x10 | `vertex_base` | `u32` |  | The base added to indices. *(inferred: the name)* |
 | 0x14 | `inputlayout` | `SO_HANDLE` |  | The input layout of the vertex format. *(inferred: the name)* |
 | 0x18 | `index_ofs` | `u32` |  | The first index in the buffer. *(inferred: the name)* |
 | 0x1c | `index_num` | `u32` |  | The index count. *(inferred: the name)* |
 | 0x20 | `index_base` | `u32` |  | The base of the indices. *(inferred: the name)* |
-| 0x24 | `envelope` | `u32` |  | The first boundary it uses. *(inferred: the name)* |
-| 0x24 | `boundary_num` | `u32` |  | The number of boundaries. *(inferred: the name)* |
-| 0x24 | `connect_id` | `u32` |  | A connection id between primitives. *(inferred: the name)* |
-| 0x28 | `min_index` | `u32` |  | The lowest index used. *(inferred: the name)* |
-| 0x28 | `max_index` | `u32` |  | The highest index used. *(inferred: the name)* |
+| 0x24, bit 0 | `envelope` | `u32 : 8` | 8 bits | The first boundary it uses. *(inferred: the name)* |
+| 0x24, bit 8 | `boundary_num` | `u32 : 8` | 8 bits | The number of boundaries. *(inferred: the name)* |
+| 0x24, bit 16 | `connect_id` | `u32 : 16` | 16 bits | A connection id between primitives. *(inferred: the name)* |
+| 0x28, bit 0 | `min_index` | `u32 : 16` | 16 bits | The lowest index used. *(inferred: the name)* |
+| 0x28, bit 16 | `max_index` | `u32 : 16` | 16 bits | The highest index used. *(inferred: the name)* |
 | 0x30 | `boundary` | `rModel::BOUNDARY_INFO*` |  | Its boundaries, made a pointer by the load. *(inferred: the name)* |
 
 #### `rModel::RECALCNORMAL_INFO`
@@ -223,31 +223,31 @@ A struct of 40 bytes (0x28); no base.
 
 ### Readers
 
-- `cBakeModel::buildJointIndexTable` (`shared/cBakeModel.cpp`)
-- `cBakeModel::drawIndexedPolymorphic` (`shared/cBakeModel.cpp`)
-- `cBakeModel::setModel` (`shared/cBakeModel.cpp`)
-- `cBakeModel::setTransparencySortPolymorphic` (`shared/cBakeModel.cpp`)
-- `cBakeModelEx::drawIndexedPolymorphic` (`shared/cBakeModel.cpp`)
-- `cBakeModelEx::setTransparencySortPolymorphic` (`shared/cBakeModel.cpp`)
-- `cDDMaterialCtrl::cShaderData::isSetCommonState` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataAnimation::getEndValueFloat` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataAnimation::getEndValueInt` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataAnimation::getEndValueVector` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataAnimation::setCommonState` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataAnimationToDefault::getEndValueFloat` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataAnimationToDefault::getEndValueInt` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataAnimationToDefault::getEndValueVector` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataBloodStain::isSetCommonState` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataBloodStain::setCommonState` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataConstantMaterialColor::isSetCommonState` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataDamage::isSetCommonState` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataDamage::setCommonCB` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataDamage::setCommonState` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataDead::setCommonState` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataEmissionEye::isSetCommonState` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataEmissionEye::setCommonState` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataFire::setCommonState` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataFireDamage::isSetCommonState` (`shared/cDDMaterialCtrl.cpp`)
+- `cBakeModel::buildJointIndexTable` (`recompilation/src/DD_ONLINE/prog/cBakeModel.cpp`)
+- `cBakeModel::drawIndexedPolymorphic` (`recompilation/src/DD_ONLINE/prog/cBakeModel.cpp`)
+- `cBakeModel::setModel` (`recompilation/src/DD_ONLINE/prog/cBakeModel.cpp`)
+- `cBakeModel::setTransparencySortPolymorphic` (`recompilation/src/DD_ONLINE/prog/cBakeModel.cpp`)
+- `cBakeModelEx::drawIndexedPolymorphic` (`recompilation/src/DD_ONLINE/prog/cBakeModel.cpp`)
+- `cBakeModelEx::setTransparencySortPolymorphic` (`recompilation/src/DD_ONLINE/prog/cBakeModel.cpp`)
+- `cDDMaterialCtrl::cShaderData::isSetCommonState` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataAnimation::getEndValueFloat` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataAnimation::getEndValueInt` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataAnimation::getEndValueVector` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataAnimation::setCommonState` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataAnimationToDefault::getEndValueFloat` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataAnimationToDefault::getEndValueInt` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataAnimationToDefault::getEndValueVector` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataBloodStain::isSetCommonState` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataBloodStain::setCommonState` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataConstantMaterialColor::isSetCommonState` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataDamage::isSetCommonState` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataDamage::setCommonCB` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataDamage::setCommonState` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataDead::setCommonState` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataEmissionEye::isSetCommonState` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataEmissionEye::setCommonState` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataFire::setCommonState` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataFireDamage::isSetCommonState` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
 - and 79 more
 
 <!-- data-model:generated end -->
@@ -255,7 +255,7 @@ A struct of 40 bytes (0x28); no base.
 ### Statistics
 
 <!-- data-model:statistics begin -->
-No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (14048 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+No value source: the reconstruction's own `load` ran over 14,048 files of this class, and no value of them is recorded; ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
 
 <!-- data-model:statistics end -->
 

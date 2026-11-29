@@ -43,22 +43,14 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cOcdBase::setup` (`shared/cOcdBase.cpp`)
-- `cOcdPriorityParam::MyDTI::newInstance` (`rOcdPriorityParam/cOcdPriority.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rOcdPriorityParam/rOcdPriority.cpp`)
-- `getDataNum` (`rOcdPriorityParam/rOcdPriority.cpp`)
-- `load` (`rOcdPriorityParam/rOcdPriority.cpp`)
-- `loadCore` (`rOcdPriorityParam/rOcdPriority.cpp`)
-- `rOcdPriorityParam::loadData` (`rOcdPriorityParam/rOcdPriority.cpp`)
-- `sObjCondition::getPriorityData` (`shared/sObjCondition.cpp`)
-- `save` (`derived/rOcdPriorityParam.save.cpp`)
-- `~rTbl2` (`rOcdPriorityParam/rOcdPriority.cpp`)
+- `cOcdBase::setup` (`recompilation/src/DD_ONLINE/prog/cOcdBase.cpp`)
+- `rOcdPriorityParam::loadData` (`recompilation/src/DD_ONLINE/prog/rOcdPriority.cpp`)
+- `sObjCondition::getPriorityData` (`recompilation/src/DD_ONLINE/prog/sObjCondition.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rOcdPriorityParam`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rOcdPriorityParam`](../../resource-classes/game-data-tables/rOcdPriorityParam.md)
+- The resource class: [`rOcdPriorityParam`](../../resource-classes/game-data-tables/rOcdPriorityParam.md)
 
 <!-- data-model:generated end -->

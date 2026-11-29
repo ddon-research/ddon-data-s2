@@ -42,20 +42,12 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cVfxLightInfluence::MyDTI::newInstance` (`shared/sEffectExt.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/sEffectExt.cpp`)
-- `getDataNum` (`shared/sEffectExt.cpp`)
-- `load` (`shared/sEffectExt.cpp`)
-- `loadCore` (`shared/sEffectExt.cpp`)
-- `rVfxLightInfluence::loadData` (`shared/sEffectExt.cpp`)
-- `save` (`derived/rVfxLightInfluence.save.cpp`)
-- `~rTbl2` (`shared/sEffectExt.cpp`)
+- `rVfxLightInfluence::loadData` (`recompilation/src/DD_ONLINE/prog/sEffectExt.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rVfxLightInfluence`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rVfxLightInfluence`](../../resource-classes/effect/rVfxLightInfluence.md)
+- The resource class: [`rVfxLightInfluence`](../../resource-classes/effect/rVfxLightInfluence.md)
 
 <!-- data-model:generated end -->

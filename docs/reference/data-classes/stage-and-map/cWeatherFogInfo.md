@@ -45,21 +45,13 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cCommonSkyFogData::initFromData` (`shared/uSkyFog.cpp`)
-- `cWeatherFogInfo::MyDTI::newInstance` (`shared/rWeatherInfo.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rWeatherInfo.cpp`)
-- `getDataNum` (`shared/rWeatherInfo.cpp`)
-- `load` (`shared/rWeatherInfo.cpp`)
-- `loadCore` (`shared/rWeatherInfo.cpp`)
-- `rWeatherFogInfo::loadData` (`shared/rWeatherInfo.cpp`)
-- `save` (`derived/rWeatherFogInfo.save.cpp`)
-- `~rTbl2` (`shared/rWeatherInfo.cpp`)
+- `cCommonSkyFogData::initFromData` (`recompilation/src/DD_ONLINE/prog/uSkyFog.cpp`)
+- `rWeatherFogInfo::loadData` (`recompilation/src/DD_ONLINE/prog/rWeatherInfo.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rWeatherFogInfo`, which the export leaves out
 
 ## Related
 
 - Base: [`cWeatherObjectRes`](../shared/cWeatherObjectRes.md)
-- The resource: [`rWeatherFogInfo`](../../resource-classes/stage-and-map/rWeatherFogInfo.md)
+- The resource class: [`rWeatherFogInfo`](../../resource-classes/stage-and-map/rWeatherFogInfo.md)
 
 <!-- data-model:generated end -->

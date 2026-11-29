@@ -37,7 +37,7 @@ The game's list of occluder areas for a [stage](../../glossary.md#stage): an [XF
 The extended occluder divides a stage into named areas, each entered through its zone shapes and each with its own [rOccluder](rOccluder.md), so the set of occluders changes with where the camera is *(inferred: the names)*. 17 stages have one.
 
 <!-- data-model:generated begin -->
-The classes `rOccluderEx` holds its data in, from the DWARF layout records: 4 types with 10 fields, 3 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rOccluderEx` holds its data in: 4 types with 10 fields; of the types, its own code names 3 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rOccluderEx.mmd"
@@ -81,39 +81,39 @@ No data members.
 
 ### Readers
 
-- `cSoundLayoutInfo::getOriginalShape` (`shared/uSoundZoneBase.cpp`)
-- `cZoneMultiStack::isContactShape` (`shared/cZoneListenerMulti.cpp`)
-- `nSoundZone::getShapeFromZoneLayout` (`shared/nSoundZone.cpp`)
-- `nZone::ShapeInfoAABB::copy` (`shared/nZone.cpp`)
-- `nZone::ShapeInfoAABB::movePosition` (`shared/nZone.cpp`)
-- `nZone::ShapeInfoAABB::mulMatrix` (`shared/nZone.cpp`)
-- `nZone::ShapeInfoArea::copy` (`shared/nZone.cpp`)
-- `nZone::ShapeInfoArea::movePosition` (`shared/nZone.cpp`)
-- `nZone::ShapeInfoArea::mulMatrix` (`shared/nZone.cpp`)
-- `nZone::ShapeInfoArea::mulMatrixByRotTransXYZ` (`shared/nZone.cpp`)
-- `nZone::ShapeInfoArea::rotation` (`shared/nZone.cpp`)
-- `nZone::ShapeInfoArea::rotationAngle` (`shared/nZone.cpp`)
-- `nZone::ShapeInfoCapsule::copy` (`shared/nZone.cpp`)
-- `nZone::ShapeInfoCapsule::movePosition` (`shared/nZone.cpp`)
-- `nZone::ShapeInfoCapsule::mulMatrix` (`shared/nZone.cpp`)
-- `nZone::ShapeInfoCapsule::rotation` (`shared/nZone.cpp`)
-- `nZone::ShapeInfoCone::copy` (`shared/nZone.cpp`)
-- `nZone::ShapeInfoCone::movePosition` (`shared/nZone.cpp`)
-- `nZone::ShapeInfoCone::mulMatrix` (`shared/nZone.cpp`)
-- `nZone::ShapeInfoCylinder::copy` (`shared/nZone.cpp`)
-- `nZone::ShapeInfoCylinder::movePosition` (`shared/nZone.cpp`)
-- `nZone::ShapeInfoCylinder::mulMatrix` (`shared/nZone.cpp`)
-- `nZone::ShapeInfoCylinder::rotation` (`shared/nZone.cpp`)
-- `nZone::ShapeInfoLine::copy` (`shared/nZone.cpp`)
-- `nZone::ShapeInfoLine::movePosition` (`shared/nZone.cpp`)
-- and 27 more
+- `AreaHitShape::getZone` (`recompilation/src/DD_ONLINE/prog/cAreaHit.cpp`)
+- `AreaHitShape::setZone` (`recompilation/src/DD_ONLINE/prog/cAreaHit.cpp`)
+- `cSoundLayoutInfo::getOriginalShape` (`recompilation/src/DD_ONLINE/prog/uSoundZoneBase.cpp`)
+- `cZoneMultiStack::isContactShape` (`recompilation/src/DD_ONLINE/prog/cZoneListenerMulti.cpp`)
+- `nSoundZone::getShapeFromZoneLayout` (`recompilation/src/generated/shared/nSoundZone.cpp`)
+- `nZone::ShapeInfoAABB::copy` (`recompilation/src/XFramework/nZone.cpp`)
+- `nZone::ShapeInfoAABB::movePosition` (`recompilation/src/XFramework/nZone.cpp`)
+- `nZone::ShapeInfoAABB::mulMatrix` (`recompilation/src/XFramework/nZone.cpp`)
+- `nZone::ShapeInfoArea::copy` (`recompilation/src/XFramework/nZone.cpp`)
+- `nZone::ShapeInfoArea::movePosition` (`recompilation/src/XFramework/nZone.cpp`)
+- `nZone::ShapeInfoArea::mulMatrix` (`recompilation/src/XFramework/nZone.cpp`)
+- `nZone::ShapeInfoArea::mulMatrixByRotTransXYZ` (`recompilation/src/XFramework/nZone.cpp`)
+- `nZone::ShapeInfoArea::rotation` (`recompilation/src/XFramework/nZone.cpp`)
+- `nZone::ShapeInfoArea::rotationAngle` (`recompilation/src/XFramework/nZone.cpp`)
+- `nZone::ShapeInfoCapsule::copy` (`recompilation/src/XFramework/nZone.cpp`)
+- `nZone::ShapeInfoCapsule::movePosition` (`recompilation/src/XFramework/nZone.cpp`)
+- `nZone::ShapeInfoCapsule::mulMatrix` (`recompilation/src/XFramework/nZone.cpp`)
+- `nZone::ShapeInfoCapsule::rotation` (`recompilation/src/XFramework/nZone.cpp`)
+- `nZone::ShapeInfoCone::copy` (`recompilation/src/XFramework/nZone.cpp`)
+- `nZone::ShapeInfoCone::movePosition` (`recompilation/src/XFramework/nZone.cpp`)
+- `nZone::ShapeInfoCone::mulMatrix` (`recompilation/src/XFramework/nZone.cpp`)
+- `nZone::ShapeInfoCylinder::copy` (`recompilation/src/XFramework/nZone.cpp`)
+- `nZone::ShapeInfoCylinder::movePosition` (`recompilation/src/XFramework/nZone.cpp`)
+- `nZone::ShapeInfoCylinder::mulMatrix` (`recompilation/src/XFramework/nZone.cpp`)
+- `nZone::ShapeInfoCylinder::rotation` (`recompilation/src/XFramework/nZone.cpp`)
+- and 28 more
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (17 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+No value source: the reconstruction's own `load` ran over 17 files of this class, and no value of them is recorded; ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
 
 <!-- data-model:statistics end -->
 

@@ -22,14 +22,14 @@
 
 ## Values
 
-No `stSkillRangeXZY` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 1 file of the resource classes that hold `stSkillRangeXZY`; no value of `stSkillRangeXZY` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `cAIPawnSkillParamNode::calcSkillRange` (`shared/rAIPawnSkillParam.cpp`)
+- `cAIPawnSkillParamNode::calcSkillRange` (`recompilation/src/DD_ONLINE/prog/rAIPawnSkillParam.cpp`)
 
 ## Related
 
-- The resource: [`rAIPawnSkillParamTbl`](../../resource-classes/ai-and-fsm/rAIPawnSkillParamTbl.md)
+- The resource class: [`rAIPawnSkillParamTbl`](../../resource-classes/ai-and-fsm/rAIPawnSkillParamTbl.md)
 
 <!-- data-model:generated end -->

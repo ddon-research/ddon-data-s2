@@ -1,7 +1,7 @@
 # Shared data classes
 
 <!-- data-model:generated begin -->
-This page lists the classes that resource classes of more than one category reach: 12 classes reached from 28 resource classes. Generated from the client's files; do not edit by hand.
+This page lists the classes that resource classes of more than one category reach: 12 classes reached from 28 resource classes. Generated from the reconstruction's layout records; do not edit by hand.
 
 | Class | Size | Fields | Reached from |
 | --- | --- | --- | --- |

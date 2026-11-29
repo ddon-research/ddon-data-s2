@@ -21,17 +21,17 @@
 
 ## Values
 
-No `nAI::TaskPerformanceInfo::LOD` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 438 files of the resource classes that hold `nAI::TaskPerformanceInfo::LOD`; no value of `nAI::TaskPerformanceInfo::LOD` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `nAI::TaskPerformanceInfo::destroyLODList` (`rNavigationMesh/nAITaskPerformance.cpp`)
-- `nAI::TaskPerformanceInfo::getLOD` (`rNavigationMesh/nAITaskPerformance.cpp`)
-- `nAI::TaskPerformanceInfo::setLOD` (`rNavigationMesh/nAITaskPerformance.cpp`)
+- `nAI::TaskPerformanceInfo::destroyLODList` (`recompilation/src/XFramework/nAITaskPerformance.cpp`)
+- `nAI::TaskPerformanceInfo::getLOD` (`recompilation/src/XFramework/nAITaskPerformance.cpp`)
+- `nAI::TaskPerformanceInfo::setLOD` (`recompilation/src/XFramework/nAITaskPerformance.cpp`)
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rNavigationMesh`](../../resource-classes/stage-and-map/rNavigationMesh.md)
+- The resource class: [`rNavigationMesh`](../../resource-classes/stage-and-map/rNavigationMesh.md)
 
 <!-- data-model:generated end -->

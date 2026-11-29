@@ -19,18 +19,16 @@
 
 ## Values
 
-No `cEnemyGroup::cEmList` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 1 file of the resource classes that hold `cEnemyGroup::cEmList`; no value of `cEnemyGroup::cEmList` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `cEnemyGroup::cEmList::MyDTI::newInstance` (`rEnemyGroup/rEnemyGroup.cpp`)
-- `rEnemyGroup::loadData` (`rEnemyGroup/rEnemyGroup.cpp`)
-- `save` (`derived/rEnemyGroup.save.cpp`)
-- `~MtTypedArray` (`rEnemyGroup/rEnemyGroup.cpp`)
+- `rEnemyGroup::loadData` (`recompilation/src/DD_ONLINE/prog/rEnemyGroup.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rEnemyGroup`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rEnemyGroup`](../../resource-classes/game-data-tables/rEnemyGroup.md)
+- The resource class: [`rEnemyGroup`](../../resource-classes/game-data-tables/rEnemyGroup.md)
 
 <!-- data-model:generated end -->

@@ -20,34 +20,26 @@
 
 ## Values
 
-Over every file in which the reconstruction's own `load`, run over the client's files, stored `cOcdImmuneParamRes` records: 23288 records in 315 files. Generated from the client's files; do not edit by hand.
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cOcdImmuneParamRes` records: 23,288 records in 315 files. Generated from the client's files; do not edit by hand.
 
 ### Field values
 
 | Field | Offset | Values | Distinct | Least | Greatest | Commonest |
 | --- | --- | --- | --- | --- | --- | --- |
-| `mOcdUID` | 0x8 | 23288 | 74 | `1` | `16387` | `1` (315), `10` (315), `11` (315) |
-| `mImmuneRate` | 0xc | 23288 | 9 | `1` | `7.5` | `1` (9994), `1.1` (6723), `1.5` (3770) |
-| `mImmuneNum` | 0x10 | 23288 | 2 | `0` | `5` | `5` (13034), `0` (10254) |
+| `mOcdUID` | 0x8 | 23,288 | 74 | `1` | `16387` | `1` (315), `10` (315), `11` (315) |
+| `mImmuneRate` | 0xc | 23,288 | 9 | `1` | `7.5` | `1` (9,994), `1.1` (6,723), `1.5` (3,770) |
+| `mImmuneNum` | 0x10 | 23,288 | 2 | `0` | `5` | `5` (13,034), `0` (10,254) |
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cOcdBase::setImuuneParamRes` (`shared/cOcdBase.cpp`)
-- `cOcdImmuneParamRes::MyDTI::newInstance` (`shared/cOcdParamRes.cpp`)
-- `cOcdInfo::setImuuneParamRes` (`shared/cOcdInfo.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rOcdParam.cpp`)
-- `getDataNum` (`shared/rOcdParam.cpp`)
-- `load` (`shared/rOcdParam.cpp`)
-- `loadCore` (`shared/rOcdParam.cpp`)
-- `rOcdImmuneParamRes::loadData` (`shared/rOcdParam.cpp`)
-- `save` (`derived/rOcdImmuneParamRes.save.cpp`)
-- `~rTbl2` (`shared/rOcdParam.cpp`)
+- `cOcdBase::setImuuneParamRes` (`recompilation/src/DD_ONLINE/prog/cOcdBase.cpp`)
+- `cOcdInfo::setImuuneParamRes` (`recompilation/src/DD_ONLINE/prog/cOcdInfo.cpp`)
+- `rOcdImmuneParamRes::loadData` (`recompilation/src/DD_ONLINE/prog/rOcdParam.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rOcdImmuneParamRes`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rOcdImmuneParamRes`](../../resource-classes/game-data-tables/rOcdImmuneParamRes.md)
+- The resource class: [`rOcdImmuneParamRes`](../../resource-classes/game-data-tables/rOcdImmuneParamRes.md)
 
 <!-- data-model:generated end -->

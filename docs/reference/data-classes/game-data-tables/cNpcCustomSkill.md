@@ -54,22 +54,14 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cNpcCustomSkill::MyDTI::newInstance` (`rNpcCustomSkill/rNpcCustomSkill.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rNpcCustomSkill/rNpcCustomSkill.cpp`)
-- `getDataNum` (`rNpcCustomSkill/rNpcCustomSkill.cpp`)
-- `load` (`rNpcCustomSkill/rNpcCustomSkill.cpp`)
-- `loadCore` (`rNpcCustomSkill/rNpcCustomSkill.cpp`)
-- `rNpcCustomSkill::loadData` (`rNpcCustomSkill/rNpcCustomSkill.cpp`)
-- `sNpcManager::getNpcCustomSkill` (`rLayout/sNpcManager.cpp`)
-- `save` (`derived/rNpcCustomSkill.save.cpp`)
-- `~rTbl2` (`rNpcCustomSkill/rNpcCustomSkill.cpp`)
+- `rNpcCustomSkill::loadData` (`recompilation/src/DD_ONLINE/prog/rNpcCustomSkill.cpp`)
+- `sNpcManager::getNpcCustomSkill` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rNpcCustomSkill`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rNpcCustomSkill`](../../resource-classes/game-data-tables/rNpcCustomSkill.md)
+- The resource class: [`rNpcCustomSkill`](../../resource-classes/game-data-tables/rNpcCustomSkill.md)
 
 <!-- data-model:generated end -->
 

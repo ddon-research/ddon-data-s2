@@ -24,7 +24,7 @@ Small per-enemy bit sets keyed by a command type (`collisionBit`, `scaleBit`, `m
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1,237 loose files; 1,237 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 1,237 of 1,237 files (all-roots run t649; golden t661 the same) |
+| Load | 1,237 of 1,237 files |
 | Save | own 0; derived 1,237 of 1,237 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -41,7 +41,7 @@ An empty table is 8 bytes (version and a zero count: `scaleBit.btb`). No `save` 
 
 ## Sample values
 
-`nativePC/rom/EM/EM010100/obj/em/em010100/params/collisionBit.btb` (68 bytes): 5 records of `cBitTable` (24 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/EM/EM010100/obj/em/em010100/params/collisionBit.btb` (68 bytes): 5 records of `cBitTable` (24 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mBitData` | `mCommandType` |
 | --- | --- |
@@ -58,7 +58,7 @@ An empty table is 8 bytes (version and a zero count: `scaleBit.btb`). No `save` 
 An `rBitTable` is a list of bit commands, each a mask (`mBitData`, up to 64 bits) and the way to apply it (`mCommandType`, 0 to 4). 1,237 files, mostly per enemy, named for the bit set they drive: `collisionBit`, `montageBit`, `syncBit`, `workrateBit`, `localBit`, `scaleBit` and `partsBit` *(the targets: inferred from the file names; the commands' numbering matches `cEnemyStatusChange::BIT_COMMAND_TYPE`)*. The enemy status scripts ([rEnemyStatusChange](rEnemyStatusChange.md)) switch an enemy's parts, collisions and models through such bits; [Enemy behaviour tables](../../../explanation/resources/enemy-tables.md).
 
 <!-- data-model:generated begin -->
-The classes `rBitTable` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rBitTable` holds its data in: 2 types with 2 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rBitTable.mmd"
@@ -93,38 +93,30 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cBitCtrl::setResource` (`shared/cBitCtrl.cpp`)
-- `cBitTable::MyDTI::newInstance` (`rBitTable/rBitTable.cpp`)
-- `cpObjCollisionBase::setBitTableRes` (`shared/cpObjCollision.cpp`)
-- `cpPartsCtrl::setBitTableRes` (`shared/cpPartsCtrl.cpp`)
-- `cpStatusChange::setEmMotageBit` (`shared/cpStatusChange.cpp`)
-- `cpStatusChange::setLocalBit` (`shared/cpStatusChange.cpp`)
-- `cpStatusChange::setLocalBit2` (`shared/cpStatusChange.cpp`)
-- `cpStatusChange::setScaleBit` (`shared/cpStatusChange.cpp`)
-- `cpStatusChange::setSyncBit` (`shared/cpStatusChange.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rBitTable/rBitTable.cpp`)
-- `getDataNum` (`rBitTable/rBitTable.cpp`)
-- `load` (`rBitTable/rBitTable.cpp`)
-- `loadCore` (`rBitTable/rBitTable.cpp`)
-- `save` (`derived/rBitTable.save.cpp`)
-- `~rTbl2` (`rBitTable/rBitTable.cpp`)
+- `cBitCtrl::setResource` (`recompilation/src/DD_ONLINE/prog/cBitCtrl.cpp`)
+- `cpObjCollisionBase::setBitTableRes` (`recompilation/src/DD_ONLINE/prog/cpObjCollision.cpp`)
+- `cpPartsCtrl::setBitTableRes` (`recompilation/src/DD_ONLINE/prog/cpPartsCtrl.cpp`)
+- `cpStatusChange::setEmMotageBit` (`recompilation/src/DD_ONLINE/prog/cpStatusChange.cpp`)
+- `cpStatusChange::setLocalBit` (`recompilation/src/DD_ONLINE/prog/cpStatusChange.cpp`)
+- `cpStatusChange::setLocalBit2` (`recompilation/src/DD_ONLINE/prog/cpStatusChange.cpp`)
+- `cpStatusChange::setScaleBit` (`recompilation/src/DD_ONLINE/prog/cpStatusChange.cpp`)
+- `cpStatusChange::setSyncBit` (`recompilation/src/DD_ONLINE/prog/cpStatusChange.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rBitTable`, which the export leaves out
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-From the reconstruction's own `load`, run over the client's files: 2930 records of `cBitTable` in 1189 files. Generated from the client's files; do not edit by hand.
+From the reconstruction's own `load`, run over the client's files: 2,930 records of `cBitTable` in 1,189 files. Generated from the client's files; do not edit by hand.
 
-ddon-extractor's JSON agrees on all 5860 values compared in 1189 files.
+ddon-extractor's JSON agrees on all 5,860 values compared in 1,189 files.
 
 #### Records per file
 
 | Files | Records | Fewest | Median | Most |
 | --- | --- | --- | --- | --- |
-| 1189 | 2930 | 1 | 2 | 19 |
+| 1,189 | 2,930 | 1 | 2 | 19 |
 
 #### Records by path
 
@@ -132,14 +124,14 @@ Each run of digits is `#`.
 
 | Path | Files | Records |
 | --- | --- | --- |
-| `nativePC/rom/EM/EM#/obj/em/em#/params/*.btb` | 1189 | 2930 |
+| `nativePC/rom/EM/EM#/obj/em/em#/params/*.btb` | 1,189 | 2,930 |
 
 #### Field values
 
 | Field | Offset | Values | Distinct | Least | Greatest | Commonest |
 | --- | --- | --- | --- | --- | --- | --- |
-| `mBitData` | 0x8 | 2930 | 143 | `0` | `2234207627640863` | `1` (635), `2` (431), `0` (300) |
-| `mCommandType` | 0x10 | 2930 | 4 | `0` | `4` | `0` (1678), `1` (707), `2` (520) |
+| `mBitData` | 0x8 | 2,930 | 143 | `0` | `2234207627640863` | `1` (635), `2` (431), `0` (300) |
+| `mCommandType` | 0x10 | 2,930 | 4 | `0` | `4` | `0` (1,678), `1` (707), `2` (520) |
 
 #### Decoded sample
 

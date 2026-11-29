@@ -34,21 +34,13 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cNpcIsUseJobParamEx::MyDTI::newInstance` (`rNpcIsUseJobParamEx/rNpcIsUseJobParamEx.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rNpcIsUseJobParamEx/rNpcIsUseJobParamEx.cpp`)
-- `getDataNum` (`rNpcIsUseJobParamEx/rNpcIsUseJobParamEx.cpp`)
-- `load` (`rNpcIsUseJobParamEx/rNpcIsUseJobParamEx.cpp`)
-- `loadCore` (`rNpcIsUseJobParamEx/rNpcIsUseJobParamEx.cpp`)
-- `rNpcIsUseJobParamEx::loadData` (`rNpcIsUseJobParamEx/rNpcIsUseJobParamEx.cpp`)
-- `save` (`derived/rNpcIsUseJobParamEx.save.cpp`)
-- `~rTbl2` (`rNpcIsUseJobParamEx/rNpcIsUseJobParamEx.cpp`)
+- `rNpcIsUseJobParamEx::loadData` (`recompilation/src/DD_ONLINE/prog/rNpcIsUseJobParamEx.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rNpcIsUseJobParamEx`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rNpcIsUseJobParamEx`](../../resource-classes/game-data-tables/rNpcIsUseJobParamEx.md)
+- The resource class: [`rNpcIsUseJobParamEx`](../../resource-classes/game-data-tables/rNpcIsUseJobParamEx.md)
 
 <!-- data-model:generated end -->
 

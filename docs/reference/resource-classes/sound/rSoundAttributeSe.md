@@ -37,7 +37,7 @@ The base table of ground-material sound effects, as an [XFS](../../glossary.md#x
 A ground-attribute sound table gives, for each kind of contact sound, the request to play on each of 32 ground attributes, such as grass, stone or water *(the examples are inferred from the use of attributes elsewhere)*. It is stored as an XFS object; the motion sounds that depend on the ground look it up ([rSoundMotionSe](rSoundMotionSe.md)). 2 files.
 
 <!-- data-model:generated begin -->
-The classes `rSoundAttributeSe` holds its data in, from the DWARF layout records: 3 types with 34 fields, 3 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rSoundAttributeSe` holds its data in: 3 types with 34 fields; of the types, its own code names 3 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rSoundAttributeSe.mmd"
@@ -136,18 +136,18 @@ No data members.
 
 ### Readers
 
-- `aStage::getSoundAttributeRequestSeNo` (`shared/aStage.cpp`)
-- `cpMotionSe::setAttributeSe` (`shared/cpMotionSe.cpp`)
-- `sSoundExt::loadAttributeSeResource` (`shared/sSoundExt.cpp`)
-- `save` (`derived/rSoundAttributeSe.save.cpp`)
-- `uSoundMotionSe::setAttributeSe` (`shared/uSoundMotionSe.cpp`)
+- `aStage::getSoundAttributeRequestSeNo` (`recompilation/src/DD_ONLINE/prog/aStage.cpp`)
+- `cpMotionSe::setAttributeSe` (`recompilation/src/DD_ONLINE/prog/cpMotionSe.cpp`)
+- `sSoundExt::loadAttributeSeResource` (`recompilation/src/DD_ONLINE/prog/sSoundExt.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rSoundAttributeSe`, which the export leaves out
+- `uSoundMotionSe::setAttributeSe` (`recompilation/src/DD_ONLINE/prog/uSoundMotionSe.cpp`)
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (0 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+No value source: the reconstruction's own `load` ran over no file of this class, and ddon-extractor's JSON has none. Generated from the client's files; do not edit by hand.
 
 <!-- data-model:statistics end -->
 

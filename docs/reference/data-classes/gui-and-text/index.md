@@ -1,7 +1,7 @@
 # GUI and text data classes
 
 <!-- data-model:generated begin -->
-This page lists the classes the [GUI and text](../../resource-classes/gui-and-text/index.md) resource classes hold their data in: 46 classes reached from 15 resource classes. Generated from the client's files; do not edit by hand.
+This page lists the classes the [GUI and text](../../resource-classes/gui-and-text/index.md) resource classes hold their data in: 46 classes reached from 15 resource classes. Generated from the reconstruction's layout records; do not edit by hand.
 
 | Class | Size | Fields | Reached from |
 | --- | --- | --- | --- |

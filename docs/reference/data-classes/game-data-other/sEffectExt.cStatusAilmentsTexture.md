@@ -21,15 +21,14 @@
 
 ## Values
 
-No `sEffectExt::cStatusAilmentsTexture` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over no file of the resource classes that hold `sEffectExt::cStatusAilmentsTexture`, so no value of it is recorded. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `cDDMaterialCtrl::cShaderDataErosion::MyDTI::newInstance` (`shared/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataErosion::MyDTI::newInstance` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
 
 ## Related
 
-- The resource: [`rEquipPartsInfo`](../../resource-classes/game-data-other/rEquipPartsInfo.md)
-- The resource: [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md)
+- The resource classes: [`rEquipPartsInfo`](../../resource-classes/game-data-other/rEquipPartsInfo.md), [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md)
 
 <!-- data-model:generated end -->

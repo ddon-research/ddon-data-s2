@@ -19,17 +19,15 @@
 
 ## Values
 
-No `cStaminaDecParam` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 11 files of the resource classes that hold `cStaminaDecParam`; no value of `cStaminaDecParam` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `cStaminaDecList::importBinary` (`shared/rStaminaDecTbl.cpp`)
-- `cStaminaDecParam::MyDTI::newInstance` (`shared/rStaminaDecTbl.cpp`)
-- `~MtTypedArray` (`shared/rStaminaDecTbl.cpp`)
+- `cStaminaDecList::importBinary` (`recompilation/src/DD_ONLINE/prog/rStaminaDecTbl.cpp`)
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rStaminaDecTbl`](../../resource-classes/game-data-other/rStaminaDecTbl.md)
+- The resource class: [`rStaminaDecTbl`](../../resource-classes/game-data-other/rStaminaDecTbl.md)
 
 <!-- data-model:generated end -->

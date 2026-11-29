@@ -36,24 +36,22 @@
 
 ## Values
 
-No `cAreaHit` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 2,054 files of the resource classes that hold `cAreaHit`; no value of `cAreaHit` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `AHShapeBox::calcIntersectionLine` (`rGUIMapSetting/cAreaHitElement.cpp`)
-- `cAreaHit::MyDTI::newInstance` (`shared/cAreaHit.cpp`)
-- `cGroupParam::clearWork` (`shared/rLayoutGroupParam.cpp`)
-- `cGroupParam::final` (`shared/rLayoutGroupParam.cpp`)
-- `cScenario::copyData` (`shared/cScenario.cpp`)
-- `cScenario::createArea` (`shared/cScenario.cpp`)
-- `sAreaHit::applyWorldOffset` (`shared/sAreaHit.cpp`)
-- `sAreaHit::create` (`shared/sAreaHit.cpp`)
-- `sAreaHit::release` (`shared/sAreaHit.cpp`)
-- `~MtTypedArray` (`shared/rLayoutGroupParam.cpp`)
+- `AHShapeBox::calcIntersectionLine` (`recompilation/src/DD_ONLINE/prog/cAreaHitElement.cpp`)
+- `cGroupParam::clearWork` (`recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.cpp`)
+- `cGroupParam::final` (`recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.cpp`)
+- `cScenario::copyData` (`recompilation/src/DD_ONLINE/prog/cScenario.cpp`)
+- `cScenario::createArea` (`recompilation/src/DD_ONLINE/prog/cScenario.cpp`)
+- `sAreaHit::applyWorldOffset` (`recompilation/src/DD_ONLINE/prog/sAreaHit.cpp`)
+- `sAreaHit::create` (`recompilation/src/DD_ONLINE/prog/sAreaHit.cpp`)
+- `sAreaHit::release` (`recompilation/src/DD_ONLINE/prog/sAreaHit.cpp`)
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rLayoutGroupParamList`](../../resource-classes/stage-and-map/rLayoutGroupParamList.md)
+- The resource class: [`rLayoutGroupParamList`](../../resource-classes/stage-and-map/rLayoutGroupParamList.md)
 
 <!-- data-model:generated end -->

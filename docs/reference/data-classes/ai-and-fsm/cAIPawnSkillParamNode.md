@@ -37,27 +37,19 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 | `mInputInfo` | 0x24 | 230 | 13 | `0` | `13` | `3` (133), `1` (48), `2` (18) |
 | `mInputInfoReady` | 0x28 | 230 | 3 | `0` | `6` | `0` (193), `6` (32), `5` (5) |
 
-Names from [`names.tsv`](../../names/names.tsv), the game's message files: `ui/gui_cmn/ui/00_message/common/job_name.gmd` (`JOB_NAME_1`, `JOB_NAME_2`, `JOB_NAME_9`).
+The names come from the game's message files (`job_name.gmd`), joined to the ids as the [name index](../../names/index.md) describes.
 
 ## Where the code reads it
 
-- `allocData` (`shared/rAIPawnSkillParam.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cAIPawnSkillParamNode::MyDTI::newInstance` (`shared/rAIPawnSkillParam.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rAIPawnSkillParam.cpp`)
-- `getDataNum` (`shared/rAIPawnSkillParam.cpp`)
-- `load` (`shared/rAIPawnSkillParam.cpp`)
-- `loadCore` (`shared/rAIPawnSkillParam.cpp`)
-- `rAIPawnSkillParamTbl::loadCore` (`shared/rAIPawnSkillParam.cpp`)
-- `rAIPawnSkillParamTbl::loadData` (`shared/rAIPawnSkillParam.cpp`)
-- `sAIPawnSys::findAIPawnSkillParamNode` (`shared/sAIPawnSys.cpp`)
-- `table_rAIPawnSkillParamTbl` (`derived/rAIPawnSkillParamTbl.save.cpp`)
-- `~rTbl2` (`shared/rAIPawnSkillParam.cpp`)
+- `rAIPawnSkillParamTbl::loadCore` (`recompilation/src/DD_ONLINE/prog/rAIPawnSkillParam.cpp`)
+- `rAIPawnSkillParamTbl::loadData` (`recompilation/src/DD_ONLINE/prog/rAIPawnSkillParam.cpp`)
+- `rTbl2<cAIPawnSkillParamNode>::allocData` (`recompilation/src/DD_ONLINE/prog/rAIPawnSkillParam.cpp`)
+- `sAIPawnSys::findAIPawnSkillParamNode` (`recompilation/src/DD_ONLINE/prog/sAIPawnSys.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rAIPawnSkillParamTbl`, which the export leaves out
 
 ## Related
 
 - Base: [`cAIResource`](cAIResource.md)
-- The resource: [`rAIPawnSkillParamTbl`](../../resource-classes/ai-and-fsm/rAIPawnSkillParamTbl.md)
+- The resource class: [`rAIPawnSkillParamTbl`](../../resource-classes/ai-and-fsm/rAIPawnSkillParamTbl.md)
 
 <!-- data-model:generated end -->

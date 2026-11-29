@@ -19,14 +19,14 @@
 
 ## Values
 
-No `nDDOUtility::cBitSet<22>` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over no file of the resource classes that hold `nDDOUtility::cBitSet<22>`, so no value of it is recorded. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-No function outside these classes' own methods names them.
+- `cPawnAIAction::load` (`recompilation/src/DD_ONLINE/prog/rPawnAI.cpp`)
 
 ## Related
 
-- The resource: [`rPawnAIAction`](../../resource-classes/ai-and-fsm/rPawnAIAction.md)
+- The resource class: [`rPawnAIAction`](../../resource-classes/ai-and-fsm/rPawnAIAction.md)
 
 <!-- data-model:generated end -->

@@ -39,21 +39,13 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cStatusCheck::MyDTI::newInstance` (`rStatusCheck/rStatusCheck.cpp`)
-- `cpStatusCheck::checkType` (`shared/cpStatusCheck.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rStatusCheck/rStatusCheck.cpp`)
-- `getDataNum` (`rStatusCheck/rStatusCheck.cpp`)
-- `load` (`rStatusCheck/rStatusCheck.cpp`)
-- `loadCore` (`rStatusCheck/rStatusCheck.cpp`)
-- `rStatusCheck::loadData` (`rStatusCheck/rStatusCheck.cpp`)
-- `save` (`derived/rStatusCheck.save.cpp`)
-- `~rTbl2` (`rStatusCheck/rStatusCheck.cpp`)
+- `cpStatusCheck::checkType` (`recompilation/src/DD_ONLINE/prog/cpStatusCheck.cpp`)
+- `rStatusCheck::loadData` (`recompilation/src/DD_ONLINE/prog/rStatusCheck.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rStatusCheck`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rStatusCheck`](../../resource-classes/game-data-tables/rStatusCheck.md)
+- The resource class: [`rStatusCheck`](../../resource-classes/game-data-tables/rStatusCheck.md)
 
 <!-- data-model:generated end -->

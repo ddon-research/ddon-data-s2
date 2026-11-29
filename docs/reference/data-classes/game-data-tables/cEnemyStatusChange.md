@@ -44,41 +44,33 @@
 
 ## Values
 
-Over every file in which the reconstruction's own `load`, run over the client's files, stored `cEnemyStatusChange` records: 3786 records in 295 files. Generated from the client's files; do not edit by hand.
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cEnemyStatusChange` records: 3,786 records in 295 files. Generated from the client's files; do not edit by hand.
 
 ### Field values
 
 | Field | Offset | Values | Distinct | Least | Greatest | Commonest |
 | --- | --- | --- | --- | --- | --- | --- |
-| `mGroupNo` | 0x8 | 3786 | 9 | `0` | `8` | `1` (875), `2` (819), `0` (615) |
-| `mGroupSubNo` | 0xc | 3786 | 17 | `0` | `35` | `0` (1923), `1` (1199), `2` (319) |
-| `mNextGroupSubNo` | 0x10 | 3786 | 17 | `0` | `35` | `0` (2329), `1` (802), `2` (372) |
-| `mNextGroupSubOneGo` | 0x14 | 3786 | 2 |  |  | `false` (3041), `true` (745) |
-| `mType` | 0x18 | 3786 | 14 | `2` | `21` | `13` (671), `4` (657), `8` (518) |
-| `mTypeReverse` | 0x1c | 3786 | 2 |  |  | `false` (3743), `true` (43) |
-| `mRepeatSetting` | 0x20 | 3786 | 5 | `1` | `6` | `2` (1894), `1` (1505), `6` (338) |
-| `mChangeStatus` | 0x24 | 3786 | 9 | `1` | `11` | `3` (737), `1` (687), `2` (672) |
-| `mSelectNo` | 0x28 | 3786 | 17 | `0` | `18` | `0` (1671), `1` (780), `2` (530) |
-| `mSystemParamWait` | 0x40 | 3786 | 1 | `0` | `0` | `0` (3786) |
-| `mBitContrlCommand` | 0x44 | 3786 | 4 | `0` | `4` | `4` (3217), `0` (317), `2` (162) |
+| `mGroupNo` | 0x8 | 3,786 | 9 | `0` | `8` | `1` (875), `2` (819), `0` (615) |
+| `mGroupSubNo` | 0xc | 3,786 | 17 | `0` | `35` | `0` (1,923), `1` (1,199), `2` (319) |
+| `mNextGroupSubNo` | 0x10 | 3,786 | 17 | `0` | `35` | `0` (2,329), `1` (802), `2` (372) |
+| `mNextGroupSubOneGo` | 0x14 | 3,786 | 2 |  |  | `false` (3,041), `true` (745) |
+| `mType` | 0x18 | 3,786 | 14 | `2` | `21` | `13` (671), `4` (657), `8` (518) |
+| `mTypeReverse` | 0x1c | 3,786 | 2 |  |  | `false` (3,743), `true` (43) |
+| `mRepeatSetting` | 0x20 | 3,786 | 5 | `1` | `6` | `2` (1,894), `1` (1,505), `6` (338) |
+| `mChangeStatus` | 0x24 | 3,786 | 9 | `1` | `11` | `3` (737), `1` (687), `2` (672) |
+| `mSelectNo` | 0x28 | 3,786 | 17 | `0` | `18` | `0` (1,671), `1` (780), `2` (530) |
+| `mSystemParamWait` | 0x40 | 3,786 | 1 | `0` | `0` | `0` (3,786) |
+| `mBitContrlCommand` | 0x44 | 3,786 | 4 | `0` | `4` | `4` (3,217), `0` (317), `2` (162) |
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cEnemyStatusChange::MyDTI::newInstance` (`rEnemyStatusChange/rEnemyStatusChange.cpp`)
-- `cpStatusChange::repeat_ExecFunc` (`shared/cpStatusChange.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rEnemyStatusChange/rEnemyStatusChange.cpp`)
-- `getDataNum` (`rEnemyStatusChange/rEnemyStatusChange.cpp`)
-- `load` (`rEnemyStatusChange/rEnemyStatusChange.cpp`)
-- `loadCore` (`rEnemyStatusChange/rEnemyStatusChange.cpp`)
-- `rEnemyStatusChange::loadData` (`rEnemyStatusChange/rEnemyStatusChange.cpp`)
-- `save` (`derived/rEnemyStatusChange.save.cpp`)
-- `~rTbl2` (`rEnemyStatusChange/rEnemyStatusChange.cpp`)
+- `cpStatusChange::repeat_ExecFunc` (`recompilation/src/DD_ONLINE/prog/cpStatusChange.cpp`)
+- `rEnemyStatusChange::loadData` (`recompilation/src/DD_ONLINE/prog/rEnemyStatusChange.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rEnemyStatusChange`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rEnemyStatusChange`](../../resource-classes/game-data-tables/rEnemyStatusChange.md)
+- The resource class: [`rEnemyStatusChange`](../../resource-classes/game-data-tables/rEnemyStatusChange.md)
 
 <!-- data-model:generated end -->

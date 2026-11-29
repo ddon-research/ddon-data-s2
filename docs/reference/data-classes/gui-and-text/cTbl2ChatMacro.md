@@ -20,26 +20,17 @@
 
 ## Values
 
-No `cTbl2ChatMacro` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 1 file of the resource classes that hold `cTbl2ChatMacro`; no value of `cTbl2ChatMacro` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cTbl2ChatMacro::MyDTI::newInstance` (`shared/rTbl2ChatMacro.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rTbl2ChatMacro.cpp`)
-- `getDataNum` (`shared/rTbl2ChatMacro.cpp`)
-- `load` (`shared/rTbl2ChatMacro.cpp`)
-- `loadCore` (`shared/rTbl2ChatMacro.cpp`)
-- `rTbl2ChatMacro::loadData` (`shared/rTbl2ChatMacro.cpp`)
-- `save` (`derived/rTbl2ChatMacro.save.cpp`)
-- `~MtTypedArray` (`shared/sGUIExt.cpp`)
-- `~rTbl2` (`shared/rTbl2ChatMacro.cpp`)
+- `rTbl2ChatMacro::loadData` (`recompilation/src/DD_ONLINE/prog/rTbl2ChatMacro.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rTbl2ChatMacro`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rTbl2ChatMacro`](../../resource-classes/gui-and-text/rTbl2ChatMacro.md)
+- The resource class: [`rTbl2ChatMacro`](../../resource-classes/gui-and-text/rTbl2ChatMacro.md)
 
 <!-- data-model:generated end -->
 

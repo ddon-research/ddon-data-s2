@@ -34,7 +34,7 @@ A default [rTbl2](../../formats/rtbl2.md) table: version, record count (8 in 32 
 
 ## Sample values
 
-`nativePC/rom/ui/uGUIDogmaOrb/ui/00_param/orb_devote/dgmorbres_pawn_1_br1.dgm` (200 bytes): 8 records of `cGUIDogmaOrbRes` (32 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/ui/uGUIDogmaOrb/ui/00_param/orb_devote/dgmorbres_pawn_1_br1.dgm` (200 bytes): 8 records of `cGUIDogmaOrbRes` (32 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mElementId` | `mParamType` | `mParamId` | `mParamValue` | `mRequireOrb` | `mIconNo` |
 | --- | --- | --- | --- | --- | --- |
@@ -51,7 +51,7 @@ A default [rTbl2](../../formats/rtbl2.md) table: version, record count (8 in 32 
 The dogma orb board, one file per board and page (40 files, for players and [pawns](../../glossary.md#pawn)): each element costs orbs and gives a reward, a stat raise or an ability. *(inferred: the names and the file names)*
 
 <!-- data-model:generated begin -->
-The classes `rGUIDogmaOrb` holds its data in, from the DWARF layout records: 2 types with 6 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rGUIDogmaOrb` holds its data in: 2 types with 6 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rGUIDogmaOrb.mmd"
@@ -86,15 +86,7 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cGUIDogmaOrbRes::MyDTI::newInstance` (`rGUIDogmaOrb/rGUIDogmaOrb.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rGUIDogmaOrb/rGUIDogmaOrb.cpp`)
-- `getDataNum` (`rGUIDogmaOrb/rGUIDogmaOrb.cpp`)
-- `load` (`rGUIDogmaOrb/rGUIDogmaOrb.cpp`)
-- `loadCore` (`rGUIDogmaOrb/rGUIDogmaOrb.cpp`)
-- `save` (`derived/rGUIDogmaOrb.save.cpp`)
-- `~rTbl2` (`rGUIDogmaOrb/rGUIDogmaOrb.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rGUIDogmaOrb`, which the export leaves out
 
 <!-- data-model:generated end -->
 
@@ -103,7 +95,7 @@ No data members.
 <!-- data-model:statistics begin -->
 From the reconstruction's own `load`, run over the client's files: 296 records of `cGUIDogmaOrbRes` in 40 files. Generated from the client's files; do not edit by hand.
 
-ddon-extractor's JSON agrees on all 1776 values compared in 40 files.
+ddon-extractor's JSON agrees on all 1,776 values compared in 40 files.
 
 #### Records per file
 

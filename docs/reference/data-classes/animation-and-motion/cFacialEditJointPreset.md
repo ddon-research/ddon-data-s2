@@ -21,31 +21,23 @@
 
 ## Values
 
-Over every file in which the reconstruction's own `load`, run over the client's files, stored `cFacialEditJointPreset` records: 8710 records in 625 files. Generated from the client's files; do not edit by hand.
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cFacialEditJointPreset` records: 8,710 records in 625 files. Generated from the client's files; do not edit by hand.
 
 ### Field values
 
 | Field | Offset | Values | Distinct | Least | Greatest | Commonest |
 | --- | --- | --- | --- | --- | --- | --- |
-| `mJntNo` | 0x8 | 8710 | 65 | `80` | `223` | `100` (236), `206` (236), `207` (236) |
+| `mJntNo` | 0x8 | 8,710 | 65 | `80` | `223` | `100` (236), `206` (236), `207` (236) |
 
 ## Where the code reads it
 
-- `allocData` (`shared/rFacialEditJointPreset.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cFacialEditJointPreset::MyDTI::newInstance` (`shared/rFacialEditJointPreset.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rFacialEditJointPreset.cpp`)
-- `getDataNum` (`shared/rFacialEditJointPreset.cpp`)
-- `load` (`shared/rFacialEditJointPreset.cpp`)
-- `loadCore` (`shared/rFacialEditJointPreset.cpp`)
-- `rFacialEditJointPreset::loadData` (`shared/rFacialEditJointPreset.cpp`)
-- `save` (`derived/rFacialEditJointPreset.save.cpp`)
-- `~rTbl2` (`shared/rFacialEditJointPreset.cpp`)
+- `rFacialEditJointPreset::loadData` (`recompilation/src/DD_ONLINE/prog/rFacialEditJointPreset.cpp`)
+- `rTbl2<cFacialEditJointPreset>::allocData` (`recompilation/src/DD_ONLINE/prog/rFacialEditJointPreset.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rFacialEditJointPreset`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rFacialEditJointPreset`](../../resource-classes/animation-and-motion/rFacialEditJointPreset.md)
+- The resource class: [`rFacialEditJointPreset`](../../resource-classes/animation-and-motion/rFacialEditJointPreset.md)
 
 <!-- data-model:generated end -->

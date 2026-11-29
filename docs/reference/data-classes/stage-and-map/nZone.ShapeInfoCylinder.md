@@ -19,19 +19,18 @@
 
 ## Values
 
-No `nZone::ShapeInfoCylinder` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 2,054 files of the resource classes that hold `nZone::ShapeInfoCylinder`; no value of `nZone::ShapeInfoCylinder` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `AreaHitShape::load` (`shared/cAreaHit.cpp`)
-- `nZone::ShapeInfoCylinder::MyDTI::newInstance` (`shared/nZone.cpp`)
-- `nZone::cLayoutElement::loadBeforeAllocateAlign16` (`shared/nZone.cpp`)
-- `rLayoutGroupParamList::load` (`shared/rLayoutGroupParam.cpp`)
-- `sOccluderEx::Shape::setShapeType` (`shared/sOccluderExt.cpp`)
+- `AreaHitShape::load` (`recompilation/src/DD_ONLINE/prog/cAreaHit.cpp`)
+- `nZone::cLayoutElement::loadBeforeAllocateAlign16` (`recompilation/src/XFramework/nZone.cpp`)
+- `rLayoutGroupParamList::load` (`recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.cpp`)
+- `sOccluderEx::Shape::setShapeType` (`recompilation/src/DD_ONLINE/prog/sOccluderExt.cpp`)
 
 ## Related
 
 - Base: [`nZone::ShapeInfoBase`](nZone.ShapeInfoBase.md)
-- The resource: [`rLayoutGroupParamList`](../../resource-classes/stage-and-map/rLayoutGroupParamList.md)
+- The resource class: [`rLayoutGroupParamList`](../../resource-classes/stage-and-map/rLayoutGroupParamList.md)
 
 <!-- data-model:generated end -->

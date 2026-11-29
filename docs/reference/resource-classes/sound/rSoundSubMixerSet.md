@@ -37,7 +37,7 @@ The game's one set of sound sub-mixers: lists of the sub-mixer resources the sou
 The one sub-mixer set lists the game's mix states by id, each id with up to eight sub-mixer files ([rSoundSubMixer](rSoundSubMixer.md)); the file names 110 sub-mixers. An event switches the mix by such an id (`cEventParam::mSubMixerBefore`) *(the join is inferred from the names)*.
 
 <!-- data-model:generated begin -->
-The classes `rSoundSubMixerSet` holds its data in, from the DWARF layout records: 3 types with 9 fields, 3 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rSoundSubMixerSet` holds its data in: 3 types with 9 fields; of the types, its own code names 3 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rSoundSubMixerSet.mmd"
@@ -95,15 +95,15 @@ No data members.
 
 ### Readers
 
-- `sSoundExt::changeSubMixer` (`shared/sSoundExt.cpp`)
-- `save` (`derived/rSoundSubMixerSet.save.cpp`)
+- `sSoundExt::changeSubMixer` (`recompilation/src/DD_ONLINE/prog/sSoundExt.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rSoundSubMixerSet`, which the export leaves out
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (1 file read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+No value source: the reconstruction's own `load` ran over 1 file of this class, and no value of them is recorded; ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
 
 <!-- data-model:statistics end -->
 

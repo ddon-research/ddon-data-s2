@@ -24,7 +24,7 @@ The cost-reduction rates of the crafting skills: per skill total, four cost rate
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 3 loose files; 3 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 3 of 3 files (all-roots run t649) |
+| Load | 3 of 3 files |
 | Save | own 0; derived 3 of 3 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -41,7 +41,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/craft_common/craft/craftskill_cost.ckc` (3,648 bytes): 182 records of `cCraftSkillCostData` (32 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/craft_common/craft/craftskill_cost.ckc` (3,648 bytes): 182 records of `cCraftSkillCostData` (32 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mTotal` | `mCostRate1` | `mCostRate2` | `mCostRate3` | `mCostRate4` |
 | --- | --- | --- | --- | --- |
@@ -58,7 +58,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 An `rCraftSkillCost` (`craftskill_cost.ckc`) holds, for each total of a [pawn](../../glossary.md#pawn)'s craft skill points (0 to 181), four cost rates in percent, falling from 100 to about 6 *(inferred from the names)*.
 
 <!-- data-model:generated begin -->
-The classes `rCraftSkillCost` holds its data in, from the DWARF layout records: 2 types with 5 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rCraftSkillCost` holds its data in: 2 types with 5 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rCraftSkillCost.mmd"
@@ -93,17 +93,9 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cCraftSkill::getCostResource` (`shared/cCraftSkill.cpp`)
-- `cCraftSkill::setCostResource` (`shared/cCraftSkill.cpp`)
-- `cCraftSkillCostData::MyDTI::newInstance` (`rCraftSkillCost/rCraftSkillCost.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rCraftSkillCost/rCraftSkillCost.cpp`)
-- `getDataNum` (`rCraftSkillCost/rCraftSkillCost.cpp`)
-- `load` (`rCraftSkillCost/rCraftSkillCost.cpp`)
-- `loadCore` (`rCraftSkillCost/rCraftSkillCost.cpp`)
-- `save` (`derived/rCraftSkillCost.save.cpp`)
-- `~rTbl2` (`rCraftSkillCost/rCraftSkillCost.cpp`)
+- `cCraftSkill::getCostResource` (`recompilation/src/DD_ONLINE/prog/cCraftSkill.cpp`)
+- `cCraftSkill::setCostResource` (`recompilation/src/DD_ONLINE/prog/cCraftSkill.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rCraftSkillCost`, which the export leaves out
 
 <!-- data-model:generated end -->
 
@@ -112,7 +104,7 @@ No data members.
 <!-- data-model:statistics begin -->
 From the reconstruction's own `load`, run over the client's files: 546 records of `cCraftSkillCostData` in 3 files. Generated from the client's files; do not edit by hand.
 
-ddon-extractor's JSON agrees on all 2730 values compared in 3 files.
+ddon-extractor's JSON agrees on all 2,730 values compared in 3 files.
 
 #### Records per file
 

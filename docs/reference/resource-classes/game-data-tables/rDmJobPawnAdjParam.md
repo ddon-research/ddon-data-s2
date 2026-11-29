@@ -24,7 +24,7 @@ The damage formula's per-job adjustments for [pawns](../../glossary.md#pawn): ba
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 1 archive entry with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 1 of 1 file (all-roots run t649) |
+| Load | 1 of 1 file |
 | Save | own 0; derived 1 of 1 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -43,7 +43,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`. The 
 
 ## Sample values
 
-`nativePC/rom/game_common/obj/pl/pl000000/param/etc/dmJobPawnAdj.dja_pawn` (168 bytes): 10 records of `cDmJobPawnAdjParam` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/game_common/obj/pl/pl000000/param/etc/dmJobPawnAdj.dja_pawn` (168 bytes): 10 records of `cDmJobPawnAdjParam` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mJobType` | `mBaseAttackAdj` | `mBaseMagicAttackAdj` | `mBaseBlowShrinkAdj` |
 | --- | --- | --- | --- |
@@ -58,7 +58,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`. The 
 An `rDmJobPawnAdjParam` (`dmJobPawnAdj.dja_pawn`) holds, per job, a pawn's multipliers on base physical and magic attack (2 or 3) and its stagger and knock-back bonus (1.75 for the Seeker to 7 for the Warrior). `getDmJobPawnAdjParam(jobID)` finds the row.
 
 <!-- data-model:generated begin -->
-The classes `rDmJobPawnAdjParam` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rDmJobPawnAdjParam` holds its data in: 2 types with 4 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rDmJobPawnAdjParam.mmd"
@@ -93,17 +93,9 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cDmJobPawnAdjParam::MyDTI::newInstance` (`shared/rCalcDamage.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rCalcDamage.cpp`)
-- `getDataNum` (`shared/rCalcDamage.cpp`)
-- `load` (`shared/rCalcDamage.cpp`)
-- `loadCore` (`shared/rCalcDamage.cpp`)
-- `sObjCollision::createResource` (`shared/sObjCollision.cpp`)
-- `sObjCollision::getDmJobPawnAdjParam` (`shared/sObjCollision.cpp`)
-- `save` (`derived/rDmJobPawnAdjParam.save.cpp`)
-- `~rTbl2` (`shared/rCalcDamage.cpp`)
+- `sObjCollision::createResource` (`recompilation/src/DD_ONLINE/prog/sObjCollision.cpp`)
+- `sObjCollision::getDmJobPawnAdjParam` (`recompilation/src/DD_ONLINE/prog/sObjCollision.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rDmJobPawnAdjParam`, which the export leaves out
 
 <!-- data-model:generated end -->
 

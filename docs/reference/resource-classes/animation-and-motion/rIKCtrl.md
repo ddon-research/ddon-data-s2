@@ -39,7 +39,7 @@ An [rTbl2](../../formats/rtbl2.md) table with a header of its own. After the ver
 
 ## Sample values
 
-`nativePC/rom/EM/EM010100/obj/em/em010100/ik/em010100.ikctrl` (64 bytes): 0 records of `cIKCtrl` (16 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/EM/EM010100/obj/em/em010100/ik/em010100.ikctrl` (64 bytes): 0 records of `cIKCtrl` (16 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 The file holds no record.
 
@@ -48,7 +48,7 @@ The file holds no record.
 An IK control file says which inverse-kinematics (IK, the bending of a limb so that its end reaches a point) setups a body uses: one [rCnsIK](rCnsIK.md) constraint for each arm and leg, one [rFullbodyIKHuman2](rFullbodyIKHuman2.md) for the whole body, and a kind per limb. The resource's own members hold all of this; its record type `cIKCtrl` is a placeholder and the 260 files hold no record.
 
 <!-- data-model:generated begin -->
-The classes `rIKCtrl` holds its data in, from the DWARF layout records: 2 types with 1 field, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rIKCtrl` holds its data in: 2 types with 1 field; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rIKCtrl.mmd"
@@ -98,24 +98,16 @@ No data members.
 
 ### Readers
 
-- `allocData` (`rIKCtrl/rIKCtrl.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cIKCtrl::MyDTI::newInstance` (`rIKCtrl/rIKCtrl.cpp`)
-- `cpIKCtrl::setResource` (`shared/cpIKCtrl.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rIKCtrl/rIKCtrl.cpp`)
-- `getDataNum` (`rIKCtrl/rIKCtrl.cpp`)
-- `load` (`rIKCtrl/rIKCtrl.cpp`)
-- `loadCore` (`rIKCtrl/rIKCtrl.cpp`)
-- `save` (`derived/rIKCtrl.save.cpp`)
-- `~rTbl2` (`rIKCtrl/rIKCtrl.cpp`)
+- `cpIKCtrl::setResource` (`recompilation/src/DD_ONLINE/prog/cpIKCtrl.cpp`)
+- `rTbl2<cIKCtrl>::allocData` (`recompilation/src/DD_ONLINE/prog/rIKCtrl.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rIKCtrl`, which the export leaves out
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (260 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+No value source: the reconstruction's own `load` ran over 260 files of this class, and no value of them is recorded; ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
 
 <!-- data-model:statistics end -->
 

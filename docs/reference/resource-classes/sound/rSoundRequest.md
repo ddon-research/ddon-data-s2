@@ -39,7 +39,7 @@ The table a game object plays its sound effects through: request elements that p
 A sound request table is how a game object plays its sound effects: each `Element` is a request number the game asks for, the bank and program it plays, and how it is heard, with its category, volume, pan, pitch, priority and limits, the distance curves for volume and effect send, a directional curve, the equalizer and effect it goes through, and a speaker set. The load fixes up the file in place, creates every bank the requests name and builds the lookup from request number to element. [Sound](../../../explanation/resources/sound.md) follows a request from the game to the wave. 5,811 files.
 
 <!-- data-model:generated begin -->
-The classes `rSoundRequest` holds its data in, from the DWARF layout records: 2 types with 49 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rSoundRequest` holds its data in: 2 types with 49 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rSoundRequest.mmd"
@@ -155,31 +155,31 @@ No data members.
 
 ### Readers
 
-- `aStage::getSoundAttributeRequest` (`shared/aStage.cpp`)
-- `cMenuBreakupParty::moveBreakupParty` (`shared/cMenuBase.cpp`)
-- `cMenuDialogFlow::setDialogSE` (`shared/cMenuSupport.cpp`)
-- `cOmComponent::initMotionSe` (`shared/cOmComponent.cpp`)
-- `cParticleManager::getSoundRequest` (`shared/cParticleManager.cpp`)
-- `cPlActWpnBow::initChargeEfct` (`shared/cHumanActBow.cpp`)
-- `cPlActWpnBow::requestScopeSeBgn` (`shared/cHumanActBow.cpp`)
-- `cPlActWpnBow::requestScopeSeEnd` (`shared/cHumanActBow.cpp`)
-- `cPlayerLoadManager::setWeaponMotSe` (`shared/cPlayerLoadManager.cpp`)
-- `cpErosionEnemyBase::setErosionSoundRes` (`shared/cpErosionEnemyBase.cpp`)
-- `cpErosionSuperEnemy::setErosionSuperSoundRes` (`shared/cpErosionEnemy.cpp`)
-- `cpJob03::changeArrowType` (`shared/cpJob03.cpp`)
-- `cpJob03::setupCustomData` (`shared/cpJob03.cpp`)
-- `cpJob08::setupCustomData` (`shared/cpJob08.cpp`)
-- `cpJob09::endGoldBody` (`shared/cpJob09.cpp`)
-- `cpJob09::finishAlchemyCoreEffec` (`shared/cpJob09.cpp`)
-- `cpJob10::reqDispNoSpirit` (`shared/cpjob10.cpp`)
-- `cpJobBase::setJobSe` (`shared/cpJobBase.cpp`)
-- `cpMotionSe::getRequest` (`shared/cpMotionSe.cpp`)
-- `cpMotionSe::setMotionSeVoice` (`shared/cpMotionSe.cpp`)
-- `cpMotionSe::setMotionSeVoicePawn` (`shared/cpMotionSe.cpp`)
-- `cpMotionSe::setRequest` (`shared/cpMotionSe.cpp`)
-- `rEffectList::ResourceInfo::createGeneratorResources` (`shared/rEffectList.cpp`)
-- `rSoundAreaInfo::getAttributeRes` (`shared/rSoundAreaInfo.cpp`)
-- `rSoundAreaInfo::getAttributeResToScrAttr` (`shared/rSoundAreaInfo.cpp`)
+- `aStage::getSoundAttributeRequest` (`recompilation/src/DD_ONLINE/prog/aStage.cpp`)
+- `cMenuBreakupParty::moveBreakupParty` (`recompilation/src/DD_ONLINE/prog/cMenuBase.cpp`)
+- `cMenuDialogFlow::setDialogSE` (`recompilation/src/DD_ONLINE/prog/cMenuSupport.cpp`)
+- `cOmComponent::initMotionSe` (`recompilation/src/DD_ONLINE/prog/cOmComponent.cpp`)
+- `cParticleManager::getSoundRequest` (`recompilation/src/XFramework/cParticleManager.cpp`)
+- `cPlActWpnBow::initChargeEfct` (`recompilation/src/DD_ONLINE/prog/cHumanActBow.cpp`)
+- `cPlActWpnBow::requestScopeSeBgn` (`recompilation/src/DD_ONLINE/prog/cHumanActBow.cpp`)
+- `cPlActWpnBow::requestScopeSeEnd` (`recompilation/src/DD_ONLINE/prog/cHumanActBow.cpp`)
+- `cPlayerLoadManager::setWeaponMotSe` (`recompilation/src/DD_ONLINE/prog/cPlayerLoadManager.cpp`)
+- `cpErosionEnemyBase::setErosionSoundRes` (`recompilation/src/DD_ONLINE/prog/cpErosionEnemyBase.cpp`)
+- `cpErosionSuperEnemy::setErosionSuperSoundRes` (`recompilation/src/DD_ONLINE/prog/cpErosionEnemy.cpp`)
+- `cpJob03::changeArrowType` (`recompilation/src/DD_ONLINE/prog/cpJob03.cpp`)
+- `cpJob03::setupCustomData` (`recompilation/src/DD_ONLINE/prog/cpJob03.cpp`)
+- `cpJob08::setupCustomData` (`recompilation/src/DD_ONLINE/prog/cpJob08.cpp`)
+- `cpJob09::endGoldBody` (`recompilation/src/DD_ONLINE/prog/cpJob09.cpp`)
+- `cpJob09::finishAlchemyCoreEffec` (`recompilation/src/DD_ONLINE/prog/cpJob09.cpp`)
+- `cpJob10::reqDispNoSpirit` (`recompilation/src/DD_ONLINE/prog/cpjob10.cpp`)
+- `cpJobBase::setJobSe` (`recompilation/src/DD_ONLINE/prog/cpJobBase.cpp`)
+- `cpMotionSe::getRequest` (`recompilation/src/DD_ONLINE/prog/cpMotionSe.cpp`)
+- `cpMotionSe::setMotionSeVoice` (`recompilation/src/DD_ONLINE/prog/cpMotionSe.cpp`)
+- `cpMotionSe::setMotionSeVoicePawn` (`recompilation/src/DD_ONLINE/prog/cpMotionSe.cpp`)
+- `cpMotionSe::setRequest` (`recompilation/src/DD_ONLINE/prog/cpMotionSe.cpp`)
+- `rEffectList::ResourceInfo::createGeneratorResources` (`recompilation/src/XFramework/rEffectList.cpp`)
+- `rSoundAreaInfo::getAttributeRes` (`recompilation/src/DD_ONLINE/prog/rSoundAreaInfo.cpp`)
+- `rSoundAreaInfo::getAttributeResToScrAttr` (`recompilation/src/DD_ONLINE/prog/rSoundAreaInfo.cpp`)
 - and 105 more
 
 <!-- data-model:generated end -->
@@ -187,7 +187,7 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
-No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (0 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+No value source: the reconstruction's own `load` ran over no file of this class, and ddon-extractor's JSON has none. Generated from the client's files; do not edit by hand.
 
 <!-- data-model:statistics end -->
 

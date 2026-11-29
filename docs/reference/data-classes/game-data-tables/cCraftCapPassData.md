@@ -46,23 +46,15 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cCraftCapPassData::MyDTI::newInstance` (`rCraftCapPass/rCraftCapPass.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rCraftCapPass/rCraftCapPass.cpp`)
-- `getDataNum` (`rCraftCapPass/rCraftCapPass.cpp`)
-- `load` (`rCraftCapPass/rCraftCapPass.cpp`)
-- `loadCore` (`rCraftCapPass/rCraftCapPass.cpp`)
-- `rCraftCapPass::loadData` (`rCraftCapPass/rCraftCapPass.cpp`)
-- `sCraftManager::getCraftCapDataFromCapLv` (`shared/sCraftManager.cpp`)
-- `sCraftManager::getCraftCapDataFromStartLv` (`shared/sCraftManager.cpp`)
-- `save` (`derived/rCraftCapPass.save.cpp`)
-- `~rTbl2` (`rCraftCapPass/rCraftCapPass.cpp`)
+- `rCraftCapPass::loadData` (`recompilation/src/DD_ONLINE/prog/rCraftCapPass.cpp`)
+- `sCraftManager::getCraftCapDataFromCapLv` (`recompilation/src/DD_ONLINE/prog/sCraftManager.cpp`)
+- `sCraftManager::getCraftCapDataFromStartLv` (`recompilation/src/DD_ONLINE/prog/sCraftManager.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rCraftCapPass`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rCraftCapPass`](../../resource-classes/game-data-tables/rCraftCapPass.md)
+- The resource class: [`rCraftCapPass`](../../resource-classes/game-data-tables/rCraftCapPass.md)
 
 <!-- data-model:generated end -->
 

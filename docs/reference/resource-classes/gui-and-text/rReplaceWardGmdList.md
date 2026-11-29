@@ -34,7 +34,7 @@ A default [rTbl2](../../formats/rtbl2.md) table: version, record count (117), th
 
 ## Sample values
 
-`nativePC/rom/ui/gui_cmn/ui/00_param/same_letter_list.repgmdlist` (944 bytes): 117 records of `cReplaceWardGmdList` (16 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/ui/gui_cmn/ui/00_param/same_letter_list.repgmdlist` (944 bytes): 117 records of `cReplaceWardGmdList` (16 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 Every member (1) is a type the dump does not print, and no extractor JSON names them: no value to show.
 
@@ -43,7 +43,7 @@ Every member (1) is a type the dump does not print, and no extractor JSON names 
 A list of message packages, by path, that take part in a word replacement (`same_letter_list.repgmdlist`, 117 packages). *(inferred: the names and the file name)*
 
 <!-- data-model:generated begin -->
-The classes `rReplaceWardGmdList` holds its data in, from the DWARF layout records: 2 types with 1 field, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rReplaceWardGmdList` holds its data in: 2 types with 1 field; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rReplaceWardGmdList.mmd"
@@ -82,16 +82,8 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cReplaceWardGmdList::MyDTI::newInstance` (`rReplaceWardGmdList/rReplaceWardGmdList.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rReplaceWardGmdList/rReplaceWardGmdList.cpp`)
-- `getDataNum` (`rReplaceWardGmdList/rReplaceWardGmdList.cpp`)
-- `load` (`rReplaceWardGmdList/rReplaceWardGmdList.cpp`)
-- `loadCore` (`rReplaceWardGmdList/rReplaceWardGmdList.cpp`)
-- `sGUIExt::setSameWordMap` (`shared/sGUIExt.cpp`)
-- `save` (`derived/rReplaceWardGmdList.save.cpp`)
-- `~rTbl2` (`rReplaceWardGmdList/rReplaceWardGmdList.cpp`)
+- `sGUIExt::setSameWordMap` (`recompilation/src/DD_ONLINE/prog/sGUIExt.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rReplaceWardGmdList`, which the export leaves out
 
 <!-- data-model:generated end -->
 

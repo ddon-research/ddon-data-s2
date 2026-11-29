@@ -54,7 +54,7 @@ The list of every [stage](../../glossary.md#stage) in the game: per stage its nu
 The stage list is the table every other stage table keys into: 371 stages, each with its number (100, 200, … 9001), a type, a recommended level, a version and the index of its name in `stage_list.gmd`. That index is how the game names a stage: stage 100 is [Lestania](../../glossary.md#lestania), 200 The White Dragon Temple, 201 the Audience Chamber. ddon-extractor names the types (a lead): most stages, 292, are dungeons, 55 are safe areas, 11 are fields and 10 are [lobbies](../../glossary.md#lobby). See [How a stage is put together](../../../explanation/resources/stage-structure.md).
 
 <!-- data-model:generated begin -->
-The classes `rStageList` holds its data in, from the DWARF layout records: 3 types with 5 fields, 3 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rStageList` holds its data in: 3 types with 5 fields; of the types, its own code names 3 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rStageList.mmd"
@@ -105,17 +105,17 @@ No data members.
 
 ### Readers
 
-- `sAreaExt::convertStageIndex` (`shared/sAreaExt.cpp`)
-- `sAreaExt::isExistStage` (`shared/sAreaExt.cpp`)
-- `sAreaExt::jumpStage` (`shared/sAreaExt.cpp`)
-- `sAreaExt::loadResource` (`shared/sAreaExt.cpp`)
+- `sAreaExt::convertStageIndex` (`recompilation/src/DD_ONLINE/prog/sAreaExt.cpp`)
+- `sAreaExt::isExistStage` (`recompilation/src/DD_ONLINE/prog/sAreaExt.cpp`)
+- `sAreaExt::jumpStage` (`recompilation/src/DD_ONLINE/prog/sAreaExt.cpp`)
+- `sAreaExt::loadResource` (`recompilation/src/DD_ONLINE/prog/sAreaExt.cpp`)
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 371 records in 1 file. Generated from the client's files; do not edit by hand.
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (no value of these files is recorded from the reconstruction's own `load`): 371 records in 1 file. The values below are the extractor's reading, which the reconstruction does not confirm: where its decoder slips, they are not the class's values. Generated from the client's files; do not edit by hand.
 
 #### Records per file
 
@@ -145,7 +145,7 @@ Each run of digits is `#`.
 | `TypeName` |  | 371 | 5 |  |  | `"STAGE_TYPE_DUNGEON"` (292), `"STAGE_TYPE_SAFE_AREA"` (55), `"STAGE_TYPE_FIELD"` (11) |
 | `Version` |  | 371 | 8 | `256` | `8240` | `256` (178), `512` (37), `258` (36) |
 
-Names from [`names.tsv`](../../names/names.tsv), the game's message files: `ui/gui_cmn/ui/00_message/common/stage_list.gmd` (`STAGE_NAME_174`, `STAGE_NAME_175`, `STAGE_NAME_184`, `STAGE_NAME_460`).
+The names come from the game's message files (`stage_list.gmd`), joined to the ids as the [name index](../../names/index.md) describes.
 
 #### Classes the extractor names
 

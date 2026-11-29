@@ -30,21 +30,13 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`rFatAdjust/rFatAdjust.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cFatAdjust::MyDTI::newInstance` (`rFatAdjust/rFatAdjust.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rFatAdjust/rFatAdjust.cpp`)
-- `getDataNum` (`rFatAdjust/rFatAdjust.cpp`)
-- `load` (`rFatAdjust/rFatAdjust.cpp`)
-- `loadCore` (`rFatAdjust/rFatAdjust.cpp`)
-- `rFatAdjust::loadData` (`rFatAdjust/rFatAdjust.cpp`)
-- `save` (`derived/rFatAdjust.save.cpp`)
-- `~rTbl2` (`rFatAdjust/rFatAdjust.cpp`)
+- `rFatAdjust::loadData` (`recompilation/src/DD_ONLINE/prog/rFatAdjust.cpp`)
+- `rTbl2<cFatAdjust>::allocData` (`recompilation/src/DD_ONLINE/prog/rFatAdjust.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rFatAdjust`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rFatAdjust`](../../resource-classes/game-data-tables/rFatAdjust.md)
+- The resource class: [`rFatAdjust`](../../resource-classes/game-data-tables/rFatAdjust.md)
 
 <!-- data-model:generated end -->

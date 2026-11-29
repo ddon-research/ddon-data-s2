@@ -44,21 +44,13 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cCraftSkillCostData::MyDTI::newInstance` (`rCraftSkillCost/rCraftSkillCost.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rCraftSkillCost/rCraftSkillCost.cpp`)
-- `getDataNum` (`rCraftSkillCost/rCraftSkillCost.cpp`)
-- `load` (`rCraftSkillCost/rCraftSkillCost.cpp`)
-- `loadCore` (`rCraftSkillCost/rCraftSkillCost.cpp`)
-- `rCraftSkillCost::loadData` (`rCraftSkillCost/rCraftSkillCost.cpp`)
-- `save` (`derived/rCraftSkillCost.save.cpp`)
-- `~rTbl2` (`rCraftSkillCost/rCraftSkillCost.cpp`)
+- `rCraftSkillCost::loadData` (`recompilation/src/DD_ONLINE/prog/rCraftSkillCost.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rCraftSkillCost`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rCraftSkillCost`](../../resource-classes/game-data-tables/rCraftSkillCost.md)
+- The resource class: [`rCraftSkillCost`](../../resource-classes/game-data-tables/rCraftSkillCost.md)
 
 <!-- data-model:generated end -->
 

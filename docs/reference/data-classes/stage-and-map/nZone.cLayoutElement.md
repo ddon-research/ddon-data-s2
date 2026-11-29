@@ -34,41 +34,41 @@
 
 ## Values
 
-No `nZone::cLayoutElement` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 3,141 files of the resource classes that hold `nZone::cLayoutElement`; no value of `nZone::cLayoutElement` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `cSoundGeneratorLayoutInfo::setContentsIndex` (`shared/uSoundGenerator.cpp`)
-- `cSoundGeneratorListener::notified` (`shared/uSoundGenerator.cpp`)
-- `cSoundOcclusionLayoutInfo::setContentsIndex` (`shared/uSoundOcclusion.cpp`)
-- `cSoundOcclusionListener::notified` (`shared/uSoundOcclusion.cpp`)
-- `cSoundTriggerLayoutInfo::checkSetPanelType` (`shared/uSoundTrigger.cpp`)
-- `cSoundTriggerLayoutInfo::setContentsIndex` (`shared/uSoundTrigger.cpp`)
-- `cSoundTriggerListener::notified` (`shared/uSoundTrigger.cpp`)
-- `cZoneLayout::cDynamicBVHMaster::requestUpdateDBVT` (`shared/cZoneLayout.cpp`)
-- `cZoneLayout::cInGameGroupManager::getGroupLayoutElementFromIndex` (`shared/cZoneLayout.cpp`)
-- `cZoneLayout::cInGameGroupManager::requestUpdateDBVT` (`shared/cZoneLayout.cpp`)
-- `cZoneLayout::getGlobalLayoutElement` (`shared/cZoneLayout.cpp`)
-- `cZoneLayout::getGroupManagerFromLayout` (`shared/cZoneLayout.cpp`)
-- `cZoneLayout::getGroupManagerFromLayoutConst` (`shared/cZoneLayout.cpp`)
-- `cZoneLayout::getLayoutElement` (`shared/cZoneLayout.cpp`)
-- `cZoneLayout::getLayoutElementFromUniqueID` (`shared/cZoneLayout.cpp`)
-- `cZoneLayout::requestUpdateDBVT` (`shared/cZoneLayout.cpp`)
-- `cZoneListenerEffectColor::notified` (`shared/cZoneListenerEffect.cpp`)
-- `cZoneListenerEffectEFL::getLayoutElement` (`shared/cZoneListenerEffect.cpp`)
-- `cZoneListenerEffectEFL::notified` (`shared/cZoneListenerEffect.cpp`)
-- `cZoneListenerLight::notified` (`rLayout/cZoneListenerLight.cpp`)
-- `cZoneMultiListener::notified` (`shared/cZoneListenerMulti.cpp`)
-- `cZoneMultiStack::createZoneContactInfo` (`shared/cZoneListenerMulti.cpp`)
-- `cZoneUnitCtrl::callbackNotified` (`shared/cZoneUnitCtrl.cpp`)
-- `nSoundZone::getContentsFromLayout` (`shared/nSoundZone.cpp`)
-- `nSoundZone::getLayoutInfoFromZoneLayout` (`shared/nSoundZone.cpp`)
-- and 22 more
+- `cSoundGeneratorLayoutInfo::setContentsIndex` (`recompilation/src/DD_ONLINE/prog/uSoundGenerator.cpp`)
+- `cSoundGeneratorListener::notified` (`recompilation/src/DD_ONLINE/prog/uSoundGenerator.cpp`)
+- `cSoundOcclusionLayoutInfo::setContentsIndex` (`recompilation/src/DD_ONLINE/prog/uSoundOcclusion.cpp`)
+- `cSoundOcclusionListener::notified` (`recompilation/src/DD_ONLINE/prog/uSoundOcclusion.cpp`)
+- `cSoundTriggerLayoutInfo::checkSetPanelType` (`recompilation/src/DD_ONLINE/prog/uSoundTrigger.cpp`)
+- `cSoundTriggerLayoutInfo::setContentsIndex` (`recompilation/src/DD_ONLINE/prog/uSoundTrigger.cpp`)
+- `cSoundTriggerListener::notified` (`recompilation/src/DD_ONLINE/prog/uSoundTrigger.cpp`)
+- `cZoneLayout::cDynamicBVHMaster::requestUpdateDBVT` (`recompilation/src/XFramework/cZoneLayout.cpp`)
+- `cZoneLayout::cInGameGroupManager::getGroupLayoutElementFromIndex` (`recompilation/src/XFramework/cZoneLayout.cpp`)
+- `cZoneLayout::cInGameGroupManager::requestUpdateDBVT` (`recompilation/src/XFramework/cZoneLayout.cpp`)
+- `cZoneLayout::getGlobalLayoutElement` (`recompilation/src/XFramework/cZoneLayout.cpp`)
+- `cZoneLayout::getGroupManagerFromLayout` (`recompilation/src/XFramework/cZoneLayout.cpp`)
+- `cZoneLayout::getGroupManagerFromLayoutConst` (`recompilation/src/XFramework/cZoneLayout.cpp`)
+- `cZoneLayout::getLayoutElement` (`recompilation/src/XFramework/cZoneLayout.cpp`)
+- `cZoneLayout::getLayoutElementFromUniqueID` (`recompilation/src/XFramework/cZoneLayout.cpp`)
+- `cZoneLayout::requestUpdateDBVT` (`recompilation/src/XFramework/cZoneLayout.cpp`)
+- `cZoneListenerEffectColor::notified` (`recompilation/src/DD_ONLINE/prog/cZoneListenerEffect.cpp`)
+- `cZoneListenerEffectEFL::getLayoutElement` (`recompilation/src/DD_ONLINE/prog/cZoneListenerEffect.cpp`)
+- `cZoneListenerEffectEFL::notified` (`recompilation/src/DD_ONLINE/prog/cZoneListenerEffect.cpp`)
+- `cZoneListenerLight::notified` (`recompilation/src/DD_ONLINE/prog/cZoneListenerLight.cpp`)
+- `cZoneMultiListener::notified` (`recompilation/src/DD_ONLINE/prog/cZoneListenerMulti.cpp`)
+- `cZoneMultiStack::createZoneContactInfo` (`recompilation/src/DD_ONLINE/prog/cZoneListenerMulti.cpp`)
+- `cZoneUnitCtrl::callbackNotified` (`recompilation/src/DD_ONLINE/prog/cZoneUnitCtrl.cpp`)
+- `nSoundZone::getContentsFromLayout` (`recompilation/src/generated/shared/nSoundZone.cpp`)
+- `nSoundZone::getLayoutInfoFromZoneLayout` (`recompilation/src/generated/shared/nSoundZone.cpp`)
+- and 21 more
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rZone`](../../resource-classes/stage-and-map/rZone.md)
+- The resource class: [`rZone`](../../resource-classes/stage-and-map/rZone.md)
 
 <!-- data-model:generated end -->
 

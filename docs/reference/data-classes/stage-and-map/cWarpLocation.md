@@ -44,22 +44,14 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cWarpLocation::MyDTI::newInstance` (`rWarpLocation/rWarpLocation.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rWarpLocation/rWarpLocation.cpp`)
-- `getDataNum` (`rWarpLocation/rWarpLocation.cpp`)
-- `load` (`rWarpLocation/rWarpLocation.cpp`)
-- `loadCore` (`rWarpLocation/rWarpLocation.cpp`)
-- `rWarpLocation::loadData` (`rWarpLocation/rWarpLocation.cpp`)
-- `sGUIExt::getWarpInfo` (`shared/sGUIExt.cpp`)
-- `save` (`derived/rWarpLocation.save.cpp`)
-- `uGUINewspaper::questwarpCallBack` (`shared/uGUINewspaper.cpp`)
-- `~rTbl2` (`rWarpLocation/rWarpLocation.cpp`)
+- `rWarpLocation::loadData` (`recompilation/src/DD_ONLINE/prog/rWarpLocation.cpp`)
+- `sGUIExt::getWarpInfo` (`recompilation/src/DD_ONLINE/prog/sGUIExt.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rWarpLocation`, which the export leaves out
+- `uGUINewspaper::questwarpCallBack` (`recompilation/src/DD_ONLINE/prog/uGUINewspaper.cpp`)
 
 ## Related
 
 - Base: [`cUIResource`](../shared/cUIResource.md)
-- The resource: [`rWarpLocation`](../../resource-classes/stage-and-map/rWarpLocation.md)
+- The resource class: [`rWarpLocation`](../../resource-classes/stage-and-map/rWarpLocation.md)
 
 <!-- data-model:generated end -->

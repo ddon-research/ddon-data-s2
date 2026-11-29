@@ -43,7 +43,7 @@ The game's set of sound curves: lists that refer to curves, each curve a series 
 The curve set holds the curves that shape a sound over distance: each list an id that requests name, with a curve for the volume, one for the effect send and one for the low-frequency send; each curve a series of points up to its maximum distance.
 
 <!-- data-model:generated begin -->
-The classes `rSoundCurveSet` holds its data in, from the DWARF layout records: 3 types with 8 fields, 1 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rSoundCurveSet` holds its data in: 3 types with 8 fields; of the types, its own code names 1 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rSoundCurveSet.mmd"
@@ -101,15 +101,15 @@ No data members.
 
 ### Readers
 
-- `sSound::setSoundCurveSet` (`shared/sSound.cpp`)
-- `sSoundExt::releaseCommonData` (`shared/sSoundExt.cpp`)
+- `sSound::setSoundCurveSet` (`recompilation/src/XFramework/sSound.cpp`)
+- `sSoundExt::releaseCommonData` (`recompilation/src/DD_ONLINE/prog/sSoundExt.cpp`)
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (0 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+No value source: the reconstruction's own `load` ran over no file of this class, and ddon-extractor's JSON has none. Generated from the client's files; do not edit by hand.
 
 <!-- data-model:statistics end -->
 

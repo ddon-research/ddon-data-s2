@@ -47,7 +47,7 @@ A [quest](../../glossary.md#quest)'s placements on one [stage](../../glossary.md
 A quest's placements: for each stage it uses, the groups of units the quest puts there, each `cQuestSet` holding a set-info of any kind, the same classes a [stage layout](../../../explanation/resources/stage-layouts.md) uses. In `q00000001_st0101.qst`, quest 1 places Leo (NPC 5) in stage 101 with the FSM script `quest\00000001\npc\n0005`; a group shows and disappears on its conditions. [Quests](../../../explanation/features/quests.md) explains the rest.
 
 <!-- data-model:generated begin -->
-The classes `rQuestList` holds its data in, from the DWARF layout records: 6 types with 22 fields, 1 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rQuestList` holds its data in: 6 types with 22 fields; of the types, its own code names 1 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rQuestList.mmd"
@@ -88,39 +88,39 @@ No data members.
 
 ### Readers
 
-- `cGroupParam::searchLayoutID` (`shared/rLayoutGroupParam.cpp`)
-- `cQuestGroup::MyDTI::newInstance` (`rQuestList/rQuestList.cpp`)
-- `cQuestSet::MyDTI::newInstance` (`rQuestList/rQuestList.cpp`)
-- `cQuestStage::MyDTI::newInstance` (`rQuestList/rQuestList.cpp`)
-- `cQuestTask::cLayoutFlagInfo::cSetInfo::~cSetInfo` (`shared/cQuestTask.cpp`)
-- `cQuestUnitGroup::createNpc` (`shared/cQuestUnitManager.cpp`)
-- `cQuestUnitGroup::createOm` (`shared/cQuestUnitManager.cpp`)
-- `cQuestUnitGroup::updateNpc` (`shared/cQuestUnitManager.cpp`)
-- `cQuestUnitGroup::updateOm` (`shared/cQuestUnitManager.cpp`)
-- `cQuestUnitManager::cQuestUnitManager` (`shared/cQuestUnitManager.cpp`)
-- `cQuestUnitManager::init` (`shared/cQuestUnitManager.cpp`)
-- `cSetInfoCharacter::copy` (`rLayout/cSetInfoCharacter.cpp`)
-- `cSetInfoCoord::copy` (`shared/cSetInfoCoord.cpp`)
-- `cSetInfoEnemy::copy` (`rLayout/cSetInfoEnemy.cpp`)
-- `cSetInfoGeneralPoint::copy` (`rLayout/cSetInfoGeneralPoint.cpp`)
-- `cSetInfoNpc::copy` (`rLayout/cSetInfoNpc.cpp`)
-- `cSetInfoOm::copy` (`shared/cSetInfoOm.cpp`)
-- `cSetInfoOmBadStatus::copy` (`shared/cSetInfoOm.cpp`)
-- `cSetInfoOmBlock::copy` (`shared/cSetInfoOm.cpp`)
-- `cSetInfoOmBoard::copy` (`shared/cSetInfoOm.cpp`)
-- `cSetInfoOmBowlOfLife::copy` (`shared/cSetInfoOm.cpp`)
-- `cSetInfoOmBreakTarget::copy` (`shared/cSetInfoOm.cpp`)
-- `cSetInfoOmCtrl::copy` (`shared/cSetInfoOm.cpp`)
-- `cSetInfoOmDoor::copy` (`shared/cSetInfoOm.cpp`)
-- `cSetInfoOmElfSW::copy` (`shared/cSetInfoOm.cpp`)
-- and 31 more
+- `cGroupParam::searchLayoutID` (`recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.cpp`)
+- `cQuestTask::cLayoutFlagInfo::cSetInfo::~cSetInfo` (`recompilation/src/DD_ONLINE/prog/cQuestTask.cpp`)
+- `cQuestUnitGroup::createNpc` (`recompilation/src/DD_ONLINE/prog/cQuestUnitManager.cpp`)
+- `cQuestUnitGroup::createOm` (`recompilation/src/DD_ONLINE/prog/cQuestUnitManager.cpp`)
+- `cQuestUnitGroup::updateNpc` (`recompilation/src/DD_ONLINE/prog/cQuestUnitManager.cpp`)
+- `cQuestUnitGroup::updateOm` (`recompilation/src/DD_ONLINE/prog/cQuestUnitManager.cpp`)
+- `cQuestUnitManager::cQuestUnitManager` (`recompilation/src/DD_ONLINE/prog/cQuestUnitManager.cpp`)
+- `cQuestUnitManager::init` (`recompilation/src/DD_ONLINE/prog/cQuestUnitManager.cpp`)
+- `cSetInfoCharacter::copy` (`recompilation/src/DD_ONLINE/prog/cSetInfoCharacter.cpp`)
+- `cSetInfoCoord::copy` (`recompilation/src/DD_ONLINE/prog/cSetInfoCoord.cpp`)
+- `cSetInfoEnemy::copy` (`recompilation/src/DD_ONLINE/prog/cSetInfoEnemy.cpp`)
+- `cSetInfoGeneralPoint::copy` (`recompilation/src/DD_ONLINE/prog/cSetInfoGeneralPoint.cpp`)
+- `cSetInfoNpc::copy` (`recompilation/src/DD_ONLINE/prog/cSetInfoNpc.cpp`)
+- `cSetInfoOm::copy` (`recompilation/src/DD_ONLINE/prog/cSetInfoOm.cpp`)
+- `cSetInfoOmBadStatus::copy` (`recompilation/src/DD_ONLINE/prog/cSetInfoOm.cpp`)
+- `cSetInfoOmBlock::copy` (`recompilation/src/DD_ONLINE/prog/cSetInfoOm.cpp`)
+- `cSetInfoOmBoard::copy` (`recompilation/src/DD_ONLINE/prog/cSetInfoOm.cpp`)
+- `cSetInfoOmBowlOfLife::copy` (`recompilation/src/DD_ONLINE/prog/cSetInfoOm.cpp`)
+- `cSetInfoOmBreakTarget::copy` (`recompilation/src/DD_ONLINE/prog/cSetInfoOm.cpp`)
+- `cSetInfoOmCtrl::copy` (`recompilation/src/DD_ONLINE/prog/cSetInfoOm.cpp`)
+- `cSetInfoOmDoor::copy` (`recompilation/src/DD_ONLINE/prog/cSetInfoOm.cpp`)
+- `cSetInfoOmElfSW::copy` (`recompilation/src/DD_ONLINE/prog/cSetInfoOm.cpp`)
+- `cSetInfoOmEx::copy` (`recompilation/src/DD_ONLINE/prog/cSetInfoOm.cpp`)
+- `cSetInfoOmFall::copy` (`recompilation/src/DD_ONLINE/prog/cSetInfoOm.cpp`)
+- `cSetInfoOmGather::copy` (`recompilation/src/DD_ONLINE/prog/cSetInfoOm.cpp`)
+- and 27 more
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 479 records in 479 files. Generated from the client's files; do not edit by hand.
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (no value of these files is recorded from the reconstruction's own `load`): 479 records in 479 files. The values below are the extractor's reading, which the reconstruction does not confirm: where its decoder slips, they are not the class's values. Generated from the client's files; do not edit by hand.
 
 #### Records per file
 
@@ -140,13 +140,13 @@ Each run of digits is `#`.
 
 | Field | Offset | Values | Distinct | Least | Greatest | Commonest |
 | --- | --- | --- | --- | --- | --- | --- |
-| `QuestGrp[].Comment` |  | 1201 | 436 |  |  | `""` (487), `"OM"` (59), `"OMー証"` (14) |
-| `QuestGrp[].Condition` |  | 1201 | 1006 | `0` | `5420` | `0` (20), `1104` (8), `1098` (5) |
-| `QuestGrp[].EraseCondition` |  | 1201 | 726 | `0` | `5420` | `0` (330), `1104` (8), `1098` (5) |
-| `QuestGrp[].GroupNo` |  | 1201 | 16 | `0` | `15` | `1` (397), `2` (192), `0` (125) |
-| `QuestGrp[].QuestSet[].Comment` |  | 1517 | 97 |  |  | `"Npc"` (537), `"クエスト指定メッセージOM"` (330), `"お一人様用ワープ"` (96) |
-| `QuestGrp[].QuestSet[].Kind` |  | 1517 | 2 | `3` | `5` | `3` (780), `5` (737) |
-| `QuestGrp[].QuestSet[].OmID` |  | 1517 | 70 | `0` | `610000` | `0` (758), `522570` (330), `522157` (96) |
+| `QuestGrp[].Comment` |  | 1,201 | 436 |  |  | `""` (487), `"OM"` (59), `"OMー証"` (14) |
+| `QuestGrp[].Condition` |  | 1,201 | 1,006 | `0` | `5420` | `0` (20), `1104` (8), `1098` (5) |
+| `QuestGrp[].EraseCondition` |  | 1,201 | 726 | `0` | `5420` | `0` (330), `1104` (8), `1098` (5) |
+| `QuestGrp[].GroupNo` |  | 1,201 | 16 | `0` | `15` | `1` (397), `2` (192), `0` (125) |
+| `QuestGrp[].QuestSet[].Comment` |  | 1,517 | 97 |  |  | `"Npc"` (537), `"クエスト指定メッセージOM"` (330), `"お一人様用ワープ"` (96) |
+| `QuestGrp[].QuestSet[].Kind` |  | 1,517 | 2 | `3` | `5` | `3` (780), `5` (737) |
+| `QuestGrp[].QuestSet[].OmID` |  | 1,517 | 70 | `0` | `610000` | `0` (758), `522570` (330), `522157` (96) |
 | `QuestGrp[].QuestSet[].SetInfo.ClothType` |  | 737 | 2 | `0` | `1` | `0` (685), `1` (52) |
 | `QuestGrp[].QuestSet[].SetInfo.DefNPCMotCategory` |  | 737 | 6 | `0` | `6` | `0` (519), `4` (158), `1` (51) |
 | `QuestGrp[].QuestSet[].SetInfo.DefNPCMotNo` |  | 737 | 48 | `-1` | `120` | `-1` (522), `49` (27), `46` (26) |
@@ -178,7 +178,7 @@ Each run of digits is `#`.
 | `QuestGrp[].QuestSet[].SetInfo.NpcName.En` |  | 737 | 118 |  |  | `"Lise"` (69), `"Elliot"` (65), `"Gurdolin"` (63) |
 | `QuestGrp[].QuestSet[].SetInfo.NpcName.Jp` |  | 737 | 118 |  |  | `"Lise"` (69), `"Elliot"` (65), `"Gurdolin"` (63) |
 | `QuestGrp[].QuestSet[].SetInfo.ThinkIndex` |  | 737 | 40 | `0` | `1080` | `0` (577), `109` (23), `106` (14) |
-| `QuestGrp[].QuestSet[].UnitNo` |  | 1517 | 16 | `0` | `15` | `1` (832), `0` (288), `2` (184) |
+| `QuestGrp[].QuestSet[].UnitNo` |  | 1,517 | 16 | `0` | `15` | `1` (832), `0` (288), `2` (184) |
 | `StageName.En` |  | 477 | 132 |  |  | `"Lestania"` (93), `"Audience Chamber"` (51), `"Elan Water Grove"` (20) |
 | `StageName.Jp` |  | 477 | 132 |  |  | `"Lestania"` (93), `"Audience Chamber"` (51), `"Elan Water Grove"` (20) |
 | `StageNo` |  | 479 | 142 | `0` | `952` | `100` (93), `201` (51), `121` (20) |
@@ -208,9 +208,9 @@ And 135 fields more.
 | Class | Objects |
 | --- | --- |
 | `FSMRelate` | 737 |
-| `QuestGroup` | 1201 |
-| `QuestSet` | 1517 |
-| `QuestSetInfoCoord` | 1517 |
+| `QuestGroup` | 1,201 |
+| `QuestSet` | 1,517 |
+| `QuestSetInfoCoord` | 1,517 |
 | `QuestSetInfoNpc` | 737 |
 | `QuestSetInfoOm` | 780 |
 | `QuestSetInfoOmBadStatus` | 31 |

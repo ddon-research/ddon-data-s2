@@ -24,7 +24,7 @@ Per-enemy joint numbers for the electric "Ocd" state, one or two joints per enem
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 191 loose files; 191 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 191 of 191 files (all-roots run t649) |
+| Load | 191 of 191 files |
 | Save | own 0; derived 191 of 191 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -40,7 +40,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100.eoc` (12 bytes): 1 record of `cOcdElectricParam` (16 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100.eoc` (12 bytes): 1 record of `cOcdElectricParam` (16 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | Field | Record 0 |
 | --- | --- |
@@ -53,7 +53,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 The joints an enemy shows the electric condition (`OCD_BAD_ELECTRIC`) on: one or two [`cOcdElectricParam`](../../data-classes/game-data-tables/cOcdElectricParam.md) joint numbers per enemy, 191 files. "Ocd" is the object-condition system (`nObjCondition`); see [Object conditions](../../../explanation/resources/object-conditions.md).
 
 <!-- data-model:generated begin -->
-The classes `rOcdElectricParam` holds its data in, from the DWARF layout records: 2 types with 1 field, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rOcdElectricParam` holds its data in: 2 types with 1 field; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rOcdElectricParam.mmd"
@@ -88,16 +88,8 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cOcdElectricParam::MyDTI::newInstance` (`rOcdElectricParam/rOcdElectricParam.cpp`)
-- `cpOcdCtrl::setOcdElectricRes` (`shared/cpOcdCtrl.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rOcdElectricParam/rOcdElectricParam.cpp`)
-- `getDataNum` (`rOcdElectricParam/rOcdElectricParam.cpp`)
-- `load` (`rOcdElectricParam/rOcdElectricParam.cpp`)
-- `loadCore` (`rOcdElectricParam/rOcdElectricParam.cpp`)
-- `save` (`derived/rOcdElectricParam.save.cpp`)
-- `~rTbl2` (`rOcdElectricParam/rOcdElectricParam.cpp`)
+- `cpOcdCtrl::setOcdElectricRes` (`recompilation/src/DD_ONLINE/prog/cpOcdCtrl.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rOcdElectricParam`, which the export leaves out
 
 <!-- data-model:generated end -->
 

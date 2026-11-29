@@ -44,21 +44,13 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cHumanEnemyCustomSkill::MyDTI::newInstance` (`rHumanEnemyCustomSkill/rHumanEnemyCustomSkill.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rHumanEnemyCustomSkill/rHumanEnemyCustomSkill.cpp`)
-- `getDataNum` (`rHumanEnemyCustomSkill/rHumanEnemyCustomSkill.cpp`)
-- `load` (`rHumanEnemyCustomSkill/rHumanEnemyCustomSkill.cpp`)
-- `loadCore` (`rHumanEnemyCustomSkill/rHumanEnemyCustomSkill.cpp`)
-- `rHumanEnemyCustomSkill::loadData` (`rHumanEnemyCustomSkill/rHumanEnemyCustomSkill.cpp`)
-- `sEnemyManager::getHumanEnemyCustomSkill` (`shared/sEnemyManager.cpp`)
-- `save` (`derived/rHumanEnemyCustomSkill.save.cpp`)
-- `~rTbl2` (`rHumanEnemyCustomSkill/rHumanEnemyCustomSkill.cpp`)
+- `rHumanEnemyCustomSkill::loadData` (`recompilation/src/DD_ONLINE/prog/rHumanEnemyCustomSkill.cpp`)
+- `sEnemyManager::getHumanEnemyCustomSkill` (`recompilation/src/DD_ONLINE/prog/sEnemyManager.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rHumanEnemyCustomSkill`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rHumanEnemyCustomSkill`](../../resource-classes/game-data-tables/rHumanEnemyCustomSkill.md)
+- The resource class: [`rHumanEnemyCustomSkill`](../../resource-classes/game-data-tables/rHumanEnemyCustomSkill.md)
 
 <!-- data-model:generated end -->

@@ -47,27 +47,26 @@
 
 ## Values
 
-No `cGridCollision` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 6,491 files of the resource classes that hold `cGridCollision`; no value of `cGridCollision` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `rCollision::bulkAllocateMemoryAll` (`shared/rCollision.cpp`)
-- `rCollision::clear` (`shared/rCollision.cpp`)
-- `rCollision::loadCore` (`shared/rCollision.cpp`)
-- `rCollision::releasePartsBroadPhaseData` (`shared/rCollision.cpp`)
-- `rZone::bulkMemoryAllocate` (`shared/rZone.cpp`)
-- `rZone::cGroupManager::deleteWorkMember` (`shared/rZone.cpp`)
-- `rZone::cGroupManager::loadBeforeAllocateAlign16` (`shared/rZone.cpp`)
-- `rZone::cMemoryHeader::importMemoryInfo` (`shared/rZone.cpp`)
-- `rZone::clear` (`shared/rZone.cpp`)
-- `rZone::divideMemory` (`shared/rZone.cpp`)
-- `sZone::moveListenerMainForRuntimeGrid` (`shared/sZone.cpp`)
+- `rCollision::bulkAllocateMemoryAll` (`recompilation/src/XFramework/rCollision.cpp`)
+- `rCollision::clear` (`recompilation/src/XFramework/rCollision.cpp`)
+- `rCollision::loadCore` (`recompilation/src/XFramework/rCollision.cpp`)
+- `rCollision::releasePartsBroadPhaseData` (`recompilation/src/XFramework/rCollision.cpp`)
+- `rZone::bulkMemoryAllocate` (`recompilation/src/XFramework/rZone.cpp`)
+- `rZone::cGroupManager::deleteWorkMember` (`recompilation/src/XFramework/rZone.cpp`)
+- `rZone::cGroupManager::loadBeforeAllocateAlign16` (`recompilation/src/XFramework/rZone.cpp`)
+- `rZone::cMemoryHeader::importMemoryInfo` (`recompilation/src/XFramework/rZone.cpp`)
+- `rZone::clear` (`recompilation/src/XFramework/rZone.cpp`)
+- `rZone::divideMemory` (`recompilation/src/XFramework/rZone.cpp`)
+- `sZone::moveListenerMainForRuntimeGrid` (`recompilation/src/XFramework/sZone.cpp`)
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rCollision`](../../resource-classes/collision-and-physics/rCollision.md)
-- The resource: [`rZone`](../../resource-classes/stage-and-map/rZone.md)
+- The resource classes: [`rCollision`](../../resource-classes/collision-and-physics/rCollision.md), [`rZone`](../../resource-classes/stage-and-map/rZone.md)
 
 <!-- data-model:generated end -->
 

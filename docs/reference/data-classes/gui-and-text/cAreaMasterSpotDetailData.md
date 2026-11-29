@@ -28,25 +28,17 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 | --- | --- | --- | --- | --- | --- | --- |
 | `mSpotId` | 0x8 | 246 | 246 | `460` (Hidell Plains) | `953` (円形舞踊場 *(JP)*) | `460` (Hidell Plains) (1), `461` (Breya Coast) (1), `462` (Betland Plains) (1) |
 
-Names from [`names.tsv`](../../names/names.tsv), the game's message files: `ui/gui_cmn/ui/00_message/common/spot_name.gmd` (`SPOT_NAME_460`, `SPOT_NAME_461`, `SPOT_NAME_462`, `SPOT_NAME_953`).
+The names come from the game's message files (`spot_name.gmd`), joined to the ids as the [name index](../../names/index.md) describes.
 
 ## Where the code reads it
 
-- `allocData` (`shared/rAreaMasterSpotData.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cAreaMasterSpotDetailData::MyDTI::newInstance` (`shared/rAreaMasterSpotData.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rAreaMasterSpotData.cpp`)
-- `getDataNum` (`shared/rAreaMasterSpotData.cpp`)
-- `load` (`shared/rAreaMasterSpotData.cpp`)
-- `loadCore` (`shared/rAreaMasterSpotData.cpp`)
-- `rAreaMasterSpotDetailData::loadData` (`shared/rAreaMasterSpotData.cpp`)
-- `save` (`derived/rAreaMasterSpotDetailData.save.cpp`)
-- `~rTbl2` (`shared/rAreaMasterSpotData.cpp`)
+- `rAreaMasterSpotDetailData::loadData` (`recompilation/src/DD_ONLINE/prog/rAreaMasterSpotData.cpp`)
+- `rTbl2<cAreaMasterSpotDetailData>::allocData` (`recompilation/src/DD_ONLINE/prog/rAreaMasterSpotData.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rAreaMasterSpotDetailData`, which the export leaves out
 
 ## Related
 
 - Base: [`cUIResource`](../shared/cUIResource.md)
-- The resource: [`rAreaMasterSpotDetailData`](../../resource-classes/gui-and-text/rAreaMasterSpotDetailData.md)
+- The resource class: [`rAreaMasterSpotDetailData`](../../resource-classes/gui-and-text/rAreaMasterSpotDetailData.md)
 
 <!-- data-model:generated end -->

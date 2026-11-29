@@ -37,7 +37,7 @@ The entries of a communication menu (emotes, [pawn](../../glossary.md#pawn) comm
 The communication menu's entries (emotes and set phrases), in categories, each with a voice. *(inferred: the names)*
 
 <!-- data-model:generated begin -->
-The classes `rTblMenuComm` holds its data in, from the DWARF layout records: 5 types with 5 fields, 5 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rTblMenuComm` holds its data in: 5 types with 5 fields; of the types, its own code names 5 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rTblMenuComm.mmd"
@@ -103,14 +103,14 @@ No data members.
 
 ### Readers
 
-- `~MtTypedArray` (`rTblMenuComm/rTblMenuComm.cpp`)
+No function outside these classes' own methods names them.
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (0 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+No value source: the reconstruction's own `load` ran over no file of this class, and ddon-extractor's JSON has none. Generated from the client's files; do not edit by hand.
 
 <!-- data-model:statistics end -->
 

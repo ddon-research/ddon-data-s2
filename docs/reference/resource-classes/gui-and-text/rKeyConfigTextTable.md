@@ -34,7 +34,7 @@ A default [rTbl2](../../formats/rtbl2.md) table: version, record count (79), the
 
 ## Sample values
 
-`nativePC/rom/ui/uGUIKeyConfig/ui/00_param/KeyConfigTextTable.kctt` (1,272 bytes): 79 records of `nKeyConfigTextTable::cKeyText` (32 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/ui/uGUIKeyConfig/ui/00_param/KeyConfigTextTable.kctt` (1,272 bytes): 79 records of `nKeyConfigTextTable::cKeyText` (32 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mKeyCustom` | `mDetailMsgId` | `mSortNo` | `mGroupMsgId` | `mSerialNumber` | `mCustomSortNo` |
 | --- | --- | --- | --- | --- | --- |
@@ -51,7 +51,7 @@ A default [rTbl2](../../formats/rtbl2.md) table: version, record count (79), the
 The key configuration screen's rows: each assignable action, its description and the heading it is listed under, in display order.
 
 <!-- data-model:generated begin -->
-The classes `rKeyConfigTextTable` holds its data in, from the DWARF layout records: 3 types with 6 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rKeyConfigTextTable` holds its data in: 3 types with 6 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rKeyConfigTextTable.mmd"
@@ -89,23 +89,13 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cUIObject::MyDTI::newInstance` (`shared/cUIObject.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rKeyConfigTextTable/rKeyConfigTextTable.cpp`)
-- `getDataNum` (`rKeyConfigTextTable/rKeyConfigTextTable.cpp`)
-- `load` (`rKeyConfigTextTable/rKeyConfigTextTable.cpp`)
-- `loadCore` (`rKeyConfigTextTable/rKeyConfigTextTable.cpp`)
-- `nKeyConfigTextTable::cKeyText::MyDTI::newInstance` (`rKeyConfigTextTable/rKeyConfigTextTable.cpp`)
-- `nMenuKeyConfig::KeyListItems::getDetail` (`shared/nMenuKeyConfig.cpp`)
-- `nMenuKeyConfig::KeyListItems::getGroupId` (`shared/nMenuKeyConfig.cpp`)
-- `nMenuKeyConfig::KeyListItems::getKeyCustom` (`shared/nMenuKeyConfig.cpp`)
-- `nMenuKeyConfig::KeyListItems::getKeyCustomData` (`shared/nMenuKeyConfig.cpp`)
-- `nMenuKeyConfig::KeyListItems::getSerialNumber` (`shared/nMenuKeyConfig.cpp`)
-- `save` (`derived/rKeyConfigTextTable.save.cpp`)
-- `uGUIKeyConfig::getResTextTable` (`shared/uGUIKeyConfig.cpp`)
-- `~MtTypedArray` (`rKeyConfigTextTable/rKeyConfigTextTable.cpp`)
-- `~rTbl2` (`rKeyConfigTextTable/rKeyConfigTextTable.cpp`)
+- `nMenuKeyConfig::KeyListItems::getDetail` (`recompilation/src/DD_ONLINE/prog/nMenuKeyConfig.cpp`)
+- `nMenuKeyConfig::KeyListItems::getGroupId` (`recompilation/src/DD_ONLINE/prog/nMenuKeyConfig.cpp`)
+- `nMenuKeyConfig::KeyListItems::getKeyCustom` (`recompilation/src/DD_ONLINE/prog/nMenuKeyConfig.cpp`)
+- `nMenuKeyConfig::KeyListItems::getKeyCustomData` (`recompilation/src/DD_ONLINE/prog/nMenuKeyConfig.cpp`)
+- `nMenuKeyConfig::KeyListItems::getSerialNumber` (`recompilation/src/DD_ONLINE/prog/nMenuKeyConfig.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rKeyConfigTextTable`, which the export leaves out
+- `uGUIKeyConfig::getResTextTable` (`recompilation/src/DD_ONLINE/prog/uGUIKeyConfig.cpp`)
 
 <!-- data-model:generated end -->
 

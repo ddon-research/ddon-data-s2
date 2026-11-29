@@ -55,7 +55,7 @@ A table that assigns each [stage](../../glossary.md#stage) number to an area id:
 Area info stage pairs each stage with the area it lies in. The names show this much; the evidence stops at them.
 
 <!-- data-model:generated begin -->
-The classes `rAreaInfoStage` holds its data in, from the DWARF layout records: 3 types with 2 fields, 3 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rAreaInfoStage` holds its data in: 3 types with 2 fields; of the types, its own code names 3 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rAreaInfoStage.mmd"
@@ -102,15 +102,14 @@ No data members.
 
 ### Readers
 
-- `nDDOIO::readMtArray` (`rAreaInfoStage/rAreaInfoStage.cpp`)
-- `~MtTypedArray` (`rAreaInfoStage/rAreaInfoStage.cpp`)
+No function outside these classes' own methods names them.
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 293 records in 1 file. Generated from the client's files; do not edit by hand.
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (no value of these files is recorded from the reconstruction's own `load`): 293 records in 1 file. The values below are the extractor's reading, which the reconstruction does not confirm: where its decoder slips, they are not the class's values. Generated from the client's files; do not edit by hand.
 
 #### Records per file
 
@@ -137,7 +136,7 @@ Each run of digits is `#`.
 | `StageName.Jp` |  | 286 | 248 |  |  | `"House"` (15), `"Ancient Place of Rituals"` (4), `"Gritten Fort"` (4) |
 | `StageNo` |  | 293 | 291 | `100` (Lestania) | `960` (The Foreigner's Cave) | `511` (Miners' Secret Route) (2), `864` (2), `100` (Lestania) (1) |
 
-Names from [`names.tsv`](../../names/names.tsv), the game's message files: `ui/gui_cmn/ui/00_message/common/area_list.gmd` (`AREA_NAME_1`, `AREA_NAME_15`, `AREA_NAME_17`, `AREA_NAME_5`); `ui/gui_cmn/ui/00_message/common/stage_list.gmd` (`STAGE_NAME_1`, `STAGE_NAME_446`, `STAGE_NAME_96`).
+The names come from the game's message files (`area_list.gmd`, `stage_list.gmd`), joined to the ids as the [name index](../../names/index.md) describes.
 
 #### Classes the extractor names
 

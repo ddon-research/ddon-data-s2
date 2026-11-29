@@ -24,7 +24,7 @@ The character editor's texture palettes (eyebrows, scars, and so on, for players
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 7 loose files; 7 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 7 of 7 files (all-roots run t649) |
+| Load | 7 of 7 files |
 | Save | own 0; derived 7 of 7 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -43,7 +43,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`. The 
 
 ## Sample values
 
-`nativePC/rom/character_edit_common/obj/pl/pl000000/edit/palette/common/eyebrow.edt_tex_pal` (792 bytes): 28 records of `cCharacterEditTexturePalette` (40 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/character_edit_common/obj/pl/pl000000/edit/palette/common/eyebrow.edt_tex_pal` (792 bytes): 28 records of `cCharacterEditTexturePalette` (40 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mUID` | `mRandom` |
 | --- | --- |
@@ -60,7 +60,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`. The 
 An `rCharacterEditTexturePalette` lists textures the editor paints on the face: `eyebrow`, `pl_makeup`, `pl_scar` and their NPC twins, 186 entries, each a number, a texture path and the random flag.
 
 <!-- data-model:generated begin -->
-The classes `rCharacterEditTexturePalette` holds its data in, from the DWARF layout records: 3 types with 6 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rCharacterEditTexturePalette` holds its data in: 3 types with 6 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rCharacterEditTexturePalette.mmd"
@@ -100,20 +100,12 @@ No data members.
 
 ### Readers
 
-- `allocData` (`rCharacterEditTexturePalette/rCharacterEditTexturePalette.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cCharacterEditTexturePalette::MyDTI::newInstance` (`rCharacterEditTexturePalette/rCharacterEditTexturePalette.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rCharacterEditTexturePalette/rCharacterEditTexturePalette.cpp`)
-- `getDataNum` (`rCharacterEditTexturePalette/rCharacterEditTexturePalette.cpp`)
-- `load` (`rCharacterEditTexturePalette/rCharacterEditTexturePalette.cpp`)
-- `loadCore` (`rCharacterEditTexturePalette/rCharacterEditTexturePalette.cpp`)
-- `save` (`derived/rCharacterEditModelPalette.save.cpp`)
-- `save` (`derived/rCharacterEditPresetPalette.save.cpp`)
-- `save` (`derived/rCharacterEditTexturePalette.save.cpp`)
-- `save` (`derived/rCharacterEditVoicePalette.save.cpp`)
-- `save` (`derived/rEquipPresetPalette.save.cpp`)
-- `~rTbl2` (`rCharacterEditTexturePalette/rCharacterEditTexturePalette.cpp`)
+- `rTbl2<cCharacterEditTexturePalette>::allocData` (`recompilation/src/DD_ONLINE/prog/rCharacterEditTexturePalette.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rCharacterEditModelPalette`, which the export leaves out
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rCharacterEditPresetPalette`, which the export leaves out
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rCharacterEditTexturePalette`, which the export leaves out
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rCharacterEditVoicePalette`, which the export leaves out
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rEquipPresetPalette`, which the export leaves out
 
 <!-- data-model:generated end -->
 

@@ -46,7 +46,7 @@ The table for streamed sound, music and spoken lines: stream sources with their 
 A stream request table plays what is too long to hold in a bank: music, ambience and spoken lines. Its sources are the streamed waves, each with its path, length, sample count, channels, rate and loop points; its elements are the request numbers the game asks for, each tied to one source and read from memory or from disk, with the same hearing settings as an ordinary request. The load creates the memory sources at once and leaves the disk ones to be read as they play. [Sound](../../../explanation/resources/sound.md) places it beside the banks. 1,323 files.
 
 <!-- data-model:generated begin -->
-The classes `rSoundStreamRequest` holds its data in, from the DWARF layout records: 4 types with 72 fields, 4 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rSoundStreamRequest` holds its data in: 4 types with 72 fields; of the types, its own code names 4 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rSoundStreamRequest.mmd"
@@ -233,31 +233,31 @@ A struct of 40 bytes (0x28); no base.
 
 ### Readers
 
-- `cTalkMsgData::getVoiceReqResource` (`shared/cTalkMsgData.cpp`)
-- `cpMotionSe::getChatStreamRequest` (`shared/cpMotionSe.cpp`)
-- `cpMotionSe::getStreamRequest` (`shared/cpMotionSe.cpp`)
-- `cpMotionSe::setChatVoice` (`shared/cpMotionSe.cpp`)
-- `cpTalkPawn::loadSoundData` (`shared/cpTalkPawn.cpp`)
-- `rSoundAreaInfo::load` (`shared/rSoundAreaInfo.cpp`)
-- `sSound::NativeVoice::getSilentDetect` (`shared/sSound.cpp`)
-- `sSound::NativeVoiceStreamPS4::getSilentDetect` (`shared/sSound.cpp`)
-- `sSound::StreamVoice::getRequest` (`shared/sSound.cpp`)
-- `sSound::enumStreamVoice` (`shared/sSound.cpp`)
-- `sSound::extractFadeStream` (`shared/sSound.cpp`)
-- `sSound::extractPlayStream` (`shared/sSound.cpp`)
-- `sSound::extractResumeStream` (`shared/sSound.cpp`)
-- `sSound::extractStopStream` (`shared/sSound.cpp`)
-- `sSound::fadeOutStream` (`shared/sSound.cpp`)
-- `sSound::getLowPriorityStreamVoice` (`shared/sSound.cpp`)
-- `sSound::getStreamCurrentPlayPosition` (`shared/sSound.cpp`)
-- `sSound::getStreamFreeArea` (`shared/sSound.cpp`)
-- `sSound::getStreamStatus` (`shared/sSound.cpp`)
-- `sSound::pauseStream` (`shared/sSound.cpp`)
-- `sSound::requestStream` (`shared/sSound.cpp`)
-- `sSound::resumeStream` (`shared/sSound.cpp`)
-- `sSound::setStreamEffectVolumeRatio` (`shared/sSound.cpp`)
-- `sSound::setStreamEntry` (`shared/sSound.cpp`)
-- `sSound::setStreamFadeIn` (`shared/sSound.cpp`)
+- `cTalkMsgData::getVoiceReqResource` (`recompilation/src/DD_ONLINE/prog/cTalkMsgData.cpp`)
+- `cpMotionSe::getChatStreamRequest` (`recompilation/src/DD_ONLINE/prog/cpMotionSe.cpp`)
+- `cpMotionSe::getStreamRequest` (`recompilation/src/DD_ONLINE/prog/cpMotionSe.cpp`)
+- `cpMotionSe::setChatVoice` (`recompilation/src/DD_ONLINE/prog/cpMotionSe.cpp`)
+- `cpTalkPawn::loadSoundData` (`recompilation/src/DD_ONLINE/prog/cpTalkPawn.cpp`)
+- `rSoundAreaInfo::load` (`recompilation/src/DD_ONLINE/prog/rSoundAreaInfo.cpp`)
+- `sSound::NativeVoice::getSilentDetect` (`recompilation/src/XFramework/sSound.cpp`)
+- `sSound::NativeVoiceStreamPS4::getSilentDetect` (`recompilation/src/XFramework/sSound.cpp`)
+- `sSound::StreamVoice::getRequest` (`recompilation/src/XFramework/sSound.cpp`)
+- `sSound::enumStreamVoice` (`recompilation/src/XFramework/sSound.cpp`)
+- `sSound::extractFadeStream` (`recompilation/src/XFramework/sSound.cpp`)
+- `sSound::extractPlayStream` (`recompilation/src/XFramework/sSound.cpp`)
+- `sSound::extractResumeStream` (`recompilation/src/XFramework/sSound.cpp`)
+- `sSound::extractStopStream` (`recompilation/src/XFramework/sSound.cpp`)
+- `sSound::fadeOutStream` (`recompilation/src/XFramework/sSound.cpp`)
+- `sSound::getLowPriorityStreamVoice` (`recompilation/src/XFramework/sSound.cpp`)
+- `sSound::getStreamCurrentPlayPosition` (`recompilation/src/XFramework/sSound.cpp`)
+- `sSound::getStreamFreeArea` (`recompilation/src/XFramework/sSound.cpp`)
+- `sSound::getStreamStatus` (`recompilation/src/XFramework/sSound.cpp`)
+- `sSound::pauseStream` (`recompilation/src/XFramework/sSound.cpp`)
+- `sSound::requestStream` (`recompilation/src/XFramework/sSound.cpp`)
+- `sSound::resumeStream` (`recompilation/src/XFramework/sSound.cpp`)
+- `sSound::setStreamEffectVolumeRatio` (`recompilation/src/XFramework/sSound.cpp`)
+- `sSound::setStreamEntry` (`recompilation/src/XFramework/sSound.cpp`)
+- `sSound::setStreamFadeIn` (`recompilation/src/XFramework/sSound.cpp`)
 - and 49 more
 
 <!-- data-model:generated end -->
@@ -265,7 +265,7 @@ A struct of 40 bytes (0x28); no base.
 ### Statistics
 
 <!-- data-model:statistics begin -->
-No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (1323 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+No value source: the reconstruction's own `load` ran over 1,323 files of this class, and no value of them is recorded; ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
 
 <!-- data-model:statistics end -->
 

@@ -24,18 +24,17 @@
 
 ## Values
 
-No `cEditValue` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 610 files of the resource classes that hold `cEditValue`; no value of `cEditValue` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `cEditValue::MyDTI::newInstance` (`shared/cEditParam.cpp`)
-- `uCharacterEdit::getEditValueParameter` (`shared/uCharacterEdit.cpp`)
-- `uGUICharacterEdit::getSliderPosFromVal` (`rCharacterEditCameraParam/uGUICharacterEdit.cpp`)
+- `uCharacterEdit::getEditValueParameter` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
+- `uGUICharacterEdit::getSliderPosFromVal` (`recompilation/src/DD_ONLINE/prog/uGUICharacterEdit.cpp`)
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rCharacterEdit`](../../resource-classes/game-data-other/rCharacterEdit.md)
+- The resource class: [`rCharacterEdit`](../../resource-classes/game-data-other/rCharacterEdit.md)
 
 <!-- data-model:generated end -->
 

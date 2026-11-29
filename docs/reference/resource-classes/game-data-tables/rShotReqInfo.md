@@ -24,7 +24,7 @@ Where an enemy fires its shots from: each record picks a shot by group and index
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 138 loose files; 138 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line, every load body proven; save: absent |
-| Load | 138 of 138 files (all-roots run t649) |
+| Load | 138 of 138 files |
 | Save | own 0; derived 138 of 138 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -47,7 +47,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/EM/EM010103/obj/em/em010103/params/em010103.sri` (1,100 bytes): 26 records of `cShotReqInfo` (80 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/EM/EM010103/obj/em/em010103/params/em010103.sri` (1,100 bytes): 26 records of `cShotReqInfo` (80 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mShotGroup` | `mShotIndex` | `mSetTarget` | `mJointNo` | `mIsConst` | `mOffsetPos` † | `mOffsetDir` † | `mIsLockOnTarget` |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -64,7 +64,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 Where an enemy fires each shot from: [`cShotReqInfo`](../../data-classes/game-data-tables/cShotReqInfo.md) records of a shot (group and index), a joint and offsets. 138 enemies carry a file. See [Enemy behaviour tables](../../../explanation/resources/enemy-behaviour-tables.md).
 
 <!-- data-model:generated begin -->
-The classes `rShotReqInfo` holds its data in, from the DWARF layout records: 2 types with 8 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rShotReqInfo` holds its data in: 2 types with 8 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rShotReqInfo.mmd"
@@ -99,32 +99,24 @@ No data members.
 
 ### Readers
 
-- `allocData` (`rShotReqInfo/rShotReqInfo.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cShotReqInfo::MyDTI::newInstance` (`rShotReqInfo/rShotReqInfo.cpp`)
-- `cpShlShotCtrl::setShotReqInfo` (`shared/cpShlShotCtrl.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rShotReqInfo/rShotReqInfo.cpp`)
-- `getDataNum` (`rShotReqInfo/rShotReqInfo.cpp`)
-- `load` (`rShotReqInfo/rShotReqInfo.cpp`)
-- `loadCore` (`rShotReqInfo/rShotReqInfo.cpp`)
-- `save` (`derived/rShotReqInfo.save.cpp`)
-- `~rTbl2` (`rShotReqInfo/rShotReqInfo.cpp`)
+- `cpShlShotCtrl::setShotReqInfo` (`recompilation/src/DD_ONLINE/prog/cpShlShotCtrl.cpp`)
+- `rTbl2<cShotReqInfo>::allocData` (`recompilation/src/DD_ONLINE/prog/rShotReqInfo.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rShotReqInfo`, which the export leaves out
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-From the reconstruction's own `load`, run over the client's files: 2940 records of `cShotReqInfo` in 137 files. Generated from the client's files; do not edit by hand.
+From the reconstruction's own `load`, run over the client's files: 2,940 records of `cShotReqInfo` in 137 files. Generated from the client's files; do not edit by hand.
 
-ddon-extractor's JSON agrees on all 17640 values compared in 137 files.
+ddon-extractor's JSON agrees on all 17,640 values compared in 137 files.
 
 #### Records per file
 
 | Files | Records | Fewest | Median | Most |
 | --- | --- | --- | --- | --- |
-| 137 | 2940 | 1 | 24 | 93 |
+| 137 | 2,940 | 1 | 24 | 93 |
 
 #### Records by path
 
@@ -132,18 +124,18 @@ Each run of digits is `#`.
 
 | Path | Files | Records |
 | --- | --- | --- |
-| `nativePC/rom/EM/EM#/obj/em/em#/params/*.sri` | 137 | 2940 |
+| `nativePC/rom/EM/EM#/obj/em/em#/params/*.sri` | 137 | 2,940 |
 
 #### Field values
 
 | Field | Offset | Values | Distinct | Least | Greatest | Commonest |
 | --- | --- | --- | --- | --- | --- | --- |
-| `mShotGroup` | 0x8 | 2940 | 2 | `0` | `1` | `0` (2634), `1` (306) |
-| `mShotIndex` | 0xc | 2940 | 92 | `0` | `120` | `0` (1737), `1` (126), `6` (81) |
-| `mSetTarget` | 0x10 | 2940 | 2 | `0` | `1` | `0` (2832), `1` (108) |
-| `mJointNo` | 0x14 | 2940 | 28 | `0` | `255` | `255` (2329), `4` (225), `8` (82) |
-| `mIsConst` | 0x18 | 2940 | 2 |  |  | `false` (2845), `true` (95) |
-| `mIsLockOnTarget` | 0x40 | 2940 | 1 |  |  | `false` (2940) |
+| `mShotGroup` | 0x8 | 2,940 | 2 | `0` | `1` | `0` (2,634), `1` (306) |
+| `mShotIndex` | 0xc | 2,940 | 92 | `0` | `120` | `0` (1,737), `1` (126), `6` (81) |
+| `mSetTarget` | 0x10 | 2,940 | 2 | `0` | `1` | `0` (2,832), `1` (108) |
+| `mJointNo` | 0x14 | 2,940 | 28 | `0` | `255` | `255` (2,329), `4` (225), `8` (82) |
+| `mIsConst` | 0x18 | 2,940 | 2 |  |  | `false` (2,845), `true` (95) |
+| `mIsLockOnTarget` | 0x40 | 2,940 | 1 |  |  | `false` (2,940) |
 
 #### Decoded sample
 

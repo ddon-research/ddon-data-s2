@@ -40,7 +40,7 @@ An [rTbl2](../../formats/rtbl2.md) table. After the version, `loadCore` (0x6d07a
 A pawn's priority thinking: a list of entries, each with a priority and the commands it runs, and the orders that switch it off. The pawn takes the highest entry that applies. *(inferred: the names)*
 
 <!-- data-model:generated begin -->
-The classes `rPriorityThink` holds its data in, from the DWARF layout records: 6 types with 8 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rPriorityThink` holds its data in: 6 types with 8 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rPriorityThink.mmd"
@@ -79,39 +79,39 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rPriorityThink.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cAIFSM::Core::ClearTransitionFromAllOnceParam::MyDTI::newInstance` (`rAIFSM/cAIFSM.cpp`)
-- `cAIResource::MyDTI::newInstance` (`shared/cAIObject.cpp`)
-- `cPrioThkCmd::MyDTI::newInstance` (`shared/rPriorityThink.cpp`)
-- `cPrioThkCmdAddAnimalCoop::check` (`shared/rPriorityThink.cpp`)
-- `cPrioThkCmdAddAnimalProtect::check` (`shared/rPriorityThink.cpp`)
-- `cPrioThkCmdAddBase::addResultAllEnemy` (`shared/rPriorityThink.cpp`)
-- `cPrioThkCmdAddBase::check` (`shared/rPriorityThink.cpp`)
-- `cPrioThkCmdAddBreakTarget::check` (`shared/rPriorityThink.cpp`)
-- `cPrioThkCmdAddCoreNearTarget::check` (`shared/rPriorityThink.cpp`)
-- `cPrioThkCmdAddEnemy::check` (`shared/rPriorityThink.cpp`)
-- `cPrioThkCmdAddEnemyClimb::check` (`shared/rPriorityThink.cpp`)
-- `cPrioThkCmdAddEnemyHp::check` (`shared/rPriorityThink.cpp`)
-- `cPrioThkCmdAddEnemyRange::check` (`shared/rPriorityThink.cpp`)
-- `cPrioThkCmdAddErosionRequest::check` (`shared/rPriorityThink.cpp`)
-- `cPrioThkCmdAddEvaluation::check` (`shared/rPriorityThink.cpp`)
-- `cPrioThkCmdAddHiPrioEnemy::check` (`shared/rPriorityThink.cpp`)
-- `cPrioThkCmdAddParty::check` (`shared/rPriorityThink.cpp`)
-- `cPrioThkCmdAddParty::checkEx` (`shared/rPriorityThink.cpp`)
-- `cPrioThkCmdAddParty::checkSub` (`shared/rPriorityThink.cpp`)
-- `cPrioThkCmdAddPartyAction::checkEx` (`shared/rPriorityThink.cpp`)
-- `cPrioThkCmdAddPartyHp::checkEx` (`shared/rPriorityThink.cpp`)
-- `cPrioThkCmdAddPartyHpForShift::checkEx` (`shared/rPriorityThink.cpp`)
-- `cPrioThkCmdAddPartyOcd::checkEx` (`shared/rPriorityThink.cpp`)
-- and 84 more
+- `cAIFSM::Core::ClearTransitionFromAllOnceParam::MyDTI::newInstance` (`recompilation/src/XFramework/cAIFSM.cpp`)
+- `cPawnActInterActBindAnchor::load` (`recompilation/src/DD_ONLINE/prog/cPawnActInterface.cpp`)
+- `cPrioThkCmdAddAnimalCoop::check` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmdAddAnimalProtect::check` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmdAddBase::addResultAllEnemy` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmdAddBase::check` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmdAddBreakTarget::check` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmdAddCoreNearTarget::check` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmdAddEnemy::check` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmdAddEnemyClimb::check` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmdAddEnemyHp::check` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmdAddEnemyRange::check` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmdAddErosionRequest::check` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmdAddEvaluation::check` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmdAddHiPrioEnemy::check` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmdAddParty::check` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmdAddParty::checkEx` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmdAddParty::checkSub` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmdAddPartyAction::checkEx` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmdAddPartyHp::checkEx` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmdAddPartyHpForShift::checkEx` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmdAddPartyOcd::checkEx` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmdAddPartyStamina::checkEx` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmdAddPartyStatus::checkEx` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmdConCureSpot::check` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- and 73 more
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (1 file read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+No value source: the reconstruction's own `load` ran over 1 file of this class, and no value of them is recorded; ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
 
 <!-- data-model:statistics end -->
 

@@ -65,7 +65,7 @@ The first 8 of 12 members.
 A scheduler is a timeline. Its file is one block that the load relocates in place: a header with the length in frames, then tracks, each a key-frame curve of one typed value (an integer, a float, a vector, a matrix, a string, a resource and more) that drives a property of a unit, a system or an object over time. Root and object tracks group the others, so a timeline nests as unit, then its properties, then their keys; the strings and resource paths sit in one `meta_data` area. Resource tracks make the load create what the timeline plays: over the 2,476 files it creates 7,633 textures, 5,868 effect animations, 5,329 models, 922 effect lists, 454 motion lists, 331 sound stream requests and more, and 37 files create a camera list ([rCameraList](rCameraList.md)). Events play schedulers as their cut scenes ([Events, cutscenes and the scenario](../../../explanation/features/events.md)); stages use them for their sky, light and animated scenery ([Weather and time](../../../explanation/features/weather.md)).
 
 <!-- data-model:generated begin -->
-The classes `rScheduler` holds its data in, from the DWARF layout records: 4 types with 28 fields, 3 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rScheduler` holds its data in: 4 types with 28 fields; of the types, its own code names 3 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rScheduler.mmd"
@@ -99,9 +99,9 @@ A struct of 80 bytes (0x50); no base.
 | 0x4 | `version` | `u16` |  | The format version, which must equal `DATA_VERSION`. |
 | 0x6 | `track_num` | `u16` |  | The number of `TRACK` records that follow the header. |
 | 0x8 | `crc` | `u32` |  | A checksum of the timeline's content, not checked by `load`. *(inferred: the name)* |
-| 0xc | `frame_max` | `u32` |  | The timeline's length in frames, the low 24 bits of the word. *(inferred: the name)* |
-| 0xc | `floor_frame` | `u32` |  | One bit: whether the playing frame is rounded down to whole frames. *(inferred: the name)* |
-| 0xc | `reserved` | `u32` |  | The word's last 7 bits, unused. |
+| 0xc, bit 0 | `frame_max` | `u32 : 24` | 24 bits | The timeline's length in frames, the low 24 bits of the word. *(inferred: the name)* |
+| 0xc, bit 24 | `floor_frame` | `u32 : 1` | 1 bits | One bit: whether the playing frame is rounded down to whole frames. *(inferred: the name)* |
+| 0xc, bit 25 | `reserved` | `u32 : 7` | 7 bits | The word's last 7 bits, unused. |
 | 0x10 | `base_track` | `u32` |  | The index of the track the others hang under. *(inferred: the name)* |
 | 0x18 | `meta_data` | `u8*` |  | An offset into the block that `load` turns into a pointer: the track and property names, the string values and the resource references (a DTI id and a path each). |
 | 0x20 | `track` | `rScheduler::TRACK[1]` | 48 | The first of the `track_num` `TRACK` records, which follow one another. |
@@ -112,8 +112,8 @@ A struct of 4 bytes (0x4); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `frame` | `u32` |  | The key's frame on the timeline, the low 24 bits of the key word. *(inferred: the name)* |
-| 0x0 | `mode` | `u32` |  | The key's interpolation, the word's top 8 bits, a `rScheduler::KEY::MODE` (constant, offset, trigger, linear, float offset, Hermite). |
+| 0x0, bit 0 | `frame` | `u32 : 24` | 24 bits | The key's frame on the timeline, the low 24 bits of the key word. *(inferred: the name)* |
+| 0x0, bit 24 | `mode` | `u32 : 8` | 8 bits | The key's interpolation, the word's top 8 bits, a `rScheduler::KEY::MODE` (constant, offset, trigger, linear, float offset, Hermite). |
 
 #### `rScheduler::MyDTI`
 
@@ -127,9 +127,9 @@ A struct of 48 bytes (0x30); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `track_type` | `u32` |  | The track's kind, a `rScheduler::TRACK::TYPE` in the word's low 8 bits; `load` treats root and object tracks, unit and system tracks and value tracks differently. |
-| 0x0 | `prop_type` | `u32` |  | The type of the property a value track drives, 8 bits. *(inferred: the name)* |
-| 0x0 | `key_num` | `u32` |  | The number of key frames of the track, 16 bits; for a resource track the number of resources `load` creates. |
+| 0x0, bit 0 | `track_type` | `u32 : 8` | 8 bits | The track's kind, a `rScheduler::TRACK::TYPE` in the word's low 8 bits; `load` treats root and object tracks, unit and system tracks and value tracks differently. |
+| 0x0, bit 8 | `prop_type` | `u32 : 8` | 8 bits | The type of the property a value track drives, 8 bits. *(inferred: the name)* |
+| 0x0, bit 16 | `key_num` | `u32 : 16` | 16 bits | The number of key frames of the track, 16 bits; for a resource track the number of resources `load` creates. |
 | 0x4 | `(anonymous)` | `rScheduler::TRACK::anonymous_type` |  | A union: the fields after it at the same offset are alternative readings of the same bytes, chosen by the track's kind. |
 | 0x4 | `parent_index` | `u32` |  | The index of the track this one belongs to, so that property tracks hang under their unit's track. *(inferred: the name)* |
 | 0x4 | `move_line` | `s32` |  | The movement line the unit follows, in the other reading of the word. *(inferred: the name)* |
@@ -181,26 +181,26 @@ A struct of 48 bytes (0x30); no base.
 
 ### Readers
 
-- `rStageInfo::setFltScheduler` (`rStageInfo/rStageInfo.cpp`)
-- `rStageInfo::setScrScheduler` (`rStageInfo/rStageInfo.cpp`)
-- `rWeatherStageInfo::load` (`shared/rWeatherInfo.cpp`)
-- `save` (`derived/rScheduler.save.cpp`)
-- `uScheduler::getMarker` (`shared/uScheduler.cpp`)
-- `uScheduler::getUnitIndex` (`shared/uScheduler.cpp`)
-- `uScheduler::setData` (`shared/uScheduler.cpp`)
+- `rStageInfo::setFltScheduler` (`recompilation/src/DD_ONLINE/prog/rStageInfo.cpp`)
+- `rStageInfo::setScrScheduler` (`recompilation/src/DD_ONLINE/prog/rStageInfo.cpp`)
+- `rWeatherStageInfo::load` (`recompilation/src/DD_ONLINE/prog/rWeatherInfo.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rScheduler`, which the export leaves out
+- `uScheduler::getMarker` (`recompilation/src/XFramework/uScheduler.cpp`)
+- `uScheduler::getUnitIndex` (`recompilation/src/XFramework/uScheduler.cpp`)
+- `uScheduler::setData` (`recompilation/src/XFramework/uScheduler.cpp`)
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 277495 records in 2476 files. Generated from the client's files; do not edit by hand.
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (no value of these files is recorded from the reconstruction's own `load`): 277,495 records in 2,476 files. The values below are the extractor's reading, which the reconstruction does not confirm: where its decoder slips, they are not the class's values. Generated from the client's files; do not edit by hand.
 
 #### Records per file
 
 | Files | Records | Fewest | Median | Most |
 | --- | --- | --- | --- | --- |
-| 2476 | 277495 | 1 | 22 | 3317 |
+| 2,476 | 277,495 | 1 | 22 | 3,317 |
 
 #### Records by path
 
@@ -208,16 +208,16 @@ Each run of digits is `#`.
 
 | Path | Files | Records |
 | --- | --- | --- |
-| `nativePC/rom/event/st#/st#ev#/event/st#/ev#/sdl/*.sdl` | 368 | 7339 |
-| `nativePC/rom/stage/pd#/pd#_ver#_#/scr/pd/pd#/sdl/*.sdl` | 367 | 65071 |
-| `nativePC/rom/stage/st#/st#/scr/rm/rm#/sdl/*.sdl` | 308 | 74303 |
-| `nativePC/rom/stage/st#/st#/effect/sdl/li/*.sdl` | 293 | 4102 |
-| `nativePC/rom/stage/st#/st#/effect/sdl/la/*.sdl` | 290 | 1160 |
-| `nativePC/rom/stage/st#/st#/scr/pd/pd#/sdl/*.sdl` | 288 | 19287 |
-| `nativePC/rom/stage/pd#/pd#_#/scr/pd/pd#/sdl/*.sdl` | 204 | 29736 |
-| `nativePC/rom/event/st#/st#ev#/event/st#/ev#/*.sdl` | 170 | 29337 |
-| `nativePC/rom/stage/st#/st#/scr/sky/*.sdl` | 60 | 7620 |
-| `nativePC/rom/stage/st#/st#_#/scr/fd/sdl/*.sdl` | 41 | 11563 |
+| `nativePC/rom/event/st#/st#ev#/event/st#/ev#/sdl/*.sdl` | 368 | 7,339 |
+| `nativePC/rom/stage/pd#/pd#_ver#_#/scr/pd/pd#/sdl/*.sdl` | 367 | 65,071 |
+| `nativePC/rom/stage/st#/st#/scr/rm/rm#/sdl/*.sdl` | 308 | 74,303 |
+| `nativePC/rom/stage/st#/st#/effect/sdl/li/*.sdl` | 293 | 4,102 |
+| `nativePC/rom/stage/st#/st#/effect/sdl/la/*.sdl` | 290 | 1,160 |
+| `nativePC/rom/stage/st#/st#/scr/pd/pd#/sdl/*.sdl` | 288 | 19,287 |
+| `nativePC/rom/stage/pd#/pd#_#/scr/pd/pd#/sdl/*.sdl` | 204 | 29,736 |
+| `nativePC/rom/event/st#/st#ev#/event/st#/ev#/*.sdl` | 170 | 29,337 |
+| `nativePC/rom/stage/st#/st#/scr/sky/*.sdl` | 60 | 7,620 |
+| `nativePC/rom/stage/st#/st#_#/scr/fd/sdl/*.sdl` | 41 | 11,563 |
 
 And 18 patterns more.
 
@@ -225,24 +225,24 @@ And 18 patterns more.
 
 | Field | Offset | Values | Distinct | Least | Greatest | Commonest |
 | --- | --- | --- | --- | --- | --- | --- |
-| `Dtiid` |  | 277495 | 105 | `0` | `2110580646` | `0` (255024), `460849085` (6402), `517287601` (2628) |
-| `KeyNum` |  | 277495 | 70 | `0` | `107` | `1` (242953), `0` (26978), `2` (1105) |
-| `ParentIndex` |  | 277495 | 1724 | `0` | `3311` | `1` (18265), `23` (12522), `17` (7585) |
-| `PropType` |  | 277495 | 19 | `0` | `128` | `12` (100623), `6` (60379), `20` (35146) |
-| `PropTypeName` |  | 277495 | 19 |  |  | `"TYPE_F32"` (100623), `"TYPE_U32"` (60379), `"TYPE_VECTOR3"` (35146) |
-| `TrackType` |  | 277495 | 13 | `1` | `16` | `9` (100623), `6` (69503), `8` (35353) |
-| `TrackTypeName` |  | 277495 | 13 |  |  | `"TYPE_FLOAT"` (100623), `"TYPE_INT"` (69503), `"TYPE_VECTOR"` (35353) |
-| `UnitGroup` |  | 277495 | 3 | `0` | `32` | `0` (277217), `4` (207), `32` (71) |
-| `ResourceName` |  | 22471 | 104 |  |  | `"uBlinkPointLight"` (6402), `"uScrBaseModel"` (2628), `"uPointShadowExt"` (2395) |
-| `TrackName` |  | 274739 | 3420 |  |  | `"mGroup"` (11005), `"mColor"` (10479), `"mPos"` (9293) |
-| `KeyFrame[].Frame` |  | 353458 | 2378 | `0` | `7712` | `0` (250510), `1495` (512), `360` (492) |
-| `KeyFrame[].Mode` |  | 353458 | 5 | `0` | `5` | `0` (205449), `3` (134865), `1` (10352) |
-| `KeyFrame[].ModeType` |  | 353458 | 5 |  |  | `"MODE_CONSTANT"` (205449), `"MODE_LINEAR"` (134865), `"MODE_OFFSET"` (10352) |
+| `Dtiid` |  | 277,495 | 105 | `0` | `2110580646` | `0` (255,024), `460849085` (6,402), `517287601` (2,628) |
+| `KeyNum` |  | 277,495 | 70 | `0` | `107` | `1` (242,953), `0` (26,978), `2` (1,105) |
+| `ParentIndex` |  | 277,495 | 1,724 | `0` | `3311` | `1` (18,265), `23` (12,522), `17` (7,585) |
+| `PropType` |  | 277,495 | 19 | `0` | `128` | `12` (100,623), `6` (60,379), `20` (35,146) |
+| `PropTypeName` |  | 277,495 | 19 |  |  | `"TYPE_F32"` (100,623), `"TYPE_U32"` (60,379), `"TYPE_VECTOR3"` (35,146) |
+| `TrackType` |  | 277,495 | 13 | `1` | `16` | `9` (100,623), `6` (69,503), `8` (35,353) |
+| `TrackTypeName` |  | 277,495 | 13 |  |  | `"TYPE_FLOAT"` (100,623), `"TYPE_INT"` (69,503), `"TYPE_VECTOR"` (35,353) |
+| `UnitGroup` |  | 277,495 | 3 | `0` | `32` | `0` (277,217), `4` (207), `32` (71) |
+| `ResourceName` |  | 22,471 | 104 |  |  | `"uBlinkPointLight"` (6,402), `"uScrBaseModel"` (2,628), `"uPointShadowExt"` (2,395) |
+| `TrackName` |  | 274,739 | 3,420 |  |  | `"mGroup"` (11,005), `"mColor"` (10,479), `"mPos"` (9,293) |
+| `KeyFrame[].Frame` |  | 353,458 | 2,378 | `0` | `7712` | `0` (250,510), `1495` (512), `360` (492) |
+| `KeyFrame[].Mode` |  | 353,458 | 5 | `0` | `5` | `0` (205,449), `3` (134,865), `1` (10,352) |
+| `KeyFrame[].ModeType` |  | 353,458 | 5 |  |  | `"MODE_CONSTANT"` (205,449), `"MODE_LINEAR"` (134,865), `"MODE_OFFSET"` (10,352) |
 | `KeyValue[].W` |  | 471 | 5 | `0.0` | `1.0` | `0.0` (280), `1.0` (117), `0.75` (71) |
-| `KeyValue[].X` |  | 59756 | over 10000 | `-282681.6` | `114052.234` | `0.0` (11790), `3.0` (2515), `6.509271` (2052) |
-| `KeyValue[].Y` |  | 59756 | over 10000 | `-41963.06` | `92666.0` | `0.0` (11060), `1.0` (3033), `3.173921` (2052) |
-| `KeyValue[].Z` |  | 58902 | over 10000 | `-360976.0` | `195424.94` | `0.0` (11817), `1.0` (2145), `1.041484` (2052) |
-| `KeyValue` |  | 214180 | 4727 |  |  | `[true]` (23467), `[1.0]` (21978), `[0.0]` (20778) |
+| `KeyValue[].X` |  | 59,756 | over 10,000 | `-282681.6` | `114052.234` | `0.0` (11,790), `3.0` (2,515), `6.509271` (2,052) |
+| `KeyValue[].Y` |  | 59,756 | over 10,000 | `-41963.06` | `92666.0` | `0.0` (11,060), `1.0` (3,033), `3.173921` (2,052) |
+| `KeyValue[].Z` |  | 58,902 | over 10,000 | `-360976.0` | `195424.94` | `0.0` (11,817), `1.0` (2,145), `1.041484` (2,052) |
+| `KeyValue` |  | 214,180 | 4,727 |  |  | `[true]` (23,467), `[1.0]` (21,978), `[0.0]` (20,778) |
 | `KeyValue[].M1.W` |  | 154 | 2 | `-431602080.0` | `0.0` | `0.0` (139), `-431602080.0` (15) |
 | `KeyValue[].M1.X` |  | 154 | 21 | `-431602080.0` | `1.058699` | `1.0` (110), `-431602080.0` (15), `-0.482686` (3) |
 | `KeyValue[].M1.Y` |  | 154 | 19 | `-431602080.0` | `0.410013` | `0.0` (111), `-431602080.0` (15), `-0.111328` (3) |
@@ -264,8 +264,8 @@ And 18 patterns more.
 
 | Class | Objects |
 | --- | --- |
-| `SchedulerKey` | 353458 |
-| `SchedulerTrack` | 277495 |
+| `SchedulerKey` | 353,458 |
+| `SchedulerTrack` | 277,495 |
 
 #### Decoded sample
 

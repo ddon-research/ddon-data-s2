@@ -34,7 +34,7 @@ A default [rTbl2](../../formats/rtbl2.md) table: version, record count (32), the
 
 ## Sample values
 
-`nativePC/rom/ui/menu_cmn/ui/02_clan/emblemColorTable.ect` (520 bytes): 32 records of `cEmblemColorTable` (16 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/ui/menu_cmn/ui/02_clan/emblemColorTable.ect` (520 bytes): 32 records of `cEmblemColorTable` (16 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mColorNo` |
 | --- |
@@ -51,7 +51,7 @@ A default [rTbl2](../../formats/rtbl2.md) table: version, record count (32), the
 The colours a clan emblem can be painted in, by number. *(inferred: the names)*
 
 <!-- data-model:generated begin -->
-The classes `rEmblemColorTable` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rEmblemColorTable` holds its data in: 2 types with 2 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rEmblemColorTable.mmd"
@@ -86,15 +86,7 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cEmblemColorTable::MyDTI::newInstance` (`rEmblemColorTable/rEmblemColorTable.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rEmblemColorTable/rEmblemColorTable.cpp`)
-- `getDataNum` (`rEmblemColorTable/rEmblemColorTable.cpp`)
-- `load` (`rEmblemColorTable/rEmblemColorTable.cpp`)
-- `loadCore` (`rEmblemColorTable/rEmblemColorTable.cpp`)
-- `save` (`derived/rEmblemColorTable.save.cpp`)
-- `~rTbl2` (`rEmblemColorTable/rEmblemColorTable.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rEmblemColorTable`, which the export leaves out
 
 <!-- data-model:generated end -->
 

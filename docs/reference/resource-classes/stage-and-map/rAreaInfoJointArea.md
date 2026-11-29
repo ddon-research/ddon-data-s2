@@ -55,7 +55,7 @@ A table that pairs a joint-area id with an area id: which area each joint area b
 Area info joint area pairs a joint-area id with an area. The names show this much; what a joint area is in the game is not established here.
 
 <!-- data-model:generated begin -->
-The classes `rAreaInfoJointArea` holds its data in, from the DWARF layout records: 3 types with 2 fields, 3 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rAreaInfoJointArea` holds its data in: 3 types with 2 fields; of the types, its own code names 3 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rAreaInfoJointArea.mmd"
@@ -102,15 +102,14 @@ No data members.
 
 ### Readers
 
-- `nDDOIO::readMtArray` (`rAreaInfoJointArea/rAreaInfoJointArea.cpp`)
-- `~MtTypedArray` (`rAreaInfoJointArea/rAreaInfoJointArea.cpp`)
+No function outside these classes' own methods names them.
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 24 records in 1 file. Generated from the client's files; do not edit by hand.
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (no value of these files is recorded from the reconstruction's own `load`): 24 records in 1 file. The values below are the extractor's reading, which the reconstruction does not confirm: where its decoder slips, they are not the class's values. Generated from the client's files; do not edit by hand.
 
 #### Records per file
 

@@ -26,23 +26,20 @@
 
 ## Values
 
-No `cAIPawnAutoMotionNode` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 1 file of the resource classes that hold `cAIPawnAutoMotionNode`; no value of `cAIPawnAutoMotionNode` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `cAIPawnAutoMotionNode::MyDTI::newInstance` (`shared/rAIPawnAutoWordTbl.cpp`)
-- `nDDOIO::readMtArray` (`shared/rAIPawnAutoWordTbl.cpp`)
-- `rAIPawnAutoMotionTbl::getData` (`shared/rAIPawnAutoWordTbl.cpp`)
-- `sAIPawnTalkMgr::lotAIPawnTalkMotioin` (`shared/sAIPawnTalkMgr.cpp`)
-- `sAIPawnTalkMgr::lotAIPawnTalkWaitFrame` (`shared/sAIPawnTalkMgr.cpp`)
-- `sAIPawnTalkMgr::lotPawnTalkMotNode` (`shared/sAIPawnTalkMgr.cpp`)
-- `sAIPawnTalkMgr::searchAIPawnTalkMotion` (`shared/sAIPawnTalkMgr.cpp`)
-- `save` (`derived/rAIPawnAutoMotionTbl.save.cpp`)
-- `~MtTypedArray` (`shared/rAIPawnAutoWordTbl.cpp`)
+- `rAIPawnAutoMotionTbl::getData` (`recompilation/src/DD_ONLINE/prog/rAIPawnAutoWordTbl.cpp`)
+- `sAIPawnTalkMgr::lotAIPawnTalkMotioin` (`recompilation/src/DD_ONLINE/prog/sAIPawnTalkMgr.cpp`)
+- `sAIPawnTalkMgr::lotAIPawnTalkWaitFrame` (`recompilation/src/DD_ONLINE/prog/sAIPawnTalkMgr.cpp`)
+- `sAIPawnTalkMgr::lotPawnTalkMotNode` (`recompilation/src/DD_ONLINE/prog/sAIPawnTalkMgr.cpp`)
+- `sAIPawnTalkMgr::searchAIPawnTalkMotion` (`recompilation/src/DD_ONLINE/prog/sAIPawnTalkMgr.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rAIPawnAutoMotionTbl`, which the export leaves out
 
 ## Related
 
 - Base: [`cAIResource`](cAIResource.md)
-- The resource: [`rAIPawnAutoMotionTbl`](../../resource-classes/ai-and-fsm/rAIPawnAutoMotionTbl.md)
+- The resource class: [`rAIPawnAutoMotionTbl`](../../resource-classes/ai-and-fsm/rAIPawnAutoMotionTbl.md)
 
 <!-- data-model:generated end -->

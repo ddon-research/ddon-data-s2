@@ -24,7 +24,7 @@ The clothes worn in the player's room: each record gives an item and a type, the
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 1 of 1 file (all-roots run t649; golden t661 the same) |
+| Load | 1 of 1 file |
 | Save | own 0; derived 1 of 1 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -43,7 +43,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/MyRoom/etc/npc/roomwear.rwr` (512 bytes): 14 records of `cRoomWearParam` (48 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/MyRoom/etc/npc/roomwear.rwr` (512 bytes): 14 records of `cRoomWearParam` (48 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
 | --- | --- | --- | --- | --- | --- |
@@ -63,7 +63,7 @@ The first 8 of 16 members. [ddon-extractor](../../glossary.md#ddon-extractor)'s 
 What the player and [pawns](../../glossary.md#pawn) wear in the room, the bath and bed: 14 [`cRoomWearParam`](../../data-classes/game-data-tables/cRoomWearParam.md) outfits, each a room-wear item ("Arisen's Loungewear (Type 1)", "Servant's Sleepwear (Type 1)") and the equipment it shows on a male and a female body, slot by slot, as item ids. The slot codes are the item list's equipment categories (`AB` body armour, `WB` clothing top, `AL` leg armour, ...). See [My room data](../../../explanation/resources/my-room-data.md).
 
 <!-- data-model:generated begin -->
-The classes `rRoomWearParam` holds its data in, from the DWARF layout records: 2 types with 16 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rRoomWearParam` holds its data in: 2 types with 16 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rRoomWearParam.mmd"
@@ -98,16 +98,8 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cRoomWearParam::MyDTI::newInstance` (`rRoomWearParam/rRoomWearParam.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rRoomWearParam/rRoomWearParam.cpp`)
-- `getDataNum` (`rRoomWearParam/rRoomWearParam.cpp`)
-- `load` (`rRoomWearParam/rRoomWearParam.cpp`)
-- `loadCore` (`rRoomWearParam/rRoomWearParam.cpp`)
-- `sMyRoom::setRoomWearResource` (`shared/sMyRoom.cpp`)
-- `save` (`derived/rRoomWearParam.save.cpp`)
-- `~rTbl2` (`rRoomWearParam/rRoomWearParam.cpp`)
+- `sMyRoom::setRoomWearResource` (`recompilation/src/DD_ONLINE/prog/sMyRoom.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rRoomWearParam`, which the export leaves out
 
 <!-- data-model:generated end -->
 
@@ -153,7 +145,7 @@ Each run of digits is `#`.
 | `mWL_W` | 0x28 | 14 | 7 | `0` | `8763` | `0` (4), `1005` (2), `8723` (2) |
 | `mAC_W` | 0x2a | 14 | 1 | `0` | `0` | `0` (14) |
 
-Names from [`names.tsv`](../../names/names.tsv), the game's message files: `ui/gui_cmn/ui/00_message/common/item_name.gmd` (`ITEM_NAME_9052`, `ITEM_NAME_9102`).
+The names come from the game's message files (`item_name.gmd`), joined to the ids as the [name index](../../names/index.md) describes.
 
 #### Decoded sample
 

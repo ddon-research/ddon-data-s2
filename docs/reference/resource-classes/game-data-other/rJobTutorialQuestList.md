@@ -49,7 +49,7 @@ The job tutorial [quests](../../glossary.md#quest): a list of quest ids *([infer
 The list of the job tutorial quests: 14 quest ids, the jobs' Tactics Trials (60000001 is "Fighter Tactics Trial: Break Attack", 60000004 "Priest Tactics Trial: Purification", the names resolved through the quest list). [Tutorials and guides](../../../explanation/features/tutorials.md) explains how they open.
 
 <!-- data-model:generated begin -->
-The classes `rJobTutorialQuestList` holds its data in, from the DWARF layout records: 4 types with 2 fields, 4 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rJobTutorialQuestList` holds its data in: 4 types with 2 fields; of the types, its own code names 4 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rJobTutorialQuestList.mmd"
@@ -102,39 +102,39 @@ No data members.
 
 ### Readers
 
-- `cCycleQuestManagerBase::getCycleContentsPeriodFromQuestId` (`shared/cCycleQuestManagerBase.cpp`)
-- `cCycleQuestManagerBase::getMainTaskQuestId` (`shared/cCycleQuestManagerBase.cpp`)
-- `cCycleQuestManagerBase::getQuestId` (`shared/cCycleQuestManagerBase.cpp`)
-- `cCycleQuestManagerBase::getQuestTask` (`shared/cCycleQuestManagerBase.cpp`)
-- `cCycleQuestManagerBase::registMainTask` (`shared/cCycleQuestManagerBase.cpp`)
-- `cCycleQuestSubCategoryManager::getQuestId` (`shared/cCycleQuestSubCategoryManager.cpp`)
-- `cCycleQuestSubCategoryManager::registMainTask` (`shared/cCycleQuestSubCategoryManager.cpp`)
-- `cEndContentsManager::getDistEndContentsQuestId` (`shared/cEndContentsManager.cpp`)
-- `cEndContentsManager::getMainTaskQuestId` (`shared/cEndContentsManager.cpp`)
-- `cEndContentsManager::registMainTask` (`shared/cEndContentsManager.cpp`)
-- `cEndContentsManager::setPlayStartQuestId` (`shared/cEndContentsManager.cpp`)
-- `cFSMBase::stateUpdateMainQuestFlagOn` (`rAIFSM/cFSMBase.cpp`)
-- `cGroupParam::isQuestLayoutFlag` (`shared/rLayoutGroupParam.cpp`)
-- `cLightQuestManager::addLightQuestInfo` (`shared/cLightQuestManager.cpp`)
-- `cLightQuestManager::getLightQuestInfo` (`shared/cLightQuestManager.cpp`)
-- `cQuestManagerBase::getQuestTask` (`shared/cQuestManagerBase.cpp`)
-- `cQuestManagerBase::newInstanceTask` (`shared/cQuestManagerBase.cpp`)
-- `cQuestManagerBase::registTask` (`shared/cQuestManagerBase.cpp`)
-- `cQuestMarkerManager::cMarkerTask::getTargetQuestId` (`shared/cQuestMarkerManager.cpp`)
-- `cQuestMarkerManager::hasMarkerNpc` (`shared/cQuestMarkerManager.cpp`)
-- `cQuestMarkerManager::loadQuestSetMarker` (`shared/cQuestMarkerManager.cpp`)
-- `cQuestMarkerManager::releaseQuestSetMarker` (`shared/cQuestMarkerManager.cpp`)
-- `cQuestResourceLoadManager::addQuestId` (`rCharacterEditCameraParam/cQuestResourceLoadManager.cpp`)
-- `cQuestResourceLoadManager::cLoadTask::addQuestId` (`rCharacterEditCameraParam/cQuestResourceLoadManager.cpp`)
-- `cQuestResourceManager::cQuestResource::init` (`shared/cQuestResourceManager.cpp`)
-- and 84 more
+- `cCycleQuestManagerBase::getCycleContentsPeriodFromQuestId` (`recompilation/src/DD_ONLINE/prog/cCycleQuestManagerBase.cpp`)
+- `cCycleQuestManagerBase::getMainTaskQuestId` (`recompilation/src/DD_ONLINE/prog/cCycleQuestManagerBase.cpp`)
+- `cCycleQuestManagerBase::getQuestId` (`recompilation/src/DD_ONLINE/prog/cCycleQuestManagerBase.cpp`)
+- `cCycleQuestManagerBase::getQuestTask` (`recompilation/src/DD_ONLINE/prog/cCycleQuestManagerBase.cpp`)
+- `cCycleQuestManagerBase::registMainTask` (`recompilation/src/DD_ONLINE/prog/cCycleQuestManagerBase.cpp`)
+- `cCycleQuestSubCategoryManager::getQuestId` (`recompilation/src/DD_ONLINE/prog/cCycleQuestSubCategoryManager.cpp`)
+- `cCycleQuestSubCategoryManager::registMainTask` (`recompilation/src/DD_ONLINE/prog/cCycleQuestSubCategoryManager.cpp`)
+- `cEndContentsManager::getDistEndContentsQuestId` (`recompilation/src/DD_ONLINE/prog/cEndContentsManager.cpp`)
+- `cEndContentsManager::getMainTaskQuestId` (`recompilation/src/DD_ONLINE/prog/cEndContentsManager.cpp`)
+- `cEndContentsManager::registMainTask` (`recompilation/src/DD_ONLINE/prog/cEndContentsManager.cpp`)
+- `cEndContentsManager::setPlayStartQuestId` (`recompilation/src/DD_ONLINE/prog/cEndContentsManager.cpp`)
+- `cFSMBase::stateUpdateMainQuestFlagOn` (`recompilation/src/DD_ONLINE/prog/cFSMBase.cpp`)
+- `cGroupParam::isQuestLayoutFlag` (`recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.cpp`)
+- `cLightQuestManager::addLightQuestInfo` (`recompilation/src/DD_ONLINE/prog/cLightQuestManager.cpp`)
+- `cLightQuestManager::getLightQuestInfo` (`recompilation/src/DD_ONLINE/prog/cLightQuestManager.cpp`)
+- `cQuestManagerBase::getQuestTask` (`recompilation/src/DD_ONLINE/prog/cQuestManagerBase.cpp`)
+- `cQuestManagerBase::newInstanceTask` (`recompilation/src/DD_ONLINE/prog/cQuestManagerBase.cpp`)
+- `cQuestManagerBase::registTask` (`recompilation/src/DD_ONLINE/prog/cQuestManagerBase.cpp`)
+- `cQuestMarkerManager::cMarkerTask::getTargetQuestId` (`recompilation/src/DD_ONLINE/prog/cQuestMarkerManager.cpp`)
+- `cQuestMarkerManager::hasMarkerNpc` (`recompilation/src/DD_ONLINE/prog/cQuestMarkerManager.cpp`)
+- `cQuestMarkerManager::loadQuestSetMarker` (`recompilation/src/DD_ONLINE/prog/cQuestMarkerManager.cpp`)
+- `cQuestMarkerManager::releaseQuestSetMarker` (`recompilation/src/DD_ONLINE/prog/cQuestMarkerManager.cpp`)
+- `cQuestResourceLoadManager::addQuestId` (`recompilation/src/DD_ONLINE/prog/cQuestResourceLoadManager.cpp`)
+- `cQuestResourceLoadManager::cLoadTask::addQuestId` (`recompilation/src/DD_ONLINE/prog/cQuestResourceLoadManager.cpp`)
+- `cQuestResourceManager::cQuestResource::init` (`recompilation/src/DD_ONLINE/prog/cQuestResourceManager.cpp`)
+- and 81 more
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 14 records in 1 file. Generated from the client's files; do not edit by hand.
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (no value of these files is recorded from the reconstruction's own `load`): 14 records in 1 file. The values below are the extractor's reading, which the reconstruction does not confirm: where its decoder slips, they are not the class's values. Generated from the client's files; do not edit by hand.
 
 #### Records per file
 
@@ -158,7 +158,7 @@ Each run of digits is `#`.
 | `QuestName.En` |  | 14 | 14 |  |  | `"Alchemist Tactics Trial: Alchemy"` (1), `"Element Archer Tactics Trial: A Magick B…"` (1), `"Fighter Tactics Trial: A Stubborn Shield"` (1) |
 | `QuestName.Jp` |  | 14 | 14 |  |  | `"Alchemist Tactics Trial: Alchemy"` (1), `"Element Archer Tactics Trial: A Magick B…"` (1), `"Fighter Tactics Trial: A Stubborn Shield"` (1) |
 
-Names from [`names.tsv`](../../names/names.tsv), the game's message files: `quest/q60000001/ui/00_message/quest_info/q60000001_00.gmd` (`q60000001_00_19`); `quest/q60000003/ui/00_message/quest_info/q60000003_00.gmd` (`q60000003_00_20`); `quest/q60000004/ui/00_message/quest_info/q60000004_00.gmd` (`q60000004_00_21`); `quest/q60200050/ui/00_message/quest_info/q60200050_00.gmd` (`q60200050_00_172`).
+The names come from the game's message files (`q60000001_00.gmd`, `q60000003_00.gmd`, `q60000004_00.gmd`, `q60200050_00.gmd`), joined to the ids as the [name index](../../names/index.md) describes.
 
 #### Classes the extractor names
 

@@ -20,20 +20,20 @@
 
 ## Values
 
-No `nGUI::ICON_INFO` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 3 files of the resource classes that hold `nGUI::ICON_INFO`; no value of `nGUI::ICON_INFO` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `rGUIIconInfo::clear` (`rGUIIconInfo/rGUIIconInfo.cpp`)
-- `rGUIIconInfo::createIconInfo` (`rGUIIconInfo/rGUIIconInfo.cpp`)
-- `rGUIIconInfo::load` (`rGUIIconInfo/rGUIIconInfo.cpp`)
-- `rGUIIconInfo::save` (`rGUIIconInfo/rGUIIconInfo.cpp`)
-- `rGUIIconInfo::~rGUIIconInfo` (`rGUIIconInfo/rGUIIconInfo.cpp`)
-- `sGUI::analyzeTagIcon` (`shared/sGUI.cpp`)
-- `sGUIExt::analyzeTagIcon` (`shared/sGUIExt.cpp`)
+- `rGUIIconInfo::clear` (`recompilation/src/XFramework/rGUIIconInfo.cpp`)
+- `rGUIIconInfo::createIconInfo` (`recompilation/src/XFramework/rGUIIconInfo.cpp`)
+- `rGUIIconInfo::load` (`recompilation/src/XFramework/rGUIIconInfo.cpp`)
+- `rGUIIconInfo::save` (`recompilation/src/XFramework/rGUIIconInfo.cpp`)
+- `rGUIIconInfo::~rGUIIconInfo` (`recompilation/src/XFramework/rGUIIconInfo.cpp`)
+- `sGUI::analyzeTagIcon` (`recompilation/src/XFramework/sGUI.cpp`)
+- `sGUIExt::analyzeTagIcon` (`recompilation/src/DD_ONLINE/prog/sGUIExt.cpp`)
 
 ## Related
 
-- The resource: [`rGUIIconInfo`](../../resource-classes/gui-and-text/rGUIIconInfo.md)
+- The resource class: [`rGUIIconInfo`](../../resource-classes/gui-and-text/rGUIIconInfo.md)
 
 <!-- data-model:generated end -->

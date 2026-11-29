@@ -18,23 +18,23 @@
 | 0x0 | `(anonymous)` | `nMotion::KEYFRAME_INFO::anonymous_type` |  | The union of the word at 0x0: the whole `info`, or its bit-fields `type`, `work` and `attr`. |
 | 0x0 | `info` | `u32` |  | The three bit-fields as one word. |
 | 0x0 | `(anonymous)` | `anonymous_type` |  | The union of the word at 0x0: the whole `info`, or its bit-fields `type`, `work` and `attr`. |
-| 0x0 | `type` | `u32` |  | The key frame track's kind, 8 bits. *(inferred: the name)* |
-| 0x0 | `work` | `u32` |  | A 16-bit value for the game's use. *(inferred: the name)* |
-| 0x0 | `attr` | `u32` |  | Attribute bits, 8 bits. *(inferred: the name)* |
+| 0x0, bit 0 | `type` | `u32 : 8` | 8 bits | The key frame track's kind, 8 bits. *(inferred: the name)* |
+| 0x0, bit 8 | `work` | `u32 : 16` | 16 bits | A 16-bit value for the game's use. *(inferred: the name)* |
+| 0x0, bit 24 | `attr` | `u32 : 8` | 8 bits | Attribute bits, 8 bits. *(inferred: the name)* |
 | 0x4 | `key_num` | `u32` |  | The number of keys at `key`. *(inferred: the name)* |
 | 0x8 | `key` | `nMotion::KEYINFO_U32*` |  | The keys, a file offset that `rMotionList::load` relocates unless the motion shares them (`D_KEYFRAME`). |
 
 ## Values
 
-No `nMotion::KEYFRAME_INFO` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 1,818 files of the resource classes that hold `nMotion::KEYFRAME_INFO`; no value of `nMotion::KEYFRAME_INFO` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `rMotionList::load` (`shared/rMotionList.cpp`)
-- `save` (`derived/rMotionList.save.cpp`)
+- `rMotionList::load` (`recompilation/src/XFramework/rMotionList.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rMotionList`, which the export leaves out
 
 ## Related
 
-- The resource: [`rMotionList`](../../resource-classes/animation-and-motion/rMotionList.md)
+- The resource class: [`rMotionList`](../../resource-classes/animation-and-motion/rMotionList.md)
 
 <!-- data-model:generated end -->

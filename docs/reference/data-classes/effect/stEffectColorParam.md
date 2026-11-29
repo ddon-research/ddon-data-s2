@@ -27,16 +27,16 @@
 
 ## Values
 
-No `stEffectColorParam` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over no file of the resource classes that hold `stEffectColorParam`, so no value of it is recorded. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `cEffectCorrectParam::lerpEffectColorParam` (`shared/rWeatherEffectParam.cpp`)
-- `rWeatherEffectParam::calcEffectColorParam` (`shared/rWeatherEffectParam.cpp`)
+- `cEffectCorrectParam::lerpEffectColorParam` (`recompilation/src/DD_ONLINE/prog/rWeatherEffectParam.cpp`)
+- `rWeatherEffectParam::calcEffectColorParam` (`recompilation/src/DD_ONLINE/prog/rWeatherEffectParam.cpp`)
 
 ## Related
 
-- The resource: [`rWeatherEffectParam`](../../resource-classes/effect/rWeatherEffectParam.md)
+- The resource class: [`rWeatherEffectParam`](../../resource-classes/effect/rWeatherEffectParam.md)
 
 <!-- data-model:generated end -->
 

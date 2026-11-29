@@ -24,7 +24,7 @@ Protected weak points of an enemy: each record keeps a sphere of a radius around
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 127 loose files; 127 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 127 of 127 files (all-roots run t649) |
+| Load | 127 of 127 files |
 | Save | own 0; derived 127 of 127 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -43,7 +43,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/EM/EM010508/obj/em/em010508/params/em010508.wallmaria` (32 bytes): 1 record of `cEmWeakSafe` (48 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/EM/EM010508/obj/em/em010508/params/em010508.wallmaria` (32 bytes): 1 record of `cEmWeakSafe` (48 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | Field | Record 0 |
 | --- | --- |
@@ -58,7 +58,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 An `rEmWeakSafe` (`.wallmaria`, 127 files) places a sphere on an enemy's joint (a radius of 50 to 400 and an offset) *(inferred from the names; no reader beyond the load)*.
 
 <!-- data-model:generated begin -->
-The classes `rEmWeakSafe` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rEmWeakSafe` holds its data in: 2 types with 4 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rEmWeakSafe.mmd"
@@ -93,16 +93,8 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cEmWeakSafe::MyDTI::newInstance` (`rEmWeakSafe/rEmWeakSafe.cpp`)
-- `cpWallMaria::setResource` (`shared/cpWallMaria.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rEmWeakSafe/rEmWeakSafe.cpp`)
-- `getDataNum` (`rEmWeakSafe/rEmWeakSafe.cpp`)
-- `load` (`rEmWeakSafe/rEmWeakSafe.cpp`)
-- `loadCore` (`rEmWeakSafe/rEmWeakSafe.cpp`)
-- `save` (`derived/rEmWeakSafe.save.cpp`)
-- `~rTbl2` (`rEmWeakSafe/rEmWeakSafe.cpp`)
+- `cpWallMaria::setResource` (`recompilation/src/DD_ONLINE/prog/cpWallMaria.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rEmWeakSafe`, which the export leaves out
 
 <!-- data-model:generated end -->
 

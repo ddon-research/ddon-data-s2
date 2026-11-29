@@ -47,20 +47,12 @@ No field holds a printed value.
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cShotReqInfo2::MyDTI::newInstance` (`shared/rShotReqInfo2.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rShotReqInfo2.cpp`)
-- `getDataNum` (`shared/rShotReqInfo2.cpp`)
-- `load` (`shared/rShotReqInfo2.cpp`)
-- `loadCore` (`shared/rShotReqInfo2.cpp`)
-- `rShotReqInfo2::loadData` (`shared/rShotReqInfo2.cpp`)
-- `save` (`derived/rShotReqInfo2.save.cpp`)
-- `~rTbl2` (`shared/rShotReqInfo2.cpp`)
+- `rShotReqInfo2::loadData` (`recompilation/src/DD_ONLINE/prog/rShotReqInfo2.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rShotReqInfo2`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rShotReqInfo2`](../../resource-classes/game-data-tables/rShotReqInfo2.md)
+- The resource class: [`rShotReqInfo2`](../../resource-classes/game-data-tables/rShotReqInfo2.md)
 
 <!-- data-model:generated end -->

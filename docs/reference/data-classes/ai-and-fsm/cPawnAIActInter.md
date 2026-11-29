@@ -20,18 +20,15 @@
 
 ## Values
 
-No `cPawnAIActInter` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over no file of the resource classes that hold `cPawnAIActInter`, so no value of it is recorded. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `cPawnAIActInter::MyDTI::newInstance` (`shared/rPawnAI.cpp`)
-- `cPawnAIAction::getPawnAIActInter` (`shared/rPawnAI.cpp`)
-- `nDDOIO::readMtArray` (`shared/rPawnAI.cpp`)
-- `~MtTypedArray` (`shared/rPawnAI.cpp`)
+- `cPawnAIAction::getPawnAIActInter` (`recompilation/src/DD_ONLINE/prog/rPawnAI.cpp`)
 
 ## Related
 
 - Base: [`cAIResource`](cAIResource.md)
-- The resource: [`rPawnAIAction`](../../resource-classes/ai-and-fsm/rPawnAIAction.md)
+- The resource class: [`rPawnAIAction`](../../resource-classes/ai-and-fsm/rPawnAIAction.md)
 
 <!-- data-model:generated end -->

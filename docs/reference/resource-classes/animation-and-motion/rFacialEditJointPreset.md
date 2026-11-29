@@ -34,7 +34,7 @@ An [rTbl2](../../formats/rtbl2.md) table of `cFacialEditJointPreset` records, re
 
 ## Sample values
 
-`nativePC/rom/character_edit/obj/pl/pl000000/edit/preset/face/eye0.fedt_jntpreset` (728 bytes): 18 records of `cFacialEditJointPreset` (64 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/character_edit/obj/pl/pl000000/edit/preset/face/eye0.fedt_jntpreset` (728 bytes): 18 records of `cFacialEditJointPreset` (64 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mJntNo` |
 | --- |
@@ -51,7 +51,7 @@ An [rTbl2](../../formats/rtbl2.md) table of `cFacialEditJointPreset` records, re
 A face preset of the character editor moves the face's joints: each `cFacialEditJointPreset` names a joint and the translation, rotation and scale to apply to it. The 625 presets, one per shape of an eye, a mouth or another facial part, hold 8,710 joint records over 65 face joints (numbers 80 to 223).
 
 <!-- data-model:generated begin -->
-The classes `rFacialEditJointPreset` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rFacialEditJointPreset` holds its data in: 2 types with 4 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rFacialEditJointPreset.mmd"
@@ -86,34 +86,26 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rFacialEditJointPreset.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cFacialEditJointPreset::MyDTI::newInstance` (`shared/rFacialEditJointPreset.cpp`)
-- `cpCharacterEdit::getFacialEditJointPresetRes` (`shared/cpCharacterEdit.cpp`)
-- `cpCharacterEdit::getOrgJointPresetRes` (`shared/cpCharacterEdit.cpp`)
-- `cpCharacterEdit::setFacialEditJointPresetRes` (`shared/cpCharacterEdit.cpp`)
-- `cpCharacterEdit::setOrgJointPresetRes` (`shared/cpCharacterEdit.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rFacialEditJointPreset.cpp`)
-- `getDataNum` (`shared/rFacialEditJointPreset.cpp`)
-- `load` (`shared/rFacialEditJointPreset.cpp`)
-- `loadCore` (`shared/rFacialEditJointPreset.cpp`)
-- `save` (`derived/rCharacterEditPresetPalette.save.cpp`)
-- `save` (`derived/rFacialEditJointPreset.save.cpp`)
-- `~rTbl2` (`shared/rFacialEditJointPreset.cpp`)
+- `cpCharacterEdit::getFacialEditJointPresetRes` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
+- `cpCharacterEdit::getOrgJointPresetRes` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
+- `cpCharacterEdit::setFacialEditJointPresetRes` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
+- `cpCharacterEdit::setOrgJointPresetRes` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
+- `rTbl2<cFacialEditJointPreset>::allocData` (`recompilation/src/DD_ONLINE/prog/rFacialEditJointPreset.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rCharacterEditPresetPalette`, which the export leaves out
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rFacialEditJointPreset`, which the export leaves out
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-From the reconstruction's own `load`, run over the client's files: 8710 records of `cFacialEditJointPreset` in 625 files. Generated from the client's files; do not edit by hand.
+From the reconstruction's own `load`, run over the client's files: 8,710 records of `cFacialEditJointPreset` in 625 files. Generated from the client's files; do not edit by hand.
 
 #### Records per file
 
 | Files | Records | Fewest | Median | Most |
 | --- | --- | --- | --- | --- |
-| 625 | 8710 | 7 | 16 | 65 |
+| 625 | 8,710 | 7 | 16 | 65 |
 
 #### Records by path
 
@@ -121,9 +113,9 @@ Each run of digits is `#`.
 
 | Path | Files | Records |
 | --- | --- | --- |
-| `nativePC/rom/event/st#/st#ev#/obj/pl/pl#/edit/preset/face/*.fedt_jntpreset` | 372 | 5045 |
-| `nativePC/rom/character_edit/obj/pl/pl#/edit/preset/face/*.fedt_jntpreset` | 84 | 1200 |
-| `nativePC/rom/character_edit_facial/obj/pl/pl#/edit/preset/face/*.fedt_jntpreset` | 84 | 1200 |
+| `nativePC/rom/event/st#/st#ev#/obj/pl/pl#/edit/preset/face/*.fedt_jntpreset` | 372 | 5,045 |
+| `nativePC/rom/character_edit/obj/pl/pl#/edit/preset/face/*.fedt_jntpreset` | 84 | 1,200 |
+| `nativePC/rom/character_edit_facial/obj/pl/pl#/edit/preset/face/*.fedt_jntpreset` | 84 | 1,200 |
 | `nativePC/rom/edit/eye#_fedt_jntpreset/obj/pl/pl#/edit/preset/face/*.fedt_jntpreset` | 36 | 648 |
 | `nativePC/rom/edit/mouth#_fedt_jntpreset/obj/pl/pl#/edit/preset/face/*.fedt_jntpreset` | 24 | 384 |
 | `nativePC/rom/edit/nose#_fedt_jntpreset/obj/pl/pl#/edit/preset/face/*.fedt_jntpreset` | 24 | 168 |
@@ -133,7 +125,7 @@ Each run of digits is `#`.
 
 | Field | Offset | Values | Distinct | Least | Greatest | Commonest |
 | --- | --- | --- | --- | --- | --- | --- |
-| `mJntNo` | 0x8 | 8710 | 65 | `80` | `223` | `100` (236), `206` (236), `207` (236) |
+| `mJntNo` | 0x8 | 8,710 | 65 | `80` | `223` | `100` (236), `206` (236), `207` (236) |
 
 #### Decoded sample
 

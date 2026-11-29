@@ -24,7 +24,7 @@ An equipment preset for the character editor: the list of item ids a job or a co
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 21 loose files; 21 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 21 of 21 files (all-roots run t649) |
+| Load | 21 of 21 files |
 | Save | own 0; derived 21 of 21 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -36,7 +36,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/character_edit/obj/pl/pl000000/edit/preset/equip/coordinate01.equip_preset` (48 bytes): 10 records of `cEquipPreset` (16 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/character_edit/obj/pl/pl000000/edit/preset/equip/coordinate01.equip_preset` (48 bytes): 10 records of `cEquipPreset` (16 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mItemId` |
 | --- |
@@ -53,7 +53,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 An `rEquipPreset` (`.equip_preset`, 21 files: `job01` to `job09`, `coordinate01` to `04`) is an outfit for the character editor's preview: ten item ids, one per slot (`job01` the Fighter's "Benefit Sword", "Benefit Shield", "Benefit Helm" ...). [Character edit palettes](../../../explanation/resources/character-edit-palettes.md).
 
 <!-- data-model:generated begin -->
-The classes `rEquipPreset` holds its data in, from the DWARF layout records: 2 types with 1 field, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rEquipPreset` holds its data in: 2 types with 1 field; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rEquipPreset.mmd"
@@ -88,17 +88,9 @@ No data members.
 
 ### Readers
 
-- `allocData` (`rEquipPreset/rEquipPreset.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cEquipPreset::MyDTI::newInstance` (`rEquipPreset/rEquipPreset.cpp`)
-- `cpEquip::setEquipPreset` (`shared/cpEquip.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rEquipPreset/rEquipPreset.cpp`)
-- `getDataNum` (`rEquipPreset/rEquipPreset.cpp`)
-- `load` (`rEquipPreset/rEquipPreset.cpp`)
-- `loadCore` (`rEquipPreset/rEquipPreset.cpp`)
-- `save` (`derived/rEquipPreset.save.cpp`)
-- `~rTbl2` (`rEquipPreset/rEquipPreset.cpp`)
+- `cpEquip::setEquipPreset` (`recompilation/src/DD_ONLINE/prog/cpEquip.cpp`)
+- `rTbl2<cEquipPreset>::allocData` (`recompilation/src/DD_ONLINE/prog/rEquipPreset.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rEquipPreset`, which the export leaves out
 
 <!-- data-model:generated end -->
 
@@ -131,7 +123,7 @@ Each run of digits is `#`.
 | --- | --- | --- | --- | --- | --- | --- |
 | `mItemId` | 0x8 | 210 | 70 | `0` | `9902` (Benefit Cloak) | `0` (65), `997` (Limber Metal Hose) (7), `1012` (Wiseman Cloak) (4) |
 
-Names from [`names.tsv`](../../names/names.tsv), the game's message files: `ui/gui_cmn/ui/00_message/common/item_name.gmd` (`ITEM_NAME_12055`, `ITEM_NAME_12431`, `ITEM_NAME_12676`).
+The names come from the game's message files (`item_name.gmd`), joined to the ids as the [name index](../../names/index.md) describes.
 
 #### Decoded sample
 

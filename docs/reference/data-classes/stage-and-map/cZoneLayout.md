@@ -33,41 +33,41 @@
 
 ## Values
 
-No `cZoneLayout` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 3,141 files of the resource classes that hold `cZoneLayout`; no value of `cZoneLayout` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `cZoneListener::registerTargetZoneLayout` (`shared/cZoneListener.cpp`)
-- `nSoundZone::getContentsFromZoneLayout` (`shared/nSoundZone.cpp`)
-- `nSoundZone::getLayoutInfoFromZoneLayout` (`shared/nSoundZone.cpp`)
-- `nSoundZone::getShapeFromZoneLayout` (`shared/nSoundZone.cpp`)
-- `nZone::cLayoutElement::copyFromSystem` (`shared/nZone.cpp`)
-- `sZone::addZoneLayout` (`shared/sZone.cpp`)
-- `sZone::applyWorldOffset` (`shared/sZone.cpp`)
-- `sZone::createZoneLayout` (`shared/sZone.cpp`)
-- `sZone::move` (`shared/sZone.cpp`)
-- `sZone::moveListenerMainForGlobal` (`shared/sZone.cpp`)
-- `sZone::moveListenerMainForNonBroadPhase` (`shared/sZone.cpp`)
-- `sZone::moveListenerMainForRuntime` (`shared/sZone.cpp`)
-- `sZone::moveListenerMainForRuntimeAll` (`shared/sZone.cpp`)
-- `sZone::moveListenerMainForRuntimeGrid` (`shared/sZone.cpp`)
-- `sZone::moveListenerMainForRuntimeGroup` (`shared/sZone.cpp`)
-- `sZone::setQuaternion` (`shared/sZone.cpp`)
-- `uSoundGenerator::allStopNowRequestCommon` (`shared/uSoundGenerator.cpp`)
-- `uSoundGenerator::generate` (`shared/uSoundGenerator.cpp`)
-- `uSoundOcclusion::cBoundingBox::calcSetAABB` (`shared/uSoundOcclusion.cpp`)
-- `uSoundOcclusion::cBoundingBox::createAllBoundingBox` (`shared/uSoundOcclusion.cpp`)
-- `uSoundOcclusion::cBoundingBox::createBoundingBox` (`shared/uSoundOcclusion.cpp`)
-- `uSoundOcclusion::cBoundingBox::createPairWork` (`shared/uSoundOcclusion.cpp`)
-- `uSoundOcclusion::checkHitHollow` (`shared/uSoundOcclusion.cpp`)
-- `uSoundOcclusion::errorCheckZoneLayout` (`shared/uSoundOcclusion.cpp`)
-- `uSoundTrigger::clearZoneHit` (`shared/uSoundTrigger.cpp`)
-- and 8 more
+- `cZoneListener::registerTargetZoneLayout` (`recompilation/src/XFramework/cZoneListener.cpp`)
+- `nSoundZone::getContentsFromZoneLayout` (`recompilation/src/generated/shared/nSoundZone.cpp`)
+- `nSoundZone::getLayoutInfoFromZoneLayout` (`recompilation/src/generated/shared/nSoundZone.cpp`)
+- `nSoundZone::getShapeFromZoneLayout` (`recompilation/src/generated/shared/nSoundZone.cpp`)
+- `nZone::cLayoutElement::copyFromSystem` (`recompilation/src/XFramework/nZone.cpp`)
+- `sZone::addZoneLayout` (`recompilation/src/XFramework/sZone.cpp`)
+- `sZone::applyWorldOffset` (`recompilation/src/XFramework/sZone.cpp`)
+- `sZone::createZoneLayout` (`recompilation/src/XFramework/sZone.cpp`)
+- `sZone::move` (`recompilation/src/XFramework/sZone.cpp`)
+- `sZone::moveListenerMainForGlobal` (`recompilation/src/XFramework/sZone.cpp`)
+- `sZone::moveListenerMainForNonBroadPhase` (`recompilation/src/XFramework/sZone.cpp`)
+- `sZone::moveListenerMainForRuntime` (`recompilation/src/XFramework/sZone.cpp`)
+- `sZone::moveListenerMainForRuntimeAll` (`recompilation/src/XFramework/sZone.cpp`)
+- `sZone::moveListenerMainForRuntimeGrid` (`recompilation/src/XFramework/sZone.cpp`)
+- `sZone::moveListenerMainForRuntimeGroup` (`recompilation/src/XFramework/sZone.cpp`)
+- `sZone::setQuaternion` (`recompilation/src/XFramework/sZone.cpp`)
+- `uSoundGenerator::allStopNowRequestCommon` (`recompilation/src/DD_ONLINE/prog/uSoundGenerator.cpp`)
+- `uSoundGenerator::generate` (`recompilation/src/DD_ONLINE/prog/uSoundGenerator.cpp`)
+- `uSoundOcclusion::cBoundingBox::calcSetAABB` (`recompilation/src/DD_ONLINE/prog/uSoundOcclusion.cpp`)
+- `uSoundOcclusion::cBoundingBox::createAllBoundingBox` (`recompilation/src/DD_ONLINE/prog/uSoundOcclusion.cpp`)
+- `uSoundOcclusion::cBoundingBox::createBoundingBox` (`recompilation/src/DD_ONLINE/prog/uSoundOcclusion.cpp`)
+- `uSoundOcclusion::cBoundingBox::createPairWork` (`recompilation/src/DD_ONLINE/prog/uSoundOcclusion.cpp`)
+- `uSoundOcclusion::checkHitHollow` (`recompilation/src/DD_ONLINE/prog/uSoundOcclusion.cpp`)
+- `uSoundOcclusion::errorCheckZoneLayout` (`recompilation/src/DD_ONLINE/prog/uSoundOcclusion.cpp`)
+- `uSoundTrigger::clearZoneHit` (`recompilation/src/DD_ONLINE/prog/uSoundTrigger.cpp`)
+- and 7 more
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rZone`](../../resource-classes/stage-and-map/rZone.md)
+- The resource class: [`rZone`](../../resource-classes/stage-and-map/rZone.md)
 
 <!-- data-model:generated end -->
 

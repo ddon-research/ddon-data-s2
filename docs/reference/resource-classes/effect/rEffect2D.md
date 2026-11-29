@@ -44,7 +44,7 @@ A screen-space (2D) effect drawn to render targets: a parameter block with a fra
 A 2D effect is drawn in screen space, into render targets, rather than placed in the world: a header with its frame rate and unit count, and one parameter block of units, each a textured primitive or a model with its colour, intensity, scale and key frames. The load creates the render targets, the textures, the texture animations and the models the units name. Effect providers show a 2D effect beside their effect lists ([rEffectProvider](rEffectProvider.md)). 92 files.
 
 <!-- data-model:generated begin -->
-The classes `rEffect2D` holds its data in, from the DWARF layout records: 7 types with 65 fields, 4 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rEffect2D` holds its data in: 7 types with 65 fields; of the types, its own code names 4 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rEffect2D.mmd"
@@ -93,25 +93,25 @@ A struct of 80 bytes (0x50); no base.
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
 | 0x0 | `DrawTargetParam` | `rEffect2D::E2D_PARAM_DRAW[3]` | 24 | The draw settings for each of the three render targets. |
-| 0x18 | `ColorFlag` | `u32` |  | A bit-field of the word at 0x18: colour options. *(inferred: the name)* |
-| 0x18 | `ColorCorrectType` | `u32` |  | How the colour is corrected. *(inferred: the name)* |
-| 0x18 | `ShaderType` | `u32` |  | The shader kind. *(inferred: the name)* |
-| 0x18 | `KeyframePatSpeedParamFlag` | `u32` |  | Whether a key frame curve drives the pattern speed. *(inferred: the name)* |
-| 0x18 | `ExtractLinePosFlag` | `u32` |  | An option of line positions. *(inferred: the name)* |
-| 0x18 | `PScaleAdaptedFlag` | `u32` |  | Whether the particle scale adapts to the unit's scale. *(inferred: the name)* |
-| 0x18 | `PCommon051a` | `u32` |  | Unnamed bits of the word; the name gives their width and position. *(inferred: the name)* |
-| 0x18 | `PCommon081b` | `u32` |  | Unnamed bits of the word; the name gives their width and position. *(inferred: the name)* |
+| 0x18, bit 0 | `ColorFlag` | `u32 : 8` | 8 bits | A bit-field of the word at 0x18: colour options. *(inferred: the name)* |
+| 0x18, bit 8 | `ColorCorrectType` | `u32 : 4` | 4 bits | How the colour is corrected. *(inferred: the name)* |
+| 0x18, bit 12 | `ShaderType` | `u32 : 4` | 4 bits | The shader kind. *(inferred: the name)* |
+| 0x18, bit 16 | `KeyframePatSpeedParamFlag` | `u32 : 1` | 1 bits | Whether a key frame curve drives the pattern speed. *(inferred: the name)* |
+| 0x18, bit 17 | `ExtractLinePosFlag` | `u32 : 1` | 1 bits | An option of line positions. *(inferred: the name)* |
+| 0x18, bit 18 | `PScaleAdaptedFlag` | `u32 : 1` | 1 bits | Whether the particle scale adapts to the unit's scale. *(inferred: the name)* |
+| 0x18, bit 19 | `PCommon051a` | `u32 : 5` | 5 bits | Unnamed bits of the word; the name gives their width and position. *(inferred: the name)* |
+| 0x18, bit 24 | `PCommon081b` | `u32 : 8` | 8 bits | Unnamed bits of the word; the name gives their width and position. *(inferred: the name)* |
 | 0x1c | `ScaleAddCoef` | `f32` |  | A coefficient of the scale's growth. *(inferred: the name)* |
 | 0x20 | `Color` | `MtColor[2]` | 8 | Two colours, the start and the end or the range. *(inferred: the name)* |
 | 0x28 | `Intensity` | `MtRangeF` | 8 | The brightness, a range. *(inferred: the name)* |
 | 0x30 | `Scale` | `MtRangeF` | 8 | The size, a range. *(inferred: the name)* |
 | 0x38 | `ScaleAdd` | `MtRangeF` | 8 | The size's growth per frame, a range. *(inferred: the name)* |
-| 0x40 | `KeyframeIntensityParamOffset` | `u32` |  | Where in the parameter block the intensity's key frames start. *(inferred: the name)* |
-| 0x40 | `KeyframeColorParamOffset` | `u32` |  | Where the colour's key frames start. *(inferred: the name)* |
-| 0x44 | `KeyframeScaleParamOffset` | `u32` |  | Where the scale's key frames start. *(inferred: the name)* |
-| 0x44 | `KeyframePatNoParamOffset` | `u32` |  | Where the pattern number's key frames start. *(inferred: the name)* |
-| 0x48 | `LevelCorrectionParamOffset` | `u32` |  | Where the level correction starts. *(inferred: the name)* |
-| 0x48 | `PCommon164a` | `u32` |  | Unnamed bits of the word; the name gives their width and position. *(inferred: the name)* |
+| 0x40, bit 0 | `KeyframeIntensityParamOffset` | `u32 : 16` | 16 bits | Where in the parameter block the intensity's key frames start. *(inferred: the name)* |
+| 0x40, bit 16 | `KeyframeColorParamOffset` | `u32 : 16` | 16 bits | Where the colour's key frames start. *(inferred: the name)* |
+| 0x44, bit 0 | `KeyframeScaleParamOffset` | `u32 : 16` | 16 bits | Where the scale's key frames start. *(inferred: the name)* |
+| 0x44, bit 16 | `KeyframePatNoParamOffset` | `u32 : 16` | 16 bits | Where the pattern number's key frames start. *(inferred: the name)* |
+| 0x48, bit 0 | `LevelCorrectionParamOffset` | `u32 : 16` | 16 bits | Where the level correction starts. *(inferred: the name)* |
+| 0x48, bit 16 | `PCommon164a` | `u32 : 16` | 16 bits | Unnamed bits of the word; the name gives their width and position. *(inferred: the name)* |
 | 0x4c | `PCommon324c` | `u32` |  | An unnamed word; the name gives its width and position. *(inferred: the name)* |
 
 #### `rEffect2D::E2D_PARTICLE_MODEL`
@@ -125,17 +125,17 @@ A struct of 288 bytes (0x120); bases `rEffect2D::E2D_PARTICLE_COMMON`.
 | 0xa8 | `ModelScaleAdd` | `MtRangeF[3]` | 24 | The scale's growth per axis. *(inferred: the name)* |
 | 0xc0 | `Rot` | `MtRangeF[3]` | 24 | The rotation per axis, a range each. *(inferred: the name)* |
 | 0xd8 | `RotAdd` | `MtRangeF[3]` | 24 | The rotation per frame per axis. *(inferred: the name)* |
-| 0xf0 | `RotOrder` | `u32` |  | A bit-field of the word at 0xf0: the order the rotations apply in. *(inferred: the name)* |
-| 0xf0 | `ZClearFlag` | `u32` |  | Whether the depth is cleared before drawing. *(inferred: the name)* |
-| 0xf0 | `RotAddEnable` | `u32` |  | Whether the rotation per frame is on. *(inferred: the name)* |
-| 0xf0 | `RotAddRandomReverse` | `u32` |  | Whether that rotation's direction is random. *(inferred: the name)* |
-| 0xf0 | `PModel01f0` | `u32` |  | Unnamed bits of the word; the name gives their width and position. *(inferred: the name)* |
-| 0xf0 | `PModel08f1` | `u32` |  | Unnamed bits of the word; the name gives their width and position. *(inferred: the name)* |
-| 0xf0 | `AnimFlag` | `u32` |  | Animation options. *(inferred: the name)* |
+| 0xf0, bit 0 | `RotOrder` | `u32 : 4` | 4 bits | A bit-field of the word at 0xf0: the order the rotations apply in. *(inferred: the name)* |
+| 0xf0, bit 4 | `ZClearFlag` | `u32 : 1` | 1 bits | Whether the depth is cleared before drawing. *(inferred: the name)* |
+| 0xf0, bit 5 | `RotAddEnable` | `u32 : 1` | 1 bits | Whether the rotation per frame is on. *(inferred: the name)* |
+| 0xf0, bit 6 | `RotAddRandomReverse` | `u32 : 1` | 1 bits | Whether that rotation's direction is random. *(inferred: the name)* |
+| 0xf0, bit 7 | `PModel01f0` | `u32 : 1` | 1 bits | Unnamed bits of the word; the name gives their width and position. *(inferred: the name)* |
+| 0xf0, bit 8 | `PModel08f1` | `u32 : 8` | 8 bits | Unnamed bits of the word; the name gives their width and position. *(inferred: the name)* |
+| 0xf0, bit 16 | `AnimFlag` | `u32 : 16` | 16 bits | Animation options. *(inferred: the name)* |
 | 0xf4 | `AnimSpeed` | `f32` |  | The model animation's speed. *(inferred: the name)* |
 | 0xf8 | `PartsNoMax` | `f32` |  | The highest part number shown. *(inferred: the name)* |
-| 0xfc | `PartsNoMin` | `u32` |  | The lowest part number. *(inferred: the name)* |
-| 0xfc | `PartsNoRange` | `u32` |  | The range of part numbers. *(inferred: the name)* |
+| 0xfc, bit 0 | `PartsNoMin` | `u32 : 16` | 16 bits | The lowest part number. *(inferred: the name)* |
+| 0xfc, bit 16 | `PartsNoRange` | `u32 : 16` | 16 bits | The range of part numbers. *(inferred: the name)* |
 | 0x100 | `LightGroupFlag` | `u32` |  | The light groups that light the model. *(inferred: the name)* |
 | 0x104 | `EnvMapPower` | `f32` |  | The strength of the environment map. *(inferred: the name)* |
 | 0x108 | `KeyframeRotParamOffset` | `u32` |  | Where the rotation's key frames start. *(inferred: the name)* |
@@ -151,12 +151,12 @@ A struct of 96 bytes (0x60); bases `rEffect2D::E2D_PARTICLE_COMMON`.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x50 | `SeqNoMin` | `u32` |  | The lowest texture animation sequence. *(inferred: the name)* |
-| 0x50 | `SeqNoRange` | `u32` |  | The range of sequences picked from. *(inferred: the name)* |
-| 0x50 | `PatNoMin` | `u32` |  | The lowest pattern (frame of the sequence). *(inferred: the name)* |
-| 0x50 | `PatNoRange` | `u32` |  | The range of patterns. *(inferred: the name)* |
-| 0x54 | `AnimFlag` | `u32` |  | Animation options. *(inferred: the name)* |
-| 0x54 | `PPatCommon1656` | `u32` |  | Unnamed bits of the word; the name gives their width and position. *(inferred: the name)* |
+| 0x50, bit 0 | `SeqNoMin` | `u32 : 8` | 8 bits | The lowest texture animation sequence. *(inferred: the name)* |
+| 0x50, bit 8 | `SeqNoRange` | `u32 : 8` | 8 bits | The range of sequences picked from. *(inferred: the name)* |
+| 0x50, bit 16 | `PatNoMin` | `u32 : 8` | 8 bits | The lowest pattern (frame of the sequence). *(inferred: the name)* |
+| 0x50, bit 24 | `PatNoRange` | `u32 : 8` | 8 bits | The range of patterns. *(inferred: the name)* |
+| 0x54, bit 0 | `AnimFlag` | `u32 : 16` | 16 bits | Animation options. *(inferred: the name)* |
+| 0x54, bit 16 | `PPatCommon1656` | `u32 : 16` | 16 bits | Unnamed bits of the word; the name gives their width and position. *(inferred: the name)* |
 | 0x58 | `PatSpeed` | `f32` |  | The pattern animation's speed. *(inferred: the name)* |
 | 0x5c | `PatNoMax` | `f32` |  | The highest pattern. *(inferred: the name)* |
 
@@ -355,19 +355,19 @@ A class of 48 bytes (0x30); no base.
 
 ### Readers
 
-- `rEffectProvider::load` (`shared/rEffectProvider.cpp`)
-- `rEffectProvider::save` (`shared/rEffectProvider.cpp`)
-- `uEffect2D::getName` (`shared/uEffect2D.cpp`)
-- `uEffect2D::getParticlePosSize` (`shared/uEffect2D.cpp`)
-- `uEffect2D::setEffect2D` (`shared/uEffect2D.cpp`)
-- `uEffect2D::setResourceParam` (`shared/uEffect2D.cpp`)
+- `rEffectProvider::load` (`recompilation/src/DD_ONLINE/prog/rEffectProvider.cpp`)
+- `rEffectProvider::save` (`recompilation/src/DD_ONLINE/prog/rEffectProvider.cpp`)
+- `uEffect2D::getName` (`recompilation/src/XFramework/uEffect2D.cpp`)
+- `uEffect2D::getParticlePosSize` (`recompilation/src/XFramework/uEffect2D.cpp`)
+- `uEffect2D::setEffect2D` (`recompilation/src/XFramework/uEffect2D.cpp`)
+- `uEffect2D::setResourceParam` (`recompilation/src/XFramework/uEffect2D.cpp`)
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (0 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+No value source: the reconstruction's own `load` ran over no file of this class, and ddon-extractor's JSON has none. Generated from the client's files; do not edit by hand.
 
 <!-- data-model:statistics end -->
 

@@ -55,7 +55,7 @@ The list of the world's areas, each with an id and a position on the world map *
 Area info places each area on the area map: an area id and a position on the screen. The names show this much; the evidence stops there.
 
 <!-- data-model:generated begin -->
-The classes `rAreaInfo` holds its data in, from the DWARF layout records: 3 types with 3 fields, 3 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rAreaInfo` holds its data in: 3 types with 3 fields; of the types, its own code names 3 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rAreaInfo.mmd"
@@ -103,16 +103,14 @@ No data members.
 
 ### Readers
 
-- `nDDOIO::readMtArray` (`rAreaInfo/rAreaInfo.cpp`)
-- `sGame::getAreaIdFromIdx` (`shared/sGame.cpp`)
-- `~MtTypedArray` (`rAreaInfo/rAreaInfo.cpp`)
+- `sGame::getAreaIdFromIdx` (`recompilation/src/DD_ONLINE/prog/sGame.cpp`)
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 17 records in 1 file. Generated from the client's files; do not edit by hand.
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (no value of these files is recorded from the reconstruction's own `load`): 17 records in 1 file. The values below are the extractor's reading, which the reconstruction does not confirm: where its decoder slips, they are not the class's values. Generated from the client's files; do not edit by hand.
 
 #### Records per file
 
@@ -138,7 +136,7 @@ Each run of digits is `#`.
 | `PosX` |  | 17 | 16 | `-85` | `80` | `-55` (2), `-10` (1), `-2` (1) |
 | `PosY` |  | 17 | 17 | `-190` | `150` | `-12` (1), `-120` (1), `-15` (1) |
 
-Names from [`names.tsv`](../../names/names.tsv), the game's message files: `ui/gui_cmn/ui/00_message/common/area_list.gmd` (`AREA_NAME_1`, `AREA_NAME_10`, `AREA_NAME_11`, `AREA_NAME_17`).
+The names come from the game's message files (`area_list.gmd`), joined to the ids as the [name index](../../names/index.md) describes.
 
 #### Classes the extractor names
 

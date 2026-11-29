@@ -21,22 +21,20 @@
 
 ## Values
 
-No `cAbilityParam` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 1 file of the resource classes that hold `cAbilityParam`; no value of `cAbilityParam` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `cAbilityData::getAbilityParam` (`rAbilityList/rAbilityList.cpp`)
-- `cAbilityData::getAllocateSize` (`rAbilityList/rAbilityList.cpp`)
-- `cAbilityData::load` (`rAbilityList/rAbilityList.cpp`)
-- `cAbilityParam::MyDTI::newInstance` (`rAbilityList/rAbilityList.cpp`)
-- `cContextPlayerInfo::applyAbility` (`shared/cContextPlayerInfo.cpp`)
-- `cContextPlayerInfo::checkOwnerAbility` (`shared/cContextPlayerInfo.cpp`)
-- `~MtTypedArray` (`rAbilityList/rAbilityList.cpp`)
+- `cAbilityData::getAbilityParam` (`recompilation/src/DD_ONLINE/prog/rAbilityList.cpp`)
+- `cAbilityData::getAllocateSize` (`recompilation/src/DD_ONLINE/prog/rAbilityList.cpp`)
+- `cAbilityData::load` (`recompilation/src/DD_ONLINE/prog/rAbilityList.cpp`)
+- `cContextPlayerInfo::applyAbility` (`recompilation/src/DD_ONLINE/prog/cContextPlayerInfo.cpp`)
+- `cContextPlayerInfo::checkOwnerAbility` (`recompilation/src/DD_ONLINE/prog/cContextPlayerInfo.cpp`)
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rAbilityList`](../../resource-classes/game-data-other/rAbilityList.md)
+- The resource class: [`rAbilityList`](../../resource-classes/game-data-other/rAbilityList.md)
 
 <!-- data-model:generated end -->
 

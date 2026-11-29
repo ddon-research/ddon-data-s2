@@ -34,7 +34,7 @@ A default [rTbl2](../../formats/rtbl2.md) table. `loadData` (0x645b10, a [record
 
 ## Sample values
 
-`nativePC/rom/ui/uGUIAreaMaster/ui/00_param/master/am_spot_01.ams` (722 bytes): 21 records of `cAreaMasterSpotData` (48 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/ui/uGUIAreaMaster/ui/00_param/master/am_spot_01.ams` (722 bytes): 21 records of `cAreaMasterSpotData` (48 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
 | --- | --- | --- | --- | --- | --- |
@@ -54,7 +54,7 @@ The first 8 of 12 members. [ddon-extractor](../../glossary.md#ddon-extractor)'s 
 The spots an [area master](../../glossary.md#area-master)'s map shows: each spot's id and name, category, stage and position, picture, recommended level and description. One file per area. *(inferred: the names and ddon-extractor's lookups)*
 
 <!-- data-model:generated begin -->
-The classes `rAreaMasterSpotData` holds its data in, from the DWARF layout records: 3 types with 12 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rAreaMasterSpotData` holds its data in: 3 types with 12 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rAreaMasterSpotData.mmd"
@@ -90,16 +90,7 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cAreaMasterSpotData::MyDTI::newInstance` (`shared/rAreaMasterSpotData.cpp`)
-- `cUIResource::MyDTI::newInstance` (`shared/cUIObject.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rAreaMasterSpotData.cpp`)
-- `getDataNum` (`shared/rAreaMasterSpotData.cpp`)
-- `load` (`shared/rAreaMasterSpotData.cpp`)
-- `loadCore` (`shared/rAreaMasterSpotData.cpp`)
-- `save` (`derived/rAreaMasterSpotData.save.cpp`)
-- `~rTbl2` (`shared/rAreaMasterSpotData.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rAreaMasterSpotData`, which the export leaves out
 
 <!-- data-model:generated end -->
 
@@ -108,7 +99,7 @@ No data members.
 <!-- data-model:statistics begin -->
 From the reconstruction's own `load`, run over the client's files: 289 records of `cAreaMasterSpotData` in 17 files. Generated from the client's files; do not edit by hand.
 
-ddon-extractor's JSON agrees on all 3468 values compared in 17 files.
+ddon-extractor's JSON agrees on all 3,468 values compared in 17 files.
 
 #### Records per file
 
@@ -141,7 +132,7 @@ Each run of digits is `#`.
 | `mMaskType` | 0x28 | 289 | 2 | `1` | `2` | `1` (226), `2` (63) |
 | `mPosHide` | 0x29 | 289 | 2 |  |  | `false` (285), `true` (4) |
 
-Names from [`names.tsv`](../../names/names.tsv), the game's message files: `ui/gui_cmn/ui/00_message/common/spot_name.gmd` (`SPOT_NAME_450`, `SPOT_NAME_451`, `SPOT_NAME_452`, `SPOT_NAME_959`); `ui/gui_cmn/ui/00_message/common/stage_list.gmd` (`STAGE_NAME_1`, `STAGE_NAME_371`, `STAGE_NAME_372`, `STAGE_NAME_84`).
+The names come from the game's message files (`spot_name.gmd`, `stage_list.gmd`), joined to the ids as the [name index](../../names/index.md) describes.
 
 #### Decoded sample
 

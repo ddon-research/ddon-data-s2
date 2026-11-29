@@ -40,20 +40,12 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cEnemyBloodStain::MyDTI::newInstance` (`rEnemyBloodStain/rEnemyBloodStain.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rEnemyBloodStain/rEnemyBloodStain.cpp`)
-- `getDataNum` (`rEnemyBloodStain/rEnemyBloodStain.cpp`)
-- `load` (`rEnemyBloodStain/rEnemyBloodStain.cpp`)
-- `loadCore` (`rEnemyBloodStain/rEnemyBloodStain.cpp`)
-- `rEnemyBloodStain::loadData` (`rEnemyBloodStain/rEnemyBloodStain.cpp`)
-- `save` (`derived/rEnemyBloodStain.save.cpp`)
-- `~rTbl2` (`rEnemyBloodStain/rEnemyBloodStain.cpp`)
+- `rEnemyBloodStain::loadData` (`recompilation/src/DD_ONLINE/prog/rEnemyBloodStain.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rEnemyBloodStain`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rEnemyBloodStain`](../../resource-classes/game-data-tables/rEnemyBloodStain.md)
+- The resource class: [`rEnemyBloodStain`](../../resource-classes/game-data-tables/rEnemyBloodStain.md)
 
 <!-- data-model:generated end -->

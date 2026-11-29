@@ -34,7 +34,7 @@ A default [rTbl2](../../formats/rtbl2.md) table: version, record count (20), the
 
 ## Sample values
 
-`nativePC/rom/character_edit_select/ui/05_edit/camera_param.cecp` (2,403 bytes): 20 records of `cCharacterEditCameraParam` (208 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/character_edit_select/ui/05_edit/camera_param.cecp` (2,403 bytes): 20 records of `cCharacterEditCameraParam` (208 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mUseFarParam` | `mNearFarParcent` | `mDefaultLength` |
 | --- | --- | --- |
@@ -51,7 +51,7 @@ A default [rTbl2](../../formats/rtbl2.md) table: version, record count (20), the
 The character editor's cameras: each one's limits for turning and zooming and its near and far placements relative to a joint of the character. *(inferred: the names)*
 
 <!-- data-model:generated begin -->
-The classes `rCharacterEditCameraParam` holds its data in, from the DWARF layout records: 4 types with 15 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rCharacterEditCameraParam` holds its data in: 4 types with 15 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rCharacterEditCameraParam.mmd"
@@ -88,19 +88,9 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cCharacterEditCameraParam::MyDTI::newInstance` (`rCharacterEditCameraParam/rCharacterEditCameraParam.cpp`)
-- `cCharacterEditCameraParam::cCameraParam::MyDTI::newInstance` (`rCharacterEditCameraParam/rCharacterEditCameraParam.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rCharacterEditCameraParam/rCharacterEditCameraParam.cpp`)
-- `getDataNum` (`rCharacterEditCameraParam/rCharacterEditCameraParam.cpp`)
-- `load` (`rCharacterEditCameraParam/rCharacterEditCameraParam.cpp`)
-- `loadCore` (`rCharacterEditCameraParam/rCharacterEditCameraParam.cpp`)
-- `save` (`derived/rCharacterEditCameraParam.save.cpp`)
-- `uCharacterEditCameraBase::cLimit::MyDTI::newInstance` (`shared/uCharacterEdit.cpp`)
-- `uCharacterEditCameraBase::getCameraParam` (`shared/uCharacterEdit.cpp`)
-- `uCharacterSelectCamera::updateCameraParam` (`shared/uCharacterSelect.cpp`)
-- `~rTbl2` (`rCharacterEditCameraParam/rCharacterEditCameraParam.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rCharacterEditCameraParam`, which the export leaves out
+- `uCharacterEditCameraBase::getCameraParam` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
+- `uCharacterSelectCamera::updateCameraParam` (`recompilation/src/DD_ONLINE/prog/uCharacterSelect.cpp`)
 
 <!-- data-model:generated end -->
 

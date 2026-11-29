@@ -23,20 +23,18 @@
 
 ## Values
 
-No `cEventParam::cOmList` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 1 file of the resource classes that hold `cEventParam::cOmList`; no value of `cEventParam::cOmList` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `cEventParam::cOmList::MyDTI::newInstance` (`shared/rEventParam.cpp`)
-- `rEventParam::loadData` (`shared/rEventParam.cpp`)
-- `sOmManager::startCutscene` (`shared/sOmManager.cpp`)
-- `save` (`derived/rEventParam.save.cpp`)
-- `~MtTypedArray` (`shared/rEventParam.cpp`)
+- `rEventParam::loadData` (`recompilation/src/DD_ONLINE/prog/rEventParam.cpp`)
+- `sOmManager::startCutscene` (`recompilation/src/DD_ONLINE/prog/sOmManager.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rEventParam`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rEventParam`](../../resource-classes/event-and-camera/rEventParam.md)
+- The resource class: [`rEventParam`](../../resource-classes/event-and-camera/rEventParam.md)
 
 <!-- data-model:generated end -->
 

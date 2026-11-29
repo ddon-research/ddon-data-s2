@@ -24,7 +24,7 @@ Per-enemy status checks: each record gives a group, a check type with three syst
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 41 loose files; 41 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 41 of 41 files (all-roots run t649) |
+| Load | 41 of 41 files |
 | Save | own 0; derived 41 of 41 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -46,7 +46,7 @@ Fields 1 to 5 go through `nDDOIO::readData`, the last two through `readU8`. No `
 
 ## Sample values
 
-`nativePC/rom/EM/EM010509/obj/em/em010509/params/em010509.sck` (62 bytes): 2 records of `cStatusCheck` (40 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/EM/EM010509/obj/em/em010509/params/em010509.sck` (62 bytes): 2 records of `cStatusCheck` (40 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mGroup` | `mType` | `mSystemParam` † | `mResultOver` | `mResultAdd` | `mResult` | `mTypeReverse` |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -60,7 +60,7 @@ Fields 1 to 5 go through `nDDOIO::readData`, the last two through `readU8`. No `
 An enemy's status checks: [`cStatusCheck`](../../data-classes/game-data-tables/cStatusCheck.md) records of a group, a check type with three parameters and a result. 41 enemies carry a file; which checks the types name is not traced. See [Enemy behaviour tables](../../../explanation/resources/enemy-behaviour-tables.md).
 
 <!-- data-model:generated begin -->
-The classes `rStatusCheck` holds its data in, from the DWARF layout records: 2 types with 7 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rStatusCheck` holds its data in: 2 types with 7 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rStatusCheck.mmd"
@@ -95,17 +95,9 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cStatusCheck::MyDTI::newInstance` (`rStatusCheck/rStatusCheck.cpp`)
-- `cpStatusCheck::checkType` (`shared/cpStatusCheck.cpp`)
-- `cpStatusCheck::setResource` (`shared/cpStatusCheck.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rStatusCheck/rStatusCheck.cpp`)
-- `getDataNum` (`rStatusCheck/rStatusCheck.cpp`)
-- `load` (`rStatusCheck/rStatusCheck.cpp`)
-- `loadCore` (`rStatusCheck/rStatusCheck.cpp`)
-- `save` (`derived/rStatusCheck.save.cpp`)
-- `~rTbl2` (`rStatusCheck/rStatusCheck.cpp`)
+- `cpStatusCheck::checkType` (`recompilation/src/DD_ONLINE/prog/cpStatusCheck.cpp`)
+- `cpStatusCheck::setResource` (`recompilation/src/DD_ONLINE/prog/cpStatusCheck.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rStatusCheck`, which the export leaves out
 
 <!-- data-model:generated end -->
 
@@ -114,7 +106,7 @@ No data members.
 <!-- data-model:statistics begin -->
 From the reconstruction's own `load`, run over the client's files: 394 records of `cStatusCheck` in 37 files. Generated from the client's files; do not edit by hand.
 
-ddon-extractor's JSON agrees on all 2364 values compared in 37 files.
+ddon-extractor's JSON agrees on all 2,364 values compared in 37 files.
 
 #### Records per file
 

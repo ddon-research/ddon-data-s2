@@ -25,21 +25,20 @@
 
 ## Values
 
-No `cAIFSMNodeProcess` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 1,826 files of the resource classes that hold `cAIFSMNodeProcess`; no value of `cAIFSMNodeProcess` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `cAIFSM::Core::setStatus` (`rAIFSM/cAIFSM.cpp`)
-- `cAIFSMNode::createProcessList` (`shared/rAIFSM.cpp`)
-- `cAIFSMNode::getProcess` (`shared/rAIFSM.cpp`)
-- `cAIFSMNode::setProcess` (`shared/rAIFSM.cpp`)
-- `cAIFSMNode::~cAIFSMNode` (`shared/rAIFSM.cpp`)
-- `cAIFSMNodeProcess::MyDTI::newInstance` (`shared/rAIFSM.cpp`)
+- `cAIFSM::Core::setStatus` (`recompilation/src/XFramework/cAIFSM.cpp`)
+- `cAIFSMNode::createProcessList` (`recompilation/src/XFramework/rAIFSM.cpp`)
+- `cAIFSMNode::getProcess` (`recompilation/src/XFramework/rAIFSM.cpp`)
+- `cAIFSMNode::setProcess` (`recompilation/src/XFramework/rAIFSM.cpp`)
+- `cAIFSMNode::~cAIFSMNode` (`recompilation/src/XFramework/rAIFSM.cpp`)
 
 ## Related
 
 - Base: [`cAIUserProcessReference`](cAIUserProcessReference.md)
-- The resource: [`rAIFSM`](../../resource-classes/ai-and-fsm/rAIFSM.md)
+- The resource class: [`rAIFSM`](../../resource-classes/ai-and-fsm/rAIFSM.md)
 
 <!-- data-model:generated end -->
 

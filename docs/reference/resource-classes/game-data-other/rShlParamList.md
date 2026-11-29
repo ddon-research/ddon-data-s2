@@ -40,7 +40,7 @@ The parameters of shells (projectiles and attack bodies) for one enemy or job: g
 The projectiles (shells, `shl`) of one user, a weapon, a skill or an enemy: 329 files, each a list of `cShlParamBase`, one per projectile kind. A kind says how the projectile moves and how long it lives, what it hits and how often, what it turns into when it dies or breaks, and which effects, sounds and pad vibrations it plays at each moment. The meanings below rest on the members' names: no load of these XFS lists is examined field by field.
 
 <!-- data-model:generated begin -->
-The classes `rShlParamList` holds its data in, from the DWARF layout records: 3 types with 88 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rShlParamList` holds its data in: 3 types with 88 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rShlParamList.mmd"
@@ -248,39 +248,39 @@ No data members.
 
 ### Readers
 
-- `DTI` (`rShlParamList/uShlAlchemCol.cpp`)
-- `DTI` (`rShlParamList/uShlIntervalHit.cpp`)
-- `DTI` (`rShlParamList/uShlKeyFrame.cpp`)
-- `DTI` (`shared/uShlCondition.cpp`)
-- `MyDTI::MyDTI` (`rShlParamList/uShlAlchemCol.cpp`)
-- `MyDTI::MyDTI` (`rShlParamList/uShlIntervalHit.cpp`)
-- `MyDTI::MyDTI` (`rShlParamList/uShlKeyFrame.cpp`)
-- `MyDTI::MyDTI` (`shared/uShlCondition.cpp`)
-- `MyDTI::newInstance` (`rShlParamList/uShlAlchemCol.cpp`)
-- `MyDTI::newInstance` (`rShlParamList/uShlIntervalHit.cpp`)
-- `MyDTI::newInstance` (`rShlParamList/uShlKeyFrame.cpp`)
-- `MyDTI::newInstance` (`shared/uShlCondition.cpp`)
-- `cShlGroupParam::MyDTI::newInstance` (`rShlParamList/rShlParamList.cpp`)
-- `cShlParamAlchemy::copy` (`shared/uShlAlchemy.cpp`)
-- `cShlParamAlchemyCS03::copy` (`shared/uShlAlchemy.cpp`)
-- `cShlParamAlchemyObj::copy` (`rShlParamList/uShlAlchemyObj.cpp`)
-- `cShlParamAlchemyTrap::copy` (`rShlParamList/uShlAlchemyTrap.cpp`)
-- `cShlParamAlchemyTrapAttack::copy` (`rShlParamList/uShlAlchemyTrap.cpp`)
-- `cShlParamArrow::copy` (`rShlParamList/uShlArrow.cpp`)
-- `cShlParamArrowInc::copy` (`rShlParamList/uShlArrow.cpp`)
-- `cShlParamArrowRainCtrl::copy` (`rShlParamList/uShlArrowRainCtrl.cpp`)
-- `cShlParamBakuensen::copy` (`rShlParamList/uShlBakuensen.cpp`)
-- `cShlParamBase::MyDTI::newInstance` (`shared/uShlBase.cpp`)
-- `cShlParamBreath::copy` (`rShlParamList/uShlBreath.cpp`)
-- `cShlParamComponentCtrl::copy` (`rShlParamList/uShlComponentCtrl.cpp`)
-- and 86 more
+- `cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::MyDTI cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::DTI` (`recompilation/src/DD_ONLINE/prog/uShlAlchemCol.cpp`)
+- `cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::MyDTI::MyDTI` (`recompilation/src/DD_ONLINE/prog/uShlAlchemCol.cpp`)
+- `cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::MyDTI::newInstance` (`recompilation/src/DD_ONLINE/prog/uShlAlchemCol.cpp`)
+- `cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::createProperty` (`recompilation/src/DD_ONLINE/prog/uShlAlchemCol.cpp`)
+- `cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::createPropertyEffect` (`recompilation/src/DD_ONLINE/prog/uShlAlchemCol.cpp`)
+- `cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::getDTI` (`recompilation/src/DD_ONLINE/prog/uShlAlchemCol.cpp`)
+- `cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::operator delete` (`recompilation/src/DD_ONLINE/prog/uShlAlchemCol.cpp`)
+- `cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::operator new` (`recompilation/src/DD_ONLINE/prog/uShlAlchemCol.cpp`)
+- `cShlParamAlchemy::copy` (`recompilation/src/DD_ONLINE/prog/uShlAlchemy.cpp`)
+- `cShlParamAlchemyCS03::copy` (`recompilation/src/DD_ONLINE/prog/uShlAlchemy.cpp`)
+- `cShlParamAlchemyObj::copy` (`recompilation/src/DD_ONLINE/prog/uShlAlchemyObj.cpp`)
+- `cShlParamAlchemyTrap::copy` (`recompilation/src/DD_ONLINE/prog/uShlAlchemyTrap.cpp`)
+- `cShlParamAlchemyTrapAttack::copy` (`recompilation/src/DD_ONLINE/prog/uShlAlchemyTrap.cpp`)
+- `cShlParamArrow::copy` (`recompilation/src/DD_ONLINE/prog/uShlArrow.cpp`)
+- `cShlParamArrowInc::copy` (`recompilation/src/DD_ONLINE/prog/uShlArrow.cpp`)
+- `cShlParamArrowRainCtrl::copy` (`recompilation/src/DD_ONLINE/prog/uShlArrowRainCtrl.cpp`)
+- `cShlParamBakuensen::copy` (`recompilation/src/DD_ONLINE/prog/uShlBakuensen.cpp`)
+- `cShlParamBreath::copy` (`recompilation/src/DD_ONLINE/prog/uShlBreath.cpp`)
+- `cShlParamComponentCtrl::copy` (`recompilation/src/DD_ONLINE/prog/uShlComponentCtrl.cpp`)
+- `cShlParamCondition<uShlCondition<uShlBase>, cShlParamBase>::MyDTI cShlParamCondition<uShlCondition<uShlBase>, cShlParamBase>::DTI` (`recompilation/src/DD_ONLINE/prog/uShlCondition.cpp`)
+- `cShlParamCondition<uShlCondition<uShlBase>, cShlParamBase>::MyDTI::MyDTI` (`recompilation/src/DD_ONLINE/prog/uShlCondition.cpp`)
+- `cShlParamCondition<uShlCondition<uShlBase>, cShlParamBase>::MyDTI::newInstance` (`recompilation/src/DD_ONLINE/prog/uShlCondition.cpp`)
+- `cShlParamCondition<uShlCondition<uShlBase>, cShlParamBase>::createProperty` (`recompilation/src/DD_ONLINE/prog/uShlCondition.cpp`)
+- `cShlParamCondition<uShlCondition<uShlBase>, cShlParamBase>::getDTI` (`recompilation/src/DD_ONLINE/prog/uShlCondition.cpp`)
+- `cShlParamCondition<uShlCondition<uShlBase>, cShlParamBase>::operator delete` (`recompilation/src/DD_ONLINE/prog/uShlCondition.cpp`)
+- and 84 more
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (329 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+No value source: the reconstruction's own `load` ran over 329 files of this class, and no value of them is recorded; ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
 
 <!-- data-model:statistics end -->
 

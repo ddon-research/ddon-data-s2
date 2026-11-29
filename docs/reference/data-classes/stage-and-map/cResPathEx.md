@@ -17,19 +17,15 @@ No data members.
 
 ## Values
 
-No `cResPathEx` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 327 files of the resource classes that hold `cResPathEx`; no value of `cResPathEx` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `rStageJoint::Info::hasInfo` (`shared/rStageJoint.cpp`)
+- `rStageJoint::Info::hasInfo` (`recompilation/src/DD_ONLINE/prog/rStageJoint.cpp`)
 
 ## Related
 
 - Base: [`cResPathBase`](cResPathBase.md)
-- The resource: [`rEditStageParam`](../../resource-classes/stage-and-map/rEditStageParam.md)
-- The resource: [`rStageCustom`](../../resource-classes/stage-and-map/rStageCustom.md)
-- The resource: [`rStageCustomParts`](../../resource-classes/stage-and-map/rStageCustomParts.md)
-- The resource: [`rStageCustomPartsEx`](../../resource-classes/stage-and-map/rStageCustomPartsEx.md)
-- The resource: [`rStageJoint`](../../resource-classes/stage-and-map/rStageJoint.md)
+- The resource classes: [`rEditStageParam`](../../resource-classes/stage-and-map/rEditStageParam.md), [`rStageCustom`](../../resource-classes/stage-and-map/rStageCustom.md), [`rStageCustomParts`](../../resource-classes/stage-and-map/rStageCustomParts.md), [`rStageCustomPartsEx`](../../resource-classes/stage-and-map/rStageCustomPartsEx.md), [`rStageJoint`](../../resource-classes/stage-and-map/rStageJoint.md)
 
 <!-- data-model:generated end -->

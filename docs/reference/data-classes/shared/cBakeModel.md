@@ -51,43 +51,41 @@
 
 ## Values
 
-No `cBakeModel` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 2,038 files of the resource classes that hold `cBakeModel`; no value of `cBakeModel` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `cBakeModel::MyDTI::newInstance` (`shared/cBakeModel.cpp`)
-- `cDDMaterialCtrl::cShaderData::init` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataAnimation::init` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataDead::init` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataErosion::init` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataFire::init` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataFreeze::init` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataGeneral::init` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataGold::init` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataMaterial::init` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataMaterialDead::init` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataMaterialElementEnemy::init` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataMaterialEnchantCraft::init` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataMaterialOldData::init` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataMaterialOmBlink::init` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataMaterialToDefaultColor::init` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataSdl::init` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataStatusAilments::init` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataStone::init` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataWaterColor::init` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataWetOil::init` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::setCommonState` (`shared/cDDMaterialCtrl.cpp`)
-- `cpEquip::cEquipInfo::getBakeModel` (`shared/cpEquip.cpp`)
-- `rDDOModelMontage::applyColorBJ` (`shared/rDDOModelMontage.cpp`)
-- `rDDOModelMontage::applyColorBJ_NPC` (`shared/rDDOModelMontage.cpp`)
-- and 2 more
+- `cDDMaterialCtrl::cShaderData::init` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataAnimation::init` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataDead::init` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataErosion::init` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataFire::init` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataFreeze::init` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataGeneral::init` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataGold::init` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataMaterial::init` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataMaterialDead::init` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataMaterialElementEnemy::init` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataMaterialEnchantCraft::init` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataMaterialOldData::init` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataMaterialOmBlink::init` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataMaterialToDefaultColor::init` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataSdl::init` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataStatusAilments::init` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataStone::init` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataWaterColor::init` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataWetOil::init` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::setCommonState` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cpEquip::cEquipInfo::getBakeModel` (`recompilation/src/DD_ONLINE/prog/cpEquip.cpp`)
+- `rDDOModelMontage::applyColorBJ` (`recompilation/src/DD_ONLINE/prog/rDDOModelMontage.cpp`)
+- `rDDOModelMontage::applyColorBJ_NPC` (`recompilation/src/DD_ONLINE/prog/rDDOModelMontage.cpp`)
+- `rDDOModelMontage::applyCoreColorBJ` (`recompilation/src/DD_ONLINE/prog/rDDOModelMontage.cpp`)
+- and 1 more
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rDDOModelMontage`](../../resource-classes/model-and-mesh/rDDOModelMontage.md)
-- The resource: [`rEquipPartsInfo`](../../resource-classes/game-data-other/rEquipPartsInfo.md)
-- The resource: [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md)
+- The resource classes: [`rDDOModelMontage`](../../resource-classes/model-and-mesh/rDDOModelMontage.md), [`rEquipPartsInfo`](../../resource-classes/game-data-other/rEquipPartsInfo.md), [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md)
 
 <!-- data-model:generated end -->
 

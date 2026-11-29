@@ -24,7 +24,7 @@ The damage formula's per-job adjustments for players: for each job, action-rate,
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 1 archive entry with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 1 of 1 file (all-roots run t649) |
+| Load | 1 of 1 file |
 | Save | own 0; derived 1 of 1 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole; every load method proven |
 
@@ -44,7 +44,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`. The 
 
 ## Sample values
 
-`nativePC/rom/game_common/obj/pl/pl000000/param/etc/dmJobAdj.dja` (648 bytes): 10 records of `cDmJobAdjParam` (72 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/game_common/obj/pl/pl000000/param/etc/dmJobAdj.dja` (648 bytes): 10 records of `cDmJobAdjParam` (72 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
 | --- | --- | --- | --- | --- | --- |
@@ -64,7 +64,7 @@ The first 8 of 16 members.
 An `rDmJobAdjParam` (`dmJobAdj.dja`) holds one row per job (Fighter to Spirit Lancer, `nHuman::JOB_ENUM`) with that job's multipliers on damage, stamina damage, knock-back by abilities, conditions on human enemies, damage to tired targets and in openings, the caps of its attack-to-defence rate, the healing terms and the level-based knock-back resistance. `sObjCollision::getDmJobAdjParam(jobID)` finds the row, and `calcDamagePrepare` takes it first ([combat](../../../explanation/features/combat.md#how-a-hit-resolves)); [jobs](../../../explanation/features/jobs.md).
 
 <!-- data-model:generated begin -->
-The classes `rDmJobAdjParam` holds its data in, from the DWARF layout records: 2 types with 16 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rDmJobAdjParam` holds its data in: 2 types with 16 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rDmJobAdjParam.mmd"
@@ -99,19 +99,11 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rCalcDamage.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cBlowShrinkDmInfo::calcSaveShrinkBlowAttack` (`shared/cBlowShrinkDmInfo.cpp`)
-- `cDmJobAdjParam::MyDTI::newInstance` (`shared/rCalcDamage.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rCalcDamage.cpp`)
-- `getDataNum` (`shared/rCalcDamage.cpp`)
-- `load` (`shared/rCalcDamage.cpp`)
-- `loadCore` (`shared/rCalcDamage.cpp`)
-- `sObjCollision::createResource` (`shared/sObjCollision.cpp`)
-- `sObjCollision::getDmJobAdjParam` (`shared/sObjCollision.cpp`)
-- `save` (`derived/rDmJobAdjParam.save.cpp`)
-- `~rTbl2` (`shared/rCalcDamage.cpp`)
+- `cBlowShrinkDmInfo::calcSaveShrinkBlowAttack` (`recompilation/src/DD_ONLINE/prog/cBlowShrinkDmInfo.cpp`)
+- `rTbl2<cDmJobAdjParam>::allocData` (`recompilation/src/DD_ONLINE/prog/rCalcDamage.cpp`)
+- `sObjCollision::createResource` (`recompilation/src/DD_ONLINE/prog/sObjCollision.cpp`)
+- `sObjCollision::getDmJobAdjParam` (`recompilation/src/DD_ONLINE/prog/sObjCollision.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rDmJobAdjParam`, which the export leaves out
 
 <!-- data-model:generated end -->
 

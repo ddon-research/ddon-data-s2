@@ -24,7 +24,7 @@ One reaction rule of an enemy: when it applies (overall conditions, where on the
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 69 loose files; 69 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 69 of 69 files (all-roots run t649; golden t661 the same) |
+| Load | 69 of 69 files |
 | Save | own 0; derived 69 of 69 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -48,7 +48,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadCore` and `
 
 ## Sample values
 
-`nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100_at00.era` (211 bytes): 1 record of `cEnemyReactRes` (32 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100_at00.era` (211 bytes): 1 record of `cEnemyReactRes` (32 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | Field | Record 0 |
 | --- | --- |
@@ -65,7 +65,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadCore` and `
 An `rEnemyReactResEx` (`.era`, 69 files such as `em010300_01.era`) lists an enemy's counted reactions to attacks: a start and an end hit count and a chance in percent (`cpEnemyReact::checkCountConditions` reads the attack side) *(inferred from the names)*.
 
 <!-- data-model:generated begin -->
-The classes `rEnemyReactResEx` holds its data in, from the DWARF layout records: 2 types with 5 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rEnemyReactResEx` holds its data in: 2 types with 5 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rEnemyReactResEx.mmd"
@@ -137,19 +137,11 @@ No data members.
 
 ### Readers
 
-- `allocData` (`rEnemyReactResEx/rEnemyReactResEx.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cEnemyReactRes::MyDTI::newInstance` (`rEnemyReactResEx/rEnemyReactResEx.cpp`)
-- `cpEnemyReact::checkCountConditions` (`shared/cpEnemyReact.cpp`)
-- `cpEnemyReact::checkPlayType` (`shared/cpEnemyReact.cpp`)
-- `cpEnemyReact::setResource` (`shared/cpEnemyReact.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rEnemyReactResEx/rEnemyReactResEx.cpp`)
-- `getDataNum` (`rEnemyReactResEx/rEnemyReactResEx.cpp`)
-- `load` (`rEnemyReactResEx/rEnemyReactResEx.cpp`)
-- `loadCore` (`rEnemyReactResEx/rEnemyReactResEx.cpp`)
-- `save` (`derived/rEnemyReactResEx.save.cpp`)
-- `~rTbl2` (`rEnemyReactResEx/rEnemyReactResEx.cpp`)
+- `cpEnemyReact::checkCountConditions` (`recompilation/src/DD_ONLINE/prog/cpEnemyReact.cpp`)
+- `cpEnemyReact::checkPlayType` (`recompilation/src/DD_ONLINE/prog/cpEnemyReact.cpp`)
+- `cpEnemyReact::setResource` (`recompilation/src/DD_ONLINE/prog/cpEnemyReact.cpp`)
+- `rTbl2<cEnemyReactRes>::allocData` (`recompilation/src/DD_ONLINE/prog/rEnemyReactResEx.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rEnemyReactResEx`, which the export leaves out
 
 <!-- data-model:generated end -->
 

@@ -37,7 +37,7 @@ A list of equipment part numbers for the character editor, kept as one block *([
 Which meshes each equipment slot switches on the body. It is the twin of [rPlPartsInfo](rPlPartsInfo.md), for equipment instead of the body: the same header and lists of model part numbers, here 7, one per equipment slot. `rEquipPartsInfo::setEquipPartsDispFlag(parts, flag, pEquip)` maps a slot 0 to 6 through a fixed table to its list and sets or clears each listed part's bit in `cpEquip::mEquipPartsDisp`, the 512 display bits that `rPlPartsInfo::setParts` then copies to the model. The equipment component, its slots and the material controller it reaches are described on [rPlPartsInfo](rPlPartsInfo.md) and their own pages; [Equipment parts](../../../explanation/resources/equipment-parts.md) puts them together.
 
 <!-- data-model:generated begin -->
-The classes `rEquipPartsInfo` holds its data in, from the DWARF layout records: 65 types with 352 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rEquipPartsInfo` holds its data in: 65 types with 352 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rEquipPartsInfo.mmd"
@@ -186,39 +186,39 @@ No data members.
 
 ### Readers
 
-- `aBase::final` (`shared/aBase.cpp`)
-- `aInit::final` (`shared/aInit.cpp`)
-- `aLobby::final` (`shared/aLobby.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cAcquirement::cSkillDataBase::release` (`shared/cAcquirementData.cpp`)
-- `cAcquirement::cSkillDataBase::updateLoad` (`shared/cAcquirementData.cpp`)
-- `cArcLoaderBase::MyDTI::newInstance` (`shared/cArcLoader.cpp`)
-- `cAsyncArc::cancelArc` (`shared/cArcLoader.cpp`)
-- `cBakeModel::MyDTI::newInstance` (`shared/cBakeModel.cpp`)
-- `cBakeModelEx::drawIndexedPolymorphic` (`shared/cBakeModel.cpp`)
-- `cBakeModelEx::setTransparencySortPolymorphic` (`shared/cBakeModel.cpp`)
-- `cComponentManager::find` (`shared/cComponentManager.cpp`)
-- `cComponentManager::getComponent` (`shared/cComponentManager.cpp`)
-- `cComponentManager::setComponent` (`shared/cComponentManager.cpp`)
-- `cDDMaterialCtrl::cShaderData::MyDTI::newInstance` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataAnimation::cAnimData::MyDTI::newInstance` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataBloodStain::MyDTI::newInstance` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataDamage::MyDTI::newInstance` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataDamageDrawOn::MyDTI::newInstance` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataDead::MyDTI::newInstance` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataEmission::MyDTI::newInstance` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataEmissionEye::MyDTI::newInstance` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataErosion::MyDTI::newInstance` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataFireDamage::MyDTI::newInstance` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataHakuryuStone::MyDTI::newInstance` (`shared/cDDMaterialCtrl.cpp`)
-- and 119 more
+- `aBase::final` (`recompilation/src/DD_ONLINE/prog/aBase.cpp`)
+- `aInit::final` (`recompilation/src/DD_ONLINE/prog/aInit.cpp`)
+- `aLobby::final` (`recompilation/src/DD_ONLINE/prog/aLobby.cpp`)
+- `cAcquirement::cSkillDataBase::release` (`recompilation/src/DD_ONLINE/prog/cAcquirementData.cpp`)
+- `cAcquirement::cSkillDataBase::updateLoad` (`recompilation/src/DD_ONLINE/prog/cAcquirementData.cpp`)
+- `cAsyncArc::cancelArc` (`recompilation/src/DD_ONLINE/prog/cArcLoader.cpp`)
+- `cBakeModelEx::drawIndexedPolymorphic` (`recompilation/src/DD_ONLINE/prog/cBakeModel.cpp`)
+- `cBakeModelEx::setTransparencySortPolymorphic` (`recompilation/src/DD_ONLINE/prog/cBakeModel.cpp`)
+- `cComponentManager::find` (`recompilation/src/DD_ONLINE/prog/cComponentManager.cpp`)
+- `cComponentManager::getComponent` (`recompilation/src/DD_ONLINE/prog/cComponentManager.cpp`)
+- `cComponentManager::setComponent` (`recompilation/src/DD_ONLINE/prog/cComponentManager.cpp`)
+- `cFSMUnit::getHp` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
+- `cFSMUnit::isTouchActionFromPlayer` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
+- `cFSMUnit::stateExitSetGoto` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
+- `cFSMUnit::stateExitSetNeck` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
+- `cFSMUnit::stateExitSetWaypoint` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
+- `cFSMUnit::stateSetCallSeUnit` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
+- `cFSMUnit::stateSetWait` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
+- `cFSMUnit::stateUpdateSetDispMiniMap` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
+- `cFSMUnit::stateUpdateSetDispWeapon` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
+- `cFSMUnit::stateUpdateSetEyeClose` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
+- `cFSMUnit::stateUpdateSetHeadCtrl` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
+- `cFSMUnit::stateUpdateSetIK` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
+- `cFSMUnit::stateUpdateSetShadowCast` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
+- `cGUIClanExecutor::start` (`recompilation/src/DD_ONLINE/prog/cGUIClanExecutor.cpp`)
+- and 103 more
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (0 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+No value source: the reconstruction's own `load` ran over no file of this class, and ddon-extractor's JSON has none. Generated from the client's files; do not edit by hand.
 
 <!-- data-model:statistics end -->
 

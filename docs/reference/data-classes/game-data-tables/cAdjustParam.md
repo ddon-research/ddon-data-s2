@@ -18,42 +18,34 @@
 
 ## Values
 
-Over every file in which the reconstruction's own `load`, run over the client's files, stored `cAdjustParam` records: 1437 records in 98 files. Generated from the client's files; do not edit by hand.
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cAdjustParam` records: 1,437 records in 98 files. Generated from the client's files; do not edit by hand.
 
 ### Field values
 
 | Field | Offset | Values | Distinct | Least | Greatest | Commonest |
 | --- | --- | --- | --- | --- | --- | --- |
-| `mParam` | 0x8 | 1437 | 251 | `-200` | `90000` | `1` (156), `5` (50), `2` (43) |
+| `mParam` | 0x8 | 1,437 | 251 | `-200` | `90000` | `1` (156), `5` (50), `2` (43) |
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cAdjustParam::MyDTI::newInstance` (`rAdjustParam/rAdjustParam.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rAdjustParam/rAdjustParam.cpp`)
-- `getDataNum` (`rAdjustParam/rAdjustParam.cpp`)
-- `load` (`rAdjustParam/rAdjustParam.cpp`)
-- `loadCore` (`rAdjustParam/rAdjustParam.cpp`)
-- `rAdjustParam::loadData` (`rAdjustParam/rAdjustParam.cpp`)
-- `sEnemyManager::getEmAdjustParam` (`shared/sEnemyManager.cpp`)
-- `sEnemyManager::getShakeChanceAdjust` (`shared/sEnemyManager.cpp`)
-- `sGame::getBaseParam` (`shared/sGame.cpp`)
-- `sObjCollision::getPawnConstantParam` (`shared/sObjCollision.cpp`)
-- `sObjCollision::getSystemParam` (`shared/sObjCollision.cpp`)
-- `sPlayerManager::getHpAbilityHighBorder` (`shared/sPlayerManager.cpp`)
-- `sPlayerManager::getHumanAdjustParam` (`shared/sPlayerManager.cpp`)
-- `sPlayerManager::getStaminaAbilityHighBorder` (`shared/sPlayerManager.cpp`)
-- `sPlayerManager::getWeightMax` (`shared/sPlayerManager.cpp`)
-- `save` (`derived/rAdjustParam.save.cpp`)
-- `uHuman::callbackDamageAfter` (`shared/uHuman.cpp`)
-- `uHuman::getComAdjustParam` (`shared/uHuman.cpp`)
-- `uHuman::getJobAdjustParam` (`shared/uHuman.cpp`)
-- `~rTbl2` (`rAdjustParam/rAdjustParam.cpp`)
+- `rAdjustParam::loadData` (`recompilation/src/DD_ONLINE/prog/rAdjustParam.cpp`)
+- `sEnemyManager::getEmAdjustParam` (`recompilation/src/DD_ONLINE/prog/sEnemyManager.cpp`)
+- `sEnemyManager::getShakeChanceAdjust` (`recompilation/src/DD_ONLINE/prog/sEnemyManager.cpp`)
+- `sGame::getBaseParam` (`recompilation/src/DD_ONLINE/prog/sGame.cpp`)
+- `sObjCollision::getPawnConstantParam` (`recompilation/src/DD_ONLINE/prog/sObjCollision.cpp`)
+- `sObjCollision::getSystemParam` (`recompilation/src/DD_ONLINE/prog/sObjCollision.cpp`)
+- `sPlayerManager::getHpAbilityHighBorder` (`recompilation/src/DD_ONLINE/prog/sPlayerManager.cpp`)
+- `sPlayerManager::getHumanAdjustParam` (`recompilation/src/DD_ONLINE/prog/sPlayerManager.cpp`)
+- `sPlayerManager::getStaminaAbilityHighBorder` (`recompilation/src/DD_ONLINE/prog/sPlayerManager.cpp`)
+- `sPlayerManager::getWeightMax` (`recompilation/src/DD_ONLINE/prog/sPlayerManager.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rAdjustParam`, which the export leaves out
+- `uHuman::callbackDamageAfter` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
+- `uHuman::getComAdjustParam` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
+- `uHuman::getJobAdjustParam` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rAdjustParam`](../../resource-classes/game-data-tables/rAdjustParam.md)
+- The resource class: [`rAdjustParam`](../../resource-classes/game-data-tables/rAdjustParam.md)
 
 <!-- data-model:generated end -->

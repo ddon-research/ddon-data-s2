@@ -51,21 +51,12 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cRage::MyDTI::newInstance` (`shared/cpEnemyThink.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/cpEnemyThink.cpp`)
-- `getDataNum` (`shared/cpEnemyThink.cpp`)
-- `load` (`shared/cpEnemyThink.cpp`)
-- `loadCore` (`shared/cpEnemyThink.cpp`)
-- `rRageTable::loadData` (`shared/cpEnemyThink.cpp`)
-- `save` (`derived/rRageTable.save.cpp`)
-- `~MtTypedArray` (`shared/cpEnemyThink.cpp`)
-- `~rTbl2` (`shared/cpEnemyThink.cpp`)
+- `rRageTable::loadData` (`recompilation/src/DD_ONLINE/prog/cpEnemyThink.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rRageTable`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rRageTable`](../../resource-classes/game-data-tables/rRageTable.md)
+- The resource class: [`rRageTable`](../../resource-classes/game-data-tables/rRageTable.md)
 
 <!-- data-model:generated end -->

@@ -24,7 +24,7 @@ Resources shared by a weapon category: each record gives a category, an archive 
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 2 loose files; 2 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 2 of 2 files (all-roots run t649; golden t661 the same) |
+| Load | 2 of 2 files |
 | Save | own 0; derived 2 of 2 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -43,7 +43,7 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cWepCateResTbl>::load` (0x1ab
 
 ## Sample values
 
-`nativePC/rom/character_edit_select/etc/wepCateResTbl.wcrt` (386 bytes): 14 records of `cWepCateResTbl` (48 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/character_edit_select/etc/wepCateResTbl.wcrt` (386 bytes): 14 records of `cWepCateResTbl` (48 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mCategory` | `mArcTag` † |
 | --- | --- |
@@ -60,7 +60,7 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cWepCateResTbl>::load` (0x1ab
 What a weapon category shares: 14 [`cWepCateResTbl`](../../data-classes/game-data-tables/cWepCateResTbl.md) records, one per category (`SWORD`, `SHIELD`, `GREATSWORD`, `GREATSHIELD`, `ROD`, `DAGGER`, `BOW`, `MAGICK_GAUNTLET`, ...), with its archive tag (`wep300` to `wep313`), effect provider and sound request.
 
 <!-- data-model:generated begin -->
-The classes `rWepCateResTbl` holds its data in, from the DWARF layout records: 2 types with 5 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rWepCateResTbl` holds its data in: 2 types with 5 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rWepCateResTbl.mmd"
@@ -100,19 +100,12 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `deleteData` (`rWepCateResTbl/rWepCateResTbl.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rWepCateResTbl/rWepCateResTbl.cpp`)
-- `getDataNum` (`rWepCateResTbl/rWepCateResTbl.cpp`)
-- `load` (`rWepCateResTbl/rWepCateResTbl.cpp`)
-- `loadCore` (`rWepCateResTbl/rWepCateResTbl.cpp`)
-- `sEffectExt::getEpvResourceFromWeaponCategory` (`shared/sEffectExt.cpp`)
-- `sGame::createWepArcParam` (`shared/sGame.cpp`)
-- `sGame::getWepCateResData` (`shared/sGame.cpp`)
-- `sSoundExt::getSndWepCategoryResource` (`shared/sSoundExt.cpp`)
-- `save` (`derived/rWepCateResTbl.save.cpp`)
-- `~rTbl2` (`rWepCateResTbl/rWepCateResTbl.cpp`)
+- `rTbl2<cWepCateResTbl>::deleteData` (`recompilation/src/DD_ONLINE/prog/rWepCateResTbl.cpp`)
+- `sEffectExt::getEpvResourceFromWeaponCategory` (`recompilation/src/DD_ONLINE/prog/sEffectExt.cpp`)
+- `sGame::createWepArcParam` (`recompilation/src/DD_ONLINE/prog/sGame.cpp`)
+- `sGame::getWepCateResData` (`recompilation/src/DD_ONLINE/prog/sGame.cpp`)
+- `sSoundExt::getSndWepCategoryResource` (`recompilation/src/DD_ONLINE/prog/sSoundExt.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rWepCateResTbl`, which the export leaves out
 
 <!-- data-model:generated end -->
 

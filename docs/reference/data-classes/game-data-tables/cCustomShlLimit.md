@@ -34,21 +34,13 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cCustomShlLimit::MyDTI::newInstance` (`shared/rShlLimit.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rShlLimit.cpp`)
-- `getDataNum` (`shared/rShlLimit.cpp`)
-- `load` (`shared/rShlLimit.cpp`)
-- `loadCore` (`shared/rShlLimit.cpp`)
-- `rCustimShlLimit::loadData` (`shared/rShlLimit.cpp`)
-- `sShlManager::progCustomLimit` (`rPriorityThink/sShlManager.cpp`)
-- `save` (`derived/rCustimShlLimit.save.cpp`)
-- `~rTbl2` (`shared/rShlLimit.cpp`)
+- `rCustimShlLimit::loadData` (`recompilation/src/DD_ONLINE/prog/rShlLimit.cpp`)
+- `sShlManager::progCustomLimit` (`recompilation/src/DD_ONLINE/prog/sShlManager.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rCustimShlLimit`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rCustimShlLimit`](../../resource-classes/game-data-tables/rCustimShlLimit.md)
+- The resource class: [`rCustimShlLimit`](../../resource-classes/game-data-tables/rCustimShlLimit.md)
 
 <!-- data-model:generated end -->

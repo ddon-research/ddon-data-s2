@@ -40,7 +40,7 @@ The game cannot write the file: the class inherits `cResource::save`.
 
 ## Sample values
 
-`nativePC/rom/ui/gui_cmn/scr/msd/mapSpotStageList.msl` (64 bytes): 13 records of `rMapSpotStageList::Data` (16 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/ui/gui_cmn/scr/msd/mapSpotStageList.msl` (64 bytes): 13 records of `rMapSpotStageList::Data` (16 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mStageNo` |
 | --- |
@@ -57,7 +57,7 @@ The game cannot write the file: the class inherits `cResource::save`.
 The map spot stage list names the 13 stages that have an [rMapSpotData](rMapSpotData.md) file, from 200 (The White Dragon Temple) to 905.
 
 <!-- data-model:generated begin -->
-The classes `rMapSpotStageList` holds its data in, from the DWARF layout records: 3 types with 1 field, 3 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rMapSpotStageList` holds its data in: 3 types with 1 field; of the types, its own code names 3 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rMapSpotStageList.mmd"
@@ -104,7 +104,7 @@ No data members.
 
 ### Readers
 
-- `save` (`derived/rMapSpotStageList.save.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rMapSpotStageList`, which the export leaves out
 
 <!-- data-model:generated end -->
 

@@ -61,7 +61,7 @@ The first 8 of 31 members.
 The extended parts file of a customizable stage, used by 154 stages. It keeps the base's parts and filters and adds lighting: each part is divided into areas bounded by zone shapes, and each area picks a lighting pattern, which combines one colour fog, one hemisphere light and one infinite light, each with a day and a night value. So walking from one area of a part into the next can change the fog and light *(inferred: the names and `mChangeFrame`)*.
 
 <!-- data-model:generated begin -->
-The classes `rStageCustomPartsEx` holds its data in, from the DWARF layout records: 23 types with 74 fields, 17 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rStageCustomPartsEx` holds its data in: 23 types with 74 fields; of the types, its own code names 17 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rStageCustomPartsEx.mmd"
@@ -243,39 +243,39 @@ No data members.
 
 ### Readers
 
-- `AHShapeBox::operator=` (`rGUIMapSetting/cAreaHitElement.cpp`)
-- `AHShapeBoxRotate::operator=` (`rGUIMapSetting/cAreaHitElement.cpp`)
-- `AHShapeCone::operator=` (`rGUIMapSetting/cAreaHitElement.cpp`)
-- `AHShapeCylinder::operator=` (`rGUIMapSetting/cAreaHitElement.cpp`)
-- `AHShapePolygon::operator=` (`rGUIMapSetting/cAreaHitElement.cpp`)
-- `AHShapeSphere::operator=` (`rGUIMapSetting/cAreaHitElement.cpp`)
-- `AHShapeTriangle::operator=` (`rGUIMapSetting/cAreaHitElement.cpp`)
-- `AreaHitShape::MyDTI::newInstance` (`shared/cAreaHit.cpp`)
-- `aStage::getColorFogPD` (`shared/aStage.cpp`)
-- `aStage::getHemiSphLightPD` (`shared/aStage.cpp`)
-- `aStage::getInfiLightPD` (`shared/aStage.cpp`)
-- `cAreaHit::copyShape` (`shared/cAreaHit.cpp`)
-- `cDayNightColorFogParam::MyDTI::newInstance` (`shared/uSkyFog.cpp`)
-- `cGroupParam::cLifeArea::load` (`shared/rLayoutGroupParam.cpp`)
-- `cGroupParam::cLifeArea::save` (`shared/rLayoutGroupParam.cpp`)
-- `cGroupParam::isKillAreaInside` (`shared/rLayoutGroupParam.cpp`)
-- `cGroupParam::load` (`shared/rLayoutGroupParam.cpp`)
-- `cScenario::copyData` (`shared/cScenario.cpp`)
-- `cScenario::getAreaShape` (`shared/cScenario.cpp`)
-- `cScenario::setAreaShape` (`shared/cScenario.cpp`)
-- `cSoundLayoutInfo::getOriginalShape` (`shared/uSoundZoneBase.cpp`)
-- `cWeatherObjectRes::MyDTI::newInstance` (`shared/nWeather.cpp`)
-- `cZoneMultiStack::isContactShape` (`shared/cZoneListenerMulti.cpp`)
-- `nDDOIO::readMtArray` (`shared/rStageCustomPartsEx.cpp`)
-- `nSoundZone::getShapeFromZoneLayout` (`shared/nSoundZone.cpp`)
-- and 62 more
+- `AHShapeBox::operator=` (`recompilation/src/DD_ONLINE/prog/cAreaHitElement.cpp`)
+- `AHShapeBoxRotate::operator=` (`recompilation/src/DD_ONLINE/prog/cAreaHitElement.cpp`)
+- `AHShapeCone::operator=` (`recompilation/src/DD_ONLINE/prog/cAreaHitElement.cpp`)
+- `AHShapeCylinder::operator=` (`recompilation/src/DD_ONLINE/prog/cAreaHitElement.cpp`)
+- `AHShapePolygon::operator=` (`recompilation/src/DD_ONLINE/prog/cAreaHitElement.cpp`)
+- `AHShapeSphere::operator=` (`recompilation/src/DD_ONLINE/prog/cAreaHitElement.cpp`)
+- `AHShapeTriangle::operator=` (`recompilation/src/DD_ONLINE/prog/cAreaHitElement.cpp`)
+- `aStage::getColorFogPD` (`recompilation/src/DD_ONLINE/prog/aStage.cpp`)
+- `aStage::getHemiSphLightPD` (`recompilation/src/DD_ONLINE/prog/aStage.cpp`)
+- `aStage::getInfiLightPD` (`recompilation/src/DD_ONLINE/prog/aStage.cpp`)
+- `cAreaHit::copyShape` (`recompilation/src/DD_ONLINE/prog/cAreaHit.cpp`)
+- `cGroupParam::cLifeArea::load` (`recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.cpp`)
+- `cGroupParam::cLifeArea::save` (`recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.cpp`)
+- `cGroupParam::isKillAreaInside` (`recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.cpp`)
+- `cGroupParam::load` (`recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.cpp`)
+- `cScenario::copyData` (`recompilation/src/DD_ONLINE/prog/cScenario.cpp`)
+- `cScenario::getAreaShape` (`recompilation/src/DD_ONLINE/prog/cScenario.cpp`)
+- `cScenario::setAreaShape` (`recompilation/src/DD_ONLINE/prog/cScenario.cpp`)
+- `cSoundLayoutInfo::getOriginalShape` (`recompilation/src/DD_ONLINE/prog/uSoundZoneBase.cpp`)
+- `cZoneMultiStack::isContactShape` (`recompilation/src/DD_ONLINE/prog/cZoneListenerMulti.cpp`)
+- `nSoundZone::getShapeFromZoneLayout` (`recompilation/src/generated/shared/nSoundZone.cpp`)
+- `nZone::ShapeInfoAABB::copy` (`recompilation/src/XFramework/nZone.cpp`)
+- `nZone::ShapeInfoAABB::movePosition` (`recompilation/src/XFramework/nZone.cpp`)
+- `nZone::ShapeInfoAABB::mulMatrix` (`recompilation/src/XFramework/nZone.cpp`)
+- `nZone::ShapeInfoArea::copy` (`recompilation/src/XFramework/nZone.cpp`)
+- and 56 more
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 154 records in 154 files. Generated from the client's files; do not edit by hand.
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (no value of these files is recorded from the reconstruction's own `load`): 154 records in 154 files. The values below are the extractor's reading, which the reconstruction does not confirm: where its decoder slips, they are not the class's values. Generated from the client's files; do not edit by hand.
 
 #### Records per file
 
@@ -299,41 +299,41 @@ Each run of digits is `#`.
 | `ArrayFilter[].Filter` |  | 275 | 16 |  |  | `"scr\pd\pd001\sdl\pd001_f01"` (33), `"scr\pd\pd001\sdl\pd001_f02"` (33), `"scr\pd\pd003\sdl\pd003_f01"` (33) |
 | `ArrayHemiSphLight` |  | 44 | 1 |  |  | `[]` (44) |
 | `ArrayInfiLight` |  | 44 | 1 |  |  | `[]` (44) |
-| `ArrayInfo[].AddVersion` |  | 4100 | 4 | `0` | `3` | `0` (3171), `1` (570), `2` (293) |
-| `ArrayInfo[].AreaNo` |  | 4100 | 41 | `0` | `40` | `0` (154), `1` (154), `10` (154) |
-| `ArrayInfo[].AreaParamList` |  | 3171 | 1 |  |  | `[]` (3171) |
-| `ArrayInfo[].Color.A` |  | 4100 | 3 | `88` | `255` | `255` (4077), `139` (15), `88` (8) |
-| `ArrayInfo[].Color.B` |  | 4100 | 37 | `0` | `255` | `255` (1585), `0` (716), `100` (417) |
-| `ArrayInfo[].Color.G` |  | 4100 | 41 | `0` | `255` | `255` (2267), `0` (580), `112` (125) |
-| `ArrayInfo[].Color.R` |  | 4100 | 34 | `0` | `255` | `255` (1747), `0` (1142), `50` (356) |
-| `ArrayInfo[].Comment` |  | 4100 | 177 |  |  | `"空白20ｍ"` (125), `"空白50ｍ"` (125), `"出口2"` (69) |
-| `ArrayInfo[].EfcColorZone` |  | 4100 | 70 | `0` | `1968648532705784041` | `0` (2649), `1968648529134982676` (66), `1968648528903854923` (33) |
-| `ArrayInfo[].EfcCtrlZone` |  | 4100 | 1 | `0` | `0` | `0` (4100) |
-| `ArrayInfo[].EffSbc1` |  | 4100 | 172 |  |  | `""` (329), `"scr\pd\pd001\collision\pd001_20_e00"` (66), `"scr\pd\pd001\collision\pd001_35_e00"` (66) |
-| `ArrayInfo[].EffSbc2` |  | 4100 | 1 |  |  | `""` (4100) |
-| `ArrayInfo[].EffSbc3` |  | 4100 | 1 |  |  | `""` (4100) |
-| `ArrayInfo[].Epv` |  | 4100 | 176 |  |  | `""` (315), `"effect\epv\st\pd\pd001\p_pd001_m00"` (33), `"effect\epv\st\pd\pd001\p_pd001_m01"` (33) |
-| `ArrayInfo[].EpvIndexAlways` |  | 4100 | 1 | `0` | `0` | `0` (4100) |
-| `ArrayInfo[].EpvIndexDay` |  | 4100 | 1 | `1` | `1` | `1` (4100) |
-| `ArrayInfo[].EpvIndexNight` |  | 4100 | 1 | `2` | `2` | `2` (4100) |
-| `ArrayInfo[].IndoorZoneEfc` |  | 4100 | 1 | `0` | `0` | `0` (4100) |
-| `ArrayInfo[].IndoorZoneScr` |  | 4100 | 1 | `0` | `0` | `0` (4100) |
-| `ArrayInfo[].Light` |  | 4100 | 176 |  |  | `""` (319), `"scr\pd\pd001\sdl\pd001_l00"` (33), `"scr\pd\pd001\sdl\pd001_l01"` (33) |
-| `ArrayInfo[].LightAndFogZone` |  | 4100 | 1 | `0` | `0` | `0` (4100) |
-| `ArrayInfo[].Model` |  | 4100 | 175 |  |  | `""` (308), `"scr\pd\pd001\sdl\pd001_m20"` (66), `"scr\pd\pd001\sdl\pd001_m35"` (66) |
-| `ArrayInfo[].NaviMesh` |  | 4100 | 175 |  |  | `""` (308), `"scr\pd\pd001\etc\pd001_20_nav"` (66), `"scr\pd\pd001\etc\pd001_35_nav"` (66) |
-| `ArrayInfo[].Occluder` |  | 4100 | 1 |  |  | `""` (4100) |
-| `ArrayInfo[].OffsetZ` |  | 4100 | 2 | `-4.0` | `0.0` | `0.0` (4082), `-4.0` (18) |
-| `ArrayInfo[].ScrSbc1` |  | 4100 | 175 |  |  | `""` (308), `"scr\pd\pd001\collision\pd001_20_h00"` (66), `"scr\pd\pd001\collision\pd001_35_h00"` (66) |
-| `ArrayInfo[].ScrSbc2` |  | 4100 | 2 |  |  | `""` (4089), `"scr\pd\pd011\collision\pd011_00_h01"` (11) |
-| `ArrayInfo[].ScrSbc3` |  | 4100 | 1 |  |  | `""` (4100) |
-| `ArrayInfo[].Size` |  | 4100 | 91 | `20` | `315` | `50` (264), `80` (219), `110` (207) |
-| `ArrayInfo[].SoundAreaInfo` |  | 4100 | 176 | `0` | `2469030175650154581` | `0` (362), `2469030174436243525` (66), `2469030175116885387` (66) |
-| `ArrayInfo[].Type` |  | 4100 | 6 | `1` | `64` | `2` (1528), `1` (1157), `4` (1039) |
-| `ArrayInfo[].ZoneStatus` |  | 4100 | 36 | `0` | `1968648532632092875` | `0` (3379), `1968648528954332653` (33), `1968648529423555071` (33) |
-| `ArrayInfo[].ZoneUnitCtrl` |  | 4100 | 172 |  |  | `[0, 0, 0]` (329), `[1968648530918773782, 1968648528761319938, 1968648532008854811]` (66), `[1968648532654281176, 1968648530517571532, 1968648531582034133]` (66) |
-| `ArrayInfo[].AreaName.En` |  | 2473 | 17 |  |  | `"Betland Plains"` (154), `"Breya Coast"` (154), `"Deenan Woods"` (154) |
-| `ArrayInfo[].AreaName.Jp` |  | 2473 | 17 |  |  | `"Betland Plains"` (154), `"Breya Coast"` (154), `"Deenan Woods"` (154) |
+| `ArrayInfo[].AddVersion` |  | 4,100 | 4 | `0` | `3` | `0` (3,171), `1` (570), `2` (293) |
+| `ArrayInfo[].AreaNo` |  | 4,100 | 41 | `0` | `40` | `0` (154), `1` (154), `10` (154) |
+| `ArrayInfo[].AreaParamList` |  | 3,171 | 1 |  |  | `[]` (3,171) |
+| `ArrayInfo[].Color.A` |  | 4,100 | 3 | `88` | `255` | `255` (4,077), `139` (15), `88` (8) |
+| `ArrayInfo[].Color.B` |  | 4,100 | 37 | `0` | `255` | `255` (1,585), `0` (716), `100` (417) |
+| `ArrayInfo[].Color.G` |  | 4,100 | 41 | `0` | `255` | `255` (2,267), `0` (580), `112` (125) |
+| `ArrayInfo[].Color.R` |  | 4,100 | 34 | `0` | `255` | `255` (1,747), `0` (1,142), `50` (356) |
+| `ArrayInfo[].Comment` |  | 4,100 | 177 |  |  | `"空白20ｍ"` (125), `"空白50ｍ"` (125), `"出口2"` (69) |
+| `ArrayInfo[].EfcColorZone` |  | 4,100 | 70 | `0` | `1968648532705784041` | `0` (2,649), `1968648529134982676` (66), `1968648528903854923` (33) |
+| `ArrayInfo[].EfcCtrlZone` |  | 4,100 | 1 | `0` | `0` | `0` (4,100) |
+| `ArrayInfo[].EffSbc1` |  | 4,100 | 172 |  |  | `""` (329), `"scr\pd\pd001\collision\pd001_20_e00"` (66), `"scr\pd\pd001\collision\pd001_35_e00"` (66) |
+| `ArrayInfo[].EffSbc2` |  | 4,100 | 1 |  |  | `""` (4,100) |
+| `ArrayInfo[].EffSbc3` |  | 4,100 | 1 |  |  | `""` (4,100) |
+| `ArrayInfo[].Epv` |  | 4,100 | 176 |  |  | `""` (315), `"effect\epv\st\pd\pd001\p_pd001_m00"` (33), `"effect\epv\st\pd\pd001\p_pd001_m01"` (33) |
+| `ArrayInfo[].EpvIndexAlways` |  | 4,100 | 1 | `0` | `0` | `0` (4,100) |
+| `ArrayInfo[].EpvIndexDay` |  | 4,100 | 1 | `1` | `1` | `1` (4,100) |
+| `ArrayInfo[].EpvIndexNight` |  | 4,100 | 1 | `2` | `2` | `2` (4,100) |
+| `ArrayInfo[].IndoorZoneEfc` |  | 4,100 | 1 | `0` | `0` | `0` (4,100) |
+| `ArrayInfo[].IndoorZoneScr` |  | 4,100 | 1 | `0` | `0` | `0` (4,100) |
+| `ArrayInfo[].Light` |  | 4,100 | 176 |  |  | `""` (319), `"scr\pd\pd001\sdl\pd001_l00"` (33), `"scr\pd\pd001\sdl\pd001_l01"` (33) |
+| `ArrayInfo[].LightAndFogZone` |  | 4,100 | 1 | `0` | `0` | `0` (4,100) |
+| `ArrayInfo[].Model` |  | 4,100 | 175 |  |  | `""` (308), `"scr\pd\pd001\sdl\pd001_m20"` (66), `"scr\pd\pd001\sdl\pd001_m35"` (66) |
+| `ArrayInfo[].NaviMesh` |  | 4,100 | 175 |  |  | `""` (308), `"scr\pd\pd001\etc\pd001_20_nav"` (66), `"scr\pd\pd001\etc\pd001_35_nav"` (66) |
+| `ArrayInfo[].Occluder` |  | 4,100 | 1 |  |  | `""` (4,100) |
+| `ArrayInfo[].OffsetZ` |  | 4,100 | 2 | `-4.0` | `0.0` | `0.0` (4,082), `-4.0` (18) |
+| `ArrayInfo[].ScrSbc1` |  | 4,100 | 175 |  |  | `""` (308), `"scr\pd\pd001\collision\pd001_20_h00"` (66), `"scr\pd\pd001\collision\pd001_35_h00"` (66) |
+| `ArrayInfo[].ScrSbc2` |  | 4,100 | 2 |  |  | `""` (4,089), `"scr\pd\pd011\collision\pd011_00_h01"` (11) |
+| `ArrayInfo[].ScrSbc3` |  | 4,100 | 1 |  |  | `""` (4,100) |
+| `ArrayInfo[].Size` |  | 4,100 | 91 | `20` | `315` | `50` (264), `80` (219), `110` (207) |
+| `ArrayInfo[].SoundAreaInfo` |  | 4,100 | 176 | `0` | `2469030175650154581` | `0` (362), `2469030174436243525` (66), `2469030175116885387` (66) |
+| `ArrayInfo[].Type` |  | 4,100 | 6 | `1` | `64` | `2` (1,528), `1` (1,157), `4` (1,039) |
+| `ArrayInfo[].ZoneStatus` |  | 4,100 | 36 | `0` | `1968648532632092875` | `0` (3,379), `1968648528954332653` (33), `1968648529423555071` (33) |
+| `ArrayInfo[].ZoneUnitCtrl` |  | 4,100 | 172 |  |  | `[0, 0, 0]` (329), `[1968648530918773782, 1968648528761319938, 1968648532008854811]` (66), `[1968648532654281176, 1968648530517571532, 1968648531582034133]` (66) |
+| `ArrayInfo[].AreaName.En` |  | 2,473 | 17 |  |  | `"Betland Plains"` (154), `"Breya Coast"` (154), `"Deenan Woods"` (154) |
+| `ArrayInfo[].AreaName.Jp` |  | 2,473 | 17 |  |  | `"Betland Plains"` (154), `"Breya Coast"` (154), `"Deenan Woods"` (154) |
 | `ArrayPattern` |  | 44 | 1 |  |  | `[]` (44) |
 | `Param.Delta` |  | 154 | 1 | `-100.0` | `-100.0` | `-100.0` (154) |
 | `Param.OffsetY` |  | 154 | 4 | `-900.0` | `1800.0` | `0.0` (117), `-400.0` (18), `1800.0` (11) |
@@ -362,20 +362,20 @@ And 76 fields more.
 
 | Class | Objects |
 | --- | --- |
-| `AreaHitShape` | 2179 |
+| `AreaHitShape` | 2,179 |
 | `StageCustomPartsEx` | 154 |
-| `StageCustomPartsExAreaParam` | 1354 |
+| `StageCustomPartsExAreaParam` | 1,354 |
 | `StageCustomPartsExColorFog` | 227 |
 | `StageCustomPartsExColorFogDayNightColorFogParam` | 454 |
 | `StageCustomPartsExHemiSphLight` | 421 |
 | `StageCustomPartsExInfiLight` | 169 |
-| `StageCustomPartsExInfoEx` | 4100 |
+| `StageCustomPartsExInfoEx` | 4,100 |
 | `StageCustomPartsExPattern` | 432 |
 | `StageCustomPartsFilter` | 275 |
 | `StageCustomPartsParam` | 154 |
 | `ZoneShapeInfoAABB` | 110 |
 | `ZoneShapeInfoArea` | 484 |
-| `ZoneShapeInfoCylinder` | 1585 |
+| `ZoneShapeInfoCylinder` | 1,585 |
 
 #### Decoded sample
 

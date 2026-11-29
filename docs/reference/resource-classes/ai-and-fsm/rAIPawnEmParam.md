@@ -47,7 +47,7 @@ The class has no `save`; the [round trip](../../glossary.md#round-trip) uses the
 
 ## Sample values
 
-`nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100.pep` (364 bytes): 4 records of `cAIPawnEmNode` (80 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100.pep` (364 bytes): 4 records of `cAIPawnEmNode` (80 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | Field | Record 0 | Record 1 | Record 2 | Record 3 |
 | --- | --- | --- | --- | --- |
@@ -67,7 +67,7 @@ The first 8 of 12 members. † [ddon-extractor](../../glossary.md#ddon-extractor
 What pawns know about enemies: per enemy status, the action groups that work well, the ones that do not work at all, the parts worth aiming at and the enemy's core (weak point). This is how a pawn "learns" to fight a monster; the file also sets the distance pawns keep. *(inferred: the names)*
 
 <!-- data-model:generated begin -->
-The classes `rAIPawnEmParam` holds its data in, from the DWARF layout records: 6 types with 15 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rAIPawnEmParam` holds its data in: 6 types with 15 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rAIPawnEmParam.mmd"
@@ -110,30 +110,30 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rAIPawnEmParam.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cAIFSM::Core::ClearTransitionFromAllOnceParam::MyDTI::newInstance` (`rAIFSM/cAIFSM.cpp`)
-- `cAIPawnEmNode::MyDTI::newInstance` (`shared/rAIPawnEmParam.cpp`)
-- `cAIResource::MyDTI::newInstance` (`shared/cAIObject.cpp`)
-- `cpAIPawnEmChecker::getActiveAIPawnEmPrmNode` (`rPriorityThink/cpAIPawnEmChecker.cpp`)
-- `cpAIPawnEmChecker::getActivePrmNode` (`rPriorityThink/cpAIPawnEmChecker.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rAIPawnEmParam.cpp`)
-- `getDataNum` (`shared/rAIPawnEmParam.cpp`)
-- `load` (`shared/rAIPawnEmParam.cpp`)
-- `loadCore` (`shared/rAIPawnEmParam.cpp`)
-- `save` (`derived/rAIPawnEmParam.save.cpp`)
-- `~MtTypedArray` (`rPriorityThink/cpAIPawnEmChecker.cpp`)
-- `~rTbl2` (`shared/rAIPawnEmParam.cpp`)
+- `cAIFSM::Core::ClearTransitionFromAllOnceParam::MyDTI::newInstance` (`recompilation/src/XFramework/cAIFSM.cpp`)
+- `cPawnAIAction::findActInterfaceFromGroup` (`recompilation/src/DD_ONLINE/prog/rPawnAI.cpp`)
+- `cPawnAIAction::isActInterGroup` (`recompilation/src/DD_ONLINE/prog/rPawnAI.cpp`)
+- `cPawnAIAction::load` (`recompilation/src/DD_ONLINE/prog/rPawnAI.cpp`)
+- `cPrioThkCmd::addEnableActID` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmd::isEnablePrioThkStatusFlag` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cQuestTask::notifyNoticeInfo` (`recompilation/src/DD_ONLINE/prog/cQuestTask.cpp`)
+- `cpAIPawnEmChecker::getActiveAIPawnEmPrmNode` (`recompilation/src/DD_ONLINE/prog/cpAIPawnEmChecker.cpp`)
+- `cpAIPawnEmChecker::getActivePrmNode` (`recompilation/src/DD_ONLINE/prog/cpAIPawnEmChecker.cpp`)
+- `cpPawnThink::isPawnOrderTargetPowerDnOcd` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
+- `rAIPawnActNoSwitch::loadData` (`recompilation/src/DD_ONLINE/prog/rAIPawnActNoSwitch.cpp`)
+- `rAIPawnOrder::loadData` (`recompilation/src/DD_ONLINE/prog/rAIPawnOrder.cpp`)
+- `rTbl2<cAIPawnEmNode>::allocData` (`recompilation/src/DD_ONLINE/prog/rAIPawnEmParam.cpp`)
+- `sCaplinkManager::isContentDisp` (`recompilation/src/DD_ONLINE/prog/sCaplinkManager.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rAIPawnEmParam`, which the export leaves out
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-From the reconstruction's own `load`, run over the client's files: 4430 records of `cAIPawnEmNode` in 357 files. Generated from the client's files; do not edit by hand.
+From the reconstruction's own `load`, run over the client's files: 4,430 records of `cAIPawnEmNode` in 357 files. Generated from the client's files; do not edit by hand.
 
-ddon-extractor's JSON differs on 1628 of 31010 values compared in 357 files; the dump's values stand (the first 10 listed):
+ddon-extractor's JSON differs on 1,628 of 31,010 values compared in 357 files; the dump's values stand (the first 10 listed):
 
 | File | Record | Field | Key | Dump | Extractor |
 | --- | --- | --- | --- | --- | --- |
@@ -152,7 +152,7 @@ ddon-extractor's JSON differs on 1628 of 31010 values compared in 357 files; the
 
 | Files | Records | Fewest | Median | Most |
 | --- | --- | --- | --- | --- |
-| 357 | 4430 | 1 | 6 | 59 |
+| 357 | 4,430 | 1 | 6 | 59 |
 
 #### Records by path
 
@@ -160,7 +160,7 @@ Each run of digits is `#`.
 
 | Path | Files | Records |
 | --- | --- | --- |
-| `nativePC/rom/EM/EM#/obj/em/em#/params/*.pep` | 300 | 4365 |
+| `nativePC/rom/EM/EM#/obj/em/em#/params/*.pep` | 300 | 4,365 |
 | `nativePC/rom/EM/EM#/obj/hmem/em#/params/*.pep` | 56 | 64 |
 | `nativePC/rom/game_common/pw/*.pep` | 1 | 1 |
 
@@ -168,14 +168,14 @@ Each run of digits is `#`.
 
 | Field | Offset | Values | Distinct | Least | Greatest | Commonest |
 | --- | --- | --- | --- | --- | --- | --- |
-| `mEmStatusNo` | 0x8 | 4430 | 8 | `0` | `4294967295` | `4294967295` (1628), `2` (1344), `4` (679) |
-| `mActiveCoreRegionNo` | 0x34 | 4430 | 32 | `-1` | `160` | `-1` (3978), `11` (56), `5` (52) |
-| `mAddPrio` | 0x38 | 4430 | 29 | `-2` | `37` | `13` (548), `14` (486), `3` (415) |
-| `mFlgDefaultAttr` | 0x40 | 4430 | 2 |  |  | `false` (3280), `true` (1150) |
-| `mAttackNoInterval` | 0x41 | 4430 | 2 |  |  | `false` (3109), `true` (1321) |
-| `mLayer` | 0x44 | 4430 | 31 | `-1` | `56` | `-1` (4123), `5` (24), `56` (24) |
-| `mActiveMaskEffectResionNo` | 0x48 | 4430 | 4 | `-1` | `6` | `-1` (4424), `1` (2), `4` (2) |
-| `mEmSpStatus` | 0x4c | 4430 | 2 | `0` | `3` | `0` (4292), `3` (138) |
+| `mEmStatusNo` | 0x8 | 4,430 | 8 | `0` | `4294967295` | `4294967295` (1,628), `2` (1,344), `4` (679) |
+| `mActiveCoreRegionNo` | 0x34 | 4,430 | 32 | `-1` | `160` | `-1` (3,978), `11` (56), `5` (52) |
+| `mAddPrio` | 0x38 | 4,430 | 29 | `-2` | `37` | `13` (548), `14` (486), `3` (415) |
+| `mFlgDefaultAttr` | 0x40 | 4,430 | 2 |  |  | `false` (3,280), `true` (1,150) |
+| `mAttackNoInterval` | 0x41 | 4,430 | 2 |  |  | `false` (3,109), `true` (1,321) |
+| `mLayer` | 0x44 | 4,430 | 31 | `-1` | `56` | `-1` (4,123), `5` (24), `56` (24) |
+| `mActiveMaskEffectResionNo` | 0x48 | 4,430 | 4 | `-1` | `6` | `-1` (4,424), `1` (2), `4` (2) |
+| `mEmSpStatus` | 0x4c | 4,430 | 2 | `0` | `3` | `0` (4,292), `3` (138) |
 
 #### Decoded sample
 

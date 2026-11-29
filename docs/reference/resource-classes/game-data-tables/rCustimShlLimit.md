@@ -24,7 +24,7 @@ Custom limits on shells (`shl`: projectiles and spawned attack objects): per lim
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 1 archive entry with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 1 of 1 file (all-roots run t649) |
+| Load | 1 of 1 file |
 | Save | own 0; derived 1 of 1 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -43,7 +43,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`. The 
 
 ## Sample values
 
-`nativePC/rom/game_common/param/shl_limit.csl` (40 bytes): 2 records of `cCustomShlLimit` (24 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/game_common/param/shl_limit.csl` (40 bytes): 2 records of `cCustomShlLimit` (24 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mLimitId` | `mShlMaxNum` | `mLimitType` | `mKillType` |
 | --- | --- | --- | --- |
@@ -55,7 +55,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`. The 
 An `rCustimShlLimit` (`shl_limit.csl`) limits the shells (the game's projectiles and spell objects, `uShlBase`) a custom skill may keep alive: two rows, limits 4 and 12, read by `sShlManager::progCustomLimit` (a [stub](../../glossary.md#stub)) *(inferred from the names)*.
 
 <!-- data-model:generated begin -->
-The classes `rCustimShlLimit` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rCustimShlLimit` holds its data in: 2 types with 4 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rCustimShlLimit.mmd"
@@ -90,17 +90,9 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cCustomShlLimit::MyDTI::newInstance` (`shared/rShlLimit.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rShlLimit.cpp`)
-- `getDataNum` (`shared/rShlLimit.cpp`)
-- `load` (`shared/rShlLimit.cpp`)
-- `loadCore` (`shared/rShlLimit.cpp`)
-- `sShlManager::createShlLimitResource` (`rPriorityThink/sShlManager.cpp`)
-- `sShlManager::progCustomLimit` (`rPriorityThink/sShlManager.cpp`)
-- `save` (`derived/rCustimShlLimit.save.cpp`)
-- `~rTbl2` (`shared/rShlLimit.cpp`)
+- `sShlManager::createShlLimitResource` (`recompilation/src/DD_ONLINE/prog/sShlManager.cpp`)
+- `sShlManager::progCustomLimit` (`recompilation/src/DD_ONLINE/prog/sShlManager.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rCustimShlLimit`, which the export leaves out
 
 <!-- data-model:generated end -->
 

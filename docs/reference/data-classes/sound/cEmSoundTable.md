@@ -41,22 +41,14 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cEmSoundTable::MyDTI::newInstance` (`rEmSoundTable/rEmSoundTable.cpp`)
-- `cpEnemySound::playSound` (`shared/cpEnemySound.cpp`)
-- `cpEnemySound::playSoundIdx` (`shared/cpEnemySound.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rEmSoundTable/rEmSoundTable.cpp`)
-- `getDataNum` (`rEmSoundTable/rEmSoundTable.cpp`)
-- `load` (`rEmSoundTable/rEmSoundTable.cpp`)
-- `loadCore` (`rEmSoundTable/rEmSoundTable.cpp`)
-- `rEmSoundTable::loadData` (`rEmSoundTable/rEmSoundTable.cpp`)
-- `save` (`derived/rEmSoundTable.save.cpp`)
-- `~rTbl2` (`rEmSoundTable/rEmSoundTable.cpp`)
+- `cpEnemySound::playSound` (`recompilation/src/DD_ONLINE/prog/cpEnemySound.cpp`)
+- `cpEnemySound::playSoundIdx` (`recompilation/src/DD_ONLINE/prog/cpEnemySound.cpp`)
+- `rEmSoundTable::loadData` (`recompilation/src/DD_ONLINE/prog/rEmSoundTable.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rEmSoundTable`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rEmSoundTable`](../../resource-classes/sound/rEmSoundTable.md)
+- The resource class: [`rEmSoundTable`](../../resource-classes/sound/rEmSoundTable.md)
 
 <!-- data-model:generated end -->

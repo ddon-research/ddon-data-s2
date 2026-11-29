@@ -34,7 +34,7 @@ A default [rTbl2](../../formats/rtbl2.md) table: version, record count (54), the
 
 ## Sample values
 
-`nativePC/rom/ui/history/history_data_001/ui/00_param/history/quest_history_001.qhd` (440 bytes): 54 records of `cQuestHistoryData` (16 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/ui/history/history_data_001/ui/00_param/history/quest_history_001.qhd` (440 bytes): 54 records of `cQuestHistoryData` (16 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mQuestId` | `mImageId` | `mSortId` |
 | --- | --- | --- |
@@ -51,7 +51,7 @@ A default [rTbl2](../../formats/rtbl2.md) table: version, record count (54), the
 The story history: the main quests in order, each with its picture. The first is quest 1, "Resolutions and Omens".
 
 <!-- data-model:generated begin -->
-The classes `rQuestHistoryData` holds its data in, from the DWARF layout records: 3 types with 3 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rQuestHistoryData` holds its data in: 3 types with 3 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rQuestHistoryData.mmd"
@@ -87,16 +87,7 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cQuestHistoryData::MyDTI::newInstance` (`rQuestHistoryData/rQuestHistoryData.cpp`)
-- `cUIResource::MyDTI::newInstance` (`shared/cUIObject.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rQuestHistoryData/rQuestHistoryData.cpp`)
-- `getDataNum` (`rQuestHistoryData/rQuestHistoryData.cpp`)
-- `load` (`rQuestHistoryData/rQuestHistoryData.cpp`)
-- `loadCore` (`rQuestHistoryData/rQuestHistoryData.cpp`)
-- `save` (`derived/rQuestHistoryData.save.cpp`)
-- `~rTbl2` (`rQuestHistoryData/rQuestHistoryData.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rQuestHistoryData`, which the export leaves out
 
 <!-- data-model:generated end -->
 

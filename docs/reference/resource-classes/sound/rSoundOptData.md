@@ -34,7 +34,7 @@ An [rTbl2](../../formats/rtbl2.md) table of `cSoundOptData` records, read by `rT
 
 ## Sample values
 
-`nativePC/rom/sound/sound_common/sound/set/option.sot` (488 bytes): 15 records of `cSoundOptData` (40 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/sound/sound_common/sound/set/option.sot` (488 bytes): 15 records of `cSoundOptData` (40 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mCategory` | `mItem` | `mChannel` † |
 | --- | --- | --- |
@@ -51,7 +51,7 @@ An [rTbl2](../../formats/rtbl2.md) table of `cSoundOptData` records, read by `rT
 `option.sot` maps the sound options to channels: each of its 15 records an option category (0 to 3) and item, and up to six channel numbers the item sets, the unused ones -1. Category 3 has five items and category 1 six; what the categories and the channel numbers name is not in the evidence.
 
 <!-- data-model:generated begin -->
-The classes `rSoundOptData` holds its data in, from the DWARF layout records: 2 types with 3 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rSoundOptData` holds its data in: 2 types with 3 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rSoundOptData.mmd"
@@ -86,15 +86,7 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cSoundOptData::MyDTI::newInstance` (`rSoundOptData/rSoundOptData.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rSoundOptData/rSoundOptData.cpp`)
-- `getDataNum` (`rSoundOptData/rSoundOptData.cpp`)
-- `load` (`rSoundOptData/rSoundOptData.cpp`)
-- `loadCore` (`rSoundOptData/rSoundOptData.cpp`)
-- `save` (`derived/rSoundOptData.save.cpp`)
-- `~rTbl2` (`rSoundOptData/rSoundOptData.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rSoundOptData`, which the export leaves out
 
 <!-- data-model:generated end -->
 

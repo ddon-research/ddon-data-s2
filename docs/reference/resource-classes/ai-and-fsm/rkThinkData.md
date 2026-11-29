@@ -39,7 +39,7 @@ An enemy's thinking tables: lists of think records, each a table type, flags, di
 An enemy's think tables: up to 128 tables of rows, each row a set of ranges (distance, angle, height to the target), up to three condition functions and the action it picks when they hold. The names show this much; the values over the 381 files are not decoded here. *(inferred)*
 
 <!-- data-model:generated begin -->
-The classes `rkThinkData` holds its data in, from the DWARF layout records: 2 types with 28 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rkThinkData` holds its data in: 2 types with 28 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rkThinkData.mmd"
@@ -78,24 +78,23 @@ No data members.
 
 ### Readers
 
-- `cThinkMgrName::cThinkMgr::thinkCheck` (`shared/cThinkMgr.cpp`)
-- `cThinkMgrName::cThinkMgr::thinkScriptFlgCheck_Sub` (`shared/cThinkMgr.cpp`)
-- `cThinkMgrName::cThinkMgr::thinkScriptSet` (`shared/cThinkMgr.cpp`)
-- `cThinkMgrName::cThinkMgr::usrThinkCheck` (`shared/cThinkMgr.cpp`)
-- `cThinkMgrName::cThinkTblList::setThinkTblList` (`shared/cThinkMgr.cpp`)
-- `cpEnemyThink::setTargetThinkMgr` (`shared/cpEnemyThink.cpp`)
-- `cpPawnThink::setModeHumanEnemy` (`rPawnAIAction/cpPawnThink.cpp`)
-- `cpPawnThink::setModePartyNpc` (`rPawnAIAction/cpPawnThink.cpp`)
-- `cpPawnThink::setTargetThinkMgr` (`rPawnAIAction/cpPawnThink.cpp`)
-- `kTHINKDATA::MyDTI::newInstance` (`rkThinkData/rkThinkData.cpp`)
-- `sNpcManager::getThinkData` (`rLayout/sNpcManager.cpp`)
+- `cThinkMgrName::cThinkMgr::thinkCheck` (`recompilation/src/DD_ONLINE/prog/cThinkMgr.cpp`)
+- `cThinkMgrName::cThinkMgr::thinkScriptFlgCheck_Sub` (`recompilation/src/DD_ONLINE/prog/cThinkMgr.cpp`)
+- `cThinkMgrName::cThinkMgr::thinkScriptSet` (`recompilation/src/DD_ONLINE/prog/cThinkMgr.cpp`)
+- `cThinkMgrName::cThinkMgr::usrThinkCheck` (`recompilation/src/DD_ONLINE/prog/cThinkMgr.cpp`)
+- `cThinkMgrName::cThinkTblList::setThinkTblList` (`recompilation/src/DD_ONLINE/prog/cThinkMgr.cpp`)
+- `cpEnemyThink::setTargetThinkMgr` (`recompilation/src/DD_ONLINE/prog/cpEnemyThink.cpp`)
+- `cpPawnThink::setModeHumanEnemy` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
+- `cpPawnThink::setModePartyNpc` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
+- `cpPawnThink::setTargetThinkMgr` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
+- `sNpcManager::getThinkData` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (381 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+No value source: the reconstruction's own `load` ran over 381 files of this class, and no value of them is recorded; ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
 
 <!-- data-model:statistics end -->
 

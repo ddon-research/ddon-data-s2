@@ -32,23 +32,15 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cNpcMeetingPlace::MyDTI::newInstance` (`rNpcMeetingPlace/rNpcMeetingPlace.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rNpcMeetingPlace/rNpcMeetingPlace.cpp`)
-- `getDataNum` (`rNpcMeetingPlace/rNpcMeetingPlace.cpp`)
-- `load` (`rNpcMeetingPlace/rNpcMeetingPlace.cpp`)
-- `loadCore` (`rNpcMeetingPlace/rNpcMeetingPlace.cpp`)
-- `rNpcMeetingPlace::loadData` (`rNpcMeetingPlace/rNpcMeetingPlace.cpp`)
-- `sNpcManager::getMeetingPlace` (`rLayout/sNpcManager.cpp`)
-- `sQuestManagerExt::getEndContentEntryStage` (`shared/sQuestManagerExt.cpp`)
-- `sQuestManagerExt::getEndContentEntryStartPos` (`shared/sQuestManagerExt.cpp`)
-- `save` (`derived/rNpcMeetingPlace.save.cpp`)
-- `~rTbl2` (`rNpcMeetingPlace/rNpcMeetingPlace.cpp`)
+- `rNpcMeetingPlace::loadData` (`recompilation/src/DD_ONLINE/prog/rNpcMeetingPlace.cpp`)
+- `sNpcManager::getMeetingPlace` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
+- `sQuestManagerExt::getEndContentEntryStage` (`recompilation/src/DD_ONLINE/prog/sQuestManagerExt.cpp`)
+- `sQuestManagerExt::getEndContentEntryStartPos` (`recompilation/src/DD_ONLINE/prog/sQuestManagerExt.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rNpcMeetingPlace`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rNpcMeetingPlace`](../../resource-classes/game-data-tables/rNpcMeetingPlace.md)
+- The resource class: [`rNpcMeetingPlace`](../../resource-classes/game-data-tables/rNpcMeetingPlace.md)
 
 <!-- data-model:generated end -->

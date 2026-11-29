@@ -32,22 +32,14 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`rCharacterEditVoicePalette/rCharacterEditVoicePalette.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cCharacterEditVoicePalette::MyDTI::newInstance` (`rCharacterEditVoicePalette/rCharacterEditVoicePalette.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rCharacterEditVoicePalette/rCharacterEditVoicePalette.cpp`)
-- `getDataNum` (`rCharacterEditVoicePalette/rCharacterEditVoicePalette.cpp`)
-- `load` (`rCharacterEditVoicePalette/rCharacterEditVoicePalette.cpp`)
-- `loadCore` (`rCharacterEditVoicePalette/rCharacterEditVoicePalette.cpp`)
-- `rCharacterEditVoicePalette::loadCore` (`rCharacterEditVoicePalette/rCharacterEditVoicePalette.cpp`)
-- `rCharacterEditVoicePalette::loadData` (`rCharacterEditVoicePalette/rCharacterEditVoicePalette.cpp`)
-- `save` (`derived/rCharacterEditVoicePalette.save.cpp`)
-- `~rTbl2` (`rCharacterEditVoicePalette/rCharacterEditVoicePalette.cpp`)
+- `rCharacterEditVoicePalette::loadCore` (`recompilation/src/DD_ONLINE/prog/rCharacterEditVoicePalette.cpp`)
+- `rCharacterEditVoicePalette::loadData` (`recompilation/src/DD_ONLINE/prog/rCharacterEditVoicePalette.cpp`)
+- `rTbl2<cCharacterEditVoicePalette>::allocData` (`recompilation/src/DD_ONLINE/prog/rCharacterEditVoicePalette.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rCharacterEditVoicePalette`, which the export leaves out
 
 ## Related
 
 - Base: [`cCharacterEditPaletteBase`](cCharacterEditPaletteBase.md)
-- The resource: [`rCharacterEditVoicePalette`](../../resource-classes/game-data-tables/rCharacterEditVoicePalette.md)
+- The resource class: [`rCharacterEditVoicePalette`](../../resource-classes/game-data-tables/rCharacterEditVoicePalette.md)
 
 <!-- data-model:generated end -->

@@ -49,7 +49,7 @@ What [pawns](../../glossary.md#pawn) say about a [quest](../../glossary.md#quest
 What pawns say during quests: groups of messages, each for a moment of battle (ddon-extractor's names: an order given, no order, battle talk) and a pawn personality, with the message group's serial; 58 files.
 
 <!-- data-model:generated begin -->
-The classes `rPawnQuestTalk` holds its data in, from the DWARF layout records: 3 types with 4 fields, 3 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rPawnQuestTalk` holds its data in: 3 types with 4 fields; of the types, its own code names 3 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rPawnQuestTalk.mmd"
@@ -126,16 +126,14 @@ No data members.
 
 ### Readers
 
-- `cQuestResourceManager::getPawnQuestTalk` (`shared/cQuestResourceManager.cpp`)
-- `nDDOIO::readMtArray` (`rPawnQuestTalk/rPawnQuestTalk.cpp`)
-- `~MtTypedArray` (`rPawnQuestTalk/rPawnQuestTalk.cpp`)
+- `cQuestResourceManager::getPawnQuestTalk` (`recompilation/src/DD_ONLINE/prog/cQuestResourceManager.cpp`)
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 544 records in 58 files. Generated from the client's files; do not edit by hand.
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (no value of these files is recorded from the reconstruction's own `load`): 544 records in 58 files. The values below are the extractor's reading, which the reconstruction does not confirm: where its decoder slips, they are not the class's values. Generated from the client's files; do not edit by hand.
 
 #### Records per file
 

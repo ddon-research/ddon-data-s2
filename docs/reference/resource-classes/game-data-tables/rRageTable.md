@@ -24,7 +24,7 @@ When an enemy enrages: each record gives an HP band, as start and end percentage
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 105 loose files; 105 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 105 of 105 files (all-roots run t649) |
+| Load | 105 of 105 files |
 | Save | own 0; derived 105 of 105 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -45,7 +45,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/EM/EM015000/obj/em/em015000/params/em015000.rag` (40 bytes): 2 records of `cRage` (40 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/EM/EM015000/obj/em/em015000/params/em015000.rag` (40 bytes): 2 records of `cRage` (40 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mEnable` | `mStatusStartHpPer` | `mStatusEndHpPer` | `mMindStatus` | `mMindStatusFrameMax` | `mMindStatusForced` | `mMindStatusFrame` | `mNowMindStatus` |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -59,7 +59,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 When an enemy enrages: [`cRage`](../../data-classes/game-data-tables/cRage.md) bands of HP percentage in which the enemy enters `MIND_ANGER`, with the longest it stays so. 105 enemies carry a file. See [Enemy behaviour tables](../../../explanation/resources/enemy-behaviour-tables.md).
 
 <!-- data-model:generated begin -->
-The classes `rRageTable` holds its data in, from the DWARF layout records: 2 types with 8 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rRageTable` holds its data in: 2 types with 8 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rRageTable.mmd"
@@ -94,17 +94,8 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cRage::MyDTI::newInstance` (`shared/cpEnemyThink.cpp`)
-- `cpEnemyThink::setResourceRage` (`shared/cpEnemyThink.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/cpEnemyThink.cpp`)
-- `getDataNum` (`shared/cpEnemyThink.cpp`)
-- `load` (`shared/cpEnemyThink.cpp`)
-- `loadCore` (`shared/cpEnemyThink.cpp`)
-- `save` (`derived/rRageTable.save.cpp`)
-- `~MtTypedArray` (`shared/cpEnemyThink.cpp`)
-- `~rTbl2` (`shared/cpEnemyThink.cpp`)
+- `cpEnemyThink::setResourceRage` (`recompilation/src/DD_ONLINE/prog/cpEnemyThink.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rRageTable`, which the export leaves out
 
 <!-- data-model:generated end -->
 

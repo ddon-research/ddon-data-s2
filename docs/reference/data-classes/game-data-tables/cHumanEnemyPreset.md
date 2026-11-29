@@ -40,22 +40,14 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cHumanEnemyPreset::MyDTI::newInstance` (`rHumanEnemyPreset/rHumanEnemyPreset.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rHumanEnemyPreset/rHumanEnemyPreset.cpp`)
-- `getDataNum` (`rHumanEnemyPreset/rHumanEnemyPreset.cpp`)
-- `load` (`rHumanEnemyPreset/rHumanEnemyPreset.cpp`)
-- `loadCore` (`rHumanEnemyPreset/rHumanEnemyPreset.cpp`)
-- `rHumanEnemyPreset::loadData` (`rHumanEnemyPreset/rHumanEnemyPreset.cpp`)
-- `sEnemyManager::getHumanEnemyCustomSkill` (`shared/sEnemyManager.cpp`)
-- `sEnemyManager::getHumanEnemyEquipData` (`shared/sEnemyManager.cpp`)
-- `save` (`derived/rHumanEnemyPreset.save.cpp`)
-- `~rTbl2` (`rHumanEnemyPreset/rHumanEnemyPreset.cpp`)
+- `rHumanEnemyPreset::loadData` (`recompilation/src/DD_ONLINE/prog/rHumanEnemyPreset.cpp`)
+- `sEnemyManager::getHumanEnemyCustomSkill` (`recompilation/src/DD_ONLINE/prog/sEnemyManager.cpp`)
+- `sEnemyManager::getHumanEnemyEquipData` (`recompilation/src/DD_ONLINE/prog/sEnemyManager.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rHumanEnemyPreset`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rHumanEnemyPreset`](../../resource-classes/game-data-tables/rHumanEnemyPreset.md)
+- The resource class: [`rHumanEnemyPreset`](../../resource-classes/game-data-tables/rHumanEnemyPreset.md)
 
 <!-- data-model:generated end -->

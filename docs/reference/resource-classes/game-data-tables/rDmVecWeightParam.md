@@ -24,7 +24,7 @@ Weight classes for the knock-back vectors of damage reactions: per class, a weig
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 1 archive entry with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 1 of 1 file (all-roots run t649) |
+| Load | 1 of 1 file |
 | Save | own 0; derived 1 of 1 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -42,7 +42,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/game_common/etc/dmWeightParam.dvw` (68 bytes): 3 records of `cDmVecWeightParam` (32 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/game_common/etc/dmWeightParam.dvw` (68 bytes): 3 records of `cDmVecWeightParam` (32 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mWeight` | `mWeightAdjSpeedXZ` | `mWeightAdjSpeedY` | `mWeightAdjAccXZ` | `mWeightAdjAccY` |
 | --- | --- | --- | --- | --- |
@@ -55,7 +55,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 An `rDmVecWeightParam` (`dmWeightParam.dvw`) holds three weight classes (from 0, 40 and 90) with multipliers on the speed and acceleration a knocked unit flies with, horizontal and vertical: a heavier unit flies a little differently. `getDmVecWeightParam(weight)` picks the class.
 
 <!-- data-model:generated begin -->
-The classes `rDmVecWeightParam` holds its data in, from the DWARF layout records: 2 types with 5 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rDmVecWeightParam` holds its data in: 2 types with 5 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rDmVecWeightParam.mmd"
@@ -90,17 +90,9 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cDmVecWeightParam::MyDTI::newInstance` (`rDmVecWeightParam/rDmVecWeightParam.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rDmVecWeightParam/rDmVecWeightParam.cpp`)
-- `getDataNum` (`rDmVecWeightParam/rDmVecWeightParam.cpp`)
-- `load` (`rDmVecWeightParam/rDmVecWeightParam.cpp`)
-- `loadCore` (`rDmVecWeightParam/rDmVecWeightParam.cpp`)
-- `sObjCollision::createResource` (`shared/sObjCollision.cpp`)
-- `sObjCollision::getDmVecWeightParam` (`shared/sObjCollision.cpp`)
-- `save` (`derived/rDmVecWeightParam.save.cpp`)
-- `~rTbl2` (`rDmVecWeightParam/rDmVecWeightParam.cpp`)
+- `sObjCollision::createResource` (`recompilation/src/DD_ONLINE/prog/sObjCollision.cpp`)
+- `sObjCollision::getDmVecWeightParam` (`recompilation/src/DD_ONLINE/prog/sObjCollision.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rDmVecWeightParam`, which the export leaves out
 
 <!-- data-model:generated end -->
 

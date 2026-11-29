@@ -59,7 +59,7 @@ The first 8 of 17 members.
 A render target described by a texture header alone: its size, absolute or a fraction of the screen, and its format. It holds no data of its own beyond the header.
 
 <!-- data-model:generated begin -->
-The classes `rRenderTargetTexture` holds its data in, from the DWARF layout records: 1 type with 0 fields, 1 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rRenderTargetTexture` holds its data in: 1 type with 0 fields; of the types, its own code names 1 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rRenderTargetTexture.mmd"
@@ -87,29 +87,29 @@ No data members.
 
 ### Readers
 
-- `rEffect2D::setupResourceInfo` (`shared/rEffect2D.cpp`)
-- `sEnvMapManager::cManageEnvMapBase::setRenderTargetTexture` (`rLayout/sEnvMapManager.cpp`)
-- `sOmManager::cClanEmblemTextureCtrl::setup` (`shared/sOmManager.cpp`)
-- `sWeatherManager::releaseEnvMapTexture` (`rLayout/sWeatherManager.cpp`)
-- `save` (`derived/rRenderTargetTexture.save.cpp`)
-- `uGUIPawnReview::initMockUp` (`shared/uGUIPawnReview.cpp`)
-- `uMovie::setRenderTarget` (`shared/uMovie.cpp`)
-- `uScreenSpace::createDepth` (`shared/uScreenSpace.cpp`)
-- `uScreenSpace::setRenderTarget` (`shared/uScreenSpace.cpp`)
-- `uUIMockUp::setRenderTargetTexture` (`shared/uUIMockUp.cpp`)
+- `rEffect2D::setupResourceInfo` (`recompilation/src/XFramework/rEffect2D.cpp`)
+- `sEnvMapManager::cManageEnvMapBase::setRenderTargetTexture` (`recompilation/src/DD_ONLINE/prog/sEnvMapManager.cpp`)
+- `sOmManager::cClanEmblemTextureCtrl::setup` (`recompilation/src/DD_ONLINE/prog/sOmManager.cpp`)
+- `sWeatherManager::releaseEnvMapTexture` (`recompilation/src/DD_ONLINE/prog/sWeatherManager.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rRenderTargetTexture`, which the export leaves out
+- `uGUIPawnReview::initMockUp` (`recompilation/src/DD_ONLINE/prog/uGUIPawnReview.cpp`)
+- `uMovie::setRenderTarget` (`recompilation/src/XFramework/uMovie.cpp`)
+- `uScreenSpace::createDepth` (`recompilation/src/XFramework/uScreenSpace.cpp`)
+- `uScreenSpace::setRenderTarget` (`recompilation/src/XFramework/uScreenSpace.cpp`)
+- `uUIMockUp::setRenderTargetTexture` (`recompilation/src/DD_ONLINE/prog/uUIMockUp.cpp`)
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 1773 records in 1773 files. Generated from the client's files; do not edit by hand.
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (no value of these files is recorded from the reconstruction's own `load`): 1,773 records in 1,773 files. The values below are the extractor's reading, which the reconstruction does not confirm: where its decoder slips, they are not the class's values. Generated from the client's files; do not edit by hand.
 
 #### Records per file
 
 | Files | Records | Fewest | Median | Most |
 | --- | --- | --- | --- | --- |
-| 1773 | 1773 | 1 | 1 | 1 |
+| 1,773 | 1,773 | 1 | 1 | 1 |
 
 #### Records by path
 
@@ -134,30 +134,30 @@ And 47 patterns more.
 
 | Field | Offset | Values | Distinct | Least | Greatest | Commonest |
 | --- | --- | --- | --- | --- | --- | --- |
-| `Header.ArrayCount` |  | 1773 | 2 | `1` | `6` | `6` (1740), `1` (33) |
-| `Header.Attr` |  | 1773 | 1 | `0` | `0` | `0` (1773) |
-| `Header.AutoResize` |  | 1773 | 1 |  |  | `false` (1773) |
-| `Header.Depth` |  | 1773 | 1 | `0` | `0` | `0` (1773) |
-| `Header.Format` |  | 1773 | 2 | `39` | `40` | `39` (1754), `40` (19) |
-| `Header.FormatName` |  | 1773 | 2 |  |  | `"FORMAT_B8G8R8A8_UNORM"` (1754), `"FORMAT_B8G8R8A8_UNORM_SRGB"` (19) |
-| `Header.HasSphericalHarmonicsFactors` |  | 1773 | 2 |  |  | `true` (1740), `false` (33) |
-| `Header.Height` |  | 1773 | 5 | `32` | `1024` | `32` (1740), `720` (16), `512` (12) |
-| `Header.LevelCount` |  | 1773 | 1 | `1` | `1` | `1` (1773) |
-| `Header.MipLevelCount` |  | 1773 | 2 | `1` | `6` | `6` (1740), `1` (33) |
-| `Header.PitchOrLinearSize` |  | 1773 | 1 | `0` | `0` | `0` (1773) |
-| `Header.Prebias` |  | 1773 | 1 | `0` | `0` | `0` (1773) |
-| `Header.RenderTarget` |  | 1773 | 1 |  |  | `true` (1773) |
-| `Header.Type` |  | 1773 | 2 | `2` | `6` | `6` (1740), `2` (33) |
-| `Header.TypeName` |  | 1773 | 2 |  |  | `"TEXTURE_TYPE_CUBE"` (1740), `"TEXTURE_TYPE_2D"` (33) |
-| `Header.UseVtf` |  | 1773 | 1 |  |  | `false` (1773) |
-| `Header.Width` |  | 1773 | 6 | `32` | `2048` | `32` (1740), `1280` (16), `256` (7) |
+| `Header.ArrayCount` |  | 1,773 | 2 | `1` | `6` | `6` (1,740), `1` (33) |
+| `Header.Attr` |  | 1,773 | 1 | `0` | `0` | `0` (1,773) |
+| `Header.AutoResize` |  | 1,773 | 1 |  |  | `false` (1,773) |
+| `Header.Depth` |  | 1,773 | 1 | `0` | `0` | `0` (1,773) |
+| `Header.Format` |  | 1,773 | 2 | `39` | `40` | `39` (1,754), `40` (19) |
+| `Header.FormatName` |  | 1,773 | 2 |  |  | `"FORMAT_B8G8R8A8_UNORM"` (1,754), `"FORMAT_B8G8R8A8_UNORM_SRGB"` (19) |
+| `Header.HasSphericalHarmonicsFactors` |  | 1,773 | 2 |  |  | `true` (1,740), `false` (33) |
+| `Header.Height` |  | 1,773 | 5 | `32` | `1024` | `32` (1,740), `720` (16), `512` (12) |
+| `Header.LevelCount` |  | 1,773 | 1 | `1` | `1` | `1` (1,773) |
+| `Header.MipLevelCount` |  | 1,773 | 2 | `1` | `6` | `6` (1,740), `1` (33) |
+| `Header.PitchOrLinearSize` |  | 1,773 | 1 | `0` | `0` | `0` (1,773) |
+| `Header.Prebias` |  | 1,773 | 1 | `0` | `0` | `0` (1,773) |
+| `Header.RenderTarget` |  | 1,773 | 1 |  |  | `true` (1,773) |
+| `Header.Type` |  | 1,773 | 2 | `2` | `6` | `6` (1,740), `2` (33) |
+| `Header.TypeName` |  | 1,773 | 2 |  |  | `"TEXTURE_TYPE_CUBE"` (1,740), `"TEXTURE_TYPE_2D"` (33) |
+| `Header.UseVtf` |  | 1,773 | 1 |  |  | `false` (1,773) |
+| `Header.Width` |  | 1,773 | 6 | `32` | `2048` | `32` (1,740), `1280` (16), `256` (7) |
 
 #### Classes the extractor names
 
 | Class | Objects |
 | --- | --- |
-| `RenderTargetTexture` | 1773 |
-| `TextureHeader` | 1773 |
+| `RenderTargetTexture` | 1,773 |
+| `TextureHeader` | 1,773 |
 
 #### Decoded sample
 

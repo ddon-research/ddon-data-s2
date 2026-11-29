@@ -42,22 +42,14 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cDmJobPawnAdjParam::MyDTI::newInstance` (`shared/rCalcDamage.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rCalcDamage.cpp`)
-- `getDataNum` (`shared/rCalcDamage.cpp`)
-- `load` (`shared/rCalcDamage.cpp`)
-- `loadCore` (`shared/rCalcDamage.cpp`)
-- `rDmJobPawnAdjParam::loadData` (`shared/rCalcDamage.cpp`)
-- `sObjCollision::getDmJobPawnAdjParam` (`shared/sObjCollision.cpp`)
-- `save` (`derived/rDmJobPawnAdjParam.save.cpp`)
-- `~rTbl2` (`shared/rCalcDamage.cpp`)
+- `rDmJobPawnAdjParam::loadData` (`recompilation/src/DD_ONLINE/prog/rCalcDamage.cpp`)
+- `sObjCollision::getDmJobPawnAdjParam` (`recompilation/src/DD_ONLINE/prog/sObjCollision.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rDmJobPawnAdjParam`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rDmJobPawnAdjParam`](../../resource-classes/game-data-tables/rDmJobPawnAdjParam.md)
+- The resource class: [`rDmJobPawnAdjParam`](../../resource-classes/game-data-tables/rDmJobPawnAdjParam.md)
 
 <!-- data-model:generated end -->
 

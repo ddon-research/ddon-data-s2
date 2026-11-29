@@ -54,7 +54,7 @@ A dungeon [stage](../../glossary.md#stage)'s warp points: for each group of posi
 Dungeon markers describe the warps inside a dungeon stage: each warp starts in a layout group, uses some marker positions and leads to a stage and group. The names show this much; the evidence stops there.
 
 <!-- data-model:generated begin -->
-The classes `rDungeonMarker` holds its data in, from the DWARF layout records: 7 types with 6 fields, 7 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rDungeonMarker` holds its data in: 7 types with 6 fields; of the types, its own code names 7 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rDungeonMarker.mmd"
@@ -137,16 +137,14 @@ No data members.
 
 ### Readers
 
-- `nDDOIO::readMtArray` (`rDungeonMarker/rDungeonMarker.cpp`)
-- `nDDOIO::writeMtArray` (`rDungeonMarker/rDungeonMarker.cpp`)
-- `~MtTypedArray` (`rDungeonMarker/rDungeonMarker.cpp`)
+No function outside these classes' own methods names them.
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 2 records in 2 files. Generated from the client's files; do not edit by hand.
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (no value of these files is recorded from the reconstruction's own `load`): 2 records in 2 files. The values below are the extractor's reading, which the reconstruction does not confirm: where its decoder slips, they are not the class's values. Generated from the client's files; do not edit by hand.
 
 #### Records per file
 

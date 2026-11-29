@@ -34,7 +34,7 @@ An [rTbl2](../../formats/rtbl2.md) table of `cSndPitchLimitData` records, read b
 
 ## Sample values
 
-`nativePC/rom/character_edit_select/sound/etc/voice_pitch.spl` (392 bytes): 24 records of `cSndPitchLimitData` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/character_edit_select/sound/etc/voice_pitch.spl` (392 bytes): 24 records of `cSndPitchLimitData` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mVoiceType` | `mSex` | `mLimitUpper` | `mLimitDowner` |
 | --- | --- | --- | --- |
@@ -49,7 +49,7 @@ An [rTbl2](../../formats/rtbl2.md) table of `cSndPitchLimitData` records, read b
 The pitch limit files bound the voice pitch the character editor offers: one record per voice type (1 to 12) and sex, each with an upper and a lower limit, 120 and -120 in every record; one file for player characters (24 records) and one for pawns (18).
 
 <!-- data-model:generated begin -->
-The classes `rSndPitchLimit` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rSndPitchLimit` holds its data in: 2 types with 4 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rSndPitchLimit.mmd"
@@ -84,17 +84,9 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cSndPitchLimitData::MyDTI::newInstance` (`rSndPitchLimit/rSndPitchLimit.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rSndPitchLimit/rSndPitchLimit.cpp`)
-- `getDataNum` (`rSndPitchLimit/rSndPitchLimit.cpp`)
-- `load` (`rSndPitchLimit/rSndPitchLimit.cpp`)
-- `loadCore` (`rSndPitchLimit/rSndPitchLimit.cpp`)
-- `sSoundExt::getSndPitchLimit` (`shared/sSoundExt.cpp`)
-- `save` (`derived/rSndPitchLimit.save.cpp`)
-- `uGUICharacterEdit::getSndPitchLimit` (`rCharacterEditCameraParam/uGUICharacterEdit.cpp`)
-- `~rTbl2` (`rSndPitchLimit/rSndPitchLimit.cpp`)
+- `sSoundExt::getSndPitchLimit` (`recompilation/src/DD_ONLINE/prog/sSoundExt.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rSndPitchLimit`, which the export leaves out
+- `uGUICharacterEdit::getSndPitchLimit` (`recompilation/src/DD_ONLINE/prog/uGUICharacterEdit.cpp`)
 
 <!-- data-model:generated end -->
 

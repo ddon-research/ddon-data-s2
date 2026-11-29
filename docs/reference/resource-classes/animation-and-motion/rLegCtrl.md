@@ -34,7 +34,7 @@ An [rTbl2](../../formats/rtbl2.md) table with a header of its own. After the ver
 
 ## Sample values
 
-`nativePC/rom/EM/EM010100/obj/em/em010100/ik/em010100.leg_ctrl` (89 bytes): 0 records of `cLegCtrl` (16 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/EM/EM010100/obj/em/em010100/ik/em010100.leg_ctrl` (89 bytes): 0 records of `cLegCtrl` (16 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 The file holds no record.
 
@@ -43,7 +43,7 @@ The file holds no record.
 A leg control file sets how a character or enemy places its feet (and an animal its front feet, the "hands") on uneven ground: how far a leg may rise or sink, how fast the legs and feet adjust and return, the heights and toe and heel offsets of feet and hands, how far the ground is looked for, and the leg kind. The resource's own members hold it all; the record type `cLegCtrl` is a placeholder and the 246 files hold no record.
 
 <!-- data-model:generated begin -->
-The classes `rLegCtrl` holds its data in, from the DWARF layout records: 2 types with 1 field, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rLegCtrl` holds its data in: 2 types with 1 field; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rLegCtrl.mmd"
@@ -116,25 +116,17 @@ No data members.
 
 ### Readers
 
-- `allocData` (`rLegCtrl/rLegCtrl.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cLegCtrl::MyDTI::newInstance` (`rLegCtrl/rLegCtrl.cpp`)
-- `cpLegCtrl::setResource` (`shared/cpLegCtrl.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rLegCtrl/rLegCtrl.cpp`)
-- `getDataNum` (`rLegCtrl/rLegCtrl.cpp`)
-- `load` (`rLegCtrl/rLegCtrl.cpp`)
-- `loadCore` (`rLegCtrl/rLegCtrl.cpp`)
-- `save` (`derived/rLegCtrl.save.cpp`)
-- `uHuman::initLegCtrl` (`shared/uHuman.cpp`)
-- `~rTbl2` (`rLegCtrl/rLegCtrl.cpp`)
+- `cpLegCtrl::setResource` (`recompilation/src/DD_ONLINE/prog/cpLegCtrl.cpp`)
+- `rTbl2<cLegCtrl>::allocData` (`recompilation/src/DD_ONLINE/prog/rLegCtrl.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rLegCtrl`, which the export leaves out
+- `uHuman::initLegCtrl` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (246 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+No value source: the reconstruction's own `load` ran over 246 files of this class, and no value of them is recorded; ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
 
 <!-- data-model:statistics end -->
 

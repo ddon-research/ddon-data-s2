@@ -15,7 +15,7 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `paramType` | `u32` |  | The value's type, an `nGUI::PARAM_TYPE`: it decides which pool `pValue` points into (`setData`). |
+| 0x0, bit 0 | `paramType` | `u32 : 8` | 8 bits | The value's type, an `nGUI::PARAM_TYPE`: it decides which pool `pValue` points into (`setData`). |
 | 0x8 | `pFunc` | `const nGUI::PROP_SETTER*` |  | The property setter the value is applied with, found by name in the owner's class (`sGUI::getPropSetter`). |
 | 0x10 | `(anonymous)` | `nGUI::INIT_PARAM::anonymous_type` |  | A union: an offset in the file, the pointer `setData` puts in its place. |
 | 0x10 | `propNameOffset` | `u32` |  | The offset of the property's name in the string pool. |
@@ -28,21 +28,21 @@
 
 ## Values
 
-No `nGUI::INIT_PARAM` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 484 files of the resource classes that hold `nGUI::INIT_PARAM`; no value of `nGUI::INIT_PARAM` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `cGUIInstAnimation::init` (`shared/cGUIInstance.cpp`)
-- `cGUIInstance::init` (`shared/cGUIInstance.cpp`)
-- `cGUIObjChildAnimationRoot::initProperty` (`shared/cGUIObject.cpp`)
-- `cGUIObject::initProperty` (`shared/cGUIObject.cpp`)
-- `nGUI::initProperty` (`shared/nGUI.cpp`)
-- `rGUI::loadEnd` (`rGUI/rGUI.cpp`)
-- `rGUI::setData` (`rGUI/rGUI.cpp`)
-- `save` (`derived/rGUI.save.cpp`)
+- `cGUIInstAnimation::init` (`recompilation/src/XFramework/cGUIInstance.cpp`)
+- `cGUIInstance::init` (`recompilation/src/XFramework/cGUIInstance.cpp`)
+- `cGUIObjChildAnimationRoot::initProperty` (`recompilation/src/XFramework/cGUIObject.cpp`)
+- `cGUIObject::initProperty` (`recompilation/src/XFramework/cGUIObject.cpp`)
+- `nGUI::initProperty` (`recompilation/src/XFramework/nGUI.cpp`)
+- `rGUI::loadEnd` (`recompilation/src/XFramework/rGUI.cpp`)
+- `rGUI::setData` (`recompilation/src/XFramework/rGUI.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rGUI`, which the export leaves out
 
 ## Related
 
-- The resource: [`rGUI`](../../resource-classes/gui-and-text/rGUI.md)
+- The resource class: [`rGUI`](../../resource-classes/gui-and-text/rGUI.md)
 
 <!-- data-model:generated end -->

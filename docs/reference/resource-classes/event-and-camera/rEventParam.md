@@ -36,7 +36,7 @@ An [rTbl2](../../formats/rtbl2.md) table of `cEventParam` records. `rEventParam:
 
 ## Sample values
 
-`nativePC/rom/base/event/event_list.evp` (15,479 bytes): 235 records of `cEventParam` (80 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/base/event/event_list.evp` (15,479 bytes): 235 records of `cEventParam` (80 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
 | --- | --- | --- | --- | --- | --- |
@@ -56,7 +56,7 @@ The first 8 of 13 members. 1 member the dump does not print and the extractor do
 `event_list.evp` is the game's register of cut scenes: one `cEventParam` record per event, 235 in all, which the event manager looks up by stage and event number. A record says what kind of event it is (a cut-in, a pre-rendered movie or a scripted event run by a state machine, the last 188 of them), which stage it belongs to, which [rScheduler](rScheduler.md) timeline plays it, and how it treats the world around it: the lights, the fades in and out, the sound sub-mixer while it plays and after, and whether the party waits for every member. Each record ends with a list of `cEventParam::cOmList` entries, the stage objects the event hides, updates or loads for the cut scene, each named by its object id and its place in the stage's layout. The stage numbers resolve through the stage list: the Audience Chamber (stage 201) holds 48 events, [Lestania](../../glossary.md#lestania) (100) 25. [Events, cutscenes and the scenario](../../../explanation/features/events.md) follows an event from its request to its end.
 
 <!-- data-model:generated begin -->
-The classes `rEventParam` holds its data in, from the DWARF layout records: 3 types with 19 fields, 3 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rEventParam` holds its data in: 3 types with 19 fields; of the types, its own code names 3 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rEventParam.mmd"
@@ -93,26 +93,16 @@ No data members.
 
 ### Readers
 
-- `aStage::stopMoveUnitLight` (`shared/aStage.cpp`)
-- `allocData` (`shared/rEventParam.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cEventParam::MyDTI::newInstance` (`shared/rEventParam.cpp`)
-- `cEventParam::cOmList::MyDTI::newInstance` (`shared/rEventParam.cpp`)
-- `cQuestTask::cQuestProcess::resultEventExec` (`shared/cQuestTask.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rEventParam.cpp`)
-- `getDataNum` (`shared/rEventParam.cpp`)
-- `load` (`shared/rEventParam.cpp`)
-- `loadCore` (`shared/rEventParam.cpp`)
-- `sEventManager::getEventID` (`shared/sEventManager.cpp`)
-- `sEventManager::getEventParam` (`shared/sEventManager.cpp`)
-- `sEventManager::getEventStage` (`shared/sEventManager.cpp`)
-- `sEventManager::loadCmnResource` (`shared/sEventManager.cpp`)
-- `sEventManager::reqPlay` (`shared/sEventManager.cpp`)
-- `sOmManager::startCutscene` (`shared/sOmManager.cpp`)
-- `save` (`derived/rEventParam.save.cpp`)
-- `~MtTypedArray` (`shared/rEventParam.cpp`)
-- `~rTbl2` (`shared/rEventParam.cpp`)
+- `aStage::stopMoveUnitLight` (`recompilation/src/DD_ONLINE/prog/aStage.cpp`)
+- `cQuestTask::cQuestProcess::resultEventExec` (`recompilation/src/DD_ONLINE/prog/cQuestTask.cpp`)
+- `rTbl2<cEventParam>::allocData` (`recompilation/src/DD_ONLINE/prog/rEventParam.cpp`)
+- `sEventManager::getEventID` (`recompilation/src/DD_ONLINE/prog/sEventManager.cpp`)
+- `sEventManager::getEventParam` (`recompilation/src/DD_ONLINE/prog/sEventManager.cpp`)
+- `sEventManager::getEventStage` (`recompilation/src/DD_ONLINE/prog/sEventManager.cpp`)
+- `sEventManager::loadCmnResource` (`recompilation/src/DD_ONLINE/prog/sEventManager.cpp`)
+- `sEventManager::reqPlay` (`recompilation/src/DD_ONLINE/prog/sEventManager.cpp`)
+- `sOmManager::startCutscene` (`recompilation/src/DD_ONLINE/prog/sOmManager.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rEventParam`, which the export leaves out
 
 <!-- data-model:generated end -->
 
@@ -121,7 +111,7 @@ No data members.
 <!-- data-model:statistics begin -->
 From the reconstruction's own `load`, run over the client's files: 235 records of `cEventParam` in 1 file. Generated from the client's files; do not edit by hand.
 
-ddon-extractor's JSON agrees on all 2585 values compared in 1 file.
+ddon-extractor's JSON agrees on all 2,585 values compared in 1 file.
 
 #### Records per file
 
@@ -154,7 +144,7 @@ Each run of digits is `#`.
 | `mOmAQCScale` | 0x48 | 235 | 12 | `0.1` | `1` | `1` (166), `0.4` (14), `0.5` (14) |
 | `mVersion` | 0x4c | 235 | 1 | `0` | `0` | `0` (235) |
 
-Names from [`names.tsv`](../../names/names.tsv), the game's message files: `ui/gui_cmn/ui/00_message/common/stage_list.gmd` (`STAGE_NAME_1`, `STAGE_NAME_3`, `STAGE_NAME_342`, `STAGE_NAME_371`).
+The names come from the game's message files (`stage_list.gmd`), joined to the ids as the [name index](../../names/index.md) describes.
 
 #### Decoded sample
 

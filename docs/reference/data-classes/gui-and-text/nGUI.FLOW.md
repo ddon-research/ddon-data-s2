@@ -34,35 +34,35 @@
 
 ## Values
 
-No `nGUI::FLOW` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 484 files of the resource classes that hold `nGUI::FLOW`; no value of `nGUI::FLOW` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `cGUIInstRoot::triggerEvent` (`shared/cGUIInstance.cpp`)
-- `rGUI::setData` (`rGUI/rGUI.cpp`)
-- `save` (`derived/rGUI.save.cpp`)
-- `uGUI::evChangeFlow` (`shared/uGUI.cpp`)
-- `uGUI::getFlow` (`shared/uGUI.cpp`)
-- `uGUI::getPlayingFlow` (`shared/uGUI.cpp`)
-- `uGUI::getProcessEndCondition` (`shared/uGUI.cpp`)
-- `uGUI::moveFlowEnd` (`shared/uGUI.cpp`)
-- `uGUI::moveFlowFunction` (`shared/uGUI.cpp`)
-- `uGUI::moveFlowInput` (`shared/uGUI.cpp`)
-- `uGUI::moveFlowProcess` (`shared/uGUI.cpp`)
-- `uGUI::moveFlowStart` (`shared/uGUI.cpp`)
-- `uGUI::moveFlowSwitch` (`shared/uGUI.cpp`)
-- `uGUI::setPlayingFlow` (`shared/uGUI.cpp`)
-- `uGUIBase::evChangeFlow` (`shared/uGUIBase.cpp`)
-- `uGUICharacterEdit::isFlowAnimEnd` (`rCharacterEditCameraParam/uGUICharacterEdit.cpp`)
-- `uGUIEngageInfo::updateWait` (`shared/uGUIEngageInfo.cpp`)
-- `uGUIGainInfo::isEndAnimation` (`shared/uGUIGainInfo.cpp`)
-- `uGUIGainInfo::updateIn` (`shared/uGUIGainInfo.cpp`)
-- `uGUIJobSelect::moveInput` (`shared/uGUIJobSelect.cpp`)
-- `uGUISkillLvUp::evChangeFlow` (`shared/uGUISkillLvUp.cpp`)
-- `uGUISkillLvUp::updateMove` (`shared/uGUISkillLvUp.cpp`)
+- `cGUIInstRoot::triggerEvent` (`recompilation/src/XFramework/cGUIInstance.cpp`)
+- `rGUI::setData` (`recompilation/src/XFramework/rGUI.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rGUI`, which the export leaves out
+- `uGUI::evChangeFlow` (`recompilation/src/XFramework/uGUI.cpp`)
+- `uGUI::getFlow` (`recompilation/src/XFramework/uGUI.cpp`)
+- `uGUI::getPlayingFlow` (`recompilation/src/XFramework/uGUI.cpp`)
+- `uGUI::getProcessEndCondition` (`recompilation/src/XFramework/uGUI.cpp`)
+- `uGUI::moveFlowEnd` (`recompilation/src/XFramework/uGUI.cpp`)
+- `uGUI::moveFlowFunction` (`recompilation/src/XFramework/uGUI.cpp`)
+- `uGUI::moveFlowInput` (`recompilation/src/XFramework/uGUI.cpp`)
+- `uGUI::moveFlowProcess` (`recompilation/src/XFramework/uGUI.cpp`)
+- `uGUI::moveFlowStart` (`recompilation/src/XFramework/uGUI.cpp`)
+- `uGUI::moveFlowSwitch` (`recompilation/src/XFramework/uGUI.cpp`)
+- `uGUI::setPlayingFlow` (`recompilation/src/XFramework/uGUI.cpp`)
+- `uGUIBase::evChangeFlow` (`recompilation/src/DD_ONLINE/prog/uGUIBase.cpp`)
+- `uGUICharacterEdit::isFlowAnimEnd` (`recompilation/src/DD_ONLINE/prog/uGUICharacterEdit.cpp`)
+- `uGUIEngageInfo::updateWait` (`recompilation/src/DD_ONLINE/prog/uGUIEngageInfo.cpp`)
+- `uGUIGainInfo::isEndAnimation` (`recompilation/src/DD_ONLINE/prog/uGUIGainInfo.cpp`)
+- `uGUIGainInfo::updateIn` (`recompilation/src/DD_ONLINE/prog/uGUIGainInfo.cpp`)
+- `uGUIJobSelect::moveInput` (`recompilation/src/DD_ONLINE/prog/uGUIJobSelect.cpp`)
+- `uGUISkillLvUp::evChangeFlow` (`recompilation/src/DD_ONLINE/prog/uGUISkillLvUp.cpp`)
+- `uGUISkillLvUp::updateMove` (`recompilation/src/DD_ONLINE/prog/uGUISkillLvUp.cpp`)
 
 ## Related
 
-- The resource: [`rGUI`](../../resource-classes/gui-and-text/rGUI.md)
+- The resource class: [`rGUI`](../../resource-classes/gui-and-text/rGUI.md)
 
 <!-- data-model:generated end -->

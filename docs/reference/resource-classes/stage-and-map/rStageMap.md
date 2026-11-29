@@ -41,7 +41,7 @@ The game cannot write the table; the derived save inverts the load.
 
 ## Sample values
 
-`nativePC/rom/ui/gui_cmn/param/stage_map.smp` (17,313 bytes): 181 records of `cStageMap` (56 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/ui/gui_cmn/param/stage_map.smp` (17,313 bytes): 181 records of `cStageMap` (56 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mStageNo` | `mPartsNum` | `mOffsetY` | `mStageFlag` | `mParamList` † |
 | --- | --- | --- | --- | --- |
@@ -58,7 +58,7 @@ The game cannot write the table; the derived save inverts the load.
 The stage map tells the map screen how each stage is drawn: 181 stages, each with its parts and how they stack. A stage made of several parts ([Lestania](../../glossary.md#lestania) has 24) lists each part's area number, map model and the position where it joins the others, so the screen can lay the part maps out as one. The stage flags are the same bits as [rStageInfo](rStageInfo.md)'s, and `rStageMap::isField` and `isPartsStage` test them.
 
 <!-- data-model:generated begin -->
-The classes `rStageMap` holds its data in, from the DWARF layout records: 3 types with 9 fields, 3 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rStageMap` holds its data in: 3 types with 9 fields; of the types, its own code names 3 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rStageMap.mmd"
@@ -95,18 +95,8 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cStageMap::MyDTI::newInstance` (`rStageMap/rStageMap.cpp`)
-- `cStageMap::cParam::MyDTI::newInstance` (`rStageMap/rStageMap.cpp`)
-- `deleteData` (`rStageMap/rStageMap.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rStageMap/rStageMap.cpp`)
-- `getDataNum` (`rStageMap/rStageMap.cpp`)
-- `load` (`rStageMap/rStageMap.cpp`)
-- `loadCore` (`rStageMap/rStageMap.cpp`)
-- `save` (`derived/rStageMap.save.cpp`)
-- `~MtTypedArray` (`rStageMap/rStageMap.cpp`)
-- `~rTbl2` (`rStageMap/rStageMap.cpp`)
+- `rTbl2<cStageMap>::deleteData` (`recompilation/src/DD_ONLINE/prog/rStageMap.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rStageMap`, which the export leaves out
 
 <!-- data-model:generated end -->
 

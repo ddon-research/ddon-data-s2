@@ -24,7 +24,7 @@ A rate per enemy level key that scales how much blow damage an enemy keeps (`Blo
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 1 archive entry with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 1 of 1 file (all-roots run t649) |
+| Load | 1 of 1 file |
 | Save | own 0; derived 1 of 1 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -41,7 +41,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/em_common/obj/em/emParams/BlowDamageSave.blow_save` (16 bytes): 1 record of `cBlowSaveEmLvParam` (16 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/em_common/obj/em/emParams/BlowDamageSave.blow_save` (16 bytes): 1 record of `cBlowSaveEmLvParam` (16 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | Field | Record 0 |
 | --- | --- |
@@ -55,7 +55,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 An `rBlowSaveEmLvParam` (`BlowDamageSave.blow_save`) holds the level-based knock-back resistance of high-level enemies: one row, key level 61 and rate 1. `cBlowShrinkDmInfo::calcSaveShrinkBlowAttack` uses it for enemies only: job factor × `BLOW_SAVE_BASE_ADJ` × rate × (level − 61 + 1).
 
 <!-- data-model:generated begin -->
-The classes `rBlowSaveEmLvParam` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rBlowSaveEmLvParam` holds its data in: 2 types with 2 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rBlowSaveEmLvParam.mmd"
@@ -90,18 +90,10 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cBlowSaveEmLvParam::MyDTI::newInstance` (`shared/rCalcDamage.cpp`)
-- `cBlowShrinkDmInfo::calcSaveShrinkBlowAttack` (`shared/cBlowShrinkDmInfo.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rCalcDamage.cpp`)
-- `getDataNum` (`shared/rCalcDamage.cpp`)
-- `load` (`shared/rCalcDamage.cpp`)
-- `loadCore` (`shared/rCalcDamage.cpp`)
-- `sObjCollision::createResource` (`shared/sObjCollision.cpp`)
-- `sObjCollision::getBlowSaveEmLvParam` (`shared/sObjCollision.cpp`)
-- `save` (`derived/rBlowSaveEmLvParam.save.cpp`)
-- `~rTbl2` (`shared/rCalcDamage.cpp`)
+- `cBlowShrinkDmInfo::calcSaveShrinkBlowAttack` (`recompilation/src/DD_ONLINE/prog/cBlowShrinkDmInfo.cpp`)
+- `sObjCollision::createResource` (`recompilation/src/DD_ONLINE/prog/sObjCollision.cpp`)
+- `sObjCollision::getBlowSaveEmLvParam` (`recompilation/src/DD_ONLINE/prog/sObjCollision.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rBlowSaveEmLvParam`, which the export leaves out
 
 <!-- data-model:generated end -->
 

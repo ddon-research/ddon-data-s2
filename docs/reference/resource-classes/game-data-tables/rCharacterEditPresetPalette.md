@@ -24,7 +24,7 @@ The character editor's face-part presets (eyes, mouth, nose): each entry names a
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 3 loose files; 3 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 3 of 3 files (all-roots run t649) |
+| Load | 3 of 3 files |
 | Save | own 0; derived 3 of 3 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -42,7 +42,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/character_edit_common/obj/pl/pl000000/edit/palette/common/preset_eye.edt_pset_pal` (872 bytes): 36 records of `cCharacterEditPresetPalette` (32 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/character_edit_common/obj/pl/pl000000/edit/palette/common/preset_eye.edt_pset_pal` (872 bytes): 36 records of `cCharacterEditPresetPalette` (32 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mUID` |
 | --- |
@@ -59,7 +59,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 An `rCharacterEditPresetPalette` lists the face presets: `preset_eye` (36 entries), `preset_nose` and `preset_mouth` (24 each), each a number and a facial joint preset (`rFacialEditJointPreset`).
 
 <!-- data-model:generated begin -->
-The classes `rCharacterEditPresetPalette` holds its data in, from the DWARF layout records: 3 types with 5 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rCharacterEditPresetPalette` holds its data in: 3 types with 5 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rCharacterEditPresetPalette.mmd"
@@ -99,20 +99,12 @@ No data members.
 
 ### Readers
 
-- `allocData` (`rCharacterEditPresetPalette/rCharacterEditPresetPalette.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cCharacterEditPresetPalette::MyDTI::newInstance` (`rCharacterEditPresetPalette/rCharacterEditPresetPalette.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rCharacterEditPresetPalette/rCharacterEditPresetPalette.cpp`)
-- `getDataNum` (`rCharacterEditPresetPalette/rCharacterEditPresetPalette.cpp`)
-- `load` (`rCharacterEditPresetPalette/rCharacterEditPresetPalette.cpp`)
-- `loadCore` (`rCharacterEditPresetPalette/rCharacterEditPresetPalette.cpp`)
-- `save` (`derived/rCharacterEditModelPalette.save.cpp`)
-- `save` (`derived/rCharacterEditPresetPalette.save.cpp`)
-- `save` (`derived/rCharacterEditTexturePalette.save.cpp`)
-- `save` (`derived/rCharacterEditVoicePalette.save.cpp`)
-- `save` (`derived/rEquipPresetPalette.save.cpp`)
-- `~rTbl2` (`rCharacterEditPresetPalette/rCharacterEditPresetPalette.cpp`)
+- `rTbl2<cCharacterEditPresetPalette>::allocData` (`recompilation/src/DD_ONLINE/prog/rCharacterEditPresetPalette.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rCharacterEditModelPalette`, which the export leaves out
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rCharacterEditPresetPalette`, which the export leaves out
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rCharacterEditTexturePalette`, which the export leaves out
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rCharacterEditVoicePalette`, which the export leaves out
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rEquipPresetPalette`, which the export leaves out
 
 <!-- data-model:generated end -->
 

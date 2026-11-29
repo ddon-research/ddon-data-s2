@@ -1,7 +1,7 @@
 # Game data (other) data classes
 
 <!-- data-model:generated begin -->
-This page lists the classes the [Game data (other)](../../resource-classes/game-data-other/index.md) resource classes hold their data in: 82 classes reached from 13 resource classes. Generated from the client's files; do not edit by hand.
+This page lists the classes the [Game data (other)](../../resource-classes/game-data-other/index.md) resource classes hold their data in: 82 classes reached from 13 resource classes. Generated from the reconstruction's layout records; do not edit by hand.
 
 | Class | Size | Fields | Reached from |
 | --- | --- | --- | --- |

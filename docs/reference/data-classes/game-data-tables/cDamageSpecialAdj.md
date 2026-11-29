@@ -36,22 +36,14 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cDamageSpecialAdj::MyDTI::newInstance` (`shared/rCalcDamage.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rCalcDamage.cpp`)
-- `getDataNum` (`shared/rCalcDamage.cpp`)
-- `load` (`shared/rCalcDamage.cpp`)
-- `loadCore` (`shared/rCalcDamage.cpp`)
-- `rDamageSpecialAdj::loadData` (`shared/rCalcDamage.cpp`)
-- `sObjCollision::getDamageSpecialAdj` (`shared/sObjCollision.cpp`)
-- `save` (`derived/rDamageSpecialAdj.save.cpp`)
-- `~rTbl2` (`shared/rCalcDamage.cpp`)
+- `rDamageSpecialAdj::loadData` (`recompilation/src/DD_ONLINE/prog/rCalcDamage.cpp`)
+- `sObjCollision::getDamageSpecialAdj` (`recompilation/src/DD_ONLINE/prog/sObjCollision.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rDamageSpecialAdj`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rDamageSpecialAdj`](../../resource-classes/game-data-tables/rDamageSpecialAdj.md)
+- The resource class: [`rDamageSpecialAdj`](../../resource-classes/game-data-tables/rDamageSpecialAdj.md)
 
 <!-- data-model:generated end -->
 

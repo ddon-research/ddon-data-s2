@@ -24,7 +24,7 @@ Crafting quality bonuses: per item, a bonus, a rank limit and a level *([inferre
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 1 archive entry with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 1 of 1 file (all-roots run t649) |
+| Load | 1 of 1 file |
 | Save | own 0; derived 1 of 1 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -43,7 +43,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/game_common/craft/craft_quality.cqr` (74 bytes): 6 records of `cCraftQualityData` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/game_common/craft/craft_quality.cqr` (74 bytes): 6 records of `cCraftQualityData` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mItemNo` | `mBonus` | `mRankLimit` | `mLv` |
 | --- | --- | --- | --- |
@@ -60,7 +60,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 An `rCraftQuality` (`craft_quality.cqr`) lists the six upgrade rocks by item id (`itemlist.ipa`): "Attack Upgrade Rock", "Quality Attack Upgrade Rock" and "White Dragon Attack Upgrade Rock", and the three defence ones, each with a bonus, a rank limit and its quality level (1 or 2). `cCraftPlusItem::getQualityResource(itemID)` finds the row.
 
 <!-- data-model:generated begin -->
-The classes `rCraftQuality` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rCraftQuality` holds its data in: 2 types with 4 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rCraftQuality.mmd"
@@ -95,18 +95,10 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cCraftPlusItem::getQualityResource` (`shared/cCraftPlusItem.cpp`)
-- `cCraftPlusItem::setQualityResource` (`shared/cCraftPlusItem.cpp`)
-- `cCraftQualityData::MyDTI::newInstance` (`rCraftQuality/rCraftQuality.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rCraftQuality/rCraftQuality.cpp`)
-- `getDataNum` (`rCraftQuality/rCraftQuality.cpp`)
-- `load` (`rCraftQuality/rCraftQuality.cpp`)
-- `loadCore` (`rCraftQuality/rCraftQuality.cpp`)
-- `sCraftManager::loadCommonCraftResource` (`shared/sCraftManager.cpp`)
-- `save` (`derived/rCraftQuality.save.cpp`)
-- `~rTbl2` (`rCraftQuality/rCraftQuality.cpp`)
+- `cCraftPlusItem::getQualityResource` (`recompilation/src/DD_ONLINE/prog/cCraftPlusItem.cpp`)
+- `cCraftPlusItem::setQualityResource` (`recompilation/src/DD_ONLINE/prog/cCraftPlusItem.cpp`)
+- `sCraftManager::loadCommonCraftResource` (`recompilation/src/DD_ONLINE/prog/sCraftManager.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rCraftQuality`, which the export leaves out
 
 <!-- data-model:generated end -->
 

@@ -44,7 +44,7 @@ One visual effect: a parameter block of units with their generators, movers and 
 An effect list is one visual effect, such as a spark, a trail of dust or a spell's glow. Its file is a header and one parameter block, and the block holds units: each unit a generator that sets particles (how many, how often, in what shape of range), a mover that moves them, and the particle's own settings (how it is drawn, blended, lit, coloured and scaled), with key-frame curves for values that change over the particle's life. Each unit also names the resources it needs, which the load creates: textures, a texture animation ([rEffectAnim](rEffectAnim.md)), a model, a strip ([rEffectStrip](rEffectStrip.md)), a vibration ([rVibration](rVibration.md)), a sound request, a grass wind ([rGrassWind](rGrassWind.md)) and other effect lists for a bounce or an end. [Visual effects](../../../explanation/resources/effects.md) explains the layers. 17,181 files, the most numerous of the effect classes.
 
 <!-- data-model:generated begin -->
-The classes `rEffectList` holds its data in, from the DWARF layout records: 5 types with 100 fields, 4 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rEffectList` holds its data in: 5 types with 100 fields; of the types, its own code names 4 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rEffectList.mmd"
@@ -69,15 +69,15 @@ Green: game classes, the resource class and the classes its data is held in; blu
 | 0x78 | `mpParamBuff` | `u8*` |  | The parameter block after the header, made by `allocMemory`; the unit records live in it. |
 | 0x80 | `mParamBuffSize` | `u32` |  | Its size, the header's `ParamBuffSize`. |
 | 0x88 | `mResourceInfo` | `rEffectList::ResourceInfo*` |  | One `ResourceInfo` per unit, the resources it uses. |
-| 0x90 | `mListNum` | `u32` |  | The number of units, a bit-field of the word at 0x90. |
-| 0x90 | `mJointNum` | `u32` |  | The number of joints the effect follows, a bit-field of the same word. |
-| 0x94 | `mResourceInfoNum` | `u32` |  | The number of `ResourceInfo` entries. |
-| 0x94 | `mJointIndexOffset` | `u32` |  | Where the joint indices start in the block, `ListNum * 16`. |
-| 0x98 | `mUnitGeneratorType` | `u32` |  | The kind of generator each unit uses, a bit-field from the header. *(inferred: the name)* |
-| 0x98 | `mUnitMoveType` | `u32` |  | The kind of mover. *(inferred: the name)* |
-| 0x98 | `mJointShare` | `u32` |  | Whether the units share joints. *(inferred: the name)* |
-| 0x98 | `mEffectList0419` | `u32` |  | Unnamed bits of the word; the name gives their width and position. *(inferred: the name)* |
-| 0x98 | `mEffectList161a` | `u32` |  | Unnamed bits of the word; the name gives their width and position. *(inferred: the name)* |
+| 0x90, bit 0 | `mListNum` | `u32 : 16` | 16 bits | The number of units, a bit-field of the word at 0x90. |
+| 0x90, bit 16 | `mJointNum` | `u32 : 16` | 16 bits | The number of joints the effect follows, a bit-field of the same word. |
+| 0x94, bit 0 | `mResourceInfoNum` | `u32 : 16` | 16 bits | The number of `ResourceInfo` entries. |
+| 0x94, bit 16 | `mJointIndexOffset` | `u32 : 16` | 16 bits | Where the joint indices start in the block, `ListNum * 16`. |
+| 0x98, bit 0 | `mUnitGeneratorType` | `u32 : 4` | 4 bits | The kind of generator each unit uses, a bit-field from the header. *(inferred: the name)* |
+| 0x98, bit 4 | `mUnitMoveType` | `u32 : 4` | 4 bits | The kind of mover. *(inferred: the name)* |
+| 0x98, bit 8 | `mJointShare` | `u32 : 4` | 4 bits | Whether the units share joints. *(inferred: the name)* |
+| 0x98, bit 12 | `mEffectList0419` | `u32 : 4` | 4 bits | Unnamed bits of the word; the name gives their width and position. *(inferred: the name)* |
+| 0x98, bit 16 | `mEffectList161a` | `u32 : 16` | 16 bits | Unnamed bits of the word; the name gives their width and position. *(inferred: the name)* |
 | 0xa0 | `mpSerialEffect` | `rEffectList*` |  | Another effect list played after or with this one. *(inferred: the name)* |
 | 0xa8 | `mUnitGeneratorParamOffset` | `u32` |  | Where the generators' settings start in the block. |
 | 0xac | `mUnitMoveParamOffset` | `u32` |  | Where the movers' settings start. |
@@ -95,20 +95,20 @@ A struct of 192 bytes (0xc0); no base.
 | 0x0 | `GroupFlag` | `u32` |  | The groups the unit belongs to, which the provider's `mGroupFlag` selects. *(inferred: the names)* |
 | 0x4 | `MaterialFlag` | `u32` |  | The materials it reacts to. *(inferred: the name)* |
 | 0x8 | `GeneratorOptionFlag` | `u32` |  | Option bits of the generator. *(inferred: the name)* |
-| 0xc | `ParticleNum` | `u32` |  | A bit-field of the word at 0xc: the most particles alive at once. *(inferred: the name)* |
-| 0xc | `UnitEndType` | `u32` |  | How the unit ends. *(inferred: the name)* |
-| 0xc | `RandomNoNum` | `u32` |  | The number of random seeds in `RandomNo`. *(inferred: the name)* |
+| 0xc, bit 0 | `ParticleNum` | `u32 : 16` | 16 bits | A bit-field of the word at 0xc: the most particles alive at once. *(inferred: the name)* |
+| 0xc, bit 16 | `UnitEndType` | `u32 : 8` | 8 bits | How the unit ends. *(inferred: the name)* |
+| 0xc, bit 24 | `RandomNoNum` | `u32 : 8` | 8 bits | The number of random seeds in `RandomNo`. *(inferred: the name)* |
 | 0x10 | `RandomNo` | `s32[8]` |  | Up to eight random seeds. *(inferred: the name)* |
-| 0x30 | `AxisType` | `u32` |  | A bit-field of the word at 0x30: the axis particles are set along. *(inferred: the name)* |
-| 0x30 | `LODType` | `u32` |  | The level-of-detail kind. *(inferred: the name)* |
-| 0x30 | `VibReqType` | `u32` |  | How the vibration is requested. *(inferred: the name)* |
-| 0x30 | `VibPad` | `u32` |  | Whether the pad vibrates. *(inferred: the name)* |
-| 0x30 | `VibCamera` | `u32` |  | Whether the camera shakes. *(inferred: the name)* |
+| 0x30, bit 0 | `AxisType` | `u32 : 4` | 4 bits | A bit-field of the word at 0x30: the axis particles are set along. *(inferred: the name)* |
+| 0x30, bit 4 | `LODType` | `u32 : 4` | 4 bits | The level-of-detail kind. *(inferred: the name)* |
+| 0x30, bit 8 | `VibReqType` | `u32 : 8` | 8 bits | How the vibration is requested. *(inferred: the name)* |
+| 0x30, bit 16 | `VibPad` | `u32 : 8` | 8 bits | Whether the pad vibrates. *(inferred: the name)* |
+| 0x30, bit 24 | `VibCamera` | `u32 : 8` | 8 bits | Whether the camera shakes. *(inferred: the name)* |
 | 0x34 | `VibPriority` | `u32` |  | The vibration's priority. *(inferred: the name)* |
-| 0x38 | `VibListNo` | `u32` |  | The pattern of the vibration list ([rVibration](rVibration.md)). *(inferred: the name)* |
-| 0x38 | `VibOptionFlag` | `u32` |  | Vibration options. *(inferred: the name)* |
-| 0x3c | `SeReqNo` | `u32` |  | The sound request number played with the unit. *(inferred: the name)* |
-| 0x3c | `SeOptionFlag` | `u32` |  | Sound options. *(inferred: the name)* |
+| 0x38, bit 0 | `VibListNo` | `u32 : 16` | 16 bits | The pattern of the vibration list ([rVibration](rVibration.md)). *(inferred: the name)* |
+| 0x38, bit 16 | `VibOptionFlag` | `u32 : 16` | 16 bits | Vibration options. *(inferred: the name)* |
+| 0x3c, bit 0 | `SeReqNo` | `u32 : 16` | 16 bits | The sound request number played with the unit. *(inferred: the name)* |
+| 0x3c, bit 16 | `SeOptionFlag` | `u32 : 16` | 16 bits | Sound options. *(inferred: the name)* |
 | 0x40 | `ParticleScale` | `MtRangeF` | 8 | The particles' scale, a range. *(inferred: the name)* |
 | 0x48 | `SetNum` | `MtRangeU16` | 4 | How many particles are set at a time, a range. *(inferred: the name)* |
 | 0x4c | `LoopNum` | `MtRangeU16` | 4 | How many times the setting repeats. *(inferred: the name)* |
@@ -117,31 +117,31 @@ A struct of 192 bytes (0xc0); no base.
 | 0x58 | `SetFrameDist` | `f32` |  | The setting by distance moved rather than by frame. *(inferred: the name)* |
 | 0x5c | `IntervalFrameDist` | `f32` |  | The interval by distance moved. *(inferred: the name)* |
 | 0x60 | `Range` | `MtRangeF[3]` | 24 | The size of the range particles are set in, per axis. *(inferred: the name)* |
-| 0x78 | `RangeType` | `u32` |  | A bit-field of the word at 0x78: the range's shape, such as a box or a sphere. *(inferred: the name)* |
-| 0x78 | `RangeDirType` | `u32` |  | The particles' starting direction in the range. *(inferred: the name)* |
-| 0x78 | `RangeOptionFlag` | `u32` |  | Range options. *(inferred: the name)* |
-| 0x78 | `RangeDisperseType` | `u32` |  | How particles spread in the range. *(inferred: the name)* |
-| 0x7c | `RangeStripType` | `u32` |  | A bit-field of the word at 0x7c: how a strip range is used. *(inferred: the name)* |
-| 0x7c | `RangeStripFlag` | `u32` |  | Strip range options. *(inferred: the name)* |
-| 0x7c | `RangeStripPartsNo` | `u32` |  | The part of the strip used as the range. *(inferred: the name)* |
+| 0x78, bit 0 | `RangeType` | `u32 : 8` | 8 bits | A bit-field of the word at 0x78: the range's shape, such as a box or a sphere. *(inferred: the name)* |
+| 0x78, bit 8 | `RangeDirType` | `u32 : 8` | 8 bits | The particles' starting direction in the range. *(inferred: the name)* |
+| 0x78, bit 16 | `RangeOptionFlag` | `u32 : 8` | 8 bits | Range options. *(inferred: the name)* |
+| 0x78, bit 24 | `RangeDisperseType` | `u32 : 8` | 8 bits | How particles spread in the range. *(inferred: the name)* |
+| 0x7c, bit 0 | `RangeStripType` | `u32 : 8` | 8 bits | A bit-field of the word at 0x7c: how a strip range is used. *(inferred: the name)* |
+| 0x7c, bit 8 | `RangeStripFlag` | `u32 : 8` | 8 bits | Strip range options. *(inferred: the name)* |
+| 0x7c, bit 16 | `RangeStripPartsNo` | `u32 : 16` | 16 bits | The part of the strip used as the range. *(inferred: the name)* |
 | 0x80 | `RangeDirBlendRate` | `MtRangeF` | 8 | The blend of the range direction, a range. *(inferred: the name)* |
 | 0x88 | `RangeScaleX` | `MtRangeF` | 8 | The range's scale in x. *(inferred: the name)* |
 | 0x90 | `RangeScaleY` | `MtRangeF` | 8 | In y. *(inferred: the name)* |
 | 0x98 | `RangeScaleZ` | `MtRangeF` | 8 | In z. *(inferred: the name)* |
-| 0xa0 | `RangeDivideNum` | `u32` |  | A bit-field of the word at 0xa0: the range's divisions. *(inferred: the name)* |
-| 0xa0 | `BoundaryFlag` | `u32` |  | Whether a boundary applies. *(inferred: the name)* |
-| 0xa0 | `Generator04a2` | `u32` |  | Unnamed bits of the word; the name gives their width and position. *(inferred: the name)* |
-| 0xa0 | `Generator08a3` | `u32` |  | Unnamed bits of the word; the name gives their width and position. *(inferred: the name)* |
+| 0xa0, bit 0 | `RangeDivideNum` | `u32 : 16` | 16 bits | A bit-field of the word at 0xa0: the range's divisions. *(inferred: the name)* |
+| 0xa0, bit 16 | `BoundaryFlag` | `u32 : 4` | 4 bits | Whether a boundary applies. *(inferred: the name)* |
+| 0xa0, bit 20 | `Generator04a2` | `u32 : 4` | 4 bits | Unnamed bits of the word; the name gives their width and position. *(inferred: the name)* |
+| 0xa0, bit 24 | `Generator08a3` | `u32 : 8` | 8 bits | Unnamed bits of the word; the name gives their width and position. *(inferred: the name)* |
 | 0xa4 | `RangeCollisionDist` | `f32` |  | The collision distance of the range. *(inferred: the name)* |
 | 0xa8 | `RangeCollCorrectDist` | `f32` |  | The correction distance on collision. *(inferred: the name)* |
 | 0xac | `RevivalFrame` | `MtRangeU16` | 4 | The frames before a unit starts again. *(inferred: the name)* |
 | 0xb0 | `SetNumCorrectCoef` | `f32` |  | A correction of the number set. *(inferred: the name)* |
-| 0xb4 | `KeyframeSetNumParamOffset` | `u32` |  | Where the number set's key frames start. *(inferred: the name)* |
-| 0xb4 | `KeyframeRangeParamOffset` | `u32` |  | Where the range's key frames start. *(inferred: the name)* |
-| 0xb8 | `RangeStripPathOffset` | `u32` |  | Where the range strip's path is; `createGeneratorResources` creates it as `ResourceInfo::mpRangeStrip`. *(the use is inferred from the names)* |
-| 0xb8 | `ExtVibrationPathOffset` | `u32` |  | Where the vibration's path is; created as `mpExtVibration`. *(the use is inferred from the names)* |
-| 0xbc | `SoundRequestPathOffset` | `u32` |  | Where the sound request's path is; created as `mpSoundRequest`. *(the use is inferred from the names)* |
-| 0xbc | `BoundaryParamOffset` | `u32` |  | Where the boundary's settings start. *(inferred: the name)* |
+| 0xb4, bit 0 | `KeyframeSetNumParamOffset` | `u32 : 16` | 16 bits | Where the number set's key frames start. *(inferred: the name)* |
+| 0xb4, bit 16 | `KeyframeRangeParamOffset` | `u32 : 16` | 16 bits | Where the range's key frames start. *(inferred: the name)* |
+| 0xb8, bit 0 | `RangeStripPathOffset` | `u32 : 16` | 16 bits | Where the range strip's path is; `createGeneratorResources` creates it as `ResourceInfo::mpRangeStrip`. *(the use is inferred from the names)* |
+| 0xb8, bit 16 | `ExtVibrationPathOffset` | `u32 : 16` | 16 bits | Where the vibration's path is; created as `mpExtVibration`. *(the use is inferred from the names)* |
+| 0xbc, bit 0 | `SoundRequestPathOffset` | `u32 : 16` | 16 bits | Where the sound request's path is; created as `mpSoundRequest`. *(the use is inferred from the names)* |
+| 0xbc, bit 16 | `BoundaryParamOffset` | `u32 : 16` | 16 bits | Where the boundary's settings start. *(inferred: the name)* |
 
 #### `rEffectList::EFL_MOVE_COMMON`
 
@@ -150,10 +150,10 @@ A struct of 16 bytes (0x10); no base.
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
 | 0x0 | `MoveOptionFlag` | `u32` |  | Option bits of the mover. *(inferred: the name)* |
-| 0x4 | `ForceType` | `u32` |  | A bit-field of the word at 0x4: the kind of force. *(inferred: the name)* |
-| 0x4 | `RotAxisType` | `u32` |  | The axis of rotation. *(inferred: the name)* |
-| 0x4 | `RotOrder` | `u32` |  | The order rotations apply in. *(inferred: the name)* |
-| 0x4 | `CollParamOffset` | `u32` |  | Where the collision settings start. *(inferred: the name)* |
+| 0x4, bit 0 | `ForceType` | `u32 : 8` | 8 bits | A bit-field of the word at 0x4: the kind of force. *(inferred: the name)* |
+| 0x4, bit 8 | `RotAxisType` | `u32 : 4` | 4 bits | The axis of rotation. *(inferred: the name)* |
+| 0x4, bit 12 | `RotOrder` | `u32 : 4` | 4 bits | The order rotations apply in. *(inferred: the name)* |
+| 0x4, bit 16 | `CollParamOffset` | `u32 : 16` | 16 bits | Where the collision settings start. *(inferred: the name)* |
 | 0x8 | `ForceRate` | `MtRangeF` | 8 | The force's strength, a range. *(inferred: the name)* |
 
 #### `rEffectList::EFL_PARTICLE_COMMON`
@@ -162,35 +162,35 @@ A struct of 64 bytes (0x40); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `DrawMode` | `u32` |  | A bit-field of the word at 0x0: how the particle is drawn. *(inferred: the name)* |
-| 0x0 | `EntryType` | `u32` |  | The draw pass it enters. *(inferred: the name)* |
-| 0x0 | `CullingFlag` | `u32` |  | Whether it is culled. *(inferred: the name)* |
-| 0x0 | `BlendState` | `u32` |  | The blend state. *(inferred: the name)* |
+| 0x0, bit 0 | `DrawMode` | `u32 : 8` | 8 bits | A bit-field of the word at 0x0: how the particle is drawn. *(inferred: the name)* |
+| 0x0, bit 8 | `EntryType` | `u32 : 8` | 8 bits | The draw pass it enters. *(inferred: the name)* |
+| 0x0, bit 16 | `CullingFlag` | `u32 : 8` | 8 bits | Whether it is culled. *(inferred: the name)* |
+| 0x0, bit 24 | `BlendState` | `u32 : 8` | 8 bits | The blend state. *(inferred: the name)* |
 | 0x4 | `ParticleOptionFlag` | `u32` |  | Option bits of the particle. *(inferred: the name)* |
 | 0x8 | `LightGroupFlag` | `u32` |  | The light groups that light it. *(inferred: the name)* |
 | 0xc | `Zofs` | `s32` |  | A depth offset. *(inferred: the name)* |
 | 0x10 | `OtDepthBias` | `f32` |  | A bias of its sort depth. *(inferred: the name)* |
-| 0x14 | `FixOtDepth` | `u32` |  | A bit-field of the word at 0x14: a fixed sort depth. *(inferred: the name)* |
-| 0x14 | `VolumeBlendRate` | `u32` |  | The blend of a volume particle. *(inferred: the name)* |
-| 0x14 | `VolumeBlendRateRange` | `u32` |  | Its range. *(inferred: the name)* |
-| 0x18 | `ColorCorrectType` | `u32` |  | A bit-field of the word at 0x18: how the colour is corrected, as the weather's correction ([rWeatherEffectParam](rWeatherEffectParam.md)) does. *(inferred: the names)* |
-| 0x18 | `GpuParticleType` | `u32` |  | Whether, and how, the GPU draws the particles. *(inferred: the name)* |
-| 0x18 | `ShadeLightType` | `u32` |  | How it is lit. *(inferred: the name)* |
-| 0x18 | `ShaderType` | `u32` |  | The shader kind. *(inferred: the name)* |
-| 0x18 | `SynchroUnitFlag` | `u32` |  | Whether it moves with its unit. *(inferred: the name)* |
-| 0x18 | `OtDepthBiasFlag` | `u32` |  | Whether the depth bias applies. *(inferred: the name)* |
-| 0x18 | `SynchroUnitLimitFlag` | `u32` |  | A limit of that synchronization. *(inferred: the name)* |
-| 0x18 | `PScaleAdaptedFlag` | `u32` |  | Whether the particle scale adapts to the unit's scale. *(inferred: the name)* |
-| 0x18 | `PCommon041a` | `u32` |  | Unnamed bits of the word; the name gives their width and position. *(inferred: the name)* |
-| 0x18 | `RotOptionFlag` | `u32` |  | Rotation options. *(inferred: the name)* |
+| 0x14, bit 0 | `FixOtDepth` | `u32 : 16` | 16 bits | A bit-field of the word at 0x14: a fixed sort depth. *(inferred: the name)* |
+| 0x14, bit 16 | `VolumeBlendRate` | `u32 : 8` | 8 bits | The blend of a volume particle. *(inferred: the name)* |
+| 0x14, bit 24 | `VolumeBlendRateRange` | `u32 : 8` | 8 bits | Its range. *(inferred: the name)* |
+| 0x18, bit 0 | `ColorCorrectType` | `u32 : 4` | 4 bits | A bit-field of the word at 0x18: how the colour is corrected, as the weather's correction ([rWeatherEffectParam](rWeatherEffectParam.md)) does. *(inferred: the names)* |
+| 0x18, bit 4 | `GpuParticleType` | `u32 : 4` | 4 bits | Whether, and how, the GPU draws the particles. *(inferred: the name)* |
+| 0x18, bit 8 | `ShadeLightType` | `u32 : 4` | 4 bits | How it is lit. *(inferred: the name)* |
+| 0x18, bit 12 | `ShaderType` | `u32 : 4` | 4 bits | The shader kind. *(inferred: the name)* |
+| 0x18, bit 16 | `SynchroUnitFlag` | `u32 : 1` | 1 bits | Whether it moves with its unit. *(inferred: the name)* |
+| 0x18, bit 17 | `OtDepthBiasFlag` | `u32 : 1` | 1 bits | Whether the depth bias applies. *(inferred: the name)* |
+| 0x18, bit 18 | `SynchroUnitLimitFlag` | `u32 : 1` | 1 bits | A limit of that synchronization. *(inferred: the name)* |
+| 0x18, bit 19 | `PScaleAdaptedFlag` | `u32 : 1` | 1 bits | Whether the particle scale adapts to the unit's scale. *(inferred: the name)* |
+| 0x18, bit 20 | `PCommon041a` | `u32 : 4` | 4 bits | Unnamed bits of the word; the name gives their width and position. *(inferred: the name)* |
+| 0x18, bit 24 | `RotOptionFlag` | `u32 : 8` | 8 bits | Rotation options. *(inferred: the name)* |
 | 0x1c | `ScaleAddCoef` | `f32` |  | A coefficient of the scale's growth. *(inferred: the name)* |
 | 0x20 | `Intensity` | `MtRangeF` | 8 | The brightness, a range. *(inferred: the name)* |
 | 0x28 | `Scale` | `MtRangeF` | 8 | The size, a range. *(inferred: the name)* |
 | 0x30 | `ScaleAdd` | `MtRangeF` | 8 | The size's growth per frame. *(inferred: the name)* |
-| 0x38 | `KeyframeIntensityParamOffset` | `u32` |  | Where the intensity's key frames start. *(inferred: the name)* |
-| 0x38 | `KeyframeScaleParamOffset` | `u32` |  | Where the scale's key frames start. *(inferred: the name)* |
-| 0x3c | `LevelCorrectionParamOffset` | `u32` |  | Where the level correction starts. *(inferred: the name)* |
-| 0x3c | `CullingParamOffset` | `u32` |  | Where the culling settings start. *(inferred: the name)* |
+| 0x38, bit 0 | `KeyframeIntensityParamOffset` | `u32 : 16` | 16 bits | Where the intensity's key frames start. *(inferred: the name)* |
+| 0x38, bit 16 | `KeyframeScaleParamOffset` | `u32 : 16` | 16 bits | Where the scale's key frames start. *(inferred: the name)* |
+| 0x3c, bit 0 | `LevelCorrectionParamOffset` | `u32 : 16` | 16 bits | Where the level correction starts. *(inferred: the name)* |
+| 0x3c, bit 16 | `CullingParamOffset` | `u32 : 16` | 16 bits | Where the culling settings start. *(inferred: the name)* |
 
 #### `rEffectList::MyDTI`
 
@@ -881,30 +881,30 @@ A class of 120 bytes (0x78); no base.
 
 ### Readers
 
-- `cParticleGenerator::setCollEffect` (`shared/cParticleGenerator.cpp`)
-- `rEffectProvider::EffectElement::setEffectList` (`shared/rEffectProvider.cpp`)
-- `rEffectProvider::load` (`shared/rEffectProvider.cpp`)
-- `rEffectProvider::save` (`shared/rEffectProvider.cpp`)
-- `sEffectExt::setEffectConst` (`shared/sEffectExt.cpp`)
-- `sEffectExt::setEffectStayDir` (`shared/sEffectExt.cpp`)
-- `sEffectExt::setEffectStayQuat` (`shared/sEffectExt.cpp`)
-- `sEffectExt::setEffectSubstance_setEffect` (`shared/sEffectExt.cpp`)
-- `uBaseEffect::getName` (`shared/uBaseEffect.cpp`)
-- `uBaseEffect::getPrimAttribute` (`shared/uBaseEffect.cpp`)
-- `uBaseEffect::setEffectList` (`shared/uBaseEffect.cpp`)
-- `uEffect::setEffectList` (`shared/uEffect.cpp`)
-- `uEffect::setParam` (`shared/uEffect.cpp`)
-- `uEffect::setResourceParam` (`shared/uEffect.cpp`)
-- `uEffectEmitter::getEffectList` (`shared/uEffectEmitter.cpp`)
-- `uEffectEmitter::setEffectList` (`shared/uEffectEmitter.cpp`)
-- `uSimpleEffect::setEffectList` (`shared/uSimpleEffect.cpp`)
+- `cParticleGenerator::setCollEffect` (`recompilation/src/XFramework/cParticleGenerator.cpp`)
+- `rEffectProvider::EffectElement::setEffectList` (`recompilation/src/DD_ONLINE/prog/rEffectProvider.cpp`)
+- `rEffectProvider::load` (`recompilation/src/DD_ONLINE/prog/rEffectProvider.cpp`)
+- `rEffectProvider::save` (`recompilation/src/DD_ONLINE/prog/rEffectProvider.cpp`)
+- `sEffectExt::setEffectConst` (`recompilation/src/DD_ONLINE/prog/sEffectExt.cpp`)
+- `sEffectExt::setEffectStayDir` (`recompilation/src/DD_ONLINE/prog/sEffectExt.cpp`)
+- `sEffectExt::setEffectStayQuat` (`recompilation/src/DD_ONLINE/prog/sEffectExt.cpp`)
+- `sEffectExt::setEffectSubstance_setEffect` (`recompilation/src/DD_ONLINE/prog/sEffectExt.cpp`)
+- `uBaseEffect::getName` (`recompilation/src/XFramework/uBaseEffect.cpp`)
+- `uBaseEffect::getPrimAttribute` (`recompilation/src/XFramework/uBaseEffect.cpp`)
+- `uBaseEffect::setEffectList` (`recompilation/src/XFramework/uBaseEffect.cpp`)
+- `uEffect::setEffectList` (`recompilation/src/XFramework/uEffect.cpp`)
+- `uEffect::setParam` (`recompilation/src/XFramework/uEffect.cpp`)
+- `uEffect::setResourceParam` (`recompilation/src/XFramework/uEffect.cpp`)
+- `uEffectEmitter::getEffectList` (`recompilation/src/XFramework/uEffectEmitter.cpp`)
+- `uEffectEmitter::setEffectList` (`recompilation/src/XFramework/uEffectEmitter.cpp`)
+- `uSimpleEffect::setEffectList` (`recompilation/src/XFramework/uSimpleEffect.cpp`)
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (0 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+No value source: the reconstruction's own `load` ran over no file of this class, and ddon-extractor's JSON has none. Generated from the client's files; do not edit by hand.
 
 <!-- data-model:statistics end -->
 

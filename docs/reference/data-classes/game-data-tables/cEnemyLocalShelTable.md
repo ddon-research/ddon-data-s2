@@ -34,22 +34,14 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cEnemyLocalShelTable::MyDTI::newInstance` (`rEnemyLocalShelTable/rEnemyLocalShelTable.cpp`)
-- `cpEnemyLocalShel::play` (`shared/cpEnemyLocalShel.cpp`)
-- `cpEnemyLocalShel::playResTableIdx` (`shared/cpEnemyLocalShel.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rEnemyLocalShelTable/rEnemyLocalShelTable.cpp`)
-- `getDataNum` (`rEnemyLocalShelTable/rEnemyLocalShelTable.cpp`)
-- `load` (`rEnemyLocalShelTable/rEnemyLocalShelTable.cpp`)
-- `loadCore` (`rEnemyLocalShelTable/rEnemyLocalShelTable.cpp`)
-- `rEnemyLocalShelTable::loadData` (`rEnemyLocalShelTable/rEnemyLocalShelTable.cpp`)
-- `save` (`derived/rEnemyLocalShelTable.save.cpp`)
-- `~rTbl2` (`rEnemyLocalShelTable/rEnemyLocalShelTable.cpp`)
+- `cpEnemyLocalShel::play` (`recompilation/src/DD_ONLINE/prog/cpEnemyLocalShel.cpp`)
+- `cpEnemyLocalShel::playResTableIdx` (`recompilation/src/DD_ONLINE/prog/cpEnemyLocalShel.cpp`)
+- `rEnemyLocalShelTable::loadData` (`recompilation/src/DD_ONLINE/prog/rEnemyLocalShelTable.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rEnemyLocalShelTable`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rEnemyLocalShelTable`](../../resource-classes/game-data-tables/rEnemyLocalShelTable.md)
+- The resource class: [`rEnemyLocalShelTable`](../../resource-classes/game-data-tables/rEnemyLocalShelTable.md)
 
 <!-- data-model:generated end -->

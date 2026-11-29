@@ -28,8 +28,8 @@
 | 0x40 | `(anonymous)` | `cAIFSMNode::anonymous_type` |  | The union of `mUIPos` with its bit-fields `mUIPosX` and `mUIPosY`. |
 | 0x40 | `mUIPos` | `u32` |  | The node's position in the editor's graph view, as one word. *(inferred: the name)* |
 | 0x40 | `(anonymous)` | `anonymous_type` |  | The union of `mUIPos` with its bit-fields `mUIPosX` and `mUIPosY`. |
-| 0x40 | `mUIPosX` | `u32` |  | The node's x position in the editor's graph view. *(inferred: the name; the extractor reads two `u16`)* |
-| 0x40 | `mUIPosY` | `u32` |  | The node's y position in the editor's graph view. *(inferred: the name)* |
+| 0x40, bit 0 | `mUIPosX` | `u32 : 16` | 16 bits | The node's x position in the editor's graph view. *(inferred: the name; the extractor reads two `u16`)* |
+| 0x40, bit 16 | `mUIPosY` | `u32 : 16` | 16 bits | The node's y position in the editor's graph view. *(inferred: the name)* |
 | 0x44 | `mColorType` | `u8` |  | The node's colour in the editor's graph view, 0 to 7; 0 on 18,053 of 21,115 nodes (over the 1,826 `.fsm` files). *(inferred: the name)* |
 | 0x45 | `mPad` | `u8[3]` |  | Padding. |
 | 0x48 | `mExistConditionTrainsitionFromAll` | `bool` |  | Whether the node can be entered from any state when a condition holds (the spelling `Trainsition` is the game's); true on 260 nodes (over the 1,826 `.fsm` files). *(inferred: the name)* |
@@ -50,22 +50,21 @@
 
 ## Values
 
-No `cAIFSMNode` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 1,826 files of the resource classes that hold `cAIFSMNode`; no value of `cAIFSMNode` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `cAIFSM::Core::setStatus` (`rAIFSM/cAIFSM.cpp`)
-- `cAIFSMCluster::createNodeList` (`shared/rAIFSM.cpp`)
-- `cAIFSMCluster::getNode` (`shared/rAIFSM.cpp`)
-- `cAIFSMCluster::searchNode` (`shared/rAIFSM.cpp`)
-- `cAIFSMCluster::setNode` (`shared/rAIFSM.cpp`)
-- `cAIFSMCluster::~cAIFSMCluster` (`shared/rAIFSM.cpp`)
-- `cAIFSMNode::MyDTI::newInstance` (`shared/rAIFSM.cpp`)
+- `cAIFSM::Core::setStatus` (`recompilation/src/XFramework/cAIFSM.cpp`)
+- `cAIFSMCluster::createNodeList` (`recompilation/src/XFramework/rAIFSM.cpp`)
+- `cAIFSMCluster::getNode` (`recompilation/src/XFramework/rAIFSM.cpp`)
+- `cAIFSMCluster::searchNode` (`recompilation/src/XFramework/rAIFSM.cpp`)
+- `cAIFSMCluster::setNode` (`recompilation/src/XFramework/rAIFSM.cpp`)
+- `cAIFSMCluster::~cAIFSMCluster` (`recompilation/src/XFramework/rAIFSM.cpp`)
 
 ## Related
 
 - Base: [`cAIResource`](cAIResource.md)
-- The resource: [`rAIFSM`](../../resource-classes/ai-and-fsm/rAIFSM.md)
+- The resource class: [`rAIFSM`](../../resource-classes/ai-and-fsm/rAIFSM.md)
 
 <!-- data-model:generated end -->
 

@@ -46,23 +46,15 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cShrinkBlowValue::MyDTI::newInstance` (`shared/rCalcDamage.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rCalcDamage.cpp`)
-- `getDataNum` (`shared/rCalcDamage.cpp`)
-- `load` (`shared/rCalcDamage.cpp`)
-- `loadCore` (`shared/rCalcDamage.cpp`)
-- `rShrinkBlowValue::loadData` (`shared/rCalcDamage.cpp`)
-- `sObjCollision::getShBlValue` (`shared/sObjCollision.cpp`)
-- `save` (`derived/rShrinkBlowValue.save.cpp`)
-- `uCharacter::makeDamageVec` (`shared/uCharacter.cpp`)
-- `~rTbl2` (`shared/rCalcDamage.cpp`)
+- `rShrinkBlowValue::loadData` (`recompilation/src/DD_ONLINE/prog/rCalcDamage.cpp`)
+- `sObjCollision::getShBlValue` (`recompilation/src/DD_ONLINE/prog/sObjCollision.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rShrinkBlowValue`, which the export leaves out
+- `uCharacter::makeDamageVec` (`recompilation/src/DD_ONLINE/prog/uCharacter.cpp`)
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rShrinkBlowValue`](../../resource-classes/game-data-tables/rShrinkBlowValue.md)
+- The resource class: [`rShrinkBlowValue`](../../resource-classes/game-data-tables/rShrinkBlowValue.md)
 
 <!-- data-model:generated end -->
 

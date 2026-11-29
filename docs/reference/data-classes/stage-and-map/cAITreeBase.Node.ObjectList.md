@@ -20,14 +20,14 @@
 
 ## Values
 
-No `cAITreeBase::Node::ObjectList` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 438 files of the resource classes that hold `cAITreeBase::Node::ObjectList`; no value of `cAITreeBase::Node::ObjectList` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-No function outside these classes' own methods names them.
+No function outside the class's own methods names it.
 
 ## Related
 
-- The resource: [`rNavigationMesh`](../../resource-classes/stage-and-map/rNavigationMesh.md)
+- The resource class: [`rNavigationMesh`](../../resource-classes/stage-and-map/rNavigationMesh.md)
 
 <!-- data-model:generated end -->

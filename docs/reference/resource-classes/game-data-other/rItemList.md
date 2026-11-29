@@ -58,7 +58,7 @@ The first 8 of 31 members.
 `rItemList` is the item catalogue: every item the game knows, what kind it is and what it does. One record, `rItemList::rItemParam`, stands for each of the 13,459 items, keyed by an item id the rest of the game names it by (a [quest](../../glossary.md#quest) reward, a shop's goods, a gathering list). The record carries what every item has (its name's message number, category, price, stack size, rank, level and job limits, icon) and points into five shared pools for what only some items have: the effects of usable items (`rParam`: 200 HP for a Healing Potion), bonuses against enemy families (`rVsEnemyParam`), and for the 11,683 pieces of equipment a weapon or an armour record (`rWeaponParam`, `rProtectorParam`) whose small bonuses (`rEquipParamS8`: a resistance, an inflicted status) sit in a fifth pool. A weapon's or armour's `mModelTagId` names the archive its model comes from, which is how an item becomes something a character wears ([Equipment parts](../../../explanation/resources/equipment-parts.md)). How the game uses the catalogue, from the bags to crafting, is on [Items, equipment and crafting](../../../explanation/features/items.md).
 
 <!-- data-model:generated begin -->
-The classes `rItemList` holds its data in, from the DWARF layout records: 26 types with 247 fields, 17 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rItemList` holds its data in: 26 types with 247 fields; of the types, its own code names 17 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rItemList.mmd"
@@ -947,45 +947,45 @@ No data members.
 
 ### Readers
 
-- `cCraftParam::copyParam` (`shared/cItemParam.cpp`)
-- `cCraftParam::getElementParam` (`shared/cItemParam.cpp`)
-- `cCraftParam::setPlusParam` (`shared/cItemParam.cpp`)
-- `cEquipData::calcAbilityElement` (`shared/cEquipData.cpp`)
-- `cEquipData::calcAttackUpElement` (`shared/cEquipData.cpp`)
-- `cEquipData::calcAwakeningWeightLightryElement` (`shared/cEquipData.cpp`)
-- `cEquipData::calcBlindDefUpElement` (`shared/cEquipData.cpp`)
-- `cEquipData::calcBlindSavUpElement` (`shared/cEquipData.cpp`)
-- `cEquipData::calcClimeSpdUpElement` (`shared/cEquipData.cpp`)
-- `cEquipData::calcColorElement` (`shared/cEquipData.cpp`)
-- `cEquipData::calcCrossDefUpElement` (`shared/cEquipData.cpp`)
-- `cEquipData::calcCrossSavUpElement` (`shared/cEquipData.cpp`)
-- `cEquipData::calcCurseDefUpElement` (`shared/cEquipData.cpp`)
-- `cEquipData::calcDarkEleDefUpElement` (`shared/cEquipData.cpp`)
-- `cEquipData::calcDashStUpElement` (`shared/cEquipData.cpp`)
-- `cEquipData::calcDefenceUpElement` (`shared/cEquipData.cpp`)
-- `cEquipData::calcDurabilityUpElement` (`shared/cEquipData.cpp`)
-- `cEquipData::calcFallAttackDefUpElement` (`shared/cEquipData.cpp`)
-- `cEquipData::calcFallAttackSavUpElement` (`shared/cEquipData.cpp`)
-- `cEquipData::calcFallBlindDefUpElement` (`shared/cEquipData.cpp`)
-- `cEquipData::calcFallBlindSavUpElement` (`shared/cEquipData.cpp`)
-- `cEquipData::calcFallDefSavUpElement` (`shared/cEquipData.cpp`)
-- `cEquipData::calcFallDefenceDefUpElement` (`shared/cEquipData.cpp`)
-- `cEquipData::calcFallFireDefUpElement` (`shared/cEquipData.cpp`)
-- `cEquipData::calcFallFireSavUpElement` (`shared/cEquipData.cpp`)
-- and 121 more
+- `cCraftParam::copyParam` (`recompilation/src/DD_ONLINE/prog/cItemParam.cpp`)
+- `cCraftParam::getElementParam` (`recompilation/src/DD_ONLINE/prog/cItemParam.cpp`)
+- `cCraftParam::setPlusParam` (`recompilation/src/DD_ONLINE/prog/cItemParam.cpp`)
+- `cEquipData::calcAbilityElement` (`recompilation/src/DD_ONLINE/prog/cEquipData.cpp`)
+- `cEquipData::calcAttackUpElement` (`recompilation/src/DD_ONLINE/prog/cEquipData.cpp`)
+- `cEquipData::calcAwakeningWeightLightryElement` (`recompilation/src/DD_ONLINE/prog/cEquipData.cpp`)
+- `cEquipData::calcBlindDefUpElement` (`recompilation/src/DD_ONLINE/prog/cEquipData.cpp`)
+- `cEquipData::calcBlindSavUpElement` (`recompilation/src/DD_ONLINE/prog/cEquipData.cpp`)
+- `cEquipData::calcClimeSpdUpElement` (`recompilation/src/DD_ONLINE/prog/cEquipData.cpp`)
+- `cEquipData::calcColorElement` (`recompilation/src/DD_ONLINE/prog/cEquipData.cpp`)
+- `cEquipData::calcCrossDefUpElement` (`recompilation/src/DD_ONLINE/prog/cEquipData.cpp`)
+- `cEquipData::calcCrossSavUpElement` (`recompilation/src/DD_ONLINE/prog/cEquipData.cpp`)
+- `cEquipData::calcCurseDefUpElement` (`recompilation/src/DD_ONLINE/prog/cEquipData.cpp`)
+- `cEquipData::calcDarkEleDefUpElement` (`recompilation/src/DD_ONLINE/prog/cEquipData.cpp`)
+- `cEquipData::calcDashStUpElement` (`recompilation/src/DD_ONLINE/prog/cEquipData.cpp`)
+- `cEquipData::calcDefenceUpElement` (`recompilation/src/DD_ONLINE/prog/cEquipData.cpp`)
+- `cEquipData::calcDurabilityUpElement` (`recompilation/src/DD_ONLINE/prog/cEquipData.cpp`)
+- `cEquipData::calcFallAttackDefUpElement` (`recompilation/src/DD_ONLINE/prog/cEquipData.cpp`)
+- `cEquipData::calcFallAttackSavUpElement` (`recompilation/src/DD_ONLINE/prog/cEquipData.cpp`)
+- `cEquipData::calcFallBlindDefUpElement` (`recompilation/src/DD_ONLINE/prog/cEquipData.cpp`)
+- `cEquipData::calcFallBlindSavUpElement` (`recompilation/src/DD_ONLINE/prog/cEquipData.cpp`)
+- `cEquipData::calcFallDefSavUpElement` (`recompilation/src/DD_ONLINE/prog/cEquipData.cpp`)
+- `cEquipData::calcFallDefenceDefUpElement` (`recompilation/src/DD_ONLINE/prog/cEquipData.cpp`)
+- `cEquipData::calcFallFireDefUpElement` (`recompilation/src/DD_ONLINE/prog/cEquipData.cpp`)
+- `cEquipData::calcFallFireSavUpElement` (`recompilation/src/DD_ONLINE/prog/cEquipData.cpp`)
+- and 119 more
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 13459 records in 1 file. Generated from the client's files; do not edit by hand.
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (no value of these files is recorded from the reconstruction's own `load`): 13,459 records in 1 file. The values below are the extractor's reading, which the reconstruction does not confirm: where its decoder slips, they are not the class's values. Generated from the client's files; do not edit by hand.
 
 #### Records per file
 
 | Files | Records | Fewest | Median | Most |
 | --- | --- | --- | --- | --- |
-| 1 | 13459 | 13459 | 13459 | 13459 |
+| 1 | 13,459 | 13,459 | 13,459 | 13,459 |
 
 #### Records by path
 
@@ -993,87 +993,87 @@ Each run of digits is `#`.
 
 | Path | Files | Records |
 | --- | --- | --- |
-| `nativePC/rom/base/etc/*.ipa` | 1 | 13459 |
+| `nativePC/rom/base/etc/*.ipa` | 1 | 13,459 |
 
 #### Field values
 
 | Field | Offset | Values | Distinct | Least | Greatest | Commonest |
 | --- | --- | --- | --- | --- | --- | --- |
-| `AttackStatus` |  | 13459 | 9 | `0` | `10` | `0` (13451), `10` (1), `2` (1) |
-| `Category` |  | 13459 | 28 | `0` | `30` | `1` (4493), `4` (1599), `3` (1310) |
-| `CategoryName` |  | 13459 | 45 |  |  | `"EQUIP_CATEGORY_WEP_MAIN"` (4171), `"EQUIP_CATEGORY_ARMOR_BODY"` (1576), `"EQUIP_CATEGORY_ARMOR_HELM"` (1295) |
-| `Flag` |  | 13459 | 7 | `0` | `11` | `1` (11837), `3` (614), `9` (475) |
-| `FlagTypes` |  | 13459 | 7 |  |  | `["FLAG_TYPE_SELL"]` (11837), `["FLAG_TYPE_SELL", "FLAG_TYPE_BAZAAR"]` (614), `["FLAG_TYPE_SELL", "FLAG_TYPE_USE_NPC"]` (475) |
-| `Grade` |  | 13459 | 7 | `0` | `9` | `0` (4790), `4` (2270), `3` (2133) |
-| `IconColNo` |  | 13459 | 35 | `0` | `127` | `10` (2818), `8` (1109), `9` (1103) |
-| `IconNo` |  | 13459 | 1599 | `0` | `1836` | `0` (716), `1048` (448), `1047` (182) |
-| `IsUseJob` |  | 13459 | 19 | `0` | `2046` | `2046` (2579), `0` (2050), `1036` (884) |
-| `IsUseJobType` |  | 13459 | 18 |  |  | `["FIGHTER", "SEEKER", "HUNTER", "PRIEST", "SHIELD_SAGE", "SORCERER", …]` (2640), `["ANY"]` (2050), `["FIGHTER", "WARRIOR"]` (884) |
-| `IsUseLv` |  | 13459 | 67 | `0` | `80` | `1` (2715), `0` (1757), `60` (567) |
-| `ItemCategory` |  | 13459 | 11 | `1` | `12` | `3` (11683), `2` (1224), `1` (330) |
-| `ItemCategoryName` |  | 13459 | 11 |  |  | `"ITEM_CATEGORY_EQUIP"` (11683), `"ITEM_CATEGORY_MATERIAL"` (1224), `"ITEM_CATEGORY_USE"` (330) |
-| `ItemId` |  | 13459 | over 10000 | `34` (Healing Potion) | `17154` (老甲晶のリング *(JP)*) | `100` (Brise-épéé) (1), `10000` (Strike Rod) (1), `10001` (Strike Rod) (1) |
-| `ItemIndex` |  | 13459 | over 10000 | `0` | `13458` | `0` (1), `1` (1), `10` (1) |
-| `ItemInfo.En` |  | 13459 | 804 |  |  | `""` (11887), `"対象のアビリティと同等の効果を得る  効果は重複しない"` (305), `"A crest that grants a slayer effect  whe…"` (60) |
-| `ItemInfo.Jp` |  | 13459 | 804 |  |  | `""` (11887), `"対象のアビリティと同等の効果を得る  効果は重複しない"` (305), `"A crest that grants a slayer effect  whe…"` (60) |
-| `ItemName.En` |  | 13459 | 4968 |  |  | `"Chilly Cane"` (15), `"Conspicuous Rusted Archistaff"` (15), `"Conspicuous Rusted Bow"` (15) |
-| `ItemName.Jp` |  | 13459 | 4968 |  |  | `"Chilly Cane"` (15), `"Conspicuous Rusted Archistaff"` (15), `"Conspicuous Rusted Bow"` (15) |
-| `ItemParamList[].KindType` |  | 1120 | 105 | `1` | `132` | `87` (305), `131` (138), `1` (41) |
-| `ItemParamList[].KindTypeName` |  | 1120 | 136 |  |  | `"ABILITY"` (305), `"ABILITY_LEARN"` (138), `"HP_RECOVER"` (31) |
-| `ItemParamList[].Parameters` |  | 1120 | 544 |  |  | `[0, 0, 0]` (105), `[15, 0, 0]` (53), `[5, 0, 0]` (48) |
-| `NameId` |  | 13459 | over 10000 | `0` | `13458` | `0` (1), `1` (1), `10` (1) |
-| `NameSortNo` |  | 13459 | over 10000 | `0` | `15996` | `0` (93), `1000` (1), `10000` (1) |
-| `ParamNum` |  | 13459 | 11 | `0` | `18` | `0` (12522), `1` (837), `2` (71) |
-| `Price` |  | 13459 | 362 | `0` | `1000000` | `0` (1419), `5000` (639), `100` (543) |
-| `Rank` |  | 13459 | 30 | `0` | `75` | `12` (1276), `0` (922), `1` (856) |
-| `SortNo` |  | 13459 | over 10000 | `0` | `15983` | `1` (1), `100` (1), `10000` (1) |
-| `StackMax` |  | 13459 | 5 | `1` | `255` | `1` (11880), `99` (1427), `10` (97) |
-| `SubCategory` |  | 13459 | 5 | `0` | `4` | `0` (13243), `1` (135), `4` (35) |
-| `SubCategoryName` |  | 13459 | 5 |  |  | `"EQUIP_SUB_CATEGORY_NONE"` (13243), `"EQUIP_SUB_CATEGORY_JEWELRY_COMMON"` (135), `"EQUIP_SUB_CATEGORY_JEWELRY_EARRING"` (35) |
-| `VsEmList` |  | 12701 | 1 |  |  | `[]` (12701) |
-| `VsEmNum` |  | 13459 | 3 | `0` | `2` | `0` (12701), `1` (543), `2` (215) |
-| `ItemParamList` |  | 12522 | 1 |  |  | `[]` (12522) |
-| `WeaponParam.Attack` |  | 4843 | 1354 | `0` | `2432` | `0` (791), `187` (19), `148` (17) |
-| `WeaponParam.Chance` |  | 4843 | 5 | `0` | `10` | `0` (3903), `10` (800), `5` (138) |
-| `WeaponParam.ColorNo` |  | 4843 | 12 | `0` | `29` | `23` (1103), `3` (844), `4` (746) |
-| `WeaponParam.Defense` |  | 4843 | 1 | `0` | `0` | `0` (4843) |
-| `WeaponParam.Durability` |  | 4843 | 1 | `0` | `0` | `0` (4843) |
-| `WeaponParam.EleSlot` |  | 4843 | 5 | `0` | `4` | `1` (3160), `0` (802), `4` (626) |
-| `WeaponParam.ElementType` |  | 4843 | 6 | `0` | `5` | `0` (4400), `4` (185), `2` (108) |
-| `WeaponParam.ElementTypeName` |  | 4843 | 6 |  |  | `"ELEMENT_TYPE_NONE"` (4400), `"ELEMENT_TYPE_HOLY"` (185), `"ELEMENT_TYPE_ICE"` (108) |
-| `WeaponParam.EquipParamS8List[].Form` |  | 4596 | 2 | `1` | `3` | `3` (3413), `1` (1183) |
-| `WeaponParam.EquipParamS8List[].FormType` |  | 4596 | 2 |  |  | `"FORM_TYPE_U16"` (3413), `"FORM_TYPE_U8"` (1183) |
-| `WeaponParam.EquipParamS8List[].KindType` |  | 4596 | 22 | `29` | `60` | `60` (2750), `30` (471), `31` (458) |
-| `WeaponParam.EquipParamS8List[].KindTypeName` |  | 4596 | 22 |  |  | `"INFLICT_THUNDER_RES_DOWN"` (2750), `"BLOCKING_STAMINA_REDUCTION"` (471), `"MAX_FORCE_STOCK"` (458) |
-| `WeaponParam.EquipParamS8List[].Parameter` |  | 4596 | 27 | `1` | `100` | `15` (2687), `20` (232), `25` (231) |
-| `WeaponParam.EquipParamS8Num` |  | 4843 | 6 | `0` | `5` | `1` (1807), `0` (1792), `2` (979) |
-| `WeaponParam.MagicAttack` |  | 4843 | 1336 | `0` | `2432` | `0` (993), `235` (20), `230` (17) |
-| `WeaponParam.MagicDefense` |  | 4843 | 1 | `0` | `0` | `0` (4843) |
-| `WeaponParam.MaxHpRev` |  | 4843 | 1 | `0` | `0` | `0` (4843) |
-| `WeaponParam.MaxStRev` |  | 4843 | 1 | `0` | `0` | `0` (4843) |
-| `WeaponParam.ModelParts` |  | 4843 | 1 | `0` | `0` | `0` (4843) |
-| `WeaponParam.ModelTagId` |  | 4843 | 449 | `0` | `1122` | `644` (55), `647` (55), `670` (50) |
-| `WeaponParam.PhysicalType` |  | 4843 | 4 | `0` | `3` | `2` (2552), `1` (1365), `3` (892) |
-| `WeaponParam.PhysicalTypeName` |  | 4843 | 4 |  |  | `"SHOT"` (2552), `"BLUNT"` (1365), `"BLUNT_SHOT"` (892) |
-| `WeaponParam.PowerRev` |  | 4843 | 508 | `0` | `887` | `0` (787), `301` (46), `286` (43) |
-| `WeaponParam.Sex` |  | 4843 | 1 | `1` | `1` | `1` (4843) |
-| `WeaponParam.SexName` |  | 4843 | 1 |  |  | `"SEX_TYPE_BOTH"` (4843) |
-| `WeaponParam.ShieldStagger` |  | 4843 | 249 | `0` | `500` | `0` (4053), `156` (19), `272` (16) |
+| `AttackStatus` |  | 13,459 | 9 | `0` | `10` | `0` (13,451), `10` (1), `2` (1) |
+| `Category` |  | 13,459 | 28 | `0` | `30` | `1` (4,493), `4` (1,599), `3` (1,310) |
+| `CategoryName` |  | 13,459 | 45 |  |  | `"EQUIP_CATEGORY_WEP_MAIN"` (4,171), `"EQUIP_CATEGORY_ARMOR_BODY"` (1,576), `"EQUIP_CATEGORY_ARMOR_HELM"` (1,295) |
+| `Flag` |  | 13,459 | 7 | `0` | `11` | `1` (11,837), `3` (614), `9` (475) |
+| `FlagTypes` |  | 13,459 | 7 |  |  | `["FLAG_TYPE_SELL"]` (11,837), `["FLAG_TYPE_SELL", "FLAG_TYPE_BAZAAR"]` (614), `["FLAG_TYPE_SELL", "FLAG_TYPE_USE_NPC"]` (475) |
+| `Grade` |  | 13,459 | 7 | `0` | `9` | `0` (4,790), `4` (2,270), `3` (2,133) |
+| `IconColNo` |  | 13,459 | 35 | `0` | `127` | `10` (2,818), `8` (1,109), `9` (1,103) |
+| `IconNo` |  | 13,459 | 1,599 | `0` | `1836` | `0` (716), `1048` (448), `1047` (182) |
+| `IsUseJob` |  | 13,459 | 19 | `0` | `2046` | `2046` (2,579), `0` (2,050), `1036` (884) |
+| `IsUseJobType` |  | 13,459 | 18 |  |  | `["FIGHTER", "SEEKER", "HUNTER", "PRIEST", "SHIELD_SAGE", "SORCERER", …]` (2,640), `["ANY"]` (2,050), `["FIGHTER", "WARRIOR"]` (884) |
+| `IsUseLv` |  | 13,459 | 67 | `0` | `80` | `1` (2,715), `0` (1,757), `60` (567) |
+| `ItemCategory` |  | 13,459 | 11 | `1` | `12` | `3` (11,683), `2` (1,224), `1` (330) |
+| `ItemCategoryName` |  | 13,459 | 11 |  |  | `"ITEM_CATEGORY_EQUIP"` (11,683), `"ITEM_CATEGORY_MATERIAL"` (1,224), `"ITEM_CATEGORY_USE"` (330) |
+| `ItemId` |  | 13,459 | over 10,000 | `34` (Healing Potion) | `17154` (老甲晶のリング *(JP)*) | `100` (Brise-épéé) (1), `10000` (Strike Rod) (1), `10001` (Strike Rod) (1) |
+| `ItemIndex` |  | 13,459 | over 10,000 | `0` | `13458` | `0` (1), `1` (1), `10` (1) |
+| `ItemInfo.En` |  | 13,459 | 804 |  |  | `""` (11,887), `"対象のアビリティと同等の効果を得る  効果は重複しない"` (305), `"A crest that grants a slayer effect  whe…"` (60) |
+| `ItemInfo.Jp` |  | 13,459 | 804 |  |  | `""` (11,887), `"対象のアビリティと同等の効果を得る  効果は重複しない"` (305), `"A crest that grants a slayer effect  whe…"` (60) |
+| `ItemName.En` |  | 13,459 | 4,968 |  |  | `"Chilly Cane"` (15), `"Conspicuous Rusted Archistaff"` (15), `"Conspicuous Rusted Bow"` (15) |
+| `ItemName.Jp` |  | 13,459 | 4,968 |  |  | `"Chilly Cane"` (15), `"Conspicuous Rusted Archistaff"` (15), `"Conspicuous Rusted Bow"` (15) |
+| `ItemParamList[].KindType` |  | 1,120 | 105 | `1` | `132` | `87` (305), `131` (138), `1` (41) |
+| `ItemParamList[].KindTypeName` |  | 1,120 | 136 |  |  | `"ABILITY"` (305), `"ABILITY_LEARN"` (138), `"HP_RECOVER"` (31) |
+| `ItemParamList[].Parameters` |  | 1,120 | 544 |  |  | `[0, 0, 0]` (105), `[15, 0, 0]` (53), `[5, 0, 0]` (48) |
+| `NameId` |  | 13,459 | over 10,000 | `0` | `13458` | `0` (1), `1` (1), `10` (1) |
+| `NameSortNo` |  | 13,459 | over 10,000 | `0` | `15996` | `0` (93), `1000` (1), `10000` (1) |
+| `ParamNum` |  | 13,459 | 11 | `0` | `18` | `0` (12,522), `1` (837), `2` (71) |
+| `Price` |  | 13,459 | 362 | `0` | `1000000` | `0` (1,419), `5000` (639), `100` (543) |
+| `Rank` |  | 13,459 | 30 | `0` | `75` | `12` (1,276), `0` (922), `1` (856) |
+| `SortNo` |  | 13,459 | over 10,000 | `0` | `15983` | `1` (1), `100` (1), `10000` (1) |
+| `StackMax` |  | 13,459 | 5 | `1` | `255` | `1` (11,880), `99` (1,427), `10` (97) |
+| `SubCategory` |  | 13,459 | 5 | `0` | `4` | `0` (13,243), `1` (135), `4` (35) |
+| `SubCategoryName` |  | 13,459 | 5 |  |  | `"EQUIP_SUB_CATEGORY_NONE"` (13,243), `"EQUIP_SUB_CATEGORY_JEWELRY_COMMON"` (135), `"EQUIP_SUB_CATEGORY_JEWELRY_EARRING"` (35) |
+| `VsEmList` |  | 12,701 | 1 |  |  | `[]` (12,701) |
+| `VsEmNum` |  | 13,459 | 3 | `0` | `2` | `0` (12,701), `1` (543), `2` (215) |
+| `ItemParamList` |  | 12,522 | 1 |  |  | `[]` (12,522) |
+| `WeaponParam.Attack` |  | 4,843 | 1,354 | `0` | `2432` | `0` (791), `187` (19), `148` (17) |
+| `WeaponParam.Chance` |  | 4,843 | 5 | `0` | `10` | `0` (3,903), `10` (800), `5` (138) |
+| `WeaponParam.ColorNo` |  | 4,843 | 12 | `0` | `29` | `23` (1,103), `3` (844), `4` (746) |
+| `WeaponParam.Defense` |  | 4,843 | 1 | `0` | `0` | `0` (4,843) |
+| `WeaponParam.Durability` |  | 4,843 | 1 | `0` | `0` | `0` (4,843) |
+| `WeaponParam.EleSlot` |  | 4,843 | 5 | `0` | `4` | `1` (3,160), `0` (802), `4` (626) |
+| `WeaponParam.ElementType` |  | 4,843 | 6 | `0` | `5` | `0` (4,400), `4` (185), `2` (108) |
+| `WeaponParam.ElementTypeName` |  | 4,843 | 6 |  |  | `"ELEMENT_TYPE_NONE"` (4,400), `"ELEMENT_TYPE_HOLY"` (185), `"ELEMENT_TYPE_ICE"` (108) |
+| `WeaponParam.EquipParamS8List[].Form` |  | 4,596 | 2 | `1` | `3` | `3` (3,413), `1` (1,183) |
+| `WeaponParam.EquipParamS8List[].FormType` |  | 4,596 | 2 |  |  | `"FORM_TYPE_U16"` (3,413), `"FORM_TYPE_U8"` (1,183) |
+| `WeaponParam.EquipParamS8List[].KindType` |  | 4,596 | 22 | `29` | `60` | `60` (2,750), `30` (471), `31` (458) |
+| `WeaponParam.EquipParamS8List[].KindTypeName` |  | 4,596 | 22 |  |  | `"INFLICT_THUNDER_RES_DOWN"` (2,750), `"BLOCKING_STAMINA_REDUCTION"` (471), `"MAX_FORCE_STOCK"` (458) |
+| `WeaponParam.EquipParamS8List[].Parameter` |  | 4,596 | 27 | `1` | `100` | `15` (2,687), `20` (232), `25` (231) |
+| `WeaponParam.EquipParamS8Num` |  | 4,843 | 6 | `0` | `5` | `1` (1,807), `0` (1,792), `2` (979) |
+| `WeaponParam.MagicAttack` |  | 4,843 | 1,336 | `0` | `2432` | `0` (993), `235` (20), `230` (17) |
+| `WeaponParam.MagicDefense` |  | 4,843 | 1 | `0` | `0` | `0` (4,843) |
+| `WeaponParam.MaxHpRev` |  | 4,843 | 1 | `0` | `0` | `0` (4,843) |
+| `WeaponParam.MaxStRev` |  | 4,843 | 1 | `0` | `0` | `0` (4,843) |
+| `WeaponParam.ModelParts` |  | 4,843 | 1 | `0` | `0` | `0` (4,843) |
+| `WeaponParam.ModelTagId` |  | 4,843 | 449 | `0` | `1122` | `644` (55), `647` (55), `670` (50) |
+| `WeaponParam.PhysicalType` |  | 4,843 | 4 | `0` | `3` | `2` (2,552), `1` (1,365), `3` (892) |
+| `WeaponParam.PhysicalTypeName` |  | 4,843 | 4 |  |  | `"SHOT"` (2,552), `"BLUNT"` (1,365), `"BLUNT_SHOT"` (892) |
+| `WeaponParam.PowerRev` |  | 4,843 | 508 | `0` | `887` | `0` (787), `301` (46), `286` (43) |
+| `WeaponParam.Sex` |  | 4,843 | 1 | `1` | `1` | `1` (4,843) |
+| `WeaponParam.SexName` |  | 4,843 | 1 |  |  | `"SEX_TYPE_BOTH"` (4,843) |
+| `WeaponParam.ShieldStagger` |  | 4,843 | 249 | `0` | `500` | `0` (4,053), `156` (19), `272` (16) |
 
 And 30 fields more.
 
-Names from [`names.tsv`](../../names/names.tsv), the game's message files: `ui/gui_cmn/ui/00_message/common/item_name.gmd` (`ITEM_NAME_0`, `ITEM_NAME_13066`, `ITEM_NAME_1744`, `ITEM_NAME_6004`, `ITEM_NAME_6005`).
+The names come from the game's message files (`item_name.gmd`), joined to the ids as the [name index](../../names/index.md) describes.
 
 #### Classes the extractor names
 
 | Class | Objects |
 | --- | --- |
-| `ItemListEquipParam` | 6386 |
-| `ItemListItemParam` | 13459 |
-| `ItemListParam` | 1120 |
-| `ItemListProtectorParam` | 6840 |
+| `ItemListEquipParam` | 6,386 |
+| `ItemListItemParam` | 13,459 |
+| `ItemListParam` | 1,120 |
+| `ItemListProtectorParam` | 6,840 |
 | `ItemListVsEnemyParam` | 973 |
-| `ItemListWeaponParam` | 4843 |
+| `ItemListWeaponParam` | 4,843 |
 
 #### Decoded sample
 

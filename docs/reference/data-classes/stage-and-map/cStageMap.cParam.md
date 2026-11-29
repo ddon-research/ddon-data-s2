@@ -22,18 +22,16 @@
 
 ## Values
 
-No `cStageMap::cParam` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 1 file of the resource classes that hold `cStageMap::cParam`; no value of `cStageMap::cParam` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `cStageMap::cParam::MyDTI::newInstance` (`rStageMap/rStageMap.cpp`)
-- `rStageMap::loadData` (`rStageMap/rStageMap.cpp`)
-- `save` (`derived/rStageMap.save.cpp`)
-- `~MtTypedArray` (`rStageMap/rStageMap.cpp`)
+- `rStageMap::loadData` (`recompilation/src/DD_ONLINE/prog/rStageMap.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rStageMap`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rStageMap`](../../resource-classes/stage-and-map/rStageMap.md)
+- The resource class: [`rStageMap`](../../resource-classes/stage-and-map/rStageMap.md)
 
 <!-- data-model:generated end -->

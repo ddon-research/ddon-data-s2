@@ -43,7 +43,7 @@ The sound setup of one [stage](../../glossary.md#stage) area: its stage and area
 An area's sound file sets what a stage area sounds like: its music by day, by night, in battle and for its cycle content (each a music number and a stream request), a second set of the same, its ambient request, the sound zones of the area, and per ground attribute the request for footsteps and contact sounds. The 596 files are one per area of a stage. [Sound](../../../explanation/resources/sound.md) explains how an area's files reach the player.
 
 <!-- data-model:generated begin -->
-The classes `rSoundAreaInfo` holds its data in, from the DWARF layout records: 1 type with 0 fields, 1 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rSoundAreaInfo` holds its data in: 1 type with 0 fields; of the types, its own code names 1 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rSoundAreaInfo.mmd"
@@ -101,22 +101,22 @@ No data members.
 
 ### Readers
 
-- `aStage::getStageAreaInfo` (`shared/aStage.cpp`)
-- `sSoundExt::getSAR` (`shared/sSoundExt.cpp`)
-- `sSoundExt::getSoundAreaInfo` (`shared/sSoundExt.cpp`)
-- `sSoundExt::getSoundAreaInfoToInn` (`shared/sSoundExt.cpp`)
-- `sSoundExt::loadBgmResource` (`shared/sSoundExt.cpp`)
-- `sSoundExt::loadBgmSplitAreaResource` (`shared/sSoundExt.cpp`)
-- `sSoundManager::getSAR` (`rLayout/sSoundManager.cpp`)
-- `sSoundManager::getStageBgmReqNo` (`rLayout/sSoundManager.cpp`)
-- `sSoundManager::getStgState` (`rLayout/sSoundManager.cpp`)
+- `aStage::getStageAreaInfo` (`recompilation/src/DD_ONLINE/prog/aStage.cpp`)
+- `sSoundExt::getSAR` (`recompilation/src/DD_ONLINE/prog/sSoundExt.cpp`)
+- `sSoundExt::getSoundAreaInfo` (`recompilation/src/DD_ONLINE/prog/sSoundExt.cpp`)
+- `sSoundExt::getSoundAreaInfoToInn` (`recompilation/src/DD_ONLINE/prog/sSoundExt.cpp`)
+- `sSoundExt::loadBgmResource` (`recompilation/src/DD_ONLINE/prog/sSoundExt.cpp`)
+- `sSoundExt::loadBgmSplitAreaResource` (`recompilation/src/DD_ONLINE/prog/sSoundExt.cpp`)
+- `sSoundManager::getSAR` (`recompilation/src/DD_ONLINE/prog/sSoundManager.cpp`)
+- `sSoundManager::getStageBgmReqNo` (`recompilation/src/DD_ONLINE/prog/sSoundManager.cpp`)
+- `sSoundManager::getStgState` (`recompilation/src/DD_ONLINE/prog/sSoundManager.cpp`)
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (596 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+No value source: the reconstruction's own `load` ran over 596 files of this class, and no value of them is recorded; ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
 
 <!-- data-model:statistics end -->
 

@@ -61,7 +61,7 @@ The first 8 of 11 members.
 A stage's sky set-up: the sky ([rSky](rSky.md)) and a second one for reflections, the star model, texture and catalogue, and how the stars and the environment map look. Most stages use one of two files, `scr\sky\w_st_no_sky` (233 stages) or `w_st_def` (60). See [Weather](../../../explanation/features/weather.md).
 
 <!-- data-model:generated begin -->
-The classes `rWeatherStageInfo` holds its data in, from the DWARF layout records: 1 type with 0 fields, 1 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rWeatherStageInfo` holds its data in: 1 type with 0 fields; of the types, its own code names 1 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rWeatherStageInfo.mmd"
@@ -118,16 +118,16 @@ No data members.
 
 ### Readers
 
-- `aTitle::loadResTitleWeather` (`shared/aTitle.cpp`)
-- `sWeatherManager::loadResStageWeatherSkyStar` (`rLayout/sWeatherManager.cpp`)
-- `sWeatherManager::setWeatherStageInfo` (`rLayout/sWeatherManager.cpp`)
+- `aTitle::loadResTitleWeather` (`recompilation/src/DD_ONLINE/prog/aTitle.cpp`)
+- `sWeatherManager::loadResStageWeatherSkyStar` (`recompilation/src/DD_ONLINE/prog/sWeatherManager.cpp`)
+- `sWeatherManager::setWeatherStageInfo` (`recompilation/src/DD_ONLINE/prog/sWeatherManager.cpp`)
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 299 records in 299 files. Generated from the client's files; do not edit by hand.
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (no value of these files is recorded from the reconstruction's own `load`): 299 records in 299 files. The values below are the extractor's reading, which the reconstruction does not confirm: where its decoder slips, they are not the class's values. Generated from the client's files; do not edit by hand.
 
 #### Records per file
 

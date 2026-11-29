@@ -65,7 +65,7 @@ The first 8 of 35 members.
 A stage info is the hub every stage loads first: one record per stage, keyed by the stage number of the stage list (`st0100.sti` is stage 100, which the stage list's `stage_list.gmd` names [Lestania](../../glossary.md#lestania)). Almost every member is a reference to another resource, and together they are the stage: the model scheduler and its scenery, up to three scenery and three effect collision meshes, the navigation mesh the AI walks, the start positions, the cameras, the sky and weather set-up, the effect, light and sound zones, the sound areas and the named locations. Beside the references it holds a handful of settings that apply to the whole stage, such as the stage flags (the same bits the map screen's `cStageMap` uses), how long a day-night change of light and fog takes, and how far grass is drawn. [How a stage is put together](../../../explanation/resources/stage-structure.md) follows these references; [The world](../../../explanation/features/world.md) and [Weather](../../../explanation/features/weather.md) describe the features they serve.
 
 <!-- data-model:generated begin -->
-The classes `rStageInfo` holds its data in, from the DWARF layout records: 1 type with 0 fields, 1 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rStageInfo` holds its data in: 1 type with 0 fields; of the types, its own code names 1 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rStageInfo.mmd"
@@ -166,14 +166,14 @@ No data members.
 
 ### Readers
 
-- `aStage::loadResUnitCtrl` (`shared/aStage.cpp`)
+- `aStage::loadResUnitCtrl` (`recompilation/src/DD_ONLINE/prog/aStage.cpp`)
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 293 records in 293 files. Generated from the client's files; do not edit by hand.
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (no value of these files is recorded from the reconstruction's own `load`): 293 records in 293 files. The values below are the extractor's reading, which the reconstruction does not confirm: where its decoder slips, they are not the class's values. Generated from the client's files; do not edit by hand.
 
 #### Records per file
 
@@ -256,14 +256,14 @@ Each run of digits is `#`.
 
 And 22 fields more.
 
-Names from [`names.tsv`](../../names/names.tsv), the game's message files: `ui/gui_cmn/ui/00_message/common/stage_list.gmd` (`STAGE_NAME_42`, `STAGE_NAME_460`, `STAGE_NAME_48`).
+The names come from the game's message files (`stage_list.gmd`), joined to the ids as the [name index](../../names/index.md) describes.
 
 #### Classes the extractor names
 
 | Class | Objects |
 | --- | --- |
 | `StageInfo` | 293 |
-| `StageResourcePointer` | 3521 |
+| `StageResourcePointer` | 3,521 |
 
 #### Decoded sample
 

@@ -40,7 +40,7 @@ An [rTbl2](../../formats/rtbl2.md) table with its own `loadCore` (0x6caec0): aft
 The actions a pawn may choose in battle and the rules for choosing: each `cPawnAIAction` says how far the target may be, at what stamina the action is worth using (six weights from very low to very high stamina), for which jobs, which ally HP calls for a support action and what can interrupt it. *(inferred: the names; the readers are listed below)*
 
 <!-- data-model:generated begin -->
-The classes `rPawnAIAction` holds its data in, from the DWARF layout records: 11 types with 40 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rPawnAIAction` holds its data in: 11 types with 40 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rPawnAIAction.mmd"
@@ -84,39 +84,38 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rPawnAI.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cAIFSM::Core::ClearTransitionFromAllOnceParam::MyDTI::newInstance` (`rAIFSM/cAIFSM.cpp`)
-- `cAIResource::MyDTI::newInstance` (`shared/cAIObject.cpp`)
-- `cPawnAIActInter::MyDTI::newInstance` (`shared/rPawnAI.cpp`)
-- `cPawnActInterBase::MyDTI::newInstance` (`shared/cPawnActInterface.cpp`)
-- `cPawnActInterface::addPawnActInter` (`shared/cPawnActInterface.cpp`)
-- `cPawnActInterface::addPawnActInterPre` (`shared/cPawnActInterface.cpp`)
-- `cPawnActInterface::getActiveActInter` (`shared/cPawnActInterface.cpp`)
-- `cPrioThkCmd::addEnableActID` (`shared/rPriorityThink.cpp`)
-- `cPrioThkCmd::calcDoAction` (`shared/rPriorityThink.cpp`)
-- `cPrioThkCmd::getProperTarget` (`shared/rPriorityThink.cpp`)
-- `cPrioThkCmd::isEnableActInterSupportAfter` (`shared/rPriorityThink.cpp`)
-- `cPrioThkCmd::isEnableActInterSupportNearEm` (`shared/rPriorityThink.cpp`)
-- `cPrioThkCmd::isEnableActInterSupportPartyNoElmC` (`shared/rPriorityThink.cpp`)
-- `cPrioThkCmd::isEnableActInterSupportPartyNoEnchant` (`shared/rPriorityThink.cpp`)
-- `cPrioThkCmd::isEnableActInterSupportPre` (`shared/rPriorityThink.cpp`)
-- `cPrioThkCmd::isEnableActInterSupportSameElemWithOrder` (`shared/rPriorityThink.cpp`)
-- `cPrioThkCmdRetOrder::findPawnAIAction` (`shared/rPriorityThink.cpp`)
-- `cpPawnThink::addResActInterTable` (`rPawnAIAction/cpPawnThink.cpp`)
-- `cpPawnThink::isPawnOrderTargetCure` (`rPawnAIAction/cpPawnThink.cpp`)
-- `cpPawnThink::isPawnOrderTargetEnchant` (`rPawnAIAction/cpPawnThink.cpp`)
-- `cpPawnThink::isPawnOrderTargetOn` (`rPawnAIAction/cpPawnThink.cpp`)
-- `cpPawnThink::isPawnOrderTargetPowerDn` (`rPawnAIAction/cpPawnThink.cpp`)
-- `cpPawnThink::isPawnOrderTargetPowerDnOcd` (`rPawnAIAction/cpPawnThink.cpp`)
-- and 11 more
+- `cAIFSM::Core::ClearTransitionFromAllOnceParam::MyDTI::newInstance` (`recompilation/src/XFramework/cAIFSM.cpp`)
+- `cPawnActInterface::addPawnActInter` (`recompilation/src/DD_ONLINE/prog/cPawnActInterface.cpp`)
+- `cPawnActInterface::addPawnActInterPre` (`recompilation/src/DD_ONLINE/prog/cPawnActInterface.cpp`)
+- `cPawnActInterface::getActiveActInter` (`recompilation/src/DD_ONLINE/prog/cPawnActInterface.cpp`)
+- `cPrioThkCmd::addEnableActID` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmd::calcDoAction` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmd::getProperTarget` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmd::isEnableActInterSupportAfter` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmd::isEnableActInterSupportNearEm` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmd::isEnableActInterSupportPartyNoElmC` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmd::isEnableActInterSupportPartyNoEnchant` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmd::isEnableActInterSupportPre` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmd::isEnableActInterSupportSameElemWithOrder` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmdRetOrder::findPawnAIAction` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cpPawnThink::addResActInterTable` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
+- `cpPawnThink::isPawnOrderTargetCure` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
+- `cpPawnThink::isPawnOrderTargetEnchant` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
+- `cpPawnThink::isPawnOrderTargetOn` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
+- `cpPawnThink::isPawnOrderTargetPowerDn` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
+- `cpPawnThink::isPawnOrderTargetPowerDnOcd` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
+- `cpPawnThink::isPawnOrderTargetPowerUp` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
+- `rAIPawnEmParam::loadData` (`recompilation/src/DD_ONLINE/prog/rAIPawnEmParam.cpp`)
+- `rAIPawnOrder::loadData` (`recompilation/src/DD_ONLINE/prog/rAIPawnOrder.cpp`)
+- `rTbl2<cPawnAIAction>::allocData` (`recompilation/src/DD_ONLINE/prog/rPawnAI.cpp`)
+- `sCaplinkManager::isContentDisp` (`recompilation/src/DD_ONLINE/prog/sCaplinkManager.cpp`)
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (0 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+No value source: the reconstruction's own `load` ran over no file of this class, and ddon-extractor's JSON has none. Generated from the client's files; do not edit by hand.
 
 <!-- data-model:statistics end -->
 

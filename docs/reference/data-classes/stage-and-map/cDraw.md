@@ -70,40 +70,40 @@
 
 ## Values
 
-No `cDraw` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 429 files of the resource classes that hold `cDraw`; no value of `cDraw` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `cBakeModel::callDrawPrimWrapper` (`shared/cBakeModel.cpp`)
-- `cBakeModel::drawIndexedPolymorphic` (`shared/cBakeModel.cpp`)
-- `cBakeModel::issueBakedModel` (`shared/cBakeModel.cpp`)
-- `cBakeModel::issueBakingModel` (`shared/cBakeModel.cpp`)
-- `cBakeModel::setTransparencySortPolymorphic` (`shared/cBakeModel.cpp`)
-- `cBakeModelEx::callDrawPrimWrapper` (`shared/cBakeModel.cpp`)
-- `cBakeModelEx::drawIndexedPolymorphic` (`shared/cBakeModel.cpp`)
-- `cBakeModelEx::issueBakedSoftModel` (`shared/cBakeModel.cpp`)
-- `cBakeModelEx::resetSoftBodyStream` (`shared/cBakeModel.cpp`)
-- `cBakeModelEx::setTransparencySortPolymorphic` (`shared/cBakeModel.cpp`)
-- `cInstancingCulling::begin` (`shared/cInstancing.cpp`)
-- `cInstancingCulling::beginRecord` (`shared/cInstancing.cpp`)
-- `cInstancingCulling::culling` (`shared/cInstancing.cpp`)
-- `cInstancingCulling::drawBillboard` (`shared/cInstancing.cpp`)
-- `cInstancingCulling::drawInstance` (`shared/cInstancing.cpp`)
-- `cInstancingCulling::end` (`shared/cInstancing.cpp`)
-- `cInstancingCulling::endRecord` (`shared/cInstancing.cpp`)
-- `cInstancingDynamic::culling` (`shared/cInstancing.cpp`)
-- `cInstancingDynamic::getInstancingSize` (`shared/cInstancing.cpp`)
-- `cLightVolume::draw` (`shared/cLightVolume.cpp`)
-- `cLightVolume::isCulling` (`shared/cLightVolume.cpp`)
-- `cParticle2DGenerator::draw` (`shared/cParticle2D.cpp`)
-- `cParticle2DGenerator::drawParticleLineLoop` (`shared/cParticle2D.cpp`)
-- `cParticle2DGenerator::drawParticleModelLoop` (`shared/cParticle2D.cpp`)
-- `cParticle2DGenerator::drawParticlePolylineLoop` (`shared/cParticle2D.cpp`)
+- `cBakeModel::callDrawPrimWrapper` (`recompilation/src/DD_ONLINE/prog/cBakeModel.cpp`)
+- `cBakeModel::drawIndexedPolymorphic` (`recompilation/src/DD_ONLINE/prog/cBakeModel.cpp`)
+- `cBakeModel::issueBakedModel` (`recompilation/src/DD_ONLINE/prog/cBakeModel.cpp`)
+- `cBakeModel::issueBakingModel` (`recompilation/src/DD_ONLINE/prog/cBakeModel.cpp`)
+- `cBakeModel::setTransparencySortPolymorphic` (`recompilation/src/DD_ONLINE/prog/cBakeModel.cpp`)
+- `cBakeModelEx::callDrawPrimWrapper` (`recompilation/src/DD_ONLINE/prog/cBakeModel.cpp`)
+- `cBakeModelEx::drawIndexedPolymorphic` (`recompilation/src/DD_ONLINE/prog/cBakeModel.cpp`)
+- `cBakeModelEx::issueBakedSoftModel` (`recompilation/src/DD_ONLINE/prog/cBakeModel.cpp`)
+- `cBakeModelEx::resetSoftBodyStream` (`recompilation/src/DD_ONLINE/prog/cBakeModel.cpp`)
+- `cBakeModelEx::setTransparencySortPolymorphic` (`recompilation/src/DD_ONLINE/prog/cBakeModel.cpp`)
+- `cInstancingCulling::begin` (`recompilation/src/XFramework/cInstancing.cpp`)
+- `cInstancingCulling::beginRecord` (`recompilation/src/XFramework/cInstancing.cpp`)
+- `cInstancingCulling::culling` (`recompilation/src/XFramework/cInstancing.cpp`)
+- `cInstancingCulling::drawBillboard` (`recompilation/src/XFramework/cInstancing.cpp`)
+- `cInstancingCulling::drawInstance` (`recompilation/src/XFramework/cInstancing.cpp`)
+- `cInstancingCulling::end` (`recompilation/src/XFramework/cInstancing.cpp`)
+- `cInstancingCulling::endRecord` (`recompilation/src/XFramework/cInstancing.cpp`)
+- `cInstancingDynamic::culling` (`recompilation/src/XFramework/cInstancing.cpp`)
+- `cInstancingDynamic::getInstancingSize` (`recompilation/src/XFramework/cInstancing.cpp`)
+- `cLightVolume::draw` (`recompilation/src/XFramework/cLightVolume.cpp`)
+- `cLightVolume::isCulling` (`recompilation/src/XFramework/cLightVolume.cpp`)
+- `cParticle2DGenerator::draw` (`recompilation/src/XFramework/cParticle2D.cpp`)
+- `cParticle2DGenerator::drawParticleLineLoop` (`recompilation/src/XFramework/cParticle2D.cpp`)
+- `cParticle2DGenerator::drawParticleModelLoop` (`recompilation/src/XFramework/cParticle2D.cpp`)
+- `cParticle2DGenerator::drawParticlePolylineLoop` (`recompilation/src/XFramework/cParticle2D.cpp`)
 - and 354 more
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rGrass`](../../resource-classes/stage-and-map/rGrass.md)
+- The resource class: [`rGrass`](../../resource-classes/stage-and-map/rGrass.md)
 
 <!-- data-model:generated end -->

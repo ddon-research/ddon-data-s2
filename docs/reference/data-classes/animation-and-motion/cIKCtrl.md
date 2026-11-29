@@ -27,26 +27,18 @@
 
 ## Values
 
-No `cIKCtrl` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 260 files of the resource classes that hold `cIKCtrl`; no value of `cIKCtrl` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `allocData` (`rIKCtrl/rIKCtrl.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cIKCtrl::MyDTI::newInstance` (`rIKCtrl/rIKCtrl.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rIKCtrl/rIKCtrl.cpp`)
-- `getDataNum` (`rIKCtrl/rIKCtrl.cpp`)
-- `load` (`rIKCtrl/rIKCtrl.cpp`)
-- `loadCore` (`rIKCtrl/rIKCtrl.cpp`)
-- `rIKCtrl::loadCore` (`rIKCtrl/rIKCtrl.cpp`)
-- `rIKCtrl::loadData` (`rIKCtrl/rIKCtrl.cpp`)
-- `save` (`derived/rIKCtrl.save.cpp`)
-- `~rTbl2` (`rIKCtrl/rIKCtrl.cpp`)
+- `rIKCtrl::loadCore` (`recompilation/src/DD_ONLINE/prog/rIKCtrl.cpp`)
+- `rIKCtrl::loadData` (`recompilation/src/DD_ONLINE/prog/rIKCtrl.cpp`)
+- `rTbl2<cIKCtrl>::allocData` (`recompilation/src/DD_ONLINE/prog/rIKCtrl.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rIKCtrl`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rIKCtrl`](../../resource-classes/animation-and-motion/rIKCtrl.md)
+- The resource class: [`rIKCtrl`](../../resource-classes/animation-and-motion/rIKCtrl.md)
 
 <!-- data-model:generated end -->

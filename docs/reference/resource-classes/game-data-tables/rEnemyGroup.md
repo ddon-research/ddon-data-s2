@@ -24,7 +24,7 @@ The game's enemy groups: each record gives a group id, the index of its name mes
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 1 of 1 file (all-roots run t649; golden t661 the same) |
+| Load | 1 of 1 file |
 | Save | own 0; derived 1 of 1 [round trips](../../glossary.md#round-trip) (written route) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -42,7 +42,7 @@ No `save` of its own; the reconstruction's derived save writes the two fields, t
 
 ## Sample values
 
-`nativePC/rom/game_common/param/enemy_group.emg` (4,980 bytes): 292 records of `cEnemyGroup` (48 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/game_common/param/enemy_group.emg` (4,980 bytes): 292 records of `cEnemyGroup` (48 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mEnemyGroupId` | `mMsgIndex` | `mEmList` † |
 | --- | --- | --- |
@@ -59,7 +59,7 @@ No `save` of its own; the reconstruction's derived save writes the two fields, t
 An `rEnemyGroup` (`game_common/param/enemy_group.emg`) is the enemy name list: 292 groups, each an id, a message index into the enemy names and the enemy ids that carry the name (group 2, "Goblin Fighter", holds 65793 and its variants). `sEnemyManager::getEnemyGroupId` and `getMsgIndexFromEnemyId` search it; ddon-extractor uses it to name every enemy id.
 
 <!-- data-model:generated begin -->
-The classes `rEnemyGroup` holds its data in, from the DWARF layout records: 3 types with 4 fields, 3 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rEnemyGroup` holds its data in: 3 types with 4 fields; of the types, its own code names 3 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rEnemyGroup.mmd"
@@ -96,20 +96,10 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cEnemyGroup::MyDTI::newInstance` (`rEnemyGroup/rEnemyGroup.cpp`)
-- `cEnemyGroup::cEmList::MyDTI::newInstance` (`rEnemyGroup/rEnemyGroup.cpp`)
-- `deleteData` (`rEnemyGroup/rEnemyGroup.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rEnemyGroup/rEnemyGroup.cpp`)
-- `getDataNum` (`rEnemyGroup/rEnemyGroup.cpp`)
-- `load` (`rEnemyGroup/rEnemyGroup.cpp`)
-- `loadCore` (`rEnemyGroup/rEnemyGroup.cpp`)
-- `sEnemyManager::getEnemyGroupId` (`shared/sEnemyManager.cpp`)
-- `sEnemyManager::getMsgIndexFromEnemyId` (`shared/sEnemyManager.cpp`)
-- `save` (`derived/rEnemyGroup.save.cpp`)
-- `~MtTypedArray` (`rEnemyGroup/rEnemyGroup.cpp`)
-- `~rTbl2` (`rEnemyGroup/rEnemyGroup.cpp`)
+- `rTbl2<cEnemyGroup>::deleteData` (`recompilation/src/DD_ONLINE/prog/rEnemyGroup.cpp`)
+- `sEnemyManager::getEnemyGroupId` (`recompilation/src/DD_ONLINE/prog/sEnemyManager.cpp`)
+- `sEnemyManager::getMsgIndexFromEnemyId` (`recompilation/src/DD_ONLINE/prog/sEnemyManager.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rEnemyGroup`, which the export leaves out
 
 <!-- data-model:generated end -->
 
@@ -141,7 +131,7 @@ Each run of digits is `#`.
 | `mEnemyGroupId` | 0x8 | 292 | 292 | `1` (Goblin) | `313` (Black Knight Phantom) | `1` (Goblin) (1), `10` (Gigant Machina) (1), `100` (Witch) (1) |
 | `mMsgIndex` | 0xc | 292 | 292 | `0` | `291` | `0` (1), `1` (1), `10` (1) |
 
-Names from [`names.tsv`](../../names/names.tsv), the game's message files: `ui/gui_cmn/ui/00_message/enemy/enemy_name.gmd` (`ENEMY_NAME_1`, `ENEMY_NAME_10`, `ENEMY_NAME_100`, `ENEMY_NAME_313`).
+The names come from the game's message files (`enemy_name.gmd`), joined to the ids as the [name index](../../names/index.md) describes.
 
 #### Decoded sample
 

@@ -56,7 +56,7 @@ Which set of parts a customizable [stage](../../glossary.md#stage) uses, and the
 A customizable stage is built from interchangeable parts, and this file is its plan: the parts resource to build from ([rStageCustomParts](rStageCustomParts.md) or [rStageCustomPartsEx](rStageCustomPartsEx.md)), created as soon as the file loads, and the list of areas, each with an area number, a filter and a layout group. 159 stages have one. [How a stage is put together](../../../explanation/resources/stage-structure.md) shows how the three files work together.
 
 <!-- data-model:generated begin -->
-The classes `rStageCustom` holds its data in, from the DWARF layout records: 6 types with 28 fields, 4 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rStageCustom` holds its data in: 6 types with 28 fields; of the types, its own code names 4 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rStageCustom.mmd"
@@ -120,23 +120,23 @@ No data members.
 
 ### Readers
 
-- `cStageCtrl::createCustomArea` (`shared/cStageCtrl.cpp`)
-- `rStageCustomParts::getInfo` (`shared/rStageCustomParts.cpp`)
-- `rStageCustomParts::searchInfo` (`shared/rStageCustomParts.cpp`)
-- `rStageCustomPartsEx::getInfo` (`shared/rStageCustomPartsEx.cpp`)
-- `rStageCustomPartsEx::searchInfo` (`shared/rStageCustomPartsEx.cpp`)
-- `rStageJoint::Info::hasInfo` (`shared/rStageJoint.cpp`)
-- `uStagePartsCtrl::getAreaSize` (`rStageConnect/uStageParts.cpp`)
-- `uStagePartsCtrl::getMdlSdlPath` (`rStageConnect/uStageParts.cpp`)
-- `uStagePartsCtrl::getPartsGroupNo` (`rStageConnect/uStageParts.cpp`)
-- `uStagePartsCtrl::getSplitBgmInfo` (`rStageConnect/uStageParts.cpp`)
+- `cStageCtrl::createCustomArea` (`recompilation/src/DD_ONLINE/prog/cStageCtrl.cpp`)
+- `rStageCustomParts::getInfo` (`recompilation/src/DD_ONLINE/prog/rStageCustomParts.cpp`)
+- `rStageCustomParts::searchInfo` (`recompilation/src/DD_ONLINE/prog/rStageCustomParts.cpp`)
+- `rStageCustomPartsEx::getInfo` (`recompilation/src/DD_ONLINE/prog/rStageCustomPartsEx.cpp`)
+- `rStageCustomPartsEx::searchInfo` (`recompilation/src/DD_ONLINE/prog/rStageCustomPartsEx.cpp`)
+- `rStageJoint::Info::hasInfo` (`recompilation/src/DD_ONLINE/prog/rStageJoint.cpp`)
+- `uStagePartsCtrl::getAreaSize` (`recompilation/src/DD_ONLINE/prog/uStageParts.cpp`)
+- `uStagePartsCtrl::getMdlSdlPath` (`recompilation/src/DD_ONLINE/prog/uStageParts.cpp`)
+- `uStagePartsCtrl::getPartsGroupNo` (`recompilation/src/DD_ONLINE/prog/uStageParts.cpp`)
+- `uStagePartsCtrl::getSplitBgmInfo` (`recompilation/src/DD_ONLINE/prog/uStageParts.cpp`)
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 912 records in 159 files. Generated from the client's files; do not edit by hand.
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (no value of these files is recorded from the reconstruction's own `load`): 912 records in 159 files. The values below are the extractor's reading, which the reconstruction does not confirm: where its decoder slips, they are not the class's values. Generated from the client's files; do not edit by hand.
 
 #### Records per file
 

@@ -34,21 +34,13 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cFurnitureGroup::MyDTI::newInstance` (`shared/rFurnitureItem.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rFurnitureItem.cpp`)
-- `getDataNum` (`shared/rFurnitureItem.cpp`)
-- `load` (`shared/rFurnitureItem.cpp`)
-- `loadCore` (`shared/rFurnitureItem.cpp`)
-- `rFurnitureGroup::loadData` (`shared/rFurnitureItem.cpp`)
-- `save` (`derived/rFurnitureGroup.save.cpp`)
-- `~rTbl2` (`shared/rFurnitureItem.cpp`)
+- `rFurnitureGroup::loadData` (`recompilation/src/DD_ONLINE/prog/rFurnitureItem.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rFurnitureGroup`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rFurnitureGroup`](../../resource-classes/game-data-tables/rFurnitureGroup.md)
+- The resource class: [`rFurnitureGroup`](../../resource-classes/game-data-tables/rFurnitureGroup.md)
 
 <!-- data-model:generated end -->
 

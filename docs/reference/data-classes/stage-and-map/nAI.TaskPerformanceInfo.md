@@ -24,18 +24,17 @@
 
 ## Values
 
-No `nAI::TaskPerformanceInfo` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 438 files of the resource classes that hold `nAI::TaskPerformanceInfo`; no value of `nAI::TaskPerformanceInfo` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `nAI::TaskPerformanceInfo::MyDTI::newInstance` (`rNavigationMesh/nAITaskPerformance.cpp`)
-- `sAI::getTaskPerformanceInfo` (`shared/sAI.cpp`)
-- `sAI::searchTaskPerformanceInfo` (`shared/sAI.cpp`)
-- `sAI::setTaskPerformanceInfo` (`shared/sAI.cpp`)
+- `sAI::getTaskPerformanceInfo` (`recompilation/src/XFramework/sAI.cpp`)
+- `sAI::searchTaskPerformanceInfo` (`recompilation/src/XFramework/sAI.cpp`)
+- `sAI::setTaskPerformanceInfo` (`recompilation/src/XFramework/sAI.cpp`)
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rNavigationMesh`](../../resource-classes/stage-and-map/rNavigationMesh.md)
+- The resource class: [`rNavigationMesh`](../../resource-classes/stage-and-map/rNavigationMesh.md)
 
 <!-- data-model:generated end -->

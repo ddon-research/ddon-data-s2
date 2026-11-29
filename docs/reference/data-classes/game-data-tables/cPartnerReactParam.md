@@ -46,21 +46,13 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cPartnerReactParam::MyDTI::newInstance` (`rPartnerReactParam/rPartnerReactParam.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rPartnerReactParam/rPartnerReactParam.cpp`)
-- `getDataNum` (`rPartnerReactParam/rPartnerReactParam.cpp`)
-- `load` (`rPartnerReactParam/rPartnerReactParam.cpp`)
-- `loadCore` (`rPartnerReactParam/rPartnerReactParam.cpp`)
-- `rPartnerReactParam::loadData` (`rPartnerReactParam/rPartnerReactParam.cpp`)
-- `save` (`derived/rPartnerReactParam.save.cpp`)
-- `~rTbl2` (`rPartnerReactParam/rPartnerReactParam.cpp`)
+- `rPartnerReactParam::loadData` (`recompilation/src/DD_ONLINE/prog/rPartnerReactParam.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rPartnerReactParam`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rPartnerReactParam`](../../resource-classes/game-data-tables/rPartnerReactParam.md)
+- The resource class: [`rPartnerReactParam`](../../resource-classes/game-data-tables/rPartnerReactParam.md)
 
 <!-- data-model:generated end -->
 

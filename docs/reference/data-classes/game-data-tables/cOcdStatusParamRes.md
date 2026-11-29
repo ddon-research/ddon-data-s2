@@ -31,48 +31,40 @@
 
 ## Values
 
-Over every file in which the reconstruction's own `load`, run over the client's files, stored `cOcdStatusParamRes` records: 27893 records in 376 files. Generated from the client's files; do not edit by hand.
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cOcdStatusParamRes` records: 27,893 records in 376 files. Generated from the client's files; do not edit by hand.
 
 ### Field values
 
 | Field | Offset | Values | Distinct | Least | Greatest | Commonest |
 | --- | --- | --- | --- | --- | --- | --- |
-| `mOcdUID` | 0x8 | 27893 | 75 | `1` | `16387` | `1` (376), `10` (376), `11` (376) |
-| `mIsEffective` | 0xc | 27893 | 2 |  |  | `false` (14822), `true` (13071) |
-| `mEndurance` | 0x10 | 27893 | 29 | `-1` | `100000` | `1000` (17974), `0` (2118), `2000` (1714) |
-| `mIsTimeRecover` | 0x14 | 27893 | 2 |  |  | `true` (18805), `false` (9088) |
-| `mActiveTime` | 0x18 | 27893 | 29 | `-9999` | `604800` | `60` (9235), `120` (7457), `0` (3263) |
-| `mCureWaitTime` | 0x1c | 27893 | 5 | `-1` | `10` | `5` (17134), `10` (6773), `0` (3168) |
-| `mCureValue` | 0x20 | 27893 | 4 | `-1` | `5` | `0.5` (23905), `0` (3613), `-1` (371) |
-| `mFreeParam0` | 0x24 | 27893 | 36 | `-9999` | `9999` | `0` (8466), `45` (2770), `0.5` (1572) |
-| `mFreeParam1` | 0x28 | 27893 | 27 | `-9999` | `9999` | `0` (17159), `1` (3624), `-9999` (1726) |
-| `mEnduranceCheatCheck` | 0x2c | 27893 | 29 | `-1` | `100000` | `1000` (17974), `0` (2118), `2000` (1714) |
-| `mActiveTimeCheatCheck` | 0x30 | 27893 | 29 | `-9999` | `604800` | `60` (9235), `120` (7457), `0` (3263) |
-| `mCureValueCheatCheck` | 0x34 | 27893 | 4 | `-1` | `5` | `0.5` (23905), `0` (3613), `-1` (371) |
-| `mFreeParam0CheatCheck` | 0x38 | 27893 | 36 | `-9999` | `9999` | `0` (8466), `45` (2770), `0.5` (1572) |
-| `mFreeParam1CheatCheck` | 0x3c | 27893 | 27 | `-9999` | `9999` | `0` (17159), `1` (3624), `-9999` (1726) |
+| `mOcdUID` | 0x8 | 27,893 | 75 | `1` | `16387` | `1` (376), `10` (376), `11` (376) |
+| `mIsEffective` | 0xc | 27,893 | 2 |  |  | `false` (14,822), `true` (13,071) |
+| `mEndurance` | 0x10 | 27,893 | 29 | `-1` | `100000` | `1000` (17,974), `0` (2,118), `2000` (1,714) |
+| `mIsTimeRecover` | 0x14 | 27,893 | 2 |  |  | `true` (18,805), `false` (9,088) |
+| `mActiveTime` | 0x18 | 27,893 | 29 | `-9999` | `604800` | `60` (9,235), `120` (7,457), `0` (3,263) |
+| `mCureWaitTime` | 0x1c | 27,893 | 5 | `-1` | `10` | `5` (17,134), `10` (6,773), `0` (3,168) |
+| `mCureValue` | 0x20 | 27,893 | 4 | `-1` | `5` | `0.5` (23,905), `0` (3,613), `-1` (371) |
+| `mFreeParam0` | 0x24 | 27,893 | 36 | `-9999` | `9999` | `0` (8,466), `45` (2,770), `0.5` (1,572) |
+| `mFreeParam1` | 0x28 | 27,893 | 27 | `-9999` | `9999` | `0` (17,159), `1` (3,624), `-9999` (1,726) |
+| `mEnduranceCheatCheck` | 0x2c | 27,893 | 29 | `-1` | `100000` | `1000` (17,974), `0` (2,118), `2000` (1,714) |
+| `mActiveTimeCheatCheck` | 0x30 | 27,893 | 29 | `-9999` | `604800` | `60` (9,235), `120` (7,457), `0` (3,263) |
+| `mCureValueCheatCheck` | 0x34 | 27,893 | 4 | `-1` | `5` | `0.5` (23,905), `0` (3,613), `-1` (371) |
+| `mFreeParam0CheatCheck` | 0x38 | 27,893 | 36 | `-9999` | `9999` | `0` (8,466), `45` (2,770), `0.5` (1,572) |
+| `mFreeParam1CheatCheck` | 0x3c | 27,893 | 27 | `-9999` | `9999` | `0` (17,159), `1` (3,624), `-9999` (1,726) |
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cOcdBase::setStatusParamRes` (`shared/cOcdBase.cpp`)
-- `cOcdInfo::setStatusParamRes` (`shared/cOcdInfo.cpp`)
-- `cOcdStatusParam::setParamFromRes` (`shared/cOcdBase.cpp`)
-- `cOcdStatusParamRes::MyDTI::newInstance` (`shared/cOcdParamRes.cpp`)
-- `cpOcdCtrl::getOcdStatusParamResData` (`shared/cpOcdCtrl.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rOcdParam.cpp`)
-- `getDataNum` (`shared/rOcdParam.cpp`)
-- `load` (`shared/rOcdParam.cpp`)
-- `loadCore` (`shared/rOcdParam.cpp`)
-- `rOcdStatusParamRes::loadData` (`shared/rOcdParam.cpp`)
-- `sPlayerManager::getOcdStatusParamRes` (`shared/sPlayerManager.cpp`)
-- `save` (`derived/rOcdStatusParamRes.save.cpp`)
-- `~rTbl2` (`shared/rOcdParam.cpp`)
+- `cOcdBase::setStatusParamRes` (`recompilation/src/DD_ONLINE/prog/cOcdBase.cpp`)
+- `cOcdInfo::setStatusParamRes` (`recompilation/src/DD_ONLINE/prog/cOcdInfo.cpp`)
+- `cOcdStatusParam::setParamFromRes` (`recompilation/src/DD_ONLINE/prog/cOcdBase.cpp`)
+- `cpOcdCtrl::getOcdStatusParamResData` (`recompilation/src/DD_ONLINE/prog/cpOcdCtrl.cpp`)
+- `rOcdStatusParamRes::loadData` (`recompilation/src/DD_ONLINE/prog/rOcdParam.cpp`)
+- `sPlayerManager::getOcdStatusParamRes` (`recompilation/src/DD_ONLINE/prog/sPlayerManager.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rOcdStatusParamRes`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rOcdStatusParamRes`](../../resource-classes/game-data-tables/rOcdStatusParamRes.md)
+- The resource class: [`rOcdStatusParamRes`](../../resource-classes/game-data-tables/rOcdStatusParamRes.md)
 
 <!-- data-model:generated end -->

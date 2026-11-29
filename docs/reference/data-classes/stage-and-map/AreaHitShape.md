@@ -27,38 +27,33 @@
 
 ## Values
 
-No `AreaHitShape` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 2,440 files of the resource classes that hold `AreaHitShape`; no value of `AreaHitShape` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `AHShapeBox::operator=` (`rGUIMapSetting/cAreaHitElement.cpp`)
-- `AHShapeBoxRotate::operator=` (`rGUIMapSetting/cAreaHitElement.cpp`)
-- `AHShapeCone::operator=` (`rGUIMapSetting/cAreaHitElement.cpp`)
-- `AHShapeCylinder::operator=` (`rGUIMapSetting/cAreaHitElement.cpp`)
-- `AHShapePolygon::operator=` (`rGUIMapSetting/cAreaHitElement.cpp`)
-- `AHShapeSphere::operator=` (`rGUIMapSetting/cAreaHitElement.cpp`)
-- `AHShapeTriangle::operator=` (`rGUIMapSetting/cAreaHitElement.cpp`)
-- `AreaHitShape::MyDTI::newInstance` (`shared/cAreaHit.cpp`)
-- `cAreaHit::copyShape` (`shared/cAreaHit.cpp`)
-- `cGroupParam::cLifeArea::load` (`shared/rLayoutGroupParam.cpp`)
-- `cGroupParam::cLifeArea::save` (`shared/rLayoutGroupParam.cpp`)
-- `cGroupParam::isKillAreaInside` (`shared/rLayoutGroupParam.cpp`)
-- `cGroupParam::load` (`shared/rLayoutGroupParam.cpp`)
-- `cScenario::copyData` (`shared/cScenario.cpp`)
-- `cScenario::getAreaShape` (`shared/cScenario.cpp`)
-- `cScenario::setAreaShape` (`shared/cScenario.cpp`)
-- `nDDOIO::readMtArray` (`shared/rStageCustomPartsEx.cpp`)
-- `rGUIMapSetting::cData::load` (`rGUIMapSetting/rGUIMapSetting.cpp`)
-- `rGUIMapSetting::cData::save` (`rGUIMapSetting/rGUIMapSetting.cpp`)
-- `rLayoutGroupParamList::destruct` (`shared/rLayoutGroupParam.cpp`)
-- `rLayoutGroupParamList::load` (`shared/rLayoutGroupParam.cpp`)
-- `~MtTypedArray` (`rStageConnect/cPartsGroupList.cpp`)
+- `AHShapeBox::operator=` (`recompilation/src/DD_ONLINE/prog/cAreaHitElement.cpp`)
+- `AHShapeBoxRotate::operator=` (`recompilation/src/DD_ONLINE/prog/cAreaHitElement.cpp`)
+- `AHShapeCone::operator=` (`recompilation/src/DD_ONLINE/prog/cAreaHitElement.cpp`)
+- `AHShapeCylinder::operator=` (`recompilation/src/DD_ONLINE/prog/cAreaHitElement.cpp`)
+- `AHShapePolygon::operator=` (`recompilation/src/DD_ONLINE/prog/cAreaHitElement.cpp`)
+- `AHShapeSphere::operator=` (`recompilation/src/DD_ONLINE/prog/cAreaHitElement.cpp`)
+- `AHShapeTriangle::operator=` (`recompilation/src/DD_ONLINE/prog/cAreaHitElement.cpp`)
+- `cAreaHit::copyShape` (`recompilation/src/DD_ONLINE/prog/cAreaHit.cpp`)
+- `cGroupParam::cLifeArea::load` (`recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.cpp`)
+- `cGroupParam::cLifeArea::save` (`recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.cpp`)
+- `cGroupParam::isKillAreaInside` (`recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.cpp`)
+- `cGroupParam::load` (`recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.cpp`)
+- `cScenario::copyData` (`recompilation/src/DD_ONLINE/prog/cScenario.cpp`)
+- `cScenario::getAreaShape` (`recompilation/src/DD_ONLINE/prog/cScenario.cpp`)
+- `cScenario::setAreaShape` (`recompilation/src/DD_ONLINE/prog/cScenario.cpp`)
+- `rGUIMapSetting::cData::load` (`recompilation/src/DD_ONLINE/prog/rGUIMapSetting.cpp`)
+- `rGUIMapSetting::cData::save` (`recompilation/src/DD_ONLINE/prog/rGUIMapSetting.cpp`)
+- `rLayoutGroupParamList::destruct` (`recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.cpp`)
+- `rLayoutGroupParamList::load` (`recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.cpp`)
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rGUIMapSetting`](../../resource-classes/stage-and-map/rGUIMapSetting.md)
-- The resource: [`rLayoutGroupParamList`](../../resource-classes/stage-and-map/rLayoutGroupParamList.md)
-- The resource: [`rStageCustomPartsEx`](../../resource-classes/stage-and-map/rStageCustomPartsEx.md)
+- The resource classes: [`rGUIMapSetting`](../../resource-classes/stage-and-map/rGUIMapSetting.md), [`rLayoutGroupParamList`](../../resource-classes/stage-and-map/rLayoutGroupParamList.md), [`rStageCustomPartsEx`](../../resource-classes/stage-and-map/rStageCustomPartsEx.md)
 
 <!-- data-model:generated end -->

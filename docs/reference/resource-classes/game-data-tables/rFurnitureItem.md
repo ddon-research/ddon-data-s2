@@ -24,7 +24,7 @@ Which item is which piece of furniture: each record maps an item id to a layout 
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 1 of 1 file (all-roots run t649) |
+| Load | 1 of 1 file |
 | Save | own 0; derived 1 of 1 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -42,7 +42,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/MyRoom/param/furniture_item.fni` (1,088 bytes): 90 records of `cFurnitureItem` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/MyRoom/param/furniture_item.fni` (1,088 bytes): 90 records of `cFurnitureItem` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mItemId` | `mLayoutId` | `mOmId` |
 | --- | --- | --- |
@@ -59,7 +59,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 Which items are furniture: 90 [`cFurnitureItem`](../../data-classes/game-data-tables/cFurnitureItem.md) records, each an item of the item list (11760 Arisen's Desk, 13225 Mini Table, 13226 Cabinet, ...), the [slot](rFurnitureLayout.md) it fills and the object placed for it. See [My room data](../../../explanation/resources/my-room-data.md).
 
 <!-- data-model:generated begin -->
-The classes `rFurnitureItem` holds its data in, from the DWARF layout records: 2 types with 3 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rFurnitureItem` holds its data in: 2 types with 3 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rFurnitureItem.mmd"
@@ -94,17 +94,9 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cFurnitureItem::MyDTI::newInstance` (`shared/rFurnitureItem.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rFurnitureItem.cpp`)
-- `getDataNum` (`shared/rFurnitureItem.cpp`)
-- `load` (`shared/rFurnitureItem.cpp`)
-- `loadCore` (`shared/rFurnitureItem.cpp`)
-- `save` (`derived/rFurnitureItem.save.cpp`)
-- `uStageMyRoom::initFurniture` (`shared/uStageMyRoom.cpp`)
-- `uStageMyRoom::uStageMyRoom` (`shared/uStageMyRoom.cpp`)
-- `~rTbl2` (`shared/rFurnitureItem.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rFurnitureItem`, which the export leaves out
+- `uStageMyRoom::initFurniture` (`recompilation/src/DD_ONLINE/prog/uStageMyRoom.cpp`)
+- `uStageMyRoom::uStageMyRoom` (`recompilation/src/DD_ONLINE/prog/uStageMyRoom.cpp`)
 
 <!-- data-model:generated end -->
 
@@ -137,7 +129,7 @@ Each run of digits is `#`.
 | `mLayoutId` | 0xc | 90 | 34 | `1` | `38` | `17` (8), `4` (8), `14` (5) |
 | `mOmId` | 0x10 | 90 | 79 | `502930` | `999999` | `999999` (12), `502930` (1), `502931` (1) |
 
-Names from [`names.tsv`](../../names/names.tsv), the game's message files: `ui/gui_cmn/ui/00_message/common/item_name.gmd` (`ITEM_NAME_13277`, `ITEM_NAME_13278`, `ITEM_NAME_13279`, `ITEM_NAME_13366`).
+The names come from the game's message files (`item_name.gmd`), joined to the ids as the [name index](../../names/index.md) describes.
 
 #### Decoded sample
 

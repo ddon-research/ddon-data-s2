@@ -24,7 +24,7 @@ Key-binding presets: each record binds one command (`mKbc`) to a keyboard key an
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 12 loose files; 12 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 12 of 12 files (all-roots run t649; golden t661 the same) |
+| Load | 12 of 12 files |
 | Save | own 0; derived 12 of 12 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -49,7 +49,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/keycustom/key_custom/keycustom/key_custom_preset00.kcp` (3,258 bytes): 125 records of `cKeyCustomParam` (40 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/keycustom/key_custom/keycustom/key_custom_preset00.kcp` (3,258 bytes): 125 records of `cKeyCustomParam` (40 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
 | --- | --- | --- | --- | --- | --- |
@@ -69,7 +69,7 @@ The first 8 of 10 members. `mKey` 87, 83, 65, 68 and 32 read as the characters W
 The [PC client](../../glossary.md#pc-client)'s key bindings: each [`cKeyCustomParam`](../../data-classes/game-data-tables/cKeyCustomParam.md) binds one command to a key, a mouse button and pad buttons, with the `KBM_FLAG_BIT_*` and `PAD_FLAG_BIT_*` flags (modifiers, long press, rebindable or not). One full preset and one preset per job. The key codes are not resolved.
 
 <!-- data-model:generated begin -->
-The classes `rKeyCustomParam` holds its data in, from the DWARF layout records: 2 types with 10 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rKeyCustomParam` holds its data in: 2 types with 10 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rKeyCustomParam.mmd"
@@ -104,19 +104,11 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cKeyCustom::MyDTI::newInstance` (`shared/cKeyCustom.cpp`)
-- `cKeyCustom::cKeyCustom` (`shared/cKeyCustom.cpp`)
-- `cKeyCustomManager::setResourceKeyCustomParam` (`shared/cKeyCustom.cpp`)
-- `cKeyCustomParam::MyDTI::newInstance` (`rKeyCustomParam/rKeyCustomParam.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rKeyCustomParam/rKeyCustomParam.cpp`)
-- `getDataNum` (`rKeyCustomParam/rKeyCustomParam.cpp`)
-- `load` (`rKeyCustomParam/rKeyCustomParam.cpp`)
-- `loadCore` (`rKeyCustomParam/rKeyCustomParam.cpp`)
-- `sInputManager::loadResource` (`shared/sInputManager.cpp`)
-- `save` (`derived/rKeyCustomParam.save.cpp`)
-- `~rTbl2` (`rKeyCustomParam/rKeyCustomParam.cpp`)
+- `cKeyCustom::MyDTI::newInstance` (`recompilation/src/DD_ONLINE/prog/cKeyCustom.cpp`)
+- `cKeyCustom::cKeyCustom` (`recompilation/src/DD_ONLINE/prog/cKeyCustom.cpp`)
+- `cKeyCustomManager::setResourceKeyCustomParam` (`recompilation/src/DD_ONLINE/prog/cKeyCustom.cpp`)
+- `sInputManager::loadResource` (`recompilation/src/DD_ONLINE/prog/sInputManager.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rKeyCustomParam`, which the export leaves out
 
 <!-- data-model:generated end -->
 

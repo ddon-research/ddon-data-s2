@@ -19,16 +19,15 @@
 
 ## Values
 
-No `nDDOUtility::cBitSet<32>` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 2,256 files of the resource classes that hold `nDDOUtility::cBitSet<32>`; no value of `nDDOUtility::cBitSet<32>` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-No function outside these classes' own methods names them.
+- `rWeatherInfoTbl::loadData` (`recompilation/src/DD_ONLINE/prog/rWeatherInfo.cpp`)
+- `uEffectExt::setWeatherOnFlag` (`recompilation/src/DD_ONLINE/prog/uEffectExt.cpp`)
 
 ## Related
 
-- The resource: [`rAISensor`](../../resource-classes/ai-and-fsm/rAISensor.md)
-- The resource: [`rEffectProvider`](../../resource-classes/effect/rEffectProvider.md)
-- The resource: [`rWeatherInfoTbl`](../../resource-classes/stage-and-map/rWeatherInfoTbl.md)
+- The resource classes: [`rAISensor`](../../resource-classes/ai-and-fsm/rAISensor.md), [`rEffectProvider`](../../resource-classes/effect/rEffectProvider.md), [`rWeatherInfoTbl`](../../resource-classes/stage-and-map/rWeatherInfoTbl.md)
 
 <!-- data-model:generated end -->

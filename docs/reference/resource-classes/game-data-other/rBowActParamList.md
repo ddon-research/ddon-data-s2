@@ -39,7 +39,7 @@ The parameter objects are `nHumanBow::cBowActParam`. Its `createProperty` regist
 The bow actions, a shot or a bow skill each: cameras, charge levels and their timing windows, arrows used, lock-on, the motions of the upper and lower body, effects and sounds; 2 files. The names are the evidence; no reader of these fields is examined.
 
 <!-- data-model:generated begin -->
-The classes `rBowActParamList` holds its data in, from the DWARF layout records: 2 types with 131 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rBowActParamList` holds its data in: 2 types with 131 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rBowActParamList.mmd"
@@ -103,17 +103,16 @@ No data members.
 
 ### Readers
 
-- `cPlActWpnBow::searchBowActParam` (`shared/cHumanActBow.cpp`)
-- `cPlActWpnBow::setUpperShotMotion` (`shared/cHumanActBow.cpp`)
-- `nHumanBow::cBowActParam::MyDTI::newInstance` (`shared/nHumanBow.cpp`)
-- `sPlayerManager::getBowActParam` (`shared/sPlayerManager.cpp`)
+- `cPlActWpnBow::searchBowActParam` (`recompilation/src/DD_ONLINE/prog/cHumanActBow.cpp`)
+- `cPlActWpnBow::setUpperShotMotion` (`recompilation/src/DD_ONLINE/prog/cHumanActBow.cpp`)
+- `sPlayerManager::getBowActParam` (`recompilation/src/DD_ONLINE/prog/sPlayerManager.cpp`)
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (2 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+No value source: the reconstruction's own `load` ran over 2 files of this class, and no value of them is recorded; ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
 
 <!-- data-model:statistics end -->
 

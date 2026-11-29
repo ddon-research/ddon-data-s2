@@ -33,21 +33,13 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rRegionStatusParam.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cChildRegionStatusParamList::MyDTI::newInstance` (`shared/rRegionStatusParam.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rRegionStatusParam.cpp`)
-- `getDataNum` (`shared/rRegionStatusParam.cpp`)
-- `load` (`shared/rRegionStatusParam.cpp`)
-- `loadCore` (`shared/rRegionStatusParam.cpp`)
-- `rChildRegionStatusParamList::loadData` (`shared/rRegionStatusParam.cpp`)
-- `table_rChildRegionStatusParamList` (`derived/rChildRegionStatusParamList.save.cpp`)
-- `~rTbl2` (`shared/rRegionStatusParam.cpp`)
+- `rChildRegionStatusParamList::loadData` (`recompilation/src/DD_ONLINE/prog/rRegionStatusParam.cpp`)
+- `rTbl2<cChildRegionStatusParamList>::allocData` (`recompilation/src/DD_ONLINE/prog/rRegionStatusParam.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rChildRegionStatusParamList`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rChildRegionStatusParamList`](../../resource-classes/game-data-tables/rChildRegionStatusParamList.md)
+- The resource class: [`rChildRegionStatusParamList`](../../resource-classes/game-data-tables/rChildRegionStatusParamList.md)
 
 <!-- data-model:generated end -->

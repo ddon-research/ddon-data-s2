@@ -17,18 +17,17 @@ No data members.
 
 ## Values
 
-No `cAICopiableParameter` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 1,826 files of the resource classes that hold `cAICopiableParameter`; no value of `cAICopiableParameter` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `cAICopiableParameter::MyDTI::newInstance` (`shared/cAIUserProcess.cpp`)
-- `cAIFSM::Core::ClearTransitionFromAllOnceParam::copy` (`rAIFSM/cAIFSM.cpp`)
-- `cFSMOrderParamCallEvent::copy` (`rAIFSM/cFSMOrderParam.cpp`)
-- `cFSMOrderParamSetEnemy::copy` (`rAIFSM/cFSMOrderParam.cpp`)
+- `cAIFSM::Core::ClearTransitionFromAllOnceParam::copy` (`recompilation/src/XFramework/cAIFSM.cpp`)
+- `cFSMOrderParamCallEvent::copy` (`recompilation/src/DD_ONLINE/prog/cFSMOrderParam.cpp`)
+- `cFSMOrderParamSetEnemy::copy` (`recompilation/src/DD_ONLINE/prog/cFSMOrderParam.cpp`)
 
 ## Related
 
 - Base: [`cAIResource`](cAIResource.md)
-- The resource: [`rAIFSM`](../../resource-classes/ai-and-fsm/rAIFSM.md)
+- The resource class: [`rAIFSM`](../../resource-classes/ai-and-fsm/rAIFSM.md)
 
 <!-- data-model:generated end -->

@@ -24,7 +24,7 @@ An enemy's work rates: each record pairs a rate with the status it applies in *(
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 165 loose files; 165 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 165 of 165 files (all-roots run t649) |
+| Load | 165 of 165 files |
 | Save | own 0; derived 165 of 165 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -41,7 +41,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/EM/EM010211/obj/em/em010211/params/em010211.ewk` (24 bytes): 2 records of `cEmWorkRateTable` (16 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/EM/EM010211/obj/em/em010211/params/em010211.ewk` (24 bytes): 2 records of `cEmWorkRateTable` (16 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mWorkRate` | `mWorkRateStatus` |
 | --- | --- |
@@ -55,7 +55,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 An `rEmWorkRateTable` (`.ewk`, 165 files) holds an enemy's speed multiplier per status: `cEmWorkRateCtrl::changeWorkRateNo(statusNo)` takes row `statusNo` and sets the work rate (`cpWorkRate::setSpeed`), the row's status type one of script, normal or rage.
 
 <!-- data-model:generated begin -->
-The classes `rEmWorkRateTable` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rEmWorkRateTable` holds its data in: 2 types with 2 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rEmWorkRateTable.mmd"
@@ -90,18 +90,10 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cEmWorkRateCtrl::changeWorkRateNo` (`shared/cEmWorkRateCtrl.cpp`)
-- `cEmWorkRateCtrl::setEmWorkRateRes` (`shared/cEmWorkRateCtrl.cpp`)
-- `cEmWorkRateTable::MyDTI::newInstance` (`rEmWorkRateTable/rEmWorkRateTable.cpp`)
-- `cpStatusChange::setWorkRateTable` (`shared/cpStatusChange.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rEmWorkRateTable/rEmWorkRateTable.cpp`)
-- `getDataNum` (`rEmWorkRateTable/rEmWorkRateTable.cpp`)
-- `load` (`rEmWorkRateTable/rEmWorkRateTable.cpp`)
-- `loadCore` (`rEmWorkRateTable/rEmWorkRateTable.cpp`)
-- `save` (`derived/rEmWorkRateTable.save.cpp`)
-- `~rTbl2` (`rEmWorkRateTable/rEmWorkRateTable.cpp`)
+- `cEmWorkRateCtrl::changeWorkRateNo` (`recompilation/src/DD_ONLINE/prog/cEmWorkRateCtrl.cpp`)
+- `cEmWorkRateCtrl::setEmWorkRateRes` (`recompilation/src/DD_ONLINE/prog/cEmWorkRateCtrl.cpp`)
+- `cpStatusChange::setWorkRateTable` (`recompilation/src/DD_ONLINE/prog/cpStatusChange.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rEmWorkRateTable`, which the export leaves out
 
 <!-- data-model:generated end -->
 

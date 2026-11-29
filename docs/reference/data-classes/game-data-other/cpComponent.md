@@ -27,41 +27,40 @@
 
 ## Values
 
-No `cpComponent` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over no file of the resource classes that hold `cpComponent`, so no value of it is recorded. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `cComponentManager::find` (`shared/cComponentManager.cpp`)
-- `cComponentManager::getComponent` (`shared/cComponentManager.cpp`)
-- `cComponentManager::setComponent` (`shared/cComponentManager.cpp`)
-- `cFSMUnit::getHp` (`rAIFSM/cFSMUnit.cpp`)
-- `cFSMUnit::isTouchActionFromPlayer` (`rAIFSM/cFSMUnit.cpp`)
-- `cFSMUnit::stateExitSetGoto` (`rAIFSM/cFSMUnit.cpp`)
-- `cFSMUnit::stateExitSetNeck` (`rAIFSM/cFSMUnit.cpp`)
-- `cFSMUnit::stateExitSetWaypoint` (`rAIFSM/cFSMUnit.cpp`)
-- `cFSMUnit::stateSetCallSeUnit` (`rAIFSM/cFSMUnit.cpp`)
-- `cFSMUnit::stateSetWait` (`rAIFSM/cFSMUnit.cpp`)
-- `cFSMUnit::stateUpdateSetDispMiniMap` (`rAIFSM/cFSMUnit.cpp`)
-- `cFSMUnit::stateUpdateSetDispWeapon` (`rAIFSM/cFSMUnit.cpp`)
-- `cFSMUnit::stateUpdateSetEyeClose` (`rAIFSM/cFSMUnit.cpp`)
-- `cFSMUnit::stateUpdateSetHeadCtrl` (`rAIFSM/cFSMUnit.cpp`)
-- `cFSMUnit::stateUpdateSetIK` (`rAIFSM/cFSMUnit.cpp`)
-- `cFSMUnit::stateUpdateSetShadowCast` (`rAIFSM/cFSMUnit.cpp`)
-- `cOmComponent::createComponent` (`shared/cOmComponent.cpp`)
-- `cOmComponent::eraseObjCollision` (`shared/cOmComponent.cpp`)
-- `cOmComponent::initMotionSe` (`shared/cOmComponent.cpp`)
-- `cPawnActInterReload::isEnableActInterTarget` (`shared/cPawnActInterface.cpp`)
-- `cpComponent::Iterator::begin` (`shared/cpComponent.cpp`)
-- `cpComponent::Iterator::next` (`shared/cpComponent.cpp`)
-- `cpComponent::MyDTI::newInstance` (`shared/cpComponent.cpp`)
-- `sTalkManager::requestPawnTalk` (`shared/sTalkManager.cpp`)
-- `uArmor::createComponent` (`shared/uArmor.cpp`)
-- and 10 more
+- `cComponentManager::find` (`recompilation/src/DD_ONLINE/prog/cComponentManager.cpp`)
+- `cComponentManager::getComponent` (`recompilation/src/DD_ONLINE/prog/cComponentManager.cpp`)
+- `cComponentManager::setComponent` (`recompilation/src/DD_ONLINE/prog/cComponentManager.cpp`)
+- `cFSMUnit::getHp` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
+- `cFSMUnit::isTouchActionFromPlayer` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
+- `cFSMUnit::stateExitSetGoto` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
+- `cFSMUnit::stateExitSetNeck` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
+- `cFSMUnit::stateExitSetWaypoint` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
+- `cFSMUnit::stateSetCallSeUnit` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
+- `cFSMUnit::stateSetWait` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
+- `cFSMUnit::stateUpdateSetDispMiniMap` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
+- `cFSMUnit::stateUpdateSetDispWeapon` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
+- `cFSMUnit::stateUpdateSetEyeClose` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
+- `cFSMUnit::stateUpdateSetHeadCtrl` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
+- `cFSMUnit::stateUpdateSetIK` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
+- `cFSMUnit::stateUpdateSetShadowCast` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
+- `cOmComponent::createComponent` (`recompilation/src/DD_ONLINE/prog/cOmComponent.cpp`)
+- `cOmComponent::eraseObjCollision` (`recompilation/src/DD_ONLINE/prog/cOmComponent.cpp`)
+- `cOmComponent::initMotionSe` (`recompilation/src/DD_ONLINE/prog/cOmComponent.cpp`)
+- `cPawnActInterReload::isEnableActInterTarget` (`recompilation/src/DD_ONLINE/prog/cPawnActInterface.cpp`)
+- `sTalkManager::requestPawnTalk` (`recompilation/src/DD_ONLINE/prog/sTalkManager.cpp`)
+- `uArmor::createComponent` (`recompilation/src/DD_ONLINE/prog/uArmor.cpp`)
+- `uBakuenseSpark::createComponent` (`recompilation/src/DD_ONLINE/prog/uShlBakuensen.cpp`)
+- `uControl::fadeUnit` (`recompilation/src/DD_ONLINE/prog/uControl.cpp`)
+- `uDDOActorModelPl::createComponent` (`recompilation/src/DD_ONLINE/prog/uDDOActorModelPl.cpp`)
+- and 7 more
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rEquipPartsInfo`](../../resource-classes/game-data-other/rEquipPartsInfo.md)
-- The resource: [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md)
+- The resource classes: [`rEquipPartsInfo`](../../resource-classes/game-data-other/rEquipPartsInfo.md), [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md)
 
 <!-- data-model:generated end -->

@@ -52,58 +52,51 @@
 
 ## Values
 
-Over every file in which the reconstruction's own `load`, run over the client's files, stored `cNamedParam` records: 1174 records in 1 file. Generated from the client's files; do not edit by hand.
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cNamedParam` records: 1,174 records in 1 file. Generated from the client's files; do not edit by hand.
 
 ### Field values
 
 | Field | Offset | Values | Distinct | Least | Greatest | Commonest |
 | --- | --- | --- | --- | --- | --- | --- |
-| `mID` | 0x8 | 1174 | 1174 | `47` | `1713` | `1000` (1), `1001` (1), `1002` (1) |
-| `mType` | 0xc | 1174 | 4 | `1` | `4` | `2` (760), `4` (349), `3` (61) |
-| `mHpRate` | 0x10 | 1174 | 49 | `20` | `1000` | `100` (669), `110` (76), `80` (63) |
-| `mExperience` | 0x14 | 1174 | 16 | `0` | `1000` | `100` (679), `0` (267), `200` (155) |
-| `mAttackBasePhys` | 0x16 | 1174 | 37 | `0` | `380` | `100` (775), `110` (112), `120` (85) |
-| `mAttackWepPhys` | 0x18 | 1174 | 16 | `0` | `150` | `100` (1129), `120` (20), `110` (4) |
-| `mDefenceBasePhys` | 0x1a | 1174 | 30 | `25` | `1000` | `100` (994), `60` (37), `80` (28) |
-| `mDefenceWepPhys` | 0x1c | 1174 | 13 | `50` | `1000` | `100` (1146), `300` (8), `120` (4) |
-| `mAttackBaseMagic` | 0x1e | 1174 | 32 | `15` | `500` | `100` (887), `120` (75), `110` (49) |
-| `mAttackWepMagic` | 0x20 | 1174 | 14 | `45` | `150` | `100` (1140), `120` (15), `104` (3) |
-| `mDefenceBaseMagic` | 0x22 | 1174 | 28 | `25` | `1000` | `100` (975), `60` (37), `80` (31) |
-| `mDefenceWepMagic` | 0x24 | 1174 | 14 | `50` | `1000` | `100` (1142), `300` (11), `80` (6) |
-| `mPower` | 0x26 | 1174 | 1 | `100` | `100` | `100` (1174) |
-| `mGuardDefenceBase` | 0x28 | 1174 | 2 | `100` | `120` | `100` (1173), `120` (1) |
-| `mGuardDefenceWep` | 0x2a | 1174 | 1 | `100` | `100` | `100` (1174) |
-| `mShrinkEnduranceMain` | 0x2c | 1174 | 32 | `10` | `1000` | `100` (942), `200` (53), `150` (24) |
-| `mBlowEnduranceMain` | 0x2e | 1174 | 30 | `10` | `1000` | `100` (958), `200` (53), `150` (24) |
-| `mDownEnduranceMain` | 0x30 | 1174 | 30 | `5` | `1000` | `100` (956), `125` (26), `200` (25) |
-| `mShakeEnduranceMain` | 0x32 | 1174 | 32 | `10` | `1000` | `100` (934), `120` (37), `75` (36) |
-| `mHpSub` | 0x34 | 1174 | 37 | `0` | `1000` | `100` (913), `200` (43), `50` (29) |
-| `mShrinkEnduranceSub` | 0x36 | 1174 | 30 | `10` | `1000` | `100` (1019), `200` (46), `150` (17) |
-| `mBlowEnduranceSub` | 0x38 | 1174 | 30 | `10` | `1000` | `100` (1028), `200` (44), `150` (16) |
-| `mOcdEndurance` | 0x3a | 1174 | 29 | `10` | `700` | `100` (958), `150` (67), `200` (23) |
-| `mAilmentDamage` | 0x3c | 1174 | 22 | `10` | `350` | `100` (1007), `150` (57), `30` (39) |
+| `mID` | 0x8 | 1,174 | 1,174 | `47` | `1713` | `1000` (1), `1001` (1), `1002` (1) |
+| `mType` | 0xc | 1,174 | 4 | `1` | `4` | `2` (760), `4` (349), `3` (61) |
+| `mHpRate` | 0x10 | 1,174 | 49 | `20` | `1000` | `100` (669), `110` (76), `80` (63) |
+| `mExperience` | 0x14 | 1,174 | 16 | `0` | `1000` | `100` (679), `0` (267), `200` (155) |
+| `mAttackBasePhys` | 0x16 | 1,174 | 37 | `0` | `380` | `100` (775), `110` (112), `120` (85) |
+| `mAttackWepPhys` | 0x18 | 1,174 | 16 | `0` | `150` | `100` (1,129), `120` (20), `110` (4) |
+| `mDefenceBasePhys` | 0x1a | 1,174 | 30 | `25` | `1000` | `100` (994), `60` (37), `80` (28) |
+| `mDefenceWepPhys` | 0x1c | 1,174 | 13 | `50` | `1000` | `100` (1,146), `300` (8), `120` (4) |
+| `mAttackBaseMagic` | 0x1e | 1,174 | 32 | `15` | `500` | `100` (887), `120` (75), `110` (49) |
+| `mAttackWepMagic` | 0x20 | 1,174 | 14 | `45` | `150` | `100` (1,140), `120` (15), `104` (3) |
+| `mDefenceBaseMagic` | 0x22 | 1,174 | 28 | `25` | `1000` | `100` (975), `60` (37), `80` (31) |
+| `mDefenceWepMagic` | 0x24 | 1,174 | 14 | `50` | `1000` | `100` (1,142), `300` (11), `80` (6) |
+| `mPower` | 0x26 | 1,174 | 1 | `100` | `100` | `100` (1,174) |
+| `mGuardDefenceBase` | 0x28 | 1,174 | 2 | `100` | `120` | `100` (1,173), `120` (1) |
+| `mGuardDefenceWep` | 0x2a | 1,174 | 1 | `100` | `100` | `100` (1,174) |
+| `mShrinkEnduranceMain` | 0x2c | 1,174 | 32 | `10` | `1000` | `100` (942), `200` (53), `150` (24) |
+| `mBlowEnduranceMain` | 0x2e | 1,174 | 30 | `10` | `1000` | `100` (958), `200` (53), `150` (24) |
+| `mDownEnduranceMain` | 0x30 | 1,174 | 30 | `5` | `1000` | `100` (956), `125` (26), `200` (25) |
+| `mShakeEnduranceMain` | 0x32 | 1,174 | 32 | `10` | `1000` | `100` (934), `120` (37), `75` (36) |
+| `mHpSub` | 0x34 | 1,174 | 37 | `0` | `1000` | `100` (913), `200` (43), `50` (29) |
+| `mShrinkEnduranceSub` | 0x36 | 1,174 | 30 | `10` | `1000` | `100` (1,019), `200` (46), `150` (17) |
+| `mBlowEnduranceSub` | 0x38 | 1,174 | 30 | `10` | `1000` | `100` (1,028), `200` (44), `150` (16) |
+| `mOcdEndurance` | 0x3a | 1,174 | 29 | `10` | `700` | `100` (958), `150` (67), `200` (23) |
+| `mAilmentDamage` | 0x3c | 1,174 | 22 | `10` | `350` | `100` (1,007), `150` (57), `30` (39) |
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cCycle04QuestManager::cCycle04QuestManager` (`shared/cCycle04QuestManager.cpp`)
-- `cCycle04QuestManager::getRaidBossEnemyParam` (`shared/cCycle04QuestManager.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rNamedParam/rNamedParam.cpp`)
-- `getDataNum` (`rNamedParam/rNamedParam.cpp`)
-- `load` (`rNamedParam/rNamedParam.cpp`)
-- `loadCore` (`rNamedParam/rNamedParam.cpp`)
-- `rNamedParam::loadData` (`rNamedParam/rNamedParam.cpp`)
-- `sQuestManagerExt::getRaidBossEnemyParam` (`shared/sQuestManagerExt.cpp`)
-- `sSetManager::getNamedData` (`shared/sSetManager.cpp`)
-- `sSetManager::getNamedMessage` (`shared/sSetManager.cpp`)
-- `save` (`derived/rNamedParam.save.cpp`)
-- `uCharacter::getNamedParam` (`shared/uCharacter.cpp`)
-- `~rTbl2` (`rNamedParam/rNamedParam.cpp`)
+- `cCycle04QuestManager::cCycle04QuestManager` (`recompilation/src/DD_ONLINE/prog/cCycle04QuestManager.cpp`)
+- `cCycle04QuestManager::getRaidBossEnemyParam` (`recompilation/src/DD_ONLINE/prog/cCycle04QuestManager.cpp`)
+- `rNamedParam::loadData` (`recompilation/src/DD_ONLINE/prog/rNamedParam.cpp`)
+- `sQuestManagerExt::getRaidBossEnemyParam` (`recompilation/src/DD_ONLINE/prog/sQuestManagerExt.cpp`)
+- `sSetManager::getNamedData` (`recompilation/src/DD_ONLINE/prog/sSetManager.cpp`)
+- `sSetManager::getNamedMessage` (`recompilation/src/DD_ONLINE/prog/sSetManager.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rNamedParam`, which the export leaves out
+- `uCharacter::getNamedParam` (`recompilation/src/DD_ONLINE/prog/uCharacter.cpp`)
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rNamedParam`](../../resource-classes/game-data-tables/rNamedParam.md)
+- The resource class: [`rNamedParam`](../../resource-classes/game-data-tables/rNamedParam.md)
 
 <!-- data-model:generated end -->

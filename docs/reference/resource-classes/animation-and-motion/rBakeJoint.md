@@ -34,7 +34,7 @@ An [rTbl2](../../formats/rtbl2.md) table of `cBakeJoint` records. `rBakeJoint::l
 
 ## Sample values
 
-`nativePC/rom/Human/obj/pl/pl000000/param/etc/bake_event_high.bjt` (520 bytes): 256 records of `cBakeJoint` (16 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/Human/obj/pl/pl000000/param/etc/bake_event_high.bjt` (520 bytes): 256 records of `cBakeJoint` (16 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mBake` | `mRefJnt` |
 | --- | --- |
@@ -51,7 +51,7 @@ An [rTbl2](../../formats/rtbl2.md) table of `cBakeJoint` records. `rBakeJoint::l
 A bake file lists, per joint of the player model, whether its pose is baked and the joint it is baked against: 256 entries per file, in four files: `bake_event_high` and `bake_event_low` for cut scenes, `bake_ingame_low` for play and `bake_ingame_npc` for the NPCs *(inferred from the file names)*. The fields' use beyond their names is not in the evidence.
 
 <!-- data-model:generated begin -->
-The classes `rBakeJoint` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rBakeJoint` holds its data in: 2 types with 2 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rBakeJoint.mmd"
@@ -86,33 +86,25 @@ No data members.
 
 ### Readers
 
-- `allocData` (`rBakeJoint/rBakeJoint.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cBakeJoint::MyDTI::newInstance` (`rBakeJoint/rBakeJoint.cpp`)
-- `cpBakeJoint::getResource` (`shared/cpBakeJoint.cpp`)
-- `cpBakeJoint::setResource` (`shared/cpBakeJoint.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rBakeJoint/rBakeJoint.cpp`)
-- `getDataNum` (`rBakeJoint/rBakeJoint.cpp`)
-- `load` (`rBakeJoint/rBakeJoint.cpp`)
-- `loadCore` (`rBakeJoint/rBakeJoint.cpp`)
-- `save` (`derived/rBakeJoint.save.cpp`)
-- `~rTbl2` (`rBakeJoint/rBakeJoint.cpp`)
+- `cpBakeJoint::getResource` (`recompilation/src/DD_ONLINE/prog/cpBakeJoint.cpp`)
+- `cpBakeJoint::setResource` (`recompilation/src/DD_ONLINE/prog/cpBakeJoint.cpp`)
+- `rTbl2<cBakeJoint>::allocData` (`recompilation/src/DD_ONLINE/prog/rBakeJoint.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rBakeJoint`, which the export leaves out
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-From the reconstruction's own `load`, run over the client's files: 1024 records of `cBakeJoint` in 4 files. Generated from the client's files; do not edit by hand.
+From the reconstruction's own `load`, run over the client's files: 1,024 records of `cBakeJoint` in 4 files. Generated from the client's files; do not edit by hand.
 
-ddon-extractor's JSON agrees on all 2048 values compared in 4 files.
+ddon-extractor's JSON agrees on all 2,048 values compared in 4 files.
 
 #### Records per file
 
 | Files | Records | Fewest | Median | Most |
 | --- | --- | --- | --- | --- |
-| 4 | 1024 | 256 | 256 | 256 |
+| 4 | 1,024 | 256 | 256 | 256 |
 
 #### Records by path
 
@@ -120,14 +112,14 @@ Each run of digits is `#`.
 
 | Path | Files | Records |
 | --- | --- | --- |
-| `nativePC/rom/Human/obj/pl/pl#/param/etc/*.bjt` | 4 | 1024 |
+| `nativePC/rom/Human/obj/pl/pl#/param/etc/*.bjt` | 4 | 1,024 |
 
 #### Field values
 
 | Field | Offset | Values | Distinct | Least | Greatest | Commonest |
 | --- | --- | --- | --- | --- | --- | --- |
-| `mBake` | 0x8 | 1024 | 2 |  |  | `false` (763), `true` (261) |
-| `mRefJnt` | 0x9 | 1024 | 17 | `4` | `255` | `255` (763), `4` (156), `12` (32) |
+| `mBake` | 0x8 | 1,024 | 2 |  |  | `false` (763), `true` (261) |
+| `mRefJnt` | 0x9 | 1,024 | 17 | `4` | `255` | `255` (763), `4` (156), `12` (32) |
 
 #### Decoded sample
 

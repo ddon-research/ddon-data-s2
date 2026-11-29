@@ -34,7 +34,7 @@ A default [rTbl2](../../formats/rtbl2.md) table: version and record count; the o
 
 ## Sample values
 
-`nativePC/rom/ui/gui_cmn/ui/00_param/chat_macro.tcm` (8 bytes): 0 records of `cTbl2ChatMacro` (24 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/ui/gui_cmn/ui/00_param/chat_macro.tcm` (8 bytes): 0 records of `cTbl2ChatMacro` (24 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 The file holds no record.
 
@@ -43,7 +43,7 @@ The file holds no record.
 The chat commands a player can type and their help texts. The one file of the season-2 client holds no records. *(inferred: the names)*
 
 <!-- data-model:generated begin -->
-The classes `rTbl2ChatMacro` holds its data in, from the DWARF layout records: 2 types with 3 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rTbl2ChatMacro` holds its data in: 2 types with 3 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rTbl2ChatMacro.mmd"
@@ -78,23 +78,14 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cTbl2ChatMacro::MyDTI::newInstance` (`shared/rTbl2ChatMacro.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rTbl2ChatMacro.cpp`)
-- `getDataNum` (`shared/rTbl2ChatMacro.cpp`)
-- `load` (`shared/rTbl2ChatMacro.cpp`)
-- `loadCore` (`shared/rTbl2ChatMacro.cpp`)
-- `save` (`derived/rTbl2ChatMacro.save.cpp`)
-- `~MtTypedArray` (`shared/sGUIExt.cpp`)
-- `~rTbl2` (`shared/rTbl2ChatMacro.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rTbl2ChatMacro`, which the export leaves out
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 0 records in 1 file. Generated from the client's files; do not edit by hand.
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (no value of these files is recorded from the reconstruction's own `load`): 0 records in 1 file. The values below are the extractor's reading, which the reconstruction does not confirm: where its decoder slips, they are not the class's values. Generated from the client's files; do not edit by hand.
 
 #### Records per file
 

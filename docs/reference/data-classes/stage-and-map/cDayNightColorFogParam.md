@@ -43,17 +43,16 @@
 
 ## Values
 
-No `cDayNightColorFogParam` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 154 files of the resource classes that hold `cDayNightColorFogParam`; no value of `cDayNightColorFogParam` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `aStage::getColorFogPD` (`shared/aStage.cpp`)
-- `cDayNightColorFogParam::MyDTI::newInstance` (`shared/uSkyFog.cpp`)
-- `sWeatherManager::getCustomDayNightColorFog` (`rLayout/sWeatherManager.cpp`)
+- `aStage::getColorFogPD` (`recompilation/src/DD_ONLINE/prog/aStage.cpp`)
+- `sWeatherManager::getCustomDayNightColorFog` (`recompilation/src/DD_ONLINE/prog/sWeatherManager.cpp`)
 
 ## Related
 
 - Base: [`cWeatherObjectRes`](../shared/cWeatherObjectRes.md)
-- The resource: [`rStageCustomPartsEx`](../../resource-classes/stage-and-map/rStageCustomPartsEx.md)
+- The resource class: [`rStageCustomPartsEx`](../../resource-classes/stage-and-map/rStageCustomPartsEx.md)
 
 <!-- data-model:generated end -->

@@ -24,7 +24,7 @@ The crafting level caps: per recipe, the level it starts at, its cap, the game v
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 3 loose files; 3 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 3 of 3 files (all-roots run t649) |
+| Load | 3 of 3 files |
 | Save | own 0; derived 3 of 3 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -45,7 +45,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/craft_common/craft/craf_cap.ccp` (104 bytes): 8 records of `cCraftCapPassData` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/craft_common/craft/craf_cap.ccp` (104 bytes): 8 records of `cCraftCapPassData` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mRecipeId` | `mStartLv` | `mLvCap` | `mVer` | `mRound` | `mType` |
 | --- | --- | --- | --- | --- | --- |
@@ -62,7 +62,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 An `rCraftCapPass` (`craft_common/craft/craf_cap.ccp`, with copies in two UI archives) holds the steps of the crafting level cap: 8 rows, each a recipe number (the server's), the level the step starts at, the cap it sets (16, 21, 26, ... 51, each cap the next row's start), the game version that raised it (1.0 to 2.3) and its order. `sCraftManager::getCraftCapDataFromStartLv` and `getCraftCapDataFromCapLv` find a row by either level. [Crafting tables](../../../explanation/resources/crafting-tables.md); the crafting feature: [Items, equipment and crafting](../../../explanation/features/items.md).
 
 <!-- data-model:generated begin -->
-The classes `rCraftCapPass` holds its data in, from the DWARF layout records: 2 types with 6 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rCraftCapPass` holds its data in: 2 types with 6 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rCraftCapPass.mmd"
@@ -97,20 +97,12 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cCraftCapPassData::MyDTI::newInstance` (`rCraftCapPass/rCraftCapPass.cpp`)
-- `cCraftRecipe::getCapRecipeFromCapLv` (`shared/cCraftRecipe.cpp`)
-- `cCraftRecipe::getCapRecipeFromLimit` (`shared/cCraftRecipe.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rCraftCapPass/rCraftCapPass.cpp`)
-- `getDataNum` (`rCraftCapPass/rCraftCapPass.cpp`)
-- `load` (`rCraftCapPass/rCraftCapPass.cpp`)
-- `loadCore` (`rCraftCapPass/rCraftCapPass.cpp`)
-- `sCraftManager::getCapPassNum` (`shared/sCraftManager.cpp`)
-- `sCraftManager::getCraftCapDataFromCapLv` (`shared/sCraftManager.cpp`)
-- `sCraftManager::getCraftCapDataFromStartLv` (`shared/sCraftManager.cpp`)
-- `save` (`derived/rCraftCapPass.save.cpp`)
-- `~rTbl2` (`rCraftCapPass/rCraftCapPass.cpp`)
+- `cCraftRecipe::getCapRecipeFromCapLv` (`recompilation/src/DD_ONLINE/prog/cCraftRecipe.cpp`)
+- `cCraftRecipe::getCapRecipeFromLimit` (`recompilation/src/DD_ONLINE/prog/cCraftRecipe.cpp`)
+- `sCraftManager::getCapPassNum` (`recompilation/src/DD_ONLINE/prog/sCraftManager.cpp`)
+- `sCraftManager::getCraftCapDataFromCapLv` (`recompilation/src/DD_ONLINE/prog/sCraftManager.cpp`)
+- `sCraftManager::getCraftCapDataFromStartLv` (`recompilation/src/DD_ONLINE/prog/sCraftManager.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rCraftCapPass`, which the export leaves out
 
 <!-- data-model:generated end -->
 

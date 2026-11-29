@@ -92,33 +92,25 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 | `mOmAQCScale` | 0x48 | 235 | 12 | `0.1` | `1` | `1` (166), `0.4` (14), `0.5` (14) |
 | `mVersion` | 0x4c | 235 | 1 | `0` | `0` | `0` (235) |
 
-Names from [`names.tsv`](../../names/names.tsv), the game's message files: `ui/gui_cmn/ui/00_message/common/stage_list.gmd` (`STAGE_NAME_1`, `STAGE_NAME_3`, `STAGE_NAME_342`, `STAGE_NAME_371`).
+The names come from the game's message files (`stage_list.gmd`), joined to the ids as the [name index](../../names/index.md) describes.
 
 ## Where the code reads it
 
-- `aStage::stopMoveUnitLight` (`shared/aStage.cpp`)
-- `allocData` (`shared/rEventParam.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cEventParam::MyDTI::newInstance` (`shared/rEventParam.cpp`)
-- `cQuestTask::cQuestProcess::resultEventExec` (`shared/cQuestTask.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rEventParam.cpp`)
-- `getDataNum` (`shared/rEventParam.cpp`)
-- `load` (`shared/rEventParam.cpp`)
-- `loadCore` (`shared/rEventParam.cpp`)
-- `rEventParam::load` (`shared/rEventParam.cpp`)
-- `rEventParam::loadData` (`shared/rEventParam.cpp`)
-- `sEventManager::getEventID` (`shared/sEventManager.cpp`)
-- `sEventManager::getEventParam` (`shared/sEventManager.cpp`)
-- `sEventManager::getEventStage` (`shared/sEventManager.cpp`)
-- `sEventManager::reqPlay` (`shared/sEventManager.cpp`)
-- `save` (`derived/rEventParam.save.cpp`)
-- `~rTbl2` (`shared/rEventParam.cpp`)
+- `aStage::stopMoveUnitLight` (`recompilation/src/DD_ONLINE/prog/aStage.cpp`)
+- `cQuestTask::cQuestProcess::resultEventExec` (`recompilation/src/DD_ONLINE/prog/cQuestTask.cpp`)
+- `rEventParam::load` (`recompilation/src/DD_ONLINE/prog/rEventParam.cpp`)
+- `rEventParam::loadData` (`recompilation/src/DD_ONLINE/prog/rEventParam.cpp`)
+- `rTbl2<cEventParam>::allocData` (`recompilation/src/DD_ONLINE/prog/rEventParam.cpp`)
+- `sEventManager::getEventID` (`recompilation/src/DD_ONLINE/prog/sEventManager.cpp`)
+- `sEventManager::getEventParam` (`recompilation/src/DD_ONLINE/prog/sEventManager.cpp`)
+- `sEventManager::getEventStage` (`recompilation/src/DD_ONLINE/prog/sEventManager.cpp`)
+- `sEventManager::reqPlay` (`recompilation/src/DD_ONLINE/prog/sEventManager.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rEventParam`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rEventParam`](../../resource-classes/event-and-camera/rEventParam.md)
+- The resource class: [`rEventParam`](../../resource-classes/event-and-camera/rEventParam.md)
 
 <!-- data-model:generated end -->
 

@@ -28,17 +28,15 @@
 
 ## Values
 
-No `cDDMaterialCtrl::cShaderDataMaterialToDefaultColor` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over no file of the resource classes that hold `cDDMaterialCtrl::cShaderDataMaterialToDefaultColor`, so no value of it is recorded. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `cDDMaterialCtrl::cShaderDataMaterialToDefaultColor::MyDTI::newInstance` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::resetDataMaterialDefaultColors` (`shared/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::resetDataMaterialDefaultColors` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
 
 ## Related
 
 - Base: [`cDDMaterialCtrl::cShaderDataMaterial`](cDDMaterialCtrl.cShaderDataMaterial.md)
-- The resource: [`rEquipPartsInfo`](../../resource-classes/game-data-other/rEquipPartsInfo.md)
-- The resource: [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md)
+- The resource classes: [`rEquipPartsInfo`](../../resource-classes/game-data-other/rEquipPartsInfo.md), [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md)
 
 <!-- data-model:generated end -->

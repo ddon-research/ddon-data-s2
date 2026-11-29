@@ -40,20 +40,12 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cHumanEnemyParam::MyDTI::newInstance` (`rHumanEnemyParam/rHumanEnemyParam.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rHumanEnemyParam/rHumanEnemyParam.cpp`)
-- `getDataNum` (`rHumanEnemyParam/rHumanEnemyParam.cpp`)
-- `load` (`rHumanEnemyParam/rHumanEnemyParam.cpp`)
-- `loadCore` (`rHumanEnemyParam/rHumanEnemyParam.cpp`)
-- `rHumanEnemyParam::loadData` (`rHumanEnemyParam/rHumanEnemyParam.cpp`)
-- `save` (`derived/rHumanEnemyParam.save.cpp`)
-- `~rTbl2` (`rHumanEnemyParam/rHumanEnemyParam.cpp`)
+- `rHumanEnemyParam::loadData` (`recompilation/src/DD_ONLINE/prog/rHumanEnemyParam.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rHumanEnemyParam`, which the export leaves out
 
 ## Related
 
 - Base: [`nJobParam::cJobInfo`](nJobParam.cJobInfo.md)
-- The resource: [`rHumanEnemyParam`](../../resource-classes/game-data-tables/rHumanEnemyParam.md)
+- The resource class: [`rHumanEnemyParam`](../../resource-classes/game-data-tables/rHumanEnemyParam.md)
 
 <!-- data-model:generated end -->

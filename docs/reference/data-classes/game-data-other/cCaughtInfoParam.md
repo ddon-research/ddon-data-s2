@@ -32,22 +32,14 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rCaughtInfoParam.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cCaughtInfoParam::MyDTI::newInstance` (`shared/rCaughtInfoParam.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rCaughtInfoParam.cpp`)
-- `getDataNum` (`shared/rCaughtInfoParam.cpp`)
-- `load` (`shared/rCaughtInfoParam.cpp`)
-- `loadCore` (`shared/rCaughtInfoParam.cpp`)
-- `rCaughtInfoParam::loadData` (`shared/rCaughtInfoParam.cpp`)
-- `save` (`derived/rCaughtInfoParam.save.cpp`)
-- `~rTbl2` (`shared/rCaughtInfoParam.cpp`)
+- `rCaughtInfoParam::loadData` (`recompilation/src/DD_ONLINE/prog/rCaughtInfoParam.cpp`)
+- `rTbl2<cCaughtInfoParam>::allocData` (`recompilation/src/DD_ONLINE/prog/rCaughtInfoParam.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rCaughtInfoParam`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rCaughtInfoParam`](../../resource-classes/game-data-other/rCaughtInfoParam.md)
+- The resource class: [`rCaughtInfoParam`](../../resource-classes/game-data-other/rCaughtInfoParam.md)
 
 <!-- data-model:generated end -->
 

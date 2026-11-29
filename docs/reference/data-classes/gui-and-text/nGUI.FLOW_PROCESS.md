@@ -15,8 +15,8 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `isLoop` | `u32` |  | A bit-field: whether the process loops. *(inferred: the name)* |
-| 0x0 | `loopStart` | `u32` |  | A bit-field: the frame the loop restarts at. *(inferred: the name)* |
+| 0x0, bit 0 | `isLoop` | `u32 : 8` | 8 bits | A bit-field: whether the process loops. *(inferred: the name)* |
+| 0x0, bit 8 | `loopStart` | `u32 : 24` | 24 bits | A bit-field: the frame the loop restarts at. *(inferred: the name)* |
 | 0x4 | `totalFrame` | `u32` |  | The process's length in frames. *(inferred: the name)* |
 | 0x8 | `paramNum` | `u32` |  | The number of parameters, from `paramIndex` on. *(inferred: the name)* |
 | 0xc | `paramIndex` | `u32` |  | The index of the first parameter. *(inferred: the name)* |
@@ -32,16 +32,16 @@
 
 ## Values
 
-No `nGUI::FLOW_PROCESS` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 484 files of the resource classes that hold `nGUI::FLOW_PROCESS`; no value of `nGUI::FLOW_PROCESS` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `rGUI::setData` (`rGUI/rGUI.cpp`)
-- `save` (`derived/rGUI.save.cpp`)
-- `uGUI::moveFlowProcess` (`shared/uGUI.cpp`)
+- `rGUI::setData` (`recompilation/src/XFramework/rGUI.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rGUI`, which the export leaves out
+- `uGUI::moveFlowProcess` (`recompilation/src/XFramework/uGUI.cpp`)
 
 ## Related
 
-- The resource: [`rGUI`](../../resource-classes/gui-and-text/rGUI.md)
+- The resource class: [`rGUI`](../../resource-classes/gui-and-text/rGUI.md)
 
 <!-- data-model:generated end -->

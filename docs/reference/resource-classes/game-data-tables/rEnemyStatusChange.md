@@ -24,7 +24,7 @@ An enemy's status changes, as groups of steps: each record belongs to a group an
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 295 loose files; 295 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 295 of 295 files (all-roots run t649) |
+| Load | 295 of 295 files |
 | Save | own 0; derived 295 of 295 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -48,7 +48,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100.est` (298 bytes): 5 records of `cEnemyStatusChange` (72 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100.est` (298 bytes): 5 records of `cEnemyStatusChange` (72 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
 | --- | --- | --- | --- | --- | --- |
@@ -68,7 +68,7 @@ The first 8 of 13 members. [ddon-extractor](../../glossary.md#ddon-extractor)'s 
 An `rEnemyStatusChange` (`.est`, 295 files) is an enemy's status script: grouped steps, each with a trigger condition (`CHECK_STATUS_TYPE`: set-up, HP zero, an HP percentage, a frame, an action), how it repeats, the status it changes (`mChangeStatus`, `mSelectNo`) and how (`BIT_COMMAND_TYPE`), and the step that follows. `cpStatusChange::repeat_ExecFunc` runs a step: it sets the status bit, the context and the next group.
 
 <!-- data-model:generated begin -->
-The classes `rEnemyStatusChange` holds its data in, from the DWARF layout records: 2 types with 13 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rEnemyStatusChange` holds its data in: 2 types with 13 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rEnemyStatusChange.mmd"
@@ -103,32 +103,24 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cEnemyStatusChange::MyDTI::newInstance` (`rEnemyStatusChange/rEnemyStatusChange.cpp`)
-- `cpStatusChange::repeat_ExecFunc` (`shared/cpStatusChange.cpp`)
-- `cpStatusChange::setEnemyStatusChangeRes` (`shared/cpStatusChange.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rEnemyStatusChange/rEnemyStatusChange.cpp`)
-- `getDataNum` (`rEnemyStatusChange/rEnemyStatusChange.cpp`)
-- `load` (`rEnemyStatusChange/rEnemyStatusChange.cpp`)
-- `loadCore` (`rEnemyStatusChange/rEnemyStatusChange.cpp`)
-- `save` (`derived/rEnemyStatusChange.save.cpp`)
-- `~rTbl2` (`rEnemyStatusChange/rEnemyStatusChange.cpp`)
+- `cpStatusChange::repeat_ExecFunc` (`recompilation/src/DD_ONLINE/prog/cpStatusChange.cpp`)
+- `cpStatusChange::setEnemyStatusChangeRes` (`recompilation/src/DD_ONLINE/prog/cpStatusChange.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rEnemyStatusChange`, which the export leaves out
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-From the reconstruction's own `load`, run over the client's files: 3786 records of `cEnemyStatusChange` in 295 files. Generated from the client's files; do not edit by hand.
+From the reconstruction's own `load`, run over the client's files: 3,786 records of `cEnemyStatusChange` in 295 files. Generated from the client's files; do not edit by hand.
 
-ddon-extractor's JSON agrees on all 41646 values compared in 295 files.
+ddon-extractor's JSON agrees on all 41,646 values compared in 295 files.
 
 #### Records per file
 
 | Files | Records | Fewest | Median | Most |
 | --- | --- | --- | --- | --- |
-| 295 | 3786 | 1 | 9 | 84 |
+| 295 | 3,786 | 1 | 9 | 84 |
 
 #### Records by path
 
@@ -136,23 +128,23 @@ Each run of digits is `#`.
 
 | Path | Files | Records |
 | --- | --- | --- |
-| `nativePC/rom/EM/EM#/obj/em/em#/params/*.est` | 295 | 3786 |
+| `nativePC/rom/EM/EM#/obj/em/em#/params/*.est` | 295 | 3,786 |
 
 #### Field values
 
 | Field | Offset | Values | Distinct | Least | Greatest | Commonest |
 | --- | --- | --- | --- | --- | --- | --- |
-| `mGroupNo` | 0x8 | 3786 | 9 | `0` | `8` | `1` (875), `2` (819), `0` (615) |
-| `mGroupSubNo` | 0xc | 3786 | 17 | `0` | `35` | `0` (1923), `1` (1199), `2` (319) |
-| `mNextGroupSubNo` | 0x10 | 3786 | 17 | `0` | `35` | `0` (2329), `1` (802), `2` (372) |
-| `mNextGroupSubOneGo` | 0x14 | 3786 | 2 |  |  | `false` (3041), `true` (745) |
-| `mType` | 0x18 | 3786 | 14 | `2` | `21` | `13` (671), `4` (657), `8` (518) |
-| `mTypeReverse` | 0x1c | 3786 | 2 |  |  | `false` (3743), `true` (43) |
-| `mRepeatSetting` | 0x20 | 3786 | 5 | `1` | `6` | `2` (1894), `1` (1505), `6` (338) |
-| `mChangeStatus` | 0x24 | 3786 | 9 | `1` | `11` | `3` (737), `1` (687), `2` (672) |
-| `mSelectNo` | 0x28 | 3786 | 17 | `0` | `18` | `0` (1671), `1` (780), `2` (530) |
-| `mSystemParamWait` | 0x40 | 3786 | 1 | `0` | `0` | `0` (3786) |
-| `mBitContrlCommand` | 0x44 | 3786 | 4 | `0` | `4` | `4` (3217), `0` (317), `2` (162) |
+| `mGroupNo` | 0x8 | 3,786 | 9 | `0` | `8` | `1` (875), `2` (819), `0` (615) |
+| `mGroupSubNo` | 0xc | 3,786 | 17 | `0` | `35` | `0` (1,923), `1` (1,199), `2` (319) |
+| `mNextGroupSubNo` | 0x10 | 3,786 | 17 | `0` | `35` | `0` (2,329), `1` (802), `2` (372) |
+| `mNextGroupSubOneGo` | 0x14 | 3,786 | 2 |  |  | `false` (3,041), `true` (745) |
+| `mType` | 0x18 | 3,786 | 14 | `2` | `21` | `13` (671), `4` (657), `8` (518) |
+| `mTypeReverse` | 0x1c | 3,786 | 2 |  |  | `false` (3,743), `true` (43) |
+| `mRepeatSetting` | 0x20 | 3,786 | 5 | `1` | `6` | `2` (1,894), `1` (1,505), `6` (338) |
+| `mChangeStatus` | 0x24 | 3,786 | 9 | `1` | `11` | `3` (737), `1` (687), `2` (672) |
+| `mSelectNo` | 0x28 | 3,786 | 17 | `0` | `18` | `0` (1,671), `1` (780), `2` (530) |
+| `mSystemParamWait` | 0x40 | 3,786 | 1 | `0` | `0` | `0` (3,786) |
+| `mBitContrlCommand` | 0x44 | 3,786 | 4 | `0` | `4` | `4` (3,217), `0` (317), `2` (162) |
 
 #### Decoded sample
 

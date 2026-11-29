@@ -45,7 +45,7 @@ The game cannot write these files; the derived save is written by hand.
 A collision mesh is what characters stand on and bump into: triangles over shared vertices, grouped into parts, each part with its box and a space division (a bounding-volume hierarchy or a grid) so a test only reaches the triangles near it. Pairs of triangles that share an edge form leaves, each edge carries an adjacency code (flat, ridge or valley), and each triangle a material and an attribute word. A stage names up to three scenery meshes (the `_h` files) and three effect meshes (`_e`) in [rStageInfo](../stage-and-map/rStageInfo.md); objects have their own. [Zones and navigation](../../../explanation/resources/stage-zones-and-navigation.md) sets it beside the other ways a stage is divided.
 
 <!-- data-model:generated begin -->
-The classes `rCollision` holds its data in, from the DWARF layout records: 21 types with 115 fields, 4 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rCollision` holds its data in: 21 types with 115 fields; of the types, its own code names 4 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rCollision.mmd"
@@ -196,39 +196,39 @@ A struct of 16 bytes (0x10); no base.
 
 ### Readers
 
-- `cBVHCollision::cWorkBuildOnlineFast::MyDTI::newInstance` (`rCollision/cBVHCollision.cpp`)
-- `cOmControl::hasSBC` (`shared/cOmControl.cpp`)
-- `cpScrCollision::callbackAdjustPosition` (`shared/cpScrCollision.cpp`)
-- `rCollisionHeightField::getGridMaterial` (`shared/rCollisionHeightField.cpp`)
-- `rStageInfo::setEffSbc` (`rStageInfo/rStageInfo.cpp`)
-- `rStageInfo::setScrSbc` (`rStageInfo/rStageInfo.cpp`)
-- `rZone::bulkMemoryAllocate` (`shared/rZone.cpp`)
-- `rZone::cGroupManager::deleteWorkMember` (`shared/rZone.cpp`)
-- `rZone::cGroupManager::loadBeforeAllocateAlign16` (`shared/rZone.cpp`)
-- `rZone::cMemoryHeader::importMemoryInfo` (`shared/rZone.cpp`)
-- `rZone::clear` (`shared/rZone.cpp`)
-- `rZone::divideMemory` (`shared/rZone.cpp`)
-- `sCollision::Sbc::releaseAllDynamicData` (`shared/sCollision.cpp`)
-- `sCollision::Sbc::setResource` (`shared/sCollision.cpp`)
-- `sCollision::cSbcArrayBP::registResource` (`shared/sCollision.cpp`)
-- `sCollision::cSbcArrayBP::runReserveInfoRegistRCollisionResource` (`shared/sCollision.cpp`)
-- `sCollision::cSbcRegistReserveInfo::operator=` (`shared/sCollision.cpp`)
-- `sCollision::cSbcRegistReserveInfo::registReserveInfo` (`shared/sCollision.cpp`)
-- `sCollision::getDataFromHandle` (`shared/sCollision.cpp`)
-- `sCollision::getDrawColorTriangleEdge` (`shared/sCollision.cpp`)
-- `sCollision::getDrawColorTriangleFill` (`shared/sCollision.cpp`)
-- `sCollision::getResource` (`shared/sCollision.cpp`)
-- `sCollision::getResourceFromHandle` (`shared/sCollision.cpp`)
-- `sCollision::isTargetPolygon` (`shared/sCollision.cpp`)
-- `sCollision::registResource` (`shared/sCollision.cpp`)
-- and 11 more
+- `cOmControl::hasSBC` (`recompilation/src/DD_ONLINE/prog/cOmControl.cpp`)
+- `cpScrCollision::callbackAdjustPosition` (`recompilation/src/DD_ONLINE/prog/cpScrCollision.cpp`)
+- `rCollisionHeightField::getGridMaterial` (`recompilation/src/XFramework/rCollisionHeightField.cpp`)
+- `rStageInfo::setEffSbc` (`recompilation/src/DD_ONLINE/prog/rStageInfo.cpp`)
+- `rStageInfo::setScrSbc` (`recompilation/src/DD_ONLINE/prog/rStageInfo.cpp`)
+- `rZone::bulkMemoryAllocate` (`recompilation/src/XFramework/rZone.cpp`)
+- `rZone::cGroupManager::deleteWorkMember` (`recompilation/src/XFramework/rZone.cpp`)
+- `rZone::cGroupManager::loadBeforeAllocateAlign16` (`recompilation/src/XFramework/rZone.cpp`)
+- `rZone::cMemoryHeader::importMemoryInfo` (`recompilation/src/XFramework/rZone.cpp`)
+- `rZone::clear` (`recompilation/src/XFramework/rZone.cpp`)
+- `rZone::divideMemory` (`recompilation/src/XFramework/rZone.cpp`)
+- `sCollision::Sbc::releaseAllDynamicData` (`recompilation/src/XFramework/sCollision.cpp`)
+- `sCollision::Sbc::setResource` (`recompilation/src/XFramework/sCollision.cpp`)
+- `sCollision::cSbcArrayBP::registResource` (`recompilation/src/XFramework/sCollision.cpp`)
+- `sCollision::cSbcArrayBP::runReserveInfoRegistRCollisionResource` (`recompilation/src/XFramework/sCollision.cpp`)
+- `sCollision::cSbcRegistReserveInfo::operator=` (`recompilation/src/XFramework/sCollision.cpp`)
+- `sCollision::cSbcRegistReserveInfo::registReserveInfo` (`recompilation/src/XFramework/sCollision.cpp`)
+- `sCollision::getDataFromHandle` (`recompilation/src/XFramework/sCollision.cpp`)
+- `sCollision::getDrawColorTriangleEdge` (`recompilation/src/XFramework/sCollision.cpp`)
+- `sCollision::getDrawColorTriangleFill` (`recompilation/src/XFramework/sCollision.cpp`)
+- `sCollision::getResource` (`recompilation/src/XFramework/sCollision.cpp`)
+- `sCollision::getResourceFromHandle` (`recompilation/src/XFramework/sCollision.cpp`)
+- `sCollision::isTargetPolygon` (`recompilation/src/XFramework/sCollision.cpp`)
+- `sCollision::registResource` (`recompilation/src/XFramework/sCollision.cpp`)
+- `sCollision::reserveRegistResource` (`recompilation/src/XFramework/sCollision.cpp`)
+- and 10 more
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (3350 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+No value source: the reconstruction's own `load` ran over 3,350 files of this class, and no value of them is recorded; ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
 
 <!-- data-model:statistics end -->
 

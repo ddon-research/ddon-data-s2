@@ -32,21 +32,13 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cAreaMasterRankData::MyDTI::newInstance` (`shared/rAreaMasterSpotData.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rAreaMasterSpotData.cpp`)
-- `getDataNum` (`shared/rAreaMasterSpotData.cpp`)
-- `load` (`shared/rAreaMasterSpotData.cpp`)
-- `loadCore` (`shared/rAreaMasterSpotData.cpp`)
-- `rAreaMasterRankData::loadData` (`shared/rAreaMasterSpotData.cpp`)
-- `save` (`derived/rAreaMasterRankData.save.cpp`)
-- `~rTbl2` (`shared/rAreaMasterSpotData.cpp`)
+- `rAreaMasterRankData::loadData` (`recompilation/src/DD_ONLINE/prog/rAreaMasterSpotData.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rAreaMasterRankData`, which the export leaves out
 
 ## Related
 
 - Base: [`cUIResource`](../shared/cUIResource.md)
-- The resource: [`rAreaMasterRankData`](../../resource-classes/gui-and-text/rAreaMasterRankData.md)
+- The resource class: [`rAreaMasterRankData`](../../resource-classes/gui-and-text/rAreaMasterRankData.md)
 
 <!-- data-model:generated end -->
 

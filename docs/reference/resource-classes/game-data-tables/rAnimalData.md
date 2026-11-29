@@ -24,7 +24,7 @@ The positions and orientations at which animals are placed in the player's room 
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 1 archive entry with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 1 of 1 file (all-roots run t649) |
+| Load | 1 of 1 file |
 | Save | own 0; derived 1 of 1 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole; every load method proven |
 
@@ -41,7 +41,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/MyRoom/scr/st0211/etc/st0211.aml` (344 bytes): 14 records of `cAnimalData` (48 bytes each), the first 5 shown. Decoded by the reconstruction's own load (the [harness](../../glossary.md#harness)'s field dump, golden t663), at [DWARF](../../glossary.md#dwarf)'s offsets and widths.
+`nativePC/rom/MyRoom/scr/st0211/etc/st0211.aml` (344 bytes): 14 records of `cAnimalData` (48 bytes each), the first 5 shown. Decoded by the reconstruction's own load (the [harness](../../glossary.md#harness)'s field dump), at [DWARF](../../glossary.md#dwarf)'s offsets and widths.
 
 | `mPos` † | `mAngle` † |
 | --- | --- |
@@ -58,7 +58,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 An `rAnimalData` lists positions and rotations of animals placed in a stage. The one file, `st0211.aml`, holds 14 records for stage 211, "Arisen's Room" (`stage_list.slt`); which animal stands there the file does not say *(inferred from the members' names)*.
 
 <!-- data-model:generated begin -->
-The classes `rAnimalData` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rAnimalData` holds its data in: 2 types with 2 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rAnimalData.mmd"
@@ -93,17 +93,9 @@ No data members.
 
 ### Readers
 
-- `allocData` (`rAnimalData/rAnimalData.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cAnimalData::MyDTI::newInstance` (`rAnimalData/rAnimalData.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rAnimalData/rAnimalData.cpp`)
-- `getDataNum` (`rAnimalData/rAnimalData.cpp`)
-- `load` (`rAnimalData/rAnimalData.cpp`)
-- `loadCore` (`rAnimalData/rAnimalData.cpp`)
-- `save` (`derived/rAnimalData.save.cpp`)
-- `uStageMyRoom::uStageMyRoom` (`shared/uStageMyRoom.cpp`)
-- `~rTbl2` (`rAnimalData/rAnimalData.cpp`)
+- `rTbl2<cAnimalData>::allocData` (`recompilation/src/DD_ONLINE/prog/rAnimalData.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rAnimalData`, which the export leaves out
+- `uStageMyRoom::uStageMyRoom` (`recompilation/src/DD_ONLINE/prog/uStageMyRoom.cpp`)
 
 <!-- data-model:generated end -->
 

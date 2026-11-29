@@ -43,20 +43,13 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `allocData` (`shared/rWeatherInfo.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rWeatherInfo.cpp`)
-- `getDataNum` (`shared/rWeatherInfo.cpp`)
-- `load` (`shared/rWeatherInfo.cpp`)
-- `loadCore` (`shared/rWeatherInfo.cpp`)
-- `rWeatherInfoTbl::loadData` (`shared/rWeatherInfo.cpp`)
-- `save` (`derived/rWeatherInfoTbl.save.cpp`)
-- `~rTbl2` (`shared/rWeatherInfo.cpp`)
+- `rTbl2<cWeatherInfo>::allocData` (`recompilation/src/DD_ONLINE/prog/rWeatherInfo.cpp`)
+- `rWeatherInfoTbl::loadData` (`recompilation/src/DD_ONLINE/prog/rWeatherInfo.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rWeatherInfoTbl`, which the export leaves out
 
 ## Related
 
 - Base: [`cWeatherObjectRes`](../shared/cWeatherObjectRes.md)
-- The resource: [`rWeatherInfoTbl`](../../resource-classes/stage-and-map/rWeatherInfoTbl.md)
+- The resource class: [`rWeatherInfoTbl`](../../resource-classes/stage-and-map/rWeatherInfoTbl.md)
 
 <!-- data-model:generated end -->

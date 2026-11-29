@@ -47,41 +47,34 @@
 
 ## Values
 
-No `cPawnAIAction` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over no file of the resource classes that hold `cPawnAIAction`, so no value of it is recorded. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `allocData` (`shared/rPawnAI.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cPrioThkCmd::addEnableActID` (`shared/rPriorityThink.cpp`)
-- `cPrioThkCmd::calcDoAction` (`shared/rPriorityThink.cpp`)
-- `cPrioThkCmd::getProperTarget` (`shared/rPriorityThink.cpp`)
-- `cPrioThkCmd::isEnableActInterSupportAfter` (`shared/rPriorityThink.cpp`)
-- `cPrioThkCmd::isEnableActInterSupportNearEm` (`shared/rPriorityThink.cpp`)
-- `cPrioThkCmd::isEnableActInterSupportPartyNoElmC` (`shared/rPriorityThink.cpp`)
-- `cPrioThkCmd::isEnableActInterSupportPartyNoEnchant` (`shared/rPriorityThink.cpp`)
-- `cPrioThkCmd::isEnableActInterSupportPre` (`shared/rPriorityThink.cpp`)
-- `cPrioThkCmd::isEnableActInterSupportSameElemWithOrder` (`shared/rPriorityThink.cpp`)
-- `cPrioThkCmdRetOrder::findPawnAIAction` (`shared/rPriorityThink.cpp`)
-- `cpPawnThink::isPawnOrderTargetCure` (`rPawnAIAction/cpPawnThink.cpp`)
-- `cpPawnThink::isPawnOrderTargetEnchant` (`rPawnAIAction/cpPawnThink.cpp`)
-- `cpPawnThink::isPawnOrderTargetOn` (`rPawnAIAction/cpPawnThink.cpp`)
-- `cpPawnThink::isPawnOrderTargetPowerDn` (`rPawnAIAction/cpPawnThink.cpp`)
-- `cpPawnThink::isPawnOrderTargetPowerDnOcd` (`rPawnAIAction/cpPawnThink.cpp`)
-- `cpPawnThink::isPawnOrderTargetPowerUp` (`rPawnAIAction/cpPawnThink.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rPawnAI.cpp`)
-- `getDataNum` (`shared/rPawnAI.cpp`)
-- `load` (`shared/rPawnAI.cpp`)
-- `loadCore` (`shared/rPawnAI.cpp`)
-- `rPawnAIAction::loadCore` (`shared/rPawnAI.cpp`)
-- `rPawnAIAction::loadData` (`shared/rPawnAI.cpp`)
-- and 2 more
+- `cPrioThkCmd::addEnableActID` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmd::calcDoAction` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmd::getProperTarget` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmd::isEnableActInterSupportAfter` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmd::isEnableActInterSupportNearEm` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmd::isEnableActInterSupportPartyNoElmC` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmd::isEnableActInterSupportPartyNoEnchant` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmd::isEnableActInterSupportPre` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmd::isEnableActInterSupportSameElemWithOrder` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmdRetOrder::findPawnAIAction` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cpPawnThink::isPawnOrderTargetCure` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
+- `cpPawnThink::isPawnOrderTargetEnchant` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
+- `cpPawnThink::isPawnOrderTargetOn` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
+- `cpPawnThink::isPawnOrderTargetPowerDn` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
+- `cpPawnThink::isPawnOrderTargetPowerDnOcd` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
+- `cpPawnThink::isPawnOrderTargetPowerUp` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
+- `rPawnAIAction::loadCore` (`recompilation/src/DD_ONLINE/prog/rPawnAI.cpp`)
+- `rPawnAIAction::loadData` (`recompilation/src/DD_ONLINE/prog/rPawnAI.cpp`)
+- `rTbl2<cPawnAIAction>::allocData` (`recompilation/src/DD_ONLINE/prog/rPawnAI.cpp`)
 
 ## Related
 
 - Base: [`cAIResource`](cAIResource.md)
-- The resource: [`rPawnAIAction`](../../resource-classes/ai-and-fsm/rPawnAIAction.md)
+- The resource class: [`rPawnAIAction`](../../resource-classes/ai-and-fsm/rPawnAIAction.md)
 
 <!-- data-model:generated end -->
 

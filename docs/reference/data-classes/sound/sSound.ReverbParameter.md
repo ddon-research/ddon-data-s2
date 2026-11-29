@@ -32,15 +32,15 @@
 
 ## Values
 
-No `sSound::ReverbParameter` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 354 files of the resource classes that hold `sSound::ReverbParameter`; no value of `sSound::ReverbParameter` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `rSoundReverb::cSoundReverbData::copy` (`rSoundReverb/rSoundReverb.cpp`)
-- `rSoundReverb::load` (`rSoundReverb/rSoundReverb.cpp`)
+- `rSoundReverb::cSoundReverbData::copy` (`recompilation/src/XFramework/rSoundReverb.cpp`)
+- `rSoundReverb::load` (`recompilation/src/XFramework/rSoundReverb.cpp`)
 
 ## Related
 
-- The resource: [`rSoundReverb`](../../resource-classes/sound/rSoundReverb.md)
+- The resource class: [`rSoundReverb`](../../resource-classes/sound/rSoundReverb.md)
 
 <!-- data-model:generated end -->

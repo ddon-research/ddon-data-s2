@@ -27,21 +27,13 @@ No field holds a printed value.
 
 ## Where the code reads it
 
-- `allocData` (`rAnimalData/rAnimalData.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cAnimalData::MyDTI::newInstance` (`rAnimalData/rAnimalData.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rAnimalData/rAnimalData.cpp`)
-- `getDataNum` (`rAnimalData/rAnimalData.cpp`)
-- `load` (`rAnimalData/rAnimalData.cpp`)
-- `loadCore` (`rAnimalData/rAnimalData.cpp`)
-- `rAnimalData::loadData` (`rAnimalData/rAnimalData.cpp`)
-- `save` (`derived/rAnimalData.save.cpp`)
-- `~rTbl2` (`rAnimalData/rAnimalData.cpp`)
+- `rAnimalData::loadData` (`recompilation/src/DD_ONLINE/prog/rAnimalData.cpp`)
+- `rTbl2<cAnimalData>::allocData` (`recompilation/src/DD_ONLINE/prog/rAnimalData.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rAnimalData`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rAnimalData`](../../resource-classes/game-data-tables/rAnimalData.md)
+- The resource class: [`rAnimalData`](../../resource-classes/game-data-tables/rAnimalData.md)
 
 <!-- data-model:generated end -->

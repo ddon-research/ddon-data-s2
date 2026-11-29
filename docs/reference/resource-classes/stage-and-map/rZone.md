@@ -49,7 +49,7 @@ A set of shapes laid out in space, grouped and indexed for fast lookup, that the
 A zone file divides space into shapes that switch something by place: sound (the `occ_`, `seg_` and `tri_` files of a [stage](../../glossary.md#stage)'s sounds), light and fog, effects, indoor and outdoor, units. Each layout element is one shape (a box over four ground points, a sphere, a box and so on) with a priority and an id into the contents pool, which holds what the element carries; group managers let a set of elements be switched as one, and a grid makes finding them fast. The category name at the head of the file says what kind of contents it holds. [Zones and navigation](../../../explanation/resources/stage-zones-and-navigation.md) explains the shapes and their users.
 
 <!-- data-model:generated begin -->
-The classes `rZone` holds its data in, from the DWARF layout records: 22 types with 116 fields, 8 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rZone` holds its data in: 22 types with 116 fields; of the types, its own code names 8 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rZone.mmd"
@@ -197,39 +197,39 @@ A class of 4 bytes (0x4); no base.
 
 ### Readers
 
-- `cDynamicBVHCollision::Node::MyDTI::newInstance` (`shared/cDynamicBVHCollision.cpp`)
-- `cSoundGeneratorLayoutInfo::setContentsIndex` (`shared/uSoundGenerator.cpp`)
-- `cSoundGeneratorListener::notified` (`shared/uSoundGenerator.cpp`)
-- `cSoundLayoutInfo::getOriginalShape` (`shared/uSoundZoneBase.cpp`)
-- `cSoundOcclusionLayoutInfo::setContentsIndex` (`shared/uSoundOcclusion.cpp`)
-- `cSoundOcclusionListener::notified` (`shared/uSoundOcclusion.cpp`)
-- `cSoundTriggerLayoutInfo::checkSetPanelType` (`shared/uSoundTrigger.cpp`)
-- `cSoundTriggerLayoutInfo::setContentsIndex` (`shared/uSoundTrigger.cpp`)
-- `cSoundTriggerListener::notified` (`shared/uSoundTrigger.cpp`)
-- `cZoneLayout::cInGameGroupManager::MyDTI::newInstance` (`shared/cZoneLayout.cpp`)
-- `cZoneListener::registerTargetZoneLayout` (`shared/cZoneListener.cpp`)
-- `cZoneListenerEffectColor::notified` (`shared/cZoneListenerEffect.cpp`)
-- `cZoneListenerEffectEFL::getLayoutElement` (`shared/cZoneListenerEffect.cpp`)
-- `cZoneListenerEffectEFL::notified` (`shared/cZoneListenerEffect.cpp`)
-- `cZoneListenerLight::notified` (`rLayout/cZoneListenerLight.cpp`)
-- `cZoneMultiListener::notified` (`shared/cZoneListenerMulti.cpp`)
-- `cZoneMultiStack::addZone` (`shared/cZoneListenerMulti.cpp`)
-- `cZoneMultiStack::createZoneContactInfo` (`shared/cZoneListenerMulti.cpp`)
-- `cZoneMultiStack::isContactShape` (`shared/cZoneListenerMulti.cpp`)
-- `cZoneMultiStackNode::setZone` (`shared/cZoneListenerMulti.cpp`)
-- `cZoneUnitCtrl::callbackNotified` (`shared/cZoneUnitCtrl.cpp`)
-- `nCollision::cCollisionNodeGroup::registDynamicBVHNode` (`shared/nCollisionNode.cpp`)
-- `nSoundZone::getContentsFromLayout` (`shared/nSoundZone.cpp`)
-- `nSoundZone::getContentsFromZoneLayout` (`shared/nSoundZone.cpp`)
-- `nSoundZone::getLayoutInfoFromZoneLayout` (`shared/nSoundZone.cpp`)
-- and 112 more
+- `AreaHitShape::getZone` (`recompilation/src/DD_ONLINE/prog/cAreaHit.cpp`)
+- `AreaHitShape::setZone` (`recompilation/src/DD_ONLINE/prog/cAreaHit.cpp`)
+- `cSoundGeneratorLayoutInfo::setContentsIndex` (`recompilation/src/DD_ONLINE/prog/uSoundGenerator.cpp`)
+- `cSoundGeneratorListener::notified` (`recompilation/src/DD_ONLINE/prog/uSoundGenerator.cpp`)
+- `cSoundLayoutInfo::getOriginalShape` (`recompilation/src/DD_ONLINE/prog/uSoundZoneBase.cpp`)
+- `cSoundOcclusionLayoutInfo::setContentsIndex` (`recompilation/src/DD_ONLINE/prog/uSoundOcclusion.cpp`)
+- `cSoundOcclusionListener::notified` (`recompilation/src/DD_ONLINE/prog/uSoundOcclusion.cpp`)
+- `cSoundTriggerLayoutInfo::checkSetPanelType` (`recompilation/src/DD_ONLINE/prog/uSoundTrigger.cpp`)
+- `cSoundTriggerLayoutInfo::setContentsIndex` (`recompilation/src/DD_ONLINE/prog/uSoundTrigger.cpp`)
+- `cSoundTriggerListener::notified` (`recompilation/src/DD_ONLINE/prog/uSoundTrigger.cpp`)
+- `cZoneListener::registerTargetZoneLayout` (`recompilation/src/XFramework/cZoneListener.cpp`)
+- `cZoneListenerEffectColor::notified` (`recompilation/src/DD_ONLINE/prog/cZoneListenerEffect.cpp`)
+- `cZoneListenerEffectEFL::getLayoutElement` (`recompilation/src/DD_ONLINE/prog/cZoneListenerEffect.cpp`)
+- `cZoneListenerEffectEFL::notified` (`recompilation/src/DD_ONLINE/prog/cZoneListenerEffect.cpp`)
+- `cZoneListenerLight::notified` (`recompilation/src/DD_ONLINE/prog/cZoneListenerLight.cpp`)
+- `cZoneMultiListener::notified` (`recompilation/src/DD_ONLINE/prog/cZoneListenerMulti.cpp`)
+- `cZoneMultiStack::addZone` (`recompilation/src/DD_ONLINE/prog/cZoneListenerMulti.cpp`)
+- `cZoneMultiStack::createZoneContactInfo` (`recompilation/src/DD_ONLINE/prog/cZoneListenerMulti.cpp`)
+- `cZoneMultiStack::isContactShape` (`recompilation/src/DD_ONLINE/prog/cZoneListenerMulti.cpp`)
+- `cZoneMultiStackNode::setZone` (`recompilation/src/DD_ONLINE/prog/cZoneListenerMulti.cpp`)
+- `cZoneUnitCtrl::callbackNotified` (`recompilation/src/DD_ONLINE/prog/cZoneUnitCtrl.cpp`)
+- `nCollision::cCollisionNodeGroup::registDynamicBVHNode` (`recompilation/src/XFramework/nCollisionNode.cpp`)
+- `nSoundZone::getContentsFromLayout` (`recompilation/src/generated/shared/nSoundZone.cpp`)
+- `nSoundZone::getContentsFromZoneLayout` (`recompilation/src/generated/shared/nSoundZone.cpp`)
+- `nSoundZone::getLayoutInfoFromZoneLayout` (`recompilation/src/generated/shared/nSoundZone.cpp`)
+- and 109 more
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (3141 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+No value source: the reconstruction's own `load` ran over 3,141 files of this class, and no value of them is recorded; ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
 
 <!-- data-model:statistics end -->
 

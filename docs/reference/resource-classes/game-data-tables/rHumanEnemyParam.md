@@ -24,7 +24,7 @@ The stats of a human enemy (an enemy built like a player character, under `obj/h
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 76 loose files; 76 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 76 of 76 files (all-roots run t649) |
+| Load | 76 of 76 files |
 | Save | own 0; derived 76 of 76 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -43,7 +43,7 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cHumanEnemyParam>::load` (0x1
 
 ## Sample values
 
-`nativePC/rom/EM/EM011000/obj/hmem/em011000/params/em011000.hmeparam` (1,296 bytes): 14 records of `cHumanEnemyParam` (144 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/EM/EM011000/obj/hmem/em011000/params/em011000.hmeparam` (1,296 bytes): 14 records of `cHumanEnemyParam` (144 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mMaxHp` | `mGuardDef` | `mWepAtk` | `mWepMAtk` | `mGuardCounterCnt` | `mReturnTerritoryContTime` | `mBeardownEffective` |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -58,7 +58,7 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cHumanEnemyParam>::load` (0x1
 A human enemy's stats by level: each [`cHumanEnemyParam`](../../data-classes/game-data-tables/cHumanEnemyParam.md) is a whole player-style [`nJobParam::cJobInfo`](../../data-classes/game-data-tables/nJobParam.cJobInfo.md) (attack, defence, every resistance) plus the enemy's HP, guard and weapon power. 76 files, 924 records. See [Human enemies and jobs](../../../explanation/resources/human-enemies-and-jobs.md).
 
 <!-- data-model:generated begin -->
-The classes `rHumanEnemyParam` holds its data in, from the DWARF layout records: 3 types with 52 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rHumanEnemyParam` holds its data in: 3 types with 52 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rHumanEnemyParam.mmd"
@@ -94,30 +94,16 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cContextPlayerInfo::applyAbility` (`shared/cContextPlayerInfo.cpp`)
-- `cContextPlayerInfo::calcBadStatus` (`shared/cContextPlayerInfo.cpp`)
-- `cContextPlayerInfo::calcGoodStatus` (`shared/cContextPlayerInfo.cpp`)
-- `cHumanEnemyParam::MyDTI::newInstance` (`rHumanEnemyParam/rHumanEnemyParam.cpp`)
-- `cNetGameServer::copyJobData` (`shared/cNetGameServer.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rHumanEnemyParam/rHumanEnemyParam.cpp`)
-- `getData` (`shared/rTbl2.cpp`)
-- `getDataNum` (`rHumanEnemyParam/rHumanEnemyParam.cpp`)
-- `getDataNum` (`shared/rTbl2.cpp`)
-- `load` (`rHumanEnemyParam/rHumanEnemyParam.cpp`)
-- `load` (`shared/rTbl2.cpp`)
-- `loadCore` (`rHumanEnemyParam/rHumanEnemyParam.cpp`)
-- `loadCore` (`shared/rTbl2.cpp`)
-- `nJobParam::cJobInfo::MyDTI::newInstance` (`shared/nJobParam.cpp`)
-- `rJobBaseParam::loadData` (`shared/cContextPlayerInfo.cpp`)
-- `sNpcManager::calcJobParam` (`rLayout/sNpcManager.cpp`)
-- `save` (`derived/rHumanEnemyParam.save.cpp`)
-- `save` (`derived/rJobBaseParam.save.cpp`)
-- `uGUIArisenCard::initStatus` (`shared/uGUIArisenCard.cpp`)
-- `uGUIBase::setExpGauge` (`shared/uGUIBase.cpp`)
-- `~rTbl2` (`rHumanEnemyParam/rHumanEnemyParam.cpp`)
-- `~rTbl2` (`shared/rTbl2.cpp`)
+- `cContextPlayerInfo::applyAbility` (`recompilation/src/DD_ONLINE/prog/cContextPlayerInfo.cpp`)
+- `cContextPlayerInfo::calcBadStatus` (`recompilation/src/DD_ONLINE/prog/cContextPlayerInfo.cpp`)
+- `cContextPlayerInfo::calcGoodStatus` (`recompilation/src/DD_ONLINE/prog/cContextPlayerInfo.cpp`)
+- `cNetGameServer::copyJobData` (`recompilation/src/DD_ONLINE/prog/cNetGameServer.cpp`)
+- `rJobBaseParam::loadData` (`recompilation/src/DD_ONLINE/prog/cContextPlayerInfo.cpp`)
+- `sNpcManager::calcJobParam` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rHumanEnemyParam`, which the export leaves out
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rJobBaseParam`, which the export leaves out
+- `uGUIArisenCard::initStatus` (`recompilation/src/DD_ONLINE/prog/uGUIArisenCard.cpp`)
+- `uGUIBase::setExpGauge` (`recompilation/src/DD_ONLINE/prog/uGUIBase.cpp`)
 
 <!-- data-model:generated end -->
 

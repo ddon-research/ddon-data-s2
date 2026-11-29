@@ -34,19 +34,18 @@
 
 ## Values
 
-No `cOutlineParam` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 1 file of the resource classes that hold `cOutlineParam`; no value of `cOutlineParam` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `cOutlineCtrl::request` (`shared/rOutlineParamList.cpp`)
-- `cOutlineParam::MyDTI::newInstance` (`shared/rOutlineParamList.cpp`)
-- `cpOcdCtrl::setupOcdCycleEffect` (`shared/cpOcdCtrl.cpp`)
-- `rOutlineParamList::getParam` (`shared/rOutlineParamList.cpp`)
-- `sEffectExt::getOutlineParam` (`shared/sEffectExt.cpp`)
+- `cOutlineCtrl::request` (`recompilation/src/DD_ONLINE/prog/rOutlineParamList.cpp`)
+- `cpOcdCtrl::setupOcdCycleEffect` (`recompilation/src/DD_ONLINE/prog/cpOcdCtrl.cpp`)
+- `rOutlineParamList::getParam` (`recompilation/src/DD_ONLINE/prog/rOutlineParamList.cpp`)
+- `sEffectExt::getOutlineParam` (`recompilation/src/DD_ONLINE/prog/sEffectExt.cpp`)
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rOutlineParamList`](../../resource-classes/game-data-other/rOutlineParamList.md)
+- The resource class: [`rOutlineParamList`](../../resource-classes/game-data-other/rOutlineParamList.md)
 
 <!-- data-model:generated end -->

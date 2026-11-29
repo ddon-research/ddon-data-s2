@@ -24,7 +24,7 @@ The equipment lists of human enemies: each list has an id and the item ids of th
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 1 of 1 file (all-roots run t649) |
+| Load | 1 of 1 file |
 | Save | own 0; derived 1 of 1 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -44,7 +44,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/game_common/param/hmem/equiplist.hmeq` (2,516 bytes): 57 records of `cHumanEnemyEquip` (56 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/game_common/param/hmem/equiplist.hmeq` (2,516 bytes): 57 records of `cHumanEnemyEquip` (56 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
 | --- | --- | --- | --- | --- | --- |
@@ -64,7 +64,7 @@ The first 8 of 11 members. [ddon-extractor](../../glossary.md#ddon-extractor)'s 
 What human enemies wear and wield: 57 [`cHumanEnemyEquip`](../../data-classes/game-data-tables/cHumanEnemyEquip.md) lists of ten item ids, one per equipment slot; the items are human-enemy entries of the item list (`人敵用`, "for human enemies", with the model's name, as 9910 `ab210060`). A [preset](rHumanEnemyPreset.md) names a list. See [Human enemies and jobs](../../../explanation/resources/human-enemies-and-jobs.md).
 
 <!-- data-model:generated begin -->
-The classes `rHumanEnemyEquip` holds its data in, from the DWARF layout records: 2 types with 11 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rHumanEnemyEquip` holds its data in: 2 types with 11 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rHumanEnemyEquip.mmd"
@@ -99,17 +99,9 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cEquipData::setHumanEnemyEquip` (`shared/cEquipData.cpp`)
-- `cHumanEnemyEquip::MyDTI::newInstance` (`rHumanEnemyEquip/rHumanEnemyEquip.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rHumanEnemyEquip/rHumanEnemyEquip.cpp`)
-- `getDataNum` (`rHumanEnemyEquip/rHumanEnemyEquip.cpp`)
-- `load` (`rHumanEnemyEquip/rHumanEnemyEquip.cpp`)
-- `loadCore` (`rHumanEnemyEquip/rHumanEnemyEquip.cpp`)
-- `sEnemyManager::getHumanEnemyEquipData` (`shared/sEnemyManager.cpp`)
-- `save` (`derived/rHumanEnemyEquip.save.cpp`)
-- `~rTbl2` (`rHumanEnemyEquip/rHumanEnemyEquip.cpp`)
+- `cEquipData::setHumanEnemyEquip` (`recompilation/src/DD_ONLINE/prog/cEquipData.cpp`)
+- `sEnemyManager::getHumanEnemyEquipData` (`recompilation/src/DD_ONLINE/prog/sEnemyManager.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rHumanEnemyEquip`, which the export leaves out
 
 <!-- data-model:generated end -->
 
@@ -150,7 +142,7 @@ Each run of digits is `#`.
 | `mAccessoryId` | 0x2c | 57 | 12 | `0` | `11209` | `0` (38), `9916` (5), `9911` (2) |
 | `mJewelry` | 0x30 | 57 | 1 | `0` | `0` | `0` (57) |
 
-Names from [`names.tsv`](../../names/names.tsv), the game's message files: `ui/gui_cmn/ui/00_message/common/item_name.gmd` (`ITEM_NAME_3189`, `ITEM_NAME_3192`, `ITEM_NAME_3696`, `ITEM_NAME_6007`, `ITEM_NAME_6009`, `ITEM_NAME_6145`, `ITEM_NAME_9584`, `ITEM_NAME_9586`, `ITEM_NAME_9613`).
+The names come from the game's message files (`item_name.gmd`), joined to the ids as the [name index](../../names/index.md) describes.
 
 #### Decoded sample
 

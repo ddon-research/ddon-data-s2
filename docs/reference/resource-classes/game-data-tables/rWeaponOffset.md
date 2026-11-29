@@ -24,7 +24,7 @@ Where the player's weapons attach: each record gives a constraint type, then for
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 3 loose files; 3 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 3 of 3 files (all-roots run t649) |
+| Load | 3 of 3 files |
 | Save | own 0; derived 3 of 3 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -44,7 +44,7 @@ The vectors are 12 bytes each on disk. No `save` of its own; the reconstruction'
 
 ## Sample values
 
-`nativePC/rom/Human/obj/pl/pl000000/param/weapon_offset/primary.wpn_ofs` (1,988 bytes): 15 records of `cWeaponOffset` (208 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/Human/obj/pl/pl000000/param/weapon_offset/primary.wpn_ofs` (1,988 bytes): 15 records of `cWeaponOffset` (208 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
 | --- | --- | --- | --- | --- | --- |
@@ -64,7 +64,7 @@ The first 8 of 17 members. † [ddon-extractor](../../glossary.md#ddon-extractor
 Where the player's weapons attach: [`cWeaponOffset`](../../data-classes/game-data-tables/cWeaponOffset.md) records of a joint, rotation, offset and body-fat value for four poses (normal, held, damaged, special), for primary, secondary and other weapons.
 
 <!-- data-model:generated begin -->
-The classes `rWeaponOffset` holds its data in, from the DWARF layout records: 2 types with 17 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rWeaponOffset` holds its data in: 2 types with 17 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rWeaponOffset.mmd"
@@ -99,15 +99,7 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cWeaponOffset::MyDTI::newInstance` (`rWeaponOffset/rWeaponOffset.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rWeaponOffset/rWeaponOffset.cpp`)
-- `getDataNum` (`rWeaponOffset/rWeaponOffset.cpp`)
-- `load` (`rWeaponOffset/rWeaponOffset.cpp`)
-- `loadCore` (`rWeaponOffset/rWeaponOffset.cpp`)
-- `save` (`derived/rWeaponOffset.save.cpp`)
-- `~rTbl2` (`rWeaponOffset/rWeaponOffset.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rWeaponOffset`, which the export leaves out
 
 <!-- data-model:generated end -->
 

@@ -39,7 +39,7 @@ The header holds `magic`, `version`, `parts_num`, `montage_num`, `montage_max`, 
 The enemies' montages: the same idea as [rDDOModelMontage](rDDOModelMontage.md), each montage eight part kinds and a colour set (specular and albedo), without the hide, sound and body tables; 336 files. The names and the load are the evidence.
 
 <!-- data-model:generated begin -->
-The classes `rDDOModelMontageEm` holds its data in, from the DWARF layout records: 5 types with 23 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rDDOModelMontageEm` holds its data in: 5 types with 23 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rDDOModelMontageEm.mmd"
@@ -131,16 +131,16 @@ A struct of 12 bytes (0xc); no base.
 
 ### Readers
 
-- `cpEmMontageCtrl::setEmMontage` (`rAIFSM/cpEmMontageCtrl.cpp`)
-- `cpStatusChange::setEmMotageResource` (`shared/cpStatusChange.cpp`)
-- `save` (`derived/rDDOModelMontageEm.save.cpp`)
+- `cpEmMontageCtrl::setEmMontage` (`recompilation/src/DD_ONLINE/prog/cpEmMontageCtrl.cpp`)
+- `cpStatusChange::setEmMotageResource` (`recompilation/src/DD_ONLINE/prog/cpStatusChange.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rDDOModelMontageEm`, which the export leaves out
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (336 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+No value source: the reconstruction's own `load` ran over 336 files of this class, and no value of them is recorded; ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
 
 <!-- data-model:statistics end -->
 

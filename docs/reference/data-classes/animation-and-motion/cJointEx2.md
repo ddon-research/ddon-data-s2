@@ -26,39 +26,31 @@
 
 ## Values
 
-Over every file in which the reconstruction's own `load`, run over the client's files, stored `cJointEx2` records: 1102 records in 120 files. Generated from the client's files; do not edit by hand.
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cJointEx2` records: 1,102 records in 120 files. Generated from the client's files; do not edit by hand.
 
 ### Field values
 
 | Field | Offset | Values | Distinct | Least | Greatest | Commonest |
 | --- | --- | --- | --- | --- | --- | --- |
-| `mJntNo` | 0x8 | 1102 | 33 | `54` | `251` | `58` (105), `54` (104), `57` (94) |
-| `mRefJntNo` | 0x9 | 1102 | 33 | `4` | `117` | `6` (116), `12` (110), `8` (110) |
-| `mAxis` | 0xa | 1102 | 6 | `1` | `7` | `7` (410), `1` (363), `2` (122) |
-| `mLimitAxis` | 0xb | 1102 | 2 | `0` | `3` | `0` (1098), `3` (4) |
-| `mRate` | 0xc | 1102 | 2 | `0.5` | `1` | `0.5` (1098), `1` (4) |
-| `mTwistRate` | 0x10 | 1102 | 3 | `0` | `0.8` | `0` (1031), `0.25` (62), `0.8` (9) |
-| `mLimitMin` | 0x30 | 1102 | 2 | `-180` | `0` | `0` (1100), `-180` (2) |
-| `mLimitMax` | 0x34 | 1102 | 2 | `0` | `180` | `0` (1100), `180` (2) |
+| `mJntNo` | 0x8 | 1,102 | 33 | `54` | `251` | `58` (105), `54` (104), `57` (94) |
+| `mRefJntNo` | 0x9 | 1,102 | 33 | `4` | `117` | `6` (116), `12` (110), `8` (110) |
+| `mAxis` | 0xa | 1,102 | 6 | `1` | `7` | `7` (410), `1` (363), `2` (122) |
+| `mLimitAxis` | 0xb | 1,102 | 2 | `0` | `3` | `0` (1,098), `3` (4) |
+| `mRate` | 0xc | 1,102 | 2 | `0.5` | `1` | `0.5` (1,098), `1` (4) |
+| `mTwistRate` | 0x10 | 1,102 | 3 | `0` | `0.8` | `0` (1,031), `0.25` (62), `0.8` (9) |
+| `mLimitMin` | 0x30 | 1,102 | 2 | `-180` | `0` | `0` (1,100), `-180` (2) |
+| `mLimitMax` | 0x34 | 1,102 | 2 | `0` | `180` | `0` (1,100), `180` (2) |
 
 ## Where the code reads it
 
-- `allocData` (`rJointEx2/rJointEx2.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cJointEx2::MyDTI::newInstance` (`rJointEx2/rJointEx2.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rJointEx2/rJointEx2.cpp`)
-- `getDataNum` (`rJointEx2/rJointEx2.cpp`)
-- `load` (`rJointEx2/rJointEx2.cpp`)
-- `loadCore` (`rJointEx2/rJointEx2.cpp`)
-- `rJointEx2::loadCore` (`rJointEx2/rJointEx2.cpp`)
-- `rJointEx2::loadData` (`rJointEx2/rJointEx2.cpp`)
-- `save` (`derived/rJointEx2.save.cpp`)
-- `~rTbl2` (`rJointEx2/rJointEx2.cpp`)
+- `rJointEx2::loadCore` (`recompilation/src/DD_ONLINE/prog/rJointEx2.cpp`)
+- `rJointEx2::loadData` (`recompilation/src/DD_ONLINE/prog/rJointEx2.cpp`)
+- `rTbl2<cJointEx2>::allocData` (`recompilation/src/DD_ONLINE/prog/rJointEx2.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rJointEx2`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rJointEx2`](../../resource-classes/animation-and-motion/rJointEx2.md)
+- The resource class: [`rJointEx2`](../../resource-classes/animation-and-motion/rJointEx2.md)
 
 <!-- data-model:generated end -->

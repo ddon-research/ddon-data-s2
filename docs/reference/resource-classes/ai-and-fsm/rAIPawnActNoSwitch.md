@@ -42,7 +42,7 @@ The class has no `save`; the [round trip](../../glossary.md#round-trip) uses the
 
 ## Sample values
 
-`nativePC/rom/pawn/pw/pw_act_sw_00.pas` (252 bytes): 15 records of `cAIPawnActNoSwitch` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/pawn/pw/pw_act_sw_00.pas` (252 bytes): 15 records of `cAIPawnActNoSwitch` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mEmActNo` | `mPwActNo` |
 | --- | --- |
@@ -59,7 +59,7 @@ The class has no `save`; the [round trip](../../glossary.md#round-trip) uses the
 A pawn reacts to what enemies do: this table maps an enemy action number to the pawn action it answers with, and flags of the switch's type. The names are the evidence; ddon-extractor reads the same three fields. *(inferred)*
 
 <!-- data-model:generated begin -->
-The classes `rAIPawnActNoSwitch` holds its data in, from the DWARF layout records: 3 types with 4 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rAIPawnActNoSwitch` holds its data in: 3 types with 4 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rAIPawnActNoSwitch.mmd"
@@ -95,19 +95,11 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rAIPawnActNoSwitch.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cAIPawnActNoSwitch::MyDTI::newInstance` (`shared/rAIPawnActNoSwitch.cpp`)
-- `cpPawnThink::addAIPawnActNoSwitchRes` (`rPawnAIAction/cpPawnThink.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rAIPawnActNoSwitch.cpp`)
-- `getDataNum` (`shared/rAIPawnActNoSwitch.cpp`)
-- `load` (`shared/rAIPawnActNoSwitch.cpp`)
-- `loadCore` (`shared/rAIPawnActNoSwitch.cpp`)
-- `save` (`derived/rAIPawnActNoSwitch.save.cpp`)
-- `table_rAIPawnActNoSwitch` (`derived/rAIPawnActNoSwitch.save.cpp`)
-- `~MtTypedArray` (`rPawnAIAction/cpPawnThink.cpp`)
-- `~rTbl2` (`shared/rAIPawnActNoSwitch.cpp`)
+- `cpPawnThink::addAIPawnActNoSwitchRes` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
+- `rAIPawnEmParam::loadData` (`recompilation/src/DD_ONLINE/prog/rAIPawnEmParam.cpp`)
+- `rTbl2<cAIPawnActNoSwitch>::allocData` (`recompilation/src/DD_ONLINE/prog/rAIPawnActNoSwitch.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rAIPawnActNoSwitch`, which the export leaves out
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rAIPawnActNoSwitch`, which the export leaves out
 
 <!-- data-model:generated end -->
 

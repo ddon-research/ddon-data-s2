@@ -34,7 +34,7 @@ The [rTbl2](../../formats/rtbl2.md) table loads through `rTbl2<cPushRate>::load`
 
 ## Sample values
 
-`nativePC/rom/collision_common/etc/collision/fix.push_rate` (152 bytes): 6 records of `cPushRate` (32 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/collision_common/etc/collision/fix.push_rate` (152 bytes): 6 records of `cPushRate` (32 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mRate` † |
 | --- |
@@ -51,7 +51,7 @@ The [rTbl2](../../formats/rtbl2.md) table loads through `rTbl2<cPushRate>::load`
 The push rate tables hold records of six rates *(inferred: how strongly characters push each other, from the name)*; what each of the six slots is is not in [DWARF](../../glossary.md#dwarf).
 
 <!-- data-model:generated begin -->
-The classes `rPushRate` holds its data in, from the DWARF layout records: 2 types with 1 field, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rPushRate` holds its data in: 2 types with 1 field; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rPushRate.mmd"
@@ -86,16 +86,8 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cPushRate::MyDTI::newInstance` (`rPushRate/rPushRate.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rPushRate/rPushRate.cpp`)
-- `getDataNum` (`rPushRate/rPushRate.cpp`)
-- `load` (`rPushRate/rPushRate.cpp`)
-- `loadCore` (`rPushRate/rPushRate.cpp`)
-- `sObjCollision::createResource` (`shared/sObjCollision.cpp`)
-- `save` (`derived/rPushRate.save.cpp`)
-- `~rTbl2` (`rPushRate/rPushRate.cpp`)
+- `sObjCollision::createResource` (`recompilation/src/DD_ONLINE/prog/sObjCollision.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rPushRate`, which the export leaves out
 
 <!-- data-model:generated end -->
 

@@ -40,7 +40,7 @@ The game cannot write these files: `rFieldMapData` inherits `cResource::save`, w
 
 ## Sample values
 
-`nativePC/rom/scr/lm/landMarkField01/scr/lm/landMarkField01.fmd` (8,499 bytes): 207 records of `rFieldMapData::Data` (80 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/scr/lm/landMarkField01/scr/lm/landMarkField01.fmd` (8,499 bytes): 207 records of `rFieldMapData::Data` (80 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
 | --- | --- | --- | --- | --- | --- |
@@ -60,7 +60,7 @@ The first 8 of 10 members. † [ddon-extractor](../../glossary.md#ddon-extractor
 Field map data is what the field map draws on top of the terrain: text labels, caves, doors, area warps, water lines and other markers, 797 over 77 files. Each marker has a kind, a message, a position on the map and in the world, and a [quest](../../glossary.md#quest) that makes it appear; a door or cave can name the stage it leads to. Quest 1, which ddon-extractor names Resolutions and Omens through the quest [GMD](../../glossary.md#gmd), shows most of them.
 
 <!-- data-model:generated begin -->
-The classes `rFieldMapData` holds its data in, from the DWARF layout records: 3 types with 10 fields, 3 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rFieldMapData` holds its data in: 3 types with 10 fields; of the types, its own code names 3 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rFieldMapData.mmd"
@@ -116,7 +116,7 @@ No data members.
 
 ### Readers
 
-- `save` (`derived/rFieldMapData.save.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rFieldMapData`, which the export leaves out
 
 <!-- data-model:generated end -->
 
@@ -125,7 +125,7 @@ No data members.
 <!-- data-model:statistics begin -->
 From the reconstruction's own `load`, run over the client's files: 797 records of `rFieldMapData::Data` in 77 files. Generated from the client's files; do not edit by hand.
 
-ddon-extractor's JSON agrees on all 4782 values compared in 77 files.
+ddon-extractor's JSON agrees on all 4,782 values compared in 77 files.
 
 #### Records per file
 

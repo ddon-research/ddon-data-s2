@@ -45,26 +45,18 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rAIPawnOrder.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cAIPawnOrderParam::MyDTI::newInstance` (`shared/rAIPawnOrder.cpp`)
-- `cPrioThkCmdRetOrder::findPawnAIAction` (`shared/rPriorityThink.cpp`)
-- `cpPawnThink::isPawnOrderTargetOn` (`rPawnAIAction/cpPawnThink.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rAIPawnOrder.cpp`)
-- `getDataNum` (`shared/rAIPawnOrder.cpp`)
-- `load` (`shared/rAIPawnOrder.cpp`)
-- `loadCore` (`shared/rAIPawnOrder.cpp`)
-- `rAIPawnOrder::loadCore` (`shared/rAIPawnOrder.cpp`)
-- `rAIPawnOrder::loadData` (`shared/rAIPawnOrder.cpp`)
-- `sAIPawnSys::getPawnOrderFormId` (`shared/sAIPawnSys.cpp`)
-- `save` (`derived/rAIPawnOrder.save.cpp`)
-- `~rTbl2` (`shared/rAIPawnOrder.cpp`)
+- `cPrioThkCmdRetOrder::findPawnAIAction` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cpPawnThink::isPawnOrderTargetOn` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
+- `rAIPawnOrder::loadCore` (`recompilation/src/DD_ONLINE/prog/rAIPawnOrder.cpp`)
+- `rAIPawnOrder::loadData` (`recompilation/src/DD_ONLINE/prog/rAIPawnOrder.cpp`)
+- `rTbl2<cAIPawnOrderParam>::allocData` (`recompilation/src/DD_ONLINE/prog/rAIPawnOrder.cpp`)
+- `sAIPawnSys::getPawnOrderFormId` (`recompilation/src/DD_ONLINE/prog/sAIPawnSys.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rAIPawnOrder`, which the export leaves out
 
 ## Related
 
 - Base: [`cAIResource`](cAIResource.md)
-- The resource: [`rAIPawnOrder`](../../resource-classes/ai-and-fsm/rAIPawnOrder.md)
+- The resource class: [`rAIPawnOrder`](../../resource-classes/ai-and-fsm/rAIPawnOrder.md)
 
 <!-- data-model:generated end -->
 

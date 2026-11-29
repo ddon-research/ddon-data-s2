@@ -1,7 +1,7 @@
 # Stage and map data classes
 
 <!-- data-model:generated begin -->
-This page lists the classes the [Stage and map](../../resource-classes/stage-and-map/index.md) resource classes hold their data in: 94 classes reached from 22 resource classes. Generated from the client's files; do not edit by hand.
+This page lists the classes the [Stage and map](../../resource-classes/stage-and-map/index.md) resource classes hold their data in: 94 classes reached from 22 resource classes. Generated from the reconstruction's layout records; do not edit by hand.
 
 Overviews: [Layout data classes](layout.md).
 

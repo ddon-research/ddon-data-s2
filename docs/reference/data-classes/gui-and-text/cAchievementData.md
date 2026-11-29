@@ -22,36 +22,28 @@
 
 ## Values
 
-Over every file in which the reconstruction's own `load`, run over the client's files, stored `cAchievementData` records: 1318 records in 1 file. Generated from the client's files; do not edit by hand.
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cAchievementData` records: 1,318 records in 1 file. Generated from the client's files; do not edit by hand.
 
 ### Field values
 
 | Field | Offset | Values | Distinct | Least | Greatest | Commonest |
 | --- | --- | --- | --- | --- | --- | --- |
-| `mID` | 0x8 | 1318 | 1318 | `450` | `2548` | `1000` (1), `1001` (1), `1002` (1) |
-| `mTargetNum` | 0xc | 1318 | 94 | `1` | `100000` | `100` (102), `10` (84), `50` (81) |
-| `mMessageIndex` | 0x10 | 1318 | 1318 | `0` | `1317` | `0` (1), `1` (1), `10` (1) |
-| `mCategory` | 0x14 | 1318 | 5 | `1` | `5` | `5` (825), `2` (280), `3` (98) |
-| `mTrophy` | 0x15 | 1318 | 4 | `0` | `4` | `0` (790), `4` (232), `2` (162) |
+| `mID` | 0x8 | 1,318 | 1,318 | `450` | `2548` | `1000` (1), `1001` (1), `1002` (1) |
+| `mTargetNum` | 0xc | 1,318 | 94 | `1` | `100000` | `100` (102), `10` (84), `50` (81) |
+| `mMessageIndex` | 0x10 | 1,318 | 1,318 | `0` | `1317` | `0` (1), `1` (1), `10` (1) |
+| `mCategory` | 0x14 | 1,318 | 5 | `1` | `5` | `5` (825), `2` (280), `3` (98) |
+| `mTrophy` | 0x15 | 1,318 | 4 | `0` | `4` | `0` (790), `4` (232), `2` (162) |
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cAchievementData::MyDTI::newInstance` (`shared/rAchievement.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rAchievement.cpp`)
-- `getDataNum` (`shared/rAchievement.cpp`)
-- `load` (`shared/rAchievement.cpp`)
-- `loadCore` (`shared/rAchievement.cpp`)
-- `rAchievement::loadData` (`shared/rAchievement.cpp`)
-- `sGUIExt::getAchievementData` (`shared/sGUIExt.cpp`)
-- `save` (`derived/rAchievement.save.cpp`)
-- `~rTbl2` (`shared/rAchievement.cpp`)
+- `rAchievement::loadData` (`recompilation/src/DD_ONLINE/prog/rAchievement.cpp`)
+- `sGUIExt::getAchievementData` (`recompilation/src/DD_ONLINE/prog/sGUIExt.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rAchievement`, which the export leaves out
 
 ## Related
 
 - Base: [`cUIResource`](../shared/cUIResource.md)
-- The resource: [`rAchievement`](../../resource-classes/gui-and-text/rAchievement.md)
+- The resource class: [`rAchievement`](../../resource-classes/gui-and-text/rAchievement.md)
 
 <!-- data-model:generated end -->
 

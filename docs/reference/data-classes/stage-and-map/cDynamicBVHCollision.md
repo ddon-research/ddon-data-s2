@@ -37,15 +37,15 @@
 
 ## Values
 
-No `cDynamicBVHCollision` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 3,141 files of the resource classes that hold `cDynamicBVHCollision`; no value of `cDynamicBVHCollision` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `sCollision::cSbcSkinMesh::getDBVTDynamicSbc` (`shared/sCollision.cpp`)
+- `sCollision::cSbcSkinMesh::getDBVTDynamicSbc` (`recompilation/src/XFramework/sCollision.cpp`)
 
 ## Related
 
 - Base: [`nCollision::cAllocaterIntermediate`](nCollision.cAllocaterIntermediate.md)
-- The resource: [`rZone`](../../resource-classes/stage-and-map/rZone.md)
+- The resource class: [`rZone`](../../resource-classes/stage-and-map/rZone.md)
 
 <!-- data-model:generated end -->

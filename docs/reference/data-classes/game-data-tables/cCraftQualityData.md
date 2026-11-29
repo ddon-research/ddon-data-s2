@@ -42,21 +42,13 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cCraftPlusItem::getQualityResource` (`shared/cCraftPlusItem.cpp`)
-- `cCraftQualityData::MyDTI::newInstance` (`rCraftQuality/rCraftQuality.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rCraftQuality/rCraftQuality.cpp`)
-- `getDataNum` (`rCraftQuality/rCraftQuality.cpp`)
-- `load` (`rCraftQuality/rCraftQuality.cpp`)
-- `loadCore` (`rCraftQuality/rCraftQuality.cpp`)
-- `rCraftQuality::loadData` (`rCraftQuality/rCraftQuality.cpp`)
-- `save` (`derived/rCraftQuality.save.cpp`)
-- `~rTbl2` (`rCraftQuality/rCraftQuality.cpp`)
+- `cCraftPlusItem::getQualityResource` (`recompilation/src/DD_ONLINE/prog/cCraftPlusItem.cpp`)
+- `rCraftQuality::loadData` (`recompilation/src/DD_ONLINE/prog/rCraftQuality.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rCraftQuality`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rCraftQuality`](../../resource-classes/game-data-tables/rCraftQuality.md)
+- The resource class: [`rCraftQuality`](../../resource-classes/game-data-tables/rCraftQuality.md)
 
 <!-- data-model:generated end -->

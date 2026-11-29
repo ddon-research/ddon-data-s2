@@ -36,21 +36,13 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cCraftUpGradeExpData::MyDTI::newInstance` (`rCraftUpGradeExp/rCraftUpGradeExp.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rCraftUpGradeExp/rCraftUpGradeExp.cpp`)
-- `getDataNum` (`rCraftUpGradeExp/rCraftUpGradeExp.cpp`)
-- `load` (`rCraftUpGradeExp/rCraftUpGradeExp.cpp`)
-- `loadCore` (`rCraftUpGradeExp/rCraftUpGradeExp.cpp`)
-- `rCraftUpGradeExp::loadData` (`rCraftUpGradeExp/rCraftUpGradeExp.cpp`)
-- `sCraftManager::getCraftUpGradeExpMax` (`shared/sCraftManager.cpp`)
-- `save` (`derived/rCraftUpGradeExp.save.cpp`)
-- `~rTbl2` (`rCraftUpGradeExp/rCraftUpGradeExp.cpp`)
+- `rCraftUpGradeExp::loadData` (`recompilation/src/DD_ONLINE/prog/rCraftUpGradeExp.cpp`)
+- `sCraftManager::getCraftUpGradeExpMax` (`recompilation/src/DD_ONLINE/prog/sCraftManager.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rCraftUpGradeExp`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rCraftUpGradeExp`](../../resource-classes/game-data-tables/rCraftUpGradeExp.md)
+- The resource class: [`rCraftUpGradeExp`](../../resource-classes/game-data-tables/rCraftUpGradeExp.md)
 
 <!-- data-model:generated end -->

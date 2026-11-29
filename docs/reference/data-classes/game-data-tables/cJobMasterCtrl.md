@@ -44,24 +44,16 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cJobMasterCtrl::MyDTI::newInstance` (`rJobMasterCtrl/rJobMasterCtrl.cpp`)
-- `cQuestResourceManager::getJobMasterCtrlData` (`shared/cQuestResourceManager.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rJobMasterCtrl/rJobMasterCtrl.cpp`)
-- `getDataNum` (`rJobMasterCtrl/rJobMasterCtrl.cpp`)
-- `load` (`rJobMasterCtrl/rJobMasterCtrl.cpp`)
-- `loadCore` (`rJobMasterCtrl/rJobMasterCtrl.cpp`)
-- `rJobMasterCtrl::loadData` (`rJobMasterCtrl/rJobMasterCtrl.cpp`)
-- `rJobMasterCtrl::saveData` (`rJobMasterCtrl/rJobMasterCtrl.cpp`)
-- `sQuestManagerExt::getJobMasterCtrlData` (`shared/sQuestManagerExt.cpp`)
-- `save` (`derived/rJobMasterCtrl.save.cpp`)
-- `~rTbl2` (`rJobMasterCtrl/rJobMasterCtrl.cpp`)
+- `cQuestResourceManager::getJobMasterCtrlData` (`recompilation/src/DD_ONLINE/prog/cQuestResourceManager.cpp`)
+- `rJobMasterCtrl::loadData` (`recompilation/src/DD_ONLINE/prog/rJobMasterCtrl.cpp`)
+- `rJobMasterCtrl::saveData` (`recompilation/src/DD_ONLINE/prog/rJobMasterCtrl.cpp`)
+- `sQuestManagerExt::getJobMasterCtrlData` (`recompilation/src/DD_ONLINE/prog/sQuestManagerExt.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rJobMasterCtrl`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rJobMasterCtrl`](../../resource-classes/game-data-tables/rJobMasterCtrl.md)
+- The resource class: [`rJobMasterCtrl`](../../resource-classes/game-data-tables/rJobMasterCtrl.md)
 
 <!-- data-model:generated end -->
 

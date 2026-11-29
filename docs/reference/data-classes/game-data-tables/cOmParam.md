@@ -72,23 +72,22 @@
 
 ## Values
 
-No `cOmParam` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 2 files of the resource classes that hold `cOmParam`; no value of `cOmParam` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `cOmComponent::initMotionSe` (`shared/cOmComponent.cpp`)
-- `cOmControl::getOmParam` (`shared/cOmControl.cpp`)
-- `cOmControl::initLot` (`shared/cOmControl.cpp`)
-- `cOmParam::MyDTI::newInstance` (`rOmParam/rOmParam.cpp`)
-- `rOmParam::loadData` (`rOmParam/rOmParam.cpp`)
-- `rOmParam::saveData` (`rOmParam/rOmParam.cpp`)
-- `sOmManager::findOmParam` (`shared/sOmManager.cpp`)
-- `sOmManager::getGatherGrp` (`shared/sOmManager.cpp`)
-- `uOmModel::getOmParam` (`shared/uOmModel.cpp`)
+- `cOmComponent::initMotionSe` (`recompilation/src/DD_ONLINE/prog/cOmComponent.cpp`)
+- `cOmControl::getOmParam` (`recompilation/src/DD_ONLINE/prog/cOmControl.cpp`)
+- `cOmControl::initLot` (`recompilation/src/DD_ONLINE/prog/cOmControl.cpp`)
+- `rOmParam::loadData` (`recompilation/src/DD_ONLINE/prog/rOmParam.cpp`)
+- `rOmParam::saveData` (`recompilation/src/DD_ONLINE/prog/rOmParam.cpp`)
+- `sOmManager::findOmParam` (`recompilation/src/DD_ONLINE/prog/sOmManager.cpp`)
+- `sOmManager::getGatherGrp` (`recompilation/src/DD_ONLINE/prog/sOmManager.cpp`)
+- `uOmModel::getOmParam` (`recompilation/src/DD_ONLINE/prog/uOmModel.cpp`)
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rOmParam`](../../resource-classes/game-data-tables/rOmParam.md)
+- The resource class: [`rOmParam`](../../resource-classes/game-data-tables/rOmParam.md)
 
 <!-- data-model:generated end -->

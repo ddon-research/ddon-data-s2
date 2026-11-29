@@ -24,7 +24,7 @@ Where the furniture of the player's room stands: each record places one object (
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 1 of 1 file (all-roots run t649) |
+| Load | 1 of 1 file |
 | Save | own 0; derived 1 of 1 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -44,7 +44,7 @@ The default `rTbl2<cFurnitureData>::loadCore` (0x1a91550) is also in the [ELF](.
 
 ## Sample values
 
-`nativePC/rom/MyRoom/scr/st0211/etc/st0211.fnd` (3,200 bytes): 114 records of `cFurnitureData` (48 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/MyRoom/scr/st0211/etc/st0211.fnd` (3,200 bytes): 114 records of `cFurnitureData` (48 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mOmId` |
 | --- |
@@ -61,7 +61,7 @@ The 2 members the dump does not print (`mPos`, `mAngle`) are left out. [ddon-ext
 What stands in the player's room: each [`cFurnitureData`](../../data-classes/game-data-tables/cFurnitureData.md) places one object at a position and angle in the room stage `st0211`, 114 in all. The furniture system's other tables are in [My room data](../../../explanation/resources/my-room-data.md).
 
 <!-- data-model:generated begin -->
-The classes `rFurnitureData` holds its data in, from the DWARF layout records: 2 types with 3 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rFurnitureData` holds its data in: 2 types with 3 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rFurnitureData.mmd"
@@ -96,18 +96,10 @@ No data members.
 
 ### Readers
 
-- `allocData` (`rFurnitureData/rFurnitureData.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cFurnitureData::MyDTI::newInstance` (`rFurnitureData/rFurnitureData.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rFurnitureData/rFurnitureData.cpp`)
-- `getDataNum` (`rFurnitureData/rFurnitureData.cpp`)
-- `load` (`rFurnitureData/rFurnitureData.cpp`)
-- `loadCore` (`rFurnitureData/rFurnitureData.cpp`)
-- `save` (`derived/rFurnitureData.save.cpp`)
-- `uStageMyRoom::initFurniture` (`shared/uStageMyRoom.cpp`)
-- `uStageMyRoom::uStageMyRoom` (`shared/uStageMyRoom.cpp`)
-- `~rTbl2` (`rFurnitureData/rFurnitureData.cpp`)
+- `rTbl2<cFurnitureData>::allocData` (`recompilation/src/DD_ONLINE/prog/rFurnitureData.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rFurnitureData`, which the export leaves out
+- `uStageMyRoom::initFurniture` (`recompilation/src/DD_ONLINE/prog/uStageMyRoom.cpp`)
+- `uStageMyRoom::uStageMyRoom` (`recompilation/src/DD_ONLINE/prog/uStageMyRoom.cpp`)
 
 <!-- data-model:generated end -->
 

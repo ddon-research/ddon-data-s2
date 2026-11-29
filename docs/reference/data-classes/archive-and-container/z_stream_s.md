@@ -32,14 +32,14 @@
 
 ## Values
 
-No `z_stream_s` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 18,918 files of the resource classes that hold `z_stream_s`; no value of `z_stream_s` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-No function outside these classes' own methods names them.
+- `rArchive::DecompressStream::read` (`recompilation/src/XFramework/rArchive.cpp`)
 
 ## Related
 
-- The resource: [`rArchive`](../../resource-classes/archive-and-container/rArchive.md)
+- The resource class: [`rArchive`](../../resource-classes/archive-and-container/rArchive.md)
 
 <!-- data-model:generated end -->

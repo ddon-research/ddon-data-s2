@@ -43,7 +43,7 @@ The wind sway of an object's model: per primitive the quantization scale and off
 Vertices that swing in the wind, as grass and foliage do: per primitive, the quantization of its positions, its vertex range and its billboard flags, then one vertex buffer; 206 files.
 
 <!-- data-model:generated begin -->
-The classes `rSwingModel` holds its data in, from the DWARF layout records: 2 types with 10 fields, 1 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rSwingModel` holds its data in: 2 types with 10 fields; of the types, its own code names 1 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rSwingModel.mmd"
@@ -87,13 +87,13 @@ A struct of 64 bytes (0x40); no base.
 | 0x0 | `quant_scale` | `MtVector3` | 16 | The scale of the quantized positions. *(read: `load`)* |
 | 0x10 | `vertex_base` | `u32` |  | The first vertex. *(read: `load`)* |
 | 0x20 | `quant_offset` | `MtVector3` | 16 | The offset of the quantized positions. *(read: `load`)* |
-| 0x30 | `vertex_num` | `u32` |  | The vertex count, a bit field. *(read: `load`)* |
-| 0x30 | `vertex_stride` | `u32` |  | The bytes per vertex, a bit field. *(read: `load`)* |
-| 0x30 | `no_wind` | `u32` |  | The primitive ignores wind. *(inferred: the name)* |
-| 0x30 | `billboard_flag` | `u32` |  | The primitive is a billboard. *(inferred: the name)* |
-| 0x30 | `billboard_rotate` | `u32` |  | The billboard rotates. *(inferred: the name)* |
-| 0x30 | `billboard_fix_axis` | `u32` |  | The billboard turns about a fixed axis. *(inferred: the name)* |
-| 0x30 | `reserved` | `u32` |  | Unused bits. |
+| 0x30, bit 0 | `vertex_num` | `u32 : 16` | 16 bits | The vertex count, a bit field. *(read: `load`)* |
+| 0x30, bit 16 | `vertex_stride` | `u32 : 8` | 8 bits | The bytes per vertex, a bit field. *(read: `load`)* |
+| 0x30, bit 24 | `no_wind` | `u32 : 1` | 1 bits | The primitive ignores wind. *(inferred: the name)* |
+| 0x30, bit 25 | `billboard_flag` | `u32 : 1` | 1 bits | The primitive is a billboard. *(inferred: the name)* |
+| 0x30, bit 26 | `billboard_rotate` | `u32 : 1` | 1 bits | The billboard rotates. *(inferred: the name)* |
+| 0x30, bit 27 | `billboard_fix_axis` | `u32 : 1` | 1 bits | The billboard turns about a fixed axis. *(inferred: the name)* |
+| 0x30, bit 28 | `reserved` | `u32 : 3` | 3 bits | Unused bits. |
 
 ### Enums
 
@@ -108,19 +108,19 @@ A struct of 64 bytes (0x40); no base.
 
 ### Readers
 
-- `cSwingModel::getAfterSwing` (`shared/cSwing.cpp`)
-- `cSwingModel::getSwing` (`shared/cSwing.cpp`)
-- `cSwingModel::initContext` (`shared/cSwing.cpp`)
-- `cSwingModel::setAfterSwing` (`shared/cSwing.cpp`)
-- `cSwingModel::setSwing` (`shared/cSwing.cpp`)
-- `save` (`derived/rSwingModel.save.cpp`)
+- `cSwingModel::getAfterSwing` (`recompilation/src/XFramework/cSwing.cpp`)
+- `cSwingModel::getSwing` (`recompilation/src/XFramework/cSwing.cpp`)
+- `cSwingModel::initContext` (`recompilation/src/XFramework/cSwing.cpp`)
+- `cSwingModel::setAfterSwing` (`recompilation/src/XFramework/cSwing.cpp`)
+- `cSwingModel::setSwing` (`recompilation/src/XFramework/cSwing.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rSwingModel`, which the export leaves out
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (206 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+No value source: the reconstruction's own `load` ran over 206 files of this class, and no value of them is recorded; ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
 
 <!-- data-model:statistics end -->
 

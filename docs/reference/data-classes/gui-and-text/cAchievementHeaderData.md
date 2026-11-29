@@ -28,21 +28,13 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cAchievementHeaderData::MyDTI::newInstance` (`shared/rAchievement.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rAchievement.cpp`)
-- `getDataNum` (`shared/rAchievement.cpp`)
-- `load` (`shared/rAchievement.cpp`)
-- `loadCore` (`shared/rAchievement.cpp`)
-- `rAchievementHeader::loadData` (`shared/rAchievement.cpp`)
-- `save` (`derived/rAchievementHeader.save.cpp`)
-- `~rTbl2` (`shared/rAchievement.cpp`)
+- `rAchievementHeader::loadData` (`recompilation/src/DD_ONLINE/prog/rAchievement.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rAchievementHeader`, which the export leaves out
 
 ## Related
 
 - Base: [`cUIResource`](../shared/cUIResource.md)
-- The resource: [`rAchievementHeader`](../../resource-classes/gui-and-text/rAchievementHeader.md)
+- The resource class: [`rAchievementHeader`](../../resource-classes/gui-and-text/rAchievementHeader.md)
 
 <!-- data-model:generated end -->
 

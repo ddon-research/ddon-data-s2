@@ -60,20 +60,12 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cPrologueHmStatus::MyDTI::newInstance` (`rPrologueHmStatus/rPrologueHmStatus.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rPrologueHmStatus/rPrologueHmStatus.cpp`)
-- `getDataNum` (`rPrologueHmStatus/rPrologueHmStatus.cpp`)
-- `load` (`rPrologueHmStatus/rPrologueHmStatus.cpp`)
-- `loadCore` (`rPrologueHmStatus/rPrologueHmStatus.cpp`)
-- `rPrologueHmStatus::loadData` (`rPrologueHmStatus/rPrologueHmStatus.cpp`)
-- `save` (`derived/rPrologueHmStatus.save.cpp`)
-- `~rTbl2` (`rPrologueHmStatus/rPrologueHmStatus.cpp`)
+- `rPrologueHmStatus::loadData` (`recompilation/src/DD_ONLINE/prog/rPrologueHmStatus.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rPrologueHmStatus`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rPrologueHmStatus`](../../resource-classes/game-data-tables/rPrologueHmStatus.md)
+- The resource class: [`rPrologueHmStatus`](../../resource-classes/game-data-tables/rPrologueHmStatus.md)
 
 <!-- data-model:generated end -->

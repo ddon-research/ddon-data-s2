@@ -19,16 +19,21 @@
 
 ## Values
 
-No `nDDOUtility::cBitSet<128>` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 358 files of the resource classes that hold `nDDOUtility::cBitSet<128>`; no value of `nDDOUtility::cBitSet<128>` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-No function outside these classes' own methods names them.
+- `cPawnAIAction::findActInterfaceFromGroup` (`recompilation/src/DD_ONLINE/prog/rPawnAI.cpp`)
+- `cPawnAIAction::isActInterGroup` (`recompilation/src/DD_ONLINE/prog/rPawnAI.cpp`)
+- `cPawnAIAction::load` (`recompilation/src/DD_ONLINE/prog/rPawnAI.cpp`)
+- `cPrioThkCmd::addEnableActID` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cpPawnThink::isPawnOrderTargetPowerDnOcd` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
+- `rAIPawnEmParam::loadData` (`recompilation/src/DD_ONLINE/prog/rAIPawnEmParam.cpp`)
+- `rAIPawnOrder::loadData` (`recompilation/src/DD_ONLINE/prog/rAIPawnOrder.cpp`)
+- `sCaplinkManager::isContentDisp` (`recompilation/src/DD_ONLINE/prog/sCaplinkManager.cpp`)
 
 ## Related
 
-- The resource: [`rAIPawnEmParam`](../../resource-classes/ai-and-fsm/rAIPawnEmParam.md)
-- The resource: [`rAIPawnOrder`](../../resource-classes/ai-and-fsm/rAIPawnOrder.md)
-- The resource: [`rPawnAIAction`](../../resource-classes/ai-and-fsm/rPawnAIAction.md)
+- The resource classes: [`rAIPawnEmParam`](../../resource-classes/ai-and-fsm/rAIPawnEmParam.md), [`rAIPawnOrder`](../../resource-classes/ai-and-fsm/rAIPawnOrder.md), [`rPawnAIAction`](../../resource-classes/ai-and-fsm/rPawnAIAction.md)
 
 <!-- data-model:generated end -->

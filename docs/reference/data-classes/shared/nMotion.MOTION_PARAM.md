@@ -17,10 +17,10 @@
 | --- | --- | --- | --- | --- |
 | 0x0 | `(anonymous)` | `nMotion::MOTION_PARAM::anonymous_type` |  |  |
 | 0x0 | `(anonymous)` | `anonymous_type` |  |  |
-| 0x0 | `type` | `u32` |  |  |
-| 0x0 | `usage` | `u32` |  |  |
-| 0x0 | `jnt_type` | `u32` |  |  |
-| 0x0 | `jnt_no` | `u32` |  |  |
+| 0x0, bit 0 | `type` | `u32 : 8` | 8 bits |  |
+| 0x0, bit 8 | `usage` | `u32 : 8` | 8 bits |  |
+| 0x0, bit 16 | `jnt_type` | `u32 : 8` | 8 bits |  |
+| 0x0, bit 24 | `jnt_no` | `u32 : 8` | 8 bits |  |
 | 0x0 | `header` | `u32` |  |  |
 | 0x4 | `weight` | `f32` |  |  |
 | 0x8 | `param_size` | `u32` |  |  |
@@ -57,20 +57,19 @@
 
 ## Values
 
-No `nMotion::MOTION_PARAM` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 1,855 files of the resource classes that hold `nMotion::MOTION_PARAM`; no value of `nMotion::MOTION_PARAM` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `nMotion::setupParam` (`shared/nMotion.cpp`)
-- `rCameraList::load` (`shared/rCameraList.cpp`)
-- `rMotionList::load` (`shared/rMotionList.cpp`)
-- `save` (`derived/rCameraList.save.cpp`)
-- `save` (`derived/rMotionList.save.cpp`)
+- `nMotion::setupParam` (`recompilation/src/XFramework/nMotion.cpp`)
+- `rCameraList::load` (`recompilation/src/XFramework/rCameraList.cpp`)
+- `rMotionList::load` (`recompilation/src/XFramework/rMotionList.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rCameraList`, which the export leaves out
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rMotionList`, which the export leaves out
 
 ## Related
 
-- The resource: [`rCameraList`](../../resource-classes/event-and-camera/rCameraList.md)
-- The resource: [`rMotionList`](../../resource-classes/animation-and-motion/rMotionList.md)
+- The resource classes: [`rCameraList`](../../resource-classes/event-and-camera/rCameraList.md), [`rMotionList`](../../resource-classes/animation-and-motion/rMotionList.md)
 
 <!-- data-model:generated end -->
 

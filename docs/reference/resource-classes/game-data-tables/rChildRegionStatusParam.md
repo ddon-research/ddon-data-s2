@@ -24,7 +24,7 @@ The hit regions ("child regions") of an enemy's body: per region, its parent reg
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 57 loose files; 57 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 57 of 57 files (all-roots run t649) |
+| Load | 57 of 57 files |
 | Save | own 0; derived 57 of 57 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -44,7 +44,7 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cChildRegionStatusParam>::loa
 
 ## Sample values
 
-`nativePC/rom/EM/EM011000/obj/hmem/region/hmem_child_region.crs` (332 bytes): 1 record of `cChildRegionStatusParam` (352 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/EM/EM011000/obj/hmem/region/hmem_child_region.crs` (332 bytes): 1 record of `cChildRegionStatusParam` (352 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | Field | Record 0 |
 | --- | --- |
@@ -64,7 +64,7 @@ The first 8 of 18 printed members; 14 members the dump does not print are left o
 An `rChildRegionStatusParam` (`.crs`) describes the body regions of a unit, the parts a hit can strike: for each, its number and its two parent regions, its resistance to the four physical attack types and to the seven elements, multipliers on stagger, knock-back, knock-down, conditions, shake and hit stop, the damage those reactions take per attack type and element, the surface it is made of (`RESION_SURFACE_TYPE`), the core point it carries, and whether it is a climbing or down weak point. `cChildRegionStatus::setParamFromRes` copies every field into the live region. 57 files, the human enemies' (`hmem_child_region*.crs`) and `HumanChildRegionParam.crs`; the enemies' own come through [rChildRegionStatusParamList](rChildRegionStatusParamList.md).
 
 <!-- data-model:generated begin -->
-The classes `rChildRegionStatusParam` holds its data in, from the DWARF layout records: 2 types with 32 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rChildRegionStatusParam` holds its data in: 2 types with 32 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rChildRegionStatusParam.mmd"
@@ -99,22 +99,14 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rRegionStatusParam.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cChildRegionStatus::setParamFromRes` (`shared/cChildRegionStatus.cpp`)
-- `cChildRegionStatusParam::MyDTI::newInstance` (`shared/rRegionStatusParam.cpp`)
-- `cpHpDamageCtrl::addChildRegion` (`shared/cpHpDamageCtrl.cpp`)
-- `cpHpDamageCtrl::initChildRegion` (`shared/cpHpDamageCtrl.cpp`)
-- `cpHpDamageCtrl::setResChildRegion` (`shared/cpHpDamageCtrl.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rRegionStatusParam.cpp`)
-- `getDataNum` (`shared/rRegionStatusParam.cpp`)
-- `load` (`shared/rRegionStatusParam.cpp`)
-- `loadCore` (`shared/rRegionStatusParam.cpp`)
-- `save` (`derived/rChildRegionStatusParam.save.cpp`)
-- `table_rChildRegionStatusParam` (`derived/rChildRegionStatusParamList.save.cpp`)
-- `uHuman::setupBeforeContext` (`shared/uHuman.cpp`)
-- `~rTbl2` (`shared/rRegionStatusParam.cpp`)
+- `cChildRegionStatus::setParamFromRes` (`recompilation/src/DD_ONLINE/prog/cChildRegionStatus.cpp`)
+- `cpHpDamageCtrl::addChildRegion` (`recompilation/src/DD_ONLINE/prog/cpHpDamageCtrl.cpp`)
+- `cpHpDamageCtrl::initChildRegion` (`recompilation/src/DD_ONLINE/prog/cpHpDamageCtrl.cpp`)
+- `cpHpDamageCtrl::setResChildRegion` (`recompilation/src/DD_ONLINE/prog/cpHpDamageCtrl.cpp`)
+- `rTbl2<cChildRegionStatusParam>::allocData` (`recompilation/src/DD_ONLINE/prog/rRegionStatusParam.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rChildRegionStatusParam`, which the export leaves out
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rChildRegionStatusParamList`, which the export leaves out
+- `uHuman::setupBeforeContext` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
 
 <!-- data-model:generated end -->
 
@@ -123,7 +115,7 @@ No data members.
 <!-- data-model:statistics begin -->
 From the reconstruction's own `load`, run over the client's files: 64 records of `cChildRegionStatusParam` in 57 files. Generated from the client's files; do not edit by hand.
 
-ddon-extractor's JSON differs on 168 of 1088 values compared in 57 files; the dump's values stand (the first 10 listed):
+ddon-extractor's JSON differs on 168 of 1,088 values compared in 57 files; the dump's values stand (the first 10 listed):
 
 | File | Record | Field | Key | Dump | Extractor |
 | --- | --- | --- | --- | --- | --- |

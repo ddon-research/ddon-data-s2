@@ -42,7 +42,7 @@ A `PARTS` record holds `no`, `type` (`u16`), `group` and `flg` (`u32`). The game
 A montage puts a piece of equipment or a body together from parts: each montage, by id, lists eight part kinds and a colour set, and the file adds for each montage what it hides on the wearer (the hide bits: the hair under a helm, the hands under gloves), its sounds, the bust physics and the facial expressions. `getHideInfo` masks the hide bits by the file's `modelType`, so a leg piece can hide only the waist to the feet. `uArmor::createArmorModel` reads these when it builds an armour model ([Equipment parts](../../../explanation/resources/equipment-parts.md)).
 
 <!-- data-model:generated begin -->
-The classes `rDDOModelMontage` holds its data in, from the DWARF layout records: 13 types with 111 fields, 4 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rDDOModelMontage` holds its data in: 13 types with 111 fields; of the types, its own code names 4 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rDDOModelMontage.mmd"
@@ -73,8 +73,8 @@ A struct of 1 bytes (0x1); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `shakeBust` | `u8` |  | The bust physics is on. *(inferred: the name)* |
-| 0x0 | `dummy` | `u8` |  | Unused. |
+| 0x0, bit 0 | `shakeBust` | `u8 : 1` | 1 bits | The bust physics is on. *(inferred: the name)* |
+| 0x0, bit 1 | `dummy` | `u8 : 7` | 7 bits | Unused. |
 
 #### `rDDOModelMontage::COLOR_INFO`
 
@@ -96,8 +96,8 @@ A struct of 1 bytes (0x1); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `playExpression` | `u8` |  | The face plays expressions. *(inferred: the name)* |
-| 0x0 | `dummy` | `u8` |  | Unused. |
+| 0x0, bit 0 | `playExpression` | `u8 : 1` | 1 bits | The face plays expressions. *(inferred: the name)* |
+| 0x0, bit 1 | `dummy` | `u8 : 7` | 7 bits | Unused. |
 
 #### `rDDOModelMontage::HEADER`
 
@@ -129,27 +129,27 @@ A struct of 4 bytes (0x4); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `mustacheOut` | `u32` |  | Bit 0 of the montage's hide word: the piece hides the outer moustache. *(read: `getHideInfo`, which returns the word masked by `modelType`)* |
-| 0x0 | `mustacheIn` | `u32` |  | Bit 1: hides the inner moustache. |
-| 0x0 | `hair` | `u32` |  | Bit 2: hides the hair. |
-| 0x0 | `face` | `u32` |  | Bit 3: hides the face. |
-| 0x0 | `head` | `u32` |  | Bit 4: hides the head. |
-| 0x0 | `ear` | `u32` |  | Bit 5: hides the ears. |
-| 0x0 | `neck` | `u32` |  | Bit 6: hides the neck. |
-| 0x0 | `collar` | `u32` |  | Bit 7: hides the collar. |
-| 0x0 | `body` | `u32` |  | Bit 8: hides the body. |
-| 0x0 | `arm` | `u32` |  | Bit 9: hides the arms. |
-| 0x0 | `hand` | `u32` |  | Bit 10: hides the hands. |
-| 0x0 | `shoulderPad` | `u32` |  | Bit 11: hides the shoulder pads. |
-| 0x0 | `shoulderPlate` | `u32` |  | Bit 12: hides the shoulder plates. |
-| 0x0 | `exceptWBHand` | `u32` |  | Bit 13: hides the hands unless a body wear covers them. *(inferred: the name)* |
-| 0x0 | `WBHand` | `u32` |  | Bit 14: hides the hands under a body wear. *(inferred: the name)* |
-| 0x0 | `waist` | `u32` |  | Bit 15: hides the waist. |
-| 0x0 | `leg` | `u32` |  | Bit 16: hides the legs. |
-| 0x0 | `foot` | `u32` |  | Bit 17: hides the feet. |
-| 0x0 | `exceptWLFoot` | `u32` |  | Bit 18: hides the feet unless a leg wear covers them. *(inferred: the name)* |
-| 0x0 | `WLFoot` | `u32` |  | Bit 19: hides the feet under a leg wear. *(inferred: the name)* |
-| 0x0 | `dummy` | `u32` |  | Bits 20 to 31, unused. |
+| 0x0, bit 0 | `mustacheOut` | `u32 : 1` | 1 bits | Bit 0 of the montage's hide word: the piece hides the outer moustache. *(read: `getHideInfo`, which returns the word masked by `modelType`)* |
+| 0x0, bit 1 | `mustacheIn` | `u32 : 1` | 1 bits | Bit 1: hides the inner moustache. |
+| 0x0, bit 2 | `hair` | `u32 : 1` | 1 bits | Bit 2: hides the hair. |
+| 0x0, bit 3 | `face` | `u32 : 1` | 1 bits | Bit 3: hides the face. |
+| 0x0, bit 4 | `head` | `u32 : 1` | 1 bits | Bit 4: hides the head. |
+| 0x0, bit 5 | `ear` | `u32 : 1` | 1 bits | Bit 5: hides the ears. |
+| 0x0, bit 6 | `neck` | `u32 : 1` | 1 bits | Bit 6: hides the neck. |
+| 0x0, bit 7 | `collar` | `u32 : 1` | 1 bits | Bit 7: hides the collar. |
+| 0x0, bit 8 | `body` | `u32 : 1` | 1 bits | Bit 8: hides the body. |
+| 0x0, bit 9 | `arm` | `u32 : 1` | 1 bits | Bit 9: hides the arms. |
+| 0x0, bit 10 | `hand` | `u32 : 1` | 1 bits | Bit 10: hides the hands. |
+| 0x0, bit 11 | `shoulderPad` | `u32 : 1` | 1 bits | Bit 11: hides the shoulder pads. |
+| 0x0, bit 12 | `shoulderPlate` | `u32 : 1` | 1 bits | Bit 12: hides the shoulder plates. |
+| 0x0, bit 13 | `exceptWBHand` | `u32 : 1` | 1 bits | Bit 13: hides the hands unless a body wear covers them. *(inferred: the name)* |
+| 0x0, bit 14 | `WBHand` | `u32 : 1` | 1 bits | Bit 14: hides the hands under a body wear. *(inferred: the name)* |
+| 0x0, bit 15 | `waist` | `u32 : 1` | 1 bits | Bit 15: hides the waist. |
+| 0x0, bit 16 | `leg` | `u32 : 1` | 1 bits | Bit 16: hides the legs. |
+| 0x0, bit 17 | `foot` | `u32 : 1` | 1 bits | Bit 17: hides the feet. |
+| 0x0, bit 18 | `exceptWLFoot` | `u32 : 1` | 1 bits | Bit 18: hides the feet unless a leg wear covers them. *(inferred: the name)* |
+| 0x0, bit 19 | `WLFoot` | `u32 : 1` | 1 bits | Bit 19: hides the feet under a leg wear. *(inferred: the name)* |
+| 0x0, bit 20 | `dummy` | `u32 : 12` | 12 bits | Bits 20 to 31, unused. |
 
 #### `rDDOModelMontage::MONTAGE`
 
@@ -174,8 +174,8 @@ A struct of 4 bytes (0x4); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `swing` | `u32` |  | Bit 0: the piece has swinging (cloth) parts. *(inferred: the name)* |
-| 0x0 | `dummy` | `u32` |  | Bits 1 to 31, unused. |
+| 0x0, bit 0 | `swing` | `u32 : 1` | 1 bits | Bit 0: the piece has swinging (cloth) parts. *(inferred: the name)* |
+| 0x0, bit 1 | `dummy` | `u32 : 31` | 31 bits | Bits 1 to 31, unused. |
 
 #### `rDDOModelMontage::PARTS`
 
@@ -270,39 +270,39 @@ A struct of 1 bytes (0x1); no base.
 
 ### Readers
 
-- `cBakeModel::MyDTI::newInstance` (`shared/cBakeModel.cpp`)
-- `cBakeModelEx::drawIndexedPolymorphic` (`shared/cBakeModel.cpp`)
-- `cBakeModelEx::setTransparencySortPolymorphic` (`shared/cBakeModel.cpp`)
-- `cDDMaterialCtrl::cShaderData::init` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataAnimation::init` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataDead::init` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataErosion::init` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataFire::init` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataFreeze::init` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataGeneral::init` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataGold::init` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataMaterial::init` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataMaterialDead::init` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataMaterialElementEnemy::init` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataMaterialEnchantCraft::init` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataMaterialOldData::init` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataMaterialOmBlink::init` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataMaterialToDefaultColor::init` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataSdl::init` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataStatusAilments::init` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataStone::init` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataWaterColor::init` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataWetOil::init` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::setCommonState` (`shared/cDDMaterialCtrl.cpp`)
-- `cInstancingCulling::drawInstance` (`shared/cInstancing.cpp`)
-- and 12 more
+- `cBakeModelEx::drawIndexedPolymorphic` (`recompilation/src/DD_ONLINE/prog/cBakeModel.cpp`)
+- `cBakeModelEx::setTransparencySortPolymorphic` (`recompilation/src/DD_ONLINE/prog/cBakeModel.cpp`)
+- `cDDMaterialCtrl::cShaderData::init` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataAnimation::init` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataDead::init` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataErosion::init` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataFire::init` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataFreeze::init` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataGeneral::init` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataGold::init` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataMaterial::init` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataMaterialDead::init` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataMaterialElementEnemy::init` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataMaterialEnchantCraft::init` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataMaterialOldData::init` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataMaterialOmBlink::init` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataMaterialToDefaultColor::init` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataSdl::init` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataStatusAilments::init` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataStone::init` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataWaterColor::init` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataWetOil::init` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::setCommonState` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cInstancingCulling::drawInstance` (`recompilation/src/XFramework/cInstancing.cpp`)
+- `cpEquip::cEquipInfo::getBakeModel` (`recompilation/src/DD_ONLINE/prog/cpEquip.cpp`)
+- and 11 more
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (2038 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+No value source: the reconstruction's own `load` ran over 2,038 files of this class, and no value of them is recorded; ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
 
 <!-- data-model:statistics end -->
 

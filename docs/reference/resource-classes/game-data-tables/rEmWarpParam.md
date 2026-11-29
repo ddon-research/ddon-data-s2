@@ -24,7 +24,7 @@ Warp distances for an enemy that teleports: three warp distances, the distance o
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 5 loose files; 5 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 5 of 5 files (all-roots run t649) |
+| Load | 5 of 5 files |
 | Save | own 0; derived 5 of 5 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -42,7 +42,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/EM/EM020403/obj/em/em020403/params/em020403.ewp` (25 bytes): 1 record of `cEmWarpParam` (32 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/EM/EM020403/obj/em/em020403/params/em020403.ewp` (25 bytes): 1 record of `cEmWarpParam` (32 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | Field | Record 0 |
 | --- | --- |
@@ -57,7 +57,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 An `rEmWarpParam` (`.ewp`, the two warping enemies em020700 and em020403) holds three warp distances and how far the warp looks for ground *(inferred from the names)*.
 
 <!-- data-model:generated begin -->
-The classes `rEmWarpParam` holds its data in, from the DWARF layout records: 2 types with 3 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rEmWarpParam` holds its data in: 2 types with 3 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rEmWarpParam.mmd"
@@ -92,15 +92,7 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cEmWarpParam::MyDTI::newInstance` (`rEmWarpParam/rEmWarpParam.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rEmWarpParam/rEmWarpParam.cpp`)
-- `getDataNum` (`rEmWarpParam/rEmWarpParam.cpp`)
-- `load` (`rEmWarpParam/rEmWarpParam.cpp`)
-- `loadCore` (`rEmWarpParam/rEmWarpParam.cpp`)
-- `save` (`derived/rEmWarpParam.save.cpp`)
-- `~rTbl2` (`rEmWarpParam/rEmWarpParam.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rEmWarpParam`, which the export leaves out
 
 <!-- data-model:generated end -->
 

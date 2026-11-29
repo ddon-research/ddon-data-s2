@@ -38,21 +38,13 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cCalcDamageAtdmAdj::MyDTI::newInstance` (`shared/rCalcDamage.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rCalcDamage.cpp`)
-- `getDataNum` (`shared/rCalcDamage.cpp`)
-- `load` (`shared/rCalcDamage.cpp`)
-- `loadCore` (`shared/rCalcDamage.cpp`)
-- `rCalcDamageAtdmAdj::loadData` (`shared/rCalcDamage.cpp`)
-- `save` (`derived/rCalcDamageAtdmAdj.save.cpp`)
-- `~rTbl2` (`shared/rCalcDamage.cpp`)
+- `rCalcDamageAtdmAdj::loadData` (`recompilation/src/DD_ONLINE/prog/rCalcDamage.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rCalcDamageAtdmAdj`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rCalcDamageAtdmAdj`](../../resource-classes/game-data-tables/rCalcDamageAtdmAdj.md)
+- The resource class: [`rCalcDamageAtdmAdj`](../../resource-classes/game-data-tables/rCalcDamageAtdmAdj.md)
 
 <!-- data-model:generated end -->
 

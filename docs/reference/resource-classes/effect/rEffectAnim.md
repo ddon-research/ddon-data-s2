@@ -43,7 +43,7 @@ The approximate body reaches the buffer pointer at 0x78 and the packed word at 0
 An effect animation is a texture animation for particles: sequences of patterns, each pattern a frame of a texture, either listed one by one or laid out in a grid of columns. The parameter block starts with one `SEQ_INDEX` per sequence. Effect lists and 2D effects play them on their particles, and the timelines create them too ([rScheduler](../event-and-camera/rScheduler.md) creates 5,868). 11,125 files.
 
 <!-- data-model:generated begin -->
-The classes `rEffectAnim` holds its data in, from the DWARF layout records: 2 types with 9 fields, 1 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rEffectAnim` holds its data in: 2 types with 9 fields; of the types, its own code names 1 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rEffectAnim.mmd"
@@ -62,8 +62,8 @@ Green: game classes, the resource class and the classes its data is held in; blu
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
 | 0x70 | `mParamBuffSize` | `u32` |  | The size of the parameter block, the header's `ParamBuffSize`; 0 fails the load. |
-| 0x74 | `mSeqNum` | `u32` |  | The number of sequences, 24 bits of the word. |
-| 0x74 | `mOptionFlag` | `u32` |  | A flag set when the header's `OptionFlag` is not 0, the word's top 8 bits. |
+| 0x74, bit 0 | `mSeqNum` | `u32 : 24` | 24 bits | The number of sequences, 24 bits of the word. |
+| 0x74, bit 24 | `mOptionFlag` | `u32 : 8` | 8 bits | A flag set when the header's `OptionFlag` is not 0, the word's top 8 bits. |
 | 0x78 | `(anonymous)` | `rEffectAnim::anonymous_type` |  | A union: the parameter block, read as bytes or as its sequence index. |
 | 0x78 | `mpParamBuff` | `u8*` |  | The parameter block after the header, copied whole. |
 | 0x78 | `mSeqIndexArray` | `rEffectAnim::SEQ_INDEX*` |  | The same block read as its first records, one `SEQ_INDEX` per sequence. *(inferred: the union and the names)* |
@@ -83,14 +83,14 @@ A struct of 32 bytes (0x20); no base.
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
 | 0x0 | `SeqPatTopOffset` | `u32` |  | Where the sequence's patterns start in the block. *(inferred: the name)* |
-| 0x4 | `SeqPatNum` | `u32` |  | The number of patterns (frames) in the sequence, 16 bits. |
-| 0x4 | `DefaultAnimFlag` | `u32` |  | The sequence's default animation flags, 16 bits. *(inferred: the name)* |
+| 0x4, bit 0 | `SeqPatNum` | `u32 : 16` | 16 bits | The number of patterns (frames) in the sequence, 16 bits. |
+| 0x4, bit 16 | `DefaultAnimFlag` | `u32 : 16` | 16 bits | The sequence's default animation flags, 16 bits. *(inferred: the name)* |
 | 0x8 | `DefaultPatCenter` | `MtPoint` | 8 | The default centre of a pattern. *(inferred: the name)* |
 | 0x10 | `ConPatBasePoint` | `MtPoint` | 8 | The corner of the first pattern on the texture, for patterns laid out in a grid. *(inferred: the name)* |
-| 0x18 | `ConPatColNum` | `u32` |  | The number of columns of that grid. *(inferred: the name)* |
-| 0x18 | `ConPatTotalNum` | `u32` |  | The number of patterns in the grid. *(inferred: the name)* |
-| 0x1c | `ConPatSizeW` | `u32` |  | A pattern's width. *(inferred: the name)* |
-| 0x1c | `ConPatSizeH` | `u32` |  | A pattern's height. *(inferred: the name)* |
+| 0x18, bit 0 | `ConPatColNum` | `u32 : 16` | 16 bits | The number of columns of that grid. *(inferred: the name)* |
+| 0x18, bit 16 | `ConPatTotalNum` | `u32 : 16` | 16 bits | The number of patterns in the grid. *(inferred: the name)* |
+| 0x1c, bit 0 | `ConPatSizeW` | `u32 : 16` | 16 bits | A pattern's width. *(inferred: the name)* |
+| 0x1c, bit 16 | `ConPatSizeH` | `u32 : 16` | 16 bits | A pattern's height. *(inferred: the name)* |
 
 ### Enums
 
@@ -116,16 +116,16 @@ A struct of 32 bytes (0x20); no base.
 
 ### Readers
 
-- `cPolygon::initAnim` (`shared/cParticle.cpp`)
-- `rEffect2D::ResourceInfo::getAnim` (`shared/rEffect2D.cpp`)
-- `rEffectList::ResourceInfo::createParticleResources` (`shared/rEffectList.cpp`)
+- `cPolygon::initAnim` (`recompilation/src/XFramework/cParticle.cpp`)
+- `rEffect2D::ResourceInfo::getAnim` (`recompilation/src/XFramework/rEffect2D.cpp`)
+- `rEffectList::ResourceInfo::createParticleResources` (`recompilation/src/XFramework/rEffectList.cpp`)
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (0 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+No value source: the reconstruction's own `load` ran over no file of this class, and ddon-extractor's JSON has none. Generated from the client's files; do not edit by hand.
 
 <!-- data-model:statistics end -->
 

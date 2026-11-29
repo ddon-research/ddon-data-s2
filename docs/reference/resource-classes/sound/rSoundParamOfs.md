@@ -34,7 +34,7 @@ An [rTbl2](../../formats/rtbl2.md) table of `cSoundParamOfs` records, read by `r
 
 ## Sample values
 
-`nativePC/rom/sound/sound_game_common/sound/se/hm/hm_offset.spo` (138 bytes): 5 records of `cSoundParamOfs` (40 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/sound/sound_game_common/sound/se/hm/hm_offset.spo` (138 bytes): 5 records of `cSoundParamOfs` (40 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
 | --- | --- | --- | --- | --- | --- |
@@ -54,7 +54,7 @@ The first 8 of 15 members.
 `hm_offset.spo` holds five sets of offsets for the sound requests of human characters *(inferred from the file name)*: each a priority, limit ids, curve ids and a sub-mixer send to apply, the volume, pitch and program offsets being 0 in every set.
 
 <!-- data-model:generated begin -->
-The classes `rSoundParamOfs` holds its data in, from the DWARF layout records: 2 types with 15 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rSoundParamOfs` holds its data in: 2 types with 15 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rSoundParamOfs.mmd"
@@ -89,17 +89,9 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cSoundParamOfs::MyDTI::newInstance` (`rSoundParamOfs/rSoundParamOfs.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rSoundParamOfs/rSoundParamOfs.cpp`)
-- `getDataNum` (`rSoundParamOfs/rSoundParamOfs.cpp`)
-- `load` (`rSoundParamOfs/rSoundParamOfs.cpp`)
-- `loadCore` (`rSoundParamOfs/rSoundParamOfs.cpp`)
-- `sSoundExt::getParamOfsData` (`shared/sSoundExt.cpp`)
-- `sSoundExt::loadGameCommon` (`shared/sSoundExt.cpp`)
-- `save` (`derived/rSoundParamOfs.save.cpp`)
-- `~rTbl2` (`rSoundParamOfs/rSoundParamOfs.cpp`)
+- `sSoundExt::getParamOfsData` (`recompilation/src/DD_ONLINE/prog/sSoundExt.cpp`)
+- `sSoundExt::loadGameCommon` (`recompilation/src/DD_ONLINE/prog/sSoundExt.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rSoundParamOfs`, which the export leaves out
 
 <!-- data-model:generated end -->
 

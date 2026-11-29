@@ -38,22 +38,14 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`rHeadCtrl/rHeadCtrl.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cHeadCtrl::MyDTI::newInstance` (`rHeadCtrl/rHeadCtrl.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rHeadCtrl/rHeadCtrl.cpp`)
-- `getDataNum` (`rHeadCtrl/rHeadCtrl.cpp`)
-- `load` (`rHeadCtrl/rHeadCtrl.cpp`)
-- `loadCore` (`rHeadCtrl/rHeadCtrl.cpp`)
-- `rHeadCtrl::loadCore` (`rHeadCtrl/rHeadCtrl.cpp`)
-- `rHeadCtrl::loadData` (`rHeadCtrl/rHeadCtrl.cpp`)
-- `save` (`derived/rHeadCtrl.save.cpp`)
-- `~rTbl2` (`rHeadCtrl/rHeadCtrl.cpp`)
+- `rHeadCtrl::loadCore` (`recompilation/src/DD_ONLINE/prog/rHeadCtrl.cpp`)
+- `rHeadCtrl::loadData` (`recompilation/src/DD_ONLINE/prog/rHeadCtrl.cpp`)
+- `rTbl2<cHeadCtrl>::allocData` (`recompilation/src/DD_ONLINE/prog/rHeadCtrl.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rHeadCtrl`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rHeadCtrl`](../../resource-classes/animation-and-motion/rHeadCtrl.md)
+- The resource class: [`rHeadCtrl`](../../resource-classes/animation-and-motion/rHeadCtrl.md)
 
 <!-- data-model:generated end -->

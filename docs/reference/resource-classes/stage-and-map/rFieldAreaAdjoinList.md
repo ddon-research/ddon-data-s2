@@ -56,7 +56,7 @@ A field area's connections: for each exit, the [stage](../../glossary.md#stage) 
 A field area's adjoin list is the route table of one field area: for each stage that can be reached from it, the next stage on the way and the exits that lead there, some opened only by a [quest](../../glossary.md#quest) flag. 1,153 routes over the five field areas *(inferred: what the guide uses to point the way, from `Destination` and `Next`)*. [rStageAdjoinList](rStageAdjoinList.md) is the same idea per stage.
 
 <!-- data-model:generated begin -->
-The classes `rFieldAreaAdjoinList` holds its data in, from the DWARF layout records: 5 types with 7 fields, 5 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rFieldAreaAdjoinList` holds its data in: 5 types with 7 fields; of the types, its own code names 5 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rFieldAreaAdjoinList.mmd"
@@ -125,21 +125,20 @@ No data members.
 
 ### Readers
 
-- `nDDOIO::readMtArray` (`rFieldAreaAdjoinList/rFieldAreaAdjoinList.cpp`)
-- `~MtTypedArray` (`rFieldAreaAdjoinList/rFieldAreaAdjoinList.cpp`)
+No function outside these classes' own methods names them.
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 1153 records in 5 files. Generated from the client's files; do not edit by hand.
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (no value of these files is recorded from the reconstruction's own `load`): 1,153 records in 5 files. The values below are the extractor's reading, which the reconstruction does not confirm: where its decoder slips, they are not the class's values. Generated from the client's files; do not edit by hand.
 
 #### Records per file
 
 | Files | Records | Fewest | Median | Most |
 | --- | --- | --- | --- | --- |
-| 5 | 1153 | 50 | 276 | 277 |
+| 5 | 1,153 | 50 | 276 | 277 |
 
 #### Records by path
 
@@ -147,31 +146,31 @@ Each run of digits is `#`.
 
 | Path | Files | Records |
 | --- | --- | --- |
-| `nativePC/rom/FieldArea/FieldArea#_marker/etc/FieldArea/*.faa` | 5 | 1153 |
+| `nativePC/rom/FieldArea/FieldArea#_marker/etc/FieldArea/*.faa` | 5 | 1,153 |
 
 #### Field values
 
 | Field | Offset | Values | Distinct | Least | Greatest | Commonest |
 | --- | --- | --- | --- | --- | --- | --- |
-| `DestinationStageName.En` |  | 1148 | 242 |  |  | `"House"` (60), `"Ancient Place of Rituals"` (16), `"Shadolean Great Temple"` (15) |
-| `DestinationStageName.Jp` |  | 1148 | 242 |  |  | `"House"` (60), `"Ancient Place of Rituals"` (16), `"Shadolean Great Temple"` (15) |
-| `DestinationStageNo` |  | 1153 | 278 | `100` | `952` | `432` (5), `433` (5), `434` (5) |
-| `NextStageName.En` |  | 1152 | 179 |  |  | `"Mergoda Security District"` (279), `"Mergoda Ruins: Lower Level"` (272), `"Cave Harbor"` (206) |
-| `NextStageName.Jp` |  | 1152 | 179 |  |  | `"Mergoda Security District"` (279), `"Mergoda Ruins: Lower Level"` (272), `"Cave Harbor"` (206) |
-| `NextStageNo` |  | 1153 | 209 | `120` | `952` | `410` (272), `411` (267), `203` (206) |
-| `Positions[].FlagId` |  | 2266 | 2 | `0` | `1523` | `0` (1854), `1523` (412) |
-| `Positions[].Pos.X` |  | 2266 | 233 | `-280083.0` | `111618.75` | `-12030.862` (544), `-8757.708` (544), `-3797.1782` (266) |
-| `Positions[].Pos.Y` |  | 2266 | 230 | `-2838.6467` | `41602.016` | `-210.6919` (544), `994.3506` (544), `1512.4055` (266) |
-| `Positions[].Pos.Z` |  | 2266 | 234 | `-365007.75` | `195274.17` | `-22017.459` (544), `-30568.342` (544), `1514.5396` (266) |
-| `Positions[].QuestId` |  | 2266 | 2 | `0` | `70020001` | `0` (1854), `70020001` (412) |
-| `Priority` |  | 1153 | 1 | `0` | `0` | `0` (1153) |
+| `DestinationStageName.En` |  | 1,148 | 242 |  |  | `"House"` (60), `"Ancient Place of Rituals"` (16), `"Shadolean Great Temple"` (15) |
+| `DestinationStageName.Jp` |  | 1,148 | 242 |  |  | `"House"` (60), `"Ancient Place of Rituals"` (16), `"Shadolean Great Temple"` (15) |
+| `DestinationStageNo` |  | 1,153 | 278 | `100` | `952` | `432` (5), `433` (5), `434` (5) |
+| `NextStageName.En` |  | 1,152 | 179 |  |  | `"Mergoda Security District"` (279), `"Mergoda Ruins: Lower Level"` (272), `"Cave Harbor"` (206) |
+| `NextStageName.Jp` |  | 1,152 | 179 |  |  | `"Mergoda Security District"` (279), `"Mergoda Ruins: Lower Level"` (272), `"Cave Harbor"` (206) |
+| `NextStageNo` |  | 1,153 | 209 | `120` | `952` | `410` (272), `411` (267), `203` (206) |
+| `Positions[].FlagId` |  | 2,266 | 2 | `0` | `1523` | `0` (1,854), `1523` (412) |
+| `Positions[].Pos.X` |  | 2,266 | 233 | `-280083.0` | `111618.75` | `-12030.862` (544), `-8757.708` (544), `-3797.1782` (266) |
+| `Positions[].Pos.Y` |  | 2,266 | 230 | `-2838.6467` | `41602.016` | `-210.6919` (544), `994.3506` (544), `1512.4055` (266) |
+| `Positions[].Pos.Z` |  | 2,266 | 234 | `-365007.75` | `195274.17` | `-22017.459` (544), `-30568.342` (544), `1514.5396` (266) |
+| `Positions[].QuestId` |  | 2,266 | 2 | `0` | `70020001` | `0` (1,854), `70020001` (412) |
+| `Priority` |  | 1,153 | 1 | `0` | `0` | `0` (1,153) |
 
 #### Classes the extractor names
 
 | Class | Objects |
 | --- | --- |
-| `AdjoinInfo` | 1153 |
-| `AdjoinInfoVector3` | 2266 |
+| `AdjoinInfo` | 1,153 |
+| `AdjoinInfoVector3` | 2,266 |
 
 #### Decoded sample
 

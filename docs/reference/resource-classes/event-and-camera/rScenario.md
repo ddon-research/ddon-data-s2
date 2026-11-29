@@ -48,7 +48,7 @@ A [stage](../../glossary.md#stage)'s scripted scenario objects, such as its door
 A scenario file holds a stage's trigger areas, as an XFS object database of `cScenarioData` records: each an area shape, its parameters and an argument, such as a door's jump to another stage and start position or the state machines a script area boots. The scenario system copies each record into a live area when the stage loads. [Events, cutscenes and the scenario](../../../explanation/features/events.md) explains how a scenario area starts an event.
 
 <!-- data-model:generated begin -->
-The classes `rScenario` holds its data in, from the DWARF layout records: 1 type with 0 fields, 1 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rScenario` holds its data in: 1 type with 0 fields; of the types, its own code names 1 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rScenario.mmd"
@@ -78,16 +78,16 @@ No data members.
 
 ### Readers
 
-- `sScenario::addResource` (`shared/sScenario.cpp`)
-- `sScenario::addResourceField` (`shared/sScenario.cpp`)
-- `save` (`derived/rScenario.save.cpp`)
+- `sScenario::addResource` (`recompilation/src/DD_ONLINE/prog/sScenario.cpp`)
+- `sScenario::addResourceField` (`recompilation/src/DD_ONLINE/prog/sScenario.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rScenario`, which the export leaves out
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 436 records in 232 files. Generated from the client's files; do not edit by hand.
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (no value of these files is recorded from the reconstruction's own `load`): 436 records in 232 files. The values below are the extractor's reading, which the reconstruction does not confirm: where its decoder slips, they are not the class's values. Generated from the client's files; do not edit by hand.
 
 #### Records per file
 
@@ -138,9 +138,9 @@ Each run of digits is `#`.
 | `Shape.Zone.FlgConvex` |  | 342 | 1 |  |  | `true` (342) |
 | `Shape.Zone.Height` |  | 342 | 286 | `100.0` | `129312.51` | `579.12573` (19), `463.81958` (11), `100.0` (9) |
 | `Shape.Zone.IsNativeData` |  | 383 | 1 |  |  | `false` (383) |
-| `Shape.Zone.Vertex[].X` |  | 1368 | 1207 | `-231440.28` | `92467.445` | `-11.703209` (5), `-46.592903` (5), `221.25186` (5) |
-| `Shape.Zone.Vertex[].Y` |  | 1368 | 294 | `-55235.387` | `38081.082` | `550.0` (92), `400.0` (20), `850.0` (20) |
-| `Shape.Zone.Vertex[].Z` |  | 1368 | 1195 | `-367070.22` | `188855.27` | `-105.296265` (4), `-2675.648` (4), `-2775.648` (4) |
+| `Shape.Zone.Vertex[].X` |  | 1,368 | 1,207 | `-231440.28` | `92467.445` | `-11.703209` (5), `-46.592903` (5), `221.25186` (5) |
+| `Shape.Zone.Vertex[].Y` |  | 1,368 | 294 | `-55235.387` | `38081.082` | `550.0` (92), `400.0` (20), `850.0` (20) |
+| `Shape.Zone.Vertex[].Z` |  | 1,368 | 1,195 | `-367070.22` | `188855.27` | `-105.296265` (4), `-2675.648` (4), `-2775.648` (4) |
 | `Shape.ZoneBoundingBox.Maxpos.X` |  | 383 | 364 | `-218719.53` | `92467.445` | `292.7557` (5), `-10765.327` (2), `-3330.944` (2) |
 | `Shape.ZoneBoundingBox.Maxpos.Y` |  | 383 | 338 | `-4434.4536` | `74077.125` | `1129.1257` (19), `1313.8196` (5), `863.8196` (4) |
 | `Shape.ZoneBoundingBox.Maxpos.Z` |  | 383 | 365 | `-345547.78` | `188855.27` | `-295.70407` (4), `-1989.5278` (2), `-2675.648` (2) |

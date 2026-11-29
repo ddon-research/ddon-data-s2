@@ -24,7 +24,7 @@ How each spell of a magic job is chanted and cast: per spell, the chant motion a
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 23 loose files; 23 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 23 of 23 files (all-roots run t649; golden t661 the same) |
+| Load | 23 of 23 files |
 | Save | own 0; derived 23 of 23 [round trips](../../glossary.md#round-trip) (written route) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -48,7 +48,7 @@ No `save` of its own; the reconstruction's derived save writes the same fields b
 
 ## Sample values
 
-`nativePC/rom/EM/EM011003/obj/hmem/magic_chant/job04.chant` (5,188 bytes): 14 records of `cMagicChantParam` (416 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/EM/EM011003/obj/hmem/magic_chant/job04.chant` (5,188 bytes): 14 records of `cMagicChantParam` (416 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
 | --- | --- | --- | --- | --- | --- |
@@ -68,7 +68,7 @@ The first 8 of 46 members. † [ddon-extractor](../../glossary.md#ddon-extractor
 How a magic job's spells are chanted and released: each [`cMagicChantParam`](../../data-classes/game-data-tables/cMagicChantParam.md) is one spell, with the chant's motion and time, an optional second stage, the shot's joint, offset and aim without lock-on, the shell it fires, the cameras, the auto-aim and the command word ([rMagicCommandWord](rMagicCommandWord.md)). One file per job and per magic-using human enemy, 23 files, 305 spells. See [Human enemies and jobs](../../../explanation/resources/human-enemies-and-jobs.md).
 
 <!-- data-model:generated begin -->
-The classes `rMagicChantParam` holds its data in, from the DWARF layout records: 2 types with 46 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rMagicChantParam` holds its data in: 2 types with 46 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rMagicChantParam.mmd"
@@ -103,19 +103,11 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cMagicChantParam::MyDTI::newInstance` (`rMagicChantParam/rMagicChantParam.cpp`)
-- `cpJobBase::setMagicChantParam` (`shared/cpJobBase.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rMagicChantParam/rMagicChantParam.cpp`)
-- `getDataNum` (`rMagicChantParam/rMagicChantParam.cpp`)
-- `load` (`rMagicChantParam/rMagicChantParam.cpp`)
-- `loadCore` (`rMagicChantParam/rMagicChantParam.cpp`)
-- `save` (`derived/rMagicChantParam.save.cpp`)
-- `table_rMagicChantParam` (`derived/rMagicChantParam.save.cpp`)
-- `uHuman::getMagicChantParam` (`shared/uHuman.cpp`)
-- `uHuman::setMagicChantParam` (`shared/uHuman.cpp`)
-- `~rTbl2` (`rMagicChantParam/rMagicChantParam.cpp`)
+- `cpJobBase::setMagicChantParam` (`recompilation/src/DD_ONLINE/prog/cpJobBase.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rMagicChantParam`, which the export leaves out
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rMagicChantParam`, which the export leaves out
+- `uHuman::getMagicChantParam` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
+- `uHuman::setMagicChantParam` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
 
 <!-- data-model:generated end -->
 
@@ -124,7 +116,7 @@ No data members.
 <!-- data-model:statistics begin -->
 From the reconstruction's own `load`, run over the client's files: 305 records of `cMagicChantParam` in 23 files. Generated from the client's files; do not edit by hand.
 
-ddon-extractor's JSON agrees on all 12505 values compared in 23 files.
+ddon-extractor's JSON agrees on all 12,505 values compared in 23 files.
 
 #### Records per file
 

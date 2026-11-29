@@ -20,15 +20,15 @@
 
 ## Values
 
-No `nZone::cContentsPool` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 3,141 files of the resource classes that hold `nZone::cContentsPool`; no value of `nZone::cContentsPool` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `nZone::cLayoutElement::copyFromSystem` (`shared/nZone.cpp`)
+- `nZone::cLayoutElement::copyFromSystem` (`recompilation/src/XFramework/nZone.cpp`)
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rZone`](../../resource-classes/stage-and-map/rZone.md)
+- The resource class: [`rZone`](../../resource-classes/stage-and-map/rZone.md)
 
 <!-- data-model:generated end -->

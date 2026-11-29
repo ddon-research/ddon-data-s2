@@ -24,7 +24,7 @@ A list of single `f32` adjustment factors for the player character, one file per
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 98 loose files; 98 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent (no `save` of its own) |
-| Load | 98 of 98 files (all-roots run t649) |
+| Load | 98 of 98 files |
 | Save | own 0; derived 98 of 98 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -40,7 +40,7 @@ The class has no `save`; the reconstruction writes the same layout back by inver
 
 ## Sample values
 
-`nativePC/rom/Human/obj/pl/pl000000/param/adjustparam/hm_com.ajp` (696 bytes): 172 records of `cAdjustParam` (16 bytes each), the first 5 shown. Decoded by the reconstruction's own load (the [harness](../../glossary.md#harness)'s field dump, golden t663), at [DWARF](../../glossary.md#dwarf)'s offsets and widths.
+`nativePC/rom/Human/obj/pl/pl000000/param/adjustparam/hm_com.ajp` (696 bytes): 172 records of `cAdjustParam` (16 bytes each), the first 5 shown. Decoded by the reconstruction's own load (the [harness](../../glossary.md#harness)'s field dump), at [DWARF](../../glossary.md#dwarf)'s offsets and widths.
 
 | `mParam` |
 | --- |
@@ -57,7 +57,7 @@ The class has no `save`; the reconstruction writes the same layout back by inver
 An `rAdjustParam` is a list of single floats, and its meaning is the position: the reader asks for entry `i` by an enum of its own (`sEnemyManager::getEmAdjustParam(nEnemy::EM_ADJUST_PARAM)`, `sGame::getBaseParam`, `sObjCollision::getSystemParam`, `sPlayerManager::getWeightMax` takes entry 23 of the human adjust file). 98 files use it: the job files (`job09param.ajp`), the human and enemy common files (`hm_com.ajp`, `emAdjustParam.ajp`), the base status, the damage parameters (`calcDamageParam.ajp`) and the condition parameters (`ocdCommomParam.ajp`).
 
 <!-- data-model:generated begin -->
-The classes `rAdjustParam` holds its data in, from the DWARF layout records: 2 types with 1 field, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rAdjustParam` holds its data in: 2 types with 1 field; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rAdjustParam.mmd"
@@ -92,47 +92,39 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cAdjustParam::MyDTI::newInstance` (`rAdjustParam/rAdjustParam.cpp`)
-- `cpJobBase::setJobParam` (`shared/cpJobBase.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rAdjustParam/rAdjustParam.cpp`)
-- `getDataNum` (`rAdjustParam/rAdjustParam.cpp`)
-- `load` (`rAdjustParam/rAdjustParam.cpp`)
-- `loadCore` (`rAdjustParam/rAdjustParam.cpp`)
-- `sEnemyManager::getEmAdjustParam` (`shared/sEnemyManager.cpp`)
-- `sEnemyManager::getShakeChanceAdjust` (`shared/sEnemyManager.cpp`)
-- `sGame::createHumanParam` (`shared/sGame.cpp`)
-- `sGame::getBaseParam` (`shared/sGame.cpp`)
-- `sObjCollision::createResource` (`shared/sObjCollision.cpp`)
-- `sObjCollision::getPawnConstantParam` (`shared/sObjCollision.cpp`)
-- `sObjCollision::getSystemParam` (`shared/sObjCollision.cpp`)
-- `sPlayerManager::getHpAbilityHighBorder` (`shared/sPlayerManager.cpp`)
-- `sPlayerManager::getHumanAdjustParam` (`shared/sPlayerManager.cpp`)
-- `sPlayerManager::getStaminaAbilityHighBorder` (`shared/sPlayerManager.cpp`)
-- `sPlayerManager::getWeightMax` (`shared/sPlayerManager.cpp`)
-- `sPlayerManager::loadResource` (`shared/sPlayerManager.cpp`)
-- `save` (`derived/rAdjustParam.save.cpp`)
-- `uHuman::callbackDamageAfter` (`shared/uHuman.cpp`)
-- `uHuman::getComAdjustParam` (`shared/uHuman.cpp`)
-- `uHuman::getJobAdjustParam` (`shared/uHuman.cpp`)
-- `uHuman::setJobParam` (`shared/uHuman.cpp`)
-- and 1 more
+- `cpJobBase::setJobParam` (`recompilation/src/DD_ONLINE/prog/cpJobBase.cpp`)
+- `sEnemyManager::getEmAdjustParam` (`recompilation/src/DD_ONLINE/prog/sEnemyManager.cpp`)
+- `sEnemyManager::getShakeChanceAdjust` (`recompilation/src/DD_ONLINE/prog/sEnemyManager.cpp`)
+- `sGame::createHumanParam` (`recompilation/src/DD_ONLINE/prog/sGame.cpp`)
+- `sGame::getBaseParam` (`recompilation/src/DD_ONLINE/prog/sGame.cpp`)
+- `sObjCollision::createResource` (`recompilation/src/DD_ONLINE/prog/sObjCollision.cpp`)
+- `sObjCollision::getPawnConstantParam` (`recompilation/src/DD_ONLINE/prog/sObjCollision.cpp`)
+- `sObjCollision::getSystemParam` (`recompilation/src/DD_ONLINE/prog/sObjCollision.cpp`)
+- `sPlayerManager::getHpAbilityHighBorder` (`recompilation/src/DD_ONLINE/prog/sPlayerManager.cpp`)
+- `sPlayerManager::getHumanAdjustParam` (`recompilation/src/DD_ONLINE/prog/sPlayerManager.cpp`)
+- `sPlayerManager::getStaminaAbilityHighBorder` (`recompilation/src/DD_ONLINE/prog/sPlayerManager.cpp`)
+- `sPlayerManager::getWeightMax` (`recompilation/src/DD_ONLINE/prog/sPlayerManager.cpp`)
+- `sPlayerManager::loadResource` (`recompilation/src/DD_ONLINE/prog/sPlayerManager.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rAdjustParam`, which the export leaves out
+- `uHuman::callbackDamageAfter` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
+- `uHuman::getComAdjustParam` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
+- `uHuman::getJobAdjustParam` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
+- `uHuman::setJobParam` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-From the reconstruction's own `load`, run over the client's files: 1437 records of `cAdjustParam` in 98 files. Generated from the client's files; do not edit by hand.
+From the reconstruction's own `load`, run over the client's files: 1,437 records of `cAdjustParam` in 98 files. Generated from the client's files; do not edit by hand.
 
-ddon-extractor's JSON agrees on all 1437 values compared in 98 files.
+ddon-extractor's JSON agrees on all 1,437 values compared in 98 files.
 
 #### Records per file
 
 | Files | Records | Fewest | Median | Most |
 | --- | --- | --- | --- | --- |
-| 98 | 1437 | 1 | 1 | 172 |
+| 98 | 1,437 | 1 | 1 | 172 |
 
 #### Records by path
 
@@ -154,7 +146,7 @@ Each run of digits is `#`.
 
 | Field | Offset | Values | Distinct | Least | Greatest | Commonest |
 | --- | --- | --- | --- | --- | --- | --- |
-| `mParam` | 0x8 | 1437 | 251 | `-200` | `90000` | `1` (156), `5` (50), `2` (43) |
+| `mParam` | 0x8 | 1,437 | 251 | `-200` | `90000` | `1` (156), `5` (50), `2` (43) |
 
 #### Decoded sample
 

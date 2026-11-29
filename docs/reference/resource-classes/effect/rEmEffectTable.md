@@ -44,7 +44,7 @@ Each record holds `mIdx`, `mEffectSyncBitNo`, `mEffectResNo` (`u32`), `mEffectEn
 An enemy's effect table lists the effects attached to its body: each record a group and element of the enemy's effect provider ([rEffectProvider](rEffectProvider.md)), the bone and offset it shows at, the sync bit that sets it, how it ends and whether it stops once the enemy has died. Its sound counterpart is [rEmSoundTable](../sound/rEmSoundTable.md). 141 files.
 
 <!-- data-model:generated begin -->
-The classes `rEmEffectTable` holds its data in, from the DWARF layout records: 2 types with 9 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rEmEffectTable` holds its data in: 2 types with 9 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rEmEffectTable.mmd"
@@ -79,17 +79,16 @@ No data members.
 
 ### Readers
 
-- `cEmEffectTable::MyDTI::newInstance` (`rEmEffectTable/rEmEffectTable.cpp`)
-- `cpEnemyEffect::playEffect` (`shared/cpEnemyEffect.cpp`)
-- `cpEnemyEffect::playEffectResTableIdx` (`shared/cpEnemyEffect.cpp`)
-- `cpEnemyEffect::setResource` (`shared/cpEnemyEffect.cpp`)
+- `cpEnemyEffect::playEffect` (`recompilation/src/DD_ONLINE/prog/cpEnemyEffect.cpp`)
+- `cpEnemyEffect::playEffectResTableIdx` (`recompilation/src/DD_ONLINE/prog/cpEnemyEffect.cpp`)
+- `cpEnemyEffect::setResource` (`recompilation/src/DD_ONLINE/prog/cpEnemyEffect.cpp`)
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (141 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+No value source: the reconstruction's own `load` ran over 141 files of this class, and no value of them is recorded; ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
 
 <!-- data-model:statistics end -->
 

@@ -24,7 +24,7 @@ A list of NPC placements, each a [stage](../../glossary.md#stage), a set group, 
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 1 of 1 file (all-roots run t649) |
+| Load | 1 of 1 file |
 | Save | own 0; derived 1 of 1 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -43,7 +43,7 @@ The record has the same fields as [rNpcIsUseJobParamEx](rNpcIsUseJobParamEx.md)'
 
 ## Sample values
 
-`nativePC/rom/npc/npc_common/etc/npc/NPCIsNoSetPS3.nsp` (44 bytes): 4 records of `cNpcIsNoSetPS3` (24 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/npc/npc_common/etc/npc/NPCIsNoSetPS3.nsp` (44 bytes): 4 records of `cNpcIsNoSetPS3` (24 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mStageNo` | `mGroupNo` | `mUnitNo` | `mQuestId` |
 | --- | --- | --- | --- |
@@ -59,7 +59,7 @@ The record has the same fields as [rNpcIsUseJobParamEx](rNpcIsUseJobParamEx.md)'
 Four NPC placements the PS3 client leaves out: each [`cNpcIsNoSetPS3`](../../data-classes/game-data-tables/cNpcIsNoSetPS3.md) names a stage (120, Farana Plains), a layout set group and a unit. The stage names come from the stage list.
 
 <!-- data-model:generated begin -->
-The classes `rNpcIsNoSetPS3` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rNpcIsNoSetPS3` holds its data in: 2 types with 4 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rNpcIsNoSetPS3.mmd"
@@ -94,15 +94,7 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cNpcIsNoSetPS3::MyDTI::newInstance` (`rNpcIsNoSetPS3/rNpcIsNoSetPS3.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rNpcIsNoSetPS3/rNpcIsNoSetPS3.cpp`)
-- `getDataNum` (`rNpcIsNoSetPS3/rNpcIsNoSetPS3.cpp`)
-- `load` (`rNpcIsNoSetPS3/rNpcIsNoSetPS3.cpp`)
-- `loadCore` (`rNpcIsNoSetPS3/rNpcIsNoSetPS3.cpp`)
-- `save` (`derived/rNpcIsNoSetPS3.save.cpp`)
-- `~rTbl2` (`rNpcIsNoSetPS3/rNpcIsNoSetPS3.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rNpcIsNoSetPS3`, which the export leaves out
 
 <!-- data-model:generated end -->
 

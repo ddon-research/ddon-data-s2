@@ -34,7 +34,7 @@ A default [rTbl2](../../formats/rtbl2.md) table: version, record count (3 in 55 
 
 ## Sample values
 
-`nativePC/rom/EM/EM010100/obj/catchparam/em_goblin_s.caip` (104 bytes): 3 records of `cCaughtInfoParam` (48 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/EM/EM010100/obj/catchparam/em_goblin_s.caip` (104 bytes): 3 records of `cCaughtInfoParam` (48 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mCatchType` | `mCaughtActionTblNo` | `mConstOffsetPos` † | `mConstOffsetAngle` † |
 | --- | --- | --- | --- |
@@ -49,7 +49,7 @@ A default [rTbl2](../../formats/rtbl2.md) table: version, record count (3 in 55 
 How an enemy can be grabbed. One file per enemy kind (197, as `em_goblin_s.caip`) lists the catch kinds that work on it, each `cCaughtInfoParam` naming them as a bit set (ddon-extractor's names: a human's bear-down, a cyclops's or an orc's grab), the caught-action row it plays and the fixed offset of the caught body from the catcher.
 
 <!-- data-model:generated begin -->
-The classes `rCaughtInfoParam` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rCaughtInfoParam` holds its data in: 2 types with 4 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rCaughtInfoParam.mmd"
@@ -84,17 +84,9 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rCaughtInfoParam.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cCaughtInfoParam::MyDTI::newInstance` (`shared/rCaughtInfoParam.cpp`)
-- `cpCatchCtrl::setResource` (`shared/cpCatchCtrl.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rCaughtInfoParam.cpp`)
-- `getDataNum` (`shared/rCaughtInfoParam.cpp`)
-- `load` (`shared/rCaughtInfoParam.cpp`)
-- `loadCore` (`shared/rCaughtInfoParam.cpp`)
-- `save` (`derived/rCaughtInfoParam.save.cpp`)
-- `~rTbl2` (`shared/rCaughtInfoParam.cpp`)
+- `cpCatchCtrl::setResource` (`recompilation/src/DD_ONLINE/prog/cpCatchCtrl.cpp`)
+- `rTbl2<cCaughtInfoParam>::allocData` (`recompilation/src/DD_ONLINE/prog/rCaughtInfoParam.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rCaughtInfoParam`, which the export leaves out
 
 <!-- data-model:generated end -->
 

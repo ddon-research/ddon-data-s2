@@ -54,23 +54,15 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rErosionRegion.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cErosionRegion::setErosionRes` (`shared/cErosionRegion.cpp`)
-- `cErosionRegionRes::MyDTI::newInstance` (`shared/rErosionRegion.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rErosionRegion.cpp`)
-- `getDataNum` (`shared/rErosionRegion.cpp`)
-- `load` (`shared/rErosionRegion.cpp`)
-- `loadCore` (`shared/rErosionRegion.cpp`)
-- `rErosionRegion::loadData` (`shared/rErosionRegion.cpp`)
-- `save` (`derived/rErosionRegion.save.cpp`)
-- `~rTbl2` (`shared/rErosionRegion.cpp`)
+- `cErosionRegion::setErosionRes` (`recompilation/src/DD_ONLINE/prog/cErosionRegion.cpp`)
+- `rErosionRegion::loadData` (`recompilation/src/DD_ONLINE/prog/rErosionRegion.cpp`)
+- `rTbl2<cErosionRegionRes>::allocData` (`recompilation/src/DD_ONLINE/prog/rErosionRegion.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rErosionRegion`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rErosionRegion`](../../resource-classes/game-data-tables/rErosionRegion.md)
+- The resource class: [`rErosionRegion`](../../resource-classes/game-data-tables/rErosionRegion.md)
 
 <!-- data-model:generated end -->
 

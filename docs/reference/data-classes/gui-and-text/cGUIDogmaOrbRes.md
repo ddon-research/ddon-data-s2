@@ -38,21 +38,13 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cGUIDogmaOrbRes::MyDTI::newInstance` (`rGUIDogmaOrb/rGUIDogmaOrb.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rGUIDogmaOrb/rGUIDogmaOrb.cpp`)
-- `getDataNum` (`rGUIDogmaOrb/rGUIDogmaOrb.cpp`)
-- `load` (`rGUIDogmaOrb/rGUIDogmaOrb.cpp`)
-- `loadCore` (`rGUIDogmaOrb/rGUIDogmaOrb.cpp`)
-- `rGUIDogmaOrb::loadData` (`rGUIDogmaOrb/rGUIDogmaOrb.cpp`)
-- `save` (`derived/rGUIDogmaOrb.save.cpp`)
-- `~rTbl2` (`rGUIDogmaOrb/rGUIDogmaOrb.cpp`)
+- `rGUIDogmaOrb::loadData` (`recompilation/src/DD_ONLINE/prog/rGUIDogmaOrb.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rGUIDogmaOrb`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rGUIDogmaOrb`](../../resource-classes/gui-and-text/rGUIDogmaOrb.md)
+- The resource class: [`rGUIDogmaOrb`](../../resource-classes/gui-and-text/rGUIDogmaOrb.md)
 
 <!-- data-model:generated end -->
 

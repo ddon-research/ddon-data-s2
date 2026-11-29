@@ -23,17 +23,16 @@
 
 ## Values
 
-No `cCharParamEnemyFly` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over no file of the resource classes that hold `cCharParamEnemyFly`, so no value of it is recorded. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `cCharParamEnemyFly::MyDTI::newInstance` (`rCharParamEnemy/cCharParamEnemyFly.cpp`)
-- `rCharParamEnemy::load` (`rCharParamEnemy/rCharParamEnemy.cpp`)
-- `rCharParamEnemy::save` (`rCharParamEnemy/rCharParamEnemy.cpp`)
+- `rCharParamEnemy::load` (`recompilation/src/DD_ONLINE/prog/rCharParamEnemy.cpp`)
+- `rCharParamEnemy::save` (`recompilation/src/DD_ONLINE/prog/rCharParamEnemy.cpp`)
 
 ## Related
 
 - Base: [`cCharParamEnemy`](cCharParamEnemy.md)
-- The resource: [`rCharParamEnemy`](../../resource-classes/game-data-other/rCharParamEnemy.md)
+- The resource class: [`rCharParamEnemy`](../../resource-classes/game-data-other/rCharParamEnemy.md)
 
 <!-- data-model:generated end -->

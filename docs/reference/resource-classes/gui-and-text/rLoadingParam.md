@@ -39,7 +39,7 @@ The one property, from `rLoadingParam::createProperty`, is `mArray`: the `cDataL
 The loading screens, by area: for each area number, a list of tips and pictures to show while a [stage](../../glossary.md#stage) loads. *(inferred: the names)*
 
 <!-- data-model:generated begin -->
-The classes `rLoadingParam` holds its data in, from the DWARF layout records: 5 types with 4 fields, 5 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rLoadingParam` holds its data in: 5 types with 4 fields; of the types, its own code names 5 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rLoadingParam.mmd"
@@ -103,15 +103,14 @@ No data members.
 
 ### Readers
 
-- `uGUILoading::loadResource` (`shared/uGUILoading.cpp`)
-- `~MtTypedArray` (`rLoadingParam/rLoadingParam.cpp`)
+- `uGUILoading::loadResource` (`recompilation/src/DD_ONLINE/prog/uGUILoading.cpp`)
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (0 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+No value source: the reconstruction's own `load` ran over no file of this class, and ddon-extractor's JSON has none. Generated from the client's files; do not edit by hand.
 
 <!-- data-model:statistics end -->
 

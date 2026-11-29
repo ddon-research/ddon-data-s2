@@ -29,27 +29,19 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 | `mEnemyGroupId` | 0x8 | 292 | 292 | `1` (Goblin) | `313` (Black Knight Phantom) | `1` (Goblin) (1), `10` (Gigant Machina) (1), `100` (Witch) (1) |
 | `mMsgIndex` | 0xc | 292 | 292 | `0` | `291` | `0` (1), `1` (1), `10` (1) |
 
-Names from [`names.tsv`](../../names/names.tsv), the game's message files: `ui/gui_cmn/ui/00_message/enemy/enemy_name.gmd` (`ENEMY_NAME_1`, `ENEMY_NAME_10`, `ENEMY_NAME_100`, `ENEMY_NAME_313`).
+The names come from the game's message files (`enemy_name.gmd`), joined to the ids as the [name index](../../names/index.md) describes.
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cEnemyGroup::MyDTI::newInstance` (`rEnemyGroup/rEnemyGroup.cpp`)
-- `deleteData` (`rEnemyGroup/rEnemyGroup.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rEnemyGroup/rEnemyGroup.cpp`)
-- `getDataNum` (`rEnemyGroup/rEnemyGroup.cpp`)
-- `load` (`rEnemyGroup/rEnemyGroup.cpp`)
-- `loadCore` (`rEnemyGroup/rEnemyGroup.cpp`)
-- `rEnemyGroup::loadData` (`rEnemyGroup/rEnemyGroup.cpp`)
-- `sEnemyManager::getEnemyGroupId` (`shared/sEnemyManager.cpp`)
-- `sEnemyManager::getMsgIndexFromEnemyId` (`shared/sEnemyManager.cpp`)
-- `save` (`derived/rEnemyGroup.save.cpp`)
-- `~rTbl2` (`rEnemyGroup/rEnemyGroup.cpp`)
+- `rEnemyGroup::loadData` (`recompilation/src/DD_ONLINE/prog/rEnemyGroup.cpp`)
+- `rTbl2<cEnemyGroup>::deleteData` (`recompilation/src/DD_ONLINE/prog/rEnemyGroup.cpp`)
+- `sEnemyManager::getEnemyGroupId` (`recompilation/src/DD_ONLINE/prog/sEnemyManager.cpp`)
+- `sEnemyManager::getMsgIndexFromEnemyId` (`recompilation/src/DD_ONLINE/prog/sEnemyManager.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rEnemyGroup`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rEnemyGroup`](../../resource-classes/game-data-tables/rEnemyGroup.md)
+- The resource class: [`rEnemyGroup`](../../resource-classes/game-data-tables/rEnemyGroup.md)
 
 <!-- data-model:generated end -->

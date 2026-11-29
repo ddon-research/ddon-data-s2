@@ -24,7 +24,7 @@ What a job gains per level: each record gives a level and the attack, defence, m
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 9 loose files; 9 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 9 of 9 files (all-roots run t649) |
+| Load | 9 of 9 files |
 | Save | own 0; derived 9 of 9 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -44,7 +44,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`. The 
 
 ## Sample values
 
-`nativePC/rom/base/obj/pl/pl000000/param/jobleveluptbl/job01.jlt2` (448 bytes): 22 records of `cIncreaseParam2` (32 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/base/obj/pl/pl000000/param/jobleveluptbl/job01.jlt2` (448 bytes): 22 records of `cIncreaseParam2` (32 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mLv` | `mAtk` | `mDef` | `mMAtk` | `mMDef` |
 | --- | --- | --- | --- | --- |
@@ -61,7 +61,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`. The 
 What a job gains as it levels: [`cIncreaseParam2`](../../data-classes/game-data-tables/cIncreaseParam2.md) bands every ten levels with the attack, defence, magic attack and magic defence gained, one file per job. See [Human enemies and jobs](../../../explanation/resources/human-enemies-and-jobs.md).
 
 <!-- data-model:generated begin -->
-The classes `rJobLevelUpTbl2` holds its data in, from the DWARF layout records: 2 types with 5 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rJobLevelUpTbl2` holds its data in: 2 types with 5 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rJobLevelUpTbl2.mmd"
@@ -96,16 +96,8 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cIncreaseParam2::MyDTI::newInstance` (`shared/rJobLevelUpTbl.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rJobLevelUpTbl.cpp`)
-- `getDataNum` (`shared/rJobLevelUpTbl.cpp`)
-- `load` (`shared/rJobLevelUpTbl.cpp`)
-- `loadCore` (`shared/rJobLevelUpTbl.cpp`)
-- `sGame::createHumanParam` (`shared/sGame.cpp`)
-- `save` (`derived/rJobLevelUpTbl2.save.cpp`)
-- `~rTbl2` (`shared/rJobLevelUpTbl.cpp`)
+- `sGame::createHumanParam` (`recompilation/src/DD_ONLINE/prog/sGame.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rJobLevelUpTbl2`, which the export leaves out
 
 <!-- data-model:generated end -->
 

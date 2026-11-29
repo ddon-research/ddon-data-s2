@@ -24,7 +24,7 @@ Where an enemy fires its shots from, three requests per record: each request say
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 27 loose files; 27 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 27 of 27 files (all-roots run t649; golden t661 the same) |
+| Load | 27 of 27 files |
 | Save | own 0; derived 27 of 27 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -48,7 +48,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/EM/EM010155/obj/em/em010155/params/em010155.sri2` (584 bytes): 3 records of `cShotReqInfo2` (304 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/EM/EM010155/obj/em/em010155/params/em010155.sri2` (584 bytes): 3 records of `cShotReqInfo2` (304 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 Every member (1) is a type the dump does not print, and no extractor JSON names them: no value to show.
 
@@ -57,7 +57,7 @@ Every member (1) is a type the dump does not print, and no extractor JSON names 
 The same with three requests per shot and conditions on each: [`cShotReqInfo2`](../../data-classes/game-data-tables/cShotReqInfo2.md)'s `SHOT_REQ_TYPE_*` flags fire a request only when enraged, at an [erosion](../../glossary.md#erosion) [stage](../../glossary.md#stage), with a part alive, or within HP limits. 27 enemies carry a file. See [Enemy behaviour tables](../../../explanation/resources/enemy-behaviour-tables.md).
 
 <!-- data-model:generated begin -->
-The classes `rShotReqInfo2` holds its data in, from the DWARF layout records: 2 types with 1 field, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rShotReqInfo2` holds its data in: 2 types with 1 field; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rShotReqInfo2.mmd"
@@ -92,16 +92,8 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cShotReqInfo2::MyDTI::newInstance` (`shared/rShotReqInfo2.cpp`)
-- `cpShlShotCtrl::setShotReqInfo2` (`shared/cpShlShotCtrl.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rShotReqInfo2.cpp`)
-- `getDataNum` (`shared/rShotReqInfo2.cpp`)
-- `load` (`shared/rShotReqInfo2.cpp`)
-- `loadCore` (`shared/rShotReqInfo2.cpp`)
-- `save` (`derived/rShotReqInfo2.save.cpp`)
-- `~rTbl2` (`shared/rShotReqInfo2.cpp`)
+- `cpShlShotCtrl::setShotReqInfo2` (`recompilation/src/DD_ONLINE/prog/cpShlShotCtrl.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rShotReqInfo2`, which the export leaves out
 
 <!-- data-model:generated end -->
 

@@ -22,16 +22,16 @@
 
 ## Values
 
-No `cAIQuadTree` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 438 files of the resource classes that hold `cAIQuadTree`; no value of `cAIQuadTree` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `cAISvNavPathFinding::setTree` (`shared/cAISvPathFinding.cpp`)
-- `rNavigationMesh::loadNavigation` (`shared/rNavigationMesh.cpp`)
+- `cAISvNavPathFinding::setTree` (`recompilation/src/XFramework/cAISvPathFinding.cpp`)
+- `rNavigationMesh::loadNavigation` (`recompilation/src/XFramework/rNavigationMesh.cpp`)
 
 ## Related
 
 - Base: [`cAITreeBase`](cAITreeBase.md)
-- The resource: [`rNavigationMesh`](../../resource-classes/stage-and-map/rNavigationMesh.md)
+- The resource class: [`rNavigationMesh`](../../resource-classes/stage-and-map/rNavigationMesh.md)
 
 <!-- data-model:generated end -->

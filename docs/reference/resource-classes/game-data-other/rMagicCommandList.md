@@ -49,7 +49,7 @@ The chant commands of one magic job: per spell, three lists of stick directions 
 The stick inputs of the chant commands *(inferred: the file `chantcommand.mgcc` in the job 6 folder and the member `mDegree`)*: 27 commands, each with its own list for easy, normal and hard (3, 5 and 7 directions for the second), each input a direction in degrees.
 
 <!-- data-model:generated begin -->
-The classes `rMagicCommandList` holds its data in, from the DWARF layout records: 3 types with 4 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rMagicCommandList` holds its data in: 3 types with 4 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rMagicCommandList.mmd"
@@ -87,17 +87,14 @@ No data members.
 
 ### Readers
 
-- `cMagicCommand::MyDTI::newInstance` (`rMagicCommandList/rMagicCommand.cpp`)
-- `cMagicCommandList::MyDTI::newInstance` (`rMagicCommandList/rMagicCommand.cpp`)
-- `cpChantCommand::setChantData` (`shared/cpChantCommand.cpp`)
-- `~MtTypedArray` (`rMagicCommandList/rMagicCommand.cpp`)
+- `cpChantCommand::setChantData` (`recompilation/src/DD_ONLINE/prog/cpChantCommand.cpp`)
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 27 records in 1 file. Generated from the client's files; do not edit by hand.
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (no value of these files is recorded from the reconstruction's own `load`): 27 records in 1 file. The values below are the extractor's reading, which the reconstruction does not confirm: where its decoder slips, they are not the class's values. Generated from the client's files; do not edit by hand.
 
 #### Records per file
 

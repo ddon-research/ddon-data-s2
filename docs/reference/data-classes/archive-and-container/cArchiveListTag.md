@@ -24,18 +24,18 @@
 
 ## Values
 
-No `cArchiveListTag` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 256 files of the resource classes that hold `cArchiveListTag`; no value of `cArchiveListTag` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `rArchiveListArray::load` (`shared/rArchiveListArray.cpp`)
-- `rArchiveListArray::searchListTag` (`shared/rArchiveListArray.cpp`)
-- `sArchiveManager::getArchivePath` (`shared/sArchiveManager.cpp`)
-- `sArchiveManager::isEnableArcTag` (`shared/sArchiveManager.cpp`)
-- `save` (`derived/rArchiveListArray.save.cpp`)
+- `rArchiveListArray::load` (`recompilation/src/DD_ONLINE/prog/rArchiveListArray.cpp`)
+- `rArchiveListArray::searchListTag` (`recompilation/src/DD_ONLINE/prog/rArchiveListArray.cpp`)
+- `sArchiveManager::getArchivePath` (`recompilation/src/DD_ONLINE/prog/sArchiveManager.cpp`)
+- `sArchiveManager::isEnableArcTag` (`recompilation/src/DD_ONLINE/prog/sArchiveManager.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rArchiveListArray`, which the export leaves out
 
 ## Related
 
-- The resource: [`rArchiveListArray`](../../resource-classes/archive-and-container/rArchiveListArray.md)
+- The resource class: [`rArchiveListArray`](../../resource-classes/archive-and-container/rArchiveListArray.md)
 
 <!-- data-model:generated end -->

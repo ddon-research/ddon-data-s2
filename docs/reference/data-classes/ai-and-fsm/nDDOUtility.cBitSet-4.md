@@ -19,14 +19,14 @@
 
 ## Values
 
-No `nDDOUtility::cBitSet<4>` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 1 file of the resource classes that hold `nDDOUtility::cBitSet<4>`; no value of `nDDOUtility::cBitSet<4>` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-No function outside these classes' own methods names them.
+- `rPriorityThink::loadData` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
 
 ## Related
 
-- The resource: [`rPriorityThink`](../../resource-classes/ai-and-fsm/rPriorityThink.md)
+- The resource class: [`rPriorityThink`](../../resource-classes/ai-and-fsm/rPriorityThink.md)
 
 <!-- data-model:generated end -->

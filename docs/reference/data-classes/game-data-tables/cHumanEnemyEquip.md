@@ -46,26 +46,18 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 | `mAccessoryId` | 0x2c | 57 | 12 | `0` | `11209` | `0` (38), `9916` (5), `9911` (2) |
 | `mJewelry` | 0x30 | 57 | 1 | `0` | `0` | `0` (57) |
 
-Names from [`names.tsv`](../../names/names.tsv), the game's message files: `ui/gui_cmn/ui/00_message/common/item_name.gmd` (`ITEM_NAME_3189`, `ITEM_NAME_3192`, `ITEM_NAME_3696`, `ITEM_NAME_6007`, `ITEM_NAME_6009`, `ITEM_NAME_6145`, `ITEM_NAME_9584`, `ITEM_NAME_9586`, `ITEM_NAME_9613`).
+The names come from the game's message files (`item_name.gmd`), joined to the ids as the [name index](../../names/index.md) describes.
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cEquipData::setHumanEnemyEquip` (`shared/cEquipData.cpp`)
-- `cHumanEnemyEquip::MyDTI::newInstance` (`rHumanEnemyEquip/rHumanEnemyEquip.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rHumanEnemyEquip/rHumanEnemyEquip.cpp`)
-- `getDataNum` (`rHumanEnemyEquip/rHumanEnemyEquip.cpp`)
-- `load` (`rHumanEnemyEquip/rHumanEnemyEquip.cpp`)
-- `loadCore` (`rHumanEnemyEquip/rHumanEnemyEquip.cpp`)
-- `rHumanEnemyEquip::loadData` (`rHumanEnemyEquip/rHumanEnemyEquip.cpp`)
-- `sEnemyManager::getHumanEnemyEquipData` (`shared/sEnemyManager.cpp`)
-- `save` (`derived/rHumanEnemyEquip.save.cpp`)
-- `~rTbl2` (`rHumanEnemyEquip/rHumanEnemyEquip.cpp`)
+- `cEquipData::setHumanEnemyEquip` (`recompilation/src/DD_ONLINE/prog/cEquipData.cpp`)
+- `rHumanEnemyEquip::loadData` (`recompilation/src/DD_ONLINE/prog/rHumanEnemyEquip.cpp`)
+- `sEnemyManager::getHumanEnemyEquipData` (`recompilation/src/DD_ONLINE/prog/sEnemyManager.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rHumanEnemyEquip`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rHumanEnemyEquip`](../../resource-classes/game-data-tables/rHumanEnemyEquip.md)
+- The resource class: [`rHumanEnemyEquip`](../../resource-classes/game-data-tables/rHumanEnemyEquip.md)
 
 <!-- data-model:generated end -->

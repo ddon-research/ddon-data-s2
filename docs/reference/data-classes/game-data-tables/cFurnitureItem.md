@@ -30,25 +30,17 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 | `mLayoutId` | 0xc | 90 | 34 | `1` | `38` | `17` (8), `4` (8), `14` (5) |
 | `mOmId` | 0x10 | 90 | 79 | `502930` | `999999` | `999999` (12), `502930` (1), `502931` (1) |
 
-Names from [`names.tsv`](../../names/names.tsv), the game's message files: `ui/gui_cmn/ui/00_message/common/item_name.gmd` (`ITEM_NAME_13277`, `ITEM_NAME_13278`, `ITEM_NAME_13279`, `ITEM_NAME_13366`).
+The names come from the game's message files (`item_name.gmd`), joined to the ids as the [name index](../../names/index.md) describes.
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cFurnitureItem::MyDTI::newInstance` (`shared/rFurnitureItem.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rFurnitureItem.cpp`)
-- `getDataNum` (`shared/rFurnitureItem.cpp`)
-- `load` (`shared/rFurnitureItem.cpp`)
-- `loadCore` (`shared/rFurnitureItem.cpp`)
-- `rFurnitureItem::loadData` (`shared/rFurnitureItem.cpp`)
-- `save` (`derived/rFurnitureItem.save.cpp`)
-- `~rTbl2` (`shared/rFurnitureItem.cpp`)
+- `rFurnitureItem::loadData` (`recompilation/src/DD_ONLINE/prog/rFurnitureItem.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rFurnitureItem`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rFurnitureItem`](../../resource-classes/game-data-tables/rFurnitureItem.md)
+- The resource class: [`rFurnitureItem`](../../resource-classes/game-data-tables/rFurnitureItem.md)
 
 <!-- data-model:generated end -->
 

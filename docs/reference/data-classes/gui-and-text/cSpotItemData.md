@@ -21,18 +21,15 @@
 
 ## Values
 
-No `cSpotItemData` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 17 files of the resource classes that hold `cSpotItemData`; no value of `cSpotItemData` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `cSpotItemData::MyDTI::newInstance` (`shared/rAreaMasterSpotData.cpp`)
-- `nDDOIO::readMtArray` (`shared/rAreaMasterSpotData.cpp`)
-- `save` (`derived/rAreaMasterSpotDetailData.save.cpp`)
-- `~MtTypedArray` (`shared/rAreaMasterSpotData.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rAreaMasterSpotDetailData`, which the export leaves out
 
 ## Related
 
 - Base: [`cUIResource`](../shared/cUIResource.md)
-- The resource: [`rAreaMasterSpotDetailData`](../../resource-classes/gui-and-text/rAreaMasterSpotDetailData.md)
+- The resource class: [`rAreaMasterSpotDetailData`](../../resource-classes/gui-and-text/rAreaMasterSpotDetailData.md)
 
 <!-- data-model:generated end -->

@@ -24,7 +24,7 @@ Body-fat corrections for the character editor: each record gives a fat threshold
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 3 loose files; 3 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 3 of 3 files (all-roots run t649) |
+| Load | 3 of 3 files |
 | Save | own 0; derived 3 of 3 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole; every load method proven |
 
@@ -42,7 +42,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/character_edit_common/obj/pl/pl000000/edit/preset/body/custom.fat_adjust` (316 bytes): 11 records of `cFatAdjust` (48 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/character_edit_common/obj/pl/pl000000/edit/preset/body/custom.fat_adjust` (316 bytes): 11 records of `cFatAdjust` (48 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mThreshold` |
 | --- |
@@ -59,7 +59,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 The character editor's body-fat correction: [`cFatAdjust`](../../data-classes/game-data-tables/cFatAdjust.md) records of a threshold and the rotation and translation applied above it, one file each for custom, event and job bodies. What the correction moves (a joint, a part) is not traced.
 
 <!-- data-model:generated begin -->
-The classes `rFatAdjust` holds its data in, from the DWARF layout records: 2 types with 3 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rFatAdjust` holds its data in: 2 types with 3 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rFatAdjust.mmd"
@@ -94,20 +94,12 @@ No data members.
 
 ### Readers
 
-- `allocData` (`rFatAdjust/rFatAdjust.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cFatAdjust::MyDTI::newInstance` (`rFatAdjust/rFatAdjust.cpp`)
-- `cpCharacterEdit::setCustomFatAdjust` (`shared/cpCharacterEdit.cpp`)
-- `cpCharacterEdit::setEventFatAdjust` (`shared/cpCharacterEdit.cpp`)
-- `cpCharacterEdit::setJobFatAdjust` (`shared/cpCharacterEdit.cpp`)
-- `cpCharacterEdit::setup` (`shared/cpCharacterEdit.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rFatAdjust/rFatAdjust.cpp`)
-- `getDataNum` (`rFatAdjust/rFatAdjust.cpp`)
-- `load` (`rFatAdjust/rFatAdjust.cpp`)
-- `loadCore` (`rFatAdjust/rFatAdjust.cpp`)
-- `save` (`derived/rFatAdjust.save.cpp`)
-- `~rTbl2` (`rFatAdjust/rFatAdjust.cpp`)
+- `cpCharacterEdit::setCustomFatAdjust` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
+- `cpCharacterEdit::setEventFatAdjust` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
+- `cpCharacterEdit::setJobFatAdjust` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
+- `cpCharacterEdit::setup` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
+- `rTbl2<cFatAdjust>::allocData` (`recompilation/src/DD_ONLINE/prog/rFatAdjust.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rFatAdjust`, which the export leaves out
 
 <!-- data-model:generated end -->
 

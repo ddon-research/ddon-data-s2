@@ -15,8 +15,8 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `paramType` | `u32` |  | A bit-field: the value's type, an `nGUI::PARAM_TYPE`, which picks the value pool. |
-| 0x0 | `keyNum` | `u32` |  | A bit-field: the number of keys. |
+| 0x0, bit 0 | `paramType` | `u32 : 8` | 8 bits | A bit-field: the value's type, an `nGUI::PARAM_TYPE`, which picks the value pool. |
+| 0x0, bit 8 | `keyNum` | `u32 : 9` | 9 bits | A bit-field: the number of keys. |
 | 0x8 | `pFunc` | `const nGUI::PROP_SETTER*` |  | The property setter the value is applied with (`sGUI::getPropSetter`). |
 | 0x10 | `parentId` | `u32` |  | The id of the parameter's parent. *(inferred: the name)* |
 | 0x18 | `(anonymous)` | `nGUI::PARAM::anonymous_type` |  | A union: an offset in the file, the pointer `setData` puts in its place. |
@@ -31,15 +31,15 @@
 
 ## Values
 
-No `nGUI::PARAM` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 484 files of the resource classes that hold `nGUI::PARAM`; no value of `nGUI::PARAM` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `rGUI::setData` (`rGUI/rGUI.cpp`)
-- `save` (`derived/rGUI.save.cpp`)
+- `rGUI::setData` (`recompilation/src/XFramework/rGUI.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rGUI`, which the export leaves out
 
 ## Related
 
-- The resource: [`rGUI`](../../resource-classes/gui-and-text/rGUI.md)
+- The resource class: [`rGUI`](../../resource-classes/gui-and-text/rGUI.md)
 
 <!-- data-model:generated end -->

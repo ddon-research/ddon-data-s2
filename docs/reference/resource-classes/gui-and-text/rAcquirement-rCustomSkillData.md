@@ -34,7 +34,7 @@ A default [rTbl2](../../formats/rtbl2.md) table: version, record count (14 in 8 
 
 ## Sample values
 
-`nativePC/rom/skill/custom_skill_data_01/ui/00_param/skill_ability/costom_skill_data_01.csd` (1,268 bytes): 14 records of `rAcquirement::cCustomSkillData` (48 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/skill/custom_skill_data_01/ui/00_param/skill_ability/costom_skill_data_01.csd` (1,268 bytes): 14 records of `rAcquirement::cCustomSkillData` (48 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mId` | `mMsgNameIndex` | `mIconId` | `mLvArray` † |
 | --- | --- | --- | --- |

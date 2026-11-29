@@ -24,7 +24,7 @@ Per-enemy bone scales over time: each record scales one bone to a vector at a fr
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 95 loose files; 95 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 95 of 95 files (all-roots run t649) |
+| Load | 95 of 95 files |
 | Save | own 0; derived 95 of 95 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -42,7 +42,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/EM/EM010300/obj/em/em010300/params/em010300.esl` (48 bytes): 2 records of `cEmScaleTable` (32 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/EM/EM010300/obj/em/em010300/params/em010300.esl` (48 bytes): 2 records of `cEmScaleTable` (32 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mBoneNo` | `mFrame` | `mScale` † |
 | --- | --- | --- |
@@ -56,7 +56,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 An `rEmScaleTable` (`.esl`, 95 files) lists joint scale changes of an enemy: which joint, over how many frames, to which scale *(inferred from the names)*.
 
 <!-- data-model:generated begin -->
-The classes `rEmScaleTable` holds its data in, from the DWARF layout records: 2 types with 3 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rEmScaleTable` holds its data in: 2 types with 3 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rEmScaleTable.mmd"
@@ -91,16 +91,8 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cEmScaleTable::MyDTI::newInstance` (`rEmScaleTable/rEmScaleTable.cpp`)
-- `cpStatusChange::setScaleTable` (`shared/cpStatusChange.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rEmScaleTable/rEmScaleTable.cpp`)
-- `getDataNum` (`rEmScaleTable/rEmScaleTable.cpp`)
-- `load` (`rEmScaleTable/rEmScaleTable.cpp`)
-- `loadCore` (`rEmScaleTable/rEmScaleTable.cpp`)
-- `save` (`derived/rEmScaleTable.save.cpp`)
-- `~rTbl2` (`rEmScaleTable/rEmScaleTable.cpp`)
+- `cpStatusChange::setScaleTable` (`recompilation/src/DD_ONLINE/prog/cpStatusChange.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rEmScaleTable`, which the export leaves out
 
 <!-- data-model:generated end -->
 

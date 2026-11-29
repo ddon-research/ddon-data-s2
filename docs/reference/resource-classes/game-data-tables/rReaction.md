@@ -24,7 +24,7 @@ An enemy's scripted reactions: each record gives a trigger, up to four condition
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 25 loose files; 25 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 25 of 25 files (all-roots run t649) |
+| Load | 25 of 25 files |
 | Save | own 0; derived 25 of 25 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -47,7 +47,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/EM/EM015310/obj/em/em015310/params/em015310.rac` (953 bytes): 5 records of `cReaction` (312 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/EM/EM015310/obj/em/em015310/params/em015310.rac` (953 bytes): 5 records of `cReaction` (312 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mReactCondition` † | `mAllCondition` | `mReactTrigger` † | `mReactAction` † | `mForceReaction` | `mActPrio` | `mOptionFlg` |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -64,7 +64,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 An enemy's scripted reactions: each [`cReaction`](../../data-classes/game-data-tables/cReaction.md) is a [trigger](../../data-classes/game-data-tables/cReaction.cTrigger.md), up to four [conditions](../../data-classes/game-data-tables/cReaction.cCondition.md) (all or any) and up to four weighted [actions](../../data-classes/game-data-tables/cReaction.cAction.md), each with a ground, air and down form. 25 enemies carry a file. See [Enemy behaviour tables](../../../explanation/resources/enemy-behaviour-tables.md).
 
 <!-- data-model:generated begin -->
-The classes `rReaction` holds its data in, from the DWARF layout records: 5 types with 20 fields, 4 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rReaction` holds its data in: 5 types with 20 fields; of the types, its own code names 4 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rReaction.mmd"
@@ -104,23 +104,12 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rReaction.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cReaction::MyDTI::newInstance` (`shared/rReaction.cpp`)
-- `cReaction::cAction::MyDTI::newInstance` (`shared/rReaction.cpp`)
-- `cReaction::cCondition::MyDTI::newInstance` (`shared/rReaction.cpp`)
-- `cReaction::cTrigger::MyDTI::newInstance` (`shared/rReaction.cpp`)
-- `cpReaction::checkCondDamageAng` (`shared/cpReaction.cpp`)
-- `cpReaction::checkCondition` (`shared/cpReaction.cpp`)
-- `cpReaction::isTriggerCheck` (`shared/cpReaction.cpp`)
-- `cpReaction::setResource` (`shared/cpReaction.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rReaction.cpp`)
-- `getDataNum` (`shared/rReaction.cpp`)
-- `load` (`shared/rReaction.cpp`)
-- `loadCore` (`shared/rReaction.cpp`)
-- `save` (`derived/rReaction.save.cpp`)
-- `~rTbl2` (`shared/rReaction.cpp`)
+- `cpReaction::checkCondDamageAng` (`recompilation/src/DD_ONLINE/prog/cpReaction.cpp`)
+- `cpReaction::checkCondition` (`recompilation/src/DD_ONLINE/prog/cpReaction.cpp`)
+- `cpReaction::isTriggerCheck` (`recompilation/src/DD_ONLINE/prog/cpReaction.cpp`)
+- `cpReaction::setResource` (`recompilation/src/DD_ONLINE/prog/cpReaction.cpp`)
+- `rTbl2<cReaction>::allocData` (`recompilation/src/DD_ONLINE/prog/rReaction.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rReaction`, which the export leaves out
 
 <!-- data-model:generated end -->
 

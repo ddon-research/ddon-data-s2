@@ -34,7 +34,7 @@ A default [rTbl2](../../formats/rtbl2.md) table: version, record count (452), th
 
 ## Sample values
 
-`nativePC/rom/ui/gui_cmn/ui/00_param/skill_ability/ability_data.abd` (5,884 bytes): 452 records of `rAcquirement::cAbilityData` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/ui/gui_cmn/ui/00_param/skill_ability/ability_data.abd` (5,884 bytes): 452 records of `rAcquirement::cAbilityData` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mId` | `mMsgNameIndex` | `mMsgExpIndex` | `mIconId` | `mCost` | `mSortNo` | `mIsPawnDisable` |
 | --- | --- | --- | --- | --- | --- | --- |

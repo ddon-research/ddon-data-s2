@@ -24,7 +24,7 @@ A list of tag and offset pairs for NPCs, one file in the shared NPC data *(the p
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 1 of 1 file (all-roots run t649; golden t661 the same) |
+| Load | 1 of 1 file |
 | Save | own 0; derived 1 of 1 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -41,7 +41,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/npc/npc_common/etc/npc/npcConstItem.nci` (216 bytes): 26 records of `cNpcConstItem` (16 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/npc/npc_common/etc/npc/npcConstItem.nci` (216 bytes): 26 records of `cNpcConstItem` (16 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mMTag` | `mOffset` |
 | --- | --- |
@@ -58,7 +58,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 26 [`cNpcConstItem`](../../data-classes/game-data-tables/cNpcConstItem.md) pairs of a weapon model tag and an offset, in the shared NPC data. The tags fall in the range of [rWeaponResTable](rWeaponResTable.md)'s `mMTag`; what the offset selects is not traced.
 
 <!-- data-model:generated begin -->
-The classes `rNpcConstItem` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rNpcConstItem` holds its data in: 2 types with 2 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rNpcConstItem.mmd"
@@ -93,18 +93,10 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cNpcConstItem::MyDTI::newInstance` (`rNpcConstItem/rNpcConstItem.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rNpcConstItem/rNpcConstItem.cpp`)
-- `getDataNum` (`rNpcConstItem/rNpcConstItem.cpp`)
-- `load` (`rNpcConstItem/rNpcConstItem.cpp`)
-- `loadCore` (`rNpcConstItem/rNpcConstItem.cpp`)
-- `sNpcManager::getNpcConstItem` (`rLayout/sNpcManager.cpp`)
-- `save` (`derived/rNpcConstItem.save.cpp`)
-- `uWeapon::createWeaponModel` (`shared/uWeapon.cpp`)
-- `uWeapon::getNpcItemArcTag` (`shared/uWeapon.cpp`)
-- `~rTbl2` (`rNpcConstItem/rNpcConstItem.cpp`)
+- `sNpcManager::getNpcConstItem` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rNpcConstItem`, which the export leaves out
+- `uWeapon::createWeaponModel` (`recompilation/src/DD_ONLINE/prog/uWeapon.cpp`)
+- `uWeapon::getNpcItemArcTag` (`recompilation/src/DD_ONLINE/prog/uWeapon.cpp`)
 
 <!-- data-model:generated end -->
 

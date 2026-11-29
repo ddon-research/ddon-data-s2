@@ -34,7 +34,7 @@ A default [rTbl2](../../formats/rtbl2.md) table: version, record count (5 in bot
 
 ## Sample values
 
-`nativePC/rom/ui/uGUIArisenCard/ui/00_param/AchievementTotalInfo.ach` (28 bytes): 5 records of `cAchievementHeaderData` (16 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/ui/uGUIArisenCard/ui/00_param/AchievementTotalInfo.ach` (28 bytes): 5 records of `cAchievementHeaderData` (16 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mNum` |
 | --- |
@@ -51,7 +51,7 @@ A default [rTbl2](../../formats/rtbl2.md) table: version, record count (5 in bot
 A short table of counts used by the achievement summary, one number per row (`AchievementTotalInfo.ach` holds five). *(inferred: the names and the file name)*
 
 <!-- data-model:generated begin -->
-The classes `rAchievementHeader` holds its data in, from the DWARF layout records: 3 types with 1 field, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rAchievementHeader` holds its data in: 3 types with 1 field; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rAchievementHeader.mmd"
@@ -87,18 +87,9 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cAchievementHeaderData::MyDTI::newInstance` (`shared/rAchievement.cpp`)
-- `cUIResource::MyDTI::newInstance` (`shared/cUIObject.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rAchievement.cpp`)
-- `getDataNum` (`shared/rAchievement.cpp`)
-- `load` (`shared/rAchievement.cpp`)
-- `loadCore` (`shared/rAchievement.cpp`)
-- `save` (`derived/rAchievementHeader.save.cpp`)
-- `uGUIArisenCard::loadResource` (`shared/uGUIArisenCard.cpp`)
-- `uGUIArisenCardPop::loadResource` (`shared/uGUIArisenCardPop.cpp`)
-- `~rTbl2` (`shared/rAchievement.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rAchievementHeader`, which the export leaves out
+- `uGUIArisenCard::loadResource` (`recompilation/src/DD_ONLINE/prog/uGUIArisenCard.cpp`)
+- `uGUIArisenCardPop::loadResource` (`recompilation/src/DD_ONLINE/prog/uGUIArisenCardPop.cpp`)
 
 <!-- data-model:generated end -->
 

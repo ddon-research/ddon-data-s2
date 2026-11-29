@@ -43,7 +43,7 @@ The soft-body simulation of a model's cloth or hair: wind, collision and gravity
 The soft-body (cloth and hair) simulation of a model: its wind, collision and solver settings, and per level of detail the particles and the textures the vertices are simulated in on the GPU. The load is the evidence for the layout; what each setting does rests on its name.
 
 <!-- data-model:generated begin -->
-The classes `rDeformWeightMap` holds its data in, from the DWARF layout records: 3 types with 16 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rDeformWeightMap` holds its data in: 3 types with 16 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rDeformWeightMap.mmd"
@@ -142,19 +142,19 @@ No data members.
 
 ### Readers
 
-- `cpSoftBody::getSoftBodyResource` (`shared/cpSoftBody.cpp`)
-- `cpSoftBody::setSoftBody` (`shared/cpSoftBody.cpp`)
-- `cpSoftBody::setSoftBodyResource` (`shared/cpSoftBody.cpp`)
-- `save` (`derived/rWeaponResTable.save.cpp`)
-- `uArmor::createArmorModel` (`shared/uArmor.cpp`)
-- `uSimSoftBody::setDeformWeightMap` (`shared/uSimSoftBody.cpp`)
+- `cpSoftBody::getSoftBodyResource` (`recompilation/src/DD_ONLINE/prog/cpSoftBody.cpp`)
+- `cpSoftBody::setSoftBody` (`recompilation/src/DD_ONLINE/prog/cpSoftBody.cpp`)
+- `cpSoftBody::setSoftBodyResource` (`recompilation/src/DD_ONLINE/prog/cpSoftBody.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rWeaponResTable`, which the export leaves out
+- `uArmor::createArmorModel` (`recompilation/src/DD_ONLINE/prog/uArmor.cpp`)
+- `uSimSoftBody::setDeformWeightMap` (`recompilation/src/XFramework/uSimSoftBody.cpp`)
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (759 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+No value source: the reconstruction's own `load` ran over 759 files of this class, and no value of them is recorded; ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
 
 <!-- data-model:statistics end -->
 

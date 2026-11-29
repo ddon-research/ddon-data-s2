@@ -28,24 +28,16 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 | `mEnemyID` | 0x8 | 388 | 388 | `65792` (Goblin) | `1048837` (Spirit Dragon Willmia) | `100096` (1), `100352` (Spider) (1), `102400` (Chicken) (1) |
 | `mEmCategory` | 0xc | 388 | 17 | `2` | `131070` | `2` (50), `4096` (44), `4` (36) |
 
-Names from [`names.tsv`](../../names/names.tsv), the game's message files: `ui/gui_cmn/ui/00_message/enemy/enemy_name.gmd` (`ENEMY_NAME_1`, `ENEMY_NAME_107`, `ENEMY_NAME_264`, `ENEMY_NAME_276`).
+The names come from the game's message files (`enemy_name.gmd`), joined to the ids as the [name index](../../names/index.md) describes.
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cEmBaseInfoSv::MyDTI::newInstance` (`rEmBaseInfoSv/rEmBaseInfoSv.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rEmBaseInfoSv/rEmBaseInfoSv.cpp`)
-- `getDataNum` (`rEmBaseInfoSv/rEmBaseInfoSv.cpp`)
-- `load` (`rEmBaseInfoSv/rEmBaseInfoSv.cpp`)
-- `loadCore` (`rEmBaseInfoSv/rEmBaseInfoSv.cpp`)
-- `rEmBaseInfoSv::loadData` (`rEmBaseInfoSv/rEmBaseInfoSv.cpp`)
-- `save` (`derived/rEmBaseInfoSv.save.cpp`)
-- `~rTbl2` (`rEmBaseInfoSv/rEmBaseInfoSv.cpp`)
+- `rEmBaseInfoSv::loadData` (`recompilation/src/DD_ONLINE/prog/rEmBaseInfoSv.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rEmBaseInfoSv`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rEmBaseInfoSv`](../../resource-classes/game-data-tables/rEmBaseInfoSv.md)
+- The resource class: [`rEmBaseInfoSv`](../../resource-classes/game-data-tables/rEmBaseInfoSv.md)
 
 <!-- data-model:generated end -->

@@ -49,7 +49,7 @@ When an NPC's or [pawn](../../glossary.md#pawn)'s message groups apply: per grou
 When an NPC's talks are said: each entry names a talk of the NPC's `.mss` and the quests that open and close it, so an NPC says different things as the story moves on. 577 files, one per NPC talk set. *(inferred: the names)*
 
 <!-- data-model:generated begin -->
-The classes `rSituationMsgCtrl` holds its data in, from the DWARF layout records: 3 types with 5 fields, 3 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rSituationMsgCtrl` holds its data in: 3 types with 5 fields; of the types, its own code names 3 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rSituationMsgCtrl.mmd"
@@ -99,22 +99,20 @@ No data members.
 
 ### Readers
 
-- `nDDOIO::readMtArray` (`rSituationMsgCtrl/rSituationMsgCtrl.cpp`)
-- `nDDOIO::writeMtArray` (`rSituationMsgCtrl/rSituationMsgCtrl.cpp`)
-- `~MtTypedArray` (`rSituationMsgCtrl/rSituationMsgCtrl.cpp`)
+No function outside these classes' own methods names them.
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 3987 records in 577 files. Generated from the client's files; do not edit by hand.
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (no value of these files is recorded from the reconstruction's own `load`): 3,987 records in 577 files. The values below are the extractor's reading, which the reconstruction does not confirm: where its decoder slips, they are not the class's values. Generated from the client's files; do not edit by hand.
 
 #### Records per file
 
 | Files | Records | Fewest | Median | Most |
 | --- | --- | --- | --- | --- |
-| 577 | 3987 | 1 | 5 | 68 |
+| 577 | 3,987 | 1 | 5 | 68 |
 
 #### Records by path
 
@@ -122,7 +120,7 @@ Each run of digits is `#`.
 
 | Path | Files | Records |
 | --- | --- | --- |
-| `nativePC/rom/npc/n#/ui/#_message/npc/base/*.smc` | 553 | 3691 |
+| `nativePC/rom/npc/n#/ui/#_message/npc/base/*.smc` | 553 | 3,691 |
 | `nativePC/rom/clankyoten/ui/#_message/pawn/clan/*.smc` | 16 | 184 |
 | `nativePC/rom/npc/npc_common/ui/#_message/pawn/*.smc` | 8 | 112 |
 
@@ -130,23 +128,23 @@ Each run of digits is `#`.
 
 | Field | Offset | Values | Distinct | Least | Greatest | Commonest |
 | --- | --- | --- | --- | --- | --- | --- |
-| `EndQuestId` |  | 3987 | 54 | `0` | `20250` | `0` (3526), `20210` (21), `20170` (19) |
-| `GroupSerial` |  | 3987 | 3987 | `8916` | `23166` | `10000` (1), `10001` (1), `10002` (1) |
-| `IsEndQuestIdStart` |  | 3987 | 2 |  |  | `false` (3934), `true` (53) |
-| `IsStartQuestIdStart` |  | 3987 | 2 |  |  | `false` (3945), `true` (42) |
-| `StartQuestId` |  | 3987 | 53 | `0` | `20240` (Reason and Bonds) | `0` (3526), `20170` (The Village of Soldiers) (23), `20210` (The Spirit Land) (17) |
+| `EndQuestId` |  | 3,987 | 54 | `0` | `20250` | `0` (3,526), `20210` (21), `20170` (19) |
+| `GroupSerial` |  | 3,987 | 3,987 | `8916` | `23166` | `10000` (1), `10001` (1), `10002` (1) |
+| `IsEndQuestIdStart` |  | 3,987 | 2 |  |  | `false` (3,934), `true` (53) |
+| `IsStartQuestIdStart` |  | 3,987 | 2 |  |  | `false` (3,945), `true` (42) |
+| `StartQuestId` |  | 3,987 | 53 | `0` | `20240` (Reason and Bonds) | `0` (3,526), `20170` (The Village of Soldiers) (23), `20210` (The Spirit Land) (17) |
 | `EndQuestName.En` |  | 461 | 53 |  |  | `"The Spirit Land"` (21), `"The Village of Soldiers"` (19), `"Be Forevermore, White Dragon"` (12) |
 | `EndQuestName.Jp` |  | 461 | 53 |  |  | `"The Spirit Land"` (21), `"The Village of Soldiers"` (19), `"Be Forevermore, White Dragon"` (12) |
 | `StartQuestName.En` |  | 461 | 52 |  |  | `"The Village of Soldiers"` (23), `"The Spirit Land"` (17), `"The Darkness of the Heart"` (13) |
 | `StartQuestName.Jp` |  | 461 | 52 |  |  | `"The Village of Soldiers"` (23), `"The Spirit Land"` (17), `"The Darkness of the Heart"` (13) |
 
-Names from [`names.tsv`](../../names/names.tsv), the game's message files: `quest/q00020170/ui/00_message/quest_info/q00020170_00.gmd` (`q00020170_00_49`); `quest/q00020210/ui/00_message/quest_info/q00020210_00.gmd` (`q00020210_00_53`); `quest/q00020240/ui/00_message/quest_info/q00020240_00.gmd` (`q00020240_00_56`).
+The names come from the game's message files (`q00020170_00.gmd`, `q00020210_00.gmd`, `q00020240_00.gmd`), joined to the ids as the [name index](../../names/index.md) describes.
 
 #### Classes the extractor names
 
 | Class | Objects |
 | --- | --- |
-| `SituationData` | 3987 |
+| `SituationData` | 3,987 |
 
 #### Decoded sample
 

@@ -30,21 +30,13 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cCharacterEditColorDef::MyDTI::newInstance` (`rCharacterEditColorDef/rCharacterEditColorDef.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rCharacterEditColorDef/rCharacterEditColorDef.cpp`)
-- `getDataNum` (`rCharacterEditColorDef/rCharacterEditColorDef.cpp`)
-- `load` (`rCharacterEditColorDef/rCharacterEditColorDef.cpp`)
-- `loadCore` (`rCharacterEditColorDef/rCharacterEditColorDef.cpp`)
-- `rCharacterEditColorDef::loadData` (`rCharacterEditColorDef/rCharacterEditColorDef.cpp`)
-- `save` (`derived/rCharacterEditColorDef.save.cpp`)
-- `~rTbl2` (`rCharacterEditColorDef/rCharacterEditColorDef.cpp`)
+- `rCharacterEditColorDef::loadData` (`recompilation/src/DD_ONLINE/prog/rCharacterEditColorDef.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rCharacterEditColorDef`, which the export leaves out
 
 ## Related
 
 - Base: [`cCharacterEditPaletteBase`](cCharacterEditPaletteBase.md)
-- The resource: [`rCharacterEditColorDef`](../../resource-classes/game-data-tables/rCharacterEditColorDef.md)
+- The resource class: [`rCharacterEditColorDef`](../../resource-classes/game-data-tables/rCharacterEditColorDef.md)
 
 <!-- data-model:generated end -->
 

@@ -27,15 +27,15 @@
 
 ## Values
 
-No `cBVHCollision::cWorkBuildOnlineFast` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 3,350 files of the resource classes that hold `cBVHCollision::cWorkBuildOnlineFast`; no value of `cBVHCollision::cWorkBuildOnlineFast` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `cBVHCollision::cWorkBuildOnlineFast::MyDTI::newInstance` (`rCollision/cBVHCollision.cpp`)
+No function outside the class's own methods names it.
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rCollision`](../../resource-classes/collision-and-physics/rCollision.md)
+- The resource class: [`rCollision`](../../resource-classes/collision-and-physics/rCollision.md)
 
 <!-- data-model:generated end -->

@@ -23,19 +23,18 @@
 
 ## Values
 
-No `cAIFSMCluster` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 1,826 files of the resource classes that hold `cAIFSMCluster`; no value of `cAIFSMCluster` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `cAIFSM::Core::ClusterWork::setCluster` (`rAIFSM/cAIFSM.cpp`)
-- `cAIFSM::Core::pushCluster` (`rAIFSM/cAIFSM.cpp`)
-- `cAIFSMCluster::MyDTI::newInstance` (`shared/rAIFSM.cpp`)
-- `rAIFSM::getHierarchyDepth` (`shared/rAIFSM.cpp`)
+- `cAIFSM::Core::ClusterWork::setCluster` (`recompilation/src/XFramework/cAIFSM.cpp`)
+- `cAIFSM::Core::pushCluster` (`recompilation/src/XFramework/cAIFSM.cpp`)
+- `rAIFSM::getHierarchyDepth` (`recompilation/src/XFramework/rAIFSM.cpp`)
 
 ## Related
 
 - Base: [`cAIResource`](cAIResource.md)
-- The resource: [`rAIFSM`](../../resource-classes/ai-and-fsm/rAIFSM.md)
+- The resource class: [`rAIFSM`](../../resource-classes/ai-and-fsm/rAIFSM.md)
 
 <!-- data-model:generated end -->
 

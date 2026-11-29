@@ -19,15 +19,15 @@
 
 ## Values
 
-No `cWeatherScriptCmds` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 1 file of the resource classes that hold `cWeatherScriptCmds`; no value of `cWeatherScriptCmds` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `save` (`derived/rWeatherInfoTbl.save.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rWeatherInfoTbl`, which the export leaves out
 
 ## Related
 
 - Base: [`cWeatherObjectRes`](../shared/cWeatherObjectRes.md)
-- The resource: [`rWeatherInfoTbl`](../../resource-classes/stage-and-map/rWeatherInfoTbl.md)
+- The resource class: [`rWeatherInfoTbl`](../../resource-classes/stage-and-map/rWeatherInfoTbl.md)
 
 <!-- data-model:generated end -->

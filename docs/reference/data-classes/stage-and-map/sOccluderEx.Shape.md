@@ -20,17 +20,16 @@
 
 ## Values
 
-No `sOccluderEx::Shape` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 17 files of the resource classes that hold `sOccluderEx::Shape`; no value of `sOccluderEx::Shape` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `rOccluderEx::getAreaShape` (`shared/rOccluderExt.cpp`)
-- `sOccluderEx::Area::getShape` (`shared/sOccluderExt.cpp`)
-- `sOccluderEx::Shape::MyDTI::newInstance` (`shared/sOccluderExt.cpp`)
+- `rOccluderEx::getAreaShape` (`recompilation/src/DD_ONLINE/prog/rOccluderExt.cpp`)
+- `sOccluderEx::Area::getShape` (`recompilation/src/DD_ONLINE/prog/sOccluderExt.cpp`)
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rOccluderEx`](../../resource-classes/stage-and-map/rOccluderEx.md)
+- The resource class: [`rOccluderEx`](../../resource-classes/stage-and-map/rOccluderEx.md)
 
 <!-- data-model:generated end -->

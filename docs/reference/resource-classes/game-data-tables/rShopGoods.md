@@ -24,7 +24,7 @@ A shop's goods: each record gives a category, an item id, a price and its curren
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 7 loose files; 7 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
-| Load | 7 of 7 files (all-roots run t649; golden t661 the same) |
+| Load | 7 of 7 files |
 | Save | own 7 of 7 [round trips](../../glossary.md#round-trip); derived 0 |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -82,7 +82,7 @@ The first 8 of 17 members.
 What a shop sells: [`cShopGoods`](../../data-classes/game-data-tables/cShopGoods.md) records of a category (`CATEGORY_ITEM` to `CATEGORY_JOB`), an item, a price and currency, a sale window, and stock with its restock rule. Seven shops' files. See [Shops](../../../explanation/features/shops.md).
 
 <!-- data-model:generated begin -->
-The classes `rShopGoods` holds its data in, from the DWARF layout records: 3 types with 18 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rShopGoods` holds its data in: 3 types with 18 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rShopGoods.mmd"
@@ -118,16 +118,14 @@ No data members.
 
 ### Readers
 
-- `cShopGoods::MyDTI::newInstance` (`shared/rShopGoods.cpp`)
-- `cShopGoods::rDate::MyDTI::newInstance` (`shared/rShopGoods.cpp`)
-- `~MtTypedArray` (`shared/sItemManager.cpp`)
+No function outside these classes' own methods names them.
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 104 records in 7 files. Generated from the client's files; do not edit by hand.
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (no value of these files is recorded from the reconstruction's own `load`): 104 records in 7 files. The values below are the extractor's reading, which the reconstruction does not confirm: where its decoder slips, they are not the class's values. Generated from the client's files; do not edit by hand.
 
 #### Records per file
 

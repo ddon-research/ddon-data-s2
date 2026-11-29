@@ -18,26 +18,18 @@
 
 ## Values
 
-No `cLegCtrl` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 246 files of the resource classes that hold `cLegCtrl`; no value of `cLegCtrl` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `allocData` (`rLegCtrl/rLegCtrl.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cLegCtrl::MyDTI::newInstance` (`rLegCtrl/rLegCtrl.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rLegCtrl/rLegCtrl.cpp`)
-- `getDataNum` (`rLegCtrl/rLegCtrl.cpp`)
-- `load` (`rLegCtrl/rLegCtrl.cpp`)
-- `loadCore` (`rLegCtrl/rLegCtrl.cpp`)
-- `rLegCtrl::loadCore` (`rLegCtrl/rLegCtrl.cpp`)
-- `rLegCtrl::loadData` (`rLegCtrl/rLegCtrl.cpp`)
-- `save` (`derived/rLegCtrl.save.cpp`)
-- `~rTbl2` (`rLegCtrl/rLegCtrl.cpp`)
+- `rLegCtrl::loadCore` (`recompilation/src/DD_ONLINE/prog/rLegCtrl.cpp`)
+- `rLegCtrl::loadData` (`recompilation/src/DD_ONLINE/prog/rLegCtrl.cpp`)
+- `rTbl2<cLegCtrl>::allocData` (`recompilation/src/DD_ONLINE/prog/rLegCtrl.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rLegCtrl`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rLegCtrl`](../../resource-classes/animation-and-motion/rLegCtrl.md)
+- The resource class: [`rLegCtrl`](../../resource-classes/animation-and-motion/rLegCtrl.md)
 
 <!-- data-model:generated end -->

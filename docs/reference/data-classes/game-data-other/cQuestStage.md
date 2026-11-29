@@ -20,17 +20,16 @@
 
 ## Values
 
-No `cQuestStage` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 479 files of the resource classes that hold `cQuestStage`; no value of `cQuestStage` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `cQuestStage::MyDTI::newInstance` (`rQuestList/rQuestList.cpp`)
-- `~MtTypedArray` (`rQuestList/rQuestList.cpp`)
+No function outside the class's own methods names it.
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rQuestList`](../../resource-classes/game-data-other/rQuestList.md)
+- The resource class: [`rQuestList`](../../resource-classes/game-data-other/rQuestList.md)
 
 <!-- data-model:generated end -->
 

@@ -1,7 +1,7 @@
 # Game data tables data classes
 
 <!-- data-model:generated begin -->
-This page lists the classes the [Game data tables](../../resource-classes/game-data-tables/index.md) resource classes hold their data in: 114 classes reached from 108 resource classes. Generated from the client's files; do not edit by hand.
+This page lists the classes the [Game data tables](../../resource-classes/game-data-tables/index.md) resource classes hold their data in: 114 classes reached from 108 resource classes. Generated from the reconstruction's layout records; do not edit by hand.
 
 | Class | Size | Fields | Reached from |
 | --- | --- | --- | --- |

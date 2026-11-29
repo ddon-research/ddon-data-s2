@@ -29,20 +29,12 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cPartsCtrlTable::MyDTI::newInstance` (`rPartsCtrlTable/rPartsCtrlTable.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rPartsCtrlTable/rPartsCtrlTable.cpp`)
-- `getDataNum` (`rPartsCtrlTable/rPartsCtrlTable.cpp`)
-- `load` (`rPartsCtrlTable/rPartsCtrlTable.cpp`)
-- `loadCore` (`rPartsCtrlTable/rPartsCtrlTable.cpp`)
-- `rPartsCtrlTable::loadData` (`rPartsCtrlTable/rPartsCtrlTable.cpp`)
-- `save` (`derived/rPartsCtrlTable.save.cpp`)
-- `~rTbl2` (`rPartsCtrlTable/rPartsCtrlTable.cpp`)
+- `rPartsCtrlTable::loadData` (`recompilation/src/DD_ONLINE/prog/rPartsCtrlTable.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rPartsCtrlTable`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rPartsCtrlTable`](../../resource-classes/animation-and-motion/rPartsCtrlTable.md)
+- The resource class: [`rPartsCtrlTable`](../../resource-classes/animation-and-motion/rPartsCtrlTable.md)
 
 <!-- data-model:generated end -->

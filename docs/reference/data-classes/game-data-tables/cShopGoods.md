@@ -62,19 +62,17 @@
 
 ## Values
 
-No `cShopGoods` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 7 files of the resource classes that hold `cShopGoods`; no value of `cShopGoods` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `cShopGoods::MyDTI::newInstance` (`shared/rShopGoods.cpp`)
-- `rShopGoods::loadData` (`shared/rShopGoods.cpp`)
-- `rShopGoods::saveData` (`shared/rShopGoods.cpp`)
-- `~MtTypedArray` (`shared/sItemManager.cpp`)
+- `rShopGoods::loadData` (`recompilation/src/DD_ONLINE/prog/rShopGoods.cpp`)
+- `rShopGoods::saveData` (`recompilation/src/DD_ONLINE/prog/rShopGoods.cpp`)
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rShopGoods`](../../resource-classes/game-data-tables/rShopGoods.md)
+- The resource class: [`rShopGoods`](../../resource-classes/game-data-tables/rShopGoods.md)
 
 <!-- data-model:generated end -->
 

@@ -25,16 +25,15 @@
 
 ## Values
 
-No `cActorLight` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 2 files of the resource classes that hold `cActorLight`; no value of `cActorLight` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `cActorLight::MyDTI::newInstance` (`shared/sLightExt.cpp`)
-- `rActorLight::loadData` (`shared/sLightExt.cpp`)
+- `rActorLight::loadData` (`recompilation/src/DD_ONLINE/prog/sLightExt.cpp`)
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rActorLight`](../../resource-classes/game-data-tables/rActorLight.md)
+- The resource class: [`rActorLight`](../../resource-classes/game-data-tables/rActorLight.md)
 
 <!-- data-model:generated end -->

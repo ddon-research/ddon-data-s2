@@ -38,20 +38,12 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cEnemyMaterialTable::MyDTI::newInstance` (`rEnemyMaterialTable/rEnemyMaterialTable.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rEnemyMaterialTable/rEnemyMaterialTable.cpp`)
-- `getDataNum` (`rEnemyMaterialTable/rEnemyMaterialTable.cpp`)
-- `load` (`rEnemyMaterialTable/rEnemyMaterialTable.cpp`)
-- `loadCore` (`rEnemyMaterialTable/rEnemyMaterialTable.cpp`)
-- `rEnemyMaterialTable::loadData` (`rEnemyMaterialTable/rEnemyMaterialTable.cpp`)
-- `save` (`derived/rEnemyMaterialTable.save.cpp`)
-- `~rTbl2` (`rEnemyMaterialTable/rEnemyMaterialTable.cpp`)
+- `rEnemyMaterialTable::loadData` (`recompilation/src/DD_ONLINE/prog/rEnemyMaterialTable.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rEnemyMaterialTable`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rEnemyMaterialTable`](../../resource-classes/game-data-tables/rEnemyMaterialTable.md)
+- The resource class: [`rEnemyMaterialTable`](../../resource-classes/game-data-tables/rEnemyMaterialTable.md)
 
 <!-- data-model:generated end -->

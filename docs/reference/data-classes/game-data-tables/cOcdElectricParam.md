@@ -28,20 +28,12 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cOcdElectricParam::MyDTI::newInstance` (`rOcdElectricParam/rOcdElectricParam.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rOcdElectricParam/rOcdElectricParam.cpp`)
-- `getDataNum` (`rOcdElectricParam/rOcdElectricParam.cpp`)
-- `load` (`rOcdElectricParam/rOcdElectricParam.cpp`)
-- `loadCore` (`rOcdElectricParam/rOcdElectricParam.cpp`)
-- `rOcdElectricParam::loadData` (`rOcdElectricParam/rOcdElectricParam.cpp`)
-- `save` (`derived/rOcdElectricParam.save.cpp`)
-- `~rTbl2` (`rOcdElectricParam/rOcdElectricParam.cpp`)
+- `rOcdElectricParam::loadData` (`recompilation/src/DD_ONLINE/prog/rOcdElectricParam.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rOcdElectricParam`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rOcdElectricParam`](../../resource-classes/game-data-tables/rOcdElectricParam.md)
+- The resource class: [`rOcdElectricParam`](../../resource-classes/game-data-tables/rOcdElectricParam.md)
 
 <!-- data-model:generated end -->

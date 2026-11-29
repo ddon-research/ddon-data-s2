@@ -37,7 +37,7 @@ A sequenced ambient sound of a [stage](../../glossary.md#stage) area, such as di
 A sequenced sound plays an ambient sound of a stage area, such as distant birds, waves or night sounds: each sequence a request number of the [rSoundRequest](rSoundRequest.md) the file names, and a list of commands with two values each. It is stored as an XFS object; what each command does is not in the evidence. 670 files.
 
 <!-- data-model:generated begin -->
-The classes `rSoundSequenceSe` holds its data in, from the DWARF layout records: 6 types with 8 fields, 5 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rSoundSequenceSe` holds its data in: 6 types with 8 fields; of the types, its own code names 5 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rSoundSequenceSe.mmd"
@@ -119,18 +119,17 @@ No data members.
 
 ### Readers
 
-- `save` (`derived/rSoundSequenceSe.save.cpp`)
-- `uSoundSequenceSe::playSequenceSe` (`shared/uSoundSequenceSe.cpp`)
-- `uSoundSequenceSe::requestSe` (`shared/uSoundSequenceSe.cpp`)
-- `uSoundSequenceSe::setSequenceSe` (`shared/uSoundSequenceSe.cpp`)
-- `~MtTypedArray` (`shared/rSoundSequenceSe.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rSoundSequenceSe`, which the export leaves out
+- `uSoundSequenceSe::playSequenceSe` (`recompilation/src/DD_ONLINE/prog/uSoundSequenceSe.cpp`)
+- `uSoundSequenceSe::requestSe` (`recompilation/src/DD_ONLINE/prog/uSoundSequenceSe.cpp`)
+- `uSoundSequenceSe::setSequenceSe` (`recompilation/src/DD_ONLINE/prog/uSoundSequenceSe.cpp`)
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (670 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+No value source: the reconstruction's own `load` ran over 670 files of this class, and no value of them is recorded; ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
 
 <!-- data-model:statistics end -->
 

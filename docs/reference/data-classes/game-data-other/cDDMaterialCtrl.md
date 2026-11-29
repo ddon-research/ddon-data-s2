@@ -102,41 +102,20 @@
 
 ## Values
 
-No `cDDMaterialCtrl` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over no file of the resource classes that hold `cDDMaterialCtrl`, so no value of it is recorded. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `cDDMaterialCtrl::cShaderData::init` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataAnimation::init` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataDead::init` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataErosion::init` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataFire::init` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataFreeze::init` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataGeneral::init` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataGold::init` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataMaterial::init` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataMaterialDead::init` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataMaterialElementEnemy::init` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataMaterialEnchantCraft::init` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataMaterialOldData::init` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataMaterialOmBlink::init` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataMaterialToDefaultColor::init` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataSdl::init` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataStatusAilments::init` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataStone::init` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataWaterColor::init` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataWetOil::init` (`shared/cDDMaterialCtrl.cpp`)
-- `cpDDMrlMgr::releaseDDMrlCtrlEquip` (`shared/cpDDMrlMgr.cpp`)
-- `cpDDMrlMgr::setDDMrlCtrl` (`shared/cpDDMrlMgr.cpp`)
-- `cpDDMrlMgr::setDDMrlCtrlEquip` (`shared/cpDDMrlMgr.cpp`)
-- `uSkyWaterModel::moveAfter` (`shared/uSkyWaterModel.cpp`)
-- `uSkyWaterModel::setup` (`shared/uSkyWaterModel.cpp`)
+- `cpDDMrlMgr::releaseDDMrlCtrlEquip` (`recompilation/src/DD_ONLINE/prog/cpDDMrlMgr.cpp`)
+- `cpDDMrlMgr::setDDMrlCtrl` (`recompilation/src/DD_ONLINE/prog/cpDDMrlMgr.cpp`)
+- `cpDDMrlMgr::setDDMrlCtrlEquip` (`recompilation/src/DD_ONLINE/prog/cpDDMrlMgr.cpp`)
+- `uSkyWaterModel::moveAfter` (`recompilation/src/DD_ONLINE/prog/uSkyWaterModel.cpp`)
+- `uSkyWaterModel::setup` (`recompilation/src/DD_ONLINE/prog/uSkyWaterModel.cpp`)
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rEquipPartsInfo`](../../resource-classes/game-data-other/rEquipPartsInfo.md)
-- The resource: [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md)
+- The resource classes: [`rEquipPartsInfo`](../../resource-classes/game-data-other/rEquipPartsInfo.md), [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md)
 
 <!-- data-model:generated end -->
 

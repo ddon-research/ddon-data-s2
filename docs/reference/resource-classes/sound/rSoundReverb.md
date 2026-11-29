@@ -37,7 +37,7 @@ A list of reverb settings: per entry an id, an output level and an `sSound::Reve
 A reverb list holds reverb presets, each an id, an output level and the reverb's settings (`sSound::ReverbParameter`, the room, decay, reflection and diffusion values of a standard reverb model). The game has one list in `sound/set/rv`, and 353 stage folders carry their own copy *(the override is inferred from the paths)*.
 
 <!-- data-model:generated begin -->
-The classes `rSoundReverb` holds its data in, from the DWARF layout records: 5 types with 21 fields, 3 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rSoundReverb` holds its data in: 5 types with 21 fields; of the types, its own code names 3 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rSoundReverb.mmd"
@@ -105,20 +105,19 @@ No data members.
 
 ### Readers
 
-- `sSound::NativeSystemPS4::ReverbResourceWorkPS4::move` (`shared/sSound.cpp`)
-- `sSound::getReverbResource` (`shared/sSound.cpp`)
-- `sSound::setReverb` (`shared/sSound.cpp`)
-- `sSound::setReverbResource` (`shared/sSound.cpp`)
-- `sSoundExt::releaseCommonData` (`shared/sSoundExt.cpp`)
-- `save` (`derived/rSoundReverb.save.cpp`)
-- `~MtTypedArray` (`rSoundReverb/rSoundReverb.cpp`)
+- `sSound::NativeSystemPS4::ReverbResourceWorkPS4::move` (`recompilation/src/XFramework/sSound.cpp`)
+- `sSound::getReverbResource` (`recompilation/src/XFramework/sSound.cpp`)
+- `sSound::setReverb` (`recompilation/src/XFramework/sSound.cpp`)
+- `sSound::setReverbResource` (`recompilation/src/XFramework/sSound.cpp`)
+- `sSoundExt::releaseCommonData` (`recompilation/src/DD_ONLINE/prog/sSoundExt.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rSoundReverb`, which the export leaves out
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (354 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+No value source: the reconstruction's own `load` ran over 354 files of this class, and no value of them is recorded; ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
 
 <!-- data-model:statistics end -->
 

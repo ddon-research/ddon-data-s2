@@ -40,7 +40,7 @@ The game cannot write these files: the class inherits `cResource::save`.
 
 ## Sample values
 
-`nativePC/rom/scr/msd/st0200/scr/msd/st0200.msd` (212 bytes): 8 records of `rMapSpotData::Data` (48 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/scr/msd/st0200/scr/msd/st0200.msd` (212 bytes): 8 records of `rMapSpotData::Data` (48 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mPos` † | `mMessId` | `mFloorNo` | `mGroupNo` | `mFloorCheck` |
 | --- | --- | --- | --- | --- |
@@ -57,7 +57,7 @@ The game cannot write these files: the class inherits `cResource::save`.
 Map spot data lists the named spots on a stage's map: a position, the message that names it and a floor. 35 spots over 13 stages; the floor and group numbers are always -9999 (none) in this client. [rMapSpotStageList](rMapSpotStageList.md) lists the stages that have such a file.
 
 <!-- data-model:generated begin -->
-The classes `rMapSpotData` holds its data in, from the DWARF layout records: 3 types with 5 fields, 3 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rMapSpotData` holds its data in: 3 types with 5 fields; of the types, its own code names 3 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rMapSpotData.mmd"
@@ -108,7 +108,7 @@ No data members.
 
 ### Readers
 
-- `save` (`derived/rMapSpotData.save.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rMapSpotData`, which the export leaves out
 
 <!-- data-model:generated end -->
 

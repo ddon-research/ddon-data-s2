@@ -15,11 +15,11 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `attr` | `u32` |  | A bit-field: attributes. *(inferred: the name)* |
-| 0x0 | `initParamNum` | `u32` |  | A bit-field: the number of initial parameters for this object in this sequence. |
-| 0x0 | `paramNum` | `u32` |  | A bit-field: the number of animated parameters. |
-| 0x4 | `loopStart` | `u32` |  | A bit-field: the frame the loop restarts at. *(inferred: the name)* |
-| 0x4 | `frameCount` | `u32` |  | A bit-field: the sequence's length in frames for this object. *(inferred: the name)* |
+| 0x0, bit 0 | `attr` | `u32 : 16` | 16 bits | A bit-field: attributes. *(inferred: the name)* |
+| 0x0, bit 16 | `initParamNum` | `u32 : 8` | 8 bits | A bit-field: the number of initial parameters for this object in this sequence. |
+| 0x0, bit 24 | `paramNum` | `u32 : 8` | 8 bits | A bit-field: the number of animated parameters. |
+| 0x4, bit 0 | `loopStart` | `u32 : 16` | 16 bits | A bit-field: the frame the loop restarts at. *(inferred: the name)* |
+| 0x4, bit 16 | `frameCount` | `u32 : 16` | 16 bits | A bit-field: the sequence's length in frames for this object. *(inferred: the name)* |
 | 0x8 | `(anonymous)` | `nGUI::OBJ_SEQUENCE::anonymous_type` |  | A union: an index in the file, the pointer `setData` puts in its place. |
 | 0x8 | `initParamIndex` | `u32` |  | The index of the first initial parameter. |
 | 0x8 | `pInitParam` | `nGUI::INIT_PARAM*` |  | The first initial parameter (`setData`). |
@@ -29,15 +29,15 @@
 
 ## Values
 
-No `nGUI::OBJ_SEQUENCE` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 484 files of the resource classes that hold `nGUI::OBJ_SEQUENCE`; no value of `nGUI::OBJ_SEQUENCE` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `rGUI::setData` (`rGUI/rGUI.cpp`)
-- `save` (`derived/rGUI.save.cpp`)
+- `rGUI::setData` (`recompilation/src/XFramework/rGUI.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rGUI`, which the export leaves out
 
 ## Related
 
-- The resource: [`rGUI`](../../resource-classes/gui-and-text/rGUI.md)
+- The resource class: [`rGUI`](../../resource-classes/gui-and-text/rGUI.md)
 
 <!-- data-model:generated end -->

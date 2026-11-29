@@ -20,17 +20,16 @@
 
 ## Values
 
-No `cAbilityParam::cParamData` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 1 file of the resource classes that hold `cAbilityParam::cParamData`; no value of `cAbilityParam::cParamData` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `cAbilityParam::cParamData::MyDTI::newInstance` (`rAbilityList/rAbilityList.cpp`)
-- `~MtTypedArray` (`rAbilityList/rAbilityList.cpp`)
+No function outside the class's own methods names it.
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rAbilityList`](../../resource-classes/game-data-other/rAbilityList.md)
+- The resource class: [`rAbilityList`](../../resource-classes/game-data-other/rAbilityList.md)
 
 <!-- data-model:generated end -->
 

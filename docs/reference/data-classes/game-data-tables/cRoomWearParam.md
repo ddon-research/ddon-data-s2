@@ -64,25 +64,17 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 | `mWL_W` | 0x28 | 14 | 7 | `0` | `8763` | `0` (4), `1005` (2), `8723` (2) |
 | `mAC_W` | 0x2a | 14 | 1 | `0` | `0` | `0` (14) |
 
-Names from [`names.tsv`](../../names/names.tsv), the game's message files: `ui/gui_cmn/ui/00_message/common/item_name.gmd` (`ITEM_NAME_9052`, `ITEM_NAME_9102`).
+The names come from the game's message files (`item_name.gmd`), joined to the ids as the [name index](../../names/index.md) describes.
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cRoomWearParam::MyDTI::newInstance` (`rRoomWearParam/rRoomWearParam.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rRoomWearParam/rRoomWearParam.cpp`)
-- `getDataNum` (`rRoomWearParam/rRoomWearParam.cpp`)
-- `load` (`rRoomWearParam/rRoomWearParam.cpp`)
-- `loadCore` (`rRoomWearParam/rRoomWearParam.cpp`)
-- `rRoomWearParam::loadData` (`rRoomWearParam/rRoomWearParam.cpp`)
-- `save` (`derived/rRoomWearParam.save.cpp`)
-- `~rTbl2` (`rRoomWearParam/rRoomWearParam.cpp`)
+- `rRoomWearParam::loadData` (`recompilation/src/DD_ONLINE/prog/rRoomWearParam.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rRoomWearParam`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rRoomWearParam`](../../resource-classes/game-data-tables/rRoomWearParam.md)
+- The resource class: [`rRoomWearParam`](../../resource-classes/game-data-tables/rRoomWearParam.md)
 
 <!-- data-model:generated end -->
 

@@ -69,22 +69,14 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`rMyRoomActParam/rMyRoomActParam.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cMyRoomActParam::MyDTI::newInstance` (`rMyRoomActParam/rMyRoomActParam.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rMyRoomActParam/rMyRoomActParam.cpp`)
-- `getDataNum` (`rMyRoomActParam/rMyRoomActParam.cpp`)
-- `load` (`rMyRoomActParam/rMyRoomActParam.cpp`)
-- `loadCore` (`rMyRoomActParam/rMyRoomActParam.cpp`)
-- `rMyRoomActParam::loadData` (`rMyRoomActParam/rMyRoomActParam.cpp`)
-- `save` (`derived/rMyRoomActParam.save.cpp`)
-- `~rTbl2` (`rMyRoomActParam/rMyRoomActParam.cpp`)
+- `rMyRoomActParam::loadData` (`recompilation/src/DD_ONLINE/prog/rMyRoomActParam.cpp`)
+- `rTbl2<cMyRoomActParam>::allocData` (`recompilation/src/DD_ONLINE/prog/rMyRoomActParam.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rMyRoomActParam`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rMyRoomActParam`](../../resource-classes/game-data-tables/rMyRoomActParam.md)
+- The resource class: [`rMyRoomActParam`](../../resource-classes/game-data-tables/rMyRoomActParam.md)
 
 <!-- data-model:generated end -->
 

@@ -1,7 +1,7 @@
 # Event and camera data classes
 
 <!-- data-model:generated begin -->
-This page lists the classes the [Event and camera](../../resource-classes/event-and-camera/index.md) resource classes hold their data in: 5 classes reached from 4 resource classes. Generated from the client's files; do not edit by hand.
+This page lists the classes the [Event and camera](../../resource-classes/event-and-camera/index.md) resource classes hold their data in: 5 classes reached from 4 resource classes. Generated from the reconstruction's layout records; do not edit by hand.
 
 | Class | Size | Fields | Reached from |
 | --- | --- | --- | --- |

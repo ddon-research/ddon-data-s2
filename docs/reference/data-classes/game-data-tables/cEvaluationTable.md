@@ -36,21 +36,13 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cEvaluationName::cEvaluation::getCategoryData` (`shared/cEvaluation.cpp`)
-- `cEvaluationTable::MyDTI::newInstance` (`rEvaluationTable/rEvaluationTable.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rEvaluationTable/rEvaluationTable.cpp`)
-- `getDataNum` (`rEvaluationTable/rEvaluationTable.cpp`)
-- `load` (`rEvaluationTable/rEvaluationTable.cpp`)
-- `loadCore` (`rEvaluationTable/rEvaluationTable.cpp`)
-- `rEvaluationTable::loadData` (`rEvaluationTable/rEvaluationTable.cpp`)
-- `save` (`derived/rEvaluationTable.save.cpp`)
-- `~rTbl2` (`rEvaluationTable/rEvaluationTable.cpp`)
+- `cEvaluationName::cEvaluation::getCategoryData` (`recompilation/src/DD_ONLINE/prog/cEvaluation.cpp`)
+- `rEvaluationTable::loadData` (`recompilation/src/DD_ONLINE/prog/rEvaluationTable.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rEvaluationTable`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rEvaluationTable`](../../resource-classes/game-data-tables/rEvaluationTable.md)
+- The resource class: [`rEvaluationTable`](../../resource-classes/game-data-tables/rEvaluationTable.md)
 
 <!-- data-model:generated end -->

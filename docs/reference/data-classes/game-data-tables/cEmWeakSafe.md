@@ -33,20 +33,12 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cEmWeakSafe::MyDTI::newInstance` (`rEmWeakSafe/rEmWeakSafe.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rEmWeakSafe/rEmWeakSafe.cpp`)
-- `getDataNum` (`rEmWeakSafe/rEmWeakSafe.cpp`)
-- `load` (`rEmWeakSafe/rEmWeakSafe.cpp`)
-- `loadCore` (`rEmWeakSafe/rEmWeakSafe.cpp`)
-- `rEmWeakSafe::loadData` (`rEmWeakSafe/rEmWeakSafe.cpp`)
-- `save` (`derived/rEmWeakSafe.save.cpp`)
-- `~rTbl2` (`rEmWeakSafe/rEmWeakSafe.cpp`)
+- `rEmWeakSafe::loadData` (`recompilation/src/DD_ONLINE/prog/rEmWeakSafe.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rEmWeakSafe`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rEmWeakSafe`](../../resource-classes/game-data-tables/rEmWeakSafe.md)
+- The resource class: [`rEmWeakSafe`](../../resource-classes/game-data-tables/rEmWeakSafe.md)
 
 <!-- data-model:generated end -->

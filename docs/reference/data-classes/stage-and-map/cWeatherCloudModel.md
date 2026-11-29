@@ -26,18 +26,15 @@
 
 ## Values
 
-No `cWeatherCloudModel` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 64 files of the resource classes that hold `cWeatherCloudModel`; no value of `cWeatherCloudModel` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `cWeatherCloudModel::MyDTI::newInstance` (`shared/rWeatherInfo.cpp`)
-- `nDDOIO::readMtArray` (`shared/rWeatherInfo.cpp`)
-- `save` (`derived/rWeatherParamInfoTbl.save.cpp`)
-- `~MtTypedArray` (`shared/rWeatherInfo.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rWeatherParamInfoTbl`, which the export leaves out
 
 ## Related
 
 - Base: [`cWeatherObjectRes`](../shared/cWeatherObjectRes.md)
-- The resource: [`rWeatherParamInfoTbl`](../../resource-classes/stage-and-map/rWeatherParamInfoTbl.md)
+- The resource class: [`rWeatherParamInfoTbl`](../../resource-classes/stage-and-map/rWeatherParamInfoTbl.md)
 
 <!-- data-model:generated end -->

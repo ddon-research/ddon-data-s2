@@ -21,28 +21,26 @@
 
 ## Values
 
-No `nMarker::cMarkerInfo` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 46 files of the resource classes that hold `nMarker::cMarkerInfo`; no value of `nMarker::cMarkerInfo` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `nMarker::cMarkerInfo::MyDTI::newInstance` (`shared/nMarker.cpp`)
-- `nQuest::cQuestMarker::getMarkerInfo` (`shared/nQuest.cpp`)
-- `nQuest::cQuestMarker::getMarkerInfoPtr` (`shared/nQuest.cpp`)
-- `rStageConnect::getMarKerPos` (`rStageConnect/rStageConnect.cpp`)
-- `rStageConnect::getMarKerPosSub` (`rStageConnect/rStageConnect.cpp`)
-- `sMarker::getFieldAreaAdjoinMarkerInfo` (`rCharacterEditCameraParam/sMarker.cpp`)
-- `sMarker::getFieldAreaAdjoinMarkerInfoFromCache` (`rCharacterEditCameraParam/sMarker.cpp`)
-- `sMarker::getMarkerInfoFieldArea` (`rCharacterEditCameraParam/sMarker.cpp`)
-- `sMarker::getMarkerInfoStage` (`rCharacterEditCameraParam/sMarker.cpp`)
-- `sMarker::getMarkerInfoStageWarp` (`rCharacterEditCameraParam/sMarker.cpp`)
-- `sMarker::getStageAdjoinMarkerInfo` (`rCharacterEditCameraParam/sMarker.cpp`)
-- `sMarker::getStageWarpAdjoinMarkerInfo` (`rCharacterEditCameraParam/sMarker.cpp`)
-- `uGUIMap::getNearPlayerPosCalc` (`rCharacterEditCameraParam/uGUIMap.cpp`)
-- `~MtTypedArray` (`rCharacterEditCameraParam/sMarker.cpp`)
+- `nQuest::cQuestMarker::getMarkerInfo` (`recompilation/src/DD_ONLINE/prog/nQuest.cpp`)
+- `nQuest::cQuestMarker::getMarkerInfoPtr` (`recompilation/src/DD_ONLINE/prog/nQuest.cpp`)
+- `rStageConnect::getMarKerPos` (`recompilation/src/DD_ONLINE/prog/rStageConnect.cpp`)
+- `rStageConnect::getMarKerPosSub` (`recompilation/src/DD_ONLINE/prog/rStageConnect.cpp`)
+- `sMarker::getFieldAreaAdjoinMarkerInfo` (`recompilation/src/DD_ONLINE/prog/sMarker.cpp`)
+- `sMarker::getFieldAreaAdjoinMarkerInfoFromCache` (`recompilation/src/DD_ONLINE/prog/sMarker.cpp`)
+- `sMarker::getMarkerInfoFieldArea` (`recompilation/src/DD_ONLINE/prog/sMarker.cpp`)
+- `sMarker::getMarkerInfoStage` (`recompilation/src/DD_ONLINE/prog/sMarker.cpp`)
+- `sMarker::getMarkerInfoStageWarp` (`recompilation/src/DD_ONLINE/prog/sMarker.cpp`)
+- `sMarker::getStageAdjoinMarkerInfo` (`recompilation/src/DD_ONLINE/prog/sMarker.cpp`)
+- `sMarker::getStageWarpAdjoinMarkerInfo` (`recompilation/src/DD_ONLINE/prog/sMarker.cpp`)
+- `uGUIMap::getNearPlayerPosCalc` (`recompilation/src/DD_ONLINE/prog/uGUIMap.cpp`)
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rStageConnect`](../../resource-classes/stage-and-map/rStageConnect.md)
+- The resource class: [`rStageConnect`](../../resource-classes/stage-and-map/rStageConnect.md)
 
 <!-- data-model:generated end -->

@@ -44,7 +44,7 @@ One sub-mixer state: whether it is active, its priority, equalizer and reverb pr
 A sub-mixer is one state of the game's mix: while it is active, at its priority, its faders set the volume, equalizer and effect of the sends they name, each moving there over a transition time, holding and releasing. It also names the equalizer and reverb presets it uses. The 28 files are states such as the initial mix, the player's and the cut scenes' (`mix000_ini`, `mix307_pl`, `mix407_demo`). The members after the faders are the mixer's working state, not read from the file.
 
 <!-- data-model:generated begin -->
-The classes `rSoundSubMixer` holds its data in, from the DWARF layout records: 3 types with 11 fields, 3 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rSoundSubMixer` holds its data in: 3 types with 11 fields; of the types, its own code names 3 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rSoundSubMixer.mmd"
@@ -160,39 +160,39 @@ No data members.
 
 ### Readers
 
-- `rSoundSubMixerSet::BasicSubMixers::getResource0` (`rSoundSubMixerSet/rSoundSubMixerSet.cpp`)
-- `rSoundSubMixerSet::BasicSubMixers::getResource1` (`rSoundSubMixerSet/rSoundSubMixerSet.cpp`)
-- `rSoundSubMixerSet::BasicSubMixers::getResource2` (`rSoundSubMixerSet/rSoundSubMixerSet.cpp`)
-- `rSoundSubMixerSet::BasicSubMixers::getResource3` (`rSoundSubMixerSet/rSoundSubMixerSet.cpp`)
-- `rSoundSubMixerSet::BasicSubMixers::getResource4` (`rSoundSubMixerSet/rSoundSubMixerSet.cpp`)
-- `rSoundSubMixerSet::BasicSubMixers::getResource5` (`rSoundSubMixerSet/rSoundSubMixerSet.cpp`)
-- `rSoundSubMixerSet::BasicSubMixers::getResource6` (`rSoundSubMixerSet/rSoundSubMixerSet.cpp`)
-- `rSoundSubMixerSet::BasicSubMixers::getResource7` (`rSoundSubMixerSet/rSoundSubMixerSet.cpp`)
-- `rSoundSubMixerSet::BasicSubMixers::setResource0` (`rSoundSubMixerSet/rSoundSubMixerSet.cpp`)
-- `rSoundSubMixerSet::BasicSubMixers::setResource1` (`rSoundSubMixerSet/rSoundSubMixerSet.cpp`)
-- `rSoundSubMixerSet::BasicSubMixers::setResource2` (`rSoundSubMixerSet/rSoundSubMixerSet.cpp`)
-- `rSoundSubMixerSet::BasicSubMixers::setResource3` (`rSoundSubMixerSet/rSoundSubMixerSet.cpp`)
-- `rSoundSubMixerSet::BasicSubMixers::setResource4` (`rSoundSubMixerSet/rSoundSubMixerSet.cpp`)
-- `rSoundSubMixerSet::BasicSubMixers::setResource5` (`rSoundSubMixerSet/rSoundSubMixerSet.cpp`)
-- `rSoundSubMixerSet::BasicSubMixers::setResource6` (`rSoundSubMixerSet/rSoundSubMixerSet.cpp`)
-- `rSoundSubMixerSet::BasicSubMixers::setResource7` (`rSoundSubMixerSet/rSoundSubMixerSet.cpp`)
-- `uSoundSubMixer::CurrentSubMixer::CurrentFader::getAbs` (`rSoundSubMixer/uSoundSubMixer.cpp`)
-- `uSoundSubMixer::CurrentSubMixer::CurrentFader::getCurve` (`rSoundSubMixer/uSoundSubMixer.cpp`)
-- `uSoundSubMixer::CurrentSubMixer::CurrentFader::getEffectNo` (`rSoundSubMixer/uSoundSubMixer.cpp`)
-- `uSoundSubMixer::CurrentSubMixer::CurrentFader::getEqNo` (`rSoundSubMixer/uSoundSubMixer.cpp`)
-- `uSoundSubMixer::CurrentSubMixer::CurrentFader::getReleaseTime` (`rSoundSubMixer/uSoundSubMixer.cpp`)
-- `uSoundSubMixer::CurrentSubMixer::CurrentFader::getSustainTime` (`rSoundSubMixer/uSoundSubMixer.cpp`)
-- `uSoundSubMixer::CurrentSubMixer::CurrentFader::getTransitionTime` (`rSoundSubMixer/uSoundSubMixer.cpp`)
-- `uSoundSubMixer::CurrentSubMixer::CurrentFader::setAbs` (`rSoundSubMixer/uSoundSubMixer.cpp`)
-- `uSoundSubMixer::CurrentSubMixer::CurrentFader::setVol` (`rSoundSubMixer/uSoundSubMixer.cpp`)
-- and 28 more
+- `rSoundSubMixerSet::BasicSubMixers::getResource0` (`recompilation/src/DD_ONLINE/prog/rSoundSubMixerSet.cpp`)
+- `rSoundSubMixerSet::BasicSubMixers::getResource1` (`recompilation/src/DD_ONLINE/prog/rSoundSubMixerSet.cpp`)
+- `rSoundSubMixerSet::BasicSubMixers::getResource2` (`recompilation/src/DD_ONLINE/prog/rSoundSubMixerSet.cpp`)
+- `rSoundSubMixerSet::BasicSubMixers::getResource3` (`recompilation/src/DD_ONLINE/prog/rSoundSubMixerSet.cpp`)
+- `rSoundSubMixerSet::BasicSubMixers::getResource4` (`recompilation/src/DD_ONLINE/prog/rSoundSubMixerSet.cpp`)
+- `rSoundSubMixerSet::BasicSubMixers::getResource5` (`recompilation/src/DD_ONLINE/prog/rSoundSubMixerSet.cpp`)
+- `rSoundSubMixerSet::BasicSubMixers::getResource6` (`recompilation/src/DD_ONLINE/prog/rSoundSubMixerSet.cpp`)
+- `rSoundSubMixerSet::BasicSubMixers::getResource7` (`recompilation/src/DD_ONLINE/prog/rSoundSubMixerSet.cpp`)
+- `rSoundSubMixerSet::BasicSubMixers::setResource0` (`recompilation/src/DD_ONLINE/prog/rSoundSubMixerSet.cpp`)
+- `rSoundSubMixerSet::BasicSubMixers::setResource1` (`recompilation/src/DD_ONLINE/prog/rSoundSubMixerSet.cpp`)
+- `rSoundSubMixerSet::BasicSubMixers::setResource2` (`recompilation/src/DD_ONLINE/prog/rSoundSubMixerSet.cpp`)
+- `rSoundSubMixerSet::BasicSubMixers::setResource3` (`recompilation/src/DD_ONLINE/prog/rSoundSubMixerSet.cpp`)
+- `rSoundSubMixerSet::BasicSubMixers::setResource4` (`recompilation/src/DD_ONLINE/prog/rSoundSubMixerSet.cpp`)
+- `rSoundSubMixerSet::BasicSubMixers::setResource5` (`recompilation/src/DD_ONLINE/prog/rSoundSubMixerSet.cpp`)
+- `rSoundSubMixerSet::BasicSubMixers::setResource6` (`recompilation/src/DD_ONLINE/prog/rSoundSubMixerSet.cpp`)
+- `rSoundSubMixerSet::BasicSubMixers::setResource7` (`recompilation/src/DD_ONLINE/prog/rSoundSubMixerSet.cpp`)
+- `uSoundSubMixer::CurrentSubMixer::CurrentFader::getAbs` (`recompilation/src/DD_ONLINE/prog/uSoundSubMixer.cpp`)
+- `uSoundSubMixer::CurrentSubMixer::CurrentFader::getCurve` (`recompilation/src/DD_ONLINE/prog/uSoundSubMixer.cpp`)
+- `uSoundSubMixer::CurrentSubMixer::CurrentFader::getEffectNo` (`recompilation/src/DD_ONLINE/prog/uSoundSubMixer.cpp`)
+- `uSoundSubMixer::CurrentSubMixer::CurrentFader::getEqNo` (`recompilation/src/DD_ONLINE/prog/uSoundSubMixer.cpp`)
+- `uSoundSubMixer::CurrentSubMixer::CurrentFader::getReleaseTime` (`recompilation/src/DD_ONLINE/prog/uSoundSubMixer.cpp`)
+- `uSoundSubMixer::CurrentSubMixer::CurrentFader::getSustainTime` (`recompilation/src/DD_ONLINE/prog/uSoundSubMixer.cpp`)
+- `uSoundSubMixer::CurrentSubMixer::CurrentFader::getTransitionTime` (`recompilation/src/DD_ONLINE/prog/uSoundSubMixer.cpp`)
+- `uSoundSubMixer::CurrentSubMixer::CurrentFader::setAbs` (`recompilation/src/DD_ONLINE/prog/uSoundSubMixer.cpp`)
+- `uSoundSubMixer::CurrentSubMixer::CurrentFader::setVol` (`recompilation/src/DD_ONLINE/prog/uSoundSubMixer.cpp`)
+- and 26 more
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (28 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+No value source: the reconstruction's own `load` ran over 28 files of this class, and no value of them is recorded; ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
 
 <!-- data-model:statistics end -->
 

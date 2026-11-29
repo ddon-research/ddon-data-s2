@@ -38,23 +38,15 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cCraftElementExpData::MyDTI::newInstance` (`rCraftElementExp/rCraftElementExp.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rCraftElementExp/rCraftElementExp.cpp`)
-- `getDataNum` (`rCraftElementExp/rCraftElementExp.cpp`)
-- `load` (`rCraftElementExp/rCraftElementExp.cpp`)
-- `loadCore` (`rCraftElementExp/rCraftElementExp.cpp`)
-- `rCraftElementExp::loadData` (`rCraftElementExp/rCraftElementExp.cpp`)
-- `sCraftManager::getCraftColorExpData` (`shared/sCraftManager.cpp`)
-- `sCraftManager::getCraftElementExpData` (`shared/sCraftManager.cpp`)
-- `sCraftManager::getPawnCraftNextExp` (`shared/sCraftManager.cpp`)
-- `save` (`derived/rCraftElementExp.save.cpp`)
-- `~rTbl2` (`rCraftElementExp/rCraftElementExp.cpp`)
+- `rCraftElementExp::loadData` (`recompilation/src/DD_ONLINE/prog/rCraftElementExp.cpp`)
+- `sCraftManager::getCraftColorExpData` (`recompilation/src/DD_ONLINE/prog/sCraftManager.cpp`)
+- `sCraftManager::getCraftElementExpData` (`recompilation/src/DD_ONLINE/prog/sCraftManager.cpp`)
+- `sCraftManager::getPawnCraftNextExp` (`recompilation/src/DD_ONLINE/prog/sCraftManager.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rCraftElementExp`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rCraftElementExp`](../../resource-classes/game-data-tables/rCraftElementExp.md)
+- The resource class: [`rCraftElementExp`](../../resource-classes/game-data-tables/rCraftElementExp.md)
 
 <!-- data-model:generated end -->

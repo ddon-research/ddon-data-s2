@@ -59,7 +59,7 @@ An `rAIFSM` is a small state machine that scripts how something behaves over tim
 The data nests in three levels. A *cluster* holds the states (nodes) and names the one it starts in. A *node* lists what it does while it is the current state, its processes, and where it may go next, its links. A *process* names a process container such as `SetMotion`, `SetNeck` or `CallMessage` and carries that container's parameters, an object of one of the `cFSMOrderParam` kinds (27 of them have a [DWARF](../../glossary.md#dwarf) layout, such as `cFSMOrderParamSetEnemy` or `cFSMOrderParamCallEvent`). A link waits on a condition from the embedded [rAIConditionTree](rAIConditionTree.md), for example "the motion has ended" (`cFSMUnit::IsEndSetMotion`) or "the message has been read" (`cFSMEvent::IsEndMessage`). A node can hold a whole sub-cluster, so a machine can run a smaller machine inside one of its states. [AI state machines](../../../explanation/resources/ai-state-machines.md) walks through a file.
 
 <!-- data-model:generated begin -->
-The classes `rAIFSM` holds its data in, from the DWARF layout records: 10 types with 41 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rAIFSM` holds its data in: 10 types with 41 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rAIFSM.mmd"
@@ -111,45 +111,39 @@ No data members.
 
 ### Readers
 
-- `cAICopiableParameter::MyDTI::newInstance` (`shared/cAIUserProcess.cpp`)
-- `cAIFSM::Core::ClearTransitionFromAllOnceParam::MyDTI::newInstance` (`rAIFSM/cAIFSM.cpp`)
-- `cAIFSM::Core::ClearTransitionFromAllOnceParam::copy` (`rAIFSM/cAIFSM.cpp`)
-- `cAIFSM::Core::ClusterWork::setCluster` (`rAIFSM/cAIFSM.cpp`)
-- `cAIFSM::Core::createInfoFromResource` (`rAIFSM/cAIFSM.cpp`)
-- `cAIFSM::Core::pushCluster` (`rAIFSM/cAIFSM.cpp`)
-- `cAIFSM::Core::setStatus` (`rAIFSM/cAIFSM.cpp`)
-- `cAIFSM::getResource` (`rAIFSM/cAIFSM.cpp`)
-- `cAIFSM::setResource` (`rAIFSM/cAIFSM.cpp`)
-- `cAIFSMCluster::MyDTI::newInstance` (`shared/rAIFSM.cpp`)
-- `cAIFSMLink::MyDTI::newInstance` (`shared/rAIFSM.cpp`)
-- `cAIFSMNode::MyDTI::newInstance` (`shared/rAIFSM.cpp`)
-- `cAIFSMNodeProcess::MyDTI::newInstance` (`shared/rAIFSM.cpp`)
-- `cAIObject::MyDTI::newInstance` (`shared/cAIObject.cpp`)
-- `cAIResource::MyDTI::newInstance` (`shared/cAIObject.cpp`)
-- `cAIUserProcessContainer::addProcess` (`shared/cAIUserProcess.cpp`)
-- `cAIUserProcessContainer::eraseProcessAll` (`shared/cAIUserProcess.cpp`)
-- `cAIUserProcessContainer::getProcess` (`shared/cAIUserProcess.cpp`)
-- `cAIUserProcessContainer::getProcessNum` (`shared/cAIUserProcess.cpp`)
-- `cAIUserProcessContainer::searchProcess` (`shared/cAIUserProcess.cpp`)
-- `cAIUserProcessContainer::setProcess` (`shared/cAIUserProcess.cpp`)
-- `cAIUserProcessReference::MyDTI::newInstance` (`shared/cAIUserProcess.cpp`)
-- `cFSMCore::setupFSM` (`rAIFSM/cFSMCore.cpp`)
-- `cFSMOrderParamCallEvent::copy` (`rAIFSM/cFSMOrderParam.cpp`)
-- `cFSMOrderParamSetEnemy::copy` (`rAIFSM/cFSMOrderParam.cpp`)
-- and 3 more
+- `cAIFSM::Core::ClearTransitionFromAllOnceParam::MyDTI::newInstance` (`recompilation/src/XFramework/cAIFSM.cpp`)
+- `cAIFSM::Core::ClearTransitionFromAllOnceParam::copy` (`recompilation/src/XFramework/cAIFSM.cpp`)
+- `cAIFSM::Core::ClusterWork::setCluster` (`recompilation/src/XFramework/cAIFSM.cpp`)
+- `cAIFSM::Core::createInfoFromResource` (`recompilation/src/XFramework/cAIFSM.cpp`)
+- `cAIFSM::Core::pushCluster` (`recompilation/src/XFramework/cAIFSM.cpp`)
+- `cAIFSM::Core::setStatus` (`recompilation/src/XFramework/cAIFSM.cpp`)
+- `cAIFSM::getResource` (`recompilation/src/XFramework/cAIFSM.cpp`)
+- `cAIFSM::setResource` (`recompilation/src/XFramework/cAIFSM.cpp`)
+- `cAIUserProcessContainer::addProcess` (`recompilation/src/XFramework/cAIUserProcess.cpp`)
+- `cAIUserProcessContainer::eraseProcessAll` (`recompilation/src/XFramework/cAIUserProcess.cpp`)
+- `cAIUserProcessContainer::getProcess` (`recompilation/src/XFramework/cAIUserProcess.cpp`)
+- `cAIUserProcessContainer::getProcessNum` (`recompilation/src/XFramework/cAIUserProcess.cpp`)
+- `cAIUserProcessContainer::searchProcess` (`recompilation/src/XFramework/cAIUserProcess.cpp`)
+- `cAIUserProcessContainer::setProcess` (`recompilation/src/XFramework/cAIUserProcess.cpp`)
+- `cFSMCore::setupFSM` (`recompilation/src/DD_ONLINE/prog/cFSMCore.cpp`)
+- `cFSMOrderParamCallEvent::copy` (`recompilation/src/DD_ONLINE/prog/cFSMOrderParam.cpp`)
+- `cFSMOrderParamSetEnemy::copy` (`recompilation/src/DD_ONLINE/prog/cFSMOrderParam.cpp`)
+- `cFSMRelate::getFSMResource` (`recompilation/src/DD_ONLINE/prog/cFSMRelate.cpp`)
+- `cFSMRelate::setFSMResource` (`recompilation/src/DD_ONLINE/prog/cFSMRelate.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rAIFSM`, which the export leaves out
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 1826 records in 1826 files. Generated from the client's files; do not edit by hand.
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (no value of these files is recorded from the reconstruction's own `load`): 1,826 records in 1,826 files. The values below are the extractor's reading, which the reconstruction does not confirm: where its decoder slips, they are not the class's values. Generated from the client's files; do not edit by hand.
 
 #### Records per file
 
 | Files | Records | Fewest | Median | Most |
 | --- | --- | --- | --- | --- |
-| 1826 | 1826 | 1 | 1 | 1 |
+| 1,826 | 1,826 | 1 | 1 | 1 |
 
 #### Records by path
 
@@ -157,7 +151,7 @@ Each run of digits is `#`.
 
 | Path | Files | Records |
 | --- | --- | --- |
-| `nativePC/rom/event/st#/st#ev#/event/st#/ev#/fsm/*.fsm` | 1520 | 1520 |
+| `nativePC/rom/event/st#/st#ev#/event/st#/ev#/fsm/*.fsm` | 1,520 | 1,520 |
 | `nativePC/rom/quest/q#/quest/#/npc/*.fsm` | 231 | 231 |
 | `nativePC/rom/stage/st#/st#/scr/st#/fsm/*.fsm` | 57 | 57 |
 | `nativePC/rom/quest/q#/quest/#/*.fsm` | 18 | 18 |
@@ -166,64 +160,64 @@ Each run of digits is `#`.
 
 | Field | Offset | Values | Distinct | Least | Greatest | Commonest |
 | --- | --- | --- | --- | --- | --- | --- |
-| `ConditionTree.TreeList[].Name.Id` |  | 19313 | 84 | `0` | `83` | `0` (1748), `1` (1617), `2` (1490) |
-| `ConditionTree.TreeList[].RootNode.ChildList[].ChildList` |  | 23405 | 1 |  |  | `[]` (23405) |
-| `ConditionTree.TreeList[].RootNode.ChildList[].Index` |  | 17915 | 31 | `0` | `1512` | `0` (15070), `2` (386), `1` (363) |
-| `ConditionTree.TreeList[].RootNode.ChildList[].IndexEnum.EnumName` |  | 17915 | 1 |  |  | `""` (17915) |
-| `ConditionTree.TreeList[].RootNode.ChildList[].IndexEnum.Name` |  | 17915 | 1 |  |  | `""` (17915) |
-| `ConditionTree.TreeList[].RootNode.ChildList[].IndexVariable.IsSingletonOwner` |  | 17915 | 1 |  |  | `false` (17915) |
-| `ConditionTree.TreeList[].RootNode.ChildList[].IndexVariable.OwnerName` |  | 17915 | 1 |  |  | `""` (17915) |
-| `ConditionTree.TreeList[].RootNode.ChildList[].IndexVariable.PropertyName` |  | 17915 | 1 |  |  | `""` (17915) |
-| `ConditionTree.TreeList[].RootNode.ChildList[].IsArray` |  | 17915 | 2 |  |  | `false` (14328), `true` (3587) |
-| `ConditionTree.TreeList[].RootNode.ChildList[].IsBitNo` |  | 17915 | 2 |  |  | `false` (17911), `true` (4) |
-| `ConditionTree.TreeList[].RootNode.ChildList[].IsDynamicIndex` |  | 17915 | 1 |  |  | `false` (17915) |
-| `ConditionTree.TreeList[].RootNode.ChildList[].UseEnumIndex` |  | 17915 | 1 |  |  | `false` (17915) |
-| `ConditionTree.TreeList[].RootNode.ChildList[].Variable.IsSingletonOwner` |  | 17915 | 1 |  |  | `false` (17915) |
-| `ConditionTree.TreeList[].RootNode.ChildList[].Variable.OwnerName` |  | 17915 | 5 |  |  | `"cFSMUnit"` (12573), `"cFSMEvent"` (5264), `"cFSMCamEv"` (57) |
-| `ConditionTree.TreeList[].RootNode.ChildList[].Variable.PropertyName` |  | 17915 | 31 |  |  | `"IsEndSetMotion"` (5716), `"CountState"` (4257), `"EventFlag"` (2758) |
-| `ConditionTree.TreeList[].RootNode.Operator` |  | 19313 | 8 | `0` | `17` | `1` (13365), `8` (4224), `0` (1038) |
-| `Fsmattribute` |  | 1826 | 2 | `0` | `3` | `3` (1819), `0` (7) |
-| `LastEditType` |  | 1826 | 1 | `0` | `0` | `0` (1826) |
-| `OwnerObjectName` |  | 1826 | 5 |  |  | `"cFSMUnit"` (1579), `"cFSMEvent"` (190), `"cFSMOrder"` (34) |
-| `RootCluster.Id` |  | 1826 | 1 | `0` | `0` | `0` (1826) |
-| `RootCluster.InitialStateId` |  | 1826 | 23 | `0` | `31` | `0` (1280), `1` (149), `4` (146) |
-| `RootCluster.NodeList[].ColorType` |  | 14686 | 8 | `0` | `7` | `0` (13023), `1` (354), `2` (273) |
-| `RootCluster.NodeList[].ConditionTrainsitionFromAllId` |  | 14686 | 38 | `0` | `71` | `0` (14448), `4` (76), `7` (23) |
-| `RootCluster.NodeList[].ExistConditionTrainsitionFromAll` |  | 14686 | 2 |  |  | `false` (14426), `true` (260) |
-| `RootCluster.NodeList[].Id` |  | 14686 | 46 | `0` | `45` | `0` (1826), `1` (1742), `2` (1587) |
-| `RootCluster.NodeList[].LinkList[].ConditionId` |  | 12905 | 55 | `0` | `66` | `0` (1667), `1` (1519), `2` (1338) |
-| `RootCluster.NodeList[].LinkList[].DestinationNodeId` |  | 12905 | 47 | `0` | `4294967295` | `1` (1615), `2` (1562), `3` (1319) |
-| `RootCluster.NodeList[].LinkList[].ExistCondition` |  | 12905 | 1 |  |  | `true` (12905) |
-| `RootCluster.NodeList[].LinkList[].Name` |  | 12905 | 104 |  |  | `"s0000_t0000"` (2383), `"s0002_t0000"` (1740), `"s0001_t0000"` (1688) |
-| `RootCluster.NodeList[].LinkListNum` |  | 14686 | 4 | `0` | `3` | `1` (12094), `0` (2246), `2` (227) |
-| `RootCluster.NodeList[].Name` |  | 14686 | 149 |  |  | `"s0000"` (2653), `"s0002"` (2096), `"s0001"` (2058) |
-| `RootCluster.NodeList[].OwnerId` |  | 14686 | 1 | `0` | `0` | `0` (14686) |
-| `RootCluster.NodeList[].ProcessList[].CategoryName` |  | 23313 | 1 |  |  | `"cAIFSMProcessContainer"` (23313) |
-| `RootCluster.NodeList[].ProcessList[].ContainerName` |  | 23313 | 57 |  |  | `"SetMotion"` (9824), `"SetNeck"` (2657), `"SetHeadCtrl"` (2570) |
-| `RootCluster.NodeList[].ProcessList[].Parameter.BankNo` |  | 10732 | 15 | `0` | `20` | `8` (4319), `19` (1668), `0` (1081) |
-| `RootCluster.NodeList[].ProcessList[].Parameter.Dir.X` |  | 11263 | 671 | `-0.99996` | `1.0` | `1.0` (9227), `-0.591494` (238), `0.552735` (173) |
-| `RootCluster.NodeList[].ProcessList[].Parameter.Dir.Y` |  | 11263 | 641 | `-0.974188` | `1.0` | `0.0` (9274), `0.007867` (238), `0.014456` (173) |
-| `RootCluster.NodeList[].ProcessList[].Parameter.Dir.Z` |  | 11263 | 654 | `-0.999952` | `0.999962` | `0.0` (9264), `-0.806271` (238), `0.833232` (173) |
-| `RootCluster.NodeList[].ProcessList[].Parameter.EndFrame` |  | 10732 | 187 | `0.0` | `3000.0` | `0.0` (8636), `50.0` (252), `20.0` (218) |
-| `RootCluster.NodeList[].ProcessList[].Parameter.FingerHokan` |  | 10732 | 20 | `0.0` | `120.0` | `5.0` (9729), `20.0` (563), `30.0` (213) |
-| `RootCluster.NodeList[].ProcessList[].Parameter.FingerMotionNo` |  | 10732 | 24 | `0` | `100` | `0` (9517), `1` (236), `2` (219) |
-| `RootCluster.NodeList[].ProcessList[].Parameter.FingerSpeed` |  | 10732 | 15 | `0.0` | `120.0` | `1.0` (10551), `0.3` (82), `0.4` (27) |
-| `RootCluster.NodeList[].ProcessList[].Parameter.Hokan` |  | 10732 | 25 | `0.0` | `600.0` | `5.0` (5136), `30.0` (2276), `20.0` (1318) |
-| `RootCluster.NodeList[].ProcessList[].Parameter.IsCallVoice` |  | 10732 | 2 |  |  | `true` (10425), `false` (307) |
-| `RootCluster.NodeList[].ProcessList[].Parameter.IsDisableFall` |  | 10727 | 2 |  |  | `false` (10650), `true` (77) |
-| `RootCluster.NodeList[].ProcessList[].Parameter.IsDispItem` |  | 10732 | 2 |  |  | `false` (10727), `true` (5) |
-| `RootCluster.NodeList[].ProcessList[].Parameter.IsLoop` |  | 10732 | 2 |  |  | `false` (5689), `true` (5043) |
-| `RootCluster.NodeList[].ProcessList[].Parameter.IsNullAngleFix` |  | 10732 | 2 |  |  | `false` (10688), `true` (44) |
-| `RootCluster.NodeList[].ProcessList[].Parameter.IsNullTransFix` |  | 10732 | 1 |  |  | `false` (10732) |
-| `RootCluster.NodeList[].ProcessList[].Parameter.IsNullTransOff` |  | 10732 | 2 |  |  | `false` (10670), `true` (62) |
-| `RootCluster.NodeList[].ProcessList[].Parameter.IsSetDir` |  | 11263 | 2 |  |  | `false` (10360), `true` (903) |
-| `RootCluster.NodeList[].ProcessList[].Parameter.IsSetEndFrame` |  | 10732 | 2 |  |  | `false` (9463), `true` (1269) |
-| `RootCluster.NodeList[].ProcessList[].Parameter.IsUseFingerMotion` |  | 10732 | 2 |  |  | `false` (9347), `true` (1385) |
-| `RootCluster.NodeList[].ProcessList[].Parameter.MotNo` |  | 10732 | 209 | `0` | `253` | `0` (3677), `1` (906), `230` (591) |
-| `RootCluster.NodeList[].ProcessList[].Parameter.MotSpeed` |  | 10732 | 55 | `0.0` | `162.0` | `1.0` (7091), `0.8` (815), `0.7` (790) |
-| `RootCluster.NodeList[].ProcessList[].Parameter.MotionSeOffBank` |  | 10727 | 5 | `-1` | `12` | `-1` (10700), `1` (12), `0` (9) |
-| `RootCluster.NodeList[].ProcessList[].Parameter.Speed` |  | 11263 | 33 | `0.001` | `1.0` | `0.087266` (10952), `0.08726647` (51), `0.03` (38) |
-| `RootCluster.NodeList[].ProcessList[].Parameter.StartFrame` |  | 10732 | 155 | `0.0` | `1450.0` | `0.0` (9825), `5.0` (91), `20.0` (68) |
+| `ConditionTree.TreeList[].Name.Id` |  | 19,313 | 84 | `0` | `83` | `0` (1,748), `1` (1,617), `2` (1,490) |
+| `ConditionTree.TreeList[].RootNode.ChildList[].ChildList` |  | 23,405 | 1 |  |  | `[]` (23,405) |
+| `ConditionTree.TreeList[].RootNode.ChildList[].Index` |  | 17,915 | 31 | `0` | `1512` | `0` (15,070), `2` (386), `1` (363) |
+| `ConditionTree.TreeList[].RootNode.ChildList[].IndexEnum.EnumName` |  | 17,915 | 1 |  |  | `""` (17,915) |
+| `ConditionTree.TreeList[].RootNode.ChildList[].IndexEnum.Name` |  | 17,915 | 1 |  |  | `""` (17,915) |
+| `ConditionTree.TreeList[].RootNode.ChildList[].IndexVariable.IsSingletonOwner` |  | 17,915 | 1 |  |  | `false` (17,915) |
+| `ConditionTree.TreeList[].RootNode.ChildList[].IndexVariable.OwnerName` |  | 17,915 | 1 |  |  | `""` (17,915) |
+| `ConditionTree.TreeList[].RootNode.ChildList[].IndexVariable.PropertyName` |  | 17,915 | 1 |  |  | `""` (17,915) |
+| `ConditionTree.TreeList[].RootNode.ChildList[].IsArray` |  | 17,915 | 2 |  |  | `false` (14,328), `true` (3,587) |
+| `ConditionTree.TreeList[].RootNode.ChildList[].IsBitNo` |  | 17,915 | 2 |  |  | `false` (17,911), `true` (4) |
+| `ConditionTree.TreeList[].RootNode.ChildList[].IsDynamicIndex` |  | 17,915 | 1 |  |  | `false` (17,915) |
+| `ConditionTree.TreeList[].RootNode.ChildList[].UseEnumIndex` |  | 17,915 | 1 |  |  | `false` (17,915) |
+| `ConditionTree.TreeList[].RootNode.ChildList[].Variable.IsSingletonOwner` |  | 17,915 | 1 |  |  | `false` (17,915) |
+| `ConditionTree.TreeList[].RootNode.ChildList[].Variable.OwnerName` |  | 17,915 | 5 |  |  | `"cFSMUnit"` (12,573), `"cFSMEvent"` (5,264), `"cFSMCamEv"` (57) |
+| `ConditionTree.TreeList[].RootNode.ChildList[].Variable.PropertyName` |  | 17,915 | 31 |  |  | `"IsEndSetMotion"` (5,716), `"CountState"` (4,257), `"EventFlag"` (2,758) |
+| `ConditionTree.TreeList[].RootNode.Operator` |  | 19,313 | 8 | `0` | `17` | `1` (13,365), `8` (4,224), `0` (1,038) |
+| `Fsmattribute` |  | 1,826 | 2 | `0` | `3` | `3` (1,819), `0` (7) |
+| `LastEditType` |  | 1,826 | 1 | `0` | `0` | `0` (1,826) |
+| `OwnerObjectName` |  | 1,826 | 5 |  |  | `"cFSMUnit"` (1,579), `"cFSMEvent"` (190), `"cFSMOrder"` (34) |
+| `RootCluster.Id` |  | 1,826 | 1 | `0` | `0` | `0` (1,826) |
+| `RootCluster.InitialStateId` |  | 1,826 | 23 | `0` | `31` | `0` (1,280), `1` (149), `4` (146) |
+| `RootCluster.NodeList[].ColorType` |  | 14,686 | 8 | `0` | `7` | `0` (13,023), `1` (354), `2` (273) |
+| `RootCluster.NodeList[].ConditionTrainsitionFromAllId` |  | 14,686 | 38 | `0` | `71` | `0` (14,448), `4` (76), `7` (23) |
+| `RootCluster.NodeList[].ExistConditionTrainsitionFromAll` |  | 14,686 | 2 |  |  | `false` (14,426), `true` (260) |
+| `RootCluster.NodeList[].Id` |  | 14,686 | 46 | `0` | `45` | `0` (1,826), `1` (1,742), `2` (1,587) |
+| `RootCluster.NodeList[].LinkList[].ConditionId` |  | 12,905 | 55 | `0` | `66` | `0` (1,667), `1` (1,519), `2` (1,338) |
+| `RootCluster.NodeList[].LinkList[].DestinationNodeId` |  | 12,905 | 47 | `0` | `4294967295` | `1` (1,615), `2` (1,562), `3` (1,319) |
+| `RootCluster.NodeList[].LinkList[].ExistCondition` |  | 12,905 | 1 |  |  | `true` (12,905) |
+| `RootCluster.NodeList[].LinkList[].Name` |  | 12,905 | 104 |  |  | `"s0000_t0000"` (2,383), `"s0002_t0000"` (1,740), `"s0001_t0000"` (1,688) |
+| `RootCluster.NodeList[].LinkListNum` |  | 14,686 | 4 | `0` | `3` | `1` (12,094), `0` (2,246), `2` (227) |
+| `RootCluster.NodeList[].Name` |  | 14,686 | 149 |  |  | `"s0000"` (2,653), `"s0002"` (2,096), `"s0001"` (2,058) |
+| `RootCluster.NodeList[].OwnerId` |  | 14,686 | 1 | `0` | `0` | `0` (14,686) |
+| `RootCluster.NodeList[].ProcessList[].CategoryName` |  | 23,313 | 1 |  |  | `"cAIFSMProcessContainer"` (23,313) |
+| `RootCluster.NodeList[].ProcessList[].ContainerName` |  | 23,313 | 57 |  |  | `"SetMotion"` (9,824), `"SetNeck"` (2,657), `"SetHeadCtrl"` (2,570) |
+| `RootCluster.NodeList[].ProcessList[].Parameter.BankNo` |  | 10,732 | 15 | `0` | `20` | `8` (4,319), `19` (1,668), `0` (1,081) |
+| `RootCluster.NodeList[].ProcessList[].Parameter.Dir.X` |  | 11,263 | 671 | `-0.99996` | `1.0` | `1.0` (9,227), `-0.591494` (238), `0.552735` (173) |
+| `RootCluster.NodeList[].ProcessList[].Parameter.Dir.Y` |  | 11,263 | 641 | `-0.974188` | `1.0` | `0.0` (9,274), `0.007867` (238), `0.014456` (173) |
+| `RootCluster.NodeList[].ProcessList[].Parameter.Dir.Z` |  | 11,263 | 654 | `-0.999952` | `0.999962` | `0.0` (9,264), `-0.806271` (238), `0.833232` (173) |
+| `RootCluster.NodeList[].ProcessList[].Parameter.EndFrame` |  | 10,732 | 187 | `0.0` | `3000.0` | `0.0` (8,636), `50.0` (252), `20.0` (218) |
+| `RootCluster.NodeList[].ProcessList[].Parameter.FingerHokan` |  | 10,732 | 20 | `0.0` | `120.0` | `5.0` (9,729), `20.0` (563), `30.0` (213) |
+| `RootCluster.NodeList[].ProcessList[].Parameter.FingerMotionNo` |  | 10,732 | 24 | `0` | `100` | `0` (9,517), `1` (236), `2` (219) |
+| `RootCluster.NodeList[].ProcessList[].Parameter.FingerSpeed` |  | 10,732 | 15 | `0.0` | `120.0` | `1.0` (10,551), `0.3` (82), `0.4` (27) |
+| `RootCluster.NodeList[].ProcessList[].Parameter.Hokan` |  | 10,732 | 25 | `0.0` | `600.0` | `5.0` (5,136), `30.0` (2,276), `20.0` (1,318) |
+| `RootCluster.NodeList[].ProcessList[].Parameter.IsCallVoice` |  | 10,732 | 2 |  |  | `true` (10,425), `false` (307) |
+| `RootCluster.NodeList[].ProcessList[].Parameter.IsDisableFall` |  | 10,727 | 2 |  |  | `false` (10,650), `true` (77) |
+| `RootCluster.NodeList[].ProcessList[].Parameter.IsDispItem` |  | 10,732 | 2 |  |  | `false` (10,727), `true` (5) |
+| `RootCluster.NodeList[].ProcessList[].Parameter.IsLoop` |  | 10,732 | 2 |  |  | `false` (5,689), `true` (5,043) |
+| `RootCluster.NodeList[].ProcessList[].Parameter.IsNullAngleFix` |  | 10,732 | 2 |  |  | `false` (10,688), `true` (44) |
+| `RootCluster.NodeList[].ProcessList[].Parameter.IsNullTransFix` |  | 10,732 | 1 |  |  | `false` (10,732) |
+| `RootCluster.NodeList[].ProcessList[].Parameter.IsNullTransOff` |  | 10,732 | 2 |  |  | `false` (10,670), `true` (62) |
+| `RootCluster.NodeList[].ProcessList[].Parameter.IsSetDir` |  | 11,263 | 2 |  |  | `false` (10,360), `true` (903) |
+| `RootCluster.NodeList[].ProcessList[].Parameter.IsSetEndFrame` |  | 10,732 | 2 |  |  | `false` (9,463), `true` (1,269) |
+| `RootCluster.NodeList[].ProcessList[].Parameter.IsUseFingerMotion` |  | 10,732 | 2 |  |  | `false` (9,347), `true` (1,385) |
+| `RootCluster.NodeList[].ProcessList[].Parameter.MotNo` |  | 10,732 | 209 | `0` | `253` | `0` (3,677), `1` (906), `230` (591) |
+| `RootCluster.NodeList[].ProcessList[].Parameter.MotSpeed` |  | 10,732 | 55 | `0.0` | `162.0` | `1.0` (7,091), `0.8` (815), `0.7` (790) |
+| `RootCluster.NodeList[].ProcessList[].Parameter.MotionSeOffBank` |  | 10,727 | 5 | `-1` | `12` | `-1` (10,700), `1` (12), `0` (9) |
+| `RootCluster.NodeList[].ProcessList[].Parameter.Speed` |  | 11,263 | 33 | `0.001` | `1.0` | `0.087266` (10,952), `0.08726647` (51), `0.03` (38) |
+| `RootCluster.NodeList[].ProcessList[].Parameter.StartFrame` |  | 10,732 | 155 | `0.0` | `1450.0` | `0.0` (9,825), `5.0` (91), `20.0` (68) |
 | `RootCluster.NodeList[].ProcessList[].Parameter.IsDispWepMain` |  | 222 | 2 |  |  | `true` (164), `false` (58) |
 | `RootCluster.NodeList[].ProcessList[].Parameter.IsDispWepSub` |  | 222 | 2 |  |  | `false` (188), `true` (34) |
 
@@ -233,21 +227,21 @@ And 355 fields more.
 
 | Class | Objects |
 | --- | --- |
-| `AIConditionTree` | 1811 |
-| `AIConditionTreeConstF32Node` | 5885 |
-| `AIConditionTreeOperationNode` | 20063 |
-| `AIConditionTreeTreeInfo` | 19313 |
-| `AIConditionTreeVariableNode` | 18667 |
-| `AIConditionTreeVariableNodeVariableInfo` | 37334 |
-| `AIDEnum` | 19313 |
-| `AIEnumProp` | 18667 |
-| `AIFSM` | 1826 |
-| `AIFSMCluster` | 2430 |
-| `AIFSMLink` | 19053 |
-| `AIFSMNode` | 21115 |
-| `AIFSMNodeProcess` | 30186 |
-| `AIFSMNodeUIPos` | 21115 |
-| `FSMBaseParamCallMessage` | 2379 |
+| `AIConditionTree` | 1,811 |
+| `AIConditionTreeConstF32Node` | 5,885 |
+| `AIConditionTreeOperationNode` | 20,063 |
+| `AIConditionTreeTreeInfo` | 19,313 |
+| `AIConditionTreeVariableNode` | 18,667 |
+| `AIConditionTreeVariableNodeVariableInfo` | 37,334 |
+| `AIDEnum` | 19,313 |
+| `AIEnumProp` | 18,667 |
+| `AIFSM` | 1,826 |
+| `AIFSMCluster` | 2,430 |
+| `AIFSMLink` | 19,053 |
+| `AIFSMNode` | 21,115 |
+| `AIFSMNodeProcess` | 30,186 |
+| `AIFSMNodeUIPos` | 21,115 |
+| `FSMBaseParamCallMessage` | 2,379 |
 | `FSMBaseParamCallMessageFortDefBattleStart` | 32 |
 | `FSMBaseParamCallMessageFortDefCommon` | 88 |
 | `FSMOrderParamAreaHit` | 7 |
@@ -257,7 +251,7 @@ And 355 fields more.
 | `FSMOrderParamCallEvent` | 31 |
 | `FSMOrderParamCallEventNpcId` | 217 |
 | `FSMOrderParamCamera` | 419 |
-| `FSMOrderParamFlagCommon` | 1528 |
+| `FSMOrderParamFlagCommon` | 1,528 |
 | `FSMOrderParamFlagQuest` | 29 |
 | `FSMOrderParamIsMyQuestFlag` | 506 |
 | `FSMOrderParamJumpPos` | 3 |

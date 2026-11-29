@@ -40,7 +40,7 @@ The game cannot write the table; the derived save is written by hand.
 
 ## Sample values
 
-`nativePC/rom/weather/scr/sky/weathertbl.wta` (6,312 bytes): 4 records of `cWeatherInfo` (304 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/weather/scr/sky/weathertbl.wta` (6,312 bytes): 4 records of `cWeatherInfo` (304 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mID` | `mToFrame` | `mWaterLRate` |
 | --- | --- | --- |
@@ -56,7 +56,7 @@ The game cannot write the table; the derived save is written by hand.
 The weather info table defines the four weathers: each with its change time (200 frames), a water level rate and the effect and sound script commands it runs, which can be limited to some [stages](../../glossary.md#stage). See [Weather](../../../explanation/features/weather.md).
 
 <!-- data-model:generated begin -->
-The classes `rWeatherInfoTbl` holds its data in, from the DWARF layout records: 6 types with 12 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rWeatherInfoTbl` holds its data in: 6 types with 12 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rWeatherInfoTbl.mmd"
@@ -95,19 +95,9 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `allocData` (`shared/rWeatherInfo.cpp`)
-- `cWeatherObjectRes::MyDTI::newInstance` (`shared/nWeather.cpp`)
-- `cWeatherScriptCmd::MyDTI::newInstance` (`shared/rWeatherScript.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rWeatherInfo.cpp`)
-- `getDataNum` (`shared/rWeatherInfo.cpp`)
-- `load` (`shared/rWeatherInfo.cpp`)
-- `loadCore` (`shared/rWeatherInfo.cpp`)
-- `nDDOIO::readMtArrayEx` (`shared/rWeatherScript.cpp`)
-- `save` (`derived/rWeatherInfoTbl.save.cpp`)
-- `~MtTypedArray` (`shared/rWeatherScript.cpp`)
-- `~rTbl2` (`shared/rWeatherInfo.cpp`)
+- `rTbl2<cWeatherInfo>::allocData` (`recompilation/src/DD_ONLINE/prog/rWeatherInfo.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rWeatherInfoTbl`, which the export leaves out
+- `uEffectExt::setWeatherOnFlag` (`recompilation/src/DD_ONLINE/prog/uEffectExt.cpp`)
 
 <!-- data-model:generated end -->
 

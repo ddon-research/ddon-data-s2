@@ -16,23 +16,16 @@ No data members.
 
 ## Values
 
-No `cUIResource` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 58 files of the resource classes that hold `cUIResource`; no value of `cUIResource` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `cUIResource::MyDTI::newInstance` (`shared/cUIObject.cpp`)
+No function outside the class's own methods names it.
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rAchievement`](../../resource-classes/gui-and-text/rAchievement.md)
-- The resource: [`rAchievementHeader`](../../resource-classes/gui-and-text/rAchievementHeader.md)
-- The resource: [`rAreaMasterRankData`](../../resource-classes/gui-and-text/rAreaMasterRankData.md)
-- The resource: [`rAreaMasterSpotData`](../../resource-classes/gui-and-text/rAreaMasterSpotData.md)
-- The resource: [`rAreaMasterSpotDetailData`](../../resource-classes/gui-and-text/rAreaMasterSpotDetailData.md)
-- The resource: [`rQuestHistoryData`](../../resource-classes/gui-and-text/rQuestHistoryData.md)
-- The resource: [`rTargetCursorOffset`](../../resource-classes/gui-and-text/rTargetCursorOffset.md)
-- The resource: [`rWarpLocation`](../../resource-classes/stage-and-map/rWarpLocation.md)
+- The resource classes: [`rAchievement`](../../resource-classes/gui-and-text/rAchievement.md), [`rAchievementHeader`](../../resource-classes/gui-and-text/rAchievementHeader.md), [`rAreaMasterRankData`](../../resource-classes/gui-and-text/rAreaMasterRankData.md), [`rAreaMasterSpotData`](../../resource-classes/gui-and-text/rAreaMasterSpotData.md), [`rAreaMasterSpotDetailData`](../../resource-classes/gui-and-text/rAreaMasterSpotDetailData.md), [`rQuestHistoryData`](../../resource-classes/gui-and-text/rQuestHistoryData.md), [`rTargetCursorOffset`](../../resource-classes/gui-and-text/rTargetCursorOffset.md), [`rWarpLocation`](../../resource-classes/stage-and-map/rWarpLocation.md)
 
 <!-- data-model:generated end -->
 

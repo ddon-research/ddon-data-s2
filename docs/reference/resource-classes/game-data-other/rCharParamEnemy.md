@@ -49,7 +49,7 @@ An enemy's character parameters: base and weapon attack and defence (physical an
 The combat parameters of one enemy model: attack and defence, base and weapon, physical and magic, strength and weight, guarding and counters, the AI's link radius and threat weights per player job, the down gauge and enchantments; 318 files, one per enemy model (`em010100.cpe` is the goblin). A flying enemy's file builds the subclass `cCharParamEnemyFly`, which adds its hover levels and flight speed and altitude.
 
 <!-- data-model:generated begin -->
-The classes `rCharParamEnemy` holds its data in, from the DWARF layout records: 6 types with 61 fields, 3 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rCharParamEnemy` holds its data in: 6 types with 61 fields; of the types, its own code names 3 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rCharParamEnemy.mmd"
@@ -92,22 +92,18 @@ No data members.
 
 ### Readers
 
-- `cCharParam::MyDTI::newInstance` (`rCharParamEnemy/cCharParam.cpp`)
-- `cCharParamEnemy::cGuardCounter::MyDTI::newInstance` (`rCharParamEnemy/cCharParamEnemy.cpp`)
-- `cCharParamEnemy::cJumpAttackSpeed::MyDTI::newInstance` (`rCharParamEnemy/cCharParamEnemy.cpp`)
-- `cCharParamEnemyFly::MyDTI::newInstance` (`rCharParamEnemy/cCharParamEnemyFly.cpp`)
-- `cpAltitudeFallCtrl::setCharParamEnemy` (`shared/cpAltitudeFallCtrl.cpp`)
-- `cpEmParamCtrl::update` (`shared/cpEmParamCtrl.cpp`)
-- `uEnemy::callbackAttackBefore` (`shared/uEnemy.cpp`)
-- `uEnemy::getCharaParamEnemyObj` (`shared/uEnemy.cpp`)
-- `uEnemy::setEmParamFromResToContext` (`shared/uEnemy.cpp`)
+- `cpAltitudeFallCtrl::setCharParamEnemy` (`recompilation/src/DD_ONLINE/prog/cpAltitudeFallCtrl.cpp`)
+- `cpEmParamCtrl::update` (`recompilation/src/DD_ONLINE/prog/cpEmParamCtrl.cpp`)
+- `uEnemy::callbackAttackBefore` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
+- `uEnemy::getCharaParamEnemyObj` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
+- `uEnemy::setEmParamFromResToContext` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 318 records in 318 files. Generated from the client's files; do not edit by hand.
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (no value of these files is recorded from the reconstruction's own `load`): 318 records in 318 files. The values below are the extractor's reading, which the reconstruction does not confirm: where its decoder slips, they are not the class's values. Generated from the client's files; do not edit by hand.
 
 #### Records per file
 
@@ -150,8 +146,8 @@ Each run of digits is `#`.
 | `CharParamEnemy.EvaluationPLSex` |  | 318 | 3 |  |  | `[1.0, 1.0]` (315), `[1.0, 2.0]` (2), `[2.0, 1.0]` (1) |
 | `CharParamEnemy.FallDamageCheckHeight` |  | 318 | 5 | `1000.0` | `10000.0` | `1000.0` (133), `3000.0` (95), `5000.0` (39) |
 | `CharParamEnemy.GuardAttackBase` |  | 318 | 5 | `0.0` | `330.0` | `50.0` (223), `10.0` (45), `0.0` (28) |
-| `CharParamEnemy.GuardCounter[].Percent` |  | 3180 | 7 | `0` | `100` | `0` (3050), `100` (87), `50` (17) |
-| `CharParamEnemy.GuardCounter[].Times` |  | 3180 | 7 | `0` | `10` | `0` (3049), `3` (61), `5` (29) |
+| `CharParamEnemy.GuardCounter[].Percent` |  | 3,180 | 7 | `0` | `100` | `0` (3,050), `100` (87), `50` (17) |
+| `CharParamEnemy.GuardCounter[].Times` |  | 3,180 | 7 | `0` | `10` | `0` (3,049), `3` (61), `5` (29) |
 | `CharParamEnemy.GuardDefenceBase` |  | 318 | 7 | `0.0` | `999999.0` | `330.0` (251), `10.0` (29), `100.0` (25) |
 | `CharParamEnemy.GuardDefenceWep` |  | 318 | 4 | `0.0` | `330.0` | `0.0` (213), `330.0` (61), `10.0` (22) |
 | `CharParamEnemy.GuardReactionCheckType` |  | 318 | 2 | `0` | `1` | `0` (315), `1` (3) |
@@ -160,10 +156,10 @@ Each run of digits is `#`.
 | `CharParamEnemy.IsNoneAdbantageBGM` |  | 318 | 2 |  |  | `false` (294), `true` (24) |
 | `CharParamEnemy.IsShakedActionEnemy` |  | 318 | 2 |  |  | `false` (220), `true` (98) |
 | `CharParamEnemy.IsUseEnchant` |  | 318 | 2 |  |  | `false` (295), `true` (23) |
-| `CharParamEnemy.JumpAttackSpeed[].Gravity` |  | 1272 | 8 | `-6.5` | `0.0` | `-3.0` (1204), `-2.0` (34), `-5.0` (13) |
-| `CharParamEnemy.JumpAttackSpeed[].IsValid` |  | 1272 | 2 |  |  | `false` (1122), `true` (150) |
-| `CharParamEnemy.JumpAttackSpeed[].SpeedY` |  | 1272 | 15 | `0.0` | `55.0` | `35.0` (1129), `20.0` (58), `15.0` (24) |
-| `CharParamEnemy.JumpAttackSpeed[].SpeedZ` |  | 1272 | 17 | `-70.0` | `42.0` | `10.0` (1174), `20.0` (23), `15.0` (13) |
+| `CharParamEnemy.JumpAttackSpeed[].Gravity` |  | 1,272 | 8 | `-6.5` | `0.0` | `-3.0` (1,204), `-2.0` (34), `-5.0` (13) |
+| `CharParamEnemy.JumpAttackSpeed[].IsValid` |  | 1,272 | 2 |  |  | `false` (1,122), `true` (150) |
+| `CharParamEnemy.JumpAttackSpeed[].SpeedY` |  | 1,272 | 15 | `0.0` | `55.0` | `35.0` (1,129), `20.0` (58), `15.0` (24) |
+| `CharParamEnemy.JumpAttackSpeed[].SpeedZ` |  | 1,272 | 17 | `-70.0` | `42.0` | `10.0` (1,174), `20.0` (23), `15.0` (13) |
 | `CharParamEnemy.McThinkMgrScaleParam` |  | 318 | 16 | `0.0` | `2.0` | `1.0` (225), `1.4` (20), `0.9` (15) |
 | `CharParamEnemy.Power` |  | 318 | 4 | `0.0` | `50.0` | `50.0` (308), `40.0` (8), `0.0` (1) |
 | `CharParamEnemy.PushGroup` |  | 318 | 4 | `0` | `3` | `0` (139), `2` (99), `1` (64) |
@@ -193,8 +189,8 @@ Each run of digits is `#`.
 | --- | --- |
 | `CharParamEnemy` | 249 |
 | `CharParamEnemyFly` | 69 |
-| `CharParamEnemyGuardCounter` | 3180 |
-| `CharParamEnemyJumpAttackSpeed` | 1272 |
+| `CharParamEnemyGuardCounter` | 3,180 |
+| `CharParamEnemyJumpAttackSpeed` | 1,272 |
 | `CharParamEnemyTable` | 318 |
 
 #### Decoded sample

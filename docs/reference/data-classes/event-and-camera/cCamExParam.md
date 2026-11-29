@@ -149,40 +149,40 @@
 
 ## Values
 
-No `cCamExParam` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 326 files of the resource classes that hold `cCamExParam`; no value of `cCamExParam` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `aStage::getCameraParamEvt` (`shared/aStage.cpp`)
-- `aStage::getCameraParamFld` (`shared/aStage.cpp`)
-- `aStage::requestCameraEvt` (`shared/aStage.cpp`)
-- `cCamExParamAnim2::copy` (`rCameraParamList/cCameraGameAnim.cpp`)
-- `cCamExParamAnim2::createCamImpInstance` (`rCameraParamList/cCameraGameAnim.cpp`)
-- `cCamExParamAnim::copy` (`rCameraParamList/cCameraGameAnim.cpp`)
-- `cCamExParamAnim::createCamImpInstance` (`rCameraParamList/cCameraGameAnim.cpp`)
-- `cCamExParamLock::copy` (`rCameraParamList/cCameraGameLock.cpp`)
-- `cCamExParamMot::copy` (`rCameraParamList/cCameraGameMot.cpp`)
-- `cCamExParamMot::createCamImpInstance` (`rCameraParamList/cCameraGameMot.cpp`)
-- `cCamExParamNml2::copy` (`rCameraParamList/cCameraGameNml.cpp`)
-- `cCamExParamNml::copy` (`rCameraParamList/cCameraGameNml.cpp`)
-- `cCamExParamPhoto::copy` (`rCameraParamList/cCameraGamePhoto.cpp`)
-- `cCamExParamSdr::copy` (`shared/uCameraGame.cpp`)
-- `cCamExParamTarget::copy` (`shared/uCameraGame.cpp`)
-- `cCamExParamTemplate::copy` (`rCameraParamList/cCameraGameTemplate.cpp`)
-- `cCamExParamTps2::copy` (`rCameraParamList/cCameraGameTps.cpp`)
-- `cCamExParamTps::copy` (`rCameraParamList/cCameraGameTps.cpp`)
-- `cCamImpBase::getCameraTarget` (`shared/uCameraGame.cpp`)
-- `cCamImpBase::setEndInterporate` (`shared/uCameraGame.cpp`)
-- `rCameraParamList::getParam` (`shared/rCameraParamList.cpp`)
-- `rCameraParamList::load` (`shared/rCameraParamList.cpp`)
-- `sCameraExt::getCameraParamCmnAct` (`shared/sCameraExt.cpp`)
-- `sCameraExt::getCameraParamTemplate` (`shared/sCameraExt.cpp`)
-- `sCameraExt::requestExGameCamera` (`shared/sCameraExt.cpp`)
+- `aStage::getCameraParamEvt` (`recompilation/src/DD_ONLINE/prog/aStage.cpp`)
+- `aStage::getCameraParamFld` (`recompilation/src/DD_ONLINE/prog/aStage.cpp`)
+- `aStage::requestCameraEvt` (`recompilation/src/DD_ONLINE/prog/aStage.cpp`)
+- `cCamExParamAnim2::copy` (`recompilation/src/DD_ONLINE/prog/cCameraGameAnim.cpp`)
+- `cCamExParamAnim2::createCamImpInstance` (`recompilation/src/DD_ONLINE/prog/cCameraGameAnim.cpp`)
+- `cCamExParamAnim::copy` (`recompilation/src/DD_ONLINE/prog/cCameraGameAnim.cpp`)
+- `cCamExParamAnim::createCamImpInstance` (`recompilation/src/DD_ONLINE/prog/cCameraGameAnim.cpp`)
+- `cCamExParamLock::copy` (`recompilation/src/DD_ONLINE/prog/cCameraGameLock.cpp`)
+- `cCamExParamMot::copy` (`recompilation/src/DD_ONLINE/prog/cCameraGameMot.cpp`)
+- `cCamExParamMot::createCamImpInstance` (`recompilation/src/DD_ONLINE/prog/cCameraGameMot.cpp`)
+- `cCamExParamNml2::copy` (`recompilation/src/DD_ONLINE/prog/cCameraGameNml.cpp`)
+- `cCamExParamNml::copy` (`recompilation/src/DD_ONLINE/prog/cCameraGameNml.cpp`)
+- `cCamExParamPhoto::copy` (`recompilation/src/DD_ONLINE/prog/cCameraGamePhoto.cpp`)
+- `cCamExParamSdr::copy` (`recompilation/src/DD_ONLINE/prog/uCameraGame.cpp`)
+- `cCamExParamTarget::copy` (`recompilation/src/DD_ONLINE/prog/uCameraGame.cpp`)
+- `cCamExParamTemplate::copy` (`recompilation/src/DD_ONLINE/prog/cCameraGameTemplate.cpp`)
+- `cCamExParamTps2::copy` (`recompilation/src/DD_ONLINE/prog/cCameraGameTps.cpp`)
+- `cCamExParamTps::copy` (`recompilation/src/DD_ONLINE/prog/cCameraGameTps.cpp`)
+- `cCamImpBase::getCameraTarget` (`recompilation/src/DD_ONLINE/prog/uCameraGame.cpp`)
+- `cCamImpBase::setEndInterporate` (`recompilation/src/DD_ONLINE/prog/uCameraGame.cpp`)
+- `rCameraParamList::getParam` (`recompilation/src/DD_ONLINE/prog/rCameraParamList.cpp`)
+- `rCameraParamList::load` (`recompilation/src/DD_ONLINE/prog/rCameraParamList.cpp`)
+- `sCameraExt::getCameraParamCmnAct` (`recompilation/src/DD_ONLINE/prog/sCameraExt.cpp`)
+- `sCameraExt::getCameraParamTemplate` (`recompilation/src/DD_ONLINE/prog/sCameraExt.cpp`)
+- `sCameraExt::requestExGameCamera` (`recompilation/src/DD_ONLINE/prog/sCameraExt.cpp`)
 - and 9 more
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rCameraParamList`](../../resource-classes/event-and-camera/rCameraParamList.md)
+- The resource class: [`rCameraParamList`](../../resource-classes/event-and-camera/rCameraParamList.md)
 
 <!-- data-model:generated end -->

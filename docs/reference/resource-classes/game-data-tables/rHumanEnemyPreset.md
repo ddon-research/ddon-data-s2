@@ -24,7 +24,7 @@ The presets of human enemies: each preset has an id, names a custom-skill list (
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 1 of 1 file (all-roots run t649) |
+| Load | 1 of 1 file |
 | Save | own 0; derived 1 of 1 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -46,7 +46,7 @@ The first five go through `nDDOIO::readData`. No `save` of its own; the reconstr
 
 ## Sample values
 
-`nativePC/rom/game_common/param/hmem/preset.hmpre` (1,091 bytes): 57 records of `cHumanEnemyPreset` (32 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/game_common/param/hmem/preset.hmpre` (1,091 bytes): 57 records of `cHumanEnemyPreset` (32 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mId` | `mCustomSkillListId` | `mEquipListId` | `mEditType` | `mIsDisableMontageRandam` | `mIsDisableBeginBattleVoice` | `mIsOriginalCustomSkillArc` |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -63,7 +63,7 @@ The first five go through `nDDOIO::readData`. No `save` of its own; the reconstr
 The presets that assemble a human enemy: 57 [`cHumanEnemyPreset`](../../data-classes/game-data-tables/cHumanEnemyPreset.md) records, each naming a [skill list](rHumanEnemyCustomSkill.md) and an [equipment list](rHumanEnemyEquip.md), with an edit type and three switches. See [Human enemies and jobs](../../../explanation/resources/human-enemies-and-jobs.md).
 
 <!-- data-model:generated begin -->
-The classes `rHumanEnemyPreset` holds its data in, from the DWARF layout records: 2 types with 7 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rHumanEnemyPreset` holds its data in: 2 types with 7 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rHumanEnemyPreset.mmd"
@@ -98,17 +98,9 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cHumanEnemyPreset::MyDTI::newInstance` (`rHumanEnemyPreset/rHumanEnemyPreset.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rHumanEnemyPreset/rHumanEnemyPreset.cpp`)
-- `getDataNum` (`rHumanEnemyPreset/rHumanEnemyPreset.cpp`)
-- `load` (`rHumanEnemyPreset/rHumanEnemyPreset.cpp`)
-- `loadCore` (`rHumanEnemyPreset/rHumanEnemyPreset.cpp`)
-- `sEnemyManager::getHumanEnemyCustomSkill` (`shared/sEnemyManager.cpp`)
-- `sEnemyManager::getHumanEnemyEquipData` (`shared/sEnemyManager.cpp`)
-- `save` (`derived/rHumanEnemyPreset.save.cpp`)
-- `~rTbl2` (`rHumanEnemyPreset/rHumanEnemyPreset.cpp`)
+- `sEnemyManager::getHumanEnemyCustomSkill` (`recompilation/src/DD_ONLINE/prog/sEnemyManager.cpp`)
+- `sEnemyManager::getHumanEnemyEquipData` (`recompilation/src/DD_ONLINE/prog/sEnemyManager.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rHumanEnemyPreset`, which the export leaves out
 
 <!-- data-model:generated end -->
 

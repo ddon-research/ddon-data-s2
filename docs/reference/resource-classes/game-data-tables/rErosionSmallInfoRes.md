@@ -24,7 +24,7 @@ The [erosion](../../glossary.md#erosion) settings of a small enemy: one record o
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 14 loose files; 14 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 14 of 14 files (all-roots run t649) |
+| Load | 14 of 14 files |
 | Save | own 0; derived 14 of 14 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -44,7 +44,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/EM/EM010160/obj/em/em010160/params/em010160.eroSmall_info` (28 bytes): 1 record of `cErosionSmallInfoRes` (32 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/EM/EM010160/obj/em/em010160/params/em010160.eroSmall_info` (28 bytes): 1 record of `cErosionSmallInfoRes` (32 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | Field | Record 0 |
 | --- | --- |
@@ -59,7 +59,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 A smaller infected enemy's erosion in one [`cErosionSmallInfoRes`](../../data-classes/game-data-tables/cErosionSmallInfoRes.md) record: when it is cancelled and how much the enemy grows while eroded (14% to 30%) and shrinks back. Its 14 files all belong to infected kinds, from em010160, the Infected Hobgoblin, to em015910, the Severely Infected Demon. See [Erosion](../../../explanation/resources/erosion.md).
 
 <!-- data-model:generated begin -->
-The classes `rErosionSmallInfoRes` holds its data in, from the DWARF layout records: 2 types with 5 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rErosionSmallInfoRes` holds its data in: 2 types with 5 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rErosionSmallInfoRes.mmd"
@@ -94,16 +94,8 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cErosionSmallInfoRes::MyDTI::newInstance` (`shared/rErosionRegion.cpp`)
-- `cpErosionEnemySmall::setErosionSmallInfoRes` (`shared/cpErosionEnemySmall.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rErosionRegion.cpp`)
-- `getDataNum` (`shared/rErosionRegion.cpp`)
-- `load` (`shared/rErosionRegion.cpp`)
-- `loadCore` (`shared/rErosionRegion.cpp`)
-- `save` (`derived/rErosionSmallInfoRes.save.cpp`)
-- `~rTbl2` (`shared/rErosionRegion.cpp`)
+- `cpErosionEnemySmall::setErosionSmallInfoRes` (`recompilation/src/DD_ONLINE/prog/cpErosionEnemySmall.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rErosionSmallInfoRes`, which the export leaves out
 
 <!-- data-model:generated end -->
 

@@ -16,24 +16,15 @@ No data members.
 
 ## Values
 
-No `cAIResource` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 2,561 files of the resource classes that hold `cAIResource`; no value of `cAIResource` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `cAIFSM::Core::ClearTransitionFromAllOnceParam::MyDTI::newInstance` (`rAIFSM/cAIFSM.cpp`)
-- `cAIResource::MyDTI::newInstance` (`shared/cAIObject.cpp`)
+- `cAIFSM::Core::ClearTransitionFromAllOnceParam::MyDTI::newInstance` (`recompilation/src/XFramework/cAIFSM.cpp`)
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rAIFSM`](../../resource-classes/ai-and-fsm/rAIFSM.md)
-- The resource: [`rAIPawnAutoMotionTbl`](../../resource-classes/ai-and-fsm/rAIPawnAutoMotionTbl.md)
-- The resource: [`rAIPawnAutoWordTbl`](../../resource-classes/ai-and-fsm/rAIPawnAutoWordTbl.md)
-- The resource: [`rAIPawnEmParam`](../../resource-classes/ai-and-fsm/rAIPawnEmParam.md)
-- The resource: [`rAIPawnOrder`](../../resource-classes/ai-and-fsm/rAIPawnOrder.md)
-- The resource: [`rAIPawnSkillParamTbl`](../../resource-classes/ai-and-fsm/rAIPawnSkillParamTbl.md)
-- The resource: [`rAISensor`](../../resource-classes/ai-and-fsm/rAISensor.md)
-- The resource: [`rPawnAIAction`](../../resource-classes/ai-and-fsm/rPawnAIAction.md)
-- The resource: [`rPriorityThink`](../../resource-classes/ai-and-fsm/rPriorityThink.md)
+- The resource classes: [`rAIFSM`](../../resource-classes/ai-and-fsm/rAIFSM.md), [`rAIPawnAutoMotionTbl`](../../resource-classes/ai-and-fsm/rAIPawnAutoMotionTbl.md), [`rAIPawnAutoWordTbl`](../../resource-classes/ai-and-fsm/rAIPawnAutoWordTbl.md), [`rAIPawnEmParam`](../../resource-classes/ai-and-fsm/rAIPawnEmParam.md), [`rAIPawnOrder`](../../resource-classes/ai-and-fsm/rAIPawnOrder.md), [`rAIPawnSkillParamTbl`](../../resource-classes/ai-and-fsm/rAIPawnSkillParamTbl.md), [`rAISensor`](../../resource-classes/ai-and-fsm/rAISensor.md), [`rPawnAIAction`](../../resource-classes/ai-and-fsm/rPawnAIAction.md), [`rPriorityThink`](../../resource-classes/ai-and-fsm/rPriorityThink.md)
 
 <!-- data-model:generated end -->

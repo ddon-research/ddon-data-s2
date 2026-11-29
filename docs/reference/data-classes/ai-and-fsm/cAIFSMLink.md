@@ -21,19 +21,18 @@
 
 ## Values
 
-No `cAIFSMLink` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 1,826 files of the resource classes that hold `cAIFSMLink`; no value of `cAIFSMLink` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `cAIFSMLink::MyDTI::newInstance` (`shared/rAIFSM.cpp`)
-- `cAIFSMNode::createLinkList` (`shared/rAIFSM.cpp`)
-- `cAIFSMNode::getLink` (`shared/rAIFSM.cpp`)
-- `cAIFSMNode::setLink` (`shared/rAIFSM.cpp`)
-- `cAIFSMNode::~cAIFSMNode` (`shared/rAIFSM.cpp`)
+- `cAIFSMNode::createLinkList` (`recompilation/src/XFramework/rAIFSM.cpp`)
+- `cAIFSMNode::getLink` (`recompilation/src/XFramework/rAIFSM.cpp`)
+- `cAIFSMNode::setLink` (`recompilation/src/XFramework/rAIFSM.cpp`)
+- `cAIFSMNode::~cAIFSMNode` (`recompilation/src/XFramework/rAIFSM.cpp`)
 
 ## Related
 
 - Base: [`cAIResource`](cAIResource.md)
-- The resource: [`rAIFSM`](../../resource-classes/ai-and-fsm/rAIFSM.md)
+- The resource class: [`rAIFSM`](../../resource-classes/ai-and-fsm/rAIFSM.md)
 
 <!-- data-model:generated end -->

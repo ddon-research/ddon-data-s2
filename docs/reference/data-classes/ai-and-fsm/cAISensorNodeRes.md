@@ -26,20 +26,17 @@
 
 ## Values
 
-No `cAISensorNodeRes` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 373 files of the resource classes that hold `cAISensorNodeRes`; no value of `cAISensorNodeRes` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `cAISensorNodeRes::MyDTI::newInstance` (`shared/rAISensor.cpp`)
-- `nDDOIO::readMtArray` (`shared/rAISensor.cpp`)
-- `rAISensor::calcMatrix` (`shared/rAISensor.cpp`)
-- `rAISensor::getNode` (`shared/rAISensor.cpp`)
-- `save` (`derived/rAISensor.save.cpp`)
-- `~MtTypedArray` (`shared/rAISensor.cpp`)
+- `rAISensor::calcMatrix` (`recompilation/src/DD_ONLINE/prog/rAISensor.cpp`)
+- `rAISensor::getNode` (`recompilation/src/DD_ONLINE/prog/rAISensor.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rAISensor`, which the export leaves out
 
 ## Related
 
 - Base: [`cAIResource`](cAIResource.md)
-- The resource: [`rAISensor`](../../resource-classes/ai-and-fsm/rAISensor.md)
+- The resource class: [`rAISensor`](../../resource-classes/ai-and-fsm/rAISensor.md)
 
 <!-- data-model:generated end -->

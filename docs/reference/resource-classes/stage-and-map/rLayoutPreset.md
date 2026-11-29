@@ -34,7 +34,7 @@ An [rTbl2](../../formats/rtbl2.md) table with the default `loadCore`: the versio
 
 ## Sample values
 
-`nativePC/rom/base/param/preset.lop` (6,570 bytes): 386 records of `cLayoutPreset` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/base/param/preset.lop` (6,570 bytes): 386 records of `cLayoutPreset` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mKeyword` † | `mCtrlType` | `mID` |
 | --- | --- | --- |
@@ -51,7 +51,7 @@ An [rTbl2](../../formats/rtbl2.md) table with the default `loadCore`: the versio
 The layout preset table lists 386 presets, each a keyword with a control type (always 32) and an id. The names show this much; what uses a preset is not traced here.
 
 <!-- data-model:generated begin -->
-The classes `rLayoutPreset` holds its data in, from the DWARF layout records: 2 types with 3 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rLayoutPreset` holds its data in: 2 types with 3 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rLayoutPreset.mmd"
@@ -86,17 +86,9 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cLayoutPreset::MyDTI::newInstance` (`rLayoutPreset/rLayoutPreset.cpp`)
-- `cLayoutSetEnemy::createUnitEnemy` (`shared/cLayoutSetEnemy.cpp`)
-- `cLayoutSetEnemy::getEnemySetTblIndex` (`shared/cLayoutSetEnemy.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rLayoutPreset/rLayoutPreset.cpp`)
-- `getDataNum` (`rLayoutPreset/rLayoutPreset.cpp`)
-- `load` (`rLayoutPreset/rLayoutPreset.cpp`)
-- `loadCore` (`rLayoutPreset/rLayoutPreset.cpp`)
-- `save` (`derived/rLayoutPreset.save.cpp`)
-- `~rTbl2` (`rLayoutPreset/rLayoutPreset.cpp`)
+- `cLayoutSetEnemy::createUnitEnemy` (`recompilation/src/DD_ONLINE/prog/cLayoutSetEnemy.cpp`)
+- `cLayoutSetEnemy::getEnemySetTblIndex` (`recompilation/src/DD_ONLINE/prog/cLayoutSetEnemy.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rLayoutPreset`, which the export leaves out
 
 <!-- data-model:generated end -->
 

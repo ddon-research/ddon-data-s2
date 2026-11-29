@@ -20,14 +20,14 @@
 
 ## Values
 
-No `cBVHCollision::NodeBinaryOptimize` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 3,350 files of the resource classes that hold `cBVHCollision::NodeBinaryOptimize`; no value of `cBVHCollision::NodeBinaryOptimize` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `save` (`derived/rCollision.save.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rCollision`, which the export leaves out
 
 ## Related
 
-- The resource: [`rCollision`](../../resource-classes/collision-and-physics/rCollision.md)
+- The resource class: [`rCollision`](../../resource-classes/collision-and-physics/rCollision.md)
 
 <!-- data-model:generated end -->

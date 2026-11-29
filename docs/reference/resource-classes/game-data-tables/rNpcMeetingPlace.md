@@ -24,7 +24,7 @@ Where an NPC is met: each record gives an NPC id, a [stage](../../glossary.md#st
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 1 of 1 file (all-roots run t649) |
+| Load | 1 of 1 file |
 | Save | own 0; derived 1 of 1 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -42,7 +42,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/npc/npc_common/etc/npc/NpcMeetingPlace.nmp` (164 bytes): 13 records of `cNpcMeetingPlace` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/npc/npc_common/etc/npc/NpcMeetingPlace.nmp` (164 bytes): 13 records of `cNpcMeetingPlace` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mNpcId` | `mStageNo` | `mStartPosNo` |
 | --- | --- | --- |
@@ -59,7 +59,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 Where 13 NPCs are met: each [`cNpcMeetingPlace`](../../data-classes/game-data-tables/cNpcMeetingPlace.md) names an NPC (Alan, Zerkin, Logan, Hancock, Cornelia, ...), a stage (The White Dragon Temple, Cave Harbor, Dana Centrum, Clan Hall) and a start position. See [NPCs](../../../explanation/features/npcs.md).
 
 <!-- data-model:generated begin -->
-The classes `rNpcMeetingPlace` holds its data in, from the DWARF layout records: 2 types with 3 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rNpcMeetingPlace` holds its data in: 2 types with 3 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rNpcMeetingPlace.mmd"
@@ -94,18 +94,10 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cNpcMeetingPlace::MyDTI::newInstance` (`rNpcMeetingPlace/rNpcMeetingPlace.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rNpcMeetingPlace/rNpcMeetingPlace.cpp`)
-- `getDataNum` (`rNpcMeetingPlace/rNpcMeetingPlace.cpp`)
-- `load` (`rNpcMeetingPlace/rNpcMeetingPlace.cpp`)
-- `loadCore` (`rNpcMeetingPlace/rNpcMeetingPlace.cpp`)
-- `sNpcManager::getMeetingPlace` (`rLayout/sNpcManager.cpp`)
-- `sQuestManagerExt::getEndContentEntryStage` (`shared/sQuestManagerExt.cpp`)
-- `sQuestManagerExt::getEndContentEntryStartPos` (`shared/sQuestManagerExt.cpp`)
-- `save` (`derived/rNpcMeetingPlace.save.cpp`)
-- `~rTbl2` (`rNpcMeetingPlace/rNpcMeetingPlace.cpp`)
+- `sNpcManager::getMeetingPlace` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
+- `sQuestManagerExt::getEndContentEntryStage` (`recompilation/src/DD_ONLINE/prog/sQuestManagerExt.cpp`)
+- `sQuestManagerExt::getEndContentEntryStartPos` (`recompilation/src/DD_ONLINE/prog/sQuestManagerExt.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rNpcMeetingPlace`, which the export leaves out
 
 <!-- data-model:generated end -->
 

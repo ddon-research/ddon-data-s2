@@ -24,7 +24,7 @@ The catalogue of [stage](../../glossary.md#stage) objects ("Om"): each record gi
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 2 loose files; 2 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
-| Load | 2 of 2 files (all-roots run t649; golden t661 the same) |
+| Load | 2 of 2 files |
 | Save | own 2 of 2 [round trips](../../glossary.md#round-trip); derived 0 |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -92,7 +92,7 @@ The first 8 of 60 members.
 The catalogue of stage objects: each [`cOmParam`](../../data-classes/game-data-tables/cOmParam.md) is one object kind, the `Om` number a layout's object record places ([Stage layouts](../../../explanation/resources/stage-layouts.md)), with its unit class (`uOmModel` or `uOmSwingModel`), the 17 resources it is built from (model, collision, motions, sounds, effects, broken variants, zones), its physics and its map icon. 1,943 kinds per file.
 
 <!-- data-model:generated begin -->
-The classes `rOmParam` holds its data in, from the DWARF layout records: 2 types with 55 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rOmParam` holds its data in: 2 types with 55 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rOmParam.mmd"
@@ -143,27 +143,26 @@ No data members.
 
 ### Readers
 
-- `cOmComponent::initMotionSe` (`shared/cOmComponent.cpp`)
-- `cOmControl::getOmParam` (`shared/cOmControl.cpp`)
-- `cOmControl::initLot` (`shared/cOmControl.cpp`)
-- `cOmParam::MyDTI::newInstance` (`rOmParam/rOmParam.cpp`)
-- `sOmManager::findOmParam` (`shared/sOmManager.cpp`)
-- `sOmManager::getGatherGrp` (`shared/sOmManager.cpp`)
-- `sOmManager::setOMPResource` (`shared/sOmManager.cpp`)
-- `uOmModel::getOmParam` (`shared/uOmModel.cpp`)
+- `cOmComponent::initMotionSe` (`recompilation/src/DD_ONLINE/prog/cOmComponent.cpp`)
+- `cOmControl::getOmParam` (`recompilation/src/DD_ONLINE/prog/cOmControl.cpp`)
+- `cOmControl::initLot` (`recompilation/src/DD_ONLINE/prog/cOmControl.cpp`)
+- `sOmManager::findOmParam` (`recompilation/src/DD_ONLINE/prog/sOmManager.cpp`)
+- `sOmManager::getGatherGrp` (`recompilation/src/DD_ONLINE/prog/sOmManager.cpp`)
+- `sOmManager::setOMPResource` (`recompilation/src/DD_ONLINE/prog/sOmManager.cpp`)
+- `uOmModel::getOmParam` (`recompilation/src/DD_ONLINE/prog/uOmModel.cpp`)
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 3886 records in 2 files. Generated from the client's files; do not edit by hand.
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (no value of these files is recorded from the reconstruction's own `load`): 3,886 records in 2 files. The values below are the extractor's reading, which the reconstruction does not confirm: where its decoder slips, they are not the class's values. Generated from the client's files; do not edit by hand.
 
 #### Records per file
 
 | Files | Records | Fewest | Median | Most |
 | --- | --- | --- | --- | --- |
-| 2 | 3886 | 1943 | 1943 | 1943 |
+| 2 | 3,886 | 1,943 | 1,943 | 1,943 |
 
 #### Records by path
 
@@ -171,73 +170,73 @@ Each run of digits is `#`.
 
 | Path | Files | Records |
 | --- | --- | --- |
-| `nativePC/rom/base/obj/om/*.omp` | 1 | 1943 |
-| `nativePC/rom/game_common/obj/om/*.omp` | 1 | 1943 |
+| `nativePC/rom/base/obj/om/*.omp` | 1 | 1,943 |
+| `nativePC/rom/game_common/obj/om/*.omp` | 1 | 1,943 |
 
 #### Field values
 
 | Field | Offset | Values | Distinct | Least | Greatest | Commonest |
 | --- | --- | --- | --- | --- | --- | --- |
-| `ArcTagID` |  | 3886 | 1 | `1148846080` | `1148846080` | `1148846080` (3886) |
-| `Atk` |  | 3886 | 2 |  |  | `false` (3828), `true` (58) |
-| `BlinkType` |  | 3886 | 2 | `0` | `1` | `0` (3764), `1` (122) |
-| `BlinkTypeName` |  | 3886 | 2 |  |  | `"OM_BLINK_NONE"` (3764), `"OM_BLINK_NORMAL"` (122) |
-| `ColliOffFrame` |  | 3886 | 5 | `0` | `110` | `0` (3842), `90` (28), `110` (10) |
-| `DetailBehavior` |  | 3886 | 24 | `0` | `163863` | `3` (886), `2` (826), `0` (696) |
-| `FxIndex0` |  | 3886 | 7 | `-1` | `10` | `-1` (3822), `6` (26), `2` (14) |
-| `FxIndex1` |  | 3886 | 6 | `-1` | `11` | `-1` (3844), `6` (14), `7` (14) |
-| `FxIndex2` |  | 3886 | 4 | `-1` | `12` | `-1` (3874), `12` (6), `8` (4) |
-| `FxIndex3` |  | 3886 | 4 | `-1` | `13` | `-1` (3876), `13` (6), `4` (2) |
-| `JointNum` |  | 3886 | 1 | `-1` | `-1` | `-1` (3886) |
-| `KeyOfs.X` |  | 3886 | 13 | `-430.0` | `500.0` | `0.0` (3816), `80.0` (18), `-360.0` (16) |
-| `KeyOfs.Y` |  | 3886 | 23 | `60.0` | `880.0` | `120.0` (3728), `150.0` (20), `160.0` (18) |
-| `KeyOfs.Z` |  | 3886 | 24 | `-520.0` | `1280.0` | `0.0` (3792), `1050.0` (16), `80.0` (12) |
-| `KillLength` |  | 3886 | 20 | `0.0` | `2000.0` | `100.0` (1684), `300.0` (732), `200.0` (716) |
-| `MapIcon` |  | 3886 | 36 | `0` | `40` | `0` (3418), `31` (80), `2` (74) |
-| `Nav` |  | 3886 | 2 |  |  | `false` (3754), `true` (132) |
-| `NavOBBExtent.X` |  | 3886 | 21 | `50.0` | `2000.0` | `50.0` (3768), `395.0` (22), `200.0` (20) |
-| `NavOBBExtent.Y` |  | 3886 | 2 | `50.0` | `100.0` | `50.0` (3884), `100.0` (2) |
-| `NavOBBExtent.Z` |  | 3886 | 2 | `50.0` | `260.0` | `50.0` (3884), `260.0` (2) |
-| `NavOBBPos.X` |  | 3886 | 3 | `0.0` | `140.0` | `0.0` (3858), `140.0` (16), `80.0` (12) |
-| `NavOBBPos.Y` |  | 3886 | 1 | `0.0` | `0.0` | `0.0` (3886) |
-| `NavOBBPos.Z` |  | 3886 | 1 | `0.0` | `0.0` | `0.0` (3886) |
-| `NightColor.X` |  | 3886 | 3 | `0.336788` | `1.35` | `1.0` (3878), `0.336788` (4), `1.35` (4) |
-| `NightColor.Y` |  | 3886 | 3 | `0.336788` | `1.35` | `1.0` (3878), `0.336788` (4), `1.35` (4) |
-| `NightColor.Z` |  | 3886 | 3 | `0.336788` | `1.35` | `1.0` (3878), `0.336788` (4), `1.35` (4) |
-| `OffSeLength` |  | 3886 | 1 | `0.0` | `0.0` | `0.0` (3886) |
-| `OmID` |  | 3886 | 1943 | `500000` | `610001` | `500000` (2), `500001` (2), `500010` (2) |
-| `OmSetType` |  | 3886 | 4 | `0` | `3` | `0` (2472), `1` (1378), `2` (30) |
-| `OmSetTypeName` |  | 3886 | 4 |  |  | `"OM_LOT_SET_TYPE_SM"` (2472), `"OM_LOT_SET_TYPE_OM"` (1378), `"OM_LOT_SET_TYPE_HM"` (30) |
-| `ReqSeFlag` |  | 3886 | 10 | `0` | `8193` | `0` (3578), `1` (158), `512` (94) |
-| `ResPathBrModel` |  | 3886 | 55 | `0` | `6386482877172131728` | `0` (3778), `6386482873114654278` (2), `6386482873293450067` (2) |
-| `ResPathBrRigidBody` |  | 3886 | 54 | `0` | `3048821125252754049` | `0` (3780), `3048821121108587646` (2), `3048821121120532774` (2) |
-| `ResPathBrSoftBody` |  | 3886 | 6 | `0` | `7612707592002407638` | `0` (3876), `7612707590196236240` (2), `7612707590290588765` (2) |
-| `ResPathCaught` |  | 3886 | 4 | `0` | `7709918546637987182` | `0` (3830), `7709918546617169753` (50), `7709918546637987182` (4) |
-| `ResPathCollision` |  | 3886 | 915 |  |  | `[0, 0, 0, 0]` (1844), `[5907728337642825742, 0, 5907728337772297053, 0]` (10), `[5907728337947635512, 0, 5907728338070813803, 0]` (10) |
-| `ResPathEffectProvider` |  | 3886 | 421 | `0` | `1304103949674214668` | `0` (3018), `1304103945731673412` (4), `1304103946000874842` (4) |
-| `ResPathJointInfo` |  | 3886 | 3 | `0` | `5099088271162456281` | `0` (3870), `5099088271158887067` (10), `5099088271162456281` (6) |
-| `ResPathModel` |  | 3886 | 1745 | `0` | `6386482877271151711` | `0` (248), `6386482873521793522` (22), `6386482873901583161` (22) |
-| `ResPathMotionList` |  | 3886 | 104 | `0` | `8539402695396601576` | `0` (3656), `8539402692916595065` (8), `8539402695182916517` (6) |
-| `ResPathObjCollision` |  | 3886 | 246 | `0` | `1845445334229210970` | `0` (3266), `1845445331836922523` (22), `1845445333022420302` (18) |
-| `ResPathOmZone` |  | 3886 | 10 | `0` | `1968648532605404397` | `0` (3866), `1968648530256185143` (4), `1968648528644238277` (2) |
-| `ResPathRigidBody` |  | 3886 | 31 | `0` | `3048821125264865705` | `0` (3826), `3048821121176638757` (2), `3048821121441334033` (2) |
-| `ResPathSoftBody` |  | 3886 | 73 | `0` | `7612707593592332939` | `0` (3736), `7612707593317991421` (6), `7612707592842246077` (4) |
-| `ResPathSoundMotionSe` |  | 3886 | 88 | `0` | `5522090618392870085` | `0` (3664), `5522090617323879134` (12), `5522090614786498934` (10) |
-| `ResPathSoundRequest` |  | 3886 | 290 | `0` | `2003056640987342974` | `0` (3234), `2003056639914769118` (12), `2003056637377388918` (10) |
-| `ResPathSwingModel` |  | 3886 | 181 | `0` | `2701367565407275368` | `0` (3524), `2701367563112932945` (4), `2701367561124651141` (2) |
-| `ResPathZone` |  | 3886 | 6 | `0` | `1968648532195835309` | `0` (3876), `1968648531014679492` (2), `1968648531504165042` (2) |
-| `RigidForce` |  | 3886 | 1 | `0.0` | `0.0` | `0.0` (3886) |
-| `RigidOfsY` |  | 3886 | 4 | `0.0` | `80.0` | `50.0` (3870), `0.0` (10), `20.0` (4) |
-| `RigidTime` |  | 3886 | 1 | `0.0` | `0.0` | `0.0` (3886) |
-| `RigidVelocity` |  | 3886 | 3 | `300.0` | `500.0` | `400.0` (3868), `300.0` (14), `500.0` (4) |
-| `RigidWorldOfsY` |  | 3886 | 11 | `3.0` | `10000.0` | `10.0` (3594), `20.0` (106), `50.0` (90) |
-| `SeIndex0` |  | 3886 | 4 | `-1` | `200` | `-1` (3822), `45` (28), `65` (24) |
-| `SeIndex1` |  | 3886 | 6 | `-1` | `201` | `-1` (3844), `40` (24), `200` (6) |
-| `SeIndex2` |  | 3886 | 4 | `-1` | `201` | `-1` (3874), `201` (6), `75` (4) |
-| `SeIndex3` |  | 3886 | 4 | `-1` | `203` | `-1` (3876), `203` (6), `1` (2) |
-| `ShotGroup` |  | 3886 | 45 | `0` | `44` | `0` (3790), `3` (8), `8` (4) |
-| `TargetJntNo` |  | 3886 | 1 | `1065353216` | `1065353216` | `1065353216` (3886) |
-| `TargetOfs.X` |  | 3886 | 1 | `0.0` | `0.0` | `0.0` (3886) |
+| `ArcTagID` |  | 3,886 | 1 | `1148846080` | `1148846080` | `1148846080` (3,886) |
+| `Atk` |  | 3,886 | 2 |  |  | `false` (3,828), `true` (58) |
+| `BlinkType` |  | 3,886 | 2 | `0` | `1` | `0` (3,764), `1` (122) |
+| `BlinkTypeName` |  | 3,886 | 2 |  |  | `"OM_BLINK_NONE"` (3,764), `"OM_BLINK_NORMAL"` (122) |
+| `ColliOffFrame` |  | 3,886 | 5 | `0` | `110` | `0` (3,842), `90` (28), `110` (10) |
+| `DetailBehavior` |  | 3,886 | 24 | `0` | `163863` | `3` (886), `2` (826), `0` (696) |
+| `FxIndex0` |  | 3,886 | 7 | `-1` | `10` | `-1` (3,822), `6` (26), `2` (14) |
+| `FxIndex1` |  | 3,886 | 6 | `-1` | `11` | `-1` (3,844), `6` (14), `7` (14) |
+| `FxIndex2` |  | 3,886 | 4 | `-1` | `12` | `-1` (3,874), `12` (6), `8` (4) |
+| `FxIndex3` |  | 3,886 | 4 | `-1` | `13` | `-1` (3,876), `13` (6), `4` (2) |
+| `JointNum` |  | 3,886 | 1 | `-1` | `-1` | `-1` (3,886) |
+| `KeyOfs.X` |  | 3,886 | 13 | `-430.0` | `500.0` | `0.0` (3,816), `80.0` (18), `-360.0` (16) |
+| `KeyOfs.Y` |  | 3,886 | 23 | `60.0` | `880.0` | `120.0` (3,728), `150.0` (20), `160.0` (18) |
+| `KeyOfs.Z` |  | 3,886 | 24 | `-520.0` | `1280.0` | `0.0` (3,792), `1050.0` (16), `80.0` (12) |
+| `KillLength` |  | 3,886 | 20 | `0.0` | `2000.0` | `100.0` (1,684), `300.0` (732), `200.0` (716) |
+| `MapIcon` |  | 3,886 | 36 | `0` | `40` | `0` (3,418), `31` (80), `2` (74) |
+| `Nav` |  | 3,886 | 2 |  |  | `false` (3,754), `true` (132) |
+| `NavOBBExtent.X` |  | 3,886 | 21 | `50.0` | `2000.0` | `50.0` (3,768), `395.0` (22), `200.0` (20) |
+| `NavOBBExtent.Y` |  | 3,886 | 2 | `50.0` | `100.0` | `50.0` (3,884), `100.0` (2) |
+| `NavOBBExtent.Z` |  | 3,886 | 2 | `50.0` | `260.0` | `50.0` (3,884), `260.0` (2) |
+| `NavOBBPos.X` |  | 3,886 | 3 | `0.0` | `140.0` | `0.0` (3,858), `140.0` (16), `80.0` (12) |
+| `NavOBBPos.Y` |  | 3,886 | 1 | `0.0` | `0.0` | `0.0` (3,886) |
+| `NavOBBPos.Z` |  | 3,886 | 1 | `0.0` | `0.0` | `0.0` (3,886) |
+| `NightColor.X` |  | 3,886 | 3 | `0.336788` | `1.35` | `1.0` (3,878), `0.336788` (4), `1.35` (4) |
+| `NightColor.Y` |  | 3,886 | 3 | `0.336788` | `1.35` | `1.0` (3,878), `0.336788` (4), `1.35` (4) |
+| `NightColor.Z` |  | 3,886 | 3 | `0.336788` | `1.35` | `1.0` (3,878), `0.336788` (4), `1.35` (4) |
+| `OffSeLength` |  | 3,886 | 1 | `0.0` | `0.0` | `0.0` (3,886) |
+| `OmID` |  | 3,886 | 1,943 | `500000` | `610001` | `500000` (2), `500001` (2), `500010` (2) |
+| `OmSetType` |  | 3,886 | 4 | `0` | `3` | `0` (2,472), `1` (1,378), `2` (30) |
+| `OmSetTypeName` |  | 3,886 | 4 |  |  | `"OM_LOT_SET_TYPE_SM"` (2,472), `"OM_LOT_SET_TYPE_OM"` (1,378), `"OM_LOT_SET_TYPE_HM"` (30) |
+| `ReqSeFlag` |  | 3,886 | 10 | `0` | `8193` | `0` (3,578), `1` (158), `512` (94) |
+| `ResPathBrModel` |  | 3,886 | 55 | `0` | `6386482877172131728` | `0` (3,778), `6386482873114654278` (2), `6386482873293450067` (2) |
+| `ResPathBrRigidBody` |  | 3,886 | 54 | `0` | `3048821125252754049` | `0` (3,780), `3048821121108587646` (2), `3048821121120532774` (2) |
+| `ResPathBrSoftBody` |  | 3,886 | 6 | `0` | `7612707592002407638` | `0` (3,876), `7612707590196236240` (2), `7612707590290588765` (2) |
+| `ResPathCaught` |  | 3,886 | 4 | `0` | `7709918546637987182` | `0` (3,830), `7709918546617169753` (50), `7709918546637987182` (4) |
+| `ResPathCollision` |  | 3,886 | 915 |  |  | `[0, 0, 0, 0]` (1,844), `[5907728337642825742, 0, 5907728337772297053, 0]` (10), `[5907728337947635512, 0, 5907728338070813803, 0]` (10) |
+| `ResPathEffectProvider` |  | 3,886 | 421 | `0` | `1304103949674214668` | `0` (3,018), `1304103945731673412` (4), `1304103946000874842` (4) |
+| `ResPathJointInfo` |  | 3,886 | 3 | `0` | `5099088271162456281` | `0` (3,870), `5099088271158887067` (10), `5099088271162456281` (6) |
+| `ResPathModel` |  | 3,886 | 1,745 | `0` | `6386482877271151711` | `0` (248), `6386482873521793522` (22), `6386482873901583161` (22) |
+| `ResPathMotionList` |  | 3,886 | 104 | `0` | `8539402695396601576` | `0` (3,656), `8539402692916595065` (8), `8539402695182916517` (6) |
+| `ResPathObjCollision` |  | 3,886 | 246 | `0` | `1845445334229210970` | `0` (3,266), `1845445331836922523` (22), `1845445333022420302` (18) |
+| `ResPathOmZone` |  | 3,886 | 10 | `0` | `1968648532605404397` | `0` (3,866), `1968648530256185143` (4), `1968648528644238277` (2) |
+| `ResPathRigidBody` |  | 3,886 | 31 | `0` | `3048821125264865705` | `0` (3,826), `3048821121176638757` (2), `3048821121441334033` (2) |
+| `ResPathSoftBody` |  | 3,886 | 73 | `0` | `7612707593592332939` | `0` (3,736), `7612707593317991421` (6), `7612707592842246077` (4) |
+| `ResPathSoundMotionSe` |  | 3,886 | 88 | `0` | `5522090618392870085` | `0` (3,664), `5522090617323879134` (12), `5522090614786498934` (10) |
+| `ResPathSoundRequest` |  | 3,886 | 290 | `0` | `2003056640987342974` | `0` (3,234), `2003056639914769118` (12), `2003056637377388918` (10) |
+| `ResPathSwingModel` |  | 3,886 | 181 | `0` | `2701367565407275368` | `0` (3,524), `2701367563112932945` (4), `2701367561124651141` (2) |
+| `ResPathZone` |  | 3,886 | 6 | `0` | `1968648532195835309` | `0` (3,876), `1968648531014679492` (2), `1968648531504165042` (2) |
+| `RigidForce` |  | 3,886 | 1 | `0.0` | `0.0` | `0.0` (3,886) |
+| `RigidOfsY` |  | 3,886 | 4 | `0.0` | `80.0` | `50.0` (3,870), `0.0` (10), `20.0` (4) |
+| `RigidTime` |  | 3,886 | 1 | `0.0` | `0.0` | `0.0` (3,886) |
+| `RigidVelocity` |  | 3,886 | 3 | `300.0` | `500.0` | `400.0` (3,868), `300.0` (14), `500.0` (4) |
+| `RigidWorldOfsY` |  | 3,886 | 11 | `3.0` | `10000.0` | `10.0` (3,594), `20.0` (106), `50.0` (90) |
+| `SeIndex0` |  | 3,886 | 4 | `-1` | `200` | `-1` (3,822), `45` (28), `65` (24) |
+| `SeIndex1` |  | 3,886 | 6 | `-1` | `201` | `-1` (3,844), `40` (24), `200` (6) |
+| `SeIndex2` |  | 3,886 | 4 | `-1` | `201` | `-1` (3,874), `201` (6), `75` (4) |
+| `SeIndex3` |  | 3,886 | 4 | `-1` | `203` | `-1` (3,876), `203` (6), `1` (2) |
+| `ShotGroup` |  | 3,886 | 45 | `0` | `44` | `0` (3,790), `3` (8), `8` (4) |
+| `TargetJntNo` |  | 3,886 | 1 | `1065353216` | `1065353216` | `1065353216` (3,886) |
+| `TargetOfs.X` |  | 3,886 | 1 | `0.0` | `0.0` | `0.0` (3,886) |
 
 And 10 fields more.
 
@@ -245,7 +244,7 @@ And 10 fields more.
 
 | Class | Objects |
 | --- | --- |
-| `OmParam` | 3886 |
+| `OmParam` | 3,886 |
 
 #### Decoded sample
 

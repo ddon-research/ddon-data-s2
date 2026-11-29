@@ -24,7 +24,7 @@ The player's jump parameters: each record gives the vertical and forward speed, 
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 14 loose files; 14 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 14 of 14 files (all-roots run t649; golden t661 the same) |
+| Load | 14 of 14 files |
 | Save | own 0; derived 14 of 14 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -45,7 +45,7 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cJumpParam>::load` (0x1a97b70
 
 ## Sample values
 
-`nativePC/rom/Human/obj/pl/pl000000/param/jump/commonjmpparam.jmp` (1,008 bytes): 40 records of `cJumpParam` (48 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/Human/obj/pl/pl000000/param/jump/commonjmpparam.jmp` (1,008 bytes): 40 records of `cJumpParam` (48 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mSpeedY` | `mSpeedZ` | `mGravity` | `mDampingZ` | `mAddMoveSpeedXZ` | `mIsAwakening` | `mAwakeJumpAdd` |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -62,7 +62,7 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cJumpParam>::load` (0x1a97b70
 How the player jumps: [`cJumpParam`](../../data-classes/game-data-tables/cJumpParam.md) records of speed, gravity and damping, a common table and one per job. See [Human enemies and jobs](../../../explanation/resources/human-enemies-and-jobs.md).
 
 <!-- data-model:generated begin -->
-The classes `rJumpParamTbl` holds its data in, from the DWARF layout records: 2 types with 8 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rJumpParamTbl` holds its data in: 2 types with 8 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rJumpParamTbl.mmd"
@@ -97,18 +97,10 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rJumpParamTbl.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cJumpParam::MyDTI::newInstance` (`shared/rJumpParamTbl.cpp`)
-- `cpJobBase::setJumpParam` (`shared/cpJobBase.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rJumpParamTbl.cpp`)
-- `getDataNum` (`shared/rJumpParamTbl.cpp`)
-- `load` (`shared/rJumpParamTbl.cpp`)
-- `loadCore` (`shared/rJumpParamTbl.cpp`)
-- `save` (`derived/rJumpParamTbl.save.cpp`)
-- `uHuman::setJumpParamTbl` (`shared/uHuman.cpp`)
-- `~rTbl2` (`shared/rJumpParamTbl.cpp`)
+- `cpJobBase::setJumpParam` (`recompilation/src/DD_ONLINE/prog/cpJobBase.cpp`)
+- `rTbl2<cJumpParam>::allocData` (`recompilation/src/DD_ONLINE/prog/rJumpParamTbl.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rJumpParamTbl`, which the export leaves out
+- `uHuman::setJumpParamTbl` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
 
 <!-- data-model:generated end -->
 
@@ -117,7 +109,7 @@ No data members.
 <!-- data-model:statistics begin -->
 From the reconstruction's own `load`, run over the client's files: 323 records of `cJumpParam` in 14 files. Generated from the client's files; do not edit by hand.
 
-ddon-extractor's JSON agrees on all 2261 values compared in 14 files.
+ddon-extractor's JSON agrees on all 2,261 values compared in 14 files.
 
 #### Records per file
 

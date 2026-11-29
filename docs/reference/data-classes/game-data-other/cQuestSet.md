@@ -28,21 +28,19 @@
 
 ## Values
 
-No `cQuestSet` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 479 files of the resource classes that hold `cQuestSet`; no value of `cQuestSet` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `cQuestSet::MyDTI::newInstance` (`rQuestList/rQuestList.cpp`)
-- `cQuestUnitGroup::createNpc` (`shared/cQuestUnitManager.cpp`)
-- `cQuestUnitGroup::createOm` (`shared/cQuestUnitManager.cpp`)
-- `cQuestUnitGroup::updateNpc` (`shared/cQuestUnitManager.cpp`)
-- `cQuestUnitGroup::updateOm` (`shared/cQuestUnitManager.cpp`)
-- `~MtTypedArray` (`rQuestList/rQuestList.cpp`)
+- `cQuestUnitGroup::createNpc` (`recompilation/src/DD_ONLINE/prog/cQuestUnitManager.cpp`)
+- `cQuestUnitGroup::createOm` (`recompilation/src/DD_ONLINE/prog/cQuestUnitManager.cpp`)
+- `cQuestUnitGroup::updateNpc` (`recompilation/src/DD_ONLINE/prog/cQuestUnitManager.cpp`)
+- `cQuestUnitGroup::updateOm` (`recompilation/src/DD_ONLINE/prog/cQuestUnitManager.cpp`)
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rQuestList`](../../resource-classes/game-data-other/rQuestList.md)
+- The resource class: [`rQuestList`](../../resource-classes/game-data-other/rQuestList.md)
 
 <!-- data-model:generated end -->
 

@@ -24,7 +24,7 @@ The timers of an enemy's [erosion](../../glossary.md#erosion): per record, four 
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 8 loose files; 8 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 8 of 8 files (all-roots run t649) |
+| Load | 8 of 8 files |
 | Save | own 0; derived 8 of 8 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -41,7 +41,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/EM/EM015012/obj/em/em015012/params/em015012.reg_info` (136 bytes): 4 records of `cErosionInfoRes` (48 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/EM/EM015012/obj/em/em015012/params/em015012.reg_info` (136 bytes): 4 records of `cErosionInfoRes` (48 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 Every member (2) is a type the dump does not print, and no extractor JSON names them: no value to show.
 
@@ -50,7 +50,7 @@ Every member (2) is a type the dump does not print, and no extractor JSON names 
 The erosion timers of the enemies the game calls *Infected* and *Severely Infected*: one [`cErosionInfoRes`](../../data-classes/game-data-tables/cErosionInfoRes.md) record with four regrow timers and five cancel timers, in the enemy's own folder beside its [rErosionRegion](rErosionRegion.md). Eight enemies carry one, the large infected kinds such as em015012, the Infected Gorecyclops, and the Scourge (em020601); the [Erosion](../../../explanation/resources/erosion.md) page lists them all. The timers' units are not traced.
 
 <!-- data-model:generated begin -->
-The classes `rErosionInfoRes` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rErosionInfoRes` holds its data in: 2 types with 2 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rErosionInfoRes.mmd"
@@ -85,16 +85,8 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cErosionInfoRes::MyDTI::newInstance` (`shared/rErosionRegion.cpp`)
-- `cpErosionEnemy::setErosionInfoRes` (`shared/cpErosionEnemy.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rErosionRegion.cpp`)
-- `getDataNum` (`shared/rErosionRegion.cpp`)
-- `load` (`shared/rErosionRegion.cpp`)
-- `loadCore` (`shared/rErosionRegion.cpp`)
-- `save` (`derived/rErosionInfoRes.save.cpp`)
-- `~rTbl2` (`shared/rErosionRegion.cpp`)
+- `cpErosionEnemy::setErosionInfoRes` (`recompilation/src/DD_ONLINE/prog/cpErosionEnemy.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rErosionInfoRes`, which the export leaves out
 
 <!-- data-model:generated end -->
 

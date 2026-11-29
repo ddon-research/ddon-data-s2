@@ -24,7 +24,7 @@ An enemy's local event settings: each record ties a status and a bit number to a
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 224 loose files; 224 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 224 of 224 files (all-roots run t649) |
+| Load | 224 of 224 files |
 | Save | own 0; derived 224 of 224 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -48,7 +48,7 @@ All but `mPlayAlways` go through `nDDOIO::readData`. No `save` of its own; the r
 
 ## Sample values
 
-`nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100.ele` (116 bytes): 4 records of `cEnemyLocalEstTable` (40 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100.ele` (116 bytes): 4 records of `cEnemyLocalEstTable` (40 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | Field | Record 0 | Record 1 | Record 2 | Record 3 |
 | --- | --- | --- | --- | --- |
@@ -68,7 +68,7 @@ The first 8 of 9 members. [ddon-extractor](../../glossary.md#ddon-extractor)'s J
 An `rEnemyLocalEst` (`.ele`, 224 files) lists the local effects an enemy plays when a status or a visible part changes: an entry number, when it plays (`mStatus`; 10 is the parts check of `cpEnemyLocalEst::checkStatusPartsNo`), the parts bit tested, what it controls and how it changes a bit.
 
 <!-- data-model:generated begin -->
-The classes `rEnemyLocalEst` holds its data in, from the DWARF layout records: 2 types with 9 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rEnemyLocalEst` holds its data in: 2 types with 9 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rEnemyLocalEst.mmd"
@@ -103,33 +103,25 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cEnemyLocalEstTable::MyDTI::newInstance` (`rEnemyLocalEst/rEnemyLocalEst.cpp`)
-- `cpEnemyLocalEst::checkStatusPartsNo` (`shared/cpEnemyLocalEst.cpp`)
-- `cpEnemyLocalEst::setPlay` (`shared/cpEnemyLocalEst.cpp`)
-- `cpEnemyLocalEst::setResource` (`shared/cpEnemyLocalEst.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rEnemyLocalEst/rEnemyLocalEst.cpp`)
-- `getDataNum` (`rEnemyLocalEst/rEnemyLocalEst.cpp`)
-- `load` (`rEnemyLocalEst/rEnemyLocalEst.cpp`)
-- `loadCore` (`rEnemyLocalEst/rEnemyLocalEst.cpp`)
-- `save` (`derived/rEnemyLocalEst.save.cpp`)
-- `~rTbl2` (`rEnemyLocalEst/rEnemyLocalEst.cpp`)
+- `cpEnemyLocalEst::checkStatusPartsNo` (`recompilation/src/DD_ONLINE/prog/cpEnemyLocalEst.cpp`)
+- `cpEnemyLocalEst::setPlay` (`recompilation/src/DD_ONLINE/prog/cpEnemyLocalEst.cpp`)
+- `cpEnemyLocalEst::setResource` (`recompilation/src/DD_ONLINE/prog/cpEnemyLocalEst.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rEnemyLocalEst`, which the export leaves out
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-From the reconstruction's own `load`, run over the client's files: 1349 records of `cEnemyLocalEstTable` in 223 files. Generated from the client's files; do not edit by hand.
+From the reconstruction's own `load`, run over the client's files: 1,349 records of `cEnemyLocalEstTable` in 223 files. Generated from the client's files; do not edit by hand.
 
-ddon-extractor's JSON agrees on all 12141 values compared in 223 files.
+ddon-extractor's JSON agrees on all 12,141 values compared in 223 files.
 
 #### Records per file
 
 | Files | Records | Fewest | Median | Most |
 | --- | --- | --- | --- | --- |
-| 223 | 1349 | 1 | 3 | 85 |
+| 223 | 1,349 | 1 | 3 | 85 |
 
 #### Records by path
 
@@ -137,21 +129,21 @@ Each run of digits is `#`.
 
 | Path | Files | Records |
 | --- | --- | --- |
-| `nativePC/rom/EM/EM#/obj/em/em#/params/*.ele` | 223 | 1349 |
+| `nativePC/rom/EM/EM#/obj/em/em#/params/*.ele` | 223 | 1,349 |
 
 #### Field values
 
 | Field | Offset | Values | Distinct | Least | Greatest | Commonest |
 | --- | --- | --- | --- | --- | --- | --- |
-| `mIdx` | 0x8 | 1349 | 40 | `1` | `40` | `1` (524), `2` (229), `3` (153) |
-| `mSetUpOff` | 0xc | 1349 | 2 |  |  | `false` (767), `true` (582) |
-| `mStatus` | 0x10 | 1349 | 5 | `1` | `10` | `8` (582), `6` (547), `9` (209) |
-| `mBitNo` | 0x14 | 1349 | 22 | `0` | `102` | `0` (235), `1` (210), `2` (209) |
-| `mCheckBit` | 0x18 | 1349 | 2 |  |  | `true` (934), `false` (415) |
-| `mPlayAlways` | 0x19 | 1349 | 2 |  |  | `true` (752), `false` (597) |
-| `mControlType` | 0x1c | 1349 | 6 | `1` | `23` | `4` (533), `2` (504), `3` (249) |
-| `mControlIndex` | 0x20 | 1349 | 36 | `0` | `35` | `1` (358), `2` (270), `3` (253) |
-| `mBitContrlCommand` | 0x24 | 1349 | 4 | `0` | `4` | `4` (1241), `0` (95), `2` (11) |
+| `mIdx` | 0x8 | 1,349 | 40 | `1` | `40` | `1` (524), `2` (229), `3` (153) |
+| `mSetUpOff` | 0xc | 1,349 | 2 |  |  | `false` (767), `true` (582) |
+| `mStatus` | 0x10 | 1,349 | 5 | `1` | `10` | `8` (582), `6` (547), `9` (209) |
+| `mBitNo` | 0x14 | 1,349 | 22 | `0` | `102` | `0` (235), `1` (210), `2` (209) |
+| `mCheckBit` | 0x18 | 1,349 | 2 |  |  | `true` (934), `false` (415) |
+| `mPlayAlways` | 0x19 | 1,349 | 2 |  |  | `true` (752), `false` (597) |
+| `mControlType` | 0x1c | 1,349 | 6 | `1` | `23` | `4` (533), `2` (504), `3` (249) |
+| `mControlIndex` | 0x20 | 1,349 | 36 | `0` | `35` | `1` (358), `2` (270), `3` (253) |
+| `mBitContrlCommand` | 0x24 | 1,349 | 4 | `0` | `4` | `4` (1,241), `0` (95), `2` (11) |
 
 #### Decoded sample
 

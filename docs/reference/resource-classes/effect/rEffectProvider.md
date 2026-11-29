@@ -48,7 +48,7 @@ The effects an enemy, object, [stage](../../glossary.md#stage) or player model c
 An effect provider is the list of what an enemy, an object, a stage or the player's model can show and when. Its effects come in numbered groups (`EffectIndex`), and each group holds elements: an element is up to eight [rEffectList](rEffectList.md) effects and one [rEffect2D](rEffect2D.md) with one `EffectParam` that places and draws them, on which joint and at what offset, how they turn with the owner, their colour, opacity and scale, and the weathers and zones they appear in. Two trigger lists say when an element shows: motion triggers (a motion number and a frame range) and event triggers (an event work number). Other tables name an element by its group and number, as an enemy's effect table does ([rEmEffectTable](rEmEffectTable.md)). [Visual effects](../../../explanation/resources/effects.md) explains how the effect files build on one another. 1,882 files.
 
 <!-- data-model:generated begin -->
-The classes `rEffectProvider` holds its data in, from the DWARF layout records: 18 types with 69 fields, 17 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rEffectProvider` holds its data in: 18 types with 69 fields; of the types, its own code names 17 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rEffectProvider.mmd"
@@ -147,9 +147,9 @@ A class of 40 bytes (0x28); bases `MtObject`.
 | 0x10 | `mStartFrame` | `f32` |  | The frame the effect starts at. *(inferred: the name)* |
 | 0x14 | `mEndFrame` | `f32` |  | The frame it ends at. *(inferred: the name)* |
 | 0x18 | `mInterval` | `f32` |  | The frames between repeats. *(inferred: the name)* |
-| 0x1c | `mLeaveFlag` | `u32` |  | Whether the effect stays when the motion ends, a bit. *(inferred: the name)* |
-| 0x1c | `mSetOnceFlag` | `u32` |  | Whether it is set only once, a bit. *(inferred: the name)* |
-| 0x1c | `__Reserve__` | `u32` |  | The word's other bits, unused. |
+| 0x1c, bit 0 | `mLeaveFlag` | `u32 : 1` | 1 bits | Whether the effect stays when the motion ends, a bit. *(inferred: the name)* |
+| 0x1c, bit 1 | `mSetOnceFlag` | `u32 : 1` | 1 bits | Whether it is set only once, a bit. *(inferred: the name)* |
+| 0x1c, bit 2 | `__Reserve__` | `u32 : 30` | 30 bits | The word's other bits, unused. |
 | 0x20 | `mEfcIndexNo` | `u32` |  | The effect group, an index into the `EffectIndex` list. |
 | 0x24 | `mEfcElementNo` | `u32` |  | The element in that group. |
 
@@ -187,19 +187,19 @@ A class of 208 bytes (0xd0); bases `MtObject`.
 | 0x90 | `mDefaultColorMode` | `u32` |  | How the colour is applied. *(inferred: the name)* |
 | 0x94 | `mAlphaScale` | `f32` |  | A scale of its opacity. *(inferred: the name)* |
 | 0x98 | `mLightPriority` | `u32` |  | Its light's priority. *(inferred: the name)* |
-| 0x9c | `mIncidenceAngleEnable` | `u32` |  | A bit-field of the word at 0x9c: whether the angle of incidence matters. *(inferred: the name)* |
-| 0x9c | `mLandSetEnable` | `u32` |  | Whether it is set on the ground. *(inferred: the name)* |
-| 0x9c | `mLandDirEnable` | `u32` |  | Whether it turns to the ground. *(inferred: the name)* |
-| 0x9c | `mOMMaterialEnable` | `u32` |  | Whether an object's material matters. *(inferred: the name)* |
-| 0x9c | `mZoneCorrectType` | `u32` |  | How the zone corrects it. *(inferred: the name)* |
-| 0x9c | `mLoopFrame` | `u32` |  | Whether, or where, it loops. *(inferred: the name)* |
-| 0x9c | `mE2DType` | `u32` |  | How the 2D effect is shown. *(inferred: the name)* |
-| 0x9c | `__Reserve__` | `u32` |  | The word's other bits, unused. |
+| 0x9c, bit 0 | `mIncidenceAngleEnable` | `u32 : 1` | 1 bits | A bit-field of the word at 0x9c: whether the angle of incidence matters. *(inferred: the name)* |
+| 0x9c, bit 1 | `mLandSetEnable` | `u32 : 1` | 1 bits | Whether it is set on the ground. *(inferred: the name)* |
+| 0x9c, bit 2 | `mLandDirEnable` | `u32 : 1` | 1 bits | Whether it turns to the ground. *(inferred: the name)* |
+| 0x9c, bit 3 | `mOMMaterialEnable` | `u32 : 1` | 1 bits | Whether an object's material matters. *(inferred: the name)* |
+| 0x9c, bit 4 | `mZoneCorrectType` | `u32 : 4` | 4 bits | How the zone corrects it. *(inferred: the name)* |
+| 0x9c, bit 8 | `mLoopFrame` | `u32 : 16` | 16 bits | Whether, or where, it loops. *(inferred: the name)* |
+| 0x9c, bit 24 | `mE2DType` | `u32 : 3` | 3 bits | How the 2D effect is shown. *(inferred: the name)* |
+| 0x9c, bit 27 | `__Reserve__` | `u32 : 4` | 4 bits | The word's other bits, unused. |
 | 0xa0 | `mLandLength` | `f32` |  | How far the ground is looked for. *(inferred: the name)* |
 | 0xa4 | `mCustomFlag` | `u32` |  | Custom option bits. *(inferred: the name)* |
 | 0xa8 | `mParentRelationFlag` | `u32` |  | What it takes from its parent. *(inferred: the name)* |
-| 0xac | `mAdhesionDivideMax` | `u32` |  | A bit-field of the word at 0xac: the most pieces it sticks to. *(inferred: the name)* |
-| 0xac | `__Reserve02__` | `u32` |  | The word's other bits, unused. |
+| 0xac, bit 0 | `mAdhesionDivideMax` | `u32 : 8` | 8 bits | A bit-field of the word at 0xac: the most pieces it sticks to. *(inferred: the name)* |
+| 0xac, bit 8 | `__Reserve02__` | `u32 : 24` | 24 bits | The word's other bits, unused. |
 | 0xb0 | `mWeatherOnBit` | `cWeatherFlag` | 4 | The weathers it is shown in, a `cWeatherFlag`. *(inferred: the name)* |
 | 0xb4 | `mZoneOnBit` | `u32` |  | The zones it is shown in. *(inferred: the name)* |
 | 0xb8 | `mQuakeType` | `u32` |  | The camera shake it plays. *(inferred: the name)* |
@@ -621,39 +621,39 @@ No data members.
 
 ### Readers
 
-- `cEfcMotSync::setupFromProv` (`shared/cEfcMotSync.cpp`)
-- `cOmComponent::initEffectProvider` (`shared/cOmComponent.cpp`)
-- `cPlActWpnBow::setEffect` (`shared/cHumanActBow.cpp`)
-- `cPlayerLoadManager::setWeaponEPV` (`shared/cPlayerLoadManager.cpp`)
-- `cStageEpvCtrl::setEffectProvider` (`shared/cStageEpvCtrl.cpp`)
-- `cpEffectProvider::getResource` (`shared/cpEffectProvider.cpp`)
-- `cpEffectProvider::setResource` (`shared/cpEffectProvider.cpp`)
-- `cpEffectStatusManager::setSynchronizeEffect` (`shared/cpEffectStatusManager.cpp`)
-- `cpErosionEnemyBase::setupBeforeContext` (`shared/cpErosionEnemyBase.cpp`)
-- `cpJobBase::setEpvData` (`shared/cpJobBase.cpp`)
-- `sEffectExt::addZoneEffectProvider` (`shared/sEffectExt.cpp`)
-- `sEffectExt::getCancelEfcAtrBit` (`shared/sEffectExt.cpp`)
-- `sEffectExt::getEpvResourceFromWeaponCategory` (`shared/sEffectExt.cpp`)
-- `sEffectExt::getErosionScalesEpvIndex` (`shared/sEffectExt.cpp`)
-- `sEffectExt::getErosionSuperCameraEpvIndex` (`shared/sEffectExt.cpp`)
-- `sEffectExt::getOfsDir_setEffect` (`shared/sEffectExt.cpp`)
-- `sEffectExt::getScale_setEffect` (`shared/sEffectExt.cpp`)
-- `sEffectExt::setE2DEffect` (`shared/sEffectExt.cpp`)
-- `sEffectExt::setE2dEffectEPV` (`shared/sEffectExt.cpp`)
-- `sEffectExt::setEffect` (`shared/sEffectExt.cpp`)
-- `sEffectExt::setEffectParamAfter_setEffect` (`shared/sEffectExt.cpp`)
-- `sEffectExt::setEflEffectEPV` (`shared/sEffectExt.cpp`)
-- `sEffectExt::setScrEffect` (`shared/sEffectExt.cpp`)
-- `sEffectExt::setTypeEffect` (`shared/sEffectExt.cpp`)
-- `sEventManager::getEfcOm` (`shared/sEventManager.cpp`)
-- and 3 more
+- `cEfcMotSync::setupFromProv` (`recompilation/src/DD_ONLINE/prog/cEfcMotSync.cpp`)
+- `cOmComponent::initEffectProvider` (`recompilation/src/DD_ONLINE/prog/cOmComponent.cpp`)
+- `cPlActWpnBow::setEffect` (`recompilation/src/DD_ONLINE/prog/cHumanActBow.cpp`)
+- `cPlayerLoadManager::setWeaponEPV` (`recompilation/src/DD_ONLINE/prog/cPlayerLoadManager.cpp`)
+- `cStageEpvCtrl::setEffectProvider` (`recompilation/src/DD_ONLINE/prog/cStageEpvCtrl.cpp`)
+- `cpEffectProvider::getResource` (`recompilation/src/DD_ONLINE/prog/cpEffectProvider.cpp`)
+- `cpEffectProvider::setResource` (`recompilation/src/DD_ONLINE/prog/cpEffectProvider.cpp`)
+- `cpEffectStatusManager::setSynchronizeEffect` (`recompilation/src/DD_ONLINE/prog/cpEffectStatusManager.cpp`)
+- `cpErosionEnemyBase::setupBeforeContext` (`recompilation/src/DD_ONLINE/prog/cpErosionEnemyBase.cpp`)
+- `cpJobBase::setEpvData` (`recompilation/src/DD_ONLINE/prog/cpJobBase.cpp`)
+- `rWeatherInfoTbl::loadData` (`recompilation/src/DD_ONLINE/prog/rWeatherInfo.cpp`)
+- `sEffectExt::addZoneEffectProvider` (`recompilation/src/DD_ONLINE/prog/sEffectExt.cpp`)
+- `sEffectExt::getCancelEfcAtrBit` (`recompilation/src/DD_ONLINE/prog/sEffectExt.cpp`)
+- `sEffectExt::getEpvResourceFromWeaponCategory` (`recompilation/src/DD_ONLINE/prog/sEffectExt.cpp`)
+- `sEffectExt::getErosionScalesEpvIndex` (`recompilation/src/DD_ONLINE/prog/sEffectExt.cpp`)
+- `sEffectExt::getErosionSuperCameraEpvIndex` (`recompilation/src/DD_ONLINE/prog/sEffectExt.cpp`)
+- `sEffectExt::getOfsDir_setEffect` (`recompilation/src/DD_ONLINE/prog/sEffectExt.cpp`)
+- `sEffectExt::getScale_setEffect` (`recompilation/src/DD_ONLINE/prog/sEffectExt.cpp`)
+- `sEffectExt::setE2DEffect` (`recompilation/src/DD_ONLINE/prog/sEffectExt.cpp`)
+- `sEffectExt::setE2dEffectEPV` (`recompilation/src/DD_ONLINE/prog/sEffectExt.cpp`)
+- `sEffectExt::setEffect` (`recompilation/src/DD_ONLINE/prog/sEffectExt.cpp`)
+- `sEffectExt::setEffectParamAfter_setEffect` (`recompilation/src/DD_ONLINE/prog/sEffectExt.cpp`)
+- `sEffectExt::setEflEffectEPV` (`recompilation/src/DD_ONLINE/prog/sEffectExt.cpp`)
+- `sEffectExt::setScrEffect` (`recompilation/src/DD_ONLINE/prog/sEffectExt.cpp`)
+- `sEffectExt::setTypeEffect` (`recompilation/src/DD_ONLINE/prog/sEffectExt.cpp`)
+- and 5 more
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (1882 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+No value source: the reconstruction's own `load` ran over 1,882 files of this class, and no value of them is recorded; ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
 
 <!-- data-model:statistics end -->
 

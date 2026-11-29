@@ -34,7 +34,7 @@ An [rTbl2](../../formats/rtbl2.md) table of `cJointEx2` records; `rJointEx2::loa
 
 ## Sample values
 
-`nativePC/rom/EM/EM010205/obj/em/em010204/model/em010204.jex2` (264 bytes): 8 records of `cJointEx2` (64 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/EM/EM010205/obj/em/em010204/model/em010204.jex2` (264 bytes): 8 records of `cJointEx2` (64 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mJntNo` | `mRefJntNo` | `mAxis` | `mLimitAxis` | `mRate` | `mTwistRate` | `mLimitMin` | `mLimitMax` |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -51,7 +51,7 @@ An [rTbl2](../../formats/rtbl2.md) table of `cJointEx2` records; `rJointEx2::loa
 A joint rule file lists a model's helper joints, the ones no animation moves directly: each `cJointEx2` names a joint, the joint it follows, which of its rotation axes it takes and at what rate (0.5 in nearly every record), with a share of the twist and optional limits. A twist joint of a forearm, which turns half as far as the wrist, is the kind of joint this describes *(inferred from the fields and the values)*. 120 files.
 
 <!-- data-model:generated begin -->
-The classes `rJointEx2` holds its data in, from the DWARF layout records: 2 types with 9 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rJointEx2` holds its data in: 2 types with 9 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rJointEx2.mmd"
@@ -86,30 +86,22 @@ No data members.
 
 ### Readers
 
-- `allocData` (`rJointEx2/rJointEx2.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cJointEx2::MyDTI::newInstance` (`rJointEx2/rJointEx2.cpp`)
-- `cpJointEx2::setResource` (`shared/cpJointEx2.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rJointEx2/rJointEx2.cpp`)
-- `getDataNum` (`rJointEx2/rJointEx2.cpp`)
-- `load` (`rJointEx2/rJointEx2.cpp`)
-- `loadCore` (`rJointEx2/rJointEx2.cpp`)
-- `save` (`derived/rJointEx2.save.cpp`)
-- `~rTbl2` (`rJointEx2/rJointEx2.cpp`)
+- `cpJointEx2::setResource` (`recompilation/src/DD_ONLINE/prog/cpJointEx2.cpp`)
+- `rTbl2<cJointEx2>::allocData` (`recompilation/src/DD_ONLINE/prog/rJointEx2.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rJointEx2`, which the export leaves out
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-From the reconstruction's own `load`, run over the client's files: 1102 records of `cJointEx2` in 120 files. Generated from the client's files; do not edit by hand.
+From the reconstruction's own `load`, run over the client's files: 1,102 records of `cJointEx2` in 120 files. Generated from the client's files; do not edit by hand.
 
 #### Records per file
 
 | Files | Records | Fewest | Median | Most |
 | --- | --- | --- | --- | --- |
-| 120 | 1102 | 4 | 6 | 20 |
+| 120 | 1,102 | 4 | 6 | 20 |
 
 #### Records by path
 
@@ -117,7 +109,7 @@ Each run of digits is `#`.
 
 | Path | Files | Records |
 | --- | --- | --- |
-| `nativePC/rom/EM/EM#/obj/em/em#/model/*.jex2` | 115 | 1046 |
+| `nativePC/rom/EM/EM#/obj/em/em#/model/*.jex2` | 115 | 1,046 |
 | `nativePC/rom/EM/EM#/obj/em/em#/model_org/*.jex2` | 4 | 52 |
 | `nativePC/rom/Human/obj/pl/pl#/model/*.jex2` | 1 | 4 |
 
@@ -125,14 +117,14 @@ Each run of digits is `#`.
 
 | Field | Offset | Values | Distinct | Least | Greatest | Commonest |
 | --- | --- | --- | --- | --- | --- | --- |
-| `mJntNo` | 0x8 | 1102 | 33 | `54` | `251` | `58` (105), `54` (104), `57` (94) |
-| `mRefJntNo` | 0x9 | 1102 | 33 | `4` | `117` | `6` (116), `12` (110), `8` (110) |
-| `mAxis` | 0xa | 1102 | 6 | `1` | `7` | `7` (410), `1` (363), `2` (122) |
-| `mLimitAxis` | 0xb | 1102 | 2 | `0` | `3` | `0` (1098), `3` (4) |
-| `mRate` | 0xc | 1102 | 2 | `0.5` | `1` | `0.5` (1098), `1` (4) |
-| `mTwistRate` | 0x10 | 1102 | 3 | `0` | `0.8` | `0` (1031), `0.25` (62), `0.8` (9) |
-| `mLimitMin` | 0x30 | 1102 | 2 | `-180` | `0` | `0` (1100), `-180` (2) |
-| `mLimitMax` | 0x34 | 1102 | 2 | `0` | `180` | `0` (1100), `180` (2) |
+| `mJntNo` | 0x8 | 1,102 | 33 | `54` | `251` | `58` (105), `54` (104), `57` (94) |
+| `mRefJntNo` | 0x9 | 1,102 | 33 | `4` | `117` | `6` (116), `12` (110), `8` (110) |
+| `mAxis` | 0xa | 1,102 | 6 | `1` | `7` | `7` (410), `1` (363), `2` (122) |
+| `mLimitAxis` | 0xb | 1,102 | 2 | `0` | `3` | `0` (1,098), `3` (4) |
+| `mRate` | 0xc | 1,102 | 2 | `0.5` | `1` | `0.5` (1,098), `1` (4) |
+| `mTwistRate` | 0x10 | 1,102 | 3 | `0` | `0.8` | `0` (1,031), `0.25` (62), `0.8` (9) |
+| `mLimitMin` | 0x30 | 1,102 | 2 | `-180` | `0` | `0` (1,100), `-180` (2) |
+| `mLimitMax` | 0x34 | 1,102 | 2 | `0` | `180` | `0` (1,100), `180` (2) |
 
 #### Decoded sample
 

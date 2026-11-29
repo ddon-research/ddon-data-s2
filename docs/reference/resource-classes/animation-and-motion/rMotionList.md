@@ -45,7 +45,7 @@ A set of animations (motions) for a character, enemy, object or cut scene: per m
 A motion list is a character's, an enemy's or an object's set of animations, one file per body or cut scene. The file is one block that the load relocates in place: a header with a numbered slot per motion, then per motion an `nMotion::MOTION_INFO` with its length, loop frame and root pose, its curves (one `nMotion::MOTION_PARAM` per animated joint channel, a position, rotation or scale of one joint), its sequence pages (flags over frame ranges that time actions during the motion) and its key frame tracks. A motion can share its curves, pages or key frames with another (the `duplicate` bits), and an empty slot keeps the numbers of the motions after it. [Character animation](../../../explanation/resources/character-animation.md) explains how the motion files and the joint and IK files around them work together.
 
 <!-- data-model:generated begin -->
-The classes `rMotionList` holds its data in, from the DWARF layout records: 7 types with 60 fields, 1 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rMotionList` holds its data in: 7 types with 60 fields; of the types, its own code names 1 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rMotionList.mmd"
@@ -96,25 +96,25 @@ No data members.
 
 ### Readers
 
-- `nMotion::setupParam` (`shared/nMotion.cpp`)
-- `rCameraList::load` (`shared/rCameraList.cpp`)
-- `save` (`derived/rCameraList.save.cpp`)
-- `save` (`derived/rMotionList.save.cpp`)
-- `uCharacterSelect::updateModel` (`shared/uCharacterSelect.cpp`)
-- `uDDOModel::getMotionInfo` (`shared/uDDOModel.cpp`)
-- `uMockUpModel::getMotionMaxFrame` (`shared/uMockUpModel.cpp`)
-- `uMockUpModel::setEmotionList` (`shared/uMockUpModel.cpp`)
-- `uModel::getMotionListProp` (`shared/uModel.cpp`)
-- `uModel::setMotionList` (`shared/uModel.cpp`)
-- `uModel::setupMotionParam` (`shared/uModel.cpp`)
-- `uUIMockUp::setupFromSaveData` (`shared/uUIMockUp.cpp`)
+- `nMotion::setupParam` (`recompilation/src/XFramework/nMotion.cpp`)
+- `rCameraList::load` (`recompilation/src/XFramework/rCameraList.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rCameraList`, which the export leaves out
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rMotionList`, which the export leaves out
+- `uCharacterSelect::updateModel` (`recompilation/src/DD_ONLINE/prog/uCharacterSelect.cpp`)
+- `uDDOModel::getMotionInfo` (`recompilation/src/DD_ONLINE/prog/uDDOModel.cpp`)
+- `uMockUpModel::getMotionMaxFrame` (`recompilation/src/DD_ONLINE/prog/uMockUpModel.cpp`)
+- `uMockUpModel::setEmotionList` (`recompilation/src/DD_ONLINE/prog/uMockUpModel.cpp`)
+- `uModel::getMotionListProp` (`recompilation/src/XFramework/uModel.cpp`)
+- `uModel::setMotionList` (`recompilation/src/XFramework/uModel.cpp`)
+- `uModel::setupMotionParam` (`recompilation/src/XFramework/uModel.cpp`)
+- `uUIMockUp::setupFromSaveData` (`recompilation/src/DD_ONLINE/prog/uUIMockUp.cpp`)
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (1818 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+No value source: the reconstruction's own `load` ran over 1,818 files of this class, and no value of them is recorded; ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
 
 <!-- data-model:statistics end -->
 

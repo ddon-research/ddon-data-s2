@@ -126,7 +126,7 @@ So a stage is cut into a grid of splits, and each split has its layout groups, o
 | 0x124 | 137 | record `mID` 1, kind 17: [cSetInfoOmDoor](../../data-classes/stage-and-map/cSetInfoOmDoor.md) | `mPRTScale` 1, `mQuestID` 50205001, `mQuestFlag` 2631 (twice: the door's read and the base's), `mEnableZone` true, `mBreakKind` 3, `mName` `om522781`, `mUnitID` 522781, `mPosition` (3142.08, -2344.12, -123280), `mAngle` (0.090662, -0.88028, 0), `mScale` (1, 1, 1), `mAreaHitNo` -1; every other field 0 or false |
 | 0x1ad | 100 | record `mID` 2, kind 0: [cSetInfoOm](../../data-classes/stage-and-map/cSetInfoOm.md) | `mEnableZone` true, `mBreakKind` 3, `mName` `om522780`, `mUnitID` 522780, `mPosition` (4074.12, -1284.81, -119504), `mAngle` (0, 2.36624, 0), `mScale` (1, 1, 1), `mAreaHitNo` -1; every other field 0 or false |
 
-The decoder and the statistics: `specs/031-hybrid-reconstruction/research/scripts/data-model-pilot-1/lot_stats.py` in the reconstructor's repository.
+The statistics and this decoded file come from a decoder of the `.lot` format written from the classes' DWARF layouts and run over the client's `.lot` files.
 
 ## References
 

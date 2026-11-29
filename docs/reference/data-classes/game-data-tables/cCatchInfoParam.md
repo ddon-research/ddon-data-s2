@@ -46,20 +46,12 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cCatchInfoParam::MyDTI::newInstance` (`rCatchInfoParam/rCatchInfoParam.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rCatchInfoParam/rCatchInfoParam.cpp`)
-- `getDataNum` (`rCatchInfoParam/rCatchInfoParam.cpp`)
-- `load` (`rCatchInfoParam/rCatchInfoParam.cpp`)
-- `loadCore` (`rCatchInfoParam/rCatchInfoParam.cpp`)
-- `rCatchInfoParam::loadData` (`rCatchInfoParam/rCatchInfoParam.cpp`)
-- `save` (`derived/rCatchInfoParam.save.cpp`)
-- `~rTbl2` (`rCatchInfoParam/rCatchInfoParam.cpp`)
+- `rCatchInfoParam::loadData` (`recompilation/src/DD_ONLINE/prog/rCatchInfoParam.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rCatchInfoParam`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rCatchInfoParam`](../../resource-classes/game-data-tables/rCatchInfoParam.md)
+- The resource class: [`rCatchInfoParam`](../../resource-classes/game-data-tables/rCatchInfoParam.md)
 
 <!-- data-model:generated end -->

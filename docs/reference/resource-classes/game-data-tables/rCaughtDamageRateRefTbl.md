@@ -24,7 +24,7 @@ An index table that maps each case to a row of [rCaughtDamageRateTbl](rCaughtDam
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 1 archive entry with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 1 of 1 file (all-roots run t649) |
+| Load | 1 of 1 file |
 | Save | own 0; derived 1 of 1 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -40,7 +40,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/game_common/param/caughtdamageratereftbl.cdrr` (96 bytes): 22 records of `cCaughtDamageRateReference` (16 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/game_common/param/caughtdamageratereftbl.cdrr` (96 bytes): 22 records of `cCaughtDamageRateReference` (16 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mReferenceIndex` |
 | --- |
@@ -57,7 +57,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 An `rCaughtDamageRateRefTbl` (`caughtdamageratereftbl.cdrr`) maps each of the 22 catch types to a row of [rCaughtDamageRateTbl](rCaughtDamageRateTbl.md); `sObjCollision::getCaughtDamageRate` reads both. Two catch types point elsewhere than row 1: `HUMAN_BEARDOWN` (row 2, 1.1) and `BIND_ANCHOR` (row 3, 1.5).
 
 <!-- data-model:generated begin -->
-The classes `rCaughtDamageRateRefTbl` holds its data in, from the DWARF layout records: 2 types with 1 field, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rCaughtDamageRateRefTbl` holds its data in: 2 types with 1 field; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rCaughtDamageRateRefTbl.mmd"
@@ -92,16 +92,8 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cCaughtDamageRateReference::MyDTI::newInstance` (`rCaughtDamageRateRefTbl/rCaughtDamageRateRefTbl.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rCaughtDamageRateRefTbl/rCaughtDamageRateRefTbl.cpp`)
-- `getDataNum` (`rCaughtDamageRateRefTbl/rCaughtDamageRateRefTbl.cpp`)
-- `load` (`rCaughtDamageRateRefTbl/rCaughtDamageRateRefTbl.cpp`)
-- `loadCore` (`rCaughtDamageRateRefTbl/rCaughtDamageRateRefTbl.cpp`)
-- `sObjCollision::createResource` (`shared/sObjCollision.cpp`)
-- `save` (`derived/rCaughtDamageRateRefTbl.save.cpp`)
-- `~rTbl2` (`rCaughtDamageRateRefTbl/rCaughtDamageRateRefTbl.cpp`)
+- `sObjCollision::createResource` (`recompilation/src/DD_ONLINE/prog/sObjCollision.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rCaughtDamageRateRefTbl`, which the export leaves out
 
 <!-- data-model:generated end -->
 

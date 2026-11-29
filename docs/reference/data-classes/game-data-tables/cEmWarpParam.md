@@ -31,20 +31,12 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cEmWarpParam::MyDTI::newInstance` (`rEmWarpParam/rEmWarpParam.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rEmWarpParam/rEmWarpParam.cpp`)
-- `getDataNum` (`rEmWarpParam/rEmWarpParam.cpp`)
-- `load` (`rEmWarpParam/rEmWarpParam.cpp`)
-- `loadCore` (`rEmWarpParam/rEmWarpParam.cpp`)
-- `rEmWarpParam::loadData` (`rEmWarpParam/rEmWarpParam.cpp`)
-- `save` (`derived/rEmWarpParam.save.cpp`)
-- `~rTbl2` (`rEmWarpParam/rEmWarpParam.cpp`)
+- `rEmWarpParam::loadData` (`recompilation/src/DD_ONLINE/prog/rEmWarpParam.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rEmWarpParam`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rEmWarpParam`](../../resource-classes/game-data-tables/rEmWarpParam.md)
+- The resource class: [`rEmWarpParam`](../../resource-classes/game-data-tables/rEmWarpParam.md)
 
 <!-- data-model:generated end -->

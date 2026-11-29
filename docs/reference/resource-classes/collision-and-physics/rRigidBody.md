@@ -43,7 +43,7 @@ The rigid bodies of a breakable object: per body a joint, collision and part mas
 A rigid body file describes an object's physics: bodies attached to model joints, each with mass, friction, bounciness, damping, an inertia tensor, collision filters and one or more geometries. The names show this much; the class keeps the file's data whole and points into it, and no reader of the fields is in the export.
 
 <!-- data-model:generated begin -->
-The classes `rRigidBody` holds its data in, from the DWARF layout records: 4 types with 42 fields, 1 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rRigidBody` holds its data in: 4 types with 42 fields; of the types, its own code names 1 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rRigidBody.mmd"
@@ -73,8 +73,8 @@ A struct of 24 bytes (0x18); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `Type` | `s32` |  | The geometry's shape kind *(inferred: the name)*. |
-| 0x0 | `MaterialNo` | `s32` |  | Its physics material *(inferred: the name)*. |
+| 0x0, bit 0 | `Type` | `s32 : 16` | 16 bits | The geometry's shape kind *(inferred: the name)*. |
+| 0x0, bit 16 | `MaterialNo` | `s32 : 16` | 16 bits | Its physics material *(inferred: the name)*. |
 | 0x4 | `padding` | `u32` |  | Padding. |
 | 0x8 | `Parameter` | `f32*` |  | The shape's parameters, `f32` values in the file's parameter block *(inferred: the name and `NumParameter`)*. |
 | 0x10 | `UseBit` | `u32` |  | Which levels or parts use it, as bits *(inferred: the name)*. |
@@ -88,8 +88,8 @@ A struct of 48 bytes (0x30); no base.
 | --- | --- | --- | --- | --- |
 | 0x0 | `Magic` | `u32` |  | The file's magic. |
 | 0x4 | `Version` | `u32` |  | The file's version. |
-| 0x8 | `NumLevel` | `u32` |  | How many levels *(inferred: break stages, from `LevelBit`)*. |
-| 0x8 | `NumRigidBody` | `u32` |  | How many bodies. |
+| 0x8, bit 0 | `NumLevel` | `u32 : 8` | 8 bits | How many levels *(inferred: break stages, from `LevelBit`)*. |
+| 0x8, bit 8 | `NumRigidBody` | `u32 : 24` | 24 bits | How many bodies. |
 | 0xc | `NumGeometry` | `u32` |  | How many geometries in the file. |
 | 0x10 | `ModelScale` | `MtFloat3A` | 12 | The model's scale. |
 | 0x1c | `NumParameter` | `u32` |  | How many shape parameters. |
@@ -145,7 +145,7 @@ No function outside these classes' own methods names them.
 ### Statistics
 
 <!-- data-model:statistics begin -->
-No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (83 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+No value source: the reconstruction's own `load` ran over 83 files of this class, and no value of them is recorded; ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
 
 <!-- data-model:statistics end -->
 

@@ -24,7 +24,7 @@ The catalogue of weapon resources: each record gives a tag, an archive tag, a se
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 2 loose files; 2 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 2 of 2 files (all-roots run t649; golden t661 the same) |
+| Load | 2 of 2 files |
 | Save | own 0; derived 2 of 2 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -47,7 +47,7 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cWeaponResTable>::load` (0x1a
 
 ## Sample values
 
-`nativePC/rom/character_edit_select/etc/wepResTable.wrt` (147,478 bytes): 1953 records of `cWeaponResTable` (96 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/character_edit_select/etc/wepResTable.wrt` (147,478 bytes): 1953 records of `cWeaponResTable` (96 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mResVer` | `mIsCheck` | `mMTag` | `mArcTag` † | `mSex` |
 | --- | --- | --- | --- | --- |
@@ -64,7 +64,7 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cWeaponResTable>::load` (0x1a
 The weapons' resources: each [`cWeaponResTable`](../../data-classes/shared/cWeaponResTable.md) record (a shared class, also [rEquipPartsInfo](../game-data-other/rEquipPartsInfo.md)'s) is a weapon model tag with its archive tag (`aa200000_00`), sex and the models, weight map, effects, sounds and montages it is built from. `cpEquip::changeWeapon` matches a model's resource id against `mpModelRes`, and `uWeapon::getNpcItemArcTag` turns `mArcTag` into an archive tag id. Categories' shared resources are [rWepCateResTbl](rWepCateResTbl.md)'s.
 
 <!-- data-model:generated begin -->
-The classes `rWeaponResTable` holds its data in, from the DWARF layout records: 2 types with 13 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rWeaponResTable` holds its data in: 2 types with 13 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rWeaponResTable.mmd"
@@ -107,44 +107,36 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cPlayerLoadManager::createProtectorEx` (`shared/cPlayerLoadManager.cpp`)
-- `cPlayerLoadManager::createWeaponEx` (`shared/cPlayerLoadManager.cpp`)
-- `cPlayerLoadManager::getWeaponArcTagEx` (`shared/cPlayerLoadManager.cpp`)
-- `cWeaponResTable::MyDTI::newInstance` (`rWeaponResTable/rWeaponResTable.cpp`)
-- `cpEquip::changeWeapon` (`shared/cpEquip.cpp`)
-- `deleteData` (`rWeaponResTable/rWeaponResTable.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rWeaponResTable/rWeaponResTable.cpp`)
-- `getDataNum` (`rWeaponResTable/rWeaponResTable.cpp`)
-- `load` (`rWeaponResTable/rWeaponResTable.cpp`)
-- `loadCore` (`rWeaponResTable/rWeaponResTable.cpp`)
-- `sGame::createWepArcParam` (`shared/sGame.cpp`)
-- `sGame::getWepResData` (`shared/sGame.cpp`)
-- `sGame::getWepResTable` (`shared/sGame.cpp`)
-- `sSoundExt::getSndWepResource` (`shared/sSoundExt.cpp`)
-- `save` (`derived/rWeaponResTable.save.cpp`)
-- `uArmor::createArmorModel` (`shared/uArmor.cpp`)
-- `uArmor::createArmorModelHumanEnemy` (`shared/uArmor.cpp`)
-- `uWeapon::createWeaponModel` (`shared/uWeapon.cpp`)
-- `uWeapon::createWeaponModelCore` (`shared/uWeapon.cpp`)
-- `uWeapon::getNpcItemArcTag` (`shared/uWeapon.cpp`)
-- `~rTbl2` (`rWeaponResTable/rWeaponResTable.cpp`)
+- `cPlayerLoadManager::createProtectorEx` (`recompilation/src/DD_ONLINE/prog/cPlayerLoadManager.cpp`)
+- `cPlayerLoadManager::createWeaponEx` (`recompilation/src/DD_ONLINE/prog/cPlayerLoadManager.cpp`)
+- `cPlayerLoadManager::getWeaponArcTagEx` (`recompilation/src/DD_ONLINE/prog/cPlayerLoadManager.cpp`)
+- `cpEquip::changeWeapon` (`recompilation/src/DD_ONLINE/prog/cpEquip.cpp`)
+- `rTbl2<cWeaponResTable>::deleteData` (`recompilation/src/DD_ONLINE/prog/rWeaponResTable.cpp`)
+- `sGame::createWepArcParam` (`recompilation/src/DD_ONLINE/prog/sGame.cpp`)
+- `sGame::getWepResData` (`recompilation/src/DD_ONLINE/prog/sGame.cpp`)
+- `sGame::getWepResTable` (`recompilation/src/DD_ONLINE/prog/sGame.cpp`)
+- `sSoundExt::getSndWepResource` (`recompilation/src/DD_ONLINE/prog/sSoundExt.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rWeaponResTable`, which the export leaves out
+- `uArmor::createArmorModel` (`recompilation/src/DD_ONLINE/prog/uArmor.cpp`)
+- `uArmor::createArmorModelHumanEnemy` (`recompilation/src/DD_ONLINE/prog/uArmor.cpp`)
+- `uWeapon::createWeaponModel` (`recompilation/src/DD_ONLINE/prog/uWeapon.cpp`)
+- `uWeapon::createWeaponModelCore` (`recompilation/src/DD_ONLINE/prog/uWeapon.cpp`)
+- `uWeapon::getNpcItemArcTag` (`recompilation/src/DD_ONLINE/prog/uWeapon.cpp`)
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-From the reconstruction's own `load`, run over the client's files: 3906 records of `cWeaponResTable` in 2 files. Generated from the client's files; do not edit by hand.
+From the reconstruction's own `load`, run over the client's files: 3,906 records of `cWeaponResTable` in 2 files. Generated from the client's files; do not edit by hand.
 
-ddon-extractor's JSON agrees on all 7812 values compared in 2 files.
+ddon-extractor's JSON agrees on all 7,812 values compared in 2 files.
 
 #### Records per file
 
 | Files | Records | Fewest | Median | Most |
 | --- | --- | --- | --- | --- |
-| 2 | 3906 | 1953 | 1953 | 1953 |
+| 2 | 3,906 | 1,953 | 1,953 | 1,953 |
 
 #### Records by path
 
@@ -152,17 +144,17 @@ Each run of digits is `#`.
 
 | Path | Files | Records |
 | --- | --- | --- |
-| `nativePC/rom/character_edit_select/etc/*.wrt` | 1 | 1953 |
-| `nativePC/rom/wep_res_table/etc/*.wrt` | 1 | 1953 |
+| `nativePC/rom/character_edit_select/etc/*.wrt` | 1 | 1,953 |
+| `nativePC/rom/wep_res_table/etc/*.wrt` | 1 | 1,953 |
 
 #### Field values
 
 | Field | Offset | Values | Distinct | Least | Greatest | Commonest |
 | --- | --- | --- | --- | --- | --- | --- |
-| `mResVer` | 0x8 | 3906 | 1 | `256` | `256` | `256` (3906) |
-| `mIsCheck` | 0xa | 3906 | 1 |  |  | `false` (3906) |
-| `mMTag` | 0xc | 3906 | 1367 | `0` | `1394` | `1` (4), `10` (4), `100` (4) |
-| `mSex` | 0x20 | 3906 | 3 | `0` | `2` | `0` (1488), `1` (1212), `2` (1206) |
+| `mResVer` | 0x8 | 3,906 | 1 | `256` | `256` | `256` (3,906) |
+| `mIsCheck` | 0xa | 3,906 | 1 |  |  | `false` (3,906) |
+| `mMTag` | 0xc | 3,906 | 1,367 | `0` | `1394` | `1` (4), `10` (4), `100` (4) |
+| `mSex` | 0x20 | 3,906 | 3 | `0` | `2` | `0` (1,488), `1` (1,212), `2` (1,206) |
 
 #### Decoded sample
 

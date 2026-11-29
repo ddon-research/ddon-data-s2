@@ -24,7 +24,7 @@ The speed rates of the crafting skills: two rates per entry *([inferred](../../g
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 3 loose files; 3 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 3 of 3 files (all-roots run t649; golden t661 the same) |
+| Load | 3 of 3 files |
 | Save | own 0; derived 3 of 3 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -41,7 +41,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/craft_common/craft/craftskill_spd.cks` (976 bytes): 121 records of `cCraftSkillSpdData` (16 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/craft_common/craft/craftskill_spd.cks` (976 bytes): 121 records of `cCraftSkillSpdData` (16 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mSpdRate1` | `mSpdRate2` |
 | --- | --- |
@@ -58,7 +58,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 An `rCraftSkillSpd` (`craftskill_spd.cks`) holds the production-speed rates per craft level (121 rows), two kinds per row in per mille: `cCraftSkill::getSpdRate(type, Lv)` reads row `Lv`, kind 0 or 1.
 
 <!-- data-model:generated begin -->
-The classes `rCraftSkillSpd` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rCraftSkillSpd` holds its data in: 2 types with 2 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rCraftSkillSpd.mmd"
@@ -93,18 +93,10 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cCraftSkill::getSpdRate` (`shared/cCraftSkill.cpp`)
-- `cCraftSkill::getSpdResource` (`shared/cCraftSkill.cpp`)
-- `cCraftSkill::setSpdResource` (`shared/cCraftSkill.cpp`)
-- `cCraftSkillSpdData::MyDTI::newInstance` (`rCraftSkillSpd/rCraftSkillSpd.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rCraftSkillSpd/rCraftSkillSpd.cpp`)
-- `getDataNum` (`rCraftSkillSpd/rCraftSkillSpd.cpp`)
-- `load` (`rCraftSkillSpd/rCraftSkillSpd.cpp`)
-- `loadCore` (`rCraftSkillSpd/rCraftSkillSpd.cpp`)
-- `save` (`derived/rCraftSkillSpd.save.cpp`)
-- `~rTbl2` (`rCraftSkillSpd/rCraftSkillSpd.cpp`)
+- `cCraftSkill::getSpdRate` (`recompilation/src/DD_ONLINE/prog/cCraftSkill.cpp`)
+- `cCraftSkill::getSpdResource` (`recompilation/src/DD_ONLINE/prog/cCraftSkill.cpp`)
+- `cCraftSkill::setSpdResource` (`recompilation/src/DD_ONLINE/prog/cCraftSkill.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rCraftSkillSpd`, which the export leaves out
 
 <!-- data-model:generated end -->
 

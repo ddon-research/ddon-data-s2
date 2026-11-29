@@ -24,7 +24,7 @@ The custom skills NPCs fight with: each record gives a think (AI) id, up to four
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 1 of 1 file (all-roots run t649; golden t661 the same) |
+| Load | 1 of 1 file |
 | Save | own 0; derived 1 of 1 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -43,7 +43,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/npc/npc_common/obj/npc/npccustom.ncs` (1,064 bytes): 48 records of `cNpcCustomSkill` (32 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/npc/npc_common/obj/npc/npccustom.ncs` (1,064 bytes): 48 records of `cNpcCustomSkill` (32 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
 | --- | --- | --- | --- | --- | --- |
@@ -63,7 +63,7 @@ The first 8 of 10 members. [ddon-extractor](../../glossary.md#ddon-extractor)'s 
 The custom skills NPCs fight with: 48 [`cNpcCustomSkill`](../../data-classes/game-data-tables/cNpcCustomSkill.md) records keyed by think (AI) id, which `sNpcManager::getNpcCustomSkill` looks up; four skills with levels (255: none) and a mask of normal skills.
 
 <!-- data-model:generated begin -->
-The classes `rNpcCustomSkill` holds its data in, from the DWARF layout records: 2 types with 10 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rNpcCustomSkill` holds its data in: 2 types with 10 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rNpcCustomSkill.mmd"
@@ -98,16 +98,8 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cNpcCustomSkill::MyDTI::newInstance` (`rNpcCustomSkill/rNpcCustomSkill.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rNpcCustomSkill/rNpcCustomSkill.cpp`)
-- `getDataNum` (`rNpcCustomSkill/rNpcCustomSkill.cpp`)
-- `load` (`rNpcCustomSkill/rNpcCustomSkill.cpp`)
-- `loadCore` (`rNpcCustomSkill/rNpcCustomSkill.cpp`)
-- `sNpcManager::getNpcCustomSkill` (`rLayout/sNpcManager.cpp`)
-- `save` (`derived/rNpcCustomSkill.save.cpp`)
-- `~rTbl2` (`rNpcCustomSkill/rNpcCustomSkill.cpp`)
+- `sNpcManager::getNpcCustomSkill` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rNpcCustomSkill`, which the export leaves out
 
 <!-- data-model:generated end -->
 

@@ -21,15 +21,15 @@
 
 ## Values
 
-No `cNodeParam<rGrass::cCluster>` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 429 files of the resource classes that hold `cNodeParam<rGrass::cCluster>`; no value of `cNodeParam<rGrass::cCluster>` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-No function outside these classes' own methods names them.
+No function outside the class's own methods names it.
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rGrass`](../../resource-classes/stage-and-map/rGrass.md)
+- The resource class: [`rGrass`](../../resource-classes/stage-and-map/rGrass.md)
 
 <!-- data-model:generated end -->

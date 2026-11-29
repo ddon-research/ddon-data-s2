@@ -114,21 +114,13 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cMagicChantParam::MyDTI::newInstance` (`rMagicChantParam/rMagicChantParam.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rMagicChantParam/rMagicChantParam.cpp`)
-- `getDataNum` (`rMagicChantParam/rMagicChantParam.cpp`)
-- `load` (`rMagicChantParam/rMagicChantParam.cpp`)
-- `loadCore` (`rMagicChantParam/rMagicChantParam.cpp`)
-- `rMagicChantParam::loadData` (`rMagicChantParam/rMagicChantParam.cpp`)
-- `table_rMagicChantParam` (`derived/rMagicChantParam.save.cpp`)
-- `~rTbl2` (`rMagicChantParam/rMagicChantParam.cpp`)
+- `rMagicChantParam::loadData` (`recompilation/src/DD_ONLINE/prog/rMagicChantParam.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rMagicChantParam`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rMagicChantParam`](../../resource-classes/game-data-tables/rMagicChantParam.md)
+- The resource class: [`rMagicChantParam`](../../resource-classes/game-data-tables/rMagicChantParam.md)
 
 <!-- data-model:generated end -->
 

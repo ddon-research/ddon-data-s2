@@ -24,7 +24,7 @@ Stat sheets keyed by id: each record gives an HP rate, experience, physical and 
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 1 of 1 file (all-roots run t649) |
+| Load | 1 of 1 file |
 | Save | own 0; derived 1 of 1 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -56,7 +56,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/game_common/param/named_param.ndp` (63,404 bytes): 1174 records of `cNamedParam` (64 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/game_common/param/named_param.ndp` (63,404 bytes): 1174 records of `cNamedParam` (64 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
 | --- | --- | --- | --- | --- | --- |
@@ -76,7 +76,7 @@ The first 8 of 24 members. [ddon-extractor](../../glossary.md#ddon-extractor)'s 
 The named variants of enemies ("Bounty", "Training", "Final Training", "Treasure Guard", "Mutated", "Dangerous"): each [`cNamedParam`](../../data-classes/game-data-tables/cNamedParam.md) gives the name, how it joins the enemy's own (`NAMED_TYPE`: prefix, suffix, replace) and the variant's stats as percentages of the enemy's, 100 being unchanged. `sSetManager::getNamedData` finds a record by its id. See [Enemy behaviour tables](../../../explanation/resources/enemy-behaviour-tables.md).
 
 <!-- data-model:generated begin -->
-The classes `rNamedParam` holds its data in, from the DWARF layout records: 2 types with 24 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rNamedParam` holds its data in: 2 types with 24 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rNamedParam.mmd"
@@ -111,35 +111,28 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cCycle04QuestManager::cCycle04QuestManager` (`shared/cCycle04QuestManager.cpp`)
-- `cCycle04QuestManager::getRaidBossEnemyParam` (`shared/cCycle04QuestManager.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rNamedParam/rNamedParam.cpp`)
-- `getDataNum` (`rNamedParam/rNamedParam.cpp`)
-- `load` (`rNamedParam/rNamedParam.cpp`)
-- `loadCore` (`rNamedParam/rNamedParam.cpp`)
-- `sQuestManagerExt::getRaidBossEnemyParam` (`shared/sQuestManagerExt.cpp`)
-- `sSetManager::getNamedData` (`shared/sSetManager.cpp`)
-- `sSetManager::getNamedMessage` (`shared/sSetManager.cpp`)
-- `save` (`derived/rNamedParam.save.cpp`)
-- `uCharacter::getNamedParam` (`shared/uCharacter.cpp`)
-- `~rTbl2` (`rNamedParam/rNamedParam.cpp`)
+- `cCycle04QuestManager::cCycle04QuestManager` (`recompilation/src/DD_ONLINE/prog/cCycle04QuestManager.cpp`)
+- `cCycle04QuestManager::getRaidBossEnemyParam` (`recompilation/src/DD_ONLINE/prog/cCycle04QuestManager.cpp`)
+- `sQuestManagerExt::getRaidBossEnemyParam` (`recompilation/src/DD_ONLINE/prog/sQuestManagerExt.cpp`)
+- `sSetManager::getNamedData` (`recompilation/src/DD_ONLINE/prog/sSetManager.cpp`)
+- `sSetManager::getNamedMessage` (`recompilation/src/DD_ONLINE/prog/sSetManager.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rNamedParam`, which the export leaves out
+- `uCharacter::getNamedParam` (`recompilation/src/DD_ONLINE/prog/uCharacter.cpp`)
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-From the reconstruction's own `load`, run over the client's files: 1174 records of `cNamedParam` in 1 file. Generated from the client's files; do not edit by hand.
+From the reconstruction's own `load`, run over the client's files: 1,174 records of `cNamedParam` in 1 file. Generated from the client's files; do not edit by hand.
 
-ddon-extractor's JSON agrees on all 28176 values compared in 1 file.
+ddon-extractor's JSON agrees on all 28,176 values compared in 1 file.
 
 #### Records per file
 
 | Files | Records | Fewest | Median | Most |
 | --- | --- | --- | --- | --- |
-| 1 | 1174 | 1174 | 1174 | 1174 |
+| 1 | 1,174 | 1,174 | 1,174 | 1,174 |
 
 #### Records by path
 
@@ -147,36 +140,36 @@ Each run of digits is `#`.
 
 | Path | Files | Records |
 | --- | --- | --- |
-| `nativePC/rom/game_common/param/*.ndp` | 1 | 1174 |
+| `nativePC/rom/game_common/param/*.ndp` | 1 | 1,174 |
 
 #### Field values
 
 | Field | Offset | Values | Distinct | Least | Greatest | Commonest |
 | --- | --- | --- | --- | --- | --- | --- |
-| `mID` | 0x8 | 1174 | 1174 | `47` | `1713` | `1000` (1), `1001` (1), `1002` (1) |
-| `mType` | 0xc | 1174 | 4 | `1` | `4` | `2` (760), `4` (349), `3` (61) |
-| `mHpRate` | 0x10 | 1174 | 49 | `20` | `1000` | `100` (669), `110` (76), `80` (63) |
-| `mExperience` | 0x14 | 1174 | 16 | `0` | `1000` | `100` (679), `0` (267), `200` (155) |
-| `mAttackBasePhys` | 0x16 | 1174 | 37 | `0` | `380` | `100` (775), `110` (112), `120` (85) |
-| `mAttackWepPhys` | 0x18 | 1174 | 16 | `0` | `150` | `100` (1129), `120` (20), `110` (4) |
-| `mDefenceBasePhys` | 0x1a | 1174 | 30 | `25` | `1000` | `100` (994), `60` (37), `80` (28) |
-| `mDefenceWepPhys` | 0x1c | 1174 | 13 | `50` | `1000` | `100` (1146), `300` (8), `120` (4) |
-| `mAttackBaseMagic` | 0x1e | 1174 | 32 | `15` | `500` | `100` (887), `120` (75), `110` (49) |
-| `mAttackWepMagic` | 0x20 | 1174 | 14 | `45` | `150` | `100` (1140), `120` (15), `104` (3) |
-| `mDefenceBaseMagic` | 0x22 | 1174 | 28 | `25` | `1000` | `100` (975), `60` (37), `80` (31) |
-| `mDefenceWepMagic` | 0x24 | 1174 | 14 | `50` | `1000` | `100` (1142), `300` (11), `80` (6) |
-| `mPower` | 0x26 | 1174 | 1 | `100` | `100` | `100` (1174) |
-| `mGuardDefenceBase` | 0x28 | 1174 | 2 | `100` | `120` | `100` (1173), `120` (1) |
-| `mGuardDefenceWep` | 0x2a | 1174 | 1 | `100` | `100` | `100` (1174) |
-| `mShrinkEnduranceMain` | 0x2c | 1174 | 32 | `10` | `1000` | `100` (942), `200` (53), `150` (24) |
-| `mBlowEnduranceMain` | 0x2e | 1174 | 30 | `10` | `1000` | `100` (958), `200` (53), `150` (24) |
-| `mDownEnduranceMain` | 0x30 | 1174 | 30 | `5` | `1000` | `100` (956), `125` (26), `200` (25) |
-| `mShakeEnduranceMain` | 0x32 | 1174 | 32 | `10` | `1000` | `100` (934), `120` (37), `75` (36) |
-| `mHpSub` | 0x34 | 1174 | 37 | `0` | `1000` | `100` (913), `200` (43), `50` (29) |
-| `mShrinkEnduranceSub` | 0x36 | 1174 | 30 | `10` | `1000` | `100` (1019), `200` (46), `150` (17) |
-| `mBlowEnduranceSub` | 0x38 | 1174 | 30 | `10` | `1000` | `100` (1028), `200` (44), `150` (16) |
-| `mOcdEndurance` | 0x3a | 1174 | 29 | `10` | `700` | `100` (958), `150` (67), `200` (23) |
-| `mAilmentDamage` | 0x3c | 1174 | 22 | `10` | `350` | `100` (1007), `150` (57), `30` (39) |
+| `mID` | 0x8 | 1,174 | 1,174 | `47` | `1713` | `1000` (1), `1001` (1), `1002` (1) |
+| `mType` | 0xc | 1,174 | 4 | `1` | `4` | `2` (760), `4` (349), `3` (61) |
+| `mHpRate` | 0x10 | 1,174 | 49 | `20` | `1000` | `100` (669), `110` (76), `80` (63) |
+| `mExperience` | 0x14 | 1,174 | 16 | `0` | `1000` | `100` (679), `0` (267), `200` (155) |
+| `mAttackBasePhys` | 0x16 | 1,174 | 37 | `0` | `380` | `100` (775), `110` (112), `120` (85) |
+| `mAttackWepPhys` | 0x18 | 1,174 | 16 | `0` | `150` | `100` (1,129), `120` (20), `110` (4) |
+| `mDefenceBasePhys` | 0x1a | 1,174 | 30 | `25` | `1000` | `100` (994), `60` (37), `80` (28) |
+| `mDefenceWepPhys` | 0x1c | 1,174 | 13 | `50` | `1000` | `100` (1,146), `300` (8), `120` (4) |
+| `mAttackBaseMagic` | 0x1e | 1,174 | 32 | `15` | `500` | `100` (887), `120` (75), `110` (49) |
+| `mAttackWepMagic` | 0x20 | 1,174 | 14 | `45` | `150` | `100` (1,140), `120` (15), `104` (3) |
+| `mDefenceBaseMagic` | 0x22 | 1,174 | 28 | `25` | `1000` | `100` (975), `60` (37), `80` (31) |
+| `mDefenceWepMagic` | 0x24 | 1,174 | 14 | `50` | `1000` | `100` (1,142), `300` (11), `80` (6) |
+| `mPower` | 0x26 | 1,174 | 1 | `100` | `100` | `100` (1,174) |
+| `mGuardDefenceBase` | 0x28 | 1,174 | 2 | `100` | `120` | `100` (1,173), `120` (1) |
+| `mGuardDefenceWep` | 0x2a | 1,174 | 1 | `100` | `100` | `100` (1,174) |
+| `mShrinkEnduranceMain` | 0x2c | 1,174 | 32 | `10` | `1000` | `100` (942), `200` (53), `150` (24) |
+| `mBlowEnduranceMain` | 0x2e | 1,174 | 30 | `10` | `1000` | `100` (958), `200` (53), `150` (24) |
+| `mDownEnduranceMain` | 0x30 | 1,174 | 30 | `5` | `1000` | `100` (956), `125` (26), `200` (25) |
+| `mShakeEnduranceMain` | 0x32 | 1,174 | 32 | `10` | `1000` | `100` (934), `120` (37), `75` (36) |
+| `mHpSub` | 0x34 | 1,174 | 37 | `0` | `1000` | `100` (913), `200` (43), `50` (29) |
+| `mShrinkEnduranceSub` | 0x36 | 1,174 | 30 | `10` | `1000` | `100` (1,019), `200` (46), `150` (17) |
+| `mBlowEnduranceSub` | 0x38 | 1,174 | 30 | `10` | `1000` | `100` (1,028), `200` (44), `150` (16) |
+| `mOcdEndurance` | 0x3a | 1,174 | 29 | `10` | `700` | `100` (958), `150` (67), `200` (23) |
+| `mAilmentDamage` | 0x3c | 1,174 | 22 | `10` | `350` | `100` (1,007), `150` (57), `30` (39) |
 
 #### Decoded sample
 

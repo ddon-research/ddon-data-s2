@@ -24,7 +24,7 @@ The rules between "Ocd" states: each record gives an Ocd id, its class and rank,
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 1 of 1 file (all-roots run t649; golden t661 the same) |
+| Load | 1 of 1 file |
 | Save | own 0; derived 1 of 1 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -50,7 +50,7 @@ Each array is read element by element in its own loop. `mOcdLank` is DWARF's spe
 
 ## Sample values
 
-`nativePC/rom/game_common/etc/ocdPriority.opp` (6,983 bytes): 75 records of `cOcdPriorityParam` (104 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/game_common/etc/ocdPriority.opp` (6,983 bytes): 75 records of `cOcdPriorityParam` (104 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mOcdUID` | `mOcdClass` | `mOcdLank` | `mIsMultiApply` | `mIsMultiNumLimit` | `mMultiApplyNum` |
 | --- | --- | --- | --- | --- | --- |
@@ -67,7 +67,7 @@ Each array is read element by element in its own loop. `mOcdLank` is DWARF's spe
 The rules between the 75 conditions: each [`cOcdPriorityParam`](../../data-classes/game-data-tables/cOcdPriorityParam.md) gives a condition's class and rank, whether it stacks, and which of the 27 good, 31 bad, 5 enchant, 9 human and 3 enemy conditions it removes. See [Object conditions](../../../explanation/resources/object-conditions.md).
 
 <!-- data-model:generated begin -->
-The classes `rOcdPriorityParam` holds its data in, from the DWARF layout records: 2 types with 11 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rOcdPriorityParam` holds its data in: 2 types with 11 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rOcdPriorityParam.mmd"
@@ -102,18 +102,10 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cOcdBase::setup` (`shared/cOcdBase.cpp`)
-- `cOcdPriorityParam::MyDTI::newInstance` (`rOcdPriorityParam/cOcdPriority.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rOcdPriorityParam/rOcdPriority.cpp`)
-- `getDataNum` (`rOcdPriorityParam/rOcdPriority.cpp`)
-- `load` (`rOcdPriorityParam/rOcdPriority.cpp`)
-- `loadCore` (`rOcdPriorityParam/rOcdPriority.cpp`)
-- `sObjCondition::createResource` (`shared/sObjCondition.cpp`)
-- `sObjCondition::getPriorityData` (`shared/sObjCondition.cpp`)
-- `save` (`derived/rOcdPriorityParam.save.cpp`)
-- `~rTbl2` (`rOcdPriorityParam/rOcdPriority.cpp`)
+- `cOcdBase::setup` (`recompilation/src/DD_ONLINE/prog/cOcdBase.cpp`)
+- `sObjCondition::createResource` (`recompilation/src/DD_ONLINE/prog/sObjCondition.cpp`)
+- `sObjCondition::getPriorityData` (`recompilation/src/DD_ONLINE/prog/sObjCondition.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rOcdPriorityParam`, which the export leaves out
 
 <!-- data-model:generated end -->
 

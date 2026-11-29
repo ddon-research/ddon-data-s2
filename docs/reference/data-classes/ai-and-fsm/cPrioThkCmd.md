@@ -17,17 +17,15 @@ No data members.
 
 ## Values
 
-No `cPrioThkCmd` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 1 file of the resource classes that hold `cPrioThkCmd`; no value of `cPrioThkCmd` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `cPrioThkCmd::MyDTI::newInstance` (`shared/rPriorityThink.cpp`)
-- `nDDOIO::readMtArrayEx` (`shared/rPriorityThink.cpp`)
-- `~MtTypedArray` (`shared/rPriorityThink.cpp`)
+No function outside the class's own methods names it.
 
 ## Related
 
 - Base: [`cAIResource`](cAIResource.md)
-- The resource: [`rPriorityThink`](../../resource-classes/ai-and-fsm/rPriorityThink.md)
+- The resource class: [`rPriorityThink`](../../resource-classes/ai-and-fsm/rPriorityThink.md)
 
 <!-- data-model:generated end -->

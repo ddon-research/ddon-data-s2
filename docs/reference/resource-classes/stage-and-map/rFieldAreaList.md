@@ -60,7 +60,7 @@ The first 8 of 9 members.
 The field area list divides the world into its five field areas: [Lestania](../../glossary.md#lestania), Mergoda Lower Level, Mergoda Royal Palace Level, Bloodbane Isle and Phindym. Each names its field stages (Phindym's are Farana Plains, Elan Water Grove, Kingal Canyon and Morrow Forest), the stages that belong to it, its land and its name in `field_area_name.gmd`. [How a stage is put together](../../../explanation/resources/stage-structure.md) shows how lands, field areas and stages nest.
 
 <!-- data-model:generated begin -->
-The classes `rFieldAreaList` holds its data in, from the DWARF layout records: 5 types with 8 fields, 5 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rFieldAreaList` holds its data in: 5 types with 8 fields; of the types, its own code names 5 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rFieldAreaList.mmd"
@@ -129,21 +129,19 @@ No data members.
 
 ### Readers
 
-- `cQuestMarkerManager::callbackChangeFieldArea` (`shared/cQuestMarkerManager.cpp`)
-- `nDDOIO::readMtArray` (`shared/rFieldAreaList.cpp`)
-- `sGUIExt::cMap::getStageNoDisplayedMap` (`shared/sGUIExt.cpp`)
-- `sMarker::getFieldAreaInfo` (`rCharacterEditCameraParam/sMarker.cpp`)
-- `sMarker::getFieldAreaName` (`rCharacterEditCameraParam/sMarker.cpp`)
-- `sMarker::initGame` (`rCharacterEditCameraParam/sMarker.cpp`)
-- `sMarker::isLoadFieldAreaResource` (`rCharacterEditCameraParam/sMarker.cpp`)
-- `~MtTypedArray` (`shared/rFieldAreaList.cpp`)
+- `cQuestMarkerManager::callbackChangeFieldArea` (`recompilation/src/DD_ONLINE/prog/cQuestMarkerManager.cpp`)
+- `sGUIExt::cMap::getStageNoDisplayedMap` (`recompilation/src/DD_ONLINE/prog/sGUIExt.cpp`)
+- `sMarker::getFieldAreaInfo` (`recompilation/src/DD_ONLINE/prog/sMarker.cpp`)
+- `sMarker::getFieldAreaName` (`recompilation/src/DD_ONLINE/prog/sMarker.cpp`)
+- `sMarker::initGame` (`recompilation/src/DD_ONLINE/prog/sMarker.cpp`)
+- `sMarker::isLoadFieldAreaResource` (`recompilation/src/DD_ONLINE/prog/sMarker.cpp`)
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 5 records in 1 file. Generated from the client's files; do not edit by hand.
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (no value of these files is recorded from the reconstruction's own `load`): 5 records in 1 file. The values below are the extractor's reading, which the reconstruction does not confirm: where its decoder slips, they are not the class's values. Generated from the client's files; do not edit by hand.
 
 #### Records per file
 
@@ -181,7 +179,7 @@ Each run of digits is `#`.
 | `BelongStageNoList[].StageName.Jp` |  | 8 | 7 |  |  | `"Mergodan Residence"` (2), `"An Alchemist's Home"` (1), `"Elixir Refining Chamber"` (1) |
 | `BelongStageNoList[].StageNo` |  | 9 | 9 | `578` | `843` | `578` (1), `602` (1), `611` (1) |
 
-Names from [`names.tsv`](../../names/names.tsv), the game's message files: `ui/gui_cmn/ui/00_message/common/area_list.gmd` (`AREA_NAME_12`).
+The names come from the game's message files (`area_list.gmd`), joined to the ids as the [name index](../../names/index.md) describes.
 
 #### Classes the extractor names
 

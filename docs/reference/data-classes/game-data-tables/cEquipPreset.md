@@ -26,26 +26,18 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 | --- | --- | --- | --- | --- | --- | --- |
 | `mItemId` | 0x8 | 210 | 70 | `0` | `9902` (Benefit Cloak) | `0` (65), `997` (Limber Metal Hose) (7), `1012` (Wiseman Cloak) (4) |
 
-Names from [`names.tsv`](../../names/names.tsv), the game's message files: `ui/gui_cmn/ui/00_message/common/item_name.gmd` (`ITEM_NAME_12055`, `ITEM_NAME_12431`, `ITEM_NAME_12676`).
+The names come from the game's message files (`item_name.gmd`), joined to the ids as the [name index](../../names/index.md) describes.
 
 ## Where the code reads it
 
-- `allocData` (`rEquipPreset/rEquipPreset.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cEquipPreset::MyDTI::newInstance` (`rEquipPreset/rEquipPreset.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rEquipPreset/rEquipPreset.cpp`)
-- `getDataNum` (`rEquipPreset/rEquipPreset.cpp`)
-- `load` (`rEquipPreset/rEquipPreset.cpp`)
-- `loadCore` (`rEquipPreset/rEquipPreset.cpp`)
-- `rEquipPreset::loadCore` (`rEquipPreset/rEquipPreset.cpp`)
-- `rEquipPreset::loadData` (`rEquipPreset/rEquipPreset.cpp`)
-- `save` (`derived/rEquipPreset.save.cpp`)
-- `~rTbl2` (`rEquipPreset/rEquipPreset.cpp`)
+- `rEquipPreset::loadCore` (`recompilation/src/DD_ONLINE/prog/rEquipPreset.cpp`)
+- `rEquipPreset::loadData` (`recompilation/src/DD_ONLINE/prog/rEquipPreset.cpp`)
+- `rTbl2<cEquipPreset>::allocData` (`recompilation/src/DD_ONLINE/prog/rEquipPreset.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rEquipPreset`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rEquipPreset`](../../resource-classes/game-data-tables/rEquipPreset.md)
+- The resource class: [`rEquipPreset`](../../resource-classes/game-data-tables/rEquipPreset.md)
 
 <!-- data-model:generated end -->

@@ -37,7 +37,7 @@ The outline effects drawn around characters: per entry its priority, length and 
 The outline effects drawn around characters: priority, timing, colours and balance as key-framed values, and an optional shader mode. The names are the evidence; no reader is examined.
 
 <!-- data-model:generated begin -->
-The classes `rOutlineParamList` holds its data in, from the DWARF layout records: 2 types with 17 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rOutlineParamList` holds its data in: 2 types with 17 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rOutlineParamList.mmd"
@@ -74,17 +74,16 @@ No data members.
 
 ### Readers
 
-- `cOutlineCtrl::request` (`shared/rOutlineParamList.cpp`)
-- `cOutlineParam::MyDTI::newInstance` (`shared/rOutlineParamList.cpp`)
-- `cpOcdCtrl::setupOcdCycleEffect` (`shared/cpOcdCtrl.cpp`)
-- `sEffectExt::getOutlineParam` (`shared/sEffectExt.cpp`)
+- `cOutlineCtrl::request` (`recompilation/src/DD_ONLINE/prog/rOutlineParamList.cpp`)
+- `cpOcdCtrl::setupOcdCycleEffect` (`recompilation/src/DD_ONLINE/prog/cpOcdCtrl.cpp`)
+- `sEffectExt::getOutlineParam` (`recompilation/src/DD_ONLINE/prog/sEffectExt.cpp`)
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (1 file read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+No value source: the reconstruction's own `load` ran over 1 file of this class, and no value of them is recorded; ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
 
 <!-- data-model:statistics end -->
 

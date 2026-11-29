@@ -34,7 +34,7 @@ A default [rTbl2](../../formats/rtbl2.md) table. `loadData` (0x645cd0) reads eac
 
 ## Sample values
 
-`nativePC/rom/ui/uGUIAreaMaster/ui/00_param/master/am_spot_detail_01.amsd` (1,693 bytes): 17 records of `cAreaMasterSpotDetailData` (80 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/ui/uGUIAreaMaster/ui/00_param/master/am_spot_detail_01.amsd` (1,693 bytes): 17 records of `cAreaMasterSpotDetailData` (80 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mSpotId` | `mItemArray` † | `mEnemyArray` † |
 | --- | --- | --- |
@@ -51,7 +51,7 @@ A default [rTbl2](../../formats/rtbl2.md) table. `loadData` (0x645cd0) reads eac
 What each spot holds: the items found there and the enemies met, by item and enemy group id. In area 1, spot 460 "Hidell Plains" lists Clear Water and Thin Wood, Goblins and Goblin Fighters.
 
 <!-- data-model:generated begin -->
-The classes `rAreaMasterSpotDetailData` holds its data in, from the DWARF layout records: 5 types with 10 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rAreaMasterSpotDetailData` holds its data in: 5 types with 10 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rAreaMasterSpotDetailData.mmd"
@@ -89,21 +89,8 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rAreaMasterSpotData.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cAreaMasterSpotDetailData::MyDTI::newInstance` (`shared/rAreaMasterSpotData.cpp`)
-- `cSpotEnemyData::MyDTI::newInstance` (`shared/rAreaMasterSpotData.cpp`)
-- `cSpotItemData::MyDTI::newInstance` (`shared/rAreaMasterSpotData.cpp`)
-- `cUIResource::MyDTI::newInstance` (`shared/cUIObject.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rAreaMasterSpotData.cpp`)
-- `getDataNum` (`shared/rAreaMasterSpotData.cpp`)
-- `load` (`shared/rAreaMasterSpotData.cpp`)
-- `loadCore` (`shared/rAreaMasterSpotData.cpp`)
-- `nDDOIO::readMtArray` (`shared/rAreaMasterSpotData.cpp`)
-- `save` (`derived/rAreaMasterSpotDetailData.save.cpp`)
-- `~MtTypedArray` (`shared/rAreaMasterSpotData.cpp`)
-- `~rTbl2` (`shared/rAreaMasterSpotData.cpp`)
+- `rTbl2<cAreaMasterSpotDetailData>::allocData` (`recompilation/src/DD_ONLINE/prog/rAreaMasterSpotData.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rAreaMasterSpotDetailData`, which the export leaves out
 
 <!-- data-model:generated end -->
 
@@ -134,7 +121,7 @@ Each run of digits is `#`.
 | --- | --- | --- | --- | --- | --- | --- |
 | `mSpotId` | 0x8 | 246 | 246 | `460` (Hidell Plains) | `953` (円形舞踊場 *(JP)*) | `460` (Hidell Plains) (1), `461` (Breya Coast) (1), `462` (Betland Plains) (1) |
 
-Names from [`names.tsv`](../../names/names.tsv), the game's message files: `ui/gui_cmn/ui/00_message/common/spot_name.gmd` (`SPOT_NAME_460`, `SPOT_NAME_461`, `SPOT_NAME_462`, `SPOT_NAME_953`).
+The names come from the game's message files (`spot_name.gmd`), joined to the ids as the [name index](../../names/index.md) describes.
 
 #### Decoded sample
 

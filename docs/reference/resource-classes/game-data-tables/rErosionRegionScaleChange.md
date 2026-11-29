@@ -24,7 +24,7 @@ How an [erosion](../../glossary.md#erosion) region's scale changes: each record 
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 1 of 1 file (all-roots run t649; golden t661 the same) |
+| Load | 1 of 1 file |
 | Save | own 0; derived 1 of 1 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -41,7 +41,7 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cErosionRegionScaleChange>::l
 
 ## Sample values
 
-`nativePC/rom/em_common/obj/em/emParams/emErosionScaleChange.scl_change` (56 bytes): 3 records of `cErosionRegionScaleChange` (48 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/em_common/obj/em/emParams/emErosionScaleChange.scl_change` (56 bytes): 3 records of `cErosionRegionScaleChange` (48 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mChangeFrame` |
 | --- |
@@ -56,7 +56,7 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cErosionRegionScaleChange>::l
 How an eroded region's size changes: three [`cErosionRegionScaleChange`](../../data-classes/game-data-tables/cErosionRegionScaleChange.md) records, a starting scale and the frames the change takes, in one file all enemies share (`em_common/obj/em/emParams/emErosionScaleChange.scl_change`). See [Erosion](../../../explanation/resources/erosion.md).
 
 <!-- data-model:generated begin -->
-The classes `rErosionRegionScaleChange` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rErosionRegionScaleChange` holds its data in: 2 types with 2 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rErosionRegionScaleChange.mmd"
@@ -91,16 +91,8 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cErosionRegionScaleChange::MyDTI::newInstance` (`rErosionRegionScaleChange/rErosionRegionScaleChange.cpp`)
-- `cpErosionEnemy::setErosionScaleChangeRes` (`shared/cpErosionEnemy.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rErosionRegionScaleChange/rErosionRegionScaleChange.cpp`)
-- `getDataNum` (`rErosionRegionScaleChange/rErosionRegionScaleChange.cpp`)
-- `load` (`rErosionRegionScaleChange/rErosionRegionScaleChange.cpp`)
-- `loadCore` (`rErosionRegionScaleChange/rErosionRegionScaleChange.cpp`)
-- `save` (`derived/rErosionRegionScaleChange.save.cpp`)
-- `~rTbl2` (`rErosionRegionScaleChange/rErosionRegionScaleChange.cpp`)
+- `cpErosionEnemy::setErosionScaleChangeRes` (`recompilation/src/DD_ONLINE/prog/cpErosionEnemy.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rErosionRegionScaleChange`, which the export leaves out
 
 <!-- data-model:generated end -->
 

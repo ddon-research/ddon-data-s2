@@ -26,40 +26,32 @@
 
 ## Values
 
-Over every file in which the reconstruction's own `load`, run over the client's files, stored `cEnemyLocalEstTable` records: 1349 records in 223 files. Generated from the client's files; do not edit by hand.
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cEnemyLocalEstTable` records: 1,349 records in 223 files. Generated from the client's files; do not edit by hand.
 
 ### Field values
 
 | Field | Offset | Values | Distinct | Least | Greatest | Commonest |
 | --- | --- | --- | --- | --- | --- | --- |
-| `mIdx` | 0x8 | 1349 | 40 | `1` | `40` | `1` (524), `2` (229), `3` (153) |
-| `mSetUpOff` | 0xc | 1349 | 2 |  |  | `false` (767), `true` (582) |
-| `mStatus` | 0x10 | 1349 | 5 | `1` | `10` | `8` (582), `6` (547), `9` (209) |
-| `mBitNo` | 0x14 | 1349 | 22 | `0` | `102` | `0` (235), `1` (210), `2` (209) |
-| `mCheckBit` | 0x18 | 1349 | 2 |  |  | `true` (934), `false` (415) |
-| `mPlayAlways` | 0x19 | 1349 | 2 |  |  | `true` (752), `false` (597) |
-| `mControlType` | 0x1c | 1349 | 6 | `1` | `23` | `4` (533), `2` (504), `3` (249) |
-| `mControlIndex` | 0x20 | 1349 | 36 | `0` | `35` | `1` (358), `2` (270), `3` (253) |
-| `mBitContrlCommand` | 0x24 | 1349 | 4 | `0` | `4` | `4` (1241), `0` (95), `2` (11) |
+| `mIdx` | 0x8 | 1,349 | 40 | `1` | `40` | `1` (524), `2` (229), `3` (153) |
+| `mSetUpOff` | 0xc | 1,349 | 2 |  |  | `false` (767), `true` (582) |
+| `mStatus` | 0x10 | 1,349 | 5 | `1` | `10` | `8` (582), `6` (547), `9` (209) |
+| `mBitNo` | 0x14 | 1,349 | 22 | `0` | `102` | `0` (235), `1` (210), `2` (209) |
+| `mCheckBit` | 0x18 | 1,349 | 2 |  |  | `true` (934), `false` (415) |
+| `mPlayAlways` | 0x19 | 1,349 | 2 |  |  | `true` (752), `false` (597) |
+| `mControlType` | 0x1c | 1,349 | 6 | `1` | `23` | `4` (533), `2` (504), `3` (249) |
+| `mControlIndex` | 0x20 | 1,349 | 36 | `0` | `35` | `1` (358), `2` (270), `3` (253) |
+| `mBitContrlCommand` | 0x24 | 1,349 | 4 | `0` | `4` | `4` (1,241), `0` (95), `2` (11) |
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cEnemyLocalEstTable::MyDTI::newInstance` (`rEnemyLocalEst/rEnemyLocalEst.cpp`)
-- `cpEnemyLocalEst::checkStatusPartsNo` (`shared/cpEnemyLocalEst.cpp`)
-- `cpEnemyLocalEst::setPlay` (`shared/cpEnemyLocalEst.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rEnemyLocalEst/rEnemyLocalEst.cpp`)
-- `getDataNum` (`rEnemyLocalEst/rEnemyLocalEst.cpp`)
-- `load` (`rEnemyLocalEst/rEnemyLocalEst.cpp`)
-- `loadCore` (`rEnemyLocalEst/rEnemyLocalEst.cpp`)
-- `rEnemyLocalEst::loadData` (`rEnemyLocalEst/rEnemyLocalEst.cpp`)
-- `save` (`derived/rEnemyLocalEst.save.cpp`)
-- `~rTbl2` (`rEnemyLocalEst/rEnemyLocalEst.cpp`)
+- `cpEnemyLocalEst::checkStatusPartsNo` (`recompilation/src/DD_ONLINE/prog/cpEnemyLocalEst.cpp`)
+- `cpEnemyLocalEst::setPlay` (`recompilation/src/DD_ONLINE/prog/cpEnemyLocalEst.cpp`)
+- `rEnemyLocalEst::loadData` (`recompilation/src/DD_ONLINE/prog/rEnemyLocalEst.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rEnemyLocalEst`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rEnemyLocalEst`](../../resource-classes/game-data-tables/rEnemyLocalEst.md)
+- The resource class: [`rEnemyLocalEst`](../../resource-classes/game-data-tables/rEnemyLocalEst.md)
 
 <!-- data-model:generated end -->

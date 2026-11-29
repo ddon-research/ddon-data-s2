@@ -34,7 +34,7 @@ An [rTbl2](../../formats/rtbl2.md) table of `cMotionParam` records, read by `rTb
 
 ## Sample values
 
-`nativePC/rom/EM/EM010100/obj/em/em010100/motion/em010100_at/em010100_at.motparam` (3,336 bytes): 256 records of `cMotionParam` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/EM/EM010100/obj/em/em010100/motion/em010100_at/em010100_at.motparam` (3,336 bytes): 256 records of `cMotionParam` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mInterFrame` | `mIsContinue` | `mIKFlag` | `mIKFlagFSM` |
 | --- | --- | --- | --- |
@@ -49,7 +49,7 @@ An [rTbl2](../../formats/rtbl2.md) table of `cMotionParam` records, read by `rTb
 A motion parameter file goes with a motion list: one `cMotionParam` per motion number, 256 per file, giving the frames of the blend into the motion, whether it continues from the one before and which IK stays on while it plays. Over the 1,183 files nearly every record keeps the defaults (a blend of -1 frames, IK bits 4), so a file mostly marks the few motions that differ. [Character animation](../../../explanation/resources/character-animation.md) puts it beside the other files of a body.
 
 <!-- data-model:generated begin -->
-The classes `rMotionParam` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rMotionParam` holds its data in: 2 types with 4 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rMotionParam.mmd"
@@ -84,31 +84,23 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cMotionParam::MyDTI::newInstance` (`shared/rMotionParam.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rMotionParam.cpp`)
-- `getDataNum` (`shared/rMotionParam.cpp`)
-- `load` (`shared/rMotionParam.cpp`)
-- `loadCore` (`shared/rMotionParam.cpp`)
-- `save` (`derived/rMotionParam.save.cpp`)
-- `uCharacter::setMotionParam` (`shared/uCharacter.cpp`)
-- `uHuman::callbackPreSetMotion` (`shared/uHuman.cpp`)
-- `uMockUpModel::setMotionParam` (`shared/uMockUpModel.cpp`)
-- `~rTbl2` (`shared/rMotionParam.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rMotionParam`, which the export leaves out
+- `uCharacter::setMotionParam` (`recompilation/src/DD_ONLINE/prog/uCharacter.cpp`)
+- `uHuman::callbackPreSetMotion` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
+- `uMockUpModel::setMotionParam` (`recompilation/src/DD_ONLINE/prog/uMockUpModel.cpp`)
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-From the reconstruction's own `load`, run over the client's files: 302847 records of `cMotionParam` in 1183 files. Generated from the client's files; do not edit by hand.
+From the reconstruction's own `load`, run over the client's files: 302,847 records of `cMotionParam` in 1,183 files. Generated from the client's files; do not edit by hand.
 
 #### Records per file
 
 | Files | Records | Fewest | Median | Most |
 | --- | --- | --- | --- | --- |
-| 1183 | 302847 | 255 | 256 | 256 |
+| 1,183 | 302,847 | 255 | 256 | 256 |
 
 #### Records by path
 
@@ -116,16 +108,16 @@ Each run of digits is `#`.
 
 | Path | Files | Records |
 | --- | --- | --- |
-| `nativePC/rom/EM/EM#/obj/em/em#/motion/em#_co/*.motparam` | 303 | 77568 |
-| `nativePC/rom/EM/EM#/obj/em/em#/motion/em#_dm/*.motparam` | 298 | 76288 |
-| `nativePC/rom/EM/EM#/obj/em/em#/motion/em#_at/*.motparam` | 277 | 70912 |
-| `nativePC/rom/job#_cs#/obj/pl/pl#/motion/m#/m#_at/*.motparam` | 72 | 18432 |
-| `nativePC/rom/EM/EM#/obj/em/em#/motion/em#_at_#/*.motparam` | 69 | 17664 |
-| `nativePC/rom/EM/EM#/obj/pl/pl#/motion/m#/m#_em/*.motparam` | 56 | 14336 |
-| `nativePC/rom/EM/EM#/obj/em/em#/motion/em#_np/*.motparam` | 25 | 6400 |
-| `nativePC/rom/EM/EM#/obj/em/em#/motion/em#_ex/*.motparam` | 10 | 2560 |
-| `nativePC/rom/job#/obj/pl/pl#/motion/m#/m#_at/*.motparam` | 10 | 2559 |
-| `nativePC/rom/job#/obj/pl/pl#/motion/m#/m#_co/*.motparam` | 10 | 2560 |
+| `nativePC/rom/EM/EM#/obj/em/em#/motion/em#_co/*.motparam` | 303 | 77,568 |
+| `nativePC/rom/EM/EM#/obj/em/em#/motion/em#_dm/*.motparam` | 298 | 76,288 |
+| `nativePC/rom/EM/EM#/obj/em/em#/motion/em#_at/*.motparam` | 277 | 70,912 |
+| `nativePC/rom/job#_cs#/obj/pl/pl#/motion/m#/m#_at/*.motparam` | 72 | 18,432 |
+| `nativePC/rom/EM/EM#/obj/em/em#/motion/em#_at_#/*.motparam` | 69 | 17,664 |
+| `nativePC/rom/EM/EM#/obj/pl/pl#/motion/m#/m#_em/*.motparam` | 56 | 14,336 |
+| `nativePC/rom/EM/EM#/obj/em/em#/motion/em#_np/*.motparam` | 25 | 6,400 |
+| `nativePC/rom/EM/EM#/obj/em/em#/motion/em#_ex/*.motparam` | 10 | 2,560 |
+| `nativePC/rom/job#/obj/pl/pl#/motion/m#/m#_at/*.motparam` | 10 | 2,559 |
+| `nativePC/rom/job#/obj/pl/pl#/motion/m#/m#_co/*.motparam` | 10 | 2,560 |
 
 And 33 patterns more.
 
@@ -133,10 +125,10 @@ And 33 patterns more.
 
 | Field | Offset | Values | Distinct | Least | Greatest | Commonest |
 | --- | --- | --- | --- | --- | --- | --- |
-| `mInterFrame` | 0x8 | 302847 | 8 | `-1` | `20` | `-1` (299655), `0` (3098), `10` (42) |
-| `mIsContinue` | 0xc | 302847 | 2 |  |  | `false` (286547), `true` (16300) |
-| `mIKFlag` | 0x10 | 302847 | 5 | `0` | `13` | `4` (300652), `12` (1999), `5` (137) |
-| `mIKFlagFSM` | 0x14 | 302847 | 7 | `4` | `15` | `4` (300744), `12` (1996), `7` (60) |
+| `mInterFrame` | 0x8 | 302,847 | 8 | `-1` | `20` | `-1` (299,655), `0` (3,098), `10` (42) |
+| `mIsContinue` | 0xc | 302,847 | 2 |  |  | `false` (286,547), `true` (16,300) |
+| `mIKFlag` | 0x10 | 302,847 | 5 | `0` | `13` | `4` (300,652), `12` (1,999), `5` (137) |
+| `mIKFlagFSM` | 0x14 | 302,847 | 7 | `4` | `15` | `4` (300,744), `12` (1,996), `7` (60) |
 
 #### Decoded sample
 

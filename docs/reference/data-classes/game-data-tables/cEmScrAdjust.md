@@ -34,20 +34,12 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cEmScrAdjust::MyDTI::newInstance` (`rEmScrAdjust/rEmScrAdjust.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rEmScrAdjust/rEmScrAdjust.cpp`)
-- `getDataNum` (`rEmScrAdjust/rEmScrAdjust.cpp`)
-- `load` (`rEmScrAdjust/rEmScrAdjust.cpp`)
-- `loadCore` (`rEmScrAdjust/rEmScrAdjust.cpp`)
-- `rEmScrAdjust::loadData` (`rEmScrAdjust/rEmScrAdjust.cpp`)
-- `save` (`derived/rEmScrAdjust.save.cpp`)
-- `~rTbl2` (`rEmScrAdjust/rEmScrAdjust.cpp`)
+- `rEmScrAdjust::loadData` (`recompilation/src/DD_ONLINE/prog/rEmScrAdjust.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rEmScrAdjust`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rEmScrAdjust`](../../resource-classes/game-data-tables/rEmScrAdjust.md)
+- The resource class: [`rEmScrAdjust`](../../resource-classes/game-data-tables/rEmScrAdjust.md)
 
 <!-- data-model:generated end -->

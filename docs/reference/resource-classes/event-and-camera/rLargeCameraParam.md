@@ -34,7 +34,7 @@ An [rTbl2](../../formats/rtbl2.md) table of `cLargeCameraParam` records, read by
 
 ## Sample values
 
-`nativePC/rom/camera/param/em_large_camera.lcp` (2,337 bytes): 137 records of `cLargeCameraParam` (32 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/camera/param/em_large_camera.lcp` (2,337 bytes): 137 records of `cLargeCameraParam` (32 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mEmId` | `mRange1` | `mRange2` | `mCamera` | `mGroup` |
 | --- | --- | --- | --- | --- |
@@ -51,7 +51,7 @@ An [rTbl2](../../formats/rtbl2.md) table of `cLargeCameraParam` records, read by
 `em_large_camera.lcp` tells the camera how to frame large enemies: per enemy id two distances, a camera kind and a group flag. Its 137 ids resolve through the enemy names for 132 of them, such as the Cyclops and its armoured kind (both 1,000 and 1,400), the Grand Ent (1,800 and 2,500) and the Troll.
 
 <!-- data-model:generated begin -->
-The classes `rLargeCameraParam` holds its data in, from the DWARF layout records: 2 types with 5 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rLargeCameraParam` holds its data in: 2 types with 5 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rLargeCameraParam.mmd"
@@ -86,16 +86,8 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cLargeCameraParam::MyDTI::newInstance` (`rLargeCameraParam/rLargeCameraParam.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rLargeCameraParam/rLargeCameraParam.cpp`)
-- `getDataNum` (`rLargeCameraParam/rLargeCameraParam.cpp`)
-- `load` (`rLargeCameraParam/rLargeCameraParam.cpp`)
-- `loadCore` (`rLargeCameraParam/rLargeCameraParam.cpp`)
-- `sCameraExt::createParamList` (`shared/sCameraExt.cpp`)
-- `save` (`derived/rLargeCameraParam.save.cpp`)
-- `~rTbl2` (`rLargeCameraParam/rLargeCameraParam.cpp`)
+- `sCameraExt::createParamList` (`recompilation/src/DD_ONLINE/prog/sCameraExt.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rLargeCameraParam`, which the export leaves out
 
 <!-- data-model:generated end -->
 
@@ -130,7 +122,7 @@ Each run of digits is `#`.
 | `mCamera` | 0x14 | 137 | 6 | `0` | `5` | `1` (49), `0` (44), `2` (27) |
 | `mGroup` | 0x18 | 137 | 2 |  |  | `false` (119), `true` (18) |
 
-Names from [`names.tsv`](../../names/names.tsv), the game's message files: `ui/gui_cmn/ui/00_message/enemy/enemy_name.gmd` (`ENEMY_NAME_105`, `ENEMY_NAME_106`, `ENEMY_NAME_154`, `ENEMY_NAME_271`, `ENEMY_NAME_70`).
+The names come from the game's message files (`enemy_name.gmd`), joined to the ids as the [name index](../../names/index.md) describes.
 
 #### Decoded sample
 

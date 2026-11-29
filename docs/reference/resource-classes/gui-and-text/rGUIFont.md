@@ -39,7 +39,7 @@ A bitmap font for the GUI: its metrics, the glyph table (character code, texture
 A bitmap font: its characters, each a code with a place on one of the font's texture pages, and its metrics. Fonts with many characters (Japanese) also lay characters out on textures at run time, which the dynamic fields manage. *([inferred](../../glossary.md#inferred): the names)*
 
 <!-- data-model:generated begin -->
-The classes `rGUIFont` holds its data in, from the DWARF layout records: 3 types with 20 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rGUIFont` holds its data in: 3 types with 20 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rGUIFont.mmd"
@@ -58,13 +58,13 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mDynamicCharTW` | `u32` |  | A bit-field: the width of a cell for characters drawn at run time. *(inferred: the name)* |
-| 0x70 | `mDynamicCharTH` | `u32` |  | A bit-field: the height of that cell. *(inferred: the name)* |
-| 0x70 | `mDynamicTextureNum` | `u32` |  | A bit-field: the number of run-time textures. *(inferred: the name)* |
-| 0x70 | `mDynamicTextureSize` | `u32` |  | A bit-field: their size, an `rGUIFont::TEXTURE_SIZE`. *(inferred: the name)* |
-| 0x74 | `mDynamicLineNum` | `u32` |  | A bit-field: lines per run-time texture. *(inferred: the name)* |
-| 0x74 | `mRequestStartIndex` | `u32` |  | A bit-field: where the next layout request starts. *(inferred: the name)* |
-| 0x74 | `padding` | `u32` |  | Unused bits. |
+| 0x70, bit 0 | `mDynamicCharTW` | `u32 : 12` | 12 bits | A bit-field: the width of a cell for characters drawn at run time. *(inferred: the name)* |
+| 0x70, bit 12 | `mDynamicCharTH` | `u32 : 12` | 12 bits | A bit-field: the height of that cell. *(inferred: the name)* |
+| 0x70, bit 24 | `mDynamicTextureNum` | `u32 : 4` | 4 bits | A bit-field: the number of run-time textures. *(inferred: the name)* |
+| 0x70, bit 28 | `mDynamicTextureSize` | `u32 : 4` | 4 bits | A bit-field: their size, an `rGUIFont::TEXTURE_SIZE`. *(inferred: the name)* |
+| 0x74, bit 0 | `mDynamicLineNum` | `u32 : 12` | 12 bits | A bit-field: lines per run-time texture. *(inferred: the name)* |
+| 0x74, bit 12 | `mRequestStartIndex` | `u32 : 16` | 16 bits | A bit-field: where the next layout request starts. *(inferred: the name)* |
+| 0x74, bit 28 | `padding` | `u32 : 4` | 4 bits | Unused bits. |
 | 0x78 | `mDynamicTextureFormat` | `nDraw::FORMAT_TYPE` |  | The format of the run-time textures. *(inferred: the name)* |
 | 0x7c | `mDynamicTextureMisc` | `u32` |  | Other settings of the run-time textures. *(inferred: the name)* |
 | 0x80 | `mpSourceChar` | `rGUIFont::SRC_CHAR*` |  | The characters waiting to be laid out on a run-time texture. *(inferred: the name)* |
@@ -84,9 +84,9 @@ Green: game classes, the resource class and the classes its data is held in; blu
 | 0xd8 | `mpTexturePath` | `MT_CTSTR` |  | The paths of the font's texture pages. *(inferred: the name)* |
 | 0xe0 | `mpTexture` | `rTexture* *` |  | The texture pages. *(inferred: the name)* |
 | 0xe8 | `mpLayoutNext` | `rGUIFont*` |  | The next font in the layout list. *(inferred: the name)* |
-| 0xf0 | `mFontType` | `u32` |  | A bit-field: the kind of font, an `rGUIFont::FONT_TYPE`. *(inferred: the name)* |
-| 0xf0 | `mFontSize` | `u32` |  | A bit-field: the font's size in pixels. *(inferred: the name)* |
-| 0xf0 | `mSuffix` | `u32` |  | A bit-field: the file suffix, an `rGUIFont::SUFFIX`. *(inferred: the name)* |
+| 0xf0, bit 0 | `mFontType` | `u32 : 8` | 8 bits | A bit-field: the kind of font, an `rGUIFont::FONT_TYPE`. *(inferred: the name)* |
+| 0xf0, bit 8 | `mFontSize` | `u32 : 16` | 16 bits | A bit-field: the font's size in pixels. *(inferred: the name)* |
+| 0xf0, bit 24 | `mSuffix` | `u32 : 8` | 8 bits | A bit-field: the file suffix, an `rGUIFont::SUFFIX`. *(inferred: the name)* |
 | 0xf4 | `mAttr` | `u32` |  | The font's attributes. *(inferred: the name)* |
 | 0xf8 | `mMaxAscent` | `f32` |  | The largest ascent of a character. *(inferred: the name)* |
 | 0xfc | `mMaxDescent` | `f32` |  | The largest descent. *(inferred: the name)* |
@@ -100,18 +100,18 @@ A struct of 16 bytes (0x10); no base.
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
 | 0x0 | `code` | `u32` |  | The character's code; an icon's `nGUI::ICON_INFO::code` is one too. *(inferred: the name)* |
-| 0x4 | `textureIndex` | `u32` |  | A bit-field: the texture page the glyph is on. *(inferred: the name)* |
-| 0x4 | `u` | `u32` |  | A bit-field: the glyph's x on the page. *(inferred: the name)* |
-| 0x4 | `v` | `u32` |  | A bit-field: the glyph's y on the page. *(inferred: the name)* |
-| 0x8 | `offset` | `u32` |  | A bit-field: the horizontal offset when drawn. *(inferred: the name)* |
-| 0x8 | `tw` | `u32` |  | A bit-field: the glyph's width on the page. *(inferred: the name)* |
-| 0x8 | `th` | `u32` |  | A bit-field: the glyph's height on the page. *(inferred: the name)* |
-| 0xc | `w` | `u32` |  | A bit-field: the advance width. *(inferred: the name)* |
-| 0xc | `descentIndex` | `u32` |  | A bit-field: an index into `mpDescent`. *(inferred: the name)* |
-| 0xc | `isValid` | `u32` |  | A bit-field: whether the glyph exists. *(inferred: the name)* |
-| 0xc | `requestLayout` | `u32` |  | A bit-field: whether the glyph waits for a run-time layout. *(inferred: the name)* |
-| 0xc | `invisible` | `u32` |  | A bit-field: whether the character draws nothing (a space). *(inferred: the name)* |
-| 0xc | `padding` | `u32` |  | Unused bits. |
+| 0x4, bit 0 | `textureIndex` | `u32 : 8` | 8 bits | A bit-field: the texture page the glyph is on. *(inferred: the name)* |
+| 0x4, bit 8 | `u` | `u32 : 12` | 12 bits | A bit-field: the glyph's x on the page. *(inferred: the name)* |
+| 0x4, bit 20 | `v` | `u32 : 12` | 12 bits | A bit-field: the glyph's y on the page. *(inferred: the name)* |
+| 0x8, bit 0 | `offset` | `u32 : 8` | 8 bits | A bit-field: the horizontal offset when drawn. *(inferred: the name)* |
+| 0x8, bit 8 | `tw` | `u32 : 12` | 12 bits | A bit-field: the glyph's width on the page. *(inferred: the name)* |
+| 0x8, bit 20 | `th` | `u32 : 12` | 12 bits | A bit-field: the glyph's height on the page. *(inferred: the name)* |
+| 0xc, bit 0 | `w` | `u32 : 12` | 12 bits | A bit-field: the advance width. *(inferred: the name)* |
+| 0xc, bit 12 | `descentIndex` | `u32 : 4` | 4 bits | A bit-field: an index into `mpDescent`. *(inferred: the name)* |
+| 0xc, bit 16 | `isValid` | `u32 : 1` | 1 bits | A bit-field: whether the glyph exists. *(inferred: the name)* |
+| 0xc, bit 17 | `requestLayout` | `u32 : 1` | 1 bits | A bit-field: whether the glyph waits for a run-time layout. *(inferred: the name)* |
+| 0xc, bit 18 | `invisible` | `u32 : 1` | 1 bits | A bit-field: whether the character draws nothing (a space). *(inferred: the name)* |
+| 0xc, bit 19 | `padding` | `u32 : 13` | 13 bits | Unused bits. |
 
 #### `rGUIFont::MyDTI`
 
@@ -125,13 +125,13 @@ A struct of 12 bytes (0xc); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `textureIndex` | `u32` |  | A bit-field: the run-time texture the glyph goes to. *(inferred: the name)* |
-| 0x0 | `u` | `u32` |  | A bit-field: its x. *(inferred: the name)* |
-| 0x0 | `v` | `u32` |  | A bit-field: its y. *(inferred: the name)* |
-| 0x4 | `index` | `u32` |  | A bit-field: the character's index in `mpChar`. *(inferred: the name)* |
-| 0x4 | `padding` | `u32` |  | Unused bits. |
-| 0x8 | `layoutNext` | `u32` |  | The next character in the layout list. *(inferred: the name)* |
-| 0x8 | `requestNext` | `u32` |  | The next character in the request list. *(inferred: the name)* |
+| 0x0, bit 0 | `textureIndex` | `u32 : 8` | 8 bits | A bit-field: the run-time texture the glyph goes to. *(inferred: the name)* |
+| 0x0, bit 8 | `u` | `u32 : 12` | 12 bits | A bit-field: its x. *(inferred: the name)* |
+| 0x0, bit 20 | `v` | `u32 : 12` | 12 bits | A bit-field: its y. *(inferred: the name)* |
+| 0x4, bit 0 | `index` | `u32 : 16` | 16 bits | A bit-field: the character's index in `mpChar`. *(inferred: the name)* |
+| 0x4, bit 16 | `padding` | `u32 : 16` | 16 bits | Unused bits. |
+| 0x8, bit 0 | `layoutNext` | `u32 : 16` | 16 bits | The next character in the layout list. *(inferred: the name)* |
+| 0x8, bit 16 | `requestNext` | `u32 : 16` | 16 bits | The next character in the request list. *(inferred: the name)* |
 
 ### Enums
 
@@ -195,26 +195,26 @@ A struct of 12 bytes (0xc); no base.
 
 ### Readers
 
-- `cGUIMessageAnalyzer::pushTagFont` (`rCharacterEditCameraParam/cGUIMessageAnalyzer.cpp`)
-- `cGUIObjMessage::getFont` (`shared/cGUIObject.cpp`)
-- `rGUI::clear` (`rGUI/rGUI.cpp`)
-- `rGUI::setData` (`rGUI/rGUI.cpp`)
-- `sGUI::callbackInvalidCharacter` (`shared/sGUI.cpp`)
-- `sGUI::getFont` (`shared/sGUI.cpp`)
-- `sGUI::setFont` (`shared/sGUI.cpp`)
-- `sGUI::setIconFont` (`shared/sGUI.cpp`)
-- `sGUI::setRubyFont` (`shared/sGUI.cpp`)
-- `sGUI::updateDynamicFont` (`shared/sGUI.cpp`)
-- `sGUIExt::callbackInvalidCharacter` (`shared/sGUIExt.cpp`)
-- `sGUIExt::setupIconFont` (`shared/sGUIExt.cpp`)
-- `uGUIBase::autoWrapMessage` (`shared/uGUIBase.cpp`)
+- `cGUIMessageAnalyzer::pushTagFont` (`recompilation/src/XFramework/cGUIMessageAnalyzer.cpp`)
+- `cGUIObjMessage::getFont` (`recompilation/src/XFramework/cGUIObject.cpp`)
+- `rGUI::clear` (`recompilation/src/XFramework/rGUI.cpp`)
+- `rGUI::setData` (`recompilation/src/XFramework/rGUI.cpp`)
+- `sGUI::callbackInvalidCharacter` (`recompilation/src/XFramework/sGUI.cpp`)
+- `sGUI::getFont` (`recompilation/src/XFramework/sGUI.cpp`)
+- `sGUI::setFont` (`recompilation/src/XFramework/sGUI.cpp`)
+- `sGUI::setIconFont` (`recompilation/src/XFramework/sGUI.cpp`)
+- `sGUI::setRubyFont` (`recompilation/src/XFramework/sGUI.cpp`)
+- `sGUI::updateDynamicFont` (`recompilation/src/XFramework/sGUI.cpp`)
+- `sGUIExt::callbackInvalidCharacter` (`recompilation/src/DD_ONLINE/prog/sGUIExt.cpp`)
+- `sGUIExt::setupIconFont` (`recompilation/src/DD_ONLINE/prog/sGUIExt.cpp`)
+- `uGUIBase::autoWrapMessage` (`recompilation/src/DD_ONLINE/prog/uGUIBase.cpp`)
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (88 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+No value source: the reconstruction's own `load` ran over 88 files of this class, and no value of them is recorded; ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
 
 <!-- data-model:statistics end -->
 

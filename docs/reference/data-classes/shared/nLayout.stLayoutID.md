@@ -17,36 +17,34 @@
 | --- | --- | --- | --- | --- |
 | 0x0 | `(anonymous)` | `nLayout::stLayoutID::anonymous_type` |  |  |
 | 0x0 | `(anonymous)` | `anonymous_type` |  |  |
-| 0x0 | `mArea` | `u32` |  |  |
-| 0x0 | `mGroup` | `u32` |  |  |
+| 0x0, bit 0 | `mArea` | `u32 : 10` | 10 bits |  |
+| 0x0, bit 10 | `mGroup` | `u32 : 22` | 22 bits |  |
 | 0x0 | `mLayoutID` | `u32` |  |  |
 
 ## Values
 
-No `nLayout::stLayoutID` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 16,181 files of the resource classes that hold `nLayout::stLayoutID`; no value of `nLayout::stLayoutID` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `cGroupParam::searchLayoutID` (`shared/rLayoutGroupParam.cpp`)
-- `cpOmGather::setGatherStatus` (`rLayoutGroupParamList/cpOmGather.cpp`)
-- `rLayout::filePath2LayoutID` (`shared/rLayout.cpp`)
-- `sContextManager::getContextEnemyAlive` (`shared/sContextManager.cpp`)
-- `sQuestManagerExt::cTouchOmInfo::getLayoutId` (`shared/sQuestManagerExt.cpp`)
-- `sSetManager::addEnemyDie` (`shared/sSetManager.cpp`)
-- `sSetManager::cUnitData::reserveCancel` (`shared/sSetManager.cpp`)
-- `sSetManager::notifyEmKilled` (`shared/sSetManager.cpp`)
-- `sSetManager::notifyEmKilledRcv` (`shared/sSetManager.cpp`)
-- `sSetManager::registerEmData` (`shared/sSetManager.cpp`)
-- `sSetManager::setKilledMgrData` (`shared/sSetManager.cpp`)
-- `sUnitManager::getLayoutUnit` (`shared/sUnitManager.cpp`)
-- `uDDOModel::getLayoutId` (`shared/uDDOModel.cpp`)
-- `uDDOModel::setLayoutId` (`shared/uDDOModel.cpp`)
+- `cGroupParam::searchLayoutID` (`recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.cpp`)
+- `cpOmGather::setGatherStatus` (`recompilation/src/DD_ONLINE/prog/cpOmGather.cpp`)
+- `rLayout::filePath2LayoutID` (`recompilation/src/DD_ONLINE/prog/rLayout.cpp`)
+- `sContextManager::getContextEnemyAlive` (`recompilation/src/DD_ONLINE/prog/sContextManager.cpp`)
+- `sQuestManagerExt::cTouchOmInfo::getLayoutId` (`recompilation/src/DD_ONLINE/prog/sQuestManagerExt.cpp`)
+- `sSetManager::addEnemyDie` (`recompilation/src/DD_ONLINE/prog/sSetManager.cpp`)
+- `sSetManager::cUnitData::reserveCancel` (`recompilation/src/DD_ONLINE/prog/sSetManager.cpp`)
+- `sSetManager::notifyEmKilled` (`recompilation/src/DD_ONLINE/prog/sSetManager.cpp`)
+- `sSetManager::notifyEmKilledRcv` (`recompilation/src/DD_ONLINE/prog/sSetManager.cpp`)
+- `sSetManager::registerEmData` (`recompilation/src/DD_ONLINE/prog/sSetManager.cpp`)
+- `sSetManager::setKilledMgrData` (`recompilation/src/DD_ONLINE/prog/sSetManager.cpp`)
+- `sUnitManager::getLayoutUnit` (`recompilation/src/DD_ONLINE/prog/sUnitManager.cpp`)
+- `uDDOModel::getLayoutId` (`recompilation/src/DD_ONLINE/prog/uDDOModel.cpp`)
+- `uDDOModel::setLayoutId` (`recompilation/src/DD_ONLINE/prog/uDDOModel.cpp`)
 
 ## Related
 
-- The resource: [`rLayout`](../../resource-classes/stage-and-map/rLayout.md)
-- The resource: [`rLayoutGroupParamList`](../../resource-classes/stage-and-map/rLayoutGroupParamList.md)
-- The resource: [`rQuestList`](../../resource-classes/game-data-other/rQuestList.md)
+- The resource classes: [`rLayout`](../../resource-classes/stage-and-map/rLayout.md), [`rLayoutGroupParamList`](../../resource-classes/stage-and-map/rLayoutGroupParamList.md), [`rQuestList`](../../resource-classes/game-data-other/rQuestList.md)
 
 <!-- data-model:generated end -->
 

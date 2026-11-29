@@ -22,18 +22,18 @@
 
 ## Values
 
-No `cArchiveListNode` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 256 files of the resource classes that hold `cArchiveListNode`; no value of `cArchiveListNode` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `rArchiveListArray::load` (`shared/rArchiveListArray.cpp`)
-- `rArchiveListArray::searchListNode` (`shared/rArchiveListArray.cpp`)
-- `sArchiveManager::createRes` (`shared/sArchiveManager.cpp`)
-- `sArchiveManager::getArchiveListNodeOnTag` (`shared/sArchiveManager.cpp`)
-- `sArchiveManager::isEnableArcRes` (`shared/sArchiveManager.cpp`)
+- `rArchiveListArray::load` (`recompilation/src/DD_ONLINE/prog/rArchiveListArray.cpp`)
+- `rArchiveListArray::searchListNode` (`recompilation/src/DD_ONLINE/prog/rArchiveListArray.cpp`)
+- `sArchiveManager::createRes` (`recompilation/src/DD_ONLINE/prog/sArchiveManager.cpp`)
+- `sArchiveManager::getArchiveListNodeOnTag` (`recompilation/src/DD_ONLINE/prog/sArchiveManager.cpp`)
+- `sArchiveManager::isEnableArcRes` (`recompilation/src/DD_ONLINE/prog/sArchiveManager.cpp`)
 
 ## Related
 
-- The resource: [`rArchiveListArray`](../../resource-classes/archive-and-container/rArchiveListArray.md)
+- The resource class: [`rArchiveListArray`](../../resource-classes/archive-and-container/rArchiveListArray.md)
 
 <!-- data-model:generated end -->

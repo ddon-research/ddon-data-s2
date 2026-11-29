@@ -49,7 +49,7 @@ The places a player can enter a [stage](../../glossary.md#stage): per start posi
 Start positions are where players appear when they enter a stage: each record is a position and a facing, with seven more offsets for the rest of the party. A warp names its destination by a stage and a start position number (`cSetInfoOmWarp::mStartPosNo`, [rWarpLocation](rWarpLocation.md)'s `mPosNo`), and that number indexes this list.
 
 <!-- data-model:generated begin -->
-The classes `rStartPos` holds its data in, from the DWARF layout records: 3 types with 4 fields, 3 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rStartPos` holds its data in: 3 types with 4 fields; of the types, its own code names 3 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rStartPos.mmd"
@@ -98,20 +98,20 @@ No data members.
 
 ### Readers
 
-- `rStageInfo::setStartPos` (`rStageInfo/rStageInfo.cpp`)
+- `rStageInfo::setStartPos` (`recompilation/src/DD_ONLINE/prog/rStageInfo.cpp`)
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 1520 records in 289 files. Generated from the client's files; do not edit by hand.
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (no value of these files is recorded from the reconstruction's own `load`): 1,520 records in 289 files. The values below are the extractor's reading, which the reconstruction does not confirm: where its decoder slips, they are not the class's values. Generated from the client's files; do not edit by hand.
 
 #### Records per file
 
 | Files | Records | Fewest | Median | Most |
 | --- | --- | --- | --- | --- |
-| 289 | 1520 | 1 | 2 | 198 |
+| 289 | 1,520 | 1 | 2 | 198 |
 
 #### Records by path
 
@@ -119,26 +119,26 @@ Each run of digits is `#`.
 
 | Path | Files | Records |
 | --- | --- | --- |
-| `nativePC/rom/stage/st#/st#/scr/st#/etc/*.stp` | 289 | 1520 |
+| `nativePC/rom/stage/st#/st#/scr/st#/etc/*.stp` | 289 | 1,520 |
 
 #### Field values
 
 | Field | Offset | Values | Distinct | Least | Greatest | Commonest |
 | --- | --- | --- | --- | --- | --- | --- |
-| `Ang` |  | 1520 | 1110 | `-160.0` | `3.141593` | `0.0` (91), `3.141592` (64), `-1.570796` (42) |
-| `OfAng` |  | 1520 | 272 |  |  | `[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, …]` (1220), `[-0.0, -0.0, -0.0, -0.0, -0.0, -0.0, …]` (11), `[-0.0, -0.0, -0.0, 0.0, 0.0, 0.0, …]` (4) |
-| `OfPos[].X` |  | 10640 | 1843 | `-7502.842` | `7105.675` | `0.0` (2849), `75.0` (739), `225.0` (736) |
-| `OfPos[].Y` |  | 10640 | 423 | `-210.29492` | `3832.7` | `0.0` (9373), `-0.001953` (87), `-0.0` (60) |
-| `OfPos[].Z` |  | 10640 | 1560 | `-64786.6` | `5138.9927` | `0.0` (5215), `-150.0` (2938), `1.0` (271) |
-| `Pos.X` |  | 1520 | 1346 | `-279527.2` | `111657.516` | `0.0` (47), `-29.174356` (5), `-1570.2522` (4) |
-| `Pos.Y` |  | 1520 | 1137 | `-7781.0728` | `41851.832` | `0.0` (52), `-1500.0001` (14), `500.10712` (10) |
-| `Pos.Z` |  | 1520 | 1367 | `-364145.25` | `195372.58` | `0.0` (16), `-261.3306` (5), `437.35904` (5) |
+| `Ang` |  | 1,520 | 1,110 | `-160.0` | `3.141593` | `0.0` (91), `3.141592` (64), `-1.570796` (42) |
+| `OfAng` |  | 1,520 | 272 |  |  | `[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, …]` (1,220), `[-0.0, -0.0, -0.0, -0.0, -0.0, -0.0, …]` (11), `[-0.0, -0.0, -0.0, 0.0, 0.0, 0.0, …]` (4) |
+| `OfPos[].X` |  | 10,640 | 1,843 | `-7502.842` | `7105.675` | `0.0` (2,849), `75.0` (739), `225.0` (736) |
+| `OfPos[].Y` |  | 10,640 | 423 | `-210.29492` | `3832.7` | `0.0` (9,373), `-0.001953` (87), `-0.0` (60) |
+| `OfPos[].Z` |  | 10,640 | 1,560 | `-64786.6` | `5138.9927` | `0.0` (5,215), `-150.0` (2,938), `1.0` (271) |
+| `Pos.X` |  | 1,520 | 1,346 | `-279527.2` | `111657.516` | `0.0` (47), `-29.174356` (5), `-1570.2522` (4) |
+| `Pos.Y` |  | 1,520 | 1,137 | `-7781.0728` | `41851.832` | `0.0` (52), `-1500.0001` (14), `500.10712` (10) |
+| `Pos.Z` |  | 1,520 | 1,367 | `-364145.25` | `195372.58` | `0.0` (16), `-261.3306` (5), `437.35904` (5) |
 
 #### Classes the extractor names
 
 | Class | Objects |
 | --- | --- |
-| `StartPosInfo` | 1520 |
+| `StartPosInfo` | 1,520 |
 
 #### Decoded sample
 

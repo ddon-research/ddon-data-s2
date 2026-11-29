@@ -38,22 +38,14 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cOcdIrAdj::MyDTI::newInstance` (`shared/rOcdIrAdj.cpp`)
-- `cpOcdCtrl::calcOcdIrAdj` (`shared/cpOcdCtrl.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rOcdIrAdj.cpp`)
-- `getDataNum` (`shared/rOcdIrAdj.cpp`)
-- `load` (`shared/rOcdIrAdj.cpp`)
-- `loadCore` (`shared/rOcdIrAdj.cpp`)
-- `rOcdIrAdj::loadData` (`shared/rOcdIrAdj.cpp`)
-- `sObjCondition::getOcdIrAdjData` (`shared/sObjCondition.cpp`)
-- `save` (`derived/rOcdIrAdj.save.cpp`)
-- `~rTbl2` (`shared/rOcdIrAdj.cpp`)
+- `cpOcdCtrl::calcOcdIrAdj` (`recompilation/src/DD_ONLINE/prog/cpOcdCtrl.cpp`)
+- `rOcdIrAdj::loadData` (`recompilation/src/DD_ONLINE/prog/rOcdIrAdj.cpp`)
+- `sObjCondition::getOcdIrAdjData` (`recompilation/src/DD_ONLINE/prog/sObjCondition.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rOcdIrAdj`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rOcdIrAdj`](../../resource-classes/game-data-tables/rOcdIrAdj.md)
+- The resource class: [`rOcdIrAdj`](../../resource-classes/game-data-tables/rOcdIrAdj.md)
 
 <!-- data-model:generated end -->

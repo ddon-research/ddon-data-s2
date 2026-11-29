@@ -24,7 +24,7 @@ The base stats of the player's jobs: each record is a whole `nJobParam::cJobInfo
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 1 of 1 file (all-roots run t649) |
+| Load | 1 of 1 file |
 | Save | own 0; derived 1 of 1 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -45,7 +45,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`. [rHu
 
 ## Sample values
 
-`nativePC/rom/base/obj/pl/pl000000/param/jobleveluptbl/base.jobbase` (863 bytes): 9 records of `nJobParam::cJobInfo` (112 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/base/obj/pl/pl000000/param/jobleveluptbl/base.jobbase` (863 bytes): 9 records of `nJobParam::cJobInfo` (112 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
 | --- | --- | --- | --- | --- | --- |
@@ -65,7 +65,7 @@ The first 8 of 45 members. [ddon-extractor](../../glossary.md#ddon-extractor)'s 
 The jobs' starting stats: nine [`nJobParam::cJobInfo`](../../data-classes/game-data-tables/nJobParam.cJobInfo.md) records, the class human enemies' stats build on. Every resistance is 0 and down, shake power and guts are the same for all nine. See [Human enemies and jobs](../../../explanation/resources/human-enemies-and-jobs.md).
 
 <!-- data-model:generated begin -->
-The classes `rJobBaseParam` holds its data in, from the DWARF layout records: 2 types with 45 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rJobBaseParam` holds its data in: 2 types with 45 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rJobBaseParam.mmd"
@@ -100,23 +100,15 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cContextPlayerInfo::applyAbility` (`shared/cContextPlayerInfo.cpp`)
-- `cContextPlayerInfo::calcBadStatus` (`shared/cContextPlayerInfo.cpp`)
-- `cContextPlayerInfo::calcGoodStatus` (`shared/cContextPlayerInfo.cpp`)
-- `cNetGameServer::copyJobData` (`shared/cNetGameServer.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rTbl2.cpp`)
-- `getDataNum` (`shared/rTbl2.cpp`)
-- `load` (`shared/rTbl2.cpp`)
-- `loadCore` (`shared/rTbl2.cpp`)
-- `nJobParam::cJobInfo::MyDTI::newInstance` (`shared/nJobParam.cpp`)
-- `sGame::createHumanParam` (`shared/sGame.cpp`)
-- `sNpcManager::calcJobParam` (`rLayout/sNpcManager.cpp`)
-- `save` (`derived/rJobBaseParam.save.cpp`)
-- `uGUIArisenCard::initStatus` (`shared/uGUIArisenCard.cpp`)
-- `uGUIBase::setExpGauge` (`shared/uGUIBase.cpp`)
-- `~rTbl2` (`shared/rTbl2.cpp`)
+- `cContextPlayerInfo::applyAbility` (`recompilation/src/DD_ONLINE/prog/cContextPlayerInfo.cpp`)
+- `cContextPlayerInfo::calcBadStatus` (`recompilation/src/DD_ONLINE/prog/cContextPlayerInfo.cpp`)
+- `cContextPlayerInfo::calcGoodStatus` (`recompilation/src/DD_ONLINE/prog/cContextPlayerInfo.cpp`)
+- `cNetGameServer::copyJobData` (`recompilation/src/DD_ONLINE/prog/cNetGameServer.cpp`)
+- `sGame::createHumanParam` (`recompilation/src/DD_ONLINE/prog/sGame.cpp`)
+- `sNpcManager::calcJobParam` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rJobBaseParam`, which the export leaves out
+- `uGUIArisenCard::initStatus` (`recompilation/src/DD_ONLINE/prog/uGUIArisenCard.cpp`)
+- `uGUIBase::setExpGauge` (`recompilation/src/DD_ONLINE/prog/uGUIBase.cpp`)
 
 <!-- data-model:generated end -->
 

@@ -33,15 +33,15 @@
 
 ## Values
 
-No `sSound::EQParameter` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 1 file of the resource classes that hold `sSound::EQParameter`; no value of `sSound::EQParameter` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `rSoundEQ::cEQData::copy` (`rSoundEQ/rSoundEQ.cpp`)
-- `rSoundEQ::load` (`rSoundEQ/rSoundEQ.cpp`)
+- `rSoundEQ::cEQData::copy` (`recompilation/src/XFramework/rSoundEQ.cpp`)
+- `rSoundEQ::load` (`recompilation/src/XFramework/rSoundEQ.cpp`)
 
 ## Related
 
-- The resource: [`rSoundEQ`](../../resource-classes/sound/rSoundEQ.md)
+- The resource class: [`rSoundEQ`](../../resource-classes/sound/rSoundEQ.md)
 
 <!-- data-model:generated end -->

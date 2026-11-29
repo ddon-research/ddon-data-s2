@@ -30,21 +30,13 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cQuestSequence::MyDTI::newInstance` (`rQuestSequenceList/rQuestSequenceList.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rQuestSequenceList/rQuestSequenceList.cpp`)
-- `getDataNum` (`rQuestSequenceList/rQuestSequenceList.cpp`)
-- `load` (`rQuestSequenceList/rQuestSequenceList.cpp`)
-- `loadCore` (`rQuestSequenceList/rQuestSequenceList.cpp`)
-- `rQuestSequenceList::loadData` (`rQuestSequenceList/rQuestSequenceList.cpp`)
-- `rQuestSequenceList::saveData` (`rQuestSequenceList/rQuestSequenceList.cpp`)
-- `save` (`derived/rQuestSequenceList.save.cpp`)
-- `~rTbl2` (`rQuestSequenceList/rQuestSequenceList.cpp`)
+- `rQuestSequenceList::loadData` (`recompilation/src/DD_ONLINE/prog/rQuestSequenceList.cpp`)
+- `rQuestSequenceList::saveData` (`recompilation/src/DD_ONLINE/prog/rQuestSequenceList.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rQuestSequenceList`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rQuestSequenceList`](../../resource-classes/game-data-tables/rQuestSequenceList.md)
+- The resource class: [`rQuestSequenceList`](../../resource-classes/game-data-tables/rQuestSequenceList.md)
 
 <!-- data-model:generated end -->

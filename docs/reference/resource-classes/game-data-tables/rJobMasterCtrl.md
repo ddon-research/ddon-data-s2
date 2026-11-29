@@ -24,7 +24,7 @@ The job masters, one per job: each record names the job, the job level they star
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line (`saveData`) |
-| Load | 1 of 1 file (all-roots run t649) |
+| Load | 1 of 1 file |
 | Save | own 0; derived 1 of 1 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -44,7 +44,7 @@ The class keeps its per-record writer: `rJobMasterCtrl::saveData` (0x68e6a0, [vt
 
 ## Sample values
 
-`nativePC/rom/game_common/etc/jobMasterCtrl.jmc` (368 bytes): 10 records of `cJobMasterCtrl` (48 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/game_common/etc/jobMasterCtrl.jmc` (368 bytes): 10 records of `cJobMasterCtrl` (48 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
 | --- | --- | --- | --- | --- | --- |
@@ -64,7 +64,7 @@ The first 8 of 9 members. [ddon-extractor](../../glossary.md#ddon-extractor)'s J
 The job masters: ten [`cJobMasterCtrl`](../../data-classes/game-data-tables/cJobMasterCtrl.md) records, one per job (Fighter, Seeker, Hunter, Priest, Shield Sage, Sorcerer, Warrior, Element Archer, ...), each with the level it opens at (18), the talk groups, the job's tactics trial ("Fighter Tactics Trial: A Stubborn Shield"), the quest that leads to the master ("Seeking the Master: Fighter") and the area it waits in (Hidell Plains, Mysree Forest, ...). The game's names come from its quest and area tables through ddon-extractor. See [Jobs](../../../explanation/features/jobs.md).
 
 <!-- data-model:generated begin -->
-The classes `rJobMasterCtrl` holds its data in, from the DWARF layout records: 2 types with 9 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rJobMasterCtrl` holds its data in: 2 types with 9 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rJobMasterCtrl.mmd"
@@ -99,18 +99,10 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cJobMasterCtrl::MyDTI::newInstance` (`rJobMasterCtrl/rJobMasterCtrl.cpp`)
-- `cQuestResourceManager::getJobMasterCtrlData` (`shared/cQuestResourceManager.cpp`)
-- `cQuestResourceManager::initGame` (`shared/cQuestResourceManager.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rJobMasterCtrl/rJobMasterCtrl.cpp`)
-- `getDataNum` (`rJobMasterCtrl/rJobMasterCtrl.cpp`)
-- `load` (`rJobMasterCtrl/rJobMasterCtrl.cpp`)
-- `loadCore` (`rJobMasterCtrl/rJobMasterCtrl.cpp`)
-- `sQuestManagerExt::getJobMasterCtrlData` (`shared/sQuestManagerExt.cpp`)
-- `save` (`derived/rJobMasterCtrl.save.cpp`)
-- `~rTbl2` (`rJobMasterCtrl/rJobMasterCtrl.cpp`)
+- `cQuestResourceManager::getJobMasterCtrlData` (`recompilation/src/DD_ONLINE/prog/cQuestResourceManager.cpp`)
+- `cQuestResourceManager::initGame` (`recompilation/src/DD_ONLINE/prog/cQuestResourceManager.cpp`)
+- `sQuestManagerExt::getJobMasterCtrlData` (`recompilation/src/DD_ONLINE/prog/sQuestManagerExt.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rJobMasterCtrl`, which the export leaves out
 
 <!-- data-model:generated end -->
 

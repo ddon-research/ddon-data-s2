@@ -24,7 +24,7 @@ The experience needed per equipment upgrade level in crafting: one `u64` maximum
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 3 loose files; 3 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 3 of 3 files (all-roots run t649; golden t661 the same) |
+| Load | 3 of 3 files |
 | Save | own 0; derived 3 of 3 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -40,7 +40,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/craft_common/craft/craft_upgrade_exp.cuex` (56 bytes): 6 records of `cCraftUpGradeExpData` (16 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/craft_common/craft/craft_upgrade_exp.cuex` (56 bytes): 6 records of `cCraftUpGradeExpData` (16 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mExpMax` |
 | --- |
@@ -57,7 +57,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 An `rCraftUpGradeExp` (`craft_upgrade_exp.cuex`) holds the experience an equipment upgrade needs per rank, six rows: `sCraftManager::getCraftUpGradeExpMax(rank)`.
 
 <!-- data-model:generated begin -->
-The classes `rCraftUpGradeExp` holds its data in, from the DWARF layout records: 2 types with 1 field, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rCraftUpGradeExp` holds its data in: 2 types with 1 field; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rCraftUpGradeExp.mmd"
@@ -92,16 +92,8 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cCraftUpGradeExpData::MyDTI::newInstance` (`rCraftUpGradeExp/rCraftUpGradeExp.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rCraftUpGradeExp/rCraftUpGradeExp.cpp`)
-- `getDataNum` (`rCraftUpGradeExp/rCraftUpGradeExp.cpp`)
-- `load` (`rCraftUpGradeExp/rCraftUpGradeExp.cpp`)
-- `loadCore` (`rCraftUpGradeExp/rCraftUpGradeExp.cpp`)
-- `sCraftManager::getCraftUpGradeExpMax` (`shared/sCraftManager.cpp`)
-- `save` (`derived/rCraftUpGradeExp.save.cpp`)
-- `~rTbl2` (`rCraftUpGradeExp/rCraftUpGradeExp.cpp`)
+- `sCraftManager::getCraftUpGradeExpMax` (`recompilation/src/DD_ONLINE/prog/sCraftManager.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rCraftUpGradeExp`, which the export leaves out
 
 <!-- data-model:generated end -->
 

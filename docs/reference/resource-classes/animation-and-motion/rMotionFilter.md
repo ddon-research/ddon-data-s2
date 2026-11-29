@@ -34,7 +34,7 @@ An [rTbl2](../../formats/rtbl2.md) table of `cMotionFilter` records, read by `rT
 
 ## Sample values
 
-`nativePC/rom/Human/obj/pl/pl000000/param/etc/motion_filter.mot_filter` (44 bytes): 3 records of `cMotionFilter` (24 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/Human/obj/pl/pl000000/param/etc/motion_filter.mot_filter` (44 bytes): 3 records of `cMotionFilter` (24 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mMin` | `mMiddle` | `mMax` |
 | --- | --- | --- |
@@ -47,7 +47,7 @@ An [rTbl2](../../formats/rtbl2.md) table of `cMotionFilter` records, read by `rT
 The player model's one motion filter holds three bands, each a lowest, middle and highest value (-1, 0 and 0.5 in two of them, -0.25, -0.5 and 0.25 in the third). What is filtered is not in the evidence.
 
 <!-- data-model:generated begin -->
-The classes `rMotionFilter` holds its data in, from the DWARF layout records: 2 types with 3 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rMotionFilter` holds its data in: 2 types with 3 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rMotionFilter.mmd"
@@ -82,18 +82,10 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cMotionFilter::MyDTI::newInstance` (`rMotionFilter/rMotionFilter.cpp`)
-- `cpMotionFilter::setResource` (`shared/cpMotionFilter.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rMotionFilter/rMotionFilter.cpp`)
-- `getDataNum` (`rMotionFilter/rMotionFilter.cpp`)
-- `load` (`rMotionFilter/rMotionFilter.cpp`)
-- `loadCore` (`rMotionFilter/rMotionFilter.cpp`)
-- `save` (`derived/rMotionFilter.save.cpp`)
-- `uHuman::initCharacterEditCommon` (`shared/uHuman.cpp`)
-- `uMockUpModel::updateBody` (`shared/uMockUpModel.cpp`)
-- `~rTbl2` (`rMotionFilter/rMotionFilter.cpp`)
+- `cpMotionFilter::setResource` (`recompilation/src/DD_ONLINE/prog/cpMotionFilter.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rMotionFilter`, which the export leaves out
+- `uHuman::initCharacterEditCommon` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
+- `uMockUpModel::updateBody` (`recompilation/src/DD_ONLINE/prog/uMockUpModel.cpp`)
 
 <!-- data-model:generated end -->
 

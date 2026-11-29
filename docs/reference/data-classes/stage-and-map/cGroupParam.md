@@ -19,16 +19,16 @@
 | 0x28 | `mLotType` | `rLayout::TYPE` |  | Not read by `load`: the layout type, an `rLayout::TYPE` (`TYPE_SCR`, `TYPE_PLAN`, `TYPE_ENEMY`, `TYPE_NPC`, `TYPE_TARGET`), the `_s`/`_p`/`_e`/`_n`/`_t` key of a `.lot` name; the `.gpl` files are split the same way (`st0100_e.gpl`) *(inferred: the type and the file names)*. |
 | 0x2c | `(anonymous)` | `cGroupParam::anonymous_type` |  | The union that overlays the bit-fields on their whole word (`mDataCommon`, `mDataLotFlag`, `mInvalidFlag`); the load and save go through the word. |
 | 0x2c | `(anonymous)` | `anonymous_type` |  | The union that overlays the bit-fields on their whole word (`mDataCommon`, `mDataLotFlag`, `mInvalidFlag`); the load and save go through the word. |
-| 0x2c | `mGroup` | `u32` |  | Bit-field of `mDataCommon`: the layout group number, the `_p13` of a `.lot` name *(the word is read by `load`; the meaning inferred from `nLayout::stLayoutID::mGroup`)*. |
-| 0x2c | `mPriority` | `u32` |  | Bit-field of `mDataCommon`: the group's priority *(inferred: the name)*. |
-| 0x2c | `mIsDisableSplit` | `u32` |  | Bit-field of `mDataCommon`: the group is not cut into splits *(inferred: the name)*. |
-| 0x2c | `mIsParts` | `u32` |  | Bit-field of `mDataCommon`: the group belongs to a stage part, placed at `mPartsOffset` *(inferred: the names)*. |
-| 0x2c | `mHasMarkerPos` | `u32` |  | Bit-field of `mDataCommon`: `mMarkerPos` is set *(inferred: the name)*. |
+| 0x2c, bit 0 | `mGroup` | `u32 : 9` | 9 bits | Bit-field of `mDataCommon`: the layout group number, the `_p13` of a `.lot` name *(the word is read by `load`; the meaning inferred from `nLayout::stLayoutID::mGroup`)*. |
+| 0x2c, bit 9 | `mPriority` | `u32 : 18` | 18 bits | Bit-field of `mDataCommon`: the group's priority *(inferred: the name)*. |
+| 0x2c, bit 27 | `mIsDisableSplit` | `u32 : 1` | 1 bits | Bit-field of `mDataCommon`: the group is not cut into splits *(inferred: the name)*. |
+| 0x2c, bit 28 | `mIsParts` | `u32 : 1` | 1 bits | Bit-field of `mDataCommon`: the group belongs to a stage part, placed at `mPartsOffset` *(inferred: the names)*. |
+| 0x2c, bit 29 | `mHasMarkerPos` | `u32 : 1` | 1 bits | Bit-field of `mDataCommon`: `mMarkerPos` is set *(inferred: the name)*. |
 | 0x2c | `mDataCommon` | `u32` |  | The word the bit-fields above share; the first `u32` `cGroupParam::load` reads. |
 | 0x30 | `mLoadCondition` | `cGroupParam::stLoadCondition` | 4 | When the group is loaded: four flags, read as four `u32` booleans, bits 0 to 3 (see `stLoadCondition`). |
 | 0x34 | `(anonymous)` | `cGroupParam::anonymous_type` |  | The union that overlays the bit-fields on their whole word (`mDataCommon`, `mDataLotFlag`, `mInvalidFlag`); the load and save go through the word. |
 | 0x34 | `(anonymous)` | `anonymous_type` |  | The union that overlays the bit-fields on their whole word (`mDataCommon`, `mDataLotFlag`, `mInvalidFlag`); the load and save go through the word. |
-| 0x34 | `mLotFlagNo` | `u32` |  | Overlays `mDataLotFlag`: the flag number that gates the group *(inferred: the name)*. |
+| 0x34, bit 0 | `mLotFlagNo` | `u32 : 16` | 16 bits | Overlays `mDataLotFlag`: the flag number that gates the group *(inferred: the name)*. |
 | 0x34 | `mDataLotFlag` | `u32` |  | The word of `mLotFlagNo`, read after the first load-condition flag. |
 | 0x38 | `mGuardData` | `cGroupParam::GuardData` | 8 | A quest and a layout flag that guard the group, read as two `u32` (see `GuardData`). |
 | 0x40 | `mLoadStageNo` | `u32` |  | The stage the group loads in, a stage number of the stage list *(read by `load`; inferred: the name)*. |
@@ -48,8 +48,8 @@
 | 0x100 | `mAreaHitList` | `MtTypedArray<cAreaHit>` | 32 | Run-time: the `cAreaHit` objects made from `mAreaHitShapeList` *(inferred: the types)*. |
 | 0x120 | `(anonymous)` | `cGroupParam::anonymous_type` |  | The union that overlays the bit-fields on their whole word (`mDataCommon`, `mDataLotFlag`, `mInvalidFlag`); the load and save go through the word. |
 | 0x120 | `(anonymous)` | `anonymous_type` |  | The union that overlays the bit-fields on their whole word (`mDataCommon`, `mDataLotFlag`, `mInvalidFlag`); the load and save go through the word. |
-| 0x120 | `mInvalidFlag` | `u32` |  | Run-time state: the word of the group's invalid bits *(inferred: the name)*. |
-| 0x120 | `mAlivePriority` | `u32` |  | Run-time: the priority of the group's live units *(inferred: the name)*. |
+| 0x120, bit 0 | `mInvalidFlag` | `u32 : 16` | 16 bits | Run-time state: the word of the group's invalid bits *(inferred: the name)*. |
+| 0x120, bit 16 | `mAlivePriority` | `u32 : 8` | 8 bits | Run-time: the priority of the group's live units *(inferred: the name)*. |
 | 0x120 | `mDataPriority` | `u32` |  | Run-time: the priority from the data *(inferred: the name)*. |
 | 0x124 | `mAlivePriorityCnt` | `u32` |  | Run-time counter of `mAlivePriority` *(inferred: the name)*. |
 | 0x128 | `mAreaHitUseCount` | `u32` |  | Run-time: how many of `mAreaHitList` are in use *(inferred: the name)*. |
@@ -90,29 +90,28 @@
 
 ## Values
 
-No `cGroupParam` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 2,054 files of the resource classes that hold `cGroupParam`; no value of `cGroupParam` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `cLayoutSetEnemy::addOmControlToDrop` (`shared/cLayoutSetEnemy.cpp`)
-- `cLayoutSetEnemy::moveSetUnitSubGroupSever` (`shared/cLayoutSetEnemy.cpp`)
-- `rLayoutGroupParamList::destruct` (`shared/rLayoutGroupParam.cpp`)
-- `rLayoutGroupParamList::load` (`shared/rLayoutGroupParam.cpp`)
-- `sSetManager::addPartsGroup` (`shared/sSetManager.cpp`)
-- `sSetManager::createLotPartsSub` (`shared/sSetManager.cpp`)
-- `sSetManager::createLotSub` (`shared/sSetManager.cpp`)
-- `sSetManager::registerEmData` (`shared/sSetManager.cpp`)
-- `sSetManager::setKilledMgrData` (`shared/sSetManager.cpp`)
-- `save` (`derived/rLayoutGroupParamList.save.cpp`)
-- `uControlEnemy::move` (`rLayout/uControlEnemy.cpp`)
-- `uDDOModel::getGroupParam` (`shared/uDDOModel.cpp`)
-- `uDDOModel::setGroupParam` (`shared/uDDOModel.cpp`)
-- `~MtTypedArray` (`rStageConnect/cPartsGroupList.cpp`)
+- `cLayoutSetEnemy::addOmControlToDrop` (`recompilation/src/DD_ONLINE/prog/cLayoutSetEnemy.cpp`)
+- `cLayoutSetEnemy::moveSetUnitSubGroupSever` (`recompilation/src/DD_ONLINE/prog/cLayoutSetEnemy.cpp`)
+- `rLayoutGroupParamList::destruct` (`recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.cpp`)
+- `rLayoutGroupParamList::load` (`recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.cpp`)
+- `sSetManager::addPartsGroup` (`recompilation/src/DD_ONLINE/prog/sSetManager.cpp`)
+- `sSetManager::createLotPartsSub` (`recompilation/src/DD_ONLINE/prog/sSetManager.cpp`)
+- `sSetManager::createLotSub` (`recompilation/src/DD_ONLINE/prog/sSetManager.cpp`)
+- `sSetManager::registerEmData` (`recompilation/src/DD_ONLINE/prog/sSetManager.cpp`)
+- `sSetManager::setKilledMgrData` (`recompilation/src/DD_ONLINE/prog/sSetManager.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rLayoutGroupParamList`, which the export leaves out
+- `uControlEnemy::move` (`recompilation/src/DD_ONLINE/prog/uControlEnemy.cpp`)
+- `uDDOModel::getGroupParam` (`recompilation/src/DD_ONLINE/prog/uDDOModel.cpp`)
+- `uDDOModel::setGroupParam` (`recompilation/src/DD_ONLINE/prog/uDDOModel.cpp`)
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rLayoutGroupParamList`](../../resource-classes/stage-and-map/rLayoutGroupParamList.md)
+- The resource class: [`rLayoutGroupParamList`](../../resource-classes/stage-and-map/rLayoutGroupParamList.md)
 
 <!-- data-model:generated end -->
 

@@ -24,7 +24,7 @@ The player's level curve: one record per level, giving the experience needed and
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 1 of 1 file (all-roots run t649) |
+| Load | 1 of 1 file |
 | Save | own 0; derived 1 of 1 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -41,7 +41,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/game_common/param/PlayerExpTable.exp` (648 bytes): 80 records of `cPlayerExpTable` (16 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/game_common/param/PlayerExpTable.exp` (648 bytes): 80 records of `cPlayerExpTable` (16 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mNeedExp` | `mGainJobPoint` |
 | --- | --- |
@@ -58,7 +58,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 The level curve: 80 [`cPlayerExpTable`](../../data-classes/game-data-tables/cPlayerExpTable.md) records, the total experience each level needs (0, 300, 800, 1600, ...) and the job points it gives. See [Human enemies and jobs](../../../explanation/resources/human-enemies-and-jobs.md).
 
 <!-- data-model:generated begin -->
-The classes `rPlayerExpTable` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rPlayerExpTable` holds its data in: 2 types with 2 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rPlayerExpTable.mmd"
@@ -93,18 +93,10 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cContextPlayerInfo::getNeedExp` (`shared/cContextPlayerInfo.cpp`)
-- `cPlayerExpTable::MyDTI::newInstance` (`rPlayerExpTable/rPlayerExpTable.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rPlayerExpTable/rPlayerExpTable.cpp`)
-- `getDataNum` (`rPlayerExpTable/rPlayerExpTable.cpp`)
-- `load` (`rPlayerExpTable/rPlayerExpTable.cpp`)
-- `loadCore` (`rPlayerExpTable/rPlayerExpTable.cpp`)
-- `sGame::LoadPlayerExpTable` (`shared/sGame.cpp`)
-- `sGame::getPlayerExpTable` (`shared/sGame.cpp`)
-- `save` (`derived/rPlayerExpTable.save.cpp`)
-- `~rTbl2` (`rPlayerExpTable/rPlayerExpTable.cpp`)
+- `cContextPlayerInfo::getNeedExp` (`recompilation/src/DD_ONLINE/prog/cContextPlayerInfo.cpp`)
+- `sGame::LoadPlayerExpTable` (`recompilation/src/DD_ONLINE/prog/sGame.cpp`)
+- `sGame::getPlayerExpTable` (`recompilation/src/DD_ONLINE/prog/sGame.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rPlayerExpTable`, which the export leaves out
 
 <!-- data-model:generated end -->
 

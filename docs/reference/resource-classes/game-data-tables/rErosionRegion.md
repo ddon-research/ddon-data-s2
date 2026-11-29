@@ -24,7 +24,7 @@ The [erosion](../../glossary.md#erosion) regions of an enemy: each record gives 
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 8 loose files; 8 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 8 of 8 files (all-roots run t649) |
+| Load | 8 of 8 files |
 | Save | own 0; derived 8 of 8 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole; every load method proven |
 
@@ -46,7 +46,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/EM/EM015012/obj/em/em015012/params/em015012.reg_ersion` (164 bytes): 3 records of `cErosionRegionRes` (64 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/EM/EM015012/obj/em/em015012/params/em015012.reg_ersion` (164 bytes): 3 records of `cErosionRegionRes` (64 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | Field | Record 0 | Record 1 | Record 2 |
 | --- | --- | --- | --- |
@@ -66,7 +66,7 @@ The first 8 of 14 members.
 Where erosion sits on an infected enemy's body: each [`cErosionRegionRes`](../../data-classes/game-data-tables/cErosionRegionRes.md) is one region of up to three joints of the enemy's model, with the shell (attack object) fired when the region breaks and when it regrows, and the joints that grow while it is eroded. The same eight files as [rErosionInfoRes](rErosionInfoRes.md), 27 regions in all; the region categories 1 to 4 are the ones [rErosionSuperInfoRes](rErosionSuperInfoRes.md)'s core points name. See [Erosion](../../../explanation/resources/erosion.md).
 
 <!-- data-model:generated begin -->
-The classes `rErosionRegion` holds its data in, from the DWARF layout records: 2 types with 14 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rErosionRegion` holds its data in: 2 types with 14 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rErosionRegion.mmd"
@@ -101,18 +101,10 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rErosionRegion.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cErosionRegion::setErosionRes` (`shared/cErosionRegion.cpp`)
-- `cErosionRegionRes::MyDTI::newInstance` (`shared/rErosionRegion.cpp`)
-- `cpErosionEnemy::setErosionRegionRes` (`shared/cpErosionEnemy.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rErosionRegion.cpp`)
-- `getDataNum` (`shared/rErosionRegion.cpp`)
-- `load` (`shared/rErosionRegion.cpp`)
-- `loadCore` (`shared/rErosionRegion.cpp`)
-- `save` (`derived/rErosionRegion.save.cpp`)
-- `~rTbl2` (`shared/rErosionRegion.cpp`)
+- `cErosionRegion::setErosionRes` (`recompilation/src/DD_ONLINE/prog/cErosionRegion.cpp`)
+- `cpErosionEnemy::setErosionRegionRes` (`recompilation/src/DD_ONLINE/prog/cpErosionEnemy.cpp`)
+- `rTbl2<cErosionRegionRes>::allocData` (`recompilation/src/DD_ONLINE/prog/rErosionRegion.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rErosionRegion`, which the export leaves out
 
 <!-- data-model:generated end -->
 

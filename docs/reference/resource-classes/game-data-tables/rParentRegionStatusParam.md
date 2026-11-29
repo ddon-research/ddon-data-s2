@@ -24,7 +24,7 @@ The large body parts ("parent regions") of an enemy or human: per region, its ca
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 374 loose files; 374 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 374 of 374 files (all-roots run t649) |
+| Load | 374 of 374 files |
 | Save | own 0; derived 374 of 374 [round trips](../../glossary.md#round-trip) (a written derived save) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -56,7 +56,7 @@ No `save` of its own; the reconstruction writes a derived save for this class, n
 
 ## Sample values
 
-`nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100.prs` (106 bytes): 1 record of `cParentRegionStatusParam` (128 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100.prs` (106 bytes): 1 record of `cParentRegionStatusParam` (128 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | Field | Record 0 |
 | --- | --- |
@@ -76,7 +76,7 @@ The first 8 of 21 members. 1 member the dump does not print and the extractor do
 The large body parts of an enemy: each [`cParentRegionStatusParam`](../../data-classes/game-data-tables/cParentRegionStatusParam.md) is a part with its HP (written as five Japanese-unit digits), its flinch, knock-back, down and shake gauges, whether it regrows and passes damage to the body, and its break table. 374 files, 942 parts; the finer hit regions are [rChildRegionStatusParam](rChildRegionStatusParam.md)'s. See [Enemy behaviour tables](../../../explanation/resources/enemy-behaviour-tables.md).
 
 <!-- data-model:generated begin -->
-The classes `rParentRegionStatusParam` holds its data in, from the DWARF layout records: 2 types with 22 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rParentRegionStatusParam` holds its data in: 2 types with 22 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rParentRegionStatusParam.mmd"
@@ -115,21 +115,13 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rRegionStatusParam.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cParentRegionStatus::setParamFromRes` (`shared/cParentRegionStatus.cpp`)
-- `cParentRegionStatusParam::MyDTI::newInstance` (`shared/rRegionStatusParam.cpp`)
-- `cpHpDamageCtrl::initParentRegion` (`shared/cpHpDamageCtrl.cpp`)
-- `cpHpDamageCtrl::setResParentRegion` (`shared/cpHpDamageCtrl.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rRegionStatusParam.cpp`)
-- `getDataNum` (`shared/rRegionStatusParam.cpp`)
-- `load` (`shared/rRegionStatusParam.cpp`)
-- `loadCore` (`shared/rRegionStatusParam.cpp`)
-- `save` (`derived/rParentRegionStatusParam.save.cpp`)
-- `table_rParentRegionStatusParam` (`derived/rParentRegionStatusParam.save.cpp`)
-- `uHuman::setupBeforeContext` (`shared/uHuman.cpp`)
-- `~rTbl2` (`shared/rRegionStatusParam.cpp`)
+- `cParentRegionStatus::setParamFromRes` (`recompilation/src/DD_ONLINE/prog/cParentRegionStatus.cpp`)
+- `cpHpDamageCtrl::initParentRegion` (`recompilation/src/DD_ONLINE/prog/cpHpDamageCtrl.cpp`)
+- `cpHpDamageCtrl::setResParentRegion` (`recompilation/src/DD_ONLINE/prog/cpHpDamageCtrl.cpp`)
+- `rTbl2<cParentRegionStatusParam>::allocData` (`recompilation/src/DD_ONLINE/prog/rRegionStatusParam.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rParentRegionStatusParam`, which the export leaves out
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rParentRegionStatusParam`, which the export leaves out
+- `uHuman::setupBeforeContext` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
 
 <!-- data-model:generated end -->
 
@@ -138,7 +130,7 @@ No data members.
 <!-- data-model:statistics begin -->
 From the reconstruction's own `load`, run over the client's files: 942 records of `cParentRegionStatusParam` in 374 files. Generated from the client's files; do not edit by hand.
 
-ddon-extractor's JSON agrees on all 16956 values compared in 374 files.
+ddon-extractor's JSON agrees on all 16,956 values compared in 374 files.
 
 #### Records per file
 

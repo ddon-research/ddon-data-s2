@@ -31,23 +31,15 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rAIPawnActNoSwitch.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cAIPawnActNoSwitch::MyDTI::newInstance` (`shared/rAIPawnActNoSwitch.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rAIPawnActNoSwitch.cpp`)
-- `getDataNum` (`shared/rAIPawnActNoSwitch.cpp`)
-- `load` (`shared/rAIPawnActNoSwitch.cpp`)
-- `loadCore` (`shared/rAIPawnActNoSwitch.cpp`)
-- `rAIPawnActNoSwitch::loadCore` (`shared/rAIPawnActNoSwitch.cpp`)
-- `rAIPawnActNoSwitch::loadData` (`shared/rAIPawnActNoSwitch.cpp`)
-- `rAIPawnActNoSwitch::searchAIPawnActNoSwitch` (`shared/rAIPawnActNoSwitch.cpp`)
-- `table_rAIPawnActNoSwitch` (`derived/rAIPawnActNoSwitch.save.cpp`)
-- `~rTbl2` (`shared/rAIPawnActNoSwitch.cpp`)
+- `rAIPawnActNoSwitch::loadCore` (`recompilation/src/DD_ONLINE/prog/rAIPawnActNoSwitch.cpp`)
+- `rAIPawnActNoSwitch::loadData` (`recompilation/src/DD_ONLINE/prog/rAIPawnActNoSwitch.cpp`)
+- `rAIPawnActNoSwitch::searchAIPawnActNoSwitch` (`recompilation/src/DD_ONLINE/prog/rAIPawnActNoSwitch.cpp`)
+- `rTbl2<cAIPawnActNoSwitch>::allocData` (`recompilation/src/DD_ONLINE/prog/rAIPawnActNoSwitch.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rAIPawnActNoSwitch`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rAIPawnActNoSwitch`](../../resource-classes/ai-and-fsm/rAIPawnActNoSwitch.md)
+- The resource class: [`rAIPawnActNoSwitch`](../../resource-classes/ai-and-fsm/rAIPawnActNoSwitch.md)
 
 <!-- data-model:generated end -->

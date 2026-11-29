@@ -34,7 +34,7 @@ The [rTbl2](../../formats/rtbl2.md) table loads through `rTbl2<cStageToSpot>::lo
 
 ## Sample values
 
-`nativePC/rom/game_common/param/stage_to_spot.sts` (1,727 bytes): 191 records of `cStageToSpot` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/game_common/param/stage_to_spot.sts` (1,727 bytes): 191 records of `cStageToSpot` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mStageNo` | `mSpotId` | `mRecommendLevel` |
 | --- | --- | --- |
@@ -51,7 +51,7 @@ The [rTbl2](../../formats/rtbl2.md) table loads through `rTbl2<cStageToSpot>::lo
 Stage-to-spot ties a stage to the spot on the world map where it is shown and gives its recommended level: 191 records, one for each of 158 stages (some stages appear at more than one spot). Spot ids are the same ones [rWarpLocation](rWarpLocation.md) uses and ddon-extractor resolves to spot names.
 
 <!-- data-model:generated begin -->
-The classes `rStageToSpot` holds its data in, from the DWARF layout records: 2 types with 3 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rStageToSpot` holds its data in: 2 types with 3 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rStageToSpot.mmd"
@@ -86,17 +86,9 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cStageToSpot::MyDTI::newInstance` (`rStageToSpot/rStageToSpot.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rStageToSpot/rStageToSpot.cpp`)
-- `getDataNum` (`rStageToSpot/rStageToSpot.cpp`)
-- `load` (`rStageToSpot/rStageToSpot.cpp`)
-- `loadCore` (`rStageToSpot/rStageToSpot.cpp`)
-- `sGame::getStageToSpot` (`shared/sGame.cpp`)
-- `sGame::loadCommonData` (`shared/sGame.cpp`)
-- `save` (`derived/rStageToSpot.save.cpp`)
-- `~rTbl2` (`rStageToSpot/rStageToSpot.cpp`)
+- `sGame::getStageToSpot` (`recompilation/src/DD_ONLINE/prog/sGame.cpp`)
+- `sGame::loadCommonData` (`recompilation/src/DD_ONLINE/prog/sGame.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rStageToSpot`, which the export leaves out
 
 <!-- data-model:generated end -->
 
@@ -129,7 +121,7 @@ Each run of digits is `#`.
 | `mSpotId` | 0xc | 191 | 190 | `450` (The White Dragon Temple) | `825` (The Rift's Inner Depths) | `480` (Mergoda Ruins) (2), `450` (The White Dragon Temple) (1), `456` (Hobolic Cave) (1) |
 | `mRecommendLevel` | 0x10 | 191 | 63 | `1` | `79` | `60` (13), `70` (12), `72` (9) |
 
-Names from [`names.tsv`](../../names/names.tsv), the game's message files: `ui/gui_cmn/ui/00_message/common/spot_name.gmd` (`SPOT_NAME_450`, `SPOT_NAME_456`, `SPOT_NAME_480`, `SPOT_NAME_825`).
+The names come from the game's message files (`spot_name.gmd`), joined to the ids as the [name index](../../names/index.md) describes.
 
 #### Decoded sample
 

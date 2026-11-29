@@ -24,7 +24,7 @@ An enemy's material changes: each record sets a material type and number on a we
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 203 loose files; 203 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 203 of 203 files (all-roots run t649) |
+| Load | 203 of 203 files |
 | Save | own 0; derived 203 of 203 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -45,7 +45,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100.ema` (71 bytes): 3 records of `cEnemyMaterialTable` (32 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100.ema` (71 bytes): 3 records of `cEnemyMaterialTable` (32 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mIdx` | `mMaterialType` | `mMaterialNo` | `mMaterialWeakPointNo` | `mMaterialAnimationType` | `mDieIsNoCall` |
 | --- | --- | --- | --- | --- | --- |
@@ -60,7 +60,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 An `rEnemyMaterialTable` (`.ema`, 203 files) lists material changes of an enemy's model: which material, how and with which animation *(inferred from the names)*.
 
 <!-- data-model:generated begin -->
-The classes `rEnemyMaterialTable` holds its data in, from the DWARF layout records: 2 types with 6 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rEnemyMaterialTable` holds its data in: 2 types with 6 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rEnemyMaterialTable.mmd"
@@ -95,16 +95,8 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cEnemyMaterialTable::MyDTI::newInstance` (`rEnemyMaterialTable/rEnemyMaterialTable.cpp`)
-- `cpEnemyMaterial::setResource` (`shared/cpEnemyMaterial.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rEnemyMaterialTable/rEnemyMaterialTable.cpp`)
-- `getDataNum` (`rEnemyMaterialTable/rEnemyMaterialTable.cpp`)
-- `load` (`rEnemyMaterialTable/rEnemyMaterialTable.cpp`)
-- `loadCore` (`rEnemyMaterialTable/rEnemyMaterialTable.cpp`)
-- `save` (`derived/rEnemyMaterialTable.save.cpp`)
-- `~rTbl2` (`rEnemyMaterialTable/rEnemyMaterialTable.cpp`)
+- `cpEnemyMaterial::setResource` (`recompilation/src/DD_ONLINE/prog/cpEnemyMaterial.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rEnemyMaterialTable`, which the export leaves out
 
 <!-- data-model:generated end -->
 
@@ -113,7 +105,7 @@ No data members.
 <!-- data-model:statistics begin -->
 From the reconstruction's own `load`, run over the client's files: 608 records of `cEnemyMaterialTable` in 201 files. Generated from the client's files; do not edit by hand.
 
-ddon-extractor's JSON agrees on all 3648 values compared in 201 files.
+ddon-extractor's JSON agrees on all 3,648 values compared in 201 files.
 
 #### Records per file
 

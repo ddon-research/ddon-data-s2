@@ -34,7 +34,7 @@ An [rTbl2](../../formats/rtbl2.md) table of `cVfxLightInfluence` records, read b
 
 ## Sample values
 
-`nativePC/rom/effect_common/effect/vfxlightinf.eli` (520 bytes): 16 records of `cVfxLightInfluence` (40 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/effect_common/effect/vfxlightinf.eli` (520 bytes): 16 records of `cVfxLightInfluence` (40 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mLightIntensity` | `mCustom1` | `mCustom2` | `mCustom3` | `mCustom4` | `mCustom6` | `mEnv1` | `mEnv2` |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -51,7 +51,7 @@ An [rTbl2](../../formats/rtbl2.md) table of `cVfxLightInfluence` records, read b
 `vfxlightinf.eli` says how strongly the scene's light acts on visual effects: 16 steps, each a light intensity (0 to 5) with five custom values and two environment values. What the custom and environment values scale is not in the evidence.
 
 <!-- data-model:generated begin -->
-The classes `rVfxLightInfluence` holds its data in, from the DWARF layout records: 2 types with 8 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rVfxLightInfluence` holds its data in: 2 types with 8 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rVfxLightInfluence.mmd"
@@ -86,16 +86,8 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cVfxLightInfluence::MyDTI::newInstance` (`shared/sEffectExt.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/sEffectExt.cpp`)
-- `getDataNum` (`shared/sEffectExt.cpp`)
-- `load` (`shared/sEffectExt.cpp`)
-- `loadCore` (`shared/sEffectExt.cpp`)
-- `sEffectExt::getCommonELI` (`shared/sEffectExt.cpp`)
-- `save` (`derived/rVfxLightInfluence.save.cpp`)
-- `~rTbl2` (`shared/sEffectExt.cpp`)
+- `sEffectExt::getCommonELI` (`recompilation/src/DD_ONLINE/prog/sEffectExt.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rVfxLightInfluence`, which the export leaves out
 
 <!-- data-model:generated end -->
 

@@ -39,20 +39,12 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cSoundOptData::MyDTI::newInstance` (`rSoundOptData/rSoundOptData.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rSoundOptData/rSoundOptData.cpp`)
-- `getDataNum` (`rSoundOptData/rSoundOptData.cpp`)
-- `load` (`rSoundOptData/rSoundOptData.cpp`)
-- `loadCore` (`rSoundOptData/rSoundOptData.cpp`)
-- `rSoundOptData::loadData` (`rSoundOptData/rSoundOptData.cpp`)
-- `save` (`derived/rSoundOptData.save.cpp`)
-- `~rTbl2` (`rSoundOptData/rSoundOptData.cpp`)
+- `rSoundOptData::loadData` (`recompilation/src/DD_ONLINE/prog/rSoundOptData.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rSoundOptData`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rSoundOptData`](../../resource-classes/sound/rSoundOptData.md)
+- The resource class: [`rSoundOptData`](../../resource-classes/sound/rSoundOptData.md)
 
 <!-- data-model:generated end -->

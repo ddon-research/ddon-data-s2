@@ -24,7 +24,7 @@ An "Ocd" rank per item rank, for the player side as the `PL` suffix suggests: ea
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 1 of 1 file (all-roots run t649) |
+| Load | 1 of 1 file |
 | Save | own 0; derived 1 of 1 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -41,7 +41,7 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cOcdIrAdjPL>::load` (0x1aa10e
 
 ## Sample values
 
-`nativePC/rom/em_common/obj/em/emParams/ocdIrAdjPl.ir_adj_pl` (232 bytes): 28 records of `cOcdIrAdjPL` (16 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/em_common/obj/em/emParams/ocdIrAdjPl.ir_adj_pl` (232 bytes): 28 records of `cOcdIrAdjPL` (16 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mItemLank` | `mOcdRank` |
 | --- | --- |
@@ -56,7 +56,7 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cOcdIrAdjPL>::load` (0x1aa10e
 The condition rank by item rank, the player side's counterpart of [rOcdIrAdj](rOcdIrAdj.md): 28 [`cOcdIrAdjPL`](../../data-classes/game-data-tables/cOcdIrAdjPL.md) bands. See [Object conditions](../../../explanation/resources/object-conditions.md).
 
 <!-- data-model:generated begin -->
-The classes `rOcdIrAdjPL` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rOcdIrAdjPL` holds its data in: 2 types with 2 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rOcdIrAdjPL.mmd"
@@ -91,18 +91,10 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cOcdIrAdjPL::MyDTI::newInstance` (`shared/rOcdIrAdj.cpp`)
-- `cpOcdCtrl::calcOcdIrAdj` (`shared/cpOcdCtrl.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rOcdIrAdj.cpp`)
-- `getDataNum` (`shared/rOcdIrAdj.cpp`)
-- `load` (`shared/rOcdIrAdj.cpp`)
-- `loadCore` (`shared/rOcdIrAdj.cpp`)
-- `sObjCondition::createResource` (`shared/sObjCondition.cpp`)
-- `sObjCondition::getOcdIrAdjPLData` (`shared/sObjCondition.cpp`)
-- `save` (`derived/rOcdIrAdjPL.save.cpp`)
-- `~rTbl2` (`shared/rOcdIrAdj.cpp`)
+- `cpOcdCtrl::calcOcdIrAdj` (`recompilation/src/DD_ONLINE/prog/cpOcdCtrl.cpp`)
+- `sObjCondition::createResource` (`recompilation/src/DD_ONLINE/prog/sObjCondition.cpp`)
+- `sObjCondition::getOcdIrAdjPLData` (`recompilation/src/DD_ONLINE/prog/sObjCondition.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rOcdIrAdjPL`, which the export leaves out
 
 <!-- data-model:generated end -->
 

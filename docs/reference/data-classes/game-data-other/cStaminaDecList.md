@@ -46,20 +46,18 @@
 
 ## Values
 
-No `cStaminaDecList` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 11 files of the resource classes that hold `cStaminaDecList`; no value of `cStaminaDecList` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `cStaminaDecList::MyDTI::newInstance` (`shared/rStaminaDecTbl.cpp`)
-- `rStaminaDecTbl::getStaminaDecList` (`shared/rStaminaDecTbl.cpp`)
-- `rStaminaDecTbl::load` (`shared/rStaminaDecTbl.cpp`)
-- `rStaminaDecTbl::save` (`shared/rStaminaDecTbl.cpp`)
-- `uHuman::getStaminaDecList` (`shared/uHuman.cpp`)
-- `~MtTypedArray` (`shared/rStaminaDecTbl.cpp`)
+- `rStaminaDecTbl::getStaminaDecList` (`recompilation/src/DD_ONLINE/prog/rStaminaDecTbl.cpp`)
+- `rStaminaDecTbl::load` (`recompilation/src/DD_ONLINE/prog/rStaminaDecTbl.cpp`)
+- `rStaminaDecTbl::save` (`recompilation/src/DD_ONLINE/prog/rStaminaDecTbl.cpp`)
+- `uHuman::getStaminaDecList` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rStaminaDecTbl`](../../resource-classes/game-data-other/rStaminaDecTbl.md)
+- The resource class: [`rStaminaDecTbl`](../../resource-classes/game-data-other/rStaminaDecTbl.md)
 
 <!-- data-model:generated end -->

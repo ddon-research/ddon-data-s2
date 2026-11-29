@@ -28,16 +28,16 @@
 
 ## Values
 
-No `nLayoutGroupParam::NativeAllocInfo` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 2,054 files of the resource classes that hold `nLayoutGroupParam::NativeAllocInfo`; no value of `nLayoutGroupParam::NativeAllocInfo` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `cGroupParam::cLifeArea::load` (`shared/rLayoutGroupParam.cpp`)
-- `cGroupParam::load` (`shared/rLayoutGroupParam.cpp`)
-- `save` (`derived/rLayoutGroupParamList.save.cpp`)
+- `cGroupParam::cLifeArea::load` (`recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.cpp`)
+- `cGroupParam::load` (`recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rLayoutGroupParamList`, which the export leaves out
 
 ## Related
 
-- The resource: [`rLayoutGroupParamList`](../../resource-classes/stage-and-map/rLayoutGroupParamList.md)
+- The resource class: [`rLayoutGroupParamList`](../../resource-classes/stage-and-map/rLayoutGroupParamList.md)
 
 <!-- data-model:generated end -->

@@ -34,7 +34,7 @@ An [rTbl2](../../formats/rtbl2.md) table of `cEmSoundTable` records, read by `rT
 
 ## Sample values
 
-`nativePC/rom/EM/EM010211/obj/em/em010211/params/em010211.esn` (76 bytes): 2 records of `cEmSoundTable` (64 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/EM/EM010211/obj/em/em010211/params/em010211.esn` (76 bytes): 2 records of `cEmSoundTable` (64 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mIdx` | `mDieIsNoCall` | `mSoundResNo` | `mSoundNo` | `mAttachFlag` | `mRequestType` | `mBoneNo` | `mOffsetPos` † |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -48,7 +48,7 @@ An [rTbl2](../../formats/rtbl2.md) table of `cEmSoundTable` records, read by `rT
 An enemy's sound table lists the sounds attached to its body: each `cEmSoundTable` a sound number, the bone it plays at with an offset, whether it follows the bone and whether it stops once the enemy has died. 243 records over 126 enemies; the sound numbers (100 to 602, mostly 501) are request numbers of the enemy's sound requests *(inferred from the names)*. Its effect counterpart is [rEmEffectTable](../effect/rEmEffectTable.md).
 
 <!-- data-model:generated begin -->
-The classes `rEmSoundTable` holds its data in, from the DWARF layout records: 2 types with 8 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rEmSoundTable` holds its data in: 2 types with 8 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rEmSoundTable.mmd"
@@ -83,18 +83,10 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cEmSoundTable::MyDTI::newInstance` (`rEmSoundTable/rEmSoundTable.cpp`)
-- `cpEnemySound::playSound` (`shared/cpEnemySound.cpp`)
-- `cpEnemySound::playSoundIdx` (`shared/cpEnemySound.cpp`)
-- `cpEnemySound::setResource` (`shared/cpEnemySound.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rEmSoundTable/rEmSoundTable.cpp`)
-- `getDataNum` (`rEmSoundTable/rEmSoundTable.cpp`)
-- `load` (`rEmSoundTable/rEmSoundTable.cpp`)
-- `loadCore` (`rEmSoundTable/rEmSoundTable.cpp`)
-- `save` (`derived/rEmSoundTable.save.cpp`)
-- `~rTbl2` (`rEmSoundTable/rEmSoundTable.cpp`)
+- `cpEnemySound::playSound` (`recompilation/src/DD_ONLINE/prog/cpEnemySound.cpp`)
+- `cpEnemySound::playSoundIdx` (`recompilation/src/DD_ONLINE/prog/cpEnemySound.cpp`)
+- `cpEnemySound::setResource` (`recompilation/src/DD_ONLINE/prog/cpEnemySound.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rEmSoundTable`, which the export leaves out
 
 <!-- data-model:generated end -->
 
@@ -103,7 +95,7 @@ No data members.
 <!-- data-model:statistics begin -->
 From the reconstruction's own `load`, run over the client's files: 243 records of `cEmSoundTable` in 104 files. Generated from the client's files; do not edit by hand.
 
-ddon-extractor's JSON agrees on all 1701 values compared in 104 files.
+ddon-extractor's JSON agrees on all 1,701 values compared in 104 files.
 
 #### Records per file
 

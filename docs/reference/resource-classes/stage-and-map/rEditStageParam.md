@@ -61,7 +61,7 @@ The first 8 of 17 members.
 The edit stage parameter holds stage set-ups for a development tool: schedulers, a player position, a sky and two weathers with the hour to show them at. One file in the client *(inferred: the name `Edit` and the editor colours)*.
 
 <!-- data-model:generated begin -->
-The classes `rEditStageParam` holds its data in, from the DWARF layout records: 9 types with 22 fields, 7 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rEditStageParam` holds its data in: 9 types with 22 fields; of the types, its own code names 7 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rEditStageParam.mmd"
@@ -167,16 +167,16 @@ No data members.
 
 ### Readers
 
-- `rStageJoint::Info::hasInfo` (`shared/rStageJoint.cpp`)
-- `uCharacterEditBase::isStageChangeTime` (`shared/uCharacterEdit.cpp`)
-- `uCharacterEditBase::moveLoadArc` (`shared/uCharacterEdit.cpp`)
+- `rStageJoint::Info::hasInfo` (`recompilation/src/DD_ONLINE/prog/rStageJoint.cpp`)
+- `uCharacterEditBase::isStageChangeTime` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
+- `uCharacterEditBase::moveLoadArc` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 1 record in 1 file. Generated from the client's files; do not edit by hand.
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (no value of these files is recorded from the reconstruction's own `load`): 1 record in 1 file. The values below are the extractor's reading, which the reconstruction does not confirm: where its decoder slips, they are not the class's values. Generated from the client's files; do not edit by hand.
 
 #### Records per file
 

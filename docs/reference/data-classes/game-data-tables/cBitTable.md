@@ -27,31 +27,23 @@
 
 ## Values
 
-Over every file in which the reconstruction's own `load`, run over the client's files, stored `cBitTable` records: 2930 records in 1189 files. Generated from the client's files; do not edit by hand.
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cBitTable` records: 2,930 records in 1,189 files. Generated from the client's files; do not edit by hand.
 
 ### Field values
 
 | Field | Offset | Values | Distinct | Least | Greatest | Commonest |
 | --- | --- | --- | --- | --- | --- | --- |
-| `mBitData` | 0x8 | 2930 | 143 | `0` | `2234207627640863` | `1` (635), `2` (431), `0` (300) |
-| `mCommandType` | 0x10 | 2930 | 4 | `0` | `4` | `0` (1678), `1` (707), `2` (520) |
+| `mBitData` | 0x8 | 2,930 | 143 | `0` | `2234207627640863` | `1` (635), `2` (431), `0` (300) |
+| `mCommandType` | 0x10 | 2,930 | 4 | `0` | `4` | `0` (1,678), `1` (707), `2` (520) |
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cBitTable::MyDTI::newInstance` (`rBitTable/rBitTable.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rBitTable/rBitTable.cpp`)
-- `getDataNum` (`rBitTable/rBitTable.cpp`)
-- `load` (`rBitTable/rBitTable.cpp`)
-- `loadCore` (`rBitTable/rBitTable.cpp`)
-- `rBitTable::loadData` (`rBitTable/rBitTable.cpp`)
-- `save` (`derived/rBitTable.save.cpp`)
-- `~rTbl2` (`rBitTable/rBitTable.cpp`)
+- `rBitTable::loadData` (`recompilation/src/DD_ONLINE/prog/rBitTable.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rBitTable`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rBitTable`](../../resource-classes/game-data-tables/rBitTable.md)
+- The resource class: [`rBitTable`](../../resource-classes/game-data-tables/rBitTable.md)
 
 <!-- data-model:generated end -->

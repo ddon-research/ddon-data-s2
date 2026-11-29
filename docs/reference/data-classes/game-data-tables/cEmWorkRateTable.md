@@ -30,21 +30,13 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cEmWorkRateCtrl::changeWorkRateNo` (`shared/cEmWorkRateCtrl.cpp`)
-- `cEmWorkRateTable::MyDTI::newInstance` (`rEmWorkRateTable/rEmWorkRateTable.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rEmWorkRateTable/rEmWorkRateTable.cpp`)
-- `getDataNum` (`rEmWorkRateTable/rEmWorkRateTable.cpp`)
-- `load` (`rEmWorkRateTable/rEmWorkRateTable.cpp`)
-- `loadCore` (`rEmWorkRateTable/rEmWorkRateTable.cpp`)
-- `rEmWorkRateTable::loadData` (`rEmWorkRateTable/rEmWorkRateTable.cpp`)
-- `save` (`derived/rEmWorkRateTable.save.cpp`)
-- `~rTbl2` (`rEmWorkRateTable/rEmWorkRateTable.cpp`)
+- `cEmWorkRateCtrl::changeWorkRateNo` (`recompilation/src/DD_ONLINE/prog/cEmWorkRateCtrl.cpp`)
+- `rEmWorkRateTable::loadData` (`recompilation/src/DD_ONLINE/prog/rEmWorkRateTable.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rEmWorkRateTable`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rEmWorkRateTable`](../../resource-classes/game-data-tables/rEmWorkRateTable.md)
+- The resource class: [`rEmWorkRateTable`](../../resource-classes/game-data-tables/rEmWorkRateTable.md)
 
 <!-- data-model:generated end -->

@@ -59,7 +59,7 @@ The first 8 of 10 members.
 A navigation mesh is the ground the AI can walk on, as a graph: convex polygons (nodes) over shared vertices, with attributes per node and links from each node to its neighbours carrying a cost, a width and a height for path finding. A stage names its mesh in [rStageInfo](rStageInfo.md) (`…\etc\rm004_01_nav`), and a stage part in its parts record. [Zones and navigation](../../../explanation/resources/stage-zones-and-navigation.md) explains how the mesh and the zones divide a stage.
 
 <!-- data-model:generated begin -->
-The classes `rNavigationMesh` holds its data in, from the DWARF layout records: 18 types with 72 fields, 7 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rNavigationMesh` holds its data in: 18 types with 72 fields; of the types, its own code names 7 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rNavigationMesh.mmd"
@@ -197,30 +197,25 @@ No data members.
 
 ### Readers
 
-- `cAIAStar::createJobList` (`shared/cAI.cpp`)
-- `cAINavPathTrace::createJobList` (`rPawnAIAction/cAIPathTrace.cpp`)
-- `cAIObject::MyDTI::newInstance` (`shared/cAIObject.cpp`)
-- `cAISvNavPathFinding::setNavCell` (`shared/cAISvPathFinding.cpp`)
-- `cAISvNavPathFinding::setNavigationMesh` (`shared/cAISvPathFinding.cpp`)
-- `cAISvNavPathFinding::setTree` (`shared/cAISvPathFinding.cpp`)
-- `cAITaskJobPrimList::MyDTI::newInstance` (`shared/cAITask.cpp`)
-- `cAITreeBase::MyDTI::newInstance` (`shared/cAI.cpp`)
-- `cAITreeBase::Node::MyDTI::newInstance` (`shared/cAI.cpp`)
-- `nAI::TaskPerformanceInfo::MyDTI::newInstance` (`rNavigationMesh/nAITaskPerformance.cpp`)
-- `rStageInfo::setNaviMesh` (`rStageInfo/rStageInfo.cpp`)
-- `sAI::entryBackgroundTask` (`shared/sAI.cpp`)
-- `sAI::getTaskPerformanceInfo` (`shared/sAI.cpp`)
-- `sAI::removeBackgroundTask` (`shared/sAI.cpp`)
-- `sAI::searchTaskPerformanceInfo` (`shared/sAI.cpp`)
-- `sAI::setTaskPerformanceInfo` (`shared/sAI.cpp`)
-- `sAIExt::setNavigationMesh` (`shared/sAIExt.cpp`)
+- `cAIAStar::createJobList` (`recompilation/src/XFramework/cAI.cpp`)
+- `cAINavPathTrace::createJobList` (`recompilation/src/XFramework/cAIPathTrace.cpp`)
+- `cAISvNavPathFinding::setNavCell` (`recompilation/src/XFramework/cAISvPathFinding.cpp`)
+- `cAISvNavPathFinding::setNavigationMesh` (`recompilation/src/XFramework/cAISvPathFinding.cpp`)
+- `cAISvNavPathFinding::setTree` (`recompilation/src/XFramework/cAISvPathFinding.cpp`)
+- `rStageInfo::setNaviMesh` (`recompilation/src/DD_ONLINE/prog/rStageInfo.cpp`)
+- `sAI::entryBackgroundTask` (`recompilation/src/XFramework/sAI.cpp`)
+- `sAI::getTaskPerformanceInfo` (`recompilation/src/XFramework/sAI.cpp`)
+- `sAI::removeBackgroundTask` (`recompilation/src/XFramework/sAI.cpp`)
+- `sAI::searchTaskPerformanceInfo` (`recompilation/src/XFramework/sAI.cpp`)
+- `sAI::setTaskPerformanceInfo` (`recompilation/src/XFramework/sAI.cpp`)
+- `sAIExt::setNavigationMesh` (`recompilation/src/DD_ONLINE/prog/sAIExt.cpp`)
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 438 records in 438 files. Generated from the client's files; do not edit by hand.
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (no value of these files is recorded from the reconstruction's own `load`): 438 records in 438 files. The values below are the extractor's reading, which the reconstruction does not confirm: where its decoder slips, they are not the class's values. Generated from the client's files; do not edit by hand.
 
 #### Records per file
 
@@ -250,24 +245,24 @@ Each run of digits is `#`.
 | `CoreHeader.TypeName` |  | 438 | 1 |  |  | `"TYPE_MESH"` (438) |
 | `Name` |  | 438 | 29 |  |  | `"new Navigation"` (404), `"rm105_nav"` (4), `"rm110_01_nav"` (2) |
 | `NearWall` |  | 438 | 1 |  |  | `true` (438) |
-| `Node[].Attribute` |  | 473443 | 15 |  |  | `[0]` (460761), `[64]` (4956), `[32]` (4756) |
-| `Node[].Connect` |  | 473443 | 1 |  |  | `false` (473443) |
-| `Node[].Dir.X` |  | 473443 | 1 | `0.0` | `0.0` | `0.0` (473443) |
-| `Node[].Dir.Y` |  | 473443 | 1 | `0.0` | `0.0` | `0.0` (473443) |
-| `Node[].Dir.Z` |  | 473443 | 1 | `1.0` | `1.0` | `1.0` (473443) |
-| `Node[].Index` |  | 473443 | over 10000 | `0` | `24253` | `0` (438), `1` (438), `10` (438) |
-| `Node[].Length` |  | 473443 | 1 | `0.0` | `0.0` | `0.0` (473443) |
-| `Node[].LinkInformation[].Attribute` |  | 1203883 | 1 | `0` | `0` | `0` (1203883) |
-| `Node[].LinkInformation[].Height` |  | 1203883 | 1 | `0.0` | `0.0` | `0.0` (1203883) |
-| `Node[].LinkInformation[].LinkCost` |  | 1203883 | over 10000 | `0.002005` | `55.58267` | `2.583335` (180), `2.0` (148), `2.666665` (88) |
-| `Node[].LinkInformation[].LinkNodeIndex` |  | 1203883 | over 10000 | `0` | `24253` | `32` (1111), `58` (1107), `30` (1101) |
-| `Node[].LinkInformation[].PortalNumber` |  | 1203883 | 3 | `0` | `2` | `0` (411443), `2` (396640), `1` (395800) |
-| `Node[].LinkInformation[].Size` |  | 1203883 | 1 | `0.0` | `0.0` | `0.0` (1203883) |
-| `Node[].NumberOfAttribute` |  | 473443 | 1 | `1` | `1` | `1` (473443) |
-| `Node[].NumberOfCAttribute` |  | 473443 | 1 | `0` | `0` | `0` (473443) |
-| `Node[].NumberOfLink` |  | 473443 | 7 | `0` | `6` | `3` (272482), `2` (183686), `1` (16655) |
-| `Node[].PolygonArea.NumberOfIndex` |  | 473443 | 1 | `3` | `3` | `3` (473443) |
-| `Node[].PolygonArea.VertexIndex` |  | 473443 | over 10000 |  |  | `[0, 1, 2]` (24), `[59, 61, 62]` (20), `[43, 44, 45]` (18) |
+| `Node[].Attribute` |  | 473,443 | 15 |  |  | `[0]` (460,761), `[64]` (4,956), `[32]` (4,756) |
+| `Node[].Connect` |  | 473,443 | 1 |  |  | `false` (473,443) |
+| `Node[].Dir.X` |  | 473,443 | 1 | `0.0` | `0.0` | `0.0` (473,443) |
+| `Node[].Dir.Y` |  | 473,443 | 1 | `0.0` | `0.0` | `0.0` (473,443) |
+| `Node[].Dir.Z` |  | 473,443 | 1 | `1.0` | `1.0` | `1.0` (473,443) |
+| `Node[].Index` |  | 473,443 | over 10,000 | `0` | `24253` | `0` (438), `1` (438), `10` (438) |
+| `Node[].Length` |  | 473,443 | 1 | `0.0` | `0.0` | `0.0` (473,443) |
+| `Node[].LinkInformation[].Attribute` |  | 1,203,883 | 1 | `0` | `0` | `0` (1,203,883) |
+| `Node[].LinkInformation[].Height` |  | 1,203,883 | 1 | `0.0` | `0.0` | `0.0` (1,203,883) |
+| `Node[].LinkInformation[].LinkCost` |  | 1,203,883 | over 10,000 | `0.002005` | `55.58267` | `2.583335` (180), `2.0` (148), `2.666665` (88) |
+| `Node[].LinkInformation[].LinkNodeIndex` |  | 1,203,883 | over 10,000 | `0` | `24253` | `32` (1,111), `58` (1,107), `30` (1,101) |
+| `Node[].LinkInformation[].PortalNumber` |  | 1,203,883 | 3 | `0` | `2` | `0` (411,443), `2` (396,640), `1` (395,800) |
+| `Node[].LinkInformation[].Size` |  | 1,203,883 | 1 | `0.0` | `0.0` | `0.0` (1,203,883) |
+| `Node[].NumberOfAttribute` |  | 473,443 | 1 | `1` | `1` | `1` (473,443) |
+| `Node[].NumberOfCAttribute` |  | 473,443 | 1 | `0` | `0` | `0` (473,443) |
+| `Node[].NumberOfLink` |  | 473,443 | 7 | `0` | `6` | `3` (272,482), `2` (183,686), `1` (16,655) |
+| `Node[].PolygonArea.NumberOfIndex` |  | 473,443 | 1 | `3` | `3` | `3` (473,443) |
+| `Node[].PolygonArea.VertexIndex` |  | 473,443 | over 10,000 |  |  | `[0, 1, 2]` (24), `[59, 61, 62]` (20), `[43, 44, 45]` (18) |
 | `NodeInfo` |  | 438 | 1 |  |  | `[]` (438) |
 | `NumberOfNode` |  | 438 | 232 | `37` | `24254` | `417` (11), `121` (9), `180` (8) |
 | `NumberOfNodeInfo` |  | 438 | 1 | `0` | `0` | `0` (438) |
@@ -298,10 +293,10 @@ Each run of digits is `#`.
 | `PathBase.NumberOfTotalAreaChild` |  | 438 | 1 | `0` | `0` | `0` (438) |
 | `PathBase.NumberOfTotalAreaLink` |  | 438 | 1 | `0` | `0` | `0` (438) |
 | `QuadTree.Nest` |  | 438 | 1 | `7` | `7` | `7` (438) |
-| `QuadTree.Node[].NumberOfObject` |  | 2391918 | 230 | `0` | `3009` | `0` (1644283), `2` (282776), `4` (167178) |
-| `QuadTree.Node[].ObjectList` |  | 1644283 | 1 |  |  | `[]` (1644283) |
-| `QuadTree.Node[].ObjectList[].ObjPointer` |  | 3021425 | 1 | `0` | `0` | `0` (3021425) |
-| `QuadTree.Node[].ObjectList[].Param` |  | 3021425 | over 10000 | `0` | `24253` | `31` (15824), `18` (14934), `20` (14673) |
+| `QuadTree.Node[].NumberOfObject` |  | 2,391,918 | 230 | `0` | `3009` | `0` (1,644,283), `2` (282,776), `4` (167,178) |
+| `QuadTree.Node[].ObjectList` |  | 1,644,283 | 1 |  |  | `[]` (1,644,283) |
+| `QuadTree.Node[].ObjectList[].ObjPointer` |  | 3,021,425 | 1 | `0` | `0` | `0` (3,021,425) |
+| `QuadTree.Node[].ObjectList[].Param` |  | 3,021,425 | over 10,000 | `0` | `24253` | `31` (15,824), `18` (14,934), `20` (14,673) |
 | `QuadTree.NumberOfNode` |  | 438 | 1 | `5461` | `5461` | `5461` (438) |
 | `QuadTree.TempRegion.Maxpos.X` |  | 438 | 251 | `-1678.3987` | `115725.96` | `3715.486` (9), `537.6682` (9), `1419.2935` (6) |
 | `QuadTree.TempRegion.Maxpos.Y` |  | 438 | 247 | `-514.3481` | `41971.242` | `491.9843` (9), `80.33425` (9), `-3.688202` (6) |
@@ -315,15 +310,15 @@ And 10 fields more.
 | `AIPathBase` | 438 |
 | `AIPathBaseHierarchyArea` | 438 |
 | `AIQuadTree` | 438 |
-| `AITreeBaseNode` | 2391918 |
-| `AITreeBaseNodeObjectList` | 3021425 |
+| `AITreeBaseNode` | 2,391,918 |
+| `AITreeBaseNodeObjectList` | 3,021,425 |
 | `MtGeomAABB` | 438 |
 | `NavigationMesh` | 438 |
 | `NavigationMeshHeader` | 438 |
-| `NavigationMeshNodeData` | 473443 |
-| `NavigationMeshNodeDataLinkInfo` | 1203883 |
-| `NavigationMeshNodeDataPolygonArea` | 473443 |
-| `NavigationMeshVertexObject` | 349597 |
+| `NavigationMeshNodeData` | 473,443 |
+| `NavigationMeshNodeDataLinkInfo` | 1,203,883 |
+| `NavigationMeshNodeDataPolygonArea` | 473,443 |
+| `NavigationMeshVertexObject` | 349,597 |
 
 #### Decoded sample
 

@@ -53,7 +53,7 @@ A `.gmd` package holds the game's text, and almost every other table that shows 
 To read an id from a table, find the package that table pairs with, then the message. The package is fixed by the system that reads the table, not stored in the record: ability names are in `ui/gui_cmn/ui/00_message/skill/ability_name.gmd`, [stage](../../glossary.md#stage) names in `ui/gui_cmn/ui/00_message/common/stage_list.gmd`, a quest's texts in its own `quest/q<id>/ui/00_message/quest_info/q<id>_00.gmd`, and an NPC talk file (`.mss`) beside the `.gmd` of the same name. For example, the first record of `ability_data.abd` has `mId` 27 and `mMsgNameIndex` 0; message 0 of `ability_name.gmd` has the key `ABILITY_NAME_27` and the text "Precision", and message 0 of `ability_info.gmd`, `ABILITY_INFO_27`, describes it. The keys often carry the record's own id, which confirms the pairing. Message 0 of `stage_list.gmd` is `STAGE_NAME_1`, "Lestania". ddon-extractor resolves ids in the same way: its lookup table lists the packages, and the pages of the tables in this category name the package each field uses. *(The package paths are ddon-extractor's; the game's code names them where it opens them.)* [GUI layouts and game text](../../../explanation/resources/gui-layouts.md#text-a-package-and-an-index) lists the pairings of this category's tables.
 
 <!-- data-model:generated begin -->
-The classes `rGUIMessage` holds its data in, from the DWARF layout records: 3 types with 13 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rGUIMessage` holds its data in: 3 types with 13 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rGUIMessage.mmd"
@@ -103,8 +103,8 @@ A struct of 32 bytes (0x20); no base.
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `index` | `u32` |  | A bit-field: the entry's message index, which `getIndexFromName` returns (0xffffffff for an unknown name). |
-| 0x0 | `isSameHashDiffName` | `u32` |  | A bit-field: set when another key has the same hash, so the search compares names. *(inferred: the name)* |
+| 0x0, bit 0 | `index` | `u32 : 31` | 31 bits | A bit-field: the entry's message index, which `getIndexFromName` returns (0xffffffff for an unknown name). |
+| 0x0, bit 31 | `isSameHashDiffName` | `u32 : 1` | 1 bits | A bit-field: set when another key has the same hash, so the search compares names. *(inferred: the name)* |
 | 0x4 | `hashA` | `u32` |  | The key's first hash (`hashString` with one CRC base). *(inferred: the names; the extractor calls the two `KeyCrcHashDouble` and `KeyCrcHashTriple`)* |
 | 0x8 | `hashB` | `u32` |  | The key's second hash. *(inferred: the names)* |
 | 0xc | `padding` | `u32` |  | Padding. |
@@ -135,31 +135,31 @@ No data members.
 
 ### Readers
 
-- `cAcquirement::cNormalSkillData::loadResource` (`shared/cAcquirementData.cpp`)
-- `cAcquirement::cSkillDataBase::getMsg` (`shared/cAcquirementData.cpp`)
-- `cFurnitureMenuFlow::start` (`shared/cFurnitureMenuFlow.cpp`)
-- `cGUIUtility::GetItemEquipCategoryName` (`shared/cGUIUtility.cpp`)
-- `cGUIUtility::GetJobInfoMsg` (`shared/cGUIUtility.cpp`)
-- `cGUIUtility::GetMsgFromIndexName` (`shared/cGUIUtility.cpp`)
-- `cGUIUtility::getCrestElementParamMsg` (`shared/cGUIUtility.cpp`)
-- `cGUIUtility::getEquipPartsName` (`shared/cGUIUtility.cpp`)
-- `cGUIUtility::getEquipPartsNameFromCategory` (`shared/cGUIUtility.cpp`)
-- `cGUIUtility::getWeightRankMsg` (`shared/cGUIUtility.cpp`)
-- `cMenuUILargeSetting::move` (`shared/cMenuBase.cpp`)
-- `cQuestResourceManager::getCycleContentsInfo` (`shared/cQuestResourceManager.cpp`)
-- `cQuestResourceManager::getCycleContentsName` (`shared/cQuestResourceManager.cpp`)
-- `cQuestResourceManager::getCycleContentsOrderPlace` (`shared/cQuestResourceManager.cpp`)
-- `cQuestResourceManager::initGame` (`shared/cQuestResourceManager.cpp`)
-- `cQuestSvRequestManager::canRequest` (`rCharacterEditCameraParam/cQuestSvRequestManager.cpp`)
-- `cSystemCheck::loadResource` (`shared/cSystemCheck.cpp`)
-- `cTalkMsgData::setMsgData` (`shared/cTalkMsgData.cpp`)
-- `nFurnitureMenuFlow::cFurnitureGroupListItems::init` (`shared/nFurnitureMenuFlow.cpp`)
-- `nFurnitureMenuFlow::cFurnitureListItems::init` (`shared/nFurnitureMenuFlow.cpp`)
-- `nQuest::cGUIAreaMasterData::getRepeatBonusMsg` (`shared/nQuest.cpp`)
-- `nQuest::cGUIInfoData::getRepeatBonusMsg` (`shared/nQuest.cpp`)
-- `nQuest::cGUIListData::setupRepeatBonusMsg` (`shared/nQuest.cpp`)
-- `rGUI::setData` (`rGUI/rGUI.cpp`)
-- `rItemList::rItemParam::getItemInfo` (`shared/rItemList.cpp`)
+- `cAcquirement::cNormalSkillData::loadResource` (`recompilation/src/DD_ONLINE/prog/cAcquirementData.cpp`)
+- `cAcquirement::cSkillDataBase::getMsg` (`recompilation/src/DD_ONLINE/prog/cAcquirementData.cpp`)
+- `cFurnitureMenuFlow::start` (`recompilation/src/DD_ONLINE/prog/cFurnitureMenuFlow.cpp`)
+- `cGUIUtility::GetItemEquipCategoryName` (`recompilation/src/DD_ONLINE/prog/cGUIUtility.cpp`)
+- `cGUIUtility::GetJobInfoMsg` (`recompilation/src/DD_ONLINE/prog/cGUIUtility.cpp`)
+- `cGUIUtility::GetMsgFromIndexName` (`recompilation/src/DD_ONLINE/prog/cGUIUtility.cpp`)
+- `cGUIUtility::getCrestElementParamMsg` (`recompilation/src/DD_ONLINE/prog/cGUIUtility.cpp`)
+- `cGUIUtility::getEquipPartsName` (`recompilation/src/DD_ONLINE/prog/cGUIUtility.cpp`)
+- `cGUIUtility::getEquipPartsNameFromCategory` (`recompilation/src/DD_ONLINE/prog/cGUIUtility.cpp`)
+- `cGUIUtility::getWeightRankMsg` (`recompilation/src/DD_ONLINE/prog/cGUIUtility.cpp`)
+- `cMenuUILargeSetting::move` (`recompilation/src/DD_ONLINE/prog/cMenuBase.cpp`)
+- `cQuestResourceManager::getCycleContentsInfo` (`recompilation/src/DD_ONLINE/prog/cQuestResourceManager.cpp`)
+- `cQuestResourceManager::getCycleContentsName` (`recompilation/src/DD_ONLINE/prog/cQuestResourceManager.cpp`)
+- `cQuestResourceManager::getCycleContentsOrderPlace` (`recompilation/src/DD_ONLINE/prog/cQuestResourceManager.cpp`)
+- `cQuestResourceManager::initGame` (`recompilation/src/DD_ONLINE/prog/cQuestResourceManager.cpp`)
+- `cQuestSvRequestManager::canRequest` (`recompilation/src/DD_ONLINE/prog/cQuestSvRequestManager.cpp`)
+- `cSystemCheck::loadResource` (`recompilation/src/DD_ONLINE/prog/cSystemCheck.cpp`)
+- `cTalkMsgData::setMsgData` (`recompilation/src/DD_ONLINE/prog/cTalkMsgData.cpp`)
+- `nFurnitureMenuFlow::cFurnitureGroupListItems::init` (`recompilation/src/DD_ONLINE/prog/nFurnitureMenuFlow.cpp`)
+- `nFurnitureMenuFlow::cFurnitureListItems::init` (`recompilation/src/DD_ONLINE/prog/nFurnitureMenuFlow.cpp`)
+- `nQuest::cGUIAreaMasterData::getRepeatBonusMsg` (`recompilation/src/DD_ONLINE/prog/nQuest.cpp`)
+- `nQuest::cGUIInfoData::getRepeatBonusMsg` (`recompilation/src/DD_ONLINE/prog/nQuest.cpp`)
+- `nQuest::cGUIListData::setupRepeatBonusMsg` (`recompilation/src/DD_ONLINE/prog/nQuest.cpp`)
+- `rGUI::setData` (`recompilation/src/XFramework/rGUI.cpp`)
+- `rItemList::rItemParam::getItemInfo` (`recompilation/src/DD_ONLINE/prog/rItemList.cpp`)
 - and 86 more
 
 <!-- data-model:generated end -->
@@ -167,13 +167,13 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
-From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 6840 records in 6840 files. Generated from the client's files; do not edit by hand.
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (no value of these files is recorded from the reconstruction's own `load`): 6,840 records in 6,840 files. The values below are the extractor's reading, which the reconstruction does not confirm: where its decoder slips, they are not the class's values. Generated from the client's files; do not edit by hand.
 
 #### Records per file
 
 | Files | Records | Fewest | Median | Most |
 | --- | --- | --- | --- | --- |
-| 6840 | 6840 | 1 | 1 | 1 |
+| 6,840 | 6,840 | 1 | 1 | 1 |
 
 #### Records by path
 
@@ -181,8 +181,8 @@ Each run of digits is `#`.
 
 | Path | Files | Records |
 | --- | --- | --- |
-| `nativePC/rom/pw_talk/pawn_talk_st#_#/ui/#_message/pawn/talk/stage/st#/*.gmd` | 1617 | 1617 |
-| `nativePC/rom/quest/q#/ui/#_message/quest_info/*.gmd` | 1355 | 1355 |
+| `nativePC/rom/pw_talk/pawn_talk_st#_#/ui/#_message/pawn/talk/stage/st#/*.gmd` | 1,617 | 1,617 |
+| `nativePC/rom/quest/q#/ui/#_message/quest_info/*.gmd` | 1,355 | 1,355 |
 | `nativePC/rom/quest/q#/ui/#_message/examine_message/quest/*.gmd` | 733 | 733 |
 | `nativePC/rom/quest/q#/ui/#_message/quest/*.gmd` | 642 | 642 |
 | `nativePC/rom/npc/n#/ui/#_message/npc/base/*.gmd` | 553 | 553 |
@@ -198,31 +198,31 @@ And 190 patterns more.
 
 | Field | Offset | Values | Distinct | Least | Greatest | Commonest |
 | --- | --- | --- | --- | --- | --- | --- |
-| `HashTable` |  | 6840 | 133 |  |  | `[0, 0, 0, 0, 0, 0, …]` (6538), `[186, 208, 7, 8, 68, 227, …]` (14), `[0, 4294967295, 0, 0, 0, 0, …]` (12) |
-| `IndexNum` |  | 6840 | 86 | `0` | `13459` | `0` (4696), `2` (655), `5` (220) |
-| `Indices[].Index` |  | 100853 | over 10000 | `0` | `13458` | `0` (41465), `1` (2041), `2` (1386) |
-| `Indices[].Key` |  | 61532 | over 10000 |  |  | `"EDIT_MSG_DIALOG_CHOICE_LOAD"` (6), `"EDIT_MSG_DIALOG_CHOICE_SAVE"` (6), `"EDIT_MSG_DIALOG_EDIT_CANCEL"` (6) |
-| `Indices[].KeyCrcHashDouble` |  | 100853 | over 10000 | `0` | `4294961206` | `0` (39321), `1000138092` (6), `1090897733` (6) |
-| `Indices[].KeyCrcHashTriple` |  | 100853 | over 10000 | `0` | `4294865587` | `0` (39321), `1088612936` (6), `1093517691` (6) |
-| `Indices[].KeyOffset` |  | 100853 | over 10000 | `0` | `204218` | `0` (41465), `17` (981), `68` (570) |
-| `Indices[].LinkOffset` |  | 100853 | over 10000 | `0` | `4294967295` | `0` (62269), `1` (1481), `2` (550) |
-| `Indices[].Message` |  | 100853 | over 10000 |  |  | `""` (12557), `"こう魔物が増えちゃ、たまらないな"` (144), `"やあ、調子はどうだい"` (142) |
-| `Indices[].MessageIndex` |  | 100853 | over 10000 | `0` | `13458` | `0` (6142), `1` (5959), `2` (5228) |
-| `KeyBufferSize` |  | 6840 | 260 | `0` | `204234` | `0` (4696), `34` (449), `32` (96) |
-| `Language` |  | 6840 | 1 |  |  | `"LANGUAGE_JAPANESE"` (6840) |
-| `LanguageId` |  | 6840 | 1 | `0` | `0` | `0` (6840) |
-| `MessageBufferSize` |  | 6840 | 1666 | `0` | `244315` | `0` (698), `222` (139), `710` (58) |
-| `MessageNum` |  | 6840 | 119 | `0` | `13459` | `5` (1208), `10` (859), `2` (731) |
-| `PackageName` |  | 6840 | 1 |  |  | `"TextWeb"` (6840) |
-| `UpdateTime` |  | 6840 | 1 | `0` | `0` | `0` (6840) |
+| `HashTable` |  | 6,840 | 133 |  |  | `[0, 0, 0, 0, 0, 0, …]` (6,538), `[186, 208, 7, 8, 68, 227, …]` (14), `[0, 4294967295, 0, 0, 0, 0, …]` (12) |
+| `IndexNum` |  | 6,840 | 86 | `0` | `13459` | `0` (4,696), `2` (655), `5` (220) |
+| `Indices[].Index` |  | 100,853 | over 10,000 | `0` | `13458` | `0` (41,465), `1` (2,041), `2` (1,386) |
+| `Indices[].Key` |  | 61,532 | over 10,000 |  |  | `"EDIT_MSG_DIALOG_CHOICE_LOAD"` (6), `"EDIT_MSG_DIALOG_CHOICE_SAVE"` (6), `"EDIT_MSG_DIALOG_EDIT_CANCEL"` (6) |
+| `Indices[].KeyCrcHashDouble` |  | 100,853 | over 10,000 | `0` | `4294961206` | `0` (39,321), `1000138092` (6), `1090897733` (6) |
+| `Indices[].KeyCrcHashTriple` |  | 100,853 | over 10,000 | `0` | `4294865587` | `0` (39,321), `1088612936` (6), `1093517691` (6) |
+| `Indices[].KeyOffset` |  | 100,853 | over 10,000 | `0` | `204218` | `0` (41,465), `17` (981), `68` (570) |
+| `Indices[].LinkOffset` |  | 100,853 | over 10,000 | `0` | `4294967295` | `0` (62,269), `1` (1,481), `2` (550) |
+| `Indices[].Message` |  | 100,853 | over 10,000 |  |  | `""` (12,557), `"こう魔物が増えちゃ、たまらないな"` (144), `"やあ、調子はどうだい"` (142) |
+| `Indices[].MessageIndex` |  | 100,853 | over 10,000 | `0` | `13458` | `0` (6,142), `1` (5,959), `2` (5,228) |
+| `KeyBufferSize` |  | 6,840 | 260 | `0` | `204234` | `0` (4,696), `34` (449), `32` (96) |
+| `Language` |  | 6,840 | 1 |  |  | `"LANGUAGE_JAPANESE"` (6,840) |
+| `LanguageId` |  | 6,840 | 1 | `0` | `0` | `0` (6,840) |
+| `MessageBufferSize` |  | 6,840 | 1,666 | `0` | `244315` | `0` (698), `222` (139), `710` (58) |
+| `MessageNum` |  | 6,840 | 119 | `0` | `13459` | `5` (1,208), `10` (859), `2` (731) |
+| `PackageName` |  | 6,840 | 1 |  |  | `"TextWeb"` (6,840) |
+| `UpdateTime` |  | 6,840 | 1 | `0` | `0` | `0` (6,840) |
 | `Indices` |  | 698 | 1 |  |  | `[]` (698) |
 
 #### Classes the extractor names
 
 | Class | Objects |
 | --- | --- |
-| `GUIMessage` | 6840 |
-| `GUIMessageIndex` | 100853 |
+| `GUIMessage` | 6,840 |
+| `GUIMessageIndex` | 100,853 |
 
 #### Decoded sample
 
@@ -240,7 +240,7 @@ Blue: framework classes (`XFramework` headers); green: game classes (`DD_ONLINE`
 
 | Direction | Class | Kind |
 | --- | --- | --- |
-| loaded or held by | [rGUI](rGUI.md) | load-call in `rGUI::setData` (`rGUI.cpp:849`) |
+| loaded or held by | [rGUI](rGUI.md) | load-call in `rGUI::setData` (`XFramework/rGUI.cpp:773-775`) |
 | loaded or held by | [rReplaceWardGmdList](rReplaceWardGmdList.md) | DTI in files: 117 in `same_letter_list.repgmdlist` |
 | loaded or held by | [rScheduler](../event-and-camera/rScheduler.md) | inner: 39 loaded by the harness |
 | loaded or held by | [rArchive](../archive-and-container/rArchive.md) | inner: archive entries, 6,836 loaded by the harness |

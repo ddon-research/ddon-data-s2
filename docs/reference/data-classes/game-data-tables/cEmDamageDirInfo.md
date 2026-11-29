@@ -50,23 +50,15 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cEmDamageDirInfo::MyDTI::newInstance` (`rEmDamageDirInfo/rEmDamageDirInfo.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rEmDamageDirInfo/rEmDamageDirInfo.cpp`)
-- `getDataNum` (`rEmDamageDirInfo/rEmDamageDirInfo.cpp`)
-- `load` (`rEmDamageDirInfo/rEmDamageDirInfo.cpp`)
-- `loadCore` (`rEmDamageDirInfo/rEmDamageDirInfo.cpp`)
-- `rEmDamageDirInfo::loadData` (`rEmDamageDirInfo/rEmDamageDirInfo.cpp`)
-- `sObjCollision::getEmDamageDirBlowInfo` (`shared/sObjCollision.cpp`)
-- `sObjCollision::getEmDamageDirShrinkInfo` (`shared/sObjCollision.cpp`)
-- `sObjCollision::getEmDamageDirStormInfo` (`shared/sObjCollision.cpp`)
-- `save` (`derived/rEmDamageDirInfo.save.cpp`)
-- `~rTbl2` (`rEmDamageDirInfo/rEmDamageDirInfo.cpp`)
+- `rEmDamageDirInfo::loadData` (`recompilation/src/DD_ONLINE/prog/rEmDamageDirInfo.cpp`)
+- `sObjCollision::getEmDamageDirBlowInfo` (`recompilation/src/DD_ONLINE/prog/sObjCollision.cpp`)
+- `sObjCollision::getEmDamageDirShrinkInfo` (`recompilation/src/DD_ONLINE/prog/sObjCollision.cpp`)
+- `sObjCollision::getEmDamageDirStormInfo` (`recompilation/src/DD_ONLINE/prog/sObjCollision.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rEmDamageDirInfo`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rEmDamageDirInfo`](../../resource-classes/game-data-tables/rEmDamageDirInfo.md)
+- The resource class: [`rEmDamageDirInfo`](../../resource-classes/game-data-tables/rEmDamageDirInfo.md)
 
 <!-- data-model:generated end -->

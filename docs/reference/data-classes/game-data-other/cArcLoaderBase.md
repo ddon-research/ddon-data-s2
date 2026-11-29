@@ -29,41 +29,40 @@
 
 ## Values
 
-No `cArcLoaderBase` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over no file of the resource classes that hold `cArcLoaderBase`, so no value of it is recorded. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `aBase::final` (`shared/aBase.cpp`)
-- `aInit::final` (`shared/aInit.cpp`)
-- `aLobby::final` (`shared/aLobby.cpp`)
-- `cAcquirement::cSkillDataBase::release` (`shared/cAcquirementData.cpp`)
-- `cAcquirement::cSkillDataBase::updateLoad` (`shared/cAcquirementData.cpp`)
-- `cArcLoaderBase::MyDTI::newInstance` (`shared/cArcLoader.cpp`)
-- `cAsyncArc::cancelArc` (`shared/cArcLoader.cpp`)
-- `cGUIClanExecutor::start` (`shared/cGUIClanExecutor.cpp`)
-- `cGUIClanExecutor::~cGUIClanExecutor` (`shared/cGUIClanExecutor.cpp`)
-- `cGUIContentsExecutor::release` (`shared/cGUIContentsExecutor.cpp`)
-- `cMenuAreaMaster::exitMenu` (`shared/cMenuBase.cpp`)
-- `cMenuAreaMaster::~cMenuAreaMaster` (`shared/cMenuBase.cpp`)
-- `cQuestResourceManager::cQuestContentResource::~cQuestContentResource` (`shared/cQuestResourceManager.cpp`)
-- `cQuestResourceManager::cQuestResource::~cQuestResource` (`shared/cQuestResourceManager.cpp`)
-- `cpTalkPawn::~cpTalkPawn` (`shared/cpTalkPawn.cpp`)
-- `sArchiveManager::addArcLoader` (`shared/sArchiveManager.cpp`)
-- `sArchiveManager::eraseArcLoader` (`shared/sArchiveManager.cpp`)
-- `sArchiveManager::moveArcLoaderErase` (`shared/sArchiveManager.cpp`)
-- `sArchiveManager::moveArcLoaderLoadFinish` (`shared/sArchiveManager.cpp`)
-- `sArchiveManager::moveArcLoaderLoadReq` (`shared/sArchiveManager.cpp`)
-- `sItemManager::releaseResource` (`shared/sItemManager.cpp`)
-- `sMarker::finalGame` (`rCharacterEditCameraParam/sMarker.cpp`)
-- `sNpcManager::loadFsmMotionArc` (`rLayout/sNpcManager.cpp`)
-- `sNpcManager::releaseCoFullMotionArc` (`rLayout/sNpcManager.cpp`)
-- `sNpcManager::releaseCoMotionArc` (`rLayout/sNpcManager.cpp`)
-- and 17 more
+- `aBase::final` (`recompilation/src/DD_ONLINE/prog/aBase.cpp`)
+- `aInit::final` (`recompilation/src/DD_ONLINE/prog/aInit.cpp`)
+- `aLobby::final` (`recompilation/src/DD_ONLINE/prog/aLobby.cpp`)
+- `cAcquirement::cSkillDataBase::release` (`recompilation/src/DD_ONLINE/prog/cAcquirementData.cpp`)
+- `cAcquirement::cSkillDataBase::updateLoad` (`recompilation/src/DD_ONLINE/prog/cAcquirementData.cpp`)
+- `cAsyncArc::cancelArc` (`recompilation/src/DD_ONLINE/prog/cArcLoader.cpp`)
+- `cGUIClanExecutor::start` (`recompilation/src/DD_ONLINE/prog/cGUIClanExecutor.cpp`)
+- `cGUIClanExecutor::~cGUIClanExecutor` (`recompilation/src/DD_ONLINE/prog/cGUIClanExecutor.cpp`)
+- `cGUIContentsExecutor::release` (`recompilation/src/DD_ONLINE/prog/cGUIContentsExecutor.cpp`)
+- `cMenuAreaMaster::exitMenu` (`recompilation/src/DD_ONLINE/prog/cMenuBase.cpp`)
+- `cMenuAreaMaster::initAreaMaster` (`recompilation/src/DD_ONLINE/prog/cMenuBase.cpp`)
+- `cMenuAreaMaster::~cMenuAreaMaster` (`recompilation/src/DD_ONLINE/prog/cMenuBase.cpp`)
+- `cQuestResourceManager::cQuestContentResource::~cQuestContentResource` (`recompilation/src/DD_ONLINE/prog/cQuestResourceManager.cpp`)
+- `cQuestResourceManager::cQuestResource::~cQuestResource` (`recompilation/src/DD_ONLINE/prog/cQuestResourceManager.cpp`)
+- `cpTalkPawn::loadMsgArcStage` (`recompilation/src/DD_ONLINE/prog/cpTalkPawn.cpp`)
+- `cpTalkPawn::~cpTalkPawn` (`recompilation/src/DD_ONLINE/prog/cpTalkPawn.cpp`)
+- `sArchiveManager::IssueTicket` (`recompilation/src/DD_ONLINE/prog/sArchiveManager.cpp`)
+- `sArchiveManager::addArcLoader` (`recompilation/src/DD_ONLINE/prog/sArchiveManager.cpp`)
+- `sArchiveManager::addTagEx` (`recompilation/src/DD_ONLINE/prog/sArchiveManager.cpp`)
+- `sArchiveManager::annulmentTicketArchive` (`recompilation/src/DD_ONLINE/prog/sArchiveManager.cpp`)
+- `sArchiveManager::attestationTicket` (`recompilation/src/DD_ONLINE/prog/sArchiveManager.cpp`)
+- `sArchiveManager::eraseArcLoader` (`recompilation/src/DD_ONLINE/prog/sArchiveManager.cpp`)
+- `sArchiveManager::isTicketLoadFinish` (`recompilation/src/DD_ONLINE/prog/sArchiveManager.cpp`)
+- `sArchiveManager::moveArcLoaderErase` (`recompilation/src/DD_ONLINE/prog/sArchiveManager.cpp`)
+- `sArchiveManager::moveArcLoaderLoadFinish` (`recompilation/src/DD_ONLINE/prog/sArchiveManager.cpp`)
+- and 32 more
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rEquipPartsInfo`](../../resource-classes/game-data-other/rEquipPartsInfo.md)
-- The resource: [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md)
+- The resource classes: [`rEquipPartsInfo`](../../resource-classes/game-data-other/rEquipPartsInfo.md), [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md)
 
 <!-- data-model:generated end -->

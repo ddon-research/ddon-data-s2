@@ -32,20 +32,12 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cEquipPresetPalette::MyDTI::newInstance` (`rEquipPresetPalette/rEquipPresetPalette.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rEquipPresetPalette/rEquipPresetPalette.cpp`)
-- `getDataNum` (`rEquipPresetPalette/rEquipPresetPalette.cpp`)
-- `load` (`rEquipPresetPalette/rEquipPresetPalette.cpp`)
-- `loadCore` (`rEquipPresetPalette/rEquipPresetPalette.cpp`)
-- `rEquipPresetPalette::loadData` (`rEquipPresetPalette/rEquipPresetPalette.cpp`)
-- `save` (`derived/rEquipPresetPalette.save.cpp`)
-- `~rTbl2` (`rEquipPresetPalette/rEquipPresetPalette.cpp`)
+- `rEquipPresetPalette::loadData` (`recompilation/src/DD_ONLINE/prog/rEquipPresetPalette.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rEquipPresetPalette`, which the export leaves out
 
 ## Related
 
 - Base: [`cCharacterEditPaletteBase`](cCharacterEditPaletteBase.md)
-- The resource: [`rEquipPresetPalette`](../../resource-classes/game-data-tables/rEquipPresetPalette.md)
+- The resource class: [`rEquipPresetPalette`](../../resource-classes/game-data-tables/rEquipPresetPalette.md)
 
 <!-- data-model:generated end -->

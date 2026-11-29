@@ -34,21 +34,13 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cNpcIsNoSetPS3::MyDTI::newInstance` (`rNpcIsNoSetPS3/rNpcIsNoSetPS3.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rNpcIsNoSetPS3/rNpcIsNoSetPS3.cpp`)
-- `getDataNum` (`rNpcIsNoSetPS3/rNpcIsNoSetPS3.cpp`)
-- `load` (`rNpcIsNoSetPS3/rNpcIsNoSetPS3.cpp`)
-- `loadCore` (`rNpcIsNoSetPS3/rNpcIsNoSetPS3.cpp`)
-- `rNpcIsNoSetPS3::loadData` (`rNpcIsNoSetPS3/rNpcIsNoSetPS3.cpp`)
-- `save` (`derived/rNpcIsNoSetPS3.save.cpp`)
-- `~rTbl2` (`rNpcIsNoSetPS3/rNpcIsNoSetPS3.cpp`)
+- `rNpcIsNoSetPS3::loadData` (`recompilation/src/DD_ONLINE/prog/rNpcIsNoSetPS3.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rNpcIsNoSetPS3`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rNpcIsNoSetPS3`](../../resource-classes/game-data-tables/rNpcIsNoSetPS3.md)
+- The resource class: [`rNpcIsNoSetPS3`](../../resource-classes/game-data-tables/rNpcIsNoSetPS3.md)
 
 <!-- data-model:generated end -->
 

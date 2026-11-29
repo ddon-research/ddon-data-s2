@@ -40,7 +40,7 @@ An [rTbl2](../../formats/rtbl2.md) table with a header of its own. After the ver
 
 ## Sample values
 
-`nativePC/rom/EM/EM010100/obj/em/em010100/ik/em010100.head_ctrl` (122 bytes): 2 records of `cHeadCtrl` (48 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/EM/EM010100/obj/em/em010100/ik/em010100.head_ctrl` (122 bytes): 2 records of `cHeadCtrl` (48 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mJntNo` | `mAngleBlend` | `mLocal` | `mLocalAxis` | `mPitchBlend` |
 | --- | --- | --- | --- | --- |
@@ -54,7 +54,7 @@ An [rTbl2](../../formats/rtbl2.md) table with a header of its own. After the ver
 A head control file says how a character or enemy turns its head to look at something. The resource itself holds the whole turn's settings: the base joint, the speeds and limits of the turn sideways and up and down, and a safe range inside which a target is followed. Its `cHeadCtrl` records then share the turn out over the neck and head joints, each with its part of the turn and its own limits; 266 files hold 782 such joints. [Character animation](../../../explanation/resources/character-animation.md) places it among the body's control files.
 
 <!-- data-model:generated begin -->
-The classes `rHeadCtrl` holds its data in, from the DWARF layout records: 2 types with 7 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rHeadCtrl` holds its data in: 2 types with 7 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rHeadCtrl.mmd"
@@ -99,18 +99,10 @@ No data members.
 
 ### Readers
 
-- `allocData` (`rHeadCtrl/rHeadCtrl.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cHeadCtrl::MyDTI::newInstance` (`rHeadCtrl/rHeadCtrl.cpp`)
-- `cpHeadCtrl::setResource` (`shared/cpHeadCtrl.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rHeadCtrl/rHeadCtrl.cpp`)
-- `getDataNum` (`rHeadCtrl/rHeadCtrl.cpp`)
-- `load` (`rHeadCtrl/rHeadCtrl.cpp`)
-- `loadCore` (`rHeadCtrl/rHeadCtrl.cpp`)
-- `save` (`derived/rHeadCtrl.save.cpp`)
-- `uHuman::initHeadCtrl` (`shared/uHuman.cpp`)
-- `~rTbl2` (`rHeadCtrl/rHeadCtrl.cpp`)
+- `cpHeadCtrl::setResource` (`recompilation/src/DD_ONLINE/prog/cpHeadCtrl.cpp`)
+- `rTbl2<cHeadCtrl>::allocData` (`recompilation/src/DD_ONLINE/prog/rHeadCtrl.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rHeadCtrl`, which the export leaves out
+- `uHuman::initHeadCtrl` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
 
 <!-- data-model:generated end -->
 

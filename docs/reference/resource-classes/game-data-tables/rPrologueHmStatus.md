@@ -24,7 +24,7 @@ Human ("Hm") character stats for the prologue: per job and level, physical and m
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 1 of 1 file (all-roots run t649; golden t661 the same) |
+| Load | 1 of 1 file |
 | Save | own 0; derived 1 of 1 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -46,7 +46,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/game_common/param/prologue_status.phs` (92 bytes): 4 records of `cPrologueHmStatus` (32 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/game_common/param/prologue_status.phs` (92 bytes): 4 records of `cPrologueHmStatus` (32 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | Field | Record 0 | Record 1 | Record 2 | Record 3 |
 | --- | --- | --- | --- | --- |
@@ -66,7 +66,7 @@ The first 8 of 17 members. [ddon-extractor](../../glossary.md#ddon-extractor)'s 
 The four characters of the prologue: [`cPrologueHmStatus`](../../data-classes/game-data-tables/cPrologueHmStatus.md) gives each job (Fighter, Hunter, Priest, Shield Sage) at level 15 its stats and skills. See [Human enemies and jobs](../../../explanation/resources/human-enemies-and-jobs.md).
 
 <!-- data-model:generated begin -->
-The classes `rPrologueHmStatus` holds its data in, from the DWARF layout records: 2 types with 17 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rPrologueHmStatus` holds its data in: 2 types with 17 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rPrologueHmStatus.mmd"
@@ -101,16 +101,8 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cPrologueHmStatus::MyDTI::newInstance` (`rPrologueHmStatus/rPrologueHmStatus.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rPrologueHmStatus/rPrologueHmStatus.cpp`)
-- `getDataNum` (`rPrologueHmStatus/rPrologueHmStatus.cpp`)
-- `load` (`rPrologueHmStatus/rPrologueHmStatus.cpp`)
-- `loadCore` (`rPrologueHmStatus/rPrologueHmStatus.cpp`)
-- `sPlayerManager::createPrologueHmStatus` (`shared/sPlayerManager.cpp`)
-- `save` (`derived/rPrologueHmStatus.save.cpp`)
-- `~rTbl2` (`rPrologueHmStatus/rPrologueHmStatus.cpp`)
+- `sPlayerManager::createPrologueHmStatus` (`recompilation/src/DD_ONLINE/prog/sPlayerManager.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rPrologueHmStatus`, which the export leaves out
 
 <!-- data-model:generated end -->
 

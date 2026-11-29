@@ -57,24 +57,16 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 | `mCamera` | 0x14 | 137 | 6 | `0` | `5` | `1` (49), `0` (44), `2` (27) |
 | `mGroup` | 0x18 | 137 | 2 |  |  | `false` (119), `true` (18) |
 
-Names from [`names.tsv`](../../names/names.tsv), the game's message files: `ui/gui_cmn/ui/00_message/enemy/enemy_name.gmd` (`ENEMY_NAME_105`, `ENEMY_NAME_106`, `ENEMY_NAME_154`, `ENEMY_NAME_271`, `ENEMY_NAME_70`).
+The names come from the game's message files (`enemy_name.gmd`), joined to the ids as the [name index](../../names/index.md) describes.
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cLargeCameraParam::MyDTI::newInstance` (`rLargeCameraParam/rLargeCameraParam.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rLargeCameraParam/rLargeCameraParam.cpp`)
-- `getDataNum` (`rLargeCameraParam/rLargeCameraParam.cpp`)
-- `load` (`rLargeCameraParam/rLargeCameraParam.cpp`)
-- `loadCore` (`rLargeCameraParam/rLargeCameraParam.cpp`)
-- `rLargeCameraParam::loadData` (`rLargeCameraParam/rLargeCameraParam.cpp`)
-- `save` (`derived/rLargeCameraParam.save.cpp`)
-- `~rTbl2` (`rLargeCameraParam/rLargeCameraParam.cpp`)
+- `rLargeCameraParam::loadData` (`recompilation/src/DD_ONLINE/prog/rLargeCameraParam.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rLargeCameraParam`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rLargeCameraParam`](../../resource-classes/event-and-camera/rLargeCameraParam.md)
+- The resource class: [`rLargeCameraParam`](../../resource-classes/event-and-camera/rLargeCameraParam.md)
 
 <!-- data-model:generated end -->

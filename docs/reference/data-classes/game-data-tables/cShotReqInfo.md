@@ -25,36 +25,28 @@
 
 ## Values
 
-Over every file in which the reconstruction's own `load`, run over the client's files, stored `cShotReqInfo` records: 2940 records in 137 files. Generated from the client's files; do not edit by hand.
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cShotReqInfo` records: 2,940 records in 137 files. Generated from the client's files; do not edit by hand.
 
 ### Field values
 
 | Field | Offset | Values | Distinct | Least | Greatest | Commonest |
 | --- | --- | --- | --- | --- | --- | --- |
-| `mShotGroup` | 0x8 | 2940 | 2 | `0` | `1` | `0` (2634), `1` (306) |
-| `mShotIndex` | 0xc | 2940 | 92 | `0` | `120` | `0` (1737), `1` (126), `6` (81) |
-| `mSetTarget` | 0x10 | 2940 | 2 | `0` | `1` | `0` (2832), `1` (108) |
-| `mJointNo` | 0x14 | 2940 | 28 | `0` | `255` | `255` (2329), `4` (225), `8` (82) |
-| `mIsConst` | 0x18 | 2940 | 2 |  |  | `false` (2845), `true` (95) |
-| `mIsLockOnTarget` | 0x40 | 2940 | 1 |  |  | `false` (2940) |
+| `mShotGroup` | 0x8 | 2,940 | 2 | `0` | `1` | `0` (2,634), `1` (306) |
+| `mShotIndex` | 0xc | 2,940 | 92 | `0` | `120` | `0` (1,737), `1` (126), `6` (81) |
+| `mSetTarget` | 0x10 | 2,940 | 2 | `0` | `1` | `0` (2,832), `1` (108) |
+| `mJointNo` | 0x14 | 2,940 | 28 | `0` | `255` | `255` (2,329), `4` (225), `8` (82) |
+| `mIsConst` | 0x18 | 2,940 | 2 |  |  | `false` (2,845), `true` (95) |
+| `mIsLockOnTarget` | 0x40 | 2,940 | 1 |  |  | `false` (2,940) |
 
 ## Where the code reads it
 
-- `allocData` (`rShotReqInfo/rShotReqInfo.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cShotReqInfo::MyDTI::newInstance` (`rShotReqInfo/rShotReqInfo.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rShotReqInfo/rShotReqInfo.cpp`)
-- `getDataNum` (`rShotReqInfo/rShotReqInfo.cpp`)
-- `load` (`rShotReqInfo/rShotReqInfo.cpp`)
-- `loadCore` (`rShotReqInfo/rShotReqInfo.cpp`)
-- `rShotReqInfo::loadData` (`rShotReqInfo/rShotReqInfo.cpp`)
-- `save` (`derived/rShotReqInfo.save.cpp`)
-- `~rTbl2` (`rShotReqInfo/rShotReqInfo.cpp`)
+- `rShotReqInfo::loadData` (`recompilation/src/DD_ONLINE/prog/rShotReqInfo.cpp`)
+- `rTbl2<cShotReqInfo>::allocData` (`recompilation/src/DD_ONLINE/prog/rShotReqInfo.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rShotReqInfo`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rShotReqInfo`](../../resource-classes/game-data-tables/rShotReqInfo.md)
+- The resource class: [`rShotReqInfo`](../../resource-classes/game-data-tables/rShotReqInfo.md)
 
 <!-- data-model:generated end -->

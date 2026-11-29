@@ -16,15 +16,15 @@ No data members.
 
 ## Values
 
-No `cUIObject` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 1 file of the resource classes that hold `cUIObject`; no value of `cUIObject` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `cUIObject::MyDTI::newInstance` (`shared/cUIObject.cpp`)
+No function outside the class's own methods names it.
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rKeyConfigTextTable`](../../resource-classes/gui-and-text/rKeyConfigTextTable.md)
+- The resource class: [`rKeyConfigTextTable`](../../resource-classes/gui-and-text/rKeyConfigTextTable.md)
 
 <!-- data-model:generated end -->

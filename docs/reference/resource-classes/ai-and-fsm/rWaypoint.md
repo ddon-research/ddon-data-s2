@@ -51,7 +51,7 @@ A [stage](../../glossary.md#stage)'s waypoint graph: points with a radius, and r
 A network of waypoints that units walk along: each point is a position with a radius, and each point's route lists up to four next points with weights, so a walker picks its next point at random by weight. Quests use it through the FSM process `SetWaypoint(Quest)`. *(inferred: the names and the process name)*
 
 <!-- data-model:generated begin -->
-The classes `rWaypoint` holds its data in, from the DWARF layout records: 5 types with 4 fields, 5 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rWaypoint` holds its data in: 5 types with 4 fields; of the types, its own code names 5 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rWaypoint.mmd"
@@ -116,17 +116,15 @@ No data members.
 
 ### Readers
 
-- `cpWaypoint::getNextPoint` (`rLayout/cpWaypoint.cpp`)
-- `nDDOIO::readMtArray` (`shared/rWaypoint.cpp`)
-- `rWaypoint2::save` (`rWaypoint2/rWaypoint2.cpp`)
-- `~MtTypedArray` (`shared/rWaypoint.cpp`)
+- `cpWaypoint::getNextPoint` (`recompilation/src/DD_ONLINE/prog/cpWaypoint.cpp`)
+- `rWaypoint2::save` (`recompilation/src/DD_ONLINE/prog/rWaypoint2.cpp`)
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 1 record in 1 file. Generated from the client's files; do not edit by hand.
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (no value of these files is recorded from the reconstruction's own `load`): 1 record in 1 file. The values below are the extractor's reading, which the reconstruction does not confirm: where its decoder slips, they are not the class's values. Generated from the client's files; do not edit by hand.
 
 #### Records per file
 

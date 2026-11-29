@@ -36,20 +36,12 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cIncreaseParam2::MyDTI::newInstance` (`shared/rJobLevelUpTbl.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rJobLevelUpTbl.cpp`)
-- `getDataNum` (`shared/rJobLevelUpTbl.cpp`)
-- `load` (`shared/rJobLevelUpTbl.cpp`)
-- `loadCore` (`shared/rJobLevelUpTbl.cpp`)
-- `rJobLevelUpTbl2::loadData` (`shared/rJobLevelUpTbl.cpp`)
-- `save` (`derived/rJobLevelUpTbl2.save.cpp`)
-- `~rTbl2` (`shared/rJobLevelUpTbl.cpp`)
+- `rJobLevelUpTbl2::loadData` (`recompilation/src/DD_ONLINE/prog/rJobLevelUpTbl.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rJobLevelUpTbl2`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rJobLevelUpTbl2`](../../resource-classes/game-data-tables/rJobLevelUpTbl2.md)
+- The resource class: [`rJobLevelUpTbl2`](../../resource-classes/game-data-tables/rJobLevelUpTbl2.md)
 
 <!-- data-model:generated end -->

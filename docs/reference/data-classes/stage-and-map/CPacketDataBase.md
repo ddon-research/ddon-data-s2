@@ -16,16 +16,15 @@ No data members.
 
 ## Values
 
-No `CPacketDataBase` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 2,054 files of the resource classes that hold `CPacketDataBase`; no value of `CPacketDataBase` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `CDataItemSort::MyDTI::newInstance` (`shared/ItemSort.cpp`)
-- `CPacketDataBase::MyDTI::newInstance` (`shared/cPacket.cpp`)
+- `CDataItemSort::MyDTI::newInstance` (`recompilation/src/DD_ONLINE/prog/Protocol/PacketData/ItemSort.cpp`)
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rLayoutGroupParamList`](../../resource-classes/stage-and-map/rLayoutGroupParamList.md)
+- The resource class: [`rLayoutGroupParamList`](../../resource-classes/stage-and-map/rLayoutGroupParamList.md)
 
 <!-- data-model:generated end -->

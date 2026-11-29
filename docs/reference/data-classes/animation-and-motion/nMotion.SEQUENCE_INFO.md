@@ -22,14 +22,14 @@
 
 ## Values
 
-No `nMotion::SEQUENCE_INFO` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 1,818 files of the resource classes that hold `nMotion::SEQUENCE_INFO`; no value of `nMotion::SEQUENCE_INFO` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `rMotionList::load` (`shared/rMotionList.cpp`)
+- `rMotionList::load` (`recompilation/src/XFramework/rMotionList.cpp`)
 
 ## Related
 
-- The resource: [`rMotionList`](../../resource-classes/animation-and-motion/rMotionList.md)
+- The resource class: [`rMotionList`](../../resource-classes/animation-and-motion/rMotionList.md)
 
 <!-- data-model:generated end -->

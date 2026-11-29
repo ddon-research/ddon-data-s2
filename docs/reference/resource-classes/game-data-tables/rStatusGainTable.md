@@ -24,7 +24,7 @@ Stat gains bought with dogma: each record gives the dogma needed and the amount 
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 4 loose files; 4 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 4 of 4 files (all-roots run t649; golden t661 the same) |
+| Load | 4 of 4 files |
 | Save | own 0; derived 4 of 4 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -41,7 +41,7 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cStatusGain>::load` (0x1ab403
 
 ## Sample values
 
-`nativePC/rom/base/obj/pl/pl000000/param/etc/ability_gain_table.sg_tbl` (48 bytes): 5 records of `cStatusGain` (16 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/base/obj/pl/pl000000/param/etc/ability_gain_table.sg_tbl` (48 bytes): 5 records of `cStatusGain` (16 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mRequiedDogma` | `mUpStatusValue` |
 | --- | --- |
@@ -58,7 +58,7 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cStatusGain>::load` (0x1ab403
 Stats bought with dogma: [`cStatusGain`](../../data-classes/game-data-tables/cStatusGain.md) steps of the dogma needed and the rise, one file per status (ability, HP, lost timer and one more).
 
 <!-- data-model:generated begin -->
-The classes `rStatusGainTable` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rStatusGainTable` holds its data in: 2 types with 2 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rStatusGainTable.mmd"
@@ -93,15 +93,7 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cStatusGain::MyDTI::newInstance` (`rStatusGainTable/rStatusGainTable.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rStatusGainTable/rStatusGainTable.cpp`)
-- `getDataNum` (`rStatusGainTable/rStatusGainTable.cpp`)
-- `load` (`rStatusGainTable/rStatusGainTable.cpp`)
-- `loadCore` (`rStatusGainTable/rStatusGainTable.cpp`)
-- `save` (`derived/rStatusGainTable.save.cpp`)
-- `~rTbl2` (`rStatusGainTable/rStatusGainTable.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rStatusGainTable`, which the export leaves out
 
 <!-- data-model:generated end -->
 

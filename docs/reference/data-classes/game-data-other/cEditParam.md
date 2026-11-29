@@ -107,36 +107,35 @@
 
 ## Values
 
-No `cEditParam` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 610 files of the resource classes that hold `cEditParam`; no value of `cEditParam` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `cEditParam::MyDTI::newInstance` (`shared/cEditParam.cpp`)
-- `cNetGameServer::copyEditInfo` (`shared/cNetGameServer.cpp`)
-- `cNetGameServer::updateCharacterEditInfo` (`shared/cNetGameServer.cpp`)
-- `cNetGameServer::updatePawnEditInfo` (`shared/cNetGameServer.cpp`)
-- `rCharacterEdit::rCharacterEdit` (`rCharacterEdit/rCharacterEdit.cpp`)
-- `sSavedataExt::saveEditData` (`shared/sSavedataExt.cpp`)
-- `uCharacterEdit::applyRedoUndo` (`shared/uCharacterEdit.cpp`)
-- `uCharacterEdit::checkDiffEditParam` (`shared/uCharacterEdit.cpp`)
-- `uCharacterEdit::checkGoldStoneSaveMove` (`shared/uCharacterEdit.cpp`)
-- `uCharacterEdit::getEditParam` (`shared/uCharacterEdit.cpp`)
-- `uCharacterEdit::getEditParameter` (`shared/uCharacterEdit.cpp`)
-- `uCharacterEdit::getEditValue` (`shared/uCharacterEdit.cpp`)
-- `uCharacterEdit::getEditValueParameter` (`shared/uCharacterEdit.cpp`)
-- `uCharacterEdit::getPropertyEditParameter` (`shared/uCharacterEdit.cpp`)
-- `uCharacterEdit::randamFace` (`shared/uCharacterEdit.cpp`)
-- `uCharacterEdit::searchDiffEditParam` (`shared/uCharacterEdit.cpp`)
-- `uCharacterEdit::setParlorEditParam` (`shared/uCharacterEdit.cpp`)
-- `uEditSaveLoadFlow::setEditParam` (`rCharacterEditCameraParam/uEditSaveLoadFlow.cpp`)
-- `uGUICharaEditPartsWrap::cPartsColorEye::evInputPartsOpen` (`rCharacterEditCameraParam/uGUICharaEditPartsWrap.cpp`)
-- `uGUICharacterEdit::evInputEditDefault` (`rCharacterEditCameraParam/uGUICharacterEdit.cpp`)
-- `uGUICharacterEdit::moveSaveLoad` (`rCharacterEditCameraParam/uGUICharacterEdit.cpp`)
+- `cNetGameServer::copyEditInfo` (`recompilation/src/DD_ONLINE/prog/cNetGameServer.cpp`)
+- `cNetGameServer::updateCharacterEditInfo` (`recompilation/src/DD_ONLINE/prog/cNetGameServer.cpp`)
+- `cNetGameServer::updatePawnEditInfo` (`recompilation/src/DD_ONLINE/prog/cNetGameServer.cpp`)
+- `rCharacterEdit::rCharacterEdit` (`recompilation/src/DD_ONLINE/prog/rCharacterEdit.cpp`)
+- `sSavedataExt::saveEditData` (`recompilation/src/DD_ONLINE/prog/sSavedataExt.cpp`)
+- `uCharacterEdit::applyRedoUndo` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
+- `uCharacterEdit::checkDiffEditParam` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
+- `uCharacterEdit::checkGoldStoneSaveMove` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
+- `uCharacterEdit::getEditParam` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
+- `uCharacterEdit::getEditParameter` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
+- `uCharacterEdit::getEditValue` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
+- `uCharacterEdit::getEditValueParameter` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
+- `uCharacterEdit::getPropertyEditParameter` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
+- `uCharacterEdit::randamFace` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
+- `uCharacterEdit::searchDiffEditParam` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
+- `uCharacterEdit::setParlorEditParam` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
+- `uEditSaveLoadFlow::setEditParam` (`recompilation/src/DD_ONLINE/prog/uEditSaveLoadFlow.cpp`)
+- `uGUICharaEditPartsWrap::cPartsColorEye::evInputPartsOpen` (`recompilation/src/DD_ONLINE/prog/uGUICharaEditPartsWrap.cpp`)
+- `uGUICharacterEdit::evInputEditDefault` (`recompilation/src/DD_ONLINE/prog/uGUICharacterEdit.cpp`)
+- `uGUICharacterEdit::moveSaveLoad` (`recompilation/src/DD_ONLINE/prog/uGUICharacterEdit.cpp`)
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rCharacterEdit`](../../resource-classes/game-data-other/rCharacterEdit.md)
+- The resource class: [`rCharacterEdit`](../../resource-classes/game-data-other/rCharacterEdit.md)
 
 <!-- data-model:generated end -->
 

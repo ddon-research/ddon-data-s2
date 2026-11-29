@@ -23,17 +23,17 @@
 
 ## Values
 
-No `nGUI::MESSAGE` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 484 files of the resource classes that hold `nGUI::MESSAGE`; no value of `nGUI::MESSAGE` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `rGUI::clear` (`rGUI/rGUI.cpp`)
-- `rGUI::getMessageFromId` (`rGUI/rGUI.cpp`)
-- `rGUI::setData` (`rGUI/rGUI.cpp`)
-- `save` (`derived/rGUI.save.cpp`)
+- `rGUI::clear` (`recompilation/src/XFramework/rGUI.cpp`)
+- `rGUI::getMessageFromId` (`recompilation/src/XFramework/rGUI.cpp`)
+- `rGUI::setData` (`recompilation/src/XFramework/rGUI.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rGUI`, which the export leaves out
 
 ## Related
 
-- The resource: [`rGUI`](../../resource-classes/gui-and-text/rGUI.md)
+- The resource class: [`rGUI`](../../resource-classes/gui-and-text/rGUI.md)
 
 <!-- data-model:generated end -->

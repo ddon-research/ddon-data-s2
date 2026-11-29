@@ -30,20 +30,12 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cEmDmgTimerTbl::MyDTI::newInstance` (`rEmDmgTimerTbl/rEmDmgTimerTbl.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rEmDmgTimerTbl/rEmDmgTimerTbl.cpp`)
-- `getDataNum` (`rEmDmgTimerTbl/rEmDmgTimerTbl.cpp`)
-- `load` (`rEmDmgTimerTbl/rEmDmgTimerTbl.cpp`)
-- `loadCore` (`rEmDmgTimerTbl/rEmDmgTimerTbl.cpp`)
-- `rEmDmgTimerTbl::loadData` (`rEmDmgTimerTbl/rEmDmgTimerTbl.cpp`)
-- `save` (`derived/rEmDmgTimerTbl.save.cpp`)
-- `~rTbl2` (`rEmDmgTimerTbl/rEmDmgTimerTbl.cpp`)
+- `rEmDmgTimerTbl::loadData` (`recompilation/src/DD_ONLINE/prog/rEmDmgTimerTbl.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rEmDmgTimerTbl`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rEmDmgTimerTbl`](../../resource-classes/game-data-tables/rEmDmgTimerTbl.md)
+- The resource class: [`rEmDmgTimerTbl`](../../resource-classes/game-data-tables/rEmDmgTimerTbl.md)
 
 <!-- data-model:generated end -->

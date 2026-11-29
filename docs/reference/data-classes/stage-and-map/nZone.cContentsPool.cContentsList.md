@@ -22,18 +22,16 @@
 
 ## Values
 
-No `nZone::cContentsPool::cContentsList` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 3,141 files of the resource classes that hold `nZone::cContentsPool::cContentsList`; no value of `nZone::cContentsPool::cContentsList` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `nZone::cContentsPool::cContentsList::MyDTI::newInstance` (`shared/nZone.cpp`)
-- `nZone::cContentsPool::loadBeforeAllocateAlign4` (`shared/nZone.cpp`)
-- `nZone::cLayoutElement::getContentsList` (`shared/nZone.cpp`)
-- `~MtTypedArray` (`shared/nZone.cpp`)
+- `nZone::cContentsPool::loadBeforeAllocateAlign4` (`recompilation/src/XFramework/nZone.cpp`)
+- `nZone::cLayoutElement::getContentsList` (`recompilation/src/XFramework/nZone.cpp`)
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rZone`](../../resource-classes/stage-and-map/rZone.md)
+- The resource class: [`rZone`](../../resource-classes/stage-and-map/rZone.md)
 
 <!-- data-model:generated end -->

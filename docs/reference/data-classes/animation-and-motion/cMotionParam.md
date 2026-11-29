@@ -21,34 +21,26 @@
 
 ## Values
 
-Over every file in which the reconstruction's own `load`, run over the client's files, stored `cMotionParam` records: 302847 records in 1183 files. Generated from the client's files; do not edit by hand.
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cMotionParam` records: 302,847 records in 1,183 files. Generated from the client's files; do not edit by hand.
 
 ### Field values
 
 | Field | Offset | Values | Distinct | Least | Greatest | Commonest |
 | --- | --- | --- | --- | --- | --- | --- |
-| `mInterFrame` | 0x8 | 302847 | 8 | `-1` | `20` | `-1` (299655), `0` (3098), `10` (42) |
-| `mIsContinue` | 0xc | 302847 | 2 |  |  | `false` (286547), `true` (16300) |
-| `mIKFlag` | 0x10 | 302847 | 5 | `0` | `13` | `4` (300652), `12` (1999), `5` (137) |
-| `mIKFlagFSM` | 0x14 | 302847 | 7 | `4` | `15` | `4` (300744), `12` (1996), `7` (60) |
+| `mInterFrame` | 0x8 | 302,847 | 8 | `-1` | `20` | `-1` (299,655), `0` (3,098), `10` (42) |
+| `mIsContinue` | 0xc | 302,847 | 2 |  |  | `false` (286,547), `true` (16,300) |
+| `mIKFlag` | 0x10 | 302,847 | 5 | `0` | `13` | `4` (300,652), `12` (1,999), `5` (137) |
+| `mIKFlagFSM` | 0x14 | 302,847 | 7 | `4` | `15` | `4` (300,744), `12` (1,996), `7` (60) |
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cMotionParam::MyDTI::newInstance` (`shared/rMotionParam.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rMotionParam.cpp`)
-- `getDataNum` (`shared/rMotionParam.cpp`)
-- `load` (`shared/rMotionParam.cpp`)
-- `loadCore` (`shared/rMotionParam.cpp`)
-- `rMotionParam::loadData` (`shared/rMotionParam.cpp`)
-- `save` (`derived/rMotionParam.save.cpp`)
-- `uHuman::callbackPreSetMotion` (`shared/uHuman.cpp`)
-- `~rTbl2` (`shared/rMotionParam.cpp`)
+- `rMotionParam::loadData` (`recompilation/src/DD_ONLINE/prog/rMotionParam.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rMotionParam`, which the export leaves out
+- `uHuman::callbackPreSetMotion` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rMotionParam`](../../resource-classes/animation-and-motion/rMotionParam.md)
+- The resource class: [`rMotionParam`](../../resource-classes/animation-and-motion/rMotionParam.md)
 
 <!-- data-model:generated end -->

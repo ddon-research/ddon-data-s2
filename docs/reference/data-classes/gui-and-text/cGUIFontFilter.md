@@ -16,21 +16,21 @@
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
 | 0x8 | `mId` | `u32` |  | The filter's id, which a parameter of type `PARAM_TYPE_FONT_FILTER` names (`rGUI::getFontFilterFromId`). |
-| 0xc | `mType` | `u32` |  | The kind of filter. *(inferred: the name)* |
+| 0xc, bit 0 | `mType` | `u32 : 4` | 4 bits | The kind of filter. *(inferred: the name)* |
 
 ## Values
 
-No `cGUIFontFilter` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 484 files of the resource classes that hold `cGUIFontFilter`; no value of `cGUIFontFilter` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `rGUI::createFontFilter` (`rGUI/rGUI.cpp`)
-- `rGUI::getFontFilterFromId` (`rGUI/rGUI.cpp`)
-- `sGUI::getFontFilter` (`shared/sGUI.cpp`)
+- `rGUI::createFontFilter` (`recompilation/src/XFramework/rGUI.cpp`)
+- `rGUI::getFontFilterFromId` (`recompilation/src/XFramework/rGUI.cpp`)
+- `sGUI::getFontFilter` (`recompilation/src/XFramework/sGUI.cpp`)
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rGUI`](../../resource-classes/gui-and-text/rGUI.md)
+- The resource class: [`rGUI`](../../resource-classes/gui-and-text/rGUI.md)
 
 <!-- data-model:generated end -->

@@ -41,21 +41,13 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rJumpParamTbl.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cJumpParam::MyDTI::newInstance` (`shared/rJumpParamTbl.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rJumpParamTbl.cpp`)
-- `getDataNum` (`shared/rJumpParamTbl.cpp`)
-- `load` (`shared/rJumpParamTbl.cpp`)
-- `loadCore` (`shared/rJumpParamTbl.cpp`)
-- `rJumpParamTbl::loadData` (`shared/rJumpParamTbl.cpp`)
-- `save` (`derived/rJumpParamTbl.save.cpp`)
-- `~rTbl2` (`shared/rJumpParamTbl.cpp`)
+- `rJumpParamTbl::loadData` (`recompilation/src/DD_ONLINE/prog/rJumpParamTbl.cpp`)
+- `rTbl2<cJumpParam>::allocData` (`recompilation/src/DD_ONLINE/prog/rJumpParamTbl.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rJumpParamTbl`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rJumpParamTbl`](../../resource-classes/game-data-tables/rJumpParamTbl.md)
+- The resource class: [`rJumpParamTbl`](../../resource-classes/game-data-tables/rJumpParamTbl.md)
 
 <!-- data-model:generated end -->

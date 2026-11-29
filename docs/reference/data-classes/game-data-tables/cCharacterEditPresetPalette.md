@@ -29,22 +29,14 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`rCharacterEditPresetPalette/rCharacterEditPresetPalette.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cCharacterEditPresetPalette::MyDTI::newInstance` (`rCharacterEditPresetPalette/rCharacterEditPresetPalette.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rCharacterEditPresetPalette/rCharacterEditPresetPalette.cpp`)
-- `getDataNum` (`rCharacterEditPresetPalette/rCharacterEditPresetPalette.cpp`)
-- `load` (`rCharacterEditPresetPalette/rCharacterEditPresetPalette.cpp`)
-- `loadCore` (`rCharacterEditPresetPalette/rCharacterEditPresetPalette.cpp`)
-- `rCharacterEditPresetPalette::loadCore` (`rCharacterEditPresetPalette/rCharacterEditPresetPalette.cpp`)
-- `rCharacterEditPresetPalette::loadData` (`rCharacterEditPresetPalette/rCharacterEditPresetPalette.cpp`)
-- `save` (`derived/rCharacterEditPresetPalette.save.cpp`)
-- `~rTbl2` (`rCharacterEditPresetPalette/rCharacterEditPresetPalette.cpp`)
+- `rCharacterEditPresetPalette::loadCore` (`recompilation/src/DD_ONLINE/prog/rCharacterEditPresetPalette.cpp`)
+- `rCharacterEditPresetPalette::loadData` (`recompilation/src/DD_ONLINE/prog/rCharacterEditPresetPalette.cpp`)
+- `rTbl2<cCharacterEditPresetPalette>::allocData` (`recompilation/src/DD_ONLINE/prog/rCharacterEditPresetPalette.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rCharacterEditPresetPalette`, which the export leaves out
 
 ## Related
 
 - Base: [`cCharacterEditPaletteBase`](cCharacterEditPaletteBase.md)
-- The resource: [`rCharacterEditPresetPalette`](../../resource-classes/game-data-tables/rCharacterEditPresetPalette.md)
+- The resource class: [`rCharacterEditPresetPalette`](../../resource-classes/game-data-tables/rCharacterEditPresetPalette.md)
 
 <!-- data-model:generated end -->

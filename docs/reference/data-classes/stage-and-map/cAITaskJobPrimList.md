@@ -20,17 +20,16 @@
 
 ## Values
 
-No `cAITaskJobPrimList` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 438 files of the resource classes that hold `cAITaskJobPrimList`; no value of `cAITaskJobPrimList` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `cAIAStar::createJobList` (`shared/cAI.cpp`)
-- `cAINavPathTrace::createJobList` (`rPawnAIAction/cAIPathTrace.cpp`)
-- `cAITaskJobPrimList::MyDTI::newInstance` (`shared/cAITask.cpp`)
+- `cAIAStar::createJobList` (`recompilation/src/XFramework/cAI.cpp`)
+- `cAINavPathTrace::createJobList` (`recompilation/src/XFramework/cAIPathTrace.cpp`)
 
 ## Related
 
 - Base: [`cAIObject`](../shared/cAIObject.md)
-- The resource: [`rNavigationMesh`](../../resource-classes/stage-and-map/rNavigationMesh.md)
+- The resource class: [`rNavigationMesh`](../../resource-classes/stage-and-map/rNavigationMesh.md)
 
 <!-- data-model:generated end -->

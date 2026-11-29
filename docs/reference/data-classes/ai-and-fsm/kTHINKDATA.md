@@ -46,25 +46,24 @@
 
 ## Values
 
-No `kTHINKDATA` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 381 files of the resource classes that hold `kTHINKDATA`; no value of `kTHINKDATA` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `cThinkMgrName::cThinkMgr::thinkCheck` (`shared/cThinkMgr.cpp`)
-- `cThinkMgrName::cThinkMgr::thinkScriptFlgCheck_Sub` (`shared/cThinkMgr.cpp`)
-- `cThinkMgrName::cThinkMgr::thinkScriptSet` (`shared/cThinkMgr.cpp`)
-- `cThinkMgrName::cThinkMgr::usrThinkCheck` (`shared/cThinkMgr.cpp`)
-- `cpEnemyThink::setTargetThinkMgr` (`shared/cpEnemyThink.cpp`)
-- `cpPawnThink::setTargetThinkMgr` (`rPawnAIAction/cpPawnThink.cpp`)
-- `kTHINKDATA::MyDTI::newInstance` (`rkThinkData/rkThinkData.cpp`)
-- `rkThinkData::getInfo` (`rkThinkData/rkThinkData.cpp`)
-- `rkThinkData::load` (`rkThinkData/rkThinkData.cpp`)
-- `rkThinkData::save` (`rkThinkData/rkThinkData.cpp`)
+- `cThinkMgrName::cThinkMgr::thinkCheck` (`recompilation/src/DD_ONLINE/prog/cThinkMgr.cpp`)
+- `cThinkMgrName::cThinkMgr::thinkScriptFlgCheck_Sub` (`recompilation/src/DD_ONLINE/prog/cThinkMgr.cpp`)
+- `cThinkMgrName::cThinkMgr::thinkScriptSet` (`recompilation/src/DD_ONLINE/prog/cThinkMgr.cpp`)
+- `cThinkMgrName::cThinkMgr::usrThinkCheck` (`recompilation/src/DD_ONLINE/prog/cThinkMgr.cpp`)
+- `cpEnemyThink::setTargetThinkMgr` (`recompilation/src/DD_ONLINE/prog/cpEnemyThink.cpp`)
+- `cpPawnThink::setTargetThinkMgr` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
+- `rkThinkData::getInfo` (`recompilation/src/DD_ONLINE/prog/rkThinkData.cpp`)
+- `rkThinkData::load` (`recompilation/src/DD_ONLINE/prog/rkThinkData.cpp`)
+- `rkThinkData::save` (`recompilation/src/DD_ONLINE/prog/rkThinkData.cpp`)
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rkThinkData`](../../resource-classes/ai-and-fsm/rkThinkData.md)
+- The resource class: [`rkThinkData`](../../resource-classes/ai-and-fsm/rkThinkData.md)
 
 <!-- data-model:generated end -->
 

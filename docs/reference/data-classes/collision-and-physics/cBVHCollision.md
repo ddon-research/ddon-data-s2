@@ -24,19 +24,19 @@
 
 ## Values
 
-No `cBVHCollision` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 3,350 files of the resource classes that hold `cBVHCollision`; no value of `cBVHCollision` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `rCollision::bulkAllocateMemoryAll` (`shared/rCollision.cpp`)
-- `rCollision::clear` (`shared/rCollision.cpp`)
-- `rCollision::loadCore` (`shared/rCollision.cpp`)
-- `rCollision::releasePartsBroadPhaseData` (`shared/rCollision.cpp`)
-- `save` (`derived/rCollision.save.cpp`)
+- `rCollision::bulkAllocateMemoryAll` (`recompilation/src/XFramework/rCollision.cpp`)
+- `rCollision::clear` (`recompilation/src/XFramework/rCollision.cpp`)
+- `rCollision::loadCore` (`recompilation/src/XFramework/rCollision.cpp`)
+- `rCollision::releasePartsBroadPhaseData` (`recompilation/src/XFramework/rCollision.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rCollision`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rCollision`](../../resource-classes/collision-and-physics/rCollision.md)
+- The resource class: [`rCollision`](../../resource-classes/collision-and-physics/rCollision.md)
 
 <!-- data-model:generated end -->

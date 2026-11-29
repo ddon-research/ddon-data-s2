@@ -24,17 +24,17 @@
 
 ## Values
 
-No `nGUI::GENERALRESOURCE` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 484 files of the resource classes that hold `nGUI::GENERALRESOURCE`; no value of `nGUI::GENERALRESOURCE` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `rGUI::clear` (`rGUI/rGUI.cpp`)
-- `rGUI::getGeneralResourceFromId` (`rGUI/rGUI.cpp`)
-- `rGUI::setData` (`rGUI/rGUI.cpp`)
-- `save` (`derived/rGUI.save.cpp`)
+- `rGUI::clear` (`recompilation/src/XFramework/rGUI.cpp`)
+- `rGUI::getGeneralResourceFromId` (`recompilation/src/XFramework/rGUI.cpp`)
+- `rGUI::setData` (`recompilation/src/XFramework/rGUI.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rGUI`, which the export leaves out
 
 ## Related
 
-- The resource: [`rGUI`](../../resource-classes/gui-and-text/rGUI.md)
+- The resource class: [`rGUI`](../../resource-classes/gui-and-text/rGUI.md)
 
 <!-- data-model:generated end -->

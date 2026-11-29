@@ -24,7 +24,7 @@ Per-enemy immunity to each "Ocd" state: each record gives an Ocd id, an immunity
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 315 loose files; 315 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 315 of 315 files (all-roots run t649) |
+| Load | 315 of 315 files |
 | Save | own 0; derived 315 of 315 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -42,7 +42,7 @@ The class shares `rOcdParam.h` with [rOcdStatusParamRes](rOcdStatusParamRes.md).
 
 ## Sample values
 
-`nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100.oIp` (896 bytes): 74 records of `cOcdImmuneParamRes` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100.oIp` (896 bytes): 74 records of `cOcdImmuneParamRes` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mOcdUID` | `mImmuneRate` | `mImmuneNum` |
 | --- | --- | --- |
@@ -59,7 +59,7 @@ The class shares `rOcdParam.h` with [rOcdStatusParamRes](rOcdStatusParamRes.md).
 How a character builds up immunity to each condition: one [`cOcdImmuneParamRes`](../../data-classes/game-data-tables/cOcdImmuneParamRes.md) per condition id, a rate and a count; 315 files, one per enemy. See [Object conditions](../../../explanation/resources/object-conditions.md).
 
 <!-- data-model:generated begin -->
-The classes `rOcdImmuneParamRes` holds its data in, from the DWARF layout records: 2 types with 3 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rOcdImmuneParamRes` holds its data in: 2 types with 3 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rOcdImmuneParamRes.mmd"
@@ -94,33 +94,25 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cOcdBase::setImuuneParamRes` (`shared/cOcdBase.cpp`)
-- `cOcdImmuneParamRes::MyDTI::newInstance` (`shared/cOcdParamRes.cpp`)
-- `cOcdInfo::setImuuneParamRes` (`shared/cOcdInfo.cpp`)
-- `cpOcdCtrl::setImmuneParamRes` (`shared/cpOcdCtrl.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rOcdParam.cpp`)
-- `getDataNum` (`shared/rOcdParam.cpp`)
-- `load` (`shared/rOcdParam.cpp`)
-- `loadCore` (`shared/rOcdParam.cpp`)
-- `save` (`derived/rOcdImmuneParamRes.save.cpp`)
-- `~rTbl2` (`shared/rOcdParam.cpp`)
+- `cOcdBase::setImuuneParamRes` (`recompilation/src/DD_ONLINE/prog/cOcdBase.cpp`)
+- `cOcdInfo::setImuuneParamRes` (`recompilation/src/DD_ONLINE/prog/cOcdInfo.cpp`)
+- `cpOcdCtrl::setImmuneParamRes` (`recompilation/src/DD_ONLINE/prog/cpOcdCtrl.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rOcdImmuneParamRes`, which the export leaves out
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-From the reconstruction's own `load`, run over the client's files: 23288 records of `cOcdImmuneParamRes` in 315 files. Generated from the client's files; do not edit by hand.
+From the reconstruction's own `load`, run over the client's files: 23,288 records of `cOcdImmuneParamRes` in 315 files. Generated from the client's files; do not edit by hand.
 
-ddon-extractor's JSON agrees on all 69864 values compared in 315 files.
+ddon-extractor's JSON agrees on all 69,864 values compared in 315 files.
 
 #### Records per file
 
 | Files | Records | Fewest | Median | Most |
 | --- | --- | --- | --- | --- |
-| 315 | 23288 | 63 | 74 | 74 |
+| 315 | 23,288 | 63 | 74 | 74 |
 
 #### Records by path
 
@@ -128,16 +120,16 @@ Each run of digits is `#`.
 
 | Path | Files | Records |
 | --- | --- | --- |
-| `nativePC/rom/EM/EM#/obj/em/em#/params/*.oIp` | 302 | 22326 |
+| `nativePC/rom/EM/EM#/obj/em/em#/params/*.oIp` | 302 | 22,326 |
 | `nativePC/rom/EM/EM#/obj/em/emEnvCommon/params/*.oIp` | 13 | 962 |
 
 #### Field values
 
 | Field | Offset | Values | Distinct | Least | Greatest | Commonest |
 | --- | --- | --- | --- | --- | --- | --- |
-| `mOcdUID` | 0x8 | 23288 | 74 | `1` | `16387` | `1` (315), `10` (315), `11` (315) |
-| `mImmuneRate` | 0xc | 23288 | 9 | `1` | `7.5` | `1` (9994), `1.1` (6723), `1.5` (3770) |
-| `mImmuneNum` | 0x10 | 23288 | 2 | `0` | `5` | `5` (13034), `0` (10254) |
+| `mOcdUID` | 0x8 | 23,288 | 74 | `1` | `16387` | `1` (315), `10` (315), `11` (315) |
+| `mImmuneRate` | 0xc | 23,288 | 9 | `1` | `7.5` | `1` (9,994), `1.1` (6,723), `1.5` (3,770) |
+| `mImmuneNum` | 0x10 | 23,288 | 2 | `0` | `5` | `5` (13,034), `0` (10,254) |
 
 #### Decoded sample
 

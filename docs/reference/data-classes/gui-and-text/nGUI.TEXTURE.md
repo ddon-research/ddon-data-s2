@@ -16,12 +16,12 @@
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
 | 0x0 | `id` | `u32` |  | The texture's id, which a `PARAM_TYPE_TEXTURE` parameter names (`rGUI::getTextureFromId`). |
-| 0x4 | `rtype` | `u32` |  | A bit-field: the texture's kind, an `nGUI::TEXTURE::RTYPE`: a texture file or a render target (`setData` creates an `rRenderTargetTexture` for the second). |
-| 0x4 | `resize` | `u32` |  | A bit-field: whether the texture is resized. *(inferred: the name)* |
-| 0x8 | `l` | `s32` |  | A bit-field: the left edge of the used rectangle. *(inferred: the name)* |
-| 0x8 | `t` | `s32` |  | A bit-field: the top edge. *(inferred: the name)* |
-| 0xc | `r` | `s32` |  | A bit-field: the right edge. *(inferred: the name)* |
-| 0xc | `b` | `s32` |  | A bit-field: the bottom edge. *(inferred: the name)* |
+| 0x4, bit 0 | `rtype` | `u32 : 2` | 2 bits | A bit-field: the texture's kind, an `nGUI::TEXTURE::RTYPE`: a texture file or a render target (`setData` creates an `rRenderTargetTexture` for the second). |
+| 0x4, bit 2 | `resize` | `u32 : 1` | 1 bits | A bit-field: whether the texture is resized. *(inferred: the name)* |
+| 0x8, bit 0 | `l` | `s32 : 16` | 16 bits | A bit-field: the left edge of the used rectangle. *(inferred: the name)* |
+| 0x8, bit 16 | `t` | `s32 : 16` | 16 bits | A bit-field: the top edge. *(inferred: the name)* |
+| 0xc, bit 0 | `r` | `s32 : 16` | 16 bits | A bit-field: the right edge. *(inferred: the name)* |
+| 0xc, bit 16 | `b` | `s32 : 16` | 16 bits | A bit-field: the bottom edge. *(inferred: the name)* |
 | 0x10 | `clamp` | `f32[4]` |  | The clamp rectangle in texture coordinates. *(inferred: the name)* |
 | 0x20 | `invSize` | `f32[2]` |  | 1 over the texture's width and height. *(inferred: the name)* |
 | 0x28 | `pTexture` | `rTexture*` |  | The `rTexture` (or `rRenderTargetTexture`) `setData` creates from the path. |
@@ -44,20 +44,20 @@
 
 ## Values
 
-No `nGUI::TEXTURE` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 484 files of the resource classes that hold `nGUI::TEXTURE`; no value of `nGUI::TEXTURE` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `cGUIObjTexture::setTextureId` (`shared/cGUIObject.cpp`)
-- `nGUI::Draw::setTexture` (`rCharacterEditCameraParam/nGUIDraw.cpp`)
-- `rGUI::clear` (`rGUI/rGUI.cpp`)
-- `rGUI::getTextureFromId` (`rGUI/rGUI.cpp`)
-- `rGUI::setData` (`rGUI/rGUI.cpp`)
-- `save` (`derived/rGUI.save.cpp`)
-- `uGUIPawnReview::initMockUp` (`shared/uGUIPawnReview.cpp`)
+- `cGUIObjTexture::setTextureId` (`recompilation/src/XFramework/cGUIObject.cpp`)
+- `nGUI::Draw::setTexture` (`recompilation/src/XFramework/nGUIDraw.cpp`)
+- `rGUI::clear` (`recompilation/src/XFramework/rGUI.cpp`)
+- `rGUI::getTextureFromId` (`recompilation/src/XFramework/rGUI.cpp`)
+- `rGUI::setData` (`recompilation/src/XFramework/rGUI.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rGUI`, which the export leaves out
+- `uGUIPawnReview::initMockUp` (`recompilation/src/DD_ONLINE/prog/uGUIPawnReview.cpp`)
 
 ## Related
 
-- The resource: [`rGUI`](../../resource-classes/gui-and-text/rGUI.md)
+- The resource class: [`rGUI`](../../resource-classes/gui-and-text/rGUI.md)
 
 <!-- data-model:generated end -->

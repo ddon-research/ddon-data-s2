@@ -37,23 +37,15 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rReaction.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cReaction::MyDTI::newInstance` (`shared/rReaction.cpp`)
-- `cpReaction::checkCondition` (`shared/cpReaction.cpp`)
-- `cpReaction::isTriggerCheck` (`shared/cpReaction.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rReaction.cpp`)
-- `getDataNum` (`shared/rReaction.cpp`)
-- `load` (`shared/rReaction.cpp`)
-- `loadCore` (`shared/rReaction.cpp`)
-- `rReaction::loadData` (`shared/rReaction.cpp`)
-- `save` (`derived/rReaction.save.cpp`)
-- `~rTbl2` (`shared/rReaction.cpp`)
+- `cpReaction::checkCondition` (`recompilation/src/DD_ONLINE/prog/cpReaction.cpp`)
+- `cpReaction::isTriggerCheck` (`recompilation/src/DD_ONLINE/prog/cpReaction.cpp`)
+- `rReaction::loadData` (`recompilation/src/DD_ONLINE/prog/rReaction.cpp`)
+- `rTbl2<cReaction>::allocData` (`recompilation/src/DD_ONLINE/prog/rReaction.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rReaction`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rReaction`](../../resource-classes/game-data-tables/rReaction.md)
+- The resource class: [`rReaction`](../../resource-classes/game-data-tables/rReaction.md)
 
 <!-- data-model:generated end -->

@@ -24,7 +24,7 @@ A list of damage rates for a character that is caught or held, indexed through [
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 1 archive entry with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 1 of 1 file (all-roots run t649) |
+| Load | 1 of 1 file |
 | Save | own 0; derived 1 of 1 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -40,7 +40,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/game_common/param/caughtdamageratetbl.cdrt` (52 bytes): 11 records of `cCaughtDamageRate` (16 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/game_common/param/caughtdamageratetbl.cdrt` (52 bytes): 11 records of `cCaughtDamageRate` (16 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mDamageRate` |
 | --- |
@@ -57,7 +57,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 An `rCaughtDamageRateTbl` (`caughtdamageratetbl.cdrt`) holds 11 damage multipliers that a hit with `cAttackParam::mCatchFlag2` adds on a caught unit (`cpHpDamageCtrl::makeDamageAdj`); the reference table chooses the row per catch type.
 
 <!-- data-model:generated begin -->
-The classes `rCaughtDamageRateTbl` holds its data in, from the DWARF layout records: 2 types with 1 field, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rCaughtDamageRateTbl` holds its data in: 2 types with 1 field; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rCaughtDamageRateTbl.mmd"
@@ -92,16 +92,8 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cCaughtDamageRate::MyDTI::newInstance` (`rCaughtDamageRateTbl/rCaughtDamageRateTbl.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rCaughtDamageRateTbl/rCaughtDamageRateTbl.cpp`)
-- `getDataNum` (`rCaughtDamageRateTbl/rCaughtDamageRateTbl.cpp`)
-- `load` (`rCaughtDamageRateTbl/rCaughtDamageRateTbl.cpp`)
-- `loadCore` (`rCaughtDamageRateTbl/rCaughtDamageRateTbl.cpp`)
-- `sObjCollision::createResource` (`shared/sObjCollision.cpp`)
-- `save` (`derived/rCaughtDamageRateTbl.save.cpp`)
-- `~rTbl2` (`rCaughtDamageRateTbl/rCaughtDamageRateTbl.cpp`)
+- `sObjCollision::createResource` (`recompilation/src/DD_ONLINE/prog/sObjCollision.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rCaughtDamageRateTbl`, which the export leaves out
 
 <!-- data-model:generated end -->
 

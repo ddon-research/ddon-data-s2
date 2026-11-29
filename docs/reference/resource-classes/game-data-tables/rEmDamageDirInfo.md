@@ -24,7 +24,7 @@ How an enemy category turns when it takes a damage reaction: per category and re
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 2 loose files; 2 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 2 of 2 files (all-roots run t649) |
+| Load | 2 of 2 files |
 | Save | own 0; derived 2 of 2 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -44,7 +44,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/em_common/obj/em/emParams/emDamageDirInfo.edv` (2,609 bytes): 153 records of `cEmDamageDirInfo` (32 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/em_common/obj/em/emParams/emDamageDirInfo.edv` (2,609 bytes): 153 records of `cEmDamageDirInfo` (32 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mEmCategory` | `mDmReactionType` | `mDirJudgeType` | `mIsAdjustDir` | `mIsWeightSpeedXZ` | `mIsWeightSpeedY` | `mIsWeightAccXZ` | `mIsWeightAccY` |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -61,7 +61,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 An `rEmDamageDirInfo` (`emDamageDirInfo.edv`, two copies) holds, per enemy body class (`nEnemy::EM_CLASS_TYPE`: two-legged, four-legged, flying, floating, human, ...) and per reaction (`SHRINK_BLOW_TYPE`, ground and air), how the reaction's direction is judged and whether its speed and acceleration scale with the unit's weight ([rDmVecWeightParam](rDmVecWeightParam.md)). `sObjCollision::getEmDamageDirBlowInfo`, `getEmDamageDirShrinkInfo` and `getEmDamageDirStormInfo` read it.
 
 <!-- data-model:generated begin -->
-The classes `rEmDamageDirInfo` holds its data in, from the DWARF layout records: 2 types with 8 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rEmDamageDirInfo` holds its data in: 2 types with 8 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rEmDamageDirInfo.mmd"
@@ -96,19 +96,11 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cEmDamageDirInfo::MyDTI::newInstance` (`rEmDamageDirInfo/rEmDamageDirInfo.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rEmDamageDirInfo/rEmDamageDirInfo.cpp`)
-- `getDataNum` (`rEmDamageDirInfo/rEmDamageDirInfo.cpp`)
-- `load` (`rEmDamageDirInfo/rEmDamageDirInfo.cpp`)
-- `loadCore` (`rEmDamageDirInfo/rEmDamageDirInfo.cpp`)
-- `sObjCollision::createResource` (`shared/sObjCollision.cpp`)
-- `sObjCollision::getEmDamageDirBlowInfo` (`shared/sObjCollision.cpp`)
-- `sObjCollision::getEmDamageDirShrinkInfo` (`shared/sObjCollision.cpp`)
-- `sObjCollision::getEmDamageDirStormInfo` (`shared/sObjCollision.cpp`)
-- `save` (`derived/rEmDamageDirInfo.save.cpp`)
-- `~rTbl2` (`rEmDamageDirInfo/rEmDamageDirInfo.cpp`)
+- `sObjCollision::createResource` (`recompilation/src/DD_ONLINE/prog/sObjCollision.cpp`)
+- `sObjCollision::getEmDamageDirBlowInfo` (`recompilation/src/DD_ONLINE/prog/sObjCollision.cpp`)
+- `sObjCollision::getEmDamageDirShrinkInfo` (`recompilation/src/DD_ONLINE/prog/sObjCollision.cpp`)
+- `sObjCollision::getEmDamageDirStormInfo` (`recompilation/src/DD_ONLINE/prog/sObjCollision.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rEmDamageDirInfo`, which the export leaves out
 
 <!-- data-model:generated end -->
 
@@ -117,7 +109,7 @@ No data members.
 <!-- data-model:statistics begin -->
 From the reconstruction's own `load`, run over the client's files: 306 records of `cEmDamageDirInfo` in 2 files. Generated from the client's files; do not edit by hand.
 
-ddon-extractor's JSON agrees on all 2448 values compared in 2 files.
+ddon-extractor's JSON agrees on all 2,448 values compared in 2 files.
 
 #### Records per file
 

@@ -38,23 +38,15 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cCharacterEditCameraParam::MyDTI::newInstance` (`rCharacterEditCameraParam/rCharacterEditCameraParam.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rCharacterEditCameraParam/rCharacterEditCameraParam.cpp`)
-- `getDataNum` (`rCharacterEditCameraParam/rCharacterEditCameraParam.cpp`)
-- `load` (`rCharacterEditCameraParam/rCharacterEditCameraParam.cpp`)
-- `loadCore` (`rCharacterEditCameraParam/rCharacterEditCameraParam.cpp`)
-- `rCharacterEditCameraParam::loadData` (`rCharacterEditCameraParam/rCharacterEditCameraParam.cpp`)
-- `save` (`derived/rCharacterEditCameraParam.save.cpp`)
-- `uCharacterEditCameraBase::getCameraParam` (`shared/uCharacterEdit.cpp`)
-- `uCharacterSelectCamera::updateCameraParam` (`shared/uCharacterSelect.cpp`)
-- `~rTbl2` (`rCharacterEditCameraParam/rCharacterEditCameraParam.cpp`)
+- `rCharacterEditCameraParam::loadData` (`recompilation/src/DD_ONLINE/prog/rCharacterEditCameraParam.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rCharacterEditCameraParam`, which the export leaves out
+- `uCharacterEditCameraBase::getCameraParam` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
+- `uCharacterSelectCamera::updateCameraParam` (`recompilation/src/DD_ONLINE/prog/uCharacterSelect.cpp`)
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rCharacterEditCameraParam`](../../resource-classes/gui-and-text/rCharacterEditCameraParam.md)
+- The resource class: [`rCharacterEditCameraParam`](../../resource-classes/gui-and-text/rCharacterEditCameraParam.md)
 
 <!-- data-model:generated end -->
 

@@ -51,7 +51,7 @@ Which battle music plays against which enemy: per entry an enemy id, a music num
 `sound_boss_bgm.sbb` picks the battle music for an enemy: each of its 172 records an enemy id, a music number and the stream request that holds the music. 114 of the ids resolve through the enemy names, the Cyclops and its armoured kind among them (music 60) and the Troll (68); 53 records give music 0.
 
 <!-- data-model:generated begin -->
-The classes `rSoundBossBgm` holds its data in, from the DWARF layout records: 3 types with 3 fields, 3 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rSoundBossBgm` holds its data in: 3 types with 3 fields; of the types, its own code names 3 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rSoundBossBgm.mmd"
@@ -107,7 +107,7 @@ No function outside these classes' own methods names them.
 ### Statistics
 
 <!-- data-model:statistics begin -->
-From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 172 records in 1 file. Generated from the client's files; do not edit by hand.
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (no value of these files is recorded from the reconstruction's own `load`): 172 records in 1 file. The values below are the extractor's reading, which the reconstruction does not confirm: where its decoder slips, they are not the class's values. Generated from the client's files; do not edit by hand.
 
 #### Records per file
 
@@ -136,7 +136,7 @@ Each run of digits is `#`.
 | `SrqrId.Type` |  | 172 | 2 | `0` | `377338879` | `377338879` (119), `0` (53) |
 | `SrqrId.TypeName` |  | 172 | 2 |  |  | `"rSoundStreamRequest"` (119), `"0"` (53) |
 
-Names from [`names.tsv`](../../names/names.tsv), the game's message files: `ui/gui_cmn/ui/00_message/enemy/enemy_name.gmd` (`ENEMY_NAME_106`, `ENEMY_NAME_271`, `ENEMY_NAME_35`).
+The names come from the game's message files (`enemy_name.gmd`), joined to the ids as the [name index](../../names/index.md) describes.
 
 #### Classes the extractor names
 

@@ -36,22 +36,14 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`rEnemyReactResEx/rEnemyReactResEx.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cEnemyReactRes::MyDTI::newInstance` (`rEnemyReactResEx/rEnemyReactResEx.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rEnemyReactResEx/rEnemyReactResEx.cpp`)
-- `getDataNum` (`rEnemyReactResEx/rEnemyReactResEx.cpp`)
-- `load` (`rEnemyReactResEx/rEnemyReactResEx.cpp`)
-- `loadCore` (`rEnemyReactResEx/rEnemyReactResEx.cpp`)
-- `rEnemyReactResEx::loadCore` (`rEnemyReactResEx/rEnemyReactResEx.cpp`)
-- `rEnemyReactResEx::loadData` (`rEnemyReactResEx/rEnemyReactResEx.cpp`)
-- `save` (`derived/rEnemyReactResEx.save.cpp`)
-- `~rTbl2` (`rEnemyReactResEx/rEnemyReactResEx.cpp`)
+- `rEnemyReactResEx::loadCore` (`recompilation/src/DD_ONLINE/prog/rEnemyReactResEx.cpp`)
+- `rEnemyReactResEx::loadData` (`recompilation/src/DD_ONLINE/prog/rEnemyReactResEx.cpp`)
+- `rTbl2<cEnemyReactRes>::allocData` (`recompilation/src/DD_ONLINE/prog/rEnemyReactResEx.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rEnemyReactResEx`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rEnemyReactResEx`](../../resource-classes/game-data-tables/rEnemyReactResEx.md)
+- The resource class: [`rEnemyReactResEx`](../../resource-classes/game-data-tables/rEnemyReactResEx.md)
 
 <!-- data-model:generated end -->

@@ -30,22 +30,14 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cContextPlayerInfo::getNeedExp` (`shared/cContextPlayerInfo.cpp`)
-- `cPlayerExpTable::MyDTI::newInstance` (`rPlayerExpTable/rPlayerExpTable.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rPlayerExpTable/rPlayerExpTable.cpp`)
-- `getDataNum` (`rPlayerExpTable/rPlayerExpTable.cpp`)
-- `load` (`rPlayerExpTable/rPlayerExpTable.cpp`)
-- `loadCore` (`rPlayerExpTable/rPlayerExpTable.cpp`)
-- `rPlayerExpTable::loadData` (`rPlayerExpTable/rPlayerExpTable.cpp`)
-- `sGame::getPlayerExpTable` (`shared/sGame.cpp`)
-- `save` (`derived/rPlayerExpTable.save.cpp`)
-- `~rTbl2` (`rPlayerExpTable/rPlayerExpTable.cpp`)
+- `cContextPlayerInfo::getNeedExp` (`recompilation/src/DD_ONLINE/prog/cContextPlayerInfo.cpp`)
+- `rPlayerExpTable::loadData` (`recompilation/src/DD_ONLINE/prog/rPlayerExpTable.cpp`)
+- `sGame::getPlayerExpTable` (`recompilation/src/DD_ONLINE/prog/sGame.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rPlayerExpTable`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rPlayerExpTable`](../../resource-classes/game-data-tables/rPlayerExpTable.md)
+- The resource class: [`rPlayerExpTable`](../../resource-classes/game-data-tables/rPlayerExpTable.md)
 
 <!-- data-model:generated end -->

@@ -44,21 +44,13 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cDmVecWeightParam::MyDTI::newInstance` (`rDmVecWeightParam/rDmVecWeightParam.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rDmVecWeightParam/rDmVecWeightParam.cpp`)
-- `getDataNum` (`rDmVecWeightParam/rDmVecWeightParam.cpp`)
-- `load` (`rDmVecWeightParam/rDmVecWeightParam.cpp`)
-- `loadCore` (`rDmVecWeightParam/rDmVecWeightParam.cpp`)
-- `rDmVecWeightParam::loadData` (`rDmVecWeightParam/rDmVecWeightParam.cpp`)
-- `sObjCollision::getDmVecWeightParam` (`shared/sObjCollision.cpp`)
-- `save` (`derived/rDmVecWeightParam.save.cpp`)
-- `~rTbl2` (`rDmVecWeightParam/rDmVecWeightParam.cpp`)
+- `rDmVecWeightParam::loadData` (`recompilation/src/DD_ONLINE/prog/rDmVecWeightParam.cpp`)
+- `sObjCollision::getDmVecWeightParam` (`recompilation/src/DD_ONLINE/prog/sObjCollision.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rDmVecWeightParam`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rDmVecWeightParam`](../../resource-classes/game-data-tables/rDmVecWeightParam.md)
+- The resource class: [`rDmVecWeightParam`](../../resource-classes/game-data-tables/rDmVecWeightParam.md)
 
 <!-- data-model:generated end -->

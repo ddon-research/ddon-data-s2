@@ -24,7 +24,7 @@ The core points of a large eroded enemy: each record gives a core-point type, th
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 3 loose files; 3 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 3 of 3 files (all-roots run t649) |
+| Load | 3 of 3 files |
 | Save | own 0; derived 3 of 3 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -43,7 +43,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/EM/EM015017/obj/em/em015017/params/em015017.eroSuper_info` (72 bytes): 4 records of `cErosionSuperInfoRes` (24 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/EM/EM015017/obj/em/em015017/params/em015017.eroSuper_info` (72 bytes): 4 records of `cErosionSuperInfoRes` (24 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mCorepointType` | `mAdjustDamageRate` | `mApearTime` | `mRegionCategory` |
 | --- | --- | --- | --- |
@@ -57,7 +57,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 The core points of the three *Severely Infected* large enemies (em015017 Gorecyclops, em015310 Griffin, em015717 Behemoth): four [`cErosionSuperInfoRes`](../../data-classes/game-data-tables/cErosionSuperInfoRes.md) records each, one per region category 1 to 4, with the core-point type, the damage rate it adjusts (0.05) and when it appears (30, 50, 70, 90). See [Erosion](../../../explanation/resources/erosion.md).
 
 <!-- data-model:generated begin -->
-The classes `rErosionSuperInfoRes` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rErosionSuperInfoRes` holds its data in: 2 types with 4 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rErosionSuperInfoRes.mmd"
@@ -92,16 +92,8 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cErosionSuperInfoRes::MyDTI::newInstance` (`shared/rErosionRegion.cpp`)
-- `cpErosionSuperEnemy::setErosionSuperInfoRes` (`shared/cpErosionEnemy.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rErosionRegion.cpp`)
-- `getDataNum` (`shared/rErosionRegion.cpp`)
-- `load` (`shared/rErosionRegion.cpp`)
-- `loadCore` (`shared/rErosionRegion.cpp`)
-- `save` (`derived/rErosionSuperInfoRes.save.cpp`)
-- `~rTbl2` (`shared/rErosionRegion.cpp`)
+- `cpErosionSuperEnemy::setErosionSuperInfoRes` (`recompilation/src/DD_ONLINE/prog/cpErosionEnemy.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rErosionSuperInfoRes`, which the export leaves out
 
 <!-- data-model:generated end -->
 

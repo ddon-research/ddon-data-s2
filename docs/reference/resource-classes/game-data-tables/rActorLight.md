@@ -24,7 +24,7 @@ The point lights that light characters per [stage](../../glossary.md#stage): eac
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 2 loose files; 2 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
-| Load | 2 of 2 files (all-roots run t649; golden t661 2 of 2) |
+| Load | 2 of 2 files |
 | Save | own 2 of 2 [round trips](../../glossary.md#round-trip); derived 0 |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -49,7 +49,7 @@ A record, `cActorLight`, as [DWARF](../../glossary.md#dwarf) lays it out in memo
 An `rActorLight` is a list of `cActorLight` records, each one light that a stage adds for its characters: the stage number, a name, an RGB colour, a balance against the stage light, shadow attenuation, a position and a start and end distance *(inferred from the members' names)*. The values of the two `actorlight.alix` files are not decoded yet, and no code beyond the load reads a field, so the names are all the evidence there is.
 
 <!-- data-model:generated begin -->
-The classes `rActorLight` holds its data in, from the DWARF layout records: 2 types with 8 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rActorLight` holds its data in: 2 types with 8 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rActorLight.mmd"
@@ -84,14 +84,14 @@ No data members.
 
 ### Readers
 
-- `cActorLight::MyDTI::newInstance` (`shared/sLightExt.cpp`)
+No function outside these classes' own methods names them.
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (2 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+No value source: the reconstruction's own `load` ran over 2 files of this class, and no value of them is recorded; ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
 
 <!-- data-model:statistics end -->
 

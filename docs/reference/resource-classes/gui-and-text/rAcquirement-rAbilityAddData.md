@@ -34,7 +34,7 @@ A default [rTbl2](../../formats/rtbl2.md) table: version, record count (452 in e
 
 ## Sample values
 
-`nativePC/rom/ui/uGUICharacter/ui/00_param/skill_ability/ability_add_data.aad` (19,054 bytes): 452 records of `rAcquirement::cAbilityAddData` (48 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/ui/uGUICharacter/ui/00_param/skill_ability/ability_add_data.aad` (19,054 bytes): 452 records of `rAcquirement::cAbilityAddData` (48 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mId` | `mSortCategory` | `mLvArray` † |
 | --- | --- | --- |

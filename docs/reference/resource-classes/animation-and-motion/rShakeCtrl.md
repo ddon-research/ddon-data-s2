@@ -34,7 +34,7 @@ An [rTbl2](../../formats/rtbl2.md) table with a header of its own. After the ver
 
 ## Sample values
 
-`nativePC/rom/EM/EM010100/obj/em/em010100/ik/em010100_damage.shake_ctrl` (56 bytes): 1 record of `cShakeCtrl` (48 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/EM/EM010100/obj/em/em010100/ik/em010100_damage.shake_ctrl` (56 bytes): 1 record of `cShakeCtrl` (48 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | Field | Record 0 |
 | --- | --- |
@@ -54,7 +54,7 @@ The first 8 of 9 members.
 A shake control file makes a body shudder when it is hit: the resource gives the shake's length, period and strength, and each `cShakeCtrl` record a joint with how far it turns and moves and the share that passes on to a child record. Most of the 405 files are the `_damage` shakes of characters and enemies, 1,793 joints in all.
 
 <!-- data-model:generated begin -->
-The classes `rShakeCtrl` holds its data in, from the DWARF layout records: 2 types with 9 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rShakeCtrl` holds its data in: 2 types with 9 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rShakeCtrl.mmd"
@@ -93,34 +93,26 @@ No data members.
 
 ### Readers
 
-- `allocData` (`rShakeCtrl/rShakeCtrl.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cShakeCtrl::MyDTI::newInstance` (`rShakeCtrl/rShakeCtrl.cpp`)
-- `cpShakeCtrl::findNearestCnsShakeCtrl` (`shared/cpShakeCtrl.cpp`)
-- `cpShakeCtrl::setResource` (`shared/cpShakeCtrl.cpp`)
-- `cpShakeCtrl::shake` (`shared/cpShakeCtrl.cpp`)
-- `cpShakeCtrl::updateShakeCtrl` (`shared/cpShakeCtrl.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rShakeCtrl/rShakeCtrl.cpp`)
-- `getDataNum` (`rShakeCtrl/rShakeCtrl.cpp`)
-- `load` (`rShakeCtrl/rShakeCtrl.cpp`)
-- `loadCore` (`rShakeCtrl/rShakeCtrl.cpp`)
-- `save` (`derived/rShakeCtrl.save.cpp`)
-- `uHuman::initShakeCtrl` (`shared/uHuman.cpp`)
-- `~rTbl2` (`rShakeCtrl/rShakeCtrl.cpp`)
+- `cpShakeCtrl::findNearestCnsShakeCtrl` (`recompilation/src/DD_ONLINE/prog/cpShakeCtrl.cpp`)
+- `cpShakeCtrl::setResource` (`recompilation/src/DD_ONLINE/prog/cpShakeCtrl.cpp`)
+- `cpShakeCtrl::shake` (`recompilation/src/DD_ONLINE/prog/cpShakeCtrl.cpp`)
+- `cpShakeCtrl::updateShakeCtrl` (`recompilation/src/DD_ONLINE/prog/cpShakeCtrl.cpp`)
+- `rTbl2<cShakeCtrl>::allocData` (`recompilation/src/DD_ONLINE/prog/rShakeCtrl.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rShakeCtrl`, which the export leaves out
+- `uHuman::initShakeCtrl` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-From the reconstruction's own `load`, run over the client's files: 1793 records of `cShakeCtrl` in 405 files. Generated from the client's files; do not edit by hand.
+From the reconstruction's own `load`, run over the client's files: 1,793 records of `cShakeCtrl` in 405 files. Generated from the client's files; do not edit by hand.
 
 #### Records per file
 
 | Files | Records | Fewest | Median | Most |
 | --- | --- | --- | --- | --- |
-| 405 | 1793 | 1 | 6 | 9 |
+| 405 | 1,793 | 1 | 6 | 9 |
 
 #### Records by path
 
@@ -128,22 +120,22 @@ Each run of digits is `#`.
 
 | Path | Files | Records |
 | --- | --- | --- |
-| `nativePC/rom/EM/EM#/obj/em/em#/ik/*.shake_ctrl` | 403 | 1791 |
+| `nativePC/rom/EM/EM#/obj/em/em#/ik/*.shake_ctrl` | 403 | 1,791 |
 | `nativePC/rom/Human/obj/pl/pl#/ik/*.shake_ctrl` | 2 | 2 |
 
 #### Field values
 
 | Field | Offset | Values | Distinct | Least | Greatest | Commonest |
 | --- | --- | --- | --- | --- | --- | --- |
-| `mJntNo` | 0x8 | 1793 | 18 | `0` | `105` | `0` (404), `4` (191), `10` (174) |
-| `mShakeRot` | 0xc | 1793 | 16 | `0` | `60` | `5` (442), `10` (440), `20` (298) |
-| `mShakeAxis` | 0x10 | 1793 | 10 | `0` | `30` | `10` (621), `5` (466), `0` (312) |
-| `mShakeTrans` | 0x14 | 1793 | 15 | `0` | `100` | `0` (714), `5` (335), `10` (303) |
-| `mJntNoChild` | 0x18 | 1793 | 4 | `-1` | `4` | `0` (1356), `-1` (387), `1` (32) |
-| `mChildRate` | 0x1c | 1793 | 9 | `0.1` | `2` | `1` (660), `0.5` (462), `0.2` (358) |
-| `mAxis` | 0x20 | 1793 | 6 | `0` | `5` | `1` (610), `4` (596), `3` (194) |
-| `mFlag` | 0x24 | 1793 | 2 | `0` | `1` | `1` (992), `0` (801) |
-| `mIK` | 0x28 | 1793 | 3 | `0` | `15` | `12` (1042), `15` (737), `0` (14) |
+| `mJntNo` | 0x8 | 1,793 | 18 | `0` | `105` | `0` (404), `4` (191), `10` (174) |
+| `mShakeRot` | 0xc | 1,793 | 16 | `0` | `60` | `5` (442), `10` (440), `20` (298) |
+| `mShakeAxis` | 0x10 | 1,793 | 10 | `0` | `30` | `10` (621), `5` (466), `0` (312) |
+| `mShakeTrans` | 0x14 | 1,793 | 15 | `0` | `100` | `0` (714), `5` (335), `10` (303) |
+| `mJntNoChild` | 0x18 | 1,793 | 4 | `-1` | `4` | `0` (1,356), `-1` (387), `1` (32) |
+| `mChildRate` | 0x1c | 1,793 | 9 | `0.1` | `2` | `1` (660), `0.5` (462), `0.2` (358) |
+| `mAxis` | 0x20 | 1,793 | 6 | `0` | `5` | `1` (610), `4` (596), `3` (194) |
+| `mFlag` | 0x24 | 1,793 | 2 | `0` | `1` | `1` (992), `0` (801) |
+| `mIK` | 0x28 | 1,793 | 3 | `0` | `15` | `12` (1,042), `15` (737), `0` (14) |
 
 #### Decoded sample
 

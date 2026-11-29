@@ -26,21 +26,13 @@ No field holds a printed value.
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cReplaceWardGmdList::MyDTI::newInstance` (`rReplaceWardGmdList/rReplaceWardGmdList.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rReplaceWardGmdList/rReplaceWardGmdList.cpp`)
-- `getDataNum` (`rReplaceWardGmdList/rReplaceWardGmdList.cpp`)
-- `load` (`rReplaceWardGmdList/rReplaceWardGmdList.cpp`)
-- `loadCore` (`rReplaceWardGmdList/rReplaceWardGmdList.cpp`)
-- `rReplaceWardGmdList::loadData` (`rReplaceWardGmdList/rReplaceWardGmdList.cpp`)
-- `sGUIExt::setSameWordMap` (`shared/sGUIExt.cpp`)
-- `save` (`derived/rReplaceWardGmdList.save.cpp`)
-- `~rTbl2` (`rReplaceWardGmdList/rReplaceWardGmdList.cpp`)
+- `rReplaceWardGmdList::loadData` (`recompilation/src/DD_ONLINE/prog/rReplaceWardGmdList.cpp`)
+- `sGUIExt::setSameWordMap` (`recompilation/src/DD_ONLINE/prog/sGUIExt.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rReplaceWardGmdList`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rReplaceWardGmdList`](../../resource-classes/gui-and-text/rReplaceWardGmdList.md)
+- The resource class: [`rReplaceWardGmdList`](../../resource-classes/gui-and-text/rReplaceWardGmdList.md)
 
 <!-- data-model:generated end -->

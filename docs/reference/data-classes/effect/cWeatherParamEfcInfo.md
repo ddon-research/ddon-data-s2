@@ -29,22 +29,14 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `allocData` (`shared/rWeatherInfo.cpp`)
-- `cWeatherParamEfcInfo::MyDTI::newInstance` (`shared/rWeatherInfo.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rWeatherInfo.cpp`)
-- `getDataNum` (`shared/rWeatherInfo.cpp`)
-- `load` (`shared/rWeatherInfo.cpp`)
-- `loadCore` (`shared/rWeatherInfo.cpp`)
-- `rWeatherParamEfcInfo::loadData` (`shared/rWeatherInfo.cpp`)
-- `save` (`derived/rWeatherParamEfcInfo.save.cpp`)
-- `~rTbl2` (`shared/rWeatherInfo.cpp`)
+- `rTbl2<cWeatherParamEfcInfo>::allocData` (`recompilation/src/DD_ONLINE/prog/rWeatherInfo.cpp`)
+- `rWeatherParamEfcInfo::loadData` (`recompilation/src/DD_ONLINE/prog/rWeatherInfo.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rWeatherParamEfcInfo`, which the export leaves out
 
 ## Related
 
 - Base: [`cWeatherObjectRes`](../shared/cWeatherObjectRes.md)
-- The resource: [`rWeatherParamEfcInfo`](../../resource-classes/effect/rWeatherParamEfcInfo.md)
+- The resource class: [`rWeatherParamEfcInfo`](../../resource-classes/effect/rWeatherParamEfcInfo.md)
 
 <!-- data-model:generated end -->
 

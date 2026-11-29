@@ -38,23 +38,15 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cNpcConstItem::MyDTI::newInstance` (`rNpcConstItem/rNpcConstItem.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rNpcConstItem/rNpcConstItem.cpp`)
-- `getDataNum` (`rNpcConstItem/rNpcConstItem.cpp`)
-- `load` (`rNpcConstItem/rNpcConstItem.cpp`)
-- `loadCore` (`rNpcConstItem/rNpcConstItem.cpp`)
-- `rNpcConstItem::loadData` (`rNpcConstItem/rNpcConstItem.cpp`)
-- `sNpcManager::getNpcConstItem` (`rLayout/sNpcManager.cpp`)
-- `save` (`derived/rNpcConstItem.save.cpp`)
-- `uWeapon::createWeaponModel` (`shared/uWeapon.cpp`)
-- `uWeapon::getNpcItemArcTag` (`shared/uWeapon.cpp`)
-- `~rTbl2` (`rNpcConstItem/rNpcConstItem.cpp`)
+- `rNpcConstItem::loadData` (`recompilation/src/DD_ONLINE/prog/rNpcConstItem.cpp`)
+- `sNpcManager::getNpcConstItem` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rNpcConstItem`, which the export leaves out
+- `uWeapon::createWeaponModel` (`recompilation/src/DD_ONLINE/prog/uWeapon.cpp`)
+- `uWeapon::getNpcItemArcTag` (`recompilation/src/DD_ONLINE/prog/uWeapon.cpp`)
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rNpcConstItem`](../../resource-classes/game-data-tables/rNpcConstItem.md)
+- The resource class: [`rNpcConstItem`](../../resource-classes/game-data-tables/rNpcConstItem.md)
 
 <!-- data-model:generated end -->

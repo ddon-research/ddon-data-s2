@@ -20,15 +20,14 @@
 
 ## Values
 
-No `cGridCollision::StaticGridInfo` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 6,491 files of the resource classes that hold `cGridCollision::StaticGridInfo`; no value of `cGridCollision::StaticGridInfo` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `cGridCollision::getGridStaticInfoLeafIndex` (`shared/cGridCollision.cpp`)
+- `cGridCollision::getGridStaticInfoLeafIndex` (`recompilation/src/XFramework/cGridCollision.cpp`)
 
 ## Related
 
-- The resource: [`rCollision`](../../resource-classes/collision-and-physics/rCollision.md)
-- The resource: [`rZone`](../../resource-classes/stage-and-map/rZone.md)
+- The resource classes: [`rCollision`](../../resource-classes/collision-and-physics/rCollision.md), [`rZone`](../../resource-classes/stage-and-map/rZone.md)
 
 <!-- data-model:generated end -->

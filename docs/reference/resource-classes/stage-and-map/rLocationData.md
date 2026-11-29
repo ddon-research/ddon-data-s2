@@ -40,7 +40,7 @@ The game cannot write these files: the class inherits `cResource::save`.
 
 ## Sample values
 
-`nativePC/rom/stage/st0100/st0100/scr/st0100/etc/st0100.lcd` (2,949 bytes): 89 records of `rLocationData::Data` (64 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/stage/st0100/st0100/scr/st0100/etc/st0100.lcd` (2,949 bytes): 89 records of `rLocationData::Data` (64 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | Field | Record 0 | Record 1 | Record 2 | Record 3 | Record 4 |
 | --- | --- | --- | --- | --- | --- |
@@ -60,7 +60,7 @@ The first 8 of 9 members. † [ddon-extractor](../../glossary.md#ddon-extractor)
 Location data marks the named places of a stage: each record is a circle, optionally narrowed to a sector, that shows the place's name when a player enters it. 188 places over 33 stages; some are safe zones, and some carry a warp point. [rStageInfo](rStageInfo.md)'s `mprLocation` names the file of a stage.
 
 <!-- data-model:generated begin -->
-The classes `rLocationData` holds its data in, from the DWARF layout records: 3 types with 9 fields, 3 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rLocationData` holds its data in: 3 types with 9 fields; of the types, its own code names 3 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rLocationData.mmd"
@@ -115,7 +115,7 @@ No data members.
 
 ### Readers
 
-- `save` (`derived/rLocationData.save.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rLocationData`, which the export leaves out
 
 <!-- data-model:generated end -->
 
@@ -124,7 +124,7 @@ No data members.
 <!-- data-model:statistics begin -->
 From the reconstruction's own `load`, run over the client's files: 188 records of `rLocationData::Data` in 29 files. Generated from the client's files; do not edit by hand.
 
-ddon-extractor's JSON agrees on all 1316 values compared in 29 files.
+ddon-extractor's JSON agrees on all 1,316 values compared in 29 files.
 
 #### Records per file
 

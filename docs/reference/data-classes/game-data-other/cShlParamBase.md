@@ -301,40 +301,40 @@
 
 ## Values
 
-No `cShlParamBase` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 329 files of the resource classes that hold `cShlParamBase`; no value of `cShlParamBase` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `DTI` (`rShlParamList/uShlAlchemCol.cpp`)
-- `DTI` (`rShlParamList/uShlIntervalHit.cpp`)
-- `DTI` (`rShlParamList/uShlKeyFrame.cpp`)
-- `DTI` (`shared/uShlCondition.cpp`)
-- `MyDTI::MyDTI` (`rShlParamList/uShlAlchemCol.cpp`)
-- `MyDTI::MyDTI` (`rShlParamList/uShlIntervalHit.cpp`)
-- `MyDTI::MyDTI` (`rShlParamList/uShlKeyFrame.cpp`)
-- `MyDTI::MyDTI` (`shared/uShlCondition.cpp`)
-- `MyDTI::newInstance` (`rShlParamList/uShlAlchemCol.cpp`)
-- `MyDTI::newInstance` (`rShlParamList/uShlIntervalHit.cpp`)
-- `MyDTI::newInstance` (`rShlParamList/uShlKeyFrame.cpp`)
-- `MyDTI::newInstance` (`shared/uShlCondition.cpp`)
-- `cShlGroupParam::getParam` (`rShlParamList/rShlParamList.cpp`)
-- `cShlParamAlchemy::copy` (`shared/uShlAlchemy.cpp`)
-- `cShlParamAlchemyCS03::copy` (`shared/uShlAlchemy.cpp`)
-- `cShlParamAlchemyObj::copy` (`rShlParamList/uShlAlchemyObj.cpp`)
-- `cShlParamAlchemyTrap::copy` (`rShlParamList/uShlAlchemyTrap.cpp`)
-- `cShlParamAlchemyTrapAttack::copy` (`rShlParamList/uShlAlchemyTrap.cpp`)
-- `cShlParamArrow::copy` (`rShlParamList/uShlArrow.cpp`)
-- `cShlParamArrowInc::copy` (`rShlParamList/uShlArrow.cpp`)
-- `cShlParamArrowRainCtrl::copy` (`rShlParamList/uShlArrowRainCtrl.cpp`)
-- `cShlParamBakuensen::copy` (`rShlParamList/uShlBakuensen.cpp`)
-- `cShlParamBase::MyDTI::newInstance` (`shared/uShlBase.cpp`)
-- `cShlParamBreath::copy` (`rShlParamList/uShlBreath.cpp`)
-- `cShlParamComponentCtrl::copy` (`rShlParamList/uShlComponentCtrl.cpp`)
-- and 79 more
+- `cShlGroupParam::getParam` (`recompilation/src/DD_ONLINE/prog/rShlParamList.cpp`)
+- `cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::MyDTI cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::DTI` (`recompilation/src/DD_ONLINE/prog/uShlAlchemCol.cpp`)
+- `cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::MyDTI::MyDTI` (`recompilation/src/DD_ONLINE/prog/uShlAlchemCol.cpp`)
+- `cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::MyDTI::newInstance` (`recompilation/src/DD_ONLINE/prog/uShlAlchemCol.cpp`)
+- `cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::createProperty` (`recompilation/src/DD_ONLINE/prog/uShlAlchemCol.cpp`)
+- `cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::createPropertyEffect` (`recompilation/src/DD_ONLINE/prog/uShlAlchemCol.cpp`)
+- `cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::getDTI` (`recompilation/src/DD_ONLINE/prog/uShlAlchemCol.cpp`)
+- `cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::operator delete` (`recompilation/src/DD_ONLINE/prog/uShlAlchemCol.cpp`)
+- `cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::operator new` (`recompilation/src/DD_ONLINE/prog/uShlAlchemCol.cpp`)
+- `cShlParamAlchemy::copy` (`recompilation/src/DD_ONLINE/prog/uShlAlchemy.cpp`)
+- `cShlParamAlchemyCS03::copy` (`recompilation/src/DD_ONLINE/prog/uShlAlchemy.cpp`)
+- `cShlParamAlchemyObj::copy` (`recompilation/src/DD_ONLINE/prog/uShlAlchemyObj.cpp`)
+- `cShlParamAlchemyTrap::copy` (`recompilation/src/DD_ONLINE/prog/uShlAlchemyTrap.cpp`)
+- `cShlParamAlchemyTrapAttack::copy` (`recompilation/src/DD_ONLINE/prog/uShlAlchemyTrap.cpp`)
+- `cShlParamArrow::copy` (`recompilation/src/DD_ONLINE/prog/uShlArrow.cpp`)
+- `cShlParamArrowInc::copy` (`recompilation/src/DD_ONLINE/prog/uShlArrow.cpp`)
+- `cShlParamArrowRainCtrl::copy` (`recompilation/src/DD_ONLINE/prog/uShlArrowRainCtrl.cpp`)
+- `cShlParamBakuensen::copy` (`recompilation/src/DD_ONLINE/prog/uShlBakuensen.cpp`)
+- `cShlParamBreath::copy` (`recompilation/src/DD_ONLINE/prog/uShlBreath.cpp`)
+- `cShlParamComponentCtrl::copy` (`recompilation/src/DD_ONLINE/prog/uShlComponentCtrl.cpp`)
+- `cShlParamCondition<uShlCondition<uShlBase>, cShlParamBase>::MyDTI cShlParamCondition<uShlCondition<uShlBase>, cShlParamBase>::DTI` (`recompilation/src/DD_ONLINE/prog/uShlCondition.cpp`)
+- `cShlParamCondition<uShlCondition<uShlBase>, cShlParamBase>::MyDTI::MyDTI` (`recompilation/src/DD_ONLINE/prog/uShlCondition.cpp`)
+- `cShlParamCondition<uShlCondition<uShlBase>, cShlParamBase>::MyDTI::newInstance` (`recompilation/src/DD_ONLINE/prog/uShlCondition.cpp`)
+- `cShlParamCondition<uShlCondition<uShlBase>, cShlParamBase>::createProperty` (`recompilation/src/DD_ONLINE/prog/uShlCondition.cpp`)
+- `cShlParamCondition<uShlCondition<uShlBase>, cShlParamBase>::getDTI` (`recompilation/src/DD_ONLINE/prog/uShlCondition.cpp`)
+- and 78 more
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rShlParamList`](../../resource-classes/game-data-other/rShlParamList.md)
+- The resource class: [`rShlParamList`](../../resource-classes/game-data-other/rShlParamList.md)
 
 <!-- data-model:generated end -->

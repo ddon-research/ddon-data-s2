@@ -23,17 +23,16 @@
 
 ## Values
 
-No `cReaction::cCondition` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 25 files of the resource classes that hold `cReaction::cCondition`; no value of `cReaction::cCondition` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `cReaction::cCondition::MyDTI::newInstance` (`shared/rReaction.cpp`)
-- `cpReaction::checkCondDamageAng` (`shared/cpReaction.cpp`)
-- `rReaction::loadData` (`shared/rReaction.cpp`)
+- `cpReaction::checkCondDamageAng` (`recompilation/src/DD_ONLINE/prog/cpReaction.cpp`)
+- `rReaction::loadData` (`recompilation/src/DD_ONLINE/prog/rReaction.cpp`)
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rReaction`](../../resource-classes/game-data-tables/rReaction.md)
+- The resource class: [`rReaction`](../../resource-classes/game-data-tables/rReaction.md)
 
 <!-- data-model:generated end -->

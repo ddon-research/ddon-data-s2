@@ -54,16 +54,16 @@
 
 ## Values
 
-No `cAITask` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 438 files of the resource classes that hold `cAITask`; no value of `cAITask` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `sAI::entryBackgroundTask` (`shared/sAI.cpp`)
-- `sAI::removeBackgroundTask` (`shared/sAI.cpp`)
+- `sAI::entryBackgroundTask` (`recompilation/src/XFramework/sAI.cpp`)
+- `sAI::removeBackgroundTask` (`recompilation/src/XFramework/sAI.cpp`)
 
 ## Related
 
 - Base: [`cAIObject`](../shared/cAIObject.md)
-- The resource: [`rNavigationMesh`](../../resource-classes/stage-and-map/rNavigationMesh.md)
+- The resource class: [`rNavigationMesh`](../../resource-classes/stage-and-map/rNavigationMesh.md)
 
 <!-- data-model:generated end -->

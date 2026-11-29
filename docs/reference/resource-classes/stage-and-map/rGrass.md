@@ -45,7 +45,7 @@ A [stage](../../glossary.md#stage)'s grass: a vertex buffer of grass blades spli
 Grass holds a stage's grass: up to eight grass kinds (textures, colours, size and how blades bend in the wind) and clusters of compressed blade vertices, sorted into a tree of boxes so the renderer can skip clusters out of sight. Blades are drawn as quads or as bending chains (`GRASSTYPE`). [rStageInfo](rStageInfo.md) sets how far grass is drawn.
 
 <!-- data-model:generated begin -->
-The classes `rGrass` holds its data in, from the DWARF layout records: 13 types with 88 fields, 8 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rGrass` holds its data in: 13 types with 88 fields; of the types, its own code names 8 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rGrass.mmd"
@@ -211,39 +211,39 @@ No data members.
 
 ### Readers
 
-- `cBakeModel::callDrawPrimWrapper` (`shared/cBakeModel.cpp`)
-- `cBakeModel::drawIndexedPolymorphic` (`shared/cBakeModel.cpp`)
-- `cBakeModel::issueBakedModel` (`shared/cBakeModel.cpp`)
-- `cBakeModel::issueBakingModel` (`shared/cBakeModel.cpp`)
-- `cBakeModel::setTransparencySortPolymorphic` (`shared/cBakeModel.cpp`)
-- `cBakeModelEx::callDrawPrimWrapper` (`shared/cBakeModel.cpp`)
-- `cBakeModelEx::drawIndexedPolymorphic` (`shared/cBakeModel.cpp`)
-- `cBakeModelEx::issueBakedSoftModel` (`shared/cBakeModel.cpp`)
-- `cBakeModelEx::resetSoftBodyStream` (`shared/cBakeModel.cpp`)
-- `cBakeModelEx::setTransparencySortPolymorphic` (`shared/cBakeModel.cpp`)
-- `cInstancingCulling::begin` (`shared/cInstancing.cpp`)
-- `cInstancingCulling::beginRecord` (`shared/cInstancing.cpp`)
-- `cInstancingCulling::culling` (`shared/cInstancing.cpp`)
-- `cInstancingCulling::drawBillboard` (`shared/cInstancing.cpp`)
-- `cInstancingCulling::drawInstance` (`shared/cInstancing.cpp`)
-- `cInstancingCulling::end` (`shared/cInstancing.cpp`)
-- `cInstancingCulling::endRecord` (`shared/cInstancing.cpp`)
-- `cInstancingDynamic::culling` (`shared/cInstancing.cpp`)
-- `cInstancingDynamic::getInstancingSize` (`shared/cInstancing.cpp`)
-- `cLightVolume::draw` (`shared/cLightVolume.cpp`)
-- `cLightVolume::isCulling` (`shared/cLightVolume.cpp`)
-- `cParticle2DGenerator::draw` (`shared/cParticle2D.cpp`)
-- `cParticle2DGenerator::drawParticleLineLoop` (`shared/cParticle2D.cpp`)
-- `cParticle2DGenerator::drawParticleModelLoop` (`shared/cParticle2D.cpp`)
-- `cParticle2DGenerator::drawParticlePolylineLoop` (`shared/cParticle2D.cpp`)
-- and 355 more
+- `cBakeModel::callDrawPrimWrapper` (`recompilation/src/DD_ONLINE/prog/cBakeModel.cpp`)
+- `cBakeModel::drawIndexedPolymorphic` (`recompilation/src/DD_ONLINE/prog/cBakeModel.cpp`)
+- `cBakeModel::issueBakedModel` (`recompilation/src/DD_ONLINE/prog/cBakeModel.cpp`)
+- `cBakeModel::issueBakingModel` (`recompilation/src/DD_ONLINE/prog/cBakeModel.cpp`)
+- `cBakeModel::setTransparencySortPolymorphic` (`recompilation/src/DD_ONLINE/prog/cBakeModel.cpp`)
+- `cBakeModelEx::callDrawPrimWrapper` (`recompilation/src/DD_ONLINE/prog/cBakeModel.cpp`)
+- `cBakeModelEx::drawIndexedPolymorphic` (`recompilation/src/DD_ONLINE/prog/cBakeModel.cpp`)
+- `cBakeModelEx::issueBakedSoftModel` (`recompilation/src/DD_ONLINE/prog/cBakeModel.cpp`)
+- `cBakeModelEx::resetSoftBodyStream` (`recompilation/src/DD_ONLINE/prog/cBakeModel.cpp`)
+- `cBakeModelEx::setTransparencySortPolymorphic` (`recompilation/src/DD_ONLINE/prog/cBakeModel.cpp`)
+- `cInstancingCulling::begin` (`recompilation/src/XFramework/cInstancing.cpp`)
+- `cInstancingCulling::beginRecord` (`recompilation/src/XFramework/cInstancing.cpp`)
+- `cInstancingCulling::culling` (`recompilation/src/XFramework/cInstancing.cpp`)
+- `cInstancingCulling::drawBillboard` (`recompilation/src/XFramework/cInstancing.cpp`)
+- `cInstancingCulling::drawInstance` (`recompilation/src/XFramework/cInstancing.cpp`)
+- `cInstancingCulling::end` (`recompilation/src/XFramework/cInstancing.cpp`)
+- `cInstancingCulling::endRecord` (`recompilation/src/XFramework/cInstancing.cpp`)
+- `cInstancingDynamic::culling` (`recompilation/src/XFramework/cInstancing.cpp`)
+- `cInstancingDynamic::getInstancingSize` (`recompilation/src/XFramework/cInstancing.cpp`)
+- `cLightVolume::draw` (`recompilation/src/XFramework/cLightVolume.cpp`)
+- `cLightVolume::isCulling` (`recompilation/src/XFramework/cLightVolume.cpp`)
+- `cParticle2DGenerator::draw` (`recompilation/src/XFramework/cParticle2D.cpp`)
+- `cParticle2DGenerator::drawParticleLineLoop` (`recompilation/src/XFramework/cParticle2D.cpp`)
+- `cParticle2DGenerator::drawParticleModelLoop` (`recompilation/src/XFramework/cParticle2D.cpp`)
+- `cParticle2DGenerator::drawParticlePolylineLoop` (`recompilation/src/XFramework/cParticle2D.cpp`)
+- and 353 more
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (429 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+No value source: the reconstruction's own `load` ran over 429 files of this class, and no value of them is recorded; ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
 
 <!-- data-model:statistics end -->
 

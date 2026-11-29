@@ -34,23 +34,14 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rAIPawnAutoWordTbl.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cAIPawnAutoWordNode::MyDTI::newInstance` (`shared/rAIPawnAutoWordTbl.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rAIPawnAutoWordTbl.cpp`)
-- `getDataNum` (`shared/rAIPawnAutoWordTbl.cpp`)
-- `load` (`shared/rAIPawnAutoWordTbl.cpp`)
-- `loadCore` (`shared/rAIPawnAutoWordTbl.cpp`)
-- `rAIPawnAutoWordTbl::loadData` (`shared/rAIPawnAutoWordTbl.cpp`)
-- `sAIPawnTalkMgr::searchAIPawnTalkWordNode` (`shared/sAIPawnTalkMgr.cpp`)
-- `save` (`derived/rAIPawnAutoWordTbl.save.cpp`)
-- `~MtTypedArray` (`shared/sAIPawnTalkMgr.cpp`)
-- `~rTbl2` (`shared/rAIPawnAutoWordTbl.cpp`)
+- `rAIPawnAutoWordTbl::loadData` (`recompilation/src/DD_ONLINE/prog/rAIPawnAutoWordTbl.cpp`)
+- `rTbl2<cAIPawnAutoWordNode>::allocData` (`recompilation/src/DD_ONLINE/prog/rAIPawnAutoWordTbl.cpp`)
+- `sAIPawnTalkMgr::searchAIPawnTalkWordNode` (`recompilation/src/DD_ONLINE/prog/sAIPawnTalkMgr.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rAIPawnAutoWordTbl`, which the export leaves out
 
 ## Related
 
 - Base: [`cAIResource`](cAIResource.md)
-- The resource: [`rAIPawnAutoWordTbl`](../../resource-classes/ai-and-fsm/rAIPawnAutoWordTbl.md)
+- The resource class: [`rAIPawnAutoWordTbl`](../../resource-classes/ai-and-fsm/rAIPawnAutoWordTbl.md)
 
 <!-- data-model:generated end -->

@@ -61,7 +61,7 @@ The first 8 of 25 members.
 A stage joint cuts a large field stage into a grid of areas and says which files each area loads: a grid (start, cell size and counts, an area index per cell), one record per area naming its model, collisions, light, navigation mesh, trees, effects and sound, and one record for what stays loaded everywhere. Only 8 field stages have one *(inferred: so that only the areas near the player load, from the grid)*.
 
 <!-- data-model:generated begin -->
-The classes `rStageJoint` holds its data in, from the DWARF layout records: 7 types with 30 fields, 5 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rStageJoint` holds its data in: 7 types with 30 fields; of the types, its own code names 5 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rStageJoint.mmd"
@@ -160,14 +160,14 @@ No data members.
 
 ### Readers
 
-- `save` (`derived/rStageJoint.save.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rStageJoint`, which the export leaves out
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 487 records in 8 files. Generated from the client's files; do not edit by hand.
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (no value of these files is recorded from the reconstruction's own `load`): 487 records in 8 files. The values below are the extractor's reading, which the reconstruction does not confirm: where its decoder slips, they are not the class's values. Generated from the client's files; do not edit by hand.
 
 #### Records per file
 

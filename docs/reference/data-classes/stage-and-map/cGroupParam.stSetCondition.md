@@ -17,21 +17,21 @@
 | --- | --- | --- | --- | --- |
 | 0x0 | `(anonymous)` | `cGroupParam::stSetCondition::anonymous_type` |  | The union of the bit-fields and their word `mSetCondition`. |
 | 0x0 | `(anonymous)` | `anonymous_type` |  | The union of the bit-fields and their word `mSetCondition`. |
-| 0x0 | `mAreaHit` | `u32` |  | Bit 0: the units are set when a player enters `mAreaHitShapeList` *(the bit from the load; inferred: the name)*. |
-| 0x0 | `mSimpleEv` | `u32` |  | Bit 1: set by a simple event *(the bit from the load; inferred: the name)*. |
-| 0x0 | `mSetMax` | `u32` |  | Bits 2 to 9 (mask 0x3fc in `load`): the most units set at once, an `s32` in the file *(inferred: the name)*. |
+| 0x0, bit 0 | `mAreaHit` | `u32 : 1` | 1 bits | Bit 0: the units are set when a player enters `mAreaHitShapeList` *(the bit from the load; inferred: the name)*. |
+| 0x0, bit 1 | `mSimpleEv` | `u32 : 1` | 1 bits | Bit 1: set by a simple event *(the bit from the load; inferred: the name)*. |
+| 0x0, bit 2 | `mSetMax` | `u32 : 8` | 8 bits | Bits 2 to 9 (mask 0x3fc in `load`): the most units set at once, an `s32` in the file *(inferred: the name)*. |
 | 0x0 | `mSetCondition` | `u32` |  | The whole word. |
 
 ## Values
 
-No `cGroupParam::stSetCondition` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 2,054 files of the resource classes that hold `cGroupParam::stSetCondition`; no value of `cGroupParam::stSetCondition` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-No function outside these classes' own methods names them.
+No function outside the class's own methods names it.
 
 ## Related
 
-- The resource: [`rLayoutGroupParamList`](../../resource-classes/stage-and-map/rLayoutGroupParamList.md)
+- The resource class: [`rLayoutGroupParamList`](../../resource-classes/stage-and-map/rLayoutGroupParamList.md)
 
 <!-- data-model:generated end -->

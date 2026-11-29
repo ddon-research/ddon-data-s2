@@ -49,7 +49,7 @@ The list of tutorial guides: per guide its id, sort order, title message index, 
 The guide's tutorial pages: 174, each with its title, category and the quest that opens it ("Main Quests", in "About Quests", opens with "The Slumbering God"; the names resolve through the guide's messages and the quest list). [Tutorials and guides](../../../explanation/features/tutorials.md) explains them.
 
 <!-- data-model:generated begin -->
-The classes `rTutorialList` holds its data in, from the DWARF layout records: 3 types with 5 fields, 3 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rTutorialList` holds its data in: 3 types with 5 fields; of the types, its own code names 3 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rTutorialList.mmd"
@@ -99,16 +99,14 @@ No data members.
 
 ### Readers
 
-- `nDDOIO::readMtArray` (`shared/rTutorialList.cpp`)
-- `sTutorialGuide::createResouce` (`shared/sTutorialGuide.cpp`)
-- `~MtTypedArray` (`shared/rTutorialList.cpp`)
+- `sTutorialGuide::createResouce` (`recompilation/src/DD_ONLINE/prog/sTutorialGuide.cpp`)
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 174 records in 1 file. Generated from the client's files; do not edit by hand.
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (no value of these files is recorded from the reconstruction's own `load`): 174 records in 1 file. The values below are the extractor's reading, which the reconstruction does not confirm: where its decoder slips, they are not the class's values. Generated from the client's files; do not edit by hand.
 
 #### Records per file
 

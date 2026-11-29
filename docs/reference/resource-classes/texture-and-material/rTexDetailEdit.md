@@ -49,7 +49,7 @@ Per-texture detail settings: a list of texture paths, each with a form, a type a
 Rules that change a texture's detail level by its path, read as one XFS object; one file.
 
 <!-- data-model:generated begin -->
-The classes `rTexDetailEdit` holds its data in, from the DWARF layout records: 3 types with 4 fields, 3 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rTexDetailEdit` holds its data in: 3 types with 4 fields; of the types, its own code names 3 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rTexDetailEdit.mmd"
@@ -118,14 +118,14 @@ No data members.
 
 ### Readers
 
-- `sSceneExt::loadTxd` (`shared/sSceneExt.cpp`)
+- `sSceneExt::loadTxd` (`recompilation/src/DD_ONLINE/prog/sSceneExt.cpp`)
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 20 records in 1 file. Generated from the client's files; do not edit by hand.
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (no value of these files is recorded from the reconstruction's own `load`): 20 records in 1 file. The values below are the extractor's reading, which the reconstruction does not confirm: where its decoder slips, they are not the class's values. Generated from the client's files; do not edit by hand.
 
 #### Records per file
 

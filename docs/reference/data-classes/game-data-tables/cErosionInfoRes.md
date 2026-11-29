@@ -27,20 +27,12 @@ No field holds a printed value.
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cErosionInfoRes::MyDTI::newInstance` (`shared/rErosionRegion.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rErosionRegion.cpp`)
-- `getDataNum` (`shared/rErosionRegion.cpp`)
-- `load` (`shared/rErosionRegion.cpp`)
-- `loadCore` (`shared/rErosionRegion.cpp`)
-- `rErosionInfoRes::loadData` (`shared/rErosionRegion.cpp`)
-- `save` (`derived/rErosionInfoRes.save.cpp`)
-- `~rTbl2` (`shared/rErosionRegion.cpp`)
+- `rErosionInfoRes::loadData` (`recompilation/src/DD_ONLINE/prog/rErosionRegion.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rErosionInfoRes`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rErosionInfoRes`](../../resource-classes/game-data-tables/rErosionInfoRes.md)
+- The resource class: [`rErosionInfoRes`](../../resource-classes/game-data-tables/rErosionInfoRes.md)
 
 <!-- data-model:generated end -->

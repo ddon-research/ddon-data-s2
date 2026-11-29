@@ -16,17 +16,16 @@ No data members.
 
 ## Values
 
-No `cAIObject` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 2,264 files of the resource classes that hold `cAIObject`; no value of `cAIObject` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `cAIObject::MyDTI::newInstance` (`shared/cAIObject.cpp`)
+No function outside the class's own methods names it.
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rAIFSM`](../../resource-classes/ai-and-fsm/rAIFSM.md)
-- The resource: [`rNavigationMesh`](../../resource-classes/stage-and-map/rNavigationMesh.md)
+- The resource classes: [`rAIFSM`](../../resource-classes/ai-and-fsm/rAIFSM.md), [`rNavigationMesh`](../../resource-classes/stage-and-map/rNavigationMesh.md)
 
 <!-- data-model:generated end -->
 

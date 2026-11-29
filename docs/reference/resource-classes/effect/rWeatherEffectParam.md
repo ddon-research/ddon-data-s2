@@ -39,7 +39,7 @@ Effect correction parameters for one weather state of a [stage](../../glossary.m
 A weather [effect file](../../glossary.md#effect-file) corrects the colour of effects over the day for one weather of a stage: seven lists of keys, each key a time of day (in milliseconds after midnight) and the tint, intensity and shadow it sets, between which the game blends. Over the 412 files the first list is always empty and the others hold 1 to 13 keys, often at the same hours; what each list corrects is not in the evidence.
 
 <!-- data-model:generated begin -->
-The classes `rWeatherEffectParam` holds its data in, from the DWARF layout records: 3 types with 11 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rWeatherEffectParam` holds its data in: 3 types with 11 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rWeatherEffectParam.mmd"
@@ -77,18 +77,15 @@ No data members.
 
 ### Readers
 
-- `cEffectCorrectParam::MyDTI::newInstance` (`shared/rWeatherEffectParam.cpp`)
-- `nDDOIO::readMtArray` (`shared/rWeatherEffectParam.cpp`)
-- `rWeatherParamEfcInfo::loadData` (`shared/rWeatherInfo.cpp`)
-- `sWeatherManager::setWeatherEffectParam` (`rLayout/sWeatherManager.cpp`)
-- `~MtTypedArray` (`shared/rWeatherEffectParam.cpp`)
+- `rWeatherParamEfcInfo::loadData` (`recompilation/src/DD_ONLINE/prog/rWeatherInfo.cpp`)
+- `sWeatherManager::setWeatherEffectParam` (`recompilation/src/DD_ONLINE/prog/sWeatherManager.cpp`)
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (0 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+No value source: the reconstruction's own `load` ran over no file of this class, and ddon-extractor's JSON has none. Generated from the client's files; do not edit by hand.
 
 <!-- data-model:statistics end -->
 

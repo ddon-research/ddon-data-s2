@@ -213,19 +213,18 @@
 
 ## Values
 
-No `nHumanBow::cBowActParam` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 2 files of the resource classes that hold `nHumanBow::cBowActParam`; no value of `nHumanBow::cBowActParam` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `cPlActWpnBow::searchBowActParam` (`shared/cHumanActBow.cpp`)
-- `cPlActWpnBow::setUpperShotMotion` (`shared/cHumanActBow.cpp`)
-- `nHumanBow::cBowActParam::MyDTI::newInstance` (`shared/nHumanBow.cpp`)
-- `rBowActParamList::getParam` (`shared/rBowActParamList.cpp`)
-- `sPlayerManager::getBowActParam` (`shared/sPlayerManager.cpp`)
+- `cPlActWpnBow::searchBowActParam` (`recompilation/src/DD_ONLINE/prog/cHumanActBow.cpp`)
+- `cPlActWpnBow::setUpperShotMotion` (`recompilation/src/DD_ONLINE/prog/cHumanActBow.cpp`)
+- `rBowActParamList::getParam` (`recompilation/src/DD_ONLINE/prog/rBowActParamList.cpp`)
+- `sPlayerManager::getBowActParam` (`recompilation/src/DD_ONLINE/prog/sPlayerManager.cpp`)
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rBowActParamList`](../../resource-classes/game-data-other/rBowActParamList.md)
+- The resource class: [`rBowActParamList`](../../resource-classes/game-data-other/rBowActParamList.md)
 
 <!-- data-model:generated end -->

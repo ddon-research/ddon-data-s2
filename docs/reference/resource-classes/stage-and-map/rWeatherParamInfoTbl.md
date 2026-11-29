@@ -41,7 +41,7 @@ The game cannot write the table; the derived save inverts the load.
 
 ## Sample values
 
-`nativePC/rom/stage/st0211/st0211/scr/sky/w_param_def.wtl` (648 bytes): 3 records of `cWeatherParamInfo` (240 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/stage/st0211/st0211/scr/sky/w_param_def.wtl` (648 bytes): 3 records of `cWeatherParamInfo` (240 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | Field | Record 0 | Record 1 | Record 2 |
 | --- | --- | --- | --- |
@@ -61,7 +61,7 @@ The first 8 of 9 members. † [ddon-extractor](../../glossary.md#ddon-extractor)
 A weather parameter table says how each weather looks in a stage: one record per weather (1 to 3) with the sky and cloud parameters, the light's scales and colours, the weather's sound and volume, the star brightness, the fog ([rWeatherFogInfo](rWeatherFogInfo.md)) and the cloud models. 64 tables, 182 records. See [Weather](../../../explanation/features/weather.md).
 
 <!-- data-model:generated begin -->
-The classes `rWeatherParamInfoTbl` holds its data in, from the DWARF layout records: 5 types with 32 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rWeatherParamInfoTbl` holds its data in: 5 types with 32 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rWeatherParamInfoTbl.mmd"
@@ -105,24 +105,11 @@ No data members.
 
 ### Readers
 
-- `aTitle::loadResTitleWeather` (`shared/aTitle.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cWeatherCloudModel::MyDTI::newInstance` (`shared/rWeatherInfo.cpp`)
-- `cWeatherObjectRes::MyDTI::newInstance` (`shared/nWeather.cpp`)
-- `cWeatherParam::MyDTI::newInstance` (`shared/rWeatherInfo.cpp`)
-- `cWeatherParamInfo::MyDTI::newInstance` (`shared/rWeatherInfo.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rWeatherInfo.cpp`)
-- `getDataNum` (`shared/rWeatherInfo.cpp`)
-- `load` (`shared/rWeatherInfo.cpp`)
-- `loadCore` (`shared/rWeatherInfo.cpp`)
-- `nDDOIO::readMtArray` (`shared/rWeatherInfo.cpp`)
-- `sWeatherManager::initWeatherCloudSub` (`rLayout/sWeatherManager.cpp`)
-- `sWeatherManager::setWeatherID` (`rLayout/sWeatherManager.cpp`)
-- `sWeatherManager::setWeatherParamInfoTbl` (`rLayout/sWeatherManager.cpp`)
-- `save` (`derived/rWeatherParamInfoTbl.save.cpp`)
-- `~MtTypedArray` (`shared/rWeatherInfo.cpp`)
-- `~rTbl2` (`shared/rWeatherInfo.cpp`)
+- `aTitle::loadResTitleWeather` (`recompilation/src/DD_ONLINE/prog/aTitle.cpp`)
+- `sWeatherManager::initWeatherCloudSub` (`recompilation/src/DD_ONLINE/prog/sWeatherManager.cpp`)
+- `sWeatherManager::setWeatherID` (`recompilation/src/DD_ONLINE/prog/sWeatherManager.cpp`)
+- `sWeatherManager::setWeatherParamInfoTbl` (`recompilation/src/DD_ONLINE/prog/sWeatherManager.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rWeatherParamInfoTbl`, which the export leaves out
 
 <!-- data-model:generated end -->
 

@@ -26,14 +26,14 @@
 
 ## Values
 
-No `cBVHCollision::NodeQuadBase` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 3,350 files of the resource classes that hold `cBVHCollision::NodeQuadBase`; no value of `cBVHCollision::NodeQuadBase` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-No function outside these classes' own methods names them.
+No function outside the class's own methods names it.
 
 ## Related
 
-- The resource: [`rCollision`](../../resource-classes/collision-and-physics/rCollision.md)
+- The resource class: [`rCollision`](../../resource-classes/collision-and-physics/rCollision.md)
 
 <!-- data-model:generated end -->

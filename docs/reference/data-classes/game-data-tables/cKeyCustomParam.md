@@ -81,22 +81,14 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cKeyCustom::MyDTI::newInstance` (`shared/cKeyCustom.cpp`)
-- `cKeyCustom::cKeyCustom` (`shared/cKeyCustom.cpp`)
-- `cKeyCustomParam::MyDTI::newInstance` (`rKeyCustomParam/rKeyCustomParam.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rKeyCustomParam/rKeyCustomParam.cpp`)
-- `getDataNum` (`rKeyCustomParam/rKeyCustomParam.cpp`)
-- `load` (`rKeyCustomParam/rKeyCustomParam.cpp`)
-- `loadCore` (`rKeyCustomParam/rKeyCustomParam.cpp`)
-- `rKeyCustomParam::loadData` (`rKeyCustomParam/rKeyCustomParam.cpp`)
-- `save` (`derived/rKeyCustomParam.save.cpp`)
-- `~rTbl2` (`rKeyCustomParam/rKeyCustomParam.cpp`)
+- `cKeyCustom::MyDTI::newInstance` (`recompilation/src/DD_ONLINE/prog/cKeyCustom.cpp`)
+- `cKeyCustom::cKeyCustom` (`recompilation/src/DD_ONLINE/prog/cKeyCustom.cpp`)
+- `rKeyCustomParam::loadData` (`recompilation/src/DD_ONLINE/prog/rKeyCustomParam.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rKeyCustomParam`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rKeyCustomParam`](../../resource-classes/game-data-tables/rKeyCustomParam.md)
+- The resource class: [`rKeyCustomParam`](../../resource-classes/game-data-tables/rKeyCustomParam.md)
 
 <!-- data-model:generated end -->

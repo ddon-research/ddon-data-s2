@@ -24,27 +24,25 @@
 
 ## Values
 
-No `cZoneLayout::cInGameGroupManager` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 3,141 files of the resource classes that hold `cZoneLayout::cInGameGroupManager`; no value of `cZoneLayout::cInGameGroupManager` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `cZoneLayout::cInGameGroupManager::MyDTI::newInstance` (`shared/cZoneLayout.cpp`)
-- `cZoneLayout::getGlobalLayoutElement` (`shared/cZoneLayout.cpp`)
-- `cZoneLayout::getGlobalLayoutElementNum` (`shared/cZoneLayout.cpp`)
-- `cZoneLayout::getGroupManagerFromGroupID` (`shared/cZoneLayout.cpp`)
-- `cZoneLayout::getGroupManagerFromIndex` (`shared/cZoneLayout.cpp`)
-- `cZoneLayout::getGroupManagerFromLayout` (`shared/cZoneLayout.cpp`)
-- `cZoneLayout::getGroupManagerFromLayoutConst` (`shared/cZoneLayout.cpp`)
-- `nZone::cLayoutElement::isEnable` (`shared/nZone.cpp`)
-- `sZone::moveListenerMainForGlobal` (`shared/sZone.cpp`)
-- `sZone::moveListenerMainForRuntimeGrid` (`shared/sZone.cpp`)
-- `sZone::moveListenerMainForRuntimeGroup` (`shared/sZone.cpp`)
-- `uSoundTrigger::clearZoneHit` (`shared/uSoundTrigger.cpp`)
-- `~MtTypedArray` (`shared/cZoneLayout.cpp`)
+- `cZoneLayout::getGlobalLayoutElement` (`recompilation/src/XFramework/cZoneLayout.cpp`)
+- `cZoneLayout::getGlobalLayoutElementNum` (`recompilation/src/XFramework/cZoneLayout.cpp`)
+- `cZoneLayout::getGroupManagerFromGroupID` (`recompilation/src/XFramework/cZoneLayout.cpp`)
+- `cZoneLayout::getGroupManagerFromIndex` (`recompilation/src/XFramework/cZoneLayout.cpp`)
+- `cZoneLayout::getGroupManagerFromLayout` (`recompilation/src/XFramework/cZoneLayout.cpp`)
+- `cZoneLayout::getGroupManagerFromLayoutConst` (`recompilation/src/XFramework/cZoneLayout.cpp`)
+- `nZone::cLayoutElement::isEnable` (`recompilation/src/XFramework/nZone.cpp`)
+- `sZone::moveListenerMainForGlobal` (`recompilation/src/XFramework/sZone.cpp`)
+- `sZone::moveListenerMainForRuntimeGrid` (`recompilation/src/XFramework/sZone.cpp`)
+- `sZone::moveListenerMainForRuntimeGroup` (`recompilation/src/XFramework/sZone.cpp`)
+- `uSoundTrigger::clearZoneHit` (`recompilation/src/DD_ONLINE/prog/uSoundTrigger.cpp`)
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rZone`](../../resource-classes/stage-and-map/rZone.md)
+- The resource class: [`rZone`](../../resource-classes/stage-and-map/rZone.md)
 
 <!-- data-model:generated end -->

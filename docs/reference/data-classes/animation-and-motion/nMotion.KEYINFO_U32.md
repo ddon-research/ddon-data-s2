@@ -18,9 +18,9 @@
 | 0x0 | `(anonymous)` | `nMotion::KEYINFO_U32::anonymous_type` |  | A union: the fields after it at the same offset are readings of the same bytes, as a word, its bit-fields, or a value of another type. |
 | 0x0 | `opt` | `u32` |  | The bit-fields as one word. |
 | 0x0 | `(anonymous)` | `anonymous_type` |  | A union: the fields after it at the same offset are readings of the same bytes, as a word, its bit-fields, or a value of another type. |
-| 0x0 | `curve` | `u32` |  | The key's interpolation, 8 bits. *(inferred: the name)* |
-| 0x0 | `frame` | `u32` |  | The key's frame, 16 bits. *(inferred: the name)* |
-| 0x0 | `reserved` | `u32` |  | 8 unused bits. |
+| 0x0, bit 0 | `curve` | `u32 : 8` | 8 bits | The key's interpolation, 8 bits. *(inferred: the name)* |
+| 0x0, bit 8 | `frame` | `u32 : 16` | 16 bits | The key's frame, 16 bits. *(inferred: the name)* |
+| 0x0, bit 24 | `reserved` | `u32 : 8` | 8 bits | 8 unused bits. |
 | 0x4 | `(anonymous)` | `nMotion::KEYINFO_U32::anonymous_type` |  | A union: the fields after it at the same offset are readings of the same bytes, as a word, its bit-fields, or a value of another type. |
 | 0x4 | `value` | `u32` |  | The key's value as an unsigned word. |
 | 0x4 | `valS32` | `s32` |  | The same as a signed integer. |
@@ -32,15 +32,15 @@
 
 ## Values
 
-No `nMotion::KEYINFO_U32` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 1,818 files of the resource classes that hold `nMotion::KEYINFO_U32`; no value of `nMotion::KEYINFO_U32` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `rMotionList::load` (`shared/rMotionList.cpp`)
-- `save` (`derived/rMotionList.save.cpp`)
+- `rMotionList::load` (`recompilation/src/XFramework/rMotionList.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rMotionList`, which the export leaves out
 
 ## Related
 
-- The resource: [`rMotionList`](../../resource-classes/animation-and-motion/rMotionList.md)
+- The resource class: [`rMotionList`](../../resource-classes/animation-and-motion/rMotionList.md)
 
 <!-- data-model:generated end -->

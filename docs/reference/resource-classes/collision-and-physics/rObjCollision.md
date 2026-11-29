@@ -42,7 +42,7 @@ The hit collision of a character or object: three tables in one file, the collis
 An object collision bundles an object's collision index, collision nodes and attack parameters. The code that reads it is listed under *Readers* below: the object components' collision setup and the collision system's registration among others; `cpObjCollisionBase::setResource`, which takes the resource over, is a [stub](../../glossary.md#stub), so what each field does beyond its name and type is not in the evidence.
 
 <!-- data-model:generated begin -->
-The classes `rObjCollision` holds its data in, from the DWARF layout records: 1 type with 0 fields, 1 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rObjCollision` holds its data in: 1 type with 0 fields; of the types, its own code names 1 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rObjCollision.mmd"
@@ -80,23 +80,23 @@ No data members.
 
 ### Readers
 
-- `cOmComponent::eraseObjCollision` (`shared/cOmComponent.cpp`)
-- `cOmComponent::initObjCollision` (`shared/cOmComponent.cpp`)
-- `cpJobBase::setCollision` (`shared/cpJobBase.cpp`)
-- `cpObjCollisionBase::createNodeCore` (`shared/cpObjCollision.cpp`)
-- `cpObjCollisionBase::createNodeFromIndex` (`shared/cpObjCollision.cpp`)
-- `cpObjCollisionBase::setResource` (`shared/cpObjCollision.cpp`)
-- `sObjCollision::registResFromObjCol` (`shared/sObjCollision.cpp`)
-- `sObjCollision::releaseResFromObjCol` (`shared/sObjCollision.cpp`)
-- `save` (`derived/rObjCollision.save.cpp`)
-- `uHuman::resetCstmCollision` (`shared/uHuman.cpp`)
+- `cOmComponent::eraseObjCollision` (`recompilation/src/DD_ONLINE/prog/cOmComponent.cpp`)
+- `cOmComponent::initObjCollision` (`recompilation/src/DD_ONLINE/prog/cOmComponent.cpp`)
+- `cpJobBase::setCollision` (`recompilation/src/DD_ONLINE/prog/cpJobBase.cpp`)
+- `cpObjCollisionBase::createNodeCore` (`recompilation/src/DD_ONLINE/prog/cpObjCollision.cpp`)
+- `cpObjCollisionBase::createNodeFromIndex` (`recompilation/src/DD_ONLINE/prog/cpObjCollision.cpp`)
+- `cpObjCollisionBase::setResource` (`recompilation/src/DD_ONLINE/prog/cpObjCollision.cpp`)
+- `sObjCollision::registResFromObjCol` (`recompilation/src/DD_ONLINE/prog/sObjCollision.cpp`)
+- `sObjCollision::releaseResFromObjCol` (`recompilation/src/DD_ONLINE/prog/sObjCollision.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rObjCollision`, which the export leaves out
+- `uHuman::resetCstmCollision` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (1383 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+No value source: the reconstruction's own `load` ran over 1,383 files of this class, and no value of them is recorded; ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
 
 <!-- data-model:statistics end -->
 

@@ -43,7 +43,7 @@ A strip (ribbon) effect's geometry: parts, joints, vertices and indices in one p
 A strip is the geometry of a ribbon effect: parts, joints, and vertices with up to four joint weights each, so the strip bends with a model. Effect lists use a strip as the range their particles are set along or a path they move along. 72 files.
 
 <!-- data-model:generated begin -->
-The classes `rEffectStrip` holds its data in, from the DWARF layout records: 2 types with 16 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rEffectStrip` holds its data in: 2 types with 16 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rEffectStrip.mmd"
@@ -87,18 +87,18 @@ A struct of 32 bytes (0x20); no base.
 | 0xc | `(anonymous)` | `rEffectStrip::VERTEX_PARAM::anonymous_type` |  | A union: the fields after it at the same offset read the same word as one value or as its four bytes. |
 | 0xc | `BlendIndices` | `u32` |  | The four joint indices as one word. |
 | 0xc | `(anonymous)` | `anonymous_type` |  | A union: the fields after it at the same offset read the same word as one value or as its four bytes. |
-| 0xc | `BlendIndex0` | `u32` |  | The first joint index. *(inferred: the name)* |
-| 0xc | `BlendIndex1` | `u32` |  | The second. *(inferred: the name)* |
-| 0xc | `BlendIndex2` | `u32` |  | The third. *(inferred: the name)* |
-| 0xc | `BlendIndex3` | `u32` |  | The fourth. *(inferred: the name)* |
+| 0xc, bit 0 | `BlendIndex0` | `u32 : 8` | 8 bits | The first joint index. *(inferred: the name)* |
+| 0xc, bit 8 | `BlendIndex1` | `u32 : 8` | 8 bits | The second. *(inferred: the name)* |
+| 0xc, bit 16 | `BlendIndex2` | `u32 : 8` | 8 bits | The third. *(inferred: the name)* |
+| 0xc, bit 24 | `BlendIndex3` | `u32 : 8` | 8 bits | The fourth. *(inferred: the name)* |
 | 0x10 | `Norm` | `MtFloat3` | 12 | The vertex's normal. |
 | 0x1c | `(anonymous)` | `rEffectStrip::VERTEX_PARAM::anonymous_type` |  | A union: the fields after it at the same offset read the same word as one value or as its four bytes. |
 | 0x1c | `BlendWeights` | `u32` |  | The four weights as one word. |
 | 0x1c | `(anonymous)` | `anonymous_type` |  | A union: the fields after it at the same offset read the same word as one value or as its four bytes. |
-| 0x1c | `BlendWeight0` | `u32` |  | The first joint's weight. *(inferred: the name)* |
-| 0x1c | `BlendWeight1` | `u32` |  | The second's. *(inferred: the name)* |
-| 0x1c | `BlendWeight2` | `u32` |  | The third's. *(inferred: the name)* |
-| 0x1c | `BlendWeight3` | `u32` |  | The fourth's. *(inferred: the name)* |
+| 0x1c, bit 0 | `BlendWeight0` | `u32 : 8` | 8 bits | The first joint's weight. *(inferred: the name)* |
+| 0x1c, bit 8 | `BlendWeight1` | `u32 : 8` | 8 bits | The second's. *(inferred: the name)* |
+| 0x1c, bit 16 | `BlendWeight2` | `u32 : 8` | 8 bits | The third's. *(inferred: the name)* |
+| 0x1c, bit 24 | `BlendWeight3` | `u32 : 8` | 8 bits | The fourth's. *(inferred: the name)* |
 
 ### Enums
 
@@ -116,15 +116,15 @@ A struct of 32 bytes (0x20); no base.
 
 ### Readers
 
-- `rEffectList::ResourceInfo::createGeneratorResources` (`shared/rEffectList.cpp`)
-- `rEffectList::ResourceInfo::createMoveResources` (`shared/rEffectList.cpp`)
+- `rEffectList::ResourceInfo::createGeneratorResources` (`recompilation/src/XFramework/rEffectList.cpp`)
+- `rEffectList::ResourceInfo::createMoveResources` (`recompilation/src/XFramework/rEffectList.cpp`)
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (72 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+No value source: the reconstruction's own `load` ran over 72 files of this class, and no value of them is recorded; ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
 
 <!-- data-model:statistics end -->
 

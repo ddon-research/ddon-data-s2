@@ -20,14 +20,14 @@
 
 ## Values
 
-No `cArchiveListNode::stDbgResData` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 256 files of the resource classes that hold `cArchiveListNode::stDbgResData`; no value of `cArchiveListNode::stDbgResData` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-No function outside these classes' own methods names them.
+No function outside the class's own methods names it.
 
 ## Related
 
-- The resource: [`rArchiveListArray`](../../resource-classes/archive-and-container/rArchiveListArray.md)
+- The resource class: [`rArchiveListArray`](../../resource-classes/archive-and-container/rArchiveListArray.md)
 
 <!-- data-model:generated end -->

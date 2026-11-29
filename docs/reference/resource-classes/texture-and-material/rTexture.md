@@ -63,7 +63,7 @@ A sample of 4,000 of the PC `.tex` files: magic `TEX\0` and version 0x209d in al
 A texture: a 16-byte header of bit fields (kind, size, format, mip levels), the spherical-harmonics coefficients of a cube map, and the image data by mip level and array layer. The load skips up to five of the largest mip levels for the scene's texture detail, so the size the game keeps can be smaller than the file's; 81,927 files.
 
 <!-- data-model:generated begin -->
-The classes `rTexture` holds its data in, from the DWARF layout records: 3 types with 17 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rTexture` holds its data in: 3 types with 17 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rTexture.mmd"
@@ -102,19 +102,19 @@ A struct of 16 bytes (0x10); no base.
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
 | 0x0 | `magic` | `u32` |  | 0x584554, `TEX\0`. *(read: `load`)* |
-| 0x4 | `version` | `u32` |  | The version, compared with `getDataVersion()`. *(read: `load`)* |
-| 0x4 | `attr` | `u32` |  | Attribute bits. *(inferred: the name)* |
-| 0x4 | `prebias` | `u32` |  | The mip levels the stored size is shifted by. *(read: `load`)* |
-| 0x4 | `type` | `u32` |  | The texture kind (2D, cube `TT_CUBE`, volume). *(read: `load`)* |
-| 0x8 | `level_count` | `u32` |  | The mip levels. *(read: `load`)* |
-| 0x8 | `width` | `u32` |  | The width, stored shifted right by `prebias`. *(read: `load`)* |
-| 0x8 | `height` | `u32` |  | The height, shifted the same. *(read: `load`)* |
-| 0xc | `array_count` | `u32` |  | The array layers. *(read: `load`)* |
-| 0xc | `format` | `u32` |  | The pixel format. *(inferred: the name)* |
-| 0xc | `depth` | `u32` |  | The depth, shifted the same. *(read: `load`)* |
-| 0xc | `auto_resize` | `u32` |  | The size follows the screen (render targets). *(read: `rRenderTargetTexture::load`)* |
-| 0xc | `render_target` | `u32` |  | The texture is a render target. *(read: `rRenderTargetTexture::load`)* |
-| 0xc | `use_vtf` | `u32` |  | The texture is read in the vertex shader. *(inferred: the name)* |
+| 0x4, bit 0 | `version` | `u32 : 16` | 16 bits | The version, compared with `getDataVersion()`. *(read: `load`)* |
+| 0x4, bit 16 | `attr` | `u32 : 8` | 8 bits | Attribute bits. *(inferred: the name)* |
+| 0x4, bit 24 | `prebias` | `u32 : 4` | 4 bits | The mip levels the stored size is shifted by. *(read: `load`)* |
+| 0x4, bit 28 | `type` | `u32 : 4` | 4 bits | The texture kind (2D, cube `TT_CUBE`, volume). *(read: `load`)* |
+| 0x8, bit 0 | `level_count` | `u32 : 6` | 6 bits | The mip levels. *(read: `load`)* |
+| 0x8, bit 6 | `width` | `u32 : 13` | 13 bits | The width, stored shifted right by `prebias`. *(read: `load`)* |
+| 0x8, bit 19 | `height` | `u32 : 13` | 13 bits | The height, shifted the same. *(read: `load`)* |
+| 0xc, bit 0 | `array_count` | `u32 : 8` | 8 bits | The array layers. *(read: `load`)* |
+| 0xc, bit 8 | `format` | `u32 : 8` | 8 bits | The pixel format. *(inferred: the name)* |
+| 0xc, bit 16 | `depth` | `u32 : 13` | 13 bits | The depth, shifted the same. *(read: `load`)* |
+| 0xc, bit 29 | `auto_resize` | `u32 : 1` | 1 bits | The size follows the screen (render targets). *(read: `rRenderTargetTexture::load`)* |
+| 0xc, bit 30 | `render_target` | `u32 : 1` | 1 bits | The texture is a render target. *(read: `rRenderTargetTexture::load`)* |
+| 0xc, bit 31 | `use_vtf` | `u32 : 1` | 1 bits | The texture is read in the vertex shader. *(inferred: the name)* |
 
 #### `rTexture::MyDTI`
 
@@ -134,31 +134,31 @@ A struct of 108 bytes (0x6c); no base.
 
 ### Readers
 
-- `cCaplinkProfIconLoader::clear` (`shared/uGUICaplinkProfile.cpp`)
-- `cCaplinkProfIconLoader::request` (`shared/uGUICaplinkProfile.cpp`)
-- `cCaplinkProfIconLoader::update` (`shared/uGUICaplinkProfile.cpp`)
-- `cDDMaterialCtrl::cShaderDataStatusAilments::setTextureForMaterial` (`shared/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataWetOil::setTextureForMaterial` (`shared/cDDMaterialCtrl.cpp`)
-- `cGUIObjTextureRef::setReferenceTexture` (`rCharacterEditCameraParam/cGUIObjTextureRef.cpp`)
-- `cSwingModel::setDepthBiasTexture` (`shared/cSwing.cpp`)
-- `rEffect2D::ResourceInfo::createTexture` (`shared/rEffect2D.cpp`)
-- `rEffect2D::setupResourceInfo` (`shared/rEffect2D.cpp`)
-- `rEffectList::ResourceInfo::createTexture` (`shared/rEffectList.cpp`)
-- `rEffectList::ResourceInfo::getTextureInvH` (`shared/rEffectList.cpp`)
-- `rEffectList::ResourceInfo::getTextureInvW` (`shared/rEffectList.cpp`)
-- `rGUI::replaceTexture` (`rGUI/rGUI.cpp`)
-- `rGUI::setData` (`rGUI/rGUI.cpp`)
-- `rGUIFont::load` (`shared/rGUIFont.cpp`)
-- `rGrass::cSetting::load` (`rGrass/rGrass.cpp`)
-- `rGrass::cSetting::setAlbedoTexture` (`rGrass/rGrass.cpp`)
-- `rGrass::cSetting::setMaskTexture` (`rGrass/rGrass.cpp`)
-- `rGrass::cSetting::setNormalTexture` (`rGrass/rGrass.cpp`)
-- `rMaterial::load` (`shared/rMaterial.cpp`)
-- `rMaterial::loadEnd` (`shared/rMaterial.cpp`)
-- `rRenderTargetTexture::load` (`shared/rRenderTargetTexture.cpp`)
-- `rRenderTargetTexture::save` (`shared/rRenderTargetTexture.cpp`)
-- `rSky::load` (`shared/rSky.cpp`)
-- `rTextureJpeg::MyDTI::newInstance` (`shared/rTextureJpeg.cpp`)
+- `cCaplinkProfIconLoader::clear` (`recompilation/src/DD_ONLINE/prog/uGUICaplinkProfile.cpp`)
+- `cCaplinkProfIconLoader::request` (`recompilation/src/DD_ONLINE/prog/uGUICaplinkProfile.cpp`)
+- `cCaplinkProfIconLoader::update` (`recompilation/src/DD_ONLINE/prog/uGUICaplinkProfile.cpp`)
+- `cDDMaterialCtrl::cShaderDataStatusAilments::setTextureForMaterial` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cDDMaterialCtrl::cShaderDataWetOil::setTextureForMaterial` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cGUIObjTextureRef::setReferenceTexture` (`recompilation/src/DD_ONLINE/prog/cGUIObjTextureRef.cpp`)
+- `cSwingModel::setDepthBiasTexture` (`recompilation/src/XFramework/cSwing.cpp`)
+- `rEffect2D::ResourceInfo::createTexture` (`recompilation/src/XFramework/rEffect2D.cpp`)
+- `rEffect2D::setupResourceInfo` (`recompilation/src/XFramework/rEffect2D.cpp`)
+- `rEffectList::ResourceInfo::createTexture` (`recompilation/src/XFramework/rEffectList.cpp`)
+- `rEffectList::ResourceInfo::getTextureInvH` (`recompilation/src/XFramework/rEffectList.cpp`)
+- `rEffectList::ResourceInfo::getTextureInvW` (`recompilation/src/XFramework/rEffectList.cpp`)
+- `rGUI::replaceTexture` (`recompilation/src/XFramework/rGUI.cpp`)
+- `rGUI::setData` (`recompilation/src/XFramework/rGUI.cpp`)
+- `rGUIFont::load` (`recompilation/src/XFramework/rGUIFont.cpp`)
+- `rGrass::cSetting::load` (`recompilation/src/XFramework/rGrass.cpp`)
+- `rGrass::cSetting::setAlbedoTexture` (`recompilation/src/XFramework/rGrass.cpp`)
+- `rGrass::cSetting::setMaskTexture` (`recompilation/src/XFramework/rGrass.cpp`)
+- `rGrass::cSetting::setNormalTexture` (`recompilation/src/XFramework/rGrass.cpp`)
+- `rMaterial::load` (`recompilation/src/XFramework/rMaterial.cpp`)
+- `rMaterial::loadEnd` (`recompilation/src/XFramework/rMaterial.cpp`)
+- `rRenderTargetTexture::load` (`recompilation/src/XFramework/rRenderTargetTexture.cpp`)
+- `rRenderTargetTexture::save` (`recompilation/src/XFramework/rRenderTargetTexture.cpp`)
+- `rSky::load` (`recompilation/src/XFramework/rSky.cpp`)
+- `rTextureJpeg::MyDTI::newInstance` (`recompilation/src/XFramework/rTextureJpeg.cpp`)
 - and 32 more
 
 <!-- data-model:generated end -->
@@ -166,13 +166,13 @@ A struct of 108 bytes (0x6c); no base.
 ### Statistics
 
 <!-- data-model:statistics begin -->
-From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 81927 records in 81927 files. Generated from the client's files; do not edit by hand.
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (no value of these files is recorded from the reconstruction's own `load`): 81,927 records in 81,927 files. The values below are the extractor's reading, which the reconstruction does not confirm: where its decoder slips, they are not the class's values. Generated from the client's files; do not edit by hand.
 
 #### Records per file
 
 | Files | Records | Fewest | Median | Most |
 | --- | --- | --- | --- | --- |
-| 81927 | 81927 | 1 | 1 | 1 |
+| 81,927 | 81,927 | 1 | 1 | 1 |
 
 #### Records by path
 
@@ -180,16 +180,16 @@ Each run of digits is `#`.
 
 | Path | Files | Records |
 | --- | --- | --- |
-| `nativePC/rom/om/om#/obj/om/om#/model/*.tex` | 8694 | 8694 |
-| `nativePC/rom/stage/pd#/pd#_ver#_#/scr/pd/pd#/model/*.tex` | 7747 | 7747 |
-| `nativePC/rom/EM/EM#/effect/mod/cm/m_cm#_#/*.tex` | 5893 | 5893 |
-| `nativePC/rom/EM/EM#/effect/tex/cm/*.tex` | 5371 | 5371 |
-| `nativePC/rom/EM/EM#/obj/em/em#/model/*.tex` | 4986 | 4986 |
-| `nativePC/rom/stage/st#/st#/scr/rm/rm#/model/*.tex` | 4861 | 4861 |
-| `nativePC/rom/stage/pd#/pd#_#/scr/pd/pd#/model/*.tex` | 3882 | 3882 |
-| `nativePC/rom/wp/wp#/obj/wp/wp#/wp#/model/*.tex` | 2474 | 2474 |
-| `nativePC/rom/armor/ab#_#/obj/ab/ab#/model/*.tex` | 2252 | 2252 |
-| `nativePC/rom/ui/#_common/Item/ii#/ui/#_common/Item/*.tex` | 1794 | 1794 |
+| `nativePC/rom/om/om#/obj/om/om#/model/*.tex` | 8,694 | 8,694 |
+| `nativePC/rom/stage/pd#/pd#_ver#_#/scr/pd/pd#/model/*.tex` | 7,747 | 7,747 |
+| `nativePC/rom/EM/EM#/effect/mod/cm/m_cm#_#/*.tex` | 5,893 | 5,893 |
+| `nativePC/rom/EM/EM#/effect/tex/cm/*.tex` | 5,371 | 5,371 |
+| `nativePC/rom/EM/EM#/obj/em/em#/model/*.tex` | 4,986 | 4,986 |
+| `nativePC/rom/stage/st#/st#/scr/rm/rm#/model/*.tex` | 4,861 | 4,861 |
+| `nativePC/rom/stage/pd#/pd#_#/scr/pd/pd#/model/*.tex` | 3,882 | 3,882 |
+| `nativePC/rom/wp/wp#/obj/wp/wp#/wp#/model/*.tex` | 2,474 | 2,474 |
+| `nativePC/rom/armor/ab#_#/obj/ab/ab#/model/*.tex` | 2,252 | 2,252 |
+| `nativePC/rom/ui/#_common/Item/ii#/ui/#_common/Item/*.tex` | 1,794 | 1,794 |
 
 And 709 patterns more.
 
@@ -197,36 +197,36 @@ And 709 patterns more.
 
 | Field | Offset | Values | Distinct | Least | Greatest | Commonest |
 | --- | --- | --- | --- | --- | --- | --- |
-| `Header.ArrayCount` |  | 81927 | 2 | `1` | `6` | `1` (80021), `6` (1906) |
-| `Header.Attr` |  | 81927 | 1 | `0` | `0` | `0` (81927) |
-| `Header.AutoResize` |  | 81927 | 1 |  |  | `false` (81927) |
-| `Header.Depth` |  | 81927 | 1 | `1` | `1` | `1` (81927) |
-| `Header.Format` |  | 81927 | 12 | `10` | `43` | `24` (24841), `20` (23223), `31` (18551) |
-| `Header.FormatName` |  | 81927 | 12 |  |  | `"FORMAT_BC3_UNORM_SRGB"` (24841), `"FORMAT_BC1_UNORM_SRGB"` (23223), `"FORMAT_BCX_NM2"` (18551) |
-| `Header.HasSphericalHarmonicsFactors` |  | 81927 | 2 |  |  | `false` (80021), `true` (1906) |
-| `Header.Height` |  | 81927 | 12 | `4` | `2048` | `512` (22469), `1024` (21369), `256` (13878) |
-| `Header.LevelCount` |  | 81927 | 11 | `1` | `11` | `10` (27988), `9` (16620), `8` (11777) |
-| `Header.MipLevelCount` |  | 81927 | 15 | `1` | `42` | `10` (27988), `9` (16620), `8` (11777) |
-| `Header.PitchOrLinearSize` |  | 81927 | 21 | `32` | `4194304` | `524288` (17191), `1048576` (9839), `131072` (8581) |
-| `Header.Prebias` |  | 81927 | 3 | `0` | `2` | `0` (81455), `2` (277), `1` (195) |
-| `Header.RenderTarget` |  | 81927 | 1 |  |  | `false` (81927) |
-| `Header.Type` |  | 81927 | 2 | `2` | `6` | `2` (80021), `6` (1906) |
-| `Header.TypeName` |  | 81927 | 2 |  |  | `"TEXTURE_TYPE_2D"` (80021), `"TEXTURE_TYPE_CUBE"` (1906) |
-| `Header.UseVtf` |  | 81927 | 1 |  |  | `false` (81927) |
-| `Header.Width` |  | 81927 | 11 | `8` | `2048` | `1024` (27074), `512` (17484), `256` (11127) |
-| `MipLevelOffset` |  | 81927 | 51 |  |  | `[56, 524344, 655416, 688184, 696376, 698424, …]` (17072), `[56, 1048632, 1310776, 1376312, 1392696, 1396792, …]` (9313), `[52, 131124, 163892, 172084, 174132, 174644, …]` (7651) |
-| `TextureArray` |  | 81927 | 15 |  |  | `[[{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":0},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":1},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":2},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":3},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":4},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":5},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":6},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":7},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":8},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":9}]]` (27988), `[[{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":0},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":1},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":2},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":3},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":4},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":5},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":6},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":7},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":8}]]` (16620), `[[{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":0},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":1},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":2},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":3},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":4},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":5},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":6},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":7}]]` (11777) |
-| `SphericalHarmonics.B` |  | 1906 | 10 |  |  | `[1.6258342, -0.7952581, 0.025049955, -0.054146416, 0.08813257, 0.22084521, …]` (808), `[2.0825377, -0.38989365, 0.028622746, -0.095586546, 0.0739564, -0.042336926, …]` (629), `[0.28511885, -0.20286149, -0.07847211, -0.11415835, 0.03441713, 0.07675721, …]` (128) |
-| `SphericalHarmonics.G` |  | 1906 | 10 |  |  | `[1.6258342, -0.7952581, 0.025049955, -0.054146416, 0.08813257, 0.22084521, …]` (808), `[1.9299641, -0.38621694, 0.028692901, -0.09735962, 0.073922604, -0.044935457, …]` (629), `[0.28511885, -0.20286149, -0.07847211, -0.11415835, 0.03441713, 0.07675721, …]` (128) |
-| `SphericalHarmonics.R` |  | 1906 | 10 |  |  | `[1.6258342, -0.7952581, 0.025049955, -0.054146416, 0.08813257, 0.22084521, …]` (808), `[1.8688352, -0.38494405, 0.02846399, -0.098199174, 0.07374871, -0.046102762, …]` (629), `[0.28511885, -0.20286149, -0.07847211, -0.11415835, 0.03441713, 0.07675721, …]` (128) |
+| `Header.ArrayCount` |  | 81,927 | 2 | `1` | `6` | `1` (80,021), `6` (1,906) |
+| `Header.Attr` |  | 81,927 | 1 | `0` | `0` | `0` (81,927) |
+| `Header.AutoResize` |  | 81,927 | 1 |  |  | `false` (81,927) |
+| `Header.Depth` |  | 81,927 | 1 | `1` | `1` | `1` (81,927) |
+| `Header.Format` |  | 81,927 | 12 | `10` | `43` | `24` (24,841), `20` (23,223), `31` (18,551) |
+| `Header.FormatName` |  | 81,927 | 12 |  |  | `"FORMAT_BC3_UNORM_SRGB"` (24,841), `"FORMAT_BC1_UNORM_SRGB"` (23,223), `"FORMAT_BCX_NM2"` (18,551) |
+| `Header.HasSphericalHarmonicsFactors` |  | 81,927 | 2 |  |  | `false` (80,021), `true` (1,906) |
+| `Header.Height` |  | 81,927 | 12 | `4` | `2048` | `512` (22,469), `1024` (21,369), `256` (13,878) |
+| `Header.LevelCount` |  | 81,927 | 11 | `1` | `11` | `10` (27,988), `9` (16,620), `8` (11,777) |
+| `Header.MipLevelCount` |  | 81,927 | 15 | `1` | `42` | `10` (27,988), `9` (16,620), `8` (11,777) |
+| `Header.PitchOrLinearSize` |  | 81,927 | 21 | `32` | `4194304` | `524288` (17,191), `1048576` (9,839), `131072` (8,581) |
+| `Header.Prebias` |  | 81,927 | 3 | `0` | `2` | `0` (81,455), `2` (277), `1` (195) |
+| `Header.RenderTarget` |  | 81,927 | 1 |  |  | `false` (81,927) |
+| `Header.Type` |  | 81,927 | 2 | `2` | `6` | `2` (80,021), `6` (1,906) |
+| `Header.TypeName` |  | 81,927 | 2 |  |  | `"TEXTURE_TYPE_2D"` (80,021), `"TEXTURE_TYPE_CUBE"` (1,906) |
+| `Header.UseVtf` |  | 81,927 | 1 |  |  | `false` (81,927) |
+| `Header.Width` |  | 81,927 | 11 | `8` | `2048` | `1024` (27,074), `512` (17,484), `256` (11,127) |
+| `MipLevelOffset` |  | 81,927 | 51 |  |  | `[56, 524344, 655416, 688184, 696376, 698424, …]` (17,072), `[56, 1048632, 1310776, 1376312, 1392696, 1396792, …]` (9,313), `[52, 131124, 163892, 172084, 174132, 174644, …]` (7,651) |
+| `TextureArray` |  | 81,927 | 15 |  |  | `[[{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":0},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":1},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":2},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":3},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":4},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":5},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":6},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":7},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":8},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":9}]]` (27,988), `[[{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":0},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":1},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":2},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":3},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":4},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":5},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":6},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":7},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":8}]]` (16,620), `[[{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":0},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":1},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":2},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":3},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":4},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":5},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":6},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":7}]]` (11,777) |
+| `SphericalHarmonics.B` |  | 1,906 | 10 |  |  | `[1.6258342, -0.7952581, 0.025049955, -0.054146416, 0.08813257, 0.22084521, …]` (808), `[2.0825377, -0.38989365, 0.028622746, -0.095586546, 0.0739564, -0.042336926, …]` (629), `[0.28511885, -0.20286149, -0.07847211, -0.11415835, 0.03441713, 0.07675721, …]` (128) |
+| `SphericalHarmonics.G` |  | 1,906 | 10 |  |  | `[1.6258342, -0.7952581, 0.025049955, -0.054146416, 0.08813257, 0.22084521, …]` (808), `[1.9299641, -0.38621694, 0.028692901, -0.09735962, 0.073922604, -0.044935457, …]` (629), `[0.28511885, -0.20286149, -0.07847211, -0.11415835, 0.03441713, 0.07675721, …]` (128) |
+| `SphericalHarmonics.R` |  | 1,906 | 10 |  |  | `[1.6258342, -0.7952581, 0.025049955, -0.054146416, 0.08813257, 0.22084521, …]` (808), `[1.8688352, -0.38494405, 0.02846399, -0.098199174, 0.07374871, -0.046102762, …]` (629), `[0.28511885, -0.20286149, -0.07847211, -0.11415835, 0.03441713, 0.07675721, …]` (128) |
 
 #### Classes the extractor names
 
 | Class | Objects |
 | --- | --- |
-| `Texture` | 81927 |
-| `TextureHeader` | 81927 |
-| `TextureSphericalHarmonicsFactor` | 1906 |
+| `Texture` | 81,927 |
+| `TextureHeader` | 81,927 |
+| `TextureSphericalHarmonicsFactor` | 1,906 |
 
 #### Decoded sample
 

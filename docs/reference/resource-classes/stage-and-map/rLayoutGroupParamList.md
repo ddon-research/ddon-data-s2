@@ -63,7 +63,7 @@ The first 8 of 19 members.
 Where [rLayout](rLayout.md) places a stage's enemies, NPCs and objects, the group parameter list says when each group of them appears. A file holds one `cGroupParam` per layout group of a stage (`st0100_e.gpl` holds [Lestania](../../glossary.md#lestania)'s enemy groups): the layouts it covers, by stage, group and split; when it loads (gated by a lot flag, a [quest](../../glossary.md#quest)'s layout flag, a random choice or a stage); when its units are set (when a player enters one of its area-hit shapes, or by a simple event, up to a maximum); and when it is removed. The shapes are the zone shapes of [Zones and navigation](../../../explanation/resources/stage-zones-and-navigation.md): boxes over four ground points, spheres, cylinders, cones and boxes, all loaded into one buffer the file's counts size. Most of `cGroupParam`'s 56 members are not in the file at all: they are the group's state at run time, its live units, the drops and named-enemy parameters the server sends.
 
 <!-- data-model:generated begin -->
-The classes `rLayoutGroupParamList` holds its data in, from the DWARF layout records: 23 types with 192 fields, 11 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rLayoutGroupParamList` holds its data in: 23 types with 192 fields; of the types, its own code names 11 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rLayoutGroupParamList.mmd"
@@ -133,45 +133,45 @@ No data members.
 
 ### Readers
 
-- `AHShapeBox::calcIntersectionLine` (`rGUIMapSetting/cAreaHitElement.cpp`)
-- `AHShapeBox::operator=` (`rGUIMapSetting/cAreaHitElement.cpp`)
-- `AHShapeBoxRotate::operator=` (`rGUIMapSetting/cAreaHitElement.cpp`)
-- `AHShapeCone::operator=` (`rGUIMapSetting/cAreaHitElement.cpp`)
-- `AHShapeCylinder::operator=` (`rGUIMapSetting/cAreaHitElement.cpp`)
-- `AHShapePolygon::operator=` (`rGUIMapSetting/cAreaHitElement.cpp`)
-- `AHShapeSphere::operator=` (`rGUIMapSetting/cAreaHitElement.cpp`)
-- `AHShapeTriangle::operator=` (`rGUIMapSetting/cAreaHitElement.cpp`)
-- `AreaHitShape::MyDTI::newInstance` (`shared/cAreaHit.cpp`)
-- `CDataItemSort::MyDTI::newInstance` (`shared/ItemSort.cpp`)
-- `CDataNamedEnemyParamClient::MyDTI::newInstance` (`shared/Enemy.cpp`)
-- `CPacketDataBase::MyDTI::newInstance` (`shared/cPacket.cpp`)
-- `cAreaHit::MyDTI::newInstance` (`shared/cAreaHit.cpp`)
-- `cGroupParam::cLifeArea::MyDTI::newInstance` (`shared/rLayoutGroupParam.cpp`)
-- `cLayoutSetEnemy::addOmControlToDrop` (`shared/cLayoutSetEnemy.cpp`)
-- `cLayoutSetEnemy::moveSetUnitSubGroupSever` (`shared/cLayoutSetEnemy.cpp`)
-- `cScenario::copyData` (`shared/cScenario.cpp`)
-- `cScenario::createArea` (`shared/cScenario.cpp`)
-- `cScenario::getAreaShape` (`shared/cScenario.cpp`)
-- `cScenario::setAreaShape` (`shared/cScenario.cpp`)
-- `cSoundLayoutInfo::getOriginalShape` (`shared/uSoundZoneBase.cpp`)
-- `cZoneMultiStack::isContactShape` (`shared/cZoneListenerMulti.cpp`)
-- `cpOmGather::setGatherStatus` (`rLayoutGroupParamList/cpOmGather.cpp`)
-- `nDDOIO::readMtArray` (`shared/rStageCustomPartsEx.cpp`)
-- `nSoundZone::getShapeFromZoneLayout` (`shared/nSoundZone.cpp`)
-- and 61 more
+- `AHShapeBox::calcIntersectionLine` (`recompilation/src/DD_ONLINE/prog/cAreaHitElement.cpp`)
+- `AHShapeBox::operator=` (`recompilation/src/DD_ONLINE/prog/cAreaHitElement.cpp`)
+- `AHShapeBoxRotate::operator=` (`recompilation/src/DD_ONLINE/prog/cAreaHitElement.cpp`)
+- `AHShapeCone::operator=` (`recompilation/src/DD_ONLINE/prog/cAreaHitElement.cpp`)
+- `AHShapeCylinder::operator=` (`recompilation/src/DD_ONLINE/prog/cAreaHitElement.cpp`)
+- `AHShapePolygon::operator=` (`recompilation/src/DD_ONLINE/prog/cAreaHitElement.cpp`)
+- `AHShapeSphere::operator=` (`recompilation/src/DD_ONLINE/prog/cAreaHitElement.cpp`)
+- `AHShapeTriangle::operator=` (`recompilation/src/DD_ONLINE/prog/cAreaHitElement.cpp`)
+- `CDataItemSort::MyDTI::newInstance` (`recompilation/src/DD_ONLINE/prog/Protocol/PacketData/ItemSort.cpp`)
+- `cLayoutSetEnemy::addOmControlToDrop` (`recompilation/src/DD_ONLINE/prog/cLayoutSetEnemy.cpp`)
+- `cLayoutSetEnemy::moveSetUnitSubGroupSever` (`recompilation/src/DD_ONLINE/prog/cLayoutSetEnemy.cpp`)
+- `cScenario::copyData` (`recompilation/src/DD_ONLINE/prog/cScenario.cpp`)
+- `cScenario::createArea` (`recompilation/src/DD_ONLINE/prog/cScenario.cpp`)
+- `cScenario::getAreaShape` (`recompilation/src/DD_ONLINE/prog/cScenario.cpp`)
+- `cScenario::setAreaShape` (`recompilation/src/DD_ONLINE/prog/cScenario.cpp`)
+- `cSoundLayoutInfo::getOriginalShape` (`recompilation/src/DD_ONLINE/prog/uSoundZoneBase.cpp`)
+- `cZoneMultiStack::isContactShape` (`recompilation/src/DD_ONLINE/prog/cZoneListenerMulti.cpp`)
+- `cpOmGather::setGatherStatus` (`recompilation/src/DD_ONLINE/prog/cpOmGather.cpp`)
+- `nSoundZone::getShapeFromZoneLayout` (`recompilation/src/generated/shared/nSoundZone.cpp`)
+- `nZone::ShapeInfoCapsule::copy` (`recompilation/src/XFramework/nZone.cpp`)
+- `nZone::ShapeInfoCapsule::movePosition` (`recompilation/src/XFramework/nZone.cpp`)
+- `nZone::ShapeInfoCapsule::mulMatrix` (`recompilation/src/XFramework/nZone.cpp`)
+- `nZone::ShapeInfoCapsule::rotation` (`recompilation/src/XFramework/nZone.cpp`)
+- `nZone::ShapeInfoLine::copy` (`recompilation/src/XFramework/nZone.cpp`)
+- `nZone::ShapeInfoLine::movePosition` (`recompilation/src/XFramework/nZone.cpp`)
+- and 46 more
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 17384 records in 2054 files. Generated from the client's files; do not edit by hand.
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (no value of these files is recorded from the reconstruction's own `load`): 17,384 records in 2,054 files. The values below are the extractor's reading, which the reconstruction does not confirm: where its decoder slips, they are not the class's values. Generated from the client's files; do not edit by hand.
 
 #### Records per file
 
 | Files | Records | Fewest | Median | Most |
 | --- | --- | --- | --- | --- |
-| 2054 | 17384 | 1 | 1 | 512 |
+| 2,054 | 17,384 | 1 | 1 | 512 |
 
 #### Records by path
 
@@ -179,73 +179,73 @@ Each run of digits is `#`.
 
 | Path | Files | Records |
 | --- | --- | --- |
-| `nativePC/rom/stage/st#/st#/scr/st#/etc/*.gpl` | 1132 | 16462 |
+| `nativePC/rom/stage/st#/st#/scr/st#/etc/*.gpl` | 1,132 | 16,462 |
 | `nativePC/rom/stage/st#/st#/scr/pd/pd#/etc/*.gpl` | 922 | 922 |
 
 #### Field values
 
 | Field | Offset | Values | Distinct | Least | Greatest | Commonest |
 | --- | --- | --- | --- | --- | --- | --- |
-| `AllocInfo.AreaHitShapeArrayNum` |  | 2024 | 68 | `0` | `1100` | `0` (1602), `2` (65), `4` (44) |
-| `AllocInfo.IdArrayNum` |  | 2024 | 66 | `0` | `840` | `1` (685), `2` (354), `3` (174) |
-| `AllocInfo.LifeAreaArrayNum` |  | 2024 | 29 | `0` | `488` | `0` (1803), `1` (33), `9` (22) |
-| `AllocInfo.ShapeAllocInfo.ShapeAABBArrayNum` |  | 2024 | 1 | `0` | `0` | `0` (2024) |
-| `AllocInfo.ShapeAllocInfo.ShapeBoxArrayNum` |  | 2024 | 67 | `0` | `1100` | `0` (1604), `2` (65), `4` (44) |
-| `AllocInfo.ShapeAllocInfo.ShapeConeArrayNum` |  | 2024 | 1 | `0` | `0` | `0` (2024) |
-| `AllocInfo.ShapeAllocInfo.ShapeCylinderArrayNum` |  | 2024 | 7 | `0` | `16` | `0` (2013), `2` (3), `1` (2) |
-| `AllocInfo.ShapeAllocInfo.ShapeOBBArrayNum` |  | 2024 | 1 | `0` | `0` | `0` (2024) |
-| `AllocInfo.ShapeAllocInfo.ShapeSphereArrayNum` |  | 2024 | 1 | `0` | `0` | `0` (2024) |
-| `AreaId` |  | 2024 | 18 | `-1` | `17` | `1` (246), `15` (223), `5` (197) |
-| `AreaName.En` |  | 1996 | 17 |  |  | `"Hidell Plains"` (246), `"Farana Plains"` (223), `"Dowe Valley"` (197) |
-| `AreaName.Jp` |  | 1996 | 17 |  |  | `"Hidell Plains"` (246), `"Farana Plains"` (223), `"Dowe Valley"` (197) |
-| `GroupList` |  | 2024 | 61 |  |  | `[0, 1, 2, 3, 2147483652, 5, …]` (386), `[2147483648, 1, 2, 3, 4, 5, …]` (263), `[0, 1, 2, 3, 4, 5, …]` (162) |
-| `GroupParamBuff[].AreaHitShapeList` |  | 10388 | 1 |  |  | `[]` (10388) |
-| `GroupParamBuff[].DataCommon.Group` |  | 10412 | 507 | `0` | `511` | `4` (1121), `0` (783), `2` (768) |
-| `GroupParamBuff[].DataCommon.HasMarkerPos` |  | 10412 | 2 |  |  | `false` (10243), `true` (169) |
-| `GroupParamBuff[].DataCommon.IsDisableSplit` |  | 10412 | 2 |  |  | `false` (8565), `true` (1847) |
-| `GroupParamBuff[].DataCommon.IsParts` |  | 10412 | 1 |  |  | `false` (10412) |
-| `GroupParamBuff[].DataCommon.Priority` |  | 10412 | 1 | `0` | `0` | `0` (10412) |
-| `GroupParamBuff[].DataLotFlag.DataLotFlag` |  | 10412 | 72 | `3452764160` | `3452764290` | `3452764160` (10214), `3452764161` (30), `3452764162` (19) |
-| `GroupParamBuff[].DataLotFlag.LotFlagNo` |  | 10412 | 72 | `0` | `130` | `0` (10214), `1` (30), `2` (19) |
-| `GroupParamBuff[].DeleteCondition1.DeleteCondition` |  | 10412 | 2 | `0` | `1` | `0` (10225), `1` (187) |
-| `GroupParamBuff[].DeleteCondition1.LayoutFlag` |  | 10412 | 1 |  |  | `false` (10412) |
-| `GroupParamBuff[].DeleteCondition1.LotFlag` |  | 10412 | 2 |  |  | `false` (10225), `true` (187) |
-| `GroupParamBuff[].DeleteCondition2.DeleteCondition` |  | 10412 | 2 | `0` | `1` | `0` (10256), `1` (156) |
-| `GroupParamBuff[].DeleteCondition2.LayoutFlag` |  | 10412 | 1 |  |  | `false` (10412) |
-| `GroupParamBuff[].DeleteCondition2.LotFlag` |  | 10412 | 2 |  |  | `false` (10256), `true` (156) |
-| `GroupParamBuff[].GuardData.LayoutFlagNo` |  | 10412 | 324 | `0` | `5339` | `0` (9975), `5094` (8), `5095` (8) |
-| `GroupParamBuff[].GuardData.QuestNo` |  | 10412 | 100 | `0` | `90020403` | `0` (9998), `50204000` (70), `70022001` (18) |
-| `GroupParamBuff[].KillAreaList[].AngleFlag` |  | 4552 | 1 |  |  | `false` (4552) |
-| `GroupParamBuff[].KillAreaList[].CheckAngle` |  | 4552 | 1 | `0.0` | `0.0` | `0.0` (4552) |
-| `GroupParamBuff[].KillAreaList[].CheckRange` |  | 4552 | 1 | `0.0` | `0.0` | `0.0` (4552) |
-| `GroupParamBuff[].KillAreaList[].CheckToward` |  | 4552 | 1 | `0.0` | `0.0` | `0.0` (4552) |
-| `GroupParamBuff[].KillAreaList[].Name` |  | 4552 | 15 |  |  | `""` (4499), `"上空用１"` (4), `"上空用１０"` (4) |
-| `GroupParamBuff[].KillAreaList[].ShapeType` |  | 4552 | 2 | `1` | `3` | `1` (4538), `3` (14) |
-| `GroupParamBuff[].KillAreaList[].TowardFlag` |  | 4552 | 1 |  |  | `false` (4552) |
-| `GroupParamBuff[].KillAreaList[].Zone.Bottom` |  | 4538 | 1 | `0.0` | `0.0` | `0.0` (4538) |
-| `GroupParamBuff[].KillAreaList[].Zone.ConcaveCrossPos.X` |  | 4538 | 1 | `0.0` | `0.0` | `0.0` (4538) |
-| `GroupParamBuff[].KillAreaList[].Zone.ConcaveCrossPos.Y` |  | 4538 | 3822 | `-293018.16` | `106977.734` | `-7000.0` (16), `-8000.0` (16), `-1502.1459` (15) |
-| `GroupParamBuff[].KillAreaList[].Zone.ConcaveCrossPos.Z` |  | 4538 | 3505 | `-47533.516` | `40040.97` | `-1000.0` (104), `752.5747` (33), `-1508.9475` (24) |
-| `GroupParamBuff[].KillAreaList[].Zone.ConcaveStatus` |  | 4538 | 3 | `0` | `256` | `1` (4531), `0` (4), `256` (3) |
-| `GroupParamBuff[].KillAreaList[].Zone.Decay` |  | 4552 | 1 | `1.0` | `1.0` | `1.0` (4552) |
-| `GroupParamBuff[].KillAreaList[].Zone.FlgConvex` |  | 4538 | 1 |  |  | `false` (4538) |
-| `GroupParamBuff[].KillAreaList[].Zone.Height` |  | 4538 | 3435 | `479.6455` | `117397.41` | `2000.0` (363), `8000.0` (19), `7000.0` (16) |
-| `GroupParamBuff[].KillAreaList[].Zone.IsNativeData` |  | 4552 | 1 |  |  | `false` (4552) |
-| `GroupParamBuff[].KillAreaList[].Zone.Vertex[].X` |  | 18152 | over 10000 | `-344765.5` | `221256.7` | `-1000.0` (208), `752.5747` (66), `-1508.9475` (48) |
-| `GroupParamBuff[].KillAreaList[].Zone.Vertex[].Y` |  | 18152 | over 10000 | `-366671.88` | `216097.02` | `0.0` (4575), `-1000.0` (113), `752.5747` (33) |
-| `GroupParamBuff[].KillAreaList[].Zone.Vertex[].Z` |  | 18152 | over 10000 | `-373571.47` | `193173.72` | `0.0` (4548), `-1000.0` (106), `752.5747` (33) |
-| `GroupParamBuff[].KillAreaList[].ZoneBoundingBox.Maxpos.X` |  | 4552 | 3699 | `-431602080.0` | `40040.97` | `-1000.0` (102), `752.5747` (33), `-4000.0` (19) |
-| `GroupParamBuff[].KillAreaList[].ZoneBoundingBox.Maxpos.Y` |  | 4552 | 4084 | `-431602080.0` | `199976.27` | `50.00006` (43), `-431602080.0` (14), `-19786.463` (12) |
-| `GroupParamBuff[].KillAreaList[].ZoneBoundingBox.Maxpos.Z` |  | 4552 | 2 | `-431602080.0` | `0.0` | `0.0` (4538), `-431602080.0` (14) |
-| `GroupParamBuff[].KillAreaList[].ZoneBoundingBox.Minpos.X` |  | 4552 | 3990 | `-372951.25` | `213361.56` | `-21017.957` (15), `-26823.434` (14), `0.0` (14) |
-| `GroupParamBuff[].KillAreaList[].ZoneBoundingBox.Minpos.Y` |  | 4552 | 1 | `0.0` | `0.0` | `0.0` (4552) |
-| `GroupParamBuff[].KillAreaList[].ZoneBoundingBox.Minpos.Z` |  | 4552 | 3835 | `-282976.3` | `111364.51` | `0.0` (256), `-50.00006` (55), `-50.0` (44) |
-| `GroupParamBuff[].KillAreaType` |  | 10412 | 2 | `0` | `1` | `0` (7297), `1` (3115) |
-| `GroupParamBuff[].KillAreaTypeName` |  | 10412 | 2 |  |  | `"KILL_AREA_ALL"` (7297), `"KILL_AREA_SHAPE"` (3115) |
-| `GroupParamBuff[].LayoutIdArray[].LayoutID.Area` |  | 14392 | 292 | `0` | `960` | `100` (2143), `12` (595), `121` (452) |
-| `GroupParamBuff[].LayoutIdArray[].LayoutID.Group` |  | 14392 | 1 | `0` | `0` | `0` (14392) |
-| `GroupParamBuff[].LayoutIdArray[].LayoutID.LayoutId` |  | 14392 | 5460 | `0` | `2194728288356` | `17179869184` (233), `17179869196` (200), `17179869195` (182) |
-| `GroupParamBuff[].LayoutIdArray[].SplitID.SplitId` |  | 14392 | 733 | `0` | `176093659162` | `0` (4586), `1` (1455), `2` (1146) |
+| `AllocInfo.AreaHitShapeArrayNum` |  | 2,024 | 68 | `0` | `1100` | `0` (1,602), `2` (65), `4` (44) |
+| `AllocInfo.IdArrayNum` |  | 2,024 | 66 | `0` | `840` | `1` (685), `2` (354), `3` (174) |
+| `AllocInfo.LifeAreaArrayNum` |  | 2,024 | 29 | `0` | `488` | `0` (1,803), `1` (33), `9` (22) |
+| `AllocInfo.ShapeAllocInfo.ShapeAABBArrayNum` |  | 2,024 | 1 | `0` | `0` | `0` (2,024) |
+| `AllocInfo.ShapeAllocInfo.ShapeBoxArrayNum` |  | 2,024 | 67 | `0` | `1100` | `0` (1,604), `2` (65), `4` (44) |
+| `AllocInfo.ShapeAllocInfo.ShapeConeArrayNum` |  | 2,024 | 1 | `0` | `0` | `0` (2,024) |
+| `AllocInfo.ShapeAllocInfo.ShapeCylinderArrayNum` |  | 2,024 | 7 | `0` | `16` | `0` (2,013), `2` (3), `1` (2) |
+| `AllocInfo.ShapeAllocInfo.ShapeOBBArrayNum` |  | 2,024 | 1 | `0` | `0` | `0` (2,024) |
+| `AllocInfo.ShapeAllocInfo.ShapeSphereArrayNum` |  | 2,024 | 1 | `0` | `0` | `0` (2,024) |
+| `AreaId` |  | 2,024 | 18 | `-1` | `17` | `1` (246), `15` (223), `5` (197) |
+| `AreaName.En` |  | 1,996 | 17 |  |  | `"Hidell Plains"` (246), `"Farana Plains"` (223), `"Dowe Valley"` (197) |
+| `AreaName.Jp` |  | 1,996 | 17 |  |  | `"Hidell Plains"` (246), `"Farana Plains"` (223), `"Dowe Valley"` (197) |
+| `GroupList` |  | 2,024 | 61 |  |  | `[0, 1, 2, 3, 2147483652, 5, …]` (386), `[2147483648, 1, 2, 3, 4, 5, …]` (263), `[0, 1, 2, 3, 4, 5, …]` (162) |
+| `GroupParamBuff[].AreaHitShapeList` |  | 10,388 | 1 |  |  | `[]` (10,388) |
+| `GroupParamBuff[].DataCommon.Group` |  | 10,412 | 507 | `0` | `511` | `4` (1,121), `0` (783), `2` (768) |
+| `GroupParamBuff[].DataCommon.HasMarkerPos` |  | 10,412 | 2 |  |  | `false` (10,243), `true` (169) |
+| `GroupParamBuff[].DataCommon.IsDisableSplit` |  | 10,412 | 2 |  |  | `false` (8,565), `true` (1,847) |
+| `GroupParamBuff[].DataCommon.IsParts` |  | 10,412 | 1 |  |  | `false` (10,412) |
+| `GroupParamBuff[].DataCommon.Priority` |  | 10,412 | 1 | `0` | `0` | `0` (10,412) |
+| `GroupParamBuff[].DataLotFlag.DataLotFlag` |  | 10,412 | 72 | `3452764160` | `3452764290` | `3452764160` (10,214), `3452764161` (30), `3452764162` (19) |
+| `GroupParamBuff[].DataLotFlag.LotFlagNo` |  | 10,412 | 72 | `0` | `130` | `0` (10,214), `1` (30), `2` (19) |
+| `GroupParamBuff[].DeleteCondition1.DeleteCondition` |  | 10,412 | 2 | `0` | `1` | `0` (10,225), `1` (187) |
+| `GroupParamBuff[].DeleteCondition1.LayoutFlag` |  | 10,412 | 1 |  |  | `false` (10,412) |
+| `GroupParamBuff[].DeleteCondition1.LotFlag` |  | 10,412 | 2 |  |  | `false` (10,225), `true` (187) |
+| `GroupParamBuff[].DeleteCondition2.DeleteCondition` |  | 10,412 | 2 | `0` | `1` | `0` (10,256), `1` (156) |
+| `GroupParamBuff[].DeleteCondition2.LayoutFlag` |  | 10,412 | 1 |  |  | `false` (10,412) |
+| `GroupParamBuff[].DeleteCondition2.LotFlag` |  | 10,412 | 2 |  |  | `false` (10,256), `true` (156) |
+| `GroupParamBuff[].GuardData.LayoutFlagNo` |  | 10,412 | 324 | `0` | `5339` | `0` (9,975), `5094` (8), `5095` (8) |
+| `GroupParamBuff[].GuardData.QuestNo` |  | 10,412 | 100 | `0` | `90020403` | `0` (9,998), `50204000` (70), `70022001` (18) |
+| `GroupParamBuff[].KillAreaList[].AngleFlag` |  | 4,552 | 1 |  |  | `false` (4,552) |
+| `GroupParamBuff[].KillAreaList[].CheckAngle` |  | 4,552 | 1 | `0.0` | `0.0` | `0.0` (4,552) |
+| `GroupParamBuff[].KillAreaList[].CheckRange` |  | 4,552 | 1 | `0.0` | `0.0` | `0.0` (4,552) |
+| `GroupParamBuff[].KillAreaList[].CheckToward` |  | 4,552 | 1 | `0.0` | `0.0` | `0.0` (4,552) |
+| `GroupParamBuff[].KillAreaList[].Name` |  | 4,552 | 15 |  |  | `""` (4,499), `"上空用１"` (4), `"上空用１０"` (4) |
+| `GroupParamBuff[].KillAreaList[].ShapeType` |  | 4,552 | 2 | `1` | `3` | `1` (4,538), `3` (14) |
+| `GroupParamBuff[].KillAreaList[].TowardFlag` |  | 4,552 | 1 |  |  | `false` (4,552) |
+| `GroupParamBuff[].KillAreaList[].Zone.Bottom` |  | 4,538 | 1 | `0.0` | `0.0` | `0.0` (4,538) |
+| `GroupParamBuff[].KillAreaList[].Zone.ConcaveCrossPos.X` |  | 4,538 | 1 | `0.0` | `0.0` | `0.0` (4,538) |
+| `GroupParamBuff[].KillAreaList[].Zone.ConcaveCrossPos.Y` |  | 4,538 | 3,822 | `-293018.16` | `106977.734` | `-7000.0` (16), `-8000.0` (16), `-1502.1459` (15) |
+| `GroupParamBuff[].KillAreaList[].Zone.ConcaveCrossPos.Z` |  | 4,538 | 3,505 | `-47533.516` | `40040.97` | `-1000.0` (104), `752.5747` (33), `-1508.9475` (24) |
+| `GroupParamBuff[].KillAreaList[].Zone.ConcaveStatus` |  | 4,538 | 3 | `0` | `256` | `1` (4,531), `0` (4), `256` (3) |
+| `GroupParamBuff[].KillAreaList[].Zone.Decay` |  | 4,552 | 1 | `1.0` | `1.0` | `1.0` (4,552) |
+| `GroupParamBuff[].KillAreaList[].Zone.FlgConvex` |  | 4,538 | 1 |  |  | `false` (4,538) |
+| `GroupParamBuff[].KillAreaList[].Zone.Height` |  | 4,538 | 3,435 | `479.6455` | `117397.41` | `2000.0` (363), `8000.0` (19), `7000.0` (16) |
+| `GroupParamBuff[].KillAreaList[].Zone.IsNativeData` |  | 4,552 | 1 |  |  | `false` (4,552) |
+| `GroupParamBuff[].KillAreaList[].Zone.Vertex[].X` |  | 18,152 | over 10,000 | `-344765.5` | `221256.7` | `-1000.0` (208), `752.5747` (66), `-1508.9475` (48) |
+| `GroupParamBuff[].KillAreaList[].Zone.Vertex[].Y` |  | 18,152 | over 10,000 | `-366671.88` | `216097.02` | `0.0` (4,575), `-1000.0` (113), `752.5747` (33) |
+| `GroupParamBuff[].KillAreaList[].Zone.Vertex[].Z` |  | 18,152 | over 10,000 | `-373571.47` | `193173.72` | `0.0` (4,548), `-1000.0` (106), `752.5747` (33) |
+| `GroupParamBuff[].KillAreaList[].ZoneBoundingBox.Maxpos.X` |  | 4,552 | 3,699 | `-431602080.0` | `40040.97` | `-1000.0` (102), `752.5747` (33), `-4000.0` (19) |
+| `GroupParamBuff[].KillAreaList[].ZoneBoundingBox.Maxpos.Y` |  | 4,552 | 4,084 | `-431602080.0` | `199976.27` | `50.00006` (43), `-431602080.0` (14), `-19786.463` (12) |
+| `GroupParamBuff[].KillAreaList[].ZoneBoundingBox.Maxpos.Z` |  | 4,552 | 2 | `-431602080.0` | `0.0` | `0.0` (4,538), `-431602080.0` (14) |
+| `GroupParamBuff[].KillAreaList[].ZoneBoundingBox.Minpos.X` |  | 4,552 | 3,990 | `-372951.25` | `213361.56` | `-21017.957` (15), `-26823.434` (14), `0.0` (14) |
+| `GroupParamBuff[].KillAreaList[].ZoneBoundingBox.Minpos.Y` |  | 4,552 | 1 | `0.0` | `0.0` | `0.0` (4,552) |
+| `GroupParamBuff[].KillAreaList[].ZoneBoundingBox.Minpos.Z` |  | 4,552 | 3,835 | `-282976.3` | `111364.51` | `0.0` (256), `-50.00006` (55), `-50.0` (44) |
+| `GroupParamBuff[].KillAreaType` |  | 10,412 | 2 | `0` | `1` | `0` (7,297), `1` (3,115) |
+| `GroupParamBuff[].KillAreaTypeName` |  | 10,412 | 2 |  |  | `"KILL_AREA_ALL"` (7,297), `"KILL_AREA_SHAPE"` (3,115) |
+| `GroupParamBuff[].LayoutIdArray[].LayoutID.Area` |  | 14,392 | 292 | `0` | `960` | `100` (2,143), `12` (595), `121` (452) |
+| `GroupParamBuff[].LayoutIdArray[].LayoutID.Group` |  | 14,392 | 1 | `0` | `0` | `0` (14,392) |
+| `GroupParamBuff[].LayoutIdArray[].LayoutID.LayoutId` |  | 14,392 | 5,460 | `0` | `2194728288356` | `17179869184` (233), `17179869196` (200), `17179869195` (182) |
+| `GroupParamBuff[].LayoutIdArray[].SplitID.SplitId` |  | 14,392 | 733 | `0` | `176093659162` | `0` (4,586), `1` (1,455), `2` (1,146) |
 
 And 118 fields more.
 
@@ -253,22 +253,22 @@ And 118 fields more.
 
 | Class | Objects |
 | --- | --- |
-| `AreaHitShape` | 7491 |
-| `AreaHitShapeNativeAllocInfo` | 2024 |
-| `GroupParam` | 10412 |
-| `GroupParamDataCommon` | 10412 |
-| `GroupParamDataLotFlag` | 10412 |
-| `GroupParamDeleteCondition` | 20824 |
-| `GroupParamGuardData` | 10412 |
-| `GroupParamId` | 14392 |
-| `GroupParamLifeArea` | 2208 |
-| `GroupParamLoadCondition` | 41648 |
-| `GroupParamSetCondition` | 31236 |
-| `LayoutGroupParamList` | 2024 |
-| `LayoutGroupParamNativeAllocInfo` | 2024 |
-| `LayoutLayoutId` | 14392 |
-| `LayoutSplitId` | 14392 |
-| `ZoneShapeInfoArea` | 7444 |
+| `AreaHitShape` | 7,491 |
+| `AreaHitShapeNativeAllocInfo` | 2,024 |
+| `GroupParam` | 10,412 |
+| `GroupParamDataCommon` | 10,412 |
+| `GroupParamDataLotFlag` | 10,412 |
+| `GroupParamDeleteCondition` | 20,824 |
+| `GroupParamGuardData` | 10,412 |
+| `GroupParamId` | 14,392 |
+| `GroupParamLifeArea` | 2,208 |
+| `GroupParamLoadCondition` | 41,648 |
+| `GroupParamSetCondition` | 31,236 |
+| `LayoutGroupParamList` | 2,024 |
+| `LayoutGroupParamNativeAllocInfo` | 2,024 |
+| `LayoutLayoutId` | 14,392 |
+| `LayoutSplitId` | 14,392 |
+| `ZoneShapeInfoArea` | 7,444 |
 | `ZoneShapeInfoCylinder` | 47 |
 
 #### Decoded sample

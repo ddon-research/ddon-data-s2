@@ -80,21 +80,13 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cAdjLimitParam::MyDTI::newInstance` (`shared/rCalcDamage.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rCalcDamage.cpp`)
-- `getDataNum` (`shared/rCalcDamage.cpp`)
-- `load` (`shared/rCalcDamage.cpp`)
-- `loadCore` (`shared/rCalcDamage.cpp`)
-- `rAdjLimitParam::loadData` (`shared/rCalcDamage.cpp`)
-- `save` (`derived/rAdjLimitParam.save.cpp`)
-- `~rTbl2` (`shared/rCalcDamage.cpp`)
+- `rAdjLimitParam::loadData` (`recompilation/src/DD_ONLINE/prog/rCalcDamage.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rAdjLimitParam`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rAdjLimitParam`](../../resource-classes/game-data-tables/rAdjLimitParam.md)
+- The resource class: [`rAdjLimitParam`](../../resource-classes/game-data-tables/rAdjLimitParam.md)
 
 <!-- data-model:generated end -->
 

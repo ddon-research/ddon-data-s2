@@ -1,7 +1,7 @@
 # AI and FSM data classes
 
 <!-- data-model:generated begin -->
-This page lists the classes the [AI and FSM](../../resource-classes/ai-and-fsm/index.md) resource classes hold their data in: 33 classes reached from 11 resource classes. Generated from the client's files; do not edit by hand.
+This page lists the classes the [AI and FSM](../../resource-classes/ai-and-fsm/index.md) resource classes hold their data in: 33 classes reached from 11 resource classes. Generated from the reconstruction's layout records; do not edit by hand.
 
 | Class | Size | Fields | Reached from |
 | --- | --- | --- | --- |

@@ -1,7 +1,7 @@
 # Collision and physics data classes
 
 <!-- data-model:generated begin -->
-This page lists the classes the [Collision and physics](../../resource-classes/collision-and-physics/index.md) resource classes hold their data in: 11 classes reached from 2 resource classes. Generated from the client's files; do not edit by hand.
+This page lists the classes the [Collision and physics](../../resource-classes/collision-and-physics/index.md) resource classes hold their data in: 11 classes reached from 2 resource classes. Generated from the reconstruction's layout records; do not edit by hand.
 
 | Class | Size | Fields | Reached from |
 | --- | --- | --- | --- |

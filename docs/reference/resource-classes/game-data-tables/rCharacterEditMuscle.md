@@ -24,7 +24,7 @@ The body-shape vectors of the character editor, one file per sex (`human_f_muscl
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 2 loose files; 2 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 2 of 2 files (all-roots run t649) |
+| Load | 2 of 2 files |
 | Save | own 0; derived 2 of 2 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -42,7 +42,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/character_edit_common/obj/pl/pl000000/edit/preset/body/human_f_muscle.edt_muscle` (800 bytes): 22 records of `cCharacterEditMuscle` (64 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/character_edit_common/obj/pl/pl000000/edit/preset/body/human_f_muscle.edt_muscle` (800 bytes): 22 records of `cCharacterEditMuscle` (64 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 Every member (3) is a type the dump does not print, and no extractor JSON names them: no value to show.
 
@@ -51,7 +51,7 @@ Every member (3) is a type the dump does not print, and no extractor JSON names 
 An `rCharacterEditMuscle` (`human_f_muscle`, `human_m_muscle`, 22 records each) holds, per joint, the scale the body takes as the editor's fat slider rises or falls and as the muscle slider rises *(inferred from the members' names; no reader beyond the load)*.
 
 <!-- data-model:generated begin -->
-The classes `rCharacterEditMuscle` holds its data in, from the DWARF layout records: 2 types with 3 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rCharacterEditMuscle` holds its data in: 2 types with 3 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rCharacterEditMuscle.mmd"
@@ -86,17 +86,9 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cCharacterEditMuscle::MyDTI::newInstance` (`rCharacterEditMuscle/rCharacterEditMuscle.cpp`)
-- `cpCharacterEdit::getMuscleConstRes` (`shared/cpCharacterEdit.cpp`)
-- `cpCharacterEdit::setMuscleConstRes` (`shared/cpCharacterEdit.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rCharacterEditMuscle/rCharacterEditMuscle.cpp`)
-- `getDataNum` (`rCharacterEditMuscle/rCharacterEditMuscle.cpp`)
-- `load` (`rCharacterEditMuscle/rCharacterEditMuscle.cpp`)
-- `loadCore` (`rCharacterEditMuscle/rCharacterEditMuscle.cpp`)
-- `save` (`derived/rCharacterEditMuscle.save.cpp`)
-- `~rTbl2` (`rCharacterEditMuscle/rCharacterEditMuscle.cpp`)
+- `cpCharacterEdit::getMuscleConstRes` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
+- `cpCharacterEdit::setMuscleConstRes` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rCharacterEditMuscle`, which the export leaves out
 
 <!-- data-model:generated end -->
 

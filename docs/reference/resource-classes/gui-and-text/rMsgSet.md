@@ -51,7 +51,7 @@ A conversation script: groups of messages, each group naming its speaker (NPC) a
 An NPC's lines, grouped into talks. A talk (`cMsgGroup`) names the NPC who speaks and holds its lines in order; a line (`cMsgData`) names its text by a message index into the `.gmd` beside the file, and adds how it is shown, a motion, a voice and a facial expression. Other tables start a talk by its serial number: [rSituationMsgCtrl](rSituationMsgCtrl.md) says in which part of the story a talk is said, and [rAreaMasterRankData](rAreaMasterRankData.md) which talk an [area master](../../glossary.md#area-master) gives at each rank.
 
 <!-- data-model:generated begin -->
-The classes `rMsgSet` holds its data in, from the DWARF layout records: 5 types with 15 fields, 5 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rMsgSet` holds its data in: 5 types with 15 fields; of the types, its own code names 5 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rMsgSet.mmd"
@@ -130,34 +130,33 @@ No data members.
 
 ### Readers
 
-- `cTalkMsgData::addDispPageNo` (`shared/cTalkMsgData.cpp`)
-- `cTalkMsgData::getDispGrpType` (`shared/cTalkMsgData.cpp`)
-- `cTalkMsgData::getDispMsgType` (`shared/cTalkMsgData.cpp`)
-- `cTalkMsgData::getDispPageNum` (`shared/cTalkMsgData.cpp`)
-- `cTalkMsgData::getMessage` (`shared/cTalkMsgData.cpp`)
-- `cTalkMsgData::getSetMotionNo` (`shared/cTalkMsgData.cpp`)
-- `cTalkMsgData::getTalkNpcId` (`shared/cTalkMsgData.cpp`)
-- `cTalkMsgData::getVoiceReqNo` (`shared/cTalkMsgData.cpp`)
-- `cTalkMsgData::isDispNpcName` (`shared/cTalkMsgData.cpp`)
-- `cTalkMsgData::isExistGrpType` (`shared/cTalkMsgData.cpp`)
-- `cTalkMsgData::setDispGrpSerialNo` (`shared/cTalkMsgData.cpp`)
-- `cTalkMsgData::setMsgSetData` (`shared/cTalkMsgData.cpp`)
-- `sAIPawnTalkMgr::cAIPawnTalkInfo::loadPawnTalkMsgData` (`shared/sAIPawnTalkMgr.cpp`)
-- `sGame::loadCommonData` (`shared/sGame.cpp`)
-- `~MtTypedArray` (`shared/rMsgSet.cpp`)
+- `cTalkMsgData::addDispPageNo` (`recompilation/src/DD_ONLINE/prog/cTalkMsgData.cpp`)
+- `cTalkMsgData::getDispGrpType` (`recompilation/src/DD_ONLINE/prog/cTalkMsgData.cpp`)
+- `cTalkMsgData::getDispMsgType` (`recompilation/src/DD_ONLINE/prog/cTalkMsgData.cpp`)
+- `cTalkMsgData::getDispPageNum` (`recompilation/src/DD_ONLINE/prog/cTalkMsgData.cpp`)
+- `cTalkMsgData::getMessage` (`recompilation/src/DD_ONLINE/prog/cTalkMsgData.cpp`)
+- `cTalkMsgData::getSetMotionNo` (`recompilation/src/DD_ONLINE/prog/cTalkMsgData.cpp`)
+- `cTalkMsgData::getTalkNpcId` (`recompilation/src/DD_ONLINE/prog/cTalkMsgData.cpp`)
+- `cTalkMsgData::getVoiceReqNo` (`recompilation/src/DD_ONLINE/prog/cTalkMsgData.cpp`)
+- `cTalkMsgData::isDispNpcName` (`recompilation/src/DD_ONLINE/prog/cTalkMsgData.cpp`)
+- `cTalkMsgData::isExistGrpType` (`recompilation/src/DD_ONLINE/prog/cTalkMsgData.cpp`)
+- `cTalkMsgData::setDispGrpSerialNo` (`recompilation/src/DD_ONLINE/prog/cTalkMsgData.cpp`)
+- `cTalkMsgData::setMsgSetData` (`recompilation/src/DD_ONLINE/prog/cTalkMsgData.cpp`)
+- `sAIPawnTalkMgr::cAIPawnTalkInfo::loadPawnTalkMsgData` (`recompilation/src/DD_ONLINE/prog/sAIPawnTalkMgr.cpp`)
+- `sGame::loadCommonData` (`recompilation/src/DD_ONLINE/prog/sGame.cpp`)
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 29950 records in 4655 files. Generated from the client's files; do not edit by hand.
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (no value of these files is recorded from the reconstruction's own `load`): 29,950 records in 4,655 files. The values below are the extractor's reading, which the reconstruction does not confirm: where its decoder slips, they are not the class's values. Generated from the client's files; do not edit by hand.
 
 #### Records per file
 
 | Files | Records | Fewest | Median | Most |
 | --- | --- | --- | --- | --- |
-| 4655 | 29950 | 0 | 5 | 103 |
+| 4,655 | 29,950 | 0 | 5 | 103 |
 
 #### Records by path
 
@@ -165,13 +164,13 @@ Each run of digits is `#`.
 
 | Path | Files | Records |
 | --- | --- | --- |
-| `nativePC/rom/pw_talk/pawn_talk_st#_#/ui/#_message/pawn/talk/stage/st#/*.mss` | 1617 | 12549 |
+| `nativePC/rom/pw_talk/pawn_talk_st#_#/ui/#_message/pawn/talk/stage/st#/*.mss` | 1,617 | 12,549 |
 | `nativePC/rom/quest/q#/ui/#_message/examine_message/quest/*.mss` | 733 | 640 |
-| `nativePC/rom/quest/q#/ui/#_message/quest/*.mss` | 642 | 5860 |
-| `nativePC/rom/npc/n#/ui/#_message/npc/base/*.mss` | 553 | 3697 |
-| `nativePC/rom/pw_talk/pt_feature#_persona#/ui/#_message/pawn/talk/stage/feature#/*.mss` | 528 | 2872 |
+| `nativePC/rom/quest/q#/ui/#_message/quest/*.mss` | 642 | 5,860 |
+| `nativePC/rom/npc/n#/ui/#_message/npc/base/*.mss` | 553 | 3,697 |
+| `nativePC/rom/pw_talk/pt_feature#_persona#/ui/#_message/pawn/talk/stage/feature#/*.mss` | 528 | 2,872 |
 | `nativePC/rom/stage/st#/st#/ui/#_message/examine_message/stage/*.mss` | 220 | 177 |
-| `nativePC/rom/event/st#/st#ev#/ui/#_message/event/st#/*.mss` | 216 | 2334 |
+| `nativePC/rom/event/st#/st#ev#/ui/#_message/event/st#/*.mss` | 216 | 2,334 |
 | `nativePC/rom/pw_talk/pawn_talk_area_#_#/ui/#_message/pawn/talk/area/area#/*.mss` | 97 | 483 |
 | `nativePC/rom/clankyoten/ui/#_message/pawn/clan/*.mss` | 16 | 184 |
 | `nativePC/rom/game_common/ui/#_message/pw/*.mss` | 8 | 824 |
@@ -182,33 +181,33 @@ And 4 patterns more.
 
 | Field | Offset | Values | Distinct | Least | Greatest | Commonest |
 | --- | --- | --- | --- | --- | --- | --- |
-| `GroupNameSerial` |  | 29950 | 1 | `0` | `0` | `0` (29950) |
-| `GroupSerial` |  | 29950 | over 10000 | `0` | `100161` | `0` (824), `100` (3), `101` (3) |
-| `GroupType` |  | 29950 | 69 | `0` | `83` | `0` (27597), `1` (970), `24` (460) |
-| `MsgData[].DispTime` |  | 38821 | 2 | `0` | `2` | `0` (38819), `2` (2) |
-| `MsgData[].DispType` |  | 38821 | 1 | `0` | `0` | `0` (38821) |
-| `MsgData[].GmdIndex` |  | 38821 | 126 | `0` | `125` | `0` (3958), `1` (3878), `2` (3802) |
-| `MsgData[].JumpGroupSerial` |  | 38821 | 1 | `0` | `0` | `0` (38821) |
-| `MsgData[].Message.En` |  | 38820 | over 10000 |  |  | `"こう魔物が増えちゃ、たまらないな"` (144), `"何か使えるものがあるかもしれませんね"` (143), `"やあ、調子はどうだい"` (142) |
-| `MsgData[].Message.Jp` |  | 38820 | over 10000 |  |  | `"こう魔物が増えちゃ、たまらないな"` (144), `"何か使えるものがあるかもしれませんね"` (143), `"やあ、調子はどうだい"` (142) |
-| `MsgData[].MsgSerial` |  | 38821 | over 10000 | `1` | `592599` | `1` (2), `10` (2), `100` (2) |
-| `MsgData[].MsgType` |  | 38821 | 104 | `0` | `104` | `0` (37910), `1` (93), `2` (10) |
-| `MsgData[].SetMotion` |  | 38821 | 1 | `0` | `0` | `0` (38821) |
-| `MsgData[].TalkFaceType` |  | 38821 | 2 | `0` | `1` | `0` (20488), `1` (18333) |
-| `MsgData[].VoiceReqNo` |  | 38821 | 68 | `-1` | `67` | `-1` (37638), `0` (199), `1` (176) |
-| `NameDispOff` |  | 29950 | 2 |  |  | `false` (28956), `true` (994) |
-| `NpcId` |  | 29950 | 588 | `0` | `9011` | `0` (17765), `5` (529), `7100` (456) |
-| `NpcName.En` |  | 12185 | 549 |  |  | `"Leo"` (529), `"Partner Pawn"` (456), `"Joseph"` (428) |
-| `NpcName.Jp` |  | 12185 | 549 |  |  | `"Leo"` (529), `"Partner Pawn"` (456), `"Joseph"` (428) |
-| `GroupTypeName` |  | 29777 | 44 |  |  | `"MSG_GROUP_TYPE_NONE"` (27597), `"MSG_GROUP_TYPE_NORMAL"` (970), `"MSG_GROUP_TYPE_REV_FINAL"` (460) |
+| `GroupNameSerial` |  | 29,950 | 1 | `0` | `0` | `0` (29,950) |
+| `GroupSerial` |  | 29,950 | over 10,000 | `0` | `100161` | `0` (824), `100` (3), `101` (3) |
+| `GroupType` |  | 29,950 | 69 | `0` | `83` | `0` (27,597), `1` (970), `24` (460) |
+| `MsgData[].DispTime` |  | 38,821 | 2 | `0` | `2` | `0` (38,819), `2` (2) |
+| `MsgData[].DispType` |  | 38,821 | 1 | `0` | `0` | `0` (38,821) |
+| `MsgData[].GmdIndex` |  | 38,821 | 126 | `0` | `125` | `0` (3,958), `1` (3,878), `2` (3,802) |
+| `MsgData[].JumpGroupSerial` |  | 38,821 | 1 | `0` | `0` | `0` (38,821) |
+| `MsgData[].Message.En` |  | 38,820 | over 10,000 |  |  | `"こう魔物が増えちゃ、たまらないな"` (144), `"何か使えるものがあるかもしれませんね"` (143), `"やあ、調子はどうだい"` (142) |
+| `MsgData[].Message.Jp` |  | 38,820 | over 10,000 |  |  | `"こう魔物が増えちゃ、たまらないな"` (144), `"何か使えるものがあるかもしれませんね"` (143), `"やあ、調子はどうだい"` (142) |
+| `MsgData[].MsgSerial` |  | 38,821 | over 10,000 | `1` | `592599` | `1` (2), `10` (2), `100` (2) |
+| `MsgData[].MsgType` |  | 38,821 | 104 | `0` | `104` | `0` (37,910), `1` (93), `2` (10) |
+| `MsgData[].SetMotion` |  | 38,821 | 1 | `0` | `0` | `0` (38,821) |
+| `MsgData[].TalkFaceType` |  | 38,821 | 2 | `0` | `1` | `0` (20,488), `1` (18,333) |
+| `MsgData[].VoiceReqNo` |  | 38,821 | 68 | `-1` | `67` | `-1` (37,638), `0` (199), `1` (176) |
+| `NameDispOff` |  | 29,950 | 2 |  |  | `false` (28,956), `true` (994) |
+| `NpcId` |  | 29,950 | 588 | `0` | `9011` | `0` (17,765), `5` (529), `7100` (456) |
+| `NpcName.En` |  | 12,185 | 549 |  |  | `"Leo"` (529), `"Partner Pawn"` (456), `"Joseph"` (428) |
+| `NpcName.Jp` |  | 12,185 | 549 |  |  | `"Leo"` (529), `"Partner Pawn"` (456), `"Joseph"` (428) |
+| `GroupTypeName` |  | 29,777 | 44 |  |  | `"MSG_GROUP_TYPE_NONE"` (27,597), `"MSG_GROUP_TYPE_NORMAL"` (970), `"MSG_GROUP_TYPE_REV_FINAL"` (460) |
 | `MsgData` |  | 5 | 1 |  |  | `[]` (5) |
 
 #### Classes the extractor names
 
 | Class | Objects |
 | --- | --- |
-| `MsgData` | 38821 |
-| `MsgGroup` | 29950 |
+| `MsgData` | 38,821 |
+| `MsgGroup` | 29,950 |
 
 #### Decoded sample
 

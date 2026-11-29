@@ -54,7 +54,7 @@ The first 8 of 16 members.
 The NPC ledger: who each of the 704 NPCs is. An entry, `cItem`, gives the NPC id that [stage](../../glossary.md#stage) layouts and [quests](../../glossary.md#quest) place, the name and title through their message numbers, sex, job, voice and the kind of unit; and the services it offers (`cInstitution`), each with the flags that open it. NPC 1 is the White Dragon, whose services include "Dragon Force Augmentation"; NPC 2 is Mysial, a Priest. Treating weakness, arts support, party organisation and the inn are the most common services. [NPCs and dialogue](../../../explanation/features/npcs.md) explains the ledger's use.
 
 <!-- data-model:generated begin -->
-The classes `rNpcLedgerList` holds its data in, from the DWARF layout records: 7 types with 15 fields, 7 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rNpcLedgerList` holds its data in: 7 types with 15 fields; of the types, its own code names 7 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rNpcLedgerList.mmd"
@@ -144,22 +144,20 @@ No data members.
 
 ### Readers
 
-- `nDDOIO::readMtArray` (`shared/rNpcLedgerList.cpp`)
-- `sNpcManager::createNpcLedgerList` (`rLayout/sNpcManager.cpp`)
-- `sNpcManager::getFunctionId` (`rLayout/sNpcManager.cpp`)
-- `sNpcManager::getFunctionOpenData` (`rLayout/sNpcManager.cpp`)
-- `sNpcManager::getNpcClassName` (`rLayout/sNpcManager.cpp`)
-- `sNpcManager::getNpcUnitType` (`rLayout/sNpcManager.cpp`)
-- `sNpcManager::getNpcVoiceType` (`rLayout/sNpcManager.cpp`)
-- `sNpcManager::isHaveFunction` (`rLayout/sNpcManager.cpp`)
-- `~MtTypedArray` (`shared/rNpcLedgerList.cpp`)
+- `sNpcManager::createNpcLedgerList` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
+- `sNpcManager::getFunctionId` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
+- `sNpcManager::getFunctionOpenData` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
+- `sNpcManager::getNpcClassName` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
+- `sNpcManager::getNpcUnitType` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
+- `sNpcManager::getNpcVoiceType` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
+- `sNpcManager::isHaveFunction` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 704 records in 1 file. Generated from the client's files; do not edit by hand.
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (no value of these files is recorded from the reconstruction's own `load`): 704 records in 1 file. The values below are the extractor's reading, which the reconstruction does not confirm: where its decoder slips, they are not the class's values. Generated from the client's files; do not edit by hand.
 
 #### Records per file
 
@@ -208,7 +206,7 @@ Each run of digits is `#`.
 | `VoiceTypeName` |  | 704 | 76 |  |  | `"VOICE_TYPE_PAWN_0"` (173), `"VOICE_TYPE_NONE"` (124), `"VOICE_TYPE_M_02_0"` (48) |
 | `InstitutionList` |  | 554 | 1 |  |  | `[]` (554) |
 
-Names from [`names.tsv`](../../names/names.tsv), the game's message files: `npc/npc_common/ui/00_message/npc/npc_name.gmd` (`NPC_NAME_251`, `NPC_NAME_260`, `NPC_NAME_823`).
+The names come from the game's message files (`npc_name.gmd`), joined to the ids as the [name index](../../names/index.md) describes.
 
 #### Classes the extractor names
 

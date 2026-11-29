@@ -49,7 +49,7 @@ One tutorial guide's dialog: the message indexes of its title and category, and 
 A tutorial dialog: its title and category, and its pages, each a picture and a text from the tutorial's `.gmd`. 174 files, one per tutorial; see [Tutorials](../../../explanation/features/tutorials.md).
 
 <!-- data-model:generated begin -->
-The classes `rTutorialDialogMessage` holds its data in, from the DWARF layout records: 3 types with 2 fields, 3 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rTutorialDialogMessage` holds its data in: 3 types with 2 fields; of the types, its own code names 3 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rTutorialDialogMessage.mmd"
@@ -98,16 +98,14 @@ No data members.
 
 ### Readers
 
-- `nDDOIO::readMtArray` (`rTutorialDialogMessage/rTutorialDialogMessage.cpp`)
-- `sTutorialGuide::cOpenGuideNo::getImageId` (`shared/sTutorialGuide.cpp`)
-- `~MtTypedArray` (`rTutorialDialogMessage/rTutorialDialogMessage.cpp`)
+- `sTutorialGuide::cOpenGuideNo::getImageId` (`recompilation/src/DD_ONLINE/prog/sTutorialGuide.cpp`)
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 380 records in 174 files. Generated from the client's files; do not edit by hand.
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (no value of these files is recorded from the reconstruction's own `load`): 380 records in 174 files. The values below are the extractor's reading, which the reconstruction does not confirm: where its decoder slips, they are not the class's values. Generated from the client's files; do not edit by hand.
 
 #### Records per file
 

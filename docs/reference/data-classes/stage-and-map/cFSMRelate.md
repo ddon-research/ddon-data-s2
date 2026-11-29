@@ -20,15 +20,15 @@
 
 ## Values
 
-No `cFSMRelate` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 13,648 files of the resource classes that hold `cFSMRelate`; no value of `cFSMRelate` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `cFSMRelate::MyDTI::newInstance` (`shared/cFSMRelate.cpp`)
+No function outside the class's own methods names it.
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rLayout`](../../resource-classes/stage-and-map/rLayout.md)
+- The resource class: [`rLayout`](../../resource-classes/stage-and-map/rLayout.md)
 
 <!-- data-model:generated end -->

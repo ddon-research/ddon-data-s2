@@ -31,23 +31,15 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cLayoutPreset::MyDTI::newInstance` (`rLayoutPreset/rLayoutPreset.cpp`)
-- `cLayoutSetEnemy::createUnitEnemy` (`shared/cLayoutSetEnemy.cpp`)
-- `cLayoutSetEnemy::getEnemySetTblIndex` (`shared/cLayoutSetEnemy.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rLayoutPreset/rLayoutPreset.cpp`)
-- `getDataNum` (`rLayoutPreset/rLayoutPreset.cpp`)
-- `load` (`rLayoutPreset/rLayoutPreset.cpp`)
-- `loadCore` (`rLayoutPreset/rLayoutPreset.cpp`)
-- `rLayoutPreset::loadData` (`rLayoutPreset/rLayoutPreset.cpp`)
-- `save` (`derived/rLayoutPreset.save.cpp`)
-- `~rTbl2` (`rLayoutPreset/rLayoutPreset.cpp`)
+- `cLayoutSetEnemy::createUnitEnemy` (`recompilation/src/DD_ONLINE/prog/cLayoutSetEnemy.cpp`)
+- `cLayoutSetEnemy::getEnemySetTblIndex` (`recompilation/src/DD_ONLINE/prog/cLayoutSetEnemy.cpp`)
+- `rLayoutPreset::loadData` (`recompilation/src/DD_ONLINE/prog/rLayoutPreset.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rLayoutPreset`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rLayoutPreset`](../../resource-classes/stage-and-map/rLayoutPreset.md)
+- The resource class: [`rLayoutPreset`](../../resource-classes/stage-and-map/rLayoutPreset.md)
 
 <!-- data-model:generated end -->
 

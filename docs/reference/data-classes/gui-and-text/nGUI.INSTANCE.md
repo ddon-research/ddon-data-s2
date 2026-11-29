@@ -35,19 +35,19 @@
 
 ## Values
 
-No `nGUI::INSTANCE` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 484 files of the resource classes that hold `nGUI::INSTANCE`; no value of `nGUI::INSTANCE` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `rGUI::getInstanceNeedObjectInfoPtr` (`rGUI/rGUI.cpp`)
-- `rGUI::loadEnd` (`rGUI/rGUI.cpp`)
-- `rGUI::setData` (`rGUI/rGUI.cpp`)
-- `save` (`derived/rGUI.save.cpp`)
-- `uGUI::getInstanceFromName` (`shared/uGUI.cpp`)
+- `rGUI::getInstanceNeedObjectInfoPtr` (`recompilation/src/XFramework/rGUI.cpp`)
+- `rGUI::loadEnd` (`recompilation/src/XFramework/rGUI.cpp`)
+- `rGUI::setData` (`recompilation/src/XFramework/rGUI.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rGUI`, which the export leaves out
+- `uGUI::getInstanceFromName` (`recompilation/src/XFramework/uGUI.cpp`)
 
 ## Related
 
-- The resource: [`rGUI`](../../resource-classes/gui-and-text/rGUI.md)
+- The resource class: [`rGUI`](../../resource-classes/gui-and-text/rGUI.md)
 
 <!-- data-model:generated end -->
 

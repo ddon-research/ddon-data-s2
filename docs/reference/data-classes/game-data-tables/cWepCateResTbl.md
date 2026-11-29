@@ -32,23 +32,16 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `deleteData` (`rWepCateResTbl/rWepCateResTbl.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rWepCateResTbl/rWepCateResTbl.cpp`)
-- `getDataNum` (`rWepCateResTbl/rWepCateResTbl.cpp`)
-- `load` (`rWepCateResTbl/rWepCateResTbl.cpp`)
-- `loadCore` (`rWepCateResTbl/rWepCateResTbl.cpp`)
-- `rWepCateResTbl::loadData` (`rWepCateResTbl/rWepCateResTbl.cpp`)
-- `sEffectExt::getEpvResourceFromWeaponCategory` (`shared/sEffectExt.cpp`)
-- `sGame::getWepCateResData` (`shared/sGame.cpp`)
-- `sSoundExt::getSndWepCategoryResource` (`shared/sSoundExt.cpp`)
-- `save` (`derived/rWepCateResTbl.save.cpp`)
-- `~rTbl2` (`rWepCateResTbl/rWepCateResTbl.cpp`)
+- `rTbl2<cWepCateResTbl>::deleteData` (`recompilation/src/DD_ONLINE/prog/rWepCateResTbl.cpp`)
+- `rWepCateResTbl::loadData` (`recompilation/src/DD_ONLINE/prog/rWepCateResTbl.cpp`)
+- `sEffectExt::getEpvResourceFromWeaponCategory` (`recompilation/src/DD_ONLINE/prog/sEffectExt.cpp`)
+- `sGame::getWepCateResData` (`recompilation/src/DD_ONLINE/prog/sGame.cpp`)
+- `sSoundExt::getSndWepCategoryResource` (`recompilation/src/DD_ONLINE/prog/sSoundExt.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rWepCateResTbl`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rWepCateResTbl`](../../resource-classes/game-data-tables/rWepCateResTbl.md)
+- The resource class: [`rWepCateResTbl`](../../resource-classes/game-data-tables/rWepCateResTbl.md)
 
 <!-- data-model:generated end -->

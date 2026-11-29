@@ -1,7 +1,7 @@
 # Archive and container data classes
 
 <!-- data-model:generated begin -->
-This page lists the classes the [Archive and container](../../resource-classes/archive-and-container/index.md) resource classes hold their data in: 4 classes reached from 2 resource classes. Generated from the client's files; do not edit by hand.
+This page lists the classes the [Archive and container](../../resource-classes/archive-and-container/index.md) resource classes hold their data in: 4 classes reached from 2 resource classes. Generated from the reconstruction's layout records; do not edit by hand.
 
 | Class | Size | Fields | Reached from |
 | --- | --- | --- | --- |

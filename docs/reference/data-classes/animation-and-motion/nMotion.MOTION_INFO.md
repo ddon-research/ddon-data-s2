@@ -23,11 +23,11 @@
 | 0x30 | `base_quat` | `MtQuaternion` | 16 | The root's rotation it starts from. *(inferred: the name)* |
 | 0x40 | `(anonymous)` | `nMotion::MOTION_INFO::anonymous_type` |  | A union: the fields after it at the same offset are readings of the same bytes, the word or its bit-fields. |
 | 0x40 | `(anonymous)` | `anonymous_type` |  | A union: the fields after it at the same offset are readings of the same bytes, the word or its bit-fields. |
-| 0x40 | `attr` | `u32` |  | Attribute bits of the motion, 16 bits. *(inferred: the name)* |
-| 0x40 | `kf_num` | `u32` |  | The number of key frame tracks at `kf_info`, 5 bits. |
-| 0x40 | `seq_num` | `u32` |  | The number of sequence pages, 3 bits. *(inferred: the name)* |
-| 0x40 | `duplicate` | `u32` |  | 3 bits that say which parts the motion shares with another, so `load` leaves them alone: `D_MOTION` 1 (the curves), `D_SEQUENCE` 2, `D_KEYFRAME` 4. |
-| 0x40 | `reserved` | `u32` |  | 5 unused bits. |
+| 0x40, bit 0 | `attr` | `u32 : 16` | 16 bits | Attribute bits of the motion, 16 bits. *(inferred: the name)* |
+| 0x40, bit 16 | `kf_num` | `u32 : 5` | 5 bits | The number of key frame tracks at `kf_info`, 5 bits. |
+| 0x40, bit 21 | `seq_num` | `u32 : 3` | 3 bits | The number of sequence pages, 3 bits. *(inferred: the name)* |
+| 0x40, bit 24 | `duplicate` | `u32 : 3` | 3 bits | 3 bits that say which parts the motion shares with another, so `load` leaves them alone: `D_MOTION` 1 (the curves), `D_SEQUENCE` 2, `D_KEYFRAME` 4. |
+| 0x40, bit 27 | `reserved` | `u32 : 5` | 5 bits | 5 unused bits. |
 | 0x40 | `info` | `u32` |  | The bit-fields as one word. |
 | 0x44 | `padding` | `u32` |  | Padding. |
 | 0x48 | `seq_info` | `nMotion::SEQUENCE_INFO*` |  | The motion's sequence data, `SEQUENCE_INFO` per page, relocated by `load`. |
@@ -54,19 +54,19 @@
 
 ## Values
 
-No `nMotion::MOTION_INFO` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 1,818 files of the resource classes that hold `nMotion::MOTION_INFO`; no value of `nMotion::MOTION_INFO` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `rMotionList::getMotionInfo` (`shared/rMotionList.cpp`)
-- `rMotionList::load` (`shared/rMotionList.cpp`)
-- `save` (`derived/rMotionList.save.cpp`)
-- `uDDOModel::getMotionInfo` (`shared/uDDOModel.cpp`)
-- `uMockUpModel::getMotionMaxFrame` (`shared/uMockUpModel.cpp`)
-- `uModel::setupMotionParam` (`shared/uModel.cpp`)
+- `rMotionList::getMotionInfo` (`recompilation/src/XFramework/rMotionList.cpp`)
+- `rMotionList::load` (`recompilation/src/XFramework/rMotionList.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rMotionList`, which the export leaves out
+- `uDDOModel::getMotionInfo` (`recompilation/src/DD_ONLINE/prog/uDDOModel.cpp`)
+- `uMockUpModel::getMotionMaxFrame` (`recompilation/src/DD_ONLINE/prog/uMockUpModel.cpp`)
+- `uModel::setupMotionParam` (`recompilation/src/XFramework/uModel.cpp`)
 
 ## Related
 
-- The resource: [`rMotionList`](../../resource-classes/animation-and-motion/rMotionList.md)
+- The resource class: [`rMotionList`](../../resource-classes/animation-and-motion/rMotionList.md)
 
 <!-- data-model:generated end -->

@@ -36,23 +36,15 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cEmStatusAdj::MyDTI::newInstance` (`rEmStatusAdj/rEmStatusAdj.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rEmStatusAdj/rEmStatusAdj.cpp`)
-- `getDataNum` (`rEmStatusAdj/rEmStatusAdj.cpp`)
-- `load` (`rEmStatusAdj/rEmStatusAdj.cpp`)
-- `loadCore` (`rEmStatusAdj/rEmStatusAdj.cpp`)
-- `rEmStatusAdj::loadData` (`rEmStatusAdj/rEmStatusAdj.cpp`)
-- `save` (`derived/rEmStatusAdj.save.cpp`)
-- `uEnemy::callbackGuard_make` (`shared/uEnemy.cpp`)
-- `uEnemy::makeDamageStatusAdj` (`shared/uEnemy.cpp`)
-- `uEnemy::makeGuardAttackInfo` (`shared/uEnemy.cpp`)
-- `~rTbl2` (`rEmStatusAdj/rEmStatusAdj.cpp`)
+- `rEmStatusAdj::loadData` (`recompilation/src/DD_ONLINE/prog/rEmStatusAdj.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rEmStatusAdj`, which the export leaves out
+- `uEnemy::callbackGuard_make` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
+- `uEnemy::makeDamageStatusAdj` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
+- `uEnemy::makeGuardAttackInfo` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rEmStatusAdj`](../../resource-classes/game-data-tables/rEmStatusAdj.md)
+- The resource class: [`rEmStatusAdj`](../../resource-classes/game-data-tables/rEmStatusAdj.md)
 
 <!-- data-model:generated end -->

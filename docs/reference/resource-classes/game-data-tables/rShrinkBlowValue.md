@@ -24,7 +24,7 @@ The motion of a character knocked back: per damage type and level, a horizontal 
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 1 of 1 file (all-roots run t649) |
+| Load | 1 of 1 file |
 | Save | own 0; derived 1 of 1 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -45,7 +45,7 @@ The header holds the other damage tables, among them [rCalcDamageLvAdj](rCalcDam
 
 ## Sample values
 
-`nativePC/rom/game_common/etc/shrinkBlowValue.sbv` (1,160 bytes): 48 records of `cShrinkBlowValue` (32 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/game_common/etc/shrinkBlowValue.sbv` (1,160 bytes): 48 records of `cShrinkBlowValue` (32 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mDamageType` | `mLv` | `mSpeedXZ` | `mAccelerateXZ` | `mSpeedY` | `mGravityY` |
 | --- | --- | --- | --- | --- | --- |
@@ -62,7 +62,7 @@ The header holds the other damage tables, among them [rCalcDamageLvAdj](rCalcDam
 How far a hit character flies: 48 [`cShrinkBlowValue`](../../data-classes/game-data-tables/cShrinkBlowValue.md) motions per damage type (blow, launch, slam, collapse and their air forms) and level (low to very high), with horizontal and vertical speed and gravity. See [Combat](../../../explanation/features/combat.md).
 
 <!-- data-model:generated begin -->
-The classes `rShrinkBlowValue` holds its data in, from the DWARF layout records: 2 types with 6 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rShrinkBlowValue` holds its data in: 2 types with 6 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rShrinkBlowValue.mmd"
@@ -97,18 +97,10 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cShrinkBlowValue::MyDTI::newInstance` (`shared/rCalcDamage.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rCalcDamage.cpp`)
-- `getDataNum` (`shared/rCalcDamage.cpp`)
-- `load` (`shared/rCalcDamage.cpp`)
-- `loadCore` (`shared/rCalcDamage.cpp`)
-- `sObjCollision::createResource` (`shared/sObjCollision.cpp`)
-- `sObjCollision::getShBlValue` (`shared/sObjCollision.cpp`)
-- `save` (`derived/rShrinkBlowValue.save.cpp`)
-- `uCharacter::makeDamageVec` (`shared/uCharacter.cpp`)
-- `~rTbl2` (`shared/rCalcDamage.cpp`)
+- `sObjCollision::createResource` (`recompilation/src/DD_ONLINE/prog/sObjCollision.cpp`)
+- `sObjCollision::getShBlValue` (`recompilation/src/DD_ONLINE/prog/sObjCollision.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rShrinkBlowValue`, which the export leaves out
+- `uCharacter::makeDamageVec` (`recompilation/src/DD_ONLINE/prog/uCharacter.cpp`)
 
 <!-- data-model:generated end -->
 

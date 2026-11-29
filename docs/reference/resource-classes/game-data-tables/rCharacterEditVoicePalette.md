@@ -24,7 +24,7 @@ The character editor's voice choices, one file per kind and sex (`hm_f`, `hm_m` 
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 4 loose files; 4 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 4 of 4 files (all-roots run t649) |
+| Load | 4 of 4 files |
 | Save | own 0; derived 4 of 4 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -43,7 +43,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/character_edit_common/obj/pl/pl000000/edit/palette/common/hm_f.edt_voice_pal` (272 bytes): 12 records of `cCharacterEditVoicePalette` (32 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/character_edit_common/obj/pl/pl000000/edit/palette/common/hm_f.edt_voice_pal` (272 bytes): 12 records of `cCharacterEditVoicePalette` (32 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mUID` | `mVoiceFlag` | `mNameIndex` |
 | --- | --- | --- |
@@ -60,7 +60,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 An `rCharacterEditVoicePalette` lists the voices: `hm_m`, `hm_f` for the player and `pw_m`, `pw_f` for pawns, voices 1 to 12, each with flags and a name message.
 
 <!-- data-model:generated begin -->
-The classes `rCharacterEditVoicePalette` holds its data in, from the DWARF layout records: 3 types with 6 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rCharacterEditVoicePalette` holds its data in: 3 types with 6 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rCharacterEditVoicePalette.mmd"
@@ -96,21 +96,13 @@ No data members.
 
 ### Readers
 
-- `allocData` (`rCharacterEditVoicePalette/rCharacterEditVoicePalette.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cCharacterEditVoicePalette::MyDTI::newInstance` (`rCharacterEditVoicePalette/rCharacterEditVoicePalette.cpp`)
-- `cpCharacterEdit::getVoicePalette` (`shared/cpCharacterEdit.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rCharacterEditVoicePalette/rCharacterEditVoicePalette.cpp`)
-- `getDataNum` (`rCharacterEditVoicePalette/rCharacterEditVoicePalette.cpp`)
-- `load` (`rCharacterEditVoicePalette/rCharacterEditVoicePalette.cpp`)
-- `loadCore` (`rCharacterEditVoicePalette/rCharacterEditVoicePalette.cpp`)
-- `save` (`derived/rCharacterEditModelPalette.save.cpp`)
-- `save` (`derived/rCharacterEditPresetPalette.save.cpp`)
-- `save` (`derived/rCharacterEditTexturePalette.save.cpp`)
-- `save` (`derived/rCharacterEditVoicePalette.save.cpp`)
-- `save` (`derived/rEquipPresetPalette.save.cpp`)
-- `~rTbl2` (`rCharacterEditVoicePalette/rCharacterEditVoicePalette.cpp`)
+- `cpCharacterEdit::getVoicePalette` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
+- `rTbl2<cCharacterEditVoicePalette>::allocData` (`recompilation/src/DD_ONLINE/prog/rCharacterEditVoicePalette.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rCharacterEditModelPalette`, which the export leaves out
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rCharacterEditPresetPalette`, which the export leaves out
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rCharacterEditTexturePalette`, which the export leaves out
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rCharacterEditVoicePalette`, which the export leaves out
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rEquipPresetPalette`, which the export leaves out
 
 <!-- data-model:generated end -->
 

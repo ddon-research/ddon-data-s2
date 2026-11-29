@@ -33,20 +33,20 @@
 
 ## Values
 
-No `cAIUserProcess` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 1,826 files of the resource classes that hold `cAIUserProcess`; no value of `cAIUserProcess` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `cAIUserProcessContainer::addProcess` (`shared/cAIUserProcess.cpp`)
-- `cAIUserProcessContainer::eraseProcessAll` (`shared/cAIUserProcess.cpp`)
-- `cAIUserProcessContainer::getProcess` (`shared/cAIUserProcess.cpp`)
-- `cAIUserProcessContainer::getProcessNum` (`shared/cAIUserProcess.cpp`)
-- `cAIUserProcessContainer::searchProcess` (`shared/cAIUserProcess.cpp`)
-- `cAIUserProcessContainer::setProcess` (`shared/cAIUserProcess.cpp`)
+- `cAIUserProcessContainer::addProcess` (`recompilation/src/XFramework/cAIUserProcess.cpp`)
+- `cAIUserProcessContainer::eraseProcessAll` (`recompilation/src/XFramework/cAIUserProcess.cpp`)
+- `cAIUserProcessContainer::getProcess` (`recompilation/src/XFramework/cAIUserProcess.cpp`)
+- `cAIUserProcessContainer::getProcessNum` (`recompilation/src/XFramework/cAIUserProcess.cpp`)
+- `cAIUserProcessContainer::searchProcess` (`recompilation/src/XFramework/cAIUserProcess.cpp`)
+- `cAIUserProcessContainer::setProcess` (`recompilation/src/XFramework/cAIUserProcess.cpp`)
 
 ## Related
 
 - Base: [`cAIObject`](../shared/cAIObject.md)
-- The resource: [`rAIFSM`](../../resource-classes/ai-and-fsm/rAIFSM.md)
+- The resource class: [`rAIFSM`](../../resource-classes/ai-and-fsm/rAIFSM.md)
 
 <!-- data-model:generated end -->

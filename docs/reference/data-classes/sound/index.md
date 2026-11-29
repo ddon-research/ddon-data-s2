@@ -1,7 +1,7 @@
 # Sound data classes
 
 <!-- data-model:generated begin -->
-This page lists the classes the [Sound](../../resource-classes/sound/index.md) resource classes hold their data in: 6 classes reached from 6 resource classes. Generated from the client's files; do not edit by hand.
+This page lists the classes the [Sound](../../resource-classes/sound/index.md) resource classes hold their data in: 6 classes reached from 6 resource classes. Generated from the reconstruction's layout records; do not edit by hand.
 
 | Class | Size | Fields | Reached from |
 | --- | --- | --- | --- |

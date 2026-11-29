@@ -24,7 +24,7 @@ The furniture slots of the player's room: each slot has an id, the group it belo
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 1 archive entry, with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 1 of 1 file (all-roots run t649) |
+| Load | 1 of 1 file |
 | Save | own 0; derived 1 of 1 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -44,7 +44,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/MyRoom/param/furniture_layout.fnl` (498 bytes): 35 records of `cFurnitureLayout` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/MyRoom/param/furniture_layout.fnl` (498 bytes): 35 records of `cFurnitureLayout` (24 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mID` | `mGroupId` | `mIsRemovable` | `mSortNo` | `mGmdIdx` |
 | --- | --- | --- | --- | --- |
@@ -61,7 +61,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 The room's furniture slots: 35 [`cFurnitureLayout`](../../data-classes/game-data-tables/cFurnitureLayout.md) records (Table Type, Balcony, Cabinet Type, Carpet Type, ...), each in a [group](rFurnitureGroup.md), removable or fixed, with a sort number and a GMD name. Items ([rFurnitureItem](rFurnitureItem.md)) go in a slot. See [My room data](../../../explanation/resources/my-room-data.md).
 
 <!-- data-model:generated begin -->
-The classes `rFurnitureLayout` holds its data in, from the DWARF layout records: 2 types with 5 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rFurnitureLayout` holds its data in: 2 types with 5 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rFurnitureLayout.mmd"
@@ -96,20 +96,12 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cFurnitureLayout::MyDTI::newInstance` (`shared/rFurnitureItem.cpp`)
-- `cFurnitureMenuFlow::start` (`shared/cFurnitureMenuFlow.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rFurnitureItem.cpp`)
-- `getDataNum` (`shared/rFurnitureItem.cpp`)
-- `load` (`shared/rFurnitureItem.cpp`)
-- `loadCore` (`shared/rFurnitureItem.cpp`)
-- `nFurnitureMenuFlow::cFurnitureGroupListItems::init` (`shared/nFurnitureMenuFlow.cpp`)
-- `nFurnitureMenuFlow::cFurnitureListItems::init` (`shared/nFurnitureMenuFlow.cpp`)
-- `save` (`derived/rFurnitureLayout.save.cpp`)
-- `uStageMyRoom::initFurniture` (`shared/uStageMyRoom.cpp`)
-- `uStageMyRoom::uStageMyRoom` (`shared/uStageMyRoom.cpp`)
-- `~rTbl2` (`shared/rFurnitureItem.cpp`)
+- `cFurnitureMenuFlow::start` (`recompilation/src/DD_ONLINE/prog/cFurnitureMenuFlow.cpp`)
+- `nFurnitureMenuFlow::cFurnitureGroupListItems::init` (`recompilation/src/DD_ONLINE/prog/nFurnitureMenuFlow.cpp`)
+- `nFurnitureMenuFlow::cFurnitureListItems::init` (`recompilation/src/DD_ONLINE/prog/nFurnitureMenuFlow.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rFurnitureLayout`, which the export leaves out
+- `uStageMyRoom::initFurniture` (`recompilation/src/DD_ONLINE/prog/uStageMyRoom.cpp`)
+- `uStageMyRoom::uStageMyRoom` (`recompilation/src/DD_ONLINE/prog/uStageMyRoom.cpp`)
 
 <!-- data-model:generated end -->
 

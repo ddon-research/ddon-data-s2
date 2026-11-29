@@ -66,24 +66,16 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rCalcDamage.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cBlowShrinkDmInfo::calcSaveShrinkBlowAttack` (`shared/cBlowShrinkDmInfo.cpp`)
-- `cDmJobAdjParam::MyDTI::newInstance` (`shared/rCalcDamage.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rCalcDamage.cpp`)
-- `getDataNum` (`shared/rCalcDamage.cpp`)
-- `load` (`shared/rCalcDamage.cpp`)
-- `loadCore` (`shared/rCalcDamage.cpp`)
-- `rDmJobAdjParam::loadData` (`shared/rCalcDamage.cpp`)
-- `sObjCollision::getDmJobAdjParam` (`shared/sObjCollision.cpp`)
-- `save` (`derived/rDmJobAdjParam.save.cpp`)
-- `~rTbl2` (`shared/rCalcDamage.cpp`)
+- `cBlowShrinkDmInfo::calcSaveShrinkBlowAttack` (`recompilation/src/DD_ONLINE/prog/cBlowShrinkDmInfo.cpp`)
+- `rDmJobAdjParam::loadData` (`recompilation/src/DD_ONLINE/prog/rCalcDamage.cpp`)
+- `rTbl2<cDmJobAdjParam>::allocData` (`recompilation/src/DD_ONLINE/prog/rCalcDamage.cpp`)
+- `sObjCollision::getDmJobAdjParam` (`recompilation/src/DD_ONLINE/prog/sObjCollision.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rDmJobAdjParam`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rDmJobAdjParam`](../../resource-classes/game-data-tables/rDmJobAdjParam.md)
+- The resource class: [`rDmJobAdjParam`](../../resource-classes/game-data-tables/rDmJobAdjParam.md)
 
 <!-- data-model:generated end -->
 

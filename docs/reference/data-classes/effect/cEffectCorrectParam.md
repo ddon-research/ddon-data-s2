@@ -20,20 +20,17 @@
 
 ## Values
 
-No `cEffectCorrectParam` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over no file of the resource classes that hold `cEffectCorrectParam`, so no value of it is recorded. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `cEffectCorrectParam::MyDTI::newInstance` (`shared/rWeatherEffectParam.cpp`)
-- `nDDOIO::readMtArray` (`shared/rWeatherEffectParam.cpp`)
-- `rWeatherEffectParam::getCorrectParam` (`shared/rWeatherEffectParam.cpp`)
-- `rWeatherEffectParam::save` (`shared/rWeatherEffectParam.cpp`)
-- `~MtTypedArray` (`shared/rWeatherEffectParam.cpp`)
+- `rWeatherEffectParam::getCorrectParam` (`recompilation/src/DD_ONLINE/prog/rWeatherEffectParam.cpp`)
+- `rWeatherEffectParam::save` (`recompilation/src/DD_ONLINE/prog/rWeatherEffectParam.cpp`)
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rWeatherEffectParam`](../../resource-classes/effect/rWeatherEffectParam.md)
+- The resource class: [`rWeatherEffectParam`](../../resource-classes/effect/rWeatherEffectParam.md)
 
 <!-- data-model:generated end -->
 

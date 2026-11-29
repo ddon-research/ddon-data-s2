@@ -44,7 +44,7 @@ The class has no `save`; the [round trip](../../glossary.md#round-trip) uses the
 
 ## Sample values
 
-`nativePC/rom/game_common/pw/talk_w.paw` (8,912 bytes): 106 records of `cAIPawnAutoWordNode` (96 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/game_common/pw/talk_w.paw` (8,912 bytes): 106 records of `cAIPawnAutoWordNode` (96 bytes), the first 5 shown. Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mAutoWordSituationID` | `mAutoCommonSituationID` | `mLinkAutoMotionType` | `mPersonalityMsgNos` † | `mPersonalitySndNos` † |
 | --- | --- | --- | --- | --- |
@@ -61,7 +61,7 @@ The class has no `save`; the [round trip](../../glossary.md#round-trip) uses the
 The lines a pawn says without being asked, by situation: each entry names a situation, a gesture to play with the words, and one message and one voice number per pawn personality, so two pawns in the same situation can say different things. *(inferred: the names)*
 
 <!-- data-model:generated begin -->
-The classes `rAIPawnAutoWordTbl` holds its data in, from the DWARF layout records: 3 types with 5 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rAIPawnAutoWordTbl` holds its data in: 3 types with 5 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rAIPawnAutoWordTbl.mmd"
@@ -97,20 +97,10 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rAIPawnAutoWordTbl.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cAIFSM::Core::ClearTransitionFromAllOnceParam::MyDTI::newInstance` (`rAIFSM/cAIFSM.cpp`)
-- `cAIPawnAutoWordNode::MyDTI::newInstance` (`shared/rAIPawnAutoWordTbl.cpp`)
-- `cAIResource::MyDTI::newInstance` (`shared/cAIObject.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rAIPawnAutoWordTbl.cpp`)
-- `getDataNum` (`shared/rAIPawnAutoWordTbl.cpp`)
-- `load` (`shared/rAIPawnAutoWordTbl.cpp`)
-- `loadCore` (`shared/rAIPawnAutoWordTbl.cpp`)
-- `sAIPawnTalkMgr::searchAIPawnTalkWordNode` (`shared/sAIPawnTalkMgr.cpp`)
-- `save` (`derived/rAIPawnAutoWordTbl.save.cpp`)
-- `~MtTypedArray` (`shared/sAIPawnTalkMgr.cpp`)
-- `~rTbl2` (`shared/rAIPawnAutoWordTbl.cpp`)
+- `cAIFSM::Core::ClearTransitionFromAllOnceParam::MyDTI::newInstance` (`recompilation/src/XFramework/cAIFSM.cpp`)
+- `rTbl2<cAIPawnAutoWordNode>::allocData` (`recompilation/src/DD_ONLINE/prog/rAIPawnAutoWordTbl.cpp`)
+- `sAIPawnTalkMgr::searchAIPawnTalkWordNode` (`recompilation/src/DD_ONLINE/prog/sAIPawnTalkMgr.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rAIPawnAutoWordTbl`, which the export leaves out
 
 <!-- data-model:generated end -->
 

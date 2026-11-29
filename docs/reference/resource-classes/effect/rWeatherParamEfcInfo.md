@@ -39,7 +39,7 @@ Every sampled file holds 3 records (`u32` at 0x4 in 64 of 64).
 
 ## Sample values
 
-`nativePC/rom/stage/edit/character_edit_000/effect/wep/w_st0201.wte` (146 bytes): 3 records of `cWeatherParamEfcInfo` (24 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/stage/edit/character_edit_000/effect/wep/w_st0201.wte` (146 bytes): 3 records of `cWeatherParamEfcInfo` (24 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mWeatherID` |
 | --- |
@@ -54,7 +54,7 @@ Every sampled file holds 3 records (`u32` at 0x4 in 64 of 64).
 A stage's weather [effect file](../../glossary.md#effect-file) picks, for each weather, the colour corrections effects use: three records per file, for the weathers 1, 2 and 3 (fine, cloudy and rainy, as [Weather and time](../../../explanation/features/weather.md) reads them), each naming an [rWeatherEffectParam](rWeatherEffectParam.md). 65 files.
 
 <!-- data-model:generated begin -->
-The classes `rWeatherParamEfcInfo` holds its data in, from the DWARF layout records: 3 types with 2 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rWeatherParamEfcInfo` holds its data in: 3 types with 2 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rWeatherParamEfcInfo.mmd"
@@ -94,19 +94,10 @@ No data members.
 
 ### Readers
 
-- `aTitle::loadResTitleWeather` (`shared/aTitle.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `allocData` (`shared/rWeatherInfo.cpp`)
-- `cWeatherObjectRes::MyDTI::newInstance` (`shared/nWeather.cpp`)
-- `cWeatherParamEfcInfo::MyDTI::newInstance` (`shared/rWeatherInfo.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rWeatherInfo.cpp`)
-- `getDataNum` (`shared/rWeatherInfo.cpp`)
-- `load` (`shared/rWeatherInfo.cpp`)
-- `loadCore` (`shared/rWeatherInfo.cpp`)
-- `sWeatherManager::setWeatherParamEfcInfo` (`rLayout/sWeatherManager.cpp`)
-- `save` (`derived/rWeatherParamEfcInfo.save.cpp`)
-- `~rTbl2` (`shared/rWeatherInfo.cpp`)
+- `aTitle::loadResTitleWeather` (`recompilation/src/DD_ONLINE/prog/aTitle.cpp`)
+- `rTbl2<cWeatherParamEfcInfo>::allocData` (`recompilation/src/DD_ONLINE/prog/rWeatherInfo.cpp`)
+- `sWeatherManager::setWeatherParamEfcInfo` (`recompilation/src/DD_ONLINE/prog/sWeatherManager.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rWeatherParamEfcInfo`, which the export leaves out
 
 <!-- data-model:generated end -->
 

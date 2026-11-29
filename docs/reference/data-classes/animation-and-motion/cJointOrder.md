@@ -19,32 +19,25 @@
 
 ## Values
 
-Over every file in which the reconstruction's own `load`, run over the client's files, stored `cJointOrder` records: 1705 records in 243 files. Generated from the client's files; do not edit by hand.
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cJointOrder` records: 1,705 records in 243 files. Generated from the client's files; do not edit by hand.
 
 ### Field values
 
 | Field | Offset | Values | Distinct | Least | Greatest | Commonest |
 | --- | --- | --- | --- | --- | --- | --- |
-| `mNum` | 0x8 | 1705 | 34 | `0` | `196` | `1` (243), `11` (198), `10` (167) |
+| `mNum` | 0x8 | 1,705 | 34 | `0` | `196` | `1` (243), `11` (198), `10` (167) |
 
 ## Where the code reads it
 
-- `allocData` (`rJointOrder/rJointOrder.cpp`)
-- `allocData` (`shared/rTbl2.cpp`)
-- `cJointOrder::MyDTI::newInstance` (`rJointOrder/rJointOrder.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rJointOrder/rJointOrder.cpp`)
-- `getDataNum` (`rJointOrder/rJointOrder.cpp`)
-- `load` (`rJointOrder/rJointOrder.cpp`)
-- `loadCore` (`rJointOrder/rJointOrder.cpp`)
-- `rJointOrder::loadCore` (`rJointOrder/rJointOrder.cpp`)
-- `rJointOrder::loadData` (`rJointOrder/rJointOrder.cpp`)
-- `save` (`derived/rJointOrder.save.cpp`)
-- `~rTbl2` (`rJointOrder/rJointOrder.cpp`)
+- `rJointOrder::loadCore` (`recompilation/src/DD_ONLINE/prog/rJointOrder.cpp`)
+- `rJointOrder::loadData` (`recompilation/src/DD_ONLINE/prog/rJointOrder.cpp`)
+- `rTbl2<cJointOrder>::allocData` (`recompilation/src/DD_ONLINE/prog/rJointOrder.cpp`)
+- `rTbl2<cJointOrder>::deleteData` (`recompilation/src/DD_ONLINE/prog/rTbl2.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rJointOrder`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rJointOrder`](../../resource-classes/animation-and-motion/rJointOrder.md)
+- The resource class: [`rJointOrder`](../../resource-classes/animation-and-motion/rJointOrder.md)
 
 <!-- data-model:generated end -->

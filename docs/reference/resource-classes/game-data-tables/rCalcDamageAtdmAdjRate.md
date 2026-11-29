@@ -24,7 +24,7 @@ A short key-to-rate table that scales the [rCalcDamageAtdmAdj](rCalcDamageAtdmAd
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose file; 1 archive entry with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 1 of 1 file (all-roots run t649) |
+| Load | 1 of 1 file |
 | Save | own 0; derived 1 of 1 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -41,7 +41,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/game_common/etc/calcDamageAtdmAdjRate.cdarate` (40 bytes): 4 records of `cCalcDamageAtdmAdjRate` (16 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/game_common/etc/calcDamageAtdmAdjRate.cdarate` (40 bytes): 4 records of `cCalcDamageAtdmAdjRate` (16 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | `mKeyValue` | `mAtdmAdjRate` |
 | --- | --- |
@@ -57,7 +57,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 An `rCalcDamageAtdmAdjRate` (`calcDamageAtdmAdjRate.cdarate`) holds four rows, keys 100 to 400, each with rate 1: a scale on [rCalcDamageAtdmAdj](rCalcDamageAtdmAdj.md)'s curve that changes nothing in this build *(inferred from the names)*.
 
 <!-- data-model:generated begin -->
-The classes `rCalcDamageAtdmAdjRate` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rCalcDamageAtdmAdjRate` holds its data in: 2 types with 2 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rCalcDamageAtdmAdjRate.mmd"
@@ -92,16 +92,8 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cCalcDamageAtdmAdjRate::MyDTI::newInstance` (`shared/rCalcDamage.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rCalcDamage.cpp`)
-- `getDataNum` (`shared/rCalcDamage.cpp`)
-- `load` (`shared/rCalcDamage.cpp`)
-- `loadCore` (`shared/rCalcDamage.cpp`)
-- `sObjCollision::createResource` (`shared/sObjCollision.cpp`)
-- `save` (`derived/rCalcDamageAtdmAdjRate.save.cpp`)
-- `~rTbl2` (`shared/rCalcDamage.cpp`)
+- `sObjCollision::createResource` (`recompilation/src/DD_ONLINE/prog/sObjCollision.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rCalcDamageAtdmAdjRate`, which the export leaves out
 
 <!-- data-model:generated end -->
 

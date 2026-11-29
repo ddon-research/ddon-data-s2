@@ -43,7 +43,7 @@ A wind effect on grass, played by effect lists: a target class, a frame count, p
 A grass wind is a wind that effect lists play over grass: a target class, a length in frames, a priority, loop and self-ending flags, and named parameter sets, each a range and a series of key values (a frame and a value each) that drives one property of the target over time. 179 files.
 
 <!-- data-model:generated begin -->
-The classes `rGrassWind` holds its data in, from the DWARF layout records: 6 types with 18 fields, 4 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rGrassWind` holds its data in: 6 types with 18 fields; of the types, its own code names 4 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rGrassWind.mmd"
@@ -126,9 +126,9 @@ A class of 4 bytes (0x4); no base.
 | --- | --- | --- | --- | --- |
 | 0x0 | `(anonymous)` | `rGrassWind::cParams::anonymous_type` |  | A union: the fields after it at the same offset read the same word as one key or as its bit-fields. |
 | 0x0 | `(anonymous)` | `anonymous_type` |  | A union: the fields after it at the same offset read the same word as one key or as its bit-fields. |
-| 0x0 | `mSelect` | `u32` |  | One bit: whether the key is used. *(inferred: the name)* |
-| 0x0 | `mValue` | `u32` |  | The key's value, 16 bits. *(inferred: the name)* |
-| 0x0 | `mFrameNo` | `u32` |  | The key's frame, 15 bits. *(inferred: the name)* |
+| 0x0, bit 0 | `mSelect` | `u32 : 1` | 1 bits | One bit: whether the key is used. *(inferred: the name)* |
+| 0x0, bit 1 | `mValue` | `u32 : 16` | 16 bits | The key's value, 16 bits. *(inferred: the name)* |
+| 0x0, bit 17 | `mFrameNo` | `u32 : 15` | 15 bits | The key's frame, 15 bits. *(inferred: the name)* |
 | 0x0 | `mKey` | `u32` |  | The three bit-fields as one word. |
 
 ### Other resources it names
@@ -137,15 +137,15 @@ A class of 4 bytes (0x4); no base.
 
 ### Readers
 
-- `uGrassEffect::getResource` (`shared/uGrassEffect.cpp`)
-- `uGrassEffect::setResource` (`shared/uGrassEffect.cpp`)
+- `uGrassEffect::getResource` (`recompilation/src/XFramework/uGrassEffect.cpp`)
+- `uGrassEffect::setResource` (`recompilation/src/XFramework/uGrassEffect.cpp`)
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (179 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+No value source: the reconstruction's own `load` ran over 179 files of this class, and no value of them is recorded; ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
 
 <!-- data-model:statistics end -->
 

@@ -32,20 +32,12 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cQuestHistoryData::MyDTI::newInstance` (`rQuestHistoryData/rQuestHistoryData.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rQuestHistoryData/rQuestHistoryData.cpp`)
-- `getDataNum` (`rQuestHistoryData/rQuestHistoryData.cpp`)
-- `load` (`rQuestHistoryData/rQuestHistoryData.cpp`)
-- `loadCore` (`rQuestHistoryData/rQuestHistoryData.cpp`)
-- `rQuestHistoryData::loadData` (`rQuestHistoryData/rQuestHistoryData.cpp`)
-- `save` (`derived/rQuestHistoryData.save.cpp`)
-- `~rTbl2` (`rQuestHistoryData/rQuestHistoryData.cpp`)
+- `rQuestHistoryData::loadData` (`recompilation/src/DD_ONLINE/prog/rQuestHistoryData.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rQuestHistoryData`, which the export leaves out
 
 ## Related
 
 - Base: [`cUIResource`](../shared/cUIResource.md)
-- The resource: [`rQuestHistoryData`](../../resource-classes/gui-and-text/rQuestHistoryData.md)
+- The resource class: [`rQuestHistoryData`](../../resource-classes/gui-and-text/rQuestHistoryData.md)
 
 <!-- data-model:generated end -->

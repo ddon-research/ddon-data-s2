@@ -60,7 +60,7 @@ The first 8 of 9 members.
 A character's senses: each sensor is a sphere and a cone on a joint that detects objects of given categories and groups. A file lists the sensors of one character. *(inferred: the names)*
 
 <!-- data-model:generated begin -->
-The classes `rAISensor` holds its data in, from the DWARF layout records: 4 types with 9 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rAISensor` holds its data in: 4 types with 9 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rAISensor.mmd"
@@ -101,26 +101,24 @@ No data members.
 
 ### Readers
 
-- `cAIFSM::Core::ClearTransitionFromAllOnceParam::MyDTI::newInstance` (`rAIFSM/cAIFSM.cpp`)
-- `cAIResource::MyDTI::newInstance` (`shared/cAIObject.cpp`)
-- `cAISensorNodeRes::MyDTI::newInstance` (`shared/rAISensor.cpp`)
-- `cpAISensor::setSensorRes` (`shared/cpAISensor.cpp`)
-- `nDDOIO::readMtArray` (`shared/rAISensor.cpp`)
-- `save` (`derived/rAISensor.save.cpp`)
-- `~MtTypedArray` (`shared/rAISensor.cpp`)
+- `cAIFSM::Core::ClearTransitionFromAllOnceParam::MyDTI::newInstance` (`recompilation/src/XFramework/cAIFSM.cpp`)
+- `cpAISensor::setSensorRes` (`recompilation/src/DD_ONLINE/prog/cpAISensor.cpp`)
+- `rWeatherInfoTbl::loadData` (`recompilation/src/DD_ONLINE/prog/rWeatherInfo.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rAISensor`, which the export leaves out
+- `uEffectExt::setWeatherOnFlag` (`recompilation/src/DD_ONLINE/prog/uEffectExt.cpp`)
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 1113 records in 373 files. Generated from the client's files; do not edit by hand.
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (no value of these files is recorded from the reconstruction's own `load`): 1,113 records in 373 files. The values below are the extractor's reading, which the reconstruction does not confirm: where its decoder slips, they are not the class's values. Generated from the client's files; do not edit by hand.
 
 #### Records per file
 
 | Files | Records | Fewest | Median | Most |
 | --- | --- | --- | --- | --- |
-| 373 | 1113 | 2 | 3 | 4 |
+| 373 | 1,113 | 2 | 3 | 4 |
 
 #### Records by path
 
@@ -137,26 +135,26 @@ Each run of digits is `#`.
 
 | Field | Offset | Values | Distinct | Least | Greatest | Commonest |
 | --- | --- | --- | --- | --- | --- | --- |
-| `CategoryFlag` |  | 1113 | 2 |  |  | `[2]` (996), `[4294967295]` (117) |
-| `Dir.X` |  | 1113 | 2 | `0.0` | `0.0` | `0.0` (916), `-0.0` (197) |
-| `Dir.Y` |  | 1113 | 1 | `0.0` | `0.0` | `0.0` (1113) |
-| `Dir.Z` |  | 1113 | 2 | `-1.0` | `1.0` | `1.0` (866), `-1.0` (247) |
-| `EffectiveAngle` |  | 1113 | 45 | `0.62831855` | `6.2831855` | `6.2831855` (499), `4.398227` (75), `1.8849523` (55) |
-| `GroupFlag` |  | 1113 | 5 | `1` | `6` | `1` (483), `2` (313), `5` (255) |
-| `JntNo` |  | 1113 | 1 | `-1` | `-1` | `-1` (1113) |
-| `Sphere.Pos.X` |  | 1113 | 1 | `0.0` | `0.0` | `0.0` (1113) |
-| `Sphere.Pos.Y` |  | 1113 | 3 | `0.0` | `50.0` | `40.0` (575), `0.0` (424), `50.0` (114) |
-| `Sphere.Pos.Z` |  | 1113 | 1 | `0.0` | `0.0` | `0.0` (1113) |
-| `Sphere.R` |  | 1113 | 26 | `200.0` | `100000.0` | `3000.0` (288), `1600.0` (106), `5000.0` (80) |
-| `StatusFlag` |  | 1113 | 2 | `0` | `1` | `1` (724), `0` (389) |
-| `StatusFlagType` |  | 1113 | 2 |  |  | `["SENSOR_STATUSFLAG_CHECK_SBC_RAY"]` (724), `["SENSOR_STATUSFLAG_NONE"]` (389) |
-| `UserFlag` |  | 1113 | 2 | `0` | `4294967295` | `0` (1058), `4294967295` (55) |
+| `CategoryFlag` |  | 1,113 | 2 |  |  | `[2]` (996), `[4294967295]` (117) |
+| `Dir.X` |  | 1,113 | 2 | `0.0` | `0.0` | `0.0` (916), `-0.0` (197) |
+| `Dir.Y` |  | 1,113 | 1 | `0.0` | `0.0` | `0.0` (1,113) |
+| `Dir.Z` |  | 1,113 | 2 | `-1.0` | `1.0` | `1.0` (866), `-1.0` (247) |
+| `EffectiveAngle` |  | 1,113 | 45 | `0.62831855` | `6.2831855` | `6.2831855` (499), `4.398227` (75), `1.8849523` (55) |
+| `GroupFlag` |  | 1,113 | 5 | `1` | `6` | `1` (483), `2` (313), `5` (255) |
+| `JntNo` |  | 1,113 | 1 | `-1` | `-1` | `-1` (1,113) |
+| `Sphere.Pos.X` |  | 1,113 | 1 | `0.0` | `0.0` | `0.0` (1,113) |
+| `Sphere.Pos.Y` |  | 1,113 | 3 | `0.0` | `50.0` | `40.0` (575), `0.0` (424), `50.0` (114) |
+| `Sphere.Pos.Z` |  | 1,113 | 1 | `0.0` | `0.0` | `0.0` (1,113) |
+| `Sphere.R` |  | 1,113 | 26 | `200.0` | `100000.0` | `3000.0` (288), `1600.0` (106), `5000.0` (80) |
+| `StatusFlag` |  | 1,113 | 2 | `0` | `1` | `1` (724), `0` (389) |
+| `StatusFlagType` |  | 1,113 | 2 |  |  | `["SENSOR_STATUSFLAG_CHECK_SBC_RAY"]` (724), `["SENSOR_STATUSFLAG_NONE"]` (389) |
+| `UserFlag` |  | 1,113 | 2 | `0` | `4294967295` | `0` (1,058), `4294967295` (55) |
 
 #### Classes the extractor names
 
 | Class | Objects |
 | --- | --- |
-| `AISensorNodeRes` | 1113 |
+| `AISensorNodeRes` | 1,113 |
 
 #### Decoded sample
 

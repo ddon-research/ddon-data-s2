@@ -2,14 +2,14 @@
 
 The layer below the resource classes. A resource class (`r…`) is what a file loads into; a data class is any other type that a resource class reaches through its fields: the records, nested types and enums a file's data is made of. They carry the game's domain knowledge: where an enemy spawns, what a door needs, which items a gathering point gives.
 
-A class counts as reached when a field holds it, as a member, an array's element, a pointer's target or a template's argument, when it is the base of a class reached, or when it is a kind the resource's own code creates. The walk stops at another resource, at the runtime objects a resource refers to, and at the framework's basics and the renderer's types, which [Framework types](framework.md) lists. A type nested in a resource class is documented on that class's page, and an enum on the page of the class that declares or holds it.
+A class counts as reached when a field holds it, as a member, an array's element, a pointer's target or a template's argument, when it is the base of a class reached, or when the resource's own code names it and it derives from `MtObject` or nests in the resource class: usually a kind the code creates, though a class the code only uses counts too. The walk stops at another resource, at the runtime objects derived from `cUnit` or `cSystem` that a resource refers to, and at the framework's basics and the renderer's types, which [Framework types](framework.md) lists. A runtime component that derives from neither, such as the `cpEquip` classes an equipment table's code uses, is walked like data. A type nested in a resource class is documented on that class's page, and an enum on the page of the class that declares or holds it.
 
 Each data class sits under the category of the resource classes that reach it, the categories of the [resource classes](../resource-classes/index.md); [Shared](shared/index.md) holds a class that resource classes of several categories reach. Each page gives a class's fields with offset, type and size from [DWARF](../glossary.md#dwarf), the classes and resources that hold it, the code that reads it, and the values its fields take over every file of the [PC client](../glossary.md#pc-client), build 02030004. Meanings that rest on a DWARF name alone, on values, or on [ddon-extractor](../glossary.md#ddon-extractor) are marked *[inferred](../glossary.md#inferred)* with their source; a meaning without the mark rests on a read in the game code.
 
 ## Categories
 
 <!-- data-model:generated begin -->
-Each category's classes and the resource classes whose data reaches them. Generated from the client's files; the *Description* cells and the text outside this block are written by hand, the rest is not edited by hand.
+Each category's classes and the resource classes whose data reaches them. *Resource classes* counts the resource classes, of any category, whose data reaches one of the category's data classes, so it can differ from the resource category's own count of its roots; *Data classes* counts the pages the category's index lists. Generated from the reconstruction's layout records; the *Description* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 | Category | Resource classes | Data classes | Description |
 | --- | --- | --- | --- |

@@ -55,7 +55,7 @@ The game cannot write these files: the class inherits `cResource::save`.
 Stage connect describes the points where a stage's parts meet and the paths between them: connectors, each a typed point in a part and map group, and connections from one connector to another through up to six on the way. 46 files in the client *(inferred: the members' names)*.
 
 <!-- data-model:generated begin -->
-The classes `rStageConnect` holds its data in, from the DWARF layout records: 6 types with 12 fields, 6 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rStageConnect` holds its data in: 6 types with 12 fields; of the types, its own code names 6 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rStageConnect.mmd"
@@ -133,26 +133,24 @@ No data members.
 
 ### Readers
 
-- `nMarker::cMarkerInfo::MyDTI::newInstance` (`shared/nMarker.cpp`)
-- `nQuest::cQuestMarker::getMarkerInfo` (`shared/nQuest.cpp`)
-- `nQuest::cQuestMarker::getMarkerInfoPtr` (`shared/nQuest.cpp`)
-- `sMarker::getFieldAreaAdjoinMarkerInfo` (`rCharacterEditCameraParam/sMarker.cpp`)
-- `sMarker::getFieldAreaAdjoinMarkerInfoFromCache` (`rCharacterEditCameraParam/sMarker.cpp`)
-- `sMarker::getMarkerInfoFieldArea` (`rCharacterEditCameraParam/sMarker.cpp`)
-- `sMarker::getMarkerInfoStage` (`rCharacterEditCameraParam/sMarker.cpp`)
-- `sMarker::getMarkerInfoStageWarp` (`rCharacterEditCameraParam/sMarker.cpp`)
-- `sMarker::getStageAdjoinMarkerInfo` (`rCharacterEditCameraParam/sMarker.cpp`)
-- `sMarker::getStageWarpAdjoinMarkerInfo` (`rCharacterEditCameraParam/sMarker.cpp`)
-- `save` (`derived/rStageConnect.save.cpp`)
-- `uGUIMap::getNearPlayerPosCalc` (`rCharacterEditCameraParam/uGUIMap.cpp`)
-- `~MtTypedArray` (`rCharacterEditCameraParam/sMarker.cpp`)
+- `nQuest::cQuestMarker::getMarkerInfo` (`recompilation/src/DD_ONLINE/prog/nQuest.cpp`)
+- `nQuest::cQuestMarker::getMarkerInfoPtr` (`recompilation/src/DD_ONLINE/prog/nQuest.cpp`)
+- `sMarker::getFieldAreaAdjoinMarkerInfo` (`recompilation/src/DD_ONLINE/prog/sMarker.cpp`)
+- `sMarker::getFieldAreaAdjoinMarkerInfoFromCache` (`recompilation/src/DD_ONLINE/prog/sMarker.cpp`)
+- `sMarker::getMarkerInfoFieldArea` (`recompilation/src/DD_ONLINE/prog/sMarker.cpp`)
+- `sMarker::getMarkerInfoStage` (`recompilation/src/DD_ONLINE/prog/sMarker.cpp`)
+- `sMarker::getMarkerInfoStageWarp` (`recompilation/src/DD_ONLINE/prog/sMarker.cpp`)
+- `sMarker::getStageAdjoinMarkerInfo` (`recompilation/src/DD_ONLINE/prog/sMarker.cpp`)
+- `sMarker::getStageWarpAdjoinMarkerInfo` (`recompilation/src/DD_ONLINE/prog/sMarker.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rStageConnect`, which the export leaves out
+- `uGUIMap::getNearPlayerPosCalc` (`recompilation/src/DD_ONLINE/prog/uGUIMap.cpp`)
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 46 records in 46 files. Generated from the client's files; do not edit by hand.
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (no value of these files is recorded from the reconstruction's own `load`): 46 records in 46 files. The values below are the extractor's reading, which the reconstruction does not confirm: where its decoder slips, they are not the class's values. Generated from the client's files; do not edit by hand.
 
 #### Records per file
 
@@ -172,10 +170,10 @@ Each run of digits is `#`.
 
 | Field | Offset | Values | Distinct | Least | Greatest | Commonest |
 | --- | --- | --- | --- | --- | --- | --- |
-| `ConnectionArray[].Goal` |  | 5621 | 1 | `0` | `0` | `0` (5621) |
-| `ConnectionArray[].Index` |  | 5621 | 36 |  |  | `[-1, -1, -1, -1, -1, -1]` (3970), `[0, -1, -1, -1, -1, -1]` (314), `[1, -1, -1, -1, -1, -1]` (184) |
-| `ConnectionArray[].IndexNum` |  | 5621 | 1 | `6` | `6` | `6` (5621) |
-| `ConnectionArray[].Start` |  | 5621 | 7 | `0` | `6` | `0` (3970), `1` (1139), `2` (457) |
+| `ConnectionArray[].Goal` |  | 5,621 | 1 | `0` | `0` | `0` (5,621) |
+| `ConnectionArray[].Index` |  | 5,621 | 36 |  |  | `[-1, -1, -1, -1, -1, -1]` (3,970), `[0, -1, -1, -1, -1, -1]` (314), `[1, -1, -1, -1, -1, -1]` (184) |
+| `ConnectionArray[].IndexNum` |  | 5,621 | 1 | `6` | `6` | `6` (5,621) |
+| `ConnectionArray[].Start` |  | 5,621 | 7 | `0` | `6` | `0` (3,970), `1` (1,139), `2` (457) |
 | `ConnectorArray[].MapGroup` |  | 308 | 7 | `0` | `6` | `1` (98), `0` (97), `2` (62) |
 | `ConnectorArray[].PartsNo` |  | 308 | 14 | `0` | `14` | `1` (42), `2` (40), `6` (36) |
 | `ConnectorArray[].Pos.X` |  | 308 | 280 | `-10400.62` | `16260.201` | `0.0` (16), `-12.822929` (4), `-6012.332` (3) |
@@ -188,7 +186,7 @@ Each run of digits is `#`.
 | Class | Objects |
 | --- | --- |
 | `StageConnect` | 46 |
-| `StageConnectConnect` | 5621 |
+| `StageConnectConnect` | 5,621 |
 | `StageConnectData` | 308 |
 
 #### Decoded sample

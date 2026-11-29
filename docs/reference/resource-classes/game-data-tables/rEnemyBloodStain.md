@@ -24,7 +24,7 @@ When an enemy shows blood stains: a stain type, and for three stain levels the H
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 4 loose files; 4 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: absent |
-| Load | 4 of 4 files (all-roots run t649) |
+| Load | 4 of 4 files |
 | Save | own 0; derived 4 of 4 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | whole |
 
@@ -42,7 +42,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 
 ## Sample values
 
-`nativePC/rom/EM/EM020402/obj/em/em020402/params/em020402_blood.ebs` (36 bytes): 1 record of `cEnemyBloodStain` (40 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump, t663).
+`nativePC/rom/EM/EM020402/obj/em/em020402/params/em020402_blood.ebs` (36 bytes): 1 record of `cEnemyBloodStain` (40 bytes). Decoded by the reconstruction's load (the [harness](../../glossary.md#harness)'s field dump).
 
 | Field | Record 0 |
 | --- | --- |
@@ -61,7 +61,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 An `rEnemyBloodStain` (`.ebs`, four files) holds the blood-stain levels: three HP fractions (0.7, 0.5, 0.3) and the regions that show each level *(inferred from the names)*.
 
 <!-- data-model:generated begin -->
-The classes `rEnemyBloodStain` holds its data in, from the DWARF layout records: 2 types with 7 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rEnemyBloodStain` holds its data in: 2 types with 7 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rEnemyBloodStain.mmd"
@@ -96,15 +96,7 @@ No data members.
 
 ### Readers
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cEnemyBloodStain::MyDTI::newInstance` (`rEnemyBloodStain/rEnemyBloodStain.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`rEnemyBloodStain/rEnemyBloodStain.cpp`)
-- `getDataNum` (`rEnemyBloodStain/rEnemyBloodStain.cpp`)
-- `load` (`rEnemyBloodStain/rEnemyBloodStain.cpp`)
-- `loadCore` (`rEnemyBloodStain/rEnemyBloodStain.cpp`)
-- `save` (`derived/rEnemyBloodStain.save.cpp`)
-- `~rTbl2` (`rEnemyBloodStain/rEnemyBloodStain.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rEnemyBloodStain`, which the export leaves out
 
 <!-- data-model:generated end -->
 

@@ -39,7 +39,7 @@ The same block layout as [rEmoteGroup](rEmoteGroup.md). `rNPCMotMyRoom::load` (0
 The idle routines of NPCs in the player's room: each entry a list of steps, each step a motion (by bank and by male and female number) with its wait and random wait, its chance of playing, the step that follows, a held item and a message. The one file's data is one block of entries followed by their steps. [My room data](../../../explanation/resources/my-room-data.md) covers the room's other files.
 
 <!-- data-model:generated begin -->
-The classes `rNPCMotMyRoom` holds its data in, from the DWARF layout records: 5 types with 15 fields, 5 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rNPCMotMyRoom` holds its data in: 5 types with 15 fields; of the types, its own code names 5 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rNPCMotMyRoom.mmd"
@@ -115,17 +115,17 @@ No data members.
 
 ### Readers
 
-- `sNpcManager::isMotionCancelMyRoom` (`rLayout/sNpcManager.cpp`)
-- `sNpcManager::isMotionFinishMyRoom` (`rLayout/sNpcManager.cpp`)
-- `sNpcManager::isTransOffMyRoom` (`rLayout/sNpcManager.cpp`)
-- `sNpcManager::setNPCMotMyRoomRes` (`rLayout/sNpcManager.cpp`)
+- `sNpcManager::isMotionCancelMyRoom` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
+- `sNpcManager::isMotionFinishMyRoom` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
+- `sNpcManager::isTransOffMyRoom` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
+- `sNpcManager::setNPCMotMyRoomRes` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (1 file read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+No value source: the reconstruction's own `load` ran over 1 file of this class, and no value of them is recorded; ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
 
 <!-- data-model:statistics end -->
 

@@ -24,27 +24,26 @@
 
 ## Values
 
-No `cDynamicBVHCollision::Node` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 3,141 files of the resource classes that hold `cDynamicBVHCollision::Node`; no value of `cDynamicBVHCollision::Node` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
-- `cDynamicBVHCollision::Node::MyDTI::newInstance` (`shared/cDynamicBVHCollision.cpp`)
-- `cDynamicBVHCollision::applyWorldOffsetCore` (`shared/cDynamicBVHCollision.cpp`)
-- `cDynamicBVHCollision::createNewNodeForNode` (`shared/cDynamicBVHCollision.cpp`)
-- `cDynamicBVHCollision::deleteTreeAllCore` (`shared/cDynamicBVHCollision.cpp`)
-- `cDynamicBVHCollision::insertLeaf` (`shared/cDynamicBVHCollision.cpp`)
-- `cDynamicBVHCollision::removeLeaf` (`shared/cDynamicBVHCollision.cpp`)
-- `cDynamicBVHCollision::splitAndStockNode` (`shared/cDynamicBVHCollision.cpp`)
-- `cDynamicBVHCollision::unregistAllCore` (`shared/cDynamicBVHCollision.cpp`)
-- `cDynamicBVHCollision::updateLeaf` (`shared/cDynamicBVHCollision.cpp`)
-- `nCollision::cCollisionNodeGroup::registDynamicBVHNode` (`shared/nCollisionNode.cpp`)
-- `sCollision::cSbcArrayBP::runReserveInfoRCollisionMatrixIdentity` (`shared/sCollision.cpp`)
-- `sCollision::cSbcSkinMesh::runUnregisterUnitReserveAll` (`shared/sCollision.cpp`)
-- `sScene::attachNode` (`shared/sScene.cpp`)
+- `cDynamicBVHCollision::applyWorldOffsetCore` (`recompilation/src/XFramework/cDynamicBVHCollision.cpp`)
+- `cDynamicBVHCollision::createNewNodeForNode` (`recompilation/src/XFramework/cDynamicBVHCollision.cpp`)
+- `cDynamicBVHCollision::deleteTreeAllCore` (`recompilation/src/XFramework/cDynamicBVHCollision.cpp`)
+- `cDynamicBVHCollision::insertLeaf` (`recompilation/src/XFramework/cDynamicBVHCollision.cpp`)
+- `cDynamicBVHCollision::removeLeaf` (`recompilation/src/XFramework/cDynamicBVHCollision.cpp`)
+- `cDynamicBVHCollision::splitAndStockNode` (`recompilation/src/XFramework/cDynamicBVHCollision.cpp`)
+- `cDynamicBVHCollision::unregistAllCore` (`recompilation/src/XFramework/cDynamicBVHCollision.cpp`)
+- `cDynamicBVHCollision::updateLeaf` (`recompilation/src/XFramework/cDynamicBVHCollision.cpp`)
+- `nCollision::cCollisionNodeGroup::registDynamicBVHNode` (`recompilation/src/XFramework/nCollisionNode.cpp`)
+- `sCollision::cSbcArrayBP::runReserveInfoRCollisionMatrixIdentity` (`recompilation/src/XFramework/sCollision.cpp`)
+- `sCollision::cSbcSkinMesh::runUnregisterUnitReserveAll` (`recompilation/src/XFramework/sCollision.cpp`)
+- `sScene::attachNode` (`recompilation/src/XFramework/sScene.cpp`)
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rZone`](../../resource-classes/stage-and-map/rZone.md)
+- The resource class: [`rZone`](../../resource-classes/stage-and-map/rZone.md)
 
 <!-- data-model:generated end -->

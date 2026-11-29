@@ -22,33 +22,25 @@
 
 ## Values
 
-Over every file in which the reconstruction's own `load`, run over the client's files, stored `cJointInfo` records: 1488 records in 326 files. Generated from the client's files; do not edit by hand.
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cJointInfo` records: 1,488 records in 326 files. Generated from the client's files; do not edit by hand.
 
 ### Field values
 
 | Field | Offset | Values | Distinct | Least | Greatest | Commonest |
 | --- | --- | --- | --- | --- | --- | --- |
-| `mJntNo` | 0x8 | 1488 | 98 | `0` | `253` | `2` (219), `4` (203), `13` (77) |
-| `mAttr` | 0xa | 1488 | 2 | `1` | `3` | `1` (1047), `3` (441) |
-| `mRadius` | 0xc | 1488 | 34 | `0` | `1000` | `60` (200), `50` (199), `30` (168) |
-| `mJointInfoID` | 0x20 | 1488 | 19 | `0` | `18` | `0` (368), `1` (245), `2` (145) |
+| `mJntNo` | 0x8 | 1,488 | 98 | `0` | `253` | `2` (219), `4` (203), `13` (77) |
+| `mAttr` | 0xa | 1,488 | 2 | `1` | `3` | `1` (1,047), `3` (441) |
+| `mRadius` | 0xc | 1,488 | 34 | `0` | `1000` | `60` (200), `50` (199), `30` (168) |
+| `mJointInfoID` | 0x20 | 1,488 | 19 | `0` | `18` | `0` (368), `1` (245), `2` (145) |
 
 ## Where the code reads it
 
-- `allocData` (`shared/rTbl2.cpp`)
-- `cJointInfo::MyDTI::newInstance` (`shared/rJointInfo.cpp`)
-- `deleteData` (`shared/rTbl2.cpp`)
-- `getData` (`shared/rJointInfo.cpp`)
-- `getDataNum` (`shared/rJointInfo.cpp`)
-- `load` (`shared/rJointInfo.cpp`)
-- `loadCore` (`shared/rJointInfo.cpp`)
-- `rJointInfo::loadData` (`shared/rJointInfo.cpp`)
-- `save` (`derived/rJointInfo.save.cpp`)
-- `~rTbl2` (`shared/rJointInfo.cpp`)
+- `rJointInfo::loadData` (`recompilation/src/DD_ONLINE/prog/rJointInfo.cpp`)
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rJointInfo`, which the export leaves out
 
 ## Related
 
 - Base: `MtObject`
-- The resource: [`rJointInfo`](../../resource-classes/animation-and-motion/rJointInfo.md)
+- The resource class: [`rJointInfo`](../../resource-classes/animation-and-motion/rJointInfo.md)
 
 <!-- data-model:generated end -->

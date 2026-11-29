@@ -1,11 +1,11 @@
 # Enemy names
 
 !!! note "Where the text comes from"
-    *Name (JP)* is the game's own Japanese text, read from the message files of an unpatched client (build 02030010 for the stage, area, spot, land, job and item names, build 01010004, [season](../glossary.md#season) 1, for the enemy, NPC and [quest](../glossary.md#quest) names; a name that a table row points at comes through that build's own copy of the table, so it is the same id's). *Name (EN)* is the text the documented client, build 02030004, carries in the same message file under the same key: a translation patch wrote it there (the community's riftcrystal DDON-Translation data, which has no licence file), so it is that client's text as it stands, not the game's. How the names resolve: [Names](index.md).
+    *Name (JP)* is the game's own Japanese text, read from the message files of an unpatched client (build 02030010 for the stage, area, spot, land, job and item names, build 01010004, [season](../glossary.md#season) 1, for the enemy, NPC and [quest](../glossary.md#quest) names; a name that a table row points at comes through that build's own copy of the table, so it is the same id's). *Name (EN)* is the text the documented client, build 02030004, carries in the same message file under the same key: a translation patch wrote it there (the community's riftcrystal DDON-Translation data, which has no licence file), so it is that client's text as it stands, not the game's. A name the patch left in Japanese (often with its message index after it, `〈231〉`) has no *Name (EN)*: it is the game's Japanese, so it is *Name (JP)* where neither unpatched build gives the id one. How the names resolve: [Names](index.md).
 
 ## Enemy names
 
-Every enemy id that an enemy group lists, with the group's name (an enemy id has no name of its own: the name is its group's, `enemy_group.emg` `mEmList` -> `mMsgIndex` -> `enemy_name.gmd`). The id is the archive's hexadecimal number (`EM%06X`, [enemy ids](../enemies/ids.md)); *groups* lists every group that holds it, the first naming it. The Japanese names come from build 01010004's enemy group table (season 1), so the groups season 2 added have none here. 367 ids; 367 with a name, 166 with the Japanese.
+Every enemy id that an enemy group lists, with the group's name (an enemy id has no name of its own: the name is its group's, `enemy_group.emg` `mEmList` -> `mMsgIndex` -> `enemy_name.gmd`). The id is the archive's hexadecimal number (`EM%06X`, [enemy ids](../enemies/ids.md)); *groups* lists every group that holds it, the first naming it. The Japanese names come from build 01010004's enemy group table (season 1), so the groups season 2 added have none here. 367 ids; 363 with a name, 170 with the Japanese.
 
 | Enemy id | Groups | Key | Name (EN) | Name (JP) |
 | --- | --- | --- | --- | --- |
@@ -108,8 +108,8 @@ Every enemy id that an enemy group lists, with the group's name (an enemy id has
 | 0x010614 | 216 | ENEMY_NAME_216 | Severely Infected Stymphalídes |  |
 | 0x010800 | 69 | ENEMY_NAME_69 | Worm | ワーム |
 | 0x010810 | 68 | ENEMY_NAME_68 | Leech | リーチ |
-| 0x010820 | 217 | ENEMY_NAME_217 | ヨロイムシ |  |
-| 0x010821 | 217 | ENEMY_NAME_217 | ヨロイムシ |  |
+| 0x010820 | 217 | ENEMY_NAME_217 |  | ヨロイムシ |
+| 0x010821 | 217 | ENEMY_NAME_217 |  | ヨロイムシ |
 | 0x010900 | 16 | ENEMY_NAME_16 | Slime | スライム |
 | 0x010901 | 17 | ENEMY_NAME_17 | Deep Slime | ディープスライム |
 | 0x010902 | 20 | ENEMY_NAME_20 | Ooze | ウーズ |
@@ -310,8 +310,8 @@ Every enemy id that an enemy group lists, with the group's name (an enemy id has
 | 0x022000 | 276 | ENEMY_NAME_276 | Spirit Dragon Willmia |  |
 | 0x030100 | 174 | ENEMY_NAME_174 | Unspeakable Meat | 謎の肉塊 |
 | 0x030101 | 173 | ENEMY_NAME_173 | Giant Unspeakable Meat | 巨大な謎の肉塊 |
-| 0x030104 | 310 | ENEMY_NAME_310 | 祈りの竜晶 |  |
-| 0x030105 | 311 | ENEMY_NAME_311 | うめきの竜晶 |  |
+| 0x030104 | 310 | ENEMY_NAME_310 |  | 祈りの竜晶 |
+| 0x030105 | 311 | ENEMY_NAME_311 |  | うめきの竜晶 |
 | 0x070041 | 75 | ENEMY_NAME_75 | Colossus | コロッサス |
 | 0x070042 | 75 | ENEMY_NAME_75 | Colossus | コロッサス |
 | 0x070050 | 239 | ENEMY_NAME_239 | Gorecyclops |  |
@@ -379,7 +379,7 @@ Every enemy id that an enemy group lists, with the group's name (an enemy id has
 
 ## Enemy group names
 
-The enemy groups of `game_common/param/enemy_group.emg` (rEnemyGroup): `mMsgIndex` is the index of the group's name in `ui/gui_cmn/ui/00_message/enemy/enemy_name.gmd`; *members* counts the enemy ids in `mEmList`. A name belongs to a group, so every enemy id of a group shares it ([enemy names](enemies.md)). 292 ids; 292 with a name, 118 with the Japanese.
+The enemy groups of `game_common/param/enemy_group.emg` (rEnemyGroup): `mMsgIndex` is the index of the group's name in `ui/gui_cmn/ui/00_message/enemy/enemy_name.gmd`; *members* counts the enemy ids in `mEmList`. A name belongs to a group, so every enemy id of a group shares it ([enemy names](enemies.md)). 292 ids; 289 with a name, 121 with the Japanese.
 
 | Group id | Key | Members | Name (EN) | Name (JP) |
 | --- | --- | --- | --- | --- |
@@ -596,7 +596,7 @@ The enemy groups of `game_common/param/enemy_group.emg` (rEnemyGroup): `mMsgInde
 | 214 | ENEMY_NAME_214 | 1 | Strix |  |
 | 215 | ENEMY_NAME_215 | 1 | Infected Snow Harpy |  |
 | 216 | ENEMY_NAME_216 | 1 | Severely Infected Stymphalídes |  |
-| 217 | ENEMY_NAME_217 | 2 | ヨロイムシ |  |
+| 217 | ENEMY_NAME_217 | 2 |  | ヨロイムシ |
 | 219 | ENEMY_NAME_219 | 1 | Aqua Jelly |  |
 | 220 | ENEMY_NAME_220 | 1 | Pyro Slime |  |
 | 221 | ENEMY_NAME_221 | 1 | Freezing Slime |  |
@@ -671,7 +671,7 @@ The enemy groups of `game_common/param/enemy_group.emg` (rEnemyGroup): `mMsgInde
 | 307 | ENEMY_NAME_307 | 1 | Scarlet Warrior |  |
 | 308 | ENEMY_NAME_308 | 1 | Giant Saurian Sage |  |
 | 309 | ENEMY_NAME_309 | 1 | Little Spine |  |
-| 310 | ENEMY_NAME_310 | 1 | 祈りの竜晶 |  |
-| 311 | ENEMY_NAME_311 | 1 | うめきの竜晶 |  |
+| 310 | ENEMY_NAME_310 | 1 |  | 祈りの竜晶 |
+| 311 | ENEMY_NAME_311 | 1 |  | うめきの竜晶 |
 | 312 | ENEMY_NAME_312 | 1 | Eliminator Slay |  |
 | 313 | ENEMY_NAME_313 | 1 | Black Knight Phantom |  |

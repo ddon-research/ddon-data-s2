@@ -1012,7 +1012,7 @@ Each run of digits is `#`.
 | `IsUseLv` |  | 13459 | 67 | `0` | `80` | `1` (2715), `0` (1757), `60` (567) |
 | `ItemCategory` |  | 13459 | 11 | `1` | `12` | `3` (11683), `2` (1224), `1` (330) |
 | `ItemCategoryName` |  | 13459 | 11 |  |  | `"ITEM_CATEGORY_EQUIP"` (11683), `"ITEM_CATEGORY_MATERIAL"` (1224), `"ITEM_CATEGORY_USE"` (330) |
-| `ItemId` |  | 13459 | over 10000 | `34` (Healing Potion) | `17154` (老甲晶のリング〈17154〉) | `100` (Brise-épéé) (1), `10000` (Strike Rod) (1), `10001` (Strike Rod) (1) |
+| `ItemId` |  | 13459 | over 10000 | `34` (Healing Potion) | `17154` (老甲晶のリング *(JP)*) | `100` (Brise-épéé) (1), `10000` (Strike Rod) (1), `10001` (Strike Rod) (1) |
 | `ItemIndex` |  | 13459 | over 10000 | `0` | `13458` | `0` (1), `1` (1), `10` (1) |
 | `ItemInfo.En` |  | 13459 | 804 |  |  | `""` (11887), `"対象のアビリティと同等の効果を得る  効果は重複しない"` (305), `"A crest that grants a slayer effect  whe…"` (60) |
 | `ItemInfo.Jp` |  | 13459 | 804 |  |  | `""` (11887), `"対象のアビリティと同等の効果を得る  効果は重複しない"` (305), `"A crest that grants a slayer effect  whe…"` (60) |

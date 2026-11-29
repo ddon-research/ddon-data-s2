@@ -1,7 +1,7 @@
 # Area, land and spot names
 
 !!! note "Where the text comes from"
-    *Name (JP)* is the game's own Japanese text, read from the message files of an unpatched client (build 02030010 for the stage, area, spot, land, job and item names, build 01010004, [season](../glossary.md#season) 1, for the enemy, NPC and [quest](../glossary.md#quest) names; a name that a table row points at comes through that build's own copy of the table, so it is the same id's). *Name (EN)* is the text the documented client, build 02030004, carries in the same message file under the same key: a translation patch wrote it there (the community's riftcrystal DDON-Translation data, which has no licence file), so it is that client's text as it stands, not the game's. How the names resolve: [Names](index.md).
+    *Name (JP)* is the game's own Japanese text, read from the message files of an unpatched client (build 02030010 for the stage, area, spot, land, job and item names, build 01010004, [season](../glossary.md#season) 1, for the enemy, NPC and [quest](../glossary.md#quest) names; a name that a table row points at comes through that build's own copy of the table, so it is the same id's). *Name (EN)* is the text the documented client, build 02030004, carries in the same message file under the same key: a translation patch wrote it there (the community's riftcrystal DDON-Translation data, which has no licence file), so it is that client's text as it stands, not the game's. A name the patch left in Japanese (often with its message index after it, `〈231〉`) has no *Name (EN)*: it is the game's Japanese, so it is *Name (JP)* where neither unpatched build gives the id one. How the names resolve: [Names](index.md).
 
 ## Area names
 
@@ -39,7 +39,7 @@ The lands of `ui/gui_cmn/ui/00_message/common/land_name.gmd`: land id `n` is mes
 
 ## Map spot names
 
-The map spots of `ui/gui_cmn/ui/00_message/common/spot_name.gmd`, by the key `SPOT_NAME_<spot id>` (ddon-extractor's `getSpotName`). 497 ids; 497 with a name, 497 with the Japanese.
+The map spots of `ui/gui_cmn/ui/00_message/common/spot_name.gmd`, by the key `SPOT_NAME_<spot id>` (ddon-extractor's `getSpotName`). 497 ids; 409 with a name, 497 with the Japanese.
 
 | Spot id | Key | Name (EN) | Name (JP) |
 | --- | --- | --- | --- |
@@ -202,7 +202,7 @@ The map spots of `ui/gui_cmn/ui/00_message/common/spot_name.gmd`, by the key `SP
 | 610 | SPOT_NAME_610 | Alchemy Laboratory | 錬金研究室 |
 | 611 | SPOT_NAME_611 | Palace Plaza | 宮殿前広場 |
 | 612 | SPOT_NAME_612 | Mergan Alchemdia | メルガン・アルケミデア |
-| 613 | SPOT_NAME_613 | 聖獣の間〈613〉 | 聖獣の間 |
+| 613 | SPOT_NAME_613 |  | 聖獣の間 |
 | 614 | SPOT_NAME_614 | Roaring Demon Bridge | 鬼鳴き橋 |
 | 615 | SPOT_NAME_615 | Bloodwater Bank | 血すすぎ河原 |
 | 616 | SPOT_NAME_616 | The Black Wolves' Hideout | 黒狼団のアジト |
@@ -246,15 +246,15 @@ The map spots of `ui/gui_cmn/ui/00_message/common/spot_name.gmd`, by the key `SP
 | 654 | SPOT_NAME_654 | Mergoda Lower Level: Previous Foundation | メルゴダ下層　礎前 |
 | 655 | SPOT_NAME_655 | Mergoda Royal Palace Level: Empty Court | メルゴダ王宮層　空庭 |
 | 656 | SPOT_NAME_656 | Mergoda Lower Level: Abundant Ruins | メルゴダ下層　廃墟群 |
-| 657 | SPOT_NAME_657 | 錬金研究棟〈657〉 | 錬金研究棟 |
-| 658 | SPOT_NAME_658 | 軍事演習棟〈658〉 | 軍事演習棟 |
-| 659 | SPOT_NAME_659 | 王の間〈659〉 | 王の間 |
+| 657 | SPOT_NAME_657 |  | 錬金研究棟 |
+| 658 | SPOT_NAME_658 |  | 軍事演習棟 |
+| 659 | SPOT_NAME_659 |  | 王の間 |
 | 660 | SPOT_NAME_660 | Spring of Healing | 癒しの泉 |
 | 661 | SPOT_NAME_661 | Spring of Vitality | 活力の泉 |
 | 662 | SPOT_NAME_662 | Spring of Abundance | 豊穣の泉 |
 | 663 | SPOT_NAME_663 | Partly-Dug Well | 掘削中の井戸 |
 | 664 | SPOT_NAME_664 | Theodor's Alchemy Workshop | テオドール錬金工房 |
-| 665 | SPOT_NAME_665 | 囚われし戦徒の間〈665〉 | 囚われし戦徒の間 |
+| 665 | SPOT_NAME_665 |  | 囚われし戦徒の間 |
 | 666 | SPOT_NAME_666 | Depths of the Rift | リムの淵辺 |
 | 667 | SPOT_NAME_667 | Mergoda Ruins: Lower Level | 亡都メルゴダ　下層 |
 | 668 | SPOT_NAME_668 | Mergoda Ruins: Royal Palace Level | 亡都メルゴダ　王宮層 |
@@ -266,12 +266,12 @@ The map spots of `ui/gui_cmn/ui/00_message/common/spot_name.gmd`, by the key `SP
 | 674 | SPOT_NAME_674 | Roaring Tide Hidden Chamber | 潮騒の隠れ部屋 |
 | 675 | SPOT_NAME_675 | Knights' Depot Ruins | 騎士団補給所跡 |
 | 676 | SPOT_NAME_676 | Dreed Connecting Passage | ドリード連絡路 |
-| 677 | SPOT_NAME_677 | 波打ちの門洞〈677〉 | 波打ちの門洞 |
+| 677 | SPOT_NAME_677 |  | 波打ちの門洞 |
 | 678 | SPOT_NAME_678 | Waterfall Great Cavern | 瀑布の大岩窟 |
-| 679 | SPOT_NAME_679 | 臥竜のうろ〈679〉 | 臥竜のうろ |
-| 680 | SPOT_NAME_680 | 水流制御室〈680〉 | 水流制御室 |
-| 681 | SPOT_NAME_681 | 聖滝の間〈681〉 | 聖滝の間 |
-| 682 | SPOT_NAME_682 | 中央大水廊〈682〉 | 中央大水廊 |
+| 679 | SPOT_NAME_679 |  | 臥竜のうろ |
+| 680 | SPOT_NAME_680 |  | 水流制御室 |
+| 681 | SPOT_NAME_681 |  | 聖滝の間 |
+| 682 | SPOT_NAME_682 |  | 中央大水廊 |
 | 683 | SPOT_NAME_683 | Bloodbane Isle | 魔赤島 |
 | 684 | SPOT_NAME_684 | Bloodbane Isle Precipice | 魔赤島・絶崖 |
 | 685 | SPOT_NAME_685 | Bloodbane Isle Summit | 魔赤島・山頂 |
@@ -304,9 +304,9 @@ The map spots of `ui/gui_cmn/ui/00_message/common/spot_name.gmd`, by the key `SP
 | 713 | SPOT_NAME_713 | The Tunnel across the Bridge | 橋向かいの坑道 |
 | 714 | SPOT_NAME_714 | Fungal Colony Caves | 菌糸の襲窟 |
 | 715 | SPOT_NAME_715 | Blade Scarred Path | 刃擦れの細道 |
-| 717 | SPOT_NAME_717 | 腐臭の溜まり場〈717〉 | 腐臭の溜まり場 |
+| 717 | SPOT_NAME_717 |  | 腐臭の溜まり場 |
 | 719 | SPOT_NAME_719 | Peddler's Peril | 行商人の難所 |
-| 721 | SPOT_NAME_721 | 鉱山の大踊り場〈721〉 | 鉱山の大踊り場 |
+| 721 | SPOT_NAME_721 |  | 鉱山の大踊り場 |
 | 723 | SPOT_NAME_723 | Foreign Cape | 異邦の岬 |
 | 724 | SPOT_NAME_724 | Deep Misty Woods | 霧たなびく深森 |
 | 726 | SPOT_NAME_726 | Wispy Wasteland | 薄煙の荒れ地 |
@@ -317,8 +317,8 @@ The map spots of `ui/gui_cmn/ui/00_message/common/spot_name.gmd`, by the key `SP
 | 735 | SPOT_NAME_735 | Corrupted Ground Facing the Waterfall | 滝を臨む蝕地 |
 | 736 | SPOT_NAME_736 | Predators' Lowland | 捕食者たちの低地 |
 | 759 | SPOT_NAME_759 | Spirit Arts Hut | 武霊の庵 |
-| 771 | SPOT_NAME_771 | 眺樹の丘〈771〉 | 眺樹の丘 |
-| 803 | SPOT_NAME_803 | 聖遺の塔〈803〉 | 聖遺の塔 |
+| 771 | SPOT_NAME_771 |  | 眺樹の丘 |
+| 803 | SPOT_NAME_803 |  | 聖遺の塔 |
 | 804 | SPOT_NAME_804 | North Hidell Plains | ハイデル平原 北側 |
 | 805 | SPOT_NAME_805 | South Breya Coast | ブリア海岸 南側 |
 | 806 | SPOT_NAME_806 | East Mysree Forest | ミスリウ森林 東側 |
@@ -340,13 +340,13 @@ The map spots of `ui/gui_cmn/ui/00_message/common/spot_name.gmd`, by the key `SP
 | 824 | SPOT_NAME_824 | Infected Den Byway | 侵食魔の巣窟　脇道 |
 | 825 | SPOT_NAME_825 | The Rift's Inner Depths | 異界の狭間　深層部 |
 | 826 | SPOT_NAME_826 | Knights' Depot Ruins | 騎士団補給所跡 |
-| 828 | SPOT_NAME_828 | アーク　裏層　貯蔵所〈828〉 | アーク　裏層　貯蔵所 |
-| 829 | SPOT_NAME_829 | アーク　裏層　宝物庫〈829〉 | アーク　裏層　宝物庫 |
+| 828 | SPOT_NAME_828 |  | アーク　裏層　貯蔵所 |
+| 829 | SPOT_NAME_829 |  | アーク　裏層　宝物庫 |
 | 830 | SPOT_NAME_830 | Infected Den Byway | 侵食魔の巣窟　脇道 |
-| 831 | SPOT_NAME_831 | 灼熱の封鎖道　脇道〈831〉 | 灼熱の封鎖道　脇道 |
+| 831 | SPOT_NAME_831 |  | 灼熱の封鎖道　脇道 |
 | 832 | SPOT_NAME_832 | Frigid Ancient Passage Depths | 氷気の遺路　深部 |
-| 833 | SPOT_NAME_833 | モルトバ遺跡　左路〈833〉 | モルトバ遺跡　左路 |
-| 834 | SPOT_NAME_834 | モルトバ遺跡　右路〈834〉 | モルトバ遺跡　右路 |
+| 833 | SPOT_NAME_833 |  | モルトバ遺跡　左路 |
+| 834 | SPOT_NAME_834 |  | モルトバ遺跡　右路 |
 | 835 | SPOT_NAME_835 | Misty Illusion Terrace Surface Level | 霧幻のテラス　浅層 |
 | 836 | SPOT_NAME_836 | Misty Illusion Terrace Middle Level | 霧幻のテラス　中層 |
 | 837 | SPOT_NAME_837 | Misty Illusion Terrace Deepest Level | 霧幻のテラス　深層 |
@@ -397,97 +397,97 @@ The map spots of `ui/gui_cmn/ui/00_message/common/spot_name.gmd`, by the key `SP
 | 882 | SPOT_NAME_882 | Farana Plains | ファーラナ平原 |
 | 883 | SPOT_NAME_883 | Morrow Forest | モロー樹林 |
 | 884 | SPOT_NAME_884 | Kingal Canyon | キンガル峡谷 |
-| 885 | SPOT_NAME_885 | 始まりの洞　集いの間〈885〉 | 始まりの洞　集いの間 |
+| 885 | SPOT_NAME_885 |  | 始まりの洞　集いの間 |
 | 886 | SPOT_NAME_886 | Path to Morrow | モローへの小路 |
 | 887 | SPOT_NAME_887 | Dancing Rainbow Cave | 虹舞い洞窟 |
 | 888 | SPOT_NAME_888 | Wisteria Arbor Withering Well | 藤棚の枯井戸 |
 | 889 | SPOT_NAME_889 | Jungle Limestone Caves | 密林の鍾乳洞 |
-| 890 | SPOT_NAME_890 | 旧船頭寄合所〈890〉 | 旧船頭寄合所 |
+| 890 | SPOT_NAME_890 |  | 旧船頭寄合所 |
 | 891 | SPOT_NAME_891 | Elan Quarry Cave | エラン採石洞 |
-| 892 | SPOT_NAME_892 | キンガル遺跡路〈892〉 | キンガル遺跡路 |
+| 892 | SPOT_NAME_892 |  | キンガル遺跡路 |
 | 893 | SPOT_NAME_893 | Danandell Cave | ダナンデール洞窟 |
 | 894 | SPOT_NAME_894 | Farana Ruins | ファーラナ遺跡 |
 | 895 | SPOT_NAME_895 | Magusas Ancient Watercourse | マグサス古水路 |
 | 896 | SPOT_NAME_896 | Vegasa Corridor | ヴェイガサス回廊 |
 | 897 | SPOT_NAME_897 | Valtable Hall | ヴァルテブル・ホール |
-| 898 | SPOT_NAME_898 | タラーテ集水路〈898〉 | タラーテ集水路 |
-| 899 | SPOT_NAME_899 | タラーテ集水路〈899〉 | タラーテ集水路 |
-| 900 | SPOT_NAME_900 | 知恵の小塔〈900〉 | 知恵の小塔 |
-| 901 | SPOT_NAME_901 | 聖河の遺跡〈901〉 | 聖河の遺跡 |
-| 902 | SPOT_NAME_902 | 精霊竜のねぐら〈902〉 | 精霊竜のねぐら |
-| 903 | SPOT_NAME_903 | ダナウィンの挑堂〈903〉 | ダナウィンの挑堂 |
+| 898 | SPOT_NAME_898 |  | タラーテ集水路 |
+| 899 | SPOT_NAME_899 |  | タラーテ集水路 |
+| 900 | SPOT_NAME_900 |  | 知恵の小塔 |
+| 901 | SPOT_NAME_901 |  | 聖河の遺跡 |
+| 902 | SPOT_NAME_902 |  | 精霊竜のねぐら |
+| 903 | SPOT_NAME_903 |  | ダナウィンの挑堂 |
 | 904 | SPOT_NAME_904 | Manun Village | マヌンの集落 |
-| 905 | SPOT_NAME_905 | 始まりの洞〈905〉 | 始まりの洞 |
+| 905 | SPOT_NAME_905 |  | 始まりの洞 |
 | 906 | SPOT_NAME_906 | Morrow Cavern | モローケイヴァン |
-| 907 | SPOT_NAME_907 | 侵鬼の洞穴〈907〉 | 侵鬼の洞穴 |
+| 907 | SPOT_NAME_907 |  | 侵鬼の洞穴 |
 | 908 | SPOT_NAME_908 | Sauzanel Infected Woods | サウザネル侵林 |
-| 909 | SPOT_NAME_909 | ディプニエ大侵林〈909〉 | ディプニエ大侵林 |
-| 910 | SPOT_NAME_910 | ノーザナス侵林〈910〉 | ノーザナス侵林 |
+| 909 | SPOT_NAME_909 |  | ディプニエ大侵林 |
+| 910 | SPOT_NAME_910 |  | ノーザナス侵林 |
 | 911 | SPOT_NAME_911 | Nebula Temple | ネビュラ小神殿 |
 | 912 | SPOT_NAME_912 | Shadolean Great Temple | シェドレアン大神殿 |
 | 913 | SPOT_NAME_913 | Grinmel Ruins | グリンメル遺跡 |
-| 914 | SPOT_NAME_914 | アンビュロス大遺跡〈914〉 | アンビュロス大遺跡 |
-| 915 | SPOT_NAME_915 | ハディン地下古道〈915〉 | ハディン地下古道 |
-| 916 | SPOT_NAME_916 | 古代地下宮〈916〉 | 古代地下宮 |
+| 914 | SPOT_NAME_914 |  | アンビュロス大遺跡 |
+| 915 | SPOT_NAME_915 |  | ハディン地下古道 |
+| 916 | SPOT_NAME_916 |  | 古代地下宮 |
 | 917 | SPOT_NAME_917 | Deserted Village of Nabado | 廃村ナバド |
 | 918 | SPOT_NAME_918 | Old Residence Ruins | 古住居遺跡 |
 | 919 | SPOT_NAME_919 | Old Arena | 旧闘技場跡地 |
 | 920 | SPOT_NAME_920 | Newts' Burrow | ニュートの巣穴 |
-| 921 | SPOT_NAME_921 | 鎧幽の巨岩〈921〉 | 鎧幽の巨岩 |
+| 921 | SPOT_NAME_921 |  | 鎧幽の巨岩 |
 | 922 | SPOT_NAME_922 | Shell Dragon's Bog | 甲竜の湿原 |
-| 923 | SPOT_NAME_923 | ファーラナ中央洲〈923〉 | ファーラナ中央洲 |
-| 924 | SPOT_NAME_924 | 大翼の谷〈924〉 | 大翼の谷 |
+| 923 | SPOT_NAME_923 |  | ファーラナ中央洲 |
+| 924 | SPOT_NAME_924 |  | 大翼の谷 |
 | 925 | SPOT_NAME_925 | Purple Flower Garden | 紫花の園 |
-| 926 | SPOT_NAME_926 | 喧噪の跡地〈926〉 | 喧噪の跡地 |
+| 926 | SPOT_NAME_926 |  | 喧噪の跡地 |
 | 928 | SPOT_NAME_928 | Water Beasts' Habitat | 水獣の棲み処 |
 | 929 | SPOT_NAME_929 | Demon Wolf Territory | 魔狼の縄張り |
 | 930 | SPOT_NAME_930 | Buzzing Plateau | 羽音の高台 |
 | 931 | SPOT_NAME_931 | Forgotten Abandoned Village | 忘却の廃村 |
 | 932 | SPOT_NAME_932 | Iridescent Waterfall | 彩光の滝 |
-| 933 | SPOT_NAME_933 | 木漏れ日の川辺〈933〉 | 木漏れ日の川辺 |
-| 934 | SPOT_NAME_934 | エラン大門前〈934〉 | エラン大門前 |
-| 935 | SPOT_NAME_935 | 訪いの広場〈935〉 | 訪いの広場 |
-| 936 | SPOT_NAME_936 | 賢者の墓標〈936〉 | 賢者の墓標 |
-| 937 | SPOT_NAME_937 | 侵染の窪地〈937〉 | 侵染の窪地 |
-| 938 | SPOT_NAME_938 | 森精の隠れ家〈938〉 | 森精の隠れ家 |
-| 939 | SPOT_NAME_939 | 欠緑の林〈939〉 | 欠緑の林 |
+| 933 | SPOT_NAME_933 |  | 木漏れ日の川辺 |
+| 934 | SPOT_NAME_934 |  | エラン大門前 |
+| 935 | SPOT_NAME_935 |  | 訪いの広場 |
+| 936 | SPOT_NAME_936 |  | 賢者の墓標 |
+| 937 | SPOT_NAME_937 |  | 侵染の窪地 |
+| 938 | SPOT_NAME_938 |  | 森精の隠れ家 |
+| 939 | SPOT_NAME_939 |  | 欠緑の林 |
 | 940 | SPOT_NAME_940 | Pixies' Camp | ピクシーズキャンプ |
-| 941 | SPOT_NAME_941 | 廃村エスリグ〈941〉 | 廃村エスリグ |
-| 942 | SPOT_NAME_942 | モロー古跡〈942〉 | モロー古跡 |
-| 943 | SPOT_NAME_943 | 立ち病みの森〈943〉 | 立ち病みの森 |
-| 944 | SPOT_NAME_944 | 暗樹の大淵〈944〉 | 暗樹の大淵 |
-| 945 | SPOT_NAME_945 | キンガル西岸〈945〉 | キンガル西岸 |
+| 941 | SPOT_NAME_941 |  | 廃村エスリグ |
+| 942 | SPOT_NAME_942 |  | モロー古跡 |
+| 943 | SPOT_NAME_943 |  | 立ち病みの森 |
+| 944 | SPOT_NAME_944 |  | 暗樹の大淵 |
+| 945 | SPOT_NAME_945 |  | キンガル西岸 |
 | 946 | SPOT_NAME_946 | Crushing Rock Riverbank | 岩砕きの河岸 |
-| 947 | SPOT_NAME_947 | 腐肉のほとり〈947〉 | 腐肉のほとり |
-| 948 | SPOT_NAME_948 | 大神殿前広場〈948〉 | 大神殿前広場 |
-| 949 | SPOT_NAME_949 | 水底の古道〈949〉 | 水底の古道 |
-| 950 | SPOT_NAME_950 | 廃村クラーハ〈950〉 | 廃村クラーハ |
+| 947 | SPOT_NAME_947 |  | 腐肉のほとり |
+| 948 | SPOT_NAME_948 |  | 大神殿前広場 |
+| 949 | SPOT_NAME_949 |  | 水底の古道 |
+| 950 | SPOT_NAME_950 |  | 廃村クラーハ |
 | 952 | SPOT_NAME_952 | Sanctuary Gate | 聖域の門 |
-| 953 | SPOT_NAME_953 | 円形舞踊場〈953〉 | 円形舞踊場 |
+| 953 | SPOT_NAME_953 |  | 円形舞踊場 |
 | 955 | SPOT_NAME_955 | Shadolean Great Temple Treasury | シェドレアン大神殿　宝物庫 |
-| 956 | SPOT_NAME_956 | 殲滅指定区域　右方〈956〉 | 殲滅指定区域　右方 |
-| 957 | SPOT_NAME_957 | 殲滅指定区域　左方〈957〉 | 殲滅指定区域　左方 |
-| 958 | SPOT_NAME_958 | 滝裏の青洞〈958〉 | 滝裏の青洞 |
-| 959 | SPOT_NAME_959 | イヴァノスの塔〈959〉 | イヴァノスの塔 |
-| 960 | SPOT_NAME_960 | 聖雫の間〈960〉 | 聖雫の間 |
+| 956 | SPOT_NAME_956 |  | 殲滅指定区域　右方 |
+| 957 | SPOT_NAME_957 |  | 殲滅指定区域　左方 |
+| 958 | SPOT_NAME_958 |  | 滝裏の青洞 |
+| 959 | SPOT_NAME_959 |  | イヴァノスの塔 |
+| 960 | SPOT_NAME_960 |  | 聖雫の間 |
 | 961 | SPOT_NAME_961 | Farana Plains Center | ファーラナ平原 中央 |
 | 962 | SPOT_NAME_962 | Wharf | 船着き場 |
 | 963 | SPOT_NAME_963 | Elan Water Grove Depths | エラン水林 深層 |
 | 964 | SPOT_NAME_964 | Morrow Forest Depths | モロー樹林 深層 |
 | 965 | SPOT_NAME_965 | Kingal Canyon Depths | キンガル峡谷 深層 |
 | 966 | SPOT_NAME_966 | Clan Hall | クラン拠点 |
-| 967 | SPOT_NAME_967 | 殲滅指定区域　最奥下層〈967〉 | 殲滅指定区域　最奥下層 |
-| 968 | SPOT_NAME_968 | 殲滅指定区域　最奥上層右〈968〉 | 殲滅指定区域　最奥上層右 |
-| 969 | SPOT_NAME_969 | 殲滅指定区域　最奥上層左〈969〉 | 殲滅指定区域　最奥上層左 |
-| 970 | SPOT_NAME_970 | シェドレアン大神殿　最奥前〈970〉 | シェドレアン大神殿　最奥前 |
+| 967 | SPOT_NAME_967 |  | 殲滅指定区域　最奥下層 |
+| 968 | SPOT_NAME_968 |  | 殲滅指定区域　最奥上層右 |
+| 969 | SPOT_NAME_969 |  | 殲滅指定区域　最奥上層左 |
+| 970 | SPOT_NAME_970 |  | シェドレアン大神殿　最奥前 |
 | 971 | SPOT_NAME_971 | Danandell Cave Passage | ダナンデール洞窟　通路 |
 | 972 | SPOT_NAME_972 | Danandell Cave Depths | ダナンデール洞窟　深部 |
 | 973 | SPOT_NAME_973 | Danandell Cave Innermost Depths | ダナンデール洞窟　最深部 |
 | 974 | SPOT_NAME_974 | Shadolean Great Temple Center | シェドレアン大神殿　中央部 |
 | 975 | SPOT_NAME_975 | Farana Ruins Depths | ファーラナ遺跡　深部 |
 | 976 | SPOT_NAME_976 | Dancing Rainbow Cave Depths | 虹舞い洞窟　深部 |
-| 977 | SPOT_NAME_977 | 侵鬼の洞穴　中央通路〈977〉 | 侵鬼の洞穴　中央通路 |
-| 978 | SPOT_NAME_978 | 侵鬼の洞穴　最深部〈978〉 | 侵鬼の洞穴　最深部 |
+| 977 | SPOT_NAME_977 |  | 侵鬼の洞穴　中央通路 |
+| 978 | SPOT_NAME_978 |  | 侵鬼の洞穴　最深部 |
 | 979 | SPOT_NAME_979 | Nebula Temple Center | ネビュラ小神殿　中央部 |
 | 980 | SPOT_NAME_980 | Nebula Temple Corridor | ネビュラ小神殿　回廊 |
 | 981 | SPOT_NAME_981 | Nebula Temple Depths | ネビュラ小神殿　深部 |
@@ -496,7 +496,7 @@ The map spots of `ui/gui_cmn/ui/00_message/common/spot_name.gmd`, by the key `SP
 | 984 | SPOT_NAME_984 | Wisteria Arbor Withering Well Center Passage | 藤棚の枯井戸　中央通路 |
 | 985 | SPOT_NAME_985 | Wisteria Arbor Withering Well Innermost Depths | 藤棚の枯井戸　最深部 |
 | 986 | SPOT_NAME_986 | Grinmel Ruins Center Passage | グリンメル遺跡　中央通路 |
-| 987 | SPOT_NAME_987 | グリンメル遺跡　中深部〈987〉 | グリンメル遺跡　中深部 |
+| 987 | SPOT_NAME_987 |  | グリンメル遺跡　中深部 |
 | 988 | SPOT_NAME_988 | Grinmel Ruins Innermost Depths | グリンメル遺跡　最深部 |
 | 989 | SPOT_NAME_989 | Morrow Cavern Depths | モローケイヴァン　深部 |
 | 990 | SPOT_NAME_990 | Morrow Cavern Innermost Depths | モローケイヴァン　最深部 |
@@ -508,35 +508,35 @@ The map spots of `ui/gui_cmn/ui/00_message/common/spot_name.gmd`, by the key `SP
 | 996 | SPOT_NAME_996 | Valtable Hall Deep Underground | ヴァルテブル・ホール　地下深部 |
 | 997 | SPOT_NAME_997 | Valtable Hall Deepest Underground | ヴァルテブル・ホール　地下最深部 |
 | 998 | SPOT_NAME_998 | Valtable Hall Upper Area | ヴァルテブル・ホール　上部 |
-| 999 | SPOT_NAME_999 | 旧船頭寄合所　中央広場〈999〉 | 旧船頭寄合所　中央広場 |
-| 1000 | SPOT_NAME_1000 | 旧船頭寄合所　深部通路〈1000〉 | 旧船頭寄合所　深部通路 |
-| 1001 | SPOT_NAME_1001 | 旧船頭寄合所　最深部〈1001〉 | 旧船頭寄合所　最深部 |
-| 1002 | SPOT_NAME_1002 | アンビュロス大遺跡　中央部〈1002〉 | アンビュロス大遺跡　中央部 |
-| 1003 | SPOT_NAME_1003 | アンビュロス大遺跡　深部〈1003〉 | アンビュロス大遺跡　深部 |
-| 1004 | SPOT_NAME_1004 | タラーテ集水路　中央通路〈1004〉 | タラーテ集水路　中央通路 |
-| 1005 | SPOT_NAME_1005 | タラーテ集水路　最深部〈1005〉 | タラーテ集水路　最深部 |
-| 1006 | SPOT_NAME_1006 | 聖河の遺跡　中央通路〈1006〉 | 聖河の遺跡　中央通路 |
-| 1007 | SPOT_NAME_1007 | 聖河の遺跡　中心部〈1007〉 | 聖河の遺跡　中心部 |
-| 1008 | SPOT_NAME_1008 | エラン採石洞　中央部〈1008〉 | エラン採石洞　中央部 |
+| 999 | SPOT_NAME_999 |  | 旧船頭寄合所　中央広場 |
+| 1000 | SPOT_NAME_1000 |  | 旧船頭寄合所　深部通路 |
+| 1001 | SPOT_NAME_1001 |  | 旧船頭寄合所　最深部 |
+| 1002 | SPOT_NAME_1002 |  | アンビュロス大遺跡　中央部 |
+| 1003 | SPOT_NAME_1003 |  | アンビュロス大遺跡　深部 |
+| 1004 | SPOT_NAME_1004 |  | タラーテ集水路　中央通路 |
+| 1005 | SPOT_NAME_1005 |  | タラーテ集水路　最深部 |
+| 1006 | SPOT_NAME_1006 |  | 聖河の遺跡　中央通路 |
+| 1007 | SPOT_NAME_1007 |  | 聖河の遺跡　中心部 |
+| 1008 | SPOT_NAME_1008 |  | エラン採石洞　中央部 |
 | 1009 | SPOT_NAME_1009 | Elan Quarry Cave Innermost Depths | エラン採石洞　最深部 |
-| 1010 | SPOT_NAME_1010 | ハディン地下古道　中央部〈1010〉 | ハディン地下古道　中央部 |
-| 1011 | SPOT_NAME_1011 | ハディン地下古道　深部〈1011〉 | ハディン地下古道　深部 |
-| 1012 | SPOT_NAME_1012 | 古代地下宮　2階〈1012〉 | 古代地下宮　2階 |
-| 1013 | SPOT_NAME_1013 | 古代地下宮　最深部〈1013〉 | 古代地下宮　最深部 |
-| 1014 | SPOT_NAME_1014 | 古代地下宮　隠し部屋〈1014〉 | 古代地下宮　隠し部屋 |
+| 1010 | SPOT_NAME_1010 |  | ハディン地下古道　中央部 |
+| 1011 | SPOT_NAME_1011 |  | ハディン地下古道　深部 |
+| 1012 | SPOT_NAME_1012 |  | 古代地下宮　2階 |
+| 1013 | SPOT_NAME_1013 |  | 古代地下宮　最深部 |
+| 1014 | SPOT_NAME_1014 |  | 古代地下宮　隠し部屋 |
 | 1015 | SPOT_NAME_1015 | Dancing Rainbow Cave: Dangerous Area | 虹舞い洞窟　危険区域 |
 | 1016 | SPOT_NAME_1016 | Grinmel Ruins: Dangerous Area | グリンメル遺跡　危険区域 |
 | 1017 | SPOT_NAME_1017 | Morrow Cavern: Dangerous Area | モローケイヴァン　危険区域 |
 | 1018 | SPOT_NAME_1018 | Farana Ruins: Dangerous Area | ファーラナ遺跡　危険区域 |
-| 1019 | SPOT_NAME_1019 | 旧船頭寄合所　危険区域〈1019〉 | 旧船頭寄合所　危険区域 |
-| 1020 | SPOT_NAME_1020 | タラーテ集水路　危険区域〈1020〉 | タラーテ集水路　危険区域 |
-| 1021 | SPOT_NAME_1021 | ハディン地下古道　危険区域〈1021〉 | ハディン地下古道　危険区域 |
-| 1022 | SPOT_NAME_1022 | ノーザナス侵林　危険区域〈1022〉 | ノーザナス侵林　危険区域 |
+| 1019 | SPOT_NAME_1019 |  | 旧船頭寄合所　危険区域 |
+| 1020 | SPOT_NAME_1020 |  | タラーテ集水路　危険区域 |
+| 1021 | SPOT_NAME_1021 |  | ハディン地下古道　危険区域 |
+| 1022 | SPOT_NAME_1022 |  | ノーザナス侵林　危険区域 |
 | 1023 | SPOT_NAME_1023 | Magusas Ancient Watercourse Entrance | マグサス古水路　入り口 |
 | 1024 | SPOT_NAME_1024 | Magusas Ancient Watercourse Innermost | マグサス古水路　最奥 |
 | 1025 | SPOT_NAME_1025 | Shopping District Alley | 商店区 裏通り |
 | 1026 | SPOT_NAME_1026 | Outside the Audience Chamber | 謁見の間 手前 |
-| 1027 | SPOT_NAME_1027 | 聖河の遺跡 船着き場〈1027〉 | 聖河の遺跡 船着き場 |
+| 1027 | SPOT_NAME_1027 |  | 聖河の遺跡 船着き場 |
 | 1028 | SPOT_NAME_1028 | Farana Plains Wharf | ファーラナ平原 船着き場 |
 | 1029 | SPOT_NAME_1029 | Elan Water Grove Wharf | エラン水林 船着き場 |
 | 1030 | SPOT_NAME_1030 | Path to Morrow Wharf | モローへの小路 船着き場 |

@@ -1,9 +1,9 @@
 # Stage names
 
 !!! note "Where the text comes from"
-    *Name (JP)* is the game's own Japanese text, read from the message files of an unpatched client (build 02030010 for the stage, area, spot, land, job and item names, build 01010004, [season](../glossary.md#season) 1, for the enemy, NPC and [quest](../glossary.md#quest) names; a name that a table row points at comes through that build's own copy of the table, so it is the same id's). *Name (EN)* is the text the documented client, build 02030004, carries in the same message file under the same key: a translation patch wrote it there (the community's riftcrystal DDON-Translation data, which has no licence file), so it is that client's text as it stands, not the game's. How the names resolve: [Names](index.md).
+    *Name (JP)* is the game's own Japanese text, read from the message files of an unpatched client (build 02030010 for the stage, area, spot, land, job and item names, build 01010004, [season](../glossary.md#season) 1, for the enemy, NPC and [quest](../glossary.md#quest) names; a name that a table row points at comes through that build's own copy of the table, so it is the same id's). *Name (EN)* is the text the documented client, build 02030004, carries in the same message file under the same key: a translation patch wrote it there (the community's riftcrystal DDON-Translation data, which has no licence file), so it is that client's text as it stands, not the game's. A name the patch left in Japanese (often with its message index after it, `〈231〉`) has no *Name (EN)*: it is the game's Japanese, so it is *Name (JP)* where neither unpatched build gives the id one. How the names resolve: [Names](index.md).
 
-Every [stage](../glossary.md#stage) of the stage list (`base/scr/stage_list.slt`, rStageList) with its name. `mStageNo` is the number of the stage's files (`st%04d`); `mMessageId` is the index of its name in `ui/gui_cmn/ui/00_message/common/stage_list.gmd`, whose key `STAGE_NAME_<n>` carries the stage id the server uses. The area is the area stage list's (`game_common/scr/area_stage_list.ars`: stage number, area id), named by `area_list.gmd`'s `AREA_NAME_<id>`. The type is `mType`, with [ddon-extractor](../glossary.md#ddon-extractor)'s names ([DWARF](../glossary.md#dwarf) has no enum for it). 371 ids; 371 with a name, 371 with the Japanese.
+Every [stage](../glossary.md#stage) of the stage list (`base/scr/stage_list.slt`, rStageList) with its name. `mStageNo` is the number of the stage's files (`st%04d`); `mMessageId` is the index of its name in `ui/gui_cmn/ui/00_message/common/stage_list.gmd`, whose key `STAGE_NAME_<n>` carries the stage id the server uses. The area is the area stage list's (`game_common/scr/area_stage_list.ars`: stage number, area id), named by `area_list.gmd`'s `AREA_NAME_<id>`. The type is `mType`, with [ddon-extractor](../glossary.md#ddon-extractor)'s names ([DWARF](../glossary.md#dwarf) has no enum for it). 371 ids; 257 with a name, 371 with the Japanese.
 
 | Stage number | Key | Type | Name (EN) | Name (JP) | Area | Area name (EN) | Area name (JP) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -132,7 +132,7 @@ Every [stage](../glossary.md#stage) of the stage list (`base/scr/stage_list.slt`
 | 540 | STAGE_NAME_125 | DUNGEON | Fort's Old Well | 城の古井戸 | 5 | Dowe Valley | ダウ渓谷 |
 | 541 | STAGE_NAME_126 | DUNGEON | Tel's Withered Well | テルの枯れ井戸 | 1 | Hidell Plains | ハイデル平原 |
 | 542 | STAGE_NAME_127 | DUNGEON | Village's Abandoned Well | 村の枯れ井戸 | 5 | Dowe Valley | ダウ渓谷 |
-| 543 | STAGE_NAME_128 | DUNGEON | 旧鉱泉湧き口〈128〉 | 旧鉱泉湧き口 | 4 | Volden Mines | ボルド鉱山 |
+| 543 | STAGE_NAME_128 | DUNGEON |  | 旧鉱泉湧き口 | 4 | Volden Mines | ボルド鉱山 |
 | 544 | STAGE_NAME_129 | DUNGEON | Common Waterhole | 生活用水汲み場 | 9 | Northern Betland Plains | バートランド平原北部 |
 | 545 | STAGE_NAME_130 | DUNGEON | Decaying Well | 朽ちかけた井戸 | 9 | Northern Betland Plains | バートランド平原北部 |
 | 546 | STAGE_NAME_131 | DUNGEON | Keening Well | 啼き井戸 | 11 | Eastern Zandora | ザンドラ東部 |
@@ -177,88 +177,88 @@ Every [stage](../glossary.md#stage) of the stage list (`base/scr/stage_list.slt`
 | 726 | STAGE_NAME_171 | DUNGEON | Bower Old Well | 木陰の古井戸 | 6 | Mysree Grove | ミスリウ森林深部 |
 | 727 | STAGE_NAME_172 | DUNGEON | Fairy's Withered Well | 妖精の枯れ井戸 | 7 | Deenan Woods | ディナン深層林 |
 | 730 | STAGE_NAME_173 | DUNGEON | Underground Crypt | 地下納骨堂 | 9 | Northern Betland Plains | バートランド平原北部 |
-| 0 | STAGE_NAME_174 | DUNGEON | st0000 テストステージ〈174〉 | st0000 テストステージ |  |  |  |
-| 1 | STAGE_NAME_175 | DUNGEON | st0001 裏読み検証ステージ〈175〉 | st0001 裏読み検証ステージ |  |  |  |
-| 2 | STAGE_NAME_176 | DUNGEON | st0002 ランダム検証ステージ〈176〉 | st0002 ランダム検証ステージ |  |  |  |
-| 3 | STAGE_NAME_177 | DUNGEON | st0003 カスタム検証ステージ〈177〉 | st0003 カスタム検証ステージ |  |  |  |
-| 4 | STAGE_NAME_178 | DUNGEON | st0004 旧パーツ編集ステージ〈178〉 | st0004 旧パーツ編集ステージ |  |  |  |
-| 5 | STAGE_NAME_179 | DUNGEON | st0005 旧サウンド検証部屋〈179〉 | st0005 旧サウンド検証部屋 |  |  |  |
-| 6 | STAGE_NAME_180 | DUNGEON | st0006 ワールドオフセット動作確認部屋〈180〉 | st0006 ワールドオフセット動作確認部屋 |  |  |  |
-| 7 | STAGE_NAME_181 | DUNGEON | st0007 効果マテリアル部屋〈181〉 | st0007 効果マテリアル部屋 |  |  |  |
-| 8 | STAGE_NAME_182 | DUNGEON | st0008 ＡＩ検証部屋〈182〉 | st0008 ＡＩ検証部屋 |  |  |  |
-| 9 | STAGE_NAME_183 | DUNGEON | st0009 天候検証ステージ〈183〉 | st0009 天候検証ステージ |  |  |  |
-| 10 | STAGE_NAME_184 | DUNGEON | st0010 背景検証部屋〈184〉 | st0010 背景検証部屋 |  |  |  |
-| 11 | STAGE_NAME_185 | DUNGEON | st0011 パーツ編集ステージ（skyあり）〈185〉 | st0011 パーツ編集ステージ（skyあり） |  |  |  |
-| 12 | STAGE_NAME_186 | DUNGEON | st0012 パーツ編集ステージ（skyなし）〈186〉 | st0012 パーツ編集ステージ（skyなし） |  |  |  |
-| 13 | STAGE_NAME_187 | DUNGEON | st0013 クライム検証部屋〈187〉 | st0013 クライム検証部屋 |  |  |  |
-| 14 | STAGE_NAME_188 | DUNGEON | st0014 サウンド検証部屋2〈188〉 | st0014 サウンド検証部屋2 |  |  |  |
-| 15 | STAGE_NAME_189 | DUNGEON | st0015 モデル基準部屋（フィールド）〈189〉 | st0015 モデル基準部屋（フィールド） |  |  |  |
-| 16 | STAGE_NAME_190 | DUNGEON | st0016 モデル基準部屋（ダンジョン）〈190〉 | st0016 モデル基準部屋（ダンジョン） |  |  |  |
-| 17 | STAGE_NAME_191 | DUNGEON | st0017 イベント検証部屋〈191〉 | st0017 イベント検証部屋 |  |  |  |
-| 18 | STAGE_NAME_192 | DUNGEON | st0018 ＯＭ検証部屋〈192〉 | st0018 ＯＭ検証部屋 |  |  |  |
-| 20 | STAGE_NAME_193 | DUNGEON | st0020 テスト部屋（松田）〈193〉 | st0020 テスト部屋（松田） |  |  |  |
-| 21 | STAGE_NAME_194 | DUNGEON | st0021 テスト部屋（Ｋ２吉田）〈194〉 | st0021 テスト部屋（Ｋ２吉田） |  |  |  |
-| 22 | STAGE_NAME_195 | DUNGEON | st0022 テスト部屋（Ｋ２近藤）〈195〉 | st0022 テスト部屋（Ｋ２近藤） |  |  |  |
-| 23 | STAGE_NAME_196 | DUNGEON | st0023 テスト部屋（藤川）〈196〉 | st0023 テスト部屋（藤川） |  |  |  |
-| 24 | STAGE_NAME_197 | DUNGEON | st0024 テスト部屋（西増）〈197〉 | st0024 テスト部屋（西増） |  |  |  |
-| 25 | STAGE_NAME_198 | DUNGEON | st0025 テスト部屋（北垣内）〈198〉 | st0025 テスト部屋（北垣内） |  |  |  |
-| 26 | STAGE_NAME_199 | DUNGEON | st0026 テスト部屋（向井）〈199〉 | st0026 テスト部屋（向井） |  |  |  |
-| 27 | STAGE_NAME_200 | DUNGEON | st0027 テスト部屋（大宅）〈200〉 | st0027 テスト部屋（大宅） |  |  |  |
-| 28 | STAGE_NAME_201 | DUNGEON | st0028 テスト部屋（浦郷）〈201〉 | st0028 テスト部屋（浦郷） |  |  |  |
-| 29 | STAGE_NAME_202 | DUNGEON | st0029 テスト部屋（渡辺）〈202〉 | st0029 テスト部屋（渡辺） |  |  |  |
-| 30 | STAGE_NAME_203 | DUNGEON | st0030 テスト部屋（ジュンウェイ）〈203〉 | st0030 テスト部屋（ジュンウェイ） |  |  |  |
-| 31 | STAGE_NAME_204 | DUNGEON | st0031 テスト部屋（川崎）〈204〉 | st0031 テスト部屋（川崎） |  |  |  |
-| 32 | STAGE_NAME_205 | DUNGEON | st0032 テスト部屋（坂本）〈205〉 | st0032 テスト部屋（坂本） |  |  |  |
-| 33 | STAGE_NAME_206 | DUNGEON | st0033 テスト部屋（山本(高)）〈206〉 | st0033 テスト部屋（山本(高)） |  |  |  |
-| 34 | STAGE_NAME_207 | DUNGEON | st0034 テスト部屋（坂野）〈207〉 | st0034 テスト部屋（坂野） |  |  |  |
-| 35 | STAGE_NAME_208 | DUNGEON | st0035 テスト部屋（浜島）〈208〉 | st0035 テスト部屋（浜島） |  |  |  |
-| 36 | STAGE_NAME_209 | DUNGEON | st0036 テスト部屋（田村）〈209〉 | st0036 テスト部屋（田村） |  |  |  |
-| 37 | STAGE_NAME_210 | DUNGEON | st0037 テスト部屋（伊藤(軍曹)）〈210〉 | st0037 テスト部屋（伊藤(軍曹)） |  |  |  |
-| 38 | STAGE_NAME_211 | DUNGEON | st0038 テスト部屋（品川）〈211〉 | st0038 テスト部屋（品川） |  |  |  |
-| 39 | STAGE_NAME_212 | DUNGEON | st0039 テスト部屋（今野）〈212〉 | st0039 テスト部屋（今野） |  |  |  |
-| 40 | STAGE_NAME_213 | DUNGEON | st0040 テスト部屋（市川）〈213〉 | st0040 テスト部屋（市川） |  |  |  |
-| 41 | STAGE_NAME_214 | DUNGEON | st0041 テスト部屋（レイドボス）〈214〉 | st0041 テスト部屋（レイドボス） |  |  |  |
-| 42 | STAGE_NAME_215 | DUNGEON | st0042 テスト部屋（樫本）〈215〉 | st0042 テスト部屋（樫本） |  |  |  |
-| 43 | STAGE_NAME_216 | DUNGEON | st0043 テスト部屋（中谷）〈216〉 | st0043 テスト部屋（中谷） |  |  |  |
-| 44 | STAGE_NAME_217 | DUNGEON | st0044 テスト部屋（馬来）〈217〉 | st0044 テスト部屋（馬来） |  |  |  |
-| 45 | STAGE_NAME_218 | DUNGEON | st0045 テスト部屋（石橋）〈218〉 | st0045 テスト部屋（石橋） |  |  |  |
-| 46 | STAGE_NAME_219 | DUNGEON | st0046 テスト部屋（上田）〈219〉 | st0046 テスト部屋（上田） |  |  |  |
-| 50 | STAGE_NAME_220 | DUNGEON | st0050 企画検証部屋 00〈220〉 | st0050 企画検証部屋 00 |  |  |  |
-| 51 | STAGE_NAME_221 | DUNGEON | st0051 企画検証部屋 01〈221〉 | st0051 企画検証部屋 01 |  |  |  |
-| 52 | STAGE_NAME_222 | DUNGEON | st0052 企画検証部屋 02〈222〉 | st0052 企画検証部屋 02 |  |  |  |
-| 53 | STAGE_NAME_223 | DUNGEON | st0053 企画検証部屋 03〈223〉 | st0053 企画検証部屋 03 |  |  |  |
-| 54 | STAGE_NAME_224 | DUNGEON | st0054 企画検証部屋 04〈224〉 | st0054 企画検証部屋 04 |  |  |  |
-| 55 | STAGE_NAME_225 | DUNGEON | st0055 企画検証部屋 05〈225〉 | st0055 企画検証部屋 05 |  |  |  |
-| 56 | STAGE_NAME_226 | DUNGEON | st0056 企画検証部屋 06〈226〉 | st0056 企画検証部屋 06 |  |  |  |
-| 57 | STAGE_NAME_227 | DUNGEON | st0057 企画検証部屋 07〈227〉 | st0057 企画検証部屋 07 |  |  |  |
-| 58 | STAGE_NAME_228 | DUNGEON | st0058 企画検証部屋 08〈228〉 | st0058 企画検証部屋 08 |  |  |  |
-| 59 | STAGE_NAME_229 | DUNGEON | st0059 企画検証部屋 09〈229〉 | st0059 企画検証部屋 09 |  |  |  |
+| 0 | STAGE_NAME_174 | DUNGEON |  | st0000 テストステージ |  |  |  |
+| 1 | STAGE_NAME_175 | DUNGEON |  | st0001 裏読み検証ステージ |  |  |  |
+| 2 | STAGE_NAME_176 | DUNGEON |  | st0002 ランダム検証ステージ |  |  |  |
+| 3 | STAGE_NAME_177 | DUNGEON |  | st0003 カスタム検証ステージ |  |  |  |
+| 4 | STAGE_NAME_178 | DUNGEON |  | st0004 旧パーツ編集ステージ |  |  |  |
+| 5 | STAGE_NAME_179 | DUNGEON |  | st0005 旧サウンド検証部屋 |  |  |  |
+| 6 | STAGE_NAME_180 | DUNGEON |  | st0006 ワールドオフセット動作確認部屋 |  |  |  |
+| 7 | STAGE_NAME_181 | DUNGEON |  | st0007 効果マテリアル部屋 |  |  |  |
+| 8 | STAGE_NAME_182 | DUNGEON |  | st0008 ＡＩ検証部屋 |  |  |  |
+| 9 | STAGE_NAME_183 | DUNGEON |  | st0009 天候検証ステージ |  |  |  |
+| 10 | STAGE_NAME_184 | DUNGEON |  | st0010 背景検証部屋 |  |  |  |
+| 11 | STAGE_NAME_185 | DUNGEON |  | st0011 パーツ編集ステージ（skyあり） |  |  |  |
+| 12 | STAGE_NAME_186 | DUNGEON |  | st0012 パーツ編集ステージ（skyなし） |  |  |  |
+| 13 | STAGE_NAME_187 | DUNGEON |  | st0013 クライム検証部屋 |  |  |  |
+| 14 | STAGE_NAME_188 | DUNGEON |  | st0014 サウンド検証部屋2 |  |  |  |
+| 15 | STAGE_NAME_189 | DUNGEON |  | st0015 モデル基準部屋（フィールド） |  |  |  |
+| 16 | STAGE_NAME_190 | DUNGEON |  | st0016 モデル基準部屋（ダンジョン） |  |  |  |
+| 17 | STAGE_NAME_191 | DUNGEON |  | st0017 イベント検証部屋 |  |  |  |
+| 18 | STAGE_NAME_192 | DUNGEON |  | st0018 ＯＭ検証部屋 |  |  |  |
+| 20 | STAGE_NAME_193 | DUNGEON |  | st0020 テスト部屋（松田） |  |  |  |
+| 21 | STAGE_NAME_194 | DUNGEON |  | st0021 テスト部屋（Ｋ２吉田） |  |  |  |
+| 22 | STAGE_NAME_195 | DUNGEON |  | st0022 テスト部屋（Ｋ２近藤） |  |  |  |
+| 23 | STAGE_NAME_196 | DUNGEON |  | st0023 テスト部屋（藤川） |  |  |  |
+| 24 | STAGE_NAME_197 | DUNGEON |  | st0024 テスト部屋（西増） |  |  |  |
+| 25 | STAGE_NAME_198 | DUNGEON |  | st0025 テスト部屋（北垣内） |  |  |  |
+| 26 | STAGE_NAME_199 | DUNGEON |  | st0026 テスト部屋（向井） |  |  |  |
+| 27 | STAGE_NAME_200 | DUNGEON |  | st0027 テスト部屋（大宅） |  |  |  |
+| 28 | STAGE_NAME_201 | DUNGEON |  | st0028 テスト部屋（浦郷） |  |  |  |
+| 29 | STAGE_NAME_202 | DUNGEON |  | st0029 テスト部屋（渡辺） |  |  |  |
+| 30 | STAGE_NAME_203 | DUNGEON |  | st0030 テスト部屋（ジュンウェイ） |  |  |  |
+| 31 | STAGE_NAME_204 | DUNGEON |  | st0031 テスト部屋（川崎） |  |  |  |
+| 32 | STAGE_NAME_205 | DUNGEON |  | st0032 テスト部屋（坂本） |  |  |  |
+| 33 | STAGE_NAME_206 | DUNGEON |  | st0033 テスト部屋（山本(高)） |  |  |  |
+| 34 | STAGE_NAME_207 | DUNGEON |  | st0034 テスト部屋（坂野） |  |  |  |
+| 35 | STAGE_NAME_208 | DUNGEON |  | st0035 テスト部屋（浜島） |  |  |  |
+| 36 | STAGE_NAME_209 | DUNGEON |  | st0036 テスト部屋（田村） |  |  |  |
+| 37 | STAGE_NAME_210 | DUNGEON |  | st0037 テスト部屋（伊藤(軍曹)） |  |  |  |
+| 38 | STAGE_NAME_211 | DUNGEON |  | st0038 テスト部屋（品川） |  |  |  |
+| 39 | STAGE_NAME_212 | DUNGEON |  | st0039 テスト部屋（今野） |  |  |  |
+| 40 | STAGE_NAME_213 | DUNGEON |  | st0040 テスト部屋（市川） |  |  |  |
+| 41 | STAGE_NAME_214 | DUNGEON |  | st0041 テスト部屋（レイドボス） |  |  |  |
+| 42 | STAGE_NAME_215 | DUNGEON |  | st0042 テスト部屋（樫本） |  |  |  |
+| 43 | STAGE_NAME_216 | DUNGEON |  | st0043 テスト部屋（中谷） |  |  |  |
+| 44 | STAGE_NAME_217 | DUNGEON |  | st0044 テスト部屋（馬来） |  |  |  |
+| 45 | STAGE_NAME_218 | DUNGEON |  | st0045 テスト部屋（石橋） |  |  |  |
+| 46 | STAGE_NAME_219 | DUNGEON |  | st0046 テスト部屋（上田） |  |  |  |
+| 50 | STAGE_NAME_220 | DUNGEON |  | st0050 企画検証部屋 00 |  |  |  |
+| 51 | STAGE_NAME_221 | DUNGEON |  | st0051 企画検証部屋 01 |  |  |  |
+| 52 | STAGE_NAME_222 | DUNGEON |  | st0052 企画検証部屋 02 |  |  |  |
+| 53 | STAGE_NAME_223 | DUNGEON |  | st0053 企画検証部屋 03 |  |  |  |
+| 54 | STAGE_NAME_224 | DUNGEON |  | st0054 企画検証部屋 04 |  |  |  |
+| 55 | STAGE_NAME_225 | DUNGEON |  | st0055 企画検証部屋 05 |  |  |  |
+| 56 | STAGE_NAME_226 | DUNGEON |  | st0056 企画検証部屋 06 |  |  |  |
+| 57 | STAGE_NAME_227 | DUNGEON |  | st0057 企画検証部屋 07 |  |  |  |
+| 58 | STAGE_NAME_228 | DUNGEON |  | st0058 企画検証部屋 08 |  |  |  |
+| 59 | STAGE_NAME_229 | DUNGEON |  | st0059 企画検証部屋 09 |  |  |  |
 | 101 | STAGE_NAME_230 | FIELD | Battlefield outside Gritten Fort | グリッテン砦前　戦野 | 1 | Hidell Plains | ハイデル平原 |
-| 728 | STAGE_NAME_231 | DUNGEON | 旧水汲み場〈231〉 | 旧水汲み場 | 3 | Mysree Forest | ミスリウ森林 |
-| 150 | STAGE_NAME_232 | NONE | ムービー再生部屋 (st0150)〈232〉 | ムービー再生部屋 (st0150) |  |  |  |
-| 160 | STAGE_NAME_233 | NONE | キャラエディット部屋(st0160)〈233〉 | キャラエディット部屋(st0160) |  |  |  |
-| 19 | STAGE_NAME_234 | DUNGEON | st0019 パーツダンジョン検証部屋〈234〉 | st0019 パーツダンジョン検証部屋 |  |  |  |
-| 60 | STAGE_NAME_235 | DUNGEON | st0060 OM検証部屋（機能ありOM）〈235〉 | st0060 OM検証部屋（機能ありOM） |  |  |  |
-| 61 | STAGE_NAME_236 | DUNGEON | st0061 OM検証部屋（機能なしOM）〈236〉 | st0061 OM検証部屋（機能なしOM） |  |  |  |
+| 728 | STAGE_NAME_231 | DUNGEON |  | 旧水汲み場 | 3 | Mysree Forest | ミスリウ森林 |
+| 150 | STAGE_NAME_232 | NONE |  | ムービー再生部屋 (st0150) |  |  |  |
+| 160 | STAGE_NAME_233 | NONE |  | キャラエディット部屋(st0160) |  |  |  |
+| 19 | STAGE_NAME_234 | DUNGEON |  | st0019 パーツダンジョン検証部屋 |  |  |  |
+| 60 | STAGE_NAME_235 | DUNGEON |  | st0060 OM検証部屋（機能ありOM） |  |  |  |
+| 61 | STAGE_NAME_236 | DUNGEON |  | st0061 OM検証部屋（機能なしOM） |  |  |  |
 | 625 | STAGE_NAME_237 | SAFE_AREA | Mergoda Residential Area | メルゴダ居住区 | 12 | Mergoda Ruins | 亡都メルゴダ |
 | 731 | STAGE_NAME_238 | DUNGEON | Hidell Catacombs Depths | ハイデル地下霊廟　深部 | 1 | Hidell Plains | ハイデル平原 |
 | 732 | STAGE_NAME_239 | DUNGEON | Hidell Catacombs Innermost Depths | ハイデル地下霊廟　最深部 | 1 | Hidell Plains | ハイデル平原 |
 | 576 | STAGE_NAME_240 | DUNGEON | The Ark | アーク | 1 | Hidell Plains | ハイデル平原 |
-| 62 | STAGE_NAME_241 | DUNGEON | st0062 シェーダー回収部屋１〈241〉 | st0062 シェーダー回収部屋１ |  |  |  |
-| 63 | STAGE_NAME_242 | DUNGEON | st0063 シェーダー回収部屋２〈242〉 | st0063 シェーダー回収部屋２ |  |  |  |
-| 64 | STAGE_NAME_243 | DUNGEON | st0064 シェーダー回収部屋３〈243〉 | st0064 シェーダー回収部屋３ |  |  |  |
-| 47 | STAGE_NAME_244 | DUNGEON | st0047 テスト部屋（成田）〈244〉 | st0047 テスト部屋（成田） |  |  |  |
+| 62 | STAGE_NAME_241 | DUNGEON |  | st0062 シェーダー回収部屋１ |  |  |  |
+| 63 | STAGE_NAME_242 | DUNGEON |  | st0063 シェーダー回収部屋２ |  |  |  |
+| 64 | STAGE_NAME_243 | DUNGEON |  | st0064 シェーダー回収部屋３ |  |  |  |
+| 47 | STAGE_NAME_244 | DUNGEON |  | st0047 テスト部屋（成田） |  |  |  |
 | 419 | STAGE_NAME_286 | DUNGEON | Ancient Place of Rituals | 古の祭祀場 | 3 | Mysree Forest | ミスリウ森林 |
 | 421 | STAGE_NAME_288 | DUNGEON | Mergoda Ruins: Royal Palace Level | 亡都メルゴダ　王宮層 | 12 | Mergoda Ruins | 亡都メルゴダ |
 | 422 | STAGE_NAME_289 | DUNGEON | The Golden Palace | 黄金宮 | 12 | Mergoda Ruins | 亡都メルゴダ |
-| 702 | STAGE_NAME_290 | DUNGEON | 青静の遺跡〈290〉 | 青静の遺跡 | 7 | Deenan Woods | ディナン深層林 |
-| 733 | STAGE_NAME_293 | DUNGEON | 冥き大地下墓地〈293〉 | 冥き大地下墓地 | 1 | Hidell Plains | ハイデル平原 |
+| 702 | STAGE_NAME_290 | DUNGEON |  | 青静の遺跡 | 7 | Deenan Woods | ディナン深層林 |
+| 733 | STAGE_NAME_293 | DUNGEON |  | 冥き大地下墓地 | 1 | Hidell Plains | ハイデル平原 |
 | 423 | STAGE_NAME_300 | DUNGEON | Gritten Fort | グリッテン砦 | 8 | Betland Plains | バートランド平原 |
-| 65 | STAGE_NAME_303 | DUNGEON | パブ用ステージ〈303〉 | パブ用ステージ |  |  |  |
-| 151 | STAGE_NAME_304 | NONE | エンディング用部屋〈304〉 | エンディング用部屋 |  |  |  |
-| 70 | STAGE_NAME_305 | DUNGEON | st0070 ポーンダンジョン処理計測部屋〈305〉 | st0070 ポーンダンジョン処理計測部屋 |  |  |  |
-| 71 | STAGE_NAME_306 | DUNGEON | st0071 アーク処理計測部屋〈306〉 | st0071 アーク処理計測部屋 |  |  |  |
-| 48 | STAGE_NAME_307 | DUNGEON | st0048 テスト部屋（矢萩）〈307〉 | st0048 テスト部屋（矢萩） |  |  |  |
+| 65 | STAGE_NAME_303 | DUNGEON |  | パブ用ステージ |  |  |  |
+| 151 | STAGE_NAME_304 | NONE |  | エンディング用部屋 |  |  |  |
+| 70 | STAGE_NAME_305 | DUNGEON |  | st0070 ポーンダンジョン処理計測部屋 |  |  |  |
+| 71 | STAGE_NAME_306 | DUNGEON |  | st0071 アーク処理計測部屋 |  |  |  |
+| 48 | STAGE_NAME_307 | DUNGEON |  | st0048 テスト部屋（矢萩） |  |  |  |
 | 424 | STAGE_NAME_308 | DUNGEON | Mergoda Security District | メルゴダ護政区 | 10 | Zandora Wastelands | ザンドラ禁域 |
 | 800 | STAGE_NAME_316 | DUNGEON | Infected Den | 侵食魔の巣窟 | 13 | Bloodbane Isle | 魔赤島 |
 | 801 | STAGE_NAME_317 | SAFE_AREA | Expedition Garrison | 調査隊駐屯地 | 13 | Bloodbane Isle | 魔赤島 |
@@ -284,25 +284,25 @@ Every [stage](../glossary.md#stage) of the stage list (`base/scr/stage_list.slt`
 | 211 | STAGE_NAME_348 | LOBBY | Arisen's Room | 覚者の自室 | 1 | Hidell Plains | ハイデル平原 |
 | 212 | STAGE_NAME_349 | DUNGEON | Training Room | 鍛練の小部屋 | 1 | Hidell Plains | ハイデル平原 |
 | 213 | STAGE_NAME_350 | LOBBY | Mayleaf's Bedroom | メイリーフの寝室 | 1 | Hidell Plains | ハイデル平原 |
-| 80 | STAGE_NAME_351 | DUNGEON | st0080 40/50しがみつき段差〈351〉 | st0080 40/50しがみつき段差 |  |  |  |
-| 81 | STAGE_NAME_352 | DUNGEON | st0081 40/50クライム段差〈352〉 | st0081 40/50クライム段差 |  |  |  |
-| 82 | STAGE_NAME_353 | DUNGEON | st0082 40/40しがみつき円柱〈353〉 | st0082 40/40しがみつき円柱 |  |  |  |
-| 83 | STAGE_NAME_354 | DUNGEON | st0083 40/40クライム円柱〈354〉 | st0083 40/40クライム円柱 |  |  |  |
-| 84 | STAGE_NAME_355 | DUNGEON | st0084 50/50しがみつき中央段差〈355〉 | st0084 50/50しがみつき中央段差 |  |  |  |
-| 85 | STAGE_NAME_356 | DUNGEON | st0085 60/30細長〈356〉 | st0085 60/30細長 |  |  |  |
-| 86 | STAGE_NAME_357 | DUNGEON | st0086 60/30細長段差〈357〉 | st0086 60/30細長段差 |  |  |  |
-| 87 | STAGE_NAME_358 | DUNGEON | st0087 10～12谷間〈358〉 | st0087 10～12谷間 |  |  |  |
-| 88 | STAGE_NAME_359 | DUNGEON | st0088 二重床・スロープ〈359〉 | st0088 二重床・スロープ |  |  |  |
-| 89 | STAGE_NAME_360 | DUNGEON | st0089 細長柱〈360〉 | st0089 細長柱 |  |  |  |
+| 80 | STAGE_NAME_351 | DUNGEON |  | st0080 40/50しがみつき段差 |  |  |  |
+| 81 | STAGE_NAME_352 | DUNGEON |  | st0081 40/50クライム段差 |  |  |  |
+| 82 | STAGE_NAME_353 | DUNGEON |  | st0082 40/40しがみつき円柱 |  |  |  |
+| 83 | STAGE_NAME_354 | DUNGEON |  | st0083 40/40クライム円柱 |  |  |  |
+| 84 | STAGE_NAME_355 | DUNGEON |  | st0084 50/50しがみつき中央段差 |  |  |  |
+| 85 | STAGE_NAME_356 | DUNGEON |  | st0085 60/30細長 |  |  |  |
+| 86 | STAGE_NAME_357 | DUNGEON |  | st0086 60/30細長段差 |  |  |  |
+| 87 | STAGE_NAME_358 | DUNGEON |  | st0087 10～12谷間 |  |  |  |
+| 88 | STAGE_NAME_359 | DUNGEON |  | st0088 二重床・スロープ |  |  |  |
+| 89 | STAGE_NAME_360 | DUNGEON |  | st0089 細長柱 |  |  |  |
 | 430 | STAGE_NAME_361 | DUNGEON | Vortex of Stagnation | 淀みの渦 | 8 | Betland Plains | バートランド平原 |
 | 431 | STAGE_NAME_362 | DUNGEON | Vortex of Stagnation | 淀みの渦 | 8 | Betland Plains | バートランド平原 |
 | 840 | STAGE_NAME_363 | DUNGEON | Pit of Screams | 叫びの竪穴 | 10 | Zandora Wastelands | ザンドラ禁域 |
 | 841 | STAGE_NAME_364 | DUNGEON | Forsaken Well | 見捨てられた井戸 | 5 | Dowe Valley | ダウ渓谷 |
 | 842 | STAGE_NAME_365 | DUNGEON | Dried Well by the Tower | 小塔傍の枯れ井戸 | 13 | Bloodbane Isle | 魔赤島 |
 | 860 | STAGE_NAME_366 | DUNGEON | Farana Ruins | ファーラナ遺跡 | 15 | Farana Plains | ファーラナ平原 |
-| 861 | STAGE_NAME_367 | DUNGEON | 聖河の遺跡〈367〉 | 聖河の遺跡 | 15 | Farana Plains | ファーラナ平原 |
+| 861 | STAGE_NAME_367 | DUNGEON |  | 聖河の遺跡 | 15 | Farana Plains | ファーラナ平原 |
 | 862 | STAGE_NAME_368 | DUNGEON | Nebula Temple | ネビュラ小神殿 | 17 | Kingal Canyon | キンガル峡谷 |
-| 863 | STAGE_NAME_369 | DUNGEON | アンビュロス大遺跡 〈369〉 | アンビュロス大遺跡  | 17 | Kingal Canyon | キンガル峡谷 |
+| 863 | STAGE_NAME_369 | DUNGEON |  | アンビュロス大遺跡  | 17 | Kingal Canyon | キンガル峡谷 |
 | 120 | STAGE_NAME_371 | FIELD | Farana Plains | ファーラナ平原 | 15 | Farana Plains | ファーラナ平原 |
 | 121 | STAGE_NAME_372 | FIELD | Elan Water Grove | エラン水林 | 14 | Elan Water Grove | エラン水林 |
 | 122 | STAGE_NAME_373 | FIELD | Kingal Canyon | キンガル峡谷 | 17 | Kingal Canyon | キンガル峡谷 |
@@ -311,24 +311,24 @@ Every [stage](../glossary.md#stage) of the stage list (`base/scr/stage_list.slt`
 | 432 | STAGE_NAME_376 | DUNGEON | Shadolean Great Temple | シェドレアン大神殿 | 17 | Kingal Canyon | キンガル峡谷 |
 | 921 | STAGE_NAME_377 | LOBBY | Grindua Centrum | グリンデュア・セントラム | 17 | Kingal Canyon | キンガル峡谷 |
 | 950 | STAGE_NAME_378 | DUNGEON | Sauzanel Infected Woods | サウザネル侵林 | 16 | Morrow Forest | モロー樹林 |
-| 434 | STAGE_NAME_379 | DUNGEON | 聖雫の間〈379〉 | 聖雫の間 | 17 | Kingal Canyon | キンガル峡谷 |
-| 435 | STAGE_NAME_380 | DUNGEON | 精霊竜のねぐら〈380〉 | 精霊竜のねぐら | 15 | Farana Plains | ファーラナ平原 |
-| 436 | STAGE_NAME_381 | DUNGEON | 精霊竜のねぐら〈381〉 | 精霊竜のねぐら |  |  |  |
-| 880 | STAGE_NAME_382 | DUNGEON | 始まりの洞〈382〉 | 始まりの洞 | 15 | Farana Plains | ファーラナ平原 |
-| 881 | STAGE_NAME_383 | SAFE_AREA | 始まりの洞〈383〉 | 始まりの洞 | 15 | Farana Plains | ファーラナ平原 |
-| 882 | STAGE_NAME_384 | SAFE_AREA | 始まりの洞　集いの間　〈384〉 | 始まりの洞　集いの間　 | 15 | Farana Plains | ファーラナ平原 |
+| 434 | STAGE_NAME_379 | DUNGEON |  | 聖雫の間 | 17 | Kingal Canyon | キンガル峡谷 |
+| 435 | STAGE_NAME_380 | DUNGEON |  | 精霊竜のねぐら | 15 | Farana Plains | ファーラナ平原 |
+| 436 | STAGE_NAME_381 | DUNGEON |  | 精霊竜のねぐら |  |  |  |
+| 880 | STAGE_NAME_382 | DUNGEON |  | 始まりの洞 | 15 | Farana Plains | ファーラナ平原 |
+| 881 | STAGE_NAME_383 | SAFE_AREA |  | 始まりの洞 | 15 | Farana Plains | ファーラナ平原 |
+| 882 | STAGE_NAME_384 | SAFE_AREA |  | 始まりの洞　集いの間　 | 15 | Farana Plains | ファーラナ平原 |
 | 883 | STAGE_NAME_385 | DUNGEON | Vegasa Corridor | ヴェイガサス回廊 | 15 | Farana Plains | ファーラナ平原 |
 | 884 | STAGE_NAME_386 | DUNGEON | Valtable Hall | ヴァルテブル・ホール | 15 | Farana Plains | ファーラナ平原 |
-| 885 | STAGE_NAME_387 | DUNGEON | 追憶の枝〈387〉 | 追憶の枝 | 15 | Farana Plains | ファーラナ平原 |
-| 886 | STAGE_NAME_388 | DUNGEON | 懐旧の枝〈388〉 | 懐旧の枝 | 15 | Farana Plains | ファーラナ平原 |
-| 887 | STAGE_NAME_389 | DUNGEON | 悔恨の枝〈389〉 | 悔恨の枝 | 15 | Farana Plains | ファーラナ平原 |
-| 888 | STAGE_NAME_390 | DUNGEON | 静慮の枝〈390〉 | 静慮の枝 | 15 | Farana Plains | ファーラナ平原 |
-| 901 | STAGE_NAME_397 | DUNGEON | 知恵の小塔〈397〉 | 知恵の小塔 | 15 | Farana Plains | ファーラナ平原 |
-| 905 | STAGE_NAME_400 | SAFE_AREA | イヴァノスの塔〈400〉 | イヴァノスの塔 | 17 | Kingal Canyon | キンガル峡谷 |
+| 885 | STAGE_NAME_387 | DUNGEON |  | 追憶の枝 | 15 | Farana Plains | ファーラナ平原 |
+| 886 | STAGE_NAME_388 | DUNGEON |  | 懐旧の枝 | 15 | Farana Plains | ファーラナ平原 |
+| 887 | STAGE_NAME_389 | DUNGEON |  | 悔恨の枝 | 15 | Farana Plains | ファーラナ平原 |
+| 888 | STAGE_NAME_390 | DUNGEON |  | 静慮の枝 | 15 | Farana Plains | ファーラナ平原 |
+| 901 | STAGE_NAME_397 | DUNGEON |  | 知恵の小塔 | 15 | Farana Plains | ファーラナ平原 |
+| 905 | STAGE_NAME_400 | SAFE_AREA |  | イヴァノスの塔 | 17 | Kingal Canyon | キンガル峡谷 |
 | 911 | STAGE_NAME_401 | SAFE_AREA | Spirit Arts Hut | 武霊の庵 | 15 | Farana Plains | ファーラナ平原 |
-| 912 | STAGE_NAME_402 | SAFE_AREA | 緑夜の庵〈402〉 | 緑夜の庵 | 16 | Morrow Forest | モロー樹林 |
-| 951 | STAGE_NAME_403 | DUNGEON | ノーザナス侵林〈403〉 | ノーザナス侵林 | 16 | Morrow Forest | モロー樹林 |
-| 952 | STAGE_NAME_404 | DUNGEON | ディプニエ大侵林〈404〉 | ディプニエ大侵林 | 16 | Morrow Forest | モロー樹林 |
+| 912 | STAGE_NAME_402 | SAFE_AREA |  | 緑夜の庵 | 16 | Morrow Forest | モロー樹林 |
+| 951 | STAGE_NAME_403 | DUNGEON |  | ノーザナス侵林 | 16 | Morrow Forest | モロー樹林 |
+| 952 | STAGE_NAME_404 | DUNGEON |  | ディプニエ大侵林 | 16 | Morrow Forest | モロー樹林 |
 | 565 | STAGE_NAME_405 | DUNGEON | The Rift's Inner Depths | 異界の狭間　深層部 | 3 | Mysree Forest | ミスリウ森林 |
 | 577 | STAGE_NAME_406 | DUNGEON | The Ark's Lower Level | アーク　裏層 | 1 | Hidell Plains | ハイデル平原 |
 | 807 | STAGE_NAME_408 | DUNGEON | The Tunnel across the Bridge | 橋向かいの坑道 | 13 | Bloodbane Isle | 魔赤島 |
@@ -339,11 +339,11 @@ Every [stage](../glossary.md#stage) of the stage list (`base/scr/stage_list.slt`
 | 813 | STAGE_NAME_414 | DUNGEON | Path to Morrow | モローへの小路 | 14 | Elan Water Grove | エラン水林 |
 | 814 | STAGE_NAME_415 | DUNGEON | Dancing Rainbow Cave | 虹舞い洞窟 | 14 | Elan Water Grove | エラン水林 |
 | 815 | STAGE_NAME_416 | DUNGEON | Jungle Limestone Caves | 密林の鍾乳洞 | 14 | Elan Water Grove | エラン水林 |
-| 816 | STAGE_NAME_417 | DUNGEON | 侵鬼の洞穴〈417〉 | 侵鬼の洞穴 | 16 | Morrow Forest | モロー樹林 |
+| 816 | STAGE_NAME_417 | DUNGEON |  | 侵鬼の洞穴 | 16 | Morrow Forest | モロー樹林 |
 | 817 | STAGE_NAME_418 | DUNGEON | Morrow Cavern | モローケイヴァン | 16 | Morrow Forest | モロー樹林 |
-| 826 | STAGE_NAME_419 | DUNGEON | ダナウィンの挑堂〈419〉 | ダナウィンの挑堂 | 15 | Farana Plains | ファーラナ平原 |
+| 826 | STAGE_NAME_419 | DUNGEON |  | ダナウィンの挑堂 | 15 | Farana Plains | ファーラナ平原 |
 | 827 | STAGE_NAME_420 | DUNGEON | Magusas Ancient Watercourse | マグサス古水路 | 15 | Farana Plains | ファーラナ平原 |
-| 829 | STAGE_NAME_422 | DUNGEON | ハディン地下古道〈422〉 | ハディン地下古道 | 17 | Kingal Canyon | キンガル峡谷 |
+| 829 | STAGE_NAME_422 | DUNGEON |  | ハディン地下古道 | 17 | Kingal Canyon | キンガル峡谷 |
 | 830 | STAGE_NAME_423 | DUNGEON | Ancient Underground Channels | 古き地下水網 | 10 | Zandora Wastelands | ザンドラ禁域 |
 | 843 | STAGE_NAME_424 | DUNGEON | Secret Proving Ground | 秘匿の実験場 | 12 | Mergoda Ruins | 亡都メルゴダ |
 | 844 | STAGE_NAME_425 | DUNGEON | Wisteria Arbor Withering Well | 藤棚の枯井戸 | 14 | Elan Water Grove | エラン水林 |
@@ -355,26 +355,26 @@ Every [stage](../glossary.md#stage) of the stage list (`base/scr/stage_list.slt`
 | 871 | STAGE_NAME_431 | DUNGEON | Penitentiary | 罪人の修獄 | 8 | Betland Plains | バートランド平原 |
 | 872 | STAGE_NAME_432 | DUNGEON | Mysterious Mausoleum | 幽玄の霊堂 | 11 | Eastern Zandora | ザンドラ東部 |
 | 113 | STAGE_NAME_433 | FIELD | Bloodbane Isle | 魔赤島 | 13 | Bloodbane Isle | 魔赤島 |
-| 913 | STAGE_NAME_434 | SAFE_AREA | ダナ族長の家〈434〉 | ダナ族長の家 | 15 | Farana Plains | ファーラナ平原 |
+| 913 | STAGE_NAME_434 | SAFE_AREA |  | ダナ族長の家 | 15 | Farana Plains | ファーラナ平原 |
 | 914 | STAGE_NAME_435 | SAFE_AREA | Morfall Chieftan's Home | モルフォール族長の家 | 16 | Morrow Forest | モロー樹林 |
-| 66 | STAGE_NAME_437 | DUNGEON | st0066 OM検証部屋ver2.0（機能ありOM）〈437〉 | st0066 OM検証部屋ver2.0（機能ありOM） |  |  |  |
-| 67 | STAGE_NAME_438 | DUNGEON | st0067 OM検証部屋ver2.0（機能なしOM）〈438〉 | st0067 OM検証部屋ver2.0（機能なしOM） |  |  |  |
+| 66 | STAGE_NAME_437 | DUNGEON |  | st0066 OM検証部屋ver2.0（機能ありOM） |  |  |  |
+| 67 | STAGE_NAME_438 | DUNGEON |  | st0067 OM検証部屋ver2.0（機能なしOM） |  |  |  |
 | 818 | STAGE_NAME_439 | DUNGEON | Elan Quarry Cave | エラン採石洞 | 14 | Elan Water Grove | エラン水林 |
-| 831 | STAGE_NAME_440 | DUNGEON | タラーテ集水路〈440〉 | タラーテ集水路 | 15 | Farana Plains | ファーラナ平原 |
+| 831 | STAGE_NAME_440 | DUNGEON |  | タラーテ集水路 | 15 | Farana Plains | ファーラナ平原 |
 | 437 | STAGE_NAME_442 | DUNGEON | Volden Large Tunnels | ボルド大坑道 | 4 | Volden Mines | ボルド鉱山 |
 | 832 | STAGE_NAME_443 | DUNGEON | Gurgling Meditation Temple | 水声の瞑堂 | 13 | Bloodbane Isle | 魔赤島 |
 | 114 | STAGE_NAME_444 | DUNGEON | Bloodbane Isle Summit | 魔赤島・山頂 | 13 | Bloodbane Isle | 魔赤島 |
 | 960 | STAGE_NAME_446 | DUNGEON | The Foreigner's Cave | 異人の洞窟 | 1 | Hidell Plains | ハイデル平原 |
-| 866 | STAGE_NAME_448 | DUNGEON | 古代地下宮〈448〉 | 古代地下宮 | 17 | Kingal Canyon | キンガル峡谷 |
+| 866 | STAGE_NAME_448 | DUNGEON |  | 古代地下宮 | 17 | Kingal Canyon | キンガル峡谷 |
 | 867 | STAGE_NAME_449 | DUNGEON | The Foreigner's Remains | 異人の遺跡 | 1 | Hidell Plains | ハイデル平原 |
 | 906 | STAGE_NAME_450 | DUNGEON | The Foreigner's Tower | 異人の塔 | 1 | Hidell Plains | ハイデル平原 |
-| 819 | STAGE_NAME_451 | DUNGEON | 旧船頭寄合所〈451〉 | 旧船頭寄合所 | 14 | Elan Water Grove | エラン水林 |
+| 819 | STAGE_NAME_451 | DUNGEON |  | 旧船頭寄合所 | 14 | Elan Water Grove | エラン水林 |
 | 438 | STAGE_NAME_452 | DUNGEON | Ancient Place of Rituals | 古の祭祀場 | 3 | Mysree Forest | ミスリウ森林 |
-| 847 | STAGE_NAME_454 | DUNGEON | タラーテ集水路〈454〉 | タラーテ集水路 | 15 | Farana Plains | ファーラナ平原 |
+| 847 | STAGE_NAME_454 | DUNGEON |  | タラーテ集水路 | 15 | Farana Plains | ファーラナ平原 |
 | 439 | STAGE_NAME_455 | DUNGEON | Shadolean Great Temple | シェドレアン大神殿 | 17 | Kingal Canyon | キンガル峡谷 |
-| 889 | STAGE_NAME_458 | DUNGEON | 歪みの樹冠〈458〉 | 歪みの樹冠 | 15 | Farana Plains | ファーラナ平原 |
+| 889 | STAGE_NAME_458 | DUNGEON |  | 歪みの樹冠 | 15 | Farana Plains | ファーラナ平原 |
 | 124 | STAGE_NAME_459 | FIELD | Farana Plains | ファーラナ平原 | 15 | Farana Plains | ファーラナ平原 |
-| 9001 | STAGE_NAME_460 | DUNGEON | クラン拠点ボードクエスト用検証部屋〈460〉 | クラン拠点ボードクエスト用検証部屋 |  |  |  |
+| 9001 | STAGE_NAME_460 | DUNGEON |  | クラン拠点ボードクエスト用検証部屋 |  |  |  |
 | 907 | STAGE_NAME_469 | DUNGEON | The Foreigner's Tower | 異人の塔 | 1 | Hidell Plains | ハイデル平原 |
 | 873 | STAGE_NAME_471 | DUNGEON | The Foreigner's Underground Tomb | 異人の地下墓所 | 1 | Hidell Plains | ハイデル平原 |
-| 890 | STAGE_NAME_472 | DUNGEON | 始まりの洞〈472〉 | 始まりの洞 | 15 | Farana Plains | ファーラナ平原 |
+| 890 | STAGE_NAME_472 | DUNGEON |  | 始まりの洞 | 15 | Farana Plains | ファーラナ平原 |

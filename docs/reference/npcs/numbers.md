@@ -112,12 +112,12 @@ A function id becomes a talk state through `nTalk::funcId2TalkState`, which walk
 | 50 | `TALK_STATE_ORB_PL_POWER_UP2` | `FUNC_ID_ORB_PL_POWER_UP2` | 1 | 1 The White Dragon |
 | 51 | `TALK_STATE_ACHIEVEMENT` | `FUNC_ID_ACHIEVEMENT` | 1 | 4726 Julia |
 | 54 | `TALK_STATE_BOX_GACHA` | `` | 0 |  |
-| 55 | `TALK_STATE_PAWN_EXPEDITION_SALLY` | `FUNC_ID_PAWN_EXPEDITION_SALLY` | 1 | 7150 自宅用ポーン枠２〈989〉 |
-| 56 | `TALK_STATE_PAWN_EXPEDITION_REWARD` | `FUNC_ID_PAWN_EXPEDITION_REWARD` | 1 | 7150 自宅用ポーン枠２〈989〉 |
+| 55 | `TALK_STATE_PAWN_EXPEDITION_SALLY` | `FUNC_ID_PAWN_EXPEDITION_SALLY` | 1 | 7150 自宅用ポーン枠２ *(JP)* |
+| 56 | `TALK_STATE_PAWN_EXPEDITION_REWARD` | `FUNC_ID_PAWN_EXPEDITION_REWARD` | 1 | 7150 自宅用ポーン枠２ *(JP)* |
 | 57 | `TALK_STATE_PP_SHOP` | `FUNC_ID_PP_SHOP` | 1 | 1029 Renton |
 | 58 | `TALK_STATE_CLAN_BASE_MANAGE` | `FUNC_ID_CLAN_BASE_MANAGE` | 2 | 1043 Sebastian, 1044 Mary |
 | 59 | `TALK_STATE_TRANING_ROOM` | `FUNC_ID_TRAINING_ROOM` | 1 | 4728 Charles |
-| 60 | `TALK_STATE_CLAN_DUNGEON` | `FUNC_ID_CLAN_DUNGEON` | 1 | 1045 パリスハルト〈865〉 |
+| 60 | `TALK_STATE_CLAN_DUNGEON` | `FUNC_ID_CLAN_DUNGEON` | 1 | 1045 パリスハルト *(JP)* |
 
 The function ids the ledger never uses (8, 9, 25 to 35, 37, 41, 49, 54) are reached another way: 37, the pawn revive, the rendered `isHaveFunction` gives the rescue pawns 9000 to 9009 by number; the warps, boards and boxes belong to objects rather than NPCs *(inferred from the names)*. The talk state values run from 10 to 66 and skip 57, 64 and 65 (`UNLOCK_JOB`, `PAWN_QUEST`, `CLAN_BASE_RELEASE`), which no function id reaches: `nTalk::getNextState` enters `PAWN_QUEST` from `PARTNER_PAWN` and `CLAN_BASE_RELEASE` from the start of a talk (IDA's decompilation).
 

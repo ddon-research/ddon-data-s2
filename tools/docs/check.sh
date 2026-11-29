@@ -3,8 +3,10 @@
 # (validate_drawio.py, a port of the reconstructor's xtask diagram check, so neither the
 # reconstructor nor draw.io is needed), no project-internal mention in the pages
 # (validate_internals.py), the source links (source_links.py: its cases, then every link to a
-# source file and every line it names), then the strict, clean Zensical build, run through
-# source_links.py, which turns those links into GitHub addresses at the commit built.
+# source file and every line it names), the hover abbreviations (abbreviations.py: its cases, then
+# includes/abbreviations.md against the glossary it is generated from), then the strict, clean
+# Zensical build, run through source_links.py, which turns those links into GitHub addresses at
+# the commit built.
 #
 # Run from anywhere:
 #   bash tools/docs/check.sh           every check and the build: what a docs change and a merge run
@@ -156,6 +158,13 @@ source_links() {
   uv run --project "$here" --no-sync python -m tools.docs.source_links check
 }
 
+# The hover abbreviations' cases, and the file every page appends against its glossary.
+abbreviations() {
+  cd "$root"
+  uv run --project "$here" --no-sync python -m unittest -q tools.docs.test_abbreviations
+  uv run --project "$here" --no-sync python -m tools.docs.abbreviations --check
+}
+
 step "python environment" 600 python_env
 if [ "$mode" = all ]; then
   step "npm tools" 600 node_tools
@@ -166,5 +175,6 @@ if [ "$mode" = all ]; then
   step "draw.io" 120 uv run --project "$here" --no-sync python "$here/validate_drawio.py"
   step "internals" 120 uv run --project "$here" --no-sync python "$here/validate_internals.py"
   step "source links" 120 source_links
+  step "abbreviations" 60 abbreviations
 fi
 step "zensical build" 600 zensical_build

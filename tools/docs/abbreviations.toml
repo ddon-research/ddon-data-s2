@@ -1,0 +1,15 @@
+# The hover abbreviations' inputs (abbreviations.py): the glossary they come from, the file
+# pymdownx.snippets appends to every page, and the names or forms left out, each with its reason.
+glossary = "docs/reference/glossary.md"
+output = "includes/abbreviations.md"
+
+[exclude]
+# Hits are those of 2026-11-29's pages outside code; "plain" counts a sample of seven uses.
+Model = "plain English (the object model, a model to draw) outnumbers the file of geometry: 715 hits, 5 of 7 sampled the object model"
+Whole = "plain English (as a whole, the whole view) outnumbers the class status: 583 hits, 7 of 7 sampled plain"
+Body = "the enemy's body and the whole body share the word with a function's: 473 hits; every term built on it (rendered body, recorded body) stays"
+reader = "the pages' reader outnumbers a format's reader: 240 hits, 7 of 7 sampled the pages' reader; the headings' Readers stay"
+readers = "the pages' readers: 57 hits"
+Crest = "the item names (Holy Crest Tower Shield) outnumber the element: 333 hits, 5 of 7 sampled an item name; lower-case crest stays"
+scene = "a cut scene and a scene's script outnumber the sArea scene: 103 hits, 4 of 7 sampled plain"
+CDatas = "a form only: CData names a structure, and its plural is CData; typos refuses CDatas"

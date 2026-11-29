@@ -15,7 +15,7 @@ The orders a player can give [pawns](../../glossary.md#pawn): each row an order 
 | [DTI](../../glossary.md#dti) id | `0x3edae6e3` |
 | [Base chain](../../glossary.md#base-chain) | `rAIPawnOrder : rTbl2<cAIPawnOrderParam> : rTbl2Base : cResource : MtObject` |
 | Category | [AI and FSM](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rAIPawnOrder.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rAIPawnOrder.h`](/recompilation/src/DD_ONLINE/prog/rAIPawnOrder.h) |
 
 ## Status
 

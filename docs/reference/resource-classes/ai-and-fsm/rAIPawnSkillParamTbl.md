@@ -15,7 +15,7 @@ When a [pawn](../../glossary.md#pawn) may use a skill: per job and action, the n
 | [DTI](../../glossary.md#dti) id | `0x369bc4b5` |
 | [Base chain](../../glossary.md#base-chain) | `rAIPawnSkillParamTbl : rTbl2<cAIPawnSkillParamNode> : rTbl2Base : cResource : MtObject` |
 | Category | [AI and FSM](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rAIPawnSkillParam.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rAIPawnSkillParam.h`](/recompilation/src/DD_ONLINE/prog/rAIPawnSkillParam.h) |
 
 ## Status
 

@@ -15,7 +15,7 @@ The extended form of [rStageCustomParts](rStageCustomParts.md), used by most cus
 | [DTI](../../glossary.md#dti) id | `0x685cfabf` |
 | [Base chain](../../glossary.md#base-chain) | `rStageCustomPartsEx : rStageCustomParts : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rStageCustomPartsEx.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rStageCustomPartsEx.h`](/recompilation/src/DD_ONLINE/prog/rStageCustomPartsEx.h) |
 
 ## Status
 

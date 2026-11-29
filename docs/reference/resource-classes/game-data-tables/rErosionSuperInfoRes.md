@@ -15,7 +15,7 @@ The core points of a large eroded enemy: each record gives a core-point type, th
 | [DTI](../../glossary.md#dti) id | `0x717dd443` |
 | [Base chain](../../glossary.md#base-chain) | `rErosionSuperInfoRes : rTbl2<cErosionSuperInfoRes> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rErosionRegion.h` (shared with the other erosion tables) |
+| Header | [`recompilation/src/DD_ONLINE/prog/rErosionRegion.h`](/recompilation/src/DD_ONLINE/prog/rErosionRegion.h) (shared with the other erosion tables) |
 
 ## Status
 

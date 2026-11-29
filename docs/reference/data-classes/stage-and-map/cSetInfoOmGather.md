@@ -11,7 +11,7 @@ A gathering point: the item list it draws from and the kind of point (grass, ore
 | Kind id | 4: its index in `nLayout::SetInfoDtiTable`, the `s32` after each record's `mID` |
 | Buffer | slot 10 of `rLayout::SET_INFO_ALLOC`: `rLayout::load` allocates `mSetInfoNeedNums[10]` of them in one buffer |
 | Records | 1,745 in 981 of the 13,648 `.lot` files; by file type `_p` (1,745) |
-| Header | `recompilation/src/DD_ONLINE/prog/cSetInfoOm.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/cSetInfoOm.h`](/recompilation/src/DD_ONLINE/prog/cSetInfoOm.h) |
 | Held by | [rLayout](../../resource-classes/stage-and-map/rLayout.md), each record's `rLayout::SetInfo::mpInfo`; [rQuestList](../../resource-classes/game-data-other/rQuestList.md), `cQuestSet::mpSetInfo` (a `cSetInfo*` of any kind) |
 
 ## Fields

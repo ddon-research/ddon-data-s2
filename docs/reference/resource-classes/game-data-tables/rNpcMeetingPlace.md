@@ -15,7 +15,7 @@ Where an NPC is met: each record gives an NPC id, a [stage](../../glossary.md#st
 | [DTI](../../glossary.md#dti) id | `0x52b0ad9a` |
 | [Base chain](../../glossary.md#base-chain) | `rNpcMeetingPlace : rTbl2<cNpcMeetingPlace> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rNpcMeetingPlace.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rNpcMeetingPlace.h`](/recompilation/src/DD_ONLINE/prog/rNpcMeetingPlace.h) |
 
 ## Status
 

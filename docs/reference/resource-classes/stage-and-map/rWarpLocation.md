@@ -15,7 +15,7 @@ The warp destinations a player can choose: per destination an id, a sort order, 
 | [DTI](../../glossary.md#dti) id | `0x334f284d` |
 | [Base chain](../../glossary.md#base-chain) | `rWarpLocation : rTbl2<cWarpLocation> : rTbl2Base : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rWarpLocation.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rWarpLocation.h`](/recompilation/src/DD_ONLINE/prog/rWarpLocation.h) |
 
 ## Status
 

@@ -15,7 +15,7 @@ Weight classes for the knock-back vectors of damage reactions: per class, a weig
 | [DTI](../../glossary.md#dti) id | `0x1668faf1` |
 | [Base chain](../../glossary.md#base-chain) | `rDmVecWeightParam : rTbl2<cDmVecWeightParam> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rDmVecWeightParam.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rDmVecWeightParam.h`](/recompilation/src/DD_ONLINE/prog/rDmVecWeightParam.h) |
 
 ## Status
 

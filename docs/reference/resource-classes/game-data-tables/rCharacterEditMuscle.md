@@ -15,7 +15,7 @@ The body-shape vectors of the character editor, one file per sex (`human_f_muscl
 | [DTI](../../glossary.md#dti) id | `0x4b0c7373` |
 | [Base chain](../../glossary.md#base-chain) | `rCharacterEditMuscle : rTbl2<cCharacterEditMuscle> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rCharacterEditMuscle.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rCharacterEditMuscle.h`](/recompilation/src/DD_ONLINE/prog/rCharacterEditMuscle.h) |
 
 ## Status
 

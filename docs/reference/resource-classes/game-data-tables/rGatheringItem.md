@@ -15,7 +15,7 @@ The items that can be gathered: each record pairs an item number with a gatherin
 | [DTI](../../glossary.md#dti) id | `0x3ba9e8ca` |
 | [Base chain](../../glossary.md#base-chain) | `rGatheringItem : rTbl2<cGatheringItem> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rGatheringItem.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rGatheringItem.h`](/recompilation/src/DD_ONLINE/prog/rGatheringItem.h) |
 
 ## Status
 

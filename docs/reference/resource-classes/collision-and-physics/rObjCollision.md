@@ -15,7 +15,7 @@ The hit collision of a character or object: three tables in one file, the collis
 | [DTI](../../glossary.md#dti) id | `0x199c56c0` |
 | [Base chain](../../glossary.md#base-chain) | `rObjCollision : cResource : MtObject` |
 | Category | [Collision and physics](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rObjCollision.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rObjCollision.h`](/recompilation/src/DD_ONLINE/prog/rObjCollision.h) |
 
 ## Status
 

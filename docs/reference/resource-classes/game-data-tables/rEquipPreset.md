@@ -15,7 +15,7 @@ An equipment preset for the character editor: the list of item ids a job or a co
 | [DTI](../../glossary.md#dti) id | `0x7106d076` |
 | [Base chain](../../glossary.md#base-chain) | `rEquipPreset : rTbl2<cEquipPreset> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rEquipPreset.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rEquipPreset.h`](/recompilation/src/DD_ONLINE/prog/rEquipPreset.h) |
 
 ## Status
 

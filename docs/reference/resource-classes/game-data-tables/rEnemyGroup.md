@@ -15,7 +15,7 @@ The game's enemy groups: each record gives a group id, the index of its name mes
 | [DTI](../../glossary.md#dti) id | `0x6a6070dc` |
 | [Base chain](../../glossary.md#base-chain) | `rEnemyGroup : rTbl2<cEnemyGroup> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rEnemyGroup.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rEnemyGroup.h`](/recompilation/src/DD_ONLINE/prog/rEnemyGroup.h) |
 
 ## Status
 

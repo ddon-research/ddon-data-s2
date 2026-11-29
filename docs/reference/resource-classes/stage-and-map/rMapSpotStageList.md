@@ -15,7 +15,7 @@ The list of [stage](../../glossary.md#stage) numbers that have map-spot data ([r
 | [DTI](../../glossary.md#dti) id | `0x531bbe21` |
 | [Base chain](../../glossary.md#base-chain) | `rMapSpotStageList : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rMapSpotStageList.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rMapSpotStageList.h`](/recompilation/src/DD_ONLINE/prog/rMapSpotStageList.h) |
 
 ## Status
 

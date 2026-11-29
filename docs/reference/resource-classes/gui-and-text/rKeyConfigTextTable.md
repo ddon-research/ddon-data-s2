@@ -15,7 +15,7 @@ The rows of the key configuration screen: per key assignment its id, the message
 | [DTI](../../glossary.md#dti) id | `0x48dd2e14` |
 | [Base chain](../../glossary.md#base-chain) | `rKeyConfigTextTable : rTbl2<nKeyConfigTextTable::cKeyText> : rTbl2Base : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rKeyConfigTextTable.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rKeyConfigTextTable.h`](/recompilation/src/DD_ONLINE/prog/rKeyConfigTextTable.h) |
 
 ## Status
 

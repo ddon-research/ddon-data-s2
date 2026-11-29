@@ -15,7 +15,7 @@ How the map screen lays out one map: its centre and rectangle, the floor base, h
 | [DTI](../../glossary.md#dti) id | `0x2dcfba48` |
 | [Base chain](../../glossary.md#base-chain) | `rGUIMapSetting : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rGUIMapSetting.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rGUIMapSetting.h`](/recompilation/src/DD_ONLINE/prog/rGUIMapSetting.h) |
 
 ## Status
 

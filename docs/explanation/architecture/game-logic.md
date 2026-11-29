@@ -3,17 +3,17 @@
 Where the game's logic lives and what drives it: units on move lines, the character hierarchy, components such as the jobs, AI and state machines, [quests](../../reference/glossary.md#quest), parties and [pawns](../../reference/glossary.md#pawn). For readers who know the [frame order](main-loop/frame.md).
 
 !!! warning "Partial"
-    The class hierarchy is [DWARF](../../reference/glossary.md#dwarf)'s. Of the methods with code the reconstruction holds for the game's own classes (everything in `DD_ONLINE/prog/` not counted under another subsystem), 14,529 of 20,232 have a [rendered body](../../reference/glossary.md#rendered-body), real code in place of an empty one; for AI and state machines, 1,205 of 1,586. The drivers (`sUnit::move(MOVE_LINE)`, `cAIFSM::Core::move`, `cAIFSM::createCore`) are [stubs](../../reference/glossary.md#stub), bodies not recovered, so how a unit's or a state machine's step chooses its work rests on declarations.
+    The class hierarchy is [DWARF](../../reference/glossary.md#dwarf)'s. Of the methods with code the reconstruction holds for the game's own classes (everything in [`DD_ONLINE/prog/`](/recompilation/src/DD_ONLINE/prog/) not counted under another subsystem), 14,529 of 20,232 have a [rendered body](../../reference/glossary.md#rendered-body), real code in place of an empty one; for AI and state machines, 1,205 of 1,586. The drivers (`sUnit::move(MOVE_LINE)`, `cAIFSM::Core::move`, `cAIFSM::createCore`) are [stubs](../../reference/glossary.md#stub), bodies not recovered, so how a unit's or a state machine's step chooses its work rests on declarations.
 
 ## Areas: the application's scenes
 
-The client runs one scene at a time, an area. `cArea : MtObject` (`XFramework/cArea.h`) has `load`, `init`, `move` and `final`, a shader segment (`getShaderSegment`, `mpShaderArchive`) and a step number (`mRno`, split into four bytes). `sArea` keeps 512 `AreaInfo` records, each a name, a [DTI](../../reference/glossary.md#dti) and parent, child and sibling links, up to 8 live areas (`mpArea[8]`) and the area to jump to next (`mpJumpArea`).
+The client runs one scene at a time, an area. `cArea : MtObject` ([`XFramework/cArea.h`](/recompilation/src/XFramework/cArea.h)) has `load`, `init`, `move` and `final`, a shader segment (`getShaderSegment`, `mpShaderArchive`) and a step number (`mRno`, split into four bytes). `sArea` keeps 512 `AreaInfo` records, each a name, a [DTI](../../reference/glossary.md#dti) and parent, child and sibling links, up to 8 live areas (`mpArea[8]`) and the area to jump to next (`mpJumpArea`).
 
-The game's areas are in `DD_ONLINE/prog/`: `aInit` and `aTitle` (both `cAreaExt`), `aStage` with `aLobby` and `aCharacterEditGame` below it, `aGame` and `aBase` (both `cArea`), and `aMenu`. The compile units add development areas (`aAutoCheck`, `aDDOBenchmark`, `aDevelopArea`, `aEquipCapture`, `aGUIShaderMake`, 20 `a*` units in all). The DTI pointer in `AreaInfo` suggests a jump names its target by type *([inferred](../../reference/glossary.md#inferred): the `sArea` bodies that jump are not examined here)*.
+The game's areas are in [`DD_ONLINE/prog/`](/recompilation/src/DD_ONLINE/prog/): `aInit` and `aTitle` (both `cAreaExt`), `aStage` with `aLobby` and `aCharacterEditGame` below it, `aGame` and `aBase` (both `cArea`), and `aMenu`. The compile units add development areas (`aAutoCheck`, `aDDOBenchmark`, `aDevelopArea`, `aEquipCapture`, `aGUIShaderMake`, 20 `a*` units in all). The DTI pointer in `AreaInfo` suggests a jump names its target by type *([inferred](../../reference/glossary.md#inferred): the `sArea` bodies that jump are not examined here)*.
 
 ## Units and move lines
 
-Everything that exists in the world, and much that only takes part in the frame, is a unit. `cUnit : MtObject` (`XFramework/cUnit.h`) declares the four steps as virtual functions:
+Everything that exists in the world, and much that only takes part in the frame, is a unit. `cUnit : MtObject` ([`XFramework/cUnit.h`](/recompilation/src/XFramework/cUnit.h)) declares the four steps as virtual functions:
 
 | Virtual | Vtable slot | Phase of `sUnit::MoveLine::ePhase` |
 | --- | --- | --- |
@@ -22,7 +22,7 @@ Everything that exists in the world, and much that only takes part in the frame,
 | `moveAfter()` | 10 | `PHASE_MOVEAFTER` |
 | `draw(cDraw*)` | 12 | `PHASE_DRAW` |
 
-A unit sits in a doubly linked list (`mpNextUnit`, `mpPrevUnit`) on one move line, a 7-bit field (`mMoveLine`). `sUnit` (`XFramework/sUnit.h`) holds the lines: `MOVE_LINE` runs from `LINE_0` to `LINE_63` (`MAX_MOVELINE = 64`, `NOT_CHAINED = 127`), and each `sUnit::MoveLine` has its own delta time, pause and draw flags and a parallel flag (`mParallel`, set by default in its reconstructed constructor). Units also belong to 64-bit unit groups (`mUnitGroup`, `getDefaultUnitGroup`), which `sUnit` can stop moving or drawing as a set (`isGroupMove`, `isGroupDraw`).
+A unit sits in a doubly linked list (`mpNextUnit`, `mpPrevUnit`) on one move line, a 7-bit field (`mMoveLine`). `sUnit` ([`XFramework/sUnit.h`](/recompilation/src/XFramework/sUnit.h)) holds the lines: `MOVE_LINE` runs from `LINE_0` to `LINE_63` (`MAX_MOVELINE = 64`, `NOT_CHAINED = 127`), and each `sUnit::MoveLine` has its own delta time, pause and draw flags and a parallel flag (`mParallel`, set by default in its reconstructed constructor). Units also belong to 64-bit unit groups (`mUnitGroup`, `getDefaultUnitGroup`), which `sUnit` can stop moving or drawing as a set (`isGroupMove`, `isGroupDraw`).
 
 The diagram shows how `sUnit` holds the units and which virtual each pass calls. Each `sUnit::MoveLine` points to its first and last unit (`mpTop`, `mpBottom`), the units link to each other both ways, and each pass walks every line; an arrow is a pointer member, named on it.
 
@@ -36,7 +36,7 @@ The game's world objects all derive from the framework's unit, and the next diag
 --8<-- "diagrams/architecture-unit-hierarchy.mmd"
 ```
 
-Legend: blue, XFramework (`capdev200/XFramework`); green, the game (`DD_ONLINE/prog`).
+Legend: blue, XFramework (`capdev200/XFramework`); green, the game ([`DD_ONLINE/prog`](/recompilation/src/DD_ONLINE/prog)).
 
 Each level down the tree adds one thing a world object needs. `uCoord` gives it a position in the world, and `uModel` a model to draw ([Rendering](rendering/index.md)). The game's own model unit, `uDDOModel`, is where the game takes over: below it are the characters, weapons and armour (`uWeapon`, `uArmor`), animals (`uAnimal`), [shells](../../reference/glossary.md#shell) and the objects in the world (`uOmModel`, `uOmSimple`). A shell is what a unit fires or casts, such as an arrow, a homing shot or a spell's effect; `uShlBase` is the base of most of the 68 `uShl*` classes.
 
@@ -51,7 +51,7 @@ Behaviour that a unit owns is often a component. `cpComponent : MtObject` is the
 | Layer | Classes | Where |
 | --- | --- | --- |
 | Framework AI | `sAI`, `cAI`, `cAIObject`, `cAIFSM : cAIObject`, `cAITask`, the services `cAISvFSM`, `cAISvPathFinding`, `cAISvDynamicPathFinding`, `cAISvOpenField`; resources `rAIFSM`, `rAIConditionTree`, `rAIWayPointGraph`, `rNavigationMesh` | `XFramework/` |
-| Game AI | `sAIExt : sAI`, the pawn systems `sAIPawnSys`, `sAIPawnTalkMgr`, `sAIPawnNotice`, 33 `cFSM*` classes, `nFsm`, tables such as `rAIPawnOrder` and `rAIPawnSkillParamTbl` | `DD_ONLINE/prog/` |
+| Game AI | `sAIExt : sAI`, the pawn systems `sAIPawnSys`, `sAIPawnTalkMgr`, `sAIPawnNotice`, 33 `cFSM*` classes, `nFsm`, tables such as `rAIPawnOrder` and `rAIPawnSkillParamTbl` | [`DD_ONLINE/prog/`](/recompilation/src/DD_ONLINE/prog/) |
 
 `cAIFSM` runs a state machine whose nodes and transitions come from an `rAIFSM` resource (`cAIFSM::Core::createInfoFromResource`, a stub); `rAIFSM` is an [XFS](../../reference/formats/xfs.md) file. The frame steps AI at `MOVE_PROFILE_090_MOVE_AI` and again after the units (`340_MOVEAFTER_AI`), and pawn AI at `250_MOVE_AIPAWNNOTICE` and `260_MOVE_AIPAWNSYSTEM`.
 

@@ -15,7 +15,7 @@ What an NPC wears and holds: sixteen equipment ids and one item id, one file per
 | [DTI](../../glossary.md#dti) id | `0x4a6a1348` |
 | [Base chain](../../glossary.md#base-chain) | `rNpcEditData : cResource : MtObject` |
 | Category | [Game data (other)](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rNpcEditData.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rNpcEditData.h`](/recompilation/src/DD_ONLINE/prog/rNpcEditData.h) |
 
 ## Status
 

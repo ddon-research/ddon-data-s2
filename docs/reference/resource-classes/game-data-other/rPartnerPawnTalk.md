@@ -15,7 +15,7 @@ What a partner [pawn](../../glossary.md#pawn) says in the player's room: lists o
 | [DTI](../../glossary.md#dti) id | `0x1484a7fb` |
 | [Base chain](../../glossary.md#base-chain) | `rPartnerPawnTalk : cResource : MtObject` |
 | Category | [Game data (other)](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rPartnerPawnTalk.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rPartnerPawnTalk.h`](/recompilation/src/DD_ONLINE/prog/rPartnerPawnTalk.h) |
 
 ## Status
 

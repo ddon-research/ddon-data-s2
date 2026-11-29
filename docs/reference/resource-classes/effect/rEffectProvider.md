@@ -15,7 +15,7 @@ The effects an enemy, object, [stage](../../glossary.md#stage) or player model c
 | [DTI](../../glossary.md#dti) id | `0x12191ba1` |
 | [Base chain](../../glossary.md#base-chain) | `rEffectProvider : cResource : MtObject` |
 | Category | [Effect](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rEffectProvider.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rEffectProvider.h`](/recompilation/src/DD_ONLINE/prog/rEffectProvider.h) |
 
 ## Status
 

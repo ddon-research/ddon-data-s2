@@ -15,7 +15,7 @@ The keys of set objects (doors, chests and the like) and the items that open the
 | [DTI](../../glossary.md#dti) id | `0x56a4268b` |
 | [Base chain](../../glossary.md#base-chain) | `rOmKey : cResource : MtObject` |
 | Category | [Game data (other)](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rOmKey.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rOmKey.h`](/recompilation/src/DD_ONLINE/prog/rOmKey.h) |
 
 ## Status
 

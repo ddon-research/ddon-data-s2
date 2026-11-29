@@ -125,7 +125,7 @@ The [lobby](../../reference/glossary.md#lobby), stage 200, has the same set: `w_
 
 ## Sources and method
 
-- The classes, members and enums: the exported headers, `recompilation/src/DD_ONLINE/prog/` (`sWeatherManager.h`, `cGameTime.h`, `sEnvMapManager.h`, `nWeather.h`, `aStage.h`, `Protocol/PacketData/Weather.h`, `Protocol/UserSession/S2C.h`).
+- The classes, members and enums: the exported headers, [`recompilation/src/DD_ONLINE/prog/`](/recompilation/src/DD_ONLINE/prog/) (`sWeatherManager.h`, `cGameTime.h`, `sEnvMapManager.h`, `nWeather.h`, `aStage.h`, `Protocol/PacketData/Weather.h`, `Protocol/UserSession/S2C.h`).
 - The bodies and their counts: the reconstruction the [Home](../../index.md) page names.
 - The files: ddon-extractor's JSON in the dump and the raw client's loose files.
 - Corroboration only: IDA's decompilation of the PS4 ELF (`sWeatherManager::updateWeatherTime`, `sGame::getGameTime`, the handlers of `S2C_TIME_UPDATE_NOTICE`, `S2C_WEATHER_UPDATE_NOTICE` and `S2C_GAME_TIME_GET_BASEINFO_RES`) and the ELF's strings.

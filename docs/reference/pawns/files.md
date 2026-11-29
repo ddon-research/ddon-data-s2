@@ -3,7 +3,7 @@
 Every [pawn](../glossary.md#pawn) file of the [PC client](../glossary.md#pc-client)'s dump (build 02030004), with its path pattern and the archives that hold it, the measured contents of the pawn tables, and every pawn [packet](../glossary.md#packet) the exported headers name with its data members. The explanation is on [Pawns](../../explanation/features/pawns.md).
 
 !!! note "What is measured and what is inferred"
-    The counts are measured over every archive listing of the dump (16,923 archives, 319,556 entries), through [ddon-extractor](../glossary.md#ddon-extractor)'s JSON. The member and packet names are [DWARF](../glossary.md#dwarf)'s (the exported headers, `recompilation/src/DD_ONLINE/prog/`). The names of table values (`AIPAWN_AUTOWORD_SITUATION_*`, `PAWN_ORDER_TYPE_*`, `AIPAWN_ACT_GROUP_*`) are ddon-extractor's: DWARF has no enum for them, so they are *[inferred](../glossary.md#inferred)* names for the numbers the files hold.
+    The counts are measured over every archive listing of the dump (16,923 archives, 319,556 entries), through [ddon-extractor](../glossary.md#ddon-extractor)'s JSON. The member and packet names are [DWARF](../glossary.md#dwarf)'s (the exported headers, [`recompilation/src/DD_ONLINE/prog/`](/recompilation/src/DD_ONLINE/prog/)). The names of table values (`AIPAWN_AUTOWORD_SITUATION_*`, `PAWN_ORDER_TYPE_*`, `AIPAWN_ACT_GROUP_*`) are ddon-extractor's: DWARF has no enum for them, so they are *[inferred](../glossary.md#inferred)* names for the numbers the files hold.
 
 Generated from the client's files; do not edit by hand.
 

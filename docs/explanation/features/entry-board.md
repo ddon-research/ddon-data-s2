@@ -105,6 +105,6 @@ Two recruitments make the rest concrete, one from each side of the board.
 
 ## Sources and method
 
-- The classes, members, enums and parameter names: the exported headers under `recompilation/src/DD_ONLINE/prog/` (`cMenuEntryBoard.h`, `cNetGameServer.h`, `nNet.h`, `sNetworkExt.h`, `uGUIEntryBoard*.h`, `uGUIQuickParty.h`, `uGUIPopPartyList.h`, `Protocol/PacketData/EntryBoard.h`, `QuickParty.h`, `RaidBoss.h`, `Quest.h`, `Protocol/UserSession/S2C.h`); [the packets](../../reference/entry-board/packets.md) and [the enums](../../reference/entry-board/enums.md).
+- The classes, members, enums and parameter names: the exported headers under [`recompilation/src/DD_ONLINE/prog/`](/recompilation/src/DD_ONLINE/prog/) (`cMenuEntryBoard.h`, `cNetGameServer.h`, `nNet.h`, `sNetworkExt.h`, `uGUIEntryBoard*.h`, `uGUIQuickParty.h`, `uGUIPopPartyList.h`, `Protocol/PacketData/EntryBoard.h`, `QuickParty.h`, `RaidBoss.h`, `Quest.h`, `Protocol/UserSession/S2C.h`); [the packets](../../reference/entry-board/packets.md) and [the enums](../../reference/entry-board/enums.md).
 - The bodies and their counts: the reconstruction the [Home](../../index.md) page names. IDA 9.5's decompilation of the ELF on a private copy, read-only, for `initContentsExecutor`.
 - The GUI files: the raw client's file names.

@@ -15,7 +15,7 @@ What a job gains per level: each record gives a level and the attack, defence, m
 | [DTI](../../glossary.md#dti) id | `0x6f98baa5` |
 | [Base chain](../../glossary.md#base-chain) | `rJobLevelUpTbl2 : rTbl2<cIncreaseParam2> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rJobLevelUpTbl.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rJobLevelUpTbl.h`](/recompilation/src/DD_ONLINE/prog/rJobLevelUpTbl.h) |
 
 ## Status
 

@@ -15,7 +15,7 @@ Where the lock-on cursor sits on each enemy: per id, the joint it follows and an
 | [DTI](../../glossary.md#dti) id | `0x5fc0f1e5` |
 | [Base chain](../../glossary.md#base-chain) | `rTargetCursorOffset : rTbl2<cTargetCursorOffset> : rTbl2Base : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rTargetCursorOffset.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rTargetCursorOffset.h`](/recompilation/src/DD_ONLINE/prog/rTargetCursorOffset.h) |
 
 ## Status
 

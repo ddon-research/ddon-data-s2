@@ -15,7 +15,7 @@ The per-motion settings that go with a motion list: for each motion its blend fr
 | [DTI](../../glossary.md#dti) id | `0x7f99f211` |
 | [Base chain](../../glossary.md#base-chain) | `rMotionParam : rTbl2Base : cResource : MtObject` |
 | Category | [Animation and motion](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rMotionParam.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rMotionParam.h`](/recompilation/src/DD_ONLINE/prog/rMotionParam.h) |
 
 ## Status
 

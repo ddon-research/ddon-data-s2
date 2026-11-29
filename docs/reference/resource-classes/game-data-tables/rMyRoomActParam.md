@@ -15,7 +15,7 @@ What the NPCs ([pawns](../../glossary.md#pawn)) do in the player's room: each re
 | [DTI](../../glossary.md#dti) id | `0x3fbb86cc` |
 | [Base chain](../../glossary.md#base-chain) | `rMyRoomActParam : rTbl2<cMyRoomActParam> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rMyRoomActParam.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rMyRoomActParam.h`](/recompilation/src/DD_ONLINE/prog/rMyRoomActParam.h) |
 
 ## Status
 

@@ -15,7 +15,7 @@ The effects attached to an enemy: per entry which effect index and element of it
 | [DTI](../../glossary.md#dti) id | `0x24a96715` |
 | [Base chain](../../glossary.md#base-chain) | `rEmEffectTable : rTable : cResource : MtObject` |
 | Category | [Effect](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rEmEffectTable.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rEmEffectTable.h`](/recompilation/src/DD_ONLINE/prog/rEmEffectTable.h) |
 
 ## Status
 

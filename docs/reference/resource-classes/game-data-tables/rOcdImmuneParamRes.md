@@ -15,7 +15,7 @@ Per-enemy immunity to each "Ocd" state: each record gives an Ocd id, an immunity
 | [DTI](../../glossary.md#dti) id | `0x3c987d87` |
 | [Base chain](../../glossary.md#base-chain) | `rOcdImmuneParamRes : rTbl2<cOcdImmuneParamRes> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rOcdParam.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rOcdParam.h`](/recompilation/src/DD_ONLINE/prog/rOcdParam.h) |
 
 ## Status
 

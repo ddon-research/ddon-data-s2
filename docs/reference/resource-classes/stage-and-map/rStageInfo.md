@@ -15,7 +15,7 @@ The root description of one [stage](../../glossary.md#stage): its number, the re
 | [DTI](../../glossary.md#dti) id | `0x2e11e10e` |
 | [Base chain](../../glossary.md#base-chain) | `rStageInfo : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rStageInfo.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rStageInfo.h`](/recompilation/src/DD_ONLINE/prog/rStageInfo.h) |
 
 ## Status
 

@@ -11,7 +11,7 @@ A message point: the text it shows. *([inferred](../../glossary.md#inferred): th
 | Kind id | 14: its index in `nLayout::SetInfoDtiTable`, the `s32` after each record's `mID` |
 | Buffer | slot 18 of `rLayout::SET_INFO_ALLOC`: `rLayout::load` allocates `mSetInfoNeedNums[18]` of them in one buffer |
 | Records | 133 in 89 of the 13,648 `.lot` files; by file type `_p` (133) |
-| Header | `recompilation/src/DD_ONLINE/prog/cSetInfoOm.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/cSetInfoOm.h`](/recompilation/src/DD_ONLINE/prog/cSetInfoOm.h) |
 | Held by | [rLayout](../../resource-classes/stage-and-map/rLayout.md), each record's `rLayout::SetInfo::mpInfo`; [rQuestList](../../resource-classes/game-data-other/rQuestList.md), `cQuestSet::mpSetInfo` (a `cSetInfo*` of any kind) |
 
 ## Fields

@@ -15,7 +15,7 @@ A fog curve over the day: per entry a time, the fog's start and end distances, a
 | [DTI](../../glossary.md#dti) id | `0x2fc59f45` |
 | [Base chain](../../glossary.md#base-chain) | `rWeatherFogInfo : rTbl2<cWeatherFogInfo> : rTbl2Base : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rWeatherInfo.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rWeatherInfo.h`](/recompilation/src/DD_ONLINE/prog/rWeatherInfo.h) |
 
 ## Status
 

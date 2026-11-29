@@ -15,7 +15,7 @@ The one table of how much the scene's light influences visual effects: per entry
 | [DTI](../../glossary.md#dti) id | `0x1da085fe` |
 | [Base chain](../../glossary.md#base-chain) | `rVfxLightInfluence : rTbl2Base : cResource : MtObject` |
 | Category | [Effect](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/sEffectExt.h` (declared beside `sEffectExt`) |
+| Header | [`recompilation/src/DD_ONLINE/prog/sEffectExt.h`](/recompilation/src/DD_ONLINE/prog/sEffectExt.h) (declared beside `sEffectExt`) |
 
 ## Status
 

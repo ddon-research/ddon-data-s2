@@ -15,7 +15,7 @@ Where an enemy fires its shots from, three requests per record: each request say
 | [DTI](../../glossary.md#dti) id | `0x607320f8` |
 | [Base chain](../../glossary.md#base-chain) | `rShotReqInfo2 : rTbl2<cShotReqInfo2> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rShotReqInfo2.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rShotReqInfo2.h`](/recompilation/src/DD_ONLINE/prog/rShotReqInfo2.h) |
 
 ## Status
 

@@ -15,7 +15,7 @@ What a [stage](../../glossary.md#stage) places, and where: enemies, NPCs, genera
 | [DTI](../../glossary.md#dti) id | `0x15302ef4` |
 | [Base chain](../../glossary.md#base-chain) | `rLayout : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rLayout.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rLayout.h`](/recompilation/src/DD_ONLINE/prog/rLayout.h) |
 
 ## Status
 

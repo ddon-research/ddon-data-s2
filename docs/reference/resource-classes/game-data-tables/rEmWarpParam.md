@@ -15,7 +15,7 @@ Warp distances for an enemy that teleports: three warp distances, the distance o
 | [DTI](../../glossary.md#dti) id | `0x16e3f85f` |
 | [Base chain](../../glossary.md#base-chain) | `rEmWarpParam : rTbl2<cEmWarpParam> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rEmWarpParam.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rEmWarpParam.h`](/recompilation/src/DD_ONLINE/prog/rEmWarpParam.h) |
 
 ## Status
 

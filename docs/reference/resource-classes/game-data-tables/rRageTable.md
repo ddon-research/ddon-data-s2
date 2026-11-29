@@ -15,7 +15,7 @@ When an enemy enrages: each record gives an HP band, as start and end percentage
 | [DTI](../../glossary.md#dti) id | `0x49ceb024` |
 | [Base chain](../../glossary.md#base-chain) | `rRageTable : rTbl2<cRage> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/cpEnemyThink.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/cpEnemyThink.h`](/recompilation/src/DD_ONLINE/prog/cpEnemyThink.h) |
 
 ## Status
 

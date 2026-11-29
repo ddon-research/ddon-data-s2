@@ -15,7 +15,7 @@ The spots an area's Area Master menu shows on the map: per spot its id, category
 | [DTI](../../glossary.md#dti) id | `0x4b214954` |
 | [Base chain](../../glossary.md#base-chain) | `rAreaMasterSpotData : rTbl2<cAreaMasterSpotData> : rTbl2Base : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rAreaMasterSpotData.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rAreaMasterSpotData.h`](/recompilation/src/DD_ONLINE/prog/rAreaMasterSpotData.h) |
 
 ## Status
 

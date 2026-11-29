@@ -141,7 +141,7 @@ How a motion times what happens during it, through its sequence flags, is on [An
 
 ## Sources and method
 
-- The classes, members, enums and parameter names: the exported headers `recompilation/src/DD_ONLINE/prog/` (`cpHpDamageCtrl.h`, `rCalcDamage.h`, `cOcdBase.h`, `cOcdBadStatus.h`, `cOcdDamageInfo.h`, `cpOcdCtrl.h`, `nObjCondition.h`, `nOcdMsg.h`, `sObjCondition.h`, `cpCatchCtrl.h`, `cpCorePointCtrl.h` and the region headers for `nRegionStatus`, `cPlDeadFlow.h`, `Protocol/UserSession/S2C.h`).
+- The classes, members, enums and parameter names: the exported headers [`recompilation/src/DD_ONLINE/prog/`](/recompilation/src/DD_ONLINE/prog/) (`cpHpDamageCtrl.h`, `rCalcDamage.h`, `cOcdBase.h`, `cOcdBadStatus.h`, `cOcdDamageInfo.h`, `cpOcdCtrl.h`, `nObjCondition.h`, `nOcdMsg.h`, `sObjCondition.h`, `cpCatchCtrl.h`, `cpCorePointCtrl.h` and the region headers for `nRegionStatus`, `cPlDeadFlow.h`, `Protocol/UserSession/S2C.h`).
 - The bodies: the reconstruction the [Home](../../index.md) page names, and DWARF's locals of the stubs.
 - Corroboration only: IDA's decompilation of the PS4 ELF (`cpHpDamageCtrl::calcDamage`, `uEnemy::registResource`, `OnPacket_S2C_START_DEATH_PENALTY_NOTICE`, `OnPacket_S2C_START_LANTERN_NOTICE`) and its cross-references of the `RES_ID_*` strings (`sObjCollision::createResource`, `sObjCondition::createResource`).
 - The files: the dump's index (`02030004.csv`) and ddon-extractor's JSON, PC build 02030004.

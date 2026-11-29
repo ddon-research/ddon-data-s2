@@ -15,7 +15,7 @@ An enemy's material changes: each record sets a material type and number on a we
 | [DTI](../../glossary.md#dti) id | `0x7e85b428` |
 | [Base chain](../../glossary.md#base-chain) | `rEnemyMaterialTable : rTbl2<cEnemyMaterialTable> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rEnemyMaterialTable.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rEnemyMaterialTable.h`](/recompilation/src/DD_ONLINE/prog/rEnemyMaterialTable.h) |
 
 ## Status
 

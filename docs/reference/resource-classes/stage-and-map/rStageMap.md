@@ -15,7 +15,7 @@ The map screen's description of each [stage](../../glossary.md#stage): its numbe
 | [DTI](../../glossary.md#dti) id | `0x34ce45c5` |
 | [Base chain](../../glossary.md#base-chain) | `rStageMap : rTbl2<cStageMap> : rTbl2Base : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rStageMap.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rStageMap.h`](/recompilation/src/DD_ONLINE/prog/rStageMap.h) |
 
 ## Status
 

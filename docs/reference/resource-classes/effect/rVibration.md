@@ -15,7 +15,7 @@ Controller vibration patterns that effects and cut scenes play: a frame rate, a 
 | [DTI](../../glossary.md#dti) id | `0x358012e8` |
 | [Base chain](../../glossary.md#base-chain) | `rVibration : cResource : MtObject` |
 | Category | [Effect](index.md) |
-| Header | `recompilation/src/XFramework/rVibration.h` |
+| Header | [`recompilation/src/XFramework/rVibration.h`](/recompilation/src/XFramework/rVibration.h) |
 
 ## Status
 

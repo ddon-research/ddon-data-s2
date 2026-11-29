@@ -15,7 +15,7 @@ Groups of tutorial [quests](../../glossary.md#quest): per group its id and the q
 | [DTI](../../glossary.md#dti) id | `0x03576e7e` |
 | [Base chain](../../glossary.md#base-chain) | `rTutorialQuestGroup : cResource : MtObject` |
 | Category | [Game data (other)](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rTutorialQuestGroup.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rTutorialQuestGroup.h`](/recompilation/src/DD_ONLINE/prog/rTutorialQuestGroup.h) |
 
 ## Status
 

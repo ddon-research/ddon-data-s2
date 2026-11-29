@@ -15,7 +15,7 @@ The job masters, one per job: each record names the job, the job level they star
 | [DTI](../../glossary.md#dti) id | `0x32328d7f` |
 | [Base chain](../../glossary.md#base-chain) | `rJobMasterCtrl : rTbl2<cJobMasterCtrl> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rJobMasterCtrl.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rJobMasterCtrl.h`](/recompilation/src/DD_ONLINE/prog/rJobMasterCtrl.h) |
 
 ## Status
 

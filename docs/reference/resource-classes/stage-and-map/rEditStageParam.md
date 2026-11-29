@@ -15,7 +15,7 @@ The settings of the character editor's [stage](../../glossary.md#stage): weather
 | [DTI](../../glossary.md#dti) id | `0x20ba8e3c` |
 | [Base chain](../../glossary.md#base-chain) | `rEditStageParam : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rEditStageParam.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rEditStageParam.h`](/recompilation/src/DD_ONLINE/prog/rEditStageParam.h) |
 
 ## Status
 

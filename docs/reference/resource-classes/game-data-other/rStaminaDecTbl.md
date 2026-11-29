@@ -15,7 +15,7 @@ How actions use up stamina for one job or for every job: a table of lists, each 
 | [DTI](../../glossary.md#dti) id | `0x0f985e6b` |
 | [Base chain](../../glossary.md#base-chain) | `rStaminaDecTbl : cResource : MtObject` |
 | Category | [Game data (other)](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rStaminaDecTbl.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rStaminaDecTbl.h`](/recompilation/src/DD_ONLINE/prog/rStaminaDecTbl.h) |
 
 ## Status
 

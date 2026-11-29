@@ -15,7 +15,7 @@ What each ability does: per ability a list of parameters, each a parameter type,
 | [DTI](../../glossary.md#dti) id | `0x46eafaf7` |
 | [Base chain](../../glossary.md#base-chain) | `rAbilityList : cResource : MtObject` |
 | Category | [Game data (other)](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rAbilityList.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rAbilityList.h`](/recompilation/src/DD_ONLINE/prog/rAbilityList.h) |
 
 ## Status
 

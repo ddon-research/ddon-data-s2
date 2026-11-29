@@ -15,7 +15,7 @@ One job's core skills: per skill the job points and level it needs, its skill nu
 | [DTI](../../glossary.md#dti) id | `0x77ff6b7e` |
 | [Base chain](../../glossary.md#base-chain) | `rAcquirement::rNormalSkillData : rTbl2<rAcquirement::cNormalSkillData> : rTbl2Base : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rAcquirement.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rAcquirement.h`](/recompilation/src/DD_ONLINE/prog/rAcquirement.h) |
 
 ## Status
 

@@ -15,7 +15,7 @@ The point lights that light characters per [stage](../../glossary.md#stage): eac
 | [DTI](../../glossary.md#dti) id | `0x5957ff9c` |
 | [Base chain](../../glossary.md#base-chain) | `rActorLight : rTable : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/sLightExt.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/sLightExt.h`](/recompilation/src/DD_ONLINE/prog/sLightExt.h) |
 
 ## Status
 

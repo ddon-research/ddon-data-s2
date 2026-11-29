@@ -15,7 +15,7 @@ The character editor's texture palettes (eyebrows, scars, and so on, for players
 | [DTI](../../glossary.md#dti) id | `0x02c13f1d` |
 | [Base chain](../../glossary.md#base-chain) | `rCharacterEditTexturePalette : rTbl2<cCharacterEditTexturePalette> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rCharacterEditTexturePalette.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rCharacterEditTexturePalette.h`](/recompilation/src/DD_ONLINE/prog/rCharacterEditTexturePalette.h) |
 
 ## Status
 

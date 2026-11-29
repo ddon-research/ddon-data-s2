@@ -15,7 +15,7 @@ The conditions an [rAIFSM](rAIFSM.md)'s links test: a list of trees whose nodes 
 | [DTI](../../glossary.md#dti) id | `0x785e6622` (found in 23 of 24 sampled `.fsm`; it matches the DTI rule below) |
 | [Base chain](../../glossary.md#base-chain) | `rAIConditionTree : cResource : MtObject` |
 | Category | [AI and FSM](index.md) |
-| Header | `recompilation/src/XFramework/rAIConditionTree.h` |
+| Header | [`recompilation/src/XFramework/rAIConditionTree.h`](/recompilation/src/XFramework/rAIConditionTree.h) |
 
 ## Status
 

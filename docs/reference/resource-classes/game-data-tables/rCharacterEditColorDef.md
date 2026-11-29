@@ -15,7 +15,7 @@ The colour palettes of the character editor: one file each for hair, make-up and
 | [DTI](../../glossary.md#dti) id | `0x19581ab6` |
 | [Base chain](../../glossary.md#base-chain) | `rCharacterEditColorDef : rTbl2<cCharacterEditColorDef> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rCharacterEditColorDef.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rCharacterEditColorDef.h`](/recompilation/src/DD_ONLINE/prog/rCharacterEditColorDef.h) |
 
 ## Status
 

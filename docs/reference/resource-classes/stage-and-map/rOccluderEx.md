@@ -15,7 +15,7 @@ The game's list of occluder areas for a [stage](../../glossary.md#stage): an [XF
 | [DTI](../../glossary.md#dti) id | `0x151b711a` |
 | [Base chain](../../glossary.md#base-chain) | `rOccluderEx : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rOccluderExt.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rOccluderExt.h`](/recompilation/src/DD_ONLINE/prog/rOccluderExt.h) |
 
 ## Status
 

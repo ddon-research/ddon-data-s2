@@ -15,7 +15,7 @@ What a [pawn](../../glossary.md#pawn) says on its own: each row a situation, the
 | [DTI](../../glossary.md#dti) id | `0x17cc6507` |
 | [Base chain](../../glossary.md#base-chain) | `rAIPawnAutoWordTbl : rTbl2<cAIPawnAutoWordNode> : rTbl2Base : cResource : MtObject` |
 | Category | [AI and FSM](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rAIPawnAutoWordTbl.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rAIPawnAutoWordTbl.h`](/recompilation/src/DD_ONLINE/prog/rAIPawnAutoWordTbl.h) |
 
 ## Status
 

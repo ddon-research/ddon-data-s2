@@ -15,7 +15,7 @@ The sounds attached to an enemy: per entry which sound resource and number to pl
 | [DTI](../../glossary.md#dti) id | `0x15ccaa0c` |
 | [Base chain](../../glossary.md#base-chain) | `rEmSoundTable : rTbl2Base : cResource : MtObject` |
 | Category | [Sound](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rEmSoundTable.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rEmSoundTable.h`](/recompilation/src/DD_ONLINE/prog/rEmSoundTable.h) |
 
 ## Status
 

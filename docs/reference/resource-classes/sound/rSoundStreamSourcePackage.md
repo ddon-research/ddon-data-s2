@@ -14,7 +14,7 @@ A package holding the stream sources of one stream request, opened under the req
 | Version | none; client build 02020005 |
 | [Base chain](../../glossary.md#base-chain) | `rSoundStreamSourcePackage : rSoundSource : cResource : MtObject` |
 | Category | [Sound](index.md) |
-| Header | `recompilation/src/XFramework/rSoundStreamSourcePackage.h` |
+| Header | [`recompilation/src/XFramework/rSoundStreamSourcePackage.h`](/recompilation/src/XFramework/rSoundStreamSourcePackage.h) |
 
 ## Status
 

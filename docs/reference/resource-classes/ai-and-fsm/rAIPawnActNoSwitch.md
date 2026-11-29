@@ -15,7 +15,7 @@ A table that maps an enemy's action number to the [pawn](../../glossary.md#pawn)
 | [DTI](../../glossary.md#dti) id | `0x7c253e96` |
 | [Base chain](../../glossary.md#base-chain) | `rAIPawnActNoSwitch : rTbl2<cAIPawnActNoSwitch> : rTbl2Base : cResource : MtObject` |
 | Category | [AI and FSM](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rAIPawnActNoSwitch.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rAIPawnActNoSwitch.h`](/recompilation/src/DD_ONLINE/prog/rAIPawnActNoSwitch.h) |
 
 ## Status
 

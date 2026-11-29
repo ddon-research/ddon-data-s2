@@ -15,7 +15,7 @@ The sound effects a character's or enemy's motions trigger, as an [XFS](../../gl
 | [DTI](../../glossary.md#dti) id | `0x4ca26828` |
 | [Base chain](../../glossary.md#base-chain) | `rSoundMotionSe : cResource : MtObject` |
 | Category | [Sound](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rSoundMotionSe.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rSoundMotionSe.h`](/recompilation/src/DD_ONLINE/prog/rSoundMotionSe.h) |
 
 ## Status
 

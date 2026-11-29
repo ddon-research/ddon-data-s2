@@ -15,7 +15,7 @@ The achievement totals the Arisen card shows: a short list of counts *([inferred
 | [DTI](../../glossary.md#dti) id | `0x7f92d75b` |
 | [Base chain](../../glossary.md#base-chain) | `rAchievementHeader : rTbl2<cAchievementHeaderData> : rTbl2Base : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rAchievement.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rAchievement.h`](/recompilation/src/DD_ONLINE/prog/rAchievement.h) |
 
 ## Status
 

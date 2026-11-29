@@ -15,7 +15,7 @@ The custom-skill lists of human enemies: each list has an id and four custom ski
 | [DTI](../../glossary.md#dti) id | `0x6c98b385` |
 | [Base chain](../../glossary.md#base-chain) | `rHumanEnemyCustomSkill : rTbl2<cHumanEnemyCustomSkill> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rHumanEnemyCustomSkill.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rHumanEnemyCustomSkill.h`](/recompilation/src/DD_ONLINE/prog/rHumanEnemyCustomSkill.h) |
 
 ## Status
 

@@ -15,7 +15,7 @@ The list of lands, each with the areas it holds: the level above areas in the wo
 | [DTI](../../glossary.md#dti) id | `0x00e36e23` |
 | [Base chain](../../glossary.md#base-chain) | `rLandInfo : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rLandInfo.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rLandInfo.h`](/recompilation/src/DD_ONLINE/prog/rLandInfo.h) |
 
 ## Status
 

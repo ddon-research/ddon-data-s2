@@ -15,7 +15,7 @@ The list of field areas: each with its id, a message index, the land and area it
 | [DTI](../../glossary.md#dti) id | `0x4114ac4c` |
 | [Base chain](../../glossary.md#base-chain) | `rFieldAreaList : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rFieldAreaList.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rFieldAreaList.h`](/recompilation/src/DD_ONLINE/prog/rFieldAreaList.h) |
 
 ## Status
 

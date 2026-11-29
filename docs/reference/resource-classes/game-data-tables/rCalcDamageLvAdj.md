@@ -15,7 +15,7 @@ The damage formula's level-difference adjustment: for each level difference `mLv
 | [DTI](../../glossary.md#dti) id | `0x3b5b24bb` |
 | [Base chain](../../glossary.md#base-chain) | `rCalcDamageLvAdj : rTbl2<cCalcDamageLvAdj> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rCalcDamage.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rCalcDamage.h`](/recompilation/src/DD_ONLINE/prog/rCalcDamage.h) |
 
 ## Status
 

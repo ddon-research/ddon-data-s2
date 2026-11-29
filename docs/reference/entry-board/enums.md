@@ -4,7 +4,7 @@ The named enums of the feature's classes, its `PacketData` groups and the networ
 
 The column *Rendered bodies naming it* counts the functions of the reconstruction whose [rendered body](../glossary.md#rendered-body) names the enumerator (qualified, or bare inside the enum's own class). A [stub](../glossary.md#stub) names nothing and a value compared by number is not counted, so the count is a floor.
 
-### `CONTENTS_OPEN_TYPE` (cMenuContentsExecutor, `DD_ONLINE/prog/cMenuEntryBoard.h`)
+### `CONTENTS_OPEN_TYPE` (cMenuContentsExecutor, [`DD_ONLINE/prog/cMenuEntryBoard.h`](/recompilation/src/DD_ONLINE/prog/cMenuEntryBoard.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -13,7 +13,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `NEWS_PAPER_OPEN` | 2 | 0 |  |
 | `INVITATION_OPEN` | 3 | 1 | `uGUIGameMenu::updateInviteEntry` |
 
-### `CONTENTS_TYPE` (cMenuContentsExecutor, `DD_ONLINE/prog/cMenuEntryBoard.h`)
+### `CONTENTS_TYPE` (cMenuContentsExecutor, [`DD_ONLINE/prog/cMenuEntryBoard.h`](/recompilation/src/DD_ONLINE/prog/cMenuEntryBoard.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -22,7 +22,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `END_CONTENTS_TYPE` | 1 | 0 |  |
 | `CONTENTS_TYPE_MAX` | 2 | 0 |  |
 
-### `TYPE` (cMenuEntryBoardItem, `DD_ONLINE/prog/cMenuEntryBoard.h`)
+### `TYPE` (cMenuEntryBoardItem, [`DD_ONLINE/prog/cMenuEntryBoard.h`](/recompilation/src/DD_ONLINE/prog/cMenuEntryBoard.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -30,14 +30,14 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `ENTRY_BOARD_ITEM_TYPE_INFO` | 1 | 0 |  |
 | `ENTRY_BOARD_ITEM_TYPE_JOIN` | 2 | 0 |  |
 
-### `PR` (uGUIEntryBoard, `DD_ONLINE/prog/uGUIEntryBoard.h`)
+### `PR` (uGUIEntryBoard, [`DD_ONLINE/prog/uGUIEntryBoard.h`](/recompilation/src/DD_ONLINE/prog/uGUIEntryBoard.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
 | `PR_TEST` | 0 | 0 |  |
 | `PR_MAX` | 1 | 0 |  |
 
-### `PTS_GUIDE_BIT` (uGUIEntryBoard, `DD_ONLINE/prog/uGUIEntryBoard.h`)
+### `PTS_GUIDE_BIT` (uGUIEntryBoard, [`DD_ONLINE/prog/uGUIEntryBoard.h`](/recompilation/src/DD_ONLINE/prog/uGUIEntryBoard.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -45,7 +45,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `PTS_MEMBER` | 2 | 0 |  |
 | `PTS_BIT_MAX` | 2 | 0 |  |
 
-### `CURSOR_STATE` (uGUIEntryBoardInfo, `DD_ONLINE/prog/uGUIEntryBoardInfo.h`)
+### `CURSOR_STATE` (uGUIEntryBoardInfo, [`DD_ONLINE/prog/uGUIEntryBoardInfo.h`](/recompilation/src/DD_ONLINE/prog/uGUIEntryBoardInfo.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -54,7 +54,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `CURSOR_SELECT` | 2 | 0 |  |
 | `CURSOR_STATE_NUM` | 3 | 0 |  |
 
-### `PR` (uGUIEntryBoardInfo, `DD_ONLINE/prog/uGUIEntryBoardInfo.h`)
+### `PR` (uGUIEntryBoardInfo, [`DD_ONLINE/prog/uGUIEntryBoardInfo.h`](/recompilation/src/DD_ONLINE/prog/uGUIEntryBoardInfo.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -63,7 +63,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `PR_POPUP` | 2 | 0 |  |
 | `PR_MAX` | 3 | 0 |  |
 
-### `DISP_STATE` (uGUIEntryBoardInfo, `DD_ONLINE/prog/uGUIEntryBoardInfo.h`)
+### `DISP_STATE` (uGUIEntryBoardInfo, [`DD_ONLINE/prog/uGUIEntryBoardInfo.h`](/recompilation/src/DD_ONLINE/prog/uGUIEntryBoardInfo.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -72,35 +72,35 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `DISP_LIMITED_RECRUIT` | 2 | 0 |  |
 | `DISP_STATE_NUM` | 3 | 0 |  |
 
-### `EBI_GUIDE_BIT` (uGUIEntryBoardInfo, `DD_ONLINE/prog/uGUIEntryBoardInfo.h`)
+### `EBI_GUIDE_BIT` (uGUIEntryBoardInfo, [`DD_ONLINE/prog/uGUIEntryBoardInfo.h`](/recompilation/src/DD_ONLINE/prog/uGUIEntryBoardInfo.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
 | `EBI_RETURN` | 1 | 0 |  |
 | `EBI_BIT_MAX` | 1 | 0 |  |
 
-### `PR` (uGUIEntryBoardPopRecruit, `DD_ONLINE/prog/uGUIEntryBoardPopRecruit.h`)
+### `PR` (uGUIEntryBoardPopRecruit, [`DD_ONLINE/prog/uGUIEntryBoardPopRecruit.h`](/recompilation/src/DD_ONLINE/prog/uGUIEntryBoardPopRecruit.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
 | `PR_MAIN` | 0 | 0 |  |
 | `PR_MAX` | 1 | 0 |  |
 
-### `PR` (uGUIEntryBoardRecruit, `DD_ONLINE/prog/uGUIEntryBoardRecruit.h`)
+### `PR` (uGUIEntryBoardRecruit, [`DD_ONLINE/prog/uGUIEntryBoardRecruit.h`](/recompilation/src/DD_ONLINE/prog/uGUIEntryBoardRecruit.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
 | `PR_MAIN` | 0 | 0 |  |
 | `PR_MAX` | 1 | 0 |  |
 
-### `EBR_GUIDE_BIT` (uGUIEntryBoardRecruit, `DD_ONLINE/prog/uGUIEntryBoardRecruit.h`)
+### `EBR_GUIDE_BIT` (uGUIEntryBoardRecruit, [`DD_ONLINE/prog/uGUIEntryBoardRecruit.h`](/recompilation/src/DD_ONLINE/prog/uGUIEntryBoardRecruit.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
 | `EBR_INP_NUM` | 1 | 0 |  |
 | `EBR_BIT_MAX` | 1 | 0 |  |
 
-### `JOB_ROLE` (uGUIEntryBoardRecruit, `DD_ONLINE/prog/uGUIEntryBoardRecruit.h`)
+### `JOB_ROLE` (uGUIEntryBoardRecruit, [`DD_ONLINE/prog/uGUIEntryBoardRecruit.h`](/recompilation/src/DD_ONLINE/prog/uGUIEntryBoardRecruit.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -109,7 +109,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `ROLE_02` | 2 | 0 |  |
 | `ROLE_MAX` | 3 | 0 |  |
 
-### `QUICK_MATCH_TYPE` (nNet, `DD_ONLINE/prog/nNet.h`)
+### `QUICK_MATCH_TYPE` (nNet, [`DD_ONLINE/prog/nNet.h`](/recompilation/src/DD_ONLINE/prog/nNet.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -117,7 +117,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 | `QUICK_MATCH_TYPE_AREA` | 1 | 1 | `cNetGameServer::getLastQuickSubPurposeMsg` |
 | `QUICK_MATCH_TYPE_NEWSPAPER` | 2 | 1 | `cNetGameServer::getLastQuickSubPurposeMsg` |
 
-### `PLAY_START_TYPE` (nNetSv, `DD_ONLINE/prog/nNet.h`)
+### `PLAY_START_TYPE` (nNetSv, [`DD_ONLINE/prog/nNet.h`](/recompilation/src/DD_ONLINE/prog/nNet.h))
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |

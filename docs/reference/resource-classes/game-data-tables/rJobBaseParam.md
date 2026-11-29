@@ -15,7 +15,7 @@ The base stats of the player's jobs: each record is a whole `nJobParam::cJobInfo
 | [DTI](../../glossary.md#dti) id | `0x2ccce2fb` |
 | [Base chain](../../glossary.md#base-chain) | `rJobBaseParam : rTbl2<nJobParam::cJobInfo> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/cContextPlayerInfo.h` (the class); `nJobParam::cJobInfo` in `nJobParam.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/cContextPlayerInfo.h`](/recompilation/src/DD_ONLINE/prog/cContextPlayerInfo.h) (the class); `nJobParam::cJobInfo` in `nJobParam.h` |
 
 ## Status
 

@@ -15,7 +15,7 @@ Three damage-save parameters per enemy level key (`DamageSaveEm.damage_save`), t
 | [DTI](../../glossary.md#dti) id | `0x7a201f35` |
 | [Base chain](../../glossary.md#base-chain) | `rDamageSaveEmLvParam : rTbl2<cDamageSaveEmLvParam> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rCalcDamage.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rCalcDamage.h`](/recompilation/src/DD_ONLINE/prog/rCalcDamage.h) |
 
 ## Status
 

@@ -15,7 +15,7 @@ Which battle music plays against which enemy: per entry an enemy id, a music num
 | [DTI](../../glossary.md#dti) id | `0x75e5d582` |
 | [Base chain](../../glossary.md#base-chain) | `rSoundBossBgm : cResource : MtObject` |
 | Category | [Sound](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rSoundBossBgm.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rSoundBossBgm.h`](/recompilation/src/DD_ONLINE/prog/rSoundBossBgm.h) |
 
 ## Status
 

@@ -15,7 +15,7 @@ Crafting experience curves: per level, the experience total and the price, in se
 | [DTI](../../glossary.md#dti) id | `0x2a8e3f37` |
 | [Base chain](../../glossary.md#base-chain) | `rCraftElementExp : rTbl2<cCraftElementExpData> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rCraftElementExp.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rCraftElementExp.h`](/recompilation/src/DD_ONLINE/prog/rCraftElementExp.h) |
 
 ## Status
 

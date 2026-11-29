@@ -15,7 +15,7 @@ The player's level curve: one record per level, giving the experience needed and
 | [DTI](../../glossary.md#dti) id | `0x2ea55f30` |
 | [Base chain](../../glossary.md#base-chain) | `rPlayerExpTable : rTbl2<cPlayerExpTable> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rPlayerExpTable.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rPlayerExpTable.h`](/recompilation/src/DD_ONLINE/prog/rPlayerExpTable.h) |
 
 ## Status
 

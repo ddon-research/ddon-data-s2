@@ -14,7 +14,7 @@ The base class of every resource: it holds the path, the reference count, the at
 | [DTI](../../glossary.md#dti) id | `0x5cdd1f19` (the JAMCRC of `cResource`); as a load target the DTI is read from the file |
 | [Base chain](../../glossary.md#base-chain) | `cResource : MtObject` |
 | Category | [Game data (other)](index.md), placed here for the graph's `any (dynamic DTI)` row |
-| Header | `recompilation/src/XFramework/cResource.h` |
+| Header | [`recompilation/src/XFramework/cResource.h`](/recompilation/src/XFramework/cResource.h) |
 
 ## Status
 

@@ -15,7 +15,7 @@ The clothes worn in the player's room: each record gives an item and a type, the
 | [DTI](../../glossary.md#dti) id | `0x376aa0c6` |
 | [Base chain](../../glossary.md#base-chain) | `rRoomWearParam : rTbl2<cRoomWearParam> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rRoomWearParam.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rRoomWearParam.h`](/recompilation/src/DD_ONLINE/prog/rRoomWearParam.h) |
 
 ## Status
 

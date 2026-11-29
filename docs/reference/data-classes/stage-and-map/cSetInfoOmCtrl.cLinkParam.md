@@ -8,7 +8,7 @@
 | --- | --- |
 | [Base chain](../../glossary.md#base-chain) | `cSetInfoOmCtrl::cLinkParam : MtObject` |
 | Size | 40 bytes (0x28), the size its [DTI](../../glossary.md#dti) records |
-| Header | `recompilation/src/DD_ONLINE/prog/cSetInfoOm.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/cSetInfoOm.h`](/recompilation/src/DD_ONLINE/prog/cSetInfoOm.h) |
 | Held by | [rLayout](../../resource-classes/stage-and-map/rLayout.md), each record's `rLayout::SetInfo::mpInfo`; [rQuestList](../../resource-classes/game-data-other/rQuestList.md), `cQuestSet::mpSetInfo` (a `cSetInfo*` of any kind) |
 
 ## Fields

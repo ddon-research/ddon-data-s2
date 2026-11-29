@@ -15,7 +15,7 @@ A character's senses: a list of sensor volumes, each a sphere with a direction a
 | [DTI](../../glossary.md#dti) id | `0x79ef41fe` |
 | [Base chain](../../glossary.md#base-chain) | `rAISensor : cResource : MtObject` |
 | Category | [AI and FSM](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rAISensor.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rAISensor.h`](/recompilation/src/DD_ONLINE/prog/rAISensor.h) |
 
 ## Status
 

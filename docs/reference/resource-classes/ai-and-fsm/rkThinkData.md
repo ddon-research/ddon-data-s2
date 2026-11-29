@@ -15,7 +15,7 @@ An enemy's thinking tables: lists of think records, each a table type, flags, di
 | [DTI](../../glossary.md#dti) id | `0x593653d3` |
 | [Base chain](../../glossary.md#base-chain) | `rkThinkData : cResource : MtObject` |
 | Category | [AI and FSM](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rkThinkData.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rkThinkData.h`](/recompilation/src/DD_ONLINE/prog/rkThinkData.h) |
 
 ## Status
 

@@ -1,6 +1,6 @@
 # Quest enums
 
-Every named enum of namespace `nQuest` (`recompilation/src/DD_ONLINE/prog/nQuest.h`), with its enumerators and values as [DWARF](../glossary.md#dwarf) gives them, and the code that names each value. The meanings are in the enumerators' names; where a page draws more from them it says so ([Quests](../../explanation/features/quests.md#types-and-categories)).
+Every named enum of namespace `nQuest` ([`recompilation/src/DD_ONLINE/prog/nQuest.h`](/recompilation/src/DD_ONLINE/prog/nQuest.h)), with its enumerators and values as [DWARF](../glossary.md#dwarf) gives them, and the code that names each value. The meanings are in the enumerators' names; where a page draws more from them it says so ([Quests](../../explanation/features/quests.md#types-and-categories)).
 
 The column *Rendered bodies naming it* counts the functions of the reconstruction whose [rendered body](../glossary.md#rendered-body) names `nQuest::<enumerator>`. A [stub](../glossary.md#stub) names nothing, and a value the code compares by number is not counted, so the count is a floor of the code that branches on the value. Two enumerators share a value where DWARF says so (`QUEST_TYPE_NUM` and `QUEST_TYPE_WORLD_SETTING` are both 5).
 

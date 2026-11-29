@@ -106,6 +106,6 @@ How the bytes of these logins travel, framed and encrypted, is on [The connectio
 
 ## Sources and method
 
-- The classes, members, enums and parameter names: the exported headers, `recompilation/src/DD_ONLINE/prog/` (`aTitle.h`, `aMenu.h`, `aLobby.h`, `cNetLoginServer.h`, `cNetGameServer.h`, `rLoadingParam.h`, `Protocol/PacketData/Server.h`, `Lobby.h`, `Loading.h`, `Character.h`, `Protocol/LoginSession/L2C.h`, `C2L.h`, `Protocol/UserSession/S2C.h`, `C2S.h`).
+- The classes, members, enums and parameter names: the exported headers, [`recompilation/src/DD_ONLINE/prog/`](/recompilation/src/DD_ONLINE/prog/) (`aTitle.h`, `aMenu.h`, `aLobby.h`, `cNetLoginServer.h`, `cNetGameServer.h`, `rLoadingParam.h`, `Protocol/PacketData/Server.h`, `Lobby.h`, `Loading.h`, `Character.h`, `Protocol/LoginSession/L2C.h`, `C2L.h`, `Protocol/UserSession/S2C.h`, `C2S.h`).
 - The bodies and their counts: the reconstruction the [Home](../../index.md) page names.
 - The packets: DWARF's packet classes whose names belong to the feature.

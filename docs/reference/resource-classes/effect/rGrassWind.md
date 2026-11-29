@@ -15,7 +15,7 @@ A wind effect on grass, played by effect lists: a target class, a frame count, p
 | [DTI](../../glossary.md#dti) id | `0x0437bcf2` |
 | [Base chain](../../glossary.md#base-chain) | `rGrassWind : cResource : MtObject` |
 | Category | [Effect](index.md) |
-| Header | `recompilation/src/XFramework/rGrassWind.h` |
+| Header | [`recompilation/src/XFramework/rGrassWind.h`](/recompilation/src/XFramework/rGrassWind.h) |
 
 ## Status
 

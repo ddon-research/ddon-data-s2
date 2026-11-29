@@ -2,7 +2,9 @@
 # The client docs' check: navigation, every Mermaid diagram through mermaid-cli, every draw.io pair
 # (validate_drawio.py, a port of the reconstructor's xtask diagram check, so neither the
 # reconstructor nor draw.io is needed), no project-internal mention in the pages
-# (validate_internals.py), then the strict, clean Zensical build.
+# (validate_internals.py), the source links (source_links.py: its cases, then every link to a
+# source file and every line it names), then the strict, clean Zensical build, run through
+# source_links.py, which turns those links into GitHub addresses at the commit built.
 #
 # Run from anywhere:
 #   bash tools/docs/check.sh           every check and the build: what a docs change and a merge run
@@ -135,7 +137,9 @@ privacy_keep() {
 zensical_build() {
   cd "$root"
   privacy_seed
-  uv run --project "$here" --no-sync zensical build --strict --clean -f zensical.toml
+  # Through the source links' module: it stamps the links' inputs that zensical.toml watches,
+  # and puts the root on the import path, where zensical.toml finds the module.
+  uv run --project "$here" --no-sync python -m tools.docs.source_links build --strict --clean -f zensical.toml
   privacy_keep
   # The theme's features must reach the built page: a TOML table in their place is silently
   # reduced to its keys, which drops every feature without an error.
@@ -143,6 +147,13 @@ zensical_build() {
     echo "check.sh: the built site lost zensical.toml's theme features (keep them a list)" >&2
     return 1
   }
+}
+
+# The source links' cases and check, from the root, where their module is imported.
+source_links() {
+  cd "$root"
+  uv run --project "$here" --no-sync python -m unittest -q tools.docs.test_source_links
+  uv run --project "$here" --no-sync python -m tools.docs.source_links check
 }
 
 step "python environment" 600 python_env
@@ -154,5 +165,6 @@ if [ "$mode" = all ]; then
   step "mermaid" 600 node "$here/validate-mermaid.mjs"
   step "draw.io" 120 uv run --project "$here" --no-sync python "$here/validate_drawio.py"
   step "internals" 120 uv run --project "$here" --no-sync python "$here/validate_internals.py"
+  step "source links" 120 source_links
 fi
 step "zensical build" 600 zensical_build

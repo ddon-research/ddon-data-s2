@@ -15,7 +15,7 @@ The parameters of shells (projectiles and attack bodies) for one enemy or job: g
 | [DTI](../../glossary.md#dti) id | `0x325aaca5` |
 | [Base chain](../../glossary.md#base-chain) | `rShlParamList : cResource : MtObject` |
 | Category | [Game data (other)](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rShlParamList.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rShlParamList.h`](/recompilation/src/DD_ONLINE/prog/rShlParamList.h) |
 
 ## Status
 

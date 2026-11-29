@@ -15,7 +15,7 @@ The furniture slots of the player's room: each slot has an id, the group it belo
 | [DTI](../../glossary.md#dti) id | `0x032417b3` |
 | [Base chain](../../glossary.md#base-chain) | `rFurnitureLayout : rTbl2<cFurnitureLayout> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rFurnitureItem.h` (shared with [rFurnitureItem](rFurnitureItem.md)) |
+| Header | [`recompilation/src/DD_ONLINE/prog/rFurnitureItem.h`](/recompilation/src/DD_ONLINE/prog/rFurnitureItem.h) (shared with [rFurnitureItem](rFurnitureItem.md)) |
 
 ## Status
 

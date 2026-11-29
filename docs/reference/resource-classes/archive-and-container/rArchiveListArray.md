@@ -15,7 +15,7 @@ An index of archives and the resources in them: a list of tags, each with an arc
 | [DTI](../../glossary.md#dti) id | `0x04640630` |
 | [Base chain](../../glossary.md#base-chain) | `rArchiveListArray : cResource : MtObject` |
 | Category | [Archive and container](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rArchiveListArray.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rArchiveListArray.h`](/recompilation/src/DD_ONLINE/prog/rArchiveListArray.h) |
 
 ## Status
 

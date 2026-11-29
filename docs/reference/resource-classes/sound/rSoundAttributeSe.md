@@ -15,7 +15,7 @@ The base table of ground-material sound effects, as an [XFS](../../glossary.md#x
 | [DTI](../../glossary.md#dti) id | `0x07437cce` |
 | [Base chain](../../glossary.md#base-chain) | `rSoundAttributeSe : cResource : MtObject` |
 | Category | [Sound](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rSoundAttributeSe.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rSoundAttributeSe.h`](/recompilation/src/DD_ONLINE/prog/rSoundAttributeSe.h) |
 
 ## Status
 

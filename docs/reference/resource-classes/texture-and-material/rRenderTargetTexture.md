@@ -15,7 +15,7 @@ A texture the game renders into at run time, such as the sky's cube map: the fil
 | [DTI](../../glossary.md#dti) id | `0x7808ea10` |
 | [Base chain](../../glossary.md#base-chain) | `rRenderTargetTexture : rTexture : cResource : MtObject` |
 | Category | [Texture and material](index.md) |
-| Header | `recompilation/src/XFramework/rRenderTargetTexture.h` |
+| Header | [`recompilation/src/XFramework/rRenderTargetTexture.h`](/recompilation/src/XFramework/rRenderTargetTexture.h) |
 
 ## Status
 

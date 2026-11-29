@@ -15,7 +15,7 @@ The list of tutorial guides: per guide its id, sort order, title message index, 
 | [DTI](../../glossary.md#dti) id | `0x4cdcd5b5` |
 | [Base chain](../../glossary.md#base-chain) | `rTutorialList : cResource : MtObject` |
 | Category | [Game data (other)](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rTutorialList.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rTutorialList.h`](/recompilation/src/DD_ONLINE/prog/rTutorialList.h) |
 
 ## Status
 

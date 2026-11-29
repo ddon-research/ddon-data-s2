@@ -15,7 +15,7 @@ The character editor's voice pitch limits: per voice type and sex, the upper and
 | [DTI](../../glossary.md#dti) id | `0x77293528` |
 | [Base chain](../../glossary.md#base-chain) | `rSndPitchLimit : rTbl2Base : cResource : MtObject` |
 | Category | [Sound](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rSndPitchLimit.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rSndPitchLimit.h`](/recompilation/src/DD_ONLINE/prog/rSndPitchLimit.h) |
 
 ## Status
 

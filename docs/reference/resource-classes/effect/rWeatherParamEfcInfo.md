@@ -15,7 +15,7 @@ A [stage](../../glossary.md#stage)'s weather effects: per weather id, the weathe
 | [DTI](../../glossary.md#dti) id | `0x418ee289` |
 | [Base chain](../../glossary.md#base-chain) | `rWeatherParamEfcInfo : rTbl2Base : cResource : MtObject` |
 | Category | [Effect](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rWeatherInfo.h` (declared beside the weather classes) |
+| Header | [`recompilation/src/DD_ONLINE/prog/rWeatherInfo.h`](/recompilation/src/DD_ONLINE/prog/rWeatherInfo.h) (declared beside the weather classes) |
 
 ## Status
 

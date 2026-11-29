@@ -15,7 +15,7 @@ A full-body inverse-kinematics setup for a humanoid skeleton, used by the player
 | [DTI](../../glossary.md#dti) id | `0x6e931118` |
 | [Base chain](../../glossary.md#base-chain) | `rFullbodyIKHuman2 : cResource : MtObject` |
 | Category | [Animation and motion](index.md) |
-| Header | `recompilation/src/XFramework/rFullbodyIKHuman2.h` |
+| Header | [`recompilation/src/XFramework/rFullbodyIKHuman2.h`](/recompilation/src/XFramework/rFullbodyIKHuman2.h) |
 
 ## Status
 

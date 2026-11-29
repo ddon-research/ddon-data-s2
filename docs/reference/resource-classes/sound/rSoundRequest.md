@@ -15,7 +15,7 @@ The table a game object plays its sound effects through: request elements that p
 | [DTI](../../glossary.md#dti) id | `0x1bcc4966` |
 | [Base chain](../../glossary.md#base-chain) | `rSoundRequest : cResource : MtObject` |
 | Category | [Sound](index.md) |
-| Header | `recompilation/src/XFramework/rSoundRequest.h` |
+| Header | [`recompilation/src/XFramework/rSoundRequest.h`](/recompilation/src/XFramework/rSoundRequest.h) |
 
 ## Status
 

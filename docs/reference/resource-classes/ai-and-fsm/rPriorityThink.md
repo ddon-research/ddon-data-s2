@@ -15,7 +15,7 @@ The [pawns](../../glossary.md#pawn)' priority thinking: coded rules, each a list
 | [DTI](../../glossary.md#dti) id | `0x1f296ec9` |
 | [Base chain](../../glossary.md#base-chain) | `rPriorityThink : rTbl2<cPrioThkCode> : rTbl2Base : cResource : MtObject` |
 | Category | [AI and FSM](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rPriorityThink.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rPriorityThink.h`](/recompilation/src/DD_ONLINE/prog/rPriorityThink.h) |
 
 ## Status
 

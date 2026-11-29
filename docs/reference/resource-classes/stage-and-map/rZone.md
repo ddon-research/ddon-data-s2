@@ -15,7 +15,7 @@ A set of shapes laid out in space, grouped and indexed for fast lookup, that the
 | [DTI](../../glossary.md#dti) id | `0x1b520b68` |
 | [Base chain](../../glossary.md#base-chain) | `rZone : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
-| Header | `recompilation/src/XFramework/rZone.h` |
+| Header | [`recompilation/src/XFramework/rZone.h`](/recompilation/src/XFramework/rZone.h) |
 
 ## Status
 

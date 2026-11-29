@@ -15,7 +15,7 @@ One sub-mixer state: whether it is active, its priority, equalizer and reverb pr
 | [DTI](../../glossary.md#dti) id | `0x30fc745f` |
 | [Base chain](../../glossary.md#base-chain) | `rSoundSubMixer : cResource : MtObject` |
 | Category | [Sound](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rSoundSubMixer.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rSoundSubMixer.h`](/recompilation/src/DD_ONLINE/prog/rSoundSubMixer.h) |
 
 ## Status
 

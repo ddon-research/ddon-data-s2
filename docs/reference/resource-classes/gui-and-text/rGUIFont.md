@@ -15,7 +15,7 @@ A bitmap font for the GUI: its metrics, the glyph table (character code, texture
 | [DTI](../../glossary.md#dti) id | `0x2d462600` |
 | [Base chain](../../glossary.md#base-chain) | `rGUIFont : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
-| Header | `recompilation/src/XFramework/rGUIFont.h` |
+| Header | [`recompilation/src/XFramework/rGUIFont.h`](/recompilation/src/XFramework/rGUIFont.h) |
 
 ## Status
 

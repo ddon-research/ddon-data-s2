@@ -15,7 +15,7 @@ A [stage](../../glossary.md#stage)'s sky: the sky resources, the model scheduler
 | [DTI](../../glossary.md#dti) id | `0x14a7b5c9` |
 | [Base chain](../../glossary.md#base-chain) | `rWeatherStageInfo : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rWeatherInfo.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rWeatherInfo.h`](/recompilation/src/DD_ONLINE/prog/rWeatherInfo.h) |
 
 ## Status
 

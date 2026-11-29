@@ -15,7 +15,7 @@ What the loading screens show per area: for each area number a list of screens, 
 | [DTI](../../glossary.md#dti) id | `0x41094081` |
 | [Base chain](../../glossary.md#base-chain) | `rLoadingParam : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rLoadingParam.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rLoadingParam.h`](/recompilation/src/DD_ONLINE/prog/rLoadingParam.h) |
 
 ## Status
 

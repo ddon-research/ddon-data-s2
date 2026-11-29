@@ -15,7 +15,7 @@ A character's look as the character editor stores it: one edit parameter block p
 | [DTI](../../glossary.md#dti) id | `0x3e894fe7` |
 | [Base chain](../../glossary.md#base-chain) | `rCharacterEdit : cResource : MtObject` |
 | Category | [Game data (other)](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rCharacterEdit.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rCharacterEdit.h`](/recompilation/src/DD_ONLINE/prog/rCharacterEdit.h) |
 
 ## Status
 

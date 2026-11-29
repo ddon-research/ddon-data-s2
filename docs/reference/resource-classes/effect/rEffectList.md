@@ -15,7 +15,7 @@ One visual effect: a parameter block of units with their generators, movers and 
 | [DTI](../../glossary.md#dti) id | `0x6d5ae854` |
 | [Base chain](../../glossary.md#base-chain) | `rEffectList : cResource : MtObject` |
 | Category | [Effect](index.md) |
-| Header | `recompilation/src/XFramework/rEffectList.h` |
+| Header | [`recompilation/src/XFramework/rEffectList.h`](/recompilation/src/XFramework/rEffectList.h) |
 
 ## Status
 

@@ -15,7 +15,7 @@ The game's list of sound equalizer settings: per entry an id, a category and an 
 | [DTI](../../glossary.md#dti) id | `0x2b40ae8f` |
 | [Base chain](../../glossary.md#base-chain) | `rSoundEQ : cResource : MtObject` |
 | Category | [Sound](index.md) |
-| Header | `recompilation/src/XFramework/rSoundEQ.h` |
+| Header | [`recompilation/src/XFramework/rSoundEQ.h`](/recompilation/src/XFramework/rSoundEQ.h) |
 
 ## Status
 

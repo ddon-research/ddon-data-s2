@@ -15,7 +15,7 @@ Per-enemy bone scales over time: each record scales one bone to a vector at a fr
 | [DTI](../../glossary.md#dti) id | `0x57caa445` |
 | [Base chain](../../glossary.md#base-chain) | `rEmScaleTable : rTbl2<cEmScaleTable> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rEmScaleTable.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rEmScaleTable.h`](/recompilation/src/DD_ONLINE/prog/rEmScaleTable.h) |
 
 ## Status
 

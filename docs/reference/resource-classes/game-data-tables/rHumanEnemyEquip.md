@@ -15,7 +15,7 @@ The equipment lists of human enemies: each list has an id and the item ids of th
 | [DTI](../../glossary.md#dti) id | `0x1f533df3` |
 | [Base chain](../../glossary.md#base-chain) | `rHumanEnemyEquip : rTbl2<cHumanEnemyEquip> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rHumanEnemyEquip.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rHumanEnemyEquip.h`](/recompilation/src/DD_ONLINE/prog/rHumanEnemyEquip.h) |
 
 ## Status
 

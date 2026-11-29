@@ -15,7 +15,7 @@ A [stage](../../glossary.md#stage)'s scripted scenario objects, such as its door
 | [DTI](../../glossary.md#dti) id | `0x65b275e5` |
 | [Base chain](../../glossary.md#base-chain) | `rScenario : cResource : MtObject` |
 | Category | [Event and camera](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rScenario.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rScenario.h`](/recompilation/src/DD_ONLINE/prog/rScenario.h) |
 
 ## Status
 

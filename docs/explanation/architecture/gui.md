@@ -9,15 +9,15 @@ Every screen of the game, from the title to the game menu, is drawn by one GUI f
 
 | Piece | Classes | Where |
 | --- | --- | --- |
-| The system | `sGUI : cSystem`, `sGUIExt : sGUI` | `XFramework/sGUI.h`, `DD_ONLINE/prog/sGUIExt.h` |
-| A screen | `uGUI : uCoord`, a unit; the game's `uGUIBase : uGUI` and 179 `uGUI*` classes such as `uGUIMenuComm` | `XFramework/uGUI.h`, `DD_ONLINE/prog/` |
-| Its data | `rGUI : cResource`, the layout a `uGUI` is built from | `XFramework/rGUI.h` |
-| Objects | `cGUIObject` and its kinds: `cGUIObjRoot`, `cGUIObj2D`, `cGUIObjNull`, `cGUIObjPolygon`, `cGUIObjTexture`, `cGUIObjTextureSet`, `cGUIObjTextureRef`, `cGUIObjMessage`, `cGUIObjText`, `cGUIObjScissorMask`, `cGUIObjColorAdjust`, `cGUIObjChildAnimationRoot` | `XFramework/cGUIObject.h` |
-| Instances | `cGUIInstance` and its kinds: `cGUIInstRoot`, `cGUIInstNull`, `cGUIInstScissorMask`, `cGUIInstAnimation`, `cGUIInstAnimVariable`, `cGUIInstAnimControl` | `XFramework/cGUIInstance.h` |
-| Variables | `cGUIVariable`, `cGUIVarInt`, `cGUIVarFloat` | `XFramework/cGUIVariable.h` |
-| Text | `rGUIFont`, `rGUIMessage` (message tables), `rGUIIconInfo`, `cGUIMessageAnalyzer`, `cGUIFontFilter`, `sSystemFont` | `XFramework/`, `DD_ONLINE/prog/` |
-| Menus and dialogs | `cMenuBase` and 190 `cMenu*` classes, `sMenu`, `sDialogBase`, `sCommonDialog`, `sLayout` and `rLayout` | `DD_ONLINE/prog/`, `XFramework/sCommonDialog.h` |
-| Text input | `sInputText`, `sIME`, `sKeyboardInterface` | `DD_ONLINE/prog/` |
+| The system | `sGUI : cSystem`, `sGUIExt : sGUI` | [`XFramework/sGUI.h`](/recompilation/src/XFramework/sGUI.h), [`DD_ONLINE/prog/sGUIExt.h`](/recompilation/src/DD_ONLINE/prog/sGUIExt.h) |
+| A screen | `uGUI : uCoord`, a unit; the game's `uGUIBase : uGUI` and 179 `uGUI*` classes such as `uGUIMenuComm` | [`XFramework/uGUI.h`](/recompilation/src/XFramework/uGUI.h), [`DD_ONLINE/prog/`](/recompilation/src/DD_ONLINE/prog/) |
+| Its data | `rGUI : cResource`, the layout a `uGUI` is built from | [`XFramework/rGUI.h`](/recompilation/src/XFramework/rGUI.h) |
+| Objects | `cGUIObject` and its kinds: `cGUIObjRoot`, `cGUIObj2D`, `cGUIObjNull`, `cGUIObjPolygon`, `cGUIObjTexture`, `cGUIObjTextureSet`, `cGUIObjTextureRef`, `cGUIObjMessage`, `cGUIObjText`, `cGUIObjScissorMask`, `cGUIObjColorAdjust`, `cGUIObjChildAnimationRoot` | [`XFramework/cGUIObject.h`](/recompilation/src/XFramework/cGUIObject.h) |
+| Instances | `cGUIInstance` and its kinds: `cGUIInstRoot`, `cGUIInstNull`, `cGUIInstScissorMask`, `cGUIInstAnimation`, `cGUIInstAnimVariable`, `cGUIInstAnimControl` | [`XFramework/cGUIInstance.h`](/recompilation/src/XFramework/cGUIInstance.h) |
+| Variables | `cGUIVariable`, `cGUIVarInt`, `cGUIVarFloat` | [`XFramework/cGUIVariable.h`](/recompilation/src/XFramework/cGUIVariable.h) |
+| Text | `rGUIFont`, `rGUIMessage` (message tables), `rGUIIconInfo`, `cGUIMessageAnalyzer`, `cGUIFontFilter`, `sSystemFont` | `XFramework/`, [`DD_ONLINE/prog/`](/recompilation/src/DD_ONLINE/prog/) |
+| Menus and dialogs | `cMenuBase` and 190 `cMenu*` classes, `sMenu`, `sDialogBase`, `sCommonDialog`, `sLayout` and `rLayout` | [`DD_ONLINE/prog/`](/recompilation/src/DD_ONLINE/prog/), [`XFramework/sCommonDialog.h`](/recompilation/src/XFramework/sCommonDialog.h) |
+| Text input | `sInputText`, `sIME`, `sKeyboardInterface` | [`DD_ONLINE/prog/`](/recompilation/src/DD_ONLINE/prog/) |
 
 ## A screen is a unit
 
@@ -35,7 +35,7 @@ The system, `sGUI`, owns what screens share: up to eight fonts (`mpFontArray[8]`
 
 ## The game's screens
 
-The game puts its interface in `uGUIBase` subclasses (179 `uGUI*` classes in `DD_ONLINE/prog/`) and drives menus through `cMenuBase` (190 `cMenu*` classes, among them the session menus `cMenuCreateGameSession` and `cMenuJoinGameSession`). `uGUIBaseExt : uGUIBase` is the game's extension point. Executors such as `cGUIContentsExecutor`, `cGUIClanExecutor` and `cGUIControlMgr` derive from `cUIObject`.
+The game puts its interface in `uGUIBase` subclasses (179 `uGUI*` classes in [`DD_ONLINE/prog/`](/recompilation/src/DD_ONLINE/prog/)) and drives menus through `cMenuBase` (190 `cMenu*` classes, among them the session menus `cMenuCreateGameSession` and `cMenuJoinGameSession`). `uGUIBaseExt : uGUIBase` is the game's extension point. Executors such as `cGUIContentsExecutor`, `cGUIClanExecutor` and `cGUIControlMgr` derive from `cUIObject`.
 
 ### Who opens a screen
 
@@ -51,11 +51,11 @@ The diagram shows the screens the game menu opens. An arrow points from the open
 --8<-- "diagrams/architecture-gui-game-menu.mmd"
 ```
 
-Legend: green, the game's classes (`DD_ONLINE/prog`). Eight more handlers (the map, the options twice, the communication menu three times, the tutorial and the login bonus) open screens through bodies the reconstruction renders only approximately; they are drawn once those bodies are proven.
+Legend: green, the game's classes ([`DD_ONLINE/prog`](/recompilation/src/DD_ONLINE/prog)). Eight more handlers (the map, the options twice, the communication menu three times, the tutorial and the login bonus) open screens through bodies the reconstruction renders only approximately; they are drawn once those bodies are proven.
 
 ### The screen catalogue
 
-232 `uGUI*` classes have a [DTI](../../reference/glossary.md#dti): the screens and their bases. Each one's header is DWARF's declaration file, under `DD_ONLINE/prog/` unless the path says otherwise. 40 have an opener in a rendered body: 27 proven, and 13 only *[inferred](../../reference/glossary.md#inferred)* (an [approximate body](../../reference/glossary.md#approximate-body), or a factory that returns the screen to a caller not yet identified).
+232 `uGUI*` classes have a [DTI](../../reference/glossary.md#dti): the screens and their bases. Each one's header is DWARF's declaration file, under [`DD_ONLINE/prog/`](/recompilation/src/DD_ONLINE/prog/) unless the path says otherwise. 40 have an opener in a rendered body: 27 proven, and 13 only *[inferred](../../reference/glossary.md#inferred)* (an [approximate body](../../reference/glossary.md#approximate-body), or a factory that returns the screen to a caller not yet identified).
 
 | Screen | Header | Opened by |
 | --- | --- | --- |
@@ -106,7 +106,7 @@ The other 192 have no opener in a rendered body. For 132, a function the reconst
 
     | Screen | Header | Opener |
     | --- | --- | --- |
-    | `uGUI` | `XFramework/uGUI.h` | none |
+    | `uGUI` | [`XFramework/uGUI.h`](/recompilation/src/XFramework/uGUI.h) | none |
     | `uGUIAchievement` | `uGUIAchievement.h`† | none |
     | `uGUIAim` | `uGUIAim.h` | lead |
     | `uGUIAreaMaster` | `uGUIAreaMaster.h` | lead |
@@ -272,7 +272,7 @@ The other 192 have no opener in a rendered body. For 132, a function the reconst
     | `uGUIRimStone` | `uGUIRimStone.h` | none |
     | `uGUIRimWarp` | `uGUIRimWarp.h` | lead |
     | `uGUISaveListComment` | `uGUISaveListComment.h` | lead |
-    | `uGUIScheduler` | `XFramework/uGUI.h`† | none |
+    | `uGUIScheduler` | [`XFramework/uGUI.h`](/recompilation/src/XFramework/uGUI.h)† | none |
     | `uGUIServerSelect` | `uGUIServerSelect.h`† | none |
     | `uGUIServerSelectBase` | `uGUIServerSelect.h` | none |
     | `uGUIServerSelectSMENU` | `uGUIServerSelect.h` | none |
@@ -291,7 +291,7 @@ The other 192 have no opener in a rendered body. For 132, a function the reconst
     | `uGUIsMenuBase` | `uGUIsMenuBase.h` | none |
     | `uGUIStorage` | `uGUIStorage.h` | none |
     | `uGUIStorageEx` | `uGUIStorageEx.h`† | lead |
-    | `uGUISubtitles` | `XFramework/uGUI.h`† | none |
+    | `uGUISubtitles` | [`XFramework/uGUI.h`](/recompilation/src/XFramework/uGUI.h)† | none |
     | `uGUITextHud` | `uGUITextHud.h` | lead |
     | `uGUITitle` | `uGUITitle.h` | lead |
     | `uGUITouchTargetSelector` | `uGUIGaugeNpc.h` | lead |

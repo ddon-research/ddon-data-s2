@@ -15,7 +15,7 @@ The spots a [stage](../../glossary.md#stage)'s map screen labels: each a positio
 | [DTI](../../glossary.md#dti) id | `0x71b58247` |
 | [Base chain](../../glossary.md#base-chain) | `rMapSpotData : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rMapSpotData.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rMapSpotData.h`](/recompilation/src/DD_ONLINE/prog/rMapSpotData.h) |
 
 ## Status
 

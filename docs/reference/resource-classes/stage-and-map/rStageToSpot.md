@@ -15,7 +15,7 @@ A table from [stage](../../glossary.md#stage) numbers to map spots, with a recom
 | [DTI](../../glossary.md#dti) id | `0x2e244717` |
 | [Base chain](../../glossary.md#base-chain) | `rStageToSpot : rTbl2<cStageToSpot> : rTbl2Base : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rStageToSpot.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rStageToSpot.h`](/recompilation/src/DD_ONLINE/prog/rStageToSpot.h) |
 
 ## Status
 

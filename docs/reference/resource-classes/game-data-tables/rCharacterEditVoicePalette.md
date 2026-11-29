@@ -15,7 +15,7 @@ The character editor's voice choices, one file per kind and sex (`hm_f`, `hm_m` 
 | [DTI](../../glossary.md#dti) id | `0x3642de00` |
 | [Base chain](../../glossary.md#base-chain) | `rCharacterEditVoicePalette : rTbl2<cCharacterEditVoicePalette> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rCharacterEditVoicePalette.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rCharacterEditVoicePalette.h`](/recompilation/src/DD_ONLINE/prog/rCharacterEditVoicePalette.h) |
 
 ## Status
 

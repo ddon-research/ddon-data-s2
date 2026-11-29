@@ -12,9 +12,9 @@ How the client runs, as a whole: one application object that owns every system, 
 
 ## The application object
 
-`sMain` (`XFramework/sMain.h`) is the framework's application: a [system](../../../reference/glossary.md#system) that owns the frame timer, the frame rate (`mFps`, `mMaxFps`, `mActualFps`), the delta time (`mDeltaTime` with a border and a limit), pause, and the job threads. Its static `mpInstance` is the one instance.
+`sMain` ([`XFramework/sMain.h`](/recompilation/src/XFramework/sMain.h)) is the framework's application: a [system](../../../reference/glossary.md#system) that owns the frame timer, the frame rate (`mFps`, `mMaxFps`, `mActualFps`), the delta time (`mDeltaTime` with a border and a limit), pause, and the job threads. Its static `mpInstance` is the one instance.
 
-The game's application is `sDDOMain : sMain` (`DD_ONLINE/prog/sDDOMain.h`). It adds one pointer per system, 95 in all, from `mpRender` (an `sRender`) to `mpBJOrder` (an `sBakingJointOrder`): the framework's systems through their game subclasses (`sResourceExt`, `sGUIExt`, `sNetworkExt`, the [Ext classes](../../../reference/glossary.md#ext-class)) and the game's own (`sQuestManagerExt`, `sPlayerManager`, `sCraftManager`, `sMyRoom`). Each system is also reachable through its class's static instance; `sDDOMain`'s pointers fix which ones exist in this build. It adds the asynchronous thread and the browser thread, and the 68 profiling phases of its frame (`MOVE_PROFILE`).
+The game's application is `sDDOMain : sMain` ([`DD_ONLINE/prog/sDDOMain.h`](/recompilation/src/DD_ONLINE/prog/sDDOMain.h)). It adds one pointer per system, 95 in all, from `mpRender` (an `sRender`) to `mpBJOrder` (an `sBakingJointOrder`): the framework's systems through their game subclasses (`sResourceExt`, `sGUIExt`, `sNetworkExt`, the [Ext classes](../../../reference/glossary.md#ext-class)) and the game's own (`sQuestManagerExt`, `sPlayerManager`, `sCraftManager`, `sMyRoom`). Each system is also reachable through its class's static instance; `sDDOMain`'s pointers fix which ones exist in this build. It adds the asynchronous thread and the browser thread, and the 68 profiling phases of its frame (`MOVE_PROFILE`).
 
 ## A frame in brief
 

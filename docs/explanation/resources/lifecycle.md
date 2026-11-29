@@ -7,7 +7,7 @@ How a path becomes a live resource and how it goes away: `sResource`'s tables an
 
 ## The two halves
 
-| | `sResource : cSystem` (`XFramework/sResource.h`) | `cResource : MtObject` (`XFramework/cResource.h`) |
+| | `sResource : cSystem` ([`XFramework/sResource.h`](/recompilation/src/XFramework/sResource.h)) | `cResource : MtObject` ([`XFramework/cResource.h`](/recompilation/src/XFramework/cResource.h)) |
 | --- | --- | --- |
 | Is | the one loader and registry | one loaded file |
 | Holds | a type table (`TypeInfo mTypeInfo[1024]`: [DTI](../../reference/glossary.md#dti), [extension](../../reference/glossary.md#extension), attributes), a resource table (`cResource* mpTable[16384]`), a load list (`mpLoadList[1024]`), the loader thread, up to four decode threads with a ring of `RESOURCEWORK` records, the root, resource and native paths | its path (`mPath[64]`, without extension), reference count, attributes, state, quality, tag, size and a 64-bit id |
@@ -39,7 +39,7 @@ What the reconstructed bodies show:
 
 ## Streams
 
-A resource reads from an `MtStream` (`MT/MtStream.h`), a virtual interface: `isReadable`, `isWritable`, `isSeekable`, `isAsyncReadable`, `read`, `readAsync`, `write`, `seek`, `skip`, `getLength`. Three wrappers stack on a file:
+A resource reads from an `MtStream` ([`MT/MtStream.h`](/recompilation/src/MT/MtStream.h)), a virtual interface: `isReadable`, `isWritable`, `isSeekable`, `isAsyncReadable`, `read`, `readAsync`, `write`, `seek`, `skip`, `getLength`. Three wrappers stack on a file:
 
 - `rArchive::CipherStream` decrypts an encrypted archive's table and data with an `MtCipher`;
 - `rArchive::DecompressStream` and `sResource::DecompressStream` inflate an entry with zlib (`z_stream` members, zlib 1.2.8);

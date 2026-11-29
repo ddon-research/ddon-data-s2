@@ -17,6 +17,7 @@ on:
       - "includes/**"
       - "zensical.toml"
       - "tools/docs/check.sh"
+      - "tools/docs/source_links.py"
       - "tools/docs/pyproject.toml"
       - "tools/docs/uv.lock"
       - ".github/workflows/docs.yml"

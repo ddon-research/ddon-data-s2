@@ -19,7 +19,7 @@ What is not recorded is why. The original team's quality goals, requirements and
 | Compiler | clang 3.5.0 (PS4 clang 2.50.0.2333), optimized | every compile unit's `DW_AT_producer` |
 | SDK | Orbis SDK 2.50.8.051 for every component | `.sceversion`, `.sce_process_param` |
 | Build tree | `D:\publishDDO_PS4_02_02_Master\DDO_02_02\` with `DD_ONLINE\`, `capdev200\MT\`, `capdev200\XFramework\` and `capdev200\Middleware\` | the compile units' `DW_AT_comp_dir` |
-| Third-party code | zlib 1.2.8 (`ZLIB/1.2.8/`), Camellia (`capdev200\Middleware\Camellia\cCamellia.cpp`), an embedded browser SDK (`DD_ONLINE\middleware\snj_browser_ps3\`, 61 units) | source paths |
+| Third-party code | zlib 1.2.8 ([`ZLIB/1.2.8/`](/recompilation/src/ZLIB/1.2.8/)), Camellia (`capdev200\Middleware\Camellia\cCamellia.cpp`), an embedded browser SDK (`DD_ONLINE\middleware\snj_browser_ps3\`, 61 units) | source paths |
 
 The resource files the reconstruction reads come from the [PC client](../../reference/glossary.md#pc-client), build 02030004, which is 32-bit; the PS4 code is 64-bit. [PS4 and PC layouts](../resources/ps4-and-pc.md) explains what that changes.
 
@@ -35,7 +35,7 @@ Legend: green, the client's own code; amber, the files it reads; grey, partners 
 
 | Partner | What crosses | Client classes |
 | --- | --- | --- |
-| Login server | the login session: 14 C2L requests, 21 L2C replies (`packets/all_packets_v02030004.txt`, the PC build's list) | `cNetLoginServer`, `cSeedLoginSvConnection`, `Protocol/LoginSession/C2L.h`, `L2C.h` |
+| Login server | the login session: 14 C2L requests, 21 L2C replies ([`packets/all_packets_v02030004.txt`](/packets/all_packets_v02030004.txt), the PC build's list) | `cNetLoginServer`, `cSeedLoginSvConnection`, `Protocol/LoginSession/C2L.h`, `L2C.h` |
 | Game server | the user session: 528 [C2S](../../reference/glossary.md#packet-direction) and 781 S2C [packets](../../reference/glossary.md#packet) in the same list | `cNetGameServer`, `cSeedGameSvConnection`, `Protocol/UserSession/C2S.h`, `S2C.h` |
 | Caplink web services | friends, chat groups, notifications, profiles, content *(inferred from the class names)* | 71 `cCaplink*` units in `XFramework/`, `cHttpClient`, `cWebsocketClient`, `sCaplinkManager` |
 | Patch server | patch lists and files | `prog\HttpPatchDL\` (`httpPatch*`, `networkHttpDownloadManager`, `diffPatcher`) |

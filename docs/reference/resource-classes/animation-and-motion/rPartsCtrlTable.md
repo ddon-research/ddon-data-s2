@@ -15,7 +15,7 @@ Which model parts an enemy shows in each state: per parts key, 16 display values
 | [DTI](../../glossary.md#dti) id | `0x5362a636` |
 | [Base chain](../../glossary.md#base-chain) | `rPartsCtrlTable : rTbl2Base : cResource : MtObject` |
 | Category | [Animation and motion](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rPartsCtrlTable.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rPartsCtrlTable.h`](/recompilation/src/DD_ONLINE/prog/rPartsCtrlTable.h) |
 
 ## Status
 

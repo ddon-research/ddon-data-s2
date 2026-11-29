@@ -15,7 +15,7 @@ A set of animations (motions) for a character, enemy, object or cut scene: per m
 | [DTI](../../glossary.md#dti) id | `0x76820d81` |
 | [Base chain](../../glossary.md#base-chain) | `rMotionList : cResource : MtObject` |
 | Category | [Animation and motion](index.md) |
-| Header | `recompilation/src/XFramework/rMotionList.h` |
+| Header | [`recompilation/src/XFramework/rMotionList.h`](/recompilation/src/XFramework/rMotionList.h) |
 
 ## Status
 

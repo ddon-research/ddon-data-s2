@@ -15,7 +15,7 @@ A strip (ribbon) effect's geometry: parts, joints, vertices and indices in one p
 | [DTI](../../glossary.md#dti) id | `0x02833703` |
 | [Base chain](../../glossary.md#base-chain) | `rEffectStrip : cResource : MtObject` |
 | Category | [Effect](index.md) |
-| Header | `recompilation/src/XFramework/rEffectStrip.h` |
+| Header | [`recompilation/src/XFramework/rEffectStrip.h`](/recompilation/src/XFramework/rEffectStrip.h) |
 
 ## Status
 

@@ -15,7 +15,7 @@ A list of camera parameter sets for an enemy, an event or a [stage](../../glossa
 | [DTI](../../glossary.md#dti) id | `0x12c3bfa7` |
 | [Base chain](../../glossary.md#base-chain) | `rCameraParamList : cResource : MtObject` |
 | Category | [Event and camera](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rCameraParamList.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rCameraParamList.h`](/recompilation/src/DD_ONLINE/prog/rCameraParamList.h) |
 
 ## Status
 

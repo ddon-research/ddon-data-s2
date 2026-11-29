@@ -111,7 +111,7 @@ Two requests make the mechanism concrete, each followed packet by packet.
 
 ## Sources and method
 
-- The classes, members, enums and parameter names: the exported headers under `recompilation/src/DD_ONLINE/prog/` (`cNetGameServer.h`, `cMenuBase.h`, `nNet.h`, `sNetworkExt.h`, `uGUIPartyList.h`, `uGUIPopPartyList.h`, `uGUIPopPartyMember.h`, `Protocol/PacketData/Party.h`, `Protocol/UserSession/S2C.h`).
+- The classes, members, enums and parameter names: the exported headers under [`recompilation/src/DD_ONLINE/prog/`](/recompilation/src/DD_ONLINE/prog/) (`cNetGameServer.h`, `cMenuBase.h`, `nNet.h`, `sNetworkExt.h`, `uGUIPartyList.h`, `uGUIPopPartyList.h`, `uGUIPopPartyMember.h`, `Protocol/PacketData/Party.h`, `Protocol/UserSession/S2C.h`).
 - The bodies and their counts: the reconstruction the [Home](../../index.md) page names.
 - IDA 9.5's decompilation of the ELF on a private copy of the database, read-only, for the stubs named above.
 - The GUI files: the raw client's file names.

@@ -15,7 +15,7 @@ The custom skills NPCs fight with: each record gives a think (AI) id, up to four
 | [DTI](../../glossary.md#dti) id | `0x4758ba86` |
 | [Base chain](../../glossary.md#base-chain) | `rNpcCustomSkill : rTbl2<cNpcCustomSkill> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rNpcCustomSkill.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rNpcCustomSkill.h`](/recompilation/src/DD_ONLINE/prog/rNpcCustomSkill.h) |
 
 ## Status
 

@@ -15,7 +15,7 @@ The star field of the sky: a list of stars, each with a right ascension, a decli
 | [DTI](../../glossary.md#dti) id | `0x3e356f93` |
 | [Base chain](../../glossary.md#base-chain) | `rStarCatalog : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
-| Header | `recompilation/src/XFramework/rSky.h` |
+| Header | [`recompilation/src/XFramework/rSky.h`](/recompilation/src/XFramework/rSky.h) |
 
 ## Status
 

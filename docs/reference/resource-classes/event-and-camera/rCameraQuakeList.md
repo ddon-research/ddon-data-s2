@@ -15,7 +15,7 @@ The game's one table of camera shakes: named shakes, each with its head, main an
 | [DTI](../../glossary.md#dti) id | `0x3a947ac1` |
 | [Base chain](../../glossary.md#base-chain) | `rCameraQuakeList : cResource : MtObject` |
 | Category | [Event and camera](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rCameraQuakeList.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rCameraQuakeList.h`](/recompilation/src/DD_ONLINE/prog/rCameraQuakeList.h) |
 
 ## Status
 

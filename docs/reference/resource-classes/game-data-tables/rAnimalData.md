@@ -15,7 +15,7 @@ The positions and orientations at which animals are placed in the player's room 
 | [DTI](../../glossary.md#dti) id | `0x41c5c0ce` |
 | [Base chain](../../glossary.md#base-chain) | `rAnimalData : rTbl2<cAnimalData> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rAnimalData.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rAnimalData.h`](/recompilation/src/DD_ONLINE/prog/rAnimalData.h) |
 
 ## Status
 

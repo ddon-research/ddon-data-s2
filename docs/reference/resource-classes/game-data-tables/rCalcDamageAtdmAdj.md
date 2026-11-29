@@ -15,7 +15,7 @@ A curve for the damage formula: for each `mAtdmRate` key, the damage adjustment 
 | [DTI](../../glossary.md#dti) id | `0x7bea8828` |
 | [Base chain](../../glossary.md#base-chain) | `rCalcDamageAtdmAdj : rTbl2<cCalcDamageAtdmAdj> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rCalcDamage.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rCalcDamage.h`](/recompilation/src/DD_ONLINE/prog/rCalcDamage.h) |
 
 ## Status
 

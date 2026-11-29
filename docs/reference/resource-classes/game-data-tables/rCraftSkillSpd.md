@@ -15,7 +15,7 @@ The speed rates of the crafting skills: two rates per entry *([inferred](../../g
 | [DTI](../../glossary.md#dti) id | `0x565490c9` |
 | [Base chain](../../glossary.md#base-chain) | `rCraftSkillSpd : rTbl2<cCraftSkillSpdData> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rCraftSkillSpd.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rCraftSkillSpd.h`](/recompilation/src/DD_ONLINE/prog/rCraftSkillSpd.h) |
 
 ## Status
 

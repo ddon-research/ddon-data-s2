@@ -157,7 +157,7 @@ Stage 200, list id 2, type 1 (lobby): `requestStageJump` sends it to `aLobby` ra
 
 ## Sources and method
 
-- The classes, members, enums and parameter names: the exported headers, `recompilation/src/DD_ONLINE/prog/` (`aStage.h`, `sAreaExt.h`, `sMarker.h`, `sOmManager.h`, `cStageCtrl.h`, `nStage.h`, `cpHumanWarpCtrl.h`, `rStageList.h`, `Protocol/PacketData/Stage.h`, `Warp.h`, `AreaMaster.h`, `Protocol/UserSession/S2C.h` and `C2S.h`).
+- The classes, members, enums and parameter names: the exported headers, [`recompilation/src/DD_ONLINE/prog/`](/recompilation/src/DD_ONLINE/prog/) (`aStage.h`, `sAreaExt.h`, `sMarker.h`, `sOmManager.h`, `cStageCtrl.h`, `nStage.h`, `cpHumanWarpCtrl.h`, `rStageList.h`, `Protocol/PacketData/Stage.h`, `Warp.h`, `AreaMaster.h`, `Protocol/UserSession/S2C.h` and `C2S.h`).
 - The bodies and their counts: the reconstruction the [Home](../../index.md) page names.
 - The files: every file of the client's data through ddon-extractor's JSON, and the raw client's loose files for the classes the extractor writes no JSON for (`rZone`). The stage type's and the area-master bonus types' names are ddon-extractor's.
 - Corroboration only: IDA's decompilation of the PS4 ELF (`sAreaExt::jumpStage(stageNo, posNo)`, `aStage::initStageArchive`) and the ELF's strings (the path formats).

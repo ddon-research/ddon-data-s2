@@ -15,7 +15,7 @@ The cycle (recurring) content the [quest](../../glossary.md#quest) board lists: 
 | [DTI](../../glossary.md#dti) id | `0x278f97c6` |
 | [Base chain](../../glossary.md#base-chain) | `rCycleQuestInfo : cResource : MtObject` |
 | Category | [Game data (other)](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rCycleQuestInfo.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rCycleQuestInfo.h`](/recompilation/src/DD_ONLINE/prog/rCycleQuestInfo.h) |
 
 ## Status
 

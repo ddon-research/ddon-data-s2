@@ -26,7 +26,7 @@ A resource is found by id: `makeID` combines the type and the path, and `findTab
 What the reconstructed bodies show:
 
 - **The full path** (`getFullPath`): the native path when the type has `ATTR_NATIVE`, the resource path otherwise, then `\<path>.<ext>`, the extension from `getExt` or from the type table; a path filter set by `setPathFilter` may rewrite it.
-- **The type from an extension** (`getResourceDTI`, an [approximate](../../reference/glossary.md#approximate-body) body, rendered but not proven equal to the ELF's code): the type table maps an extension to a DTI under a base type.
+- **The type from an extension** (`getResourceDTI`, an [approximate](../../reference/glossary.md#approximate-body) body, rendered by a rule that does not prove it, and which the check against the ELF's code finds different): the type table maps an extension to a DTI under a base type.
 - **The base virtuals.** `cResource::load`'s overrides do the reading; the base `save` and `convertEx` return a constant, `loadEnd` and `create` too, so a class without its own `save` cannot be written back by the game.
 
 ### State
@@ -35,7 +35,7 @@ What the reconstructed bodies show:
 
 ### Release
 
-`addRef` and `release` count references (`mRefCount`); `sResource::release` drops a resource from the table when the count reaches zero *(inferred: its body is not examined here)*. `clear` frees a resource's contents.
+`addRef` and `release` count references (`mRefCount`); `sResource::release` drops a resource from the table when the count reaches zero *([inferred](../../reference/glossary.md#inferred) from the name: its body is not recovered, a [stub](../../reference/glossary.md#stub))*. `clear` frees a resource's contents.
 
 ## Streams
 

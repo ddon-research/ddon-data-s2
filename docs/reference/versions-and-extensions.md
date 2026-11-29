@@ -1,6 +1,6 @@
 # Versions and extensions
 
-How a resource class names its file type and checks the file's version, family by family, for the PS4 client build 02020005. The per-class values come later, on the per-class pages ([Resource classes](resource-classes/index.md)); the counts here are the resource [census](glossary.md#census) over the 291 resource classes.
+How a resource class names its file type and checks the file's version, family by family, for the PS4 client build 02020005. The per-class values are on the per-class pages ([Resource classes](resource-classes/index.md)); the counts here are the resource [census](glossary.md#census) over the 291 resource classes.
 
 !!! warning "Partial"
     An [extension](glossary.md#extension) is the literal the class's own `getExt` returns in the reconstructed bodies. A version is a constant in the class's code: a `DATA_VERSION` enumerator, a `getDataVersion()` literal or a comparison in its `load`. The census found a constant for 265 classes (160 [rTbl2](glossary.md#rtbl2) and 105 others) and none for 25 (the 291st, `rAcquirement`, is not a class); it compares constants with up to 64 sampled files per extension.
@@ -23,7 +23,7 @@ How a resource class names its file type and checks the file's version, family b
 | Class | Code | PC files |
 | --- | --- | --- |
 | `rStageAdjoinList` | its load accepts version 4 (the `u32` at 0x4) | 8 of 297 files hold 3; the reconstruction's host translates them |
-| `rTexture` | `DATA_VERSION = 157` | not at any whole byte field of the header (`u32` at 0x4 is 0x2000209D in 62 of 64): the version shares a word with other fields *([inferred](glossary.md#inferred))* |
+| `rTexture` | `DATA_VERSION = 157`; the header's `version` is the low 16 bits of the `u32` at 0x4, which `getDataVersion()` sets to 0x2000 \| 157 (0x209d) with the sRGB flag and 0xa000 \| 157 without | 0x209d in 62 of 64 (`u32` at 0x4 0x2000209D, the other bits `attr`, `prebias` and `type`) |
 | `rGUIMapSetting` | `DATA_VERSION = 4`, but its load compares with 6 | 6 at `u16` 0x4 in 64 of 64 |
 
 ## Classes with no version found

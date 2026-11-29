@@ -7,7 +7,7 @@ The binary layout `MtSerializer::deserializeBinary` reads and `serializeBinary` 
 
 ## The layout at a glance
 
-The picture shows how the parts of an XFS file refer to each other in the PS4 form: the header, the database (its offset table, the object types with their property records, and the names they point to), one property record drawn to offset with its packed word, and an object's leading `CLASSDATA` word. Dashed parts are *[inferred](../glossary.md#inferred)*, as in the tables below.
+The picture shows how the parts of an XFS file refer to each other in the PS4 form: the header, the database (its offset table, the object types with their property records, and the names they point to), one property record drawn to offset with its packed word, and an object's leading `CLASSDATA` word. Dashed parts are *[inferred](../glossary.md#inferred)*; the getter and setter halves are drawn dashed, but `mappingObject` fills them, as the table below gives.
 
 ![An XFS file as header, database and objects; the database zoomed: object_num offsets pointing to OBJECTDATA 0, its property records PROPERTYDATA 0, 1 and on, OBJECTDATA 1, and the names, dashed since their place is not described, with an arrow from a property's name offset to them; one PROPERTYDATA of 0x50 bytes to offset: name, the packed word at 0x08, padding, then dashed the getter and setter halves from 0x10 and 0x30; the packed word as bits: type 0 to 7, attr 8 to 15, bytes 16 to 30, disable 31; and an object: CLASSDATA bits inst 0, type 1 to 15, id 16 to 31, then a pointer-width size and one value per property.](../../diagrams/formats-xfs-layout.svg)
 
@@ -43,14 +43,14 @@ The picture shows how the parts of an XFS file refer to each other in the PS4 fo
 
 | Offset | Type | Field | Meaning |
 | --- | --- | --- | --- |
-| 0x00 | offset (8-byte slot) | `name` | the property's name |
+| 0x00 | offset (8-byte slot) | `name`, or `ownerofs` | the property's name; `mappingObject` overwrites it with `ownerofs`, the offset of the property's owner in the object, once the name has matched |
 | 0x08 | bits 0-7 | `type` | the property's value type |
 | 0x08 | bits 8-15 | `attr` | its attributes; `MtProperty::ATTR_DYNAMIC` selects the dynamic reader |
 | 0x08 | bits 16-30 | `bytes` | the value's size |
-| 0x08 | bit 31 | `disable` | when set, the reader skips the value; set for a property the class lacks *(inferred: `mappingObject` is not examined here)* |
+| 0x08 | bit 31 | `disable` | when set, the reader skips the value; `mappingObject` sets it for a property the class lacks and clears it for one it has |
 | 0x0C | `u32` | `padding1` | |
-| 0x10 | two `u32`, or two 16-byte member-function pointers | `offset`, `count` or `getter`, `getcount` | where the value goes in the object *(inferred: filled in memory by `mappingObject`)* |
-| 0x30 | two 16-byte member-function pointers | `setter`, `setcount` | the same, for properties set through functions *(inferred)* |
+| 0x10 | two `u32`, or two 16-byte member-function pointers | `offset`, `count` or `getter`, `getcount` | where the value goes in the object: `mappingObject` fills the property's offset in the object and its count, or, for an `ATTR_DYNAMIC` property, its getters |
+| 0x30 | two 16-byte member-function pointers | `setter`, `setcount` | the setters of an `ATTR_DYNAMIC` property, filled by `mappingObject` |
 
 ## Objects
 

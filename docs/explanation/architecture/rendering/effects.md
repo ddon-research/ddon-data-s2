@@ -3,7 +3,7 @@
 How the client draws its visual effects: the sparks of a hit, the flames of a spell, the dust of a footstep. An effect is a unit that reads an effect list, a file describing a tree of particle generators, and each generator spawns, moves and draws its particles in the effect pass. This page explains how the effect units draw; the files' contents are on the effect resource pages, which this page links rather than repeats. It belongs to the [Rendering](index.md) section.
 
 !!! warning "Partial"
-    The classes and members are [DWARF](../../../reference/glossary.md#dwarf)'s; the generators' draw methods are not examined here, so how a kind of generator draws is told from its name and members and marked *[inferred](../../../reference/glossary.md#inferred)* where that is all there is.
+    The classes and members are [DWARF](../../../reference/glossary.md#dwarf)'s; of the generators' draw methods the reconstructed sources define two, the adhesion kind's, which draws nothing, and the polygon kind's, which picks one of two drawing loops by its draw type, and both loops are [stubs](../../../reference/glossary.md#stub). So how a kind of generator draws is told from its name and members and marked *[inferred](../../../reference/glossary.md#inferred)* where that is all there is.
 
 ## Units, managers and generators
 

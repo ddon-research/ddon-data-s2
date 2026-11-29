@@ -729,9 +729,9 @@ nav = [
     { "Glossary" = "reference/glossary.md" },
   ] },
   { "How-to" = [
-    { "Find a class and its bodies" = "how-to/find-a-class.md" },
-    { "Read an rTbl2 table" = "how-to/read-an-rtbl2-table.md" },
-    { "List an archive's entries" = "how-to/list-an-archive.md" },
+    { "Find a class" = "how-to/find-a-class.md" },
+    { "Read an rTbl2 table's head" = "how-to/read-an-rtbl2-table.md" },
+    { "List an archive's header" = "how-to/list-an-archive.md" },
   ] },
 ]
 

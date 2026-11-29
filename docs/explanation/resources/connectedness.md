@@ -44,7 +44,7 @@ A map is not a model with its textures. Its file, `rStageInfo` (`.sti`, 293 file
 - **Grass** (`rGrass`) is reached from the stage and the scheduler by harness loads, and loads its albedo, mask and normal maps through `rGrass::cSetting::load` ([rGrass](../../reference/resource-classes/stage-and-map/rGrass.md)).
 - **Custom and joined stages** (`rStageCustomPartsEx`, `.scpx`; `rStageJoint`, `.sja`) name the same parts by path: schedulers, collision, navigation meshes and effect providers.
 
-How `rLayout` (object placement, 13,648 archive entries) names its models is not known: its loads are stubs, and only its AI link shows.
+`rLayout` (object placement, 13,648 archive entries) loads no model itself. Its load, which the reconstruction renders, only fills the placement records: an object names its model by number (`om` and six digits, the same number as its unit id), and the model is the object unit's to load when it is placed ([Stage layouts](stage-layouts.md)). Its one link to another resource is the AI link above.
 
 ## Where this connects
 

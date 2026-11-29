@@ -21,7 +21,7 @@ A message package: the game's text for one screen, [quest](../../glossary.md#que
 
 | | |
 | --- | --- |
-| In scope | yes: no whole-root line in `format-census.txt`; files whose `u32` at 0x14 is not 0 have 32-bit message indices and are left out (a per-file line) |
+| In scope | yes: no whole-root line in the [format census](../../glossary.md#census); the 2,144 files whose `u32` at 0x14 is not 0 have 32-bit message indices, which the host translates at staging, so they load and count with the rest |
 | Files | 6,840 loose; 6,840 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
 | Load | 6,840 of 6,840 |
@@ -249,7 +249,7 @@ Blue: framework classes (`XFramework` headers); green: game classes (`DD_ONLINE`
 
 ## Layout differences
 
-Some PC files carry 32-bit message indices (`u32` at 0x14 not 0). The host translates those files at staging with `pc32`; the [census](../../glossary.md#census) leaves them out of the class's count ([PS4 and PC layouts](../../../explanation/resources/ps4-and-pc.md)).
+Some PC files carry 32-bit message indices (`u32` at 0x14 not 0). The host translates those 2,144 files at staging into the PS4 layout, and they count in the class's 6,840 like the 4,696 files with no index, whose bytes are the same in both layouts ([PS4 and PC layouts](../../../explanation/resources/ps4-and-pc.md)).
 
 ## Sample files
 

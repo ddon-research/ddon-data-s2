@@ -303,4 +303,4 @@ The openers and their verdicts are measured on the reconstruction's rendered bod
 
 ## Resources
 
-A screen's layout is an `rGUI` file; its texts come from `rGUIMessage` files; fonts are `rGUIFont`. The [PC client](../../reference/glossary.md#pc-client)'s `rGUI` and indexed `rGUIMessage` files differ from the PS4 layout and are translated ([PS4 and PC layouts](../resources/ps4-and-pc.md)). The per-class pages will come with the [resource classes](../../reference/resource-classes/index.md).
+A screen's layout is an `rGUI` file; its texts come from `rGUIMessage` files; fonts are `rGUIFont`. The [PC client](../../reference/glossary.md#pc-client)'s `rGUI` and indexed `rGUIMessage` files differ from the PS4 layout and are translated ([PS4 and PC layouts](../resources/ps4-and-pc.md)). Each has its class page: [rGUI](../../reference/resource-classes/gui-and-text/rGUI.md), [rGUIMessage](../../reference/resource-classes/gui-and-text/rGUIMessage.md), [rGUIFont](../../reference/resource-classes/gui-and-text/rGUIFont.md) and, for the icon tables, [rGUIIconInfo](../../reference/resource-classes/gui-and-text/rGUIIconInfo.md).

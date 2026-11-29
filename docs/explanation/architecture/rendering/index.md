@@ -95,7 +95,7 @@ The device layer exposes what the renderer can do, and the settings that the gam
 - **Anti-aliasing.** Multisampling of two, four or eight samples, and coverage modes with 8, 16 or 32 coverage samples (`nDraw::ANTIALIAS_TYPE`), and, as an alternative, FXAA, a post-process that blurs along detected edges, in three variants (`ANTIALIAS_ALT_TYPE`: FXAA, FXAA3, FXAA3HQ). The effect file holds the FXAA shaders by these names (`PS_FXAA`, `PS_FXAA3`, `PS_FXAA3HQ`).
 - **Colour.** sRGB output (`mSRGBEnable`) and a gamma curve for the display (`mDACGamma`, `applyGammaCurve`), which the options menu sets (`uGUIOption`, `cStorageData`).
 - **Texture filtering.** A global mip bias, a trilinear threshold and an anisotropy bias (`mMipLODBias`, `mTrilinearThreshold`, `mAnisotropyBias`).
-- **Load control.** A render detail control lowers or raises a detail level from the frame rate, with upper and lower thresholds in a standard and an aggressive mode (`setRenderDetailControlFramerates`, `DETAIL_CONTROL_MODE`) *(what the level changes is not examined here)*.
+- **Load control.** A render detail control lowers or raises a detail level from the frame rate, with upper and lower thresholds in a standard and an aggressive mode (`setRenderDetailControlFramerates`, `DETAIL_CONTROL_MODE`) *(what the level changes is not recovered: no reconstructed body reads it, and `setRenderDetailControl(false)`, which the character editor and the photo mode call, only resets it to 0)*.
 - **Captures.** Screenshots and photo exports to JPEG files or memory (`beginScreenShot`, `outputJpg`, `PhotoExportThread`).
 
 ## PS4 and PC

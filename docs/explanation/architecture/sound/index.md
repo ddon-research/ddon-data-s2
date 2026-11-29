@@ -77,7 +77,7 @@ The two builds store their sound samples in different codecs, and the class that
 | | PC client (build 02030004) | PS4 client (build 02020005) |
 | --- | --- | --- |
 | Source classes | `rSoundSourceMSADPCM` (`.xsew`): no class, no `MtDTI` and no symbol of that name in the PS4 ELF | `rSoundSourceAT9`, `rSoundSourceSeAT9`, `rSoundSourceStreamAT9` (`getExt` symbols in the ELF) |
-| Container | RIFF WAVE: a `RIFF` header, `WAVE`, an `fmt ` chunk of 50 bytes | not examined here |
+| Container | RIFF WAVE: a `RIFF` header, `WAVE`, an `fmt ` chunk of 50 bytes | not recovered: `rSoundSourceAT9::load` and `initAT9` are [stubs](../../../reference/glossary.md#stub), and no PS4 sound file is part of the evidence |
 | Codec | Microsoft ADPCM: `wFormatTag` 2 (`WAVE_FORMAT_ADPCM`), 4 bits per sample, 128 samples per block, the seven standard coefficient pairs (256, 0; 512, −256; 0, 0; 192, 64; 240, 0; 460, −208; 392, −232) | ATRAC9, Sony's codec, decoded through the platform's audio library *(inferred from the class names)* |
 | Standard | Microsoft's *Multimedia Standards Update*, `ADPCMWAVEFORMAT` in `mmreg.h`; the RIFF WAVE `fmt ` chunk | Sony's SDK documentation; no public specification |
 | Evidence | the header of a sampled `.xsew` (`job01_cs13_wsh.xsew`: `fmt ` size 0x32, tag 2, one channel, block align 70); 90,483 `.xsew` files, the same number as the archive entries of type 0x724df879 | the AT9 classes' declarations and `getExt` symbols |

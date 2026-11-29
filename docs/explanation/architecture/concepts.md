@@ -46,4 +46,4 @@ A system is a `cSystem : MtObject` with one instance, `getInstance()` and the st
 
 ## World offset
 
-`cSystem::applyWorldOffset` and `cUnit::applyWorldOffset` take an offset and an absolute offset, and `sDDOMain` holds an `sWorldOffset`: the world can be shifted under every system and unit at once *(inferred from the names; the bodies are not examined here)*.
+`cSystem::applyWorldOffset` and `cUnit::applyWorldOffset` take an offset and an absolute offset, and `sDDOMain` holds an `sWorldOffset`: the world can be shifted under every system and unit at once. `sDDOMain::applyWorldOffset` passes the offset on to each of its 33 systems in turn; six of them (the grass, the occluders, AI, the units, the lights and the general points) also get the absolute offset, the others zero.

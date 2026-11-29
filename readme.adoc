@@ -8,7 +8,7 @@ The reconstruction is not complete: the https://ddon-research.github.io/ddon-dat
 
 `docs/`:: The documentation site: the client's architecture, its features, the resource classes and their file formats, how-to guides and a glossary. Its configuration is `zensical.toml` at the root.
 `recompilation/`:: The reconstructed C++ sources, in the original source tree's folders, with their CMake build, the load/save library that loads and saves the game's resource files, a sample program and a layout test. Its link:recompilation/README.md[README] says what is reconstructed and how to build it.
-`includes/`:: Text the pages share: the abbreviations every page explains on hover.
+`includes/`:: Text the pages share: the abbreviations every page explains on hover, generated from the glossary by `python -m tools.docs.abbreviations` (never edited by hand; `tools/docs/abbreviations.toml` lists the terms left out, with their reasons).
 `packets/`:: The names of the PC client's network packets, build 02030004, one per line.
 `research/`:: Working material behind the pages: ImHex patterns and decompiled functions for the PC client's resource classes (`research/02030004/`), and the scripts and notes the documentation's counts were taken with.
 `binaries/`:: Decompiler output for an older PS4 build, 02000004: the type headers and the decompiled C of the game's executable and of its launcher. It corroborates; the pages rest on build 02020005's DWARF.

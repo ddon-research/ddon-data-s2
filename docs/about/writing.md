@@ -36,7 +36,7 @@ A statement drawn from names or structure rather than from a declaration or a pr
 
 ## Form
 
-- Plain words; a term used on two pages goes in the [glossary](../reference/glossary.md).
+- Plain words; a term used on two pages goes in the [glossary](../reference/glossary.md), whose row is also the term's hover on every page.
 - Diagrams are Mermaid, each small, with the sentence before it saying what question it answers and what an arrow means. [`tools/docs/validate-mermaid.mjs`](/tools/docs/validate-mermaid.mjs) checks them with mermaid-cli.
 - A file of the repository is named by its short path and linked from the repository's root: a header as [`MT/MtObject.h`](/recompilation/src/MT/MtObject.h), with `#L12` or `#L12-L40` for lines. The link opens the file in an editor and on GitHub as written, and on the site it opens the file at the commit the site was built from; a short path in a code span that names one tracked file is linked on the site too. The docs check refuses a link to a file the repository does not track and a line past a file's end.
 - British spelling with -ize; ISO 8601 dates.

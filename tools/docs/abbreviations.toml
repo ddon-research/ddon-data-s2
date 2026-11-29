@@ -1,5 +1,5 @@
-# The hover abbreviations' inputs (abbreviations.py): the glossary they come from, the file
-# pymdownx.snippets appends to every page, and the names or forms left out, each with its reason.
+# The hover abbreviations' inputs (abbreviations.py): the glossary they come from, the file the
+# build's abbr reads as its glossary, and the names or forms left out, each with its reason.
 glossary = "docs/reference/glossary.md"
 output = "includes/abbreviations.md"
 

@@ -776,9 +776,11 @@ invalid_links = true
 invalid_link_anchors = true
 
 # Setting this table replaces Zensical's default extensions, so the ones these pages use are
-# listed back here.
+# listed back here. abbr comes through tools/docs/abbreviations.py, whose makeExtension gives it
+# includes/abbreviations.md, generated from the glossary, as its glossary: every term explained
+# on hover on every page.
 [project.markdown_extensions]
-abbr = {}
+"tools.docs.abbreviations" = {}
 admonition = {}
 attr_list = {}
 def_list = {}
@@ -790,9 +792,9 @@ pymdownx.details = {}
 pymdownx.highlight = { anchor_linenums = true, line_spans = "__span", pygments_lang_class = true }
 pymdownx.inlinehilite = {}
 pymdownx.keys = {}
-# The acronyms, explained on hover on every page, and the diagrams: a page embeds
-# docs/diagrams/<name>.mmd as a mermaid fence of one line, --8<-- "diagrams/<name>.mmd".
-pymdownx.snippets = { base_path = ["docs", "includes"], auto_append = ["abbreviations.md"], check_paths = true }
+# The diagrams: a page embeds docs/diagrams/<name>.mmd as a mermaid fence of one line,
+# --8<-- "diagrams/<name>.mmd".
+pymdownx.snippets = { base_path = ["docs", "includes"], check_paths = true }
 pymdownx.superfences.custom_fences = [
   { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
 ]

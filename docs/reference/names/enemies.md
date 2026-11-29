@@ -5,7 +5,7 @@
 
 ## Enemy names
 
-Every enemy id that an enemy group lists, with the group's name (an enemy id has no name of its own: the name is its group's, `enemy_group.emg` `mEmList` -> `mMsgIndex` -> `enemy_name.gmd`). The id is the archive's hexadecimal number (`EM%06X`, [enemy ids](../enemies/ids.md)); *groups* lists every group that holds it, the first naming it. The Japanese names come from build 01010004's enemy group table (season 1), so the groups season 2 added have none here. 367 ids; 363 with a name, 170 with the Japanese.
+Every enemy id that an enemy group lists, with the group's name (an enemy id has no name of its own: the name is its group's, `enemy_group.emg` `mEmList` -> `mMsgIndex` -> `enemy_name.gmd`). The id is the archive's hexadecimal number (`EM%06X`, [enemy ids](../enemies/ids.md)); *groups* lists every group that holds it, the first naming it. The Japanese names come from build 01010004's enemy group table (season 1), so the groups season 2 added have none here. 367 ids; 363 with an English name, 170 with the Japanese.
 
 | Enemy id | Groups | Key | Name (EN) | Name (JP) |
 | --- | --- | --- | --- | --- |
@@ -379,7 +379,7 @@ Every enemy id that an enemy group lists, with the group's name (an enemy id has
 
 ## Enemy group names
 
-The enemy groups of `game_common/param/enemy_group.emg` (rEnemyGroup): `mMsgIndex` is the index of the group's name in `ui/gui_cmn/ui/00_message/enemy/enemy_name.gmd`; *members* counts the enemy ids in `mEmList`. A name belongs to a group, so every enemy id of a group shares it ([enemy names](enemies.md)). 292 ids; 289 with a name, 121 with the Japanese.
+The enemy groups of `game_common/param/enemy_group.emg` (rEnemyGroup): `mMsgIndex` is the index of the group's name in `ui/gui_cmn/ui/00_message/enemy/enemy_name.gmd`; *members* counts the enemy ids in `mEmList`. A name belongs to a group, so every enemy id of a group shares it ([enemy names](enemies.md)). 292 ids; 289 with an English name, 121 with the Japanese.
 
 | Group id | Key | Members | Name (EN) | Name (JP) |
 | --- | --- | --- | --- | --- |
@@ -675,3 +675,14 @@ The enemy groups of `game_common/param/enemy_group.emg` (rEnemyGroup): `mMsgInde
 | 311 | ENEMY_NAME_311 | 1 |  | うめきの竜晶 |
 | 312 | ENEMY_NAME_312 | 1 | Eliminator Slay |  |
 | 313 | ENEMY_NAME_313 | 1 | Black Knight Phantom |  |
+
+## Fields holding these ids
+
+The fields whose values are these ids, each with what shows it: *Meaning* quotes the field's *Meaning* on its class page, a join is one the names above rest on, and *N of M values* counts, of the field's distinct non-zero values over the client's files, those that are ids of the space. A field that matches by its values alone is not listed, since small ids are also small counts and indices. The class pages show these fields' values with their names.
+
+| Field | Holds | Evidence |
+| --- | --- | --- |
+| [`cEmBaseInfoSv`](../data-classes/game-data-tables/cEmBaseInfoSv.md)`::mEnemyID` | an enemy id | *Meaning* "enemy id"; 367 of 388 values |
+| [`cEnemyGroup`](../data-classes/game-data-tables/cEnemyGroup.md)`::mEnemyGroupId` | an enemy group id | the enemy group join of the name index (enemy_group.emg); 292 of 292 values |
+| [`cLargeCameraParam`](../data-classes/event-and-camera/cLargeCameraParam.md)`::mEmId` | an enemy id | *Meaning* "enemy id"; 132 of 137 values |
+| [`rSoundBossBgm`](../resource-classes/sound/rSoundBossBgm.md)`::EnemyId` | an enemy id | *Meaning* "enemy id" of mEnemyId; 114 of 120 values |

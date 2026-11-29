@@ -5,7 +5,7 @@
 
 ## Area names
 
-The 17 areas of `ui/gui_cmn/ui/00_message/common/area_list.gmd`, by the key `AREA_NAME_<area id>`, the id of the [area master](../glossary.md#area-master) and the area [stage](../glossary.md#stage) list. 17 ids; 17 with a name, 17 with the Japanese.
+The 17 areas of `ui/gui_cmn/ui/00_message/common/area_list.gmd`, by the key `AREA_NAME_<area id>`, the id of the [area master](../glossary.md#area-master) and the area [stage](../glossary.md#stage) list. 17 ids; 17 with an English name, 17 with the Japanese.
 
 | Area id | Key | Name (EN) | Name (JP) |
 | --- | --- | --- | --- |
@@ -29,7 +29,7 @@ The 17 areas of `ui/gui_cmn/ui/00_message/common/area_list.gmd`, by the key `ARE
 
 ## Land names
 
-The lands of `ui/gui_cmn/ui/00_message/common/land_name.gmd`: land id `n` is message `n - 1` ([ddon-extractor](../glossary.md#ddon-extractor)'s `getLandName`). 3 ids; 3 with a name, 3 with the Japanese.
+The lands of `ui/gui_cmn/ui/00_message/common/land_name.gmd`: land id `n` is message `n - 1` ([ddon-extractor](../glossary.md#ddon-extractor)'s `getLandName`). 3 ids; 3 with an English name, 3 with the Japanese.
 
 | Land id | Key | Name (EN) | Name (JP) |
 | --- | --- | --- | --- |
@@ -39,7 +39,7 @@ The lands of `ui/gui_cmn/ui/00_message/common/land_name.gmd`: land id `n` is mes
 
 ## Map spot names
 
-The map spots of `ui/gui_cmn/ui/00_message/common/spot_name.gmd`, by the key `SPOT_NAME_<spot id>` (ddon-extractor's `getSpotName`). 497 ids; 409 with a name, 497 with the Japanese.
+The map spots of `ui/gui_cmn/ui/00_message/common/spot_name.gmd`, by the key `SPOT_NAME_<spot id>` (ddon-extractor's `getSpotName`). 497 ids; 409 with an English name, 497 with the Japanese.
 
 | Spot id | Key | Name (EN) | Name (JP) |
 | --- | --- | --- | --- |
@@ -540,3 +540,17 @@ The map spots of `ui/gui_cmn/ui/00_message/common/spot_name.gmd`, by the key `SP
 | 1028 | SPOT_NAME_1028 | Farana Plains Wharf | ファーラナ平原 船着き場 |
 | 1029 | SPOT_NAME_1029 | Elan Water Grove Wharf | エラン水林 船着き場 |
 | 1030 | SPOT_NAME_1030 | Path to Morrow Wharf | モローへの小路 船着き場 |
+
+## Fields holding these ids
+
+The fields whose values are these ids, each with what shows it: *Meaning* quotes the field's *Meaning* on its class page, a join is one the names above rest on, and *N of M values* counts, of the field's distinct non-zero values over the client's files, those that are ids of the space. A field that matches by its values alone is not listed, since small ids are also small counts and indices. The class pages show these fields' values with their names.
+
+| Field | Holds | Evidence |
+| --- | --- | --- |
+| [`cAreaMasterSpotData`](../data-classes/gui-and-text/cAreaMasterSpotData.md)`::mSpotId` | a spot id | *Meaning* "spot's id"; 289 of 289 values |
+| [`cAreaMasterSpotDetailData`](../data-classes/gui-and-text/cAreaMasterSpotDetailData.md)`::mSpotId` | a spot id | *Meaning* "by cAreaMasterSpotData::mSpotId (460 is Hidell Plains)"; 246 of 246 values |
+| [`cStageToSpot`](../data-classes/stage-and-map/cStageToSpot.md)`::mSpotId` | a spot id | *Meaning* "the same ids as cWarpLocation::mSpotId", spot names; 141 of 190 values |
+| [`cStartPosArea`](../data-classes/stage-and-map/cStartPosArea.md)`::mAreaId` | an area id | *Meaning* "area id" naming 1 Hidell Plains and 5 Dowe Valley; 11 of 11 values |
+| [`rAreaInfo`](../resource-classes/stage-and-map/rAreaInfo.md)`::AreaId` | an area id | *Meaning* "area id" of mAreaId; 17 of 17 values |
+| [`rAreaInfoStage`](../resource-classes/stage-and-map/rAreaInfoStage.md)`::AreaId` | an area id | the stage-area join of the name index (area_stage_list.ars); 17 of 17 values |
+| [`rFieldAreaList`](../resource-classes/stage-and-map/rFieldAreaList.md)`::AreaId` | an area id | *Meaning* "an area id, 0 or 12 (Mergoda Ruins)" of mAreaId; 1 of 1 value |

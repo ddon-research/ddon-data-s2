@@ -3,7 +3,7 @@
 !!! note "Where the text comes from"
     *Name (JP)* is the game's own Japanese text, read from the message files of an unpatched client (build 02030010 for the stage, area, spot, land, job and item names, build 01010004, [season](../glossary.md#season) 1, for the enemy, NPC and [quest](../glossary.md#quest) names; a name that a table row points at comes through that build's own copy of the table, so it is the same id's). *Name (EN)* is the text the documented client, build 02030004, carries in the same message file under the same key: a translation patch wrote it there (the community's riftcrystal DDON-Translation data, which has no licence file), so it is that client's text as it stands, not the game's. A name the patch left in Japanese (often with its message index after it, `〈231〉`) has no *Name (EN)*: it is the game's Japanese, so it is *Name (JP)* where neither unpatched build gives the id one. How the names resolve: [Names](index.md).
 
-Every quest whose archive holds its name package `quest/q<8>/ui/00_message/quest_info/q<8>_00.gmd`: message 0 is the quest's name ([ddon-extractor](../glossary.md#ddon-extractor)'s `getQuestName`). The Japanese names come from build 01010004 (season 1), so only the season-1 quests have one ([quest numbers](../quests/numbers.md)). 1,355 ids; 929 with a name, 826 with the Japanese.
+Every quest whose archive holds its name package `quest/q<8>/ui/00_message/quest_info/q<8>_00.gmd`: message 0 is the quest's name ([ddon-extractor](../glossary.md#ddon-extractor)'s `getQuestName`). The Japanese names come from build 01010004 (season 1), so only the season-1 quests have one ([quest numbers](../quests/numbers.md)). 1,355 ids; 929 with an English name, 826 with the Japanese.
 
 | Quest | Name (EN) | Name (JP) |
 | --- | --- | --- |
@@ -1362,3 +1362,12 @@ Every quest whose archive holds its name package `quest/q<8>/ui/00_message/quest
 | 90020401 |  | 呼び覚まされし竜 |
 | 90020402 |  | 呼び覚まされし竜 |
 | 90020403 |  | 呼び覚まされし竜 |
+
+## Fields holding these ids
+
+The fields whose values are these ids, each with what shows it: *Meaning* quotes the field's *Meaning* on its class page, a join is one the names above rest on, and *N of M values* counts, of the field's distinct non-zero values over the client's files, those that are ids of the space. A field that matches by its values alone is not listed, since small ids are also small counts and indices. The class pages show these fields' values with their names.
+
+| Field | Holds | Evidence |
+| --- | --- | --- |
+| [`rJobTutorialQuestList`](../resource-classes/game-data-other/rJobTutorialQuestList.md)`::QuestId` | a quest id | *Meaning* "quest id" of mQuestId; 14 of 14 values |
+| [`rSituationMsgCtrl`](../resource-classes/gui-and-text/rSituationMsgCtrl.md)`::StartQuestId` | a quest id | *Meaning* "quest id" of mStartQuestId; 52 of 52 values |

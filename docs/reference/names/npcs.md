@@ -3,7 +3,7 @@
 !!! note "Where the text comes from"
     *Name (JP)* is the game's own Japanese text, read from the message files of an unpatched client (build 02030010 for the stage, area, spot, land, job and item names, build 01010004, [season](../glossary.md#season) 1, for the enemy, NPC and [quest](../glossary.md#quest) names; a name that a table row points at comes through that build's own copy of the table, so it is the same id's). *Name (EN)* is the text the documented client, build 02030004, carries in the same message file under the same key: a translation patch wrote it there (the community's riftcrystal DDON-Translation data, which has no licence file), so it is that client's text as it stands, not the game's. A name the patch left in Japanese (often with its message index after it, `〈231〉`) has no *Name (EN)*: it is the game's Japanese, so it is *Name (JP)* where neither unpatched build gives the id one. How the names resolve: [Names](index.md).
 
-Every NPC of the ledger (`npc/npc_common/etc/npc/npc.nll`, rNpcLedgerList): `mNameId` is the index of the name in `npc/npc_common/ui/00_message/npc/npc_name.gmd`, `mClassNameId` of the title in `npc_class_name.gmd`, `mJobId` the vocation (`job_name.gmd`) ([NPC numbers](../npcs/numbers.md)). The Japanese names come from build 01010004 (season 1), so the NPCs season 2 added have none here. 704 ids; 405 with a name, 562 with the Japanese.
+Every NPC of the ledger (`npc/npc_common/etc/npc/npc.nll`, rNpcLedgerList): `mNameId` is the index of the name in `npc/npc_common/ui/00_message/npc/npc_name.gmd`, `mClassNameId` of the title in `npc_class_name.gmd`, `mJobId` the vocation (`job_name.gmd`) ([NPC numbers](../npcs/numbers.md)). The Japanese names come from build 01010004 (season 1), so the NPCs season 2 added have none here. 704 ids; 405 with an English name, 562 with the Japanese.
 
 | NPC number | Key | Name (EN) | Name (JP) | Title (EN) | Title (JP) | Job |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -711,3 +711,11 @@ Every NPC of the ledger (`npc/npc_common/etc/npc/npc.nll`, rNpcLedgerList): `mNa
 | 4952 | NPC_NAME_1059 | Klaus |  | (No Title) |  | None |
 | 4953 | NPC_NAME_1060 | Mayleaf |  | (No Title) |  | None |
 | 4954 | NPC_NAME_1061 | Lise |  | (No Title) |  | None |
+
+## Fields holding these ids
+
+The fields whose values are these ids, each with what shows it: *Meaning* quotes the field's *Meaning* on its class page, a join is one the names above rest on, and *N of M values* counts, of the field's distinct non-zero values over the client's files, those that are ids of the space. A field that matches by its values alone is not listed, since small ids are also small counts and indices. The class pages show these fields' values with their names.
+
+| Field | Holds | Evidence |
+| --- | --- | --- |
+| [`rNpcLedgerList`](../resource-classes/game-data-other/rNpcLedgerList.md)`::NpcId` | an NPC number | the NPC join of the name index (npc.nll) and *Meaning* "NPC id"; 703 of 703 values |

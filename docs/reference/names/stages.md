@@ -3,7 +3,7 @@
 !!! note "Where the text comes from"
     *Name (JP)* is the game's own Japanese text, read from the message files of an unpatched client (build 02030010 for the stage, area, spot, land, job and item names, build 01010004, [season](../glossary.md#season) 1, for the enemy, NPC and [quest](../glossary.md#quest) names; a name that a table row points at comes through that build's own copy of the table, so it is the same id's). *Name (EN)* is the text the documented client, build 02030004, carries in the same message file under the same key: a translation patch wrote it there (the community's riftcrystal DDON-Translation data, which has no licence file), so it is that client's text as it stands, not the game's. A name the patch left in Japanese (often with its message index after it, `〈231〉`) has no *Name (EN)*: it is the game's Japanese, so it is *Name (JP)* where neither unpatched build gives the id one. How the names resolve: [Names](index.md).
 
-Every [stage](../glossary.md#stage) of the stage list (`base/scr/stage_list.slt`, rStageList) with its name. `mStageNo` is the number of the stage's files (`st%04d`); `mMessageId` is the index of its name in `ui/gui_cmn/ui/00_message/common/stage_list.gmd`, whose key `STAGE_NAME_<n>` carries the stage id the server uses. The area is the area stage list's (`game_common/scr/area_stage_list.ars`: stage number, area id), named by `area_list.gmd`'s `AREA_NAME_<id>`. The type is `mType`, with [ddon-extractor](../glossary.md#ddon-extractor)'s names ([DWARF](../glossary.md#dwarf) has no enum for it). 371 ids; 257 with a name, 371 with the Japanese.
+Every [stage](../glossary.md#stage) of the stage list (`base/scr/stage_list.slt`, rStageList) with its name. `mStageNo` is the number of the stage's files (`st%04d`); `mMessageId` is the index of its name in `ui/gui_cmn/ui/00_message/common/stage_list.gmd`, whose key `STAGE_NAME_<n>` carries the stage id the server uses. The area is the area stage list's (`game_common/scr/area_stage_list.ars`: stage number, area id), named by `area_list.gmd`'s `AREA_NAME_<id>`. The type is `mType`, with [ddon-extractor](../glossary.md#ddon-extractor)'s names ([DWARF](../glossary.md#dwarf) has no enum for it). 371 ids; 257 with an English name, 371 with the Japanese.
 
 | Stage number | Key | Type | Name (EN) | Name (JP) | Area | Area name (EN) | Area name (JP) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -378,3 +378,15 @@ Every [stage](../glossary.md#stage) of the stage list (`base/scr/stage_list.slt`
 | 907 | STAGE_NAME_469 | DUNGEON | The Foreigner's Tower | 異人の塔 | 1 | Hidell Plains | ハイデル平原 |
 | 873 | STAGE_NAME_471 | DUNGEON | The Foreigner's Underground Tomb | 異人の地下墓所 | 1 | Hidell Plains | ハイデル平原 |
 | 890 | STAGE_NAME_472 | DUNGEON |  | 始まりの洞 | 15 | Farana Plains | ファーラナ平原 |
+
+## Fields holding these ids
+
+The fields whose values are these ids, each with what shows it: *Meaning* quotes the field's *Meaning* on its class page, a join is one the names above rest on, and *N of M values* counts, of the field's distinct non-zero values over the client's files, those that are ids of the space. A field that matches by its values alone is not listed, since small ids are also small counts and indices. The class pages show these fields' values with their names.
+
+| Field | Holds | Evidence |
+| --- | --- | --- |
+| [`cAreaMasterSpotData`](../data-classes/gui-and-text/cAreaMasterSpotData.md)`::mStageNoMap` | a stage number | *Meaning* "stage number"; 10 of 10 values |
+| [`cEventParam`](../data-classes/event-and-camera/cEventParam.md)`::mStage` | a stage number | *Meaning* "stage number"; 62 of 62 values |
+| [`rAreaInfoStage`](../resource-classes/stage-and-map/rAreaInfoStage.md)`::StageNo` | a stage number | the stage-area join of the name index (area_stage_list.ars); 285 of 291 values |
+| [`rStageInfo`](../resource-classes/stage-and-map/rStageInfo.md)`::StageNo` | a stage number | *Meaning* "stage's number" of mStageNo; 282 of 284 values |
+| [`rStageList`](../resource-classes/stage-and-map/rStageList.md)`::StageNo` | a stage number | the stage join of the name index (rStageList::Info) and *Meaning* "stage number"; 370 of 370 values |

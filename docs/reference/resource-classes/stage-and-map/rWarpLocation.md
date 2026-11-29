@@ -54,7 +54,7 @@ The first 8 of 9 members. [ddon-extractor](../../glossary.md#ddon-extractor)'s J
 Warp locations are the destinations of the warp menu: 70 records, each with its spot (which ddon-extractor names from the [GMD](../../glossary.md#gmd), such as Outside the Audience Chamber), the stage and start position it puts the player at, its area and the icon and position on the map screen. Most of them, 33, lead into [Lestania](../../glossary.md#lestania) (stage 100).
 
 <!-- data-model:generated begin -->
-The classes `rWarpLocation` holds its data in, from the DWARF layout records: 3 types with 9 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rWarpLocation` holds its data in, from the DWARF layout records: 3 types with 9 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rWarpLocation.mmd"
@@ -109,6 +109,43 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 70 records of `cWarpLocation` in 2 files. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 630 values compared in 2 files.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 2 | 70 | 9 | 61 | 61 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/ui/gui_cmn/ui/#_warp/*.wal` | 1 | 61 |
+| `nativePC/rom/ui/uGUIRimWarp/ui/#_warp/*.wal` | 1 | 9 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mId` | 0x8 | 70 | 61 | `1` | `67` | `1` (2), `2` (2), `3` (2) |
+| `mSortNo` | 0xc | 70 | 62 | `0` | `210` | `0` (9), `10` (1), `100` (1) |
+| `mAreaId` | 0x10 | 70 | 18 | `0` | `17` | `0` (9), `1` (7), `15` (6) |
+| `mSpotId` | 0x14 | 70 | 70 | `450` | `1026` | `1025` (1), `1026` (1), `450` (1) |
+| `mStageNo` | 0x18 | 70 | 22 | `100` | `905` | `100` (33), `200` (8), `120` (4) |
+| `mPosNo` | 0x1c | 70 | 54 | `0` | `197` | `1` (7), `4` (4), `0` (3) |
+| `mMapPosX` | 0x20 | 70 | 58 | `60` | `309` | `134` (3), `269` (3), `150` (2) |
+| `mMapPosY` | 0x22 | 70 | 61 | `8` | `421` | `226` (3), `125` (2), `207` (2) |
+| `mIconType` | 0x24 | 70 | 4 | `0` | `3` | `3` (39), `2` (21), `0` (9) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/ui/gui_cmn/ui/03_warp/warpLocationList.wal`.
+
 <!-- data-model:statistics end -->
 
 ## References

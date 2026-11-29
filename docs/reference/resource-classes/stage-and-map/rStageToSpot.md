@@ -51,7 +51,7 @@ The [rTbl2](../../formats/rtbl2.md) table loads through `rTbl2<cStageToSpot>::lo
 Stage-to-spot ties a stage to the spot on the world map where it is shown and gives its recommended level: 191 records, one for each of 158 stages (some stages appear at more than one spot). Spot ids are the same ones [rWarpLocation](rWarpLocation.md) uses and ddon-extractor resolves to spot names.
 
 <!-- data-model:generated begin -->
-The classes `rStageToSpot` holds its data in, from the DWARF layout records: 2 types with 3 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rStageToSpot` holds its data in, from the DWARF layout records: 2 types with 3 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rStageToSpot.mmd"
@@ -103,6 +103,36 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 191 records of `cStageToSpot` in 1 file. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 573 values compared in 1 file.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 191 | 191 | 191 | 191 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/game_common/param/*.sts` | 1 | 191 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mStageNo` | 0x8 | 191 | 158 | `110` | `952` | `121` (7), `123` (6), `110` (4) |
+| `mSpotId` | 0xc | 191 | 190 | `450` | `825` | `480` (2), `450` (1), `456` (1) |
+| `mRecommendLevel` | 0x10 | 191 | 63 | `1` | `79` | `60` (13), `70` (12), `72` (9) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/game_common/param/stage_to_spot.sts`.
+
 <!-- data-model:statistics end -->
 
 ## References

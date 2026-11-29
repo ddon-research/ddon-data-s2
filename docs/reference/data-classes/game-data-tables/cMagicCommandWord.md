@@ -16,6 +16,14 @@
 | --- | --- | --- | --- | --- |
 | 0x8 | `mWord` | `cMagicCommandWord::unsignedArray` |  | One command word of chanted magic, 32 integers; the extractor names the 15 words (RAGEDAGNI, JUPITERSPAIN, ABHORRENTFOG, EDGEOFGEHENNA, ...), so the integers spell the word the player inputs. *(names: ddon-extractor; the encoding of the integers is not traced)* |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cMagicCommandWord` records: 15 records in 1 file. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+No field holds a printed value.
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

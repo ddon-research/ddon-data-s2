@@ -48,7 +48,7 @@ An [rTbl2](../../formats/rtbl2.md) table of `cEmSoundTable` records, read by `rT
 An enemy's sound table lists the sounds attached to its body: each `cEmSoundTable` a sound number, the bone it plays at with an offset, whether it follows the bone and whether it stops once the enemy has died. 243 records over 126 enemies; the sound numbers (100 to 602, mostly 501) are request numbers of the enemy's sound requests *(inferred from the names)*. Its effect counterpart is [rEmEffectTable](../effect/rEmEffectTable.md).
 
 <!-- data-model:generated begin -->
-The classes `rEmSoundTable` holds its data in, from the DWARF layout records: 2 types with 8 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rEmSoundTable` holds its data in, from the DWARF layout records: 2 types with 8 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rEmSoundTable.mmd"
@@ -101,6 +101,40 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 243 records of `cEmSoundTable` in 104 files. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 1701 values compared in 104 files.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 104 | 243 | 1 | 1 | 11 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/EM/EM#/obj/em/em#/params/*.esn` | 104 | 243 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mIdx` | 0x8 | 243 | 12 | `1` | `4294967295` | `1` (104), `2` (40), `3` (24) |
+| `mDieIsNoCall` | 0xc | 243 | 2 |  |  | `false` (232), `true` (11) |
+| `mSoundResNo` | 0x10 | 243 | 1 | `0` | `0` | `0` (243) |
+| `mSoundNo` | 0x14 | 243 | 13 | `100` | `602` | `501` (115), `506` (38), `503` (30) |
+| `mAttachFlag` | 0x18 | 243 | 2 |  |  | `true` (229), `false` (14) |
+| `mRequestType` | 0x1c | 243 | 1 | `0` | `0` | `0` (243) |
+| `mBoneNo` | 0x20 | 243 | 44 | `-1` | `253` | `2` (54), `4` (24), `145` (20) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/EM/EM010211/obj/em/em010211/params/em010211.esn`.
+
 <!-- data-model:statistics end -->
 
 ## References

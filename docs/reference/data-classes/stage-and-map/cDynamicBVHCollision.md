@@ -35,6 +35,10 @@
 | `UPDATE_LV1` | 1 | Update level 1. |
 | `UPDATE_LV2` | 2 | Update level 2. |
 
+## Values
+
+No `cDynamicBVHCollision` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `sCollision::cSbcSkinMesh::getDBVTDynamicSbc` (`shared/sCollision.cpp`)

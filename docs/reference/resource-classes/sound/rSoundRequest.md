@@ -39,7 +39,7 @@ The table a game object plays its sound effects through: request elements that p
 A sound request table is how a game object plays its sound effects: each `Element` is a request number the game asks for, the bank and program it plays, and how it is heard, with its category, volume, pan, pitch, priority and limits, the distance curves for volume and effect send, a directional curve, the equalizer and effect it goes through, and a speaker set. The load fixes up the file in place, creates every bank the requests name and builds the lookup from request number to element. [Sound](../../../explanation/resources/sound.md) follows a request from the game to the wave. 5,811 files.
 
 <!-- data-model:generated begin -->
-The classes `rSoundRequest` holds its data in, from the DWARF layout records: 2 types with 49 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rSoundRequest` holds its data in, from the DWARF layout records: 2 types with 49 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rSoundRequest.mmd"
@@ -187,6 +187,8 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (0 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+
 <!-- data-model:statistics end -->
 
 ## References

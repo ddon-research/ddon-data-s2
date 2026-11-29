@@ -20,6 +20,10 @@
 | 0x2c | `mRunCounter` | `u32[19]` |  | Run-time counters, 19 *(inferred: the name)*. |
 | 0x78 | `mFlgNativeData` | `bool` |  | The list lives in the resource's buffer. |
 
+## Values
+
+No `nZone::cContentsPool::cContentsList` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `nZone::cContentsPool::cContentsList::MyDTI::newInstance` (`shared/nZone.cpp`)

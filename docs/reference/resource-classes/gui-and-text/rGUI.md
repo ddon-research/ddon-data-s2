@@ -40,7 +40,7 @@ A GUI layout: one screen or widget, with its objects, animations and the resourc
 An `rGUI` is one screen or screen part: its objects (texts, messages, textures, polygons), the animations that move them, the flow that reacts to input, and the textures, fonts, message packages and other screens it uses. The file is one block that `rGUI::load` reads whole; `rGUI::setData` then turns each table's offset into a pointer, finds each named property's setter, and loads the resources the tables name. The data nests: an *instance* plays *animations*; an animation is a run of *objects*, each with one *object sequence* per sequence of the animation; an object sequence holds the *parameters* that change over time as *keys*. The *flow* is a graph of start, process, input, switch and function nodes that runs the screen. [GUI layouts](../../../explanation/resources/gui-layouts.md) explains the parts with an example; [About the GUI](../../../explanation/architecture/gui.md) explains how the game opens screens.
 
 <!-- data-model:generated begin -->
-The classes `rGUI` holds its data in, from the DWARF layout records: 32 types with 393 fields, 5 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rGUI` holds its data in, from the DWARF layout records: 32 types with 393 fields, 5 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rGUI.mmd"
@@ -360,6 +360,8 @@ A struct of 24 bytes (0x18); no base.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (484 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+
 <!-- data-model:statistics end -->
 
 ## References

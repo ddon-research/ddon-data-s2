@@ -56,7 +56,7 @@ The game cannot write the table; the derived save is written by hand.
 The weather info table defines the four weathers: each with its change time (200 frames), a water level rate and the effect and sound script commands it runs, which can be limited to some [stages](../../glossary.md#stage). See [Weather](../../../explanation/features/weather.md).
 
 <!-- data-model:generated begin -->
-The classes `rWeatherInfoTbl` holds its data in, from the DWARF layout records: 6 types with 12 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rWeatherInfoTbl` holds its data in, from the DWARF layout records: 6 types with 12 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rWeatherInfoTbl.mmd"
@@ -114,6 +114,34 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 4 records of `cWeatherInfo` in 1 file. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 4 | 4 | 4 | 4 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/weather/scr/sky/*.wta` | 1 | 4 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mID` | 0x8 | 4 | 4 | `0` | `3` | `0` (1), `1` (1), `2` (1) |
+| `mToFrame` | 0xc | 4 | 1 | `200` | `200` | `200` (4) |
+| `mWaterLRate` | 0x10 | 4 | 3 | `0.25` | `1` | `1` (2), `0.25` (1), `0.5` (1) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/weather/scr/sky/weathertbl.wta`.
+
 <!-- data-model:statistics end -->
 
 ## References

@@ -15,6 +15,10 @@
 
 No data members.
 
+## Values
+
+No `cResPathEx` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `rStageJoint::Info::hasInfo` (`shared/rStageJoint.cpp`)

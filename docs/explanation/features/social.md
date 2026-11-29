@@ -84,6 +84,8 @@ The Caplink is a separate service the client talks to over the web, not through 
 
 The counts come from the raw client's file names: 133 files whose path names chat, mail, a friend, a party, the entry board or the Caplink.
 
+**Data classes.** The classes these files hold are under [GUI and text](../../reference/data-classes/gui-and-text/index.md) ([`nGUI::OBJECT`](../../reference/data-classes/gui-and-text/nGUI.OBJECT.md), [`nGUI::INSTANCE`](../../reference/data-classes/gui-and-text/nGUI.INSTANCE.md), [`nGUI::VARIABLE`](../../reference/data-classes/gui-and-text/nGUI.VARIABLE.md)).
+
 ## Types and categories
 
 The enums are DWARF's ([all of them, with the code that names each](../../reference/social/enums.md)):

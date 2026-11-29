@@ -25,6 +25,16 @@
 | --- | --- | --- |
 | `DATA_VERSION` | 17 | The file version: `load` fails unless the `u32` at offset 0 equals it (`getDataVersion()`, [rTbl2](../../formats/rtbl2.md)). |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cCalcDamageLvAdj` records: 6 records in 1 file. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mLvDiff` | 0x8 | 6 | 6 | `-999` | `999` | `-20` (1), `-6` (1), `-999` (1) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

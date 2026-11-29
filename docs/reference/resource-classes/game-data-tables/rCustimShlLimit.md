@@ -55,7 +55,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`. The 
 An `rCustimShlLimit` (`shl_limit.csl`) limits the shells (the game's projectiles and spell objects, `uShlBase`) a custom skill may keep alive: two rows, limits 4 and 12, read by `sShlManager::progCustomLimit` (a [stub](../../glossary.md#stub)) *(inferred from the names)*.
 
 <!-- data-model:generated begin -->
-The classes `rCustimShlLimit` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rCustimShlLimit` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rCustimShlLimit.mmd"
@@ -107,6 +107,35 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 2 records of `cCustomShlLimit` in 1 file. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 2 | 2 | 2 | 2 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/game_common/param/*.csl` | 1 | 2 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mLimitId` | 0x8 | 2 | 1 | `0` | `0` | `0` (2) |
+| `mShlMaxNum` | 0xc | 2 | 2 | `4` | `12` | `12` (1), `4` (1) |
+| `mLimitType` | 0x10 | 2 | 2 | `0` | `1` | `0` (1), `1` (1) |
+| `mKillType` | 0x14 | 2 | 1 | `1` | `1` | `1` (2) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/game_common/param/shl_limit.csl`.
+
 <!-- data-model:statistics end -->
 
 ## References

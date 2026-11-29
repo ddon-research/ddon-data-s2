@@ -22,6 +22,10 @@
 | 0x10 | `mpLeaf` | `MtObject*` |  | The object of a leaf, a layout element. |
 | 0x20 | `mAABB` | `MtAABB` | 32 | The box around the node's subtree. |
 
+## Values
+
+No `cDynamicBVHCollision::Node` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cDynamicBVHCollision::Node::MyDTI::newInstance` (`shared/cDynamicBVHCollision.cpp`)

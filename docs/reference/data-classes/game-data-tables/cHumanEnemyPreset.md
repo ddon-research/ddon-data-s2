@@ -22,6 +22,22 @@
 | 0x19 | `mIsDisableBeginBattleVoice` | `bool` |  | Turns off the voice line at the start of a battle: true in 10. *(inferred: the field name)* |
 | 0x1a | `mIsOriginalCustomSkillArc` | `bool` |  | Loads its own custom-skill archive: true in one preset. *(inferred: the field name)* |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cHumanEnemyPreset` records: 57 records in 1 file. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mId` | 0x8 | 57 | 57 | `45` | `101` | `100` (1), `101` (1), `45` (1) |
+| `mCustomSkillListId` | 0xc | 57 | 49 | `1` | `57` | `1` (2), `2` (2), `31` (2) |
+| `mEquipListId` | 0x10 | 57 | 44 | `2` | `68` | `13` (2), `14` (2), `15` (2) |
+| `mEditType` | 0x14 | 57 | 7 | `1` | `7` | `1` (29), `2` (9), `7` (8) |
+| `mIsDisableMontageRandam` | 0x18 | 57 | 2 |  |  | `false` (45), `true` (12) |
+| `mIsDisableBeginBattleVoice` | 0x19 | 57 | 2 |  |  | `false` (47), `true` (10) |
+| `mIsOriginalCustomSkillArc` | 0x1a | 57 | 2 |  |  | `false` (56), `true` (1) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

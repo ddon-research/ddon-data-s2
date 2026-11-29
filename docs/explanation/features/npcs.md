@@ -75,6 +75,8 @@ The other 9 of rMsgSet's 15 path patterns (2,290 files) are the pawns' ([Pawns](
 
 **Where rSituationMsgCtrl belongs.** By its name it could be the tutorials'; it belongs here. 553 of its 577 files sit in an NPC's archive beside its base `.mss` and `.gmd`, with the same name `n%04d`; the classes that hold it are the NPC's talk (`cpTalk::mpSituation`, `cTalkMsgData::mpSituation`); its entries name the groups of the same NPC's conversation (3,690 of 3,691 entries); and its windows are main-quest progress, not tutorial steps (all 922 window quest ids are `0000` or `0002` main quests). The tutorial link was the windows' quest ids; the file's owner and reader is the NPC.
 
+**Data classes.** The classes these files hold are under [Game data tables](../../reference/data-classes/game-data-tables/index.md) ([`cNpcCustomSkill`](../../reference/data-classes/game-data-tables/cNpcCustomSkill.md), [`cNpcIsNoSetPS3`](../../reference/data-classes/game-data-tables/cNpcIsNoSetPS3.md), [`cNpcIsUseJobParamEx`](../../reference/data-classes/game-data-tables/cNpcIsUseJobParamEx.md)).
+
 ## The NPC number
 
 The NPC number is what ties an NPC's files together, so knowing where it recurs lets a reader gather everything about one NPC. An NPC is one number, `u32` in the ledger (`rNpcLedgerList::cItem::mNpcId`), a conversation group (`cMsgGroup::mNpcId`) and a voice request, `s32` in the talk component. The ledger lists 704 NPCs, numbers 0 to 9012. The number names its files in five formats from the ELF ([NPC numbers](../../reference/npcs/numbers.md)):

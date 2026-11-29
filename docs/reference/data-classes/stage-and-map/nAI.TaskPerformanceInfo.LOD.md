@@ -19,6 +19,10 @@
 | 0xc | `mPerformanceIndicator` | `f32` |  | The level's load indicator *(inferred: the name)*. |
 | 0x10 | `mOverloadManageType` | `u32` |  | What the level does when over budget *(inferred: the name)*. |
 
+## Values
+
+No `nAI::TaskPerformanceInfo::LOD` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `nAI::TaskPerformanceInfo::destroyLODList` (`rNavigationMesh/nAITaskPerformance.cpp`)

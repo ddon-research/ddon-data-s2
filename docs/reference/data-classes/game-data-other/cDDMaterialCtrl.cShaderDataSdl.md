@@ -20,6 +20,10 @@
 | 0x24 | `mUVTransformEnable` | `bool` |  | The UV transforms are on. *(inferred: the name)* |
 | 0x28 | `mSdlData` | `MtTypedArray<cDDMaterialCtrl::cShaderDataSdlData>` | 32 | The per-material values. *(inferred: the name)* |
 
+## Values
+
+No `cDDMaterialCtrl::cShaderDataSdl` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 No function outside these classes' own methods names them.

@@ -1,7 +1,7 @@
 # Framework types
 
 <!-- data-model:generated begin -->
-The types the resource classes' data reaches that have no page of their own: the MT framework's basics, the renderer's types and the runtime objects a resource refers to. Generated from the bundle `output_2026-11-28_031_merge668`.
+The types the resource classes' data reaches that have no page of their own: the MT framework's basics, the renderer's types and the runtime objects a resource refers to. Generated from the client's files; do not edit by hand.
 
 ## MT basics
 

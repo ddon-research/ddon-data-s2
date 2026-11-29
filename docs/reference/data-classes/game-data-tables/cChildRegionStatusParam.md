@@ -47,6 +47,33 @@
 | 0x140 | `mAttackReactionType` | `u32[4]` |  | The reaction to each of the four physical attack types *(inferred from the name)*. |
 | 0x150 | `mIsElementWeakRegion` | `bool[7]` |  | Whether the region is weak to each element, per `nDDOGame::ELEMENT_TYPE` *(inferred from the name)*. |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cChildRegionStatusParam` records: 64 records in 57 files. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mNo` | 0x8 | 64 | 8 | `0` | `7` | `0` (57), `1` (1), `2` (1) |
+| `mShrinkAdj` | 0x40 | 64 | 1 | `1` | `1` | `1` (64) |
+| `mBlowAdj` | 0x44 | 64 | 1 | `1` | `1` | `1` (64) |
+| `mDownAdj` | 0x48 | 64 | 2 | `0` | `1` | `0` (56), `1` (8) |
+| `mRageShrinkAdj` | 0xd0 | 64 | 1 | `1` | `1` | `1` (64) |
+| `mOcdAdj` | 0xd4 | 64 | 1 | `1` | `1` | `1` (64) |
+| `mShakeAdjShake` | 0x104 | 64 | 2 | `0` | `1` | `0` (56), `1` (8) |
+| `mHitStopAdj` | 0x108 | 64 | 1 | `1` | `1` | `1` (64) |
+| `mHitSlowAdj` | 0x10c | 64 | 1 | `1` | `1` | `1` (64) |
+| `mHitStopDefenceAttr` | 0x110 | 64 | 1 | `0` | `0` | `0` (64) |
+| `mCorePointType` | 0x114 | 64 | 1 | `0` | `0` | `0` (64) |
+| `mCorePointID` | 0x118 | 64 | 1 | `-1` | `-1` | `-1` (64) |
+| `mCoreJointNo` | 0x11c | 64 | 1 | `-1` | `-1` | `-1` (64) |
+| `mCoreEpvIndex` | 0x130 | 64 | 1 | `-1` | `-1` | `-1` (64) |
+| `mCoreEpvElementNo` | 0x134 | 64 | 1 | `-1` | `-1` | `-1` (64) |
+| `mSurface` | 0x138 | 64 | 1 | `1` | `1` | `1` (64) |
+| `mIsClimbBonus` | 0x13c | 64 | 1 |  |  | `false` (64) |
+| `mIsDownWeakRegion` | 0x13d | 64 | 1 |  |  | `false` (64) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rRegionStatusParam.cpp`)

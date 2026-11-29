@@ -53,7 +53,7 @@ A `.gmd` package holds the game's text, and almost every other table that shows 
 To read an id from a table, find the package that table pairs with, then the message. The package is fixed by the system that reads the table, not stored in the record: ability names are in `ui/gui_cmn/ui/00_message/skill/ability_name.gmd`, [stage](../../glossary.md#stage) names in `ui/gui_cmn/ui/00_message/common/stage_list.gmd`, a quest's texts in its own `quest/q<id>/ui/00_message/quest_info/q<id>_00.gmd`, and an NPC talk file (`.mss`) beside the `.gmd` of the same name. For example, the first record of `ability_data.abd` has `mId` 27 and `mMsgNameIndex` 0; message 0 of `ability_name.gmd` has the key `ABILITY_NAME_27` and the text "Precision", and message 0 of `ability_info.gmd`, `ABILITY_INFO_27`, describes it. The keys often carry the record's own id, which confirms the pairing. Message 0 of `stage_list.gmd` is `STAGE_NAME_1`, "Lestania". ddon-extractor resolves ids in the same way: its lookup table lists the packages, and the pages of the tables in this category name the package each field uses. *(The package paths are ddon-extractor's; the game's code names them where it opens them.)* [GUI layouts and game text](../../../explanation/resources/gui-layouts.md#text-a-package-and-an-index) lists the pairings of this category's tables.
 
 <!-- data-model:generated begin -->
-The classes `rGUIMessage` holds its data in, from the DWARF layout records: 3 types with 13 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rGUIMessage` holds its data in, from the DWARF layout records: 3 types with 13 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rGUIMessage.mmd"
@@ -167,6 +167,67 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 6840 records in 6840 files. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 6840 | 6840 | 1 | 1 | 1 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/pw_talk/pawn_talk_st#_#/ui/#_message/pawn/talk/stage/st#/*.gmd` | 1617 | 1617 |
+| `nativePC/rom/quest/q#/ui/#_message/quest_info/*.gmd` | 1355 | 1355 |
+| `nativePC/rom/quest/q#/ui/#_message/examine_message/quest/*.gmd` | 733 | 733 |
+| `nativePC/rom/quest/q#/ui/#_message/quest/*.gmd` | 642 | 642 |
+| `nativePC/rom/npc/n#/ui/#_message/npc/base/*.gmd` | 553 | 553 |
+| `nativePC/rom/pw_talk/pt_feature#_persona#/ui/#_message/pawn/talk/stage/feature#/*.gmd` | 528 | 528 |
+| `nativePC/rom/stage/st#/st#/ui/#_message/examine_message/stage/*.gmd` | 220 | 220 |
+| `nativePC/rom/event/st#/st#ev#/ui/#_message/event/st#/*.gmd` | 217 | 217 |
+| `nativePC/rom/tguide/tutorial_guide_#/ui/#_message/tutorial_guide/steps/*.gmd` | 174 | 174 |
+| `nativePC/rom/ui/gui_cmn/ui/#_message/ng_word/*.gmd` | 119 | 119 |
+
+And 190 patterns more.
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `HashTable` |  | 6840 | 133 |  |  | `[0, 0, 0, 0, 0, 0, …]` (6538), `[186, 208, 7, 8, 68, 227, …]` (14), `[0, 4294967295, 0, 0, 0, 0, …]` (12) |
+| `IndexNum` |  | 6840 | 86 | `0` | `13459` | `0` (4696), `2` (655), `5` (220) |
+| `Indices[].Index` |  | 100853 | over 10000 | `0` | `13458` | `0` (41465), `1` (2041), `2` (1386) |
+| `Indices[].Key` |  | 61532 | over 10000 |  |  | `"EDIT_MSG_DIALOG_CHOICE_LOAD"` (6), `"EDIT_MSG_DIALOG_CHOICE_SAVE"` (6), `"EDIT_MSG_DIALOG_EDIT_CANCEL"` (6) |
+| `Indices[].KeyCrcHashDouble` |  | 100853 | over 10000 | `0` | `4294961206` | `0` (39321), `1000138092` (6), `1090897733` (6) |
+| `Indices[].KeyCrcHashTriple` |  | 100853 | over 10000 | `0` | `4294865587` | `0` (39321), `1088612936` (6), `1093517691` (6) |
+| `Indices[].KeyOffset` |  | 100853 | over 10000 | `0` | `204218` | `0` (41465), `17` (981), `68` (570) |
+| `Indices[].LinkOffset` |  | 100853 | over 10000 | `0` | `4294967295` | `0` (62269), `1` (1481), `2` (550) |
+| `Indices[].Message` |  | 100853 | over 10000 |  |  | `""` (12557), `"こう魔物が増えちゃ、たまらないな"` (144), `"やあ、調子はどうだい"` (142) |
+| `Indices[].MessageIndex` |  | 100853 | over 10000 | `0` | `13458` | `0` (6142), `1` (5959), `2` (5228) |
+| `KeyBufferSize` |  | 6840 | 260 | `0` | `204234` | `0` (4696), `34` (449), `32` (96) |
+| `Language` |  | 6840 | 1 |  |  | `"LANGUAGE_JAPANESE"` (6840) |
+| `LanguageId` |  | 6840 | 1 | `0` | `0` | `0` (6840) |
+| `MessageBufferSize` |  | 6840 | 1666 | `0` | `244315` | `0` (698), `222` (139), `710` (58) |
+| `MessageNum` |  | 6840 | 119 | `0` | `13459` | `5` (1208), `10` (859), `2` (731) |
+| `PackageName` |  | 6840 | 1 |  |  | `"TextWeb"` (6840) |
+| `UpdateTime` |  | 6840 | 1 | `0` | `0` | `0` (6840) |
+| `Indices` |  | 698 | 1 |  |  | `[]` (698) |
+
+#### Classes the extractor names
+
+| Class | Objects |
+| --- | --- |
+| `GUIMessage` | 6840 |
+| `GUIMessageIndex` | 100853 |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/MyRoom/ui/00_message/common/furniture_group_name.gmd`.
+
 <!-- data-model:statistics end -->
 
 ## References

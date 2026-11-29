@@ -56,7 +56,7 @@ The first 8 of 13 members. 1 member the dump does not print and the extractor do
 `event_list.evp` is the game's register of cut scenes: one `cEventParam` record per event, 235 in all, which the event manager looks up by stage and event number. A record says what kind of event it is (a cut-in, a pre-rendered movie or a scripted event run by a state machine, the last 188 of them), which stage it belongs to, which [rScheduler](rScheduler.md) timeline plays it, and how it treats the world around it: the lights, the fades in and out, the sound sub-mixer while it plays and after, and whether the party waits for every member. Each record ends with a list of `cEventParam::cOmList` entries, the stage objects the event hides, updates or loads for the cut scene, each named by its object id and its place in the stage's layout. The stage numbers resolve through the stage list: the Audience Chamber (stage 201) holds 48 events, [Lestania](../../glossary.md#lestania) (100) 25. [Events, cutscenes and the scenario](../../../explanation/features/events.md) follows an event from its request to its end.
 
 <!-- data-model:generated begin -->
-The classes `rEventParam` holds its data in, from the DWARF layout records: 3 types with 19 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rEventParam` holds its data in, from the DWARF layout records: 3 types with 19 fields, 3 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rEventParam.mmd"
@@ -119,6 +119,45 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 235 records of `cEventParam` in 1 file. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 2585 values compared in 1 file.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 235 | 235 | 235 | 235 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/base/event/*.evp` | 1 | 235 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mType` | 0x8 | 235 | 3 | `0` | `2` | `2` (188), `0` (35), `1` (12) |
+| `mStage` | 0xa | 235 | 62 | `100` | `940` | `201` (48), `100` (25), `120` (11) |
+| `mEvNo` | 0xc | 235 | 53 | `0` | `300` | `0` (55), `5` (43), `10` (22) |
+| `mFlag` | 0xe | 235 | 7 | `0` | `80` | `0` (155), `8` (42), `16` (29) |
+| `mQuestId` | 0x18 | 235 | 1 | `0` | `0` | `0` (235) |
+| `mLightCtrl` | 0x1c | 235 | 3 | `0` | `3` | `0` (217), `1` (13), `3` (5) |
+| `mStartFadeType` | 0x20 | 235 | 2 | `0` | `1` | `0` (233), `1` (2) |
+| `mEndFadeType` | 0x21 | 235 | 2 | `0` | `1` | `0` (232), `1` (3) |
+| `mSubMixerBefore` | 0x22 | 235 | 3 | `-1` | `85` | `-1` (198), `81` (36), `85` (1) |
+| `mSubMixerAfter` | 0x24 | 235 | 3 | `-1` | `86` | `-1` (198), `82` (36), `86` (1) |
+| `mOmAQCScale` | 0x48 | 235 | 12 | `0.1` | `1` | `1` (166), `0.4` (14), `0.5` (14) |
+| `mVersion` | 0x4c | 235 | 1 | `0` | `0` | `0` (235) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/base/event/event_list.evp`.
+
 <!-- data-model:statistics end -->
 
 ## References

@@ -39,7 +39,7 @@ The star field of the sky: a list of stars, each with a right ascension, a decli
 The star catalogue holds the night sky's stars: each a right ascension, a declination, a colour temperature and a brightness. The names show this much; no reader of the fields is in the export.
 
 <!-- data-model:generated begin -->
-The classes `rStarCatalog` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rStarCatalog` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rStarCatalog.mmd"
@@ -92,6 +92,8 @@ A struct of 16 bytes (0x10); no base.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (64 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+
 <!-- data-model:statistics end -->
 
 ## References

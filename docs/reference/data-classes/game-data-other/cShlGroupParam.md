@@ -24,6 +24,10 @@
 | 0x5c | `seOption` | `u32` |  | Sound options. *(inferred: the name)* |
 | 0x60 | `isNoArc` | `bool` |  | The resources are loose, not in an archive. *(inferred: the name)* |
 
+## Values
+
+No `cShlGroupParam` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cShlGroupParam::MyDTI::newInstance` (`rShlParamList/rShlParamList.cpp`)

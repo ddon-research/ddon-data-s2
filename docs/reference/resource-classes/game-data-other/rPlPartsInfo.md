@@ -46,7 +46,7 @@ A list of the player model's part numbers, kept as one block; the same 242-byte 
 Which meshes of the player's body show. The file is a header and, for each of 21 body parts, a list of the model part numbers that make it up, each list ended by -1. What it serves is the character's equipment component, `cpEquip`, and that is why the closure below is large: the component holds the weapon and armour slots, the archives they load, the models and the material controller (`cDDMaterialCtrl` and its shader modes) that draw them. `rPlPartsInfo::setParts` turns a body part on or off on the model by setting the bits of its part numbers in `uModel::mPartsDisp`, taking each bit from `cpEquip::mEquipPartsDisp` when equipment decides it. The shared classes are described here once and linked from [rEquipPartsInfo](rEquipPartsInfo.md); the whole path from item to drawn model is [Equipment parts](../../../explanation/resources/equipment-parts.md).
 
 <!-- data-model:generated begin -->
-The classes `rPlPartsInfo` holds its data in, from the DWARF layout records: 65 types with 352 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rPlPartsInfo` holds its data in, from the DWARF layout records: 65 types with 352 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rPlPartsInfo.mmd"
@@ -227,6 +227,33 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 42 records in 2 files. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 2 | 42 | 21 | 21 | 21 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/character_edit_common/obj/pl/pl#/param/etc/*.psi` | 1 | 21 |
+| `nativePC/rom/game_common/obj/pl/pl#/param/etc/*.psi` | 1 | 21 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `` |  | 42 | 21 |  |  | `[100, 101, 102, 103, 104]` (2), `[105, 106, 107, 108, 109]` (2), `[10]` (2) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/character_edit_common/obj/pl/pl000000/param/etc/pl_parts.psi`.
+
 <!-- data-model:statistics end -->
 
 ## References

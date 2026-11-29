@@ -17,6 +17,10 @@
 | --- | --- | --- | --- | --- |
 | 0x28 | `mAnimData` | `MtTypedArray<cDDMaterialCtrl::cShaderDataAnimation::cAnimData>` | 32 | The animations to run. *(inferred: the name)* |
 
+## Values
+
+No `cDDMaterialCtrl::cShaderDataAnimation` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `~MtTypedArray` (`shared/cDDMaterialCtrl.cpp`)

@@ -65,6 +65,19 @@
 | --- | --- | --- |
 | `DATA_VERSION` | 5 | The file version: `load` fails unless the `u32` at offset 0 equals it (`getDataVersion()`, [rTbl2](../../formats/rtbl2.md)). |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cAdjLimitParam` records: 1 record in 1 file. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mHolyAbsorpMax` | 0x320 | 1 | 1 | `3000` | `3000` | `3000` (1) |
+| `mHolyAbsorpMin` | 0x322 | 1 | 1 | `0` | `0` | `0` (1) |
+| `mDamageMax` | 0x324 | 1 | 1 | `9999` | `9999` | `9999` (1) |
+| `mDamageMin` | 0x328 | 1 | 1 | `0` | `0` | `0` (1) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

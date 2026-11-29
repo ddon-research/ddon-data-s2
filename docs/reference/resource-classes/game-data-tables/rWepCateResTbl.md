@@ -60,7 +60,7 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cWepCateResTbl>::load` (0x1ab
 What a weapon category shares: 14 [`cWepCateResTbl`](../../data-classes/game-data-tables/cWepCateResTbl.md) records, one per category (`SWORD`, `SHIELD`, `GREATSWORD`, `GREATSHIELD`, `ROD`, `DAGGER`, `BOW`, `MAGICK_GAUNTLET`, ...), with its archive tag (`wep300` to `wep313`), effect provider and sound request.
 
 <!-- data-model:generated begin -->
-The classes `rWepCateResTbl` holds its data in, from the DWARF layout records: 2 types with 5 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rWepCateResTbl` holds its data in, from the DWARF layout records: 2 types with 5 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rWepCateResTbl.mmd"
@@ -119,6 +119,35 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 28 records of `cWepCateResTbl` in 2 files. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 28 values compared in 2 files.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 2 | 28 | 14 | 14 | 14 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/character_edit_select/etc/*.wcrt` | 1 | 14 |
+| `nativePC/rom/wep_res_table/etc/*.wcrt` | 1 | 14 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mCategory` | 0x8 | 28 | 14 | `1` | `14` | `1` (2), `10` (2), `11` (2) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/character_edit_select/etc/wepCateResTbl.wcrt`.
+
 <!-- data-model:statistics end -->
 
 ## References

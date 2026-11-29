@@ -39,6 +39,10 @@
 | `SHAPE_TYPE_NUM` | 12 | The count of shape types. |
 | `SHAPE_TYPE_INVALID` | -1 | An invalid type. |
 
+## Values
+
+No `nZone::ShapeInfoBase` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cSoundLayoutInfo::getOriginalShape` (`shared/uSoundZoneBase.cpp`)

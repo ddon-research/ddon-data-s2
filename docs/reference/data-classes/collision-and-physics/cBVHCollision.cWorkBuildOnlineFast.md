@@ -25,6 +25,10 @@
 | 0xc8 | `mNestIndex` | `u32[25]` |  | Per depth, the next job's index, 25. |
 | 0x12c | `mNestNum` | `u32` |  | How deep the build is. |
 
+## Values
+
+No `cBVHCollision::cWorkBuildOnlineFast` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cBVHCollision::cWorkBuildOnlineFast::MyDTI::newInstance` (`rCollision/cBVHCollision.cpp`)

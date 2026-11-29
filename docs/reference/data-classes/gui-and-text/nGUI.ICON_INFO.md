@@ -18,6 +18,10 @@
 | 0x0 | `iconName` | `MT_CTSTR` |  | The icon's name, a string in the file's name buffer (`rGUIIconInfo::mpNameBuffer`). *(inferred: the name)* |
 | 0x8 | `code` | `u32` |  | The character code that stands for the icon in a message. *(inferred: the name and `rGUIFont::CHAR::code`)* |
 
+## Values
+
+No `nGUI::ICON_INFO` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `rGUIIconInfo::clear` (`rGUIIconInfo/rGUIIconInfo.cpp`)

@@ -60,7 +60,7 @@ The first 8 of 9 members.
 The field area list divides the world into its five field areas: [Lestania](../../glossary.md#lestania), Mergoda Lower Level, Mergoda Royal Palace Level, Bloodbane Isle and Phindym. Each names its field stages (Phindym's are Farana Plains, Elan Water Grove, Kingal Canyon and Morrow Forest), the stages that belong to it, its land and its name in `field_area_name.gmd`. [How a stage is put together](../../../explanation/resources/stage-structure.md) shows how lands, field areas and stages nest.
 
 <!-- data-model:generated begin -->
-The classes `rFieldAreaList` holds its data in, from the DWARF layout records: 5 types with 8 fields, 5 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rFieldAreaList` holds its data in, from the DWARF layout records: 5 types with 8 fields, 5 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rFieldAreaList.mmd"
@@ -143,6 +143,55 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 5 records in 1 file. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 5 | 5 | 5 | 5 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/game_common/etc/FieldArea/*.fal` | 1 | 5 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `AreaId` |  | 5 | 2 | `0` | `12` | `0` (3), `12` (2) |
+| `BelongStageNoList` |  | 3 | 1 |  |  | `[]` (3) |
+| `FieldAreaId` |  | 5 | 5 | `1` | `5` | `1` (1), `2` (1), `3` (1) |
+| `FieldAreaName.En` |  | 5 | 5 |  |  | `"Bloodbane Isle"` (1), `"Lestania"` (1), `"Mergoda Lower Level"` (1) |
+| `FieldAreaName.Jp` |  | 5 | 5 |  |  | `"Bloodbane Isle"` (1), `"Lestania"` (1), `"Mergoda Lower Level"` (1) |
+| `GmdIdx` |  | 5 | 5 | `0` | `4` | `0` (1), `1` (1), `2` (1) |
+| `LandId` |  | 5 | 3 | `1` | `3` | `1` (3), `2` (1), `3` (1) |
+| `LandName.En` |  | 5 | 3 |  |  | `"Lestania"` (3), `"Bloodbane Isle"` (1), `"Phindym"` (1) |
+| `LandName.Jp` |  | 5 | 3 |  |  | `"Lestania"` (3), `"Bloodbane Isle"` (1), `"Phindym"` (1) |
+| `StageNoList[].StageName.En` |  | 14 | 10 |  |  | `"Bloodbane Isle Summit"` (2), `"Bloodbane Isle"` (2), `"Farana Plains"` (2) |
+| `StageNoList[].StageName.Jp` |  | 14 | 10 |  |  | `"Bloodbane Isle Summit"` (2), `"Bloodbane Isle"` (2), `"Farana Plains"` (2) |
+| `StageNoList[].StageNo` |  | 14 | 14 | `100` | `421` | `100` (1), `110` (1), `111` (1) |
+| `AreaName.En` |  | 2 | 1 |  |  | `"Mergoda Ruins"` (2) |
+| `AreaName.Jp` |  | 2 | 1 |  |  | `"Mergoda Ruins"` (2) |
+| `BelongStageNoList[].StageName.En` |  | 8 | 7 |  |  | `"Mergodan Residence"` (2), `"An Alchemist's Home"` (1), `"Elixir Refining Chamber"` (1) |
+| `BelongStageNoList[].StageName.Jp` |  | 8 | 7 |  |  | `"Mergodan Residence"` (2), `"An Alchemist's Home"` (1), `"Elixir Refining Chamber"` (1) |
+| `BelongStageNoList[].StageNo` |  | 9 | 9 | `578` | `843` | `578` (1), `602` (1), `611` (1) |
+
+#### Classes the extractor names
+
+| Class | Objects |
+| --- | --- |
+| `FieldAreaInfo` | 5 |
+| `StageNo` | 23 |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/game_common/etc/FieldArea/field_area_list.fal`.
+
 <!-- data-model:statistics end -->
 
 ## References

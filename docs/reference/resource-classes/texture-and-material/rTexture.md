@@ -63,7 +63,7 @@ A sample of 4,000 of the PC `.tex` files: magic `TEX\0` and version 0x209d in al
 A texture: a 16-byte header of bit fields (kind, size, format, mip levels), the spherical-harmonics coefficients of a cube map, and the image data by mip level and array layer. The load skips up to five of the largest mip levels for the scene's texture detail, so the size the game keeps can be smaller than the file's; 81,927 files.
 
 <!-- data-model:generated begin -->
-The classes `rTexture` holds its data in, from the DWARF layout records: 3 types with 17 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rTexture` holds its data in, from the DWARF layout records: 3 types with 17 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rTexture.mmd"
@@ -166,6 +166,72 @@ A struct of 108 bytes (0x6c); no base.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 81927 records in 81927 files. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 81927 | 81927 | 1 | 1 | 1 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/om/om#/obj/om/om#/model/*.tex` | 8694 | 8694 |
+| `nativePC/rom/stage/pd#/pd#_ver#_#/scr/pd/pd#/model/*.tex` | 7747 | 7747 |
+| `nativePC/rom/EM/EM#/effect/mod/cm/m_cm#_#/*.tex` | 5893 | 5893 |
+| `nativePC/rom/EM/EM#/effect/tex/cm/*.tex` | 5371 | 5371 |
+| `nativePC/rom/EM/EM#/obj/em/em#/model/*.tex` | 4986 | 4986 |
+| `nativePC/rom/stage/st#/st#/scr/rm/rm#/model/*.tex` | 4861 | 4861 |
+| `nativePC/rom/stage/pd#/pd#_#/scr/pd/pd#/model/*.tex` | 3882 | 3882 |
+| `nativePC/rom/wp/wp#/obj/wp/wp#/wp#/model/*.tex` | 2474 | 2474 |
+| `nativePC/rom/armor/ab#_#/obj/ab/ab#/model/*.tex` | 2252 | 2252 |
+| `nativePC/rom/ui/#_common/Item/ii#/ui/#_common/Item/*.tex` | 1794 | 1794 |
+
+And 709 patterns more.
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `Header.ArrayCount` |  | 81927 | 2 | `1` | `6` | `1` (80021), `6` (1906) |
+| `Header.Attr` |  | 81927 | 1 | `0` | `0` | `0` (81927) |
+| `Header.AutoResize` |  | 81927 | 1 |  |  | `false` (81927) |
+| `Header.Depth` |  | 81927 | 1 | `1` | `1` | `1` (81927) |
+| `Header.Format` |  | 81927 | 12 | `10` | `43` | `24` (24841), `20` (23223), `31` (18551) |
+| `Header.FormatName` |  | 81927 | 12 |  |  | `"FORMAT_BC3_UNORM_SRGB"` (24841), `"FORMAT_BC1_UNORM_SRGB"` (23223), `"FORMAT_BCX_NM2"` (18551) |
+| `Header.HasSphericalHarmonicsFactors` |  | 81927 | 2 |  |  | `false` (80021), `true` (1906) |
+| `Header.Height` |  | 81927 | 12 | `4` | `2048` | `512` (22469), `1024` (21369), `256` (13878) |
+| `Header.LevelCount` |  | 81927 | 11 | `1` | `11` | `10` (27988), `9` (16620), `8` (11777) |
+| `Header.MipLevelCount` |  | 81927 | 15 | `1` | `42` | `10` (27988), `9` (16620), `8` (11777) |
+| `Header.PitchOrLinearSize` |  | 81927 | 21 | `32` | `4194304` | `524288` (17191), `1048576` (9839), `131072` (8581) |
+| `Header.Prebias` |  | 81927 | 3 | `0` | `2` | `0` (81455), `2` (277), `1` (195) |
+| `Header.RenderTarget` |  | 81927 | 1 |  |  | `false` (81927) |
+| `Header.Type` |  | 81927 | 2 | `2` | `6` | `2` (80021), `6` (1906) |
+| `Header.TypeName` |  | 81927 | 2 |  |  | `"TEXTURE_TYPE_2D"` (80021), `"TEXTURE_TYPE_CUBE"` (1906) |
+| `Header.UseVtf` |  | 81927 | 1 |  |  | `false` (81927) |
+| `Header.Width` |  | 81927 | 11 | `8` | `2048` | `1024` (27074), `512` (17484), `256` (11127) |
+| `MipLevelOffset` |  | 81927 | 51 |  |  | `[56, 524344, 655416, 688184, 696376, 698424, …]` (17072), `[56, 1048632, 1310776, 1376312, 1392696, 1396792, …]` (9313), `[52, 131124, 163892, 172084, 174132, 174644, …]` (7651) |
+| `TextureArray` |  | 81927 | 15 |  |  | `[[{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":0},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":1},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":2},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":3},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":4},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":5},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":6},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":7},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":8},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":9}]]` (27988), `[[{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":0},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":1},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":2},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":3},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":4},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":5},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":6},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":7},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":8}]]` (16620), `[[{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":0},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":1},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":2},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":3},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":4},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":5},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":6},{"@class":"org.sehkah.ddon.tools.extractor.common.logic.resource.entity.texture.DrawTexture","MipLevel":7}]]` (11777) |
+| `SphericalHarmonics.B` |  | 1906 | 10 |  |  | `[1.6258342, -0.7952581, 0.025049955, -0.054146416, 0.08813257, 0.22084521, …]` (808), `[2.0825377, -0.38989365, 0.028622746, -0.095586546, 0.0739564, -0.042336926, …]` (629), `[0.28511885, -0.20286149, -0.07847211, -0.11415835, 0.03441713, 0.07675721, …]` (128) |
+| `SphericalHarmonics.G` |  | 1906 | 10 |  |  | `[1.6258342, -0.7952581, 0.025049955, -0.054146416, 0.08813257, 0.22084521, …]` (808), `[1.9299641, -0.38621694, 0.028692901, -0.09735962, 0.073922604, -0.044935457, …]` (629), `[0.28511885, -0.20286149, -0.07847211, -0.11415835, 0.03441713, 0.07675721, …]` (128) |
+| `SphericalHarmonics.R` |  | 1906 | 10 |  |  | `[1.6258342, -0.7952581, 0.025049955, -0.054146416, 0.08813257, 0.22084521, …]` (808), `[1.8688352, -0.38494405, 0.02846399, -0.098199174, 0.07374871, -0.046102762, …]` (629), `[0.28511885, -0.20286149, -0.07847211, -0.11415835, 0.03441713, 0.07675721, …]` (128) |
+
+#### Classes the extractor names
+
+| Class | Objects |
+| --- | --- |
+| `Texture` | 81927 |
+| `TextureHeader` | 81927 |
+| `TextureSphericalHarmonicsFactor` | 1906 |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/EM/EM010100/effect/mod/cm/m_cm01_00/m_cm01_00_00_BM.tex`.
+
 <!-- data-model:statistics end -->
 
 ## References

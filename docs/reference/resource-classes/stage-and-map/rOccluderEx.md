@@ -37,7 +37,7 @@ The game's list of occluder areas for a [stage](../../glossary.md#stage): an [XF
 The extended occluder divides a stage into named areas, each entered through its zone shapes and each with its own [rOccluder](rOccluder.md), so the set of occluders changes with where the camera is *(inferred: the names)*. 17 stages have one.
 
 <!-- data-model:generated begin -->
-The classes `rOccluderEx` holds its data in, from the DWARF layout records: 4 types with 10 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rOccluderEx` holds its data in, from the DWARF layout records: 4 types with 10 fields, 3 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rOccluderEx.mmd"
@@ -113,6 +113,8 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (17 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+
 <!-- data-model:statistics end -->
 
 ## References

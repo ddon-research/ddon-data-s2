@@ -55,7 +55,7 @@ How the map screen lays out one map: its centre and rectangle, the floor base, h
 A map setting tells the map screen how to draw one map: where its centre is, how its textures tile and scale onto the world, and which floor to show where. The floors are the part with depth: each is an `AreaHitShape`, in every one of the 232 files an oriented box named `floor 0` to `floor 6`, and the screen shows the floor whose box the player stands in. The shapes are the same zone shapes [rLayoutGroupParamList](rLayoutGroupParamList.md) uses; [Zones and navigation](../../../explanation/resources/stage-zones-and-navigation.md) explains them.
 
 <!-- data-model:generated begin -->
-The classes `rGUIMapSetting` holds its data in, from the DWARF layout records: 7 types with 25 fields, 6 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rGUIMapSetting` holds its data in, from the DWARF layout records: 7 types with 25 fields, 6 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rGUIMapSetting.mmd"
@@ -158,6 +158,79 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 564 records in 232 files. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 232 | 564 | 0 | 1 | 39 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/ui/#_map/map/pd#/pd#_m#/ui/#_map/map/pd#/*.gmp` | 175 | 265 |
+| `nativePC/rom/ui/#_map/map/rm#/rm#_m#/ui/#_map/map/rm#/*.gmp` | 40 | 266 |
+| `nativePC/rom/ui/#_map/map/lb#/lb#_m#/ui/#_map/map/lb#/*.gmp` | 8 | 21 |
+| `nativePC/rom/ui/#_map/map/field#/field#_m#/ui/#_map/map/field#/*.gmp` | 5 | 9 |
+| `nativePC/rom/ui/#_map/map/sfield#/sfield#_m#/ui/#_map/map/sfield#/*.gmp` | 3 | 3 |
+| `nativePC/rom/ui/#_map/map/pd#/pd_m_blank/ui/#_map/map/pd#/*.gmp` | 1 | 0 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `FloorId` |  | 564 | 7 | `0` | `6` | `0` (327), `1` (172), `2` (46) |
+| `Shape.AngleFlag` |  | 564 | 1 |  |  | `false` (564) |
+| `Shape.CheckAngle` |  | 564 | 1 | `0.0` | `0.0` | `0.0` (564) |
+| `Shape.CheckRange` |  | 564 | 1 | `0.0` | `0.0` | `0.0` (564) |
+| `Shape.CheckToward` |  | 564 | 1 | `0.0` | `0.0` | `0.0` (564) |
+| `Shape.Name` |  | 564 | 7 |  |  | `"floor 0"` (327), `"floor 1"` (172), `"floor 2"` (46) |
+| `Shape.ShapeType` |  | 564 | 1 | `9` | `9` | `9` (564) |
+| `Shape.TowardFlag` |  | 564 | 1 |  |  | `false` (564) |
+| `Shape.Zone.Decay` |  | 564 | 1 | `1.0` | `1.0` | `1.0` (564) |
+| `Shape.Zone.DecayY` |  | 564 | 1 | `1.0` | `1.0` | `1.0` (564) |
+| `Shape.Zone.DecayZ` |  | 564 | 1 | `1.0` | `1.0` | `1.0` (564) |
+| `Shape.Zone.IsEnableExtendedDecay` |  | 564 | 1 |  |  | `false` (564) |
+| `Shape.Zone.IsNativeData` |  | 564 | 1 |  |  | `false` (564) |
+| `Shape.Zone.Obb.Coord.M1.W` |  | 564 | 1 | `0.0` | `0.0` | `0.0` (564) |
+| `Shape.Zone.Obb.Coord.M1.X` |  | 564 | 55 | `-1.0` | `1.0` | `1.0` (453), `-1.0` (39), `0.946832` (6) |
+| `Shape.Zone.Obb.Coord.M1.Y` |  | 564 | 4 | `-0.076029` | `0.003618` | `0.0` (561), `-0.068518` (1), `-0.076029` (1) |
+| `Shape.Zone.Obb.Coord.M1.Z` |  | 564 | 53 | `-0.944689` | `1.0` | `0.0` (357), `-0.0` (137), `-0.321728` (6) |
+| `Shape.Zone.Obb.Coord.M2.W` |  | 564 | 1 | `0.0` | `0.0` | `0.0` (564) |
+| `Shape.Zone.Obb.Coord.M2.X` |  | 564 | 7 | `0.0` | `0.100662` | `0.0` (459), `-0.0` (99), `0.100662` (2) |
+| `Shape.Zone.Obb.Coord.M2.Y` |  | 564 | 6 | `0.990105` | `1.0` | `1.0` (558), `0.992187` (2), `0.990105` (1) |
+| `Shape.Zone.Obb.Coord.M2.Z` |  | 564 | 4 | `-0.02639` | `0.117273` | `0.0` (560), `0.073697` (2), `-0.02639` (1) |
+| `Shape.Zone.Obb.Coord.M3.W` |  | 564 | 1 | `0.0` | `0.0` | `0.0` (564) |
+| `Shape.Zone.Obb.Coord.M3.X` |  | 564 | 52 | `-1.0` | `0.944689` | `0.0` (494), `0.321728` (6), `0.302415` (4) |
+| `Shape.Zone.Obb.Coord.M3.Y` |  | 564 | 5 | `-0.140328` | `0.057681` | `0.0` (494), `-0.0` (66), `-0.124757` (2) |
+| `Shape.Zone.Obb.Coord.M3.Z` |  | 564 | 53 | `-1.0` | `1.0` | `1.0` (455), `-1.0` (39), `0.946832` (6) |
+| `Shape.Zone.Obb.Coord.M4.W` |  | 564 | 1 | `1.0` | `1.0` | `1.0` (564) |
+| `Shape.Zone.Obb.Coord.M4.X` |  | 564 | 513 | `-24073.828` | `22619.941` | `0.0` (13), `-14427.308` (4), `324.89786` (4) |
+| `Shape.Zone.Obb.Coord.M4.Y` |  | 564 | 538 | `-11100.695` | `16007.902` | `50.0` (6), `-10.501587` (2), `-2027.9426` (2) |
+| `Shape.Zone.Obb.Coord.M4.Z` |  | 564 | 536 | `-34136.43` | `81129.83` | `0.0` (6), `-11551.914` (2), `-1216.6663` (2) |
+| `Shape.Zone.Obb.Extent.X` |  | 564 | 513 | `50.0` | `366707.25` | `50.0` (6), `3492.843` (5), `1181.9999` (4) |
+| `Shape.Zone.Obb.Extent.Y` |  | 564 | 535 | `50.0` | `263341.25` | `50.0` (6), `1111.5781` (2), `12307.605` (2) |
+| `Shape.Zone.Obb.Extent.Z` |  | 564 | 525 | `50.0` | `449449.66` | `50.0` (6), `2816.9634` (4), `2276.8728` (3) |
+| `Shape.Zone.Padding` |  | 564 | 1 | `0.0` | `0.0` | `0.0` (564) |
+| `ShapeName` |  | 564 | 1 |  |  | `"AreaHitShape"` (564) |
+| `ShapeType` |  | 564 | 1 | `1` | `1` | `1` (564) |
+
+#### Classes the extractor names
+
+| Class | Objects |
+| --- | --- |
+| `GUIMapAreaHitShape` | 564 |
+| `GUIMapSettingData` | 564 |
+| `GUIMapZoneShapeInfoOBB` | 564 |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/ui/02_map/map/field000/field000_m00/ui/02_map/map/field000/field000_m00.gmp`.
+
 <!-- data-model:statistics end -->
 
 ## References

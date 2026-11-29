@@ -26,6 +26,26 @@
 | 0x2c | `mAccessoryId` | `u32` |  | The accessory (9916: `ac260062`, ACCESSORY). *(names: the item list)* |
 | 0x30 | `mJewelry` | `u32` |  | The jewellery item; 0 in all 57 lists. *(inferred: the field name)* |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cHumanEnemyEquip` records: 57 records in 1 file. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mId` | 0x8 | 57 | 57 | `2` | `68` | `13` (1), `14` (1), `15` (1) |
+| `mMainWeaponId` | 0xc | 57 | 34 | `0` | `11392` | `0` (15), `10012` (2), `10017` (2) |
+| `mSubWeaponId` | 0x10 | 57 | 10 | `0` | `11387` | `0` (46), `10014` (2), `10019` (2) |
+| `mWearTopId` | 0x14 | 57 | 14 | `0` | `11203` | `0` (25), `9929` (9), `10041` (6) |
+| `mWearBottomId` | 0x18 | 57 | 11 | `0` | `11207` | `0` (28), `9932` (9), `9930` (8) |
+| `mHeadId` | 0x1c | 57 | 12 | `0` | `11184` | `0` (39), `11184` (4), `10003` (2) |
+| `mArmorId` | 0x20 | 57 | 28 | `0` | `11406` | `0` (21), `9910` (5), `9909` (4) |
+| `mHandId` | 0x24 | 57 | 15 | `0` | `11193` | `0` (31), `9872` (9), `9865` (2) |
+| `mLegId` | 0x28 | 57 | 15 | `0` | `11198` | `0` (28), `10067` (9), `9923` (4) |
+| `mAccessoryId` | 0x2c | 57 | 12 | `0` | `11209` | `0` (38), `9916` (5), `9911` (2) |
+| `mJewelry` | 0x30 | 57 | 1 | `0` | `0` | `0` (57) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

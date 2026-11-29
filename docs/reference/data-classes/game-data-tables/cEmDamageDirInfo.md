@@ -31,6 +31,23 @@
 | --- | --- | --- |
 | `DATA_VERSION` | 2 | The file version: `load` fails unless the `u32` at offset 0 equals it (`getDataVersion()`, [rTbl2](../../formats/rtbl2.md)). |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cEmDamageDirInfo` records: 306 records in 2 files. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mEmCategory` | 0x8 | 306 | 11 | `0` | `12` | `0` (28), `1` (28), `2` (28) |
+| `mDmReactionType` | 0xc | 306 | 14 | `0` | `262` | `0` (22), `1` (22), `2` (22) |
+| `mDirJudgeType` | 0x10 | 306 | 3 | `0` | `3` | `0` (264), `1` (34), `3` (8) |
+| `mIsAdjustDir` | 0x14 | 306 | 2 |  |  | `false` (202), `true` (104) |
+| `mIsWeightSpeedXZ` | 0x15 | 306 | 2 |  |  | `false` (188), `true` (118) |
+| `mIsWeightSpeedY` | 0x16 | 306 | 2 |  |  | `false` (188), `true` (118) |
+| `mIsWeightAccXZ` | 0x17 | 306 | 2 |  |  | `false` (188), `true` (118) |
+| `mIsWeightAccY` | 0x18 | 306 | 2 |  |  | `false` (188), `true` (118) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

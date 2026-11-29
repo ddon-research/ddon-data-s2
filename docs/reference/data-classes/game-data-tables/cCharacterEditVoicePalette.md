@@ -18,6 +18,18 @@
 | 0x18 | `mVoiceFlag` | `u32` |  | Voice flags, 0 or 3 *(inferred from the name)*. |
 | 0x1c | `mNameIndex` | `u16` |  | The voice's name, an index into the edit screen's messages; 0 for none *(inferred from the name)*. |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cCharacterEditVoicePalette` records: 42 records in 4 files. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mUID` | 0x14 | 42 | 12 | `1` | `12` | `1` (4), `2` (4), `3` (4) |
+| `mVoiceFlag` | 0x18 | 42 | 2 | `0` | `3` | `0` (30), `3` (12) |
+| `mNameIndex` | 0x1c | 42 | 13 | `0` | `12` | `0` (30), `1` (1), `10` (1) |
+
 ## Where the code reads it
 
 - `allocData` (`rCharacterEditVoicePalette/rCharacterEditVoicePalette.cpp`)

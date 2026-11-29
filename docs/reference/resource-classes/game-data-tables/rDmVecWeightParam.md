@@ -55,7 +55,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 An `rDmVecWeightParam` (`dmWeightParam.dvw`) holds three weight classes (from 0, 40 and 90) with multipliers on the speed and acceleration a knocked unit flies with, horizontal and vertical: a heavier unit flies a little differently. `getDmVecWeightParam(weight)` picks the class.
 
 <!-- data-model:generated begin -->
-The classes `rDmVecWeightParam` holds its data in, from the DWARF layout records: 2 types with 5 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rDmVecWeightParam` holds its data in, from the DWARF layout records: 2 types with 5 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rDmVecWeightParam.mmd"
@@ -107,6 +107,36 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 3 records of `cDmVecWeightParam` in 1 file. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 3 | 3 | 3 | 3 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/game_common/etc/*.dvw` | 1 | 3 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mWeight` | 0x8 | 3 | 3 | `0` | `90` | `0` (1), `40` (1), `90` (1) |
+| `mWeightAdjSpeedXZ` | 0xc | 3 | 1 | `1` | `1` | `1` (3) |
+| `mWeightAdjSpeedY` | 0x10 | 3 | 3 | `1` | `1.05` | `1` (1), `1.02` (1), `1.05` (1) |
+| `mWeightAdjAccXZ` | 0x14 | 3 | 3 | `1` | `1.2` | `1` (1), `1.1` (1), `1.2` (1) |
+| `mWeightAdjAccY` | 0x18 | 3 | 3 | `1` | `1.2` | `1` (1), `1.1` (1), `1.2` (1) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/game_common/etc/dmWeightParam.dvw`.
+
 <!-- data-model:statistics end -->
 
 ## References

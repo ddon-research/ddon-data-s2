@@ -59,7 +59,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 An `rEmStatusAdj` (`.esa`, 96 files by enemy kind: `EM_GRIFFIN_phy`, `EM_CYCLOPS_ma`) holds what a raging enemy adds to its damage, stagger, knock-back, stamina damage and condition attack adjustments: `uEnemy::makeDamageStatusAdj` adds them when `mIsRage` is set.
 
 <!-- data-model:generated begin -->
-The classes `rEmStatusAdj` holds its data in, from the DWARF layout records: 2 types with 5 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rEmStatusAdj` holds its data in, from the DWARF layout records: 2 types with 5 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rEmStatusAdj.mmd"
@@ -112,6 +112,36 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 96 records of `cEmStatusAdj` in 96 files. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 96 | 96 | 1 | 1 | 1 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/EM/EM#/obj/em/emStatus_rage/*.esa` | 96 | 96 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mDamageAtkAdj` | 0x8 | 96 | 3 | `0.1` | `0.2` | `0.2` (87), `0.1` (5), `0.15` (4) |
+| `mShrinkAtkAdj` | 0xc | 96 | 1 | `0.2` | `0.2` | `0.2` (96) |
+| `mBlowAtkAdj` | 0x10 | 96 | 1 | `0.2` | `0.2` | `0.2` (96) |
+| `mStaminaDamageAtkAdj` | 0x14 | 96 | 4 | `0.4` | `1.3` | `0.5` (87), `0.4` (4), `1` (4) |
+| `mOcdAtkAdj` | 0x18 | 96 | 3 | `0.15` | `0.5` | `0.3` (88), `0.15` (4), `0.5` (4) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/EM/EM015000/obj/em/emStatus_rage/EM_CYCLOPS_phy.esa`.
+
 <!-- data-model:statistics end -->
 
 ## References

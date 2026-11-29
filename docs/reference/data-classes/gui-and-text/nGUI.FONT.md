@@ -21,6 +21,10 @@
 | 0x10 | `pathOffset` | `u32` |  | The offset of the font's path in the string pool, 0xffffffff for none. |
 | 0x10 | `path` | `MT_CTSTR` |  | The font's resource path. |
 
+## Values
+
+No `nGUI::FONT` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cGUIObjMessage::getFont` (`shared/cGUIObject.cpp`)

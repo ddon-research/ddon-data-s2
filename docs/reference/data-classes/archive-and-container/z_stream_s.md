@@ -30,6 +30,10 @@
 | 0x60 | `adler` | `uLong` |  | The Adler-32 of the data so far (`zlib.h`). |
 | 0x68 | `reserved` | `uLong` |  | Reserved for later use (`zlib.h`). |
 
+## Values
+
+No `z_stream_s` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 No function outside these classes' own methods names them.

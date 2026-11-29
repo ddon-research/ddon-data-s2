@@ -42,6 +42,10 @@
 | 0xd4 | `mVtxDispStart2` | `f32` |  | Where the second vertex displacement starts. *(inferred: the name)* |
 | 0xd8 | `mVtxDispScale2` | `f32` |  | The scale of the second vertex displacement. *(inferred: the name)* |
 
+## Values
+
+No `cDDMaterialCtrl::cShaderDataSdlData` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cDDMaterialCtrl::cShaderDataSdl::getSdlData` (`shared/cDDMaterialCtrl.cpp`)

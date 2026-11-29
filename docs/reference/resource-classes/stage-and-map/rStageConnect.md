@@ -55,7 +55,7 @@ The game cannot write these files: the class inherits `cResource::save`.
 Stage connect describes the points where a stage's parts meet and the paths between them: connectors, each a typed point in a part and map group, and connections from one connector to another through up to six on the way. 46 files in the client *(inferred: the members' names)*.
 
 <!-- data-model:generated begin -->
-The classes `rStageConnect` holds its data in, from the DWARF layout records: 6 types with 12 fields, 6 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rStageConnect` holds its data in, from the DWARF layout records: 6 types with 12 fields, 6 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rStageConnect.mmd"
@@ -152,6 +152,49 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 46 records in 46 files. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 46 | 46 | 1 | 1 | 1 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/stage/st#/st#/scr/st#/etc/*.scc` | 46 | 46 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `ConnectionArray[].Goal` |  | 5621 | 1 | `0` | `0` | `0` (5621) |
+| `ConnectionArray[].Index` |  | 5621 | 36 |  |  | `[-1, -1, -1, -1, -1, -1]` (3970), `[0, -1, -1, -1, -1, -1]` (314), `[1, -1, -1, -1, -1, -1]` (184) |
+| `ConnectionArray[].IndexNum` |  | 5621 | 1 | `6` | `6` | `6` (5621) |
+| `ConnectionArray[].Start` |  | 5621 | 7 | `0` | `6` | `0` (3970), `1` (1139), `2` (457) |
+| `ConnectorArray[].MapGroup` |  | 308 | 7 | `0` | `6` | `1` (98), `0` (97), `2` (62) |
+| `ConnectorArray[].PartsNo` |  | 308 | 14 | `0` | `14` | `1` (42), `2` (40), `6` (36) |
+| `ConnectorArray[].Pos.X` |  | 308 | 280 | `-10400.62` | `16260.201` | `0.0` (16), `-12.822929` (4), `-6012.332` (3) |
+| `ConnectorArray[].Pos.Y` |  | 308 | 247 | `-5598.5034` | `21007.34` | `0.0` (11), `5400.0` (5), `3000.0` (4) |
+| `ConnectorArray[].Pos.Z` |  | 308 | 283 | `-114657.98` | `-3191.171` | `-27447.043` (4), `-43465.97` (4), `-14000.0` (3) |
+| `ConnectorArray[].Type` |  | 308 | 2 | `0` | `3` | `0` (306), `3` (2) |
+
+#### Classes the extractor names
+
+| Class | Objects |
+| --- | --- |
+| `StageConnect` | 46 |
+| `StageConnectConnect` | 5621 |
+| `StageConnectData` | 308 |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/stage/st0565/st0565/scr/st0565/etc/st0565.scc`.
+
 <!-- data-model:statistics end -->
 
 ## References

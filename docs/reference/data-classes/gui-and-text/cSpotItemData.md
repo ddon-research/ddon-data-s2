@@ -19,6 +19,10 @@
 | 0xc | `mIsFeature` | `bool` |  | Whether the item is a feature of the spot, shown first. *(inferred: the name)* |
 | 0xd | `mIsCannotPawnTake` | `bool` |  | Whether pawns cannot gather it. *(inferred: the name)* |
 
+## Values
+
+No `cSpotItemData` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cSpotItemData::MyDTI::newInstance` (`shared/rAreaMasterSpotData.cpp`)

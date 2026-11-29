@@ -76,7 +76,7 @@ The first 8 of 21 members. 1 member the dump does not print and the extractor do
 The large body parts of an enemy: each [`cParentRegionStatusParam`](../../data-classes/game-data-tables/cParentRegionStatusParam.md) is a part with its HP (written as five Japanese-unit digits), its flinch, knock-back, down and shake gauges, whether it regrows and passes damage to the body, and its break table. 374 files, 942 parts; the finer hit regions are [rChildRegionStatusParam](rChildRegionStatusParam.md)'s. See [Enemy behaviour tables](../../../explanation/resources/enemy-behaviour-tables.md).
 
 <!-- data-model:generated begin -->
-The classes `rParentRegionStatusParam` holds its data in, from the DWARF layout records: 2 types with 22 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rParentRegionStatusParam` holds its data in, from the DWARF layout records: 2 types with 22 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rParentRegionStatusParam.mmd"
@@ -136,6 +136,56 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 942 records of `cParentRegionStatusParam` in 374 files. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 16956 values compared in 374 files.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 374 | 942 | 1 | 1 | 10 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/EM/EM#/obj/em/em#/params/*.prs` | 304 | 869 |
+| `nativePC/rom/EM/EM#/obj/hmem/region/*.prs` | 56 | 56 |
+| `nativePC/rom/EM/EM#/obj/em/emEnvCommon/params/*.prs` | 13 | 13 |
+| `nativePC/rom/Human/obj/pl/pl#/param/region/*.prs` | 1 | 4 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mNo` | 0x8 | 942 | 10 | `0` | `9` | `0` (374), `1` (135), `2` (95) |
+| `mRegionCategory` | 0xc | 942 | 5 | `0` | `4` | `0` (915), `1` (8), `2` (8) |
+| `mIsReGenerate` | 0x10 | 942 | 2 |  |  | `false` (891), `true` (51) |
+| `mRegenerateProprirty` | 0x14 | 942 | 4 | `25` | `100` | `25` (908), `50` (22), `100` (7) |
+| `mHpMax` | 0x18 | 942 | 80 | `0` | `70000` | `0` (267), `300` (76), `100` (75) |
+| `mShPMax` | 0x20 | 942 | 48 | `0` | `9999` | `900` (141), `1200` (103), `100` (71) |
+| `mShPSpeed` | 0x24 | 942 | 9 | `0` | `9999` | `0.01` (771), `1` (133), `2` (17) |
+| `mShPResetTimerMax` | 0x28 | 942 | 9 | `0` | `5000` | `0` (635), `60` (109), `30` (90) |
+| `mBlPMax` | 0x2c | 942 | 49 | `0` | `99999` | `900` (148), `1200` (93), `100` (80) |
+| `mBlPSpeed` | 0x30 | 942 | 11 | `0` | `9999` | `0.01` (736), `1` (120), `9999` (25) |
+| `mBlResetTimerMax` | 0x34 | 942 | 9 | `0` | `5000` | `0` (666), `60` (132), `120` (46) |
+| `mDownPMax` | 0x38 | 942 | 25 | `0` | `9999` | `100` (507), `0` (241), `800` (68) |
+| `mDownPSpeed` | 0x3c | 942 | 13 | `0` | `9999` | `1` (412), `0` (273), `0.01` (201) |
+| `mDownPResetTimerMax` | 0x40 | 942 | 3 | `0` | `5000` | `60` (495), `0` (443), `5000` (4) |
+| `mShakePMax` | 0x44 | 942 | 19 | `0` | `9999` | `100` (534), `0` (221), `9999` (58) |
+| `mShakePSpeed` | 0x48 | 942 | 8 | `0` | `9999` | `1` (473), `0` (242), `0.01` (109) |
+| `mShakeResetTimerMax` | 0x4c | 942 | 2 | `0` | `60` | `60` (544), `0` (398) |
+| `mRageShrinkMax` | 0x50 | 942 | 34 | `3` | `5000` | `100` (591), `50` (67), `1500` (63) |
+| `mIsDamageToMain` | 0x54 | 942 | 2 |  |  | `true` (909), `false` (33) |
+| `mBreakReactionNo` | 0x58 | 942 | 3 | `1` | `4294967295` | `4294967295` (759), `1` (168), `2` (15) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100.prs`.
+
 <!-- data-model:statistics end -->
 
 ## References

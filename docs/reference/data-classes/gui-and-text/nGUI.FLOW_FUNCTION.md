@@ -22,6 +22,10 @@
 | 0x8 | `nextIndex` | `u32` |  | The index of the flow node to go to after the function returns, 0xffffffff for none. |
 | 0x8 | `nextAdrs` | `nGUI::FLOW*` |  | That flow node (`setData`). |
 
+## Values
+
+No `nGUI::FLOW_FUNCTION` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `rGUI::setData` (`rGUI/rGUI.cpp`)

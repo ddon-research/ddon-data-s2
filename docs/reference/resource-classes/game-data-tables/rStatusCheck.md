@@ -60,7 +60,7 @@ Fields 1 to 5 go through `nDDOIO::readData`, the last two through `readU8`. No `
 An enemy's status checks: [`cStatusCheck`](../../data-classes/game-data-tables/cStatusCheck.md) records of a group, a check type with three parameters and a result. 41 enemies carry a file; which checks the types name is not traced. See [Enemy behaviour tables](../../../explanation/resources/enemy-behaviour-tables.md).
 
 <!-- data-model:generated begin -->
-The classes `rStatusCheck` holds its data in, from the DWARF layout records: 2 types with 7 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rStatusCheck` holds its data in, from the DWARF layout records: 2 types with 7 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rStatusCheck.mmd"
@@ -112,6 +112,39 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 394 records of `cStatusCheck` in 37 files. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 2364 values compared in 37 files.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 37 | 394 | 1 | 8 | 42 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/EM/EM#/obj/em/em#/params/*.sck` | 37 | 394 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mGroup` | 0x8 | 394 | 30 | `-1` | `40` | `-1` (85), `1` (41), `2` (36) |
+| `mType` | 0xc | 394 | 4 | `3` | `16` | `3` (256), `12` (92), `16` (42) |
+| `mResultOver` | 0x1c | 394 | 2 |  |  | `false` (341), `true` (53) |
+| `mResultAdd` | 0x1d | 394 | 1 |  |  | `false` (394) |
+| `mResult` | 0x20 | 394 | 44 | `-1` | `48` | `-1` (88), `6` (17), `10` (16) |
+| `mTypeReverse` | 0x24 | 394 | 2 |  |  | `false` (278), `true` (116) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/EM/EM010509/obj/em/em010509/params/em010509.sck`.
+
 <!-- data-model:statistics end -->
 
 ## References

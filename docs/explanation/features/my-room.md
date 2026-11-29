@@ -64,6 +64,8 @@ This section follows the furniture from the server's list on entry, through the 
 | [rNPCMotMyRoom](../../reference/resource-classes/animation-and-motion/rNPCMotMyRoom.md), [rNPCEmoMyRoom](../../reference/resource-classes/animation-and-motion/rNPCEmoMyRoom.md) | 1 each | `MyRoom/etc/npc/NPCMotMyRoom.nmm`, `NPCEmoMyRoom.nem` | `sNpcManager::setNPCMotMyRoomRes`, `setNPCEmoMyRoomRes` (the ELF's symbols) |
 | [rAnimalData](../../reference/resource-classes/game-data-tables/rAnimalData.md) | | the garden's animals | `uStageMyRoom::mpAnimalData` |
 
+**Data classes.** The classes these files hold are under [Game data tables](../../reference/data-classes/game-data-tables/index.md) ([`cMyRoomActParam`](../../reference/data-classes/game-data-tables/cMyRoomActParam.md), [`cRoomWearParam`](../../reference/data-classes/game-data-tables/cRoomWearParam.md), [`cFurnitureLayout`](../../reference/data-classes/game-data-tables/cFurnitureLayout.md)).
+
 ## Naming and the tables joined
 
 The room's tables are small and join each other by id, so one piece of furniture can be followed from its item to its object and its place. The room is stage 211: `initFurniture` names the places file after the current stage, and the one file is `st0211.fnd`. The tables join by id ([every count](../../reference/my-room/files.md)):

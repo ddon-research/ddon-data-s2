@@ -65,7 +65,7 @@ The first 8 of 12 members.
 A scheduler is a timeline. Its file is one block that the load relocates in place: a header with the length in frames, then tracks, each a key-frame curve of one typed value (an integer, a float, a vector, a matrix, a string, a resource and more) that drives a property of a unit, a system or an object over time. Root and object tracks group the others, so a timeline nests as unit, then its properties, then their keys; the strings and resource paths sit in one `meta_data` area. Resource tracks make the load create what the timeline plays: over the 2,476 files it creates 7,633 textures, 5,868 effect animations, 5,329 models, 922 effect lists, 454 motion lists, 331 sound stream requests and more, and 37 files create a camera list ([rCameraList](rCameraList.md)). Events play schedulers as their cut scenes ([Events, cutscenes and the scenario](../../../explanation/features/events.md)); stages use them for their sky, light and animated scenery ([Weather and time](../../../explanation/features/weather.md)).
 
 <!-- data-model:generated begin -->
-The classes `rScheduler` holds its data in, from the DWARF layout records: 4 types with 28 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rScheduler` holds its data in, from the DWARF layout records: 4 types with 28 fields, 3 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rScheduler.mmd"
@@ -194,6 +194,83 @@ A struct of 48 bytes (0x30); no base.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 277495 records in 2476 files. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 2476 | 277495 | 1 | 22 | 3317 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/event/st#/st#ev#/event/st#/ev#/sdl/*.sdl` | 368 | 7339 |
+| `nativePC/rom/stage/pd#/pd#_ver#_#/scr/pd/pd#/sdl/*.sdl` | 367 | 65071 |
+| `nativePC/rom/stage/st#/st#/scr/rm/rm#/sdl/*.sdl` | 308 | 74303 |
+| `nativePC/rom/stage/st#/st#/effect/sdl/li/*.sdl` | 293 | 4102 |
+| `nativePC/rom/stage/st#/st#/effect/sdl/la/*.sdl` | 290 | 1160 |
+| `nativePC/rom/stage/st#/st#/scr/pd/pd#/sdl/*.sdl` | 288 | 19287 |
+| `nativePC/rom/stage/pd#/pd#_#/scr/pd/pd#/sdl/*.sdl` | 204 | 29736 |
+| `nativePC/rom/event/st#/st#ev#/event/st#/ev#/*.sdl` | 170 | 29337 |
+| `nativePC/rom/stage/st#/st#/scr/sky/*.sdl` | 60 | 7620 |
+| `nativePC/rom/stage/st#/st#_#/scr/fd/sdl/*.sdl` | 41 | 11563 |
+
+And 18 patterns more.
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `Dtiid` |  | 277495 | 105 | `0` | `2110580646` | `0` (255024), `460849085` (6402), `517287601` (2628) |
+| `KeyNum` |  | 277495 | 70 | `0` | `107` | `1` (242953), `0` (26978), `2` (1105) |
+| `ParentIndex` |  | 277495 | 1724 | `0` | `3311` | `1` (18265), `23` (12522), `17` (7585) |
+| `PropType` |  | 277495 | 19 | `0` | `128` | `12` (100623), `6` (60379), `20` (35146) |
+| `PropTypeName` |  | 277495 | 19 |  |  | `"TYPE_F32"` (100623), `"TYPE_U32"` (60379), `"TYPE_VECTOR3"` (35146) |
+| `TrackType` |  | 277495 | 13 | `1` | `16` | `9` (100623), `6` (69503), `8` (35353) |
+| `TrackTypeName` |  | 277495 | 13 |  |  | `"TYPE_FLOAT"` (100623), `"TYPE_INT"` (69503), `"TYPE_VECTOR"` (35353) |
+| `UnitGroup` |  | 277495 | 3 | `0` | `32` | `0` (277217), `4` (207), `32` (71) |
+| `ResourceName` |  | 22471 | 104 |  |  | `"uBlinkPointLight"` (6402), `"uScrBaseModel"` (2628), `"uPointShadowExt"` (2395) |
+| `TrackName` |  | 274739 | 3420 |  |  | `"mGroup"` (11005), `"mColor"` (10479), `"mPos"` (9293) |
+| `KeyFrame[].Frame` |  | 353458 | 2378 | `0` | `7712` | `0` (250510), `1495` (512), `360` (492) |
+| `KeyFrame[].Mode` |  | 353458 | 5 | `0` | `5` | `0` (205449), `3` (134865), `1` (10352) |
+| `KeyFrame[].ModeType` |  | 353458 | 5 |  |  | `"MODE_CONSTANT"` (205449), `"MODE_LINEAR"` (134865), `"MODE_OFFSET"` (10352) |
+| `KeyValue[].W` |  | 471 | 5 | `0.0` | `1.0` | `0.0` (280), `1.0` (117), `0.75` (71) |
+| `KeyValue[].X` |  | 59756 | over 10000 | `-282681.6` | `114052.234` | `0.0` (11790), `3.0` (2515), `6.509271` (2052) |
+| `KeyValue[].Y` |  | 59756 | over 10000 | `-41963.06` | `92666.0` | `0.0` (11060), `1.0` (3033), `3.173921` (2052) |
+| `KeyValue[].Z` |  | 58902 | over 10000 | `-360976.0` | `195424.94` | `0.0` (11817), `1.0` (2145), `1.041484` (2052) |
+| `KeyValue` |  | 214180 | 4727 |  |  | `[true]` (23467), `[1.0]` (21978), `[0.0]` (20778) |
+| `KeyValue[].M1.W` |  | 154 | 2 | `-431602080.0` | `0.0` | `0.0` (139), `-431602080.0` (15) |
+| `KeyValue[].M1.X` |  | 154 | 21 | `-431602080.0` | `1.058699` | `1.0` (110), `-431602080.0` (15), `-0.482686` (3) |
+| `KeyValue[].M1.Y` |  | 154 | 19 | `-431602080.0` | `0.410013` | `0.0` (111), `-431602080.0` (15), `-0.111328` (3) |
+| `KeyValue[].M1.Z` |  | 154 | 19 | `-431602080.0` | `1.050054` | `0.0` (111), `-431602080.0` (15), `-0.112256` (3) |
+| `KeyValue[].M2.W` |  | 154 | 2 | `-431602080.0` | `0.0` | `0.0` (139), `-431602080.0` (15) |
+| `KeyValue[].M2.X` |  | 154 | 19 | `-431602080.0` | `0.609056` | `0.0` (111), `-431602080.0` (15), `-0.381691` (3) |
+| `KeyValue[].M2.Y` |  | 154 | 21 | `-431602080.0` | `1.027126` | `1.0` (109), `-431602080.0` (15), `0.387065` (3) |
+| `KeyValue[].M2.Z` |  | 154 | 19 | `-431602080.0` | `0.879655` | `0.0` (111), `-431602080.0` (15), `-0.001115` (3) |
+| `KeyValue[].M3.W` |  | 154 | 2 | `-431602080.0` | `0.0` | `0.0` (139), `-431602080.0` (15) |
+| `KeyValue[].M3.X` |  | 154 | 19 | `-431602080.0` | `0.966869` | `0.0` (111), `-431602080.0` (15), `-0.187147` (3) |
+| `KeyValue[].M3.Y` |  | 154 | 20 | `-431602080.0` | `0.958017` | `0.0` (109), `-431602080.0` (15), `-0.400577` (3) |
+| `KeyValue[].M3.Z` |  | 154 | 21 | `-431602080.0` | `1.0` | `1.0` (109), `-431602080.0` (15), `-0.483726` (3) |
+| `KeyValue[].M4.W` |  | 154 | 2 | `-431602080.0` | `1.0` | `1.0` (139), `-431602080.0` (15) |
+| `KeyValue[].M4.X` |  | 154 | 30 | `-431602080.0` | `1143.1676` | `0.0` (101), `-431602080.0` (15), `-1395.0265` (3) |
+| `KeyValue[].M4.Y` |  | 154 | 27 | `-431602080.0` | `9348.3` | `0.0` (101), `-431602080.0` (15), `-4296.4175` (3) |
+| `KeyValue[].M4.Z` |  | 154 | 30 | `-431602080.0` | `10299.747` | `0.0` (101), `-431602080.0` (15), `-66.89649` (3) |
+
+#### Classes the extractor names
+
+| Class | Objects |
+| --- | --- |
+| `SchedulerKey` | 353458 |
+| `SchedulerTrack` | 277495 |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/base/fade/fade_in.sdl`.
+
 <!-- data-model:statistics end -->
 
 ## References

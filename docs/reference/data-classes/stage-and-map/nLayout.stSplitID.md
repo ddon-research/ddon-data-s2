@@ -21,6 +21,10 @@
 | 0x0 | `mSplitZ` | `u32` |  | The split's row: the number after the first `_` (16 in that name). |
 | 0x0 | `mSplitID` | `u32` |  | Both as one word, for comparing splits. |
 
+## Values
+
+No `nLayout::stSplitID` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `rLayout::filePath2SplitID` (`shared/rLayout.cpp`)

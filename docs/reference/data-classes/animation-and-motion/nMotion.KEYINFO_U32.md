@@ -30,6 +30,10 @@
 | 0x8 | `paramS` | `s32[2]` |  | The same as signed integers. |
 | 0x8 | `paramF` | `f32[2]` |  | The same as floats. |
 
+## Values
+
+No `nMotion::KEYINFO_U32` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `rMotionList::load` (`shared/rMotionList.cpp`)

@@ -67,7 +67,7 @@ Each array is read element by element in its own loop. `mOcdLank` is DWARF's spe
 The rules between the 75 conditions: each [`cOcdPriorityParam`](../../data-classes/game-data-tables/cOcdPriorityParam.md) gives a condition's class and rank, whether it stacks, and which of the 27 good, 31 bad, 5 enchant, 9 human and 3 enemy conditions it removes. See [Object conditions](../../../explanation/resources/object-conditions.md).
 
 <!-- data-model:generated begin -->
-The classes `rOcdPriorityParam` holds its data in, from the DWARF layout records: 2 types with 11 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rOcdPriorityParam` holds its data in, from the DWARF layout records: 2 types with 11 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rOcdPriorityParam.mmd"
@@ -120,6 +120,37 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 75 records of `cOcdPriorityParam` in 1 file. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 75 | 75 | 75 | 75 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/game_common/etc/*.opp` | 1 | 75 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mOcdUID` | 0x8 | 75 | 75 | `1` | `16387` | `1` (1), `10` (1), `11` (1) |
+| `mOcdClass` | 0xc | 75 | 5 | `0` | `4` | `4` (63), `0` (4), `3` (4) |
+| `mOcdLank` | 0x10 | 75 | 5 | `0` | `4` | `0` (47), `1` (18), `2` (4) |
+| `mIsMultiApply` | 0x14 | 75 | 2 |  |  | `true` (39), `false` (36) |
+| `mIsMultiNumLimit` | 0x15 | 75 | 2 |  |  | `false` (59), `true` (16) |
+| `mMultiApplyNum` | 0x18 | 75 | 3 | `0` | `4` | `0` (37), `4` (24), `1` (14) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/game_common/etc/ocdPriority.opp`.
+
 <!-- data-model:statistics end -->
 
 ## References

@@ -81,6 +81,8 @@ The pawn system reads mostly tables of thinking and talk, and a few files per en
 
 `cAIPawnTalkInfo::loadPawnTalkMsgData` switches on the pawn's personality, 1 to 8, and loads `RES_ID_TALK0<n>_GMD` and `RES_ID_TALK0<n>_MSS` from the tag `pawn_sys` (a rendered body); the eight `pwtlkNN.mss` of `game_common` are those files *(the tag-to-archive match is inferred)*. The stray pawns speak from `npc_common`'s `pNNNN` (`RES_ID_NORA_PAWN_TALK_GMD_%02d`, `sNpcManager::initPawnTalkMsgDataCore`, IDA's decompilation).
 
+**Data classes.** The classes these files hold are under [AI and FSM](../../reference/data-classes/ai-and-fsm/index.md) ([`cPawnAIAction`](../../reference/data-classes/ai-and-fsm/cPawnAIAction.md), [`cAIPawnEmNode`](../../reference/data-classes/ai-and-fsm/cAIPawnEmNode.md), [`cAIPawnOrderParam`](../../reference/data-classes/ai-and-fsm/cAIPawnOrderParam.md)) and [Game data tables](../../reference/data-classes/game-data-tables/index.md) ([`cPartnerReactParam`](../../reference/data-classes/game-data-tables/cPartnerReactParam.md), [`cDmJobPawnAdjParam`](../../reference/data-classes/game-data-tables/cDmJobPawnAdjParam.md), [`cDmLvPawnAdjParam`](../../reference/data-classes/game-data-tables/cDmLvPawnAdjParam.md)).
+
 ## Naming
 
 | Pattern | Holds | Evidence |

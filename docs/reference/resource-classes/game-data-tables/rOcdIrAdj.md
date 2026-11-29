@@ -56,7 +56,7 @@ The header also declares [rOcdIrAdjPL](rOcdIrAdjPL.md), the same table keyed by 
 The condition rank by level: 20 [`cOcdIrAdj`](../../data-classes/game-data-tables/cOcdIrAdj.md) bands, level 1, 6, 11 up to 96, ranks 1 to 20. What "Ir" abbreviates is not in DWARF. See [Object conditions](../../../explanation/resources/object-conditions.md).
 
 <!-- data-model:generated begin -->
-The classes `rOcdIrAdj` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rOcdIrAdj` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rOcdIrAdj.mmd"
@@ -109,6 +109,33 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 20 records of `cOcdIrAdj` in 1 file. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 20 | 20 | 20 | 20 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/em_common/obj/em/emParams/*.ir_adj` | 1 | 20 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mLv` | 0x8 | 20 | 20 | `1` | `96` | `1` (1), `11` (1), `16` (1) |
+| `mOcdRank` | 0xc | 20 | 20 | `1` | `20` | `1` (1), `10` (1), `11` (1) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/em_common/obj/em/emParams/ocdIrAdj.ir_adj`.
+
 <!-- data-model:statistics end -->
 
 ## References

@@ -54,7 +54,7 @@ The first 8 of 15 members.
 `hm_offset.spo` holds five sets of offsets for the sound requests of human characters *(inferred from the file name)*: each a priority, limit ids, curve ids and a sub-mixer send to apply, the volume, pitch and program offsets being 0 in every set.
 
 <!-- data-model:generated begin -->
-The classes `rSoundParamOfs` holds its data in, from the DWARF layout records: 2 types with 15 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rSoundParamOfs` holds its data in, from the DWARF layout records: 2 types with 15 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rSoundParamOfs.mmd"
@@ -106,6 +106,46 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 5 records of `cSoundParamOfs` in 1 file. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 5 | 5 | 5 | 5 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/sound/sound_game_common/sound/se/hm/*.spo` | 1 | 5 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mVolume` | 0x8 | 5 | 1 | `0` | `0` | `0` (5) |
+| `mPitchShift` | 0xc | 5 | 1 | `0` | `0` | `0` (5) |
+| `mProgramNo` | 0x10 | 5 | 1 | `0` | `0` | `0` (5) |
+| `mPriority` | 0x14 | 5 | 4 | `-20` | `0` | `-20` (2), `-10` (1), `-11` (1) |
+| `mGlobal` | 0x15 | 5 | 1 | `0` | `0` | `0` (5) |
+| `mID1` | 0x16 | 5 | 3 | `0` | `20` | `10` (3), `0` (1), `20` (1) |
+| `mID2` | 0x17 | 5 | 1 | `0` | `0` | `0` (5) |
+| `mID3` | 0x18 | 5 | 1 | `0` | `0` | `0` (5) |
+| `mLimit` | 0x19 | 5 | 1 | `0` | `0` | `0` (5) |
+| `mCenterVol` | 0x1a | 5 | 1 | `0` | `0` | `0` (5) |
+| `mVolCurveId` | 0x1c | 5 | 3 | `1000` | `5000` | `1000` (3), `2000` (1), `5000` (1) |
+| `mEffectCurveId` | 0x1e | 5 | 3 | `1000` | `5000` | `1000` (3), `2000` (1), `5000` (1) |
+| `mLfeCurveId` | 0x20 | 5 | 1 | `0` | `0` | `0` (5) |
+| `mDirectionalCurveId` | 0x22 | 5 | 4 | `0` | `4` | `2` (2), `0` (1), `3` (1) |
+| `mSubmixer` | 0x24 | 5 | 3 | `10` | `50` | `10` (3), `20` (1), `50` (1) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/sound/sound_game_common/sound/se/hm/hm_offset.spo`.
+
 <!-- data-model:statistics end -->
 
 ## References

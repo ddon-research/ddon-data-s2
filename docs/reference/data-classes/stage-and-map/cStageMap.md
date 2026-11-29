@@ -20,6 +20,19 @@
 | 0x10 | `mStageFlag` | `u32` |  | The stage flags, the same bits as `rStageInfo::mFlag` (8 custom ×48, 1024 wind off ×38, by ddon-extractor's names, a lead); `rStageMap::isField` and `isPartsStage` test it. |
 | 0x18 | `mParamList` | `MtTypedArray<cStageMap::cParam>` | 32 | The stage's parts, `mPartsNum` of them: a `u32` count, then each by `cParam::load`. |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cStageMap` records: 181 records in 1 file. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mStageNo` | 0x8 | 181 | 181 | `100` | `733` | `100` (1), `101` (1), `200` (1) |
+| `mPartsNum` | 0xa | 181 | 11 | `1` | `24` | `1` (95), `2` (21), `4` (18) |
+| `mOffsetY` | 0xc | 181 | 3 | `-900` | `0` | `0` (163), `-400` (14), `-900` (4) |
+| `mStageFlag` | 0x10 | 181 | 14 | `0` | `9216` | `8` (48), `1024` (38), `1032` (23) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

@@ -19,6 +19,10 @@
 | 0x10 | `mpRight` | `cTree<rGrass::cCluster>::cNode*` |  | The right child. |
 | 0x18 | `mpLeft` | `cTree<rGrass::cCluster>::cNode*` |  | The left child. |
 
+## Values
+
+No `cTree<rGrass::cCluster>::cNode` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 No function outside these classes' own methods names them.

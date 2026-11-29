@@ -49,7 +49,7 @@ Per-texture detail settings: a list of texture paths, each with a form, a type a
 Rules that change a texture's detail level by its path, read as one XFS object; one file.
 
 <!-- data-model:generated begin -->
-The classes `rTexDetailEdit` holds its data in, from the DWARF layout records: 3 types with 4 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rTexDetailEdit` holds its data in, from the DWARF layout records: 3 types with 4 fields, 3 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rTexDetailEdit.mmd"
@@ -125,6 +125,41 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 20 records in 1 file. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 20 | 20 | 20 | 20 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/base/etc/*.tde` | 1 | 20 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `Form` |  | 20 | 3 | `1` | `4` | `1` (15), `4` (3), `2` (2) |
+| `Path` |  | 20 | 18 |  |  | `"effect\tex\cm\t_cm05_01_BM"` (2), `"effect\tex\cm\t_cm05_04_BM"` (2), `"effect\tex\cm\t_cm00_00_BM"` (1) |
+| `Type` |  | 20 | 1 | `0` | `0` | `0` (20) |
+| `TypeName` |  | 20 | 1 |  |  | `"DETAIL_TYPE_HIGHEST"` (20) |
+
+#### Classes the extractor names
+
+| Class | Objects |
+| --- | --- |
+| `TexDetailEditParam` | 20 |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/base/etc/ddo_texture_detail.tde`.
+
 <!-- data-model:statistics end -->
 
 ## References

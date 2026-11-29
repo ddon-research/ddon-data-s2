@@ -51,7 +51,7 @@ A default [rTbl2](../../formats/rtbl2.md) table: version, record count (8 in 32 
 The dogma orb board, one file per board and page (40 files, for players and [pawns](../../glossary.md#pawn)): each element costs orbs and gives a reward, a stat raise or an ability. *(inferred: the names and the file names)*
 
 <!-- data-model:generated begin -->
-The classes `rGUIDogmaOrb` holds its data in, from the DWARF layout records: 2 types with 6 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rGUIDogmaOrb` holds its data in, from the DWARF layout records: 2 types with 6 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rGUIDogmaOrb.mmd"
@@ -101,6 +101,39 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 296 records of `cGUIDogmaOrbRes` in 40 files. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 1776 values compared in 40 files.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 40 | 296 | 5 | 8 | 8 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/ui/uGUIDogmaOrb/ui/#_param/orb_devote/*.dgm` | 40 | 296 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mElementId` | 0x8 | 296 | 296 | `1` | `296` | `1` (1), `10` (1), `100` (1) |
+| `mParamType` | 0xc | 296 | 17 | `1` | `19` | `2` (61), `1` (39), `9` (32) |
+| `mParamId` | 0x10 | 296 | 21 | `0` | `245` | `0` (251), `227` (3), `228` (3) |
+| `mParamValue` | 0x14 | 296 | 27 | `0` | `100000` | `2` (60), `3` (34), `5` (31) |
+| `mRequireOrb` | 0x18 | 296 | 66 | `0` | `5000` | `30` (14), `15` (13), `1500` (13) |
+| `mIconNo` | 0x1c | 296 | 128 | `0` | `127` | `0` (4), `1` (4), `10` (4) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/ui/uGUIDogmaOrb/ui/00_param/orb_devote/dgmorbres_pawn_1_br1.dgm`.
+
 <!-- data-model:statistics end -->
 
 ## References

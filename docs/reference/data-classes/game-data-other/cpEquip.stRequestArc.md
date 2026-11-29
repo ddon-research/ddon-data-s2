@@ -22,6 +22,10 @@
 | 0x20 | `mIsLoading` | `bool` |  | A load is running. *(inferred: the name)* |
 | 0x21 | `mIsOff` | `bool` |  | The slot is turned off. *(inferred: the name)* |
 
+## Values
+
+No `cpEquip::stRequestArc` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 No function outside these classes' own methods names them.

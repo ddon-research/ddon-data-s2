@@ -18,6 +18,10 @@
 | 0x8 | `mNameID` | `u32` |  | The id of the interruption command's name. *(inferred: the name)* |
 | 0x10 | `mpCmdInter` | `nDDOUtility::cScopedPtr<cPawnActInterBase>` | 8 | The interruption command itself, a `cPawnActInterBase` kind owned by the scoped pointer. *(inferred)* |
 
+## Values
+
+No `cPawnAIActInter` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cPawnAIActInter::MyDTI::newInstance` (`shared/rPawnAI.cpp`)

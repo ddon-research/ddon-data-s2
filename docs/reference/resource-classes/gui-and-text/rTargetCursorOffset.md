@@ -51,7 +51,7 @@ A default [rTbl2](../../formats/rtbl2.md) table: version, record count (379), th
 Where the lock-on cursor appears on each enemy: a joint and an offset from it, for 379 enemies. The id is the enemy's number written in decimal digits that read as the hex model name: 10100 is `em010100`, a Goblin.
 
 <!-- data-model:generated begin -->
-The classes `rTargetCursorOffset` holds its data in, from the DWARF layout records: 3 types with 3 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rTargetCursorOffset` holds its data in, from the DWARF layout records: 3 types with 3 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rTargetCursorOffset.mmd"
@@ -103,6 +103,35 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 379 records of `cTargetCursorOffset` in 1 file. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 379 values compared in 1 file.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 379 | 379 | 379 | 379 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/ui/gui_cmn/ui/#_hud/*.tco` | 1 | 379 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mId` | 0x8 | 379 | 379 | `10100` | `100104` | `100104` (1), `10100` (1), `10101` (1) |
+| `mJointNo` | 0xc | 379 | 14 | `0` | `210` | `4` (284), `145` (39), `0` (20) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/ui/gui_cmn/ui/01_hud/emTargetCursorOfs.tco`.
+
 <!-- data-model:statistics end -->
 
 ## References

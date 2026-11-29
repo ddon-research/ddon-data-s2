@@ -37,7 +37,7 @@ The layout of an options menu: categories, tabs, captions and the settings under
 The options menu's layout, five levels deep: categories hold tabs, tabs hold captions, captions hold settings, and a pull-down setting holds its choices; each level has its sort order. *(inferred: the names)*
 
 <!-- data-model:generated begin -->
-The classes `rTblMenuOption` holds its data in, from the DWARF layout records: 11 types with 15 fields, 11 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rTblMenuOption` holds its data in, from the DWARF layout records: 11 types with 15 fields, 11 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rTblMenuOption.mmd"
@@ -165,6 +165,8 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (3 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+
 <!-- data-model:statistics end -->
 
 ## References

@@ -19,6 +19,16 @@
 | 0x20 | `mRot` | `MtVector3` | 16 | The rotation added to the joint. *(inferred: the name)* |
 | 0x30 | `mScale` | `MtVector3` | 16 | The joint's scale. *(inferred: the name)* |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cFacialEditJointPreset` records: 8710 records in 625 files. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mJntNo` | 0x8 | 8710 | 65 | `80` | `223` | `100` (236), `206` (236), `207` (236) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rFacialEditJointPreset.cpp`)

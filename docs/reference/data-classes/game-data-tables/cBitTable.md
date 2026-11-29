@@ -25,6 +25,17 @@
 | --- | --- | --- |
 | `DATA_VERSION` | 2 | The file version: `load` fails unless the `u32` at offset 0 equals it (`getDataVersion()`, [rTbl2](../../formats/rtbl2.md)). |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cBitTable` records: 2930 records in 1189 files. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mBitData` | 0x8 | 2930 | 143 | `0` | `2234207627640863` | `1` (635), `2` (431), `0` (300) |
+| `mCommandType` | 0x10 | 2930 | 4 | `0` | `4` | `0` (1678), `1` (707), `2` (520) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

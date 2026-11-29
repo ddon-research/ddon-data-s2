@@ -34,6 +34,10 @@
 | 0x58 | `ShapeOBBUseNum` | `u32` |  | OBB shapes taken so far. |
 | 0x5c | `ShapeOBBMaxNum` | `u32` |  | OBB shapes in the buffer: the file's `ShapeInfoOBBTotalNum`. |
 
+## Values
+
+No `AreaHitShape::NativeAllocInfo` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `AreaHitShape::load` (`shared/cAreaHit.cpp`)

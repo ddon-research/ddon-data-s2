@@ -61,7 +61,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 An `rEnemyBloodStain` (`.ebs`, four files) holds the blood-stain levels: three HP fractions (0.7, 0.5, 0.3) and the regions that show each level *(inferred from the names)*.
 
 <!-- data-model:generated begin -->
-The classes `rEnemyBloodStain` holds its data in, from the DWARF layout records: 2 types with 7 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rEnemyBloodStain` holds its data in, from the DWARF layout records: 2 types with 7 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rEnemyBloodStain.mmd"
@@ -111,6 +111,40 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 4 records of `cEnemyBloodStain` in 4 files. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 28 values compared in 4 files.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 4 | 4 | 1 | 1 | 1 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/EM/EM#/obj/em/em#/params/*.ebs` | 4 | 4 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mBloodStainType` | 0x8 | 4 | 2 | `1` | `2` | `1` (3), `2` (1) |
+| `mHpRateLv1` | 0xc | 4 | 1 | `0.7` | `0.7` | `0.7` (4) |
+| `mHpRateLv2` | 0x10 | 4 | 1 | `0.5` | `0.5` | `0.5` (4) |
+| `mHpRateLv3` | 0x14 | 4 | 1 | `0.3` | `0.3` | `0.3` (4) |
+| `mRegionNoLv1` | 0x18 | 4 | 1 | `7` | `7` | `7` (4) |
+| `mRegionNoLv2` | 0x1c | 4 | 1 | `8` | `8` | `8` (4) |
+| `mRegionNoLv3` | 0x20 | 4 | 1 | `9` | `9` | `9` (4) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/EM/EM020402/obj/em/em020402/params/em020402_blood.ebs`.
+
 <!-- data-model:statistics end -->
 
 ## References

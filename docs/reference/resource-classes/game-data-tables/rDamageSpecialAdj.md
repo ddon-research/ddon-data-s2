@@ -52,7 +52,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 An `rDamageSpecialAdj` (`damageSpAdj.damage_spAdj`) holds one damage multiplier per `nObjCollision::DAMAGE_SPECIAL_ADJ`: 1 for `NONE` and 0.5 for `VER2` (`sObjCollision::getDamageSpecialAdj`).
 
 <!-- data-model:generated begin -->
-The classes `rDamageSpecialAdj` holds its data in, from the DWARF layout records: 2 types with 1 field, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rDamageSpecialAdj` holds its data in, from the DWARF layout records: 2 types with 1 field, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rDamageSpecialAdj.mmd"
@@ -104,6 +104,32 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 2 records of `cDamageSpecialAdj` in 1 file. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 2 | 2 | 2 | 2 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/em_common/obj/em/emParams/*.damage_spAdj` | 1 | 2 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mDamageRate` | 0x8 | 2 | 2 | `0.5` | `1` | `0.5` (1), `1` (1) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/em_common/obj/em/emParams/damageSpAdj.damage_spAdj`.
+
 <!-- data-model:statistics end -->
 
 ## References

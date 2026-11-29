@@ -60,6 +60,10 @@
 | `SALE_FAVORITE` | 2 | On sale from a favour level. *(inferred: the enumerator)* |
 | `SALE_NUM` | 3 | The count of sale kinds. *(the enumerator)* |
 
+## Values
+
+No `cShopGoods` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cShopGoods::MyDTI::newInstance` (`shared/rShopGoods.cpp`)

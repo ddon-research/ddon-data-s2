@@ -17,6 +17,10 @@
 | --- | --- | --- | --- | --- |
 | 0x8 | `mStamina` | `f32` |  | The stamina value. *(inferred: the name)* |
 
+## Values
+
+No `cStaminaDecParam` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cStaminaDecList::importBinary` (`shared/rStaminaDecTbl.cpp`)

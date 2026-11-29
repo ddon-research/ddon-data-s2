@@ -39,7 +39,7 @@ The same block layout as [rEmoteGroup](rEmoteGroup.md). `rNPCEmoMyRoom::load` (0
 The emotes NPCs perform in the player's room: each entry an id and a list of motions, each motion with its number for male and for female NPCs, a finger pose and a loop setting. The one file's data is one block of entries followed by their motion lists. [My room data](../../../explanation/resources/my-room-data.md) covers the room's other files.
 
 <!-- data-model:generated begin -->
-The classes `rNPCEmoMyRoom` holds its data in, from the DWARF layout records: 5 types with 8 fields, 5 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rNPCEmoMyRoom` holds its data in, from the DWARF layout records: 5 types with 8 fields, 5 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rNPCEmoMyRoom.mmd"
@@ -120,6 +120,8 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (1 file read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+
 <!-- data-model:statistics end -->
 
 ## References

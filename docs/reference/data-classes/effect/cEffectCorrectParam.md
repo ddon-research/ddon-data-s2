@@ -18,6 +18,10 @@
 | 0x8 | `mTime` | `u32` |  | The time of day of the key, in milliseconds after midnight (as `cGameTime::mMSec`): 0 to 86,340,000 (23:59) over the 412 files, the commonest 43,200,000 (noon). |
 | 0xc | `mEfcColorParam` | `stEffectColorParam` | 36 | The correction at that time, an `stEffectColorParam`. |
 
+## Values
+
+No `cEffectCorrectParam` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cEffectCorrectParam::MyDTI::newInstance` (`shared/rWeatherEffectParam.cpp`)

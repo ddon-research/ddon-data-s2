@@ -20,6 +20,10 @@
 | 0x10 | `mModelName` | `MtString` | 8 | The map model of the part (`pd003_m01`, `rm000_m02`); empty for 19 parts. |
 | 0x20 | `mConnectPos` | `MtVector3` | 16 | Where the part joins the previous one: X always 0, Y 0 to -4,500, Z 0 to -87,600 *(inferred: the name and values)*. |
 
+## Values
+
+No `cStageMap::cParam` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cStageMap::cParam::MyDTI::newInstance` (`rStageMap/rStageMap.cpp`)

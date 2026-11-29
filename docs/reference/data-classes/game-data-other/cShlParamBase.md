@@ -299,6 +299,10 @@
 | `SHL_ID_NOT_USE_05` | 83 |  |
 | `SHL_ID_SPIRIT_DRAGON_ATK_OM_SHL` | 84 |  |
 
+## Values
+
+No `cShlParamBase` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `DTI` (`rShlParamList/uShlAlchemCol.cpp`)

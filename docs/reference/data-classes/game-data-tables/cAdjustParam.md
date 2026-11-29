@@ -16,6 +16,16 @@
 | --- | --- | --- | --- | --- |
 | 0x8 | `mParam` | `f32` |  | One tuning value; the file is a list of them and the code reads entry `i` by an enum: `sEnemyManager::getEmAdjustParam(nEnemy::EM_ADJUST_PARAM)`, `sGame::getBaseParam(index)`, `sPlayerManager::getWeightMax` (entry 23 of the human adjust file). Units differ per entry; -200 to 90,000 over the 98 files. |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cAdjustParam` records: 1437 records in 98 files. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mParam` | 0x8 | 1437 | 251 | `-200` | `90000` | `1` (156), `5` (50), `2` (43) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

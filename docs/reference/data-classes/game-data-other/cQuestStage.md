@@ -18,6 +18,10 @@
 | 0x8 | `mStageNo` | `s32` |  | The stage, by number (101 in `q00000001_st0101.qst`, the file name's `st0101`). |
 | 0x10 | `mQuestGrp` | `MtTypedArray<cQuestGroup>` | 32 | The quest's groups in that stage. |
 
+## Values
+
+No `cQuestStage` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cQuestStage::MyDTI::newInstance` (`rQuestList/rQuestList.cpp`)

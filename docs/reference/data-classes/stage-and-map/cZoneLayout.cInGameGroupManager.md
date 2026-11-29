@@ -22,6 +22,10 @@
 | 0x28 | `mFlgEnable` | `bool` |  | The group is on. |
 | 0x30 | `mpDynamicBvhMaster` | `cZoneLayout::cDynamicBVHMaster*` |  | The dynamic BVH it registers in. |
 
+## Values
+
+No `cZoneLayout::cInGameGroupManager` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cZoneLayout::cInGameGroupManager::MyDTI::newInstance` (`shared/cZoneLayout.cpp`)

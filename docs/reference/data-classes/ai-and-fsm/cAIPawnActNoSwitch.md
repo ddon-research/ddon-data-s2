@@ -18,6 +18,17 @@
 | 0xc | `mPwActNo` | `u32` |  | The pawn action number that the enemy action switches to. *(inferred: the name)* |
 | 0x10 | `mTypeFlag` | `cPwActSwTypeFlag` | 4 | Flags of the switch's type (`cPwActSwTypeFlag`, a bit set); the extractor's `AIPawnActionSwitchType` names them. *(inferred)* |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cAIPawnActNoSwitch` records: 182 records in 11 files. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mEmActNo` | 0x8 | 182 | 42 | `0` | `4209` | `4096` (10), `4097` (10), `4098` (10) |
+| `mPwActNo` | 0xc | 182 | 146 | `18618877` | `4294102298` | `1950224573` (10), `2385587678` (10), `821632837` (5) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rAIPawnActNoSwitch.cpp`)

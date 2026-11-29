@@ -60,7 +60,7 @@ The first 8 of 9 members.
 A character's senses: each sensor is a sphere and a cone on a joint that detects objects of given categories and groups. A file lists the sensors of one character. *(inferred: the names)*
 
 <!-- data-model:generated begin -->
-The classes `rAISensor` holds its data in, from the DWARF layout records: 4 types with 9 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rAISensor` holds its data in, from the DWARF layout records: 4 types with 9 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rAISensor.mmd"
@@ -114,6 +114,54 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 1113 records in 373 files. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 373 | 1113 | 2 | 3 | 4 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/EM/EM#/obj/em/em#/params/*.sn2` | 302 | 970 |
+| `nativePC/rom/EM/EM#/pw/*.sn2` | 56 | 112 |
+| `nativePC/rom/EM/EM#/obj/em/emEnvCommon/params/*.sn2` | 13 | 26 |
+| `nativePC/rom/pawn/pw/*.sn2` | 2 | 5 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `CategoryFlag` |  | 1113 | 2 |  |  | `[2]` (996), `[4294967295]` (117) |
+| `Dir.X` |  | 1113 | 2 | `0.0` | `0.0` | `0.0` (916), `-0.0` (197) |
+| `Dir.Y` |  | 1113 | 1 | `0.0` | `0.0` | `0.0` (1113) |
+| `Dir.Z` |  | 1113 | 2 | `-1.0` | `1.0` | `1.0` (866), `-1.0` (247) |
+| `EffectiveAngle` |  | 1113 | 45 | `0.62831855` | `6.2831855` | `6.2831855` (499), `4.398227` (75), `1.8849523` (55) |
+| `GroupFlag` |  | 1113 | 5 | `1` | `6` | `1` (483), `2` (313), `5` (255) |
+| `JntNo` |  | 1113 | 1 | `-1` | `-1` | `-1` (1113) |
+| `Sphere.Pos.X` |  | 1113 | 1 | `0.0` | `0.0` | `0.0` (1113) |
+| `Sphere.Pos.Y` |  | 1113 | 3 | `0.0` | `50.0` | `40.0` (575), `0.0` (424), `50.0` (114) |
+| `Sphere.Pos.Z` |  | 1113 | 1 | `0.0` | `0.0` | `0.0` (1113) |
+| `Sphere.R` |  | 1113 | 26 | `200.0` | `100000.0` | `3000.0` (288), `1600.0` (106), `5000.0` (80) |
+| `StatusFlag` |  | 1113 | 2 | `0` | `1` | `1` (724), `0` (389) |
+| `StatusFlagType` |  | 1113 | 2 |  |  | `["SENSOR_STATUSFLAG_CHECK_SBC_RAY"]` (724), `["SENSOR_STATUSFLAG_NONE"]` (389) |
+| `UserFlag` |  | 1113 | 2 | `0` | `4294967295` | `0` (1058), `4294967295` (55) |
+
+#### Classes the extractor names
+
+| Class | Objects |
+| --- | --- |
+| `AISensorNodeRes` | 1113 |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/EM/EM010100/obj/em/em010100/params/em0101.sn2`.
+
 <!-- data-model:statistics end -->
 
 ## References

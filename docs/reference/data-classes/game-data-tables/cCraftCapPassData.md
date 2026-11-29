@@ -29,6 +29,21 @@
 | --- | --- | --- |
 | `DATA_VERSION` | 2 | The file version: `load` fails unless the `u32` at offset 0 equals it (`getDataVersion()`, [rTbl2](../../formats/rtbl2.md)). |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cCraftCapPassData` records: 24 records in 3 files. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mRecipeId` | 0x8 | 24 | 8 | `1406` | `2283` | `1406` (3), `1488` (3), `1490` (3) |
+| `mStartLv` | 0xc | 24 | 8 | `8` | `46` | `16` (3), `21` (3), `26` (3) |
+| `mLvCap` | 0xe | 24 | 8 | `16` | `51` | `16` (3), `21` (3), `26` (3) |
+| `mVer` | 0x10 | 24 | 8 | `100` | `230` | `100` (3), `110` (3), `120` (3) |
+| `mRound` | 0x12 | 24 | 8 | `1` | `8` | `1` (3), `2` (3), `3` (3) |
+| `mType` | 0x13 | 24 | 1 | `1` | `1` | `1` (24) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

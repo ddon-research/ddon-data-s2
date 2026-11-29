@@ -29,6 +29,29 @@
 | 0x38 | `mScaleJointNo2` | `s32` |  | A second scaled joint; -1 (none) in 16 of 27. *(inferred: the field name and values)* |
 | 0x3c | `mScaleChangeType` | `s32` |  | How the scale changes, 1 or 2. *(inferred: the field name; what the two values select is not traced)* |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cErosionRegionRes` records: 27 records in 8 files. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mRegionCategory` | 0x8 | 27 | 4 | `1` | `4` | `1` (8), `2` (8), `3` (8) |
+| `mRegeneratePriority` | 0xc | 27 | 1 | `0` | `0` | `0` (27) |
+| `mJointNo` | 0x10 | 27 | 11 | `68` | `156` | `101` (4), `149` (4), `156` (4) |
+| `mBreakShlIndex` | 0x14 | 27 | 1 | `0` | `0` | `0` (27) |
+| `mGenerateShlIndex` | 0x18 | 27 | 2 | `0` | `11` | `0` (26), `11` (1) |
+| `mJointNo2` | 0x1c | 27 | 4 | `-1` | `106` | `-1` (19), `106` (4), `71` (2) |
+| `mBreakShlIndex2` | 0x20 | 27 | 1 | `0` | `0` | `0` (27) |
+| `mGenerateShlIndex2` | 0x24 | 27 | 1 | `0` | `0` | `0` (27) |
+| `mJointNo3` | 0x28 | 27 | 1 | `-1` | `-1` | `-1` (27) |
+| `mBreakShlIndex3` | 0x2c | 27 | 1 | `0` | `0` | `0` (27) |
+| `mGenerateShlIndex3` | 0x30 | 27 | 1 | `0` | `0` | `0` (27) |
+| `mScaleJointNo` | 0x34 | 27 | 9 | `68` | `159` | `68` (8), `156` (4), `159` (4) |
+| `mScaleJointNo2` | 0x38 | 27 | 6 | `-1` | `75` | `-1` (16), `69` (4), `71` (3) |
+| `mScaleChangeType` | 0x3c | 27 | 2 | `1` | `2` | `2` (15), `1` (12) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rErosionRegion.cpp`)

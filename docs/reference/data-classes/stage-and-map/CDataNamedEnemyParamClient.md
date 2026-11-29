@@ -40,6 +40,10 @@
 | 0x36 | `m_usRateOcdAtk` | `u16` |  | The rate for debilitation (status) attack *(inferred: the name)*. |
 | 0x38 | `m_ucNameTypeId` | `u8` |  | The kind of name shown with the enemy *(inferred: the name)*. |
 
+## Values
+
+No `CDataNamedEnemyParamClient` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `CDataNamedEnemyParamClient::MyDTI::newInstance` (`shared/Enemy.cpp`)

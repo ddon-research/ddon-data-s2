@@ -48,7 +48,7 @@ An [rTbl2](../../formats/rtbl2.md) table of `cPartsCtrlTable` records, read by `
 A parts control table gives, per parts key, a display value for each of 16 parts of an enemy model; the one loose file holds one record. The evidence stops at the names: which state a key stands for is not examined here.
 
 <!-- data-model:generated begin -->
-The classes `rPartsCtrlTable` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rPartsCtrlTable` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rPartsCtrlTable.mmd"
@@ -99,6 +99,34 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 1 record of `cPartsCtrlTable` in 1 file. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 1 value compared in 1 file.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 1 | 1 | 1 | 1 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/EM/EM#/obj/em/em#/params/*.ptc` | 1 | 1 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mPartsKeyNo` | 0x8 | 1 | 1 | `0` | `0` | `0` (1) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/EM/EM010300/obj/em/em010300/params/em010300.ptc`.
+
 <!-- data-model:statistics end -->
 
 ## References

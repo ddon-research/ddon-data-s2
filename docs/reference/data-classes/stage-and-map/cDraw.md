@@ -68,6 +68,10 @@
 | `ES_COMMAND_CACHE` | 256 | Commands go to the cache *(inferred: the name)*. |
 | `ES_STATE_DISABLE` | 30 | The mask of the states that turn drawing off (2, 4, 8, 16). |
 
+## Values
+
+No `cDraw` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cBakeModel::callDrawPrimWrapper` (`shared/cBakeModel.cpp`)

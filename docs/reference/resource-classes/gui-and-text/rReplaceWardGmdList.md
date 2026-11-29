@@ -43,7 +43,7 @@ Every member (1) is a type the dump does not print, and no extractor JSON names 
 A list of message packages, by path, that take part in a word replacement (`same_letter_list.repgmdlist`, 117 packages). *(inferred: the names and the file name)*
 
 <!-- data-model:generated begin -->
-The classes `rReplaceWardGmdList` holds its data in, from the DWARF layout records: 2 types with 1 field, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rReplaceWardGmdList` holds its data in, from the DWARF layout records: 2 types with 1 field, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rReplaceWardGmdList.mmd"
@@ -98,6 +98,32 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 117 records of `cReplaceWardGmdList` in 1 file. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 0 values compared in 1 file.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 117 | 117 | 117 | 117 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/ui/gui_cmn/ui/#_param/*.repgmdlist` | 1 | 117 |
+
+#### Field values
+
+No field holds a printed value.
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/ui/gui_cmn/ui/00_param/same_letter_list.repgmdlist`.
+
 <!-- data-model:statistics end -->
 
 ## References

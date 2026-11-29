@@ -51,7 +51,7 @@ A default [rTbl2](../../formats/rtbl2.md) table: version, record count (15 in ev
 An [area master](../../glossary.md#area-master)'s ranks: for each rank, the area points needed, the bonus it unlocks (new strong enemies, support goods) and the talk the master gives. One file per area, 17 in all. *(inferred: the names and ddon-extractor's bonus names)*
 
 <!-- data-model:generated begin -->
-The classes `rAreaMasterRankData` holds its data in, from the DWARF layout records: 3 types with 3 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rAreaMasterRankData` holds its data in, from the DWARF layout records: 3 types with 3 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rAreaMasterRankData.mmd"
@@ -103,6 +103,36 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 255 records of `cAreaMasterRankData` in 17 files. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 765 values compared in 17 files.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 17 | 255 | 15 | 15 | 15 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/ui/uGUIAreaMaster/ui/#_param/master/*.amr` | 17 | 255 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mMsgGroupSerial` | 0x8 | 255 | 251 | `0` | `16835` | `0` (5), `13814` (1), `13816` (1) |
+| `mPoint` | 0xc | 255 | 20 | `0` | `12000` | `0` (116), `5000` (20), `2000` (19) |
+| `mBonusType` | 0x10 | 255 | 5 | `1` | `6` | `2` (92), `1` (90), `3` (67) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/ui/uGUIAreaMaster/ui/00_param/master/am_rank_01.amr`.
+
 <!-- data-model:statistics end -->
 
 ## References

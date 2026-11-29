@@ -51,7 +51,7 @@ What each ability does: per ability a list of parameters, each a parameter type,
 The augments (abilities) a character can learn: 461 entries in `abilityinfo.abl`, indexed by ability id. Each `cAbilityData` lists the values it changes, and each `cAbilityParam` gives a value per augment level and how it applies (as a rate, ddon-extractor's `CORRECT_TYPE_RATE`): ability 1 raises its value to 115% at level 1 and 120% at level 2.
 
 <!-- data-model:generated begin -->
-The classes `rAbilityList` holds its data in, from the DWARF layout records: 4 types with 6 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rAbilityList` holds its data in, from the DWARF layout records: 4 types with 6 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rAbilityList.mmd"
@@ -104,6 +104,49 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 461 records in 1 file. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 461 | 461 | 461 | 461 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/base/obj/pl/pl#/param/etc/*.abl` | 1 | 461 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `AbilityId` |  | 461 | 461 | `0` | `460` | `0` (1), `1` (1), `10` (1) |
+| `ParamArray` |  | 9 | 1 |  |  | `[]` (9) |
+| `ParamArrayNum` |  | 461 | 6 | `0` | `7` | `1` (349), `2` (66), `3` (35) |
+| `ParamArray[].CorrectType` |  | 598 | 2 | `0` | `1` | `1` (355), `0` (243) |
+| `ParamArray[].CorrectTypeName` |  | 598 | 2 |  |  | `"CORRECT_TYPE_RATE"` (355), `"CORRECT_TYPE_ADD"` (243) |
+| `ParamArray[].ParamDataArray[].Lv` |  | 3523 | 6 | `1` | `6` | `1` (598), `2` (585), `3` (585) |
+| `ParamArray[].ParamDataArray[].Param` |  | 3523 | 188 | `-1` | `3600` | `100` (434), `120` (137), `130` (134) |
+| `ParamArray[].ParamDataArrayNum` |  | 598 | 2 | `1` | `6` | `6` (585), `1` (13) |
+| `ParamArray[].ParamType` |  | 598 | 41 | `0` | `52` | `0` (229), `43` (87), `45` (74) |
+| `ParamArray[].ParamTypeName` |  | 598 | 41 |  |  | `"PARAM_TYPE_NONE"` (229), `"PARAM_TYPE_SPECIAL"` (87), `"PARAM_TYPE_DAMAGE_UP"` (74) |
+
+#### Classes the extractor names
+
+| Class | Objects |
+| --- | --- |
+| `AbilityData` | 461 |
+| `AbilityParam` | 598 |
+| `AbilityParamData` | 3523 |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/base/obj/pl/pl000000/param/etc/abilityinfo.abl`.
+
 <!-- data-model:statistics end -->
 
 ## References

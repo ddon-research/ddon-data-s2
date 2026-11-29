@@ -32,6 +32,10 @@
 | 0x48 | `mpDynamicBVHNode` | `cDynamicBVHCollision::Node*` |  | Its node in the dynamic BVH, when dynamic. |
 | 0x50 | `mpContentsPool` | `nZone::cContentsPool*` |  | The contents pool it reads from. |
 
+## Values
+
+No `nZone::cLayoutElement` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cSoundGeneratorLayoutInfo::setContentsIndex` (`shared/uSoundGenerator.cpp`)

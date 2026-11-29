@@ -51,7 +51,7 @@ A default [rTbl2](../../formats/rtbl2.md) table: version, record count (1,318), 
 The achievements: each has an id, the count to reach, a category, a trophy grade and one message index that names it in `achievement_name.gmd` and describes it in `achievement_info.gmd`. The first of the 1,318 records is "The Slumbering God", "Clear quest "The Slumbering God"", in the category "Adventure". See [Achievements](../../../explanation/features/achievements.md).
 
 <!-- data-model:generated begin -->
-The classes `rAchievement` holds its data in, from the DWARF layout records: 3 types with 5 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rAchievement` holds its data in, from the DWARF layout records: 3 types with 5 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rAchievement.mmd"
@@ -104,6 +104,38 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 1318 records of `cAchievementData` in 1 file. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 6590 values compared in 1 file.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 1318 | 1318 | 1318 | 1318 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/ui/gui_cmn/ui/#_param/*.acv` | 1 | 1318 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mID` | 0x8 | 1318 | 1318 | `450` | `2548` | `1000` (1), `1001` (1), `1002` (1) |
+| `mTargetNum` | 0xc | 1318 | 94 | `1` | `100000` | `100` (102), `10` (84), `50` (81) |
+| `mMessageIndex` | 0x10 | 1318 | 1318 | `0` | `1317` | `0` (1), `1` (1), `10` (1) |
+| `mCategory` | 0x14 | 1318 | 5 | `1` | `5` | `5` (825), `2` (280), `3` (98) |
+| `mTrophy` | 0x15 | 1318 | 4 | `0` | `4` | `0` (790), `4` (232), `2` (162) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/ui/gui_cmn/ui/00_param/achievement.acv`.
+
 <!-- data-model:statistics end -->
 
 ## References

@@ -16,6 +16,14 @@
 | --- | --- | --- | --- | --- |
 | 0x8 | `mGmdResPath` | `cResPath<rGUIMessage>` | 8 | A `.gmd` message package, by path (`cResPath<rGUIMessage>`); 117 of them in `same_letter_list.repgmdlist`. The file name and `sGUIExt::setSameWordMap` suggest packages whose words are swapped for look-alike spellings. *(inferred)* |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cReplaceWardGmdList` records: 117 records in 1 file. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+No field holds a printed value.
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

@@ -33,6 +33,10 @@
 | 0x20 | `iMax` | `s32` |  | An integer variable's maximum. *(inferred: the name)* |
 | 0x20 | `fMax` | `f32` |  | A float variable's maximum. *(inferred: the name)* |
 
+## Values
+
+No `nGUI::VARIABLE` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `rGUI::setData` (`rGUI/rGUI.cpp`)

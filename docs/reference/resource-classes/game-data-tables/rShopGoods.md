@@ -82,7 +82,7 @@ The first 8 of 17 members.
 What a shop sells: [`cShopGoods`](../../data-classes/game-data-tables/cShopGoods.md) records of a category (`CATEGORY_ITEM` to `CATEGORY_JOB`), an item, a price and currency, a sale window, and stock with its restock rule. Seven shops' files. See [Shops](../../../explanation/features/shops.md).
 
 <!-- data-model:generated begin -->
-The classes `rShopGoods` holds its data in, from the DWARF layout records: 3 types with 18 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rShopGoods` holds its data in, from the DWARF layout records: 3 types with 18 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rShopGoods.mmd"
@@ -127,6 +127,61 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 104 records in 7 files. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 7 | 104 | 1 | 17 | 30 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/sg#/etc/*.spg_tbl` | 7 | 104 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `Category` |  | 104 | 4 | `0` | `3` | `3` (47), `2` (26), `1` (16) |
+| `CategoryType` |  | 104 | 4 |  |  | `"CATEGORY_ELEMENT"` (47), `"CATEGORY_ARMOR"` (26), `"CATEGORY_WEAPON"` (16) |
+| `EndDate.Day` |  | 104 | 2 | `0` | `1` | `1` (80), `0` (24) |
+| `EndDate.Month` |  | 104 | 2 | `0` | `1` | `1` (80), `0` (24) |
+| `EndDate.Year` |  | 104 | 1 | `2000` | `2000` | `2000` (104) |
+| `GoldType` |  | 104 | 2 | `0` | `3` | `0` (78), `3` (26) |
+| `Id` |  | 104 | 83 | `34` | `1311` | `105` (2), `1055` (2), `1066` (2) |
+| `InGameDays` |  | 104 | 3 | `0` | `3` | `1` (46), `0` (41), `3` (17) |
+| `MaxStockNum` |  | 104 | 3 | `0` | `99` | `0` (58), `99` (25), `50` (21) |
+| `Price` |  | 104 | 7 | `0` | `15` | `0` (78), `5` (8), `10` (7) |
+| `RealDate.Day` |  | 104 | 2 | `0` | `1` | `1` (80), `0` (24) |
+| `RealDate.Month` |  | 104 | 2 | `0` | `1` | `1` (80), `0` (24) |
+| `RealDate.Year` |  | 104 | 1 | `2000` | `2000` | `2000` (104) |
+| `ReplenishRate` |  | 104 | 4 | `0` | `5` | `1` (60), `0` (37), `5` (5) |
+| `ReplenishType` |  | 104 | 1 | `0` | `0` | `0` (104) |
+| `ReplenishTypeName` |  | 104 | 1 |  |  | `"REPLENISH_GAME_DAYS"` (104) |
+| `RequiredFavorite` |  | 104 | 1 | `0` | `0` | `0` (104) |
+| `SaleType` |  | 104 | 1 | `0` | `0` | `0` (104) |
+| `SaleTypeName` |  | 104 | 1 |  |  | `"SALE_NORMAL"` (104) |
+| `StartDate.Day` |  | 104 | 2 | `0` | `1` | `1` (80), `0` (24) |
+| `StartDate.Month` |  | 104 | 2 | `0` | `1` | `1` (80), `0` (24) |
+| `StartDate.Year` |  | 104 | 1 | `2000` | `2000` | `2000` (104) |
+| `StockNum` |  | 104 | 4 | `0` | `50` | `0` (58), `1` (22), `50` (21) |
+
+#### Classes the extractor names
+
+| Class | Objects |
+| --- | --- |
+| `ShopGoods` | 104 |
+| `ShopGoodsDate` | 312 |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/sg300000/etc/goods_general.spg_tbl`.
+
 <!-- data-model:statistics end -->
 
 ## References

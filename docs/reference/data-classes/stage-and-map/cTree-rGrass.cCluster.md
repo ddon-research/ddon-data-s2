@@ -19,6 +19,10 @@
 | 0x10 | `mpRoot` | `cTree<rGrass::cCluster>::cNode*` |  | The tree's root. |
 | 0x18 | `mParams` | `MtArray` | 32 | The node parameters. |
 
+## Values
+
+No `cTree<rGrass::cCluster>` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 No function outside these classes' own methods names them.

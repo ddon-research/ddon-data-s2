@@ -19,6 +19,19 @@
 | 0x10 | `mIKFlag` | `u32` |  | Bits of which IK the motion uses: 4 on nearly every record, 12 on 1,999. *(inferred: the name)* |
 | 0x14 | `mIKFlagFSM` | `u32` |  | The same bits when a script plays the motion; 4 on nearly every record. *(inferred: the name)* |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cMotionParam` records: 302847 records in 1183 files. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mInterFrame` | 0x8 | 302847 | 8 | `-1` | `20` | `-1` (299655), `0` (3098), `10` (42) |
+| `mIsContinue` | 0xc | 302847 | 2 |  |  | `false` (286547), `true` (16300) |
+| `mIKFlag` | 0x10 | 302847 | 5 | `0` | `13` | `4` (300652), `12` (1999), `5` (137) |
+| `mIKFlagFSM` | 0x14 | 302847 | 7 | `4` | `15` | `4` (300744), `12` (1996), `7` (60) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

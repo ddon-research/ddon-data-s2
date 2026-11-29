@@ -46,7 +46,7 @@ The table for streamed sound, music and spoken lines: stream sources with their 
 A stream request table plays what is too long to hold in a bank: music, ambience and spoken lines. Its sources are the streamed waves, each with its path, length, sample count, channels, rate and loop points; its elements are the request numbers the game asks for, each tied to one source and read from memory or from disk, with the same hearing settings as an ordinary request. The load creates the memory sources at once and leaves the disk ones to be read as they play. [Sound](../../../explanation/resources/sound.md) places it beside the banks. 1,323 files.
 
 <!-- data-model:generated begin -->
-The classes `rSoundStreamRequest` holds its data in, from the DWARF layout records: 4 types with 72 fields, 4 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rSoundStreamRequest` holds its data in, from the DWARF layout records: 4 types with 72 fields, 4 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rSoundStreamRequest.mmd"
@@ -265,6 +265,8 @@ A struct of 40 bytes (0x28); no base.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (1323 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+
 <!-- data-model:statistics end -->
 
 ## References

@@ -51,7 +51,7 @@ A conversation script: groups of messages, each group naming its speaker (NPC) a
 An NPC's lines, grouped into talks. A talk (`cMsgGroup`) names the NPC who speaks and holds its lines in order; a line (`cMsgData`) names its text by a message index into the `.gmd` beside the file, and adds how it is shown, a motion, a voice and a facial expression. Other tables start a talk by its serial number: [rSituationMsgCtrl](rSituationMsgCtrl.md) says in which part of the story a talk is said, and [rAreaMasterRankData](rAreaMasterRankData.md) which talk an [area master](../../glossary.md#area-master) gives at each rank.
 
 <!-- data-model:generated begin -->
-The classes `rMsgSet` holds its data in, from the DWARF layout records: 5 types with 15 fields, 5 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rMsgSet` holds its data in, from the DWARF layout records: 5 types with 15 fields, 5 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rMsgSet.mmd"
@@ -151,6 +151,69 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 29950 records in 4655 files. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 4655 | 29950 | 0 | 5 | 103 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/pw_talk/pawn_talk_st#_#/ui/#_message/pawn/talk/stage/st#/*.mss` | 1617 | 12549 |
+| `nativePC/rom/quest/q#/ui/#_message/examine_message/quest/*.mss` | 733 | 640 |
+| `nativePC/rom/quest/q#/ui/#_message/quest/*.mss` | 642 | 5860 |
+| `nativePC/rom/npc/n#/ui/#_message/npc/base/*.mss` | 553 | 3697 |
+| `nativePC/rom/pw_talk/pt_feature#_persona#/ui/#_message/pawn/talk/stage/feature#/*.mss` | 528 | 2872 |
+| `nativePC/rom/stage/st#/st#/ui/#_message/examine_message/stage/*.mss` | 220 | 177 |
+| `nativePC/rom/event/st#/st#ev#/ui/#_message/event/st#/*.mss` | 216 | 2334 |
+| `nativePC/rom/pw_talk/pawn_talk_area_#_#/ui/#_message/pawn/talk/area/area#/*.mss` | 97 | 483 |
+| `nativePC/rom/clankyoten/ui/#_message/pawn/clan/*.mss` | 16 | 184 |
+| `nativePC/rom/game_common/ui/#_message/pw/*.mss` | 8 | 824 |
+
+And 4 patterns more.
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `GroupNameSerial` |  | 29950 | 1 | `0` | `0` | `0` (29950) |
+| `GroupSerial` |  | 29950 | over 10000 | `0` | `100161` | `0` (824), `100` (3), `101` (3) |
+| `GroupType` |  | 29950 | 69 | `0` | `83` | `0` (27597), `1` (970), `24` (460) |
+| `MsgData[].DispTime` |  | 38821 | 2 | `0` | `2` | `0` (38819), `2` (2) |
+| `MsgData[].DispType` |  | 38821 | 1 | `0` | `0` | `0` (38821) |
+| `MsgData[].GmdIndex` |  | 38821 | 126 | `0` | `125` | `0` (3958), `1` (3878), `2` (3802) |
+| `MsgData[].JumpGroupSerial` |  | 38821 | 1 | `0` | `0` | `0` (38821) |
+| `MsgData[].Message.En` |  | 38820 | over 10000 |  |  | `"こう魔物が増えちゃ、たまらないな"` (144), `"何か使えるものがあるかもしれませんね"` (143), `"やあ、調子はどうだい"` (142) |
+| `MsgData[].Message.Jp` |  | 38820 | over 10000 |  |  | `"こう魔物が増えちゃ、たまらないな"` (144), `"何か使えるものがあるかもしれませんね"` (143), `"やあ、調子はどうだい"` (142) |
+| `MsgData[].MsgSerial` |  | 38821 | over 10000 | `1` | `592599` | `1` (2), `10` (2), `100` (2) |
+| `MsgData[].MsgType` |  | 38821 | 104 | `0` | `104` | `0` (37910), `1` (93), `2` (10) |
+| `MsgData[].SetMotion` |  | 38821 | 1 | `0` | `0` | `0` (38821) |
+| `MsgData[].TalkFaceType` |  | 38821 | 2 | `0` | `1` | `0` (20488), `1` (18333) |
+| `MsgData[].VoiceReqNo` |  | 38821 | 68 | `-1` | `67` | `-1` (37638), `0` (199), `1` (176) |
+| `NameDispOff` |  | 29950 | 2 |  |  | `false` (28956), `true` (994) |
+| `NpcId` |  | 29950 | 588 | `0` | `9011` | `0` (17765), `5` (529), `7100` (456) |
+| `NpcName.En` |  | 12185 | 549 |  |  | `"Leo"` (529), `"Partner Pawn"` (456), `"Joseph"` (428) |
+| `NpcName.Jp` |  | 12185 | 549 |  |  | `"Leo"` (529), `"Partner Pawn"` (456), `"Joseph"` (428) |
+| `GroupTypeName` |  | 29777 | 44 |  |  | `"MSG_GROUP_TYPE_NONE"` (27597), `"MSG_GROUP_TYPE_NORMAL"` (970), `"MSG_GROUP_TYPE_REV_FINAL"` (460) |
+| `MsgData` |  | 5 | 1 |  |  | `[]` (5) |
+
+#### Classes the extractor names
+
+| Class | Objects |
+| --- | --- |
+| `MsgData` | 38821 |
+| `MsgGroup` | 29950 |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/clankyoten/ui/00_message/pawn/clan/ppm001.mss`.
+
 <!-- data-model:statistics end -->
 
 ## References

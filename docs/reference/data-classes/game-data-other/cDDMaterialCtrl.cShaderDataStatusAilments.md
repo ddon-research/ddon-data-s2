@@ -24,6 +24,10 @@
 | 0x48 | `mUVScale` | `f32` |  | The UV scale. *(inferred: the name)* |
 | 0x4c | `mIsEnd` | `bool` |  | The look has ended. *(inferred: the name)* |
 
+## Values
+
+No `cDDMaterialCtrl::cShaderDataStatusAilments` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cDDMaterialCtrl::cShaderDataErosion::MyDTI::newInstance` (`shared/cDDMaterialCtrl.cpp`)

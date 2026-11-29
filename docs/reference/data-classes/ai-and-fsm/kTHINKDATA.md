@@ -44,6 +44,10 @@
 | 0x88 | `fsys_param` | `f32[3]` |  | Three system float parameters. *(inferred: the name)* |
 | 0x94 | `fusr_param` | `f32[5]` |  | Five user float parameters. *(inferred: the name)* |
 
+## Values
+
+No `kTHINKDATA` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cThinkMgrName::cThinkMgr::thinkCheck` (`shared/cThinkMgr.cpp`)

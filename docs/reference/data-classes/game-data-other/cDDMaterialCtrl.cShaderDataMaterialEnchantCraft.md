@@ -22,6 +22,10 @@
 | 0x5c | `mStayFrame` | `f32` |  | The frames it stays. *(inferred: the name)* |
 | 0x60 | `mPastFrame` | `f32` |  | The frames since the mode began. *(inferred: the name)* |
 
+## Values
+
+No `cDDMaterialCtrl::cShaderDataMaterialEnchantCraft` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 No function outside these classes' own methods names them.

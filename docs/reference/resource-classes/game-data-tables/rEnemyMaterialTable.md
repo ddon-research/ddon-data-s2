@@ -60,7 +60,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 An `rEnemyMaterialTable` (`.ema`, 203 files) lists material changes of an enemy's model: which material, how and with which animation *(inferred from the names)*.
 
 <!-- data-model:generated begin -->
-The classes `rEnemyMaterialTable` holds its data in, from the DWARF layout records: 2 types with 6 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rEnemyMaterialTable` holds its data in, from the DWARF layout records: 2 types with 6 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rEnemyMaterialTable.mmd"
@@ -111,6 +111,39 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 608 records of `cEnemyMaterialTable` in 201 files. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 3648 values compared in 201 files.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 201 | 608 | 2 | 3 | 5 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/EM/EM#/obj/em/em#/params/*.ema` | 201 | 608 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mIdx` | 0x8 | 608 | 5 | `1` | `5` | `1` (213), `2` (195), `3` (194) |
+| `mMaterialType` | 0xc | 608 | 3 | `1` | `3` | `1` (591), `3` (13), `2` (4) |
+| `mMaterialNo` | 0x10 | 608 | 5 | `1` | `5` | `1` (201), `2` (201), `3` (200) |
+| `mMaterialWeakPointNo` | 0x14 | 608 | 3 | `0` | `2` | `0` (604), `1` (2), `2` (2) |
+| `mMaterialAnimationType` | 0x18 | 608 | 5 | `0` | `10` | `0` (595), `8` (4), `9` (4) |
+| `mDieIsNoCall` | 0x1c | 608 | 2 |  |  | `false` (606), `true` (2) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100.ema`.
+
 <!-- data-model:statistics end -->
 
 ## References

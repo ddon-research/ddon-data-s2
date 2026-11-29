@@ -64,7 +64,7 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cWeaponResTable>::load` (0x1a
 The weapons' resources: each [`cWeaponResTable`](../../data-classes/shared/cWeaponResTable.md) record (a shared class, also [rEquipPartsInfo](../game-data-other/rEquipPartsInfo.md)'s) is a weapon model tag with its archive tag (`aa200000_00`), sex and the models, weight map, effects, sounds and montages it is built from. `cpEquip::changeWeapon` matches a model's resource id against `mpModelRes`, and `uWeapon::getNpcItemArcTag` turns `mArcTag` into an archive tag id. Categories' shared resources are [rWepCateResTbl](rWepCateResTbl.md)'s.
 
 <!-- data-model:generated begin -->
-The classes `rWeaponResTable` holds its data in, from the DWARF layout records: 2 types with 13 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rWeaponResTable` holds its data in, from the DWARF layout records: 2 types with 13 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rWeaponResTable.mmd"
@@ -136,6 +136,38 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 3906 records of `cWeaponResTable` in 2 files. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 7812 values compared in 2 files.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 2 | 3906 | 1953 | 1953 | 1953 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/character_edit_select/etc/*.wrt` | 1 | 1953 |
+| `nativePC/rom/wep_res_table/etc/*.wrt` | 1 | 1953 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mResVer` | 0x8 | 3906 | 1 | `256` | `256` | `256` (3906) |
+| `mIsCheck` | 0xa | 3906 | 1 |  |  | `false` (3906) |
+| `mMTag` | 0xc | 3906 | 1367 | `0` | `1394` | `1` (4), `10` (4), `100` (4) |
+| `mSex` | 0x20 | 3906 | 3 | `0` | `2` | `0` (1488), `1` (1212), `2` (1206) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/character_edit_select/etc/wepResTable.wrt`.
+
 <!-- data-model:statistics end -->
 
 ## References

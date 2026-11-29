@@ -26,6 +26,17 @@
 | --- | --- | --- |
 | `DATA_VERSION` | 1 |  |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cSoundOptData` records: 15 records in 1 file. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mCategory` | 0x8 | 15 | 4 | `0` | `3` | `1` (6), `3` (5), `0` (2) |
+| `mItem` | 0xc | 15 | 6 | `0` | `5` | `0` (4), `1` (3), `2` (3) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

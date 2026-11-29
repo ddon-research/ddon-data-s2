@@ -55,7 +55,7 @@ The list of the world's areas, each with an id and a position on the world map *
 Area info places each area on the area map: an area id and a position on the screen. The names show this much; the evidence stops there.
 
 <!-- data-model:generated begin -->
-The classes `rAreaInfo` holds its data in, from the DWARF layout records: 3 types with 3 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rAreaInfo` holds its data in, from the DWARF layout records: 3 types with 3 fields, 3 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rAreaInfo.mmd"
@@ -112,6 +112,42 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 17 records in 1 file. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 17 | 17 | 17 | 17 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/game_common/scr/*.ari` | 1 | 17 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `AreaId` |  | 17 | 17 | `1` | `17` | `1` (1), `10` (1), `11` (1) |
+| `AreaName.En` |  | 17 | 17 |  |  | `"Betland Plains"` (1), `"Bloodbane Isle"` (1), `"Breya Coast"` (1) |
+| `AreaName.Jp` |  | 17 | 17 |  |  | `"Betland Plains"` (1), `"Bloodbane Isle"` (1), `"Breya Coast"` (1) |
+| `PosX` |  | 17 | 16 | `-85` | `80` | `-55` (2), `-10` (1), `-2` (1) |
+| `PosY` |  | 17 | 17 | `-190` | `150` | `-12` (1), `-120` (1), `-15` (1) |
+
+#### Classes the extractor names
+
+| Class | Objects |
+| --- | --- |
+| `AreaInfo` | 17 |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/game_common/scr/area_list.ari`.
+
 <!-- data-model:statistics end -->
 
 ## References

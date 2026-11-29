@@ -51,7 +51,7 @@ A default [rTbl2](../../formats/rtbl2.md) table: version, record count (79), the
 The key configuration screen's rows: each assignable action, its description and the heading it is listed under, in display order.
 
 <!-- data-model:generated begin -->
-The classes `rKeyConfigTextTable` holds its data in, from the DWARF layout records: 3 types with 6 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rKeyConfigTextTable` holds its data in, from the DWARF layout records: 3 types with 6 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rKeyConfigTextTable.mmd"
@@ -112,6 +112,39 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 79 records of `nKeyConfigTextTable::cKeyText` in 1 file. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 316 values compared in 1 file.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 79 | 79 | 79 | 79 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/ui/uGUIKeyConfig/ui/#_param/*.kctt` | 1 | 79 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mKeyCustom` | 0x8 | 79 | 79 | `1` | `129` | `1` (1), `10` (1), `105` (1) |
+| `mDetailMsgId` | 0xc | 79 | 79 | `0` | `80` | `0` (1), `1` (1), `10` (1) |
+| `mSortNo` | 0x10 | 79 | 79 | `1000` | `4403` | `1000` (1), `1001` (1), `1002` (1) |
+| `mGroupMsgId` | 0x14 | 79 | 4 | `0` | `3` | `2` (29), `0` (18), `1` (16) |
+| `mSerialNumber` | 0x18 | 79 | 1 | `0` | `0` | `0` (79) |
+| `mCustomSortNo` | 0x1c | 79 | 1 | `0` | `0` | `0` (79) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/ui/uGUIKeyConfig/ui/00_param/KeyConfigTextTable.kctt`.
+
 <!-- data-model:statistics end -->
 
 ## References

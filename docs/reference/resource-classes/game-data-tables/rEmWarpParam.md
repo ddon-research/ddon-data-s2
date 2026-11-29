@@ -57,7 +57,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 An `rEmWarpParam` (`.ewp`, the two warping enemies em020700 and em020403) holds three warp distances and how far the warp looks for ground *(inferred from the names)*.
 
 <!-- data-model:generated begin -->
-The classes `rEmWarpParam` holds its data in, from the DWARF layout records: 2 types with 3 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rEmWarpParam` holds its data in, from the DWARF layout records: 2 types with 3 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rEmWarpParam.mmd"
@@ -107,6 +107,35 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 9 records of `cEmWarpParam` in 5 files. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 18 values compared in 5 files.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 5 | 9 | 1 | 2 | 2 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/EM/EM#/obj/em/em#/params/*.ewp` | 5 | 9 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mGroundCheckDist` | 0x14 | 9 | 2 | `0` | `800` | `800` (8), `0` (1) |
+| `mIsGroundCheckExtend` | 0x18 | 9 | 2 |  |  | `true` (8), `false` (1) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/EM/EM020403/obj/em/em020403/params/em020403.ewp`.
+
 <!-- data-model:statistics end -->
 
 ## References

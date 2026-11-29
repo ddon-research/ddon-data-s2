@@ -28,6 +28,10 @@
 | 0x18 | `sequenceIndex` | `u32` |  | The index of its first sequence in the `SEQUENCE` table. |
 | 0x18 | `pSequence` | `nGUI::SEQUENCE*` |  | Its first sequence, `&pSequence[sequenceIndex]` (`setData`). |
 
+## Values
+
+No `nGUI::ANIMATION` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cGUIObjRoot::setObject` (`shared/cGUIObject.cpp`)

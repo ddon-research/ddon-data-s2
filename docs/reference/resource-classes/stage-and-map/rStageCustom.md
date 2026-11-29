@@ -56,7 +56,7 @@ Which set of parts a customizable [stage](../../glossary.md#stage) uses, and the
 A customizable stage is built from interchangeable parts, and this file is its plan: the parts resource to build from ([rStageCustomParts](rStageCustomParts.md) or [rStageCustomPartsEx](rStageCustomPartsEx.md)), created as soon as the file loads, and the list of areas, each with an area number, a filter and a layout group. 159 stages have one. [How a stage is put together](../../../explanation/resources/stage-structure.md) shows how the three files work together.
 
 <!-- data-model:generated begin -->
-The classes `rStageCustom` holds its data in, from the DWARF layout records: 6 types with 28 fields, 4 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rStageCustom` holds its data in, from the DWARF layout records: 6 types with 28 fields, 4 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rStageCustom.mmd"
@@ -136,6 +136,42 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 912 records in 159 files. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 159 | 912 | 1 | 5 | 22 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/stage/st#/st#/scr/st#/etc/*.sca` | 159 | 912 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `AreaName.En` |  | 637 | 17 |  |  | `"Hidell Plains"` (63), `"Breya Coast"` (45), `"Mergoda Ruins"` (45) |
+| `AreaName.Jp` |  | 637 | 17 |  |  | `"Hidell Plains"` (63), `"Breya Coast"` (45), `"Mergoda Ruins"` (45) |
+| `AreaNo` |  | 912 | 41 | `0` | `40` | `1` (63), `0` (48), `12` (45) |
+| `FilterNo` |  | 912 | 4 | `0` | `3` | `0` (845), `1` (48), `2` (18) |
+| `GroupNo` |  | 912 | 11 | `-1` | `9` | `-1` (423), `0` (186), `1` (143) |
+
+#### Classes the extractor names
+
+| Class | Objects |
+| --- | --- |
+| `StageCustomArea` | 912 |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/stage/st0500/st0500/scr/st0500/etc/st0500.sca`.
+
 <!-- data-model:statistics end -->
 
 ## References

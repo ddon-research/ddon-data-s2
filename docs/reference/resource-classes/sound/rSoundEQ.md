@@ -37,7 +37,7 @@ The game's list of sound equalizer settings: per entry an id, a category and an 
 The equalizer list holds the game's equalizer presets, each an id, a category and the settings of four bands (`sSound::EQParameter`: each band's frequency, gain and width, and the shapes of the outer two). Requests and sub-mixers name a preset by its id.
 
 <!-- data-model:generated begin -->
-The classes `rSoundEQ` holds its data in, from the DWARF layout records: 5 types with 22 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rSoundEQ` holds its data in, from the DWARF layout records: 5 types with 22 fields, 3 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rSoundEQ.mmd"
@@ -117,6 +117,8 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (1 file read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+
 <!-- data-model:statistics end -->
 
 ## References

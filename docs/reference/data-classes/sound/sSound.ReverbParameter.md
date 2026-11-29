@@ -30,6 +30,10 @@
 | 0x30 | `mLFreference` | `f32` |  | The reference frequency of the low-frequency setting. *(inferred: the name)* |
 | 0x34 | `mRoomLF` | `f32` |  | The room effect's low-frequency level. *(inferred: the name)* |
 
+## Values
+
+No `sSound::ReverbParameter` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `rSoundReverb::cSoundReverbData::copy` (`rSoundReverb/rSoundReverb.cpp`)

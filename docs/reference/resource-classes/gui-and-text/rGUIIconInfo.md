@@ -39,7 +39,7 @@ The button icons text can embed: a list of icon names, each with the character c
 The icons that can appear inside text: each icon's name and the character code that draws it, so a message can show a button or item icon as if it were a letter. *(inferred: the names)*
 
 <!-- data-model:generated begin -->
-The classes `rGUIIconInfo` holds its data in, from the DWARF layout records: 2 types with 2 fields, 1 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rGUIIconInfo` holds its data in, from the DWARF layout records: 2 types with 2 fields, 1 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rGUIIconInfo.mmd"
@@ -87,6 +87,8 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (3 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+
 <!-- data-model:statistics end -->
 
 ## References

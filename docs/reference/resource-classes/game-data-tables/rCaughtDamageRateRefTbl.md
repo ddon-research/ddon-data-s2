@@ -57,7 +57,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 An `rCaughtDamageRateRefTbl` (`caughtdamageratereftbl.cdrr`) maps each of the 22 catch types to a row of [rCaughtDamageRateTbl](rCaughtDamageRateTbl.md); `sObjCollision::getCaughtDamageRate` reads both. Two catch types point elsewhere than row 1: `HUMAN_BEARDOWN` (row 2, 1.1) and `BIND_ANCHOR` (row 3, 1.5).
 
 <!-- data-model:generated begin -->
-The classes `rCaughtDamageRateRefTbl` holds its data in, from the DWARF layout records: 2 types with 1 field, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rCaughtDamageRateRefTbl` holds its data in, from the DWARF layout records: 2 types with 1 field, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rCaughtDamageRateRefTbl.mmd"
@@ -108,6 +108,34 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 22 records of `cCaughtDamageRateReference` in 1 file. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 22 values compared in 1 file.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 22 | 22 | 22 | 22 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/game_common/param/*.cdrr` | 1 | 22 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mReferenceIndex` | 0x8 | 22 | 3 | `1` | `3` | `1` (20), `2` (1), `3` (1) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/game_common/param/caughtdamageratereftbl.cdrr`.
+
 <!-- data-model:statistics end -->
 
 ## References

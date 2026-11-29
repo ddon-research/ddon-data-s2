@@ -43,7 +43,7 @@ The sound setup of one [stage](../../glossary.md#stage) area: its stage and area
 An area's sound file sets what a stage area sounds like: its music by day, by night, in battle and for its cycle content (each a music number and a stream request), a second set of the same, its ambient request, the sound zones of the area, and per ground attribute the request for footsteps and contact sounds. The 596 files are one per area of a stage. [Sound](../../../explanation/resources/sound.md) explains how an area's files reach the player.
 
 <!-- data-model:generated begin -->
-The classes `rSoundAreaInfo` holds its data in, from the DWARF layout records: 1 type with 0 fields, 1 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rSoundAreaInfo` holds its data in, from the DWARF layout records: 1 type with 0 fields, 1 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rSoundAreaInfo.mmd"
@@ -116,6 +116,8 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (596 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+
 <!-- data-model:statistics end -->
 
 ## References

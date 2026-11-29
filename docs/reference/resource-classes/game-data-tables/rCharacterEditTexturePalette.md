@@ -60,7 +60,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`. The 
 An `rCharacterEditTexturePalette` lists textures the editor paints on the face: `eyebrow`, `pl_makeup`, `pl_scar` and their NPC twins, 186 entries, each a number, a texture path and the random flag.
 
 <!-- data-model:generated begin -->
-The classes `rCharacterEditTexturePalette` holds its data in, from the DWARF layout records: 3 types with 6 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rCharacterEditTexturePalette` holds its data in, from the DWARF layout records: 3 types with 6 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rCharacterEditTexturePalette.mmd"
@@ -120,6 +120,38 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 186 records of `cCharacterEditTexturePalette` in 7 files. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 372 values compared in 7 files.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 7 | 186 | 23 | 27 | 28 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/character_edit_common/obj/pl/pl#/edit/palette/np/*.edt_tex_pal` | 2 | 54 |
+| `nativePC/rom/character_edit_common/obj/pl/pl#/edit/palette/np_one/*.edt_tex_pal` | 2 | 55 |
+| `nativePC/rom/character_edit_common/obj/pl/pl#/edit/palette/pl/*.edt_tex_pal` | 2 | 49 |
+| `nativePC/rom/character_edit_common/obj/pl/pl#/edit/palette/common/*.edt_tex_pal` | 1 | 28 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mUID` | 0x14 | 186 | 55 | `0` | `126` | `0` (7), `1` (4), `10` (4) |
+| `mRandom` | 0x20 | 186 | 2 | `0` | `2` | `0` (172), `2` (14) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/character_edit_common/obj/pl/pl000000/edit/palette/common/eyebrow.edt_tex_pal`.
+
 <!-- data-model:statistics end -->
 
 ## References

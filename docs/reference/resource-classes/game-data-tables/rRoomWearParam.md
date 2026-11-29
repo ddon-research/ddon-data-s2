@@ -63,7 +63,7 @@ The first 8 of 16 members. [ddon-extractor](../../glossary.md#ddon-extractor)'s 
 What the player and [pawns](../../glossary.md#pawn) wear in the room, the bath and bed: 14 [`cRoomWearParam`](../../data-classes/game-data-tables/cRoomWearParam.md) outfits, each a room-wear item ("Arisen's Loungewear (Type 1)", "Servant's Sleepwear (Type 1)") and the equipment it shows on a male and a female body, slot by slot, as item ids. The slot codes are the item list's equipment categories (`AB` body armour, `WB` clothing top, `AL` leg armour, ...). See [My room data](../../../explanation/resources/my-room-data.md).
 
 <!-- data-model:generated begin -->
-The classes `rRoomWearParam` holds its data in, from the DWARF layout records: 2 types with 16 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rRoomWearParam` holds its data in, from the DWARF layout records: 2 types with 16 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rRoomWearParam.mmd"
@@ -114,6 +114,49 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 14 records of `cRoomWearParam` in 1 file. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 210 values compared in 1 file.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 14 | 14 | 14 | 14 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/MyRoom/etc/npc/*.rwr` | 1 | 14 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mItem` | 0x8 | 14 | 13 | `0` | `16133` | `0` (2), `16122` (1), `16123` (1) |
+| `mType` | 0xc | 14 | 4 | `0` | `3` | `2` (4), `3` (4), `0` (3) |
+| `mAH_M` | 0x10 | 14 | 1 | `0` | `0` | `0` (14) |
+| `mAB_M` | 0x12 | 14 | 10 | `0` | `12741` | `0` (5), `12691` (1), `12741` (1) |
+| `mWB_M` | 0x14 | 14 | 9 | `0` | `13098` | `0` (5), `988` (2), `13078` (1) |
+| `mAA_M` | 0x16 | 14 | 2 | `0` | `815` | `0` (13), `815` (1) |
+| `mAL_M` | 0x18 | 14 | 11 | `0` | `12948` | `0` (2), `446` (2), `465` (2) |
+| `mWL_M` | 0x1a | 14 | 11 | `0` | `15524` | `0` (2), `1006` (2), `13128` (2) |
+| `mAC_M` | 0x1c | 14 | 1 | `0` | `0` | `0` (14) |
+| `mAH_W` | 0x1e | 14 | 1 | `0` | `0` | `0` (14) |
+| `mAB_W` | 0x20 | 14 | 10 | `0` | `10421` | `0` (5), `10421` (1), `492` (1) |
+| `mWB_W` | 0x22 | 14 | 12 | `0` | `13083` | `0` (3), `13083` (1), `499` (1) |
+| `mAA_W` | 0x24 | 14 | 3 | `0` | `813` | `0` (12), `812` (1), `813` (1) |
+| `mAL_W` | 0x26 | 14 | 7 | `0` | `9714` | `0` (7), `465` (2), `809` (1) |
+| `mWL_W` | 0x28 | 14 | 7 | `0` | `8763` | `0` (4), `1005` (2), `8723` (2) |
+| `mAC_W` | 0x2a | 14 | 1 | `0` | `0` | `0` (14) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/MyRoom/etc/npc/roomwear.rwr`.
+
 <!-- data-model:statistics end -->
 
 ## References

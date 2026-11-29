@@ -58,7 +58,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 The level curve: 80 [`cPlayerExpTable`](../../data-classes/game-data-tables/cPlayerExpTable.md) records, the total experience each level needs (0, 300, 800, 1600, ...) and the job points it gives. See [Human enemies and jobs](../../../explanation/resources/human-enemies-and-jobs.md).
 
 <!-- data-model:generated begin -->
-The classes `rPlayerExpTable` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rPlayerExpTable` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rPlayerExpTable.mmd"
@@ -111,6 +111,35 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 80 records of `cPlayerExpTable` in 1 file. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 160 values compared in 1 file.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 80 | 80 | 80 | 80 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/game_common/param/*.exp` | 1 | 80 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mNeedExp` | 0x8 | 80 | 80 | `0` | `42539000` | `0` (1), `100300` (1), `10510900` (1) |
+| `mGainJobPoint` | 0xc | 80 | 31 | `0` | `20000` | `20000` (20), `10000` (19), `200` (2) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/game_common/param/PlayerExpTable.exp`.
+
 <!-- data-model:statistics end -->
 
 ## References

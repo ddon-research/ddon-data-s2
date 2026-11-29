@@ -54,7 +54,7 @@ The first 8 of 10 members. [ddon-extractor](../../glossary.md#ddon-extractor)'s 
 The orders a player gives a pawn and what each one does to the pawn's actions: how long it holds, which action groups it allows and which running actions it cancels. *(inferred: the names)*
 
 <!-- data-model:generated begin -->
-The classes `rAIPawnOrder` holds its data in, from the DWARF layout records: 4 types with 11 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rAIPawnOrder` holds its data in, from the DWARF layout records: 4 types with 11 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rAIPawnOrder.mmd"
@@ -112,6 +112,42 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 43 records of `cAIPawnOrderParam` in 1 file. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 387 values compared in 1 file.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 43 | 43 | 43 | 43 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/game_common/pw/*.pao` | 1 | 43 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mID` | 0x8 | 43 | 43 | `0` | `44` | `0` (1), `1` (1), `10` (1) |
+| `mOrderType` | 0xc | 43 | 4 | `0` | `3` | `1` (36), `2` (5), `0` (1) |
+| `mOrderGroup` | 0x10 | 43 | 2 | `1` | `2` | `1` (38), `2` (5) |
+| `mOrderCategory` | 0x14 | 43 | 5 | `1` | `5` | `2` (17), `1` (12), `3` (8) |
+| `mEnableFrame` | 0x18 | 43 | 5 | `600` | `27000` | `27000` (18), `1800` (10), `9000` (8) |
+| `mOrderSpID` | 0x1c | 43 | 3 | `0` | `2` | `0` (41), `1` (1), `2` (1) |
+| `mOrderAttrFlag` | 0x20 | 43 | 29 | `0` | `75497608` | `164360` (8), `50463112` (4), `147530` (3) |
+| `mOrderAttrActID` | 0x24 | 43 | 7 | `0` | `3562771128` | `3452816845` (34), `0` (3), `3562771128` (2) |
+| `mActionCancelFlag` | 0x38 | 43 | 3 | `2` | `8` | `2` (38), `4` (4), `8` (1) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/game_common/pw/pw_odr.pao`.
+
 <!-- data-model:statistics end -->
 
 ## References

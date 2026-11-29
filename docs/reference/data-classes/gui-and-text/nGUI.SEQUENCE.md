@@ -21,6 +21,10 @@
 | 0x8 | `nameOffset` | `u32` |  | The offset of the sequence's name in the string pool. |
 | 0x8 | `pName` | `MT_CTSTR` |  | The sequence's name. |
 
+## Values
+
+No `nGUI::SEQUENCE` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cGUIObjRoot::setSequence` (`shared/cGUIObject.cpp`)

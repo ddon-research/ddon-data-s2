@@ -61,7 +61,7 @@ The first 8 of 25 members.
 A stage joint cuts a large field stage into a grid of areas and says which files each area loads: a grid (start, cell size and counts, an area index per cell), one record per area naming its model, collisions, light, navigation mesh, trees, effects and sound, and one record for what stays loaded everywhere. Only 8 field stages have one *(inferred: so that only the areas near the player load, from the grid)*.
 
 <!-- data-model:generated begin -->
-The classes `rStageJoint` holds its data in, from the DWARF layout records: 7 types with 30 fields, 5 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rStageJoint` holds its data in, from the DWARF layout records: 7 types with 30 fields, 5 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rStageJoint.mmd"
@@ -167,6 +167,65 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 487 records in 8 files. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 8 | 487 | 24 | 72 | 106 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/stage/st#/st#/scr/st#/etc/*.sja` | 8 | 487 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `Color.A` |  | 487 | 1 | `255` | `255` | `255` (487) |
+| `Color.B` |  | 487 | 3 | `0` | `255` | `255` (460), `0` (24), `112` (3) |
+| `Color.G` |  | 487 | 5 | `0` | `255` | `255` (434), `0` (41), `125` (6) |
+| `Color.R` |  | 487 | 5 | `0` | `255` | `255` (428), `0` (47), `136` (6) |
+| `Comment` |  | 487 | 1 |  |  | `""` (487) |
+| `EfcColorZoneResId` |  | 487 | 1 | `0` | `0` | `0` (487) |
+| `EfcCtrlZoneResId` |  | 487 | 1 | `0` | `0` | `0` (487) |
+| `EffSbc0` |  | 487 | 333 |  |  | `""` (45), `"scr\fd\collision\ja012_00_e00"` (3), `"scr\fd\collision\ma000_00_e00"` (3) |
+| `EffSbc1` |  | 487 | 4 |  |  | `""` (484), `"scr\fd\collision\ma005_00_e01"` (1), `"scr\fd\collision\ma008_01_e00"` (1) |
+| `EffSbc2` |  | 487 | 2 |  |  | `""` (486), `"scr\fd\collision\ma005_00_e02"` (1) |
+| `Epv` |  | 487 | 25 |  |  | `""` (415), `"effect\epv\st\st\st0100\p_ja004_00"` (5), `"effect\epv\st\st\st0100\p_ja005_00"` (5) |
+| `EpvIndexAlways` |  | 487 | 2 | `-1` | `0` | `-1` (415), `0` (72) |
+| `EpvIndexDay` |  | 487 | 2 | `-1` | `1` | `-1` (415), `1` (72) |
+| `EpvIndexNight` |  | 487 | 2 | `-1` | `2` | `-1` (415), `2` (72) |
+| `IndoorZoneEfcResId` |  | 487 | 1 | `0` | `0` | `0` (487) |
+| `IndoorZoneScrResId` |  | 487 | 1 | `0` | `0` | `0` (487) |
+| `Joint` |  | 487 | 329 |  |  | `[0, 1, -1, -1, -1, -1, …]` (3), `[0, 2, -1, -1, -1, -1, …]` (3), `[0, 3, -1, -1, -1, -1, …]` (3) |
+| `Light` |  | 487 | 13 |  |  | `""` (475), `"scr\fd\sdl\ja006_l00"` (1), `"scr\fd\sdl\ma000_l00"` (1) |
+| `LightAndFogZoneResId` |  | 487 | 1 | `0` | `0` | `0` (487) |
+| `Model` |  | 487 | 25 |  |  | `""` (453), `"scr\fd\sdl\ja000_m00"` (3), `"scr\fd\sdl\ja001_m00"` (3) |
+| `NaviMesh` |  | 487 | 26 |  |  | `""` (459), `"scr\fd\etc\st0101_nav"` (4), `"scr\fd\etc\ja000_nav"` (1) |
+| `PlantTree` |  | 487 | 25 |  |  | `""` (459), `"scr\st0100\etc\st0100_ja012"` (3), `"scr\st0100\etc\st0100_ma000"` (3) |
+| `ScrSbc0` |  | 487 | 251 |  |  | `""` (144), `"scr\fd\collision\ja000_00_h00"` (3), `"scr\fd\collision\ja001_00_h00"` (3) |
+| `ScrSbc1` |  | 487 | 8 |  |  | `""` (475), `"scr\sfd\sfd001\collision\sfd001_00_hg099"` (4), `"scr\fd\collision\ma000_01_h00"` (3) |
+| `ScrSbc2` |  | 487 | 3 |  |  | `""` (484), `"scr\fd\collision\ma000_02_h00"` (2), `"scr\fd\collision\ma005_00_h02"` (1) |
+| `SndInfo` |  | 487 | 27 |  |  | `""` (459), `"sound\etc\st0101\st0101_00"` (2), `"sound\etc\st0101\st0101_23"` (2) |
+| `ZoneStatusResId` |  | 487 | 1 | `0` | `0` | `0` (487) |
+| `ZoneUnitCtrlResId` |  | 487 | 1 |  |  | `[0, 0, 0]` (487) |
+
+#### Classes the extractor names
+
+| Class | Objects |
+| --- | --- |
+| `StageJointInfo` | 487 |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/stage/st0100/st0100/scr/st0100/etc/st0100.sja`.
+
 <!-- data-model:statistics end -->
 
 ## References

@@ -20,6 +20,10 @@
 | 0x10c | `mStartFrame` | `f32` |  | The frame it starts at. *(inferred: the name)* |
 | 0x110 | `mMaterialId` | `u32` |  | The material it animates. *(inferred: the name)* |
 
+## Values
+
+No `cDDMaterialCtrl::cShaderDataAnimation::cAnimData` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cDDMaterialCtrl::cShaderDataAnimation::cAnimData::MyDTI::newInstance` (`shared/cDDMaterialCtrl.cpp`)

@@ -38,6 +38,30 @@
 | --- | --- | --- |
 | `DATA_VERSION` | 2 |  |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cSoundParamOfs` records: 5 records in 1 file. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mVolume` | 0x8 | 5 | 1 | `0` | `0` | `0` (5) |
+| `mPitchShift` | 0xc | 5 | 1 | `0` | `0` | `0` (5) |
+| `mProgramNo` | 0x10 | 5 | 1 | `0` | `0` | `0` (5) |
+| `mPriority` | 0x14 | 5 | 4 | `-20` | `0` | `-20` (2), `-10` (1), `-11` (1) |
+| `mGlobal` | 0x15 | 5 | 1 | `0` | `0` | `0` (5) |
+| `mID1` | 0x16 | 5 | 3 | `0` | `20` | `10` (3), `0` (1), `20` (1) |
+| `mID2` | 0x17 | 5 | 1 | `0` | `0` | `0` (5) |
+| `mID3` | 0x18 | 5 | 1 | `0` | `0` | `0` (5) |
+| `mLimit` | 0x19 | 5 | 1 | `0` | `0` | `0` (5) |
+| `mCenterVol` | 0x1a | 5 | 1 | `0` | `0` | `0` (5) |
+| `mVolCurveId` | 0x1c | 5 | 3 | `1000` | `5000` | `1000` (3), `2000` (1), `5000` (1) |
+| `mEffectCurveId` | 0x1e | 5 | 3 | `1000` | `5000` | `1000` (3), `2000` (1), `5000` (1) |
+| `mLfeCurveId` | 0x20 | 5 | 1 | `0` | `0` | `0` (5) |
+| `mDirectionalCurveId` | 0x22 | 5 | 4 | `0` | `4` | `2` (2), `0` (1), `3` (1) |
+| `mSubmixer` | 0x24 | 5 | 3 | `10` | `50` | `10` (3), `20` (1), `50` (1) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

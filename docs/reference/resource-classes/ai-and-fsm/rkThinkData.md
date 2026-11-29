@@ -39,7 +39,7 @@ An enemy's thinking tables: lists of think records, each a table type, flags, di
 An enemy's think tables: up to 128 tables of rows, each row a set of ranges (distance, angle, height to the target), up to three condition functions and the action it picks when they hold. The names show this much; the values over the 381 files are not decoded here. *(inferred)*
 
 <!-- data-model:generated begin -->
-The classes `rkThinkData` holds its data in, from the DWARF layout records: 2 types with 28 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rkThinkData` holds its data in, from the DWARF layout records: 2 types with 28 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rkThinkData.mmd"
@@ -95,6 +95,8 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (381 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+
 <!-- data-model:statistics end -->
 
 ## References

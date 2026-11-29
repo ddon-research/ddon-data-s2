@@ -18,6 +18,17 @@
 | 0xc | `mMsgIndex` | `u32` |  | The group's name, a message index (0 to 291) into the enemy name text: group 1 is "Goblin", 2 "Goblin Fighter" (`getMsgIndexFromEnemyId`; ddon-extractor's name lookup). |
 | 0x10 | `mEmList` | `MtTypedArray<cEnemyGroup::cEmList>` | 32 | The enemies that share the group's name, an array of `cEnemyGroup::cEmList`: group 2 "Goblin Fighter" holds 65793 and its variants 544784 to 544793. |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cEnemyGroup` records: 292 records in 1 file. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mEnemyGroupId` | 0x8 | 292 | 292 | `1` | `313` | `1` (1), `10` (1), `100` (1) |
+| `mMsgIndex` | 0xc | 292 | 292 | `0` | `291` | `0` (1), `1` (1), `10` (1) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

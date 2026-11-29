@@ -25,6 +25,10 @@
 | `TYPE_ARM` | 0 |  |
 | `TYPE_LEG` | 1 |  |
 
+## Values
+
+No `cIKCtrl` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `allocData` (`rIKCtrl/rIKCtrl.cpp`)

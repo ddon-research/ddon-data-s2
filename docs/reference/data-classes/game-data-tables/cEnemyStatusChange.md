@@ -42,6 +42,26 @@
 | `COMMAND_NUM` | 5 | The number of commands, not a command. |
 | `COMMAND_INVALID` | -1 | No command. |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cEnemyStatusChange` records: 3786 records in 295 files. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mGroupNo` | 0x8 | 3786 | 9 | `0` | `8` | `1` (875), `2` (819), `0` (615) |
+| `mGroupSubNo` | 0xc | 3786 | 17 | `0` | `35` | `0` (1923), `1` (1199), `2` (319) |
+| `mNextGroupSubNo` | 0x10 | 3786 | 17 | `0` | `35` | `0` (2329), `1` (802), `2` (372) |
+| `mNextGroupSubOneGo` | 0x14 | 3786 | 2 |  |  | `false` (3041), `true` (745) |
+| `mType` | 0x18 | 3786 | 14 | `2` | `21` | `13` (671), `4` (657), `8` (518) |
+| `mTypeReverse` | 0x1c | 3786 | 2 |  |  | `false` (3743), `true` (43) |
+| `mRepeatSetting` | 0x20 | 3786 | 5 | `1` | `6` | `2` (1894), `1` (1505), `6` (338) |
+| `mChangeStatus` | 0x24 | 3786 | 9 | `1` | `11` | `3` (737), `1` (687), `2` (672) |
+| `mSelectNo` | 0x28 | 3786 | 17 | `0` | `18` | `0` (1671), `1` (780), `2` (530) |
+| `mSystemParamWait` | 0x40 | 3786 | 1 | `0` | `0` | `0` (3786) |
+| `mBitContrlCommand` | 0x44 | 3786 | 4 | `0` | `4` | `4` (3217), `0` (317), `2` (162) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

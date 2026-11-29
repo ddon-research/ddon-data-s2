@@ -64,7 +64,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 An enemy's scripted reactions: each [`cReaction`](../../data-classes/game-data-tables/cReaction.md) is a [trigger](../../data-classes/game-data-tables/cReaction.cTrigger.md), up to four [conditions](../../data-classes/game-data-tables/cReaction.cCondition.md) (all or any) and up to four weighted [actions](../../data-classes/game-data-tables/cReaction.cAction.md), each with a ground, air and down form. 25 enemies carry a file. See [Enemy behaviour tables](../../../explanation/resources/enemy-behaviour-tables.md).
 
 <!-- data-model:generated begin -->
-The classes `rReaction` holds its data in, from the DWARF layout records: 5 types with 20 fields, 4 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rReaction` holds its data in, from the DWARF layout records: 5 types with 20 fields, 4 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rReaction.mmd"
@@ -127,6 +127,37 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 107 records of `cReaction` in 24 files. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 321 values compared in 24 files.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 24 | 107 | 1 | 4 | 8 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/EM/EM#/obj/em/em#/params/*.rac` | 24 | 107 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mAllCondition` | 0xa8 | 107 | 2 |  |  | `false` (57), `true` (50) |
+| `mForceReaction` | 0x128 | 107 | 4 | `0` | `4` | `0` (50), `4` (28), `2` (27) |
+| `mActPrio` | 0x12c | 107 | 1 | `1` | `1` | `1` (107) |
+| `mOptionFlg` | 0x130 | 107 | 3 | `0` | `4` | `0` (96), `4` (8), `3` (3) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/EM/EM015310/obj/em/em015310/params/em015310.rac`.
+
 <!-- data-model:statistics end -->
 
 ## References

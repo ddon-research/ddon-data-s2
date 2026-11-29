@@ -19,6 +19,19 @@
 | 0x10 | `mGmdIdx` | `u32` |  | The index of the group's name in its GMD message file, 0 to 8. *(the names resolve through it in ddon-extractor)* |
 | 0x14 | `mSortNo` | `u8` |  | The order in the menu: 1 to 80. *(inferred: the field name)* |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cFurnitureGroup` records: 9 records in 1 file. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mID` | 0x8 | 9 | 9 | `1` | `11` | `1` (1), `10` (1), `11` (1) |
+| `mCameraNo` | 0xc | 9 | 9 | `120` | `128` | `120` (1), `121` (1), `122` (1) |
+| `mGmdIdx` | 0x10 | 9 | 9 | `0` | `8` | `0` (1), `1` (1), `2` (1) |
+| `mSortNo` | 0x14 | 9 | 9 | `1` | `80` | `1` (1), `10` (1), `20` (1) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

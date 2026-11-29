@@ -29,6 +29,19 @@
 | 0x50 | `mpMontageRes` | `cResPath<rDDOModelMontage>` | 8 |  |
 | 0x58 | `mpMontageRes2` | `cResPath<rDDOModelMontage>` | 8 |  |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cWeaponResTable` records: 3906 records in 2 files. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mResVer` | 0x8 | 3906 | 1 | `256` | `256` | `256` (3906) |
+| `mIsCheck` | 0xa | 3906 | 1 |  |  | `false` (3906) |
+| `mMTag` | 0xc | 3906 | 1367 | `0` | `1394` | `1` (4), `10` (4), `100` (4) |
+| `mSex` | 0x20 | 3906 | 3 | `0` | `2` | `0` (1488), `1` (1212), `2` (1206) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

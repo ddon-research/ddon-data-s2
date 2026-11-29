@@ -60,7 +60,7 @@ The first 8 of 9 members. † [ddon-extractor](../../glossary.md#ddon-extractor)
 Location data marks the named places of a stage: each record is a circle, optionally narrowed to a sector, that shows the place's name when a player enters it. 188 places over 33 stages; some are safe zones, and some carry a warp point. [rStageInfo](rStageInfo.md)'s `mprLocation` names the file of a stage.
 
 <!-- data-model:generated begin -->
-The classes `rLocationData` holds its data in, from the DWARF layout records: 3 types with 9 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rLocationData` holds its data in, from the DWARF layout records: 3 types with 9 fields, 3 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rLocationData.mmd"
@@ -122,6 +122,41 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 188 records of `rLocationData::Data` in 29 files. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 1316 values compared in 29 files.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 29 | 188 | 1 | 2 | 89 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/stage/st#/st#/scr/st#/etc/*.lcd` | 29 | 188 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mRadius` | 0x20 | 188 | 54 | `350` | `90500` | `4000` (23), `3000` (21), `5000` (21) |
+| `mAngle` | 0x24 | 188 | 133 | `-179.94473` | `179.82306` | `0` (55), `175.41263` (2), `-0.278359` (1) |
+| `mRange` | 0x28 | 188 | 8 | `55` | `360` | `360` (171), `100` (4), `120` (4) |
+| `mMessageNo` | 0x2c | 188 | 167 | `0` | `965` | `0` (10), `658` (3), `682` (3) |
+| `mType` | 0x2e | 188 | 2 | `0` | `1` | `0` (124), `1` (64) |
+| `mWarpPointId` | 0x30 | 188 | 23 | `0` | `23` | `0` (164), `16` (2), `5` (2) |
+| `mSafeZone` | 0x34 | 188 | 2 |  |  | `false` (171), `true` (17) |
+| `mVersion` | 0x38 | 188 | 1 | `0` | `0` | `0` (188) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/stage/st0100/st0100/scr/st0100/etc/st0100.lcd`.
+
 <!-- data-model:statistics end -->
 
 ## References

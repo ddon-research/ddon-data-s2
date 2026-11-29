@@ -49,7 +49,7 @@ The list of tutorial guides: per guide its id, sort order, title message index, 
 The guide's tutorial pages: 174, each with its title, category and the quest that opens it ("Main Quests", in "About Quests", opens with "The Slumbering God"; the names resolve through the guide's messages and the quest list). [Tutorials and guides](../../../explanation/features/tutorials.md) explains them.
 
 <!-- data-model:generated begin -->
-The classes `rTutorialList` holds its data in, from the DWARF layout records: 3 types with 5 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rTutorialList` holds its data in, from the DWARF layout records: 3 types with 5 fields, 3 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rTutorialList.mmd"
@@ -108,6 +108,48 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 174 records in 1 file. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 174 | 174 | 174 | 174 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/tutorial_guide/ui/#_param/tutorial_guide/*.tlt` | 1 | 174 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `Category` |  | 174 | 10 | `0` | `9` | `2` (33), `4` (30), `1` (23) |
+| `CategoryName.En` |  | 174 | 10 |  |  | `"Job Roles"` (33), `"Establishments and Locations"` (30), `"Adventuring Basics"` (23) |
+| `CategoryName.Jp` |  | 174 | 10 |  |  | `"Job Roles"` (33), `"Establishments and Locations"` (30), `"Adventuring Basics"` (23) |
+| `Id` |  | 174 | 174 | `8` | `337` | `100` (1), `102` (1), `103` (1) |
+| `OpenQuestId` |  | 174 | 74 | `1` | `90020401` | `60000012` (9), `3` (8), `60000014` (7) |
+| `OpenQuestName.En` |  | 174 | 72 |  |  | `"The Arisen's Abilities"` (9), `"Envoy of Reconciliation"` (8), `"Reliable Source of Information"` (7) |
+| `OpenQuestName.Jp` |  | 174 | 72 |  |  | `"The Arisen's Abilities"` (9), `"Envoy of Reconciliation"` (8), `"Reliable Source of Information"` (7) |
+| `SortNo` |  | 174 | 172 | `1` | `1006` | `137` (2), `138` (2), `1` (1) |
+| `TitleGmdIdx` |  | 174 | 174 | `0` | `173` | `0` (1), `1` (1), `10` (1) |
+| `TutorialTitleName.En` |  | 174 | 174 |  |  | `"Achievements"` (1), `"Acquiring Combat Manuevers"` (1), `"Advanced Tactics: Alchemist"` (1) |
+| `TutorialTitleName.Jp` |  | 174 | 174 |  |  | `"Achievements"` (1), `"Acquiring Combat Manuevers"` (1), `"Advanced Tactics: Alchemist"` (1) |
+
+#### Classes the extractor names
+
+| Class | Objects |
+| --- | --- |
+| `TutorialNode` | 174 |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/tutorial_guide/ui/00_param/tutorial_guide/tutorial_guide_list.tlt`.
+
 <!-- data-model:statistics end -->
 
 ## References

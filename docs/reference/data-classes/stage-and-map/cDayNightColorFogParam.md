@@ -41,6 +41,10 @@
 | `DNFK_PARTS` | 3 | From a stage part (`rStageCustomPartsEx`) *(inferred: the name)*. |
 | `DNFK_NUM` | 4 | The count of kinds. |
 
+## Values
+
+No `cDayNightColorFogParam` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `aStage::getColorFogPD` (`shared/aStage.cpp`)

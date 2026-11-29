@@ -51,7 +51,7 @@ An [rTbl2](../../formats/rtbl2.md) table of `cVfxLightInfluence` records, read b
 `vfxlightinf.eli` says how strongly the scene's light acts on visual effects: 16 steps, each a light intensity (0 to 5) with five custom values and two environment values. What the custom and environment values scale is not in the evidence.
 
 <!-- data-model:generated begin -->
-The classes `rVfxLightInfluence` holds its data in, from the DWARF layout records: 2 types with 8 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rVfxLightInfluence` holds its data in, from the DWARF layout records: 2 types with 8 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rVfxLightInfluence.mmd"
@@ -102,6 +102,41 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 16 records of `cVfxLightInfluence` in 1 file. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 128 values compared in 1 file.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 16 | 16 | 16 | 16 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/effect_common/effect/*.eli` | 1 | 16 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mLightIntensity` | 0x8 | 16 | 15 | `0` | `5` | `5` (2), `0` (1), `0.1` (1) |
+| `mCustom1` | 0xc | 16 | 13 | `0.07` | `0.99` | `0.08` (2), `0.5` (2), `0.55` (2) |
+| `mCustom2` | 0x10 | 16 | 12 | `0.1` | `0.98` | `0.5` (3), `0.12` (2), `0.45` (2) |
+| `mCustom3` | 0x14 | 16 | 13 | `0` | `1` | `0.9` (2), `0.93` (2), `1` (2) |
+| `mCustom4` | 0x18 | 16 | 13 | `0.04` | `0.5` | `0.45` (3), `0.4` (2), `0.04` (1) |
+| `mCustom6` | 0x1c | 16 | 14 | `0.05` | `0.85` | `0.06` (2), `0.4` (2), `0.05` (1) |
+| `mEnv1` | 0x20 | 16 | 13 | `0.1` | `0.9` | `0.16` (3), `0.17` (2), `0.1` (1) |
+| `mEnv2` | 0x24 | 16 | 14 | `0.005` | `0.4` | `0.4` (3), `0.005` (1), `0.024` (1) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/effect_common/effect/vfxlightinf.eli`.
+
 <!-- data-model:statistics end -->
 
 ## References

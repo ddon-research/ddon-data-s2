@@ -37,7 +37,7 @@ A list of equipment part numbers for the character editor, kept as one block *([
 Which meshes each equipment slot switches on the body. It is the twin of [rPlPartsInfo](rPlPartsInfo.md), for equipment instead of the body: the same header and lists of model part numbers, here 7, one per equipment slot. `rEquipPartsInfo::setEquipPartsDispFlag(parts, flag, pEquip)` maps a slot 0 to 6 through a fixed table to its list and sets or clears each listed part's bit in `cpEquip::mEquipPartsDisp`, the 512 display bits that `rPlPartsInfo::setParts` then copies to the model. The equipment component, its slots and the material controller it reaches are described on [rPlPartsInfo](rPlPartsInfo.md) and their own pages; [Equipment parts](../../../explanation/resources/equipment-parts.md) puts them together.
 
 <!-- data-model:generated begin -->
-The classes `rEquipPartsInfo` holds its data in, from the DWARF layout records: 65 types with 352 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rEquipPartsInfo` holds its data in, from the DWARF layout records: 65 types with 352 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rEquipPartsInfo.mmd"
@@ -218,6 +218,8 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (0 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+
 <!-- data-model:statistics end -->
 
 ## References

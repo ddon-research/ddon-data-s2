@@ -34,6 +34,10 @@
 | 0x90 | `mRefJointNo` | `u32` |  | The joint of `mpSpTarget` the shape follows *(inferred: the name)*. |
 | 0x94 | `mOwnerJointNo` | `u32` |  | The owner's joint the shape follows *(inferred: the name)*. |
 
+## Values
+
+No `cAreaHit` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `AHShapeBox::calcIntersectionLine` (`rGUIMapSetting/cAreaHitElement.cpp`)

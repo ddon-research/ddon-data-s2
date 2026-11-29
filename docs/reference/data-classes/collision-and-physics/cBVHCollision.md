@@ -22,6 +22,10 @@
 | 0x68 | `mpLeafIndexArray` | `u16*` |  | The leaves in tree order, `u16` indices. |
 | 0x70 | `mpBuildOnlineWork` | `cBVHCollision::cWorkBuildOnlineFast*` |  | Work memory for building the tree at run time. |
 
+## Values
+
+No `cBVHCollision` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `rCollision::bulkAllocateMemoryAll` (`shared/rCollision.cpp`)

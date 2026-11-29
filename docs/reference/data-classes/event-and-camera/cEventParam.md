@@ -71,6 +71,27 @@
 | `OM_CTRL_UPDATE` | 3 |  |
 | `OM_CTRL_ARC_LOAD` | 4 |  |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cEventParam` records: 235 records in 1 file. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mType` | 0x8 | 235 | 3 | `0` | `2` | `2` (188), `0` (35), `1` (12) |
+| `mStage` | 0xa | 235 | 62 | `100` | `940` | `201` (48), `100` (25), `120` (11) |
+| `mEvNo` | 0xc | 235 | 53 | `0` | `300` | `0` (55), `5` (43), `10` (22) |
+| `mFlag` | 0xe | 235 | 7 | `0` | `80` | `0` (155), `8` (42), `16` (29) |
+| `mQuestId` | 0x18 | 235 | 1 | `0` | `0` | `0` (235) |
+| `mLightCtrl` | 0x1c | 235 | 3 | `0` | `3` | `0` (217), `1` (13), `3` (5) |
+| `mStartFadeType` | 0x20 | 235 | 2 | `0` | `1` | `0` (233), `1` (2) |
+| `mEndFadeType` | 0x21 | 235 | 2 | `0` | `1` | `0` (232), `1` (3) |
+| `mSubMixerBefore` | 0x22 | 235 | 3 | `-1` | `85` | `-1` (198), `81` (36), `85` (1) |
+| `mSubMixerAfter` | 0x24 | 235 | 3 | `-1` | `86` | `-1` (198), `82` (36), `86` (1) |
+| `mOmAQCScale` | 0x48 | 235 | 12 | `0.1` | `1` | `1` (166), `0.4` (14), `0.5` (14) |
+| `mVersion` | 0x4c | 235 | 1 | `0` | `0` | `0` (235) |
+
 ## Where the code reads it
 
 - `aStage::stopMoveUnitLight` (`shared/aStage.cpp`)

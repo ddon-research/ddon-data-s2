@@ -24,6 +24,24 @@
 | 0x24 | `mCustomLevel2` | `u32` |  | The third skill's level. *(inferred: the field name)* |
 | 0x28 | `mCustomLevel3` | `u32` |  | The fourth skill's level. *(inferred: the field name)* |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cHumanEnemyCustomSkill` records: 56 records in 1 file. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mId` | 0x8 | 56 | 56 | `1` | `57` | `1` (1), `10` (1), `11` (1) |
+| `mCustomSkill0` | 0xc | 56 | 11 | `0` | `12` | `1` (15), `2` (11), `4` (7) |
+| `mCustomSkill1` | 0x10 | 56 | 10 | `0` | `10` | `1` (9), `8` (9), `0` (8) |
+| `mCustomSkill2` | 0x14 | 56 | 9 | `0` | `11` | `0` (21), `8` (10), `5` (8) |
+| `mCustomSkill3` | 0x18 | 56 | 7 | `0` | `8` | `0` (34), `5` (7), `4` (6) |
+| `mCustomLevel0` | 0x1c | 56 | 5 | `0` | `10` | `3` (19), `5` (15), `7` (13) |
+| `mCustomLevel1` | 0x20 | 56 | 5 | `0` | `10` | `3` (17), `5` (14), `7` (13) |
+| `mCustomLevel2` | 0x24 | 56 | 5 | `0` | `10` | `0` (21), `5` (11), `3` (10) |
+| `mCustomLevel3` | 0x28 | 56 | 5 | `0` | `10` | `0` (35), `7` (9), `5` (5) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

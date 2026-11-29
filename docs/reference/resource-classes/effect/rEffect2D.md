@@ -44,7 +44,7 @@ A screen-space (2D) effect drawn to render targets: a parameter block with a fra
 A 2D effect is drawn in screen space, into render targets, rather than placed in the world: a header with its frame rate and unit count, and one parameter block of units, each a textured primitive or a model with its colour, intensity, scale and key frames. The load creates the render targets, the textures, the texture animations and the models the units name. Effect providers show a 2D effect beside their effect lists ([rEffectProvider](rEffectProvider.md)). 92 files.
 
 <!-- data-model:generated begin -->
-The classes `rEffect2D` holds its data in, from the DWARF layout records: 7 types with 65 fields, 4 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rEffect2D` holds its data in, from the DWARF layout records: 7 types with 65 fields, 4 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rEffect2D.mmd"
@@ -367,6 +367,8 @@ A class of 48 bytes (0x30); no base.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (0 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+
 <!-- data-model:statistics end -->
 
 ## References

@@ -59,7 +59,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 An `rCharacterEditPresetPalette` lists the face presets: `preset_eye` (36 entries), `preset_nose` and `preset_mouth` (24 each), each a number and a facial joint preset (`rFacialEditJointPreset`).
 
 <!-- data-model:generated begin -->
-The classes `rCharacterEditPresetPalette` holds its data in, from the DWARF layout records: 3 types with 5 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rCharacterEditPresetPalette` holds its data in, from the DWARF layout records: 3 types with 5 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rCharacterEditPresetPalette.mmd"
@@ -119,6 +119,32 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 84 records of `cCharacterEditPresetPalette` in 3 files. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 3 | 84 | 24 | 24 | 36 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/character_edit_common/obj/pl/pl#/edit/palette/common/*.edt_pset_pal` | 3 | 84 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mUID` | 0x14 | 84 | 36 | `0` | `35` | `0` (3), `1` (3), `10` (3) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/character_edit_common/obj/pl/pl000000/edit/palette/common/preset_eye.edt_pset_pal`.
+
 <!-- data-model:statistics end -->
 
 ## References

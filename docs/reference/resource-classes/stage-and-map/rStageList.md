@@ -54,7 +54,7 @@ The list of every [stage](../../glossary.md#stage) in the game: per stage its nu
 The stage list is the table every other stage table keys into: 371 stages, each with its number (100, 200, … 9001), a type, a recommended level, a version and the index of its name in `stage_list.gmd`. That index is how the game names a stage: stage 100 is [Lestania](../../glossary.md#lestania), 200 The White Dragon Temple, 201 the Audience Chamber. ddon-extractor names the types (a lead): most stages, 292, are dungeons, 55 are safe areas, 11 are fields and 10 are [lobbies](../../glossary.md#lobby). See [How a stage is put together](../../../explanation/resources/stage-structure.md).
 
 <!-- data-model:generated begin -->
-The classes `rStageList` holds its data in, from the DWARF layout records: 3 types with 5 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rStageList` holds its data in, from the DWARF layout records: 3 types with 5 fields, 3 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rStageList.mmd"
@@ -115,6 +115,46 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 371 records in 1 file. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 371 | 371 | 371 | 371 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/base/scr/*.slt` | 1 | 371 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `MessageId` |  | 371 | 371 | `0` | `370` | `0` (1), `1` (1), `10` (1) |
+| `RecommendLevel` |  | 371 | 57 | `0` | `80` | `0` (218), `75` (11), `68` (9) |
+| `StageId` |  | 371 | 371 | `1` | `472` | `1` (1), `10` (1), `100` (1) |
+| `StageName.En` |  | 371 | 332 |  |  | `"House"` (15), `"Ancient Place of Rituals"` (4), `"Gritten Fort"` (4) |
+| `StageName.Jp` |  | 371 | 332 |  |  | `"House"` (15), `"Ancient Place of Rituals"` (4), `"Gritten Fort"` (4) |
+| `StageNo` |  | 371 | 371 | `0` | `9001` | `0` (1), `1` (1), `10` (1) |
+| `Type` |  | 371 | 5 | `0` | `4` | `4` (292), `3` (55), `2` (11) |
+| `TypeName` |  | 371 | 5 |  |  | `"STAGE_TYPE_DUNGEON"` (292), `"STAGE_TYPE_SAFE_AREA"` (55), `"STAGE_TYPE_FIELD"` (11) |
+| `Version` |  | 371 | 8 | `256` | `8240` | `256` (178), `512` (37), `258` (36) |
+
+#### Classes the extractor names
+
+| Class | Objects |
+| --- | --- |
+| `StageListInfo` | 371 |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/base/scr/stage_list.slt`.
+
 <!-- data-model:statistics end -->
 
 ## References

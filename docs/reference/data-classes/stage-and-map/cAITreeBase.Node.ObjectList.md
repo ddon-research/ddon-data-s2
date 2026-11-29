@@ -18,6 +18,10 @@
 | 0x0 | `mParam` | `u32` |  | A value kept with the object *(inferred: a navigation node's index)*. |
 | 0x8 | `mpObj` | `MtObject*` |  | The object. |
 
+## Values
+
+No `cAITreeBase::Node::ObjectList` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 No function outside these classes' own methods names them.

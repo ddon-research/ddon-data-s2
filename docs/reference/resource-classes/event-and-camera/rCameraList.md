@@ -44,7 +44,7 @@ The camera cuts of one cut scene: per camera, the motion curves of its position,
 A camera list holds the camera cuts of one cut scene. Its file is one block relocated in place: a header with the number of cameras, then per camera its length in frames and four curves, the position, the look-at point, the rotation and the field of view, each an `nMotion` curve of the same kind the motion lists use for joints ([rMotionList](../animation-and-motion/rMotionList.md)). The 37 files sit beside the events' timelines, and the [rScheduler](rScheduler.md) of an event creates its camera list as a resource.
 
 <!-- data-model:generated begin -->
-The classes `rCameraList` holds its data in, from the DWARF layout records: 5 types with 37 fields, 1 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rCameraList` holds its data in, from the DWARF layout records: 5 types with 37 fields, 1 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rCameraList.mmd"
@@ -121,6 +121,8 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (37 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+
 <!-- data-model:statistics end -->
 
 ## References

@@ -56,6 +56,8 @@ This section follows a guide from the event that opens it to the page on the scr
 
 The [file reference](../../reference/tutorials/files.md) has every count.
 
+**Data classes.** Every class these files hold is nested in its resource class and documented in that class's data model: [`rGUIMessage::HASH_TABLE_NODE`](../../reference/resource-classes/gui-and-text/rGUIMessage.md#data-model), [`rGUIMessage::INDEX`](../../reference/resource-classes/gui-and-text/rGUIMessage.md#data-model), [`rSituationMsgCtrl::cSituationData`](../../reference/resource-classes/gui-and-text/rSituationMsgCtrl.md#data-model).
+
 ## Naming
 
 A guide's files are found from its number. A guide is one number, `cTutorialNode::mId`, from 8 to 337 (174 numbers, not consecutive). It names its archive `tguide/tutorial_guide_<n>.arc`, its pages `tutorial_guide_<n>.tdm` and its texts `tutorial_guide_step<n>.gmd`; the ELF formats the archive as `tutorial_guide_%d`. All 174 page files match a node's number, and the list's 174 nodes have an archive each.

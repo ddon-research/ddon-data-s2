@@ -60,7 +60,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 An `rCharacterEditModelPalette` lists the hair and beard models the editor offers: `pl_hair`, `pl_beard` for players and `npc_hair`, `npc_beard`, `npc_one_*` for NPCs, 268 entries (76 player hair styles, 25 player beards). Each is a number, a model path and whether the random button may pick it.
 
 <!-- data-model:generated begin -->
-The classes `rCharacterEditModelPalette` holds its data in, from the DWARF layout records: 3 types with 6 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rCharacterEditModelPalette` holds its data in, from the DWARF layout records: 3 types with 6 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rCharacterEditModelPalette.mmd"
@@ -120,6 +120,35 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 268 records of `cCharacterEditModelPalette` in 6 files. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 6 | 268 | 25 | 26 | 91 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/character_edit_common/obj/pl/pl#/edit/palette/np/*.edt_mod_pal` | 2 | 50 |
+| `nativePC/rom/character_edit_common/obj/pl/pl#/edit/palette/np_one/*.edt_mod_pal` | 2 | 117 |
+| `nativePC/rom/character_edit_common/obj/pl/pl#/edit/palette/pl/*.edt_mod_pal` | 2 | 101 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mUID` | 0x14 | 268 | 119 | `0` | `2023` | `0` (5), `1` (5), `10` (5) |
+| `mRandom` | 0x20 | 268 | 4 | `0` | `3` | `0` (200), `1` (40), `2` (24) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/character_edit_common/obj/pl/pl000000/edit/palette/np/npc_beard.edt_mod_pal`.
+
 <!-- data-model:statistics end -->
 
 ## References

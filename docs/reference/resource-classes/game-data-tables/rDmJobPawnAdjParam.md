@@ -58,7 +58,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`. The 
 An `rDmJobPawnAdjParam` (`dmJobPawnAdj.dja_pawn`) holds, per job, a pawn's multipliers on base physical and magic attack (2 or 3) and its stagger and knock-back bonus (1.75 for the Seeker to 7 for the Warrior). `getDmJobPawnAdjParam(jobID)` finds the row.
 
 <!-- data-model:generated begin -->
-The classes `rDmJobPawnAdjParam` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rDmJobPawnAdjParam` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rDmJobPawnAdjParam.mmd"
@@ -110,6 +110,35 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 10 records of `cDmJobPawnAdjParam` in 1 file. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 10 | 10 | 10 | 10 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/game_common/obj/pl/pl#/param/etc/*.dja_pawn` | 1 | 10 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mJobType` | 0x8 | 10 | 10 | `1` | `10` | `1` (1), `10` (1), `2` (1) |
+| `mBaseAttackAdj` | 0xc | 10 | 2 | `2` | `3` | `3` (7), `2` (3) |
+| `mBaseMagicAttackAdj` | 0x10 | 10 | 2 | `2` | `3` | `2` (5), `3` (5) |
+| `mBaseBlowShrinkAdj` | 0x14 | 10 | 5 | `1.75` | `7` | `3.5` (4), `2.625` (2), `5.25` (2) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/game_common/obj/pl/pl000000/param/etc/dmJobPawnAdj.dja_pawn`.
+
 <!-- data-model:statistics end -->
 
 ## References

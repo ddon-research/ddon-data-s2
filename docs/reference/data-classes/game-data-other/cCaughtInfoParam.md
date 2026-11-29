@@ -19,6 +19,17 @@
 | 0x10 | `mConstOffsetPos` | `MtVector3` | 16 | The fixed offset of the caught body from the catcher. *(inferred: the name)* |
 | 0x20 | `mConstOffsetAngle` | `MtVector3` | 16 | The fixed rotation of the caught body. *(inferred: the name)* |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cCaughtInfoParam` records: 549 records in 197 files. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mCatchType` | 0x8 | 549 | 20 | `1` | `21` | `10` (169), `1` (168), `17` (168) |
+| `mCaughtActionTblNo` | 0xc | 549 | 8 | `0` | `7` | `2` (232), `3` (168), `6` (104) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rCaughtInfoParam.cpp`)

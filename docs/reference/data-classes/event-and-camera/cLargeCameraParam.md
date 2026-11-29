@@ -43,6 +43,20 @@
 | --- | --- | --- |
 | `DATA_VERSION` | 3 |  |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cLargeCameraParam` records: 137 records in 1 file. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mEmId` | 0x8 | 137 | 137 | `66310` | `545044` | `132098` (1), `132099` (1), `132352` (1) |
+| `mRange1` | 0xc | 137 | 7 | `800` | `8000` | `800` (47), `1000` (37), `1200` (22) |
+| `mRange2` | 0x10 | 137 | 8 | `1000` | `10000` | `1000` (46), `1400` (37), `1600` (22) |
+| `mCamera` | 0x14 | 137 | 6 | `0` | `5` | `1` (49), `0` (44), `2` (27) |
+| `mGroup` | 0x18 | 137 | 2 |  |  | `false` (119), `true` (18) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

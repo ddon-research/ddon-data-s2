@@ -21,6 +21,10 @@
 | 0x10 | `pathOffset` | `u32` |  | The offset of the package's path in the string pool, 0xffffffff for none. |
 | 0x10 | `path` | `MT_CTSTR` |  | The message package's path. |
 
+## Values
+
+No `nGUI::MESSAGE` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `rGUI::clear` (`rGUI/rGUI.cpp`)

@@ -59,7 +59,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 When an enemy enrages: [`cRage`](../../data-classes/game-data-tables/cRage.md) bands of HP percentage in which the enemy enters `MIND_ANGER`, with the longest it stays so. 105 enemies carry a file. See [Enemy behaviour tables](../../../explanation/resources/enemy-behaviour-tables.md).
 
 <!-- data-model:generated begin -->
-The classes `rRageTable` holds its data in, from the DWARF layout records: 2 types with 8 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rRageTable` holds its data in, from the DWARF layout records: 2 types with 8 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rRageTable.mmd"
@@ -111,6 +111,41 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 196 records of `cRage` in 97 files. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 784 values compared in 97 files.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 97 | 196 | 1 | 2 | 3 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/EM/EM#/obj/em/em#/params/*.rag` | 97 | 196 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mEnable` | 0x8 | 196 | 1 |  |  | `true` (196) |
+| `mStatusStartHpPer` | 0xc | 196 | 16 | `0` | `100` | `85` (64), `25` (38), `30` (24) |
+| `mStatusEndHpPer` | 0x10 | 196 | 10 | `0` | `75` | `0` (81), `65` (59), `10` (14) |
+| `mMindStatus` | 0x14 | 196 | 2 | `0` | `1` | `1` (190), `0` (6) |
+| `mMindStatusFrameMax` | 0x18 | 196 | 4 | `0` | `7200` | `0` (184), `100` (6), `1800` (3) |
+| `mMindStatusForced` | 0x1c | 196 | 1 |  |  | `false` (196) |
+| `mMindStatusFrame` | 0x20 | 196 | 1 | `0` | `0` | `0` (196) |
+| `mNowMindStatus` | 0x24 | 196 | 1 | `0` | `0` | `0` (196) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/EM/EM015000/obj/em/em015000/params/em015000.rag`.
+
 <!-- data-model:statistics end -->
 
 ## References

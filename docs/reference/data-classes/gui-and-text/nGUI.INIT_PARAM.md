@@ -26,6 +26,10 @@
 | 0x18 | `bValue` | `bool` |  | The value read as a `bool`. |
 | 0x18 | `iValue` | `s32` |  | The value read as an `s32`. |
 
+## Values
+
+No `nGUI::INIT_PARAM` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cGUIInstAnimation::init` (`shared/cGUIInstance.cpp`)

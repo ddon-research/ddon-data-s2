@@ -62,7 +62,7 @@ The header holds the other damage tables, among them [rCalcDamageLvAdj](rCalcDam
 How far a hit character flies: 48 [`cShrinkBlowValue`](../../data-classes/game-data-tables/cShrinkBlowValue.md) motions per damage type (blow, launch, slam, collapse and their air forms) and level (low to very high), with horizontal and vertical speed and gravity. See [Combat](../../../explanation/features/combat.md).
 
 <!-- data-model:generated begin -->
-The classes `rShrinkBlowValue` holds its data in, from the DWARF layout records: 2 types with 6 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rShrinkBlowValue` holds its data in, from the DWARF layout records: 2 types with 6 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rShrinkBlowValue.mmd"
@@ -115,6 +115,39 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 48 records of `cShrinkBlowValue` in 1 file. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 288 values compared in 1 file.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 48 | 48 | 48 | 48 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/game_common/etc/*.sbv` | 1 | 48 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mDamageType` | 0x8 | 48 | 13 | `0` | `261` | `2` (4), `258` (4), `259` (4) |
+| `mLv` | 0xc | 48 | 4 | `1` | `4` | `1` (13), `2` (13), `3` (13) |
+| `mSpeedXZ` | 0x10 | 48 | 12 | `0` | `68.3` | `3` (14), `0` (13), `22.2` (6) |
+| `mAccelerateXZ` | 0x14 | 48 | 3 | `-3.25` | `0` | `-0.1` (26), `0` (13), `-3.25` (9) |
+| `mSpeedY` | 0x18 | 48 | 14 | `-100` | `68.25` | `0` (18), `15` (6), `24.9` (6) |
+| `mGravityY` | 0x1c | 48 | 2 | `-4` | `-3.25` | `-3.25` (36), `-4` (12) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/game_common/etc/shrinkBlowValue.sbv`.
+
 <!-- data-model:statistics end -->
 
 ## References

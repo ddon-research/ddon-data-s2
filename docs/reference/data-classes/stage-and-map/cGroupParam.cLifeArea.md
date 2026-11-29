@@ -17,6 +17,10 @@
 | --- | --- | --- | --- | --- |
 | 0x8 | `mShapeList` | `MtTypedArray<AreaHitShape>` | 32 | The life area's shapes: a `u32` count, then that many `AreaHitShape` records (`cLifeArea::load`). |
 
+## Values
+
+No `cGroupParam::cLifeArea` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cGroupParam::cLifeArea::MyDTI::newInstance` (`shared/rLayoutGroupParam.cpp`)

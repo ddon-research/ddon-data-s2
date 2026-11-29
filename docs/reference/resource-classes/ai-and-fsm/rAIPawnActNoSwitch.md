@@ -59,7 +59,7 @@ The class has no `save`; the [round trip](../../glossary.md#round-trip) uses the
 A pawn reacts to what enemies do: this table maps an enemy action number to the pawn action it answers with, and flags of the switch's type. The names are the evidence; ddon-extractor reads the same three fields. *(inferred)*
 
 <!-- data-model:generated begin -->
-The classes `rAIPawnActNoSwitch` holds its data in, from the DWARF layout records: 3 types with 4 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rAIPawnActNoSwitch` holds its data in, from the DWARF layout records: 3 types with 4 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rAIPawnActNoSwitch.mmd"
@@ -114,6 +114,35 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 182 records of `cAIPawnActNoSwitch` in 11 files. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 364 values compared in 11 files.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 11 | 182 | 12 | 15 | 23 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/pawn/pw/*.pas` | 11 | 182 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mEmActNo` | 0x8 | 182 | 42 | `0` | `4209` | `4096` (10), `4097` (10), `4098` (10) |
+| `mPwActNo` | 0xc | 182 | 146 | `18618877` | `4294102298` | `1950224573` (10), `2385587678` (10), `821632837` (5) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/pawn/pw/pw_act_sw_00.pas`.
+
 <!-- data-model:statistics end -->
 
 ## References

@@ -19,6 +19,10 @@
 | 0x0 | `nextIndex` | `u32` |  | The index of the flow node the input leads to. |
 | 0x0 | `nextAdrs` | `nGUI::FLOW*` |  | That flow node (`setData`). |
 
+## Values
+
+No `nGUI::INPUT_CONDITION` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `rGUI::setData` (`rGUI/rGUI.cpp`)

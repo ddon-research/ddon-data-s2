@@ -61,7 +61,7 @@ The 2 members the dump does not print (`mPos`, `mAngle`) are left out. [ddon-ext
 What stands in the player's room: each [`cFurnitureData`](../../data-classes/game-data-tables/cFurnitureData.md) places one object at a position and angle in the room stage `st0211`, 114 in all. The furniture system's other tables are in [My room data](../../../explanation/resources/my-room-data.md).
 
 <!-- data-model:generated begin -->
-The classes `rFurnitureData` holds its data in, from the DWARF layout records: 2 types with 3 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rFurnitureData` holds its data in, from the DWARF layout records: 2 types with 3 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rFurnitureData.mmd"
@@ -114,6 +114,47 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 114 records of `cFurnitureData` in 1 file. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON differs on 114 of 114 values compared in 1 file; the dump's values stand (the first 10 listed):
+
+| File | Record | Field | Key | Dump | Extractor |
+| --- | --- | --- | --- | --- | --- |
+| `nativePC/rom/MyRoom/scr/st0211/etc/st0211.fnd` | 0 | `mOmId` | `OmId` | `502930` | `0` |
+| `nativePC/rom/MyRoom/scr/st0211/etc/st0211.fnd` | 1 | `mOmId` | `OmId` | `502931` | `0` |
+| `nativePC/rom/MyRoom/scr/st0211/etc/st0211.fnd` | 2 | `mOmId` | `OmId` | `502932` | `0` |
+| `nativePC/rom/MyRoom/scr/st0211/etc/st0211.fnd` | 3 | `mOmId` | `OmId` | `502933` | `0` |
+| `nativePC/rom/MyRoom/scr/st0211/etc/st0211.fnd` | 4 | `mOmId` | `OmId` | `502934` | `0` |
+| `nativePC/rom/MyRoom/scr/st0211/etc/st0211.fnd` | 5 | `mOmId` | `OmId` | `502935` | `0` |
+| `nativePC/rom/MyRoom/scr/st0211/etc/st0211.fnd` | 6 | `mOmId` | `OmId` | `502936` | `0` |
+| `nativePC/rom/MyRoom/scr/st0211/etc/st0211.fnd` | 7 | `mOmId` | `OmId` | `502940` | `0` |
+| `nativePC/rom/MyRoom/scr/st0211/etc/st0211.fnd` | 8 | `mOmId` | `OmId` | `502937` | `0` |
+| `nativePC/rom/MyRoom/scr/st0211/etc/st0211.fnd` | 9 | `mOmId` | `OmId` | `502938` | `0` |
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 114 | 114 | 114 | 114 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/MyRoom/scr/st#/etc/*.fnd` | 1 | 114 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mOmId` | 0x8 | 114 | 114 | `502930` | `525120` | `502930` (1), `502931` (1), `502932` (1) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/MyRoom/scr/st0211/etc/st0211.fnd`.
+
 <!-- data-model:statistics end -->
 
 ## References

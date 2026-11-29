@@ -18,6 +18,10 @@
 | 0x0 | `mLeafNum` | `u16` |  |  |
 | 0x4 | `mLeafStart` | `u32` |  |  |
 
+## Values
+
+No `cGridCollision::StaticGridInfo` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cGridCollision::getGridStaticInfoLeafIndex` (`shared/cGridCollision.cpp`)

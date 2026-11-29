@@ -64,6 +64,10 @@
 | 0x1d8 | `mShakeRateSequence` | `f32` |  | The shake-off rate in a sequence. *(inferred: the name)* |
 | 0x1dc | `mScaleDispGui` | `f32` |  | The scale shown in the interface. *(inferred: the name)* |
 
+## Values
+
+No `cCharParamEnemy` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cpAltitudeFallCtrl::setCharParamEnemy` (`shared/cpAltitudeFallCtrl.cpp`)

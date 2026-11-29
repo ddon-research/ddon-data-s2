@@ -58,7 +58,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 An `rEmScrAdjust` (`em.em_scr_adj`) holds seven rows of a radius, a height, a fall limit and a slope check range *(inferred from the names; the rows are not keyed, and no reader beyond the load)*.
 
 <!-- data-model:generated begin -->
-The classes `rEmScrAdjust` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rEmScrAdjust` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rEmScrAdjust.mmd"
@@ -108,6 +108,35 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 7 records of `cEmScrAdjust` in 1 file. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 7 | 7 | 7 | 7 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/em_common/obj/em/emParams/*.em_scr_adj` | 1 | 7 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mRadius` | 0x8 | 7 | 7 | `0` | `400` | `0` (1), `150` (1), `30` (1) |
+| `mHeight` | 0xc | 7 | 5 | `0` | `500` | `0` (2), `100` (2), `200` (1) |
+| `mFallLimit` | 0x10 | 7 | 5 | `0` | `200` | `50` (3), `0` (1), `130` (1) |
+| `mNormalCheckRange` | 0x14 | 7 | 2 | `-1` | `60` | `-1` (4), `60` (3) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/em_common/obj/em/emParams/em.em_scr_adj`.
+
 <!-- data-model:statistics end -->
 
 ## References

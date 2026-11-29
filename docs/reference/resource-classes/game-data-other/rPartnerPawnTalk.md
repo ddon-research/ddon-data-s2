@@ -51,7 +51,7 @@ What a partner [pawn](../../glossary.md#pawn) says in the player's room: lists o
 The lines a partner pawn says in the player's room: 6 sets of lines, each line a message number and its kind (ddon-extractor's names: a greeting, a talk).
 
 <!-- data-model:generated begin -->
-The classes `rPartnerPawnTalk` holds its data in, from the DWARF layout records: 5 types with 4 fields, 5 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rPartnerPawnTalk` holds its data in, from the DWARF layout records: 5 types with 4 fields, 5 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rPartnerPawnTalk.mmd"
@@ -123,6 +123,41 @@ No function outside these classes' own methods names them.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 6 records in 1 file. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 6 | 6 | 6 | 6 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/MyRoom/etc/npc/*.ppt` | 1 | 6 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `TalkList[].Talk` |  | 159 | 40 | `13` | `59` | `13` (6), `14` (6), `18` (6) |
+| `TalkList[].Type` |  | 159 | 2 | `0` | `1` | `1` (132), `0` (27) |
+| `TalkList[].TypeName` |  | 159 | 2 |  |  | `"TYPE_TALK"` (132), `"TYPE_GREETING"` (27) |
+
+#### Classes the extractor names
+
+| Class | Objects |
+| --- | --- |
+| `PartnerPawnTalkInfo` | 6 |
+| `PartnerPawnTalkInfoData` | 159 |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/MyRoom/etc/npc/PartnerPawnTalk.ppt`.
+
 <!-- data-model:statistics end -->
 
 ## References

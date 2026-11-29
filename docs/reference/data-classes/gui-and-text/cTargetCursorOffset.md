@@ -18,6 +18,17 @@
 | 0xc | `mJointNo` | `s32` |  | The joint the cursor follows (4 for a goblin). *(inferred: the name)* |
 | 0x10 | `mOffsetFromJoint` | `MtVector3` | 16 | The cursor's offset from the joint (0, 60, 0 for a goblin). *(inferred: the name)* |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cTargetCursorOffset` records: 379 records in 1 file. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mId` | 0x8 | 379 | 379 | `10100` | `100104` | `100104` (1), `10100` (1), `10101` (1) |
+| `mJointNo` | 0xc | 379 | 14 | `0` | `210` | `4` (284), `145` (39), `0` (20) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

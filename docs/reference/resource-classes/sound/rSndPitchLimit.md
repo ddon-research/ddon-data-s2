@@ -49,7 +49,7 @@ An [rTbl2](../../formats/rtbl2.md) table of `cSndPitchLimitData` records, read b
 The pitch limit files bound the voice pitch the character editor offers: one record per voice type (1 to 12) and sex, each with an upper and a lower limit, 120 and -120 in every record; one file for player characters (24 records) and one for pawns (18).
 
 <!-- data-model:generated begin -->
-The classes `rSndPitchLimit` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rSndPitchLimit` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rSndPitchLimit.mmd"
@@ -101,6 +101,35 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 42 records of `cSndPitchLimitData` in 2 files. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 2 | 42 | 18 | 24 | 24 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/character_edit_select/sound/etc/*.spl` | 2 | 42 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mVoiceType` | 0x8 | 42 | 12 | `1` | `12` | `1` (4), `2` (4), `3` (4) |
+| `mSex` | 0xc | 42 | 2 | `0` | `1` | `0` (21), `1` (21) |
+| `mLimitUpper` | 0x10 | 42 | 1 | `120` | `120` | `120` (42) |
+| `mLimitDowner` | 0x14 | 42 | 1 | `-120` | `-120` | `-120` (42) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/character_edit_select/sound/etc/voice_pitch.spl`.
+
 <!-- data-model:statistics end -->
 
 ## References

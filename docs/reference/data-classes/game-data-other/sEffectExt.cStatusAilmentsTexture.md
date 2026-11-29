@@ -19,6 +19,10 @@
 | 0x8 | `mpNormalMap` | `rTexture*` |  | Its normal map. *(inferred: the name)* |
 | 0x10 | `mpSpecularMap` | `rTexture*` |  | Its specular map. *(inferred: the name)* |
 
+## Values
+
+No `sEffectExt::cStatusAilmentsTexture` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cDDMaterialCtrl::cShaderDataErosion::MyDTI::newInstance` (`shared/cDDMaterialCtrl.cpp`)

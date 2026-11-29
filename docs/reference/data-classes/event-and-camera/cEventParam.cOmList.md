@@ -21,6 +21,10 @@
 | 0x10 | `mGroupNo` | `s16` |  | The layout group the object belongs to. *(inferred: the name)* |
 | 0x12 | `mSetId` | `s16` |  | The object's record id in that layout. *(inferred: the name)* |
 
+## Values
+
+No `cEventParam::cOmList` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cEventParam::cOmList::MyDTI::newInstance` (`shared/rEventParam.cpp`)

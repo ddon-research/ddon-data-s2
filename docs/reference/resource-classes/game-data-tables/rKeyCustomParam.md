@@ -69,7 +69,7 @@ The first 8 of 10 members. `mKey` 87, 83, 65, 68 and 32 read as the characters W
 The [PC client](../../glossary.md#pc-client)'s key bindings: each [`cKeyCustomParam`](../../data-classes/game-data-tables/cKeyCustomParam.md) binds one command to a key, a mouse button and pad buttons, with the `KBM_FLAG_BIT_*` and `PAD_FLAG_BIT_*` flags (modifiers, long press, rebindable or not). One full preset and one preset per job. The key codes are not resolved.
 
 <!-- data-model:generated begin -->
-The classes `rKeyCustomParam` holds its data in, from the DWARF layout records: 2 types with 10 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rKeyCustomParam` holds its data in, from the DWARF layout records: 2 types with 10 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rKeyCustomParam.mmd"
@@ -123,6 +123,42 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 244 records of `cKeyCustomParam` in 12 files. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 12 | 244 | 9 | 11 | 125 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/keycustom/key_preset#/keycustom/*.kcp` | 11 | 119 |
+| `nativePC/rom/keycustom/key_custom/keycustom/*.kcp` | 1 | 125 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mKbc` | 0x8 | 244 | 126 | `0` | `129` | `0` (119), `1` (1), `10` (1) |
+| `mOverlapGroup` | 0xa | 244 | 15 | `0` | `20` | `0` (129), `2` (26), `1` (24) |
+| `mGmdId` | 0xc | 244 | 1 | `0` | `0` | `0` (244) |
+| `mKbmFlags` | 0x10 | 244 | 18 | `0` | `33294` | `0` (147), `1` (20), `513` (20) |
+| `mKey` | 0x12 | 244 | 51 | `0` | `123` | `0` (121), `70` (13), `81` (13) |
+| `mBtn` | 0x14 | 244 | 6 | `0` | `8192` | `0` (153), `1` (40), `2` (38) |
+| `mPadFlags` | 0x16 | 244 | 11 | `0` | `32775` | `0` (162), `1` (25), `7` (17) |
+| `mPadFlags2` | 0x18 | 244 | 3 | `0` | `65` | `0` (239), `65` (3), `1` (2) |
+| `mPad` | 0x1c | 244 | 25 | `0` | `8388608` | `0` (162), `8192` (9), `4096` (8) |
+| `mPad2` | 0x20 | 244 | 4 | `0` | `16384` | `0` (239), `2048` (2), `8192` (2) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/keycustom/key_custom/keycustom/key_custom_preset00.kcp`.
+
 <!-- data-model:statistics end -->
 
 ## References

@@ -58,7 +58,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 Which tool opens which gathering point: [`cGatheringItem`](../../data-classes/game-data-tables/cGatheringItem.md) records pair a tool of the item list with a gathering type, the pickaxes (57, 9401, 9404), lumber knives (58, 9402, 9405) and lockpicks (9403, 9406) of the whole game.
 
 <!-- data-model:generated begin -->
-The classes `rGatheringItem` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rGatheringItem` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rGatheringItem.mmd"
@@ -109,6 +109,35 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 24 records of `cGatheringItem` in 1 file. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 48 values compared in 1 file.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 24 | 24 | 24 | 24 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/game_common/param/*.gat` | 1 | 24 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mItemNo` | 0x8 | 24 | 9 | `57` | `9406` | `9404` (6), `9401` (4), `9405` (3) |
+| `mType` | 0xc | 24 | 12 | `1` | `14` | `1` (3), `12` (3), `5` (3) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/game_common/param/gathering_item.gat`.
+
 <!-- data-model:statistics end -->
 
 ## References

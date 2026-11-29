@@ -55,7 +55,7 @@ A table that pairs a joint-area id with an area id: which area each joint area b
 Area info joint area pairs a joint-area id with an area. The names show this much; what a joint area is in the game is not established here.
 
 <!-- data-model:generated begin -->
-The classes `rAreaInfoJointArea` holds its data in, from the DWARF layout records: 3 types with 2 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rAreaInfoJointArea` holds its data in, from the DWARF layout records: 3 types with 2 fields, 3 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rAreaInfoJointArea.mmd"
@@ -110,6 +110,41 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 24 records in 1 file. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 24 | 24 | 24 | 24 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/game_common/scr/*.arj` | 1 | 24 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `AreaId` |  | 24 | 24 | `0` | `23` | `0` (1), `1` (1), `10` (1) |
+| `Majaid` |  | 24 | 11 | `1` | `11` | `1` (4), `3` (3), `4` (3) |
+| `AreaName.En` |  | 17 | 17 |  |  | `"Betland Plains"` (1), `"Bloodbane Isle"` (1), `"Breya Coast"` (1) |
+| `AreaName.Jp` |  | 17 | 17 |  |  | `"Betland Plains"` (1), `"Bloodbane Isle"` (1), `"Breya Coast"` (1) |
+
+#### Classes the extractor names
+
+| Class | Objects |
+| --- | --- |
+| `AreaInfoJointArea` | 24 |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/game_common/scr/area_ja_list.arj`.
+
 <!-- data-model:statistics end -->
 
 ## References

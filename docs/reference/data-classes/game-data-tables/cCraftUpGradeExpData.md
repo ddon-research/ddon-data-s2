@@ -24,6 +24,16 @@
 | --- | --- | --- |
 | `DATA_VERSION` | 1 | The file version: `load` fails unless the `u32` at offset 0 equals it (`getDataVersion()`, [rTbl2](../../formats/rtbl2.md)). |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cCraftUpGradeExpData` records: 18 records in 3 files. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mExpMax` | 0x8 | 18 | 6 | `0` | `1500` | `0` (3), `1000` (3), `1500` (3) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

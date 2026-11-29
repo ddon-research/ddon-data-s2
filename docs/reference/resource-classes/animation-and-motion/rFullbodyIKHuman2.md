@@ -37,7 +37,7 @@ A full-body inverse-kinematics setup for a humanoid skeleton, used by the player
 A full-body IK setup ties a solver's 27 body points to a humanoid model's joints and says how far the upper body, lower body, spine and collarbones may turn and move to reach the limbs' goals and a look-at target. It is stored as an XFS object, for the player model and for two-legged enemies; [rIKCtrl](rIKCtrl.md) names it. The meanings rest on the member names.
 
 <!-- data-model:generated begin -->
-The classes `rFullbodyIKHuman2` holds its data in, from the DWARF layout records: 3 types with 4 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rFullbodyIKHuman2` holds its data in, from the DWARF layout records: 3 types with 4 fields, 3 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rFullbodyIKHuman2.mmd"
@@ -125,6 +125,8 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (2 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+
 <!-- data-model:statistics end -->
 
 ## References

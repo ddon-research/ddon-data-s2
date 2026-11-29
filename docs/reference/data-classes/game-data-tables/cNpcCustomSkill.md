@@ -33,6 +33,25 @@
 | --- | --- | --- |
 | `DATA_VERSION` | 5 | The format version the load expects; the file carries it first. *(the enumerator; the r* page's At a glance)* |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cNpcCustomSkill` records: 48 records in 1 file. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mThinkId` | 0x8 | 48 | 48 | `0` | `1080` | `0` (1), `100` (1), `1001` (1) |
+| `mCustomSkill1` | 0xc | 48 | 11 | `0` | `12` | `1` (18), `3` (7), `5` (6) |
+| `mCustomSkill2` | 0xe | 48 | 11 | `0` | `255` | `2` (9), `5` (9), `6` (7) |
+| `mCustomSkill3` | 0x10 | 48 | 11 | `0` | `255` | `255` (21), `5` (7), `10` (4) |
+| `mCustomSkill4` | 0x12 | 48 | 13 | `0` | `255` | `255` (28), `12` (3), `10` (2) |
+| `mCustomSkillLv1` | 0x14 | 48 | 7 | `0` | `10` | `3` (21), `7` (9), `10` (7) |
+| `mCustomSkillLv2` | 0x16 | 48 | 9 | `0` | `10` | `3` (14), `7` (9), `10` (7) |
+| `mCustomSkillLv3` | 0x18 | 48 | 9 | `0` | `10` | `1` (19), `7` (11), `8` (4) |
+| `mCustomSkillLv4` | 0x1a | 48 | 6 | `0` | `10` | `1` (23), `7` (10), `8` (5) |
+| `mNormalSkillBit` | 0x1c | 48 | 6 | `0` | `14` | `0` (13), `14` (13), `6` (10) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

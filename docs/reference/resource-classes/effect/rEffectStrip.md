@@ -43,7 +43,7 @@ A strip (ribbon) effect's geometry: parts, joints, vertices and indices in one p
 A strip is the geometry of a ribbon effect: parts, joints, and vertices with up to four joint weights each, so the strip bends with a model. Effect lists use a strip as the range their particles are set along or a path they move along. 72 files.
 
 <!-- data-model:generated begin -->
-The classes `rEffectStrip` holds its data in, from the DWARF layout records: 2 types with 16 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rEffectStrip` holds its data in, from the DWARF layout records: 2 types with 16 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rEffectStrip.mmd"
@@ -124,6 +124,8 @@ A struct of 32 bytes (0x20); no base.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (72 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+
 <!-- data-model:statistics end -->
 
 ## References

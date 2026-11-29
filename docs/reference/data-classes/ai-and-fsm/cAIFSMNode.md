@@ -48,6 +48,10 @@
 | `DEFAULT_SETTING` | 1 |  |
 | `NO_SETTING` | 0 |  |
 
+## Values
+
+No `cAIFSMNode` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cAIFSM::Core::setStatus` (`rAIFSM/cAIFSM.cpp`)

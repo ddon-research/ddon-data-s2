@@ -58,7 +58,7 @@ The class has an out-of-line `saveData(MtDataWriter&, cQuestSequence*)` (0x6b842
 The order of the quests: 331 [`cQuestSequence`](../../data-classes/game-data-tables/cQuestSequence.md) pairs of a sequence number and a quest ("Resolutions and Omens", "The Slumbering God", ...). See [Quests](../../../explanation/features/quests.md).
 
 <!-- data-model:generated begin -->
-The classes `rQuestSequenceList` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rQuestSequenceList` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rQuestSequenceList.mmd"
@@ -109,6 +109,35 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 331 records of `cQuestSequence` in 1 file. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 331 values compared in 1 file.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 331 | 331 | 331 | 331 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/game_common/quest/*.qsq` | 1 | 331 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mSeqNo` | 0x8 | 331 | 331 | `0` | `330` | `0` (1), `1` (1), `10` (1) |
+| `mQstId` | 0xc | 331 | 331 | `1` | `90020401` | `1` (1), `10` (1), `11` (1) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/game_common/quest/QuestSequence.qsq`.
+
 <!-- data-model:statistics end -->
 
 ## References

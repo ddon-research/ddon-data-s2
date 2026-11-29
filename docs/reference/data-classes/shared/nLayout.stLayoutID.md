@@ -21,6 +21,10 @@
 | 0x0 | `mGroup` | `u32` |  |  |
 | 0x0 | `mLayoutID` | `u32` |  |  |
 
+## Values
+
+No `nLayout::stLayoutID` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cGroupParam::searchLayoutID` (`shared/rLayoutGroupParam.cpp`)

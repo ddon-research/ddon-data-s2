@@ -66,7 +66,7 @@ The first 8 of 14 members.
 Where erosion sits on an infected enemy's body: each [`cErosionRegionRes`](../../data-classes/game-data-tables/cErosionRegionRes.md) is one region of up to three joints of the enemy's model, with the shell (attack object) fired when the region breaks and when it regrows, and the joints that grow while it is eroded. The same eight files as [rErosionInfoRes](rErosionInfoRes.md), 27 regions in all; the region categories 1 to 4 are the ones [rErosionSuperInfoRes](rErosionSuperInfoRes.md)'s core points name. See [Erosion](../../../explanation/resources/erosion.md).
 
 <!-- data-model:generated begin -->
-The classes `rErosionRegion` holds its data in, from the DWARF layout records: 2 types with 14 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rErosionRegion` holds its data in, from the DWARF layout records: 2 types with 14 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rErosionRegion.mmd"
@@ -119,6 +119,45 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 27 records of `cErosionRegionRes` in 8 files. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 8 | 27 | 3 | 3 | 4 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/EM/EM#/obj/em/em#/params/*.reg_ersion` | 8 | 27 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mRegionCategory` | 0x8 | 27 | 4 | `1` | `4` | `1` (8), `2` (8), `3` (8) |
+| `mRegeneratePriority` | 0xc | 27 | 1 | `0` | `0` | `0` (27) |
+| `mJointNo` | 0x10 | 27 | 11 | `68` | `156` | `101` (4), `149` (4), `156` (4) |
+| `mBreakShlIndex` | 0x14 | 27 | 1 | `0` | `0` | `0` (27) |
+| `mGenerateShlIndex` | 0x18 | 27 | 2 | `0` | `11` | `0` (26), `11` (1) |
+| `mJointNo2` | 0x1c | 27 | 4 | `-1` | `106` | `-1` (19), `106` (4), `71` (2) |
+| `mBreakShlIndex2` | 0x20 | 27 | 1 | `0` | `0` | `0` (27) |
+| `mGenerateShlIndex2` | 0x24 | 27 | 1 | `0` | `0` | `0` (27) |
+| `mJointNo3` | 0x28 | 27 | 1 | `-1` | `-1` | `-1` (27) |
+| `mBreakShlIndex3` | 0x2c | 27 | 1 | `0` | `0` | `0` (27) |
+| `mGenerateShlIndex3` | 0x30 | 27 | 1 | `0` | `0` | `0` (27) |
+| `mScaleJointNo` | 0x34 | 27 | 9 | `68` | `159` | `68` (8), `156` (4), `159` (4) |
+| `mScaleJointNo2` | 0x38 | 27 | 6 | `-1` | `75` | `-1` (16), `69` (4), `71` (3) |
+| `mScaleChangeType` | 0x3c | 27 | 2 | `1` | `2` | `2` (15), `1` (12) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/EM/EM015012/obj/em/em015012/params/em015012.reg_ersion`.
+
 <!-- data-model:statistics end -->
 
 ## References

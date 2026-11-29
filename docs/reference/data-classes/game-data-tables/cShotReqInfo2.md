@@ -37,6 +37,14 @@
 | `SHOT_REQ_TYPE_NO_FURY` | 8192 | Fired only when the enemy is not enraged. *(inferred: the enumerator)* |
 | `SHOT_REQ_TYPE_CHECK_HP_RATE` | 16384 | Checks the request's HP-rate limits. *(inferred: the enumerator)* |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cShotReqInfo2` records: 695 records in 27 files. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+No field holds a printed value.
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

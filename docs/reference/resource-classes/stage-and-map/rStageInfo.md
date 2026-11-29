@@ -65,7 +65,7 @@ The first 8 of 35 members.
 A stage info is the hub every stage loads first: one record per stage, keyed by the stage number of the stage list (`st0100.sti` is stage 100, which the stage list's `stage_list.gmd` names [Lestania](../../glossary.md#lestania)). Almost every member is a reference to another resource, and together they are the stage: the model scheduler and its scenery, up to three scenery and three effect collision meshes, the navigation mesh the AI walks, the start positions, the cameras, the sky and weather set-up, the effect, light and sound zones, the sound areas and the named locations. Beside the references it holds a handful of settings that apply to the whole stage, such as the stage flags (the same bits the map screen's `cStageMap` uses), how long a day-night change of light and fog takes, and how far grass is drawn. [How a stage is put together](../../../explanation/resources/stage-structure.md) follows these references; [The world](../../../explanation/features/world.md) and [Weather](../../../explanation/features/weather.md) describe the features they serve.
 
 <!-- data-model:generated begin -->
-The classes `rStageInfo` holds its data in, from the DWARF layout records: 1 type with 0 fields, 1 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rStageInfo` holds its data in, from the DWARF layout records: 1 type with 0 fields, 1 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rStageInfo.mmd"
@@ -173,6 +173,100 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 293 records in 293 files. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 293 | 293 | 1 | 1 | 1 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/stage/st#/st#/scr/st#/etc/*.sti` | 293 | 293 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `Ang` |  | 293 | 3 | `-3.141593` | `0.0` | `0.0` (289), `-3.141593` (3), `-2.296635` (1) |
+| `AnotherMapName` |  | 293 | 5 |  |  | `""` (288), `"rm012_m00"` (2), `"rm106_m00"` (1) |
+| `CameraParamListEvt.Path` |  | 49 | 48 |  |  | `"scr\st0120\etc\st0120_evt"` (2), `"scr\st0100\etc\st0100_evt"` (1), `"scr\st0101\etc\st0101_evt"` (1) |
+| `CameraParamListEvt.Type` |  | 49 | 1 |  |  | `"rCameraParamList"` (49) |
+| `DayNightFogChgFrame` |  | 293 | 2 | `20.0` | `60.0` | `20.0` (291), `60.0` (2) |
+| `DayNightLightChgFrame` |  | 293 | 2 | `20.0` | `60.0` | `20.0` (291), `60.0` (2) |
+| `EffectProvider.Path` |  | 150 | 148 |  |  | `"effect\epv\st\st\st0411\p_st0411_00"` (2), `"effect\epv\st\st\st0413\p_st0413_00"` (2), `"effect\epv\st\st\st0100\p_st0100_00"` (1) |
+| `EffectProvider.Type` |  | 150 | 1 |  |  | `"rEffectProvider"` (150) |
+| `EpvIndexAlways` |  | 293 | 2 | `-1` | `0` | `0` (177), `-1` (116) |
+| `EpvIndexDay` |  | 293 | 2 | `-1` | `1` | `1` (177), `-1` (116) |
+| `EpvIndexNight` |  | 293 | 2 | `-1` | `2` | `2` (177), `-1` (116) |
+| `EqLength` |  | 293 | 2 |  |  | `[1200.0, 2000.0, 2800.0, 4000.0]` (287), `[0.0, 0.0, 0.0, 0.0]` (6) |
+| `Flag` |  | 293 | 23 | `0` | `805306368` | `8` (99), `1024` (48), `1032` (29) |
+| `GrassFadeBeginDistance` |  | 293 | 2 | `2000.0` | `3000.0` | `3000.0` (284), `2000.0` (9) |
+| `GrassFadeEndDistance` |  | 293 | 2 | `3000.0` | `5000.0` | `5000.0` (284), `3000.0` (9) |
+| `GrassVisiblePercentMulValue` |  | 293 | 6 | `0.0` | `1.0` | `1.0` (213), `0.3` (41), `0.5` (28) |
+| `IsCraftStage` |  | 293 | 2 |  |  | `false` (292), `true` (1) |
+| `LocationData.Path` |  | 33 | 33 |  |  | `"scr\st0100\etc\st0100"` (1), `"scr\st0110\etc\st0110"` (1), `"scr\st0113\etc\st0113"` (1) |
+| `LocationData.Type` |  | 33 | 1 |  |  | `"rLocationData"` (33) |
+| `PerformanceFlag` |  | 293 | 6 | `65313` | `65535` | `65519` (132), `65391` (98), `65535` (57) |
+| `Pos.X` |  | 293 | 7 | `-7859.055` | `4491.3765` | `0.0` (287), `-7859.055` (1), `110.68843` (1) |
+| `Pos.Y` |  | 293 | 6 | `-261.49` | `2100.1072` | `0.0` (284), `800.0` (5), `-261.49` (1) |
+| `Pos.Z` |  | 293 | 9 | `-1840.8828` | `61730.023` | `0.0` (280), `-300.0` (5), `1370.1284` (2) |
+| `SceLoadFlag` |  | 293 | 6 | `0` | `7` | `0` (131), `1` (76), `2` (44) |
+| `SchedulerEffectSchdl.Path` |  | 293 | 3 |  |  | `"effect\sdl\li\s_li_cm"` (289), `"effect\sdl\li\s_li_st0101"` (3), `"effect\sdl\li\s_li_st0102"` (1) |
+| `SchedulerEffectSchdl.Type` |  | 293 | 1 |  |  | `"rScheduler"` (293) |
+| `SchedulerLanternSchdl.Path` |  | 290 | 1 |  |  | `"effect\sdl\la\s_la_cm"` (290) |
+| `SchedulerLanternSchdl.Type` |  | 290 | 1 |  |  | `"rScheduler"` (290) |
+| `SchedulerModel.Path` |  | 125 | 57 |  |  | `"scr\rm\rm000\sdl\rm000_m02"` (9), `"scr\rm\rm004\sdl\rm004_m01"` (9), `"scr\rm\rm000\sdl\rm000_m03"` (6) |
+| `SchedulerModel.Type` |  | 125 | 1 |  |  | `"rScheduler"` (125) |
+| `SkyInfiniteLightGroup` |  | 293 | 2 | `1` | `2` | `1` (227), `2` (66) |
+| `SoundAreaInfo.Path` |  | 288 | 288 |  |  | `"sound\etc\st0100\st0100"` (1), `"sound\etc\st0101\st0101"` (1), `"sound\etc\st0110\st0110"` (1) |
+| `SoundAreaInfo.Type` |  | 288 | 1 |  |  | `"rSoundAreaInfo"` (288) |
+| `SoundZone` |  | 217 | 1 |  |  | `[null, null, null]` (217) |
+| `StageFlagType` |  | 293 | 23 |  |  | `["STAGE_FLAG_CUSTOM"]` (99), `["STAGE_FLAG_WIND_OFF"]` (48), `["STAGE_FLAG_CUSTOM", "STAGE_FLAG_WIND_OFF"]` (29) |
+| `StageName.En` |  | 289 | 247 |  |  | `"House"` (16), `"Ancient Place of Rituals"` (4), `"Gritten Fort"` (4) |
+| `StageName.Jp` |  | 289 | 247 |  |  | `"House"` (16), `"Ancient Place of Rituals"` (4), `"Gritten Fort"` (4) |
+| `StageNo` |  | 293 | 285 | `-1` | `9001` | `360` (5), `370` (3), `900` (2) |
+| `StartPosStartPos.Path` |  | 289 | 283 |  |  | `"scr\st0360\etc\st0360"` (5), `"scr\st0370\etc\st0370"` (3), `"scr\st0100\etc\st0100"` (1) |
+| `StartPosStartPos.Type` |  | 289 | 1 |  |  | `"rStartPos"` (289) |
+| `WeatherParamEfcInfo.Path` |  | 61 | 16 |  |  | `"effect\wep\w_sky_def"` (19), `"effect\wep\w_sky_pd002"` (15), `"effect\wep\w_sky_rm105"` (4) |
+| `WeatherParamEfcInfo.Type` |  | 61 | 1 |  |  | `"rWeatherParamEfcInfo"` (61) |
+| `WeatherParamInfoTbl.Path` |  | 58 | 8 |  |  | `"scr\sky\w_param_def_m"` (25), `"scr\sky\w_param_def"` (11), `"scr\sky\w_param_def_noSunny_m_fin"` (6) |
+| `WeatherParamInfoTbl.Type` |  | 58 | 1 |  |  | `"rWeatherParamInfoTbl"` (58) |
+| `WeatherStageInfo.Path` |  | 293 | 2 |  |  | `"scr\sky\w_st_no_sky"` (233), `"scr\sky\w_st_def"` (60) |
+| `WeatherStageInfo.Type` |  | 293 | 1 |  |  | `"rWeatherStageInfo"` (293) |
+| `ZoneIndoorScr.Path` |  | 33 | 23 |  |  | `"scr\rm\rm113\etc\rm113_indoor00"` (4), `"scr\rm\rm121\etc\rm121_indoor00"` (3), `"scr\rm\rm012\etc\rm012_sky00"` (2) |
+| `ZoneIndoorScr.Type` |  | 33 | 1 |  |  | `"rZone"` (33) |
+| `ZoneList[].Path` |  | 328 | 113 |  |  | `"effect\zon\pd\c_pd003_00"` (33), `"effect\zon\pd\c_pd004_00"` (26), `"effect\zon\pd\c_pd001_01"` (19) |
+| `ZoneList[].Type` |  | 328 | 1 |  |  | `"rZone"` (328) |
+| `ZoneList[]` |  | 828 | 1 |  |  | `null` (828) |
+| `ZoneUnitCtrl` |  | 242 | 1 |  |  | `[null, null, null]` (242) |
+| `SchedulerFilter.Path` |  | 97 | 33 |  |  | `"scr\rm\rm000\sdl\rm000_f00"` (19), `"scr\rm\rm002\sdl\rm002_f00"` (13), `"scr\rm\rm001\sdl\rm001_f00"` (12) |
+| `SchedulerFilter.Type` |  | 97 | 1 |  |  | `"rScheduler"` (97) |
+| `CollisionEffSbc0.Path` |  | 122 | 51 |  |  | `"scr\rm\rm000\collision\rm000_02_e00"` (9), `"scr\rm\rm004\collision\rm004_00_e01"` (9), `"scr\rm\rm000\collision\rm000_03_e00"` (6) |
+| `CollisionEffSbc0.Type` |  | 122 | 1 |  |  | `"rCollision"` (122) |
+| `CollisionScrSbc0.Path` |  | 122 | 52 |  |  | `"scr\rm\rm000\collision\rm000_02_h00"` (9), `"scr\rm\rm004\collision\rm004_00_h01"` (9), `"scr\rm\rm000\collision\rm000_03_h00"` (6) |
+| `CollisionScrSbc0.Type` |  | 122 | 1 |  |  | `"rCollision"` (122) |
+| `CollisionScrSbc1.Path` |  | 9 | 6 |  |  | `"scr\rm\rm111\collision\rm111_01_h00"` (2), `"scr\rm\rm121\collision\rm121_00_h01"` (2), `"scr\sfd\sfd000\collision\sfd000_00_h01"` (2) |
+| `CollisionScrSbc1.Type` |  | 9 | 1 |  |  | `"rCollision"` (9) |
+
+And 22 fields more.
+
+#### Classes the extractor names
+
+| Class | Objects |
+| --- | --- |
+| `StageInfo` | 293 |
+| `StageResourcePointer` | 3521 |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/stage/st0100/st0100/scr/st0100/etc/st0100.sti`.
+
 <!-- data-model:statistics end -->
 
 ## References

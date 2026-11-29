@@ -18,6 +18,10 @@
 | 0x10 | `mCmdId` | `u32` |  | The command it runs (`sGUIExt::cChatMacro`). *(inferred: the name)* |
 | 0x14 | `mHelpMsgId` | `u32` |  | Its help text, a message index; `sGUIExt::cChatMacro::cmdHELP` reads a message count there. *(inferred: the name and the inlined `getMessageNum`)* |
 
+## Values
+
+No `cTbl2ChatMacro` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

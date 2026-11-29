@@ -20,6 +20,10 @@
 | 0x10 | `mSpeedY` | `f32` |  | The upward speed. *(inferred: the name)* |
 | 0x14 | `mGravity` | `f32` |  | The gravity during the jump. *(inferred: the name)* |
 
+## Values
+
+No `cCharParamEnemy::cJumpAttackSpeed` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cCharParamEnemy::cJumpAttackSpeed::MyDTI::newInstance` (`rCharParamEnemy/cCharParamEnemy.cpp`)

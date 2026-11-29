@@ -55,7 +55,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 An `rEmWorkRateTable` (`.ewk`, 165 files) holds an enemy's speed multiplier per status: `cEmWorkRateCtrl::changeWorkRateNo(statusNo)` takes row `statusNo` and sets the work rate (`cpWorkRate::setSpeed`), the row's status type one of script, normal or rage.
 
 <!-- data-model:generated begin -->
-The classes `rEmWorkRateTable` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rEmWorkRateTable` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rEmWorkRateTable.mmd"
@@ -108,6 +108,36 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 329 records of `cEmWorkRateTable` in 165 files. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 658 values compared in 165 files.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 165 | 329 | 1 | 2 | 4 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/EM/EM#/obj/em/em#/params/*.ewk` | 164 | 325 |
+| `nativePC/rom/EM/EM#/obj/em/em#/param/*.ewk` | 1 | 4 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mWorkRate` | 0x8 | 329 | 16 | `0.5` | `1.5` | `1` (132), `1.2` (76), `1.1` (43) |
+| `mWorkRateStatus` | 0xc | 329 | 3 | `2` | `4` | `2` (311), `3` (12), `4` (6) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/EM/EM010211/obj/em/em010211/params/em010211.ewk`.
+
 <!-- data-model:statistics end -->
 
 ## References

@@ -54,7 +54,7 @@ A dungeon [stage](../../glossary.md#stage)'s warp points: for each group of posi
 Dungeon markers describe the warps inside a dungeon stage: each warp starts in a layout group, uses some marker positions and leads to a stage and group. The names show this much; the evidence stops there.
 
 <!-- data-model:generated begin -->
-The classes `rDungeonMarker` holds its data in, from the DWARF layout records: 7 types with 6 fields, 7 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rDungeonMarker` holds its data in, from the DWARF layout records: 7 types with 6 fields, 7 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rDungeonMarker.mmd"
@@ -146,6 +146,52 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 2 records in 2 files. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 2 | 2 | 1 | 1 | 1 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/marker/st#_marker/scr/st#/etc/*.dmi` | 2 | 2 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `PositionList[].Pos.X` |  | 4 | 4 | `-287.0` | `3453.0` | `-287.0` (1), `1588.0` (1), `2572.0` (1) |
+| `PositionList[].Pos.Y` |  | 4 | 4 | `-185.0` | `800.0` | `-15.0` (1), `-185.0` (1), `51.0` (1) |
+| `PositionList[].Pos.Z` |  | 4 | 4 | `-36253.0` | `-606.0` | `-13503.0` (1), `-24954.0` (1), `-36253.0` (1) |
+| `WarpInfoList[].GroupNo` |  | 6 | 3 | `-1` | `1` | `-1` (2), `0` (2), `1` (2) |
+| `WarpInfoList[].PosIndex[].Index` |  | 6 | 2 | `0` | `1` | `0` (3), `1` (3) |
+| `WarpInfoList[].TargetGroupNo` |  | 6 | 3 | `-1` | `1` | `-1` (2), `0` (2), `1` (2) |
+| `WarpInfoList[].TargetStageName.En` |  | 6 | 2 |  |  | `"Pit of Screams"` (4), `"Ancient Underground Channels"` (2) |
+| `WarpInfoList[].TargetStageName.Jp` |  | 6 | 2 |  |  | `"Pit of Screams"` (4), `"Ancient Underground Channels"` (2) |
+| `WarpInfoList[].TargetStageNo` |  | 6 | 2 | `830` | `840` | `840` (4), `830` (2) |
+| `WarpStageName.En` |  | 2 | 2 |  |  | `"Ancient Underground Channels"` (1), `"Pit of Screams"` (1) |
+| `WarpStageName.Jp` |  | 2 | 2 |  |  | `"Ancient Underground Channels"` (1), `"Pit of Screams"` (1) |
+| `WarpStageNo` |  | 2 | 2 | `830` | `840` | `830` (1), `840` (1) |
+
+#### Classes the extractor names
+
+| Class | Objects |
+| --- | --- |
+| `DungeonMarker` | 2 |
+| `DungeonMarkerPosition` | 4 |
+| `DungeonMarkerWarpInfo` | 6 |
+| `DungeonMarkerWarpInfoIndex` | 6 |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/marker/st0830_marker/scr/st0830/etc/st0830_dungeon.dmi`.
+
 <!-- data-model:statistics end -->
 
 ## References

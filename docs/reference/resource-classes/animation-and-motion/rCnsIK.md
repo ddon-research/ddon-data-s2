@@ -37,7 +37,7 @@ An inverse-kinematics constraint for one limb, an arm or a leg, shared by the pl
 An IK constraint describes one limb's chain, an arm or a leg: up to 16 joints with their bend limits, the axes the chain bends in, limits on where its end may reach, and how the end is fitted to the ground (heel offset and height, how far the ground is looked for). It is stored as an XFS object, and [rIKCtrl](rIKCtrl.md) names one per limb. The meanings rest on the member names.
 
 <!-- data-model:generated begin -->
-The classes `rCnsIK` holds its data in, from the DWARF layout records: 3 types with 6 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rCnsIK` holds its data in, from the DWARF layout records: 3 types with 6 fields, 3 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rCnsIK.mmd"
@@ -138,6 +138,8 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (12 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+
 <!-- data-model:statistics end -->
 
 ## References

@@ -21,6 +21,10 @@
 | 0x0 | `mLayoutFlag` | `u32` |  | Bit 1: removed by the layout flag *(the bit from the load; inferred: the name)*. |
 | 0x0 | `mDeleteCondition` | `u32` |  | The whole word. |
 
+## Values
+
+No `cGroupParam::stDeleteCondition` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 No function outside these classes' own methods names them.

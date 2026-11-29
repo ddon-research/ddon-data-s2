@@ -68,6 +68,8 @@ A clan that has grown can open a base of its own, a place with a shop, a concier
 
 The counts come from the raw client's file names: 136 files whose path names a clan or an emblem. [ddon-extractor](../../reference/glossary.md#ddon-extractor) writes no JSON for rEmblemColorTable; its class page decodes the one file.
 
+**Data classes.** The classes these files hold are under [GUI and text](../../reference/data-classes/gui-and-text/index.md) ([`nGUI::OBJECT`](../../reference/data-classes/gui-and-text/nGUI.OBJECT.md), [`nGUI::INSTANCE`](../../reference/data-classes/gui-and-text/nGUI.INSTANCE.md), [`nGUI::VARIABLE`](../../reference/data-classes/gui-and-text/nGUI.VARIABLE.md)).
+
 ## Naming
 
 A clan is a number, `CDataClanServerParam::m_unID` (`in_ClanID` in the requests), with a name and a short name (`m_wstrName`, `m_wstrShortName`). The emblem is four small numbers: a mark (`m_ucEmblemMarkType`, `nNet::CLAN_EMBLEM_MARK`: default 1, max 20), a base shape (`m_ucEmblemBaseType`, `CLAN_EMBLEM_BASE`: max 20), and the base's main and sub colours (`m_ucEmblemBaseMainColor`, `m_ucEmblemBaseSubColor`, `CLAN_EMBLEM_COLOR`: main default 1, sub default 2, max 128). The colour table has 32 rows and the mark folder 33 textures; how a number picks a row or a texture is in stubs and not read here.

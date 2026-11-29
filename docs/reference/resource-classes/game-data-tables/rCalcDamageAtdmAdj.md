@@ -58,7 +58,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 An `rCalcDamageAtdmAdj` is a curve: the damage multiplier for each attack-to-defence balance from -200 to 200, 401 rows, rising from 0.16 to 6.19. Two files, `calcDamageAdjAtDm.cda` and `calcDamageAdjAtDmEm.cda` (the enemies' curve), hold identical values in this build.
 
 <!-- data-model:generated begin -->
-The classes `rCalcDamageAtdmAdj` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rCalcDamageAtdmAdj` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rCalcDamageAtdmAdj.mmd"
@@ -109,6 +109,35 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 802 records of `cCalcDamageAtdmAdj` in 2 files. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 1604 values compared in 2 files.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 2 | 802 | 401 | 401 | 401 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/game_common/etc/*.cda` | 2 | 802 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mAtdmRate` | 0x8 | 802 | 401 | `-200` | `200` | `-1` (2), `-10` (2), `-100` (2) |
+| `mDamageAdj` | 0xc | 802 | 401 | `0.161506` | `6.191736` | `0.161506` (2), `0.162985` (2), `0.164477` (2) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/game_common/etc/calcDamageAdjAtDm.cda`.
+
 <!-- data-model:statistics end -->
 
 ## References

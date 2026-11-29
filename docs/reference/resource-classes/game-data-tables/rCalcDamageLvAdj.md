@@ -58,7 +58,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`. Its 
 An `rCalcDamageLvAdj` (`calcDamageAdjLv.cdl`) holds six bands of level difference between attacker and defender (up to -999, -20, -6, 6, 20, 999), each with six multipliers, one per `nObjCollision::LV_ADJ_TYPE`: damage, stagger, knock-back, condition, knock-down and stamina damage. `sObjCollision::getLvAdjData(attacker, defender)` picks the band.
 
 <!-- data-model:generated begin -->
-The classes `rCalcDamageLvAdj` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rCalcDamageLvAdj` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rCalcDamageLvAdj.mmd"
@@ -110,6 +110,34 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 6 records of `cCalcDamageLvAdj` in 1 file. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 6 values compared in 1 file.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 6 | 6 | 6 | 6 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/game_common/etc/*.cdl` | 1 | 6 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mLvDiff` | 0x8 | 6 | 6 | `-999` | `999` | `-20` (1), `-6` (1), `-999` (1) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/game_common/etc/calcDamageAdjLv.cdl`.
+
 <!-- data-model:statistics end -->
 
 ## References

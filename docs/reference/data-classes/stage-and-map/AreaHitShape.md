@@ -25,6 +25,10 @@
 | 0x20 | `mpZone` | `ZShape*` |  | The zone shape. After the six fields above, `load` reads an `s32` `AREAHIT_SHAPE_TYPE_ENUM` and creates the matching kind: box → `nZone::ShapeInfoArea`, sphere, cylinder, cone, AABB or OBB; then the shape's own `loadBinary`. Type none leaves it null. |
 | 0x30 | `mZoneBoundingBox` | `MtAABB` | 32 | Not in the file: the shape's bounding box, `mpZone->getAABB()` after the load. |
 
+## Values
+
+No `AreaHitShape` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `AHShapeBox::operator=` (`rGUIMapSetting/cAreaHitElement.cpp`)

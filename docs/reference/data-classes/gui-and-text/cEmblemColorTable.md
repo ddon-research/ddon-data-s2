@@ -17,6 +17,16 @@
 | 0x8 | `mColorNo` | `u32` |  | The colour's number. *(inferred: the name)* |
 | 0xc | `mColor` | `MtColor` | 4 | The colour (RGBA). *(inferred: the type)* |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cEmblemColorTable` records: 32 records in 1 file. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mColorNo` | 0x8 | 32 | 1 | `0` | `0` | `0` (32) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

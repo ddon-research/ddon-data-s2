@@ -24,6 +24,10 @@
 | 0x4 | `ChildIndex` | `u16[4]` |  | The four children's indices. |
 | 0xc | `_padding` | `u32` |  | Padding to 16 bytes. |
 
+## Values
+
+No `cBVHCollision::NodeQuadBase` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 No function outside these classes' own methods names them.

@@ -64,6 +64,8 @@ This section follows an achievement from the player's first step towards it to i
 
 Counted over the client dump (build 02030004); who loads what is a rendered body, or for `loadResidentResource`, a stub, IDA's cross-references to the search ids.
 
+**Data classes.** The classes these files hold are under [GUI and text](../../reference/data-classes/gui-and-text/index.md) ([`cAchievementData`](../../reference/data-classes/gui-and-text/cAchievementData.md), [`cAchievementHeaderData`](../../reference/data-classes/gui-and-text/cAchievementHeaderData.md)) and [Shared](../../reference/data-classes/shared/index.md) ([`cUIResource`](../../reference/data-classes/shared/cUIResource.md)).
+
 ## Ids, categories and trophies
 
 The achievement table's records say what the game measures and how it groups the achievements. Over the 1,318 records of `achievement.acv` ([the full table](../../reference/achievements/tables.md#the-achievement-table)):

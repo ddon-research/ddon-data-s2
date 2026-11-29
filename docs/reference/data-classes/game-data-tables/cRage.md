@@ -32,6 +32,23 @@
 | `MIND_NORMAL` | 0 | The calm state. *(the enumerator)* |
 | `MIND_ANGER` | 1 | The enraged state. *(the enumerator)* |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cRage` records: 196 records in 97 files. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mEnable` | 0x8 | 196 | 1 |  |  | `true` (196) |
+| `mStatusStartHpPer` | 0xc | 196 | 16 | `0` | `100` | `85` (64), `25` (38), `30` (24) |
+| `mStatusEndHpPer` | 0x10 | 196 | 10 | `0` | `75` | `0` (81), `65` (59), `10` (14) |
+| `mMindStatus` | 0x14 | 196 | 2 | `0` | `1` | `1` (190), `0` (6) |
+| `mMindStatusFrameMax` | 0x18 | 196 | 4 | `0` | `7200` | `0` (184), `100` (6), `1800` (3) |
+| `mMindStatusForced` | 0x1c | 196 | 1 |  |  | `false` (196) |
+| `mMindStatusFrame` | 0x20 | 196 | 1 | `0` | `0` | `0` (196) |
+| `mNowMindStatus` | 0x24 | 196 | 1 | `0` | `0` | `0` (196) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

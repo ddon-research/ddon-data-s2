@@ -69,6 +69,8 @@ A server change runs steps 8 to 11 again from the game server (`reqChangeServer`
 
 The session reads almost nothing from files: it has one resource class, `rLoadingParam`, with no file in the dump, and the server's loading schedules (`CDataLoadingInfoSchedule::m_unImageId`, `m_wstrText`) carry what its records would (an area's tips by message and image) *(inferred from the two sets of members)*. The title's weather, the character select's models and the lobby's stage are the [stages page](world.md)'s and the character editor's resources.
 
+**Data classes.** Every class these files hold is nested in its resource class and documented in that class's data model: [`rLoadingParam::cData`](../../reference/resource-classes/gui-and-text/rLoadingParam.md#data-model), [`rLoadingParam::cDataList`](../../reference/resource-classes/gui-and-text/rLoadingParam.md#data-model).
+
 ## Types and categories
 
 The session's enums are mostly the scenes' steps and the servers' kinds. They are DWARF's:

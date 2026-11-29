@@ -23,6 +23,22 @@
 | 0x20 | `mBoneNo` | `s32` |  | The joint the sound plays at, or -1 for the body. *(inferred: the name)* |
 | 0x30 | `mOffsetPos` | `MtVector3` | 16 | An offset from that joint. *(inferred: the name)* |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cEmSoundTable` records: 243 records in 104 files. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mIdx` | 0x8 | 243 | 12 | `1` | `4294967295` | `1` (104), `2` (40), `3` (24) |
+| `mDieIsNoCall` | 0xc | 243 | 2 |  |  | `false` (232), `true` (11) |
+| `mSoundResNo` | 0x10 | 243 | 1 | `0` | `0` | `0` (243) |
+| `mSoundNo` | 0x14 | 243 | 13 | `100` | `602` | `501` (115), `506` (38), `503` (30) |
+| `mAttachFlag` | 0x18 | 243 | 2 |  |  | `true` (229), `false` (14) |
+| `mRequestType` | 0x1c | 243 | 1 | `0` | `0` | `0` (243) |
+| `mBoneNo` | 0x20 | 243 | 44 | `-1` | `253` | `2` (54), `4` (24), `145` (20) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

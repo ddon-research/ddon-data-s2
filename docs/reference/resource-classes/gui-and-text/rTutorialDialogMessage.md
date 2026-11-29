@@ -49,7 +49,7 @@ One tutorial guide's dialog: the message indexes of its title and category, and 
 A tutorial dialog: its title and category, and its pages, each a picture and a text from the tutorial's `.gmd`. 174 files, one per tutorial; see [Tutorials](../../../explanation/features/tutorials.md).
 
 <!-- data-model:generated begin -->
-The classes `rTutorialDialogMessage` holds its data in, from the DWARF layout records: 3 types with 2 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rTutorialDialogMessage` holds its data in, from the DWARF layout records: 3 types with 2 fields, 3 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rTutorialDialogMessage.mmd"
@@ -107,6 +107,41 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 380 records in 174 files. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 174 | 380 | 1 | 2 | 7 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/tguide/tutorial_guide_#/ui/#_param/tutorial_guide/*.tdm` | 174 | 380 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `ImageId` |  | 380 | 243 | `2` | `282` | `177` (5), `54` (5), `98` (5) |
+| `Message.En` |  | 380 | 377 |  |  | `"<COL ffdc78>途中離脱するかしないかは  パーティーメンバーの投票で決…"` (2), `"【<KC UI_GAME_MENU>】ゲームメニュー《キャラクター》の  <CO…"` (2), `"なお、投票は一定時間で締め切られるため  ご注意ください    反対多数で提案が…"` (2) |
+| `Message.Jp` |  | 380 | 377 |  |  | `"<COL ffdc78>途中離脱するかしないかは  パーティーメンバーの投票で決…"` (2), `"【<KC UI_GAME_MENU>】ゲームメニュー《キャラクター》の  <CO…"` (2), `"なお、投票は一定時間で締め切られるため  ご注意ください    反対多数で提案が…"` (2) |
+| `TextGmdIdx` |  | 380 | 7 | `0` | `6` | `0` (174), `1` (131), `2` (49) |
+
+#### Classes the extractor names
+
+| Class | Objects |
+| --- | --- |
+| `TutorialDialogMessageDialogPage` | 380 |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/tguide/tutorial_guide_100/ui/00_param/tutorial_guide/tutorial_guide_100.tdm`.
+
 <!-- data-model:statistics end -->
 
 ## References

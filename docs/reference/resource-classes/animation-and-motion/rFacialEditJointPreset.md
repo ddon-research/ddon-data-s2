@@ -51,7 +51,7 @@ An [rTbl2](../../formats/rtbl2.md) table of `cFacialEditJointPreset` records, re
 A face preset of the character editor moves the face's joints: each `cFacialEditJointPreset` names a joint and the translation, rotation and scale to apply to it. The 625 presets, one per shape of an eye, a mouth or another facial part, hold 8,710 joint records over 65 face joints (numbers 80 to 223).
 
 <!-- data-model:generated begin -->
-The classes `rFacialEditJointPreset` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rFacialEditJointPreset` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rFacialEditJointPreset.mmd"
@@ -107,6 +107,38 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 8710 records of `cFacialEditJointPreset` in 625 files. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 625 | 8710 | 7 | 16 | 65 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/event/st#/st#ev#/obj/pl/pl#/edit/preset/face/*.fedt_jntpreset` | 372 | 5045 |
+| `nativePC/rom/character_edit/obj/pl/pl#/edit/preset/face/*.fedt_jntpreset` | 84 | 1200 |
+| `nativePC/rom/character_edit_facial/obj/pl/pl#/edit/preset/face/*.fedt_jntpreset` | 84 | 1200 |
+| `nativePC/rom/edit/eye#_fedt_jntpreset/obj/pl/pl#/edit/preset/face/*.fedt_jntpreset` | 36 | 648 |
+| `nativePC/rom/edit/mouth#_fedt_jntpreset/obj/pl/pl#/edit/preset/face/*.fedt_jntpreset` | 24 | 384 |
+| `nativePC/rom/edit/nose#_fedt_jntpreset/obj/pl/pl#/edit/preset/face/*.fedt_jntpreset` | 24 | 168 |
+| `nativePC/rom/character_edit_common/obj/pl/pl#/edit/preset/face/*.fedt_jntpreset` | 1 | 65 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mJntNo` | 0x8 | 8710 | 65 | `80` | `223` | `100` (236), `206` (236), `207` (236) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/character_edit/obj/pl/pl000000/edit/preset/face/eye0.fedt_jntpreset`.
+
 <!-- data-model:statistics end -->
 
 ## References

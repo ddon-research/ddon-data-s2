@@ -52,6 +52,10 @@
 | `TASK_ST_DONE` | 3 | Finished. |
 | `TASK_ST_FAILED` | 4 | Failed. |
 
+## Values
+
+No `cAITask` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `sAI::entryBackgroundTask` (`shared/sAI.cpp`)

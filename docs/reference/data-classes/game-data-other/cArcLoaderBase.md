@@ -27,6 +27,10 @@
 | 0x28 | `mState` | `u8` |  | The load state. *(inferred: the name)* |
 | 0x29 | `mRetFlag` | `u8` |  | The result flags. *(inferred: the name)* |
 
+## Values
+
+No `cArcLoaderBase` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `aBase::final` (`shared/aBase.cpp`)

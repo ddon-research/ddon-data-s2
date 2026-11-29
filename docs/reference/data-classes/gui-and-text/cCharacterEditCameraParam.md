@@ -24,6 +24,18 @@
 | 0x50 | `mNear` | `cCharacterEditCameraParam::cCameraParam` | 64 | The placement when near. *(inferred: the name)* |
 | 0x90 | `mFar` | `cCharacterEditCameraParam::cCameraParam` | 64 | The placement when far. *(inferred: the name)* |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cCharacterEditCameraParam` records: 20 records in 1 file. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mUseFarParam` | 0x10 | 20 | 2 |  |  | `true` (19), `false` (1) |
+| `mNearFarParcent` | 0x14 | 20 | 1 | `0.5` | `0.5` | `0.5` (20) |
+| `mDefaultLength` | 0x18 | 20 | 4 | `70` | `370` | `70` (9), `200` (6), `370` (4) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

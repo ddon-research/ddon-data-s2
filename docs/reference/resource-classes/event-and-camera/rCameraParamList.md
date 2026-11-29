@@ -43,7 +43,7 @@ A list of camera parameter sets for an enemy, an event or a [stage](../../glossa
 A camera parameter list is a set of game-camera settings for an enemy, an event or a stage: each `cCamExParam` says which kind of camera to use (third person, talk, lock-on, an animated cut and others), what it follows, its distance, height and field of view, its limits, how it blends in and out, and its depth of field. The settings are stored as an XFS object database, so each entry is an object of its concrete kind, such as `cCamExParamTps` or `cCamExParamAnim`; an animated setting plays a cut of the [rCameraList](rCameraList.md) the file names. The 326 files are the cameras of enemies (`camera/cam`) and of events' scripts.
 
 <!-- data-model:generated begin -->
-The classes `rCameraParamList` holds its data in, from the DWARF layout records: 2 types with 55 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rCameraParamList` holds its data in, from the DWARF layout records: 2 types with 55 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rCameraParamList.mmd"
@@ -178,6 +178,8 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (326 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+
 <!-- data-model:statistics end -->
 
 ## References

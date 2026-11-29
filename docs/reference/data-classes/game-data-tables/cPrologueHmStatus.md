@@ -32,6 +32,32 @@
 | 0x1b | `mNormalId2` | `u8` |  | The second normal skill. *(inferred: the field name)* |
 | 0x1c | `mNormalId3` | `u8` |  | The third normal skill; 0 in all four. *(inferred: the field name)* |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cPrologueHmStatus` records: 4 records in 1 file. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mJob` | 0x8 | 4 | 4 | `1` | `5` | `1` (1), `3` (1), `4` (1) |
+| `mLv` | 0x9 | 4 | 1 | `15` | `15` | `15` (4) |
+| `mAtk` | 0xa | 4 | 4 | `48` | `78` | `48` (1), `72` (1), `75` (1) |
+| `mDef` | 0xc | 4 | 4 | `9` | `31` | `20` (1), `24` (1), `31` (1) |
+| `mMAtk` | 0xe | 4 | 4 | `48` | `78` | `48` (1), `50` (1), `72` (1) |
+| `mMDef` | 0x10 | 4 | 4 | `19` | `31` | `19` (1), `20` (1), `24` (1) |
+| `mCustomId1` | 0x12 | 4 | 1 | `1` | `1` | `1` (4) |
+| `mCustomId2` | 0x13 | 4 | 3 | `3` | `8` | `3` (2), `6` (1), `8` (1) |
+| `mCustomId3` | 0x14 | 4 | 2 | `2` | `5` | `2` (2), `5` (2) |
+| `mCustomId4` | 0x15 | 4 | 2 | `5` | `7` | `5` (2), `7` (2) |
+| `mCustomId1Lv` | 0x16 | 4 | 1 | `1` | `1` | `1` (4) |
+| `mCustomId2Lv` | 0x17 | 4 | 1 | `1` | `1` | `1` (4) |
+| `mCustomId3Lv` | 0x18 | 4 | 1 | `1` | `1` | `1` (4) |
+| `mCustomId4Lv` | 0x19 | 4 | 1 | `1` | `1` | `1` (4) |
+| `mNormalId1` | 0x1a | 4 | 2 | `1` | `2` | `1` (3), `2` (1) |
+| `mNormalId2` | 0x1b | 4 | 2 | `2` | `3` | `3` (3), `2` (1) |
+| `mNormalId3` | 0x1c | 4 | 1 | `0` | `0` | `0` (4) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

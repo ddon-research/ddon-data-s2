@@ -25,6 +25,17 @@
 | --- | --- | --- |
 | `DATA_VERSION` | 1 | The format version the load expects; the file carries it first. *(the enumerator; the r* page's At a glance)* |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cErosionShakeConvert` records: 9 records in 1 file. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mKeyShakesRate` | 0x8 | 9 | 9 | `0.5` | `4.5` | `0.5` (1), `1` (1), `1.5` (1) |
+| `mAddCoreTime` | 0xc | 9 | 9 | `60` | `540` | `120` (1), `180` (1), `240` (1) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

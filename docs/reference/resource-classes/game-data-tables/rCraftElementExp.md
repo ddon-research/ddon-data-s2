@@ -58,7 +58,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 An `rCraftElementExp` (`.cee`) is a rank curve: row `rank` holds the experience for the next rank and a price. Three files use the class: `craft_exp` (the [pawns](../../glossary.md#pawn)' craft rank, 50 rows up to 186,457), `craft_element_exp` (crests, 80 rows) and `craft_color_exp` (colours, 75 rows); `sCraftManager` holds them as `mpCraftExp`, `mpCraftElementExp` and `mpCraftColorExp`.
 
 <!-- data-model:generated begin -->
-The classes `rCraftElementExp` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rCraftElementExp` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rCraftElementExp.mmd"
@@ -111,6 +111,37 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 615 records of `cCraftElementExpData` in 9 files. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 1230 values compared in 9 files.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 9 | 615 | 50 | 75 | 80 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/craft_common/craft/*.cee` | 3 | 205 |
+| `nativePC/rom/ui/uGUICharacter/craft/*.cee` | 3 | 205 |
+| `nativePC/rom/ui/uGUIWarehouseSelect/craft/*.cee` | 3 | 205 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mExp` | 0x8 | 615 | 62 | `0` | `186457` | `350` (399), `110` (6), `140` (6) |
+| `mPrice` | 0x10 | 615 | 18 | `0` | `30000` | `30000` (291), `1` (147), `21000` (30) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/craft_common/craft/craft_color_exp.cee`.
+
 <!-- data-model:statistics end -->
 
 ## References

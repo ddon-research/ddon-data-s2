@@ -17,6 +17,10 @@
 | --- | --- | --- | --- | --- |
 | 0x8 | `mEmId` | `u32` |  | One enemy id of the group: `sEnemyManager::getEnemyGroupId(em_id)` and `getMsgIndexFromEnemyId` compare it (offset 8). The ids resolve through emBaseInfo's names (65793 "Goblin Fighter"). |
 
+## Values
+
+No `cEnemyGroup::cEmList` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cEnemyGroup::cEmList::MyDTI::newInstance` (`rEnemyGroup/rEnemyGroup.cpp`)

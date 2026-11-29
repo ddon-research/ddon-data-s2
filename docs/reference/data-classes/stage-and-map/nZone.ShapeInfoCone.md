@@ -20,6 +20,10 @@
 | 0x20 | `mPos` | `MtVector3` | 16 | The cone's base position *(inferred: the name)*. |
 | 0x30 | `mBottomRadius` | `f32` |  | The radius at the bottom *(inferred: the name)*. |
 
+## Values
+
+No `nZone::ShapeInfoCone` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `AreaHitShape::load` (`shared/cAreaHit.cpp`)

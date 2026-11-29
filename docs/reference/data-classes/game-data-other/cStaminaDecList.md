@@ -44,6 +44,10 @@
 | `TYPE_REAL` | 0 |  |
 | `TYPE_RATE` | 1 |  |
 
+## Values
+
+No `cStaminaDecList` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cStaminaDecList::MyDTI::newInstance` (`shared/rStaminaDecTbl.cpp`)

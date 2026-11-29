@@ -25,6 +25,24 @@
 | 0x28 | `mOrderAttrActGroup` | `cAIPawnActionGroupFlag` | 16 | The pawn action groups the order allows or calls (`cAIPawnActionGroupFlag`). *(inferred: the name)* |
 | 0x38 | `mActionCancelFlag` | `u32` |  | Which running actions the order cancels. *(inferred: the name)* |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cAIPawnOrderParam` records: 43 records in 1 file. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mID` | 0x8 | 43 | 43 | `0` | `44` | `0` (1), `1` (1), `10` (1) |
+| `mOrderType` | 0xc | 43 | 4 | `0` | `3` | `1` (36), `2` (5), `0` (1) |
+| `mOrderGroup` | 0x10 | 43 | 2 | `1` | `2` | `1` (38), `2` (5) |
+| `mOrderCategory` | 0x14 | 43 | 5 | `1` | `5` | `2` (17), `1` (12), `3` (8) |
+| `mEnableFrame` | 0x18 | 43 | 5 | `600` | `27000` | `27000` (18), `1800` (10), `9000` (8) |
+| `mOrderSpID` | 0x1c | 43 | 3 | `0` | `2` | `0` (41), `1` (1), `2` (1) |
+| `mOrderAttrFlag` | 0x20 | 43 | 29 | `0` | `75497608` | `164360` (8), `50463112` (4), `147530` (3) |
+| `mOrderAttrActID` | 0x24 | 43 | 7 | `0` | `3562771128` | `3452816845` (34), `0` (3), `3562771128` (2) |
+| `mActionCancelFlag` | 0x38 | 43 | 3 | `2` | `8` | `2` (38), `4` (4), `8` (1) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rAIPawnOrder.cpp`)

@@ -20,6 +20,10 @@
 | 0x98 | `mNumberOfNode` | `u32` |  | How many cells. |
 | 0x9c | `mDelete` | `bool` |  | The tree owns and frees its cells *(inferred: the name)*. |
 
+## Values
+
+No `cAITreeBase` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cAITreeBase::MyDTI::newInstance` (`shared/cAI.cpp`)

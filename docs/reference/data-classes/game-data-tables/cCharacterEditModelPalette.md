@@ -18,6 +18,17 @@
 | 0x18 | `mPath` | `cResPath<rModel>` | 8 | The model of the hair or beard, a [rModel](../../resource-classes/model-and-mesh/rModel.md) path. |
 | 0x20 | `mRandom` | `u32` |  | Whether the random button may pick it, 0 to 3 *(inferred from the name)*. |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cCharacterEditModelPalette` records: 268 records in 6 files. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mUID` | 0x14 | 268 | 119 | `0` | `2023` | `0` (5), `1` (5), `10` (5) |
+| `mRandom` | 0x20 | 268 | 4 | `0` | `3` | `0` (200), `1` (40), `2` (24) |
+
 ## Where the code reads it
 
 - `allocData` (`rCharacterEditModelPalette/rCharacterEditModelPalette.cpp`)

@@ -44,7 +44,7 @@ Each record holds `mIdx`, `mEffectSyncBitNo`, `mEffectResNo` (`u32`), `mEffectEn
 An enemy's effect table lists the effects attached to its body: each record a group and element of the enemy's effect provider ([rEffectProvider](rEffectProvider.md)), the bone and offset it shows at, the sync bit that sets it, how it ends and whether it stops once the enemy has died. Its sound counterpart is [rEmSoundTable](../sound/rEmSoundTable.md). 141 files.
 
 <!-- data-model:generated begin -->
-The classes `rEmEffectTable` holds its data in, from the DWARF layout records: 2 types with 9 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rEmEffectTable` holds its data in, from the DWARF layout records: 2 types with 9 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rEmEffectTable.mmd"
@@ -89,6 +89,8 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (141 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+
 <!-- data-model:statistics end -->
 
 ## References

@@ -46,7 +46,7 @@ Groups of tutorial [quests](../../glossary.md#quest): per group its id and the q
 Groups of tutorial quests: two groups, the first with 10 Tactics Trials (60000001 "Fighter Tactics Trial: Break Attack", 60000017 "Priest Tactics Trial: Break Attack", …).
 
 <!-- data-model:generated begin -->
-The classes `rTutorialQuestGroup` holds its data in, from the DWARF layout records: 5 types with 3 fields, 5 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rTutorialQuestGroup` holds its data in, from the DWARF layout records: 5 types with 3 fields, 5 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rTutorialQuestGroup.mmd"
@@ -119,6 +119,42 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 2 records in 1 file. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 2 | 2 | 2 | 2 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/game_common/quest/*.tqg` | 1 | 2 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `GroupId` |  | 2 | 2 | `1` | `2` | `1` (1), `2` (1) |
+| `QuestIdArray[].QuestId` |  | 11 | 11 | `60000001` | `60200050` | `60000001` (1), `60000005` (1), `60000008` (1) |
+| `QuestIdArray[].QuestName.En` |  | 11 | 11 |  |  | `"Alchemist Tactics Trial: Alchemy"` (1), `"Crafted Token of the Heart"` (1), `"Element Archer Tactics Trial: A Magick B…"` (1) |
+| `QuestIdArray[].QuestName.Jp` |  | 11 | 11 |  |  | `"Alchemist Tactics Trial: Alchemy"` (1), `"Crafted Token of the Heart"` (1), `"Element Archer Tactics Trial: A Magick B…"` (1) |
+
+#### Classes the extractor names
+
+| Class | Objects |
+| --- | --- |
+| `QuestId` | 11 |
+| `TutorialQuestGroup` | 2 |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/game_common/quest/tutorialQuestGroup.tqg`.
+
 <!-- data-model:statistics end -->
 
 ## References

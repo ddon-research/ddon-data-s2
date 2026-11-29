@@ -16,6 +16,10 @@
 | --- | --- | --- | --- | --- |
 | 0x8 | `mQuestId` | `u32` |  | A quest's id, as the quest lists name it. *(inferred: the name)* |
 
+## Values
+
+No `nQuest::QUEST_ID` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cCycleQuestManagerBase::getCycleContentsPeriodFromQuestId` (`shared/cCycleQuestManagerBase.cpp`)

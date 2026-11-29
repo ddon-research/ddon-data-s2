@@ -22,6 +22,10 @@
 | 0x0 | `mSetMax` | `u32` |  | Bits 2 to 9 (mask 0x3fc in `load`): the most units set at once, an `s32` in the file *(inferred: the name)*. |
 | 0x0 | `mSetCondition` | `u32` |  | The whole word. |
 
+## Values
+
+No `cGroupParam::stSetCondition` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 No function outside these classes' own methods names them.

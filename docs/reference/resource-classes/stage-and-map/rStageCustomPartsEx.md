@@ -61,7 +61,7 @@ The first 8 of 31 members.
 The extended parts file of a customizable stage, used by 154 stages. It keeps the base's parts and filters and adds lighting: each part is divided into areas bounded by zone shapes, and each area picks a lighting pattern, which combines one colour fog, one hemisphere light and one infinite light, each with a day and a night value. So walking from one area of a part into the next can change the fog and light *(inferred: the names and `mChangeFrame`)*.
 
 <!-- data-model:generated begin -->
-The classes `rStageCustomPartsEx` holds its data in, from the DWARF layout records: 23 types with 74 fields, 17 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rStageCustomPartsEx` holds its data in, from the DWARF layout records: 23 types with 74 fields, 17 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rStageCustomPartsEx.mmd"
@@ -275,6 +275,112 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 154 records in 154 files. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 154 | 154 | 1 | 1 | 1 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/stage/st#/st#/scr/pd/pd#/etc/*.scpx` | 154 | 154 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `ArrayColorFog` |  | 44 | 1 |  |  | `[]` (44) |
+| `ArrayFilter[].Filter` |  | 275 | 16 |  |  | `"scr\pd\pd001\sdl\pd001_f01"` (33), `"scr\pd\pd001\sdl\pd001_f02"` (33), `"scr\pd\pd003\sdl\pd003_f01"` (33) |
+| `ArrayHemiSphLight` |  | 44 | 1 |  |  | `[]` (44) |
+| `ArrayInfiLight` |  | 44 | 1 |  |  | `[]` (44) |
+| `ArrayInfo[].AddVersion` |  | 4100 | 4 | `0` | `3` | `0` (3171), `1` (570), `2` (293) |
+| `ArrayInfo[].AreaNo` |  | 4100 | 41 | `0` | `40` | `0` (154), `1` (154), `10` (154) |
+| `ArrayInfo[].AreaParamList` |  | 3171 | 1 |  |  | `[]` (3171) |
+| `ArrayInfo[].Color.A` |  | 4100 | 3 | `88` | `255` | `255` (4077), `139` (15), `88` (8) |
+| `ArrayInfo[].Color.B` |  | 4100 | 37 | `0` | `255` | `255` (1585), `0` (716), `100` (417) |
+| `ArrayInfo[].Color.G` |  | 4100 | 41 | `0` | `255` | `255` (2267), `0` (580), `112` (125) |
+| `ArrayInfo[].Color.R` |  | 4100 | 34 | `0` | `255` | `255` (1747), `0` (1142), `50` (356) |
+| `ArrayInfo[].Comment` |  | 4100 | 177 |  |  | `"空白20ｍ"` (125), `"空白50ｍ"` (125), `"出口2"` (69) |
+| `ArrayInfo[].EfcColorZone` |  | 4100 | 70 | `0` | `1968648532705784041` | `0` (2649), `1968648529134982676` (66), `1968648528903854923` (33) |
+| `ArrayInfo[].EfcCtrlZone` |  | 4100 | 1 | `0` | `0` | `0` (4100) |
+| `ArrayInfo[].EffSbc1` |  | 4100 | 172 |  |  | `""` (329), `"scr\pd\pd001\collision\pd001_20_e00"` (66), `"scr\pd\pd001\collision\pd001_35_e00"` (66) |
+| `ArrayInfo[].EffSbc2` |  | 4100 | 1 |  |  | `""` (4100) |
+| `ArrayInfo[].EffSbc3` |  | 4100 | 1 |  |  | `""` (4100) |
+| `ArrayInfo[].Epv` |  | 4100 | 176 |  |  | `""` (315), `"effect\epv\st\pd\pd001\p_pd001_m00"` (33), `"effect\epv\st\pd\pd001\p_pd001_m01"` (33) |
+| `ArrayInfo[].EpvIndexAlways` |  | 4100 | 1 | `0` | `0` | `0` (4100) |
+| `ArrayInfo[].EpvIndexDay` |  | 4100 | 1 | `1` | `1` | `1` (4100) |
+| `ArrayInfo[].EpvIndexNight` |  | 4100 | 1 | `2` | `2` | `2` (4100) |
+| `ArrayInfo[].IndoorZoneEfc` |  | 4100 | 1 | `0` | `0` | `0` (4100) |
+| `ArrayInfo[].IndoorZoneScr` |  | 4100 | 1 | `0` | `0` | `0` (4100) |
+| `ArrayInfo[].Light` |  | 4100 | 176 |  |  | `""` (319), `"scr\pd\pd001\sdl\pd001_l00"` (33), `"scr\pd\pd001\sdl\pd001_l01"` (33) |
+| `ArrayInfo[].LightAndFogZone` |  | 4100 | 1 | `0` | `0` | `0` (4100) |
+| `ArrayInfo[].Model` |  | 4100 | 175 |  |  | `""` (308), `"scr\pd\pd001\sdl\pd001_m20"` (66), `"scr\pd\pd001\sdl\pd001_m35"` (66) |
+| `ArrayInfo[].NaviMesh` |  | 4100 | 175 |  |  | `""` (308), `"scr\pd\pd001\etc\pd001_20_nav"` (66), `"scr\pd\pd001\etc\pd001_35_nav"` (66) |
+| `ArrayInfo[].Occluder` |  | 4100 | 1 |  |  | `""` (4100) |
+| `ArrayInfo[].OffsetZ` |  | 4100 | 2 | `-4.0` | `0.0` | `0.0` (4082), `-4.0` (18) |
+| `ArrayInfo[].ScrSbc1` |  | 4100 | 175 |  |  | `""` (308), `"scr\pd\pd001\collision\pd001_20_h00"` (66), `"scr\pd\pd001\collision\pd001_35_h00"` (66) |
+| `ArrayInfo[].ScrSbc2` |  | 4100 | 2 |  |  | `""` (4089), `"scr\pd\pd011\collision\pd011_00_h01"` (11) |
+| `ArrayInfo[].ScrSbc3` |  | 4100 | 1 |  |  | `""` (4100) |
+| `ArrayInfo[].Size` |  | 4100 | 91 | `20` | `315` | `50` (264), `80` (219), `110` (207) |
+| `ArrayInfo[].SoundAreaInfo` |  | 4100 | 176 | `0` | `2469030175650154581` | `0` (362), `2469030174436243525` (66), `2469030175116885387` (66) |
+| `ArrayInfo[].Type` |  | 4100 | 6 | `1` | `64` | `2` (1528), `1` (1157), `4` (1039) |
+| `ArrayInfo[].ZoneStatus` |  | 4100 | 36 | `0` | `1968648532632092875` | `0` (3379), `1968648528954332653` (33), `1968648529423555071` (33) |
+| `ArrayInfo[].ZoneUnitCtrl` |  | 4100 | 172 |  |  | `[0, 0, 0]` (329), `[1968648530918773782, 1968648528761319938, 1968648532008854811]` (66), `[1968648532654281176, 1968648530517571532, 1968648531582034133]` (66) |
+| `ArrayInfo[].AreaName.En` |  | 2473 | 17 |  |  | `"Betland Plains"` (154), `"Breya Coast"` (154), `"Deenan Woods"` (154) |
+| `ArrayInfo[].AreaName.Jp` |  | 2473 | 17 |  |  | `"Betland Plains"` (154), `"Breya Coast"` (154), `"Deenan Woods"` (154) |
+| `ArrayPattern` |  | 44 | 1 |  |  | `[]` (44) |
+| `Param.Delta` |  | 154 | 1 | `-100.0` | `-100.0` | `-100.0` (154) |
+| `Param.OffsetY` |  | 154 | 4 | `-900.0` | `1800.0` | `0.0` (117), `-400.0` (18), `1800.0` (11) |
+| `ArrayColorFog[].Base.Color.X` |  | 227 | 10 | `0.015` | `0.16` | `0.015` (33), `0.032647` (33), `0.07` (33) |
+| `ArrayColorFog[].Base.Color.Y` |  | 227 | 11 | `0.014` | `0.192` | `0.03447` (33), `0.045` (33), `0.10894` (33) |
+| `ArrayColorFog[].Base.Color.Z` |  | 227 | 11 | `0.015` | `0.24` | `0.015` (33), `0.045` (33), `0.11441` (33) |
+| `ArrayColorFog[].Base.Density` |  | 227 | 3 | `0.3` | `0.5` | `0.4` (132), `0.5` (62), `0.3` (33) |
+| `ArrayColorFog[].Base.DiffuseBlendFactor` |  | 227 | 1 | `1.0` | `1.0` | `1.0` (227) |
+| `ArrayColorFog[].Base.End` |  | 227 | 4 | `3500.0` | `15000.0` | `6000.0` (92), `4000.0` (66), `3500.0` (47) |
+| `ArrayColorFog[].Base.HeightColor.X` |  | 227 | 2 | `0.0` | `1.0` | `1.0` (205), `0.0` (22) |
+| `ArrayColorFog[].Base.HeightColor.Y` |  | 227 | 2 | `0.005` | `1.0` | `1.0` (205), `0.005` (22) |
+| `ArrayColorFog[].Base.HeightColor.Z` |  | 227 | 2 | `0.01` | `1.0` | `1.0` (205), `0.01` (22) |
+| `ArrayColorFog[].Base.HeightDensity` |  | 227 | 1 | `1.0` | `1.0` | `1.0` (227) |
+| `ArrayColorFog[].Base.HeightEnd` |  | 227 | 2 | `-12000.0` | `0.0` | `0.0` (205), `-12000.0` (22) |
+| `ArrayColorFog[].Base.HeightStart` |  | 227 | 2 | `-3000.0` | `100.0` | `100.0` (205), `-3000.0` (22) |
+| `ArrayColorFog[].Base.Start` |  | 227 | 4 | `500.0` | `3000.0` | `1000.0` (99), `500.0` (80), `600.0` (26) |
+| `ArrayColorFog[].Night.Color.X` |  | 227 | 11 | `0.015` | `0.080503` | `0.015` (33), `0.032647` (33), `0.056` (33) |
+| `ArrayColorFog[].Night.Color.Y` |  | 227 | 11 | `0.014` | `0.096` | `0.03447` (33), `0.045` (33), `0.068908` (33) |
+| `ArrayColorFog[].Night.Color.Z` |  | 227 | 11 | `0.015` | `0.121177` | `0.015` (33), `0.045` (33), `0.104` (33) |
+| `ArrayColorFog[].Night.Density` |  | 227 | 3 | `0.3` | `0.5` | `0.4` (99), `0.5` (95), `0.3` (33) |
+| `ArrayColorFog[].Night.DiffuseBlendFactor` |  | 227 | 1 | `1.0` | `1.0` | `1.0` (227) |
+
+And 76 fields more.
+
+#### Classes the extractor names
+
+| Class | Objects |
+| --- | --- |
+| `AreaHitShape` | 2179 |
+| `StageCustomPartsEx` | 154 |
+| `StageCustomPartsExAreaParam` | 1354 |
+| `StageCustomPartsExColorFog` | 227 |
+| `StageCustomPartsExColorFogDayNightColorFogParam` | 454 |
+| `StageCustomPartsExHemiSphLight` | 421 |
+| `StageCustomPartsExInfiLight` | 169 |
+| `StageCustomPartsExInfoEx` | 4100 |
+| `StageCustomPartsExPattern` | 432 |
+| `StageCustomPartsFilter` | 275 |
+| `StageCustomPartsParam` | 154 |
+| `ZoneShapeInfoAABB` | 110 |
+| `ZoneShapeInfoArea` | 484 |
+| `ZoneShapeInfoCylinder` | 1585 |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/stage/st0500/st0500/scr/pd/pd000/etc/pd000_ver2.scpx`.
+
 <!-- data-model:statistics end -->
 
 ## References

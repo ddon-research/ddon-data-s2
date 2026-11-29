@@ -20,6 +20,10 @@
 | 0x10 | `mParam1` | `u32` |  | Its second parameter. *(inferred: the field name)* |
 | 0x14 | `mCount` | `u32` |  | How many times the trigger must fire: 0, 2, 8 or 12. *(inferred: the field name)* |
 
+## Values
+
+No `cReaction::cTrigger` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cReaction::cTrigger::MyDTI::newInstance` (`shared/rReaction.cpp`)

@@ -55,7 +55,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 An `rEmDmgTimerTbl` (`.dtt`, 302 files, one per enemy) lists an enemy's damage timers, each a kind (1 to 5) and a duration in frames (60 to 750) *(inferred from the names; no reader beyond the load)*.
 
 <!-- data-model:generated begin -->
-The classes `rEmDmgTimerTbl` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rEmDmgTimerTbl` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rEmDmgTimerTbl.mmd"
@@ -105,6 +105,35 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 868 records of `cEmDmgTimerTbl` in 302 files. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 1736 values compared in 302 files.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 302 | 868 | 1 | 3 | 5 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/EM/EM#/obj/em/em#/params/*.dtt` | 302 | 868 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mType` | 0x8 | 868 | 5 | `1` | `5` | `1` (299), `2` (298), `3` (154) |
+| `mTimer` | 0xc | 868 | 18 | `0` | `750` | `0` (262), `60` (261), `600` (107) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100.dtt`.
+
 <!-- data-model:statistics end -->
 
 ## References

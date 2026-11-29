@@ -53,7 +53,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 The joints an enemy shows the electric condition (`OCD_BAD_ELECTRIC`) on: one or two [`cOcdElectricParam`](../../data-classes/game-data-tables/cOcdElectricParam.md) joint numbers per enemy, 191 files. "Ocd" is the object-condition system (`nObjCondition`); see [Object conditions](../../../explanation/resources/object-conditions.md).
 
 <!-- data-model:generated begin -->
-The classes `rOcdElectricParam` holds its data in, from the DWARF layout records: 2 types with 1 field, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rOcdElectricParam` holds its data in, from the DWARF layout records: 2 types with 1 field, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rOcdElectricParam.mmd"
@@ -104,6 +104,34 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 235 records of `cOcdElectricParam` in 191 files. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 235 values compared in 191 files.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 191 | 235 | 1 | 1 | 3 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/EM/EM#/obj/em/em#/params/*.eoc` | 191 | 235 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mJointNo` | 0x8 | 235 | 9 | `0` | `89` | `0` (83), `4` (70), `13` (19) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100.eoc`.
+
 <!-- data-model:statistics end -->
 
 ## References

@@ -20,6 +20,10 @@
 | 0x10 | `mEnableStageNo` | `nDDOUtility::cArray<unsigned int, 8>` |  | Up to eight stages it runs in. |
 | 0x30 | `mDisableStageNo` | `nDDOUtility::cArray<unsigned int, 8>` |  | Up to eight stages it does not run in. |
 
+## Values
+
+No `cWeatherScriptCmd` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cWeatherScriptCmd::MyDTI::newInstance` (`shared/rWeatherScript.cpp`)

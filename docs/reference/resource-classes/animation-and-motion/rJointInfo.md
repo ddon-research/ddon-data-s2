@@ -48,7 +48,7 @@ An [rTbl2](../../formats/rtbl2.md) table of `cJointInfo` records, read by `rTbl2
 A joint information file marks the joints of a character, enemy or object that the game asks for by id: each `cJointInfo` gives a joint number, an id from 0 up, attribute bits, a radius and an offset. What the game does with a marked joint, such as aiming at it or checking a hit around it, is not in the evidence. 1,488 records over 326 files.
 
 <!-- data-model:generated begin -->
-The classes `rJointInfo` holds its data in, from the DWARF layout records: 2 types with 5 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rJointInfo` holds its data in, from the DWARF layout records: 2 types with 5 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rJointInfo.mmd"
@@ -99,6 +99,40 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 1488 records of `cJointInfo` in 326 files. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 5952 values compared in 326 files.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 326 | 1488 | 1 | 2 | 20 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/EM/EM#/obj/em/em#/params/*.jnt_info` | 311 | 1473 |
+| `nativePC/rom/om/om#/obj/om/om#/etc/*.jnt_info` | 8 | 8 |
+| `nativePC/rom/EM/EM#/obj/em/emEnvCommon/params/*.jnt_info` | 6 | 6 |
+| `nativePC/rom/Human/obj/pl/pl#/param/etc/*.jnt_info` | 1 | 1 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mJntNo` | 0x8 | 1488 | 98 | `0` | `253` | `2` (219), `4` (203), `13` (77) |
+| `mAttr` | 0xa | 1488 | 2 | `1` | `3` | `1` (1047), `3` (441) |
+| `mRadius` | 0xc | 1488 | 34 | `0` | `1000` | `60` (200), `50` (199), `30` (168) |
+| `mJointInfoID` | 0x20 | 1488 | 19 | `0` | `18` | `0` (368), `1` (245), `2` (145) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/EM/EM010100/obj/em/em010100/params/em010100_jnt.jnt_info`.
+
 <!-- data-model:statistics end -->
 
 ## References

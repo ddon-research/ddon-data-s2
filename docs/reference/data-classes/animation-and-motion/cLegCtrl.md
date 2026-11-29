@@ -16,6 +16,10 @@
 | --- | --- | --- | --- | --- |
 | 0x8 | `mValue` | `u32` |  | An unused word; the 246 files hold no record. |
 
+## Values
+
+No `cLegCtrl` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `allocData` (`rLegCtrl/rLegCtrl.cpp`)

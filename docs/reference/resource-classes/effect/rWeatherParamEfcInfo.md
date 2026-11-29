@@ -54,7 +54,7 @@ Every sampled file holds 3 records (`u32` at 0x4 in 64 of 64).
 A stage's weather [effect file](../../glossary.md#effect-file) picks, for each weather, the colour corrections effects use: three records per file, for the weathers 1, 2 and 3 (fine, cloudy and rainy, as [Weather and time](../../../explanation/features/weather.md) reads them), each naming an [rWeatherEffectParam](rWeatherEffectParam.md). 65 files.
 
 <!-- data-model:generated begin -->
-The classes `rWeatherParamEfcInfo` holds its data in, from the DWARF layout records: 3 types with 2 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rWeatherParamEfcInfo` holds its data in, from the DWARF layout records: 3 types with 2 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rWeatherParamEfcInfo.mmd"
@@ -113,6 +113,34 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 195 records of `cWeatherParamEfcInfo` in 65 files. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 65 | 195 | 3 | 3 | 3 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/stage/st#/st#/effect/wep/*.wte` | 61 | 183 |
+| `nativePC/rom/stage/edit/character_edit_#/effect/wep/*.wte` | 3 | 9 |
+| `nativePC/rom/title/effect/wep/*.wte` | 1 | 3 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mWeatherID` | 0x8 | 195 | 3 | `1` | `3` | `1` (65), `2` (65), `3` (65) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/stage/edit/character_edit_000/effect/wep/w_st0201.wte`.
+
 <!-- data-model:statistics end -->
 
 ## References

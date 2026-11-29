@@ -19,6 +19,19 @@
 | 0xc | `mUnitNo` | `u8` |  | The unit (the NPC's place in the group): 7, 8, 11 and 13. *(inferred: the field name)* |
 | 0x10 | `mQuestId` | `u32` |  | The quest the placement belongs to; 0 none. *(inferred: the field name)* |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cNpcIsNoSetPS3` records: 4 records in 1 file. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mStageNo` | 0x8 | 4 | 1 | `120` | `120` | `120` (4) |
+| `mGroupNo` | 0xa | 4 | 1 | `5` | `5` | `5` (4) |
+| `mUnitNo` | 0xc | 4 | 4 | `7` | `13` | `11` (1), `13` (1), `7` (1) |
+| `mQuestId` | 0x10 | 4 | 1 | `0` | `0` | `0` (4) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

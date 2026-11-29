@@ -44,7 +44,7 @@ The parameters of a physically based sky: sun colour and scattering, atmosphere 
 The sky resource is a physical model of the sky: the sun, the moon and the stars, with the atmosphere's Rayleigh and Mie scattering, the world's tilt and latitude and the moon's phase. The names show this much; no file of it is decoded here. [rWeatherStageInfo](rWeatherStageInfo.md) names it, and [Weather](../../../explanation/features/weather.md) describes the feature.
 
 <!-- data-model:generated begin -->
-The classes `rSky` holds its data in, from the DWARF layout records: 1 type with 0 fields, 1 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rSky` holds its data in, from the DWARF layout records: 1 type with 0 fields, 1 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rSky.mmd"
@@ -117,6 +117,8 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (0 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+
 <!-- data-model:statistics end -->
 
 ## References

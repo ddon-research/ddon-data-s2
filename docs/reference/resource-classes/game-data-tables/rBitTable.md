@@ -58,7 +58,7 @@ An empty table is 8 bytes (version and a zero count: `scaleBit.btb`). No `save` 
 An `rBitTable` is a list of bit commands, each a mask (`mBitData`, up to 64 bits) and the way to apply it (`mCommandType`, 0 to 4). 1,237 files, mostly per enemy, named for the bit set they drive: `collisionBit`, `montageBit`, `syncBit`, `workrateBit`, `localBit`, `scaleBit` and `partsBit` *(the targets: inferred from the file names; the commands' numbering matches `cEnemyStatusChange::BIT_COMMAND_TYPE`)*. The enemy status scripts ([rEnemyStatusChange](rEnemyStatusChange.md)) switch an enemy's parts, collisions and models through such bits; [Enemy behaviour tables](../../../explanation/resources/enemy-tables.md).
 
 <!-- data-model:generated begin -->
-The classes `rBitTable` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rBitTable` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rBitTable.mmd"
@@ -116,6 +116,35 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 2930 records of `cBitTable` in 1189 files. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 5860 values compared in 1189 files.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1189 | 2930 | 1 | 2 | 19 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/EM/EM#/obj/em/em#/params/*.btb` | 1189 | 2930 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mBitData` | 0x8 | 2930 | 143 | `0` | `2234207627640863` | `1` (635), `2` (431), `0` (300) |
+| `mCommandType` | 0x10 | 2930 | 4 | `0` | `4` | `0` (1678), `1` (707), `2` (520) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/EM/EM010100/obj/em/em010100/params/collisionBit.btb`.
+
 <!-- data-model:statistics end -->
 
 ## References

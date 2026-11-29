@@ -29,6 +29,10 @@
 | 0x28 | `valueOffset` | `u32` |  | The offset of its key values in their pool. |
 | 0x28 | `keyValue` | `u8*` |  | Its key values, one per key; for strings, pointers into the string pool (`setData`). |
 
+## Values
+
+No `nGUI::PARAM` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `rGUI::setData` (`rGUI/rGUI.cpp`)

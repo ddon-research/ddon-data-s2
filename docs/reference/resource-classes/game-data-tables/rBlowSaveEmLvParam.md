@@ -55,7 +55,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 An `rBlowSaveEmLvParam` (`BlowDamageSave.blow_save`) holds the level-based knock-back resistance of high-level enemies: one row, key level 61 and rate 1. `cBlowShrinkDmInfo::calcSaveShrinkBlowAttack` uses it for enemies only: job factor × `BLOW_SAVE_BASE_ADJ` × rate × (level − 61 + 1).
 
 <!-- data-model:generated begin -->
-The classes `rBlowSaveEmLvParam` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rBlowSaveEmLvParam` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rBlowSaveEmLvParam.mmd"
@@ -108,6 +108,35 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 1 record of `cBlowSaveEmLvParam` in 1 file. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 2 values compared in 1 file.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 1 | 1 | 1 | 1 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/em_common/obj/em/emParams/*.blow_save` | 1 | 1 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mKeyLv` | 0x8 | 1 | 1 | `61` | `61` | `61` (1) |
+| `mSaveRate` | 0xc | 1 | 1 | `1` | `1` | `1` (1) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/em_common/obj/em/emParams/BlowDamageSave.blow_save`.
+
 <!-- data-model:statistics end -->
 
 ## References

@@ -18,6 +18,17 @@
 | 0x10 | `mCtrlType` | `u32` |  | Its control type; 32 in all 386 records. |
 | 0x14 | `mID` | `u32` |  | Its id, 65,792 (0x10100) to 1,048,836, each once *(inferred: packed fields, from the hex values)*. |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cLayoutPreset` records: 386 records in 1 file. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mCtrlType` | 0x10 | 386 | 1 | `32` | `32` | `32` (386) |
+| `mID` | 0x14 | 386 | 386 | `65792` | `1048837` | `100096` (1), `100352` (1), `102400` (1) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

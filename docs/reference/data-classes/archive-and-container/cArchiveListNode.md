@@ -20,6 +20,10 @@
 | 0x8 | `mResId` | `u64` |  | The resource's 64-bit id (its class and path, as `sResource::makeID` forms it), which `createRes` passes to `sResource::create`; 0 means none. |
 | 0x10 | `mpDbgResData` | `cArchiveListNode::stDbgResData*` |  | Debug data, null after `rArchiveListArray::load`. *(read: `load`)* |
 
+## Values
+
+No `cArchiveListNode` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `rArchiveListArray::load` (`shared/rArchiveListArray.cpp`)

@@ -57,7 +57,7 @@ The class has no `save`; the reconstruction writes the same layout back by inver
 An `rAdjustParam` is a list of single floats, and its meaning is the position: the reader asks for entry `i` by an enum of its own (`sEnemyManager::getEmAdjustParam(nEnemy::EM_ADJUST_PARAM)`, `sGame::getBaseParam`, `sObjCollision::getSystemParam`, `sPlayerManager::getWeightMax` takes entry 23 of the human adjust file). 98 files use it: the job files (`job09param.ajp`), the human and enemy common files (`hm_com.ajp`, `emAdjustParam.ajp`), the base status, the damage parameters (`calcDamageParam.ajp`) and the condition parameters (`ocdCommomParam.ajp`).
 
 <!-- data-model:generated begin -->
-The classes `rAdjustParam` holds its data in, from the DWARF layout records: 2 types with 1 field, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rAdjustParam` holds its data in, from the DWARF layout records: 2 types with 1 field, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rAdjustParam.mmd"
@@ -124,6 +124,42 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 1437 records of `cAdjustParam` in 98 files. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 1437 values compared in 98 files.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 98 | 1437 | 1 | 1 | 172 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/job#_cs#/obj/pl/pl#/param/arcdummy/*.ajp` | 75 | 75 |
+| `nativePC/rom/job#/obj/pl/pl#/param/adjustparam/*.ajp` | 10 | 763 |
+| `nativePC/rom/job#_cs#/obj/pl/pl#/param/adjustparam/*.ajp` | 5 | 350 |
+| `nativePC/rom/em_common/obj/em/emParams/*.ajp` | 2 | 23 |
+| `nativePC/rom/game_common/etc/*.ajp` | 2 | 39 |
+| `nativePC/rom/Human/obj/pl/pl#/param/adjustparam/*.ajp` | 1 | 172 |
+| `nativePC/rom/base/obj/pl/pl#/param/jobleveluptbl/*.ajp` | 1 | 6 |
+| `nativePC/rom/game_common/obj/pl/pl#/param/etc/*.ajp` | 1 | 8 |
+| `nativePC/rom/job#_cs#_em#/obj/pl/pl#/param/arcdummy/*.ajp` | 1 | 1 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mParam` | 0x8 | 1437 | 251 | `-200` | `90000` | `1` (156), `5` (50), `2` (43) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/Human/obj/pl/pl000000/param/adjustparam/hm_com.ajp`.
+
 <!-- data-model:statistics end -->
 
 ## References

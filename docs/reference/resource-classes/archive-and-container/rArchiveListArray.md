@@ -54,7 +54,7 @@ The game cannot write these files; the derived save is written by hand.
 An index of archives: tags (archive groups), each with the archive's path and its nodes, each node a resource by its 64-bit id and a search id. The load turns the stored offsets into pointers. [Archives](../../../explanation/resources/archives.md) explains the role.
 
 <!-- data-model:generated begin -->
-The classes `rArchiveListArray` holds its data in, from the DWARF layout records: 5 types with 18 fields, 1 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rArchiveListArray` holds its data in, from the DWARF layout records: 5 types with 18 fields, 1 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rArchiveListArray.mmd"
@@ -118,6 +118,54 @@ A struct of 48 bytes (0x30); no base.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 17723 records in 256 files. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 256 | 17723 | 0 | 120 | 162 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/ala/ala/*.ala` | 128 | 17717 |
+| `nativePC/rom/launcher/ala/ala_launcher/*.ala` | 128 | 6 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `ArcPath` |  | 17723 | over 10000 |  |  | `"ui\news\situation\news_event_sub_01_1001…"` (12), `"ui\00_message\loading\loading_message_00…"` (10), `"ui\00_message\loading\loading_message_01…"` (9) |
+| `ArcPathPointer` |  | 17723 | 8623 | `64` | `28416` | `18785` (11), `18096` (10), `18223` (10) |
+| `Group` |  | 17723 | 1 | `0` | `0` | `0` (17723) |
+| `NodeArray[].DbgResDataNum` |  | 78876 | 1 | `0` | `0` | `0` (78876) |
+| `NodeArray[].DbgResDataPointer` |  | 78876 | 1 | `0` | `0` | `0` (78876) |
+| `NodeArray[].PathCRC` |  | 78876 | over 10000 | `0` | `4294887093` | `1526045931` (201), `3286605395` (185), `2427246878` (164) |
+| `NodeArray[].ResId` |  | 78876 | over 10000 | `0` | `9211996073981309830` | `8324073804676832851` (185), `2602902374074328542` (148), `3855102070766992794` (132) |
+| `NodeArray[].ResIdType` |  | 78876 | 277 |  |  | `"rLayout"` (13928), `"rGUIMessage"` (6918), `"rMsgSet"` (4738) |
+| `NodeArray[].SearchId` |  | 78876 | 6202 | `371492` | `4294967295` | `2376010222` (4815), `2433781432` (4260), `1818001298` (3490) |
+| `NodeArray[].TagId` |  | 78876 | 677 | `0` | `4292327926` | `0` (76765), `3565935934` (185), `372725732` (55) |
+| `NodeArrayPointer` |  | 17723 | 864 | `40` | `24928` | `4192` (43), `13048` (41), `13840` (41) |
+| `NodeNum` |  | 17723 | 86 | `0` | `262` | `1` (5536), `2` (5395), `3` (1630) |
+| `TagId` |  | 17723 | over 10000 | `564832` | `4294923451` | `3129132169` (2), `1000200331` (1), `1000234682` (1) |
+| `Type` |  | 17723 | 1 | `0` | `0` | `0` (17723) |
+| `NodeArray` |  | 26 | 1 |  |  | `[]` (26) |
+
+#### Classes the extractor names
+
+| Class | Objects |
+| --- | --- |
+| `ArchiveListNode` | 78876 |
+| `ArchiveListTag` | 17723 |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/ala/ala/00.ala`.
+
 <!-- data-model:statistics end -->
 
 ## References

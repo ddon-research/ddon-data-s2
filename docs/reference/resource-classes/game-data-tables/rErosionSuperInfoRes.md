@@ -57,7 +57,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 The core points of the three *Severely Infected* large enemies (em015017 Gorecyclops, em015310 Griffin, em015717 Behemoth): four [`cErosionSuperInfoRes`](../../data-classes/game-data-tables/cErosionSuperInfoRes.md) records each, one per region category 1 to 4, with the core-point type, the damage rate it adjusts (0.05) and when it appears (30, 50, 70, 90). See [Erosion](../../../explanation/resources/erosion.md).
 
 <!-- data-model:generated begin -->
-The classes `rErosionSuperInfoRes` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rErosionSuperInfoRes` holds its data in, from the DWARF layout records: 2 types with 4 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rErosionSuperInfoRes.mmd"
@@ -108,6 +108,35 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 12 records of `cErosionSuperInfoRes` in 3 files. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 3 | 12 | 4 | 4 | 4 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/EM/EM#/obj/em/em#/params/*.eroSuper_info` | 3 | 12 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mCorepointType` | 0x8 | 12 | 4 | `6` | `9` | `6` (3), `7` (3), `8` (3) |
+| `mAdjustDamageRate` | 0xc | 12 | 1 | `0.05` | `0.05` | `0.05` (12) |
+| `mApearTime` | 0x10 | 12 | 4 | `30` | `90` | `30` (3), `50` (3), `70` (3) |
+| `mRegionCategory` | 0x14 | 12 | 4 | `1` | `4` | `1` (3), `2` (3), `3` (3) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/EM/EM015017/obj/em/em015017/params/em015017.eroSuper_info`.
+
 <!-- data-model:statistics end -->
 
 ## References

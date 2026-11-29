@@ -63,7 +63,7 @@ The first five go through `nDDOIO::readData`. No `save` of its own; the reconstr
 The presets that assemble a human enemy: 57 [`cHumanEnemyPreset`](../../data-classes/game-data-tables/cHumanEnemyPreset.md) records, each naming a [skill list](rHumanEnemyCustomSkill.md) and an [equipment list](rHumanEnemyEquip.md), with an edit type and three switches. See [Human enemies and jobs](../../../explanation/resources/human-enemies-and-jobs.md).
 
 <!-- data-model:generated begin -->
-The classes `rHumanEnemyPreset` holds its data in, from the DWARF layout records: 2 types with 7 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rHumanEnemyPreset` holds its data in, from the DWARF layout records: 2 types with 7 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rHumanEnemyPreset.mmd"
@@ -115,6 +115,38 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 57 records of `cHumanEnemyPreset` in 1 file. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 57 | 57 | 57 | 57 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/game_common/param/hmem/*.hmpre` | 1 | 57 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mId` | 0x8 | 57 | 57 | `45` | `101` | `100` (1), `101` (1), `45` (1) |
+| `mCustomSkillListId` | 0xc | 57 | 49 | `1` | `57` | `1` (2), `2` (2), `31` (2) |
+| `mEquipListId` | 0x10 | 57 | 44 | `2` | `68` | `13` (2), `14` (2), `15` (2) |
+| `mEditType` | 0x14 | 57 | 7 | `1` | `7` | `1` (29), `2` (9), `7` (8) |
+| `mIsDisableMontageRandam` | 0x18 | 57 | 2 |  |  | `false` (45), `true` (12) |
+| `mIsDisableBeginBattleVoice` | 0x19 | 57 | 2 |  |  | `false` (47), `true` (10) |
+| `mIsOriginalCustomSkillArc` | 0x1a | 57 | 2 |  |  | `false` (56), `true` (1) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/game_common/param/hmem/preset.hmpre`.
+
 <!-- data-model:statistics end -->
 
 ## References

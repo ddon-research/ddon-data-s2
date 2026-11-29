@@ -45,7 +45,7 @@ A [stage](../../glossary.md#stage)'s grass: a vertex buffer of grass blades spli
 Grass holds a stage's grass: up to eight grass kinds (textures, colours, size and how blades bend in the wind) and clusters of compressed blade vertices, sorted into a tree of boxes so the renderer can skip clusters out of sight. Blades are drawn as quads or as bending chains (`GRASSTYPE`). [rStageInfo](rStageInfo.md) sets how far grass is drawn.
 
 <!-- data-model:generated begin -->
-The classes `rGrass` holds its data in, from the DWARF layout records: 13 types with 88 fields, 8 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rGrass` holds its data in, from the DWARF layout records: 13 types with 88 fields, 8 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rGrass.mmd"
@@ -243,6 +243,8 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (429 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+
 <!-- data-model:statistics end -->
 
 ## References

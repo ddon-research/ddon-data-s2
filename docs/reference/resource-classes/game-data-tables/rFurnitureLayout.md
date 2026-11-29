@@ -61,7 +61,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 The room's furniture slots: 35 [`cFurnitureLayout`](../../data-classes/game-data-tables/cFurnitureLayout.md) records (Table Type, Balcony, Cabinet Type, Carpet Type, ...), each in a [group](rFurnitureGroup.md), removable or fixed, with a sort number and a GMD name. Items ([rFurnitureItem](rFurnitureItem.md)) go in a slot. See [My room data](../../../explanation/resources/my-room-data.md).
 
 <!-- data-model:generated begin -->
-The classes `rFurnitureLayout` holds its data in, from the DWARF layout records: 2 types with 5 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rFurnitureLayout` holds its data in, from the DWARF layout records: 2 types with 5 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rFurnitureLayout.mmd"
@@ -116,6 +116,38 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 35 records of `cFurnitureLayout` in 1 file. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 175 values compared in 1 file.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 35 | 35 | 35 | 35 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/MyRoom/param/*.fnl` | 1 | 35 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mID` | 0x8 | 35 | 35 | `1` | `38` | `1` (1), `10` (1), `11` (1) |
+| `mGroupId` | 0xc | 35 | 9 | `1` | `11` | `2` (8), `1` (6), `4` (6) |
+| `mIsRemovable` | 0x10 | 35 | 2 |  |  | `true` (26), `false` (9) |
+| `mSortNo` | 0x11 | 35 | 34 | `11` | `94` | `33` (2), `11` (1), `12` (1) |
+| `mGmdIdx` | 0x14 | 35 | 35 | `0` | `34` | `0` (1), `1` (1), `10` (1) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/MyRoom/param/furniture_layout.fnl`.
+
 <!-- data-model:statistics end -->
 
 ## References

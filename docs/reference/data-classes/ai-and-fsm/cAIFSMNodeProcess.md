@@ -23,6 +23,10 @@
 | 0x40 | `mpExportProcess` | `cAIUserProcess*` |  | The container's `export` process (`searchProcess("export")` in `setup`). |
 | 0x48 | `mpImportProcess` | `cAIUserProcess*` |  | The container's `import` process (`searchProcess("import")` in `setup`). |
 
+## Values
+
+No `cAIFSMNodeProcess` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cAIFSM::Core::setStatus` (`rAIFSM/cAIFSM.cpp`)

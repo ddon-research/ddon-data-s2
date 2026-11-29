@@ -20,6 +20,19 @@
 | 0x10 | `mOfsPos` | `MtVector3` | 16 | An offset from the joint. *(inferred: the name)* |
 | 0x20 | `mJointInfoID` | `u16` |  | The id the game asks for the joint by, 0 to 18 in each file. *(inferred: the name)* |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cJointInfo` records: 1488 records in 326 files. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mJntNo` | 0x8 | 1488 | 98 | `0` | `253` | `2` (219), `4` (203), `13` (77) |
+| `mAttr` | 0xa | 1488 | 2 | `1` | `3` | `1` (1047), `3` (441) |
+| `mRadius` | 0xc | 1488 | 34 | `0` | `1000` | `60` (200), `50` (199), `30` (168) |
+| `mJointInfoID` | 0x20 | 1488 | 19 | `0` | `18` | `0` (368), `1` (245), `2` (145) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

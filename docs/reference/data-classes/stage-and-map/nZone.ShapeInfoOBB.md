@@ -20,6 +20,10 @@
 | 0x64 | `mDecayZ` | `f32` |  | The fade distance along the box's Z, with `mIsEnableExtendedDecay` *(inferred: the name)*. |
 | 0x68 | `mIsEnableExtendedDecay` | `bool` |  | Use a fade distance per axis instead of the one `mDecay` *(inferred: the name)*. |
 
+## Values
+
+No `nZone::ShapeInfoOBB` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `AreaHitShape::load` (`shared/cAreaHit.cpp`)

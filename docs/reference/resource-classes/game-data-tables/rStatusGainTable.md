@@ -58,7 +58,7 @@ The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cStatusGain>::load` (0x1ab403
 Stats bought with dogma: [`cStatusGain`](../../data-classes/game-data-tables/cStatusGain.md) steps of the dogma needed and the rise, one file per status (ability, HP, lost timer and one more).
 
 <!-- data-model:generated begin -->
-The classes `rStatusGainTable` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rStatusGainTable` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rStatusGainTable.mmd"
@@ -108,6 +108,35 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 35 records of `cStatusGain` in 4 files. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 35 values compared in 4 files.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 4 | 35 | 5 | 10 | 10 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/base/obj/pl/pl#/param/etc/*.sg_tbl` | 4 | 35 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mRequiedDogma` | 0x8 | 35 | 8 | `3` | `250` | `7` (10), `5` (9), `3` (8) |
+| `mUpStatusValue` | 0xc | 35 | 4 | `1` | `150` | `150` (10), `30` (10), `80` (10) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/base/obj/pl/pl000000/param/etc/ability_gain_table.sg_tbl`.
+
 <!-- data-model:statistics end -->
 
 ## References

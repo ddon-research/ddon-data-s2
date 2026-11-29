@@ -16,6 +16,10 @@
 | --- | --- | --- | --- | --- |
 | 0x0 | `mId` | `u64` |  | The referenced resource's id *(inferred: the name; in the files a `cResPathEx` is written as a class DTI id and a path, which ddon-extractor decodes)*. |
 
+## Values
+
+No `cResPathBase` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 No function outside these classes' own methods names them.

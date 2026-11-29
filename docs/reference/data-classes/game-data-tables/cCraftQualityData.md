@@ -27,6 +27,19 @@
 | --- | --- | --- |
 | `DATA_VERSION` | 1 | The file version: `load` fails unless the `u32` at offset 0 equals it (`getDataVersion()`, [rTbl2](../../formats/rtbl2.md)). |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cCraftQualityData` records: 6 records in 1 file. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mItemNo` | 0x8 | 6 | 6 | `8035` | `8084` | `8035` (1), `8036` (1), `8052` (1) |
+| `mBonus` | 0xc | 6 | 1 | `0` | `0` | `0` (6) |
+| `mRankLimit` | 0x10 | 6 | 1 | `255` | `255` | `255` (6) |
+| `mLv` | 0x12 | 6 | 2 | `1` | `2` | `2` (4), `1` (2) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

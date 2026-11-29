@@ -18,6 +18,10 @@
 | 0x8 | `mLv` | `s32` |  | The augment level, from 1. *(values: ddon-extractor's export)* |
 | 0xc | `mParam` | `s32` |  | The value at that level: ability 1's first effect is 115 at level 1 and 120 at level 2 (a rate of 115% and 120%). *(inferred: the values and `CORRECT_TYPE_RATE`)* |
 
+## Values
+
+No `cAbilityParam::cParamData` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cAbilityParam::cParamData::MyDTI::newInstance` (`rAbilityList/rAbilityList.cpp`)

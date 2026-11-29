@@ -42,7 +42,7 @@ The game cannot write the file; the derived save is written by hand.
 A table that pairs a resource's base-language path hash with its localised twin, bucketed by 256 for lookup. What the names show is a language switch; the one file and its load are the evidence, and no use of the table is examined.
 
 <!-- data-model:generated begin -->
-The classes `rLanguageResIDConverter` holds its data in, from the DWARF layout records: 3 types with 8 fields, 1 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rLanguageResIDConverter` holds its data in, from the DWARF layout records: 3 types with 8 fields, 1 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rLanguageResIDConverter.mmd"
@@ -101,6 +101,8 @@ A struct of 12 bytes (0xc); no base.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (1 file read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+
 <!-- data-model:statistics end -->
 
 ## References

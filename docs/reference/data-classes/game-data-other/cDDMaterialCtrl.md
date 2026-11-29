@@ -100,6 +100,10 @@
 | `CONTROL_TYPE_MATERIAL` | 64 |  |
 | `CONTROL_TYPE_ALL` | -1 |  |
 
+## Values
+
+No `cDDMaterialCtrl` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cDDMaterialCtrl::cShaderData::init` (`shared/cDDMaterialCtrl.cpp`)

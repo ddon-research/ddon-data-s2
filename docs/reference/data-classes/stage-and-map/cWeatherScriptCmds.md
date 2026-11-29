@@ -17,6 +17,10 @@
 | --- | --- | --- | --- | --- |
 | 0x8 | `mScripts` | `nDDOUtility::cArray<MtTypedArray<cWeatherScriptCmd>, 4>` |  | Four lists of script commands *(inferred: one per time of day, from the count)*. |
 
+## Values
+
+No `cWeatherScriptCmds` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `save` (`derived/rWeatherInfoTbl.save.cpp`)

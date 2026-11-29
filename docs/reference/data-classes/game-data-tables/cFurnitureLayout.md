@@ -20,6 +20,20 @@
 | 0x11 | `mSortNo` | `u8` |  | The order in the menu. *(inferred: the field name)* |
 | 0x14 | `mGmdIdx` | `u32` |  | The index of the slot's name in its GMD message file. *(the names resolve through it in ddon-extractor)* |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cFurnitureLayout` records: 35 records in 1 file. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mID` | 0x8 | 35 | 35 | `1` | `38` | `1` (1), `10` (1), `11` (1) |
+| `mGroupId` | 0xc | 35 | 9 | `1` | `11` | `2` (8), `1` (6), `4` (6) |
+| `mIsRemovable` | 0x10 | 35 | 2 |  |  | `true` (26), `false` (9) |
+| `mSortNo` | 0x11 | 35 | 34 | `11` | `94` | `33` (2), `11` (1), `12` (1) |
+| `mGmdIdx` | 0x14 | 35 | 35 | `0` | `34` | `0` (1), `1` (1), `10` (1) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

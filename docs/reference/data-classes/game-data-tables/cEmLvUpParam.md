@@ -41,6 +41,30 @@
 | --- | --- | --- |
 | `DATA_VERSION` | 7 | The file version: `load` fails unless the `u32` at offset 0 equals it (`getDataVersion()`, [rTbl2](../../formats/rtbl2.md)). |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cEmLvUpParam` records: 6513 records in 316 files. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mLv` | 0x8 | 6513 | 21 | `1` | `100` | `1` (316), `10` (316), `100` (316) |
+| `mOcd_Cor` | 0x84 | 6513 | 3 | `1` | `1.5` | `1` (4776), `1.5` (1544), `1.1` (193) |
+| `mAttackWepPhys_Cor` | 0x88 | 6513 | 21 | `1` | `27.66` | `1` (316), `1.4` (316), `1.92` (316) |
+| `mAttackWepMagic_Cor` | 0x8c | 6513 | 21 | `1` | `27.66` | `1` (316), `1.4` (316), `1.92` (316) |
+| `mDefenceWepPhys_Cor` | 0x90 | 6513 | 1 | `1` | `1` | `1` (6513) |
+| `mDefenceWepMagic_Cor` | 0x94 | 6513 | 1 | `1` | `1` | `1` (6513) |
+| `mAttackBasePhys_Cor` | 0x98 | 6513 | 21 | `1` | `5` | `1` (316), `1.22` (316), `1.45` (316) |
+| `mAttackBaseMagic_Cor` | 0x9c | 6513 | 21 | `1` | `5` | `1` (316), `1.22` (316), `1.45` (316) |
+| `mDefenceBasePhys_Cor` | 0xa0 | 6513 | 61 | `1` | `36.22` | `1` (316), `1.4` (175), `1.92` (175) |
+| `mDefenceBaseMagic_Cor` | 0xa4 | 6513 | 61 | `1` | `36.22` | `1` (316), `1.51` (166), `11.33` (166) |
+| `mPower_Cor` | 0xa8 | 6513 | 21 | `1` | `6.3` | `1` (316), `1.22` (316), `1.44` (316) |
+| `mGuardDefBase_Cor` | 0xac | 6513 | 1 | `1` | `1` | `1` (6513) |
+| `mGuardDefWep_Cor` | 0xb0 | 6513 | 1 | `1` | `1` | `1` (6513) |
+| `mDownP_Cor` | 0xb4 | 6513 | 1 | `1` | `1` | `1` (6513) |
+| `mShakeP_Cor` | 0xb8 | 6513 | 1 | `1` | `1` | `1` (6513) |
+
 ## Where the code reads it
 
 - `allocData` (`rEmLvUpParam/rEmLvUpParam.cpp`)

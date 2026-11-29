@@ -57,7 +57,7 @@ A [stage](../../glossary.md#stage)'s exits: for each exit, the stage it leads to
 A stage's adjoin list is its route table: for every other stage, the next stage on the way there, and the jump positions where a player crossing in is put. 297 files, one per stage, with 67,623 routes; most of them pass through [Lestania](../../glossary.md#lestania) (stage 100). Together with [rFieldAreaAdjoinList](rFieldAreaAdjoinList.md) it is how the game knows the way from any stage to any other *(inferred: the names)*.
 
 <!-- data-model:generated begin -->
-The classes `rStageAdjoinList` holds its data in, from the DWARF layout records: 7 types with 8 fields, 7 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rStageAdjoinList` holds its data in, from the DWARF layout records: 7 types with 8 fields, 7 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rStageAdjoinList.mmd"
@@ -151,6 +151,71 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 1760 records in 297 files. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 297 | 1760 | 1 | 1 | 276 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/marker/st#_marker/scr/st#/etc/*.sal` | 297 | 1760 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `AdjoinInfoArray[].DestinationStageName.En` |  | 64109 | 243 |  |  | `"House"` (3315), `"Ancient Place of Rituals"` (884), `"Shadolean Great Temple"` (827) |
+| `AdjoinInfoArray[].DestinationStageName.Jp` |  | 64109 | 243 |  |  | `"House"` (3315), `"Ancient Place of Rituals"` (884), `"Shadolean Great Temple"` (827) |
+| `AdjoinInfoArray[].DestinationStageNo` |  | 66152 | 282 | `0` | `952` | `0` (1772), `120` (276), `121` (276) |
+| `AdjoinInfoArray[].IndexArray[].Index` |  | 86987 | 161 | `0` | `160` | `0` (55004), `1` (14370), `2` (3200) |
+| `AdjoinInfoArray[].NextStageName.En` |  | 64379 | 243 |  |  | `"Lestania"` (40541), `"Dreed Castle"` (2232), `"The White Dragon Temple"` (2224) |
+| `AdjoinInfoArray[].NextStageName.Jp` |  | 64379 | 243 |  |  | `"Lestania"` (40541), `"Dreed Castle"` (2232), `"The White Dragon Temple"` (2224) |
+| `AdjoinInfoArray[].NextStageNo` |  | 66152 | 282 | `0` | `952` | `100` (40541), `403` (2232), `200` (2224) |
+| `AdjoinInfoArray[].Priority` |  | 66152 | 1 | `0` | `0` | `0` (66152) |
+| `JumpPositionArray[].FlagId` |  | 731 | 2 | `0` | `1523` | `0` (729), `1523` (2) |
+| `JumpPositionArray[].Pos.X` |  | 731 | 673 | `-280083.0` | `111618.75` | `0.0` (19), `113.927864` (3), `-1.490509` (2) |
+| `JumpPositionArray[].Pos.Y` |  | 731 | 571 | `-5750.0` | `41602.016` | `0.0` (29), `550.0` (23), `500.0` (17) |
+| `JumpPositionArray[].Pos.Z` |  | 731 | 685 | `-365007.75` | `195274.17` | `0.0` (4), `-137.84305` (3), `-11917.225` (2) |
+| `JumpPositionArray[].QuestId` |  | 731 | 2 | `0` | `70020001` | `0` (729), `70020001` (2) |
+| `StageName.En` |  | 279 | 245 |  |  | `"House"` (15), `"Ancient Place of Rituals"` (4), `"Gritten Fort"` (4) |
+| `StageName.Jp` |  | 279 | 245 |  |  | `"House"` (15), `"Ancient Place of Rituals"` (4), `"Gritten Fort"` (4) |
+| `StageNo` |  | 289 | 281 | `0` | `952` | `0` (9), `100` (1), `101` (1) |
+| `DestinationStageName.En` |  | 1449 | 237 |  |  | `"House"` (75), `"Ancient Place of Rituals"` (20), `"Gritten Fort"` (16) |
+| `DestinationStageName.Jp` |  | 1449 | 237 |  |  | `"House"` (75), `"Ancient Place of Rituals"` (20), `"Gritten Fort"` (16) |
+| `DestinationStageNo` |  | 1471 | 276 | `100` | `952` | `120` (7), `121` (7), `122` (7) |
+| `Index[].Index` |  | 5884 | 1 | `0` | `0` | `0` (5884) |
+| `NextStageName.En` |  | 1471 | 24 |  |  | `"Lestania"` (800), `"Bloodbane Isle"` (274), `"Mergoda Ruins: Royal Palace Level"` (223) |
+| `NextStageName.Jp` |  | 1471 | 24 |  |  | `"Lestania"` (800), `"Bloodbane Isle"` (274), `"Mergoda Ruins: Royal Palace Level"` (223) |
+| `NextStageNo` |  | 1471 | 31 | `100` | `905` | `100` (800), `110` (274), `418` (223) |
+| `Positions[].FlagId` |  | 12097 | 1 | `0` | `0` | `0` (12097) |
+| `Positions[].Pos.X` |  | 12097 | 80 | `-280083.0` | `50943.336` | `109.34473` (275), `5.146976` (275), `-2694.0835` (274) |
+| `Positions[].Pos.Y` |  | 12097 | 78 | `170.39017` | `20063.861` | `170.3902` (324), `1500.0` (275), `557.6017` (275) |
+| `Positions[].Pos.Z` |  | 12097 | 80 | `-293054.22` | `166803.11` | `-110.60132` (275), `-465.776` (275), `-50.521694` (274) |
+| `Positions[].QuestId` |  | 12097 | 1 | `0` | `0` | `0` (12097) |
+| `Priority` |  | 1471 | 1 | `0` | `0` | `0` (1471) |
+| `AdjoinInfoArray[].IndexArray` |  | 1772 | 1 |  |  | `[]` (1772) |
+| `JumpPositionArray` |  | 9 | 1 |  |  | `[]` (9) |
+
+#### Classes the extractor names
+
+| Class | Objects |
+| --- | --- |
+| `AdjoinInfo` | 67623 |
+| `AdjoinInfoIndex` | 92871 |
+| `JumpPosition` | 12828 |
+| `StageAdjoinList` | 289 |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/marker/st0100_marker/scr/st0100/etc/st0100_adjoin.sal`.
+
 <!-- data-model:statistics end -->
 
 ## References

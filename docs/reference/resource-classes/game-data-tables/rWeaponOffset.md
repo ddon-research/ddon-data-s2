@@ -64,7 +64,7 @@ The first 8 of 17 members. † [ddon-extractor](../../glossary.md#ddon-extractor
 Where the player's weapons attach: [`cWeaponOffset`](../../data-classes/game-data-tables/cWeaponOffset.md) records of a joint, rotation, offset and body-fat value for four poses (normal, held, damaged, special), for primary, secondary and other weapons.
 
 <!-- data-model:generated begin -->
-The classes `rWeaponOffset` holds its data in, from the DWARF layout records: 2 types with 17 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rWeaponOffset` holds its data in, from the DWARF layout records: 2 types with 17 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rWeaponOffset.mmd"
@@ -114,6 +114,42 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 42 records of `cWeaponOffset` in 3 files. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 378 values compared in 3 files.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 3 | 42 | 12 | 15 | 15 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/Human/obj/pl/pl#/param/weapon_offset/*.wpn_ofs` | 3 | 42 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mConstType` | 0x8 | 42 | 2 | `0` | `1` | `0` (41), `1` (1) |
+| `mJntNo` | 0xc | 42 | 9 | `0` | `152` | `0` (16), `2` (9), `13` (5) |
+| `mFat` | 0x30 | 42 | 2 | `0.5` | `1` | `1` (37), `0.5` (5) |
+| `mJntNoHold` | 0x34 | 42 | 9 | `0` | `152` | `0` (16), `150` (8), `151` (5) |
+| `mFatHold` | 0x60 | 42 | 2 | `0.5` | `1` | `1` (41), `0.5` (1) |
+| `mJntNoDamage` | 0x64 | 42 | 9 | `0` | `152` | `0` (16), `8` (12), `12` (5) |
+| `mFatDamage` | 0x90 | 42 | 2 | `0.5` | `1` | `1` (41), `0.5` (1) |
+| `mJntNoSpecial` | 0x94 | 42 | 7 | `0` | `152` | `0` (26), `150` (5), `8` (5) |
+| `mFatSpecial` | 0xc0 | 42 | 2 | `0.5` | `1` | `1` (41), `0.5` (1) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/Human/obj/pl/pl000000/param/weapon_offset/primary.wpn_ofs`.
+
 <!-- data-model:statistics end -->
 
 ## References

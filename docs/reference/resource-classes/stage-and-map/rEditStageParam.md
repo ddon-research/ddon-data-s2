@@ -61,7 +61,7 @@ The first 8 of 17 members.
 The edit stage parameter holds stage set-ups for a development tool: schedulers, a player position, a sky and two weathers with the hour to show them at. One file in the client *(inferred: the name `Edit` and the editor colours)*.
 
 <!-- data-model:generated begin -->
-The classes `rEditStageParam` holds its data in, from the DWARF layout records: 9 types with 22 fields, 7 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rEditStageParam` holds its data in, from the DWARF layout records: 9 types with 22 fields, 7 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rEditStageParam.mmd"
@@ -176,6 +176,62 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 1 record in 1 file. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 1 | 1 | 1 | 1 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/character_edit_select/scr/ce/*.esp` | 1 | 1 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `ArrayInfo[].EpvIndexAlways` |  | 5 | 1 | `0` | `0` | `0` (5) |
+| `ArrayInfo[].EpvIndexDay` |  | 5 | 1 | `1` | `1` | `1` (5) |
+| `ArrayInfo[].EpvIndexNight` |  | 5 | 1 | `2` | `2` | `2` (5) |
+| `ArrayInfo[].FilterSdl` |  | 5 | 5 |  |  | `"scr\ce\ce000\sdl\ce000_f00"` (1), `"scr\ce\ce001\sdl\ce001_f00"` (1), `"scr\ce\ce002\sdl\ce002_f00"` (1) |
+| `ArrayInfo[].Flag` |  | 5 | 2 | `0` | `1` | `0` (3), `1` (2) |
+| `ArrayInfo[].LightSdl` |  | 5 | 5 |  |  | `"scr\ce\ce000\sdl\ce000_l00"` (1), `"scr\ce\ce001\sdl\ce001_l01"` (1), `"scr\ce\ce002\sdl\ce002_l00"` (1) |
+| `ArrayInfo[].ModelSdl` |  | 5 | 5 |  |  | `"scr\ce\ce002\sdl\ce002_m00"` (1), `"scr\ce\ce003\sdl\ce003_m00"` (1), `"scr\ce\ce004\sdl\ce004_m00"` (1) |
+| `ArrayInfo[].OmListSdl` |  | 5 | 5 |  |  | `""` (1), `"scr\ce\ce000\sdl\ce000_o00"` (1), `"scr\ce\ce002\sdl\ce002_o00"` (1) |
+| `ArrayInfo[].PlPos.X` |  | 5 | 5 | `-221870.22` | `1300.0` | `-101881.0` (1), `-221870.22` (1), `-614.6693` (1) |
+| `ArrayInfo[].PlPos.Y` |  | 5 | 5 | `0.0` | `9165.0` | `0.0` (1), `288.0` (1), `2900.0` (1) |
+| `ArrayInfo[].PlPos.Z` |  | 5 | 5 | `-80926.945` | `30799.666` | `-80926.945` (1), `-8290.496` (1), `30799.666` (1) |
+| `ArrayInfo[].PlRotY` |  | 5 | 5 | `-40.0` | `92.0` | `-40.0` (1), `0.0` (1), `25.0` (1) |
+| `ArrayInfo[].ResPathExEpv` |  | 5 | 5 | `1304103946724502251` | `1304103949532302734` | `1304103946724502251` (1), `1304103946948134149` (1), `1304103948950819410` (1) |
+| `ArrayInfo[].ResPathExRoomWep` |  | 5 | 1 | `0` | `0` | `0` (5) |
+| `ArrayInfo[].ResPathExSkyWep` |  | 5 | 3 | `0` | `4723962141030042771` | `0` (2), `4723962141030042771` (2), `4723962139443845824` (1) |
+| `ArrayInfo[].Reverb` |  | 5 | 4 | `1101` | `1104` | `1101` (2), `1102` (1), `1103` (1) |
+| `ArrayInfo[].WeatherData[].Hour` |  | 10 | 5 | `0` | `20` | `12` (5), `20` (2), `0` (1) |
+| `ArrayInfo[].WeatherData[].Minute` |  | 10 | 3 | `0` | `30` | `0` (8), `15` (1), `30` (1) |
+| `ArrayInfo[].WeatherData[].WeatherID` |  | 10 | 1 | `1` | `1` | `1` (10) |
+| `ArrayInfo[].WeatherParamInfo` |  | 5 | 1 |  |  | `"scr\sky\w_param_def"` (5) |
+| `ArrayInfo[].WeatherStageInfo` |  | 5 | 3 |  |  | `"scr\sky\w_st_ce_def"` (2), `"scr\sky\w_st_no_sky"` (2), `"scr\sky\w_st_def"` (1) |
+| `ArrayList[].ListTbl` |  | 3 | 3 |  |  | `[0, 1, 2, 3, -1, -1, …]` (1), `[3, 0, 1, 2, -1, -1, …]` (1), `[4, 0, 1, 2, 3, -1, …]` (1) |
+
+#### Classes the extractor names
+
+| Class | Objects |
+| --- | --- |
+| `EditStageParam` | 1 |
+| `EditStageParamInfo` | 5 |
+| `EditStageParamInfoWeatherData` | 10 |
+| `EditStageParamList` | 3 |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/character_edit_select/scr/ce/edit_stage.esp`.
+
 <!-- data-model:statistics end -->
 
 ## References

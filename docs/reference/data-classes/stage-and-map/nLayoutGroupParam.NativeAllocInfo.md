@@ -26,6 +26,10 @@
 | 0x2c | `AreaHitShapeMaxNum` | `u32` |  | Shapes in the buffer: the file's `AreaHitShapeTotalNum`. |
 | 0x30 | `ShapeAllocInfo` | `AreaHitShape::NativeAllocInfo` | 96 | The buffer parts for the zone shapes themselves, one per kind, handed to each `AreaHitShape::load`. |
 
+## Values
+
+No `nLayoutGroupParam::NativeAllocInfo` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cGroupParam::cLifeArea::load` (`shared/rLayoutGroupParam.cpp`)

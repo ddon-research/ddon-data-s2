@@ -26,6 +26,10 @@
 | 0x60 | `mForceEquip` | `bool` |  | Return on equipment too. *(inferred: the name)* |
 | 0x61 | `mIsCreateEnchantColor` | `bool` |  | The enchantment colours were created. *(inferred: the name)* |
 
+## Values
+
+No `cDDMaterialCtrl::cShaderDataMaterialToDefaultColor` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cDDMaterialCtrl::cShaderDataMaterialToDefaultColor::MyDTI::newInstance` (`shared/cDDMaterialCtrl.cpp`)

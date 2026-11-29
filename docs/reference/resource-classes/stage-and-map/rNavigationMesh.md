@@ -59,7 +59,7 @@ The first 8 of 10 members.
 A navigation mesh is the ground the AI can walk on, as a graph: convex polygons (nodes) over shared vertices, with attributes per node and links from each node to its neighbours carrying a cost, a width and a height for path finding. A stage names its mesh in [rStageInfo](rStageInfo.md) (`…\etc\rm004_01_nav`), and a stage part in its parts record. [Zones and navigation](../../../explanation/resources/stage-zones-and-navigation.md) explains how the mesh and the zones divide a stage.
 
 <!-- data-model:generated begin -->
-The classes `rNavigationMesh` holds its data in, from the DWARF layout records: 18 types with 72 fields, 7 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rNavigationMesh` holds its data in, from the DWARF layout records: 18 types with 72 fields, 7 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rNavigationMesh.mmd"
@@ -220,6 +220,115 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From ddon-extractor's JSON, which only corroborates: its own key names, not DWARF's, and its own decoders (the reconstruction's own `load`, run over the client's files, stored no record of these files): 438 records in 438 files. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 438 | 438 | 1 | 1 | 1 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/stage/pd#/pd#_ver#_#/scr/pd/pd#/etc/*.nav` | 184 | 184 |
+| `nativePC/rom/stage/st#/st#/scr/rm/rm#/etc/*.nav` | 108 | 108 |
+| `nativePC/rom/stage/pd#/pd#_#/scr/pd/pd#/etc/*.nav` | 102 | 102 |
+| `nativePC/rom/stage/st#/st#_#/scr/fd/etc/*.nav` | 26 | 26 |
+| `nativePC/rom/stage/st#/st#/scr/sfd/sfd#/etc/*.nav` | 10 | 10 |
+| `nativePC/rom/stage/st#/st#/scr/lb/lb#/etc/*.nav` | 8 | 8 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `CoreHeader.AttributeBuffer` |  | 438 | 248 | `688` | `470420` | `2296` (9), `7632` (9), `3536` (6) |
+| `CoreHeader.Type` |  | 438 | 1 | `0` | `0` | `0` (438) |
+| `CoreHeader.TypeName` |  | 438 | 1 |  |  | `"TYPE_MESH"` (438) |
+| `Name` |  | 438 | 29 |  |  | `"new Navigation"` (404), `"rm105_nav"` (4), `"rm110_01_nav"` (2) |
+| `NearWall` |  | 438 | 1 |  |  | `true` (438) |
+| `Node[].Attribute` |  | 473443 | 15 |  |  | `[0]` (460761), `[64]` (4956), `[32]` (4756) |
+| `Node[].Connect` |  | 473443 | 1 |  |  | `false` (473443) |
+| `Node[].Dir.X` |  | 473443 | 1 | `0.0` | `0.0` | `0.0` (473443) |
+| `Node[].Dir.Y` |  | 473443 | 1 | `0.0` | `0.0` | `0.0` (473443) |
+| `Node[].Dir.Z` |  | 473443 | 1 | `1.0` | `1.0` | `1.0` (473443) |
+| `Node[].Index` |  | 473443 | over 10000 | `0` | `24253` | `0` (438), `1` (438), `10` (438) |
+| `Node[].Length` |  | 473443 | 1 | `0.0` | `0.0` | `0.0` (473443) |
+| `Node[].LinkInformation[].Attribute` |  | 1203883 | 1 | `0` | `0` | `0` (1203883) |
+| `Node[].LinkInformation[].Height` |  | 1203883 | 1 | `0.0` | `0.0` | `0.0` (1203883) |
+| `Node[].LinkInformation[].LinkCost` |  | 1203883 | over 10000 | `0.002005` | `55.58267` | `2.583335` (180), `2.0` (148), `2.666665` (88) |
+| `Node[].LinkInformation[].LinkNodeIndex` |  | 1203883 | over 10000 | `0` | `24253` | `32` (1111), `58` (1107), `30` (1101) |
+| `Node[].LinkInformation[].PortalNumber` |  | 1203883 | 3 | `0` | `2` | `0` (411443), `2` (396640), `1` (395800) |
+| `Node[].LinkInformation[].Size` |  | 1203883 | 1 | `0.0` | `0.0` | `0.0` (1203883) |
+| `Node[].NumberOfAttribute` |  | 473443 | 1 | `1` | `1` | `1` (473443) |
+| `Node[].NumberOfCAttribute` |  | 473443 | 1 | `0` | `0` | `0` (473443) |
+| `Node[].NumberOfLink` |  | 473443 | 7 | `0` | `6` | `3` (272482), `2` (183686), `1` (16655) |
+| `Node[].PolygonArea.NumberOfIndex` |  | 473443 | 1 | `3` | `3` | `3` (473443) |
+| `Node[].PolygonArea.VertexIndex` |  | 473443 | over 10000 |  |  | `[0, 1, 2]` (24), `[59, 61, 62]` (20), `[43, 44, 45]` (18) |
+| `NodeInfo` |  | 438 | 1 |  |  | `[]` (438) |
+| `NumberOfNode` |  | 438 | 232 | `37` | `24254` | `417` (11), `121` (9), `180` (8) |
+| `NumberOfNodeInfo` |  | 438 | 1 | `0` | `0` | `0` (438) |
+| `NumberOfTotalAttribute` |  | 438 | 232 | `37` | `24254` | `417` (11), `121` (9), `180` (8) |
+| `NumberOfTotalIndex` |  | 438 | 232 | `111` | `72762` | `1251` (11), `363` (9), `540` (8) |
+| `NumberOfTotalLink` |  | 438 | 235 | `90` | `62234` | `302` (9), `994` (9), `464` (7) |
+| `NumberOfVertex` |  | 438 | 223 | `30` | `17281` | `343` (11), `92` (9), `146` (8) |
+| `PathBase.HierarchyArea[].Attribute` |  | 438 | 1 | `0` | `0` | `0` (438) |
+| `PathBase.HierarchyArea[].Child` |  | 438 | 1 |  |  | `[]` (438) |
+| `PathBase.HierarchyArea[].FirstIndex` |  | 438 | 1 | `0` | `0` | `0` (438) |
+| `PathBase.HierarchyArea[].GeometryList[].Aabb.Maxpos.X` |  | 438 | 235 | `0.0` | `93652.414` | `0.0` (17), `3714.8738` (9), `537.2589` (9) |
+| `PathBase.HierarchyArea[].GeometryList[].Aabb.Maxpos.Y` |  | 438 | 218 | `0.0` | `41609.438` | `0.0` (26), `491.92056` (9), `80.30355` (9) |
+| `PathBase.HierarchyArea[].GeometryList[].Aabb.Maxpos.Z` |  | 438 | 94 | `0.0` | `249371.97` | `0.0` (236), `2865.0605` (9), `830.0122` (9) |
+| `PathBase.HierarchyArea[].GeometryList[].Aabb.Minpos.X` |  | 438 | 246 | `-285196.97` | `0.0` | `-2923.8801` (9), `-533.09686` (9), `-1603.2366` (6) |
+| `PathBase.HierarchyArea[].GeometryList[].Aabb.Minpos.Y` |  | 438 | 185 | `-7152.603` | `0.0` | `0.0` (72), `-0.000024` (9), `-192.4048` (9) |
+| `PathBase.HierarchyArea[].GeometryList[].Aabb.Minpos.Z` |  | 438 | 228 | `-368888.34` | `0.0` | `-1554.9681` (9), `-5565.8506` (9), `0.0` (7) |
+| `PathBase.HierarchyArea[].GeometryList[].Margin` |  | 438 | 1 | `0.0` | `0.0` | `0.0` (438) |
+| `PathBase.HierarchyArea[].GeometryList[].Type` |  | 438 | 1 | `0` | `0` | `0` (438) |
+| `PathBase.HierarchyArea[].Id` |  | 438 | 1 | `0` | `0` | `0` (438) |
+| `PathBase.HierarchyArea[].LastIndex` |  | 438 | 232 | `37` | `24254` | `417` (11), `121` (9), `180` (8) |
+| `PathBase.HierarchyArea[].Link` |  | 438 | 1 |  |  | `[]` (438) |
+| `PathBase.HierarchyArea[].Name` |  | 438 | 1 |  |  | `"root"` (438) |
+| `PathBase.HierarchyArea[].NumberOfChild` |  | 438 | 1 | `0` | `0` | `0` (438) |
+| `PathBase.HierarchyArea[].NumberOfGeometry` |  | 438 | 1 | `1` | `1` | `1` (438) |
+| `PathBase.HierarchyArea[].NumberOfLink` |  | 438 | 1 | `0` | `0` | `0` (438) |
+| `PathBase.HierarchyArea[].ParentID` |  | 438 | 1 | `-1` | `-1` | `-1` (438) |
+| `PathBase.NumberOfArea` |  | 438 | 1 | `1` | `1` | `1` (438) |
+| `PathBase.NumberOfTotalAreaChild` |  | 438 | 1 | `0` | `0` | `0` (438) |
+| `PathBase.NumberOfTotalAreaLink` |  | 438 | 1 | `0` | `0` | `0` (438) |
+| `QuadTree.Nest` |  | 438 | 1 | `7` | `7` | `7` (438) |
+| `QuadTree.Node[].NumberOfObject` |  | 2391918 | 230 | `0` | `3009` | `0` (1644283), `2` (282776), `4` (167178) |
+| `QuadTree.Node[].ObjectList` |  | 1644283 | 1 |  |  | `[]` (1644283) |
+| `QuadTree.Node[].ObjectList[].ObjPointer` |  | 3021425 | 1 | `0` | `0` | `0` (3021425) |
+| `QuadTree.Node[].ObjectList[].Param` |  | 3021425 | over 10000 | `0` | `24253` | `31` (15824), `18` (14934), `20` (14673) |
+| `QuadTree.NumberOfNode` |  | 438 | 1 | `5461` | `5461` | `5461` (438) |
+| `QuadTree.TempRegion.Maxpos.X` |  | 438 | 251 | `-1678.3987` | `115725.96` | `3715.486` (9), `537.6682` (9), `1419.2935` (6) |
+| `QuadTree.TempRegion.Maxpos.Y` |  | 438 | 247 | `-514.3481` | `41971.242` | `491.9843` (9), `80.33425` (9), `-3.688202` (6) |
+
+And 10 fields more.
+
+#### Classes the extractor names
+
+| Class | Objects |
+| --- | --- |
+| `AIPathBase` | 438 |
+| `AIPathBaseHierarchyArea` | 438 |
+| `AIQuadTree` | 438 |
+| `AITreeBaseNode` | 2391918 |
+| `AITreeBaseNodeObjectList` | 3021425 |
+| `MtGeomAABB` | 438 |
+| `NavigationMesh` | 438 |
+| `NavigationMeshHeader` | 438 |
+| `NavigationMeshNodeData` | 473443 |
+| `NavigationMeshNodeDataLinkInfo` | 1203883 |
+| `NavigationMeshNodeDataPolygonArea` | 473443 |
+| `NavigationMeshVertexObject` | 349597 |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/stage/pd000/pd000_00/scr/pd/pd000/etc/pd000_00_nav.nav`.
+
 <!-- data-model:statistics end -->
 
 ## References

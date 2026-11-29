@@ -43,7 +43,7 @@ The rigid bodies of a breakable object: per body a joint, collision and part mas
 A rigid body file describes an object's physics: bodies attached to model joints, each with mass, friction, bounciness, damping, an inertia tensor, collision filters and one or more geometries. The names show this much; the class keeps the file's data whole and points into it, and no reader of the fields is in the export.
 
 <!-- data-model:generated begin -->
-The classes `rRigidBody` holds its data in, from the DWARF layout records: 4 types with 42 fields, 1 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rRigidBody` holds its data in, from the DWARF layout records: 4 types with 42 fields, 1 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rRigidBody.mmd"
@@ -145,6 +145,8 @@ No function outside these classes' own methods names them.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+No value source: the reconstruction's own `load`, run over the client's files, stored no record of this class's files (83 files read), and ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+
 <!-- data-model:statistics end -->
 
 ## References

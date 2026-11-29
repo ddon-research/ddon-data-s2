@@ -18,6 +18,16 @@
 | 0x20 | `mColor` | `MtVector4` | 16 | The colour applied to the model, RGBA as floats *(inferred: the name and type)*. |
 | 0x30 | `mUIColor` | `MtColor` | 4 | The colour of the swatch in the edit screen *(inferred from the name)*. |
 
+## Values
+
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cCharacterEditColorDef` records: 315 records in 3 files. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mUse` | 0x14 | 315 | 1 |  |  | `true` (315) |
+
 ## Where the code reads it
 
 - `allocData` (`shared/rTbl2.cpp`)

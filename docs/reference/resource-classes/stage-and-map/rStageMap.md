@@ -58,7 +58,7 @@ The game cannot write the table; the derived save inverts the load.
 The stage map tells the map screen how each stage is drawn: 181 stages, each with its parts and how they stack. A stage made of several parts ([Lestania](../../glossary.md#lestania) has 24) lists each part's area number, map model and the position where it joins the others, so the screen can lay the part maps out as one. The stage flags are the same bits as [rStageInfo](rStageInfo.md)'s, and `rStageMap::isField` and `isPartsStage` test them.
 
 <!-- data-model:generated begin -->
-The classes `rStageMap` holds its data in, from the DWARF layout records: 3 types with 9 fields, 3 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rStageMap` holds its data in, from the DWARF layout records: 3 types with 9 fields, 3 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rStageMap.mmd"
@@ -113,6 +113,37 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 181 records of `cStageMap` in 1 file. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 543 values compared in 1 file.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 181 | 181 | 181 | 181 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/ui/gui_cmn/param/*.smp` | 1 | 181 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mStageNo` | 0x8 | 181 | 181 | `100` | `733` | `100` (1), `101` (1), `200` (1) |
+| `mPartsNum` | 0xa | 181 | 11 | `1` | `24` | `1` (95), `2` (21), `4` (18) |
+| `mOffsetY` | 0xc | 181 | 3 | `-900` | `0` | `0` (163), `-400` (14), `-900` (4) |
+| `mStageFlag` | 0x10 | 181 | 14 | `0` | `9216` | `8` (48), `1024` (38), `1032` (23) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/ui/gui_cmn/param/stage_map.smp`.
+
 <!-- data-model:statistics end -->
 
 ## References

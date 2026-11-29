@@ -56,7 +56,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 How the rate at which a player shakes the input turns into extra core time: nine [`cErosionShakeConvert`](../../data-classes/game-data-tables/cErosionShakeConvert.md) steps from 0.5 to 4.5, each adding 60 more, shared by every enemy (`erosionShakeConvert.ero_addTime`) *(inferred from the member names: what the core time does is not traced)*. See [Erosion](../../../explanation/resources/erosion.md).
 
 <!-- data-model:generated begin -->
-The classes `rErosionShakeConvert` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rErosionShakeConvert` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rErosionShakeConvert.mmd"
@@ -108,6 +108,33 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 9 records of `cErosionShakeConvert` in 1 file. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 9 | 9 | 9 | 9 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/em_common/obj/em/emParams/*.ero_addTime` | 1 | 9 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mKeyShakesRate` | 0x8 | 9 | 9 | `0.5` | `4.5` | `0.5` (1), `1` (1), `1.5` (1) |
+| `mAddCoreTime` | 0xc | 9 | 9 | `60` | `540` | `120` (1), `180` (1), `240` (1) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/em_common/obj/em/emParams/erosionShakeConvert.ero_addTime`.
+
 <!-- data-model:statistics end -->
 
 ## References

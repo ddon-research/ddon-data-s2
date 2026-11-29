@@ -58,7 +58,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`.
 An `rCraftSkillSpd` (`craftskill_spd.cks`) holds the production-speed rates per craft level (121 rows), two kinds per row in per mille: `cCraftSkill::getSpdRate(type, Lv)` reads row `Lv`, kind 0 or 1.
 
 <!-- data-model:generated begin -->
-The classes `rCraftSkillSpd` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. This block is generated (`cargo xtask data-model`); the *Meaning* and *Places* cells and the text outside it are written by hand.
+The classes `rCraftSkillSpd` holds its data in, from the DWARF layout records: 2 types with 2 fields, 2 of them created by its own code. Generated from the client's files; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rCraftSkillSpd.mmd"
@@ -111,6 +111,37 @@ No data members.
 ### Statistics
 
 <!-- data-model:statistics begin -->
+From the reconstruction's own `load`, run over the client's files: 363 records of `cCraftSkillSpdData` in 3 files. Generated from the client's files; do not edit by hand.
+
+ddon-extractor's JSON agrees on all 726 values compared in 3 files.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 3 | 363 | 121 | 121 | 121 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/craft_common/craft/*.cks` | 1 | 121 |
+| `nativePC/rom/ui/uGUICharacter/craft/*.cks` | 1 | 121 |
+| `nativePC/rom/ui/uGUIWarehouseSelect/craft/*.cks` | 1 | 121 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mSpdRate1` | 0x8 | 363 | 121 | `400` | `1000` | `1000` (3), `400` (3), `406` (3) |
+| `mSpdRate2` | 0xc | 363 | 111 | `40` | `995` | `78` (6), `79` (6), `80` (6) |
+
+#### Decoded sample
+
+The hand-written [Sample values](#sample-values) section shows `nativePC/rom/craft_common/craft/craftskill_spd.cks`.
+
 <!-- data-model:statistics end -->
 
 ## References

@@ -18,6 +18,10 @@
 | 0x8 | `mFSMName` | `MtString` | 8 | The FSM script's name *(inferred: the name)*. |
 | 0x10 | `mFSMType` | `u8` |  | The FSM's type *(inferred: the name)*. |
 
+## Values
+
+No `cFSMRelate` record is stored by the reconstruction's own `load`, run over the client's files. Generated from the client's files; do not edit by hand.
+
 ## Where the code reads it
 
 - `cFSMRelate::MyDTI::newInstance` (`shared/cFSMRelate.cpp`)

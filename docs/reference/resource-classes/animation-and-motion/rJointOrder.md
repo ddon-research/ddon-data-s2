@@ -15,7 +15,7 @@ Orders of joints for a character or enemy model: each record a list of joint num
 | [DTI](../../glossary.md#dti) id | `0x4e20f443` |
 | [Base chain](../../glossary.md#base-chain) | `rJointOrder : rTbl2Base : cResource : MtObject` |
 | Category | [Animation and motion](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rJointOrder.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rJointOrder.h`](/recompilation/src/DD_ONLINE/prog/rJointOrder.h) |
 
 ## Status
 

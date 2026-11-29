@@ -15,7 +15,7 @@ The player model's joint baking sets for cut scenes and in-game, at high and low
 | [DTI](../../glossary.md#dti) id | `0x49726b60` |
 | [Base chain](../../glossary.md#base-chain) | `rBakeJoint : rTbl2Base : cResource : MtObject` |
 | Category | [Animation and motion](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rBakeJoint.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rBakeJoint.h`](/recompilation/src/DD_ONLINE/prog/rBakeJoint.h) |
 
 ## Status
 

@@ -15,7 +15,7 @@ The colours a [clan](../../glossary.md#clan) emblem may use: one RGBA colour per
 | [DTI](../../glossary.md#dti) id | `0x05092448` |
 | [Base chain](../../glossary.md#base-chain) | `rEmblemColorTable : rTbl2<cEmblemColorTable> : rTbl2Base : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rEmblemColorTable.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rEmblemColorTable.h`](/recompilation/src/DD_ONLINE/prog/rEmblemColorTable.h) |
 
 ## Status
 

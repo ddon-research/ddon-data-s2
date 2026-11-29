@@ -15,7 +15,7 @@ A list of message packages, one path per row; the file name `same_letter_list` s
 | [DTI](../../glossary.md#dti) id | `0x0c151dd8` |
 | [Base chain](../../glossary.md#base-chain) | `rReplaceWardGmdList : rTbl2<cReplaceWardGmdList> : rTbl2Base : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rReplaceWardGmdList.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rReplaceWardGmdList.h`](/recompilation/src/DD_ONLINE/prog/rReplaceWardGmdList.h) |
 
 ## Status
 

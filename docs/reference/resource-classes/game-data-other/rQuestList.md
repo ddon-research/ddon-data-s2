@@ -15,7 +15,7 @@ A [quest](../../glossary.md#quest)'s placements on one [stage](../../glossary.md
 | [DTI](../../glossary.md#dti) id | `0x7284daf5` |
 | [Base chain](../../glossary.md#base-chain) | `rQuestList : cResource : MtObject` |
 | Category | [Game data (other)](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rQuestList.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rQuestList.h`](/recompilation/src/DD_ONLINE/prog/rQuestList.h) |
 
 ## Status
 

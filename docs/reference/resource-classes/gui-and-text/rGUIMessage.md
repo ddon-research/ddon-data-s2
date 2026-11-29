@@ -15,7 +15,7 @@ A message package: the game's text for one screen, [quest](../../glossary.md#que
 | [DTI](../../glossary.md#dti) id | `0x242bb29a` |
 | [Base chain](../../glossary.md#base-chain) | `rGUIMessage : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
-| Header | `recompilation/src/XFramework/rGUIMessage.h` |
+| Header | [`recompilation/src/XFramework/rGUIMessage.h`](/recompilation/src/XFramework/rGUIMessage.h) |
 
 ## Status
 

@@ -15,7 +15,7 @@ The camera settings for large enemies: per enemy id two ranges, a camera and a g
 | [DTI](../../glossary.md#dti) id | `0x639f3ad8` |
 | [Base chain](../../glossary.md#base-chain) | `rLargeCameraParam : rTbl2Base : cResource : MtObject` |
 | Category | [Event and camera](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rLargeCameraParam.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rLargeCameraParam.h`](/recompilation/src/DD_ONLINE/prog/rLargeCameraParam.h) |
 
 ## Status
 

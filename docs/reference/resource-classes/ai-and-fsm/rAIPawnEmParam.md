@@ -15,7 +15,7 @@ How [pawns](../../glossary.md#pawn) treat one enemy: per enemy status, its weak 
 | [DTI](../../glossary.md#dti) id | `0x7eec78aa` |
 | [Base chain](../../glossary.md#base-chain) | `rAIPawnEmParam : rTbl2<cAIPawnEmNode> : rTbl2Base : cResource : MtObject` |
 | Category | [AI and FSM](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rAIPawnEmParam.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rAIPawnEmParam.h`](/recompilation/src/DD_ONLINE/prog/rAIPawnEmParam.h) |
 
 ## Status
 

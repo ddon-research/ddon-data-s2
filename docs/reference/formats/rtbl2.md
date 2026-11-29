@@ -1,6 +1,6 @@
 # rTbl2 table
 
-The layout `rTbl2<T>::load` reads (`DD_ONLINE/prog/rTbl2.h`, `rTbl2.cpp`): the base of 160 of the game's 291 resource classes. All values are little-endian. What the family is for: [Wrapper formats](../../explanation/resources/wrappers.md#rtbl2-tables).
+The layout `rTbl2<T>::load` reads ([`DD_ONLINE/prog/rTbl2.h`](/recompilation/src/DD_ONLINE/prog/rTbl2.h), `rTbl2.cpp`): the base of 160 of the game's 291 resource classes. All values are little-endian. What the family is for: [Wrapper formats](../../explanation/resources/wrappers.md#rtbl2-tables).
 
 !!! warning "Partial"
     The layout below is the default `loadCore`. A class that overrides `loadCore` ([vtable slot](../glossary.md#vtable-slot) 21, the 22nd entry of its virtual function table, counted from 0) reads something else after the version, and each record's layout is its class's `loadData`; both belong on the per-class pages, which come later. The version check is from the template bodies in `rTbl2.h`; the disk check is the resource [census](../glossary.md#census) and a six-file sample.

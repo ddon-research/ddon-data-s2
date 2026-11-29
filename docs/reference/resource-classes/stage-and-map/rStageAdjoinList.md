@@ -15,7 +15,7 @@ A [stage](../../glossary.md#stage)'s exits: for each exit, the stage it leads to
 | [DTI](../../glossary.md#dti) id | `0x09ec0f2e` |
 | [Base chain](../../glossary.md#base-chain) | `rStageAdjoinList : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rStageAdjoinList.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rStageAdjoinList.h`](/recompilation/src/DD_ONLINE/prog/rStageAdjoinList.h) |
 
 ## Status
 

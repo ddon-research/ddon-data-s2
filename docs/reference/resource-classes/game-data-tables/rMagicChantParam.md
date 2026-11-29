@@ -15,7 +15,7 @@ How each spell of a magic job is chanted and cast: per spell, the chant motion a
 | [DTI](../../glossary.md#dti) id | `0x05bcdc9d` |
 | [Base chain](../../glossary.md#base-chain) | `rMagicChantParam : rTbl2<cMagicChantParam> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rMagicChantParam.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rMagicChantParam.h`](/recompilation/src/DD_ONLINE/prog/rMagicChantParam.h) |
 
 ## Status
 

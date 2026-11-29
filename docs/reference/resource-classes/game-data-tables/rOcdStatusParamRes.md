@@ -15,7 +15,7 @@ How each "Ocd" state behaves on a character: each record gives an Ocd id, whethe
 | [DTI](../../glossary.md#dti) id | `0x7f9fe4e7` |
 | [Base chain](../../glossary.md#base-chain) | `rOcdStatusParamRes : rTbl2<cOcdStatusParamRes> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rOcdParam.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rOcdParam.h`](/recompilation/src/DD_ONLINE/prog/rOcdParam.h) |
 
 ## Status
 

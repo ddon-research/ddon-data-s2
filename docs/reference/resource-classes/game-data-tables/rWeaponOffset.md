@@ -15,7 +15,7 @@ Where the player's weapons attach: each record gives a constraint type, then for
 | [DTI](../../glossary.md#dti) id | `0x30e3be3a` |
 | [Base chain](../../glossary.md#base-chain) | `rWeaponOffset : rTbl2<cWeaponOffset> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rWeaponOffset.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rWeaponOffset.h`](/recompilation/src/DD_ONLINE/prog/rWeaponOffset.h) |
 
 ## Status
 

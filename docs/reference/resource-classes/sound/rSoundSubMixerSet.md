@@ -15,7 +15,7 @@ The game's one set of sound sub-mixers: lists of the sub-mixer resources the sou
 | [DTI](../../glossary.md#dti) id | `0x39a0d1d6` |
 | [Base chain](../../glossary.md#base-chain) | `rSoundSubMixerSet : cResource : MtObject` |
 | Category | [Sound](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rSoundSubMixerSet.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rSoundSubMixerSet.h`](/recompilation/src/DD_ONLINE/prog/rSoundSubMixerSet.h) |
 
 ## Status
 

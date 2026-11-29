@@ -15,7 +15,7 @@ The outline effects drawn around characters: per entry its priority, length and 
 | [DTI](../../glossary.md#dti) id | `0x069a1911` |
 | [Base chain](../../glossary.md#base-chain) | `rOutlineParamList : cResource : MtObject` |
 | Category | [Game data (other)](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rOutlineParamList.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rOutlineParamList.h`](/recompilation/src/DD_ONLINE/prog/rOutlineParamList.h) |
 
 ## Status
 

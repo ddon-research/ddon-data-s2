@@ -15,7 +15,7 @@ How a piece of equipment is assembled on a character model: its parts, the monta
 | [DTI](../../glossary.md#dti) id | `0x2de19f3e` |
 | [Base chain](../../glossary.md#base-chain) | `rDDOModelMontage : cResource : MtObject` |
 | Category | [Model and mesh](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rDDOModelMontage.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rDDOModelMontage.h`](/recompilation/src/DD_ONLINE/prog/rDDOModelMontage.h) |
 
 ## Status
 

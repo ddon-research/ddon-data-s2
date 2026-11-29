@@ -11,7 +11,7 @@ A controller object: up to four links (`cLinkParam`) to other units by kind, gro
 | Kind id | 9: its index in `nLayout::SetInfoDtiTable`, the `s32` after each record's `mID` |
 | Buffer | slot 6 of `rLayout::SET_INFO_ALLOC`: `rLayout::load` allocates `mSetInfoNeedNums[6]` of them in one buffer |
 | Records | 317 in 190 of the 13,648 `.lot` files; by file type `_p` (317) |
-| Header | `recompilation/src/DD_ONLINE/prog/cSetInfoOm.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/cSetInfoOm.h`](/recompilation/src/DD_ONLINE/prog/cSetInfoOm.h) |
 | Held by | [rLayout](../../resource-classes/stage-and-map/rLayout.md), each record's `rLayout::SetInfo::mpInfo`; [rQuestList](../../resource-classes/game-data-other/rQuestList.md), `cQuestSet::mpSetInfo` (a `cSetInfo*` of any kind) |
 
 ## Fields

@@ -15,7 +15,7 @@ How a character catches or grabs: the catch type, the catch-action table to use,
 | [DTI](../../glossary.md#dti) id | `0x418c2ff7` |
 | [Base chain](../../glossary.md#base-chain) | `rCatchInfoParam : rTbl2<cCatchInfoParam> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rCatchInfoParam.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rCatchInfoParam.h`](/recompilation/src/DD_ONLINE/prog/rCatchInfoParam.h) |
 
 ## Status
 

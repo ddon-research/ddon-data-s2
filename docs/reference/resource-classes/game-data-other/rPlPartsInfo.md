@@ -15,7 +15,7 @@ A list of the player model's part numbers, kept as one block; the same 242-byte 
 | [DTI](../../glossary.md#dti) id | `0x0ee4abcd` |
 | [Base chain](../../glossary.md#base-chain) | `rPlPartsInfo : cResource : MtObject` |
 | Category | [Game data (other)](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rPlPartsInfo.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rPlPartsInfo.h`](/recompilation/src/DD_ONLINE/prog/rPlPartsInfo.h) |
 
 ## Status
 

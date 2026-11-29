@@ -15,7 +15,7 @@ One reaction rule of an enemy: when it applies (overall conditions, where on the
 | [DTI](../../glossary.md#dti) id | `0x0303719b` |
 | [Base chain](../../glossary.md#base-chain) | `rEnemyReactResEx : rTbl2<cEnemyReactRes> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rEnemyReactResEx.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rEnemyReactResEx.h`](/recompilation/src/DD_ONLINE/prog/rEnemyReactResEx.h) |
 
 ## Status
 

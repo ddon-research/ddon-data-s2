@@ -15,7 +15,7 @@ The NPCs' motion sets in the world, in 8 groups: per set its talk motion, head c
 | [DTI](../../glossary.md#dti) id | `0x0e0b53b4` |
 | [Base chain](../../glossary.md#base-chain) | `rNPCMotionSet : cResource : MtObject` |
 | Category | [Animation and motion](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rNPCMotionSet.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rNPCMotionSet.h`](/recompilation/src/DD_ONLINE/prog/rNPCMotionSet.h) |
 
 ## Status
 

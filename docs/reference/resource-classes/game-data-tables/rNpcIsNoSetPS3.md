@@ -15,7 +15,7 @@ A list of NPC placements, each a [stage](../../glossary.md#stage), a set group, 
 | [DTI](../../glossary.md#dti) id | `0x1855d631` |
 | [Base chain](../../glossary.md#base-chain) | `rNpcIsNoSetPS3 : rTbl2<cNpcIsNoSetPS3> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rNpcIsNoSetPS3.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rNpcIsNoSetPS3.h`](/recompilation/src/DD_ONLINE/prog/rNpcIsNoSetPS3.h) |
 
 ## Status
 

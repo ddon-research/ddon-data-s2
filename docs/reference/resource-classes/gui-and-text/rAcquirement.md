@@ -14,7 +14,7 @@ Not a resource class: in [DWARF](../../glossary.md#dwarf), `rAcquirement` is a n
 | Version | none; a namespace is not a resource |
 | [DTI](../../glossary.md#dti) id | none (no class, so no `MtDTI`) |
 | Category | [GUI and text](index.md) (the resource graph files it under game data tables; its four classes are here) |
-| Header | `recompilation/src/DD_ONLINE/prog/rAcquirement.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rAcquirement.h`](/recompilation/src/DD_ONLINE/prog/rAcquirement.h) |
 
 ## Status
 

@@ -15,7 +15,7 @@ A screen-space (2D) effect drawn to render targets: a parameter block with a fra
 | [DTI](../../glossary.md#dti) id | `0x276de8b7` |
 | [Base chain](../../glossary.md#base-chain) | `rEffect2D : cResource : MtObject` |
 | Category | [Effect](index.md) |
-| Header | `recompilation/src/XFramework/rEffect2D.h` |
+| Header | [`recompilation/src/XFramework/rEffect2D.h`](/recompilation/src/XFramework/rEffect2D.h) |
 
 ## Status
 

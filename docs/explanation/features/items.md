@@ -141,7 +141,7 @@ Two items make the rest concrete: a consumable, which is little more than its ca
 
 ## Sources and method
 
-- The classes, members, enums and parameter names: the exported headers, `recompilation/src/DD_ONLINE/prog/` (`sItemManager.h`, `sCraftManager.h`, `rItemList.h`, `cItemParam.h`, `nCharacterData.h`, `rCraftRecipe.h`, `cCraftRecipe.h`, `Protocol/PacketData/Item.h`, `Craft.h`, `DispelItem.h`, `Protocol/UserSession/S2C.h`), and `generated/shared/nWeapon.h`.
+- The classes, members, enums and parameter names: the exported headers, [`recompilation/src/DD_ONLINE/prog/`](/recompilation/src/DD_ONLINE/prog/) (`sItemManager.h`, `sCraftManager.h`, `rItemList.h`, `cItemParam.h`, `nCharacterData.h`, `rCraftRecipe.h`, `cCraftRecipe.h`, `Protocol/PacketData/Item.h`, `Craft.h`, `DispelItem.h`, `Protocol/UserSession/S2C.h`), and [`generated/shared/nWeapon.h`](/recompilation/src/generated/shared/nWeapon.h).
 - The bodies and their counts: the reconstruction the [Home](../../index.md) page names.
 - The files: every file of the PC client (build 02030004) through [ddon-extractor](../../reference/glossary.md#ddon-extractor)'s JSON. The extractor names some values its own way (`ITEM_CATEGORY_EQUIP`, `GREATSHIELD`, `JEWELRY_EARRING`); this page gives DWARF's names where both exist.
 - The ELF's strings: the `RES_ID_` names and the archive names (`sg300000`, `craft_common`).

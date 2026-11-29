@@ -15,7 +15,7 @@ An enemy's set of region states: each record names a status (number, type, prior
 | [DTI](../../glossary.md#dti) id | `0x4e7a257a` |
 | [Base chain](../../glossary.md#base-chain) | `rChildRegionStatusParamList : rTbl2<cChildRegionStatusParamList> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rRegionStatusParam.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rRegionStatusParam.h`](/recompilation/src/DD_ONLINE/prog/rRegionStatusParam.h) |
 
 ## Status
 

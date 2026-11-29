@@ -15,7 +15,7 @@ A shop's goods: each record gives a category, an item id, a price and its curren
 | [DTI](../../glossary.md#dti) id | `0x52445468` |
 | [Base chain](../../glossary.md#base-chain) | `rShopGoods : rTable : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rShopGoods.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rShopGoods.h`](/recompilation/src/DD_ONLINE/prog/rShopGoods.h) |
 
 ## Status
 

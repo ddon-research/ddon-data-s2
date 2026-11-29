@@ -15,7 +15,7 @@ An enemy's status changes, as groups of steps: each record belongs to a group an
 | [DTI](../../glossary.md#dti) id | `0x4af114b6` |
 | [Base chain](../../glossary.md#base-chain) | `rEnemyStatusChange : rTbl2<cEnemyStatusChange> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rEnemyStatusChange.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rEnemyStatusChange.h`](/recompilation/src/DD_ONLINE/prog/rEnemyStatusChange.h) |
 
 ## Status
 

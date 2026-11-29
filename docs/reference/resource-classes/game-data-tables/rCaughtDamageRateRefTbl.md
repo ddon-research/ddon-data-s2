@@ -15,7 +15,7 @@ An index table that maps each case to a row of [rCaughtDamageRateTbl](rCaughtDam
 | [DTI](../../glossary.md#dti) id | `0x2ec2e88a` |
 | [Base chain](../../glossary.md#base-chain) | `rCaughtDamageRateRefTbl : rTbl2<cCaughtDamageRateReference> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rCaughtDamageRateRefTbl.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rCaughtDamageRateRefTbl.h`](/recompilation/src/DD_ONLINE/prog/rCaughtDamageRateRefTbl.h) |
 
 ## Status
 

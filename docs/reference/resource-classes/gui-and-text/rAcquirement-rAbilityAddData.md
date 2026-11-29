@@ -15,7 +15,7 @@ The levels at which each augment (ability) becomes available: per ability id, a 
 | [DTI](../../glossary.md#dti) id | `0x3ab280a4` |
 | [Base chain](../../glossary.md#base-chain) | `rAcquirement::rAbilityAddData : rTbl2<rAcquirement::cAbilityAddData> : rTbl2Base : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rAcquirement.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rAcquirement.h`](/recompilation/src/DD_ONLINE/prog/rAcquirement.h) |
 
 ## Status
 

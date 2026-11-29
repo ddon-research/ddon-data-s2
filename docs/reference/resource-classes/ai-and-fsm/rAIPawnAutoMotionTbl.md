@@ -15,7 +15,7 @@ The motions a [pawn](../../glossary.md#pawn) plays on its own while talking or i
 | [DTI](../../glossary.md#dti) id | `0x31a95c86` |
 | [Base chain](../../glossary.md#base-chain) | `rAIPawnAutoMotionTbl : cResource : MtObject` |
 | Category | [AI and FSM](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rAIPawnAutoWordTbl.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rAIPawnAutoWordTbl.h`](/recompilation/src/DD_ONLINE/prog/rAIPawnAutoWordTbl.h) |
 
 ## Status
 

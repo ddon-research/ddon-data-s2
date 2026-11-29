@@ -15,7 +15,7 @@ The places a player can enter a [stage](../../glossary.md#stage): per start posi
 | [DTI](../../glossary.md#dti) id | `0x671f21da` |
 | [Base chain](../../glossary.md#base-chain) | `rStartPos : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rStartPos.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rStartPos.h`](/recompilation/src/DD_ONLINE/prog/rStartPos.h) |
 
 ## Status
 

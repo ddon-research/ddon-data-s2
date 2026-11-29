@@ -15,7 +15,7 @@ Stat sheets keyed by id: each record gives an HP rate, experience, physical and 
 | [DTI](../../glossary.md#dti) id | `0x5b413821` |
 | [Base chain](../../glossary.md#base-chain) | `rNamedParam : rTbl2<cNamedParam> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rNamedParam.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rNamedParam.h`](/recompilation/src/DD_ONLINE/prog/rNamedParam.h) |
 
 ## Status
 

@@ -15,7 +15,7 @@ The groups of furniture in the player's room: each group has an id, the camera u
 | [DTI](../../glossary.md#dti) id | `0x7f65a700` |
 | [Base chain](../../glossary.md#base-chain) | `rFurnitureGroup : rTbl2<cFurnitureGroup> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rFurnitureItem.h` (shared with [rFurnitureItem](rFurnitureItem.md)) |
+| Header | [`recompilation/src/DD_ONLINE/prog/rFurnitureItem.h`](/recompilation/src/DD_ONLINE/prog/rFurnitureItem.h) (shared with [rFurnitureItem](rFurnitureItem.md)) |
 
 ## Status
 

@@ -15,7 +15,7 @@ Occlusion quads for a room or field part: four corners each, with active and ena
 | [DTI](../../glossary.md#dti) id | `0x6a5cdd23` |
 | [Base chain](../../glossary.md#base-chain) | `rOccluder : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
-| Header | `recompilation/src/XFramework/rOccluder.h` |
+| Header | [`recompilation/src/XFramework/rOccluder.h`](/recompilation/src/XFramework/rOccluder.h) |
 
 ## Status
 

@@ -21,7 +21,7 @@ Sound is three layers, the same split as the rest of the client ([About the fram
 | The framework | `sSound : cSystem` with its voices, entries, threads and effects; the resources `rSoundRequest`, `rSoundStreamRequest`, `rSoundBank`, `rSoundSource` and the shaping tables | turns a request into a voice, keeps it placed and shaped every frame, streams long sounds |
 | The platform | NGS2, the PS4's audio library (`sSound::NGS2System`, racks of sampler, submixer, reverb and mastering voices), and the audio output port (`sSound::AudioOut`) | decodes the waves, mixes them, applies the effects, sends the result to the speakers |
 
-The `XFramework/sSound.h` classes are the framework; `DD_ONLINE/prog/` holds the game's, and 28 of XFramework's compile units are sound units.
+The [`XFramework/sSound.h`](/recompilation/src/XFramework/sSound.h) classes are the framework; [`DD_ONLINE/prog/`](/recompilation/src/DD_ONLINE/prog/) holds the game's, and 28 of XFramework's compile units are sound units.
 
 The picture shows the files and objects a sound passes through before it plays. An arrow points from a resource or object to what it feeds *(the order is inferred from the class names and members, and corroborated by IDA's decompilation of the request path on [Playback](playback.md))*.
 

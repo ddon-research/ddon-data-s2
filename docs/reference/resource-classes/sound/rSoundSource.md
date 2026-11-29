@@ -14,7 +14,7 @@ The base class of the sound sources: a wave held in a buffer or read from its fi
 | Version | none; client build 02020005 |
 | [Base chain](../../glossary.md#base-chain) | `rSoundSource : cResource : MtObject` |
 | Category | [Sound](index.md) |
-| Header | `recompilation/src/XFramework/rSoundSource.h` |
+| Header | [`recompilation/src/XFramework/rSoundSource.h`](/recompilation/src/XFramework/rSoundSource.h) |
 
 ## Status
 

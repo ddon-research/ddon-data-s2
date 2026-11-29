@@ -15,7 +15,7 @@ An enemy's local event settings: each record ties a status and a bit number to a
 | [DTI](../../glossary.md#dti) id | `0x603bfc6d` |
 | [Base chain](../../glossary.md#base-chain) | `rEnemyLocalEst : rTbl2<cEnemyLocalEstTable> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rEnemyLocalEst.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rEnemyLocalEst.h`](/recompilation/src/DD_ONLINE/prog/rEnemyLocalEst.h) |
 
 ## Status
 

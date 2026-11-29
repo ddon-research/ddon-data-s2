@@ -15,7 +15,7 @@ The experience needed per equipment upgrade level in crafting: one `u64` maximum
 | [DTI](../../glossary.md#dti) id | `0x5495ecfb` |
 | [Base chain](../../glossary.md#base-chain) | `rCraftUpGradeExp : rTbl2<cCraftUpGradeExpData> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rCraftUpGradeExp.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rCraftUpGradeExp.h`](/recompilation/src/DD_ONLINE/prog/rCraftUpGradeExp.h) |
 
 ## Status
 

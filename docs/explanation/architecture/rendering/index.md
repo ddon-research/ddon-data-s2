@@ -23,11 +23,11 @@ The rendering code is built in layers. At the top, units such as a model or a li
 
 | Layer | Classes | Where |
 | --- | --- | --- |
-| Render system | `sRender : cSystem`, `sRenderExt : sRender` | `XFramework/sRender.h` |
-| Draw commands | `cDraw : MtObject` with `TAG`, `CMD` and state records | `XFramework/cDraw.h` |
+| Render system | `sRender : cSystem`, `sRenderExt : sRender` | [`XFramework/sRender.h`](/recompilation/src/XFramework/sRender.h) |
+| Draw commands | `cDraw : MtObject` with `TAG`, `CMD` and state records | [`XFramework/cDraw.h`](/recompilation/src/XFramework/cDraw.h) |
 | Device layer | the `nDraw` namespace: `Buffer`, `VertexBuffer`, `IndexBuffer`, `Texture`, `Shader`, `InputLayout`, `BlendState`, `RasterizerState`, `DepthStencilState`, `SamplerState`, `CommandCache`, `Query`, `Scene`, and the materials `MaterialStd`, `MaterialStdEst`, `MaterialStdDM`, `MaterialStdPN`, `MaterialSSS`, `MaterialNull` | 23 `nDraw*` compile units in `XFramework/` |
 | Shaders | `sShader2`, `rShader2`, `rShaderPackage`, `rShaderCache` | `XFramework/` |
-| Scene | `sScene`, `sSceneExt`, `sShadow`, `sOccluder`, `sOccluderEx`, `sEnvMapManager`, `sLightExt` | `XFramework/`, `DD_ONLINE/prog/` |
+| Scene | `sScene`, `sSceneExt`, `sShadow`, `sOccluder`, `sOccluderEx`, `sEnvMapManager`, `sLightExt` | `XFramework/`, [`DD_ONLINE/prog/`](/recompilation/src/DD_ONLINE/prog/) |
 | Drawn units | `uModel`, `uBaseModel`, `uLight`, `uShadow`, `uFilter`, `uFog`, `uSky`, `uCloud`, `uWater`, `uGrass`, `uEnvMap`, `uMirror`, `uScreenSpace` | `XFramework/` |
 | Resources | `rModel`, `rTexture`, `rMaterial`, `rRenderTargetTexture`, `rSceneTexture`, `rSky`, `rGrass`, `rOccluder`, `rVertices` | `XFramework/` |
 | Effects | `sEffect`, `uEffect`, `uBaseEffect`, `cEffect`, `cParticleManager`, `cParticleGenerator` and its 26 kinds (billboard, trail, polyline, lens flare, light shaft, model and others), `rEffectList`, `rEffectAnim`, `rEffectStrip`, `rEffect2D`, `sGpuParticle` | `XFramework/` |

@@ -15,7 +15,7 @@ The list of the game's cut-scene events: per event its [stage](../../glossary.md
 | [DTI](../../glossary.md#dti) id | `0x3934a1ba` |
 | [Base chain](../../glossary.md#base-chain) | `rEventParam : rTbl2Base : cResource : MtObject` |
 | Category | [Event and camera](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rEventParam.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rEventParam.h`](/recompilation/src/DD_ONLINE/prog/rEventParam.h) |
 
 ## Status
 

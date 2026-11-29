@@ -8,7 +8,7 @@ The abstract root of every set-info: what one record of a layout places in the w
 | --- | --- |
 | [Base chain](../../glossary.md#base-chain) | `cSetInfo : MtObject` |
 | Size | 8 bytes (0x8), the size its [DTI](../../glossary.md#dti) records |
-| Header | `recompilation/src/DD_ONLINE/prog/cSetInfo.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/cSetInfo.h`](/recompilation/src/DD_ONLINE/prog/cSetInfo.h) |
 | Held by | [rLayout](../../resource-classes/stage-and-map/rLayout.md), each record's `rLayout::SetInfo::mpInfo`; [rQuestList](../../resource-classes/game-data-other/rQuestList.md), `cQuestSet::mpSetInfo` (a `cSetInfo*` of any kind) |
 
 ## In the file

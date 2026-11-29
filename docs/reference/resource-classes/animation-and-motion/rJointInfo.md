@@ -15,7 +15,7 @@ Per-joint information of a character, enemy or object: a joint number, attribute
 | [DTI](../../glossary.md#dti) id | `0x46c399c4` |
 | [Base chain](../../glossary.md#base-chain) | `rJointInfo : rTbl2Base : cResource : MtObject` |
 | Category | [Animation and motion](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rJointInfo.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rJointInfo.h`](/recompilation/src/DD_ONLINE/prog/rJointInfo.h) |
 
 ## Status
 

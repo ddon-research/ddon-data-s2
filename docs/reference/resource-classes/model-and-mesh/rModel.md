@@ -15,7 +15,7 @@ A 3D model: joints with their local and inverse matrices, parts, primitives, bou
 | [DTI](../../glossary.md#dti) id | `0x58a15856` |
 | [Base chain](../../glossary.md#base-chain) | `rModel : cResource : MtObject` |
 | Category | [Model and mesh](index.md) |
-| Header | `recompilation/src/XFramework/rModel.h` |
+| Header | [`recompilation/src/XFramework/rModel.h`](/recompilation/src/XFramework/rModel.h) |
 
 ## Status
 

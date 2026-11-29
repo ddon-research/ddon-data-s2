@@ -15,7 +15,7 @@ The groups of emotes for the NPCs of the player's room: each group a list of emo
 | [DTI](../../glossary.md#dti) id | `0x447f4b2c` |
 | [Base chain](../../glossary.md#base-chain) | `rEmoteGroup : cResource : MtObject` |
 | Category | [Animation and motion](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rEmoteGroup.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rEmoteGroup.h`](/recompilation/src/DD_ONLINE/prog/rEmoteGroup.h) |
 
 ## Status
 

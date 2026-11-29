@@ -15,7 +15,7 @@ The timers of an enemy's [erosion](../../glossary.md#erosion): per record, four 
 | [DTI](../../glossary.md#dti) id | `0x67efad39` |
 | [Base chain](../../glossary.md#base-chain) | `rErosionInfoRes : rTbl2<cErosionInfoRes> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rErosionRegion.h` (shared with the other erosion tables) |
+| Header | [`recompilation/src/DD_ONLINE/prog/rErosionRegion.h`](/recompilation/src/DD_ONLINE/prog/rErosionRegion.h) (shared with the other erosion tables) |
 
 ## Status
 

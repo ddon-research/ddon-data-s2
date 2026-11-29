@@ -15,7 +15,7 @@ The sound options table: per option category and item, a value for each of 6 cha
 | [DTI](../../glossary.md#dti) id | `0x6b3ced04` |
 | [Base chain](../../glossary.md#base-chain) | `rSoundOptData : rTbl2Base : cResource : MtObject` |
 | Category | [Sound](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rSoundOptData.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rSoundOptData.h`](/recompilation/src/DD_ONLINE/prog/rSoundOptData.h) |
 
 ## Status
 

@@ -15,7 +15,7 @@ Converts how hard a player shakes an eroded enemy's core into extra core time: e
 | [DTI](../../glossary.md#dti) id | `0x2a4169e6` |
 | [Base chain](../../glossary.md#base-chain) | `rErosionShakeConvert : rTbl2<cErosionShakeConvert> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rCalcDamage.h` (shared with the damage tables) |
+| Header | [`recompilation/src/DD_ONLINE/prog/rCalcDamage.h`](/recompilation/src/DD_ONLINE/prog/rCalcDamage.h) (shared with the damage tables) |
 
 ## Status
 

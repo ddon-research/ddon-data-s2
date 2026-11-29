@@ -15,7 +15,7 @@ A sequenced ambient sound of a [stage](../../glossary.md#stage) area, such as di
 | [DTI](../../glossary.md#dti) id | `0x271d08fe` |
 | [Base chain](../../glossary.md#base-chain) | `rSoundSequenceSe : cResource : MtObject` |
 | Category | [Sound](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rSoundSequenceSe.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rSoundSequenceSe.h`](/recompilation/src/DD_ONLINE/prog/rSoundSequenceSe.h) |
 
 ## Status
 

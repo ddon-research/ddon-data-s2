@@ -15,7 +15,7 @@ Which set of parts a customizable [stage](../../glossary.md#stage) uses, and the
 | [DTI](../../glossary.md#dti) id | `0x59f75535` |
 | [Base chain](../../glossary.md#base-chain) | `rStageCustom : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rStageCustom.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rStageCustom.h`](/recompilation/src/DD_ONLINE/prog/rStageCustom.h) |
 
 ## Status
 

@@ -15,7 +15,7 @@ How a large field [stage](../../glossary.md#stage) is split into a grid of areas
 | [DTI](../../glossary.md#dti) id | `0x5d25e20a` |
 | [Base chain](../../glossary.md#base-chain) | `rStageJoint : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rStageJoint.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rStageJoint.h`](/recompilation/src/DD_ONLINE/prog/rStageJoint.h) |
 
 ## Status
 

@@ -15,7 +15,7 @@ What [pawns](../../glossary.md#pawn) say about a [quest](../../glossary.md#quest
 | [DTI](../../glossary.md#dti) id | `0x40aea00f` |
 | [Base chain](../../glossary.md#base-chain) | `rPawnQuestTalk : cResource : MtObject` |
 | Category | [Game data (other)](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rPawnQuestTalk.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rPawnQuestTalk.h`](/recompilation/src/DD_ONLINE/prog/rPawnQuestTalk.h) |
 
 ## Status
 

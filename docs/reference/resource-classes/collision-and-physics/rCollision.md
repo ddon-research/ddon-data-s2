@@ -15,7 +15,7 @@ Static collision geometry: triangles and vertices in parts, each part with its b
 | [DTI](../../glossary.md#dti) id | `0x51fc779f` |
 | [Base chain](../../glossary.md#base-chain) | `rCollision : cResource : MtObject` |
 | Category | [Collision and physics](index.md) |
-| Header | `recompilation/src/XFramework/rCollision.h` |
+| Header | [`recompilation/src/XFramework/rCollision.h`](/recompilation/src/XFramework/rCollision.h) |
 
 ## Status
 

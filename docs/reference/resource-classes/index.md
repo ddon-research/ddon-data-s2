@@ -28,7 +28,7 @@ A root whose PC layout differs is in scope like any other: the reconstruction's 
 ## How to read a class page
 
 - **The marker.** A page marked *reconstructed* in the navigation is a class whose every file loads and round-trips on the reconstruction's host; *partial* is every other class, and its Status section opens with a "Partial" box saying what is missing.
-- **At a glance.** The extension, the version and where it sits in a file, the [DTI](../glossary.md#dti) id that names the class in archives and XFS files, the base chain and the header's path under `recompilation/src/`.
+- **At a glance.** The extension, the version and where it sits in a file, the [DTI](../glossary.md#dti) id that names the class in archives and XFS files, the base chain and the header's path under [`recompilation/src/`](/recompilation/src/).
 - **Status.** The census row: whether the class is in scope, how many loose files and archive entries it has, whether its load and save code is out of line, inlined or absent, how many files load, and how many round-trip through its own save or a derived one.
 - **Inner workings.** What load reads in order, and what save writes, with the members and the functions by address.
 - **References.** The classes it loads or holds and those that load or hold it: from [DWARF](../glossary.md#dwarf) (a member pointer, a call in load) or from the files (a path or a DTI id found inside them).

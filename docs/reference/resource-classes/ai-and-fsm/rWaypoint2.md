@@ -15,7 +15,7 @@ The second form of [rWaypoint](rWaypoint.md): the same points, with routes that 
 | [DTI](../../glossary.md#dti) id | `0x0ae885c2` |
 | [Base chain](../../glossary.md#base-chain) | `rWaypoint2 : rWaypoint : cResource : MtObject` |
 | Category | [AI and FSM](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rWaypoint2.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rWaypoint2.h`](/recompilation/src/DD_ONLINE/prog/rWaypoint2.h) |
 
 ## Status
 

@@ -15,7 +15,7 @@ Human ("Hm") character stats for the prologue: per job and level, physical and m
 | [DTI](../../glossary.md#dti) id | `0x56d164d4` |
 | [Base chain](../../glossary.md#base-chain) | `rPrologueHmStatus : rTbl2<cPrologueHmStatus> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rPrologueHmStatus.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rPrologueHmStatus.h`](/recompilation/src/DD_ONLINE/prog/rPrologueHmStatus.h) |
 
 ## Status
 

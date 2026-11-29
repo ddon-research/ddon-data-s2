@@ -15,7 +15,7 @@ A lookup from a resource to its language-specific version: a 256-bucket hash tab
 | [DTI](../../glossary.md#dti) id | `0x7fd7959f` |
 | [Base chain](../../glossary.md#base-chain) | `rLanguageResIDConverter : cResource : MtObject` |
 | Category | [Archive and container](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rLanguageResIDConverter.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rLanguageResIDConverter.h`](/recompilation/src/DD_ONLINE/prog/rLanguageResIDConverter.h) |
 
 ## Status
 

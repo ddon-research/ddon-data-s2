@@ -15,7 +15,7 @@ A finite-state machine: clusters of nodes, the links between them and the proces
 | [DTI](../../glossary.md#dti) id | `0x66b45610` |
 | [Base chain](../../glossary.md#base-chain) | `rAIFSM : cResource : MtObject` |
 | Category | [AI and FSM](index.md) |
-| Header | `recompilation/src/XFramework/rAIFSM.h` |
+| Header | [`recompilation/src/XFramework/rAIFSM.h`](/recompilation/src/XFramework/rAIFSM.h) |
 
 ## Status
 

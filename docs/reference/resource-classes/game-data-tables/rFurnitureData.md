@@ -15,7 +15,7 @@ Where the furniture of the player's room stands: each record places one object (
 | [DTI](../../glossary.md#dti) id | `0x3093161c` |
 | [Base chain](../../glossary.md#base-chain) | `rFurnitureData : rTbl2<cFurnitureData> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rFurnitureData.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rFurnitureData.h`](/recompilation/src/DD_ONLINE/prog/rFurnitureData.h) |
 
 ## Status
 

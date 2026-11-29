@@ -15,7 +15,7 @@ How a character or enemy turns its head toward a target: the base joint's turn s
 | [DTI](../../glossary.md#dti) id | `0x481bb632` |
 | [Base chain](../../glossary.md#base-chain) | `rHeadCtrl : rTbl2Base : cResource : MtObject` |
 | Category | [Animation and motion](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rHeadCtrl.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rHeadCtrl.h`](/recompilation/src/DD_ONLINE/prog/rHeadCtrl.h) |
 
 ## Status
 

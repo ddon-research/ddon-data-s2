@@ -15,7 +15,7 @@ One page of the Dogma Orb board: per element its parameter type, id and value, t
 | [DTI](../../glossary.md#dti) id | `0x7cb7ef59` |
 | [Base chain](../../glossary.md#base-chain) | `rGUIDogmaOrb : rTbl2<cGUIDogmaOrbRes> : rTbl2Base : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rGUIDogmaOrb.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rGUIDogmaOrb.h`](/recompilation/src/DD_ONLINE/prog/rGUIDogmaOrb.h) |
 
 ## Status
 

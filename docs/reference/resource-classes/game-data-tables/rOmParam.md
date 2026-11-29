@@ -15,7 +15,7 @@ The catalogue of [stage](../../glossary.md#stage) objects ("Om"): each record gi
 | [DTI](../../glossary.md#dti) id | `0x51980bff` |
 | [Base chain](../../glossary.md#base-chain) | `rOmParam : rTable : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rOmParam.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rOmParam.h`](/recompilation/src/DD_ONLINE/prog/rOmParam.h) |
 
 ## Status
 

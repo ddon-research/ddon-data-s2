@@ -15,7 +15,7 @@ The soft-body simulation of a model's cloth or hair: wind, collision and gravity
 | [DTI](../../glossary.md#dti) id | `0x69a5c538` |
 | [Base chain](../../glossary.md#base-chain) | `rDeformWeightMap : cResource : MtObject` |
 | Category | [Model and mesh](index.md) |
-| Header | `recompilation/src/XFramework/rDeformWeightMap.h` |
+| Header | [`recompilation/src/XFramework/rDeformWeightMap.h`](/recompilation/src/XFramework/rDeformWeightMap.h) |
 
 ## Status
 

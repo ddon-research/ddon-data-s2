@@ -15,7 +15,7 @@ Protected weak points of an enemy: each record keeps a sphere of a radius around
 | [DTI](../../glossary.md#dti) id | `0x527c54a5` |
 | [Base chain](../../glossary.md#base-chain) | `rEmWeakSafe : rTbl2<cEmWeakSafe> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rEmWeakSafe.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rEmWeakSafe.h`](/recompilation/src/DD_ONLINE/prog/rEmWeakSafe.h) |
 
 ## Status
 

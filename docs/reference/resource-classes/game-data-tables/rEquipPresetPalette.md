@@ -15,7 +15,7 @@ The character editor's palette of equipment presets: each entry is a palette ite
 | [DTI](../../glossary.md#dti) id | `0x39283cc0` |
 | [Base chain](../../glossary.md#base-chain) | `rEquipPresetPalette : rTbl2<cEquipPresetPalette> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rEquipPresetPalette.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rEquipPresetPalette.h`](/recompilation/src/DD_ONLINE/prog/rEquipPresetPalette.h) |
 
 ## Status
 

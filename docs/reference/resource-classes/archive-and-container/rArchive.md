@@ -15,7 +15,7 @@ status: reconstructed
 | [DTI](../../glossary.md#dti) id | `0x73850d05` |
 | [Base chain](../../glossary.md#base-chain) | `rArchive : cResource : MtObject` |
 | Category | [Archive and container](index.md) |
-| Header | `recompilation/src/XFramework/rArchive.h` |
+| Header | [`recompilation/src/XFramework/rArchive.h`](/recompilation/src/XFramework/rArchive.h) |
 
 ## Status
 

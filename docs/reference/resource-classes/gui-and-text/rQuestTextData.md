@@ -15,7 +15,7 @@ The texts a [quest](../../glossary.md#quest) shows: a short list of entries, eac
 | [DTI](../../glossary.md#dti) id | `0x1346ab64` |
 | [Base chain](../../glossary.md#base-chain) | `rQuestTextData : cResource : MtObject` |
 | Category | [GUI and text](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rQuestTextData.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rQuestTextData.h`](/recompilation/src/DD_ONLINE/prog/rQuestTextData.h) |
 
 ## Status
 

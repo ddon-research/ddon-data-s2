@@ -15,7 +15,7 @@ The cost-reduction rates of the crafting skills: per skill total, four cost rate
 | [DTI](../../glossary.md#dti) id | `0x7766ace5` |
 | [Base chain](../../glossary.md#base-chain) | `rCraftSkillCost : rTbl2<cCraftSkillCostData> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rCraftSkillCost.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rCraftSkillCost.h`](/recompilation/src/DD_ONLINE/prog/rCraftSkillCost.h) |
 
 ## Status
 

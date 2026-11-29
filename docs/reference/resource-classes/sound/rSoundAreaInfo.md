@@ -15,7 +15,7 @@ The sound setup of one [stage](../../glossary.md#stage) area: its stage and area
 | [DTI](../../glossary.md#dti) id | `0x2243c1dc` |
 | [Base chain](../../glossary.md#base-chain) | `rSoundAreaInfo : cResource : MtObject` |
 | Category | [Sound](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rSoundAreaInfo.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rSoundAreaInfo.h`](/recompilation/src/DD_ONLINE/prog/rSoundAreaInfo.h) |
 
 ## Status
 

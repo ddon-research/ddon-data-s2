@@ -15,7 +15,7 @@ How an [erosion](../../glossary.md#erosion) region's scale changes: each record 
 | [DTI](../../glossary.md#dti) id | `0x4aa35586` |
 | [Base chain](../../glossary.md#base-chain) | `rErosionRegionScaleChange : rTbl2<cErosionRegionScaleChange> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rErosionRegionScaleChange.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rErosionRegionScaleChange.h`](/recompilation/src/DD_ONLINE/prog/rErosionRegionScaleChange.h) |
 
 ## Status
 

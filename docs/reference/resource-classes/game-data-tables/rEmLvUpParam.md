@@ -15,7 +15,7 @@ How an enemy's stats grow with its level: per level, corrections to HP, shrink a
 | [DTI](../../glossary.md#dti) id | `0x44121bd3` |
 | [Base chain](../../glossary.md#base-chain) | `rEmLvUpParam : rTbl2<cEmLvUpParam> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rEmLvUpParam.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rEmLvUpParam.h`](/recompilation/src/DD_ONLINE/prog/rEmLvUpParam.h) |
 
 ## Status
 

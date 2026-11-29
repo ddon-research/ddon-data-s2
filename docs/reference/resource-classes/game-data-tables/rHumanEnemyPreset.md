@@ -15,7 +15,7 @@ The presets of human enemies: each preset has an id, names a custom-skill list (
 | [DTI](../../glossary.md#dti) id | `0x11e53b6b` |
 | [Base chain](../../glossary.md#base-chain) | `rHumanEnemyPreset : rTbl2<cHumanEnemyPreset> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rHumanEnemyPreset.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rHumanEnemyPreset.h`](/recompilation/src/DD_ONLINE/prog/rHumanEnemyPreset.h) |
 
 ## Status
 

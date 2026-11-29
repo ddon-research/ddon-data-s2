@@ -15,7 +15,7 @@ A list of single `f32` adjustment factors for the player character, one file per
 | [DTI](../../glossary.md#dti) id | `0x4046f1e1` |
 | [Base chain](../../glossary.md#base-chain) | `rAdjustParam : rTbl2<cAdjustParam> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rAdjustParam.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rAdjustParam.h`](/recompilation/src/DD_ONLINE/prog/rAdjustParam.h) |
 
 ## Status
 

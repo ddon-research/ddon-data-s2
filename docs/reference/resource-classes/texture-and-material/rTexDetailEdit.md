@@ -15,7 +15,7 @@ Per-texture detail settings: a list of texture paths, each with a form, a type a
 | [DTI](../../glossary.md#dti) id | `0x6f62d575` |
 | [Base chain](../../glossary.md#base-chain) | `rTexDetailEdit : cResource : MtObject` |
 | Category | [Texture and material](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rTexDetailEdit.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rTexDetailEdit.h`](/recompilation/src/DD_ONLINE/prog/rTexDetailEdit.h) |
 
 ## Status
 

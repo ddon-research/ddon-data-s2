@@ -15,7 +15,7 @@ An enemy's local shells: each record names a shell number to fire, a sync-flag b
 | [DTI](../../glossary.md#dti) id | `0x670d0cda` |
 | [Base chain](../../glossary.md#base-chain) | `rEnemyLocalShelTable : rTbl2<cEnemyLocalShelTable> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rEnemyLocalShelTable.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rEnemyLocalShelTable.h`](/recompilation/src/DD_ONLINE/prog/rEnemyLocalShelTable.h) |
 
 ## Status
 

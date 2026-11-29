@@ -15,7 +15,7 @@ A list of reverb settings: per entry an id, an output level and an `sSound::Reve
 | [DTI](../../glossary.md#dti) id | `0x232e228c` |
 | [Base chain](../../glossary.md#base-chain) | `rSoundReverb : cResource : MtObject` |
 | Category | [Sound](index.md) |
-| Header | `recompilation/src/XFramework/rSoundReverb.h` |
+| Header | [`recompilation/src/XFramework/rSoundReverb.h`](/recompilation/src/XFramework/rSoundReverb.h) |
 
 ## Status
 

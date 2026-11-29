@@ -15,7 +15,7 @@ A [stage](../../glossary.md#stage)'s named locations: each a position with a rad
 | [DTI](../../glossary.md#dti) id | `0x68bfa317` |
 | [Base chain](../../glossary.md#base-chain) | `rLocationData : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rLocationData.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rLocationData.h`](/recompilation/src/DD_ONLINE/prog/rLocationData.h) |
 
 ## Status
 

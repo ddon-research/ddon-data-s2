@@ -15,7 +15,7 @@ The player model's one motion filter table: per entry a minimum, middle and maxi
 | [DTI](../../glossary.md#dti) id | `0x5349c868` |
 | [Base chain](../../glossary.md#base-chain) | `rMotionFilter : rTbl2Base : cResource : MtObject` |
 | Category | [Animation and motion](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rMotionFilter.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rMotionFilter.h`](/recompilation/src/DD_ONLINE/prog/rMotionFilter.h) |
 
 ## Status
 

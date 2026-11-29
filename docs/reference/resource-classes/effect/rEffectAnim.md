@@ -15,7 +15,7 @@ A texture animation for effects: a parameter block of sequences that the effect 
 | [DTI](../../glossary.md#dti) id | `0x4e397417` |
 | [Base chain](../../glossary.md#base-chain) | `rEffectAnim : cResource : MtObject` |
 | Category | [Effect](index.md) |
-| Header | `recompilation/src/XFramework/rEffectAnim.h` |
+| Header | [`recompilation/src/XFramework/rEffectAnim.h`](/recompilation/src/XFramework/rEffectAnim.h) |
 
 ## Status
 

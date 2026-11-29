@@ -15,7 +15,7 @@ The damage formula's per-job adjustments for [pawns](../../glossary.md#pawn): ba
 | [DTI](../../glossary.md#dti) id | `0x6ea2e537` |
 | [Base chain](../../glossary.md#base-chain) | `rDmJobPawnAdjParam : rTbl2<cDmJobPawnAdjParam> : rTbl2Base : cResource : MtObject` |
 | Category | [Game data tables](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rCalcDamage.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rCalcDamage.h`](/recompilation/src/DD_ONLINE/prog/rCalcDamage.h) |
 
 ## Status
 

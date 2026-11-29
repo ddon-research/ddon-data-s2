@@ -15,7 +15,7 @@ The list of every [stage](../../glossary.md#stage) in the game: per stage its nu
 | [DTI](../../glossary.md#dti) id | `0x21502841` |
 | [Base chain](../../glossary.md#base-chain) | `rStageList : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rStageList.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rStageList.h`](/recompilation/src/DD_ONLINE/prog/rStageList.h) |
 
 ## Status
 

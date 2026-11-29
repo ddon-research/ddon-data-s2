@@ -15,7 +15,7 @@ Effect correction parameters for one weather state of a [stage](../../glossary.m
 | [DTI](../../glossary.md#dti) id | `0x6186627d` |
 | [Base chain](../../glossary.md#base-chain) | `rWeatherEffectParam : cResource : MtObject` |
 | Category | [Effect](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rWeatherEffectParam.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rWeatherEffectParam.h`](/recompilation/src/DD_ONLINE/prog/rWeatherEffectParam.h) |
 
 ## Status
 

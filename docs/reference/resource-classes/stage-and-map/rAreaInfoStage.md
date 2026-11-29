@@ -15,7 +15,7 @@ A table that assigns each [stage](../../glossary.md#stage) number to an area id:
 | [DTI](../../glossary.md#dti) id | `0x71827b54` |
 | [Base chain](../../glossary.md#base-chain) | `rAreaInfoStage : cResource : MtObject` |
 | Category | [Stage and map](index.md) |
-| Header | `recompilation/src/DD_ONLINE/prog/rAreaInfoStage.h` |
+| Header | [`recompilation/src/DD_ONLINE/prog/rAreaInfoStage.h`](/recompilation/src/DD_ONLINE/prog/rAreaInfoStage.h) |
 
 ## Status
 

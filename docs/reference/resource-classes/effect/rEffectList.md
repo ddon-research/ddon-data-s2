@@ -68,17 +68,17 @@ Green: game classes, the resource class and the classes its data is held in; blu
 | 0x70 | `mBaseFps` | `f32` |  | The frame rate the effect's frame counts are given in, from the header. |
 | 0x78 | `mpParamBuff` | `u8*` |  | The parameter block after the header, made by `allocMemory`; the unit records live in it. |
 | 0x80 | `mParamBuffSize` | `u32` |  | Its size, the header's `ParamBuffSize`. |
-| 0x88 | `mResourceInfo` | `rEffectList::ResourceInfo*` |  | One `ResourceInfo` per unit, the resources it uses. |
+| 0x88 | `mResourceInfo` | `rEffectList::ResourceInfo*` |  | *Not in the file:* one `ResourceInfo` per unit, the resources it uses, which `setupResourceInfo` builds after the load. |
 | 0x90, bit 0 | `mListNum` | `u32 : 16` | 16 bits | The number of units, a bit-field of the word at 0x90. |
 | 0x90, bit 16 | `mJointNum` | `u32 : 16` | 16 bits | The number of joints the effect follows, a bit-field of the same word. |
-| 0x94, bit 0 | `mResourceInfoNum` | `u32 : 16` | 16 bits | The number of `ResourceInfo` entries. |
-| 0x94, bit 16 | `mJointIndexOffset` | `u32 : 16` | 16 bits | Where the joint indices start in the block, `ListNum * 16`. |
+| 0x94, bit 0 | `mResourceInfoNum` | `u32 : 16` | 16 bits | *Not in the file:* the number of `ResourceInfo` entries, `mListNum` plus one when the effect has a generator, computed by `setupResourceInfo`. |
+| 0x94, bit 16 | `mJointIndexOffset` | `u32 : 16` | 16 bits | *Not in the file:* where the joint indices start in the block, computed by the load as `ListNum * 16`. |
 | 0x98, bit 0 | `mUnitGeneratorType` | `u32 : 4` | 4 bits | The kind of generator each unit uses, a bit-field from the header. *(inferred: the name)* |
 | 0x98, bit 4 | `mUnitMoveType` | `u32 : 4` | 4 bits | The kind of mover. *(inferred: the name)* |
 | 0x98, bit 8 | `mJointShare` | `u32 : 4` | 4 bits | Whether the units share joints. *(inferred: the name)* |
-| 0x98, bit 12 | `mEffectList0419` | `u32 : 4` | 4 bits | Unnamed bits of the word; the name gives their width and position. *(inferred: the name)* |
-| 0x98, bit 16 | `mEffectList161a` | `u32 : 16` | 16 bits | Unnamed bits of the word; the name gives their width and position. *(inferred: the name)* |
-| 0xa0 | `mpSerialEffect` | `rEffectList*` |  | Another effect list played after or with this one. *(inferred: the name)* |
+| 0x98, bit 12 | `mEffectList0419` | `u32 : 4` | 4 bits | *Not in the file:* unnamed bits of the word, which the load does not set from the header; the name gives their width and position. *(inferred: the name)* |
+| 0x98, bit 16 | `mEffectList161a` | `u32 : 16` | 16 bits | *Not in the file:* unnamed bits of the word, which the load does not set from the header; the name gives their width and position. *(inferred: the name)* |
+| 0xa0 | `mpSerialEffect` | `rEffectList*` |  | *Not in the file:* another effect list played after or with this one, created by `setupResourceInfo` from a unit's effect path. *(inferred: the name)* |
 | 0xa8 | `mUnitGeneratorParamOffset` | `u32` |  | Where the generators' settings start in the block. |
 | 0xac | `mUnitMoveParamOffset` | `u32` |  | Where the movers' settings start. |
 | 0xb0 | `mUnitJointParamOffset` | `u32` |  | Where the joints' settings start. |

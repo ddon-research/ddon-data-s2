@@ -21,7 +21,7 @@ Offset, type and size are [DWARF](../../glossary.md#dwarf)'s. *Read* is the fiel
 | Offset | Field | Type | Size | Read | Meaning | Values |
 | --- | --- | --- | --- | --- | --- | --- |
 | 0x70 | `mWallType` | `u32` | 4 | 1: u32 |  | 0 to 3; 2 values; common: 3 ×6, 0 ×1 |
-| 0x80 | `mNavOBB` | `MtOBB` | 80 | 6: 3 × f32 |  | always (50, 50, 50) |
+| 0x80 | `mNavOBB` | `MtOBB` | 80 | 2 to 5: 4 × f32 each (`coord`); 6: 3 × f32 (`extent`) |  | always (50, 50, 50) |
 
 ## In the file
 

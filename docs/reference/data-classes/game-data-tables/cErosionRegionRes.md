@@ -15,7 +15,7 @@
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
 | 0x8 | `mRegionCategory` | `s32` |  | The erosion region's category, 1 to 4 over the 27 records of 8 files; [`cErosionSuperInfoRes`](cErosionSuperInfoRes.md)`::mRegionCategory` takes the same four values. *(inferred: the field name and the shared values)* |
-| 0xc | `mRegeneratePriority` | `s32` |  | The order in which regions regrow; 0 in every record. *(inferred: the field name)* |
+| 0xc | `mRegeneratePriority` | `s32` |  | *Not in the file:* `rErosionRegion::loadData` does not read it, and the constructor sets 0. The order in which regions regrow. *(inferred: the field name)* |
 | 0x10 | `mJointNo` | `s32` |  | The joint the region sits on (a joint number of the enemy's model), 68 to 156. *(inferred: the field name)* |
 | 0x14 | `mBreakShlIndex` | `s32` |  | The shell (attack object) fired when the region breaks, as an index into the enemy's shell list; 0 in every record. *(inferred: the field name)* |
 | 0x18 | `mGenerateShlIndex` | `s32` |  | The shell fired when the region regrows; 0, and 11 in one record. *(inferred: the field name)* |

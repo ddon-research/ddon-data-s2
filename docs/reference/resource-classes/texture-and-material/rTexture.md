@@ -83,15 +83,15 @@ Green: game classes, the resource class and the classes its data is held in; blu
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
 | 0x70 | `mSHFactor` | `rTexture::SHFACTOR` | 108 | The spherical-harmonics coefficients of a cube map. *(read: `load`)* |
-| 0xe0 | `mpTexture` | `nDraw::Texture*` |  | The texture on the GPU. *(read: `load`)* |
-| 0xe8 | `mOrgInvWidth` | `f32` |  | 1 / the original width. *(inferred: the name)* |
-| 0xec | `mOrgInvHeight` | `f32` |  | 1 / the original height. *(inferred: the name)* |
-| 0xf0 | `mOrgWidth` | `u32` |  | The width before the mip bias. *(inferred: the name)* |
-| 0xf4 | `mOrgHeight` | `u32` |  | The height before the mip bias. *(inferred: the name)* |
-| 0xf8 | `mOrgDepth` | `u32` |  | The depth before the mip bias. *(inferred: the name)* |
-| 0xfc | `mDetailBias` | `u32` |  | The mip levels skipped, 0 to 5. *(read: `load`)* |
-| 0x100 | `mbStream` | `bool` |  | The texture streams in. *(inferred: the name)* |
-| 0x104 | `mStreamLv` | `u32` |  | The streamed mip level. *(inferred: the name)* |
+| 0xe0 | `mpTexture` | `nDraw::Texture*` |  | *Not in the file:* the texture on the GPU, made from the file's image data and stored by `setHandle`. |
+| 0xe8 | `mOrgInvWidth` | `f32` |  | *Not in the file:* 1 / `mOrgWidth`, computed by `load`. |
+| 0xec | `mOrgInvHeight` | `f32` |  | *Not in the file:* 1 / `mOrgHeight`, computed by `load`. |
+| 0xf0 | `mOrgWidth` | `u32` |  | *Not in the file:* the original width, the header's `width` shifted left by `prebias`, computed by `load`. |
+| 0xf4 | `mOrgHeight` | `u32` |  | *Not in the file:* the original height, the header's `height` shifted left by `prebias`, computed by `load`. |
+| 0xf8 | `mOrgDepth` | `u32` |  | *Not in the file:* the original depth, the header's `depth` shifted left by `prebias`, computed by `load`. |
+| 0xfc | `mDetailBias` | `u32` |  | *Not in the file:* the mip levels skipped, 0 to 5, computed by `load` from the detail setting and the header's `prebias`. |
+| 0x100 | `mbStream` | `bool` |  | *Not in the file:* run-time state, the texture streams in. *(inferred: the name)* |
+| 0x104 | `mStreamLv` | `u32` |  | *Not in the file:* run-time state, the streamed mip level. *(inferred: the name)* |
 
 ### Nested types
 

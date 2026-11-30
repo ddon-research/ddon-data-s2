@@ -14,7 +14,7 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mColorNo` | `u32` |  | The colour's number. *(inferred: the name)* |
+| 0x8 | `mColorNo` | `u32` |  | *Not in the file:* `rEmblemColorTable::loadData` reads the colour only; 0 in every record. The colour's number. *(inferred: the name)* |
 | 0xc | `mColor` | `MtColor` | 4 | The colour (RGBA). *(inferred: the type)* |
 
 ## Values

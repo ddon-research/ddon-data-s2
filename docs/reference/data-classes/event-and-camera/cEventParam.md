@@ -27,7 +27,7 @@
 | 0x24 | `mSubMixerAfter` | `s16` |  | The sub-mixer to switch to after the event, or -1: 82 on 36 events, 86 on 1. *(inferred: the name)* |
 | 0x28 | `mOmList` | `MtTypedArray<cEventParam::cOmList>` | 32 | The stage objects the event controls, `cEventParam::cOmList` entries; `sOmManager::startCutscene` walks them. |
 | 0x48 | `mOmAQCScale` | `f32` |  | A scale for the objects' level of detail during the event, 0.1 to 1; 1 on 166 events. *(inferred: the name)* |
-| 0x4c | `mVersion` | `u32` |  | A version word, not read from the file; 0 in every record. |
+| 0x4c | `mVersion` | `u32` |  | *Not in the file:* a version word `rEventParam::loadData` does not read; 0 in every record. |
 
 ## Enums
 

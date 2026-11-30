@@ -18,7 +18,7 @@
 | 0xc | `mRegionCategory` | `u32` |  | The region's category, 0 to 4; 0 in 915 of 942. *(inferred: the field name)* |
 | 0x10 | `mIsReGenerate` | `bool` |  | Whether the region regrows once broken: true in 51. *(inferred: the field name)* |
 | 0x14 | `mRegenerateProprirty` | `u32` |  | Its regrow priority: 25, 50, 75 or 100. *(inferred: the field name; `Proprirty` is DWARF's spelling)* |
-| 0x18 | `mHpMax` | `HP_DATATYPE` |  | The region's HP, computed by the load from the five `mHPForEdit` digits (`getHpMaxFromHpEdit`), not read: 0 to 70000. *(read in the code)* |
+| 0x18 | `mHpMax` | `HP_DATATYPE` |  | *Not in the file:* the region's HP, computed by the load from the five `mHPForEdit` digits (`getHpMaxFromHpEdit`): 0 to 70000. *(read in the code)* |
 | 0x20 | `mShPMax` | `f32` |  | The shrink (flinch) gauge's maximum. *(inferred: the field name)* |
 | 0x24 | `mShPSpeed` | `f32` |  | How fast the shrink gauge recovers: 0.01 the most common. *(inferred: the field name)* |
 | 0x28 | `mShPResetTimerMax` | `f32` |  | The time after which the shrink gauge resets; 0 in 635. *(inferred: the field name)* |

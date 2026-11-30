@@ -20,13 +20,13 @@ Offset, type and size are [DWARF](../../glossary.md#dwarf)'s. *Read* is the fiel
 
 | Offset | Field | Type | Size | Read | Meaning | Values |
 | --- | --- | --- | --- | --- | --- | --- |
-| 0x80 | `mWarpPos` | `MtVector3[4]` | 64 | 4: 3 × f32 | Up to four positions to warp to. *(inferred: the field name)* | first element: 33 values; common: (14.287, 4801.2, -41055.3) ×4, (-15.117, 7800, -49234.8) ×4, (-3500, 11330, -66846.8) ×3, (-5678.32, 11357.1, -65043.3) ×3 |
+| 0x80 | `mWarpPos` | `MtVector3[4]` | 64 | 1 to 4: 3 × f32 each | Up to four positions to warp to. *(inferred: the field name)* | first element: 33 values; common: (14.287, 4801.2, -41055.3) ×4, (-15.117, 7800, -49234.8) ×4, (-3500, 11330, -66846.8) ×3, (-5678.32, 11357.1, -65043.3) ×3 |
 
 ## In the file
 
 A record is `rLayout::SetInfo`'s `s32 mID` and `s32` kind id 25, then its own reads → [cSetInfoOm](cSetInfoOm.md)'s reads → [cSetInfoCoord](cSetInfoCoord.md)'s reads. The record has no length: a reader must know every kind's reads to find the next record.
 
-`cSetInfoOmOneWay::load` reads its base `cSetInfoOmEx`'s `mQuestID` itself, after the warp positions, and then calls `cSetInfoOm::load`, skipping `cSetInfoOmEx::load`.
+`cSetInfoOmOneWay::load` reads its base `cSetInfoOmEx`'s `mQuestID` itself as its 5th read (`u32`), after the warp positions, and then calls `cSetInfoOm::load`, skipping `cSetInfoOmEx::load`.
 
 ## Where the code reads it
 

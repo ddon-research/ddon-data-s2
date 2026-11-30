@@ -21,7 +21,7 @@
 | 0x18 | `mAddMoveSpeedXZ` | `f32` |  | Ground speed added during the jump. *(inferred: the field name)* |
 | 0x1c | `mIsAwakening` | `bool` |  | Whether this is an awakened jump: true in 22 of 323. *(inferred: the field name)* |
 | 0x20 | `mAwakeJumpAdd` | `f32` |  | The extra height of an awakened jump: 3.95 in 306. *(inferred: the field name)* |
-| 0x28 | `mComment` | `MtString` | 8 | A designer's comment, a reflected property (`MtProperty`); not in the file. *(the load and save cover the other members only)* |
+| 0x28 | `mComment` | `MtString` | 8 | *Not in the file:* a designer's comment, a reflected property (`MtProperty`). *(the load and save cover the other members only)* |
 
 ## Values
 

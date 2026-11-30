@@ -19,7 +19,7 @@
 | 0xb0 | `mReactTrigger` | `cReaction::cTrigger` | 24 | The event that starts the check ([`cTrigger`](cReaction.cTrigger.md)). *(DWARF)* |
 | 0xc8 | `mReactAction` | `cReaction::cAction[4]` | 96 | Up to four weighted actions ([`cAction`](cReaction.cAction.md)). *(DWARF)* |
 | 0x128 | `mForceReaction` | `u32` |  | 0, 1, 2 or 4: how strongly the reaction overrides the current action. *(inferred: the field name)* |
-| 0x12c | `mActPrio` | `u32` |  | The action's priority. *(inferred: the field name)* |
+| 0x12c | `mActPrio` | `u32` |  | *Not in the file:* `rReaction::loadData` does not read it; 1 in every record. The action's priority. *(inferred: the field name)* |
 | 0x130 | `mOptionFlg` | `u32` |  | Option flags: 0, 3 or 4. *(inferred: the field name)* |
 
 ## Values

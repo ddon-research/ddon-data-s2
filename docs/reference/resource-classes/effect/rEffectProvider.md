@@ -94,7 +94,7 @@ A class of 304 bytes (0x130); bases `MtObject`.
 | --- | --- | --- | --- | --- |
 | 0x8 | `mpEffectList` | `rEffectList* [8]` |  | Up to eight [rEffectList](rEffectList.md) effects, each created from a 64-byte path when the release version allows. |
 | 0x48 | `mpEffect2D` | `rEffect2D* [1]` |  | One [rEffect2D](rEffect2D.md) created the same way. |
-| 0x50 | `mEffectReleaseVer` | `u32` |  | The release version of the element; the lists are created only when it is at most 0x2020. |
+| 0x50 | `mEffectReleaseVer` | `u32` |  | *Not in the file:* the load reads the element's release version into a temporary and never stores it here; the lists are created only when that version is at most 0x2020. |
 | 0x54 | `mResourceType` | `u32` |  | The kind of resource the element shows. *(inferred: the name)* |
 | 0x58 | `mEffectType` | `u32` |  | The kind of effect. *(inferred: the name)* |
 | 0x60 | `mEffectParam` | `rEffectProvider::EffectParam` | 208 | The element's placement and drawing, an `EffectParam`. |
@@ -149,7 +149,7 @@ A class of 40 bytes (0x28); bases `MtObject`.
 | 0x18 | `mInterval` | `f32` |  | The frames between repeats. *(inferred: the name)* |
 | 0x1c, bit 0 | `mLeaveFlag` | `u32 : 1` | 1 bits | Whether the effect stays when the motion ends, a bit. *(inferred: the name)* |
 | 0x1c, bit 1 | `mSetOnceFlag` | `u32 : 1` | 1 bits | Whether it is set only once, a bit. *(inferred: the name)* |
-| 0x1c, bit 2 | `__Reserve__` | `u32 : 30` | 30 bits | The word's other bits, unused. |
+| 0x1c, bit 2 | `__Reserve__` | `u32 : 30` | 30 bits | *Not in the file:* the word's other bits, unused; the load sets only the two flags before them. |
 | 0x20 | `mEfcIndexNo` | `u32` |  | The effect group, an index into the `EffectIndex` list. |
 | 0x24 | `mEfcElementNo` | `u32` |  | The element in that group. |
 

@@ -18,7 +18,7 @@
 | 0xc | `mStart` | `f32` |  | The distance the fog starts at: 0, 100, 500 or 1,000. |
 | 0x10 | `mEnd` | `f32` |  | The distance it is full: 8,000 to 250,000 (70,000 and 100,000 most often). |
 | 0x14 | `mExponentDensity` | `f32` |  | The exponent of the fog curve: 14, 15 or 16 *(inferred: the name)*. |
-| 0x18 | `mChgMode` | `u32` |  | How the change to the next setting runs; always 0 *(inferred: the name)*. |
+| 0x18 | `mChgMode` | `u32` |  | *Not in the file:* `rWeatherFogInfo::loadData` does not read it; 0 in every record. How the change to the next setting runs *(inferred: the name)*. |
 | 0x20 | `mColor` | `MtVector3` | 16 | The fog's colour. |
 
 ## Enums

@@ -22,7 +22,7 @@ Offset, type and size are [DWARF](../../glossary.md#dwarf)'s. *Read* is the fiel
 | --- | --- | --- | --- | --- | --- | --- |
 | 0x44 | `mNpcId` | `s32` | 4 | 1: s32 | The NPC's id, 2 to 9010; 6000 to 6003 are the most common. *(inferred: the field name)* | 2 to 9010; 445 values; common: 6000 ×169, 6001 ×77, 6002 ×76, 6003 ×75 |
 | 0x48 | `mFilePath` | `MtString` | 8 | 2: string to a zero byte | The path of the NPC's FSM script, such as `event\st0100\ev040\fsm\n0015`; empty in 428 records. `cSetInfoNpc::save` writes `mFsmResource`'s name in its place. | 1,051 values; common: empty ×428, `event\st0100\ev040\fsm\n0015` ×2, `event\st0100\ev045\fsm\n0505` ×2, `event\st0100\ev045\fsm\n0504` ×2 |
-| 0x50 | `mFsmResource` | `cFSMRelate` | 24 | not read | The FSM the NPC runs (`cFSMRelate`); the file holds its name as `mFilePath`. |  |
+| 0x50 | `mFsmResource` | `cFSMRelate` | 24 | not read | *Not in the file:* the FSM the NPC runs (`cFSMRelate`); the load reads its name into `mFilePath`, and the save writes `mFsmResource`'s name. |  |
 | 0x68 | `mIsCommunicate` | `bool` | 1 | 3: byte, 0 or 1 | Whether the player can talk to the NPC; true in 14 records. *(inferred: the field name)* | true in 14 of 1,494 |
 | 0x69 | `mClothType` | `u8` | 1 | 4: u8 | The clothes variant; 0 in 98%. *(inferred: the field name)* | 0 to 255; 6 values; common: 0 ×1,465, 1 ×15, 100 ×11, 3 ×1 |
 | 0x6a | `mDefNPCMotCategory` | `s8` | 1 | 5: s8 | The default motion's category; -1 for none. *(inferred: the field name)* | -1 to 5; 7 values; common: 0 ×1,050, 1 ×290, 5 ×57, -1 ×34 |

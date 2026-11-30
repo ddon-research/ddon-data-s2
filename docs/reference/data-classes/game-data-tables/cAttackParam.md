@@ -108,7 +108,7 @@
 | 0x118 | `mFreeBit` | `u8` |  | Spare bits, 0 to 12 *(inferred from the name)*. |
 | 0x119 | `mIsPhysAttackOnly` | `bool` |  | The hit deals only physical damage (true in 3,440 records) *(inferred from the name)*. |
 | 0x11a | `mMultiHit` | `bool` |  | The attack can hit a target more than once (true in 1,451 records) *(inferred from the name)*. |
-| 0x11c | `mFlag2` | `u32` |  | More flags; 0 in every record *(inferred from the name)*. |
+| 0x11c | `mFlag2` | `u32` |  | *Not in the file:* `rAttackParam::loadData` does not read it, and the constructor sets 0. More flags *(inferred from the name)*. |
 
 ## Values
 

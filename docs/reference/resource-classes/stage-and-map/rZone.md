@@ -74,7 +74,7 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x70 | `mCategoryVersion` | `u32` |  | The version of the category's contents *(inferred: the name)*. |
+| 0x70 | `mCategoryVersion` | `u32` |  | *Not in the file:* `rZone::load` does not read it. The version of the category's contents *(inferred: the name)*. |
 | 0x74 | `mCategoryAttribute` | `u32` |  | The category's attribute word, read after `mCategoryDtiID`. |
 | 0x78 | `mCategoryName` | `MtString` | 8 | The category of zone: a `u32` length and its characters, the class the zone's contents are for (sound, light and fog, effect, unit control) *(inferred: the zone users that read it)*. |
 | 0x80 | `mCategoryDtiID` | `u32` |  | The DTI id of the contents' class; `rStageCustomPartsEx` files name 562 such ids. |

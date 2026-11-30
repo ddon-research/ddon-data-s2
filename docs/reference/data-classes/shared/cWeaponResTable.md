@@ -15,10 +15,10 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mResVer` | `u16` |  |  |
-| 0xa | `mIsCheck` | `bool` |  |  |
+| 0x8 | `mResVer` | `u16` |  | *Not in the file:* `rWeaponResTable::loadData` reads the tag and resource members only; 256 in every record. A resource version. *(inferred: the name)* |
+| 0xa | `mIsCheck` | `bool` |  | *Not in the file:* `rWeaponResTable::loadData` does not read it; false in every record. |
 | 0xc | `mMTag` | `u32` |  |  |
-| 0x10 | `mComment` | `MtString` | 8 |  |
+| 0x10 | `mComment` | `MtString` | 8 | *Not in the file:* a designer's comment, which `rWeaponResTable::loadData` does not read. *(inferred: the name)* |
 | 0x18 | `mArcTag` | `MtString` | 8 |  |
 | 0x20 | `mSex` | `u32` |  |  |
 | 0x28 | `mpModelRes` | `cResPath<rModel>` | 8 |  |

@@ -39,6 +39,34 @@ One visual effect: a parameter block of units with their generators, movers and 
 
 `rEffectList::save` (0x11f3e80, an [approximate body](../../glossary.md#approximate-body)) clears a 48-byte header, fills it from the same members, appends `mpParamBuff`, and succeeds when every byte is written.
 
+### The file's header
+
+The class keeps none of the header whole: `load` checks it and copies its values into the members the *Meaning* column names. Offsets, types and sizes are [DWARF](../../glossary.md#dwarf)'s.
+
+#### `rEffectList::EFL_HEADER`
+
+A struct of 48 bytes (0x30); no base.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x0 | `Magic` | `u32` |  | 0x4c4645, `EFL\0`; the load checks it. |
+| 0x4 | `Version` | `u32` |  | 0x20120306; the load checks it. |
+| 0x8 | `ParamBuffSize` | `u32` |  | The size of the parameter block after the header; `allocMemory` makes `mpParamBuff` of that size and keeps it in `mParamBuffSize`. |
+| 0xc | `BaseFps` | `f32` |  | Kept in `mBaseFps`. |
+| 0x10, bit 0 | `ListNum` | `u32 : 16` | 16 bits | Kept in `mListNum`; `mJointIndexOffset` is `ListNum * 16`. |
+| 0x10, bit 16 | `JointNum` | `u32 : 16` | 16 bits | Kept in `mJointNum`. |
+| 0x14, bit 0 | `UnitGeneratorType` | `u32 : 4` | 4 bits | Kept in `mUnitGeneratorType`. |
+| 0x14, bit 4 | `UnitMoveType` | `u32 : 4` | 4 bits | Kept in `mUnitMoveType`. |
+| 0x14, bit 8 | `JointShare` | `u32 : 4` | 4 bits | Kept in `mJointShare`. |
+| 0x14, bit 12 | `EFLHeader0415` | `u32 : 4` | 4 bits | Unnamed bits; the load does not keep them. |
+| 0x14, bit 16 | `EFLHeader1616` | `u32 : 16` | 16 bits | Unnamed bits; the load does not keep them. |
+| 0x18 | `EFLHeader3218` | `u32` |  | An unnamed word; the load does not keep it. |
+| 0x1c | `EFLHeader321c` | `u32` |  | An unnamed word; the load does not keep it. |
+| 0x20 | `UnitGeneratorParamOffset` | `u32` |  | Kept in `mUnitGeneratorParamOffset`. |
+| 0x24 | `UnitMoveParamOffset` | `u32` |  | Kept in `mUnitMoveParamOffset`. |
+| 0x28 | `UnitJointParamOffset` | `u32` |  | Kept in `mUnitJointParamOffset`. |
+| 0x2c | `UnitParamOffset` | `u32` |  | Kept in `mUnitParamOffset`. |
+
 ## Data model
 
 An effect list is one visual effect, such as a spark, a trail of dust or a spell's glow. Its file is a header and one parameter block, and the block holds units: each unit a generator that sets particles (how many, how often, in what shape of range), a mover that moves them, and the particle's own settings (how it is drawn, blended, lit, coloured and scaled), with key-frame curves for values that change over the particle's life. Each unit also names the resources it needs, which the load creates: textures, a texture animation ([rEffectAnim](rEffectAnim.md)), a model, a strip ([rEffectStrip](rEffectStrip.md)), a vibration ([rVibration](rVibration.md)), a sound request, a grass wind ([rGrassWind](rGrassWind.md)) and other effect lists for a bounce or an end. [Visual effects](../../../explanation/resources/effects.md) explains the layers. 17,181 files, the most numerous of the effect classes.

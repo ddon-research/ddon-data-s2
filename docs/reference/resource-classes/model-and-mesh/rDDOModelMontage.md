@@ -318,6 +318,12 @@ No value source: the reconstruction's own `load` ran over 2,038 files of this cl
 
 The offsets in the file are pointer-sized slots: 4 bytes in the PC files, 8 in the PS4 layout. The host widens them with `pc32` before the PS4 load reads them ([PS4 and PC layouts](../../../explanation/resources/ps4-and-pc.md)).
 
+The records that hold these slots differ in size between the two layouts; the PS4 sizes are [DWARF](../../glossary.md#dwarf)'s:
+
+| Record | PC | PS4 |
+| --- | --- | --- |
+| `HEADER` | 68 bytes (0x44) | 104 bytes (0x68) |
+
 ## Sample files
 
 | File | Bytes | Folder |

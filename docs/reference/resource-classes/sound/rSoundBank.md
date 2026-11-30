@@ -43,6 +43,22 @@ A bank of sound effects: programs that select elements, elements that each name 
 
 `rSoundBank::loadEnd` (0xe45cf0) prepares each source in use for buffering and releases the others. `rSoundBank::save` (0xe45d80, a recorded body) writes the header, the programs with their element pointers turned back into indices, and per element its source's path and DTI id (the parent class's id when the source class is intermediate), or a zero id and an empty string, followed by the element's fields from `mOscillator` on; then the buses.
 
+### The file's header
+
+`load` checks the header and keeps its three counts. Offsets, types and sizes are [DWARF](../../glossary.md#dwarf)'s.
+
+#### `rSoundBank::Header`
+
+A struct of 20 bytes (0x14); no base.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x0 | `mMagic` | `s32` |  | 0x524b4253, `SBKR`; the load checks it. |
+| 0x4 | `mVersion` | `u32` |  | Must equal the class's `mVersion`. |
+| 0x8 | `mProgramNum` | `u32` |  | The number of `Program` records, kept in `mProgramNum`. |
+| 0xc | `mElementNum` | `u32` |  | The number of elements, kept in `mElementNum`. |
+| 0x10 | `mBusNum` | `u32` |  | The number of `Bus` records, kept in `mBusNum`. |
+
 ## Data model
 
 A sound bank is the instrument behind a set of sound effects. Its programs are what a request plays: each program chooses among a run of elements, in turn or at random. Each element is one wave, a sound source the load creates from the element's path, with how to play it: its level, pan and pitch with random spreads, its volume and pitch envelopes, a filter, the key and velocity ranges it answers and a delay. The buses are the bank's outputs. A request table ([rSoundRequest](rSoundRequest.md)) names the bank and a program number. [Sound](../../../explanation/resources/sound.md) explains how requests, banks and sources fit together. 7,175 files.

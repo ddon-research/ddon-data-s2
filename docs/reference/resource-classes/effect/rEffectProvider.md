@@ -41,7 +41,7 @@ The effects an enemy, object, [stage](../../glossary.md#stage) or player model c
 3. A `u32` count of `EffectMotSyncParam` records: motion number, blend index, start and end frames, interval, leave and set-once flags, and the effect's index and element numbers.
 4. A `u32` count of `EffectEventParam` records: event work number and the effect's index and element numbers.
 
-`rEffectProvider::save` (0x6647e0, a recorded body) writes the same, each effect list and 2D effect as its path (an empty string when absent).
+`rEffectProvider::save` (0x6647e0, a recorded body) writes the same fields in the same order, with two differences in what it writes. Each effect list and 2D effect goes out as its path through `writeData(const char*)`, a string to its terminating zero (an empty string when absent), where the load reads a fixed 64-byte field per path; and the release version it writes is the element's `mEffectReleaseVer`, which the load never fills. A file the save writes is therefore not the 64-byte layout the load reads.
 
 ## Data model
 
@@ -94,7 +94,7 @@ A class of 304 bytes (0x130); bases `MtObject`.
 | --- | --- | --- | --- | --- |
 | 0x8 | `mpEffectList` | `rEffectList* [8]` |  | Up to eight [rEffectList](rEffectList.md) effects, each created from a 64-byte path when the release version allows. |
 | 0x48 | `mpEffect2D` | `rEffect2D* [1]` |  | One [rEffect2D](rEffect2D.md) created the same way. |
-| 0x50 | `mEffectReleaseVer` | `u32` |  | *Not in the file:* the load reads the element's release version into a temporary and never stores it here; the lists are created only when that version is at most 0x2020. |
+| 0x50 | `mEffectReleaseVer` | `u32` |  | *Not in the file:* the load reads the element's release version into a temporary and never stores it here; the lists are created only when that version is at most 0x2020. The save writes this member in the version's place. |
 | 0x54 | `mResourceType` | `u32` |  | The kind of resource the element shows. *(inferred: the name)* |
 | 0x58 | `mEffectType` | `u32` |  | The kind of effect. *(inferred: the name)* |
 | 0x60 | `mEffectParam` | `rEffectProvider::EffectParam` | 208 | The element's placement and drawing, an `EffectParam`. |

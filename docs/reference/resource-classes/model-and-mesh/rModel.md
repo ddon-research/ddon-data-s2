@@ -39,6 +39,39 @@ A 3D model: joints with their local and inverse matrices, parts, primitives, bou
 
 `rModel::loadEnd` calls `initMaterial` (0x11d8470), which creates the [rMaterial](../texture-and-material/rMaterial.md) of the same path. A `PRIMITIVE_INFO` packs its draw mode, vertex count, parts, material and LOD numbers, flags, stride and topology into bit fields, with the vertex and index offsets beside them. `rModel::save` (0x11d8590) returns false without writing, so the [census](../../glossary.md#census) round-trips the files through a derived save.
 
+### The file's header
+
+`load` reads the header in one block and keeps its counts and section offsets. Offsets, types and sizes are [DWARF](../../glossary.md#dwarf)'s, the PS4 layout; *PC offset* is where the PC file holds the field, whose section offsets are 4 bytes wide ([Layout differences](#layout-differences)).
+
+#### `rModel::MODEL_HDR`
+
+A struct of 160 bytes (0xa0); no base. The PC header is 128 bytes (0x80).
+
+| Offset | PC offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- | --- |
+| 0x0 | 0x0 | `magic` | `u32` |  | 0x444f4d, `MOD\0`; the load checks it. |
+| 0x4 | 0x4 | `version` | `u16` |  | 0xd2; the load checks it. |
+| 0x6 | 0x6 | `jnt_num` | `u16` |  | The number of joints. |
+| 0x8 | 0x8 | `primitive_num` | `u16` |  | The number of primitives. |
+| 0xa | 0xa | `material_num` | `u16` |  | The number of material names. |
+| 0xc | 0xc | `vertex_num` | `u32` |  | The number of vertices. |
+| 0x10 | 0x10 | `index_num` | `u32` |  | The number of indices. |
+| 0x14 | 0x14 | `polygon_num` | `u32` |  | The number of polygons. |
+| 0x18 | 0x18 | `vertexbuf_size` | `u32` |  | The vertex buffer's size in bytes. |
+| 0x1c | 0x1c | `texture_num` | `u32` |  | The number of textures. |
+| 0x20 | 0x20 | `parts_num` | `u32` |  | The number of parts. |
+| 0x24 | none | `padding1` | `u32` |  | Padding before the 8-byte offsets; the PC header has none. |
+| 0x28 | 0x24 | `joint_info` | `size_t` | 8 | The joint section's offset in the file. |
+| 0x30 | 0x28 | `parts_info` | `size_t` | 8 | The parts section's offset. |
+| 0x38 | 0x2c | `material_info` | `size_t` | 8 | The material names' offset. |
+| 0x40 | 0x30 | `primitive_info` | `size_t` | 8 | The primitives' offset. |
+| 0x48 | 0x34 | `vertex_data` | `size_t` | 8 | The vertex buffer's offset. |
+| 0x50 | 0x38 | `index_data` | `size_t` | 8 | The index buffer's offset. |
+| 0x58 | 0x3c | `rcn_data` | `size_t` | 8 | The recalculated-normal data's offset. *(inferred: the name)* |
+| 0x60 | 0x40 | `bounding_sphere` | `MtSphere` | 16 | The model's bounding sphere. |
+| 0x70 | 0x50 | `bounding_box` | `MtAABB` | 32 | The model's bounding box, which sets the vertex positions' quantization scale and offset. |
+| 0x90 | 0x70 | `modelinfo` | `rModel::MODEL_INFO` | 16 | The model info. |
+
 ## Algorithms
 
 | Algorithm | Kind | Where |
@@ -278,6 +311,13 @@ rModel has 12 resource neighbours, too many for one diagram; the category graph 
 ## Layout differences
 
 The section offsets of the PC files are 4 bytes wide, the PS4 layout's 8. The host widens them with `pc32` before the PS4 load reads them ([PS4 and PC layouts](../../../explanation/resources/ps4-and-pc.md)).
+
+The records that hold these slots differ in size between the two layouts; the PS4 sizes are [DWARF](../../glossary.md#dwarf)'s:
+
+| Record | PC | PS4 |
+| --- | --- | --- |
+| `MODEL_HDR` | 128 bytes (0x80) | 160 bytes (0xa0) |
+| `PRIMITIVE_INFO` | 48 bytes (0x30) | 56 bytes (0x38) |
 
 ## Sample files
 

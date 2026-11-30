@@ -299,6 +299,15 @@ The resources a scheduler creates are whatever its resource tracks name; these a
 
 The offsets in the PC file's header, tracks and key values are 4 bytes; the PS4 reads them as 8-byte `uintptr`. The host's `pc32` translation widens them at staging ([PS4 and PC](../../../explanation/resources/ps4-and-pc.md)).
 
+The records that hold these slots differ in size between the two layouts; the PS4 sizes are [DWARF](../../glossary.md#dwarf)'s:
+
+| Record | PC | PS4 |
+| --- | --- | --- |
+| `HEADER` | 24 bytes (0x18) | 32 bytes (0x20) |
+| `TRACK` | 32 bytes (0x20) | 48 bytes (0x30) |
+
+`HEADER`'s sizes are its fields before `track`, the first `TRACK`, which DWARF counts inside it.
+
 ## Sample files
 
 | File | Bytes | Folder |

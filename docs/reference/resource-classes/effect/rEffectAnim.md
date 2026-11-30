@@ -38,6 +38,22 @@ A texture animation for effects: a parameter block of sequences that the effect 
 
 The approximate body reaches the buffer pointer at 0x78 and the packed word at 0x74 by offset. `rEffectAnim::save` (0x11f2b70, an approximate body) writes the 16-byte header (magic, version, `ParamBuffSize`, `SeqNum`, `OptionFlag`) and the buffer, and succeeds when every byte is written.
 
+### The file's header
+
+The class keeps none of the header whole: `load` checks it and copies its values into the members the *Meaning* column names. Offsets, types and sizes are [DWARF](../../glossary.md#dwarf)'s.
+
+#### `rEffectAnim::EAN_HEADER`
+
+A struct of 16 bytes (0x10); no base.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x0 | `Magic` | `u32` |  | 0x4e4145, `EAN\0`; the load checks it. |
+| 0x4 | `Version` | `u32` |  | 0x20120224; the load checks it. |
+| 0x8 | `ParamBuffSize` | `u32` |  | The size of the parameter block after the header; the load allocates that many bytes and keeps the size in `mParamBuffSize`. |
+| 0xc, bit 0 | `SeqNum` | `u32 : 24` | 24 bits | The number of sequences, kept in `mSeqNum`. |
+| 0xc, bit 24 | `OptionFlag` | `u32 : 8` | 8 bits | Option bits; the load keeps only whether they are non-zero, in `mOptionFlag`. |
+
 ## Data model
 
 An effect animation is a texture animation for particles: sequences of patterns, each pattern a frame of a texture, either listed one by one or laid out in a grid of columns. The parameter block starts with one `SEQ_INDEX` per sequence. Effect lists and 2D effects play them on their particles, and the timelines create them too ([rScheduler](../event-and-camera/rScheduler.md) creates 5,868). 11,125 files.

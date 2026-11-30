@@ -36,7 +36,7 @@ The material list of a model: per material its render states, shading flags (fog
 `rMaterial::load` (0x11d39b0, a [recorded body](../../glossary.md#recorded-body)) reads the whole file into one buffer, `mpHeader`:
 
 1. The `HEADER`: `magic`, `version` (34), `material_num`, `texture_num`, `shader_version` (which must equal `sShader2`'s), and the offsets of the texture and material tables, which the load turns into pointers.
-2. Per `TEXTURE_INFO`: when its `dti` is not zero, the texture is created at once by that DTI and the 64-character `rpath` (`sResource::create`) into `ptex`; otherwise `createLUT` computes a 512-entry lookup table from its `LUT_INFO` (type, format, size, range, Hermite curve) into a new `nDraw::Texture`.
+2. Per `TEXTURE_INFO`: when its `dti` is not zero, the texture is created at once by that DTI and the 64-character `rpath` (`sResource::create`) into `ptex`; otherwise the entry is a lookup table: the same 64 bytes at 0x18 are a union that holds the table's `lutinfo` (`LUT_INFO`: type, format, size, range, Hermite curve) in place of a path, and `createLUT` computes a 512-entry lookup table from it into a new `nDraw::Texture` (`plut`). In a texture entry, the bytes of `rpath` after the path's terminating zero are the authoring tool's fill (0xcd in most files), not zeros; a byte-for-byte round trip keeps them.
 3. An array of `material_num` `nDraw::Material` pointers.
 
 `rMaterial::loadEnd` builds each material from its `MATERIAL_INFO` (`dti`, `name`, the blend, depth-stencil and rasterizer states, the bit fields, `blend_factor`, the states and the animation list) and the shader's default states. The game cannot write these files; the derived save is written by hand.
@@ -200,6 +200,17 @@ Blue: framework classes (`XFramework` headers); green: game classes (`DD_ONLINE`
 ## Layout differences
 
 The PC material records hold 4-byte offsets where the PS4 ones hold pointers (`textures`, `materials`, `states`, `animation_list`, `ptex`, `plut`). The host widens them before the PS4 load reads them. The PC file's material and state classes are Direct3D's ([PS4 and PC layouts](../../../explanation/resources/ps4-and-pc.md)).
+
+The records that hold these slots differ in size between the two layouts; the PS4 sizes are [DWARF](../../glossary.md#dwarf)'s:
+
+| Record | PC | PS4 |
+| --- | --- | --- |
+| `HEADER` | 28 bytes (0x1c) | 40 bytes (0x28) |
+| `TEXTURE_INFO` | 76 bytes (0x4c) | 88 bytes (0x58) |
+| `MATERIAL_INFO` | 60 bytes (0x3c) | 72 bytes (0x48) |
+| `STATE` | 12 bytes (0xc) | 24 bytes (0x18) |
+
+The PS4 layout also has a padding word the PC one lacks: `HEADER`'s `padding1` at 0x14, and `padding` at 0x4 in `MATERIAL_INFO` and `TEXTURE_INFO`.
 
 ## Sample files
 

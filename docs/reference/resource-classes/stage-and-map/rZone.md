@@ -20,7 +20,7 @@ A set of shapes laid out in space, grouped and indexed for fast lookup, that the
 ## Status
 
 !!! warning "Partial"
-    2,742 of 3,141 files load; the other 399 read past their end. Every file [round-trips](../../glossary.md#round-trip) through the derived save.
+    2,742 of 3,141 files load; for the other 399 the load, after the host's translation, reads past the end of the translated data. The files themselves are whole: a reader of the PC format reads and rewrites all 3,141 byte for byte. Every file [round-trips](../../glossary.md#round-trip) through the derived save.
 
 | | |
 | --- | --- |
@@ -250,7 +250,7 @@ rZone has 12 resource neighbours, too many for one diagram; the category graph o
 
 ## Layout differences
 
-The [census](../../glossary.md#census) records the PC files as 32-bit XFS, which the host converts with `xfs::to_ps4` before the PS4 load reads them ([PS4 and PC layouts](../../../explanation/resources/ps4-and-pc.md)). The 399 files that still fail read beyond their end after the last group; the census records no cause yet.
+The [census](../../glossary.md#census) records the PC files as 32-bit XFS, which the host converts with `xfs::to_ps4` before the PS4 load reads them ([PS4 and PC layouts](../../../explanation/resources/ps4-and-pc.md)). For the 399 files that still fail, the load reads beyond the translated data's end after the last group; the census records no cause yet. The PC files are not short: a reader of the PC format reads all 3,141 of them and rewrites each byte for byte, so the fault lies in the translation or in the load.
 
 ## Sample files
 

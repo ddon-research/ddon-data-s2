@@ -25,6 +25,21 @@ A table that maps an object's collision entries to their collision nodes and att
 
 The [rTbl2](../../formats/rtbl2.md) table loads through the shared `rTbl2<cCollIndex>` machinery, which calls `rCollIndex::loadData` once per record: `mNode`, `mAttack`, `mLinkID` (`s16` each), then `mLinkTop` as a `u8` that is true when it is not zero. A new `cCollIndex` starts with `mNode` and `mAttack` at -1.
 
+### The record
+
+Offsets, types and sizes are [DWARF](../../glossary.md#dwarf)'s; the file holds the four members in the order the table lists them, 7 bytes per record.
+
+#### `cCollIndex`
+
+A class of 16 bytes (0x10); bases `MtObject`.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x8 | `mNode` | `s16` |  | A collision node's index; -1 in a new record. *(inferred: the name)* |
+| 0xa | `mAttack` | `s16` |  | An attack parameter's index; -1 in a new record. *(inferred: the name)* |
+| 0xc | `mLinkID` | `s16` |  | A link id. *(inferred: the name)* |
+| 0xe | `mLinkTop` | `bool` |  | Read as a `u8`, true when not zero. *(inferred: the name)* |
+
 ## References
 
 | Direction | Class | Kind |

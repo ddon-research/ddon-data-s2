@@ -6,6 +6,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 
 Generated from the export's headers and rendered bodies; do not edit by hand.
 
+<!-- feature:my-room-enums begin -->
 ### `sMyRoom::(unnamed)`
 
 Declared in `sMyRoom.h`.
@@ -269,3 +270,4 @@ Declared in `rRoomWearParam.h`.
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
 | `DATA_VERSION` | 1 | 7 | `rActorLight::loadData`, `rEmEffectTable::loadData`, `rLayout::filePath2SplitID` |
+<!-- feature:my-room-enums end -->

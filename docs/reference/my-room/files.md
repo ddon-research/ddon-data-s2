@@ -6,6 +6,7 @@ Generated from the client's files; do not edit by hand. `st0211.fnd` is read thr
 
 ## By class and path
 
+<!-- feature:my-room-files begin -->
 | Class | Extension | Loose files | Path pattern | Files |
 | --- | --- | --- | --- | --- |
 | rFurnitureData | `.fnd` | 1 | `MyRoom/scr/stNNNN/etc/stNNNN.fnd` | 1 |
@@ -16,6 +17,7 @@ Generated from the client's files; do not edit by hand. `st0211.fnd` is read thr
 | rNPCEmoMyRoom | `.nem` | 1 | `MyRoom/etc/npc/NPCEmoMyRoom.nem` | 1 |
 | rNPCMotMyRoom | `.nmm` | 1 | `MyRoom/etc/npc/NPCMotMyRoom.nmm` | 1 |
 | rRoomWearParam | `.rwr` | 1 | `MyRoom/etc/npc/roomwear.rwr` | 1 |
+<!-- feature:my-room-files end -->
 
 ## The tables
 

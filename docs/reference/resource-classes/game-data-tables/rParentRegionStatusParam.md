@@ -111,7 +111,7 @@ No data members.
 
 ### Other resources it names
 
-- `rRegionBreakInfo`
+- [`rRegionBreakInfo`](rRegionBreakInfo.md)
 
 ### Readers
 

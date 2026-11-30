@@ -8,6 +8,7 @@ The job number itself is `nHuman::JOB_ENUM`: `JOB_ID_01` 1 to `JOB_ID_10` 10, `J
 
 Generated from the export's headers and rendered bodies; do not edit by hand.
 
+<!-- feature:jobs-enums begin -->
 <!-- generated: 28 enums, 406 enumerators -->
 
 ### `cpJob01::GUARD_COLL_INDEX`
@@ -611,3 +612,4 @@ Generated from the export's headers and rendered bodies; do not edit by hand.
 | `JOB_ID_10` | 10 | 1 | `uHuman::setupComponentPtr` |
 | `JOB_ID_END` | 11 | 0 |  |
 | `JOB_ID_NUM` | 10 | 1 | `cContextPlayerInfo::getDefenseTotal` |
+<!-- feature:jobs-enums end -->

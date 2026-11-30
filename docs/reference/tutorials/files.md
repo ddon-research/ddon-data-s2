@@ -6,6 +6,7 @@ Generated from the client's files; do not edit by hand.
 
 ## By class and path
 
+<!-- feature:tutorials-files begin -->
 | Class | Extension | Loose files | Path pattern | Files |
 | --- | --- | --- | --- | --- |
 | rTutorialList | `.tlt` | 1 | `tutorial_guide/ui/NN_param/tutorial_guide/tutorial_guide_list.tlt` | 1 |
@@ -16,6 +17,7 @@ Generated from the client's files; do not edit by hand.
 |  |  |  | `clankyoten/ui/NN_message/pawn/clan/ppmNNN.smc` | 8 |
 |  |  |  | `clankyoten/ui/NN_message/pawn/clan/ppoNNN.smc` | 8 |
 |  |  |  | `npc/npc_common/ui/NN_message/pawn/pNNNN.smc` | 8 |
+<!-- feature:tutorials-files end -->
 
 ## The guides
 
@@ -69,6 +71,7 @@ By the opening quest's first four places ([quest numbers](../quests/numbers.md))
 
 ## Enums
 
+<!-- feature:tutorials-enums begin -->
 ### `sTutorialGuide::cOpenGuideNo::(unnamed)`
 
 Declared in `sTutorialGuide.h`.
@@ -78,3 +81,4 @@ Declared in `sTutorialGuide.h`.
 | `RNO_ARC_LOAD_WAIT` | 0 | 0 |  |
 | `RNO_WAIT` | 1 | 0 |  |
 | `RNO_NUM` | 2 | 0 |  |
+<!-- feature:tutorials-enums end -->

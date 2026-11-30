@@ -9,6 +9,7 @@ Generated from the client's files (do not edit by hand): 102 files of 13 classes
 
 ## Per job
 
+<!-- names:jobs begin -->
 | Job | Name | Name (JP) | `job%02d` entries | `job%02d.jlt2` | Custom skills (`.csd`) | Core skills (`.nsd`) | Chant files | Master [quest](../glossary.md#quest), area (rank) | Trial (`JobTutorialQuestId`) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | Fighter | ファイター | 104 | 22 rows | 14 | 11 |  | 60000050, Hidell Plains (0) | 60000003 |
@@ -21,6 +22,7 @@ Generated from the client's files (do not edit by hand): 102 files of 13 classes
 | 8 | Element Archer | エレメントアーチャー | 142 | 22 rows | 14 | 12 |  | 60000056, Deenan Woods (5) | 60000009 |
 | 9 | Alchemist | アルケミスト | 190 | 22 rows | 10 | 13 |  | 60000058, Mergoda Ruins (6) | 60000011 |
 | 10 | Spirit Lancer | スピリットランサー | 195 | none | 8 | 13 |  | 60200051, Farana Plains (0) | 60200050 |
+<!-- names:jobs end -->
 
 Every job starts at level 18 in `jobMasterCtrl.jmc` (`StartJobLevel`); the trials (`JobTutorialQuestId`, the table's last column) are 60000003 to 60000011 for jobs 1 to 9, in another order than the job numbers, and 60200050 for job 10. `base.jobbase` has nine rows, jobs 1 to 9; the Spirit Lancer has neither a row there nor a `.jlt2` in this dump.
 

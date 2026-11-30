@@ -1,5 +1,6 @@
 # Other packets
 
+<!-- feature:other-packets begin -->
 The [S2C](glossary.md#packet-direction) [packets](glossary.md#packet) of the export's `Protocol/UserSession/S2C.h` that no feature's packets or files page lists: 324 of its 732 classes, among them the quest, item, job and world packets, whose features have no packets page, and the packets other pages drop as another feature's. The members are those the export defines, less `m_usError` and `m_bIsReceived`, which every S2C packet carries; `m_nResult`, the answer of a reply, is kept.
 
 Generated from the export's headers; do not edit by hand.
@@ -330,3 +331,4 @@ Generated from the export's headers; do not edit by hand.
 | `S2C_WEATHER_FORECAST_GET_RES` | `m_nResult : s32`, `m_unIntervalGameHour : u32`, `m_unGameDayToEarthMin : u32`, `m_ForecastList : MtTypedArray<CDataWeatherForecast>` |
 | `S2C_WEATHER_LOOP_SCHEDULE_NTC` | `m_WeatherLoop : MtTypedArray<CDataWeatherLoop>`, `m_WeatherSchedule : MtTypedArray<CDataWeatherSchedule>` |
 | `S2C_WEATHER_UPDATE_NOTICE` | `m_unWeatherID : u32` |
+<!-- feature:other-packets end -->

@@ -6,6 +6,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 
 Generated from the export's headers and rendered bodies; do not edit by hand.
 
+<!-- feature:events-enums begin -->
 ### `sEventManager::SYNC_FLAG`
 
 Declared in `sEventManager.h`.
@@ -232,3 +233,4 @@ Declared in `rScheduler.h`.
 | `MODE_LINEAR` | 3 | 0 |  |
 | `MODE_OFFSET_F` | 4 | 0 |  |
 | `MODE_HERMITE` | 5 | 0 |  |
+<!-- feature:events-enums end -->

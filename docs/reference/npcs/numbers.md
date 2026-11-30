@@ -62,6 +62,7 @@ A ledger entry lists its institutions (`cItem::mInstitutionList`): a function id
 
 A function id becomes a talk state through `nTalk::funcId2TalkState`, which walks a 54-pair table in the ELF (`TALK_STATE_CONVERT_FUNC_ID_TABLE`); the talk state names are DWARF's `nTalk::TALK_STATE`:
 
+<!-- names:npc-functions begin -->
 | Function id | Talk state (`funcId2TalkState`) | ddon-extractor's name | Institutions | For example |
 | --- | --- | --- | --- | --- |
 | 3 | `TALK_STATE_SHOP_GENERAL` | `FUNC_ID_SHOP_GENERAL` | 25 | 12 Fabio, 509 Peddler, 559 Dirith, 1012 Nancy |
@@ -118,6 +119,7 @@ A function id becomes a talk state through `nTalk::funcId2TalkState`, which walk
 | 58 | `TALK_STATE_CLAN_BASE_MANAGE` | `FUNC_ID_CLAN_BASE_MANAGE` | 2 | 1043 Sebastian, 1044 Mary |
 | 59 | `TALK_STATE_TRANING_ROOM` | `FUNC_ID_TRAINING_ROOM` | 1 | 4728 Charles |
 | 60 | `TALK_STATE_CLAN_DUNGEON` | `FUNC_ID_CLAN_DUNGEON` | 1 | 1045 パリスハルト *(JP)* |
+<!-- names:npc-functions end -->
 
 The function ids the ledger never uses (8, 9, 25 to 35, 37, 41, 49, 54) are reached another way: 37, the pawn revive, the rendered `isHaveFunction` gives the rescue pawns 9000 to 9009 by number; the warps, boards and boxes belong to objects rather than NPCs *(inferred from the names)*. The talk state values run from 10 to 66 and skip 57, 64 and 65 (`UNLOCK_JOB`, `PAWN_QUEST`, `CLAN_BASE_RELEASE`), which no function id reaches: `nTalk::getNextState` enters `PAWN_QUEST` from `PARTNER_PAWN` and `CLAN_BASE_RELEASE` from the start of a talk (IDA's decompilation).
 

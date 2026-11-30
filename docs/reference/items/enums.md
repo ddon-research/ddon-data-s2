@@ -17,6 +17,7 @@ Which files carry a value:
 
 Generated from the client's files; do not edit by hand.
 
+<!-- feature:items-enums begin -->
 <!-- generated: 57 enums, 629 enumerators -->
 
 ### `rItemList::USE_CATEGORY`
@@ -1053,3 +1054,4 @@ Generated from the client's files; do not edit by hand.
 | `CRAFT_TYPE_UPGRADE` | 2 | 0 |  |
 | `CRAFT_TYPE_ELEMENT` | 3 | 0 |  |
 | `CRAFT_TYPE_COLOR` | 4 | 0 |  |
+<!-- feature:items-enums end -->

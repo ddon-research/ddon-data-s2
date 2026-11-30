@@ -6,6 +6,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 
 Generated from the export's headers and rendered bodies; do not edit by hand.
 
+<!-- feature:character-creation-enums begin -->
 ### `aCharacterEditGame::(unnamed)`
 
 Declared in `aCharacterEdit.h`.
@@ -1249,3 +1250,4 @@ Declared in `rEditStageParam.h`.
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
 | `FLAG_WORLD_OFFSET` | 1 | 0 |  |
+<!-- feature:character-creation-enums end -->

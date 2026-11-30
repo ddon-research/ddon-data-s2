@@ -8,7 +8,7 @@ Most of these enums are the GUI's (the pawn list, the pawn point and review scre
 
 Generated from the client's files; do not edit by hand.
 
-
+<!-- feature:pawns-enums begin -->
 ### `ACTINTER_CODERET`
 
 In `cPawnActInterface.h`.
@@ -334,3 +334,4 @@ In `uGUIPopPawnPoint.h`.
 | `INPUTEVENT_NUMBOX_L` | 72 | 0 |  |
 | `INPUTEVENT_NUMBOX_R` | 73 | 0 |  |
 | `INPUTEVENT_MOUSE` | 74 | 0 |  |
+<!-- feature:pawns-enums end -->

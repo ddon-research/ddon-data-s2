@@ -6,6 +6,7 @@ Generated from the client's files; do not edit by hand.
 
 ## By class and path
 
+<!-- feature:character-creation-files begin -->
 | Class | Extension | Loose files | Path pattern | Files |
 | --- | --- | --- | --- | --- |
 | rCharacterEdit | `.edt` | 610 | `npc/nNNNN/obj/np/npNNNNNN/edit/nNNNN_NN.edt` | 392 |
@@ -68,6 +69,7 @@ Generated from the client's files; do not edit by hand.
 |  |  |  | `character_edit_common/obj/pl/plNNNNNN/edit/preset/face/facial_normal_joint.fedt_jntpreset` | 1 |
 | rTexDetailEdit | `.tde` | 1 | `base/etc/ddo_texture_detail.tde` | 1 |
 | rEditStageParam | `.esp` | 1 | `character_edit_select/scr/ce/edit_stage.esp` | 1 |
+<!-- feature:character-creation-files end -->
 
 ## The palettes
 

@@ -8,7 +8,7 @@ The column *Rendered bodies naming it* counts the functions of the reconstructio
 
 Generated from the client's files; do not edit by hand.
 
-
+<!-- feature:npcs-enums begin -->
 ### `nTalk::TALK_STATE`
 
 In `nTalk.h`.
@@ -137,3 +137,4 @@ In `uGUIGaugeNpc.h`.
 | `MODE_OM` | 5 | 0 |  |
 | `MODE_PLAYER` | 6 | 0 |  |
 | `MODE_NUM` | 7 | 0 |  |
+<!-- feature:npcs-enums end -->

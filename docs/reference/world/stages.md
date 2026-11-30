@@ -29,6 +29,7 @@ By the first two of the four digits and the type (`00` is stages 0 to 99, `01` s
 
 ## Every stage
 
+<!-- names:stages begin -->
 | Stage number | Stage id | Name | Name (JP) | Type | Recommended level | Field area | `.sti` | Layout files |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 100 | 1 | [Lestania](../glossary.md#lestania) | レスタニア | `FIELD` | 0 | 1 Lestania | yes | 2153 |
@@ -402,6 +403,7 @@ By the first two of the four digits and the type (`00` is stages 0 to 99, `01` s
 | 907 | 469 | The Foreigner's Tower | 異人の塔 | `DUNGEON` | 0 |  | yes | 29 |
 | 873 | 471 | The Foreigner's Underground Tomb | 異人の地下墓所 | `DUNGEON` | 0 |  | yes | 90 |
 | 890 | 472 | 始まりの洞〈472〉 | 始まりの洞 | `DUNGEON` | 0 |  | yes | 9 |
+<!-- names:stages end -->
 
 ## Lands, areas and field areas
 

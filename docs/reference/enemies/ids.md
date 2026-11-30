@@ -35,6 +35,7 @@ The ranges `nEnemy::ENEMY_ID` marks with `_START` and `_END` enumerators.
 
 ## Every id
 
+<!-- names:enemies begin -->
 | `ENEMY_ID` | Enumerator | Id | Archive | Class | Flags | Preset | Group | Name (EN) | Name (JP) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | `EM_GOBLIN` | `0x010100` | `EM010100` (255) | `2LEG` | - | yes | 1 | Goblin | ゴブリン |
@@ -423,3 +424,4 @@ The ranges `nEnemy::ENEMY_ID` marks with `_START` and `_END` enumerators.
 | 383 | `EM_MEAT_BOLUS_BIG` | `0x030101` | `EM030101` (64) | `OM` | - | yes | 173 | Giant Unspeakable Meat | 巨大な謎の肉塊 |
 | 384 | `EM_DRAGON_AMPLIFIER` | `0x030104` | `EM030104` (165) | `OM` | - | yes | 310 | 祈りの竜晶 | 祈りの竜晶 |
 | 385 | `EM_SPIRIT_DRAGON_ATTAKER_OM` | `0x030105` | `EM030105` (124) | `OM` | - | yes | 311 | うめきの竜晶 | うめきの竜晶 |
+<!-- names:enemies end -->

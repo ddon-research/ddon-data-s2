@@ -15,6 +15,7 @@ Which files carry a value:
 
 Generated from the client's files; do not edit by hand.
 
+<!-- feature:quests-enums begin -->
 ### `nQuest::ACTIVE_QUEST_TYPE`
 
 | Enumerator | Value | Rendered bodies naming it | For example |
@@ -387,3 +388,4 @@ Generated from the client's files; do not edit by hand.
 | `RESULT_REWARD_TYPE_EXTRA_JOB_POINT` | 9 | 0 |  |
 | `RESULT_REWARD_TYPE_EXTRA_EXP` | 10 | 0 |  |
 | `RESULT_REWARD_TYPE_MAX` | 11 | 0 |  |
+<!-- feature:quests-enums end -->

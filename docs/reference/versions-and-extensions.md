@@ -57,6 +57,7 @@ Every extension a resource class page names, with its class and the class's [DTI
 | `.ckc` | [`rCraftSkillCost`](resource-classes/game-data-tables/rCraftSkillCost.md) | `0x7766ace5` |
 | `.cks` | [`rCraftSkillSpd`](resource-classes/game-data-tables/rCraftSkillSpd.md) | `0x565490c9` |
 | `.col` | [`rObjCollision`](resource-classes/collision-and-physics/rObjCollision.md) | `0x199c56c0` |
+| `coll_geom` | [`rCollGeom`](resource-classes/collision-and-physics/rCollGeom.md) *(more)* | none given |
 | `coll_idx` | [`rCollIndex`](resource-classes/collision-and-physics/rCollIndex.md) *(more)* | none given |
 | `coll_node` | [`rCollNode`](resource-classes/collision-and-physics/rCollNode.md) *(more)* | none given |
 | `.cpe` | [`rCharParamEnemy`](resource-classes/game-data-other/rCharParamEnemy.md) | `0x03c9db4e` |
@@ -108,6 +109,7 @@ Every extension a resource class page names, with its class and the class's [DTI
 | `.equip_preset` | [`rEquipPreset`](resource-classes/game-data-tables/rEquipPreset.md) | `0x7106d076` |
 | `.equr` | [`rSoundEQ`](resource-classes/sound/rSoundEQ.md) | `0x2b40ae8f` |
 | `.era` | [`rEnemyReactResEx`](resource-classes/game-data-tables/rEnemyReactResEx.md) | `0x0303719b` |
+| `erb` | [`rRegionBreakInfo`](resource-classes/game-data-tables/rRegionBreakInfo.md) *(more)* | none given |
 | `.ero_addTime` | [`rErosionShakeConvert`](resource-classes/game-data-tables/rErosionShakeConvert.md) | `0x2a4169e6` |
 | `.eroSmall_info` | [`rErosionSmallInfoRes`](resource-classes/game-data-tables/rErosionSmallInfoRes.md) | `0x68b68e59` |
 | `.eroSuper_info` | [`rErosionSuperInfoRes`](resource-classes/game-data-tables/rErosionSuperInfoRes.md) | `0x717dd443` |

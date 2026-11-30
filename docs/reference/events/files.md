@@ -8,6 +8,7 @@ Generated from the client's files; do not edit by hand.
 
 ## By class and path
 
+<!-- feature:events-files begin -->
 | Class | Extension | Loose files | Path pattern | Files |
 | --- | --- | --- | --- | --- |
 | rEventParam | `.evp` | 1 | `base/event/event_list.evp` | 1 |
@@ -76,6 +77,7 @@ Generated from the client's files; do not edit by hand.
 |  |  |  | `ui/uGUITitle/event/stNNNN/evNNN/stNNNNevNNN.sdl` | 1 |
 | rCameraList | `.lcm` | 37 | `event/stNNNN/stNNNNevNNN/event/stNNNN/evNNN/list/camera/camera.lcm` | 37 |
 | rPrologueHmStatus | `.phs` | 1 | `game_common/param/prologue_status.phs` | 1 |
+<!-- feature:events-files end -->
 
 ## The event list
 

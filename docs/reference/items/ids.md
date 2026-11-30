@@ -9,6 +9,7 @@ Generated from the client's files (do not edit by hand), over 13,459 records: id
 
 ## The kinds and their ids
 
+<!-- feature:items-kinds begin -->
 | `mCategory` | DWARF `ITEM_CATEGORY` | extractor | Items | Lowest id | Highest id | Runs of consecutive ids |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | `CATEGORY_USE_ITEM` | `ITEM_CATEGORY_USE` | 330 | 34 | 17,107 | 31 |
@@ -22,30 +23,33 @@ Generated from the client's files (do not edit by hand), over 13,459 records: id
 | 9 | (not in this build) | `ITEM_CATEGORY_EDIT_PARTS` | 4 | 13,213 | 13,216 | 1 |
 | 10 | (not in this build) | `ITEM_CATEGORY_EMOTION` | 5 | 13,257 | 13,261 | 1 |
 | 12 | (not in this build) | `ITEM_CATEGORY_PAWN_TALK` | 5 | 13,254 | 16,238 | 2 |
+<!-- feature:items-kinds end -->
 
 ## The id blocks
 
 Which kinds fill each block of 1,000 ids. No block is one kind's: equipment fills most, and materials, consumables and the rest sit among it, so a range does not tell the kind *(that ids were handed out in batches of new content is [inferred](../glossary.md#inferred) from this mix)*. No id lies in 6,000 to 6,999.
 
+<!-- feature:items-id-blocks begin -->
 | Block | Items by kind |
 | --- | --- |
-| 0 to 999 | ARMS 926, USE 25 |
-| 1,000 | ARMS 344, KEY 13, MATERIAL 5, USE 1 |
-| 2,000 | ARMS 930 |
-| 3,000 | ARMS 929 |
-| 4,000 | ARMS 929 |
-| 5,000 | ARMS 702, MATERIAL 1 |
-| 7,000 | MATERIAL 252, USE 13, ARMS 9, KEY 8 |
-| 8,000 | ARMS 892, MATERIAL 49 |
-| 9,000 | ARMS 704, MATERIAL 193, USE 66, JOB 5 |
-| 10,000 | ARMS 855, MATERIAL 16, JOB 10, USE 9 |
-| 11,000 | ARMS 806, MATERIAL 104, USE 7, FURNITURE 1 |
-| 12,000 | ARMS 944, MATERIAL 1 |
-| 13,000 | ARMS 347, MATERIAL 201, USE 172, FURNITURE 28, CRAFT_RECIPE 21, PROFILE_BG 20, EMOTION 5, EDIT_PARTS 4, PAWN_TALK 3 |
-| 14,000 | ARMS 967, FURNITURE 8, MATERIAL 6, USE 4 |
-| 15,000 | ARMS 867, MATERIAL 82, JOB 4 |
-| 16,000 | ARMS 472, MATERIAL 314, FURNITURE 52, CRAFT_RECIPE 36, USE 31, PAWN_TALK 2 |
-| 17,000 | ARMS 60, USE 2, FURNITURE 1, CRAFT_RECIPE 1 |
+| 0 to 999 | EQUIP 926, USE 25 |
+| 1,000 | EQUIP 344, KEY 13, MATERIAL 5, USE 1 |
+| 2,000 | EQUIP 930 |
+| 3,000 | EQUIP 929 |
+| 4,000 | EQUIP 929 |
+| 5,000 | EQUIP 702, MATERIAL 1 |
+| 7,000 | MATERIAL 252, USE 13, EQUIP 9, KEY 8 |
+| 8,000 | EQUIP 892, MATERIAL 49 |
+| 9,000 | EQUIP 704, MATERIAL 193, USE 66, JOB 5 |
+| 10,000 | EQUIP 855, MATERIAL 16, JOB 10, USE 9 |
+| 11,000 | EQUIP 806, MATERIAL 104, USE 7, FURNITURE 1 |
+| 12,000 | EQUIP 944, MATERIAL 1 |
+| 13,000 | EQUIP 347, MATERIAL 201, USE 172, FURNITURE 28, CRAFT_RECIPE 21, PROFILE_BG 20, EMOTION 5, EDIT_PARTS 4, PAWN_TALK 3 |
+| 14,000 | EQUIP 967, FURNITURE 8, MATERIAL 6, USE 4 |
+| 15,000 | EQUIP 867, MATERIAL 82, JOB 4 |
+| 16,000 | EQUIP 472, MATERIAL 314, FURNITURE 52, CRAFT_RECIPE 36, USE 31, PAWN_TALK 2 |
+| 17,000 | EQUIP 60, USE 2, FURNITURE 1, CRAFT_RECIPE 1 |
+<!-- feature:items-id-blocks end -->
 
 ## The sub-categories
 

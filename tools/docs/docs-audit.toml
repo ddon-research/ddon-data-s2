@@ -1,0 +1,9 @@
+# What the client docs declare for `cargo xtask docs-audit --site . --rules tools/docs/docs-audit.toml`
+# beyond zensical.toml (the reconstructor's docs/reference/xtask.md#docs-audit). The glossary
+# (docs/reference/glossary.md) and the internals guard (tools/docs/validate_internals.py) are the
+# audit's defaults.
+
+[terms]
+# The hover abbreviations: a term among its `*[form]:` lines is explained on every page, so the
+# audit never counts it unglossed.
+hover = "includes/abbreviations.md"

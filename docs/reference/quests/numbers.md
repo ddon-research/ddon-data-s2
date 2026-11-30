@@ -33,6 +33,7 @@ The digit after the first is `0` for the first season's groups and `2` for most 
 
 The columns: archives; the number range; archives holding an [rQuestList](../resource-classes/game-data-other/rQuestList.md) (placements), an [rAIFSM](../resource-classes/ai-and-fsm/rAIFSM.md), or only text (message packages, text data, conversations, pawn talk); and how many of each group's numbers appear in each list of `game_common/quest/` and the UI.
 
+<!-- feature:quests-by-first-digit begin -->
 | prefix | archives | ids | with rQuestList | with rAIFSM | text only | in QuestSequence | tutorial group | job tutorial | in history | opens a guide | FSM QuestType |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `0` | 55 | 00000001-00020250 | 52 | 35 | 3 | 52 | 0 | 0 | 54 | 25 | [0] |
@@ -44,11 +45,13 @@ The columns: archives; the number range; archives holding an [rQuestList](../res
 | `7` | 9 | 70000001-70023001 | 8 | 3 | 1 | 8 | 0 | 0 | 0 | 0 |  |
 | `8` | 57 | 80200000-80201050 | 0 | 0 | 57 | 0 | 0 | 0 | 0 | 0 |  |
 | `9` | 66 | 90000100-90020403 | 9 | 10 | 47 | 9 | 0 | 0 | 0 | 10 |  |
+<!-- feature:quests-by-first-digit end -->
 
 ## By the first four
 
 The same columns, one row per four leading places of the number.
 
+<!-- feature:quests-by-first-four begin -->
 | prefix | archives | ids | with rQuestList | with rAIFSM | text only | in QuestSequence | tutorial group | job tutorial | in history | opens a guide | FSM QuestType |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `0000` | 30 | 00000001-00000030 | 28 | 18 | 2 | 28 | 0 | 0 | 29 | 15 | [0] |
@@ -94,6 +97,7 @@ The same columns, one row per four leading places of the number.
 | `8020` | 57 | 80200000-80201050 | 0 | 0 | 57 | 0 | 0 | 0 | 0 | 0 |  |
 | `9000` | 48 | 90000100-90000425 | 3 | 10 | 35 | 3 | 0 | 0 | 0 | 6 |  |
 | `9002` | 18 | 90020100-90020403 | 6 | 0 | 12 | 6 | 0 | 0 | 0 | 4 |  |
+<!-- feature:quests-by-first-four end -->
 
 ## The lists that name quests
 

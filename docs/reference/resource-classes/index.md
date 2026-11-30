@@ -9,7 +9,7 @@ The counts are the [resource census](../glossary.md#census)'s 291 [roots](../glo
 | Category | Roots | Whole | Also holds |
 | --- | --- | --- | --- |
 | [Stage and map](stage-and-map/index.md) | 42 | 41 | |
-| [Collision and physics](collision-and-physics/index.md) | 4 | 4 | [rCollIndex](collision-and-physics/rCollIndex.md), [rCollNode](collision-and-physics/rCollNode.md) |
+| [Collision and physics](collision-and-physics/index.md) | 4 | 4 | [rCollGeom](collision-and-physics/rCollGeom.md), [rCollIndex](collision-and-physics/rCollIndex.md), [rCollNode](collision-and-physics/rCollNode.md) |
 | [Model and mesh](model-and-mesh/index.md) | 5 | 5 | |
 | [Texture and material](texture-and-material/index.md) | 4 | 4 | |
 | [Archive and container](archive-and-container/index.md) | 3 | 3 | |
@@ -20,8 +20,8 @@ The counts are the [resource census](../glossary.md#census)'s 291 [roots](../glo
 | [GUI and text](gui-and-text/index.md) | 29 | 29 | [rGUIPhotoFrame](gui-and-text/rGUIPhotoFrame.md) |
 | [AI and FSM](ai-and-fsm/index.md) | 14 | 12 | [rAIConditionTree](ai-and-fsm/rAIConditionTree.md), [rAIPathConsecutive](ai-and-fsm/rAIPathConsecutive.md) |
 | [Game data (other)](game-data-other/index.md) | 23 | 22 | [rLinkageEnemy](game-data-other/rLinkageEnemy.md) |
-| [Game data tables](game-data-tables/index.md) | 110 | 109 | `rCraftRecipe`, `rRegionStatusCtrlTable` (no page) |
-| All | 291 | 286 | 13 more classes |
+| [Game data tables](game-data-tables/index.md) | 110 | 109 | [rRegionBreakInfo](game-data-tables/rRegionBreakInfo.md); `rCraftRecipe`, `rRegionStatusCtrlTable` (no page) |
+| All | 291 | 286 | 15 more classes |
 
 The Roots column counts the roots a category holds. Game data tables' 110 include `rAcquirement`, a namespace whose four tables have their pages under GUI and text; the category's page lists 109 classes and says what its other counts cover ([Game data tables](game-data-tables/index.md)).
 

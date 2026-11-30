@@ -25,7 +25,7 @@ A table of an object's collision nodes: per node its collision geometry, a node 
 
 An [rTbl2](../../formats/rtbl2.md) table, `rCollNode` has its own `loadCore`, which reads the record count and allocates `mpData`, then calls `rCollNode::loadData` per record:
 
-1. A new `rCollGeom` in `mpCollGeom` (any old one is released), filled by `rCollGeom::loadRoot`; the record fails when that does.
+1. A new [rCollGeom](rCollGeom.md) in `mpCollGeom` (any old one is released), filled by `rCollGeom::loadRoot`; the record fails when that does.
 2. `mAttr`, `mNodeID` and the remaining fields of `cCollNode` (`mIndex`, `mColNodeFlag`, `mHitCollisionFlag`).
 
 The table also carries `mUParam32[4]` and `mUParam64[2]` of its own.

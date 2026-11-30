@@ -9,7 +9,7 @@ The game's parameter tables, most of them `rTbl2` tables of one record type ([rT
 Five counts describe these tables, and each counts something else:
 
 - **110 roots** of the 291 ([root](../../glossary.md#root)): the 109 classes below and `rAcquirement`, a namespace of four tables with no files of its own, whose pages are under [GUI and text](../gui-and-text/rAcquirement.md), where their files sit;
-- **109 rows** below: the classes with a page here;
+- **110 rows** below: the 109 roots with a page here and [rRegionBreakInfo](rRegionBreakInfo.md), a table that lives only inside `.prs` files;
 - **112 classes** in the [resource graph](../../glossary.md#resource-graph): the 110 roots and two classes that only other files name by type id, `rCraftRecipe` and `rRegionStatusCtrlTable`, which have no page;
 - **114 data classes reached from 108** of these classes: the records the tables hold ([Game data tables data classes](../../data-classes/game-data-tables/index.md));
 - **160 classes** of the `rTbl2` family ([rTbl2](../../formats/rtbl2.md)), across categories, since a class's category comes from its extension, its type chain and the folders its files sit in, not from its base.
@@ -114,6 +114,7 @@ Five counts describe these tables, and each counts something else:
 | [rQuestSequenceList](rQuestSequenceList.md) | `.qsq` | reconstructed | Quest order: sequence number to quest id |
 | [rRageTable](rRageTable.md) | `.rag` | reconstructed | Enemy rage: HP band and mind status |
 | [rReaction](rReaction.md) | `.rac` | reconstructed | Enemy reactions: trigger, conditions, actions |
+| [rRegionBreakInfo](rRegionBreakInfo.md) | `erb` | Partial: not a [root](../../glossary.md#root), no files measured | A body region's break joints, inside `.prs` files |
 | [rRoomWearParam](rRoomWearParam.md) | `.rwr` | reconstructed | Clothes worn in the player's room |
 | [rShlLimit](rShlLimit.md) | `.slm` | reconstructed | Limits on shells alive at once |
 | [rShopGoods](rShopGoods.md) | `.spg_tbl` | reconstructed | Shop goods: price, dates, stock |

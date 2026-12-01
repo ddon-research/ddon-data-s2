@@ -25,15 +25,16 @@ resource classes' load and save graph, with the types they reach.
 
 How much of the binary this reconstruction holds, counted when the export was made.
 
-- **Methods:** 54,974 of the 72,468 methods the sources define are rendered, with a body (76%); the binary has 81,692 functions with code. Rendered is the sum of the first five counts:
-  - proven: 26,964, equal to the binary by recompiling them with the game's own compiler release;
-  - approximate: 6,415, rendered from the binary but not proven equal to it;
-  - recorded: 1,375, written by hand and checked against the binary or by loading their resources' files;
-  - empty: 2,415, where the binary's is a single return;
-  - no code in the binary: 17,805 (17,658 inline bodies checked where they are inlined, and 147 saves derived from a load);
-  - without a body: 17,494, of them 16,941 stubs and 553 not written.
-- **Classes:** of the 10,697 classes with methods in the sources, 5,887 are complete (every method has a body, 55%), 2,899 partial and 1,911 left; the binary defines 19,734 classes.
-- **Resources:** 128 of the 129 resource classes tested load every file of theirs (99%), of the 291 the sources hold; 197,652 of their 198,051 files load whole (99.8%). 32,273 files save back byte for byte through their class's own save, and 171,074 through a save derived from its load.
+- **Methods:** 56,418 of the 73,522 methods the sources define are rendered, with a body (77%); the binary has 81,692 functions with code. Rendered is the sum of the first five counts:
+  - proven: 27,115, equal to the binary by recompiling them with the game's own compiler release;
+  - approximate: 6,556, rendered from the binary but not proven equal to it;
+  - recorded: 1,684, written by hand and checked against the binary (1,478, and 47 instances of recorded templates) or by loading their resources' files (156), and 3 inline bodies placed in their class's header;
+  - empty: 2,416, where the binary's is a single return;
+  - no code in the binary: 18,647 (18,500 inline bodies checked where they are inlined, and 147 saves derived from a load);
+  - without a body: 17,104, of them 16,553 stubs and 551 not written.
+- **Telling them apart:** an approximate body opens with the line `// Approximate from the ELF`, and a stub holds `DDON_STUB("…")` and nothing else; the other bodies carry no mark. `export.json`'s `methods` gives each method with code its tier by its address in the binary.
+- **Classes:** of the 10,855 classes with methods in the sources, 6,102 are complete (every method has a body, 56%), 2,908 partial and 1,845 left; the binary defines 19,734 classes.
+- **Resources:** 288 of the 290 resource classes tested load every file of theirs (99%), of the 291 the sources hold; 245,509 of their 245,909 files load whole (99.8%). 65,575 files save back byte for byte through their class's own save, and 185,696 through a save derived from its load.
 
 ## Building
 
@@ -168,14 +169,16 @@ build/linux-clang/samples/load-resource/load-resource rStageList <rom>/base/scr/
 ```
 
 ```text
-set-up reached: MtCriticalSection::MtCriticalSection
-rStageList: ok, read 6319 of 6319 bytes
+set-up reached: cGUIInstAnimation::~cGUIInstAnimation
+set-up reached: cGUIInstScissorMask::~cGUIInstScissorMask
+set-up reached: cGUIInstRoot::~cGUIInstRoot
+rStageList <rom>/base/scr/stage_list.slt: ok, read 6319 of 6319 bytes
 save (own): ok, 6319 bytes to stage_list.out.slt: round trip ok
 ```
 
 Run with no arguments, it prints its usage and the root classes it offers,
 `rGUIMessage` first: those that loaded files whole when this export was
-made. The line gives the load's status and how many of the file's bytes it
+made. The line gives the class and the file, the load's status and how many of the file's bytes it
 consumed, then each stub reached and each inner request; the exit code is 0
 for a whole load (and a round trip with `--save`), 1 otherwise, and 3 when
 the load reached a function the reconstruction lacks.

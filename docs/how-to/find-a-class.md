@@ -18,7 +18,7 @@ Find where a client class is declared, what it derives from, and whether its met
     rg -n "rArchive::load\(" recompilation/src/XFramework/rArchive.cpp
     ```
 
-    A body that holds `DDON_STUB("…")` and nothing else is a [stub](../reference/glossary.md#stub): its code is not recovered. Any other body is reconstructed. An inline method's body is at the end of the header.
+    A body that holds `DDON_STUB("…")` and nothing else is a [stub](../reference/glossary.md#stub): its code is not recovered. A body whose first line is `// Approximate from the ELF` is [approximate](../reference/glossary.md#approximate-body): rendered from the binary's code, not proven equal to it. Any other body is reconstructed and carries no mark: proven, recorded, or a single return as in the binary (`recompilation/export.json` gives each method's tier by its address, `methods[].tier`). An inline method's body is at the end of the header.
 
 4. **Find the classes that derive from it.** Search for the class as a base:
 
